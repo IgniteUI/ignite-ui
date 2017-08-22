@@ -1,5 +1,5 @@
 ﻿/*!@license
-* Infragistics.Web.ClientUI Scheduler localization resources <build_number>
+* Infragistics.Web.ClientUI Scheduler localization rfrourcfr <build_number>
 *
 * Copyright (c) 2011-<year> Infragistics Inc.
 *
@@ -7,25 +7,28 @@
 *
 */
 
+/*global define */
 (function (factory) {
     if (typeof define === "function" && define.amd) {
-        define( ["jquery"], factory );
+        define( [], factory );
     } else {
-        factory(jQuery);
+        factory();
     }
 }
-(function ($) {
+(function () {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.Scheduler = $.ig.Scheduler || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.fr = $.ig.locale.fr || {};
 
-    if (!$.ig.SchedulerLocale) {
-        $.ig.SchedulerLocale = {
-            locale: {
+    $.ig.locale.fr.Scheduler = {
                 tag: "fr-FR", // DO NOT TRANSLATE
                 agenda: "Agenda",
                 month: "Mois",
                 next: "Suivant",
                 previous: "Précédent",
-                dateRange: "Plage de dates",
+                dateRange: "Plage de datfr",
                 todayButton: "Aujourd’hui",
                 nonDivError: "igScheduler ne peut être illustré que sur un élément HTML DIV.",
                 createNewAppointmentDialogTitle: "Créer un nouveau rendez-vous",
@@ -34,7 +37,7 @@
                 appointmentDialogLocationLabel: "Emplacement",
                 appointmentDialogFromLabel: "De",
                 appointmentDialogToLabel: "À",
-                appointmentDialogDescriptionLabel: "Description",
+                appointmentDialogDfrcriptionLabel: "Dfrcription",
                 appointmentDialogCreateButtonLabel: "Créer",
                 appointmentDialogSaveButtonLabel: "Enregistrer",
                 appointmentDialogCancelButtonLabel: "Annuler",
@@ -47,10 +50,11 @@
                 deleteAppointmentDialogConfirmation: "Voulez-vous supprimer ce rendez-vous ?",
                 deleteAppointmentDialogDeleteButtonLabel: "Supprimer",
                 deleteAppointmentDialogCancelButtonLabel: "Annuler",
-                appointmentDialogResourceLabel: "Ressource",
-                invalidIntervalErrorMessage: "La date de fin entrée a lieu avant la date de début.",
+                appointmentDialogRfrourceLabel: "Rfrsource",
+                invalidIntervalErrorMfrsage: "La date de fin entrée a lieu avant la date de début.",
                 dialogCloseButtonText: "Fermer"
-            }
-        };
-    }
+     }
+ 
+    $.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.fr.Scheduler;
+	return $.ig.locale.fr.Scheduler;
 }));// REMOVE_FROM_COMBINED_FILES

@@ -13,6 +13,7 @@
 *	jquery.ui.draggable.js
 *	jquery.ui.droppable.js
 *	infragistics.util.js
+ *	infragistics.ui.widget.js
 *	infragistics.datasource.js
 *	infragistics.olapxmladatasource.js
 *	infragistics.olapflatdatasource.js
@@ -50,7 +51,7 @@
 		_igPivotDataSelector = $.ui.igPivotDataSelector.prototype.widgetFullName || $.ui.igPivotDataSelector.prototype.widgetName,
 		_igSplitter = $.ui.igSplitter.prototype.widgetFullName || $.ui.igSplitter.prototype.widgetName;
 
-	$.widget("ui.igPivotView", {
+	$.widget("ui.igPivotView", $.ui.igWidget, {
 		options: {
 			/* type="string|number|null"
 				string type="string" The widget width can be set in pixels (px) and percentage (%).
@@ -461,7 +462,7 @@
 
 			elementName = this.element[ 0 ].nodeName.toUpperCase();
 			if (elementName !== "DIV") {
-				throw new Error(elementName + $.ig.PivotDataSelector.locale.invalidBaseElement);
+				throw new Error(elementName + this._getLocaleValue("invalidBaseElement"));
 			}
 			this.element.addClass("ui-igpivotview");
 			if (this.options.width) {
@@ -652,7 +653,7 @@
 				this.element.find(":ui-igPivotGrid").igPivotGrid("destroy");
 				this.element.find(":ui-igPivotDataSelector").igPivotDataSelector("destroy");
 				this.element.find(":ui-igSplitter").igSplitter("destroy").remove();
-				$.Widget.prototype.destroy.call(this);
+				this._superApply(arguments);
 			} catch (e) {
 				if (typeof e === "string") {
 					if (e.indexOf("unrecognized expression: ui-ig") !== -1) {
@@ -660,7 +661,7 @@
 						this.element.find(":ui-igpivotdataselector").igPivotDataSelector("destroy");
 						this.element.find(":ui-igsplitter").igSplitter("destroy").remove();
 
-						$.Widget.prototype.destroy.call(this);
+						this._superApply(arguments);
 						return;
 					}
 				} else {
@@ -668,7 +669,7 @@
 						this.element.find(":ui-igpivotgrid").igPivotGrid("destroy");
 						this.element.find(":ui-igpivotdataselector").igPivotDataSelector("destroy");
 						this.element.find(":ui-igsplitter").igSplitter("destroy").remove();
-						$.Widget.prototype.destroy.call(this);
+						this._superApply(arguments);
 						return;
 					}
 				}
