@@ -76,7 +76,6 @@
 				if (this.grid.element.data("igTreeGridSorting")) {
 					this.grid.element.data("igTreeGridSorting")._initDefaultSettings();
 				}
-				this.grid._fireInternalEvent("_dataRendered");
 			}
 			if (!this._gridReady()) {
 				setTimeout(function () {
