@@ -1478,7 +1478,7 @@
 				this._updateColumnSettings(col.key);
 
 				// if the summary rows are visible re-render them based on their current state with updated labels
-				if (!this._isSummariesRowsHidden) {
+				if (!this._isSummariesRowsHidden && !col.hidden) {
 					this._updateDataLabels(col.key);
 					this._renderFooterColumnInfo(col.key, this.summariesFor(col.key));
 				}
