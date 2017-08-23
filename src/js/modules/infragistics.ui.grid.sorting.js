@@ -2378,6 +2378,10 @@
 					}
 				}
 			}
+			if (!this._featureChooserInitialized && this.renderInFeatureChooser) {
+				this._featureChooserInitialized = true;
+				this._initFC();
+			}
 		},
 		_featureChooserMenuToggling: function (event, args) {
 			var i, expr, isAsc, hasSorting = false,
@@ -3463,9 +3467,6 @@
 			if (this.options.mode !== "single") {
 				this._renderMultipleSortingDialog();
 				/* this.openMultipleSortingDialog(); */
-			}
-			if (this.renderInFeatureChooser) {
-				this._initFC();
 			}
 		},
 		/* M.H. 11 Mar 2014 Fix for bug #166528: Sorting and Filtering does not persist its state, when they are applied to unbound column */
