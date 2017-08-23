@@ -89,7 +89,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
                     "/js/jquery.min.js",
                     "/js/jquery-ui.min.js",
                     "/js/modernizr.min.js",
-                    "/js/apiviewer.js",
+                    //"/js/apiviewer.js", - no longer on all pages.
                     //"/js/map-helper.js", These are no longer on all pages
                     //"/igniteui/js/infragistics.core.js",
                     //"/igniteui/js/infragistics.lob.js"
