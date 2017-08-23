@@ -3937,6 +3937,9 @@
 				while (--i >= 0) {
 					if (!cols[ i ].readOnly) {
 						nextCell = this.grid.cellById(rowId, cols[ i ].key);
+						if (nextCell.css("display") === "none") {
+							continue;
+						}
 						this._startEditForCell(evt, false, rowId, cols[ i ].key, nextCell, true, false);
 						evt.preventDefault();
 						return;
@@ -4067,6 +4070,9 @@
 				while (++i < cols.length) {
 					if (!cols[ i ].readOnly) {
 						nextCell = this.grid.cellById(rowId, cols[ i ].key);
+						if (nextCell.css("display") === "none") {
+							continue;
+						}
 						this._startEditForCell(evt, false, rowId, cols[ i ].key, nextCell, true, false);
 						evt.preventDefault();
 						return;
@@ -4221,7 +4227,8 @@
 			if (curRow.length) {
 				rowId = this._getRowId(curRow);
 				nextCell = this.grid.cellById(rowId, columnKey);
-				if (this.options.editMode === "row") {
+				if (this.options.editMode === "row" &&
+					nextCell.css("display") !== "none") {
 					this._startEditForRow(evt, false, rowId, columnKey, nextCell);
 				} else {
 					this._startEditForCell(evt, false, rowId, columnKey, nextCell, true, false);
@@ -4249,7 +4256,8 @@
 			if (curRow.length) {
 				rowId = this._getRowId(curRow);
 				nextCell = this.grid.cellById(rowId, columnKey);
-				if (this.options.editMode === "row") {
+				if (this.options.editMode === "row" &&
+					nextCell.css("display") !== "none") {
 					this._startEditForRow(evt, false, rowId, columnKey, nextCell);
 				} else {
 					this._startEditForCell(evt, false, rowId, columnKey, nextCell, true, false);
