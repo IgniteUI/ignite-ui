@@ -874,7 +874,7 @@
 			    elemIndex: target.index(),
 			    rowOfElem: target.closest("tr"),
 			    prevSelected: null,
-			    keyCode: null
+				keyCode: null
 			}];
 		},
 		/* touch events handlers */
@@ -1671,6 +1671,7 @@
 				nextElement, nextElementIndex, nextRow, wrapped,
 				go = this.grid.options,
 				vVirt = go.virtualization || go.rowVirtualization,
+				rowSkip = this.options.skipChildren ? "[data-container=true]" : "",
 				lastSmallSelection;
 			if (code === $.ui.keyCode.UP) {
 				do {
@@ -1689,8 +1690,12 @@
 
 				if (typeof currentActiveElement.attr("rowspan") !== "undefined") {
 					//Start from i=1 because current row is included in the rowspan
-					for (var i = 1; i < parseInt(currentActiveElement.attr("rowspan")) ; i++) {
-						nextRow = this._getNextRow(nextRow, wrapAround, isFixedElement, false, vVirt);
+					var rowspan = parseInt(currentActiveElement.attr("rowspan"));
+					nextRow = this._getRowByIndex(currentRow.index() + rowspan, isFixedElement);
+					if (!nextRow.length) {
+						nextRow = this._firstRow(null, isFixedElement, rowSkip);
+					} else if (nextRow.attr("data-container")) {
+						nextRow = this._firstRow(nextRow, isFixedElement, rowSkip);
 					}
 				}
 
@@ -1729,10 +1734,10 @@
 														isFixedElement,
 														hasFixedCols,
 														vVirt);
+							this._cleanHistorySavePrevRow(code, wrapAround, isFixedElement, hasFixedCols, vVirt);
 						}
 					}
 					wrapped = true;
-					this._cleanHistorySavePrevRow(code, wrapAround, isFixedElement, hasFixedCols, vVirt);
 				} else {
 					if (typeof currentActiveElement.attr("rowspan") !== "undefined" &&
 						this._selectionHistory.length > 1) {
@@ -1758,6 +1763,7 @@
 					return null;
 				}
 
+				nextElementIndex = wrapped ? nextRow.children().length - 1 : currentCellIndex - 1;
 				nextElement = nextRow.children().eq(nextElementIndex);
 				while (!nextElement.is(":visible")) {
 					nextRow = this._getPrevRow(nextRow, wrapAround, isFixedElement, false, vVirt);
@@ -1791,9 +1797,9 @@
 						} else {
 							nextRow = this._getNextRow(currentRow, wrapAround, isFixedElement, hasFixedCols, vVirt);
 						}
+						this._cleanHistorySaveNextRow(code, wrapAround, isFixedElement, hasFixedCols, vVirt);
 					}
 					wrapped = true;
-					this._cleanHistorySaveNextRow(code, wrapAround, isFixedElement, hasFixedCols, vVirt);
 				} else {
 					if (typeof currentActiveElement.attr("rowspan") !== "undefined" &&
 						this._selectionHistory.length > 1) {
@@ -1889,7 +1895,7 @@
 			return targetCell;
 		},
 		_cleanHistorySaveNextRow: function (keyCode, wrapAround, isFixedElement, hasFixedCols, vVirt) {
-			var smallestCell = this._findLastSmallestCellGroupSelected(this._selectionHistory),
+			var smallestCell = this._findLastSmallestCellGroupSelected(),
 				nextRow = this._getNextRow(smallestCell.rowOfElem,
 											wrapAround,
 											isFixedElement,
@@ -1904,7 +1910,7 @@
 			}];
 		},
 		_cleanHistorySavePrevRow: function (keyCode, wrapAround, isFixedElement, hasFixedCols, vVirt) {
-			var smallestCell = this._findLastSmallestCellGroupSelected(this._selectionHistory),
+			var smallestCell = this._findLastSmallestCellGroupSelected(),
 				prevRow = this._getPrevRow(smallestCell.rowOfElem,
 										wrapAround,
 										isFixedElement,
