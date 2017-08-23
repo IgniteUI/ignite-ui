@@ -64,8 +64,14 @@
 		
 		// Bug 227164
 		test("igScroll Bug Test #227164: test if vertical scrollbar is updated when summaries are hidden", function () {
+			var table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer")), getScrollWidthFunc, vScrollbarHeight, $grid;
+			
+			//Simulate touch environment for the igScroll
 			$.ig.util.isTouchDevice = function () { return true; };
-			var table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer")), vScrollbarHeight, $grid;
+			$.ig.util.isSafari = false;
+			getScrollWidthFunc = $.ig.util.getScrollWidth;
+			$.ig.util.getScrollWidth = function () { return 0; };
+			
 			$grid = table.igGrid({
                 autoGenerateColumns: false,
                 width: "900px",
@@ -83,7 +89,7 @@
                     }
                 ]
 			});
-
+			
 			vScrollbarHeight = $("#grid_summ_scroll_vBar").height();
 			equal($("#grid_summ_scroll_vBar").height(), vScrollbarHeight, "Initial height is correct");
 			
@@ -91,8 +97,10 @@
 			$grid.igGridSummaries("toggleSummariesRows", false, null);			
 			ok($("#grid_summ_scroll_vBar").height() > vScrollbarHeight, "Height of scrollbar after hiding summaries is incorrect");
 			
+			//Restore touch environment to it's default state
 			table.remove();
 			$.ig.util.isTouchDevice = function () { return false; };
+			$.ig.util.getScrollWidth = getScrollWidthFunc;
 		});
 		
 		// Bug 229037

@@ -7,19 +7,22 @@
 *
 */
 
+/*global define */
 (function (factory) {
     if (typeof define === "function" && define.amd) {
-        define( ["jquery"], factory );
+        define( [], factory );
     } else {
-        factory(jQuery);
+        factory();
     }
 }
-(function ($) {
+(function () {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.Scheduler = $.ig.Scheduler || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.bg = $.ig.locale.bg || {};
 
-    if (!$.ig.SchedulerLocale) {
-        $.ig.SchedulerLocale = {
-        	locale: {
+    $.ig.locale.bg.Scheduler = {
         		tag: "bg-BG", // DO NOT TRANSLATE
         		agenda: "График",
         		month: "Месец",
@@ -50,7 +53,8 @@
                 appointmentDialogColorLabel: "Ресурс",
                 invalidIntervalErrorMessage: "Крайната дата предхожда началната дата.",
                 dialogCloseButtonText: "Затваряне"
-        	}
-	    };
-    }
+     }
+ 
+    $.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.bg.Scheduler;
+	return $.ig.locale.bg.Scheduler;
 }));// REMOVE_FROM_COMBINED_FILES

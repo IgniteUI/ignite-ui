@@ -1,23 +1,25 @@
-var config = {
-	scripts: "Source/ClientUI/js/**/*.js",
-	scriptsDir: "Source/ClientUI/js",
-	ossScriptsDir: "modules/igniteui/src/js",
-	modulesDir: "Source/ClientUI/js/modules",
-	ossModulesDir: "modules/igniteui/src/js/modules",
-	mobileScripts: "Source/MobileUI/js/**/*.js",
-	mobileScriptsDir: "Source/MobileUI/js/modules",
-	extensions: "Source/ClientUI/js/extensions/**/*.js",
-	extensionsDir: "Source/ClientUI/js/extensions",
-	devTests: "Tests/DEV/**/*test*.htm*",
-	devTestsDir: "Tests/DEV",
-	// excelTestsDir: "../../../../XPlatform/2017.1/Source/Excel.JS/UnitTests/bin/scripts",
-	// excelFilesDir: "../../../../XPlatform/2017.1/Source/Excel.JS/bin/scripts",
-	// translatorDir: "../../../../Common/Translator/v02/Source/bin/build",
-	currentBuildNumberPrefix: "17.2.20172.",
-	currentBuildNumberPrefixCI: "2017.2",
-	sourceDir: "Source/ClientUI/",
-	ossDir: "C:/oss/ignite-ui/src"
-};
+var year = new Date().getFullYear(),
+	config = {
+		scripts: "Source/ClientUI/js/**/*.js",
+		scriptsDir: "Source/ClientUI/js",
+		ossScriptsDir: "modules/igniteui/src/js",
+		modulesDir: "Source/ClientUI/js/modules",
+		ossModulesDir: "modules/igniteui/src/js/modules",
+		mobileScripts: "Source/MobileUI/js/**/*.js",
+		mobileScriptsDir: "Source/MobileUI/js/modules",
+		extensions: "Source/ClientUI/js/extensions/**/*.js",
+		extensionsDir: "Source/ClientUI/js/extensions",
+		devTests: "Tests/DEV/**/*test*.htm*",
+		devTestsDir: "Tests/DEV",
+		// excelTestsDir: "../../../../XPlatform/2017.1/Source/Excel.JS/UnitTests/bin/scripts",
+		// excelFilesDir: "../../../../XPlatform/2017.1/Source/Excel.JS/bin/scripts",
+		// translatorDir: "../../../../Common/Translator/v02/Source/bin/build",
+		currentBuildNumberPrefix: "17.2.20172.",
+		currentBuildNumberPrefixCI: "2017.2",
+		sourceDir: "Source/ClientUI/",
+		ossDir: "C:/oss/ignite-ui/src"
+	},
+	buildVersion = config.currentBuildNumberPrefix + "100";
 
 module.exports = function (grunt) {
 	grunt.initConfig({
@@ -79,6 +81,57 @@ module.exports = function (grunt) {
 						dest: "<%= config.sourceDir %>"
 					}
 				]
+			},
+			js: {
+				expand: true,
+				cwd: './Source/ClientUI/',
+				src: 'js/**/*.js',
+				dest: './dist/',
+				options: {
+					process: function (content, srcpath) {
+						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
+					}
+				},
+			},
+			ossJs: {
+				expand: true,
+				cwd: './modules/igniteui/src/',
+				src: 'js/**/*.js',
+				dest: './dist/',
+				options: {
+					process: function (content, srcpath) {
+						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
+					}
+				},
+			},
+			css: {
+				expand: true,
+				cwd: './modules/igniteui/src/',
+				src: 'css/**/*.*',
+				dest: './dist/',
+				options: {
+					process: function (content, srcpath) {
+						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
+					}
+				}
+			}
+		},
+		cssmin: {
+			all: {
+				files: [{
+					expand: true,
+					cwd: 'dist/css/',
+					src: ['**/*.css', '!**/*.min.css'],
+					dest: 'dist/css'
+				}]
+			},
+			structure: {
+				options: {
+					rebase: true
+				},
+				files: [{
+					'dist/css/structure/infragistics.css': ['dist/css/structure/modules/*.css']
+				}]
 			}
 		},
 		replace: {
@@ -265,7 +318,8 @@ module.exports = function (grunt) {
 			jscs: ["jscs"],
 			tests: ["tests/err"],
 			coverageTemp: [],
-			temp: ["instrumentedFiles"]
+			temp: ["instrumentedFiles"],
+			build: ["dist/**/*", "!dist/.git/**/*"]
 		},
 		watch: {
 			scripts: {
@@ -301,29 +355,9 @@ module.exports = function (grunt) {
 	        stopServer: {
 	            command: 'powershell %CD%/stopServer.ps1'
 			}
-	    }
-		
-		// concat: {
-			// options: {
-				// separator: ";"
-			// },
-			// dist: {
-				// src: ["<%= config.modulesDir %>/*.js"],
-				// dest: "dist/<%= pkg.name %>.js"
-			// }
-		// },
-
-		// uglify: {
-			// options: {
-				// banner: "/*! <%= pkg.name %> <%= grunt.template.today('dd-mm-yyyy') %> */\n",
-				// report: "min"
-			// },
-			// dist: {
-				// files: {
-					// "dist/<%= pkg.name %>.min.js": ["<%= concat.dist.dest %>"]
-				// }
-			// }
-		// }
+		},
+		uglify: require('./config/combined-files.js').uglify,
+		concat: require('./config/combined-files.js').concat
 	});
 
 	// Event handling
@@ -386,6 +420,9 @@ module.exports = function (grunt) {
 	grunt.loadNpmTasks("grunt-contrib-clean");
 	grunt.loadNpmTasks('grunt-contrib-watch');
 	grunt.loadNpmTasks('grunt-contrib-copy');
+	grunt.loadNpmTasks('grunt-contrib-cssmin');
+	grunt.loadNpmTasks('grunt-contrib-concat');
+	grunt.loadNpmTasks('grunt-contrib-uglify');
 	grunt.loadNpmTasks('grunt-open');
 	grunt.loadNpmTasks('grunt-text-replace');
 	grunt.loadNpmTasks('grunt-http');

@@ -51,6 +51,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
 
 	<script type="text/javascript" src="../../../../bower_components/simulate/simulate.js"></script>
+	<script type="text/javascript" src="../../common/test-util.js"></script>
 
 	<script type="text/javascript">
 
@@ -212,7 +213,11 @@
 					}
 				} );
 
-				$("#grid4").igGrid($.extend(true, {}, remoteDataSourceOptions));
+				$("#grid4").igGrid($.extend(true, {
+					dataRendered: function () {
+						$.ig.TestUtil.setCondition("grid4DataRendered", true);
+					}
+				}, remoteDataSourceOptions));
 				delete remoteDataSourceOptions.columns[6].unboundValues;
 				$("#grid5").igGrid($.extend(true, {}, remoteDataSourceOptions));
 
@@ -415,14 +420,14 @@
 			//bug:169743, 130586, 154987
 			test(testId_52, function () {
 				stop();
-				setTimeout(function() {
+				$.ig.TestUtil.waitForCondition("grid4DataRendered", true, function() {
 					$("#grid4").igGridSorting("sortColumn", "uc1");
 					setTimeout(function() {
 						var cellText = $("#grid4 tr:first td:last").html();
 						equal(cellText , "&nbsp;", "Cell should be empty");
 						start();
 					}, 300);
-				}, 500);
+				});
 			});
 
 			//bug: 169743, 130586, 154987, 170230
@@ -430,14 +435,14 @@
 				stop();
 				$("#grid4").igGrid("setUnboundValues", "uc1", [1, 2, 3, 4], true);
 				//$("#grid4").igGrid("dataBind");
-				setTimeout(function () {
+				$.ig.TestUtil.waitForCondition("grid4DataRendered", true, function() {
 					$("#grid4").igGridSorting("sortColumn", "uc1", "descending");
 					setTimeout(function () {
 						equal($("#grid4 tr:first td:last").html(), "4", "Cell value should be '4'");
 						equal($("#grid4 tr:eq(4) td:last").html(), "&nbsp;", "Fift cell should be empty");
 						start();
 					}, 500);
-				}, 500);
+				});
 			});
 
 			//bug: 170559

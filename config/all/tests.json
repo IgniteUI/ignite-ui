@@ -1,8 +1,8 @@
 {
 	"config": [
+		"<%= config.devTestsDir %>/regional/test*.htm*",
 		"<%= config.devTestsDir %>/grid/**/*test*.htm*",
-		"<%= config.devTestsDir %>/knockout/**/*test*.htm*",
-		"<%= config.devTestsDir %>/loader/**/*test*.htm*",
+		"<%= config.devTestsDir %>/knockout/grid/**/*test*.htm*",
 		"<%= config.devTestsDir %>/treegrid/**/*test*.htm*"
 	]
 }
