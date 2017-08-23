@@ -434,6 +434,29 @@
 			}
 			this._prevSortedColumns = sortedColumns;
 		},
+		_internalRowAdded: function () {
+			this._unmergeColumns();
+			this._mergeColumns();
+		},
+		_internalRowDeleted: function () {
+			this._unmergeColumns();
+			this._mergeColumns();
+		},
+		_internalCellUpdated: function (args) {
+			var column = this.grid.getColumnByTD(args.cell);
+			this._unmergeColumns();
+			if (column && column.column) {
+				if (this._mergingModel[ column.column.key ].merged) {
+					this._mergeColumn(column.column.key, true);
+				}
+			} else {
+				this._mergeColumns();
+			}
+		},
+		_internalRowUpdated: function () {
+			this._unmergeColumns();
+			this._mergeColumns();
+		},
 		/* private methods */
 		_createModel: function () {
 			var cols = this.grid.options.columns, key,
