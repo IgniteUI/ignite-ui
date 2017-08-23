@@ -32,8 +32,23 @@
 		// Use: $.ig.TestUtil.boolParse(param) : returns false with empty parameter
 		boolParse: function(result) {
 			return !!result && result !== 'false';
-		}
+		},
+		_conditions: {},
 		
+		// Use: $.ig.TestUtil.setCondition("eventFired", true)
+		setCondition: function (cond, val) {
+			this._conditions[cond] = val;
+		},
+		// Use: $.ig.TestUtil.waitForCondition("eventFired", true, function () { console.log("event was fired")});
+		waitForCondition: function (cond, val, callback) {
+			var int, self = this;
+			int = setInterval(function () {
+				if (self._conditions[cond] === val) {
+					clearInterval(int);
+					callback.call();
+				}
+			}, 50);
+		}
 	});
 	
 }(jQuery));
