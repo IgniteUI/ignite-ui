@@ -138,7 +138,7 @@
 			/* M.H. 8 May 2012 Fix for bug #110344 */
 			this.gridContainer = options.gridContainer;
 			this.containment = options.containment || options.gridContainer;
-			$.Widget.prototype._createWidget.apply(this, arguments);
+			this._superApply(arguments);
 		},
 		_create: function () {
 			this._setGridWidthHeight();
