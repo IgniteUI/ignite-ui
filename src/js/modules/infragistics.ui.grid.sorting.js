@@ -9,6 +9,7 @@
  *	jquery-1.9.1.js
  *	jquery.ui.core.js
  *	jquery.ui.widget.js
+  *	infragistics.ui.widget.js
  *	infragistics.ui.grid.framework.js
  *	infragistics.ui.shared.js
  *	infragistics.dataSource.js
@@ -39,8 +40,8 @@
 	// We will define a new widget for sorting. That kind of widget is completely independent one and doesn't subclass the grid
 	// it subscribes to grid events such as BodyRendering/BodyRendered, and has the grid instance (igGrid) injected into it
 	// for sorting the this.element[0] will be the TR hosting the <TH>s
-	$.widget("ui.igGridSorting", {
-        /* parentWidgetName="igGrid"*/
+	$.widget("ui.igGridSorting", $.ui.igWidget, {
+		/* parentWidgetName="igGrid"*/
 		/* igGridSorting widget -  The widget is pluggable to the element where the grid is instantiated and the actual igGrid object doesn't know about this
 			the sorting widget just attaches its functionality to the grid
 			it supports single and multiple column sorting, with predefined sorting settings specified on a per column basis
@@ -316,8 +317,6 @@
 			descending type="string" The first sort of the column data will be in descending order.
 			*/
 			firstSortDirection: "ascending",
-			/* type="string" Custom sorted column tooltip in [igTemplating](http://www.igniteui.com/help/igtemplating-overview) format */
-			sortedColumnTooltip: $.ig.GridSorting.locale.sortedColumnTooltipFormat,
 			/* type="bool" Specifies whether sorting to be applied immediately when click sort/unsort columns when using the multiple sorting dialog. When it is false Apply button shows and sorting is applied when the button is clicked.
 			```
 				// Initialize
@@ -338,106 +337,6 @@
 			```
 			*/
 			modalDialogSortOnClick: false,
-			/* type="string" Specifies sortby button text for each unsorted column in multiple sorting dialog.
-			```
-				// Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Sorting",
-							modalDialogSortByButtonText : "Sort By"
-						}
-					]
-				});
-
-				// Get
-				var text = $(".selector").%%WidgetName%%("option", "modalDialogSortByButtonText");
-
-				// Set
-				$(".selector").%%WidgetName%%("option", "modalDialogSortByButtonText", "Sort By");
-			```
-			*/
-			modalDialogSortByButtonText: $.ig.GridSorting.locale.modalDialogSortByButtonText,
-			/* type="string" Specifies sortby button label for each unsorted column in multiple sorting dialog.
-			```
-				// Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Sorting",
-							modalDialogResetButtonLabel : "Reset"
-						}
-					]
-				});
-
-				// Get
-				var label = $(".selector").%%WidgetName%%("option", "modalDialogResetButtonLabel");
-
-				// Set
-				$(".selector").%%WidgetName%%("option", "modalDialogResetButtonLabel", "Reset");
-			```
-			*/
-			modalDialogResetButtonLabel: $.ig.GridSorting.locale.modalDialogResetButton,
-			/* type="string" Specifies caption for each descending sorted column in multiple sorting dialog.
-			```
-				// Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Sorting",
-							modalDialogCaptionButtonDesc : "Descending"
-						}
-					]
-				});
-
-				// Get
-				var caption = $(".selector").%%WidgetName%%("option", "modalDialogCaptionButtonDesc");
-
-				// Set
-				$(".selector").%%WidgetName%%("option", "modalDialogCaptionButtonDesc", "Descending");
-			```
-			*/
-			modalDialogCaptionButtonDesc: $.ig.GridSorting.locale.modalDialogCaptionButtonDesc,
-			/* type="string" Specifies caption for each ascending sorted column in multiple sorting dialog.
-			```
-				// Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Sorting",
-							modalDialogCaptionButtonAsc : "Ascending"
-						}
-					]
-				});
-
-				// Get
-				var caption = $(".selector").%%WidgetName%%("option", "modalDialogCaptionButtonAsc");
-
-				// Set
-				$(".selector").%%WidgetName%%("option", "modalDialogCaptionButtonAsc", "Ascending");
-			```
-			*/
-			modalDialogCaptionButtonAsc: $.ig.GridSorting.locale.modalDialogCaptionButtonAsc,
-			/* type="string" Specifies caption for unsort button in multiple sorting dialog.
-			```
-				// Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Sorting",
-							modalDialogCaptionButtonUnsort : "Unsort"
-						}
-					]
-				});
-
-				// Get
-				var caption = $(".selector").%%WidgetName%%("option", "modalDialogCaptionButtonUnsort");
-
-				// Set
-				$(".selector").%%WidgetName%%("option", "modalDialogCaptionButtonUnsort", "Unsort");
-			```
-			*/
-			modalDialogCaptionButtonUnsort: $.ig.GridSorting.locale.modalDialogCaptionButtonUnsort,
 			/* type="string|number" Specifies width of multiple sorting dialog.
 			```
 				// Initialize
@@ -502,46 +401,6 @@
 			```
 			*/
 			modalDialogAnimationDuration: 200,
-			/* type="string" Specifies the text of the feature chooser sorting button.
-			```
-				// Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Sorting",
-							featureChooserText : "Sorting"
-						}
-					]
-				});
-
-				// Get
-				var text = $(".selector").%%WidgetName%%("option", "featureChooserText");
-
-				// Set
-				$(".selector").%%WidgetName%%("option", "featureChooserText", "Sorting");
-			```
-			*/
-			featureChooserText: $.ig.GridSorting.locale.featureChooserText,
-			/* type="string" custom unsorted column tooltip in [igTemplating](http://www.igniteui.com/help/igtemplating-overview) format.
-			```
-				// Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Sorting",
-							unsortedColumnTooltip : "Unsorted"
-						}
-					]
-				});
-
-				// Get
-				var tooltip = $(".selector").%%WidgetName%%("option", "unsortedColumnTooltip");
-
-				// Set
-				$(".selector").%%WidgetName%%("option", "unsortedColumnTooltip", "Unsorted");
-			```
-			*/
-			unsortedColumnTooltip: $.ig.GridSorting.locale.unsortedColumnTooltip,
 			/* type="array" A list of custom column settings that specify custom sorting settings for a specific column (whether sorting is enabled / disabled, default sort direction, first sort direction, etc.).
 			```
 				// Initialize
@@ -729,100 +588,6 @@
 					compareFunc: null
 				}
 			 ],
-			/* type="string" Specifies caption text for multiple sorting dialog.
-			```
-				// Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Sorting",
-							modalDialogCaptionText : "Multiple Sorting"
-						}
-					]
-				});
-
-				// Get
-				var caption = $(".selector").%%WidgetName%%("option", "modalDialogCaptionText");
-
-				// Set
-				$(".selector").%%WidgetName%%("option", "modalDialogCaptionText", "Multiple Sorting");
-			```
-			*/
-			modalDialogCaptionText: $.ig.GridSorting.locale.modalDialogCaptionText,
-			/* type="string" Specifies text of button which apply changes in modal dialog.
-			```
-				// Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Sorting",
-							modalDialogButtonApplyText : "Apply"
-						}
-					]
-				});
-
-				// Get
-				var text = $(".selector").%%WidgetName%%("option", "modalDialogButtonApplyText");
-
-				// Set
-				$(".selector").%%WidgetName%%("option", "modalDialogButtonApplyText", "Apply");
-			```
-			*/
-			modalDialogButtonApplyText: $.ig.GridSorting.locale.modalDialogButtonApplyText,
-			/* type="string" Specifies text of button which cancels the changes in the advanced sorting modal dialog.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Sorting",
-							modalDialogButtonCancelText : "Cancel"
-						}
-					]
-				});
-
-				//Get
-				var text = $(".selector").%%WidgetName%%("option", "modalDialogButtonCancelText");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "modalDialogButtonCancelText", "Cancel");
-			```
-			*/
-			modalDialogButtonCancelText: $.ig.GridSorting.locale.modalDialogButtonCancelText,
-			/* type="string" Specifies the text shown in the feature chooser item for sorting in ascending order (displayed only on touch environment).
-			```
-				// Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Sorting",
-							featureChooserSortAsc : "Sort A to Z"
-						}
-					]
-				});
-
-				// Get
-				var featureChooserSortAsc = $(".selector").%%WidgetName%%("option", "featureChooserSortAsc");
-			```
-			*/
-			featureChooserSortAsc: $.ig.GridSorting.locale.featureChooserSortAsc,
-			/* type="string" Specifies the text shown in the feature chooser item for sorting in descending order (displayed only on touch environment).
-			```
-				// Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Sorting",
-							featureChooserSortDesc : "Sort Z to A"
-						}
-					]
-				});
-
-				// Get
-				var featureChooserSortDesc = $(".selector").%%WidgetName%%("option", "featureChooserSortDesc");
-			```
-			*/
-			featureChooserSortDesc: $.ig.GridSorting.locale.featureChooserSortDesc,
 			/* type="bool" Enables/disables sorting persistence when the grid is rebound.
 			```
 				// Initialize
@@ -1476,51 +1241,76 @@
 				blur: this._blurHandler
 			});
 		},
+		/* change locale */
+		_changeLocaleForModalDialog: function () {
+			var $button, $modalDialog = this._getModalDialog();
+			if ($modalDialog.length) {
+				$modalDialog[ this.options.dialogWidget ]({
+						locale: {
+							buttonApplyText: this._getLocaleValue("modalDialogButtonApplyText"),
+							buttonCancelText: this._getLocaleValue("modalDialogButtonCancelText"),
+							modalDialogCaptionText: this._getLocaleValue("modalDialogCaptionText")
+						}
+					});
+				$button = this._getDialogClearAllButton();
+				if ($button.length) {
+					$button.igButton("option", "labelText", this._getLocaleValue("modalDialogResetButton"));
+				}
+				$.ui.igWidget.prototype.changeLocale.call(this, $modalDialog);
+			}
+		},
+		_changeLocaleForFeatureChooser: function () {
+			var fc = this.grid.element.data("igGridFeatureChooser");
+			if (fc && this.renderInFeatureChooser) {
+				fc._removeFeature("SortingAscending");
+				fc._removeFeature("SortingDescending");
+				fc._removeFeature("MultipleSorting");
+				this._initFC();
+			}
+		},
+		_changeLocaleForThs: function () {
+			var self = this;
+			this.grid.headersTable().find("th").each(function () {
+				var $th = $(this), sortDir = $th.attr("aria-sort");
+				if (sortDir) {
+					self._setHeaderAttributes($th, sortDir);
+				}
+			});
+		},
+		changeLocale: function () {
+			this._changeLocaleForModalDialog();
+			this._changeLocaleForFeatureChooser();
+			this._changeLocaleForThs();
+		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* //change locale */
 		_setOption: function (key, value) {
-			var i, col, featureChooserInstance,
-				modalDialog = $("#" + this.grid.element[ 0 ].id + "_multiplesorting_modalDialog");
+			var $modalDialog = this._getModalDialog();
 			/* M.H. 20 March 2012 Fix for bug #105270
 			handle new settings and update options hash*/
-			$.Widget.prototype._setOption.apply(this, arguments);
+			this._super(key, value);
 			switch (key) {
 				case "type":
 					/* start by throwing an error for the options that aren't supported: */
-					throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", key));
+					throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
 				case "caseSensitive":
 					/* reinitialize data source setting
 					A.T. 12 Feb 2011 - Fix for #66143 - igSorting caseSensitive option doesn't change case sensitivity */
 					this.grid.dataSource.settings.sorting.caseSensitive = this.options.caseSensitive;
 					break;
 				case "modalDialogSortOnClick":
-					modalDialog.remove();
+					$modalDialog.remove();
 					this._renderMultipleSortingDialog();
 					break;
 				case "modalDialogAnimationDuration":
-					modalDialog[ this.options.dialogWidget ]("option", "animationDuration", value);
+					$modalDialog[ this.options.dialogWidget ]("option", "animationDuration", value);
 					break;
 				case "modalDialogWidth":
-					modalDialog[ this.options.dialogWidget ]("option", "modalDialogWidth", value);
+					$modalDialog[ this.options.dialogWidget ]("option", "modalDialogWidth", value);
 					break;
 				case "modalDialogHeight":
-					modalDialog[ this.options.dialogWidget ]("option", "modalDialogHeight", value);
-					break;
-				case "modalDialogButtonApplyText":
-					modalDialog[ this.options.dialogWidget ]("option", "buttonApplyText", value);
-					break;
-				case "modalDialogButtonCancelText":
-					modalDialog[ this.options.dialogWidget ]("option", "buttonCancelText", value);
-					break;
-				case "modalDialogCaptionText":
-					modalDialog[ this.options.dialogWidget ]("option", "modalDialogCaptionText", value);
-					break;
-				case "featureChooserText":
-					featureChooserInstance = this.grid.element.data("igGridFeatureChooser");
-					if (featureChooserInstance) {
-						for (i = 0; i < this.grid.options.columns.length; i++) {
-							col = this.grid.options.columns[ i ].key;
-							featureChooserInstance._setListItemText(col, "Sorting", value);
-						}
-					}
+					$modalDialog[ this.options.dialogWidget ]("option", "modalDialogHeight", value);
 					break;
 				default:
 					break;
@@ -1639,6 +1429,27 @@
 			$headerCell = $("#" + this.grid.element[ 0 ].id + "_" + colKey);
 			return $headerCell;
 		},
+		_removeHeaderAttributes: function ($header) {
+			$header.attr({
+				"title": this._getLocaleValue("unsortedColumnTooltip"),
+				"data-localeid": "unsortedColumnTooltip"
+				})
+				.removeAttr("aria-sort");
+		},
+		_setHeaderAttributes: function ($header, sortDir) {
+			if (!sortDir) {
+				return;
+			}
+			$header.attr({
+				"title": sortDir.startsWith("asc") ?
+					this._getLocaleValue("sortedColumnTooltipFormat")
+						.replace("${direction}", this._getLocaleValue("ascending")) :
+					this._getLocaleValue("sortedColumnTooltipFormat")
+						.replace("${direction}", this._getLocaleValue("descending")),
+				"aria-sort": sortDir,
+				"data-localeid": "sortedColumnTooltipFormat"
+			});
+		},
 		sortColumn: function (index, direction, header) {
 			/* Sorts the data in a grid column  and updates the UI.
 			```
@@ -1671,16 +1482,16 @@
 				return;
 			}
 			/* M.H. 14 Apr 2015 Fix for bug 192560: When sorting is disabled hiding and showing a column applies the sorting style*/
-			if (direction !== null && direction !== undefined) {
+			if (direction) {
 				newDir = direction;
 			} else {
-				if ((s.currentSortDirection !== undefined && s.currentSortDirection !== null &&
-					!s.currentSortDirection.startsWith("asc") && !s.currentSortDirection.startsWith("desc")) ||
-					s.currentSortDirection === undefined || s.currentSortDirection === null) {
+				if (!s.currentSortDirection ||
+					(!s.currentSortDirection.startsWith("asc") &&
+					!s.currentSortDirection.startsWith("desc"))) {
 					newDir = s.firstSortDirection === undefined ?
 						this.options.firstSortDirection : s.firstSortDirection;
 				} else {
-					newDir = (s.currentSortDirection !== undefined && s.currentSortDirection !== null &&
+					newDir = (s.currentSortDirection &&
 						s.currentSortDirection.indexOf("asc") !== -1) ? "descending" : "ascending";
 				}
 			}
@@ -1717,14 +1528,13 @@
 				noCancel = this._trigger(this.events.columnSorting, null,
 					{ columnKey: colKey, direction: newDir, owner: this, newExpressions: sortingNewExprs });
 			}
+			this.grid._fireInternalEvent("_sortedColumnsChanging", sortingNewExprs);
 			if (noCancel) {
 				/* M.H. 14 Apr 2015 Fix for bug 192560: When sorting is disabled hiding and showing a column applies the sorting style*/
 				s.currentSortDirection = curNewExpr.dir.startsWith("asc") ? "ascending" : "descending";
 				this._loadingIndicator.show();
 				/* update title attributes*/
-				header.attr("title", s.currentSortDirection.startsWith("asc") ?
-					this.options.sortedColumnTooltip.replace("${direction}", $.ig.GridSorting.locale.ascending) :
-					this.options.sortedColumnTooltip.replace("${direction}", $.ig.GridSorting.locale.descending));
+				this._setHeaderAttributes(header, s.currentSortDirection);
 				if (this.options.mode === "single") {
 					/* clear all sort states except the one with specified colKey. If colKey is NOT specified will clear all*/
 					for (i = 0; i < this.grid.options.columns.length; i++) {
@@ -1878,6 +1688,7 @@
 				this._curColKey = this._curColKey === colKey ? null : this._curColKey;
 				this._clearSortStyles(colKey);
 				this.grid.element.trigger("iggriduisoftdirty", { owner: this });
+				this.grid._fireInternalEvent("_sortedColumnsChanging", expr);
 				$th.removeClass(this.css.sortableColumnHeaderFocus)
 					.removeClass(this.css.sortableColumnHeaderActive);
 				this._saveSortingExpressions();
@@ -1933,10 +1744,10 @@
 		_applySortStyles: function (columnKey, ignoreActiveSelection) {
 			// M.H. 5 April 2012 Fix for bug #106392
 			var prevHeight = null, span, $cells, indicatorContainer, $th, currentColumnSetting, $tbody,
-				toolTip = this.options.sortedColumnTooltip,
+				toolTip = this._getLocaleValue("sortedColumnTooltipFormat"),
 				hasFixedColumns = this.grid.hasFixedColumns(),
-				sortAsc = toolTip.replace("${direction}", $.ig.GridSorting.locale.ascending),
-				sortDesc = toolTip.replace("${direction}", $.ig.GridSorting.locale.descending);
+				sortAsc = toolTip.replace("${direction}", this._getLocaleValue("ascending")),
+				sortDesc = toolTip.replace("${direction}", this._getLocaleValue("descending"));
 			/*M.H. 16 May 2013 Fix for bug 142351: Cell value is split into single character when a flat grid is shown after a hierarchical grid has been expanded*/
 			if (this.grid.options.fixedHeaders) {
 				prevHeight = this.grid.headersTable().outerHeight();
@@ -2244,9 +2055,10 @@
 						ui.th.attr("title", this.options.unsortedColumnTooltip);
 					} else {
 						ui.th.attr("title", cs.currentSortDirection.startsWith("asc") ?
-							this.options.sortedColumnTooltip.replace("${direction}",
-							$.ig.GridSorting.locale.ascending) : this.options.sortedColumnTooltip.replace("${direction}",
-							$.ig.GridSorting.locale.descending));
+							this._getLocaleValue("sortedColumnTooltipFormat").replace("${direction}",
+							this._getLocaleValue("ascending")) :
+							this._getLocaleValue("sortedColumnTooltipFormat").replace("${direction}",
+							this._getLocaleValue("descending")));
 					}
 					/* render span */
 					$("<span></span>").appendTo(ui.th).addClass(this.css.sortIndicator);
@@ -2680,7 +2492,7 @@
 			```
 			*/
 			var i, a, fc, header, span, text,
-				modalDialog = $("#" + this.grid.element[ 0 ].id + "_multiplesorting_modalDialog");
+				modalDialog = this._getModalDialog();
 			if (!this.grid) {
 				return;
 			}
@@ -2754,7 +2566,7 @@
 			modalDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
 			modalDialog.remove();
 
-			$.Widget.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			return this;
 		},
 		_renderMultipleSortingDialog: function () {
@@ -2776,10 +2588,12 @@
 				.attr("id", modalDialogId);
 			modalDialog[ this.options.dialogWidget ]({
 				containment: containment,
-				buttonApplyText: o.modalDialogButtonApplyText,
-				buttonCancelText: o.modalDialogButtonCancelText,
+				locale: {
+					buttonApplyText: this._getLocaleValue("modalDialogButtonApplyText"),
+					buttonCancelText: this._getLocaleValue("modalDialogButtonCancelText"),
+					modalDialogCaptionText: this._getLocaleValue("modalDialogCaptionText")
+				},
 				renderFooterButtons: !o.modalDialogSortOnClick,
-				modalDialogCaptionText: o.modalDialogCaptionText,
 				modalDialogWidth: o.modalDialogWidth,
 				modalDialogHeight: o.modalDialogHeight,
 				animationDuration: o.modalDialogAnimationDuration,
@@ -2805,7 +2619,7 @@
 					.appendTo(
 						$("<a></a>")
 							.appendTo($captionButtonContainer)
-							.attr("title", $.ig.GridHiding.locale.columnChooserCloseButtonTooltip)
+							.attr("title", this._getLocaleValue("columnChooserCloseButtonTooltip"))
 							.attr("href", "#")
 							.attr("role", "button")
 							.addClass("ui-dialog-titlebar-close ui-corner-all")
@@ -2955,14 +2769,18 @@
 				$li.attr("li-order", columnIndex);
 			}
 			liHTML = "<span id='" + buttonAscDescId + "' class='" + css.dialogButtonAsc +
-				"' role='button' title='" + o.modalDialogCaptionButtonDesc + "' >" +
+				"' role='button' title='" + this._getLocaleValue("modalDialogCaptionButtonDesc") +
+					"' data-localeid='modalDialogCaptionButtonDesc' data-localeattr='title'>" +
 				"	<span class='" + css.dialogButtonAscIcon + "'></span>" +
 				"</span>" +
 				"<span class='" + css.dialogSortedColumnTextContainer + "'>" + column.headerText + "</span>" +
 				"<button type='button' id='" + buttonUnsortId + "' class='" + css.dialogButtonUnsort +
-				"' role='button' title='" + o.modalDialogCaptionButtonUnsort + "' >" +
+				"' role='button' data-localeid='modalDialogCaptionButtonUnsort' " +
+				"data-localeattr='title' title='" +
+						this._getLocaleValue("modalDialogCaptionButtonUnsort") + "' >" +
 				"	<span class='" + css.dialogButtonUnsortContainer + "'></span>" +
-				"	<span class='ui-button-text'>" + o.modalDialogCaptionButtonUnsort + "</span>" +
+				"	<span class='ui-button-text' data-localeid='modalDialogCaptionButtonUnsort'>" +
+					this._getLocaleValue("modalDialogCaptionButtonUnsort") + "</span>" +
 				"</button>";
 			$li.bind({
 				click: function (e) {
@@ -3080,7 +2898,11 @@
 			/* M.H. 20 March 2012 Fix for bug #105078 */
 			if (isAsc === true) {
 				$buttonAscDesc
-					.attr("title", this.options.modalDialogCaptionButtonDesc)
+					.attr({
+						"title": this._getLocaleValue("modalDialogCaptionButtonDesc"),
+						"data-localeid": "modalDialogCaptionButtonDesc",
+						"data-localeattr": "title"
+					})
 					.removeClass(css.dialogButtonDesc)
 					.addClass(css.dialogButtonAsc);
 				$spanIcon
@@ -3088,7 +2910,11 @@
 					.addClass(css.dialogButtonAscIcon);
 			} else {
 				$buttonAscDesc
-					.attr("title", this.options.modalDialogCaptionButtonAsc)
+					.attr({
+						"title": this._getLocaleValue("modalDialogCaptionButtonAsc"),
+						"data-localeid": "modalDialogCaptionButtonAsc",
+						"data-localeattr": "title"
+					})
 					.removeClass(css.dialogButtonAsc)
 					.addClass(css.dialogButtonDesc);
 				$spanIcon
@@ -3137,7 +2963,10 @@
 			}
 			$a = $li.find("a:first");
 			$a.addClass(css.modalDialogSortByColumn);
-			$a.html(o.modalDialogSortByButtonText);
+			$a.attr({
+				"data-localeid": "modalDialogSortByButtonText"
+				})
+				.html(this._getLocaleValue("modalDialogSortByButtonText"));
 			$li.bind({
 				keydown: function (e) {
 					if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
@@ -3204,13 +3033,19 @@
 			}
 			return false;
 		},
+		_getDialogClearAllButton: function () {
+			return $("#" + this.grid.element[ 0 ].id + "_sorting_modalDialog_reset_button");
+		},
+		_getModalDialog: function () {
+			return $("#" + this.grid.element[ 0 ].id + "_multiplesorting_modalDialog");
+		},
 		removeDialogClearButton: function () {
 			/* Remove clear button for multiple sorting dialog
 			```
 				$(".selector").%%WidgetName%%("removeDialogClearButton");
 			```
 			*/
-			$("#" + this.grid.element[ 0 ].id + "_sorting_modalDialog_reset_button").remove();
+			this._getDialogClearAllButton().remove();
 		},
 		_onDialogButtonClearAllClick: function (e) {
 			var noCancel, i, cs = this.options.columnSettings;

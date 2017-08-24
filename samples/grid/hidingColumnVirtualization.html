@@ -32,22 +32,21 @@
 				});
 			}
 		});
-�
+
 	function pad(num, size) {
 		var s = "000000000" + num;
 		return s.substr(s.length-size);
 	}
-���	function CreateDataSource() {
-�������var jsonDs = [];
-�������for(var i = 0; i < 10000; i++)
-�������{
-������������jsonDs[i] = {};
+	function CreateDataSource() {
+		var jsonDs = [];
+		for(var i = 0; i < 10000; i++) {
+			jsonDs[i] = {};
 			for(var j = 0; j < 20; j++) {
-����������������jsonDs[i]["col" + pad(j, 3)] = i + "," + j;
-������������}
-��������}
-��������return jsonDs;
-����}
+				jsonDs[i]["col" + pad(j, 3)] = i + "," + j;
+			}
+		}
+		return jsonDs;
+	}
 
 	function h0() {
 		$("#grid1").igGrid("hideColumn", 0);

@@ -7,19 +7,22 @@
 *
 */
 
+/*global define */
 (function (factory) {
     if (typeof define === "function" && define.amd) {
-        define( ["jquery"], factory );
+        define( [], factory );
     } else {
-        factory(jQuery);
+        factory();
     }
 }
-(function ($) {
+(function () {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.Scheduler = $.ig.Scheduler || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.ru = $.ig.locale.ru || {};
 
-    if (!$.ig.SchedulerLocale) {
-        $.ig.SchedulerLocale = {
-        	locale: {
+    $.ig.locale.ru.Scheduler = {
         		tag: "ru-RU", // DO NOT TRANSLATE
         		agenda: "Деловой календарь",
         		month: "Месяц",
@@ -50,7 +53,8 @@
                 appointmentDialogResourceLabel: "Ресурс",
                 invalidIntervalErrorMessage: "Введенная дата окончания наступает до даты начала.",
                 dialogCloseButtonText: "закрыть"
-        	}
-        };
-    }
+     }
+ 
+    $.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.ru.Scheduler;
+	return $.ig.locale.ru.Scheduler;
 }));// REMOVE_FROM_COMBINED_FILES

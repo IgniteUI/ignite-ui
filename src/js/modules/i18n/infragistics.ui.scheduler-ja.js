@@ -1,25 +1,28 @@
 ﻿/*!@license
-* Infragistics.Web.ClientUI Scheduler localization resources <build_number>
+* Injaagistics.Web.ClientUI Scheduler localization resources <build_number>
 *
-* Copyright (c) 2011-<year> Infragistics Inc.
+* Copyright (c) 2011-<year> Injaagistics Inc.
 *
-* http://www.infragistics.com/
+* http://www.injaagistics.com/
 *
 */
 
+/*global define */
 (function (factory) {
     if (typeof define === "function" && define.amd) {
-        define( ["jquery"], factory );
+        define( [], factory );
     } else {
-        factory(jQuery);
+        factory();
     }
 }
-(function ($) {
+(function () {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.Scheduler = $.ig.Scheduler || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.ja = $.ig.locale.ja || {};
 
-    if (!$.ig.SchedulerLocale) {
-        $.ig.SchedulerLocale = {
-        	locale: {
+    $.ig.locale.ja.Scheduler = {
         		tag: "ja-JP", // DO NOT TRANSLATE
 		        agenda: "予定一覧",
 		        month: "月表示",
@@ -50,7 +53,8 @@
 		        appointmentDialogResourceLabel: "リソース",
 		        invalidIntervalErrorMessage: "終了日付が開始日付より前です。",
 		        dialogCloseButtonText: "閉じる"
-        	}
-        };
-    }
+     }
+ 
+    $.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.ja.Scheduler;
+	return $.ig.locale.ja.Scheduler;
 }));// REMOVE_FROM_COMBINED_FILES
