@@ -528,7 +528,7 @@
 				}
 			}
 			this._registered = false;
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		id: function () {

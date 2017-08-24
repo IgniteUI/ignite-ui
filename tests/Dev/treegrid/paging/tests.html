@@ -9,7 +9,7 @@
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
-	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
 
@@ -283,7 +283,9 @@
 							pageSize: 4,
 							contextRowMode: "breadcrumb",
 							breadcrumbKey: 'tasks',
-							contextRowRootText: 'I am Groot!'
+							locale: {
+								contextRowRootText: 'I am Groot!'
+							}
 						})
 					],
 				}, true, null, null, id);
@@ -308,7 +310,9 @@
 							pageSize: 4,
 							contextRowMode: "breadcrumb",
 							breadcrumbKey: 'tasks',
-							contextRowLoadingText: 'Reloading...'
+							locale: {
+								contextRowLoadingText: 'Reloading...'
+							}
 						})
 					],
 				}, true, null, null, id);

@@ -10,6 +10,7 @@
  *	jquery-1.9.1.js
  *	jquery.ui.core.js
  *	jquery.ui.widget.js
+ *	infragistics.ui.widget.js
  *	infragistics.ui.shared.js
  *	infragistics.util.js
  */
@@ -37,13 +38,8 @@
 		igGridModalDialog summary
 		Modal dialog will show content for advanced group by, column chooser and multiple sorting
 	*/
-	$.widget("ui.igGridModalDialog", {
+	$.widget("ui.igGridModalDialog", $.ui.igWidget, {
 		options: {
-			buttonApplyText: "Apply",
-			buttonCancelText: "Cancel",
-			buttonApplyTitle: null,
-			buttonCancelTitle: null,
-			modalDialogCaptionText: "Header",
 			/* type="number" The default modal dialog width in pixels. */
 			modalDialogWidth: 250,
 			/* type="number" The default modal dialog height in pixels. */
@@ -148,7 +144,6 @@
 			this._setGridWidthHeight();
 			this._renderModalDialog();
 		},
-
 		_setGridWidthHeight: function () {
 			this.element
 				.css("width", this.options.modalDialogWidth)
@@ -357,23 +352,34 @@
 			}
 			return animationDuration;
 		},
+		/* change locale */
+		changeLocale: function () {
+			this.element
+				.find("#" + this._id("footer_buttonok"))
+				.igButton("option", {
+					"labelText":	this._getLocaleValue("buttonApplyText"),
+					"title":		this._getLocaleValue("buttonApplyTitle")
+				});
+			this.element
+				.find("#" + this._id("footer_buttoncancel"))
+				.igButton("option", {
+					"labelText":	this._getLocaleValue("buttonCancelText"),
+					"title":		this._getLocaleValue("buttonCancelTitle")
+				});
+			this.element
+				.find("span.ui-dialog-title:eq(0)")
+				.html(this._getLocaleValue("modalDialogCaptionText"));
+		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* //change locale */
 		_setOption: function (key, value) {
 			// M.H. 14 March 2012 Fix for bug #104700
 			// handle new settings and update options hash
-			$.Widget.prototype._setOption.apply(this, arguments);
+			this._superApply(arguments);
 			switch (key) {
-				case "buttonApplyText":
-					this.element.find("#" + this._id("footer_buttonok")).igButton("option", "labelText", value);
-					break;
 				case "buttonApplyDisabled":
 					this.element.find("#" + this._id("footer_buttonok")).igButton("option", "disabled", value);
-					break;
-				case "buttonCancelText":
-					this.element.find("#" + this._id("footer_buttoncancel"))
-						.igButton("option", "labelText", value);
-					break;
-				case "modalDialogCaptionText":
-					this.element.find("span.ui-dialog-title:eq(0)").html(value);
 					break;
 				case "modalDialogWidth":
 					this.element
@@ -390,14 +396,6 @@
 					}
 					this.element.empty();
 					this._renderModalDialog();
-					break;
-				case "buttonApplyTitle":
-					this.element.find("#" + this._id("footer_buttonok"))
-						.igButton("option", "title", value);
-					break;
-				case "buttonCancelTitle":
-					this.element.find("#" + this._id("footer_buttoncancel"))
-						.igButton("option", "title", value);
 					break;
 				default:
 					break;
@@ -488,7 +486,7 @@
 					.addClass(this.css.modalDialogHeaderCaption)
 					.appendTo(modalDialog);
 				$("<span></span>")
-					.text(this.options.modalDialogCaptionText)
+					.text(this._getLocaleValue("modalDialogCaptionText"))
 					.addClass(this.css.modalDialogHeaderCaptionTitle)
 					.appendTo(caption);
 				$("<div></div>")
@@ -516,8 +514,8 @@
 						$buttonOK.attr("tabIndex", ti);
 					}
 					$buttonOK.igButton({
-						labelText: o.buttonApplyText,
-						title: o.buttonApplyTitle,
+						labelText: this._getLocaleValue("buttonApplyText"),
+						title: this._getLocaleValue("buttonApplyTitle"),
 						disabled: o.buttonApplyDisabled
 					});
 					$buttonCancel = $("<button type='button'></button>")
@@ -527,8 +525,8 @@
 						$buttonCancel.attr("tabIndex", ti);
 					}
 					$buttonCancel.igButton({
-						labelText: o.buttonCancelText,
-						title: o.buttonCancelTitle
+						labelText: this._getLocaleValue("buttonCancelText"),
+						title: this._getLocaleValue("buttonCancelTitle")
 					});
 					$buttonCancel.bind({
 						click: function (e) {
@@ -650,7 +648,7 @@
 			if (this.gridContainer) {
 				this.gridContainer.unbind("keydown.focusChecker");
 			}
-			$.Widget.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			return this;
 		}
 	});
@@ -693,7 +691,15 @@
 		},
 		destroy: function () {
 			this.options.provider.destroy();
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
+		},
+		_setLanguage: function (lang) {
+			var editor = this.options.provider.editor;
+			editor.option("language", lang);
+		},
+		_setRegional: function (regional) {
+			var editor = this.options.provider.editor;
+			editor.option("regional", regional);
 		}
 	});
 	$.extend($.ui.igEditorFilter, { version: "<build_number>" });
