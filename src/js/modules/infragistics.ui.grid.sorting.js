@@ -1744,10 +1744,10 @@
 		_applySortStyles: function (columnKey, ignoreActiveSelection) {
 			// M.H. 5 April 2012 Fix for bug #106392
 			var prevHeight = null, span, $cells, indicatorContainer, $th, currentColumnSetting, $tbody,
-				toolTip = this._getLocaleValue("sortedColumnTooltip"),
+				toolTip = this._getLocaleValue("sortedColumnTooltipFormat"),
 				hasFixedColumns = this.grid.hasFixedColumns(),
-				sortAsc = toolTip.replace("${direction}", $.ig.GridSorting.locale.ascending),
-				sortDesc = toolTip.replace("${direction}", $.ig.GridSorting.locale.descending);
+				sortAsc = toolTip.replace("${direction}", this._getLocaleValue("ascending")),
+				sortDesc = toolTip.replace("${direction}", this._getLocaleValue("descending"));
 			/*M.H. 16 May 2013 Fix for bug 142351: Cell value is split into single character when a flat grid is shown after a hierarchical grid has been expanded*/
 			if (this.grid.options.fixedHeaders) {
 				prevHeight = this.grid.headersTable().outerHeight();
@@ -2032,99 +2032,6 @@
 					.removeClass(this.css.sortableColumnHeaderFocus);
 			}
 		},
-		_initFC: function () {
-			var col, i, cs, initialSorting,
-			featureChooserInstance = this.grid.element.data("igGridFeatureChooser");
-			if (!featureChooserInstance) {
-				return;
-			}
-			if (this._featureChooserMenuTogglingHandler) {
-				this.grid.element.unbind("iggridfeaturechoosermenutoggling",
-					this._featureChooserMenuTogglingHandler);
-			}
-			this._featureChooserMenuTogglingHandler = $.proxy(this._featureChooserMenuToggling, this);
-			this.grid.element.bind("iggridfeaturechoosermenutoggling",
-				this._featureChooserMenuTogglingHandler);
-			if (featureChooserInstance._isTouchDevice()) {
-				for (i = 0; i < this.grid.options.columns.length; i++) {
-					col = this.grid.options.columns[ i ];
-					cs = this._getColumnSettingsByIndex(i);
-					if (this._checkSortingAllowed(col.key)) {
-						/* M.H. 16 March 2012 Fix for bug #105037 */
-						if (featureChooserInstance &&
-							featureChooserInstance._shouldRenderInFeatureChooser(col.key) === true) {
-							initialSorting = cs.currentSortDirection;
-							if (initialSorting === null) {
-								initialSorting = false;
-							}
-							featureChooserInstance._renderInFeatureChooser(
-								col.key,
-								{
-									name: "SortingAscending",
-									/* M.H. 13 Oct. 2011 Fix for bug #91007*/
-									text: this._getLocaleValue("featureChooserSortAsc"),
-									textHide: this._getLocaleValue("featureChooserSortAsc"),
-									iconClass: this.css.fcSortIndicatorAscending,
-									iconClassOff: this.css.fcSortIndicatorAscending,
-									isSelected: initialSorting &&
-										typeof initialSorting === "string" ?
-										initialSorting.toLowerCase().indexOf("asc") > -1 : false,
-									/* M.H. 29 Oct 2012 Fix for bug #120642*/
-									method: $.proxy(this._sortAscFromFeatureChooser, this),
-									updateOnClickAll: false,
-									groupName: "toggle",
-									groupOrder: 1,
-									order: 0,
-									type: "toggle"
-								}
-							);
-							featureChooserInstance._renderInFeatureChooser(
-								col.key,
-								{
-									name: "SortingDescending",
-									/* M.H. 13 Oct. 2011 Fix for bug #91007 */
-									text: this._getLocaleValue("featureChooserSortDesc"),
-									textHide: this._getLocaleValue("featureChooserSortDesc"),
-									iconClass: this.css.fcSortIndicatorDescending,
-									iconClassOff: this.css.fcSortIndicatorDescending,
-									isSelected: initialSorting && typeof initialSorting === "string" ?
-										initialSorting.toLowerCase().indexOf("desc") > -1 : false,
-									/* M.H. 29 Oct 2012 Fix for bug #120642*/
-									method: $.proxy(this._sortDescFromFeatureChooser, this),
-									updateOnClickAll: false,
-									groupName: "toggle",
-									groupOrder: 1,
-									order: 0,
-									type: "toggle"
-								}
-							);
-						}
-					}
-				}
-			}
-			if (this.options.mode !== "single") {
-				for (i = 0; i < this.grid.options.columns.length; i++) {
-					col = this.grid.options.columns[ i ];
-					if (this._checkSortingAllowed(col.key)) {
-						/* M.H. 16 March 2012 Fix for bug #105037 */
-						if (featureChooserInstance._shouldRenderInFeatureChooser(col.key) === true) {
-							featureChooserInstance._renderInFeatureChooser(
-								col.key,
-								{
-									name: "MultipleSorting",
-									text: this._getLocaleValue("featureChooserText"),
-									iconClass: this.css.featureChooserModalDialogIcon,
-									method: $.proxy(this.openMultipleSortingDialog, this),
-									groupName: "modaldialog",
-									groupOrder: 3,
-									order: 2
-								}
-							);
-						}
-					}
-				}
-			}
-		},
 		/* grid event handlers*/
 		_headerCellRendered: function (event, ui) {
 			/* decorate sorting logic, apply CSS classes, etc.
@@ -2144,7 +2051,15 @@
 				if (this._checkSortingAllowed(ui.columnKey) !== false) {
 					ui.th.addClass(this.css.sortableColumnHeader);
 					/* apply title attributes */
-					this._setHeaderAttributes(ui.th, cs.currentSortDirection);
+					if (cs.currentSortDirection === undefined || cs.currentSortDirection === null) {
+						ui.th.attr("title", this.options.unsortedColumnTooltip);
+					} else {
+						ui.th.attr("title", cs.currentSortDirection.startsWith("asc") ?
+							this._getLocaleValue("sortedColumnTooltipFormat").replace("${direction}",
+							this._getLocaleValue("ascending")) :
+							this._getLocaleValue("sortedColumnTooltipFormat").replace("${direction}",
+							this._getLocaleValue("descending")));
+					}
 					/* render span */
 					$("<span></span>").appendTo(ui.th).addClass(this.css.sortIndicator);
 					/* keyboard navigation
@@ -3235,9 +3150,6 @@
 			if (this.options.mode !== "single") {
 				this._renderMultipleSortingDialog();
 				/* this.openMultipleSortingDialog(); */
-			}
-			if (this.renderInFeatureChooser) {
-				this._initFC();
 			}
 		},
 		_saveSortingExpressions: function () {
