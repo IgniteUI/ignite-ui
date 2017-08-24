@@ -1171,7 +1171,6 @@
 			];
 		},
 		_createWidget: function () {
-			this._initDefaultSummaryMethods();
 			/* !Strip dummy objects from options, because they are defined for documentation purposes only! */
 			this.options.columnSettings = [  ];
 			this._summariesRows = [  ];
@@ -1189,6 +1188,7 @@
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
 		_create: function () {
+			this._initDefaultSummaryMethods();
 			/* M.H. 29 Sept. 2011 Fix for bug #88718 - first it should be called parent method and then re-initialized options */
 			var compactRenderingMode = this.options.compactRenderingMode;
 			this._setRenderSummaryCellFunction(this.options.renderSummaryCellFunc);
@@ -1469,22 +1469,21 @@
 			}
 			this.defaultSummaryMethods = null;
 			this._initDefaultSummaryMethods();
-			this._initColumnSettings();
 			$container.find("[data-localeid=summariesHeaderButtonTooltip]")
 					.each(function () {
 						self._changeLocaleForElement($(this));
-					});
-			this.grid.options.columns.forEach(function (column) {
-				self._renderDropDown(column.key);
 			});
-			if (!this._isSummariesRowsHidden) {
+			cols = this.grid.options.columns;
+			cols.forEach(function (col) {
+				this._updateColumnSettings(col.key);
+
 				// if the summary rows are visible re-render them based on their current state with updated labels
-				cols = this.grid.options.columns;
-				cols.forEach(function (col) {
+				if (!this._isSummariesRowsHidden && !col.hidden) {
 					this._updateDataLabels(col.key);
-						this._renderFooterColumnInfo(col.key, this.summariesFor(col.key));
-				}, this);
-			}
+					this._renderFooterColumnInfo(col.key, this.summariesFor(col.key));
+				}
+				this._renderDropDown(col.key);
+			}, this);
 		},
 		_changeRegional: function () {
 			var cols = this.grid._getAllFormattedColumns();
@@ -3698,6 +3697,21 @@
 					}
 				}
 			}
+
+		},
+		_updateColumnSettings: function (columnKey) {
+			var columnSetting = this._getColumnSettingByKey(columnKey),
+				dsm = this.defaultSummaryMethods,
+				dsmLength = dsm.length, i, j;
+
+			for (i = 0; i < columnSetting.summaryOperands.length; i++) {
+				for (j = 0; j < dsmLength; j++) {
+					if (dsm[ j ].type === columnSetting.summaryOperands[ i ].type) {
+						columnSetting.summaryOperands[ i ].rowDisplayLabel = dsm[ j ].rowDisplayLabel;
+					}
+				}
+			}
+
 		},
 		_renderFooterColumnInfo: function (columnKey, data) {
 			/* render data for the column with specified columnKey */
