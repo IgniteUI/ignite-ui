@@ -5585,7 +5585,8 @@
 		},
 		_initGroupSummaries: function () {
 			var i, j, noSummaries, columnRes, colSettings,
-				summariesRes = [];
+				summariesRes = [],
+				ds = this.grid.dataSource;
 
 			noSummaries = this._generateSummariesSettings();
 			if (noSummaries) {
@@ -5613,8 +5614,12 @@
 				summariesRes.push(columnRes);
 			}
 
-			this.grid.dataSource.settings.groupby.summaries = summariesRes;
-			this.grid.dataSource.settings.groupby.summariesPosition = this.options.groupSummariesPosition;
+			ds.settings.groupby.summaries = summariesRes;
+			ds.settings.groupby.summariesPosition = this.options.groupSummariesPosition;
+			if (this.grid.options.autoGenerateColumns) {
+				ds._generateGroupByData(ds._filter ? ds._filteredData : ds._data,
+					ds.settings.sorting.expressions);
+			}
 		},
 		_injectGrid: function (gridInstance) {
 			var i, gc, gcsort, s, root = null, orderedGrouped = null, layoutGrouped = null;
