@@ -1447,7 +1447,7 @@
 					this._getLocaleValue("sortedColumnTooltip")
 						.replace("${direction}", this._getLocaleValue("descending")),
 				"aria-sort": sortDir,
-				"data-localeid": "sortedColumnTooltips"
+				"data-localeid": "sortedColumnTooltip"
 			});
 		},
 		sortColumn: function (index, direction, header) {
@@ -1744,7 +1744,7 @@
 		_applySortStyles: function (columnKey, ignoreActiveSelection) {
 			// M.H. 5 April 2012 Fix for bug #106392
 			var prevHeight = null, span, $cells, indicatorContainer, $th, currentColumnSetting, $tbody,
-				toolTip = this._getLocaleValue("sortedColumnTooltipFormat"),
+				toolTip = this._getLocaleValue("sortedColumnTooltip"),
 				hasFixedColumns = this.grid.hasFixedColumns(),
 				sortAsc = toolTip.replace("${direction}", this._getLocaleValue("ascending")),
 				sortDesc = toolTip.replace("${direction}", this._getLocaleValue("descending"));
@@ -2052,12 +2052,12 @@
 					ui.th.addClass(this.css.sortableColumnHeader);
 					/* apply title attributes */
 					if (cs.currentSortDirection === undefined || cs.currentSortDirection === null) {
-						ui.th.attr("title", this.options.unsortedColumnTooltip);
+						ui.th.attr("title", this._getLocaleValue("unsortedColumnTooltip"));
 					} else {
 						ui.th.attr("title", cs.currentSortDirection.startsWith("asc") ?
-							this._getLocaleValue("sortedColumnTooltipFormat").replace("${direction}",
+							this._getLocaleValue("sortedColumnTooltip").replace("${direction}",
 							this._getLocaleValue("ascending")) :
-							this._getLocaleValue("sortedColumnTooltipFormat").replace("${direction}",
+							this._getLocaleValue("sortedColumnTooltip").replace("${direction}",
 							this._getLocaleValue("descending")));
 					}
 					/* render span */
