@@ -247,6 +247,105 @@
 			unfixedTableRight: "ui-iggrid-unfixed-table-right"
 		},
 		options: {
+		    /* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+            Specifies the tooltip text on the column fixing header icon when column is not fixed. Use option [locale.headerFixButtonText](ui.iggridcolumnfixing#options:locale.headerFixButtonText).
+            */
+		    headerFixButtonText: undefined,
+		    /* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+                Specifies the tooltip text on the column fixing header icon when column is fixed. Use option [locale.headerUnfixButtonText](ui.iggridcolumnfixing#options:locale.headerUnfixButtonText).
+            */
+		    headerUnfixButtonText: undefined,
+		    /* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+                Text of the feature chooser button for unfixing a currently fixed column. Use option [locale.featureChooserTextFixedColumn](ui.iggridcolumnfixing#options:locale.featureChooserTextFixedColumn).
+              */
+		    featureChooserTextFixedColumn: undefined,
+		    /* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+                Text of the feature chooser button for unfixing a currently fixed column. Use option [locale.featureChooserTextUnfixedColumn](ui.iggridcolumnfixing#options:locale.featureChooserTextUnfixedColumn).
+            */
+		    featureChooserTextUnfixedColumn: undefined,
+		    locale: {
+		        /* type="string"  Specifies the tooltip text on the column fixing header icon when column is not fixed.
+                ```
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "ColumnFixing",
+                            locale: { headerFixButtonText : "Click to fix this column"}
+						}
+					]
+				});
+
+                //Get
+				var headerFixButtonText = $(".selector").igGridColumnFixing("option", "locale").headerFixButtonText;
+
+                //Set
+                $(".selector").igGridColumnFixing("option", "locale", { headerFixButtonText : "Click to fix this column"});
+
+                */
+		        headerFixButtonText: undefined,
+		        /* type="string"  Specifies the tooltip text on the column fixing header icon when column is not fixed.
+                ```
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "ColumnFixing",
+                            locale: { headerFixButtonText : "Click to unfix this column"}
+                        }
+                    ]
+                });
+
+                //Get
+                var headerUnfixButtonText = $(".selector").igGridColumnFixing("option", "locale").headerUnfixButtonText;
+
+                //Set
+                $(".selector").igGridColumnFixing("option", "locale", { headerUnfixButtonText : "Click to unfix this column"});
+
+                */
+		        headerUnfixButtonText: undefined,
+		        /* type="string" Text of the feature chooser button for fixing a currently unfixed column.
+                ```
+                    //Initialize
+                    $(".selector").%%ParentWidgetName%%({
+                        features : [
+                            {
+                                name : "ColumnFixing",
+                                locale: {
+                                    featureChooserTextFixedColumn: "Fix column"
+                                }
+                            }
+                        ]
+                    });
+                    //Get
+                    var featureChooserTextFixedColumn = $(".selector").%%WidgetName%%("option", "locale").featureChooserTextFixedColumn;
+
+                   //Set
+                    $(".selector").igGridColumnFixing("option", "locale", { featureChooserTextFixedColumn : "Fix column"});
+                ```
+                */
+		        featureChooserTextFixedColumn: undefined,
+		        /* type="string" Text of the feature chooser button for unfixing a currently fixed column.
+                ```
+                    //Initialize
+                    $(".selector").%%ParentWidgetName%%({
+                        features : [
+                            {
+                                name : "ColumnFixing",
+                                locale:{
+                                    featureChooserTextUnfixedColumn: "Unfix column"
+                                }
+                            }
+                        ]
+                    });
+                    //Get
+                    var featureChooserTextUnfixedColumn = $(".selector").%%WidgetName%%("option", "locale").featureChooserTextUnfixedColumn;
+                     //Set
+                    $(".selector").igGridColumnFixing("option", "locale", { featureChooserTextUnfixedColumn : "Unfix column"});
+                ```
+                */
+		        featureChooserTextUnfixedColumn: undefined
+		    },
 			/* type="bool" Specifies whether to show the column fixing buttons in header cells/feature chooser.
 			```
 				//Initialize
