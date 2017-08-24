@@ -732,9 +732,9 @@
 		changeLocale: function () {
 			this._changeLocaleForPager();
 			/* change locale for container which holds drop down(which changes page size)*/
-			$.ui.igWidget.prototype.changeLocale.call(this,
-					this.grid.container()
+			this._super(this.grid.container()
 							.find("[data-pagesize-dd-container='" + this.grid.id() + "']"));
+			this._superApply(arguments);
 		},
 		_registerWidget: $.noop,
 		_unregisterWidget: $.noop,

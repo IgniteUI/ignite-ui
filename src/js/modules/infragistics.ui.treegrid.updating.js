@@ -65,12 +65,12 @@
 			enableAddChild: true,
 			/* @Removed@ type="string"
 				This option has been deprecated as of the 2017.2 Volume release.
-				Specifies the add child tooltip text. Use option [locale.enableAddChild](ui.igtreegrid#options:locale.enableAddChild).
+				Specifies the add child tooltip text. Use option [locale.enableAddChild](ui.igtreegridupdating#options:locale.enableAddChild).
 			*/
 			addChildTooltip: null,
 			/* @Removed@ type="string"
 				This option has been deprecated as of the 2017.2 Volume release.
-				Specifies the label of the add child button in touch environment. Use option [locale.addChildButtonLabel](ui.igtreegrid#options:locale.addChildButtonLabel).
+				Specifies the label of the add child button in touch environment. Use option [locale.addChildButtonLabel](ui.igtreegridupdating#options:locale.addChildButtonLabel).
 			*/
 			addChildButtonLabel: null,
 			locale: {
