@@ -749,7 +749,7 @@
 			var $container = this.grid().container();
 			this._super($container.find("data-droparea"));
 		},
-		_changeRegional: function () {
+		changeRegional: function () {
 			this._setGridOption("regional", this.options.regional);
 		},
 		_setOption: function (key, value) {

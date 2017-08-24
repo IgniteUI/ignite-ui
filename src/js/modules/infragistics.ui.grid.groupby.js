@@ -1909,7 +1909,7 @@
 		_unregisterWidget: $.noop,
 		/* // change locale */
 		/* change regional */
-		_changeRegional: function () {
+		changeRegional: function () {
 			var html;
 
 			// TO DO: re-render ONLY grouby and group-by summary records
