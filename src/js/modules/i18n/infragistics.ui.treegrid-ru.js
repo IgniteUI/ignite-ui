@@ -23,7 +23,6 @@
 	$.ig.TreeGridResizing = $.ig.TreeGridResizing || {};
 	$.ig.TreeGridSelection = $.ig.TreeGridSelection || {};
 	$.ig.TreeGridSummaries = $.ig.TreeGridSummaries || {};
-	$.ig.TreeGridUpdating = $.ig.TreeGridUpdating || {};
 	$.ig.TreeColumnMoving = $.ig.TreeColumnMoving || {};
 	$.ig.TreeColumnFixing = $.ig.TreeColumnFixing || {};
 	$.ig.TreeGridAppendRowsOnDemand = $.ig.TreeGridAppendRowsOnDemand || {};
@@ -57,6 +56,11 @@
 		multipleSelectionWithTriStateCheckboxesNotSupported: "Для выбора нескольких элементов требуется другая установка checkBoxMode. Для checkBoxMode следует задать значение biState, чтобы включить функцию выбора нескольких элементов."
 	});
 
+	$.ig.TreeGridUpdating = $.ig.TreeGridUpdating || {};
+	$.ig.locale.ru.TreeGridUpdating = $.extend({}, $.ig.locale.ru.GridUpdating, {
+		addChildButtonLabel: "Добавьте дочернюю строку"
+	});
+
 	$.ig.TreeGrid.locale = $.ig.TreeGrid.locale || $.ig.locale.ru.TreeGrid;
 	
 	$.ig.TreeGridGroupBy.locale = $.ig.TreeGridGroupBy.locale || $.ig.locale.ru.TreeGridGroupBy;
@@ -65,7 +69,6 @@
 	$.ig.TreeGridSelection.locale = $.ig.TreeGridSelection.locale || $.ig.locale.ru.TreeGridSelection;
 	$.ig.TreeGridSorting.locale = $.ig.TreeGridSorting.locale || $.ig.locale.ru.TreeGridSorting;
 	$.ig.TreeGridSummaries.locale = $.ig.TreeGridSummaries.locale || $.ig.locale.ru.TreeGridSummaries;
-	$.ig.TreeGridUpdating.locale = $.ig.TreeGridUpdating.locale || $.ig.locale.ru.TreeGridUpdating;
 	$.ig.TreeColumnMoving.locale = $.ig.TreeColumnMoving.locale || $.ig.locale.ru.TreeColumnMoving;
 	$.ig.TreeColumnFixing.locale = $.ig.TreeColumnFixing.locale || $.ig.locale.ru.TreeColumnFixing;
 	$.ig.TreeGridAppendRowsOnDemand.locale = $.ig.TreeGridAppendRowsOnDemand.locale || $.ig.locale.ru.TreeGridAppendRowsOnDemand;
@@ -78,7 +81,6 @@
 	$.ig.locale.ru.TreeGridSelection = $.extend({}, $.ig.locale.ru.GridSelection);
 	$.ig.locale.ru.TreeGridSorting = $.extend({}, $.ig.locale.ru.GridSorting);
 	$.ig.locale.ru.TreeGridSummaries = $.extend({}, $.ig.locale.ru.GridSummaries);
-	$.ig.locale.ru.TreeGridUpdating = $.extend({}, $.ig.locale.ru.GridUpdating);
 	$.ig.locale.ru.TreeColumnMoving = $.extend({}, $.ig.locale.ru.ColumnMoving);
 	$.ig.locale.ru.TreeColumnFixing = $.extend({}, $.ig.locale.ru.ColumnFixing);
 	$.ig.locale.ru.TreeGridAppendRowsOnDemand = $.extend({}, $.ig.locale.ru.GridAppendRowsOnDemand);

@@ -2338,6 +2338,7 @@
 										.children("thead")
 										.children("tr[data-add-row='true']"));
 			$elements = $elements.add($("#" + gridId + "_updating_deletehover"));
+			$elements = $elements.add($("#" + gridId + "_updating_delete_touch"));
 			$elements = $elements.add($("#" + gridId + "_updating_done"));
 			$elements = $elements.add($("#" + gridId + "_updating_cancel"));
 			$elements.each(function () {
@@ -2354,6 +2355,7 @@
 					}
 				}
 			}
+			this._superApply(arguments);
 		},
 		_registerWidget: $.noop,
 		_unregisterWidget: $.noop,
