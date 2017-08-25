@@ -1769,14 +1769,12 @@
 			currentColumnSetting = this._getColumnSettingByKey(columnKey);
 			if (this.options.applySortedColumnCss !== false && ignoreActiveSelection !== true) {
 				if (hasFixedColumns && this.grid._isFixedElement($th)) {
-					$tbody = $("#" + this.element[ 0 ].id + "_fixed").find("tbody");
+					$tbody = this.grid.fixedTable().children("tbody");
 				} else {
-					$tbody = (this.grid.options.fixedHeaders !== true) ?
-								$th.closest("table").find(">tbody") :
-								this.grid.element.find(">tbody");
+					$tbody = this.grid.element.children("tbody");
 				}
 				$cells = this.grid._getCellsByColKey($tbody
-												.find(">tr:not([data-grouprow],[data-summaryrow])"), columnKey);
+					.find(">tr:not([data-grouprow],[data-summaryrow])"), columnKey);
 			}
 			/* M.H. 2 April 2012 Fix for bug #106392
 			 M.H. 5 April 2012 Fix for bug #106392
@@ -1788,7 +1786,10 @@
 					$th.removeClass(this.css.descendingColumnHeader).addClass(this.css.ascendingColumnHeader);
 					/* L.A. 21 September 2012 - fixing bug #121812
 					Grid - Incorrect Tooltip in Multiple Sorting and Hiding Events with Modal Window sample*/
-					$th.attr({ "title": sortAsc, "aria-sort": "ascending" });
+					$th.attr({
+						"title": sortAsc,
+						"aria-sort": "ascending"
+					});
 					$th.siblings("th").removeAttr("aria-sort");
 					/* change the CSS class for the column */
 					if ($cells) {
@@ -1857,7 +1858,7 @@
 				$cells.removeClass(this.css.descendingColumn).removeClass(this.css.ascendingColumn);
 			}
 			this._clearHeaderCellSortStyles($th);
-			$th.attr("title", cs && cs.allowSorting  ? this._getLocaleValue("unsortedColumnTooltip") : "");
+			$th.attr("title", cs && cs.allowSorting ? this._getLocaleValue("unsortedColumnTooltip") : "");
 		},
 		_clearHeaderCellSortStyles: function (spanHeader) {
 			var span = spanHeader.find(".ui-iggrid-colindicator");
@@ -2651,18 +2652,18 @@
 			modalDialog[ this.options.dialogWidget ]("closeModalDialog");
 		},
 		_onDialogOpening: function (e, args) {
-			var noCancel = this._trigger(this.events.modalDialogOpening, null,
+			var noCancel = this._trigger(this.events.modalDialogOpening, e,
 						{ modalDialogElement: args.modalDialog, owner: this });
 			if (noCancel) {
 				this._tempExpr = this.grid.dataSource.settings.sorting.expressions.slice(0);
 				this.renderMultipleSortingDialogContent(true);
-				this._trigger(this.events.modalDialogOpened, null,
+				this._trigger(this.events.modalDialogOpened, e,
 					{ modalDialogElement: args.modalDialog, owner: this });
 			}
 			return noCancel;
 		},
 		_onDialogMoving: function (e, ui) {
-			this._trigger(this.events.modalDialogMoving, null,
+			this._trigger(this.events.modalDialogMoving, e,
 				{
 					modalDialogElement: e.target,
 					owner: this,
@@ -2671,11 +2672,11 @@
 				});
 		},
 		_onDialogClosing: function (e, args) {
-			return this._trigger(this.events.modalDialogClosing, null,
+			return this._trigger(this.events.modalDialogClosing, e,
 				{ modalDialogElement: args.modalDialog, owner: this });
 		},
 		_onDialogClosed: function (e, args) {
-			this._trigger(this.events.modalDialogClosed, null,
+			this._trigger(this.events.modalDialogClosed, e,
 				{ modalDialogElement: args.modalDialog, owner: this });
 		},
 		renderMultipleSortingDialogContent: function (isToCallEvents) {
@@ -3093,11 +3094,11 @@
 				});
 			}
 		},
-		_multiplesortingDialogButtonOKClick: function () {
+		_multiplesortingDialogButtonOKClick: function (e) {
 			var noCancel, exprs = this.grid._getSortingExpressionsManager()
 									.setFormattersForSortingExprs(this._tempExpr),
 				modalDialog = $("#" + this.grid.element[ 0 ].id + "_multiplesorting_modalDialog");
-			noCancel = this._trigger(this.events.modalDialogButtonApplyClick, null,
+			noCancel = this._trigger(this.events.modalDialogButtonApplyClick, e,
 												{
 													modalDialogElement: modalDialog,
 													owner: this,
