@@ -307,7 +307,7 @@
 					$(".selector").%%WidgetName%%("option", "locale", { "contextRowRootText": "First page" });
 				```
 				*/
-				contextRowRootText: undefined,
+				contextRowRootText: undefined
 			}
 		},
 		_create: function () {
