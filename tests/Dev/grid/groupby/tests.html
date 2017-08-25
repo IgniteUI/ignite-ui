@@ -173,12 +173,15 @@
 			// test options of group-by modal dialog
 			$("#grid").igGridGroupBy("option", {
 				modalDialogGroupByOnClick: false,
-				modalDialogCaptionText: "Title",
 				modalDialogAnimationDuration: 0,
 				modalDialogWidth: 300,
 				modalDialogHeight: 300,
-				modalDialogButtonApplyText: "Test Apply",
-				modalDialogButtonCancelText: "Test Cancel"
+				locale: {
+					modalDialogCaptionText: "Title",
+					modalDialogButtonApplyText: "Test Apply",
+					modalDialogButtonCancelText: "Test Cancel"
+				}
+				
 			});
 			openGroupByDialog();
 			$dlg = $("#grid_groupby_modalDialog");
@@ -364,11 +367,13 @@
 					groupByLabelWidth: 99,
 					groupByAreaVisibility: 'hidden',
 					initialExpand: false,
-					expandTooltip: "expand me",
-					collapseTooltip: "collapse me",
-					removeButtonTooltip: "remove me",
 					groupedRowTextTemplate: "${key}: ${val} kkur (${count})",
-					emptyGroupByAreaContent: "Djami"
+					locale: {
+						emptyGroupByAreaContent: "Djami",
+						expandTooltip: "expand me",
+						collapseTooltip: "collapse me",
+						removeButtonTooltip: "remove me"
+					}
 				}
 			],
 			rendered: function () {
@@ -3953,6 +3958,47 @@
 
 		});
 
+        //Test for bug 240465 GroupBy Summaries doesn't work when autoGenerateColumns: true
+        test("Group Summaries - autoGenerateColumns set to true renders summaries.", function () {
+            var id = "grid";
+            $grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+            $grid.igGrid({
+                width: '1200px',
+                height: "700px",
+                primaryKey: "InvoiceNumber",
+                autoGenerateColumns: true,
+                autofitLastColumn: false,
+                dataSource: carSalesDB,
+                autoCommit: true,
+                features: [{
+                    name: "GroupBy",
+                    initialExpand: true,
+                    groupSummaries: false,
+                    columnSettings: [
+                        {
+                            columnKey: "ExisitingCustomer",
+                            isGroupBy: true,
+                            groupSummaries: true
+                        }
+                    ]
+                }]
+            });
+
+            var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+            equal(summaryRows.length, 2, "There should be 2 summary rows.");
+            for (var i = 0; i < summaryRows.length; i++) {
+                var tds = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)");
+                for (var j = 0; j < tds.length; j++) {
+                    if ($(tds[j]).attr("aria-describedby") !== "grid_ExisitingCustomer") {
+                        equal($(tds[j]).html(), "", "Summary cell for other columns should be empty.");
+                    } else {
+                        ok($(tds[j]).html() !== "", "Summary cell for ExisitingCustomer columns should not be empty.");
+                        equal($(tds[j]).find("div").length, 1, "Summary cell should contain 1 summary.");
+                    }
+                }
+            }
+            $grid.remove();
+        });
 
 		/***** Test bug fixes  ******/
 		module("Test bug fixes", {
@@ -4553,6 +4599,44 @@
 			equal(uiArgs.colKey, "SalesEmployee", "Tooltips should not show for summary row cells.");
 			$grid.remove();
 		});
+		
+		//bug 240570
+		test("Test that if header text contains html the groupBy label should show it as html (not as text).", function(){
+			var data = [
+			  { "ID": 1, "Name": "John Smith", "Age": 45, "active": true },
+			  { "ID": 2, "Name": "Mary Johnson", "Age": 32, "active": true },
+			  { "ID": 3, "Name": "Bob Ferguson", "Age": 27, "active": false }
+			], errorMessage;
+			stop();
+			createGrid({
+				autoGenerateColumns: true,
+				autoCommit: false,
+				primaryKey: "ID",
+				dataSource: data,
+				height: "300px",
+				width: '800px',
+				columns: [
+					{ headerText: "ID &amp; &yen; &copy; Stuff", key: "ID", width: "150px", dataType: "number" },
+					{ headerText: "Name", key: "Name", dataType: "String" },
+					{ headerText: "Age",  key: "Age", dataType: "number" },
+					{ headerText: "active",  key: "active", dataType: "bool" }
+				],
+				features: [
+					{
+						name: "GroupBy"
+					}
+				],
+				rendered: function() {
+					start();
+				}
+			});
+			$("#grid").igGridGroupBy("groupByColumn", "ID");
+
+			//check if groupBy label in the group area contains html.
+			var textSpan = $("#grid_groupbyarea").find("li[data-key='ID'] > span:eq(1)");
+			equal(textSpan.text(),"ID & ¥ © Stuff", "The text should display special characters.");
+		});
+
 
 		module("Test GroupBy with caption", {
 			teardown: function () {
