@@ -135,7 +135,45 @@
 					var matchFiltering = $(".selector").%%WidgetName%%("option", "matchFiltering");
 				```
 				*/
-				matchFiltering: "__matchFiltering"
+				matchFiltering: "__matchFiltering",
+				/* @Removed@ type="string"  This option has been removed as of 2017.2 Volume release.
+				Template that is used when filtering is applied and paging is enabled and user goes to another page. It takes precedence over the pagerRecordsLabelTemplate(option from igTreeGridPaging). If it is set to null then it is taken option from igTreeGridPaging.
+				Supported options:
+				${currentPageMatches} (filtering)
+				${totalMatches} (filtering)
+				${startRecord} (paging)
+				${endRecord} (paging)
+				${recordCount} (paging)
+				Use option [locale.collapseTooltipText](ui.igtreegrid#options:locale.collapseTooltipText).
+				*/
+				filterSummaryInPagerTemplate: null,
+				locale: {
+					/* type="string" Template that is used when filtering is applied and paging is enabled and user goes to another page. It takes precedence over the pagerRecordsLabelTemplate(option from igTreeGridPaging). If it is set to null then it is taken option from igTreeGridPaging.
+					Supported options:
+					${currentPageMatches} (filtering)
+					${totalMatches} (filtering)
+					${startRecord} (paging)
+					${endRecord} (paging)
+					${recordCount} (paging)
+					```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: {
+									filterSummaryInPagerTemplate : "${startRecord} - ${endRecord} of ${recordCount} records"
+								}
+							}
+						]
+					});
+
+					//Get
+					var filterPagerSummary = $(".selector").%%WidgetName%%("option", "locale").filterSummaryInPagerTemplate;
+					```
+					*/
+					filterSummaryInPagerTemplate: undefined
+				}
 		},
 		_create: function () {
 			this.element.data(
