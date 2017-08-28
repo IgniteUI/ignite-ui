@@ -2215,7 +2215,7 @@
 			});
 			return dataView;
 		},
-		_changeRegional: function () {
+		changeRegional: function () {
 			var dataRecords = this._getRenderedDataRecords();
 			if (!dataRecords.length) {
 				return;
