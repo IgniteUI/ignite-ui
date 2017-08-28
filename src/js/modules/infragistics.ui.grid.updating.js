@@ -453,6 +453,46 @@
 			```
 			*/
 			validation: false,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the label for the Done editing button (only applicable when the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.doneLabel is used.
+			Use option [locale.doneLabel](ui.iggridupdating#options:locale.doneLabel).
+			*/
+			doneLabel: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the title for the Done editing button (only applicable when the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.doneTooltip is used.
+			Use option [locale.doneTooltip](ui.iggridupdating#options:locale.doneTooltip).
+			*/
+			doneTooltip: null,
+			/* @Removed@  type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the label for the Cancel editing button (only applicable when the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.cancelLabel is used.
+			Use option [locale.cancelLabel](ui.iggridupdating#options:locale.cancelLabel).
+			*/
+			cancelLabel: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the title for the Cancel editing button (only applicable when the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.cancelTooltip is used.
+			Use option [locale.cancelTooltip](ui.iggridupdating#options:locale.cancelTooltip).
+			*/
+			cancelTooltip: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the label for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowLabel is used.
+			Use option [locale.addRowLabel](ui.iggridupdating#options:locale.addRowLabel).
+			*/
+			addRowLabel: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the title for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowTooltip is used.
+			Use option [locale.addRowTooltip](ui.iggridupdating#options:locale.addRowTooltip).
+			*/
+			addRowTooltip: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the label for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowLabel is used.
+			Use option [locale.deleteRowLabel](ui.iggridupdating#options:locale.deleteRowLabel).
+			*/
+			deleteRowLabel: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the title for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowTooltip is used.
+			Use option [locale.deleteRowTooltip](ui.iggridupdating#options:locale.deleteRowTooltip).
+			*/
+			deleteRowTooltip: null,
 			/* type="bool" Determines if the Done and Cancel buttons will be available as means to end edit mode for [editMode](ui.iggridupdating#options:editMode) 'row' and when adding a new row.
 			```
 				//Initialize
@@ -1239,7 +1279,185 @@
 			*/
 			dialogWidget: "igGridModalDialog",
 			/* type="bool" Enables/disables feature inheritance for the child layouts in igHierarchicalGrid. */
-			inherit: false
+			inherit: false,
+			locale: {
+				/* type="string" Specifies the label for the Done editing button (only applicable when the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.doneLabel is used.
+				```
+					//Initialize
+					$("#grid").%%ParentWidgetName%%({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									doneLabel: "Fine"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").%%WidgetName%%("option", "locale").doneLabel;
+
+					//Set
+					$("#grid").%%WidgetName%%("option", "locale", { "doneLabel": "Fine" });
+				```
+				*/
+				doneLabel: undefined,
+				/* type="string" Specifies the title for the Done editing button (only applicable when the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.doneTooltip is used.
+				```
+					//Initialize
+					$("#grid").%%ParentWidgetName%%({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									doneTooltip: "Fine"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").%%WidgetName%%("option", "locale").doneTooltip;
+
+					//Set
+					$("#grid").%%WidgetName%%("option", "locale" { "doneTooltip": "Fine" });
+				```
+				*/
+				doneTooltip: undefined,
+				/* type="string" Specifies the label for the Cancel editing button (only applicable when the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.cancelLabel is used.
+				```
+					//Initialize
+					$("#grid").%%ParentWidgetName%%({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									cancelLabel: "Click to cancel"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").%%WidgetName%%("option", "locale").cancelLabel;
+
+					//Set
+					$("#grid").%%WidgetName%%("option", "locale", { "cancelLabel": "Click to cancel" });
+				```
+				*/
+				cancelLabel: undefined,
+				/* type="string" Specifies the title for the Cancel editing button (only applicable when the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.cancelTooltip is used.
+				```
+					//Initialize
+					$("#grid").%%ParentWidgetName%%({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									cancelTooltip: "Click to cancel"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").%%WidgetName%%("option", "locale").cancelTooltip;
+
+					//Set
+					$("#grid").%%WidgetName%%("option", "locale", { "cancelTooltip": "Click to cancel" });
+				```
+				*/
+				cancelTooltip: undefined,
+				/* type="string" Specifies the label for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowLabel is used.
+				```
+					//Initialize
+					$("#grid").%%ParentWidgetName%%({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									addRowLabel: "Add a row here"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").%%WidgetName%%("option", "locale").addRowLabel;
+
+					//Set
+					$("#grid").%%WidgetName%%("option", "locale", { "addRowLabel": "Add a row here" });
+				```
+				*/
+				addRowLabel: undefined,
+				/* type="string" Specifies the title for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowTooltip is used.
+				```
+					//Initialize
+					$("#grid").%%ParentWidgetName%%({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									addRowTooltip: "Add a row here"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").%%WidgetName%%("option", "locale").addRowTooltip;
+
+					//Set
+					$("#grid").%%WidgetName%%("option", "locale", { "addRowTooltip": "Add a row here" });
+				```
+				*/
+				addRowTooltip: undefined,
+				/* type="string" Specifies the label for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowLabel is used.
+				```
+					//Initialize
+					$("#grid").%%ParentWidgetName%%({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									deleteRowLabel: "Delete this row"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").%%WidgetName%%("option", "locale").deleteRowLabel;
+
+					//Set
+					$("#grid").%%WidgetName%%("option", "locale", { "deleteRowLabel": "Delete this row" });
+				```
+				*/
+				deleteRowLabel: undefined,
+				/* type="string" Specifies the title for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowTooltip is used.
+				```
+					//Initialize
+					$("#grid").%%ParentWidgetName%%({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									deleteRowTooltip: "Delete this row"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").%%WidgetName%%("option", "locale").deleteRowTooltip;
+
+					//Set
+					$("#grid").%%WidgetName%%("option", "locale", { "deleteRowTooltip": "Delete this row" });
+				```
+				*/
+				deleteRowTooltip: undefined
+			}
 		},
 		events: {
 			/* cancel="true" Event fired before row editing begins.
@@ -2338,6 +2556,7 @@
 										.children("thead")
 										.children("tr[data-add-row='true']"));
 			$elements = $elements.add($("#" + gridId + "_updating_deletehover"));
+			$elements = $elements.add($("#" + gridId + "_updating_delete_touch"));
 			$elements = $elements.add($("#" + gridId + "_updating_done"));
 			$elements = $elements.add($("#" + gridId + "_updating_cancel"));
 			$elements.each(function () {
@@ -2354,6 +2573,7 @@
 					}
 				}
 			}
+			this._superApply(arguments);
 		},
 		_registerWidget: $.noop,
 		_unregisterWidget: $.noop,
@@ -3937,6 +4157,9 @@
 				while (--i >= 0) {
 					if (!cols[ i ].readOnly) {
 						nextCell = this.grid.cellById(rowId, cols[ i ].key);
+						if (nextCell.css("display") === "none") {
+							continue;
+						}
 						this._startEditForCell(evt, false, rowId, cols[ i ].key, nextCell, true, false);
 						evt.preventDefault();
 						return;
@@ -4067,6 +4290,9 @@
 				while (++i < cols.length) {
 					if (!cols[ i ].readOnly) {
 						nextCell = this.grid.cellById(rowId, cols[ i ].key);
+						if (nextCell.css("display") === "none") {
+							continue;
+						}
 						this._startEditForCell(evt, false, rowId, cols[ i ].key, nextCell, true, false);
 						evt.preventDefault();
 						return;
@@ -4221,7 +4447,8 @@
 			if (curRow.length) {
 				rowId = this._getRowId(curRow);
 				nextCell = this.grid.cellById(rowId, columnKey);
-				if (this.options.editMode === "row") {
+				if (this.options.editMode === "row" &&
+					nextCell.css("display") !== "none") {
 					this._startEditForRow(evt, false, rowId, columnKey, nextCell);
 				} else {
 					this._startEditForCell(evt, false, rowId, columnKey, nextCell, true, false);
@@ -4249,7 +4476,8 @@
 			if (curRow.length) {
 				rowId = this._getRowId(curRow);
 				nextCell = this.grid.cellById(rowId, columnKey);
-				if (this.options.editMode === "row") {
+				if (this.options.editMode === "row" &&
+					nextCell.css("display") !== "none") {
 					this._startEditForRow(evt, false, rowId, columnKey, nextCell);
 				} else {
 					this._startEditForCell(evt, false, rowId, columnKey, nextCell, true, false);

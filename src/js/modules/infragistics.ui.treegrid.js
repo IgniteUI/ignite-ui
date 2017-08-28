@@ -95,6 +95,16 @@
 			```
 			*/
 			showExpansionIndicator: true,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the expansion indicator tooltip text.
+			Use option [locale.expandTooltipText](ui.igtreegrid#options:locale.expandTooltipText).
+			*/
+			expandTooltipText: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the collapse indicator tooltip text.
+			Use option [locale.collapseTooltipText](ui.igtreegrid#options:locale.collapseTooltipText).
+			*/
+			collapseTooltipText: null,
 			/* type="string" Unique identifier used in a self-referencing flat data source. Used with primaryKey to create a relationship among flat data sources.
 			```
 				//Initialize
@@ -293,6 +303,36 @@
 				```
 				*/
 				initialFlatDataView: false
+			},
+			locale: {
+				/* type="string" Specifies the expansion indicator tooltip text.
+				```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						locale: {
+							expandTooltipText : "Click here to expand the row"
+						}
+					});
+
+					//Get
+					var collapseTooltip = $(".selector").%%WidgetName%%("option", "locale").expandTooltipText;
+				```
+				*/
+				expandTooltipText: undefined,
+				/* type="string" Specifies the collapse indicator tooltip text.
+				```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						locale: {
+							collapseTooltip : "Click here to collapse the row"
+						}
+					});
+
+					//Get
+					var collapseTooltip = $(".selector").%%WidgetName%%("option", "locale").collapseTooltipText;
+				```
+				*/
+				collapseTooltipText: undefined
 			}
 		},
 		events: {
@@ -446,13 +486,12 @@
 			this.element.attr("role", "treegrid");
 		},
 		_changeLanguage: function (language) {
-			var self = this, i, f, features = this.options.features, featureInstance,
-				$container = this.container();
+			var self = this, i, f, features = this.options.features, featureInstance;
 			this.options.language = language;
 			for (i = 0; i < features.length; i++) {
-				f = this.options.features[i];
+				f = this.options.features[ i ];
 				if (f && f.name) {
-					featureInstance = this.element.data("igTreeGrid" + f.name) || 
+					featureInstance = this.element.data("igTreeGrid" + f.name) ||
 										this.element.data("igGrid" + f.name);
 					if (featureInstance) {
 						featureInstance._setOptions({
@@ -1585,7 +1624,7 @@
 				$ufRow.add($fRow)
 					.attr({
 						"data-populated": "1",
-						"aria-expanded": false,
+						"aria-expanded": false
 					})
 					.find("[data-expand-button]")
 					.attr({

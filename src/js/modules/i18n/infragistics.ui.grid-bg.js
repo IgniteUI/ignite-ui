@@ -39,6 +39,8 @@
 		virtualizationRequiresHeight: "Виртуализацията изисква височината на мрежата да бъде настроена. Трябва да бъде подадена стойност за височината на мрежата.",
 		colVirtualizationDenied: 'columnVirtualization изисква различна настройка на virtualizationMode. virtualizationMode трябва да бъде зададен като "fixed".',
 		noColumnsButAutoGenerateTrue: "autoGenerateColumns не е включено и няма колони, които да са дефинирани за мрежата. Включете autoGenerateColumns или задайте колони ръчно.",
+		expandTooltip: "Отвори реда",
+		collapseTooltip: "Затвори реда",
 		movingNotAllowedOrIncompatible: "Зададената колона не може да бъде премахната. Уверете се, че такава колона съществува, и че крайната ѝ позиция няма да наруши оформлението на колоните.",
 		allColumnsHiddenOnInitialization: "Всички колони не могат да бъдат скрити по време на инициализация. Поне една колона трябва да бъде настроена като видима.",
 		columnVirtualizationNotSupportedWithPercentageWidth: "Виртуализацията изисква конфигурация за ширината на колоната различна от '*'. Ширината на колоната трябва да бъде зададена като число в пиксели.",

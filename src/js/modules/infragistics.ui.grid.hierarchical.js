@@ -237,6 +237,48 @@
 			```
 			*/
 			animationDuration: 500,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the default tooltip applied to an expand column cell, that is currently collapsed. Use option [locale.columnChooserCaptionText](ui.ighierarchicalgrid#options:locale.expandTooltip).*/
+			expandTooltip: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the default tooltip applied to an expand column cell, that is currently expanded. Use option [locale.collapseTooltip](ui.ighierarchicalgrid#options:locale.collapseTooltip).*/
+			collapseTooltip: undefined,
+			locale: {
+				/* type="string" Specifies the default tooltip applied to an expand column cell, that is currently collapsed.
+				```
+				//Initialize
+				$(".selector").igHierarchicalGrid({
+					locale: {
+						expandTooltip: "Expand"
+					}
+				});
+
+				//	Get
+				var text = $(".selector").igHierarchicalGrid("option", "locale").expandTooltip;
+
+				//	Set
+				$(".selector").igHierarchicalGrid("option", "locale", { expandTooltip: "Expand" });
+				```
+				*/
+				expandTooltip: undefined,
+				/* type="string" Specifies the default tooltip applied to an expand column cell, that is currently expanded.
+				```
+				//Initialize
+				$(".selector").igHierarchicalGrid({
+					locale: {
+						collapseTooltip: "Collapse"
+					}
+				});
+
+				//	Get
+				var text = $(".selector").igHierarchicalGrid("option", "locale").collapseTooltip;
+
+				//	Set
+				$(".selector").igHierarchicalGrid("option", "locale", { collapseTooltip: "Collapse" });
+				```
+				*/
+				collapseTooltip: undefined
+			},
 			/* type="array" List of columnLayout objects that specify the structure of the child grids. All options that are applicable to a flat grid are also applicable here
 			```
 			//Initialize

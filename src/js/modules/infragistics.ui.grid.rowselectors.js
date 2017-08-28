@@ -265,7 +265,89 @@
 				var template = $(".selector").%%WidgetName%%("option", "deselectAllForPagingTemplate");
 			```
 			*/
-			deselectAllForPagingTemplate: null
+			deselectAllForPagingTemplate: null,
+			locale: {
+				/* type="string" Selected records text for the select/deselect all overlay.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "RowSelectors",
+						locale: {
+							selectedRecordsText: "You have selected ${checked} records."
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridRowSelectors("option", "locale").selectedRecordsText;
+
+				//	Set
+				$(".selector").igGridRowSelectors("option", "locale", { selectedRecordsText: "You have selected ${checked} records." });
+				```
+				*/
+				selectedRecordsText: undefined,
+				/* type="string" Deselected records text for the select/deselect all overlay.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "RowSelectors",
+						locale: {
+							deselectedRecordsText: "You have deselected ${unchecked} records."
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridRowSelectors("option", "locale").deselectedRecordsText;
+
+				//	Set
+				$(".selector").igGridRowSelectors("option", "locale", { deselectedRecordsText: "You have deselected ${unchecked} records." });
+				```
+				*/
+				deselectedRecordsText: undefined,
+				/* type="string" Select all text for the select/deselect all overlay.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "RowSelectors",
+						locale: {
+							selectAllText: "Select all ${totalRecordsCount} records"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridRowSelectors("option", "locale").selectAllText;
+
+				//	Set
+				$(".selector").igGridRowSelectors("option", "locale", { selectAllText: "Select all ${totalRecordsCount} records."});
+				```
+				*/
+				selectAllText: undefined,
+				/* type="string" Deselect all text for the select/deselect all overlay.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "RowSelectors",
+						locale: {
+							deselectAllText: "Deselect all ${totalRecordsCount} records"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridRowSelectors("option", "locale").deselectAllText;
+
+				//	Set
+				$(".selector").igGridRowSelectors("option", "locale", { deselectAllText: "Deselect all ${totalRecordsCount} records"});
+				```
+				*/
+				deselectAllText: undefined
+			}
 		},
 		css: {
 			/* Classes applied to the row selectors grid cells. */

@@ -63,26 +63,62 @@
 			```
 			*/
 			enableAddChild: true,
-			/* type="string" Specifies the label of the add child button in touch environment.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features:	[
-						{
-							name:	"Updating",
-							addChildButtonLabel: "add child"
-						}
-					]
-				});
-
-				//Get
-				var	childButtonLabel	=	$(".selector").%%WidgetName%%("option",	"addChildButtonLabel");
-
-				//Set
-				$(".selector").%%WidgetName%%("option",	"addChildButtonLabel",	"add child");
-			```
+			/* @Removed@ type="string"
+				This option has been deprecated as of the 2017.2 Volume release.
+				Specifies the add child tooltip text. Use option [locale.enableAddChild](ui.igtreegridupdating#options:locale.enableAddChild).
 			*/
-			addChildButtonLabel: null
+			addChildTooltip: null,
+			/* @Removed@ type="string"
+				This option has been deprecated as of the 2017.2 Volume release.
+				Specifies the label of the add child button in touch environment. Use option [locale.addChildButtonLabel](ui.igtreegridupdating#options:locale.addChildButtonLabel).
+			*/
+			addChildButtonLabel: null,
+			locale: {
+				/* type="string" Specifies the add child tooltip text.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features:	[
+							{
+								name:	"Updating",
+								locale: {
+									addChildTooltip: "add child"
+								}
+							}
+						]
+					});
+
+					//Get
+					var	childTooltip = $(".selector").%%WidgetName%%("option", "locale").addChildTooltip;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", { "addChildTooltip": "Add a row here" });
+				```
+				*/
+				addChildTooltip: undefined,
+				/* type="string" Specifies the label of the add child button in touch environment.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features:	[
+							{
+								name:	"Updating",
+								locale: {
+									addChildButtonLabel: "add child"
+								}
+							}
+						]
+					});
+
+					//Get
+					var	childButtonLabel = $(".selector").%%WidgetName%%("option", "locale").addChildButtonLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", { "addChildButtonLabel": "add child" });
+				```
+				*/
+				addChildButtonLabel: undefined
+			}
 		},
 		css: {
 			/* Classes applied to the container of Done and Cancel editing buttons. Default value is "ui-iggrid-addrowicon ui-icon ui-icon-circle-plus" */
@@ -92,7 +128,7 @@
 			this._superApply(arguments);
 			var gridId = this.grid.id();
 			if (this._renderTouchUI && this.options.enableAddChild) {
-				this._changeLocaleForElement($("#" + gridId + "_updating_add_child_touch"));
+				this._super($("#" + gridId + "_updating_add_child_touch"));
 			}
 			this._changeLocaleForElement($("#" + gridId + "_updating_add_child_hover"));
 		},
