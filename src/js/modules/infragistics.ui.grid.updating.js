@@ -1291,7 +1291,6 @@
 								locale: {
 									doneLabel: "Fine"
 								}
-								
 							}
 						]
 					});
@@ -1336,7 +1335,6 @@
 								locale: {
 									cancelLabel: "Click to cancel"
 								}
-								
 							}
 						]
 					});

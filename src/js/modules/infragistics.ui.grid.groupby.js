@@ -942,6 +942,435 @@
 					]
 				}
 			],
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the expand indicator tooltip for grouped rows. Use option [locale.expandTooltip](ui.iggridgroupby#options:locale.expandTooltip).*/
+			expandTooltip: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the collapse indicator tooltip for grouped rows. Use option [locale.collapseTooltip](ui.iggridgroupby#options:locale.collapseTooltip).*/
+			collapseTooltip: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the tooltip for the remove button. Use option [locale.removeButtonTooltip](ui.iggridgroupby#options:locale.removeButtonTooltip).*/
+			removeButtonTooltip: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the text of GroupBy button in the GroupBy Dialog. Use option [locale.modalDialogGroupByButtonText](ui.iggridgroupby#options:locale.modalDialogGroupByButtonText).
+			*/
+			modalDialogGroupByButtonText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption for each descending sorted column in GroupBy Dialog. Use option [locale.modalDialogCaptionButtonDesc](ui.iggridgroupby#options:locale.modalDialogCaptionButtonDesc).
+			*/
+			modalDialogCaptionButtonDesc: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption for each ascending sorted column in GroupBy Dialog. Use option [locale.modalDialogCaptionButtonAsc](ui.iggridgroupby#options:locale.modalDialogCaptionButtonAsc). */
+			modalDialogCaptionButtonAsc:undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption button ungroup in GroupBy Dialog. Use option [locale.modalDialogCaptionButtonUngroup](ui.iggridgroupby#options:locale.modalDialogCaptionButtonUngroup).*/
+			modalDialogCaptionButtonUngroup: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption text for the GroupBy Dialog. Use option [locale.modalDialogCaptionText](ui.iggridgroupby#options:locale.modalDialogCaptionText).*/
+			modalDialogCaptionText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies label for layouts dropdown in the GroupBy Dialog.  Use option [locale.modalDialogDropDownLabel](ui.iggridgroupby#options:locale.modalDialogDropDownLabel).*/
+			modalDialogDropDownLabel: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption of layouts dropdown button in the GroupBy Dialog. Use option [locale.modalDialogRootLevelHierarchicalGrid](ui.iggridgroupby#options:locale.modalDialogRootLevelHierarchicalGrid).*/
+			modalDialogRootLevelHierarchicalGrid: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. 
+			Specifies caption of layouts dropdown button in the GroupBy Dialog. Use option [locale.modalDialogDropDownButtonCaption](ui.iggridgroupby#options:locale.modalDialogDropDownButtonCaption).*/
+			modalDialogDropDownButtonCaption: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. 
+			Specifies label for "Clear all" button in the GroupBy Dialog. Use option [locale.modalDialogClearAllButtonLabel](ui.iggridgroupby#options:locale.modalDialogClearAllButtonLabel).*/
+			modalDialogClearAllButtonLabel: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. 
+			Specifies caption for the hyperlink which opens the GroupBy Dialog. Use option [locale.emptyGroupByAreaContentSelectColumnsCaption](ui.iggridgroupby#options:locale.emptyGroupByAreaContentSelectColumnsCaption).*/
+			emptyGroupByAreaContentSelectColumnsCaption: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies text of button which cancel changes in the GroupBy Dialog. Use option [locale.modalDialogButtonApplyText](ui.iggridgroupby#options:locale.modalDialogButtonApplyText).*/
+			modalDialogButtonApplyText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies text of button which cancel changes in the GroupBy Dialog. Use option [locale.modalDialogButtonCancelText](ui.iggridgroupby#options:locale.modalDialogButtonCancelText).*/
+			modalDialogButtonCancelText: undefined,
+			locale: {
+				/* type="string" Specifies the group by area text.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							emptyGroupByAreaContent: "Group By"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").emptyGroupByAreaContent;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { emptyGroupByAreaContent: "Group By" });
+				```
+				*/
+				emptyGroupByAreaContent: undefined,
+				/* type="string" Specifies the text for the hyperlink which opens the GroupBy Dialog.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							emptyGroupByAreaContentSelectColumns: "Select Columns to Group By"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").emptyGroupByAreaContentSelectColumns;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { emptyGroupByAreaContentSelectColumns: "Select Columns to Group By" });
+				```
+				*/
+				emptyGroupByAreaContentSelectColumns: undefined,
+				/* type="string" Specifies the caption for the hyperlink which opens the GroupBy Dialog.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							emptyGroupByAreaContentSelectColumnsCaption: "Select Columns to Group By"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").emptyGroupByAreaContentSelectColumnsCaption;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { emptyGroupByAreaContentSelectColumnsCaption: "Select Columns to Group By" });
+				```
+				*/
+				emptyGroupByAreaContentSelectColumnsCaption: undefined,
+				/* type="string" Specifies the expand groups button tooltip.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							expandTooltip: "Expand"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").expandTooltip;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { expandTooltip: "Expand" });
+				```
+				*/
+				expandTooltip: undefined,
+				/* type="string" Specifies the collapse groups button tooltip.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							collapseTooltip: "Collapse"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").collapseTooltip;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { collapseTooltip: "Collapse" });
+				```
+				*/
+				collapseTooltip: undefined,
+				/* type="string" Specifies the remove group button tooltip.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							removeButtonTooltip: "Remove"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").removeButtonTooltip;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { removeButtonTooltip: "Remove" });
+				```
+				*/
+				removeButtonTooltip: undefined,
+				/* type="string" Specifies caption for each descending sorted column in GroupBy Dialog.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							modalDialogCaptionButtonDesc: "Descending"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").modalDialogCaptionButtonDesc;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { modalDialogCaptionButtonDesc: "Descending" });
+				```
+				*/
+				modalDialogCaptionButtonDesc: undefined,
+				/* type="string" Specifies caption for each descending sorted column in GroupBy Dialog.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							modalDialogCaptionButtonAsc: "Ascending"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").modalDialogCaptionButtonAsc;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { modalDialogCaptionButtonAsc: "Ascending" });
+				```
+				*/
+				modalDialogCaptionButtonAsc: undefined,
+				/* type="string" Specifies caption for ungroup button in GroupBy Dialog.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							modalDialogCaptionButtonUngroup: "Ascending"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").modalDialogCaptionButtonUngroup;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { modalDialogCaptionButtonUngroup: "Ascending" });
+				```
+				*/
+				modalDialogCaptionButtonUngroup: undefined,
+				/* type="string" Specifies text for group button in GroupBy Dialog.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							modalDialogGroupByButtonText: "Ascending"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").modalDialogGroupByButtonText;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { modalDialogGroupByButtonText: "Ascending" });
+				```
+				*/
+				modalDialogGroupByButtonText: undefined,
+				/* type="string" Specifies caption text for the GroupBy Dialog.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							modalDialogCaptionText: "Dialog Caption"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").modalDialogCaptionText;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { modalDialogCaptionText: "Dialog Caption" });
+				```
+				*/
+				modalDialogCaptionText: undefined,
+				/* type="string" Specifies label for layouts dropdown in the GroupBy Dialog.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							modalDialogDropDownLabel: "Layouts"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").modalDialogDropDownLabel;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { modalDialogDropDownLabel: "Layouts" });
+				```
+				*/
+				modalDialogDropDownLabel: undefined,
+				/* type="string" Specifies label for "Clear all" button in the GroupBy Dialog.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							modalDialogClearAllButtonLabel: "Clear All"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").modalDialogClearAllButtonLabel;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { modalDialogClearAllButtonLabel: "Clear All" });
+				```
+				*/
+				modalDialogClearAllButtonLabel: undefined,
+				/* type="string" Specifies name of the root layout which is shown for the layouts in the modal dialog tree.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							modalDialogRootLevelHierarchicalGrid: "Clear All"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").modalDialogRootLevelHierarchicalGrid;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { modalDialogRootLevelHierarchicalGrid: "Clear All" });
+				```
+				*/
+				modalDialogRootLevelHierarchicalGrid: undefined,
+				/* type="string" Specifies caption of layouts dropdown button in the GroupBy Dialog.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							modalDialogDropDownButtonCaption: "Clear All"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").modalDialogDropDownButtonCaption;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { modalDialogDropDownButtonCaption: "Clear All" });
+				```
+				*/
+				modalDialogDropDownButtonCaption: undefined,
+				/* type="string" Specifies text of button which apply changes in modal dialog.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							modalDialogButtonApplyText: "Apply"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").modalDialogButtonApplyText;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { modalDialogButtonApplyText: "Apply" });
+				```
+				*/
+				modalDialogButtonApplyText: undefined,
+				/* type="string" Specifies text of button which cancel changes in modal dialog.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							modalDialogButtonCancelText: "Cancel"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").modalDialogButtonCancelText;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { modalDialogButtonCancelText: "Cancel" });
+				```
+				*/
+				modalDialogButtonCancelText: undefined,
+				/* type="string" Specifies the summary row title.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							summaryRowTitle: "Grouping summary row"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").summaryRowTitle;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { summaryRowTitle: "Grouping summary row" });
+				```
+				*/
+				summaryRowTitle: undefined,
+				/* type="string" Specifies the summary icon title.
+				```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						locale: {
+							summaryIconTitle: "Summary for {0}: {1}"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridGroupBy("option", "locale").summaryIconTitle;
+
+				//	Set
+				$(".selector").igGridGroupBy("option", "locale", { summaryIconTitle: "Summary for {0}: {1}" });
+				```
+				*/
+				summaryIconTitle: undefined
+			},
 			/* type="bool" Enables/disables immediate column grouping/ungrouping. When false operation is delayed until after "Apply" button is clicked by the user.
 			```
 				//Initialize
