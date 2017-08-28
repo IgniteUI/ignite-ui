@@ -22,6 +22,7 @@ using System.Collections.ObjectModel;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 
 using Constants = Infragistics.Web.Mvc.TagHelpers.Grids.Grid.Constants.GridTagHelper;
+using Infragistics.Web.Mvc.Framework;
 #endregion //usings
 
 namespace Infragistics.Web.Mvc
@@ -33,7 +34,7 @@ namespace Infragistics.Web.Mvc
 #if DNX4
     [Serializable]
 #endif
-	public class GridModel : ModelWidgetBase, IGridModel
+	public class GridModel : LocalizationBaseModel, IGridModel
 	{
 		#region Constants
 		/// <summary>
@@ -123,8 +124,7 @@ namespace Infragistics.Web.Mvc
 			this.ColumnKeys = new List<string>();
 			this.Features = new List<GridFeature>();
 		}
-		public GridModel(IHtmlHelper helper) :
-			base(helper)
+		public GridModel(IHtmlHelper helper)
 		{
 			// initialize default values (just the necessary ones)
 			this.AutoGenerateColumns = true; // if no columns collection is specified, tries to auto-generate anyway 
@@ -187,6 +187,24 @@ namespace Infragistics.Web.Mvc
 		{
 			get { return GetString("height"); }
 			set { SetString("height", value); }
+		}
+		/// <summary>
+		/// Gets/sets Language the grid 
+		/// <see cref="IGridModel.Language"/>
+		/// </summary>
+		public string Language
+		{
+			get { return GetString("language"); }
+			set { SetString("language", value); }
+		}
+		/// <summary>
+		/// Gets/sets the Regional of the grid 
+		/// <see cref="IGridModel.Regional"/>
+		/// </summary>
+		public string Regional
+		{
+			get { return GetString("regional"); }
+			set { SetString("regional", value); }
 		}
 		/// <summary>
 		/// Sets the average row height for rows (through CSS)

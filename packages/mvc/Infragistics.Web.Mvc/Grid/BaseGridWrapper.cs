@@ -56,16 +56,6 @@ namespace Infragistics.Web.Mvc
             return this as TOut;
         }
         /// <summary>
-        ///Set grid locale
-        /// </summary>
-        /// <param name="locale"></param>
-        /// <returns></returns>
-        //public TOut Locale(Infragistics.Web.Mvc.Framework.Locale locale)
-        //{
-        //    this.Model.Locale = locale;
-        //    return this as TOut;
-        //}
-        /// <summary>
         /// Set HtmlAttributes to the HTML div element
         /// </summary>
         /// <param name="htmlAttributes"></param>

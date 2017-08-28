@@ -63,7 +63,7 @@ namespace Infragistics.Web.Mvc
 
         #region Public Properties
         /// <summary>
-        /// a list of column settings that define custom filtering options per column 
+        /// a list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns. 
         /// </summary>
         public Infragistics.Web.Mvc.Grid.Filtering.FilteringLocale Locale
         {

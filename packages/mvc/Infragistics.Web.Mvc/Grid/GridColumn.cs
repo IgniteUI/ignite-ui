@@ -105,6 +105,9 @@ namespace Infragistics.Web.Mvc
 			get { return GetString("headerText"); }
 			set { SetString("headerText", value); }
 		}
+        /// <summary>
+        /// regional setting of the column
+        /// </summary>
         public string Regional
         {
             get { return GetString("regional"); }

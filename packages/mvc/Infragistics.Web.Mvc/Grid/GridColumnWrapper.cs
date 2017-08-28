@@ -71,6 +71,16 @@ namespace Infragistics.Web.Mvc
 			c.HeaderText = headerText;
 			return this;
 		}
+        /// <summary>
+        /// <see cref="GridColumn.Regional"/>
+        /// </summary>
+        /// <param name="regional"></param>
+        /// <returns></returns>
+        public GridColumnWrapper<T> Regional(string regional)
+        {
+            c.Regional = regional;
+            return this;
+        }
 
 		/// <summary>
 		/// <see cref="GridColumn.DataType"/>

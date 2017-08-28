@@ -5,7 +5,7 @@ using System.Web;
 
 namespace Infragistics.Web.Mvc.Grid.Filtering
 {
-    public class FilteringLocale : Infragistics.Web.Mvc.Framework.Locale
+    public class FilteringLocale : ModelBase
     {
         /// <summary>
         /// Advanced filtering button label text
@@ -95,6 +95,16 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
             get { return GetString("falseLabel"); }
             set { SetString("falseLabel", value); }
         }
+
+        /// <summary>
+        /// "true" condition label text
+        /// </summary>
+        public string TrueLabel
+        {
+            get { return GetString("trueLabel"); }
+            set { SetString("trueLabel", value); }
+        }
+
         /// <summary>
         /// "filterDialogAdd" condition label text
         /// </summary>
@@ -119,7 +129,6 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
             get { return GetString("filterDialogAnyLabel"); }
             set { SetString("filterDialogAnyLabel", value); }
         }
-                }
         /// <summary>
         /// "filterDialogCancel"  label text
         /// </summary>

@@ -17,10 +17,5 @@ namespace Infragistics.Web.Mvc.Framework
             get { return GetString("regional"); }
             set { SetString("regional", value); }
         }
-        public Locale Locale
-        {
-            get { return GetValue<Locale>("locale"); }
-            set { SetValue<Locale>("locale", value); }
-        }
     }
 }
