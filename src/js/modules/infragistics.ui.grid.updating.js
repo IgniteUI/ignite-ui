@@ -2533,7 +2533,7 @@
 			this._superApply(arguments);
 			return this;
 		},
-		_changeRegional: function () {
+		changeRegional: function () {
 			 var regional = this.grid.options.regional, key;
 			 if (this._editors) {
 				/*update editors regional. If the column's have specific regional set the grid global regional setting should not affect them.*/

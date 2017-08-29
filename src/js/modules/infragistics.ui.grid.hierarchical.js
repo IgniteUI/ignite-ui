@@ -2630,7 +2630,7 @@
 		},
 		/* //change locale */
 		/* change regional */
-		_changeRegional: function () {
+		changeRegional: function () {
 			var rootWidget = this.rootWidget(), regional = this.options.regional;
 			if (rootWidget) {
 				rootWidget._setOption("regional", regional);
