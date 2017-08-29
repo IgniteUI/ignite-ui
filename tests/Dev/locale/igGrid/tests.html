@@ -1,71 +1,72 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<link type="text/css" href="../../../modules/igniteui/src/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
-	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
-	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
-	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
-	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
-	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
-	<link type="text/css" href="../../../bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
 
-	<script type="text/javascript" src="../../../bower_components/jquery/dist/jquery.js"></script>
-	<script type="text/javascript" src="../../../bower_components/jquery-tmpl/jquery.tmpl.js"></script>
-	<script type="text/javascript" src="../../../bower_components/jquery-ui/jquery-ui.js"></script>
-	<script type="text/javascript" src="../../../bower_components/qunit/qunit/qunit.js"></script>
+	<script type="text/javascript" src="../../../../bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../bower_components/qunit/qunit/qunit.js"></script>
 
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/i18n/infragistics.dataSource-en.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/i18n/regional/infragistics.ui.regional-i18n.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/regional/infragistics.ui.regional-i18n.js"></script>
 
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
 	
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-de.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-fr.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-ja.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-bg.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-ru.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-es.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-de.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-fr.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-ja.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-bg.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-ru.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-es.js"></script>
 	
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-en.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-de.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-fr.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-ja.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-bg.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-ru.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-es.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-de.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-fr.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-ja.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-bg.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-ru.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-es.js"></script>
 	
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.summaries.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.responsive.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnmoving.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.appendrowsondemand.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.updating.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.paging.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.tree.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.summaries.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.responsive.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnmoving.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.appendrowsondemand.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.updating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.paging.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.filtering.js"></script>
 
 	<script type="text/javascript">
 		var sourceData = {
@@ -143,9 +144,11 @@
 				opts = $.extend(defOpts, opts);
 				return $grid.igGrid(opts);
 		}
-		module("Runtime locale changes", {
+		module("Runtime grid locale changes", {
 			setup: function() {},
-			//teardown: function() { $("#grid").igGrid("destroy").remove(); }
+			teardown: function() {
+				$("#grid").igGrid("destroy").remove();
+			}
 		});
 		test("Test several igGrid features locales: Filtering, GroupBy, Paging, Selection, RowSelectors, Sorting, Summaries and Updating", 44, function () {
 			createGrid({
@@ -156,7 +159,7 @@
 					{ name: "Selection", multipleSelection: true },
 					{ name: "RowSelectors", enableCheckBoxes: true, modalDialogAnimationDuration : 0 },
 					{ name: "Sorting", mode : "multi", modalDialogAnimationDuration : 0 },
-					{ name: "Summaries", dropDownDialogAnimationDuration: 1 },
+					{ name: "Summaries", dropDownDialogAnimationDuration: 0 },
 					{ name: "Updating" }
 				],
 			});
@@ -226,7 +229,7 @@
 			
 			//test summaries
 			var summarDialog = $("#grid_summaries_methods_dialog_ProductID");
-			$("#grid").igGridSummaries("showHideDialog", summarDialog);
+			//$("#grid").igGridSummaries("showHideDialog", summarDialog);
 
 			ok(summarDialog.find("label").eq(0).text() == $.ig.locale.bg.GridSummaries.defaultSummaryRowDisplayLabelCount);
 			ok(summarDialog.find("label").eq(1).text() == $.ig.locale.bg.GridSummaries.defaultSummaryRowDisplayLabelMin);
@@ -243,7 +246,7 @@
 			ok($("#grid_updating_cancel").attr("title") == $.ig.locale.bg.GridUpdating.cancelTooltip);
 			$("#grid").igGridUpdating("endEdit");
 		});
-		/*test("Test several igGrid features locales: Filtering, Hiding, ColumnMoving and ColumnFixing", 14, function () {
+		test("Test several igGrid features locales: Filtering, Hiding, ColumnMoving and ColumnFixing", 17, function () {
 			createGrid({
 				language: "ja",
 				features: [
@@ -265,13 +268,19 @@
 			ok($("#grid_hiding_modalDialog_footer_buttonok").text() == $.ig.locale.ja.GridHiding.columnChooserButtonApplyText);
 			ok($("#grid_hiding_modalDialog_footer_buttoncancel").text() == $.ig.locale.ja.GridHiding.columnChooserButtonCancelText);
 			
+			//open another fc
+			$("#grid_featureChooser_headerButton_UnitPrice").mousedown();
 			//test moving
-			//ok($("#grid_featurechooser_dd_li_UnitPrice_ColumnMovingDropDown").text() == $.ig.locale.ja.ColumnMoving.featureChooserSubmenuText);
+			ok($("#grid_featurechooser_dd_li_UnitPrice_ColumnMovingDropDown").text() == $.ig.locale.ja.ColumnMoving.featureChooserSubmenuText);
+			//open moving dialog
+			$("#grid_featurechooser_dd_li_UnitPrice_ColumnMovingDialog").mousedown();
 			ok($("#grid_moving_movingDialog").find("span.ui-dialog-title").text() == $.ig.locale.ja.ColumnMoving.movingDialogCaptionText);
 			ok($("#grid_moving_movingDialog_closeButton").attr("title") == $.ig.locale.ja.ColumnMoving.movingDialogCloseButtonTitle);
-			//ok($("#grid_moving_dialog_UnitPrice_up").attr("title") == $.ig.locale.ja.ColumnMoving.movingDialogCaptionButtonAsc);
-			//ok($("#grid_moving_dialog_UnitPrice_down").attr("title") == $.ig.locale.ja.ColumnMoving.movingDialogCaptionButtonDesc);
+			ok($("#grid_moving_dialog_UnitPrice_up").attr("title") == $.ig.locale.ja.ColumnMoving.movingDialogCaptionButtonAsc);
+			ok($("#grid_moving_dialog_UnitPrice_down").attr("title") == $.ig.locale.ja.ColumnMoving.movingDialogCaptionButtonDesc);
 			
+			//open another fc for ProductID
+			$("#grid_featureChooser_headerButton_ProductID").mousedown();
 			//test fixing
 			ok($("#grid_featurechooser_dd_li_ProductID_ColumnFixing").attr("title") == $.ig.locale.ja.ColumnFixing.featureChooserTextFixedColumn);
 			$("#grid").igGridColumnFixing("fixColumn", "ProductID");
@@ -283,7 +292,7 @@
 			ok($("#grid_container_dialog_content").find("input[type=button]").val() == $.ig.locale.ja.GridFiltering.filterDialogAddLabel);
 			ok($("#grid_container_afd_clearall_lbl").text() == $.ig.locale.ja.GridFiltering.filterDialogClearAllLabel);
 			
-		});*/
+		});
 		test("Test MultiColumnHeaders and AppendRowsOnDemand features locales", 2, function () {
 			createGrid({
 				height: "200px",
@@ -307,144 +316,10 @@
 					{ name: "AppendRowsOnDemand", chunkSize: 10, loadTrigger: "button" }
 				]
 			});
+			//test APD
 			ok($("#grid_loadMoreButton").val() == $.ig.locale.ja.GridAppendRowsOnDemand.loadMoreDataButtonText);
+			//test MCH collapsed tooltip
 			ok($("[data-expanded-state='false']").attr("title") == $.ig.locale.ja.igGridMultiColumnHeaders.collapsedColumnIconTooltip);
-		});
-		test("Test igHierarchicalGrid locales", 2, function () {
-			$("#hgrid").igHierarchicalGrid({
-				dataSource: data,
-				autoGenerateColumns: false,
-				autoGenerateLayouts: false,
-				primaryKey: "ID",
-				language: "de",
-				animationDuration: 0,
-				width: "400px",
-				columns: [
-					{ headerText: "ID", key: "ID", dataType: "number" },
-					{ headerText: "Name", key: "Name", dataType: "string" }
-				],
-				columnLayouts: [
-					{
-						key: "Products",
-						autoGenerateColumns: false,
-						primaryKey: "ID",
-						columns: [
-							{ key: "ID", headerText: "ID", hidden: true, dataType: "number" },
-							{ key: "Name", headerText: "Name", dataType: "string" },
-							{ key: "Price", headerText: "Price", dataType: "number", format: "currency" },
-							{ key: "DateOfManifacture", headerText: "Date Of Manifacture", dataType: "date" }
-						]
-					}
-				]
-			});
-			var parentGrid = $("#hgrid").igHierarchicalGrid("rootWidget"),
-				rowDomElement = parentGrid.rowAt(0);
-			
-			ok($("#hgrid").find("tr[data-id='1']").find("[data-toggle-button]").attr("title") == $.ig.locale.de.HierarchicalGrid.expandTooltip);
-			$("#hgrid").igHierarchicalGrid("expand", rowDomElement, function () {
-				ok($("#hgrid").find("tr[data-id='1']").find("[data-toggle-button]").attr("title") == $.ig.locale.de.HierarchicalGrid.collapseTooltip);
-			});
-			$("#hgrid").igGrid("destroy").remove();
-		});
-		test("Test igTreeGrid locales basic scenarios", 6, function () {
-			$(document).delegate("#tgrid", "igtreegridfilteringfilterdialogopened", function (evt, ui) {
-				ok($("#tgrid_container_dialog").find("div.ui-dialog-titlebar").text() == $.ig.locale.bg.GridFiltering.filterDialogCaptionLabel);
-				ok($("#grid_container_dialog_content").find("div.ui-iggrid-filterdialogaddcondition").children("span").eq(0).text() == $.ig.locale.bg.GridFiltering.filterDialogConditionLabel1);
-				ok($("#grid_container_dialog_content").find("div.ui-iggrid-filterdialogaddcondition").children("span").eq(1).text() == $.ig.locale.bg.GridFiltering.filterDialogConditionLabel2);
-			});
-			$(document).delegate("#tgrid", "igtreegridpagingcontextrowrendered", function (evt, ui) {
-				ok($("[data-treegrid-contextrow]").find("span.ui-igtreegrid-contextrow-content").attr("title") == $.ig.locale.bg.TreeGridPaging.contextRowRootText);
-			});
-			$("#tgrid").igTreeGrid({
-				dataSource: generatedData,
-				autoGenerateColumns: false,
-				width: "900px",
-				height: "600px",
-				primaryKey: "employeeID",
-				foreignKey: "PID",
-				language: "bg",
-				autoCommit: true,
-				columns: [
-					{ headerText: "Employee ID", key: "employeeID", width: "40%", dataType: "number" },
-					{ headerText: "First Name", key: "firstName", width: "20%", dataType: "string" },
-					{ headerText: "Last Name", key: "lastName", width: "20%", dataType: "string" },
-					{ headerText: "Date", key: "Date", width: "20%", dataType: "date", format: "date", format: "dateLong" }
-				],
-				childDataKey: "employees",
-				features: [
-					{ name: "Updating" },
-					{ name: "Paging", mode: "allLevels", contextRowMode: "parent" },
-					{ name: "Filtering", mode: "advanced" },
-				]
-			});
-			$("#tgrid").igTreeGridPaging("pageIndex", 1);
-			$("#tgrid").igTreeGridPaging("pageIndex", 0);
-			ok($("[data-add-row] td").attr("title") == $.ig.locale.bg.GridUpdating.addRowTooltip);
-			ok($("#tgrid_updating_add_child_hover").attr("title") == $.ig.locale.bg.GridUpdating.addChildTooltip);
-			$("#tgrid_dd_employeeID_button").click();
-			
-			$("#tgrid").igTreeGrid("destroy").remove();
-		});
-		test("Test global language change", 6, function () {
-			createGrid({
-				language: "de",
-				features: [
-					{ name: "Updating" }
-				]
-			});
-			$("#tgrid").igTreeGrid({
-				dataSource: generatedData,
-				autoGenerateColumns: false,
-				width: "900px",
-				height: "600px",
-				primaryKey: "employeeID",
-				foreignKey: "PID",
-				language: "bg",
-				autoCommit: true,
-				columns: [
-					{ headerText: "Employee ID", key: "employeeID", width: "40%", dataType: "number" },
-					{ headerText: "First Name", key: "firstName", width: "20%", dataType: "string" },
-					{ headerText: "Last Name", key: "lastName", width: "20%", dataType: "string" },
-					{ headerText: "Date", key: "Date", width: "20%", dataType: "date", format: "date", format: "dateLong" }
-				],
-				childDataKey: "employees",
-				features: [
-					{ name: "Updating" }
-				]
-			});
-			$("#hgrid").igHierarchicalGrid({
-				dataSource: data,
-				autoGenerateColumns: false,
-				autoGenerateLayouts: false,
-				primaryKey: "ID",
-				language: "fr",
-				animationDuration: 0,
-				width: "400px",
-				columns: [
-					{ headerText: "ID", key: "ID", dataType: "number" },
-					{ headerText: "Name", key: "Name", dataType: "string" }
-				],
-				columnLayouts: [
-					{
-						key: "Products",
-						autoGenerateColumns: false,
-						primaryKey: "ID",
-						columns: [
-							{ key: "ID", headerText: "ID", hidden: true, dataType: "number" },
-							{ key: "Name", headerText: "Name", dataType: "string" },
-							{ key: "Price", headerText: "Price", dataType: "number", format: "currency" },
-							{ key: "DateOfManifacture", headerText: "Date Of Manifacture", dataType: "date" }
-						]
-					}
-				]
-			});
-			ok($("#grid_headers").find("[data-add-row]").children("td").attr("title") == $.ig.locale.de.GridUpdating.addRowTooltip);
-			ok($("#tgrid").find("[data-add-row] td").attr("title") == $.ig.locale.bg.GridUpdating.addRowTooltip);
-			ok($("#hgrid").find("tr[data-id='1']").find("[data-toggle-button]").attr("title") == $.ig.locale.fr.HierarchicalGrid.expandTooltip);
-			$.ig.util.changeGlobalLanguage("ja");
-			ok($("#grid_headers").find("[data-add-row]").children("td").attr("title") == $.ig.locale.ja.GridUpdating.addRowTooltip);
-			ok($("#tgrid").find("[data-add-row] td").attr("title") == $.ig.locale.ja.GridUpdating.addRowTooltip);
-			ok($("#hgrid").find("tr[data-id='1']").find("[data-toggle-button]").attr("title") == $.ig.locale.ja.HierarchicalGrid.expandTooltip);
 		});
 	</script>
 	<style type="text/css">
