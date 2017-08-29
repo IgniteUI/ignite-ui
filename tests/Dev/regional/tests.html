@@ -86,7 +86,7 @@
 		var generatedData = [];
 			var limit = 10;
 			for (var i = 0; i < limit; i++) {
-				generatedData.push({ "employeeID": i, "PID": -1, "Date": new Date("08/16/2017"), "firstName": "Andrew" + i, "lastName": "Fuller" + i, "reportsTo": "0" });
+				generatedData.push({ "employeeID": i, "PID": -1, "Date": new Date("08/21/2017"), "firstName": "Andrew" + i, "lastName": "Fuller" + i, "reportsTo": "0" });
 				for (var j = 2; j < limit / 2; j++) {
 					generatedData.push({ "employeeID": i * 1000 + (limit + i + j), "PID": i, "Date": new Date("08/16/2017"), "firstName": "Andrew" + i + (i !== 99 ? '' : '<br /> new line'), "lastName": "Fuller" + i, "reportsTo": i })
 				}
@@ -181,338 +181,337 @@
 			opts = $.extend(defOpts, opts);
 			return $tgrid.igTreeGrid(opts);
 		}
-		$(function () {
-			module("Runtime regional changes in igGrid, igTreeGrid and igHierarchicalGrid", {
-				setup: function () {},
-				teardown: function () {}
-			});
-			test("Test igGrid regional option on root level", 2, function () {
-				createGrid({
-					regional: "de",
-					columns: [
-						{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
-						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
-						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
-						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px" },
-						{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px" }
-					]
-				});
-				ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "358,74 €", "Numeric column should apply german currency symbol.");
-				ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004", "Date column should apply german date format.");
-			});
-			test("Test igGrid regional option priority", 2, function () {
-				createGrid({
-					regional: "de",
-					columns: [
-						{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
-						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
-						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
-						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "bg" },
-						{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px", regional: "bg" }
-					]
-				});
-				ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "358,74 лв", "Numeric column should apply bulgarian currency symbol.");
-				ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004 г.", "Date column should apply bulgarian date format.");
-			});
-			test("Test igGrid regional option on column level", 2, function () {
-				createGrid({
-					columns: [
-						{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
-						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
-						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
-						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "ja" },
-						{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px", regional: "bg" }
-					]
-				});
-				ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "¥359", "Numeric column should apply japanese currency symbol.");
-				ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004 г.", "Date column should apply bulgarian date format.");
-			});
-			test("Test igGrid regional option through the API", 4, function () {
-				createGrid({
-					columns: [
-						{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
-						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
-						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
-						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px" },
-						{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px" }
-					]
-				});
-				$("#grid").igGrid("option", "regional", "bg");
-				ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "358,74 лв", "Numeric column should apply bulgarian currency symbol.");
-				ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004 г.", "Date column should apply bulgarian date format.");
-				$("#grid").igGrid("option", "regional", "ja");
-				ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "¥359", "Numeric column should apply japanese currency symbol.");
-				ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "2004/06/20", "Date column should apply japanese date format.");
-			});
-			test("Test igGrid regional option priority when regional is changed at runtime", 6, function () {
-				createGrid({
-					regional: "fr",
-					columns: [
-						{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
-						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
-						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
-						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px" },
-						{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px", regional: "de" }
-					]
-				});
-				ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "358,74 €", "Numeric column should apply french currency symbol.");
-				ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004", "Date column should retain its regional setting.");
-				$("#grid").igGrid("option", "regional", "bg");
-				ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "358,74 лв", "Numeric column should apply bulgarian currency symbol.");
-				ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004", "Date column should retain its regional setting.");
-				$("#grid").igGrid("option", "regional", "ja");
-				ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "¥359", "Numeric column should apply japanese currency symbol.");
-				ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004", "Date column should retain its regional setting.");
-			});
-			test("Test igGrid regional with Summaries feature", 16, function () {
-				createGrid({
-					regional: "de",
-					columns: [
-						{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
-						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
-						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
-						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "en-GB" },
-						{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px" }
-					],
-					features: [
-						{ name: "Summaries" }
-					]
-				});
-				ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "£358,74", "Numeric column should apply british currency symbol.");
-				ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004", "Date column should apply german date format.");
-				var summariesContainer = $("#grid_container").find("[data-role='summaryrow']"), 
-										summariesMin = summariesContainer.filter("#grid_summaries_footer_row_min"),
-										summariesMax = summariesContainer.filter("#grid_summaries_footer_row_max"), 
-										summariesSum = summariesContainer.filter("#grid_summaries_footer_row_sum"),
-										summariesAvg = summariesContainer.filter("#grid_summaries_footer_row_avg");
-				ok(summariesMin.children().eq(3).text() == "Min = £61,90");
-				ok(summariesMax.children().eq(3).text() == "Max = £994,36");
-				ok(summariesSum.children().eq(3).text() == "Sum = £32.239,79");
-				ok(summariesAvg.children().eq(3).text() == "Avg = £520,00");
-				
-				ok(summariesMin.children().eq(4).text() == "Min = 09.06.1995");
-				ok(summariesMax.children().eq(4).text() == "Max = 30.10.2009");
-				
-				$("#grid").igGrid("option", "regional", "ja");
-				ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "£358,74", "Numeric column should retain its regional setting.");
-				ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "2004/06/20", "Date column should apply japanese date format.");
-				ok(summariesMin.children().eq(3).text() == "Min = £61,90");
-				ok(summariesMax.children().eq(3).text() == "Max = £994,36");
-				ok(summariesSum.children().eq(3).text() == "Sum = £32.239,79");
-				ok(summariesAvg.children().eq(3).text() == "Avg = £520,00");
-				
-				ok(summariesMin.children().eq(4).text() == "Min = 1995/06/09");
-				ok(summariesMax.children().eq(4).text() == "Max = 2009/10/30");
-			});
-			/*test("Test igGrid regional with simple Filtering", 16, function () {
-				createGrid({
-					regional: "de",
-					columns: [
-						{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
-						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
-						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
-						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "en-GB" },
-						{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px" }
-					],
-					features: [
-						{ name: "Filtering", mode: "simple" }
-					]
-				});
-				//todo
-			});
-			test("Test igGrid regional with advanced Filtering", 16, function () {
-				createGrid({
-					regional: "de",
-					columns: [
-						{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
-						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
-						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
-						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "en-GB" },
-						{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px" }
-					],
-					features: [
-						{ name: "Filtering", mode: "advanced" }
-					]
-				});
-				//todo
-			});*/
-			test("Test igGrid regional with GroupBy feature", 8, function () {
-				createGrid({
-					regional: "de",
-					columns: [
-						{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
-						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
-						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
-						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "en-GB" },
-						{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px", format: "dateLong" }
-					],
-					features: [
-						{ name: "GroupBy" }
-					]
-				});
-				$("#grid").igGridGroupBy("groupByColumn", "UnitPrice");
-				$("#grid").igGridGroupBy("groupByColumn", "DateAdded");
-				ok($("[data-gbsummary='true']").eq(0).text() == "Unit Price: £61,90 (1)");
-				ok($("[data-gbsummary='true']").eq(1).text() == "Date Added: Mittwoch, 2. August 2006 (1)");
-				
-				ok($("#grid").igGrid("getCellText", 15, "DateAdded") == "Mittwoch, 2. August 2006");
-				ok($("#grid").igGrid("getCellText", 15, "UnitPrice") == "£61,90");
-				
-				$("#grid").igGrid("option", "regional", "bg");
-				ok($("[data-gbsummary='true']").eq(0).text() == "Unit Price: £61,90 (1)");
-				ok($("[data-gbsummary='true']").eq(1).text() == "Date Added: 02 Август 2006 г. (1)");
-				
-				ok($("#grid").igGrid("getCellText", 15, "DateAdded") == "02 Август 2006 г.");
-				ok($("#grid").igGrid("getCellText", 15, "UnitPrice") == "£61,90");
-				
-			});
-			test("Test igGrid regional with GroupBy summaries", 6, function () {
-				createGrid({
-					regional: "de",
-					columns: [
-						{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
-						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
-						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
-						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "en-GB" },
-						{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px", format: "date" }
-					],
-					features: [
-						{ name: "GroupBy", groupSummaries: true }
-					]
-				});
-				$("#grid").igGridGroupBy("groupByColumn", "UnitPrice");
-				$("#grid").igGridGroupBy("groupByColumn", "DateAdded");
-				ok($("[data-gbsummary='true']").eq(0).text() == "Unit Price: £61,90 (1)");
-				ok($("[data-gbsummary='true']").eq(1).text() == "Date Added: 02.08.2006 (1)");
-				
-				ok($("#grid").igGrid("getCellText", 15, "DateAdded") == "02.08.2006");
-				ok($("#grid").igGrid("getCellText", 15, "UnitPrice") == "£61,90");
-				
-				ok($("[data-summaryrow='true']").eq(0).children().eq(4).text() == "Count = 1Min = £61,90Max = £61,90Sum = £61,90Avg = £61,90");
-				ok($("[data-summaryrow='true']").eq(0).children().eq(5).text() == "Count = 1Min = 02.08.2006Max = 02.08.2006");
-				
-			});
-			test("Test igGrid regional with Updating", 3, function () {
-				createGrid({
-					regional: "de",
-					primaryKey: "ProductID",
-					autoCommit: true,
-					columns: [
-						{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
-						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
-						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
-						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "en-GB" },
-						{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px" }
-					],
-					features: [
-						{ name: "Updating" }
-					]
-				});
-				$("#grid").igGridUpdating("setCellValue", 1, "UnitPrice", 123.456);
-				ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "£123,46");
-				$("#grid").igGrid("option", "regional", "bg");
-				ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004 г.");
-				$("#grid").igGridUpdating("addRow", {ProductID: 124, DateAdded: new Date("08/11/2017")});
-				ok($("#grid").igGrid("getCellText", 124, "DateAdded") == "11.08.2017 г.");
-			});
-			/*test("Test igHierarchicalGrid regional option collapsed state", 2, function(){
-				createHGrid({
-					regional: "ja",
-					columnLayouts: [
-						{
-							key: "Products",
-							autoGenerateColumns: false,
-							primaryKey: "ID",
-							columns: [
-								{ key: "ID", headerText: "ID", hidden: true, dataType: "number" },
-								{ key: "Name", headerText: "Name", dataType: "string" },
-								{ key: "Price", headerText: "Price", dataType: "number", format: "currency" },
-								{ key: "DateOfManifacture", headerText: "Date Of Manifacture", dataType: "date" }
-							]
-						}
-					]
-				});
-				var parentGrid = $("#hgrid").igHierarchicalGrid("rootWidget"),
-					rowDomElement = parentGrid.rowAt(0);
-				$("#hgrid").igHierarchicalGrid("expand", rowDomElement);
-				ok($("#hgrid").find("[data-childgrid='true']").igGrid("getCellText", 0, "Price") == "¥34");
-				ok($("#hgrid").find("[data-childgrid='true']").igGrid("getCellText", 0, "DateOfManifacture") == "2017/08/12");
-			});
-			test("Test igHierarchicalGrid regional option expanded state", 2, function(){
-				createHGrid({
-					regional: "ja",
-					initialExpandDepth: 1,
-					columnLayouts: [
-						{
-							key: "Products",
-							autoGenerateColumns: false,
-							primaryKey: "ID",
-							columns: [
-								{ key: "ID", headerText: "ID", hidden: true, dataType: "number" },
-								{ key: "Name", headerText: "Name", dataType: "string" },
-								{ key: "Price", headerText: "Price", dataType: "number", format: "currency" },
-								{ key: "DateOfManifacture", headerText: "Date Of Manifacture", dataType: "date", format: "date", regional: "de" }
-							]
-						}
-					]
-				});
-				ok($("#hgrid").find("[data-childgrid='true']").igGrid("getCellText", 0, "Price") == "¥34");
-				ok($("#hgrid").find("[data-childgrid='true']").igGrid("getCellText", 0, "DateOfManifacture") == "12.08.2017");
-			});
-			test("Test igHierarchicalGrid regional option through the API", 2, function(){
-				createHGrid({
-					columnLayouts: [
-						{
-							key: "Products",
-							autoGenerateColumns: false,
-							primaryKey: "ID",
-							columns: [
-								{ key: "ID", headerText: "ID", hidden: true, dataType: "number" },
-								{ key: "Name", headerText: "Name", dataType: "string" },
-								{ key: "Price", headerText: "Price", dataType: "number", format: "currency" },
-								{ key: "DateOfManifacture", headerText: "Date Of Manifacture", dataType: "date", format: "date", regional: "bg" }
-							]
-						}
-					]
-				});
-				$("#hgrid").igHierarchicalGrid("option", "regional", "de");
-				var parentGrid = $("#hgrid").igHierarchicalGrid("rootWidget"),
-					rowDomElement = parentGrid.rowAt(0);
-				$("#hgrid").igHierarchicalGrid("expand", rowDomElement);
-				ok($("#hgrid").find("[data-childgrid='true']").igGrid("getCellText", 0, "Price") == "33,89 €");
-				ok($("#hgrid").find("[data-childgrid='true']").igGrid("getCellText", 0, "DateOfManifacture") == "12.08.2017 г.");
-			});*/
-			test("Test igTreeGrid regional option basic scenario", 2, function(){
-				createTreeGrid({
-					regional: "de"
-				});
-				ok($("#tgrid").igTreeGrid("getCellText", 0, "Date") == "16.08.2017");
-				$("#tgrid").igTreeGrid("option", "regional", "bg");
-				ok($("#tgrid").igTreeGrid("getCellText", 0, "Date") == "16.08.2017 г.");
-			});
-			/*test("Test igTreeGrid regional option after adding child row", 4, function(){
-				createTreeGrid({
-					regional: "de",
-					autoCommit: true,
-					columns: [
-						{ headerText: "Employee ID", key: "employeeID", width: "40%", dataType: "number" },
-						{ headerText: "First Name", key: "firstName", width: "20%", dataType: "string" },
-						{ headerText: "Last Name", key: "lastName", width: "20%", dataType: "string" },
-						{ headerText: "Date", key: "Date", width: "20%", dataType: "date", format: "dateLong" }
-					],
-					features: [
-						{ name: "Updating" }
-					]
-				});
-				$("#tgrid").igTreeGridUpdating("setCellValue", 0, "Date", new Date("06/04/1990"));
-				ok($("#tgrid").igTreeGrid("getCellText", 0, "Date") == "Montag, 4. Juni 1990");
-				$("#tgrid").igTreeGridUpdating("addChild", {employeeId: 123, Date: new Date("09/28/1968")}, 0);
-				ok($("#tgrid").igTreeGrid("getCellText", 123, "Date") == "Samstag, 28. September 1968");
-				$("#tgrid").igTreeGrid("option", "regional", "bg");
-				ok($("#tgrid").igTreeGrid("getCellText", 0, "Date") == "04 Юни 1990 г.");
-				ok($("#tgrid").igTreeGrid("getCellText", 123, "Date") == "28 Септември 1968 г.");
-			});*/
+		module("Runtime regional changes in igGrid, igTreeGrid and igHierarchicalGrid", {
+			setup: function () {},
+			teardown: function () {}
 		});
+		test("Test igGrid regional option on root level", 2, function () {
+			createGrid({
+				regional: "de",
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px" }
+				]
+			});
+			ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "358,74 €", "Numeric column should apply german currency symbol.");
+			ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004", "Date column should apply german date format.");
+		});
+		test("Test igGrid regional option priority", 2, function () {
+			createGrid({
+				regional: "de",
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "bg" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px", regional: "bg" }
+				]
+			});
+			ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "358,74 лв", "Numeric column should apply bulgarian currency symbol.");
+			ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004 г.", "Date column should apply bulgarian date format.");
+		});
+		test("Test igGrid regional option on column level", 2, function () {
+			createGrid({
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "ja" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px", regional: "bg" }
+				]
+			});
+			ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "¥359", "Numeric column should apply japanese currency symbol.");
+			ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004 г.", "Date column should apply bulgarian date format.");
+		});
+		test("Test igGrid regional option through the API", 4, function () {
+			createGrid({
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px" }
+				]
+			});
+			$("#grid").igGrid("option", "regional", "bg");
+			ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "358,74 лв", "Numeric column should apply bulgarian currency symbol.");
+			ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004 г.", "Date column should apply bulgarian date format.");
+			$("#grid").igGrid("option", "regional", "ja");
+			ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "¥359", "Numeric column should apply japanese currency symbol.");
+			ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "2004/06/20", "Date column should apply japanese date format.");
+		});
+		test("Test igGrid regional option priority when regional is changed at runtime", 6, function () {
+			createGrid({
+				regional: "fr",
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px", regional: "de" }
+				]
+			});
+			ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "358,74 €", "Numeric column should apply french currency symbol.");
+			ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004", "Date column should retain its regional setting.");
+			$("#grid").igGrid("option", "regional", "bg");
+			ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "358,74 лв", "Numeric column should apply bulgarian currency symbol.");
+			ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004", "Date column should retain its regional setting.");
+			$("#grid").igGrid("option", "regional", "ja");
+			ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "¥359", "Numeric column should apply japanese currency symbol.");
+			ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004", "Date column should retain its regional setting.");
+		});
+		test("Test igGrid regional with Summaries feature", 16, function () {
+			createGrid({
+				regional: "de",
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "en-GB" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px" }
+				],
+				features: [
+					{ name: "Summaries" }
+				]
+			});
+			ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "£358,74", "Numeric column should apply british currency symbol.");
+			ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004", "Date column should apply german date format.");
+			var summariesContainer = $("#grid_container").find("[data-role='summaryrow']"), 
+									summariesMin = summariesContainer.filter("#grid_summaries_footer_row_min"),
+									summariesMax = summariesContainer.filter("#grid_summaries_footer_row_max"), 
+									summariesSum = summariesContainer.filter("#grid_summaries_footer_row_sum"),
+									summariesAvg = summariesContainer.filter("#grid_summaries_footer_row_avg");
+			ok(summariesMin.children().eq(3).text() == "Min = £61,90");
+			ok(summariesMax.children().eq(3).text() == "Max = £994,36");
+			ok(summariesSum.children().eq(3).text() == "Sum = £32.239,79");
+			ok(summariesAvg.children().eq(3).text() == "Avg = £520,00");
+			
+			ok(summariesMin.children().eq(4).text() == "Min = 09.06.1995");
+			ok(summariesMax.children().eq(4).text() == "Max = 30.10.2009");
+			
+			$("#grid").igGrid("option", "regional", "ja");
+			ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "£358,74", "Numeric column should retain its regional setting.");
+			ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "2004/06/20", "Date column should apply japanese date format.");
+			ok(summariesMin.children().eq(3).text() == "Min = £61,90");
+			ok(summariesMax.children().eq(3).text() == "Max = £994,36");
+			ok(summariesSum.children().eq(3).text() == "Sum = £32.239,79");
+			ok(summariesAvg.children().eq(3).text() == "Avg = £520,00");
+			
+			ok(summariesMin.children().eq(4).text() == "Min = 1995/06/09");
+			ok(summariesMax.children().eq(4).text() == "Max = 2009/10/30");
+		});
+		/*test("Test igGrid regional with simple Filtering", 16, function () {
+			createGrid({
+				regional: "de",
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "en-GB" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px" }
+				],
+				features: [
+					{ name: "Filtering", mode: "simple" }
+				]
+			});
+			//todo
+		});
+		test("Test igGrid regional with advanced Filtering", 16, function () {
+			createGrid({
+				regional: "de",
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "en-GB" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px" }
+				],
+				features: [
+					{ name: "Filtering", mode: "advanced" }
+				]
+			});
+			//todo
+		});*/
+		test("Test igGrid regional with GroupBy feature", 8, function () {
+			createGrid({
+				regional: "de",
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "en-GB" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px", format: "dateLong" }
+				],
+				features: [
+					{ name: "GroupBy" }
+				]
+			});
+			$("#grid").igGridGroupBy("groupByColumn", "UnitPrice");
+			$("#grid").igGridGroupBy("groupByColumn", "DateAdded");
+			ok($("[data-gbsummary='true']").eq(0).text() == "Unit Price: £61,90 (1)");
+			ok($("[data-gbsummary='true']").eq(1).text() == "Date Added: Mittwoch, 2. August 2006 (1)");
+			
+			ok($("#grid").igGrid("getCellText", 15, "DateAdded") == "Mittwoch, 2. August 2006");
+			ok($("#grid").igGrid("getCellText", 15, "UnitPrice") == "£61,90");
+			
+			$("#grid").igGrid("option", "regional", "bg");
+			ok($("[data-gbsummary='true']").eq(0).text() == "Unit Price: £61,90 (1)");
+			ok($("[data-gbsummary='true']").eq(1).text() == "Date Added: 02 Август 2006 г. (1)");
+			
+			ok($("#grid").igGrid("getCellText", 15, "DateAdded") == "02 Август 2006 г.");
+			ok($("#grid").igGrid("getCellText", 15, "UnitPrice") == "£61,90");
+			
+		});
+		test("Test igGrid regional with GroupBy summaries", 6, function () {
+			createGrid({
+				regional: "de",
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "en-GB" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px", format: "date" }
+				],
+				features: [
+					{ name: "GroupBy", groupSummaries: true }
+				]
+			});
+			$("#grid").igGridGroupBy("groupByColumn", "UnitPrice");
+			$("#grid").igGridGroupBy("groupByColumn", "DateAdded");
+			ok($("[data-gbsummary='true']").eq(0).text() == "Unit Price: £61,90 (1)");
+			ok($("[data-gbsummary='true']").eq(1).text() == "Date Added: 02.08.2006 (1)");
+			
+			ok($("#grid").igGrid("getCellText", 15, "DateAdded") == "02.08.2006");
+			ok($("#grid").igGrid("getCellText", 15, "UnitPrice") == "£61,90");
+			
+			ok($("[data-summaryrow='true']").eq(0).children().eq(4).text() == "Count = 1Min = £61,90Max = £61,90Sum = £61,90Avg = £61,90");
+			ok($("[data-summaryrow='true']").eq(0).children().eq(5).text() == "Count = 1Min = 02.08.2006Max = 02.08.2006");
+			
+		});
+		test("Test igGrid regional with Updating", 3, function () {
+			createGrid({
+				regional: "de",
+				primaryKey: "ProductID",
+				autoCommit: true,
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "en-GB" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px" }
+				],
+				features: [
+					{ name: "Updating" }
+				]
+			});
+			$("#grid").igGridUpdating("setCellValue", 1, "UnitPrice", 123.456);
+			ok($("#grid").igGrid("getCellText", 1, "UnitPrice") == "£123,46");
+			$("#grid").igGrid("option", "regional", "bg");
+			ok($("#grid").igGrid("getCellText", 1, "DateAdded") == "20.06.2004 г.");
+			$("#grid").igGridUpdating("addRow", {ProductID: 124, DateAdded: new Date("08/11/2017")});
+			ok($("#grid").igGrid("getCellText", 124, "DateAdded") == "11.08.2017 г.");
+		});
+		/*test("Test igHierarchicalGrid regional option collapsed state", 2, function(){
+			createHGrid({
+				regional: "ja",
+				columnLayouts: [
+					{
+						key: "Products",
+						autoGenerateColumns: false,
+						primaryKey: "ID",
+						columns: [
+							{ key: "ID", headerText: "ID", hidden: true, dataType: "number" },
+							{ key: "Name", headerText: "Name", dataType: "string" },
+							{ key: "Price", headerText: "Price", dataType: "number", format: "currency" },
+							{ key: "DateOfManifacture", headerText: "Date Of Manifacture", dataType: "date" }
+						]
+					}
+				]
+			});
+			var parentGrid = $("#hgrid").igHierarchicalGrid("rootWidget"),
+				rowDomElement = parentGrid.rowAt(0);
+			$("#hgrid").igHierarchicalGrid("expand", rowDomElement);
+			ok($("#hgrid").find("[data-childgrid='true']").igGrid("getCellText", 0, "Price") == "¥34");
+			ok($("#hgrid").find("[data-childgrid='true']").igGrid("getCellText", 0, "DateOfManifacture") == "2017/08/12");
+		});
+		test("Test igHierarchicalGrid regional option expanded state", 2, function(){
+			createHGrid({
+				regional: "ja",
+				initialExpandDepth: 1,
+				columnLayouts: [
+					{
+						key: "Products",
+						autoGenerateColumns: false,
+						primaryKey: "ID",
+						columns: [
+							{ key: "ID", headerText: "ID", hidden: true, dataType: "number" },
+							{ key: "Name", headerText: "Name", dataType: "string" },
+							{ key: "Price", headerText: "Price", dataType: "number", format: "currency" },
+							{ key: "DateOfManifacture", headerText: "Date Of Manifacture", dataType: "date", format: "date", regional: "de" }
+						]
+					}
+				]
+			});
+			ok($("#hgrid").find("[data-childgrid='true']").igGrid("getCellText", 0, "Price") == "¥34");
+			ok($("#hgrid").find("[data-childgrid='true']").igGrid("getCellText", 0, "DateOfManifacture") == "12.08.2017");
+		});
+		test("Test igHierarchicalGrid regional option through the API", 2, function(){
+			createHGrid({
+				columnLayouts: [
+					{
+						key: "Products",
+						autoGenerateColumns: false,
+						primaryKey: "ID",
+						columns: [
+							{ key: "ID", headerText: "ID", hidden: true, dataType: "number" },
+							{ key: "Name", headerText: "Name", dataType: "string" },
+							{ key: "Price", headerText: "Price", dataType: "number", format: "currency" },
+							{ key: "DateOfManifacture", headerText: "Date Of Manifacture", dataType: "date", format: "date", regional: "bg" }
+						]
+					}
+				]
+			});
+			$("#hgrid").igHierarchicalGrid("option", "regional", "de");
+			var parentGrid = $("#hgrid").igHierarchicalGrid("rootWidget"),
+				rowDomElement = parentGrid.rowAt(0);
+			$("#hgrid").igHierarchicalGrid("expand", rowDomElement);
+			ok($("#hgrid").find("[data-childgrid='true']").igGrid("getCellText", 0, "Price") == "33,89 €");
+			ok($("#hgrid").find("[data-childgrid='true']").igGrid("getCellText", 0, "DateOfManifacture") == "12.08.2017 г.");
+		});*/
+		test("Test igTreeGrid regional option basic scenario", 2, function(){
+			createTreeGrid({
+				regional: "de"
+			});
+			ok($("#tgrid").igTreeGrid("getCellText", 0, "Date") == "21.08.2017");
+			$("#tgrid").igTreeGrid("option", "regional", "bg");
+			ok($("#tgrid").igTreeGrid("getCellText", 0, "Date") == "21.08.2017 г.");
+		});
+		/*test("Test igTreeGrid regional option after adding child row", 4, function(){
+			createTreeGrid({
+				regional: "de",
+				autoCommit: true,
+				columns: [
+					{ headerText: "Employee ID", key: "employeeID", width: "40%", dataType: "number" },
+					{ headerText: "First Name", key: "firstName", width: "20%", dataType: "string" },
+					{ headerText: "Last Name", key: "lastName", width: "20%", dataType: "string" },
+					{ headerText: "Date", key: "Date", width: "20%", dataType: "date", format: "dateLong" }
+				],
+				features: [
+					{ name: "Updating" }
+				]
+			});
+			$("#tgrid").igTreeGridUpdating("setCellValue", 0, "Date", new Date("06/04/1990"));
+			ok($("#tgrid").igTreeGrid("getCellText", 0, "Date") == "Montag, 4. Juni 1990");
+			$("#tgrid").igTreeGridUpdating("addChild", {employeeId: 123, Date: new Date("09/28/1968")}, 0);
+			ok($("#tgrid").igTreeGrid("getCellText", 123, "Date") == "Samstag, 28. September 1968");
+			$("#tgrid").igTreeGrid("option", "regional", "bg");
+			ok($("#tgrid").igTreeGrid("getCellText", 0, "Date") == "04 Юни 1990 г.");
+			ok($("#tgrid").igTreeGrid("getCellText", 123, "Date") == "28 Септември 1968 г.");
+		});*/
+
 	</script>
 	<style type="text/css">
 	</style>
