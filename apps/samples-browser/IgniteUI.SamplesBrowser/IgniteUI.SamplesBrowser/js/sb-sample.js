@@ -155,17 +155,18 @@ function loadSampleRequiredResources(newResources) {
 		}
 		//add what's left
 		if (result !== "") {
-			if (useLoader) {
+			//all.js is loaded on all pages. This is no longer needed.
+			//if (useLoader) {
 				//when the loader is used reload jquery and jquery-ui
-				next.before($('<script>', { 
-					'type': "text/javascript",
-					'src': "../js/jquery.min.js"})
-				);
-				next.before($('<script>', { 
-					'type': "text/javascript",
-					'src': "../js/jquery-ui.min.js"})
-				);
-			}
+				//next.before($('<script>', { 
+				//	'type': "text/javascript",
+				//	'src': "../js/jquery.min.js"})
+				//);
+				//next.before($('<script>', { 
+				//	'type': "text/javascript",
+				//	'src': "../js/jquery-ui.min.js"})
+				//);
+			//}
 			next.before(result);
 		}
 	}
