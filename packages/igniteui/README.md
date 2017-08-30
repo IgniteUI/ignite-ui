@@ -196,6 +196,7 @@ FAQ
 7. Do you have a list of the repositories and links to them?  For example, mvc, samples.  
 
     All of the repositories are available through the drop down in the top left corner of the web access.
+    ![Repositories](repositories.png)
     
 
 8. Is there a 17.2 dev or staging server so that I can test out the 17.2 builds on samples?  I also run my automation tests using the dev server for CDN.  Is it available?
