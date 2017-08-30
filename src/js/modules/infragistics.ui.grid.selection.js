@@ -35,7 +35,7 @@
 	/* Grid selection jQuery UI widget */
 	"use strict";
 	$.widget("ui.igGridSelection", $.ui.igWidget, {
-	    /* parentWidgetName="igGrid"*/
+		/* parentWidgetName="igGrid"*/
 		css: {
 			/* classes applied to a cell once it's selected */
 			selectedCell: "ui-iggrid-selectedcell ui-state-active",
@@ -639,11 +639,11 @@
 			/* M.H. 1 Mar 2013 Fix for bug #134495: If a row is selected fixing
 			a column removes the selected and active style from the cell. */
 			if (args.isToFix && args.isInit) {
-					/* register events */
-					this._unregisterEvents();
-					this._registerEvents();
-					this._selection.invalid = true;
-				}
+				/* register events */
+				this._unregisterEvents();
+				this._registerEvents();
+				this._selection.invalid = true;
+			}
 		},
 		_virtualRecordsRendering: function () {
 			//store the active(focused element) and reapply the focus after the new virtual chunk is rendered
@@ -870,10 +870,10 @@
 			}
 
 			this._selectionHistory = [{
-			    elem: target,
-			    elemIndex: target.index(),
-			    rowOfElem: target.closest("tr"),
-			    prevSelected: null,
+				elem: target,
+				elemIndex: target.index(),
+				rowOfElem: target.closest("tr"),
+				prevSelected: null,
 				keyCode: null
 			}];
 		},
@@ -1558,7 +1558,7 @@
 			if (nextActiveElementParent.attr("id") !== this.grid.id() &&
 				nextActiveElement.closest(".ui-iggrid").attr("id") !== this.grid.container().attr("id")) {
 				/* navigation have gone into a child grid and that grid's selection needs to take over */
-			    childSelection = nextActiveElementParent.data("igGridSelection");
+				childSelection = nextActiveElementParent.data("igGridSelection");
 				/* change owner */
 				this._selection.changeOwner(childSelection.grid);
 				/* focus container */
@@ -1671,7 +1671,8 @@
 				nextElement, nextElementIndex, nextRow, wrapped,
 				go = this.grid.options,
 				vVirt = go.virtualization || go.rowVirtualization,
-				rowSkip = this.options.skipChildren ? "[data-container=true]" : "",
+				cellRowSpan = typeof currentActiveElement.attr("rowspan") !== "undefined",
+				hierRowSkip = this.options.skipChildren ? "[data-container=true]" : "",
 				lastSmallSelection;
 			if (code === $.ui.keyCode.UP) {
 				do {
@@ -1688,14 +1689,14 @@
 			} else if (code === $.ui.keyCode.DOWN) {
 				nextRow = this._getNextRow(currentRow, wrapAround, isFixedElement, false, vVirt);
 
-				if (typeof currentActiveElement.attr("rowspan") !== "undefined") {
+				if (cellRowSpan) {
 					//Start from i=1 because current row is included in the rowspan
 					var rowspan = parseInt(currentActiveElement.attr("rowspan"));
 					nextRow = this._getRowByIndex(currentRow.index() + rowspan, isFixedElement);
 					if (!nextRow.length) {
-						nextRow = this._firstRow(null, isFixedElement, rowSkip);
+						nextRow = this._firstRow(null, isFixedElement, hierRowSkip);
 					} else if (nextRow.attr("data-container")) {
-						nextRow = this._firstRow(nextRow, isFixedElement, rowSkip);
+						nextRow = this._firstRow(nextRow, isFixedElement, hierRowSkip);
 					}
 				}
 
@@ -1710,48 +1711,44 @@
 				if (currentActiveElement.is(":first-child")) {
 					/* either we'll wrap to prev row or we'll move to the leftside grid */
 					if (hasFixedCols && !isFixedElement && fixingDir === "left") {
-						nextRow = this._getRowByIndex(currentRow.index(), true);
-					} else if (hasFixedCols && isFixedElement && fixingDir === "right") {
-						nextRow = this._getRowByIndex(currentRow.index(), false);
-					} else {
-						if (typeof currentActiveElement.attr("rowspan") !== "undefined" &&
-								this._selectionHistory.length > 1) {
-							if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.UP) {
-								nextRow = this._selectionHistory[ 1 ].rowOfElem;
-							} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.DOWN) {
-								nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, false, vVirt);
-							} else {
-								lastSmallSelection = this._findLastSmallestCellGroupSelected();
-								nextRow = this._getPrevRow(lastSmallSelection.rowOfElem,
-															wrapAround,
-															isFixedElement,
-															hasFixedCols,
-															vVirt);
-							}
+						if (cellRowSpan && this._selectionHistory.length > 1) {
+							nextRow = this._getNextRowByEndMergedCell(code, wrapAround, isFixedElement, fixingDir);
 						} else {
-							nextRow = this._getPrevRow(currentRow,
-														wrapAround,
-														isFixedElement,
-														hasFixedCols,
-														vVirt);
-							this._cleanHistorySavePrevRow(code, wrapAround, isFixedElement, hasFixedCols, vVirt);
+							nextRow = this._getRowByIndex(currentRow.index(), true);
 						}
+					} else if (hasFixedCols && isFixedElement && fixingDir === "right") {
+						if (cellRowSpan && this._selectionHistory.length > 1) {
+							nextRow = this._getNextRowByEndMergedCell(code, wrapAround, isFixedElement, fixingDir);
+						} else {
+							nextRow = this._getRowByIndex(currentRow.index(), false);
+						}
+					} else {
+						if (cellRowSpan && this._selectionHistory.length > 1) {
+							nextRow = this._getNextRowByEndMergedCell(code, wrapAround, isFixedElement, fixingDir);
+						} else {
+							nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, hasFixedCols, vVirt);
+						}
+						/*	We need to clear the history and make the current row of the only element left the previous one.
+							This is needed if the next element on the new line has rowspan, and we don't end up in a loop */
+						this._cleanHistorySavePrevRow(code, wrapAround, isFixedElement, hasFixedCols, vVirt);
 					}
 					wrapped = true;
 				} else {
-					if (typeof currentActiveElement.attr("rowspan") !== "undefined" &&
-						this._selectionHistory.length > 1) {
+					if (cellRowSpan && this._selectionHistory.length > 1) {
 						if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.UP) {
 							currentRow = this._selectionHistory[ 1 ].rowOfElem;
-							nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, false, vVirt);
+							nextRow = this._getPrevRow(currentRow, wrapAround, !isFixedElement, hasFixedCols, vVirt);
 						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.DOWN) {
 							currentRow = this._selectionHistory[ 1 ].rowOfElem;
-							nextRow = this._getNextRow(currentRow, wrapAround, isFixedElement, false, vVirt);
+							nextRow = this._getNextRow(currentRow, wrapAround, !isFixedElement, hasFixedCols, vVirt);
 						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.RIGHT) {
 							nextRow = this._selectionHistory[ 1 ].rowOfElem;
+						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.LEFT && isFixedElement) {
+							lastSmallSelection = this._findLastSmallestCellGroupSelected();
+							nextRow = this._getRowByIndex(lastSmallSelection.rowOfElem.index(), true);
 						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.LEFT) {
 							lastSmallSelection = this._findLastSmallestCellGroupSelected();
-							nextRow = lastSmallSelection.rowOfElem;
+							nextRow = this._getRowByIndex(lastSmallSelection.rowOfElem.index(), false);
 						} else {
 							nextRow = currentRow;
 						}
@@ -1776,44 +1773,44 @@
 				if (currentActiveElement.is(":last-child")) {
 					// either we'll wrap to next row or we'll move to the rightside grid
 					if (hasFixedCols && isFixedElement && fixingDir === "left") {
-						nextRow = this._getRowByIndex(currentRow.index(), false);
+						if (cellRowSpan && this._selectionHistory.length > 1) {
+							nextRow = this._getNextRowByEndMergedCell(code, wrapAround, isFixedElement, fixingDir);
+						} else {
+							nextRow = this._getRowByIndex(currentRow.index(), false);
+						}
 					} else if (hasFixedCols && !isFixedElement && fixingDir === "right") {
-						nextRow = this._getRowByIndex(currentRow.index(), true);
+						if (cellRowSpan && this._selectionHistory.length > 1) {
+							nextRow = this._getNextRowByEndMergedCell(code, wrapAround, isFixedElement, fixingDir);
+						} else {
+							nextRow = this._getRowByIndex(currentRow.index(), true);
+						}
 					} else {
-						if (typeof currentActiveElement.attr("rowspan") !== "undefined" &&
-						this._selectionHistory.length > 1) {
-							if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.UP) {
-								nextRow = this._selectionHistory[ 1 ].rowOfElem;
-							} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.DOWN) {
-								nextRow = this._getNextRow(currentRow, wrapAround, isFixedElement, false, vVirt);
-							} else {
-								lastSmallSelection = this._findLastSmallestCellGroupSelected();
-								nextRow = this._getNextRow(lastSmallSelection.rowOfElem,
-															wrapAround,
-															isFixedElement,
-															hasFixedCols,
-															vVirt);
-							}
+						if (cellRowSpan && this._selectionHistory.length > 1) {
+							nextRow = this._getNextRowByEndMergedCell(code, wrapAround, isFixedElement, fixingDir);
 						} else {
 							nextRow = this._getNextRow(currentRow, wrapAround, isFixedElement, hasFixedCols, vVirt);
 						}
+						/*	We need to clear the history and make the current row of the only element left the next one.
+							This is needed if the next element on the new line has rowspan, and we don't end up in a loop */
 						this._cleanHistorySaveNextRow(code, wrapAround, isFixedElement, hasFixedCols, vVirt);
 					}
 					wrapped = true;
 				} else {
-					if (typeof currentActiveElement.attr("rowspan") !== "undefined" &&
-						this._selectionHistory.length > 1) {
+					if (cellRowSpan && this._selectionHistory.length > 1) {
 						if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.UP) {
 							currentRow = this._selectionHistory[ 1 ].rowOfElem;
-							nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, false, vVirt);
+							nextRow = this._getPrevRow(currentRow, wrapAround, !isFixedElement, hasFixedCols, vVirt);
 						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.DOWN) {
 							currentRow = this._selectionHistory[ 1 ].rowOfElem;
-							nextRow = this._getNextRow(currentRow, wrapAround, isFixedElement, false, vVirt);
+							nextRow = this._getNextRow(currentRow, wrapAround, !isFixedElement, hasFixedCols, vVirt);
 						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.LEFT) {
 							nextRow = this._selectionHistory[ 1 ].rowOfElem;
+						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.RIGHT && isFixedElement) {
+							lastSmallSelection = this._findLastSmallestCellGroupSelected();
+							nextRow = this._getRowByIndex(lastSmallSelection.rowOfElem.index(), true);
 						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.RIGHT) {
 							lastSmallSelection = this._findLastSmallestCellGroupSelected();
-							nextRow = lastSmallSelection.rowOfElem;
+							nextRow = this._getRowByIndex(lastSmallSelection.rowOfElem.index(), false);
 						} else {
 							nextRow = currentRow;
 						}
@@ -1866,24 +1863,20 @@
 
 			return nextElement;
 		},
-		_findLastSmallestCellGroupSelected: function (targetRowspan) {
-			var i, curRowID, curCell, prevCell, targetCell, minRowspan, curRowspan;
-			minRowspan = targetRowspan ? targetRowspan : 0;
-			targetCell = this._selectionHistory[ 0 ];
-			curRowspan = targetCell.elem && targetCell.elem.attr("rowspan") ?
-							parseInt(targetCell.elem.attr("rowspan")) :
-							0;
-			curRowID = targetCell.rowOfElem.attr("data-id");
-
-			if (curRowspan === minRowspan) {
-				return targetCell;
-			}
+		_findLastSmallestCellGroupSelected: function () {
+			var i, nextCell, curCell,
+				targetCell = this._selectionHistory[ 0 ],
+				curRowspan = targetCell.elem && targetCell.elem.attr("rowspan") ?
+								parseInt(targetCell.elem.attr("rowspan")) : 0;
 
 			for (i = 1; i < this._selectionHistory.length; i++) {
-				prevCell = this._selectionHistory[ i - 1 ];
+				nextCell = this._selectionHistory[ i - 1 ]; //Next cell in term of selected after the current one. It has smaller index because younger selection
 				curCell = this._selectionHistory[ i ];
 
-				if (prevCell.keyCode === $.ui.keyCode.UP || prevCell.keyCode === $.ui.keyCode.DOWN) { break; }
+				if (nextCell.keyCode === $.ui.keyCode.UP || nextCell.keyCode === $.ui.keyCode.DOWN) {
+					break;
+				}
+
 				if (curCell.elem === null || !curCell.elem.attr("rowspan")) {
 					return curCell;
 				} else if (parseInt(curCell.elem.attr("rowspan")) < curRowspan) {
@@ -1896,33 +1889,72 @@
 		},
 		_cleanHistorySaveNextRow: function (keyCode, wrapAround, isFixedElement, hasFixedCols, vVirt) {
 			var smallestCell = this._findLastSmallestCellGroupSelected(),
-				nextRow = this._getNextRow(smallestCell.rowOfElem,
-											wrapAround,
-											isFixedElement,
-											hasFixedCols,
-											vVirt);
+				cellRow = smallestCell.rowOfElem,
+				nextRow = this._getNextRow(cellRow, wrapAround, isFixedElement, hasFixedCols, vVirt);
 
 			this._selectionHistory = [{
-				elem: null,
+				elem: null,	// We set it to null since it is not actuall cell. We use this object only as refference to a row
 				elemIndex: smallestCell.elemIndex,
-				rowOfElem: nextRow ? nextRow : smallestCell.rowOfElem,
+				rowOfElem: nextRow ? nextRow : cellRow,
 				keyCode: keyCode
 			}];
 		},
 		_cleanHistorySavePrevRow: function (keyCode, wrapAround, isFixedElement, hasFixedCols, vVirt) {
 			var smallestCell = this._findLastSmallestCellGroupSelected(),
-				prevRow = this._getPrevRow(smallestCell.rowOfElem,
-										wrapAround,
-										isFixedElement,
-										hasFixedCols,
-										vVirt);
+				cellRow = smallestCell.rowOfElem,
+				prevRow = this._getPrevRow(cellRow, wrapAround, isFixedElement, hasFixedCols, vVirt);
 
 			this._selectionHistory = [{
-				elem: null,
+				elem: null, // We set it to null since it is not actuall cell. We use this object only as refference to a row
 				elemIndex: smallestCell.elemIndex,
-				rowOfElem: prevRow ? prevRow : smallestCell.rowOfElem,
+				rowOfElem: prevRow ? prevRow : cellRow,
 				keyCode: keyCode
 			}];
+		},
+		_getNextRowByEndMergedCell: function (code, wrapAround, isFixedElement, fixingDir) {
+			var nextRow,
+				hasFixedCols = this.grid.hasFixedColumns(),
+				vVirt = this.grid.options.virtualization || this.grid.options.rowVirtualization,
+				lastSmallSelection = this._findLastSmallestCellGroupSelected(),
+				smallRowSelected = lastSmallSelection.rowOfElem,
+				prevRowSelected = this._selectionHistory[ 1 ].rowOfElem;
+
+			if (code === $.ui.keyCode.RIGHT) {
+				if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.UP) {
+					/*	The current selection is done by previously pressing Up, and after that Right is pressed.
+						The next cell is on the row of the previously selected cell.
+						No need to check for if current is selected by pressing Down. Simply the next cell is on the next row of the current cell(last else). */
+					nextRow = this._getRowByIndex(prevRowSelected.index(), hasFixedCols ? !isFixedElement : false);
+				} else if ((isFixedElement && fixingDir === "left") ||
+						(!isFixedElement && fixingDir === "right")) {
+					/* If we go from unfixed to fixed area and vice versa but we haven't reach the end of the actual row. */
+					nextRow = this._getRowByIndex(smallRowSelected.index(), !isFixedElement);
+				} else {
+					/* We have reached the end of a row and we have pressed Right */
+					nextRow = this._getNextRow(smallRowSelected, wrapAround, isFixedElement, hasFixedCols, vVirt);
+				}
+			} else if (code === $.ui.keyCode.LEFT) {
+				if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.UP) {
+					/*	The current selection is done by previously pressing Up, and after that Left is pressed.
+						The next cell should be on the previous row of the current cell, but we deal with merged cell as current.
+						Thus taking the previous cell as base we need to be two rows behind the previous cell. */
+					nextRow = this._getPrevRow(prevRowSelected, wrapAround, isFixedElement, hasFixedCols, vVirt);
+					nextRow = this._getPrevRow(nextRow, wrapAround, isFixedElement, hasFixedCols, vVirt);
+
+					/*	We need to clear the history becase we need to skip one of the previous rows */
+					this._selectionHistory.shift();
+					this._cleanHistorySavePrevRow(code, wrapAround, false, hasFixedCols, vVirt);
+				} else if ((!isFixedElement && fixingDir === "left") ||
+						(isFixedElement && fixingDir === "right")) {
+					/* If we go from unfixed to fixed area and vice versa but we haven't reach the start of the actual row. */
+					nextRow = this._getRowByIndex(smallRowSelected.index(), !isFixedElement);
+				} else {
+					/* We have reached the start of a row and we have pressed Left */
+					nextRow = this._getPrevRow(smallRowSelected, wrapAround, isFixedElement, hasFixedCols, vVirt);
+				}
+			}
+
+			return nextRow;
 		},
 		_getNextRow: function (currentRow, wrapAround, isFixed, swap, virt) {
 			var hierRowSkip = this.options.skipChildren ? "[data-container=true]" : "", nextRow, cIdx;
