@@ -168,6 +168,12 @@ FAQ
 	In this way we detect any problems of IgniteUI controls, when integrated with latest version of libraries our controls depend on.
 2. Which are the JSHINT options?
 	Check JSHint configuration in the Gruntfile.js. Do we need to enable quotmark: "double"?
+3. How can I see and queue 17.2 builds?  In particular I'd need the product, dev samples, client-side API, and MVC API builds.
+4. When does i18n happen?  When new features or bug fixes are merged into master?  Or do I have to check all branches all the time?
+5. What is the status of the Git repo?  The 17.1 branch in TFS is ahead of it.  Do we all have to manually sync our changes?  I can't do that unless the control code to support it is there.
+6. Where are the MVC APIs stored?  I see them in igniteui-ui/ProductGuidance/Documentation/API, but you told me this would not be the correct location.  Where should I update them?
+7. Do you have a list of the repositories and links to them?  For example, mvc, samples.
+8. Is there a 17.2 dev or staging server so that I can test out the 17.2 builds on samples?  I also run my automation tests using the dev server for CDN.  Is it available?
 
 
 TODO ==================>
