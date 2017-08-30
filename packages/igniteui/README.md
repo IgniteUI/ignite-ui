@@ -161,20 +161,46 @@ The Grunt is configured so that if you work on a specific control locally,
 
 FAQ
 --------------------------------------
-1. Do we use latest version of node modules and bower components (check 'package.json' and 'bower.json')?
+1. Do we use latest version of node modules and bower components (check 'package.json' and 'bower.json')?  
+
 	For the moment no, but we should decide how to proceed here. Please share your opinion.
 	Maybe it's good to have some versions of the node modules that are not changed so frequently - this will give some stability, while build is exectued.
 	The bower components in other hand my have always latest, this will ensure that build will always operate with latest version of any third-party library that we are using.
-	In this way we detect any problems of IgniteUI controls, when integrated with latest version of libraries our controls depend on.
-2. Which are the JSHINT options?
+	In this way we detect any problems of IgniteUI controls, when integrated with latest version of libraries our controls depend on.\
+    
+2. Which are the JSHINT options?  
+
 	Check JSHint configuration in the Gruntfile.js. Do we need to enable quotmark: "double"?
-3. How can I see and queue 17.2 builds?  In particular I'd need the product, dev samples, client-side API, and MVC API builds.
-4. When does i18n happen?  When new features or bug fixes are merged into master?  Or do I have to check all branches all the time?
-5. What is the status of the Git repo?  The 17.1 branch in TFS is ahead of it.  Do we all have to manually sync our changes?  I can't do that unless the control code to support it is there.
+
+3. How can I see and queue 17.2 builds?  In particular I'd need the product, dev samples, client-side API, and MVC API builds?  
+
+    All of the build definitions are available in the Build & Release tab on top of the web access.  
+    Here's the [link](http://tfs.infragistics.local:8080/tfs/Engineering/NetAdvantage/ES/_build?_a=allDefinitions&path=%5CProducts%5CIgniteUI)
+
+4. When does `i18n` happen?  When new features or bug fixes are merged into master?  Or do I have to check all branches all the time?
+
+    We will follow the same process as on GitHub. The developer will notify you when they implement a change to the `i18n`, and you will introduce your changes in their branch.  
+    The change will make it into master with the pull request from the specific branch.
+    
+
+5. What is the status of the Git repo?  The 17.1 branch in TFS is ahead of it.  Do we all have to manually sync our changes?  I can't do that unless the control code to support it is there.  
+
+    At this point the 17.1 branch should not be ahead, except for bug fixes that are pull requested but not merged yet.
+    Unfortunatelly, we cannot merge between 17.1 and 17.2 and we're performing manual merging between the two. :(
+    
 6. Where are the MVC APIs stored?  I see them in igniteui-ui/ProductGuidance/Documentation/API, but you told me this would not be the correct location.  Where should I update them?
-7. Do you have a list of the repositories and links to them?  For example, mvc, samples.
+
+    I have just created a new repo for that - ignite-ui-mvc-api. I will move the files tomorrow morning.
+    
+
+7. Do you have a list of the repositories and links to them?  For example, mvc, samples.  
+
+    All of the repositories are available through the drop down in the top left corner of the web access.
+    
+
 8. Is there a 17.2 dev or staging server so that I can test out the 17.2 builds on samples?  I also run my automation tests using the dev server for CDN.  Is it available?
 
+    The samples build will be setup soon. There isn't one yet.
 
 TODO ==================>
 
