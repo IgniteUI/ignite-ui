@@ -56,7 +56,7 @@ This file will be used by the build and the following steps will be executed wit
 
 Commands
 --------------------------------------
-Open a command-line interface in the jQuery/2017.1/Builds/JavaScript/ folder and work with the following commands:
+Open a command-line interface at the root of the repository and work with the following commands:
 
 grunt verify (This is doing: hint + cs + test + send mail)
 grunt hint
