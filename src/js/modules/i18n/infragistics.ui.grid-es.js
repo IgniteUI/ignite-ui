@@ -248,6 +248,7 @@
 			optionChangeNotSupported: "{optionName} no se puede editar tras la inicialización. Su valor debe establecerse durante la inicialización.",
 			sortedColumnTooltip: 'ordenado ${direction}',
 			unsortedColumnTooltip: 'haga clic para ordenar la columna',
+			sortedColumnTooltip: 'Unsort column',
 			ascending: 'ascendente',
 			descending: 'descendente',
 			modalDialogSortByButtonText: 'ordenar por',

@@ -1646,7 +1646,7 @@
 				this._renderDropDown(col.key);
 			}, this);
 		},
-		_changeRegional: function () {
+		changeRegional: function () {
 			var cols = this.grid._getAllFormattedColumns();
 			cols.forEach(function (col) {
 				this._renderFooterColumnInfo(col.key, this.summariesFor(col.key));

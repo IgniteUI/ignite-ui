@@ -246,7 +246,7 @@
 
 	$.ig.locale.en.GridSorting = {
 			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
-			sortedColumnTooltipFormat: 'Sorted ${direction}',
+			sortedColumnTooltip: 'Sorted ${direction}',
 			unsortedColumnTooltip: 'Sort column',
 			ascending: 'ascending',
 			descending: 'descending',

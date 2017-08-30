@@ -2215,7 +2215,7 @@
 			});
 			return dataView;
 		},
-		_changeRegional: function () {
+		changeRegional: function () {
 			var dataRecords = this._getRenderedDataRecords();
 			if (!dataRecords.length) {
 				return;
@@ -3888,21 +3888,7 @@
 			return this._getCellsByColKey(rows, columnKey);
 		},
 		_getCellsByColKey: function (container, colKey) {
-			var cells = container.find("td"), cell, self = this;
-			cell = cells.filter(function () {
-				var describedBy = $(this).attr("aria-describedby"), i;
-				if (describedBy === null || describedBy === undefined) {
-					return false;
-				}
-				describedBy = describedBy.split(" ");
-				for (i = 0; i < describedBy.length; i++) {
-					if (describedBy[ i ] === self.id() + "_" + colKey) {
-						return true;
-					}
-				}
-				return false;
-			});
-			return cell;
+			return container.find("td[aria-describedby~='" + this.id() + "_" + colKey + "']");
 		},
 		/* Returns fixed table */
 		fixedTable: function () {
