@@ -1989,7 +1989,7 @@
 				}
 			];
 		},
-		_toggleAppointmentDialogRecurrenceFrequencyRequiredValidaton(isRequired) {
+		_toggleAppointmentDialogRecurrenceFrequencyRequiredValidaton: function(isRequired) {
 			var $appointmentDialog = this._options.$appointmentDialog;
 
 			$appointmentDialog.igValidator("updateField", 5, {

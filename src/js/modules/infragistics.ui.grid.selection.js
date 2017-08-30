@@ -868,6 +868,14 @@
 					this.options.multipleCellSelectOnClick);
 				this._singleSelectChange(target, ctrl);
 			}
+
+			this._selectionHistory = [{
+			    elem: target,
+			    elemIndex: target.index(),
+			    rowOfElem: target.closest("tr"),
+			    prevSelected: null,
+				keyCode: null
+			}];
 		},
 		/* touch events handlers */
 		_touchStart: function (event) {
@@ -1662,18 +1670,35 @@
 				fixingDir = this.grid.fixingDirection(),
 				nextElement, nextElementIndex, nextRow, wrapped,
 				go = this.grid.options,
-				vVirt = go.virtualization || go.rowVirtualization;
+				vVirt = go.virtualization || go.rowVirtualization,
+				rowSkip = this.options.skipChildren ? "[data-container=true]" : "",
+				lastSmallSelection;
 			if (code === $.ui.keyCode.UP) {
-				nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, false, vVirt);
-				if (this.options.mode === "row" || !nextRow) {
-					return nextRow;
-				}
-				/* check if the row has the same amount of cells and if not select the right most */
-				nextElementIndex = currentCellIndex >= nextRow.children().length ?
-					nextRow.children().length - 1 : this._storedActiveIndex || currentCellIndex;
-				nextElement = nextRow.children().eq(nextElementIndex);
+				do {
+					nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, false, vVirt);
+					currentRow = nextRow;
+					if (this.options.mode === "row" || !nextRow) {
+						return nextRow;
+					}
+					/* check if the row has the same amount of cells and if not select the right most */
+					nextElementIndex = currentCellIndex >= nextRow.children().length ?
+						nextRow.children().length - 1 : this._storedActiveIndex || currentCellIndex;
+					nextElement = nextRow.children().eq(nextElementIndex);
+				} while (!nextElement.is(":visible"));
 			} else if (code === $.ui.keyCode.DOWN) {
 				nextRow = this._getNextRow(currentRow, wrapAround, isFixedElement, false, vVirt);
+
+				if (typeof currentActiveElement.attr("rowspan") !== "undefined") {
+					//Start from i=1 because current row is included in the rowspan
+					var rowspan = parseInt(currentActiveElement.attr("rowspan"));
+					nextRow = this._getRowByIndex(currentRow.index() + rowspan, isFixedElement);
+					if (!nextRow.length) {
+						nextRow = this._firstRow(null, isFixedElement, rowSkip);
+					} else if (nextRow.attr("data-container")) {
+						nextRow = this._firstRow(nextRow, isFixedElement, rowSkip);
+					}
+				}
+
 				if (this.options.mode === "row" || !nextRow) {
 					return nextRow;
 				}
@@ -1689,17 +1714,63 @@
 					} else if (hasFixedCols && isFixedElement && fixingDir === "right") {
 						nextRow = this._getRowByIndex(currentRow.index(), false);
 					} else {
-						nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, hasFixedCols, vVirt);
+						if (typeof currentActiveElement.attr("rowspan") !== "undefined" &&
+								this._selectionHistory.length > 1) {
+							if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.UP) {
+								nextRow = this._selectionHistory[ 1 ].rowOfElem;
+							} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.DOWN) {
+								nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, false, vVirt);
+							} else {
+								lastSmallSelection = this._findLastSmallestCellGroupSelected();
+								nextRow = this._getPrevRow(lastSmallSelection.rowOfElem,
+															wrapAround,
+															isFixedElement,
+															hasFixedCols,
+															vVirt);
+							}
+						} else {
+							nextRow = this._getPrevRow(currentRow,
+														wrapAround,
+														isFixedElement,
+														hasFixedCols,
+														vVirt);
+							this._cleanHistorySavePrevRow(code, wrapAround, isFixedElement, hasFixedCols, vVirt);
+						}
 					}
 					wrapped = true;
 				} else {
-					nextRow = currentRow;
+					if (typeof currentActiveElement.attr("rowspan") !== "undefined" &&
+						this._selectionHistory.length > 1) {
+						if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.UP) {
+							currentRow = this._selectionHistory[ 1 ].rowOfElem;
+							nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, false, vVirt);
+						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.DOWN) {
+							currentRow = this._selectionHistory[ 1 ].rowOfElem;
+							nextRow = this._getNextRow(currentRow, wrapAround, isFixedElement, false, vVirt);
+						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.RIGHT) {
+							nextRow = this._selectionHistory[ 1 ].rowOfElem;
+						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.LEFT) {
+							lastSmallSelection = this._findLastSmallestCellGroupSelected();
+							nextRow = lastSmallSelection.rowOfElem;
+						} else {
+							nextRow = currentRow;
+						}
+					} else {
+						nextRow = currentRow;
+					}
 				}
 				if (!nextRow) {
 					return null;
 				}
+
 				nextElementIndex = wrapped ? nextRow.children().length - 1 : currentCellIndex - 1;
 				nextElement = nextRow.children().eq(nextElementIndex);
+				while (!nextElement.is(":visible")) {
+					nextRow = this._getPrevRow(nextRow, wrapAround, isFixedElement, false, vVirt);
+					nextElementIndex = wrapped ? nextRow.children().length - 1 : currentCellIndex - 1;
+					nextElement = nextRow.children().eq(nextElementIndex);
+				}
+
 				this._revertH = wrapped;
 			} else if (code === $.ui.keyCode.RIGHT && this.options.mode === "cell") {
 				if (currentActiveElement.is(":last-child")) {
@@ -1709,23 +1780,149 @@
 					} else if (hasFixedCols && !isFixedElement && fixingDir === "right") {
 						nextRow = this._getRowByIndex(currentRow.index(), true);
 					} else {
-						nextRow = this._getNextRow(currentRow, wrapAround, isFixedElement, hasFixedCols, vVirt);
+						if (typeof currentActiveElement.attr("rowspan") !== "undefined" &&
+						this._selectionHistory.length > 1) {
+							if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.UP) {
+								nextRow = this._selectionHistory[ 1 ].rowOfElem;
+							} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.DOWN) {
+								nextRow = this._getNextRow(currentRow, wrapAround, isFixedElement, false, vVirt);
+							} else {
+								lastSmallSelection = this._findLastSmallestCellGroupSelected();
+								nextRow = this._getNextRow(lastSmallSelection.rowOfElem,
+															wrapAround,
+															isFixedElement,
+															hasFixedCols,
+															vVirt);
+							}
+						} else {
+							nextRow = this._getNextRow(currentRow, wrapAround, isFixedElement, hasFixedCols, vVirt);
+						}
+						this._cleanHistorySaveNextRow(code, wrapAround, isFixedElement, hasFixedCols, vVirt);
 					}
 					wrapped = true;
 				} else {
-					nextRow = currentRow;
+					if (typeof currentActiveElement.attr("rowspan") !== "undefined" &&
+						this._selectionHistory.length > 1) {
+						if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.UP) {
+							currentRow = this._selectionHistory[ 1 ].rowOfElem;
+							nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, false, vVirt);
+						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.DOWN) {
+							currentRow = this._selectionHistory[ 1 ].rowOfElem;
+							nextRow = this._getNextRow(currentRow, wrapAround, isFixedElement, false, vVirt);
+						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.LEFT) {
+							nextRow = this._selectionHistory[ 1 ].rowOfElem;
+						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.RIGHT) {
+							lastSmallSelection = this._findLastSmallestCellGroupSelected();
+							nextRow = lastSmallSelection.rowOfElem;
+						} else {
+							nextRow = currentRow;
+						}
+					} else {
+						nextRow = currentRow;
+					}
 				}
 				if (!nextRow) {
 					return null;
 				}
+
 				nextElementIndex = wrapped ? 0 : currentCellIndex + 1;
 				nextElement = nextRow.children().eq(nextElementIndex);
+				while (!nextElement.is(":visible")) {
+					nextRow = this._getPrevRow(nextRow, wrapAround, isFixedElement, false, vVirt);
+					nextElementIndex = wrapped ? 0 : currentCellIndex + 1;
+					nextElement = nextRow.children().eq(nextElementIndex);
+				}
+
 				this._revertH = wrapped;
 			}
 			if (nextElement && !nextElement.attr("data-gbsummary")) {
 				this._storedActiveIndex = nextElementIndex;
 			}
+
+			/*	Save the last selected elements
+				Used only for left/right interaction when having elements with rowspans
+				The element with index 0 is the previous element of the current, the 1 is older selection and so on */
+			if (!this._selectionHistory)
+			{
+				this._maxHistoryLength = this.grid.options.columns.length;
+				this._selectionHistory = [{
+					elem: nextElement,
+					elemIndex: nextElementIndex,
+					rowOfElem: nextRow,
+					keyCode: null
+				}];
+			} else {
+				this._selectionHistory.unshift({
+					elem: nextElement,
+					elemIndex: nextElementIndex,
+					rowOfElem: nextRow,
+					keyCode: code
+				});
+				/* If the history starts to exceed it's max size, remove the last element */
+				if (this._selectionHistory.length > this._maxHistoryLength) {
+					this._selectionHistory.splice(this._maxHistoryLength);
+				}
+			}
+
 			return nextElement;
+		},
+		_findLastSmallestCellGroupSelected: function (targetRowspan) {
+			var i, curRowID, curCell, prevCell, targetCell, minRowspan, curRowspan;
+			minRowspan = targetRowspan ? targetRowspan : 0;
+			targetCell = this._selectionHistory[ 0 ];
+			curRowspan = targetCell.elem && targetCell.elem.attr("rowspan") ?
+							parseInt(targetCell.elem.attr("rowspan")) :
+							0;
+			curRowID = targetCell.rowOfElem.attr("data-id");
+
+			if (curRowspan === minRowspan) {
+				return targetCell;
+			}
+
+			for (i = 1; i < this._selectionHistory.length; i++) {
+				prevCell = this._selectionHistory[ i - 1 ];
+				curCell = this._selectionHistory[ i ];
+
+				if (prevCell.keyCode === $.ui.keyCode.UP || prevCell.keyCode === $.ui.keyCode.DOWN) { break; }
+				if (curCell.elem === null || !curCell.elem.attr("rowspan")) {
+					return curCell;
+				} else if (parseInt(curCell.elem.attr("rowspan")) < curRowspan) {
+					targetCell = curCell;
+					curRowspan = parseInt(targetCell.elem.attr("rowspan"));
+				}
+			}
+
+			return targetCell;
+		},
+		_cleanHistorySaveNextRow: function (keyCode, wrapAround, isFixedElement, hasFixedCols, vVirt) {
+			var smallestCell = this._findLastSmallestCellGroupSelected(),
+				nextRow = this._getNextRow(smallestCell.rowOfElem,
+											wrapAround,
+											isFixedElement,
+											hasFixedCols,
+											vVirt);
+
+			this._selectionHistory = [{
+				elem: null,
+				elemIndex: smallestCell.elemIndex,
+				rowOfElem: nextRow ? nextRow : smallestCell.rowOfElem,
+				keyCode: keyCode
+			}];
+		},
+		_cleanHistorySavePrevRow: function (keyCode, wrapAround, isFixedElement, hasFixedCols, vVirt) {
+			var smallestCell = this._findLastSmallestCellGroupSelected(),
+				prevRow = this._getPrevRow(smallestCell.rowOfElem,
+										wrapAround,
+										isFixedElement,
+										hasFixedCols,
+										vVirt);
+
+			this._selectionHistory = [{
+				elem: null,
+				elemIndex: smallestCell.elemIndex,
+				rowOfElem: prevRow ? prevRow : smallestCell.rowOfElem,
+				keyCode: keyCode
+			}];
 		},
 		_getNextRow: function (currentRow, wrapAround, isFixed, swap, virt) {
 			var hierRowSkip = this.options.skipChildren ? "[data-container=true]" : "", nextRow, cIdx;
