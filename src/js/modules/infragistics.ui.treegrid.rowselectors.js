@@ -242,17 +242,16 @@
 				(o.enableCheckBoxes === true && o.checkBoxMode === "biState" && this._ms);
 		},
 		_updateHeader: function () {
-			var dvl, sl, checkboxes, check = true, i;
+			var sl, check = true, i, dv = this.grid.dataSource.flatDataView(), dvl = dv.length,
+				selection = this._getSelectionInstance(), isSelected;
 			if (this.grid.element.data("igGridPaging")) {
-				checkboxes = this._allCheckboxes();
-				if (checkboxes.length === 0) {
-					check = false;
-				} else {
-					for (i = 0; i < checkboxes.length; i++) {
-						if (checkboxes.eq(i).attr("data-chk") === "off") {
-							check = false;
-							break;
-						}
+				for (i = 0; i < dvl; i++) {
+					isSelected = this.options.checkBoxMode === "triState" ?
+						this._checkboxStates[ dv[ i ][ selection._pkProp ] ] :
+						this.grid._selection.isSelected(dv[ i ][ selection._pkProp ], this.grid);
+					if (!isSelected) {
+						check = false;
+						break;
 					}
 				}
 			} else {
