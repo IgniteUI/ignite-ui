@@ -444,7 +444,7 @@
 		},
 		_internalCellUpdated: function (args) {
 			var column = this.grid.getColumnByTD(args.cell);
-			
+
 			if (column && column.column) {
 				this._unmergeColumn(column.column.key);
 				if (this._mergingModel[ column.column.key ].merged) {
