@@ -90,25 +90,9 @@
   }, 
   "version": "6.17.1.1",
   "buildOptions": {
-    "keyFile": "../../../../../Utils/IGStrongName.key",
+    "keyFile": "../../../Utils/IGStrongName.key",
     "delaySign": true,
-    "compile": [
-      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/Enums.cs",
-      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/FileUploadingEventArgs.cs",
-      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/FileWriter.cs",
-      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/RequestProcessor.cs",
-      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/SafeDictionary.cs",
-      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadBaseEventArgs.cs",
-      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadCancellableBaseEventArgs.cs",
-      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadFinishedEventArgs.cs",
-      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadFinishingEventArgs.cs",
-      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadInfo.cs",
-      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadModule.cs",
-      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadProgressManager.cs",
-      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadSettings.cs",
-      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadStartingEventArgs.cs",
-      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadStatusHandler.cs"
-    ],
+    "compile": [ ],
     "xmlDoc": true
   },
   "configurations": {
