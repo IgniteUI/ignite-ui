@@ -2220,13 +2220,13 @@
 			if (!dataRecords.length) {
 				return;
 			}
+			this._setOptionsForFeatures({
+				regional: this.options.regional
+			});
 			this._getAllFormattedColumns()
 				.forEach(function (column) {
 				this._renderColumnData(column.key, dataRecords);
 			}, this);
-			this._setOptionsForFeatures({
-				regional: this.options.regional
-			});
 		},
 		_changeLanguage: function (language) {
 			this.options.language = language;
