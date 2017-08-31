@@ -189,6 +189,21 @@ namespace Infragistics.Web.Mvc
 			this.Model.SpinDelta = spinDelta;
 			return this as TOut;
 		}
+		
+		/// <summary>
+		/// <see cref="DateEditorModel.SpinDeltaObject"/>
+		/// </summary>
+		/// <param name="action"></param>
+		/// <returns></returns>
+		public TOut SpinDelta(Action<EditorSpinDeltaWrapper> action)
+		{
+			if (action != null)
+			{
+				EditorSpinDeltaWrapper wrapper = new EditorSpinDeltaWrapper(this.Model.SpinDeltaObject);
+				action(wrapper);
+			}
+			return this as TOut;
+		}
 
 		/// <summary>
         /// <see cref="DateEditorModel.LimitSpinToCurrentField"/>

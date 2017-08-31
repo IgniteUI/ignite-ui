@@ -138,14 +138,24 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
-        /// Sets delta-value which is used to increment or decrement value in editor on spin events. If value is set to negative value an exception is thrown. 
-        /// Non integer value is supported only for dataMode double and float.
-        /// </summary>
-        public double SpinDelta
-        {
-            get { return this.GetValue<double>("spinDelta"); }
-            set { this.SetValue<double>("spinDelta", value); }
-        }
+		/// Sets delta-value which is used to increment or decrement value in editor on spin events. If value is set to negative value an exception is thrown. 
+		/// Non integer values are parsed to integer.
+		/// </summary>
+		public double SpinDelta
+		{
+			get { return this.GetValue<double>("spinDelta"); }
+			set { this.SetValue<double>("spinDelta", value); }
+		}
+
+		/// <summary>
+		/// Sets delta-values for each time period, which are used to increment or decrement the corresponding value in editor on spin events. If value is set to negative value an exception is thrown. 
+		/// Non integer values are parsed to integer.
+		/// </summary>
+		public EditorSpinDelta SpinDeltaObject
+		{
+			get { return this.GetModel<EditorSpinDelta>("spinDelta"); }
+			set { this.SetModel<EditorSpinDelta>("spinDelta", value); }
+		}
 
         /// <summary>
         /// Sets ability to modify only 1 date field on spin events.
