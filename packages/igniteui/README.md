@@ -176,12 +176,13 @@ FAQ
 
     All of the build definitions are available in the Build & Release tab on top of the web access.  
     Here's the [link](http://tfs.infragistics.local:8080/tfs/Engineering/NetAdvantage/ES/_build?_a=allDefinitions&path=%5CProducts%5CIgniteUI)
+	
+	Is the `ignite-ui-ci` build now the equivalent of the nightly build?  If so, how do I get the build output?  `\\igbgsofsmb2\Builds\NetAdvantage for jQuery\2017.2\Binaries\ignite-ui-ci.Ignite.UI.17.2.56\Dist`?  Where are the client-side API and MVC API builds and outputs?
 
 4. When does `i18n` happen?  When new features or bug fixes are merged into master?  Or do I have to check all branches all the time?
 
     We will follow the same process as on GitHub. The developer will notify you when they implement a change to the `i18n`, and you will introduce your changes in their branch.  
     The change will make it into master with the pull request from the specific branch.
-    
 
 5. What is the status of the Git repo?  The 17.1 branch in TFS is ahead of it.  Do we all have to manually sync our changes?  I can't do that unless the control code to support it is there.  
 
@@ -190,14 +191,12 @@ FAQ
     
 6. Where are the MVC APIs stored?  I see them in igniteui-ui/ProductGuidance/Documentation/API, but you told me this would not be the correct location.  Where should I update them?
 
-    I have just created a new repo for that - ignite-ui-mvc-api. I will move the files tomorrow morning.
-    
+    I have just created a new repo for that - ignite-ui-mvc-api. I will move the files tomorrow morning.    
 
 7. Do you have a list of the repositories and links to them?  For example, mvc, samples.  
 
     All of the repositories are available through the drop down in the top left corner of the web access.
     ![Repositories](repositories.png)
-    
 
 8. Is there a 17.2 dev or staging server so that I can test out the 17.2 builds on samples?  I also run my automation tests using the dev server for CDN.  Is it available?
 
