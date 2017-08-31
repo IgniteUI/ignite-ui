@@ -11948,7 +11948,7 @@
 					displayStyle,
 					col.headerText,
 					this.options.tabIndex,
-					$.ig.regional[ col.regional || this.options.regional ]
+					col.regional || this.options.regional
 				);
 			}
 			/* L.A. 24 October 2012 - Fixing bug #125387 Boolean value
