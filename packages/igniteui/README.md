@@ -178,6 +178,8 @@ FAQ
     Here's the [link](http://tfs.infragistics.local:8080/tfs/Engineering/NetAdvantage/ES/_build?_a=allDefinitions&path=%5CProducts%5CIgniteUI)
 	
 	Is the `ignite-ui-ci` build now the equivalent of the nightly build?  If so, how do I get the build output?  `\\igbgsofsmb2\Builds\NetAdvantage for jQuery\2017.2\Binaries\ignite-ui-ci.Ignite.UI.17.2.56\Dist`?  Where are the client-side API and MVC API builds and outputs?
+    It is not equivalent. The ignite-ui-ci build is only a continous integration build. The only output is the ignite-ui-full npm package. The nightly build equivalent will be the installer build.  
+    [Link to builds document](https://infragisticsinc297.sharepoint.com/Groups/ProdDev/NetAdvantage/_layouts/15/WopiFrame.aspx?sourcedoc={afbd4338-92ae-439d-8959-74b0ee6c275a}&action=edit)  
 
 4. When does `i18n` happen?  When new features or bug fixes are merged into master?  Or do I have to check all branches all the time?
 
