@@ -1285,7 +1285,7 @@
 					} else {
 						newColumnStyleWidths[ i ] = actualColumnStyleWidths[ i ];
 						allColumnsHaveWidth =
-							allColumnsHaveWidth && parseInt(actualColumnStyleWidths[ i ], 10) > 0;
+							allColumnsHaveWidth && parseInt(actualColumnStyleWidths[ i ], 10) >= 0;
 					}
 				}
 
