@@ -11,12 +11,12 @@ How to get started?
    If you have the following problem: "error: ENOENT, stat C:\Users\RT\AppData\Roaming\npm", just manully create "npm" folder in that directory, as it is suggested here: http://stackoverflow.com/questions/25093276/node-js-windows-error-enoent-stat-c-users-rt-appdata-roaming-npm.
 4. (option A) Right click on the IgniteUI file and click "Run with PowerShell". This is mandatory for GitBash > 2.0, bacause using it you cannot execute PowerShell scripts.
    From there on, you can use only GitBash.
-  (option B) Open jQuery/2017.1/Builds/JavaScript/ folder. Then right click in the folder and from the context menu select Git Bash menu item.
+  (option B) Open the root folder. Then right click in the folder and from the context menu select Git Bash menu item.
    If you don't have Git Bash then open the console and navigate to that folder. This is valid if you have GitBash version < 2.0.
    Run `IgniteUI.ps1` using PowerShell or Git bash and if you have some problems check this soltuion: http://stackoverflow.com/questions/20666989/bower-enogit-git-is-not-installed-or-not-in-the-path.
 	a. This will install all the needed node modules. 
 	b. It will also install all the bower libraries, mainly needed by the DevTests 
-		(see devTests references are now pointing to Builds/JavaScript/bower_components).
+		(see devTests references are now pointing to /bower_components).
 	c. Will run verify (steps 5,6) that will run JsHint, QUnit and Coverage.
 	Inspect the `IgniteUI.ps1` file to see which command are used and go to the `IgniteUI.ps1` section below.
 5. That's all. Check the result in the console and fix any errors. For more information read the paragraphs below.
