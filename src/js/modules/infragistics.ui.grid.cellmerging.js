@@ -444,13 +444,12 @@
 		},
 		_internalCellUpdated: function (args) {
 			var column = this.grid.getColumnByTD(args.cell);
-			this._unmergeColumns();
+			
 			if (column && column.column) {
+				this._unmergeColumn(column.column.key);
 				if (this._mergingModel[ column.column.key ].merged) {
 					this._mergeColumn(column.column.key, true);
 				}
-			} else {
-				this._mergeColumns();
 			}
 		},
 		_internalRowUpdated: function () {
@@ -674,7 +673,7 @@
 				"tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])"
 			);
 			cells = dataRows.children("td[aria-describedby='" +
-				this.grid.id() + "_" + key + ":not([gbsummarycell])");
+				this.grid.id() + "_" + key + "']:not([gbsummarycell])");
 			this._removeMergingFromCells(cells);
 		},
 		_unmergeColumns: function () {
