@@ -1863,7 +1863,7 @@
 			returnType="object" Returns reference to this igTreeGrid.
 			*/
 			this._detachEvents();
-			$.ui.igGrid.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGrid.prototype.widgetName);
 			this._removeOverridenFunction();
 			return this;
