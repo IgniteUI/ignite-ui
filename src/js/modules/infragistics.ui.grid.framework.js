@@ -3507,8 +3507,8 @@
 			for (x = col.rowIndex; x <= totalHeight; x++) {
 				for (y = col.columnIndex; y <= totalWidth; y++) {
 					if (t[ x ][ y ]) {
-						throw new Error($.ig.Grid.locale
-							.multiRowLayoutColumnError.replace("{key1}", col.key).replace("{key2}", t[ x ][ y ]));
+						throw new Error(this._getLocaleValue("multiRowLayoutColumnError")
+							.replace("{key1}", col.key).replace("{key2}", t[ x ][ y ]));
 					}
 					t[ x ][ y ] = col.key;
 				}
