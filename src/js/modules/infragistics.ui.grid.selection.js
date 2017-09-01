@@ -869,6 +869,7 @@
 				this._singleSelectChange(target, ctrl);
 			}
 
+			this._maxHistoryLength = this.grid.options.columns.length;
 			this._selectionHistory = [{
 				elem: target,
 				elemIndex: target.index(),
@@ -1679,7 +1680,7 @@
 					nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, false, vVirt);
 					currentRow = nextRow;
 					if (this.options.mode === "row" || !nextRow) {
-						return nextRow;
+							return nextRow;
 					}
 					/* check if the row has the same amount of cells and if not select the right most */
 					nextElementIndex = currentCellIndex >= nextRow.children().length ?
@@ -1694,7 +1695,7 @@
 					var rowspan = parseInt(currentActiveElement.attr("rowspan"));
 					nextRow = this._getRowByIndex(currentRow.index() + rowspan, isFixedElement);
 					if (!nextRow.length) {
-						nextRow = this._firstRow(null, isFixedElement, hierRowSkip);
+							nextRow = this._firstRow(null, isFixedElement, hierRowSkip);
 					} else if (nextRow.attr("data-container")) {
 						nextRow = this._firstRow(nextRow, isFixedElement, hierRowSkip);
 					}
@@ -2109,8 +2110,8 @@
 			var scrollVDir = this._revertV ?
 				(code === $.ui.keyCode.DOWN || code === $.ui.keyCode.RIGHT ? "up" : "down") :
 				(code === $.ui.keyCode.DOWN || code === $.ui.keyCode.RIGHT ? "down" : "up");
-			this._setScrollTop(this.grid.element.parent(), nextActiveElement.closest("tr"),
-				scrollVDir, nextActiveElement.closest("tr").index());
+			this._setScrollTop(nextActiveElement, this.grid.element.parent(),
+				nextActiveElement.closest("tr"), scrollVDir, nextActiveElement.closest("tr").index());
 			if (this.options.mode === "cell" &&
 				(code === $.ui.keyCode.LEFT || code === $.ui.keyCode.RIGHT) &&
 				!this.grid._isFixedElement(nextActiveElement)) {
@@ -2121,21 +2122,40 @@
 				);
 			}
 		},
-		_setScrollTop: function (parent, child, direction, index) {
-			var parentOffset = parent.offset(), childOffset = child.offset(), childh, isDown, isUp, v, c;
+		_setScrollTop: function (nextActiveElement, parent, child, direction, index) {
+			var childh, isDown, isUp, v, c,
+				parentOffset = parent.offset(),
+				childOffset = child.offset();
 			if (!child || child.length === 0) {
 				return;
 			}
 			v = (this.grid.options.virtualization || this.grid.options.rowVirtualization);
 			c = v && this.grid.options.virtualizationMode === "continuous";
-			childh = v && !c ? parseInt(this.grid.options.avgRowHeight, 10) : child.outerHeight();
+
+			if (typeof nextActiveElement.attr("rowspan") !== "undefined") {
+				if (direction === "down") {
+					childh = (nextActiveElement.outerHeight() + child.outerHeight()) -
+						($(parent).outerHeight() - (childOffset.top - parentOffset.top));
+				} else {
+					childh = child.outerHeight() - (childOffset.top - parentOffset.top);
+				}
+			} else {
+				childh = v && !c ? parseInt(this.grid.options.avgRowHeight, 10) : child.outerHeight();
+			}
+
 			if (!v || c) {
-				isDown = childOffset.top + childh + this.grid._scrollbarWidth() >
-					parentOffset.top + $(parent).outerHeight();
+				if (typeof nextActiveElement.attr("rowspan") !== "undefined") {
+					isDown = childOffset.top + nextActiveElement.outerHeight() + this.grid._scrollbarWidth() >
+						parentOffset.top + $(parent).outerHeight();
+				} else {
+					isDown = childOffset.top + childh + this.grid._scrollbarWidth() >
+						parentOffset.top + $(parent).outerHeight();
+				}
+
 				isUp = childOffset.top - childh / 2 <= parentOffset.top || (c && index < 0);
 			}
 			if (index === 0 && (!v || c)) {
-				parent[ 0 ].scrollTop = 0;
+					parent[ 0 ].scrollTop = 0;
 			} else if (direction === "down") {
 				if (isDown) {
 					if (c) {
