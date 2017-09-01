@@ -293,7 +293,9 @@
 				```
 				*/
 				initialFlatDataView: false
-			}
+			},
+			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
+			restSettings: null
 		},
 		events: {
 			/* cancel="true" Fired when a row is about to be expanded.
