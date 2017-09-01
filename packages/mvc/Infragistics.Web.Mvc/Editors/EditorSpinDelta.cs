@@ -13,64 +13,64 @@ namespace Infragistics.Web.Mvc
 		/// <summary>
 		/// Defines spin delta for the year.
 		/// </summary>
-		public double? Year
+		public int? Year
 		{
-			get { return GetDouble("year"); }
-			set { SetDouble("year", value); }
+			get { return GetInt("year"); }
+			set { SetInt("year", value); }
 		}
 
 		/// <summary>
 		/// Defines spin delta for the month.
 		/// </summary>
-		public double? Month
+		public int? Month
 		{
-			get { return GetDouble("month"); }
-			set { SetDouble("month", value); }
+			get { return GetInt("month"); }
+			set { SetInt("month", value); }
 		}
 
 		/// <summary>
 		/// Defines spin delta for the day.
 		/// </summary>
-		public double? Day
+		public int? Day
 		{
-			get { return GetDouble("day"); }
-			set { SetDouble("day", value); }
+			get { return GetInt("day"); }
+			set { SetInt("day", value); }
 		}
 
 		/// <summary>
 		/// Defines spin delta for the hours.
 		/// </summary>
-		public double? Hours
+		public int? Hours
 		{
-			get { return GetDouble("hours"); }
-			set { SetDouble("hours", value); }
+			get { return GetInt("hours"); }
+			set { SetInt("hours", value); }
 		}
 
 		/// <summary>
 		/// Defines spin delta for the minutes.
 		/// </summary>
-		public double? Minutes
+		public int? Minutes
 		{
-			get { return GetDouble("minutes"); }
-			set { SetDouble("minutes", value); }
+			get { return GetInt("minutes"); }
+			set { SetInt("minutes", value); }
 		}
 
 		/// <summary>
 		/// Defines spin delta for the seconds.
 		/// </summary>
-		public double? Seconds
+		public int? Seconds
 		{
-			get { return GetDouble("seconds"); }
-			set { SetDouble("seconds", value); }
+			get { return GetInt("seconds"); }
+			set { SetInt("seconds", value); }
 		}
 
 		/// <summary>
 		/// Defines spin delta for the milliseconds.
 		/// </summary>
-		public double? Milliseconds
+		public int? Milliseconds
 		{
-			get { return GetDouble("milliseconds"); }
-			set { SetDouble("milliseconds", value); }
+			get { return GetInt("milliseconds"); }
+			set { SetInt("milliseconds", value); }
 		}
 	}
 }
