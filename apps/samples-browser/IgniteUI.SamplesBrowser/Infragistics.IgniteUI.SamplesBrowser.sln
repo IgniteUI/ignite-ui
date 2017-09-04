@@ -22,6 +22,13 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infragistics.IgniteUI.Sampl
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "lib", "lib", "{30D8D8CF-F30A-477E-9809-414F2AD20641}"
 	ProjectSection(SolutionItems) = preProject
+		lib\Infragistics.Olap.DataProvider.Adomd.Mvc.dll = lib\Infragistics.Olap.DataProvider.Adomd.Mvc.dll
+		lib\Infragistics.Web.Mvc.dll = lib\Infragistics.Web.Mvc.dll
+		lib\Infragistics.Web.Mvc.Documents.Core.dll = lib\Infragistics.Web.Mvc.Documents.Core.dll
+		lib\Infragistics.Web.Mvc.Documents.Excel.dll = lib\Infragistics.Web.Mvc.Documents.Excel.dll
+		lib\Infragistics.Web.Mvc.Documents.IO.dll = lib\Infragistics.Web.Mvc.Documents.IO.dll
+		lib\Infragistics.Web.Mvc.Documents.Reports.dll = lib\Infragistics.Web.Mvc.Documents.Reports.dll
+		lib\Infragistics.Web.Mvc.Documents.Word.dll = lib\Infragistics.Web.Mvc.Documents.Word.dll
 		lib\LinqToTwitter.dll = lib\LinqToTwitter.dll
 		lib\Owin.dll = lib\Owin.dll
 	EndProjectSection
