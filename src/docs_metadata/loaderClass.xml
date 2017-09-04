@@ -298,7 +298,8 @@
     </method>
     <method name="log">
       <description>
-        <en />
+        <en>
+		</en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 
