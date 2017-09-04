@@ -180,10 +180,10 @@
 			var parentGrid = $("#hgrid").igHierarchicalGrid("rootWidget"),
 				rowDomElement = parentGrid.rowAt(0);
 			//test expand tooltip
-			ok($("#hgrid").find("tr[data-id='1']").find("[data-toggle-button]").attr("title") == $.ig.locale.de.HierarchicalGrid.expandTooltip);
+			ok($("#hgrid").find("tr[data-id='1']").find("[data-toggle-button]").attr("title") == $.ig.locale.de.HierarchicalGrid.expandTooltip, "Expand/collapse tooltip is not localized correctly.");
 			$("#hgrid").igHierarchicalGrid("expand", rowDomElement, function () {
 				//test collapse tooltip
-				ok($("#hgrid").find("tr[data-id='1']").find("[data-toggle-button]").attr("title") == $.ig.locale.de.HierarchicalGrid.collapseTooltip);
+				ok($("#hgrid").find("tr[data-id='1']").find("[data-toggle-button]").attr("title") == $.ig.locale.de.HierarchicalGrid.collapseTooltip, "Expand/collapse tooltip is not localized correctly.");
 			});
 		});
 	</script>

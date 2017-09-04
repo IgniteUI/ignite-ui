@@ -150,8 +150,73 @@
 				$("#grid").igGrid("destroy").remove();
 			}
 		});
-		test("Test several igGrid features locales: Filtering, GroupBy, Paging, Selection, RowSelectors, Sorting, Summaries and Updating", 44, function () {
+		test("Test igGrid simple Filtering", 13, function () {
 			createGrid({
+				features: [
+					{ name: "Filtering" }
+				],
+			});
+			var locale = $.ig.locale.bg.Grid;
+			ok(locale, "The bg locale is not loaded.");
+			$("#grid").igGrid("option", "language", "bg");
+
+			ok($("[data-filter-editor]").eq(0).find("input[data-localeid]").attr("placeholder") == $.ig.locale.bg.GridFiltering.equalsNullText, "Locale for input’s placeholder is not localized correctly.");
+			ok($("[data-filter-editor]").eq(1).find("input[data-localeid]").attr("placeholder") == $.ig.locale.bg.GridFiltering.equalsNullText, "Locale for input’s placeholder is not localized correctly.");
+			ok($("[data-filter-editor]").eq(2).find("input[data-localeid]").attr("placeholder") == $.ig.locale.bg.GridFiltering.containsNullText, "Locale for input’s placeholder is not localized correctly.");
+			ok($("[data-filter-editor]").eq(3).find("input[data-localeid]").attr("placeholder") == $.ig.locale.bg.GridFiltering.equalsNullText, "Locale for input’s placeholder is not localized correctly.");
+			ok($("[data-filter-editor]").eq(4).find("input[data-localeid]").attr("placeholder") == $.ig.locale.bg.GridFiltering.onNullText, "Locale for input’s placeholder is not localized correctly.");
+
+			ok($("#grid_dd_UnitsInStock").find("li").eq(0).find("span[data-localeid]").text() == $.ig.locale.bg.GridFiltering.clearLabel, "Locale for filtering clear label is not localized correctly.");
+			ok($("#grid_dd_UnitsInStock").find("li").eq(1).find("span[data-localeid]").text() == $.ig.locale.bg.GridFiltering.equalsLabel, "Locale for filtering equals label is not localized correctly.");
+			ok($("#grid_dd_UnitsInStock").find("li").eq(2).find("span[data-localeid]").text() == $.ig.locale.bg.GridFiltering.doesNotEqualLabel, "Locale for filtering doesNotEqual label is not localized correctly.");
+			ok($("#grid_dd_UnitsInStock").find("li").eq(3).find("span[data-localeid]").text() == $.ig.locale.bg.GridFiltering.greaterThanLabel, "Locale for filtering greaterThan label is not localized correctly.");
+			ok($("#grid_dd_UnitsInStock").find("li").eq(4).find("span[data-localeid]").text() == $.ig.locale.bg.GridFiltering.lessThanLabel, "Locale for filtering lessThan label is not localized correctly.");
+			ok($("#grid_dd_UnitsInStock").find("li").eq(5).find("span[data-localeid]").text() == $.ig.locale.bg.GridFiltering.greaterThanOrEqualToLabel, "Locale for filtering greaterThanOrEqual label is not localized correctly.");
+			ok($("#grid_dd_UnitsInStock").find("li").eq(6).find("span[data-localeid]").text() == $.ig.locale.bg.GridFiltering.lessThanOrEqualToLabel, "Locale for filtering lessThanOrEqualTo label is not localized correctly.");
+
+			//test feature chooser
+			//ok($("#grid_featureChooser_headerButton_ProductID").attr("title") == $.ig.locale.bg.GridFeatureChooser.featureChooserTooltip);
+			//ok($("#grid_featurechooser_dd_li_ProductID_Summaries").attr("title") == $.ig.locale.bg.GridSummaries.featureChooserText);
+			//ok($("#grid_featurechooser_dd_li_ProductID_Filtering").attr("title") == $.ig.locale.bg.GridFiltering.featureChooserTextHide);
+			//ok($("#grid_featurechooser_dd_li_ProductID_MultipleSorting").attr("title") == $.ig.locale.bg.GridSorting.featureChooserText);
+			
+		});
+		test("Test igGrid GroupBy locales", 7, function () {
+			createGrid({
+				language: "bg",
+				features: [
+					{ name: "GroupBy", modalDialogAnimationDuration: 0 }
+				],
+			});
+			ok($("#grid_groupbyarea").find("span").text() == "Издърпайте колона до тук или изберете колони за да групирате", "GroupBy area is not localized correctly.");
+			$("#grid").igGridGroupBy("groupByColumn", "ProductID");
+			$("#grid").igGridGroupBy("openGroupByDialog");
+			ok($("#grid_groupby_modalDialog").children("div.ui-dialog-titlebar").find("span.ui-dialog-title").text() == $.ig.locale.bg.GridGroupBy.modalDialogCaptionText, "GroupBy modal dialog caption is not localized correctly.");
+			ok($("#grid_groupby_modalDialog").children("div.ui-dialog-titlebar").find("button span").text() == $.ig.locale.bg.GridGroupBy.modalDialogClearAllButtonLabel, "GroupBy modal dialog reset button is not localized correctly.");
+			ok($("#grid_groupby_modalDialog_content").find("button span").text() == $.ig.locale.bg.GridGroupBy.modalDialogCaptionButtonUngroup, "GroupBy modal dialog group/ungroup button is not localized correctly.");
+			ok($("#grid_groupby_modalDialog_content").find("span#grid_ProductID_groupbydialog_groupedcolumns_buttonascdesc").attr("title") == $.ig.locale.bg.GridGroupBy.modalDialogCaptionButtonAsc, "GroupBy modal dialog asc/desc button is not localized correctly.");
+			ok($("#grid_groupby_modalDialog_footer_buttonok_lbl").text() == $.ig.locale.bg.GridGroupBy.modalDialogButtonApplyText, "GroupBy modal dialog apply button is not localized correctly.");
+			ok($("#grid_groupby_modalDialog_footer_buttoncancel_lbl").text() == $.ig.locale.bg.GridGroupBy.modalDialogButtonCancelText, "GroupBy modal dialog cancel button is not localized correctly.");
+			$("#grid").igGridGroupBy("closeGroupByDialog");
+			$("#grid").igGridGroupBy("ungroupAll");
+		});
+		test("Test igGrid Paging locales", 6, function () {
+			createGrid({
+				language: "bg",
+				features: [
+					{ name: "Paging" }
+				],
+			});
+			ok($("#grid_pager").find("div.ui-iggrid-firstpage").attr("title") == $.ig.locale.bg.GridPaging.firstPageTooltip, "First page tooltip is not localized correctly.");
+			ok($("#grid_pager").find("div.ui-iggrid-prevpage").attr("title") == $.ig.locale.bg.GridPaging.prevPageTooltip, "Prev page tooltip is not localized correctly.");
+			ok($("#grid_pager").find("div.ui-iggrid-nextpage").attr("title") == $.ig.locale.bg.GridPaging.nextPageTooltip, "Next page tooltip is not localized correctly.");
+			ok($("#grid_pager").find("div.ui-iggrid-lastpage").attr("title") == $.ig.locale.bg.GridPaging.lastPageTooltip, "Last page tooltip is not localized correctly.");
+			ok($("#grid_container").find("div.ui-iggrid-results").find("span.ui-iggrid-pagesizelabel").eq(0).text() == $.ig.locale.bg.GridPaging.pageSizeDropDownLabel, "Paging size dropdown label is not localized correctly.");
+			ok($("#grid_container").find("div.ui-iggrid-results").find("span.ui-iggrid-pagesizelabel").eq(1).text() == $.ig.locale.bg.GridPaging.pageSizeDropDownTrailingLabel, "Paging size dropdown label is not localized correctly.");
+		});
+		test("Test igGrid Selection, RowSelectors localse", 1, function () {
+			createGrid({
+				language: "bg",
 				features: [
 					{ name: "Filtering" },
 					{ name: "GroupBy", modalDialogAnimationDuration: 0 },
@@ -163,135 +228,111 @@
 					{ name: "Updating" }
 				],
 			});
-			var locale = $.ig.locale.bg.Grid;
-			ok(locale, "The bg locale is loaded.");
-			$("#grid").igGrid("option", "language", "bg");
-
-			//test simple filtering locales
-			ok($("[data-filter-editor]").eq(0).find("input[data-localeid]").attr("placeholder") == $.ig.locale.bg.GridFiltering.equalsNullText);
-			ok($("[data-filter-editor]").eq(1).find("input[data-localeid]").attr("placeholder") == $.ig.locale.bg.GridFiltering.equalsNullText);
-			ok($("[data-filter-editor]").eq(2).find("input[data-localeid]").attr("placeholder") == $.ig.locale.bg.GridFiltering.containsNullText);
-			ok($("[data-filter-editor]").eq(3).find("input[data-localeid]").attr("placeholder") == $.ig.locale.bg.GridFiltering.equalsNullText);
-			ok($("[data-filter-editor]").eq(4).find("input[data-localeid]").attr("placeholder") == $.ig.locale.bg.GridFiltering.onNullText);
-
-			ok($("#grid_dd_UnitsInStock").find("li").eq(0).find("span[data-localeid]").text() == $.ig.locale.bg.GridFiltering.clearLabel);
-			ok($("#grid_dd_UnitsInStock").find("li").eq(1).find("span[data-localeid]").text() == $.ig.locale.bg.GridFiltering.equalsLabel);
-			ok($("#grid_dd_UnitsInStock").find("li").eq(2).find("span[data-localeid]").text() == $.ig.locale.bg.GridFiltering.doesNotEqualLabel);
-			ok($("#grid_dd_UnitsInStock").find("li").eq(3).find("span[data-localeid]").text() == $.ig.locale.bg.GridFiltering.greaterThanLabel);
-			ok($("#grid_dd_UnitsInStock").find("li").eq(4).find("span[data-localeid]").text() == $.ig.locale.bg.GridFiltering.lessThanLabel);
-			ok($("#grid_dd_UnitsInStock").find("li").eq(5).find("span[data-localeid]").text() == $.ig.locale.bg.GridFiltering.greaterThanOrEqualToLabel);
-			ok($("#grid_dd_UnitsInStock").find("li").eq(6).find("span[data-localeid]").text() == $.ig.locale.bg.GridFiltering.lessThanOrEqualToLabel);
-
-			//test groupby 
-			ok($("#grid_groupbyarea").find("span").text() == "Издърпайте колона до тук или изберете колони за да групирате");
-			$("#grid").igGridGroupBy("groupByColumn", "ProductID");
-			$("#grid").igGridGroupBy("openGroupByDialog");
-			ok($("#grid_groupby_modalDialog").children("div.ui-dialog-titlebar").find("span.ui-dialog-title").text() == $.ig.locale.bg.GridGroupBy.modalDialogCaptionText);
-			ok($("#grid_groupby_modalDialog").children("div.ui-dialog-titlebar").find("button span").text() == $.ig.locale.bg.GridGroupBy.modalDialogClearAllButtonLabel);
-			ok($("#grid_groupby_modalDialog_content").find("button span").text() == $.ig.locale.bg.GridGroupBy.modalDialogCaptionButtonUngroup);
-			ok($("#grid_groupby_modalDialog_content").find("span#grid_ProductID_groupbydialog_groupedcolumns_buttonascdesc").attr("title") == $.ig.locale.bg.GridGroupBy.modalDialogCaptionButtonAsc);
-			ok($("#grid_groupby_modalDialog_footer_buttonok_lbl").text() == $.ig.locale.bg.GridGroupBy.modalDialogButtonApplyText);
-			ok($("#grid_groupby_modalDialog_footer_buttoncancel_lbl").text() == $.ig.locale.bg.GridGroupBy.modalDialogButtonCancelText);
-			$("#grid").igGridGroupBy("closeGroupByDialog");
-			$("#grid").igGridGroupBy("ungroupAll");
-
-			//test paging
-			ok($("#grid_pager").find("div.ui-iggrid-firstpage").attr("title") == $.ig.locale.bg.GridPaging.firstPageTooltip);
-			ok($("#grid_pager").find("div.ui-iggrid-prevpage").attr("title") == $.ig.locale.bg.GridPaging.prevPageTooltip);
-			ok($("#grid_pager").find("div.ui-iggrid-nextpage").attr("title") == $.ig.locale.bg.GridPaging.nextPageTooltip);
-			ok($("#grid_pager").find("div.ui-iggrid-lastpage").attr("title") == $.ig.locale.bg.GridPaging.lastPageTooltip);
-			ok($("#grid_container").find("div.ui-iggrid-results").find("span.ui-iggrid-pagesizelabel").eq(0).text() == $.ig.locale.bg.GridPaging.pageSizeDropDownLabel);
-			ok($("#grid_container").find("div.ui-iggrid-results").find("span.ui-iggrid-pagesizelabel").eq(1).text() == $.ig.locale.bg.GridPaging.pageSizeDropDownTrailingLabel);
-
-			//test rowselectors
 			$("#grid_headers").find("[data-role='rs']").children().click();
-			ok($("#grid_select_all_overlay").text() == "Вие избрахте "+ $("#grid").igGrid("allRows").length +" записи. Избор на всички "+ $("#grid").data("igGrid").dataSource.data().length +" записи");
+			ok($("#grid_select_all_overlay").text() == "Вие избрахте "+ $("#grid").igGrid("allRows").length +" записи. Избор на всички "+ $("#grid").data("igGrid").dataSource.data().length +" записи", "RowSelectors overlay is not localized correctly.");
 			$("#grid").igGridSelection("clearSelection");
-
-			//test sorting
-			ok($("#grid_UnitsInStock").attr("title") == $.ig.locale.bg.GridSorting.unsortedColumnTooltip);
+		});
+		test("Test igGrid Sorting locales", 8, function () {
+			createGrid({
+				language: "bg",
+				features: [
+					{ name: "Sorting", mode : "multi", modalDialogAnimationDuration : 0 }
+				],
+			});
+			ok($("#grid_UnitsInStock").attr("title") == $.ig.locale.bg.GridSorting.unsortedColumnTooltip, "Tooltip on unsorted column is not localized correctly.");
 			$("#grid").igGridSorting("openMultipleSortingDialog");
-			ok($("#grid_multiplesorting_modalDialog").find("span.ui-dialog-title").text() == $.ig.locale.bg.GridSorting.modalDialogCaptionText);
-			ok($("#grid_multiplesorting_modalDialog_unsortedcolumns").find("[data-localeid]").eq(0).text() == $.ig.locale.bg.GridSorting.modalDialogSortByButtonText);
-			ok($("#grid_multiplesorting_modalDialog").find("div.ui-dialog-buttonset").children().eq(0).text() == $.ig.locale.bg.GridSorting.modalDialogButtonApplyText);
-			ok($("#grid_multiplesorting_modalDialog").find("div.ui-dialog-buttonset").children().eq(1).text() == $.ig.locale.bg.GridSorting.modalDialogButtonCancelText);
+			ok($("#grid_multiplesorting_modalDialog").find("span.ui-dialog-title").text() == $.ig.locale.bg.GridSorting.modalDialogCaptionText, "Sorting modal dialog caption is not localized correctly.");
+			ok($("#grid_multiplesorting_modalDialog_unsortedcolumns").find("[data-localeid]").eq(0).text() == $.ig.locale.bg.GridSorting.modalDialogSortByButtonText, "Sorting modal dialog sort button is not localized correctly.");
+			ok($("#grid_multiplesorting_modalDialog").find("div.ui-dialog-buttonset").children().eq(0).text() == $.ig.locale.bg.GridSorting.modalDialogButtonApplyText, "Sorting modal dialog apply button is not localized correctly.");
+			ok($("#grid_multiplesorting_modalDialog").find("div.ui-dialog-buttonset").children().eq(1).text() == $.ig.locale.bg.GridSorting.modalDialogButtonCancelText, "Sorting modal dialog cancel button is not localized correctly.");
 			$("#grid_ProductID_multiplesorting_unsorted_li").find("a").click();
-			ok($("#grid_ProductID_multiplesorting_modalDialog_sortedcolumns_buttonascdesc").attr("title") == $.ig.locale.bg.GridSorting.modalDialogCaptionButtonDesc);
-			ok($("#grid_ProductID_multiplesorting_modalDialog_sortedcolumns_buttonunsort").attr("title") == $.ig.locale.bg.GridSorting.modalDialogCaptionButtonUnsort);
-			ok($("#grid_sorting_modalDialog_reset_button").text() == $.ig.locale.bg.GridSorting.modalDialogResetButton);
-			$("#grid").igGridSorting("closeMultipleSortingDialog");
-
-			//test feature chooser
-			//ok($("#grid_featureChooser_headerButton_ProductID").attr("title") == $.ig.locale.bg.GridFeatureChooser.featureChooserTooltip);
-			//ok($("#grid_featurechooser_dd_li_ProductID_Summaries").attr("title") == $.ig.locale.bg.GridSummaries.featureChooserText);
-			//ok($("#grid_featurechooser_dd_li_ProductID_Filtering").attr("title") == $.ig.locale.bg.GridFiltering.featureChooserTextHide);
-			//ok($("#grid_featurechooser_dd_li_ProductID_MultipleSorting").attr("title") == $.ig.locale.bg.GridSorting.featureChooserText);
-			
-			//test summaries
+			ok($("#grid_ProductID_multiplesorting_modalDialog_sortedcolumns_buttonascdesc").attr("title") == $.ig.locale.bg.GridSorting.modalDialogCaptionButtonDesc, "Sorting modal dialog asc/desc button is not localized correctly.");
+			ok($("#grid_ProductID_multiplesorting_modalDialog_sortedcolumns_buttonunsort").attr("title") == $.ig.locale.bg.GridSorting.modalDialogCaptionButtonUnsort, "Sorting modal dialog clear sorting button is not localized correctly.");
+			ok($("#grid_sorting_modalDialog_reset_button").text() == $.ig.locale.bg.GridSorting.modalDialogResetButton, "Sorting modal dialog reset sorting button is not localized correctly.");
+			//$("#grid").igGridSorting("closeMultipleSortingDialog");
+		});
+		test("Test igGrid Summaries locales", 5, function () {
+			createGrid({
+				language: "bg",
+				features: [
+					{ name: "Summaries", dropDownDialogAnimationDuration: 0 }
+				],
+			});
 			var summarDialog = $("#grid_summaries_methods_dialog_ProductID");
-			//$("#grid").igGridSummaries("showHideDialog", summarDialog);
 
-			ok(summarDialog.find("label").eq(0).text() == $.ig.locale.bg.GridSummaries.defaultSummaryRowDisplayLabelCount);
-			ok(summarDialog.find("label").eq(1).text() == $.ig.locale.bg.GridSummaries.defaultSummaryRowDisplayLabelMin);
-			ok(summarDialog.find("label").eq(2).text() == $.ig.locale.bg.GridSummaries.defaultSummaryRowDisplayLabelMax);
-			ok(summarDialog.find("label").eq(3).text() == $.ig.locale.bg.GridSummaries.defaultSummaryRowDisplayLabelSum);
-			ok(summarDialog.find("label").eq(4).text() == $.ig.locale.bg.GridSummaries.defaultSummaryRowDisplayLabelAvg);
-			//$("#grid").igGridSummaries("showHideDialog", summarDialog);
-			
-			//test updating
-			ok($("#grid_headers").find("[data-add-row]").children("td").attr("title") == $.ig.locale.bg.GridUpdating.addRowTooltip);
-			ok($("#grid_updating_deletehover").attr("title") == $.ig.locale.bg.GridUpdating.deleteRowTooltip);
+			ok(summarDialog.find("label").eq(0).text() == $.ig.locale.bg.GridSummaries.defaultSummaryRowDisplayLabelCount, "Summaries count label is not localized correctly.");
+			ok(summarDialog.find("label").eq(1).text() == $.ig.locale.bg.GridSummaries.defaultSummaryRowDisplayLabelMin, "Summaries min label is not localized correctly.");
+			ok(summarDialog.find("label").eq(2).text() == $.ig.locale.bg.GridSummaries.defaultSummaryRowDisplayLabelMax, "Summaries max label is not localized correctly.");
+			ok(summarDialog.find("label").eq(3).text() == $.ig.locale.bg.GridSummaries.defaultSummaryRowDisplayLabelSum, "Summaries sum label is not localized correctly.");
+			ok(summarDialog.find("label").eq(4).text() == $.ig.locale.bg.GridSummaries.defaultSummaryRowDisplayLabelAvg, "Summaries avg label is not localized correctly.");
+		});
+		test("Test igGrid Updating locales", 4, function () {
+			createGrid({
+				language: "bg",
+				features: [
+					{ name: "Updating" }
+				],
+			});
+			ok($("#grid_headers").find("[data-add-row]").children("td").attr("title") == $.ig.locale.bg.GridUpdating.addRowTooltip, "Row adding tooltip is not localized correctly.");
+			ok($("#grid_updating_deletehover").attr("title") == $.ig.locale.bg.GridUpdating.deleteRowTooltip, "Row deleting tooltip is not localized correctly.");
 			$("#grid").igGridUpdating("startEdit", 1, "DateAdded");
-			ok($("#grid_updating_done").attr("title") == $.ig.locale.bg.GridUpdating.doneTooltip);
-			ok($("#grid_updating_cancel").attr("title") == $.ig.locale.bg.GridUpdating.cancelTooltip);
+			ok($("#grid_updating_done").attr("title") == $.ig.locale.bg.GridUpdating.doneTooltip, "Done button tooltip is not localized correctly.");
+			ok($("#grid_updating_cancel").attr("title") == $.ig.locale.bg.GridUpdating.cancelTooltip, "Cancel button tooltip is not localized corr.");
 			$("#grid").igGridUpdating("endEdit");
 		});
-		test("Test several igGrid features locales: Filtering, Hiding, ColumnMoving and ColumnFixing", 17, function () {
+		test("Test igGrid advanced Filtering locales", 4, function () {
 			createGrid({
 				language: "ja",
 				features: [
-					{ name: "Filtering", mode: "advanced" },
+					{ name: "Filtering", mode: "advanced" }
+				]
+			});			
+			ok($("#grid_container_dialog").find("span.ui-dialog-title").text() == $.ig.locale.ja.GridFiltering.filterDialogCaptionLabel, "Filtering modal dialog caption is not localized correctly.");
+			ok($("#grid_container_dialog_caption_button_container a").attr("title") == $.ig.locale.ja.GridFiltering.filterDialogCloseLabel, "Filtering modal dialog close button is not localie correctly.");
+			ok($("#grid_container_dialog_content").find("input[type=button]").val() == $.ig.locale.ja.GridFiltering.filterDialogAddLabel, "Filteing modal dialog add button label is not localized correctly.");
+			ok($("#grid_container_afd_clearall_lbl").text() == $.ig.locale.ja.GridFiltering.filterDialogClearAllLabel, "Filtering modal dialog clear all button is not localized correctly.");
+			
+		});
+		test("Test igGrid Hiding, ColumnMoving locales", 11, function () {
+			createGrid({
+				language: "ja",
+				features: [
 					{ name: "Hiding" },
-					{ name: "ColumnMoving" },
-					{ name: "ColumnFixing" }
+					{ name: "ColumnMoving" }
 				]
 			});
-			
 			$("#grid_featureChooser_headerButton_ProductDescription").mousedown();
-			ok($("#grid_featurechooser_dd_li_ProductDescription_Hiding").attr("title") == $.ig.locale.ja.GridHiding.columnHideText);
-			ok($("#grid_hiding_modalDialog").find("span.ui-dialog-title").text() == $.ig.locale.ja.GridHiding.columnChooserCaptionLabel);
+			ok($("#grid_featurechooser_dd_li_ProductDescription_Hiding").attr("title") == $.ig.locale.ja.GridHiding.columnHideText, "Hiding button in feature chooser is not localized correctly.");
+			ok($("#grid_hiding_modalDialog").find("span.ui-dialog-title").text() == $.ig.locale.ja.GridHiding.columnChooserCaptionLabel, "Hiding modal dialog caption is not localized correctly.");
 			$("#grid").igGridHiding("showColumnChooser");
-			//test hiding
+
 			$("#grid_ProductID_columnchooser_li a").click();
-			ok($("#grid_ProductID_columnchooser_li a").text() == $.ig.locale.ja.GridHiding.columnChooserShowText);
-			ok($("#grid_hiding_modalDialog_reset_button").text() == $.ig.locale.ja.GridHiding.columnChooserResetButtonLabel);
-			ok($("#grid_hiding_modalDialog_footer_buttonok").text() == $.ig.locale.ja.GridHiding.columnChooserButtonApplyText);
-			ok($("#grid_hiding_modalDialog_footer_buttoncancel").text() == $.ig.locale.ja.GridHiding.columnChooserButtonCancelText);
+			ok($("#grid_ProductID_columnchooser_li a").text() == $.ig.locale.ja.GridHiding.columnChooserShowText, "Hiding modal dialog show button text is not localized correctly.");
+			ok($("#grid_hiding_modalDialog_reset_button").text() == $.ig.locale.ja.GridHiding.columnChooserResetButtonLabel, "Hiding modal dialog reset button text is not localized correctly.");
+			ok($("#grid_hiding_modalDialog_footer_buttonok").text() == $.ig.locale.ja.GridHiding.columnChooserButtonApplyText, "Hiding modal dialog apply button text is not localized correctly.");
+			ok($("#grid_hiding_modalDialog_footer_buttoncancel").text() == $.ig.locale.ja.GridHiding.columnChooserButtonCancelText, "Hiding modal dialog cancel button text is not localized correctly.");
 			
 			//open another fc
 			$("#grid_featureChooser_headerButton_UnitPrice").mousedown();
-			//test moving
-			ok($("#grid_featurechooser_dd_li_UnitPrice_ColumnMovingDropDown").text() == $.ig.locale.ja.ColumnMoving.featureChooserSubmenuText);
+
+			ok($("#grid_featurechooser_dd_li_UnitPrice_ColumnMovingDropDown").text() == $.ig.locale.ja.ColumnMoving.featureChooserSubmenuText, "Moving button in feature chooser is not localized correctly.");
 			//open moving dialog
 			$("#grid_featurechooser_dd_li_UnitPrice_ColumnMovingDialog").mousedown();
-			ok($("#grid_moving_movingDialog").find("span.ui-dialog-title").text() == $.ig.locale.ja.ColumnMoving.movingDialogCaptionText);
-			ok($("#grid_moving_movingDialog_closeButton").attr("title") == $.ig.locale.ja.ColumnMoving.movingDialogCloseButtonTitle);
-			ok($("#grid_moving_dialog_UnitPrice_up").attr("title") == $.ig.locale.ja.ColumnMoving.movingDialogCaptionButtonAsc);
-			ok($("#grid_moving_dialog_UnitPrice_down").attr("title") == $.ig.locale.ja.ColumnMoving.movingDialogCaptionButtonDesc);
-			
-			//open another fc for ProductID
-			$("#grid_featureChooser_headerButton_ProductID").mousedown();
-			//test fixing
-			ok($("#grid_featurechooser_dd_li_ProductID_ColumnFixing").attr("title") == $.ig.locale.ja.ColumnFixing.featureChooserTextFixedColumn);
+			ok($("#grid_moving_movingDialog").find("span.ui-dialog-title").text() == $.ig.locale.ja.ColumnMoving.movingDialogCaptionText, "Moving modal dialog caption is not localized correctly.");
+			ok($("#grid_moving_movingDialog_closeButton").attr("title") == $.ig.locale.ja.ColumnMoving.movingDialogCloseButtonTitle, "Moving modal dialog close button text is not localized correctly.");
+			ok($("#grid_moving_dialog_UnitPrice_up").attr("title") == $.ig.locale.ja.ColumnMoving.movingDialogCaptionButtonAsc, "Moving dialog up/down button is not localized correctly.");
+			ok($("#grid_moving_dialog_UnitPrice_down").attr("title") == $.ig.locale.ja.ColumnMoving.movingDialogCaptionButtonDesc, "Moving dialog up/down button is not localized correctly.");
+		});
+		test("Test ColumnFixing locales", 2, function () {
+			createGrid({
+				language: "ja",
+				features: [
+					{ name: "ColumnFixing" }
+				]
+			});	
+			ok($("#grid_header_cell_fixing_ProductID").attr("title") == $.ig.locale.ja.ColumnFixing.headerFixButtonText, "Fix icon tootlip is not localized correctly.");
 			$("#grid").igGridColumnFixing("fixColumn", "ProductID");
-			ok($("#grid_featurechooser_dd_li_ProductID_ColumnFixing").attr("title") == $.ig.locale.ja.ColumnFixing.featureChooserTextUnfixedColumn);
-			
-			//test advanced filtering
-			ok($("#grid_container_dialog").find("span.ui-dialog-title").text() == $.ig.locale.ja.GridFiltering.filterDialogCaptionLabel);
-			ok($("#grid_container_dialog_caption_button_container a").attr("title") == $.ig.locale.ja.GridFiltering.filterDialogCloseLabel);
-			ok($("#grid_container_dialog_content").find("input[type=button]").val() == $.ig.locale.ja.GridFiltering.filterDialogAddLabel);
-			ok($("#grid_container_afd_clearall_lbl").text() == $.ig.locale.ja.GridFiltering.filterDialogClearAllLabel);
-			
+			ok($("#grid_header_cell_fixing_ProductID").attr("title") == $.ig.locale.ja.ColumnFixing.headerUnfixButtonText, "Fix icon tooltip is not localized correctly.");
 		});
 		test("Test MultiColumnHeaders and AppendRowsOnDemand features locales", 2, function () {
 			createGrid({
@@ -317,9 +358,9 @@
 				]
 			});
 			//test APD
-			ok($("#grid_loadMoreButton").val() == $.ig.locale.ja.GridAppendRowsOnDemand.loadMoreDataButtonText);
+			ok($("#grid_loadMoreButton").val() == $.ig.locale.ja.GridAppendRowsOnDemand.loadMoreDataButtonText, "AppendRowsOnDemand button is not localized correctly.");
 			//test MCH collapsed tooltip
-			ok($("[data-expanded-state='false']").attr("title") == $.ig.locale.ja.igGridMultiColumnHeaders.collapsedColumnIconTooltip);
+			ok($("[data-expanded-state='false']").attr("title") == $.ig.locale.ja.igGridMultiColumnHeaders.collapsedColumnIconTooltip, "MCH expand/collapse tooltip is not localized correctly.");
 		});
 	</script>
 	<style type="text/css">

@@ -176,25 +176,25 @@
 			});
 			//test expand/collapes button tooltips
 			$("#tgrid").igTreeGrid("collapseRow", 0);
-			ok($("td[aria-describedby=tgrid_employeeID]").find("span[data-expand-button]").eq(0).attr("title") == $.ig.locale.bg.Grid.expandTooltip);
+			ok($("td[aria-describedby=tgrid_employeeID]").find("span[data-expand-button]").eq(0).attr("title") == $.ig.locale.bg.Grid.expandTooltip, "Expand/collapse tooltip is not localized correctly.");
 			$("#tgrid").igTreeGrid("expandRow", 0);
-			ok($("td[aria-describedby=tgrid_employeeID]").find("span[data-expand-button]").eq(0).attr("title") == $.ig.locale.bg.Grid.collapseTooltip);
+			ok($("td[aria-describedby=tgrid_employeeID]").find("span[data-expand-button]").eq(0).attr("title") == $.ig.locale.bg.Grid.collapseTooltip, "Expand/collapse tooltip is not localized correctly.");
 			$("#tgrid").one("igtreegridpagingcontextrowrendered", function (evt, ui) {
-				ok($("[data-treegrid-contextrow]").find("span.ui-igtreegrid-contextrow-content").attr("title") == $.ig.locale.bg.TreeGridPaging.contextRowRootText);
+				ok($("[data-treegrid-contextrow]").find("span.ui-igtreegrid-contextrow-content").attr("title") == $.ig.locale.bg.TreeGridPaging.contextRowRootText, "Paging context row text is not localized correctly.");
 				start();
 			});
 			//test paging
 			$("#tgrid").igTreeGridPaging("pageIndex", 1);
 			$("#tgrid").igTreeGridPaging("pageIndex", 0);
 			//test updating
-			ok($("[data-add-row] td").attr("title") == $.ig.locale.bg.GridUpdating.addRowTooltip);
-			ok($("#tgrid_updating_add_child_hover").attr("title") == $.ig.locale.bg.GridUpdating.addChildTooltip);
+			ok($("[data-add-row] td").attr("title") == $.ig.locale.bg.GridUpdating.addRowTooltip, "Row adding tooltip is not localized correctly.");
+			ok($("#tgrid_updating_add_child_hover").attr("title") == $.ig.locale.bg.GridUpdating.addChildTooltip, "Child row adding is not localized correctly.");
 			$("#tgrid_dd_employeeID_button").click();
 			
 			//test advanced filtering
-			ok($("#tgrid_container_dialog").find("div.ui-dialog-titlebar").text() == $.ig.locale.bg.GridFiltering.filterDialogCaptionLabel);
-			ok($("#grid_container_dialog_content").find("div.ui-iggrid-filterdialogaddcondition").children("span").eq(0).text() == $.ig.locale.bg.GridFiltering.filterDialogConditionLabel1);
-			ok($("#grid_container_dialog_content").find("div.ui-iggrid-filterdialogaddcondition").children("span").eq(1).text() == $.ig.locale.bg.GridFiltering.filterDialogConditionLabel2);
+			ok($("#tgrid_container_dialog").find("div.ui-dialog-titlebar").text() == $.ig.locale.bg.GridFiltering.filterDialogCaptionLabel, "Filtering dialog caption is not localized correctly.");
+			ok($("#grid_container_dialog_content").find("div.ui-iggrid-filterdialogaddcondition").children("span").eq(0).text() == $.ig.locale.bg.GridFiltering.filterDialogConditionLabel1, "Filtering dialog condition1 label text is not localized correctly.");
+			ok($("#grid_container_dialog_content").find("div.ui-iggrid-filterdialogaddcondition").children("span").eq(1).text() == $.ig.locale.bg.GridFiltering.filterDialogConditionLabel2, "Filtering dialog condition2 label text is not localized correctly.");
 			stop();
 		});
 	</script>

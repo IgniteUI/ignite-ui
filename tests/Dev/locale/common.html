@@ -204,13 +204,13 @@
 				]
 			});
 			$.ig.util.changeGlobalLanguage("ja");
-			ok($("#grid_headers").find("[data-add-row]").children("td").attr("title") == $.ig.locale.ja.GridUpdating.addRowTooltip);
+			ok($("#grid_headers").find("[data-add-row]").children("td").attr("title") == $.ig.locale.ja.GridUpdating.addRowTooltip, "Grid row adding tooltip is not localized correctly.");
 			$("#tgrid").igTreeGrid("collapseRow", 0);
-			ok($("td[aria-describedby=tgrid_employeeID]").find("span[data-expand-button]").eq(0).attr("title") == $.ig.locale.ja.Grid.expandTooltip);
+			ok($("td[aria-describedby=tgrid_employeeID]").find("span[data-expand-button]").eq(0).attr("title") == $.ig.locale.ja.Grid.expandTooltip, "Treegrid expand/collapse tooltip is not localized correctly.");
 			$("#tgrid").igTreeGrid("expandRow", 0);
-			ok($("td[aria-describedby=tgrid_employeeID]").find("span[data-expand-button]").eq(0).attr("title") == $.ig.locale.ja.Grid.collapseTooltip);
-			ok($("#tgrid_container").find("[data-add-row] td").attr("title") == $.ig.locale.ja.GridUpdating.addRowTooltip);
-			ok($("#hgrid").find("tr[data-id='1']").find("[data-toggle-button]").attr("title") == $.ig.locale.ja.HierarchicalGrid.expandTooltip);
+			ok($("td[aria-describedby=tgrid_employeeID]").find("span[data-expand-button]").eq(0).attr("title") == $.ig.locale.ja.Grid.collapseTooltip, "Treegrid expand/collapse tooltip is not localized correctly.");
+			ok($("#tgrid_container").find("[data-add-row] td").attr("title") == $.ig.locale.ja.GridUpdating.addRowTooltip, "TreeGrid row adding tooltip is not localized correctly.");
+			ok($("#hgrid").find("tr[data-id='1']").find("[data-toggle-button]").attr("title") == $.ig.locale.ja.HierarchicalGrid.expandTooltip, "HierarchicalGrid expand/collapse tooltip is not localized correctly.");
 		});
 	</script>
 	<style type="text/css">
