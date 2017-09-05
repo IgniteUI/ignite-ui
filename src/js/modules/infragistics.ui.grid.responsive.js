@@ -1094,8 +1094,8 @@
 				if (alt) {
 					str += " class=\"" + this.grid.css.recordAltClass + "\"";
 				}
-				if (key !== undefined && key !== null && data[key] !== null && data[key] !== undefined) {
-					str += " data-id=\"" + data[key] + "\"";
+				if (key !== undefined && key !== null && data[ key ] !== null && data[ key ] !== undefined) {
+					str += " data-id=\"" + data[ key ] + "\"";
 				}
 				str += " data-col-key=\"" + vc[ i ].key + "\"";
 				str += "><td>";
