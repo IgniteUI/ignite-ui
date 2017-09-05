@@ -561,7 +561,9 @@
     <Compile Include="Barcode\QRCodeBarcode.cs" />
     <Compile Include="Barcode\XamBarcode.cs" />
     <Compile Include="Barcode\XamBarcodeModel.cs" />
-    <Compile Include="Barcode\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Barcode\Generated\**">
+    	<Link>Barcode\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="BulletGraph\BulletGraph.cs" />
     <Compile Include="BulletGraph\BulletGraphModel.cs" />
     <Compile Include="BulletGraph\BulletGraphRenderer.cs" />
@@ -571,7 +573,9 @@
     <Compile Include="CategoryChart\CategoryChartEnums.cs" />
     <Compile Include="CategoryChart\CategoryChartModel.cs" />
     <Compile Include="CategoryChart\CategoryChartRenderer.cs" />
-    <Compile Include="CategoryChart\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\CategoryChart\Generated\**">
+    	<Link>CategoryChart\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="CategoryChart\CategoryChartExtensions.cs" />
     <Compile Include="Chart\AnchoredCategorySeries.cs" />
     <Compile Include="Chart\AnchoredRadialSeries.cs" />
@@ -581,7 +585,9 @@
     <Compile Include="Chart\BubbleSeries.cs" />
     <Compile Include="Chart\BubbleSeriesModel.cs" />
     <Compile Include="Chart\CanvasRectModel.cs" />
-    <Compile Include="Chart\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Chart\Generated\**">
+    	<Link>Chart\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="Chart\Brush\ColorStop.cs" />
     <Compile Include="Chart\Brush\ColorStopModel.cs" />
     <Compile Include="Chart\Brush\Brush.cs" />
@@ -681,7 +687,9 @@
     <Compile Include="DoughnutChart\DoughnutChartExtensions.cs" />
     <Compile Include="DoughnutChart\DoughnutChartModel.cs" />
     <Compile Include="DoughnutChart\DoughnutChartRenderer.cs" />
-    <Compile Include="DoughnutChart\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\DoughnutChart\Generated\**">
+    	<Link>DoughnutChart\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="DoughnutChart\HierarchicalRingSeries.cs" />
     <Compile Include="DoughnutChart\HierarchicalRingSeriesModel.cs" />
     <Compile Include="DoughnutChart\RingSeries.cs" />
@@ -701,8 +709,12 @@
     <Compile Include="FunnelChart\FunnelChartExtensions.cs" />
     <Compile Include="FunnelChart\FunnelChartModel.cs" />
     <Compile Include="FunnelChart\FunnelChartRenderer.cs" />
-    <Compile Include="FunnelChart\Generated\**" />
-    <Compile Include="Gauge\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\FunnelChart\Generated\**">
+    	<Link>FunnelChart\Generated\%(FileName)</Link>
+    </Compile>
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Gauge\Generated\**">
+    	<Link>Gauge\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="Gauge\RadialGauge.cs" />
     <Compile Include="Gauge\RadialGaugeClientEvents.cs" />
     <Compile Include="Gauge\RadialGaugeEnums.cs" />
@@ -952,7 +964,9 @@
     <Compile Include="Map\ValueResolver\ContourValueResolverBuilder.cs" />
     <Compile Include="Map\ValueResolver\LinearContourValueResolver.cs" />
     <Compile Include="Map\ValueResolver\LinearContourValueResolverModel.cs" />
-    <Compile Include="Map\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Map\Generated\**">
+    	<Link>Map\Generated\%(FileName)</Link>
+    </Compile>
 	<Compile Include="Notifier\NotifierClientEvents.cs" />
     <Compile Include="Notifier\NotifierEnums.cs" />
     <Compile Include="Notifier\NotifierExtensions.cs" />
@@ -1028,7 +1042,9 @@
     <Compile Include="Popover\PopoverModel.cs" />
     <Compile Include="Popover\PopoverRenderer.cs" />
     <Compile Include="Popover\PopoverWrapper.cs" />
-    <Compile Include="RadialMenu\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\RadialMenu\Generated\**">
+    	<Link>RadialMenu\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="RadialMenu\RadialMenu.cs" />
     <Compile Include="RadialMenu\RadialMenuClientEvents.cs" />
     <Compile Include="RadialMenu\RadialMenuColorItemBase.cs" />
@@ -1050,7 +1066,9 @@
     <Compile Include="RadialMenu\RadialMenuRenderer.cs" />
     <Compile Include="Rating\RatingClientEvents.cs" />
     <Compile Include="Sparkline\SparklineClientEvents.cs" />
-    <Compile Include="Sparkline\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Sparkline\Generated\**">
+    	<Link>Sparkline\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="Sparkline\SparklineExtensions.cs" />
     <Compile Include="Sparkline\SparklineRenderer.cs" />
     <Compile Include="Sparkline\Sparkline.cs" />
