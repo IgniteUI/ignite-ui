@@ -86,6 +86,9 @@
 			);
 			$.ui.igGridSorting.prototype._create.apply(this, arguments);
 		},
+		changeLocale:function() {
+			this._superApply(arguments);
+		},
 		isColumnSorted: function (columnKey) {
 			/* returns whether a column with the specified columnKey is sorted(taken from the data source sorting expressions)
 			```
@@ -111,7 +114,7 @@
 			$(".selector").igTreeGridSorting("destroy");
 		```
 		*/
-			$.ui.igGridSorting.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGridSorting.prototype.widgetName);
 		},
 		_injectGrid: function (gridInstance, isRebind) {
