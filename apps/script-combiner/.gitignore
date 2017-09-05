@@ -251,3 +251,11 @@ paket-files/
 # JetBrains Rider
 .idea/
 *.sln.iml
+/ScriptCombiner/Views/Shared/_TopMenu.cshtml
+/ScriptCombiner/Views/Shared/_MasterLayout.cshtml
+/ScriptCombiner/Views/Shared/_HeaderSecondary.cshtml
+/ScriptCombiner/Views/Shared/_Header.cshtml
+/ScriptCombiner/Views/Shared/_HamburgerMenu.cshtml
+/ScriptCombiner/Views/Shared/_GA.cshtml
+/ScriptCombiner/Views/Shared/_Footer.cshtml
+/ScriptCombiner/Views/Shared/_CodeViewer.cshtml
