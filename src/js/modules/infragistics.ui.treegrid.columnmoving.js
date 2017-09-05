@@ -57,7 +57,7 @@
 			$(".selector").%%WidgetName%%("destroy");
 		```
 		*/
-			$.ui.igGridColumnMoving.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGridColumnMoving.prototype.widgetName);
 		},
 		_injectGrid: function (grid, isRebind) {

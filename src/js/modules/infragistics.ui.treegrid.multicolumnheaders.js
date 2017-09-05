@@ -58,7 +58,7 @@
 			$(".selector").%%WidgetName%%("destroy");
 		```
 		*/
-			$.ui.igGridMultiColumnHeaders.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGridMultiColumnHeaders.prototype.widgetName);
 		},
 		_injectGrid: function () {

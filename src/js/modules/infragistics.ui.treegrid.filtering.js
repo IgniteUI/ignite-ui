@@ -214,7 +214,7 @@
 			$(".selector").igTreeGridFiltering("destroy");
 		```
 		*/
-			$.ui.igGridFiltering.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGridFiltering.prototype.widgetName);
 		},
 		_injectGrid: function (gridInstance, isRebind) {

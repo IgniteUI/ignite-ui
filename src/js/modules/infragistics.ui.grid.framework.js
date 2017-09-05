@@ -2220,13 +2220,13 @@
 			if (!dataRecords.length) {
 				return;
 			}
+			this._setOptionsForFeatures({
+				regional: this.options.regional
+			});
 			this._getAllFormattedColumns()
 				.forEach(function (column) {
 				this._renderColumnData(column.key, dataRecords);
 			}, this);
-			this._setOptionsForFeatures({
-				regional: this.options.regional
-			});
 		},
 		_changeLanguage: function (language) {
 			this.options.language = language;
@@ -3507,8 +3507,8 @@
 			for (x = col.rowIndex; x <= totalHeight; x++) {
 				for (y = col.columnIndex; y <= totalWidth; y++) {
 					if (t[ x ][ y ]) {
-						throw new Error($.ig.Grid.locale
-							.multiRowLayoutColumnError.replace("{key1}", col.key).replace("{key2}", t[ x ][ y ]));
+						throw new Error(this._getLocaleValue("multiRowLayoutColumnError")
+							.replace("{key1}", col.key).replace("{key2}", t[ x ][ y ]));
 					}
 					t[ x ][ y ] = col.key;
 				}
@@ -11948,7 +11948,7 @@
 					displayStyle,
 					col.headerText,
 					this.options.tabIndex,
-					$.ig.regional[ col.regional || this.options.regional ]
+					col.regional || this.options.regional
 				);
 			}
 			/* L.A. 24 October 2012 - Fixing bug #125387 Boolean value
