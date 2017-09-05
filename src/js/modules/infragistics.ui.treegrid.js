@@ -1837,6 +1837,7 @@
 				if (this.element.data(widgetTreeGrid)) {
 					this.element[ widgetTreeGrid ]("destroy");
 				}
+				featureObject.language = this.options.language;
 				/* instantiate widget */
 				this.element[ widgetTreeGrid ](featureObject);
 				this.element.data(widgetTreeGrid)._injectGrid(this);
