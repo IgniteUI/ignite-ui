@@ -859,7 +859,8 @@
 														{
 															//	Set a custom function to calculate the difference between
 															//	the minimum and the maximum values in the group
-															summaryFunction: function(data, dataType) {
+															//	The fullData contains the data for all records inside the group
+															summaryFunction: function(data, dataType, fullData) {
 																var valuesList = data.array, min = valuesList[0], max = valuesList[0];
 																for(i = 1; i < valuesList.length; i++) {
 																	if(valuesList[i] < min)	min = valuesList[i];
@@ -1909,7 +1910,7 @@
 		_unregisterWidget: $.noop,
 		/* // change locale */
 		/* change regional */
-		_changeRegional: function () {
+		changeRegional: function () {
 			var html;
 
 			// TO DO: re-render ONLY grouby and group-by summary records
@@ -2886,7 +2887,7 @@
 				if (self.options.type === "remote" && (col.unboundDS === true || col.unbound === true)) {
 					return true;
 				}
-				cs = self._findColumnSetting(col.key);
+				cs = self._getColumnSettingByKey(col.key);
 				if (!cs || cs.allowGrouping) {
 					self._renderDialogUngroupedColumn(col, layout);
 				}
@@ -3264,7 +3265,7 @@
 			}
 			/* take all TH elements and attach draggable to them individually
 			 take the column key and check if the column is allowed to participate in grouping */
-			cs = this._findColumnSetting(args.columnKey);
+			cs = this._getColumnSettingByKey(args.columnKey);
 			/* M.H. 22 June 2015 Fix for bug 190689: On Ie8 when the feature chooser is enabled the header spans for two rows- one with the text and another for the feature chooser icon
 			 in IE8 width 100 causes the header spans for 2 rows*/
 			if (!$.ig.util.isIE || $.ig.util.browserVersion >= 9) {
@@ -3346,7 +3347,7 @@
 				}
 			}
 		},
-		_findColumnSetting: function (key) {
+		_getColumnSettingByKey: function (key) {
 			var i;
 			for (i = 0; i < this.options.columnSettings.length; i++) {
 				if (this.options.columnSettings[ i ].columnKey === key) {
@@ -5585,7 +5586,8 @@
 		},
 		_initGroupSummaries: function () {
 			var i, j, noSummaries, columnRes, colSettings,
-				summariesRes = [];
+				summariesRes = [],
+				ds = this.grid.dataSource;
 
 			noSummaries = this._generateSummariesSettings();
 			if (noSummaries) {
@@ -5613,8 +5615,12 @@
 				summariesRes.push(columnRes);
 			}
 
-			this.grid.dataSource.settings.groupby.summaries = summariesRes;
-			this.grid.dataSource.settings.groupby.summariesPosition = this.options.groupSummariesPosition;
+			ds.settings.groupby.summaries = summariesRes;
+			ds.settings.groupby.summariesPosition = this.options.groupSummariesPosition;
+			if (this.grid.options.autoGenerateColumns) {
+				ds._generateGroupByData(ds._filter ? ds._filteredData : ds._data,
+					ds.settings.sorting.expressions);
+			}
 		},
 		_injectGrid: function (gridInstance) {
 			var i, gc, gcsort, s, root = null, orderedGrouped = null, layoutGrouped = null;

@@ -31,7 +31,7 @@
 	<!--JS Debug-->
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
-	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.jquerydeferred.js"></script>
+	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.util.jquerydeferred.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
@@ -621,24 +621,24 @@
 					
 				setTimeout(function () {
 					setTimeout(function () {
-						var $trs = getRows();
+						var $trs = getRows(), $scrollCont = $("#grid_scrollContainer");
 						equal(getRowSelectorIndex($trs.eq(1)), 1, "Test row index of first data row");
 						//start scrolling until bottom
 						var intertval = setInterval(function () {
+							if (Math.abs(($scrollCont.scrollTop() + $scrollCont.height()) - $scrollCont.find("div").height()) < 5) {
+								start();
+								clearInterval(intertval);
+								$trs = getRows();
+								equal(getRowSelectorIndex($trs.last()), 80, "Test id of last data row after scrolling to the bottom");
+								filter("ExtendedPrice", "greaterThan", 2400);
+								$trs = getRows();
+								ok(getRowSelectorIndex($trs.eq(1)) === 1 &&
+									getRowSelectorIndex($trs.last()) === 2,
+									"Test indexes of the row selectors when Extended price is greater than 2400");								
+								}
 							var evt = jQuery.Event("wheel", { originalEvent: { deltaX: 0, deltaY: 1 }, isSimulated: true });
 							$("#grid_displayContainer").trigger(evt);
-						}, 1);
-						setTimeout(function () {
-							start();
-							clearInterval(intertval);
-							$trs = getRows();
-							equal(getRowSelectorIndex($trs.last()), 80, "Test id of last data row after scrolling to the bottom");
-							filter("ExtendedPrice", "greaterThan", 2400);
-							$trs = getRows();
-							ok(getRowSelectorIndex($trs.eq(1)) === 1 &&
-								getRowSelectorIndex($trs.last()) === 2,
-								"Test indexes of the row selectors when Extended price is greater than 2400");
-						}, 1500);
+						}, 10);
 					}, 400);
 				}, 500);
 			});

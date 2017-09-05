@@ -2360,7 +2360,7 @@
 			return true;
 		},
 		_isColumnGroupable: function (col) {
-			var gbColumnSetting = this._groupBy._findColumnSetting(this._getIdOfTh(col));
+			var gbColumnSetting = this._groupBy._getColumnSettingByKey(this._getIdOfTh(col));
 			return gbColumnSetting && gbColumnSetting.allowGrouping;
 		},
 		_getIdOfTh: function (th) {
