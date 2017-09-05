@@ -337,7 +337,7 @@
 				$(".selector").igTreeGridPaging("destroy");
 			```
 			*/
-			$.ui.igGridPaging.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGridPaging.prototype.widgetName);
 		},
 		_dataRendered: function () {

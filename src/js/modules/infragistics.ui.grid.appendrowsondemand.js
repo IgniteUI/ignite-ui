@@ -412,7 +412,7 @@
 			/* options that are supported:
 			 start by throwing an error for the options that aren't supported */
 			if (key === "defaultChunkIndex") {
-				throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", key));
+				throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
 			}
 			if (key === "currentChunkIndex" || key === "chunkSize") {
 				this._keepCurrentChunkIndex = true;

@@ -788,7 +788,7 @@
 		*/
 			this._detachEvents();
 			this._removeAddChildButton();
-			$.ui.igGridUpdating.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGridUpdating.prototype.widgetName);
 		},
 		_injectGrid: function (grid, isRebind) {

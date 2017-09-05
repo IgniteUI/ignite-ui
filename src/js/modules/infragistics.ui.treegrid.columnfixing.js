@@ -209,7 +209,7 @@
 			$(".selector").%%WidgetName%%("destroy");
 		```
 		*/
-			$.ui.igGridColumnFixing.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGridColumnFixing.prototype.widgetName);
 		},
 		_injectGrid: function (grid, isRebind) {

@@ -2534,8 +2534,9 @@
 			return this;
 		},
 		changeRegional: function () {
-			 var regional = this.grid.options.regional, key;
-			 if (this._editors) {
+			var regional = this.grid.options.regional, key;
+			this._stopEditing();
+			if (this._editors) {
 				/*update editors regional. If the column's have specific regional set the grid global regional setting should not affect them.*/
 				for (key in this._editors) {
 					if (this._editors.hasOwnProperty(key) &&
