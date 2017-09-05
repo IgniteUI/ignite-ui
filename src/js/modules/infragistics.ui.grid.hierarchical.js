@@ -247,34 +247,34 @@
 				/* type="string" Specifies the default tooltip applied to an expand column cell, that is currently collapsed.
 				```
 				//Initialize
-				$(".selector").igHierarchicalGrid({
+				$(".selector").%%WidgetName%%({
 					locale: {
 						expandTooltip: "Expand"
 					}
 				});
 
 				//	Get
-				var text = $(".selector").igHierarchicalGrid("option", "locale").expandTooltip;
+				var text = $(".selector").%%WidgetName%%("option", "locale").expandTooltip;
 
 				//	Set
-				$(".selector").igHierarchicalGrid("option", "locale", { expandTooltip: "Expand" });
+				$(".selector").%%WidgetName%%("option", "locale", { expandTooltip: "Expand" });
 				```
 				*/
 				expandTooltip: undefined,
 				/* type="string" Specifies the default tooltip applied to an expand column cell, that is currently expanded.
 				```
 				//Initialize
-				$(".selector").igHierarchicalGrid({
+				$(".selector").%%WidgetName%%({
 					locale: {
 						collapseTooltip: "Collapse"
 					}
 				});
 
 				//	Get
-				var text = $(".selector").igHierarchicalGrid("option", "locale").collapseTooltip;
+				var text = $(".selector").%%WidgetName%%("option", "locale").collapseTooltip;
 
 				//	Set
-				$(".selector").igHierarchicalGrid("option", "locale", { collapseTooltip: "Collapse" });
+				$(".selector").%%WidgetName%%("option", "locale", { collapseTooltip: "Collapse" });
 				```
 				*/
 				collapseTooltip: undefined

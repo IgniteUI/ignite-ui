@@ -270,7 +270,7 @@
 				/* type="string" Selected records text for the select/deselect all overlay.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "RowSelectors",
 						locale: {
@@ -280,17 +280,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridRowSelectors("option", "locale").selectedRecordsText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").selectedRecordsText;
 
 				//	Set
-				$(".selector").igGridRowSelectors("option", "locale", { selectedRecordsText: "You have selected ${checked} records." });
+				$(".selector").%%WidgetName%%("option", "locale", { selectedRecordsText: "You have selected ${checked} records." });
 				```
 				*/
 				selectedRecordsText: undefined,
 				/* type="string" Deselected records text for the select/deselect all overlay.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "RowSelectors",
 						locale: {
@@ -300,17 +300,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridRowSelectors("option", "locale").deselectedRecordsText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").deselectedRecordsText;
 
 				//	Set
-				$(".selector").igGridRowSelectors("option", "locale", { deselectedRecordsText: "You have deselected ${unchecked} records." });
+				$(".selector").%%WidgetName%%("option", "locale", { deselectedRecordsText: "You have deselected ${unchecked} records." });
 				```
 				*/
 				deselectedRecordsText: undefined,
 				/* type="string" Select all text for the select/deselect all overlay.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "RowSelectors",
 						locale: {
@@ -320,17 +320,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridRowSelectors("option", "locale").selectAllText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").selectAllText;
 
 				//	Set
-				$(".selector").igGridRowSelectors("option", "locale", { selectAllText: "Select all ${totalRecordsCount} records."});
+				$(".selector").%%WidgetName%%("option", "locale", { selectAllText: "Select all ${totalRecordsCount} records."});
 				```
 				*/
 				selectAllText: undefined,
 				/* type="string" Deselect all text for the select/deselect all overlay.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "RowSelectors",
 						locale: {
@@ -340,10 +340,10 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridRowSelectors("option", "locale").deselectAllText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").deselectAllText;
 
 				//	Set
-				$(".selector").igGridRowSelectors("option", "locale", { deselectAllText: "Deselect all ${totalRecordsCount} records"});
+				$(".selector").%%WidgetName%%("option", "locale", { deselectAllText: "Deselect all ${totalRecordsCount} records"});
 				```
 				*/
 				deselectAllText: undefined

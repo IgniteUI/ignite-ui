@@ -245,7 +245,7 @@
 				/* type="string" The text used in the drop down tools menu(Feature Chooser) to launch the column chooser dialog.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Hiding",
 						locale: {
@@ -255,17 +255,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridHiding("option", "locale").columnChooserDisplayText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserDisplayText;
 
 				//	Set
-				$(".selector").igGridHiding("option", "locale", { columnChooserDisplayText: "New Text" });
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserDisplayText: "New Text" });
 				```
 				*/
 				columnChooserDisplayText: undefined,
 				/* type="string" The text displayed in the tooltip of the hidden column indicator.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Hiding",
 						locale: {
@@ -275,17 +275,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridHiding("option", "locale").hiddenColumnIndicatorTooltipText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").hiddenColumnIndicatorTooltipText;
 
 				//	Set
-				$(".selector").igGridHiding("option", "locale", { hiddenColumnIndicatorTooltipText: "New Tooltip Text" });
+				$(".selector").%%WidgetName%%("option", "locale", { hiddenColumnIndicatorTooltipText: "New Tooltip Text" });
 				```
 				*/
 				hiddenColumnIndicatorTooltipText: undefined,
 				/* type="string" The text used in the drop down tools menu(Feature Chooser) to hide a column.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Hiding",
 						locale: {
@@ -295,17 +295,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridHiding("option", "locale").columnHideText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnHideText;
 
 				//	Set
-				$(".selector").igGridHiding("option", "locale", { columnHideText: "New Tooltip Text" });
+				$(".selector").%%WidgetName%%("option", "locale", { columnHideText: "New Tooltip Text" });
 				```
 				*/
 				columnHideText: undefined,
 				/* type="string" The caption of the column chooser dialog.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Hiding",
 						locale: {
@@ -315,17 +315,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridHiding("option", "locale").columnChooserCaptionLabel;
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserCaptionLabel;
 
 				//	Set
-				$(".selector").igGridHiding("option", "locale", { columnChooserCaptionLabel: "New Caption" });
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserCaptionLabel: "New Caption" });
 				```
 				*/
 				columnChooserCaptionLabel: undefined,
 				/* type="string" The close button tooltip of the column chooser dialog.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Hiding",
 						locale: {
@@ -335,17 +335,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridHiding("option", "locale").columnChooserCloseButtonTooltip;
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserCloseButtonTooltip;
 
 				//	Set
-				$(".selector").igGridHiding("option", "locale", { columnChooserCloseButtonTooltip: "Close" });
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserCloseButtonTooltip: "Close" });
 				```
 				*/
 				columnChooserCloseButtonTooltip: undefined,
 				/* type="string" Specifies the hiding column icon tooltip.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Hiding",
 						locale: {
@@ -355,17 +355,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridHiding("option", "locale").hideColumnIconTooltip;
+				var text = $(".selector").%%WidgetName%%("option", "locale").hideColumnIconTooltip;
 
 				//	Set
-				$(".selector").igGridHiding("option", "locale", { hideColumnIconTooltip: "Hide" });
+				$(".selector").%%WidgetName%%("option", "locale", { hideColumnIconTooltip: "Hide" });
 				```
 				*/
 				hideColumnIconTooltip: undefined,
 				/* type="string" The text used in the column chooser to show column.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Hiding",
 						locale: {
@@ -375,17 +375,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridHiding("option", "locale").columnChooserShowText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserShowText;
 
 				//	Set
-				$(".selector").igGridHiding("option", "locale", { columnChooserShowText: "Show Column" });
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserShowText: "Show Column" });
 				```
 				*/
 				columnChooserShowText: undefined,
 				/* type="string" The text used in the column chooser to hide column.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Hiding",
 						locale: {
@@ -395,17 +395,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridHiding("option", "locale").columnChooserHideText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserHideText;
 
 				//	Set
-				$(".selector").igGridHiding("option", "locale", { columnChooserHideText: "Hide Column" });
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserHideText: "Hide Column" });
 				```
 				*/
 				columnChooserHideText: undefined,
 				/* type="string" Text label for reset button.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Hiding",
 						locale: {
@@ -415,17 +415,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridHiding("option", "locale").columnChooserResetButtonLabel;
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserResetButtonLabel;
 
 				//	Set
-				$(".selector").igGridHiding("option", "locale", { columnChooserResetButtonLabel: "Reset" });
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserResetButtonLabel: "Reset" });
 				```
 				*/
 				columnChooserResetButtonLabel: undefined,
 				/* type="string" Specifies the text of the button which applies changes in the modal dialog.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Hiding",
 						locale: {
@@ -435,17 +435,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridHiding("option", "locale").columnChooserButtonApplyText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserButtonApplyText;
 
 				//	Set
-				$(".selector").igGridHiding("option", "locale", { columnChooserButtonApplyText: "Apply" });
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserButtonApplyText: "Apply" });
 				```
 				*/
 				columnChooserButtonApplyText: undefined,
 				/* type="string" Specifies the text of the button which cancels changes in the modal dialog.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Hiding",
 						locale: {
@@ -455,10 +455,10 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridHiding("option", "locale").columnChooserButtonCancelText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserButtonCancelText;
 
 				//	Set
-				$(".selector").igGridHiding("option", "locale", { columnChooserButtonCancelText: "Cancel" });
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserButtonCancelText: "Cancel" });
 				```
 				*/
 				columnChooserButtonCancelText: undefined

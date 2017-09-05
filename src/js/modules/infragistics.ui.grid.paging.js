@@ -346,7 +346,7 @@
 				/* type="string" Text rendered in front of the page size dropdown, when [showPageSizeDropDown](ui.iggridpaging#options:showPageSizeDropDown) is set to true.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -356,17 +356,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").pageSizeDropDownLabel;
+				var text = $(".selector").%%WidgetName%%("option", "locale").pageSizeDropDownLabel;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { pageSizeDropDownLabel: "Show " });
+				$(".selector").%%WidgetName%%("option", "locale", { pageSizeDropDownLabel: "Show " });
 				```
 				*/
 				pageSizeDropDownLabel: undefined,
 				/* type="string" Trailing text for the page size dropdown, when [showPageSizeDropDown](ui.iggridpaging#options:showPageSizeDropDown) is set to true.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -376,17 +376,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").pageSizeDropDownTrailingLabel;
+				var text = $(".selector").%%WidgetName%%("option", "locale").pageSizeDropDownTrailingLabel;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { pageSizeDropDownTrailingLabel: "Show " });
+				$(".selector").%%WidgetName%%("option", "locale", { pageSizeDropDownTrailingLabel: "Show " });
 				```
 				*/
 				pageSizeDropDownTrailingLabel: undefined,
 				/* type="string" Text for the next page label.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -396,17 +396,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").nextPageLabelText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").nextPageLabelText;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { nextPageLabelText: "Next " });
+				$(".selector").%%WidgetName%%("option", "locale", { nextPageLabelText: "Next " });
 				```
 				*/
 				nextPageLabelText: undefined,
 				/* type="string" Text for the previous page label.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -416,17 +416,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").prevPageLabelText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").prevPageLabelText;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { prevPageLabelText: "Previous " });
+				$(".selector").%%WidgetName%%("option", "locale", { prevPageLabelText: "Previous " });
 				```
 				*/
 				prevPageLabelText: undefined,
 				/* type="string" Text for the first page label.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -436,17 +436,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").firstPageLabelText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").firstPageLabelText;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { firstPageLabelText: "First " });
+				$(".selector").%%WidgetName%%("option", "locale", { firstPageLabelText: "First " });
 				```
 				*/
 				firstPageLabelText: undefined,
 				/* type="string" Text for the last page label.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -456,17 +456,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").lastPageLabelText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").lastPageLabelText;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { lastPageLabelText: "Last " });
+				$(".selector").%%WidgetName%%("option", "locale", { lastPageLabelText: "Last " });
 				```
 				*/
 				lastPageLabelText: undefined,
 				/* type="string" Leading label text for the drop down from where the page index can be switched.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -476,17 +476,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").currentPageDropDownLeadingLabel;
+				var text = $(".selector").%%WidgetName%%("option", "locale").currentPageDropDownLeadingLabel;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { currentPageDropDownLeadingLabel: "Current Page" });
+				$(".selector").%%WidgetName%%("option", "locale", { currentPageDropDownLeadingLabel: "Current Page" });
 				```
 				*/
 				currentPageDropDownLeadingLabel: undefined,
 				/* type="string" Trailing label text for the drop down from where the page index can be switched.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -496,17 +496,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").currentPageDropDownTrailingLabel;
+				var text = $(".selector").%%WidgetName%%("option", "locale").currentPageDropDownTrailingLabel;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { currentPageDropDownTrailingLabel: "Pages" });
+				$(".selector").%%WidgetName%%("option", "locale", { currentPageDropDownTrailingLabel: "Pages" });
 				```
 				*/
 				currentPageDropDownTrailingLabel: undefined,
 				/* type="string" Tooltip text for the page index drop down.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -516,17 +516,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").currentPageDropDownTooltip;
+				var text = $(".selector").%%WidgetName%%("option", "locale").currentPageDropDownTooltip;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { currentPageDropDownTooltip: "Choose Page" });
+				$(".selector").%%WidgetName%%("option", "locale", { currentPageDropDownTooltip: "Choose Page" });
 				```
 				*/
 				currentPageDropDownTooltip: undefined,
 				/* type="string" Tooltip text for the page size drop down.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -536,17 +536,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").pageSizeDropDownTooltip;
+				var text = $(".selector").%%WidgetName%%("option", "locale").pageSizeDropDownTooltip;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { pageSizeDropDownTooltip: "Choose page size" });
+				$(".selector").%%WidgetName%%("option", "locale", { pageSizeDropDownTooltip: "Choose page size" });
 				```
 				*/
 				pageSizeDropDownTooltip: undefined,
 				/* type="string" Tooltip text for the pager records label.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -556,17 +556,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").pagerRecordsLabelTooltip;
+				var text = $(".selector").%%WidgetName%%("option", "locale").pagerRecordsLabelTooltip;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { pagerRecordsLabelTooltip: "Current records" });
+				$(".selector").%%WidgetName%%("option", "locale", { pagerRecordsLabelTooltip: "Current records" });
 				```
 				*/
 				pagerRecordsLabelTooltip: undefined,
 				/* type="string" Tooltip text for the previous page button.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -576,17 +576,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").prevPageTooltip;
+				var text = $(".selector").%%WidgetName%%("option", "locale").prevPageTooltip;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { prevPageTooltip: "Go to previous page" });
+				$(".selector").%%WidgetName%%("option", "locale", { prevPageTooltip: "Go to previous page" });
 				```
 				*/
 				prevPageTooltip: undefined,
 				/* type="string" Tooltip text for the next page button.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -596,17 +596,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").pageTooltipFormat;
+				var text = $(".selector").%%WidgetName%%("option", "locale").pageTooltipFormat;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { pageTooltipFormat: "Go to next page" });
+				$(".selector").%%WidgetName%%("option", "locale", { pageTooltipFormat: "Go to next page" });
 				```
 				*/
 				nextPageTooltip: undefined,
 				/* type="string" Tooltip text for the first page button.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -616,17 +616,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").firstPageTooltip;
+				var text = $(".selector").%%WidgetName%%("option", "locale").firstPageTooltip;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { firstPageTooltip: "Go to first page" });
+				$(".selector").%%WidgetName%%("option", "locale", { firstPageTooltip: "Go to first page" });
 				```
 				*/
 				firstPageTooltip: undefined,
 				/* type="string" Tooltip text for the last page button.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -636,10 +636,10 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").lastPageTooltip;
+				var text = $(".selector").%%WidgetName%%("option", "locale").lastPageTooltip;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { lastPageTooltip: "Go to last page" });
+				$(".selector").%%WidgetName%%("option", "locale", { lastPageTooltip: "Go to last page" });
 				```
 				*/
 				lastPageTooltip: undefined,
@@ -647,7 +647,7 @@
 				See also the [pageCountLimit](ui.iggridpaging#options:pageCountLimit) option.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -657,17 +657,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").pageTooltipFormat;
+				var text = $(".selector").%%WidgetName%%("option", "locale").pageTooltipFormat;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { pageTooltipFormat: "Page ${index}" });
+				$(".selector").%%WidgetName%%("option", "locale", { pageTooltipFormat: "Page ${index}" });
 				```
 				*/
 				pageTooltipFormat: undefined,
 				/* type="string" Custom pager records label template - in [igTemplating](http://www.igniteui.com/help/igtemplating-overview) style and syntax.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						locale: {
@@ -677,10 +677,10 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridPaging("option", "locale").pagerRecordsLabelTemplate;
+				var text = $(".selector").%%WidgetName%%("option", "locale").pagerRecordsLabelTemplate;
 
 				//	Set
-				$(".selector").igGridPaging("option", "locale", { pagerRecordsLabelTemplate: "From ${startRecord} to ${endRecord} of ${recordCount}" });
+				$(".selector").%%WidgetName%%("option", "locale", { pagerRecordsLabelTemplate: "From ${startRecord} to ${endRecord} of ${recordCount}" });
 				```
 				*/
 				pagerRecordsLabelTemplate: undefined

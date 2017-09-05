@@ -383,7 +383,7 @@
 				/* type="string" Specifies the apply button text.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "ColumnMoving",
@@ -403,7 +403,7 @@
 				/* type="string" Specifies the cancel button text.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "ColumnMoving",
@@ -423,7 +423,7 @@
 				/* type="string" Specifies caption for each move down button in the column moving dialog.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "ColumnMoving",
@@ -443,7 +443,7 @@
 				/* type="string" Specifies caption for each move up button in the column moving dialog.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "ColumnMoving",
@@ -463,7 +463,7 @@
 				/* type="string" Specifies caption text for the column moving dialog.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "ColumnMoving",
@@ -483,7 +483,7 @@
 				/* type="string" Specifies caption text for the feature chooser entry.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "ColumnMoving",
@@ -503,7 +503,7 @@
 				/* type="string" Specifies text for drop tooltip in column moving dialog.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "ColumnMoving",
@@ -523,7 +523,7 @@
 				/* type="string" Specifies title for close dialog button.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "ColumnMoving",
@@ -543,7 +543,7 @@
 				/* type="string" Specifies caption for the move left dropdown button.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "ColumnMoving",
@@ -563,7 +563,7 @@
 				/* type="string" Specifies caption for the move right dropdown button.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "ColumnMoving",
@@ -583,7 +583,7 @@
 				/* type="string" Specifies caption for the move first dropdown button.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "ColumnMoving",
@@ -603,7 +603,7 @@
 				/* type="string" Specifies caption for the move last dropdown button.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "ColumnMoving",
@@ -623,7 +623,7 @@
 				/* type="string" Specifies tooltip text for the move indicator.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "ColumnMoving",
@@ -643,7 +643,7 @@
 				/* type="string" Specifies caption text for the feature chooser submenu button.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "ColumnMoving",

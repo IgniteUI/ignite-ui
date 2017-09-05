@@ -912,7 +912,7 @@
 				/* type="string" startsWith null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -932,7 +932,7 @@
 				/* type="string" endsWith null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -952,7 +952,7 @@
 				/* type="string" contains null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -972,7 +972,7 @@
 				/* type="string" does not contain null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -992,7 +992,7 @@
 				/* type="string" equals null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1012,7 +1012,7 @@
 				/* type="string" does not equal null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1032,7 +1032,7 @@
 				/* type="string" greater than null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1052,7 +1052,7 @@
 				/* type="string" less than null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1072,7 +1072,7 @@
 				/* type="string" greater than or equal to null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1092,7 +1092,7 @@
 				/* type="string" less than or equal to null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1112,7 +1112,7 @@
 				/* type="string" on null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1132,7 +1132,7 @@
 				/* type="string" not on null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1152,7 +1152,7 @@
 				/* type="string" after null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1172,7 +1172,7 @@
 				/* type="string" before null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1192,7 +1192,7 @@
 				/* type="string" empty null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1212,7 +1212,7 @@
 				/* type="string" not empty null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1232,7 +1232,7 @@
 				/* type="string" not empty null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1252,7 +1252,7 @@
 				/* type="string" not empty null text that will be used for the filter editors.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1272,7 +1272,7 @@
 				/* type="string" 'Starts with' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1292,7 +1292,7 @@
 				/* type="string" 'Starts with' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1312,7 +1312,7 @@
 				/* type="string" 'Contains' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1332,7 +1332,7 @@
 				/* type="string" 'Does not contain' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1352,7 +1352,7 @@
 				/* type="string" 'Equals' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1372,7 +1372,7 @@
 				/* type="string" 'Does not Equal' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1392,7 +1392,7 @@
 				/* type="string" 'Greater Than' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1412,7 +1412,7 @@
 				/* type="string" 'Less Than' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1432,7 +1432,7 @@
 				/* type="string" 'Greater Than or Equal' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1452,7 +1452,7 @@
 				/* type="string" 'Less Than or Equal' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1472,7 +1472,7 @@
 				/* type="string" 'True' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1492,7 +1492,7 @@
 				/* type="string" 'False' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1512,7 +1512,7 @@
 				/* type="string" 'After' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1532,7 +1532,7 @@
 				/* type="string" 'Before' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1552,7 +1552,7 @@
 				/* type="string" 'Today' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1572,7 +1572,7 @@
 				/* type="string" 'Yesterday' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1592,7 +1592,7 @@
 				/* type="string" 'This Month' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1612,7 +1612,7 @@
 				/* type="string" 'Last Month' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1632,7 +1632,7 @@
 				/* type="string" 'Next Month' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1652,7 +1652,7 @@
 				/* type="string" 'This Year' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1672,7 +1672,7 @@
 				/* type="string" 'Last Year' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1692,7 +1692,7 @@
 				/* type="string" 'Next Year' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1712,7 +1712,7 @@
 				/* type="string" 'Clear' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1732,7 +1732,7 @@
 				/* type="string" 'No Filter' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1752,7 +1752,7 @@
 				/* type="string" 'On' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1772,7 +1772,7 @@
 				/* type="string" 'Not On' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1792,7 +1792,7 @@
 				/* type="string" 'Advance Button' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1812,7 +1812,7 @@
 				/* type="string" Specifies the filter dialog caption label.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1832,7 +1832,7 @@
 				/* type="string" Specifies the filter condition label.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1852,7 +1852,7 @@
 				/* type="string" Specifies the filter condition label.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1872,7 +1872,7 @@
 				/* type="string" Specifies the filter condition drop-down label.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1892,7 +1892,7 @@
 				/* type="string" Specifies the dialog's Ok button label.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1912,7 +1912,7 @@
 				/* type="string" Specifies the dialog's Cancel button label.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1932,7 +1932,7 @@
 				/* type="string" Specifies the Any label for the filtering dialog.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1952,7 +1952,7 @@
 				/* type="string" Specifies the All label for the filtering dialog.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1972,7 +1972,7 @@
 				/* type="string" Specifies the Add button label for the filtering dialog.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -1992,7 +1992,7 @@
 				/* type="string" Specifies the Error label for the filtering dialog.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -2012,7 +2012,7 @@
 				/* type="string" Specifies the Close label for the filtering dialog.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -2032,7 +2032,7 @@
 				/* type="string" Specifies the Filtering summary title.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -2052,7 +2052,7 @@
 				/* type="string" Specifies the summary template for the matching records.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -2072,7 +2072,7 @@
 				/* type="string" Specifies clear all label in the filter dialog.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -2092,7 +2092,7 @@
 				/* type="string" Custom tooltip template for the filter button, when a filter is applied. 
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -2112,7 +2112,7 @@
 				/* type="string" Feature chooser text when filter is shown and filter [mode](ui.iggridfiltering#options:mode) is simple.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -2132,7 +2132,7 @@
 				/* type="string" Feature chooser text when filter is hidden and filter [mode](ui.iggridfiltering#options:mode) is simple.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -2152,7 +2152,7 @@
 				/* type="string" Feature chooser text when filter [mode](ui.iggridfiltering#options:mode) is advanced.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",

@@ -267,7 +267,7 @@
 		        /* type="string"  Specifies the tooltip text on the column fixing header icon when column is not fixed.
                 ```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [
 						{
 							name : "ColumnFixing",
@@ -277,30 +277,30 @@
 				});
 
                 //Get
-				var headerFixButtonText = $(".selector").igGridColumnFixing("option", "locale").headerFixButtonText;
+				var headerFixButtonText = $(".selector").%%WidgetName%%("option", "locale").headerFixButtonText;
 
                 //Set
-                $(".selector").igGridColumnFixing("option", "locale", { headerFixButtonText : "Click to fix this column"});
+                $(".selector").%%WidgetName%%("option", "locale", { headerFixButtonText : "Click to fix this column"});
 
                 */
 		        headerFixButtonText: undefined,
 		        /* type="string"  Specifies the tooltip text on the column fixing header icon when column is not fixed.
                 ```
                 //Initialize
-                $(".selector").igGrid({
+                $(".selector").%%ParentWidgetName%%({
                     features: [
                         {
                             name : "ColumnFixing",
-                            locale: { headerFixButtonText : "Click to unfix this column"}
+                            locale: { headerUnfixButtonText : "Click to unfix this column"}
                         }
                     ]
                 });
 
                 //Get
-                var headerUnfixButtonText = $(".selector").igGridColumnFixing("option", "locale").headerUnfixButtonText;
+                var headerUnfixButtonText = $(".selector").%%WidgetName%%("option", "locale").headerUnfixButtonText;
 
                 //Set
-                $(".selector").igGridColumnFixing("option", "locale", { headerUnfixButtonText : "Click to unfix this column"});
+                $(".selector").%%WidgetName%%("option", "locale", { headerUnfixButtonText : "Click to unfix this column"});
 
                 */
 		        headerUnfixButtonText: undefined,
@@ -321,7 +321,7 @@
                     var featureChooserTextFixedColumn = $(".selector").%%WidgetName%%("option", "locale").featureChooserTextFixedColumn;
 
                    //Set
-                    $(".selector").igGridColumnFixing("option", "locale", { featureChooserTextFixedColumn : "Fix column"});
+                    $(".selector").%%WidgetName%%("option", "locale", { featureChooserTextFixedColumn : "Fix column"});
                 ```
                 */
 		        featureChooserTextFixedColumn: undefined,
@@ -341,7 +341,7 @@
                     //Get
                     var featureChooserTextUnfixedColumn = $(".selector").%%WidgetName%%("option", "locale").featureChooserTextUnfixedColumn;
                      //Set
-                    $(".selector").igGridColumnFixing("option", "locale", { featureChooserTextUnfixedColumn : "Unfix column"});
+                    $(".selector").%%WidgetName%%("option", "locale", { featureChooserTextUnfixedColumn : "Unfix column"});
                 ```
                 */
 		        featureChooserTextUnfixedColumn: undefined

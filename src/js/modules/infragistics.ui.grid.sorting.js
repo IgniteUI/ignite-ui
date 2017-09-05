@@ -401,7 +401,7 @@
 				/* type="string" Custom sorted column tooltip in [igTemplating](http://www.igniteui.com/help/igtemplating-overview) format.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Sorting",
 						locale: {
@@ -411,17 +411,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridSorting("option", "locale").sortedColumnTooltipFormat;
+				var text = $(".selector").%%WidgetName%%("option", "locale").sortedColumnTooltipFormat;
 
 				//	Set
-				$(".selector").igGridSorting("option", "locale", { sortedColumnTooltipFormat: "Sorted ${direction}" });
+				$(".selector").%%WidgetName%%("option", "locale", { sortedColumnTooltipFormat: "Sorted ${direction}" });
 				```
 				*/
 				sortedColumnTooltipFormat: undefined,
 				/* type="string" Unsorted column tooltip.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Sorting",
 						locale: {
@@ -431,17 +431,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridSorting("option", "locale").unsortedColumnTooltip;
+				var text = $(".selector").%%WidgetName%%("option", "locale").unsortedColumnTooltip;
 
 				//	Set
-				$(".selector").igGridSorting("option", "locale", { unsortedColumnTooltip: "Sort column" });
+				$(".selector").%%WidgetName%%("option", "locale", { unsortedColumnTooltip: "Sort column" });
 				```
 				*/
 				unsortedColumnTooltip: undefined,
 				/* type="string" Ascending text used for header title.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Sorting",
 						locale: {
@@ -451,17 +451,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridSorting("option", "locale").ascending;
+				var text = $(".selector").%%WidgetName%%("option", "locale").ascending;
 
 				//	Set
-				$(".selector").igGridSorting("option", "locale", { ascending: "Ascending" });
+				$(".selector").%%WidgetName%%("option", "locale", { ascending: "Ascending" });
 				```
 				*/
 				ascending: undefined,
 				/* type="string" Descending text used for header title.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Sorting",
 						locale: {
@@ -471,17 +471,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridSorting("option", "locale").ascending;
+				var text = $(".selector").%%WidgetName%%("option", "locale").ascending;
 
 				//	Set
-				$(".selector").igGridSorting("option", "locale", { ascending: "Ascending" });
+				$(".selector").%%WidgetName%%("option", "locale", { ascending: "Ascending" });
 				```
 				*/
 				descending: undefined,
 				/* type="string" Specifies sortby button text for each unsorted column in multiple sorting dialog.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Sorting",
 						locale: {
@@ -491,17 +491,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridSorting("option", "locale").modalDialogSortByButtonText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").modalDialogSortByButtonText;
 
 				//	Set
-				$(".selector").igGridSorting("option", "locale", { modalDialogSortByButtonText: "Sort By" });
+				$(".selector").%%WidgetName%%("option", "locale", { modalDialogSortByButtonText: "Sort By" });
 				```
 				*/
 				modalDialogSortByButtonText: undefined,
 				/* type="string" Specifies reset button text in the modal dialog.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Sorting",
 						locale: {
@@ -511,17 +511,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridSorting("option", "locale").modalDialogResetButton;
+				var text = $(".selector").%%WidgetName%%("option", "locale").modalDialogResetButton;
 
 				//	Set
-				$(".selector").igGridSorting("option", "locale", { modalDialogResetButton: "Reset" });
+				$(".selector").%%WidgetName%%("option", "locale", { modalDialogResetButton: "Reset" });
 				```
 				*/
 				modalDialogResetButton: undefined,
 				/* type="string" Specifies caption for each descending sorted column in multiple sorting dialog.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Sorting",
 						locale: {
@@ -531,17 +531,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridSorting("option", "locale").modalDialogCaptionButtonDesc;
+				var text = $(".selector").%%WidgetName%%("option", "locale").modalDialogCaptionButtonDesc;
 
 				//	Set
-				$(".selector").igGridSorting("option", "locale", { modalDialogCaptionButtonDesc: "Descending" });
+				$(".selector").%%WidgetName%%("option", "locale", { modalDialogCaptionButtonDesc: "Descending" });
 				```
 				*/
 				modalDialogCaptionButtonDesc: undefined,
 				/* type="string" Specifies caption for each ascending sorted column in multiple sorting dialog.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Sorting",
 						locale: {
@@ -551,17 +551,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridSorting("option", "locale").modalDialogCaptionButtonAsc;
+				var text = $(".selector").%%WidgetName%%("option", "locale").modalDialogCaptionButtonAsc;
 
 				//	Set
-				$(".selector").igGridSorting("option", "locale", { modalDialogCaptionButtonAsc: "Ascending" });
+				$(".selector").%%WidgetName%%("option", "locale", { modalDialogCaptionButtonAsc: "Ascending" });
 				```
 				*/
 				modalDialogCaptionButtonAsc: undefined,
 				/* type="string" Specifies caption for unsort button in multiple sorting dialog.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Sorting",
 						locale: {
@@ -571,17 +571,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridSorting("option", "locale").modalDialogCaptionButtonUnsort;
+				var text = $(".selector").%%WidgetName%%("option", "locale").modalDialogCaptionButtonUnsort;
 
 				//	Set
-				$(".selector").igGridSorting("option", "locale", { modalDialogCaptionButtonUnsort: "Unsort" });
+				$(".selector").%%WidgetName%%("option", "locale", { modalDialogCaptionButtonUnsort: "Unsort" });
 				```
 				*/
 				modalDialogCaptionButtonUnsort: undefined,
 				/* type="string" Specifies the text of the feature chooser sorting button.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Sorting",
 						locale: {
@@ -591,17 +591,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridSorting("option", "locale").featureChooserText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").featureChooserText;
 
 				//	Set
-				$(".selector").igGridSorting("option", "locale", { featureChooserText: "Sorting" });
+				$(".selector").%%WidgetName%%("option", "locale", { featureChooserText: "Sorting" });
 				```
 				*/
 				featureChooserText: undefined,
 				/* type="string" Specifies caption text for multiple sorting dialog.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Sorting",
 						locale: {
@@ -611,17 +611,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridSorting("option", "locale").modalDialogCaptionText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").modalDialogCaptionText;
 
 				//	Set
-				$(".selector").igGridSorting("option", "locale", { modalDialogCaptionText: "Multiple Sorting" });
+				$(".selector").%%WidgetName%%("option", "locale", { modalDialogCaptionText: "Multiple Sorting" });
 				```
 				*/
 				modalDialogCaptionText: undefined,
 				/* type="string" Specifies text of button which applies changes in modal dialog.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Sorting",
 						locale: {
@@ -631,17 +631,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridSorting("option", "locale").modalDialogButtonApplyText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").modalDialogButtonApplyText;
 
 				//	Set
-				$(".selector").igGridSorting("option", "locale", { modalDialogButtonApplyText: "Apply" });
+				$(".selector").%%WidgetName%%("option", "locale", { modalDialogButtonApplyText: "Apply" });
 				```
 				*/
 				modalDialogButtonApplyText: undefined,
 				/* type="string" Specifies text of button which cancels the changes in the advanced sorting modal dialog.
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Sorting",
 						locale: {
@@ -651,17 +651,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridSorting("option", "locale").modalDialogButtonCancelText;
+				var text = $(".selector").%%WidgetName%%("option", "locale").modalDialogButtonCancelText;
 
 				//	Set
-				$(".selector").igGridSorting("option", "locale", { modalDialogButtonCancelText: "Cancel" });
+				$(".selector").%%WidgetName%%("option", "locale", { modalDialogButtonCancelText: "Cancel" });
 				```
 				*/
 				modalDialogButtonCancelText: undefined,
 				/* type="string" Specifies the text shown in the feature chooser item for sorting in ascending order (displayed only on touch environment).
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Sorting",
 						locale: {
@@ -671,17 +671,17 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridSorting("option", "locale").featureChooserSortAsc;
+				var text = $(".selector").%%WidgetName%%("option", "locale").featureChooserSortAsc;
 
 				//	Set
-				$(".selector").igGridSorting("option", "locale", { featureChooserSortAsc: "Sort A to Z" });
+				$(".selector").%%WidgetName%%("option", "locale", { featureChooserSortAsc: "Sort A to Z" });
 				```
 				*/
 				featureChooserSortAsc: undefined,
 				/* type="string" Specifies the text shown in the feature chooser item for sorting in descending order (displayed only on touch environment).
 				```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Sorting",
 						locale: {
@@ -691,10 +691,10 @@
 				});
 
 				//	Get
-				var text = $(".selector").igGridSorting("option", "locale").featureChooserSortDesc;
+				var text = $(".selector").%%WidgetName%%("option", "locale").featureChooserSortDesc;
 
 				//	Set
-				$(".selector").igGridSorting("option", "locale", { featureChooserSortDesc: "Sort Z to A" });
+				$(".selector").%%WidgetName%%("option", "locale", { featureChooserSortDesc: "Sort Z to A" });
 				```
 				*/
 				featureChooserSortDesc: undefined
