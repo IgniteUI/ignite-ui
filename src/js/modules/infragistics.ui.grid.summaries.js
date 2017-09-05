@@ -130,6 +130,36 @@
 			local type="string"	When it is local calculations are made on the client
 			*/
 			type: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Text of the button OK in the summaries dropdown
+			Use option [locale.dialogButtonOKText](ui.iggridsummaries#options:locale.dialogButtonOKText).
+			*/
+			dialogButtonOKText: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Text of the button Cancel in the summaries dropdown
+			Use option [locale.dialogButtonCancelText](ui.iggridsummaries#options:locale.dialogButtonCancelText).
+			*/
+			dialogButtonCancelText: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Get or set text that is shown in the feature chooser dropdown when summaries are hidden
+			Use option [locale.featureChooserText](ui.iggridsummaries#options:locale.featureChooserText).
+			*/
+			featureChooserText: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Get or set text that is shown in the feauture chooser dropdown when summaries are shown
+			Use option [locale.featureChooserTextHide](ui.iggridsummaries#options:locale.featureChooserTextHide).
+			*/
+			featureChooserTextHide: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Empty text template to be shown for empty cells
+			Use option [locale.emptyCellText](ui.iggridsummaries#options:locale.emptyCellText).
+			*/
+			emptyCellText: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Tooltip text for header cell button
+			Use option [locale.summariesHeaderButtonTooltip](ui.iggridsummaries#options:locale.summariesHeaderButtonTooltip).
+			*/
+			summariesHeaderButtonTooltip: null,
 			/* type="okcancelbuttons|onselect" Specifies when calculations are made.
 			```
 				//Initialize
@@ -779,7 +809,138 @@
 				}
 			],
 			/* type="bool" Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid. */
-			inherit: false
+			inherit: false,
+			locale: {
+				/* type="string" Text of the button OK in the summaries dropdown
+				```
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name: "Summaries",
+								locale: {
+									dialogButtonOKText: "New Value"
+								}
+							}
+						]
+					});
+
+					//Get
+					var dialogButtonOKText = $(".selector").igGridSummaries("option", "locale").dialogButtonOKText;
+
+					//Set
+					$(".selector").igGridSummaries("option", "locale", { "dialogButtonOKText": "New Value" });
+				```
+				*/
+				dialogButtonOKText: undefined,
+				/* type="string" Text of the button Cancel in the summaries dropdown
+				```
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name: "Summaries",
+								locale: {
+									dialogButtonCancelText: "New Value"
+								}
+							}
+						]
+					});
+					//Get
+					var dialogButtonCancelText = $(".selector").igGridSummaries("option", "locale").dialogButtonCancelText;
+					//Set
+					$(".selector").igGridSummaries("option", "locale", { "dialogButtonCancelText": "New Value"});
+				```
+				*/
+				dialogButtonCancelText: undefined,
+				/* type="string" Get or set text that is shown in the feature chooser dropdown when summaries are hidden
+				```
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name: "Summaries",
+								locale: {
+									featureChooserText: "New Value"
+								}
+							}
+						]
+					});
+
+					//Get
+					var featureChooserText = $(".selector").igGridSummaries("option", "locale").featureChooserText;
+
+					//Set
+					$(".selector").igGridSummaries("option", "locale", { "featureChooserText": "New Value" });
+				```
+				*/
+				featureChooserText: undefined,
+				/* type="string" Get or set text that is shown in the feauture chooser dropdown when summaries are shown
+				```
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name: "Summaries",
+								locale: {
+									featureChooserTextHide: "Summaries"
+								}
+							}
+						]
+					});
+					//Get
+					var text = $(".selector").igGridSummaries("option", "locale").featureChooserTextHide;
+
+					//Set
+					$(".selector").igGridSummaries("option", "locale", { "featureChooserTextHide": "Summaries" });
+				```
+				*/
+				featureChooserTextHide: undefined,
+				/* type="string" Empty text template to be shown for empty cells
+				```
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name: "Summaries",
+								locale: {
+									emptyCellText: "empty cell"
+								}
+							}
+						]
+					});
+
+					//Get
+					var emptyCellText = $(".selector").igGridSummaries("option", "locale").emptyCellText;
+
+					//Set
+					$(".selector").igGridSummaries("option", "locale", { "emptyCellText": "empty cell" });
+				```
+				*/
+				emptyCellText: undefined,
+				/* type="string" Tooltip text for header cell button
+				```
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name: "Summaries",
+								locale: {
+									summariesHeaderButtonTooltip: "New ToolTip Text"
+								}
+							}
+						]
+					});
+
+					//Get
+					var summariesHeaderButtonTooltip = $(".selector").igGridSummaries("option", "locale").summariesHeaderButtonTooltip;
+
+					//Set
+					$(".selector").igGridSummaries("option", "locale", { "summariesHeaderButtonTooltip": "New ToolTip Text" });
+				```
+				*/
+				summariesHeaderButtonTooltip: undefined
+			}
 		},
 		events: {
 			/* cancel="true" Event fired before drop down is opened for a specific column summary
