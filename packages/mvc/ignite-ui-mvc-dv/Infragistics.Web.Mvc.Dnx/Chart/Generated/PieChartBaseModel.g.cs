@@ -21,9 +21,11 @@ namespace Infragistics.Web.Mvc
 	{
 #region Public Properties
 		///<summary>
-		///Gets or sets the amount of space between the center and the start of the arc. This property should be set between 0 and 100.
-		///<para>This is a dependency property.</para>
+		///Gets or sets the amount of space between the center and the start of the arc. This property should be set between 0 and 1.
 		///</summary>
+		///<remarks>
+		///If InnerExtent is set to a value greater than 1, it will be interpreted as a percentage, effectively divided by 100.
+		///</remarks>
 		public Double? InnerExtent
 		{
 			get

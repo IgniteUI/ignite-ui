@@ -126,7 +126,7 @@ namespace Infragistics.Web.Mvc
 		}
 
 		///<summary>
-		///Gets or sets the how the heights of the funnel slices should be configured.
+		///Gets or sets how the heights of the funnel slices should be configured.
 		///</summary>
 		public FunnelSliceDisplay? FunnelSliceDisplay
 		{
@@ -294,6 +294,9 @@ namespace Infragistics.Web.Mvc
 			}
 		}
 
+		///<summary>
+		///Gets or sets the brush used for the outer labels.
+		///</summary>
 		public string OuterLabelTextColor
 		{
 			get
@@ -306,6 +309,9 @@ namespace Infragistics.Web.Mvc
 			}
 		}
 
+		///<summary>
+		///Gets or sets the brush used for the inner labels.
+		///</summary>
 		public string TextColor
 		{
 			get

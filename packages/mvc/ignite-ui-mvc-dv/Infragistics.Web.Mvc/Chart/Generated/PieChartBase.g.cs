@@ -23,9 +23,11 @@ namespace Infragistics.Web.Mvc
 		where A : PieChartBase<T, M, A>
 	{
 		///<summary>
-		///Sets the amount of space between the center and the start of the arc. This property should be set between 0 and 100.
-		///<para>This is a dependency property.</para>
+		///Sets the amount of space between the center and the start of the arc. This property should be set between 0 and 1.
 		///</summary>
+		///<remarks>
+		///If InnerExtent is set to a value greater than 1, it will be interpreted as a percentage, effectively divided by 100.
+		///</remarks>
 		public A InnerExtent(Double innerExtent)
 		{
 			this.Model.InnerExtent = innerExtent;

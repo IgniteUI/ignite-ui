@@ -77,7 +77,7 @@ namespace Infragistics.Web.Mvc
 			return (FunnelChart<T>)this;
 		}
 		///<summary>
-		///Sets the how the heights of the funnel slices should be configured.
+		///Sets how the heights of the funnel slices should be configured.
 		///</summary>
 		public FunnelChart<T> FunnelSliceDisplay(FunnelSliceDisplay funnelSliceDisplay)
 		{
@@ -168,11 +168,17 @@ namespace Infragistics.Web.Mvc
 			this.Model.PixelScalingRatio = pixelScalingRatio;
 			return (FunnelChart<T>)this;
 		}
+		///<summary>
+		///Sets the brush used for the outer labels.
+		///</summary>
 		public FunnelChart<T> OuterLabelTextColor(string outerLabelTextColor)
 		{
 			this.Model.OuterLabelTextColor = outerLabelTextColor;
 			return (FunnelChart<T>)this;
 		}
+		///<summary>
+		///Sets the brush used for the outer labels.
+		///</summary>
 		public FunnelChart<T> OuterLabelTextColor(Action<Brush> action)
 		{
 			Brush brush = new Brush();
@@ -180,11 +186,17 @@ namespace Infragistics.Web.Mvc
 			this.Model.OuterLabelTextColor = brush.Model.ToJson();
 			return (FunnelChart<T>)this;
 		}
+		///<summary>
+		///Sets the brush used for the inner labels.
+		///</summary>
 		public FunnelChart<T> TextColor(string textColor)
 		{
 			this.Model.TextColor = textColor;
 			return (FunnelChart<T>)this;
 		}
+		///<summary>
+		///Sets the brush used for the inner labels.
+		///</summary>
 		public FunnelChart<T> TextColor(Action<Brush> action)
 		{
 			Brush brush = new Brush();

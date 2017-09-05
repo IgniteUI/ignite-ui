@@ -18,7 +18,7 @@ namespace Infragistics.Web.Mvc
 	///wrapper around CategoryDateTimeXAxisModel class
 	///</summary>
 	public partial class CategoryDateTimeXAxis<T>
-		: CategoryAxisBase<T, CategoryDateTimeXAxisModel, CategoryDateTimeXAxis<T>>
+		: TimeAxisBase<T, CategoryDateTimeXAxisModel, CategoryDateTimeXAxis<T>>
 		where T : class
 	{
 		///<summary>
@@ -29,14 +29,6 @@ namespace Infragistics.Web.Mvc
 		public CategoryDateTimeXAxis<T> DisplayType(TimeAxisDisplayType displayType)
 		{
 			this.Model.DisplayType = displayType;
-			return (CategoryDateTimeXAxis<T>)this;
-		}
-		///<summary>
-		///Sets whether the data assigned to the date time axis should be considered pre-sorted by date/time.
-		///</summary>
-		public CategoryDateTimeXAxis<T> IsDataPreSorted(bool isDataPreSorted)
-		{
-			this.Model.IsDataPreSorted = isDataPreSorted;
 			return (CategoryDateTimeXAxis<T>)this;
 		}
 		///<summary>
@@ -56,14 +48,6 @@ namespace Infragistics.Web.Mvc
 		public CategoryDateTimeXAxis<T> MinorInterval(Int64 minorInterval)
 		{
 			this.Model.MinorInterval = minorInterval;
-			return (CategoryDateTimeXAxis<T>)this;
-		}
-		///<summary>
-		///Sets the DateTime mapping property for the CategoryDateTimeXAxis.
-		///</summary>
-		public CategoryDateTimeXAxis<T> DateTimeMemberPath(string dateTimeMemberPath)
-		{
-			this.Model.DateTimeMemberPath = dateTimeMemberPath;
 			return (CategoryDateTimeXAxis<T>)this;
 		}
 	}

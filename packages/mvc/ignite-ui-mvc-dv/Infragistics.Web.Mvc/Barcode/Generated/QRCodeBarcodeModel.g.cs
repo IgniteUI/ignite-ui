@@ -102,7 +102,7 @@ namespace Infragistics.Web.Mvc
 		}
 
 		///<summary>
-		///Gets or sets the FNC1 mode indicator which identifies symbols encoding messages formatted according to specific predefined industry or application specificatoins.
+		///Gets or sets the FNC1 mode indicator which identifies symbols encoding messages formatted according to specific predefined industry or application specifications.
 		///</summary>
 		///<value>The FNC1 mode.</value>
 		public Fnc1Mode? Fnc1Mode

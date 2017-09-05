@@ -67,7 +67,7 @@ namespace Infragistics.Web.Mvc
 			return (QRCodeBarcode<T>)this;
 		}
 		///<summary>
-		///Sets the FNC1 mode indicator which identifies symbols encoding messages formatted according to specific predefined industry or application specificatoins.
+		///Sets the FNC1 mode indicator which identifies symbols encoding messages formatted according to specific predefined industry or application specifications.
 		///</summary>
 		///<value>The FNC1 mode.</value>
 		public QRCodeBarcode<T> Fnc1Mode(Fnc1Mode fnc1Mode)

@@ -18,7 +18,7 @@ namespace Infragistics.Web.Mvc
 	///class describing category date time x axis object.
 	///</summary>
 	public partial class CategoryDateTimeXAxisModel
-		: CategoryAxisBaseModel
+		: TimeAxisBaseModel
 	{
 #region Public Properties
 		///<summary>
@@ -35,21 +35,6 @@ namespace Infragistics.Web.Mvc
 			set
 			{
 				this.SetCamelizedStringEnum("displayType", value);
-			}
-		}
-
-		///<summary>
-		///Gets or sets whether the data assigned to the date time axis should be considered pre-sorted by date/time.
-		///</summary>
-		public bool? IsDataPreSorted
-		{
-			get
-			{
-				return GetBool("isDataPreSorted");
-			}
-			set
-			{
-				SetBool("isDataPreSorted", value);
 			}
 		}
 
@@ -83,21 +68,6 @@ namespace Infragistics.Web.Mvc
 			set
 			{
 				SetLong("minorInterval", value);
-			}
-		}
-
-		///<summary>
-		///Gets or sets the DateTime mapping property for the CategoryDateTimeXAxis.
-		///</summary>
-		public string DateTimeMemberPath
-		{
-			get
-			{
-				return GetString("dateTimeMemberPath");
-			}
-			set
-			{
-				SetString("dateTimeMemberPath", value);
 			}
 		}
 
