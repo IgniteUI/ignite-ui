@@ -90,11 +90,19 @@
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.Helpers.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.Mvc.4.0.40804.0\lib\net40\System.Web.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.Razor.2.0.20710.0\lib\net40\System.Web.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System.Web.Routing" />
     <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.dll</HintPath>
@@ -120,7 +128,7 @@
     <Compile Include="Barcode\BarcodeEvents.cs" />
     <Compile Include="Barcode\BarcodeExtensions.cs" />
     <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Barcode\Generated\**">
-    	<Link>Barcode\Generated\%(FileName)</Link>
+      <Link>Barcode\Generated\%(FileName)</Link>
     </Compile>
     <Compile Include="Barcode\QRCodeBarcode.cs" />
     <Compile Include="Barcode\QRCodeBarcodeRenderer.cs" />
@@ -133,7 +141,7 @@
     <Compile Include="CategoryChart\CategoryChartModel.cs" />
     <Compile Include="CategoryChart\CategoryChartRenderer.cs" />
     <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\CategoryChart\Generated\**">
-    	<Link>CategoryChart\Generated\%(FileName)</Link>
+      <Link>CategoryChart\Generated\%(FileName)</Link>
     </Compile>
     <Compile Include="CategoryChart\CategoryChartExtensions.cs" />
     <Compile Include="Chart\Brush\Brush.cs" />
@@ -152,7 +160,7 @@
     <Compile Include="Chart\SliceSelectionMode.cs" />
     <Compile Include="Chart\ViewerSurfaceUsage.cs" />
     <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Chart\Generated\**">
-    	<Link>Chart\Generated\%(FileName)</Link>
+      <Link>Chart\Generated\%(FileName)</Link>
     </Compile>
     <Compile Include="Combo\ComboClientEvents.cs" />
     <Compile Include="Combo\ComboDataSourceActionAttribute.cs" />
@@ -299,7 +307,7 @@
     <Compile Include="DoughnutChart\DoughnutChartModel.cs" />
     <Compile Include="DoughnutChart\DoughnutChartRenderer.cs" />
     <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\DoughnutChart\Generated\**">
-    	<Link>DoughnutChart\Generated\%(FileName)</Link>
+      <Link>DoughnutChart\Generated\%(FileName)</Link>
     </Compile>
     <Compile Include="DoughnutChart\HierarchicalRingSeries.cs" />
     <Compile Include="DoughnutChart\HierarchicalRingSeriesModel.cs" />
@@ -344,7 +352,7 @@
     <Compile Include="FunnelChart\FunnelChartModel.cs" />
     <Compile Include="FunnelChart\FunnelChartRenderer.cs" />
     <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\FunnelChart\Generated\**">
-    	<Link>FunnelChart\Generated\%(FileName)</Link>
+      <Link>FunnelChart\Generated\%(FileName)</Link>
     </Compile>
     <Compile Include="Gauge\RadialGaugeExtensions.cs" />
     <Compile Include="Gauge\RadialGauge.cs" />
@@ -353,7 +361,7 @@
     <Compile Include="Gauge\RadialGaugeModel.cs" />
     <Compile Include="Gauge\RadialGaugeRenderer.cs" />
     <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Gauge\Generated\**">
-    	<Link>Gauge\Generated\%(FileName)</Link>
+      <Link>Gauge\Generated\%(FileName)</Link>
     </Compile>
     <Compile Include="Gauge\Range.cs" />
     <Compile Include="Gauge\RangeModel.cs" />
@@ -553,7 +561,7 @@
     <Compile Include="Map\ColorScale\CustomPalette.cs" />
     <Compile Include="Map\ColorScale\CustomPaletteModel.cs" />
     <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Map\Generated\**">
-    	<Link>Map\Generated\%(FileName)</Link>
+      <Link>Map\Generated\%(FileName)</Link>
     </Compile>
     <Compile Include="Map\Imagery\BingMaps.cs" />
     <Compile Include="Map\Imagery\BingMapsModel.cs" />
@@ -665,7 +673,7 @@
     <Compile Include="Popover\PopoverWrapper.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\RadialMenu\Generated\**">
-    	<Link>RadialMenu\Generated\%(FileName)</Link>
+      <Link>RadialMenu\Generated\%(FileName)</Link>
     </Compile>
     <Compile Include="RadialMenu\RadialMenu.cs" />
     <Compile Include="RadialMenu\RadialMenuClientEvents.cs" />
@@ -698,7 +706,7 @@
     <Compile Include="Rating\RatingWrapper.cs" />
     <Compile Include="Sparkline\SparklineClientEvents.cs" />
     <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Sparkline\Generated\**">
-    	<Link>Sparkline\Generated\%(FileName)</Link>
+      <Link>Sparkline\Generated\%(FileName)</Link>
     </Compile>
     <Compile Include="Sparkline\SparklineExtensions.cs" />
     <Compile Include="Sparkline\SparklineRenderer.cs" />
@@ -850,7 +858,9 @@
     <Folder Include="Olap\" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="packages.config" />
+    <Content Include="packages.config">
+      <SubType>Designer</SubType>
+    </Content>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
