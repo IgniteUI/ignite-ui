@@ -243,12 +243,12 @@
 		},
 		_updateHeader: function () {
 			var sl, check = true, i, dv = this.grid.dataSource.flatDataView(), dvl = dv.length,
-				selection = this._getSelectionInstance(), isSelected;
+				selection = this._getSelectionInstance(), isSelected, pk = selection._pkProp;
 			if (this.grid.element.data("igGridPaging")) {
 				for (i = 0; i < dvl; i++) {
 					isSelected = this.options.checkBoxMode === "triState" ?
 						this._checkboxStates[ dv[ i ][ selection._pkProp ] ] :
-						this.grid._selection.isSelected(dv[ i ][ selection._pkProp ], this.grid);
+						this.grid._selection.isSelected( pk !== null ? dv[ i ][ pk ] : i, this.grid);
 					if (!isSelected) {
 						check = false;
 						break;

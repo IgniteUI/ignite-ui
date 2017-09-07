@@ -1140,10 +1140,10 @@
 		_updateHeader: function () {
 			var sl, check = true, i,
 				dv = this._getDataView(), dvl = dv.length,
-				selection = this._getSelectionInstance();
+				selection = this._getSelectionInstance(), pk = selection._pkProp;
 			if (this.grid.element.data("igGridPaging")) {
 				for (i = 0; i < dvl; i++) {
-					if (!this.grid._selection.isSelected(dv[ i ][ selection._pkProp ], this.grid)) {
+					if (!this.grid._selection.isSelected( pk !== null ? dv[ i ][ pk ] : i, this.grid)) {
 						check = false;
 						break;
 					}
