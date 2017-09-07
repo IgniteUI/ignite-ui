@@ -251,6 +251,99 @@
 			ok($("#grid_sorting_modalDialog_reset_button").text() == $.ig.locale.bg.GridSorting.modalDialogResetButton, "Sorting modal dialog reset sorting button is not localized correctly.");
 			//$("#grid").igGridSorting("closeMultipleSortingDialog");
 		});
+
+		// bug #242024 - Sorting dynamic locale change is not working
+		test("test locale changes in sorting", function () {
+			createGrid({
+				features: [
+					{
+						name: "Sorting",
+						columnSettings: [
+							{ columnKey: "UnitsInStock", currentSortDirection: "descending" }
+						]
+					}
+				]
+			});
+			//test the initial state
+			equal($("#grid_ProductID").attr("title"),
+				$.ig.locale.en.GridSorting.unsortedColumnTooltip,
+				"The title of the non sorted columns is correct");
+			equal($("#grid_UnitsInStock").attr("title"),
+				$.ig.locale.en.GridSorting.sortedColumnTooltip
+					.replace("${direction}", $.ig.locale.en.GridSorting[$("#grid_UnitsInStock").attr("aria-sort")]),
+				"The title of the sorted columns is correct");
+
+			//change language to Japanese
+			$("#grid").igGrid("option", "language", "ja");
+			equal($("#grid_ProductID").attr("title"),
+				$.ig.locale.ja.GridSorting.unsortedColumnTooltip,
+				"The title of the non sorted columns is correct");
+			equal($("#grid_UnitsInStock").attr("title"),
+				$.ig.locale.ja.GridSorting.sortedColumnTooltip
+					.replace("${direction}", $.ig.locale.ja.GridSorting[$("#grid_UnitsInStock").attr("aria-sort")]),
+				"The title of the sorted columns is correct");
+
+			//sort a column
+			$("#grid").igGridSorting("sortColumn", "UnitPrice");
+			equal($("#grid_ProductID").attr("title"),
+				$.ig.locale.ja.GridSorting.unsortedColumnTooltip,
+				"The title of the non sorted columns is correct");
+			equal($("#grid_UnitsInStock").attr("title"),
+				$.ig.locale.ja.GridSorting.unsortedColumnTooltip,
+				"The title of the non sorted columns is correct");
+			equal($("#grid_UnitPrice").attr("title"),
+				$.ig.locale.ja.GridSorting.sortedColumnTooltip
+					.replace("${direction}", $.ig.locale.ja.GridSorting[$("#grid_UnitPrice").attr("aria-sort")]),
+				"The title of the sorted columns is correct");
+		});
+
+		// bug #242024 - Sorting dynamic locale change is not working
+		test("test locale changes in multi sorting", function () {
+			createGrid({
+				features: [
+					{
+						name: "Sorting",
+						mode: "multi",
+						columnSettings: [
+							{ columnKey: "UnitsInStock", currentSortDirection: "descending" }
+						]
+					}
+				]
+			});
+			//test the initial state
+			equal($("#grid_ProductID").attr("title"),
+				$.ig.locale.en.GridSorting.unsortedColumnTooltip,
+				"The title of the non sorted columns is correct");
+			equal($("#grid_UnitsInStock").attr("title"),
+				$.ig.locale.en.GridSorting.sortedColumnTooltip
+					.replace("${direction}", $.ig.locale.en.GridSorting[$("#grid_UnitsInStock").attr("aria-sort")]),
+				"The title of the sorted columns is correct");
+
+			//change language to Japanese
+			$("#grid").igGrid("option", "language", "ja");
+			equal($("#grid_ProductID").attr("title"),
+				$.ig.locale.ja.GridSorting.unsortedColumnTooltip,
+				"The title of the non sorted columns is correct");
+			equal($("#grid_UnitsInStock").attr("title"),
+				$.ig.locale.ja.GridSorting.sortedColumnTooltip
+					.replace("${direction}", $.ig.locale.ja.GridSorting[$("#grid_UnitsInStock").attr("aria-sort")]),
+				"The title of the sorted columns is correct");
+
+			//sort a column
+			$("#grid").igGridSorting("sortColumn", "UnitPrice");
+			equal($("#grid_ProductID").attr("title"),
+				$.ig.locale.ja.GridSorting.unsortedColumnTooltip,
+				"The title of the non sorted columns is correct");
+				equal($("#grid_UnitsInStock").attr("title"),
+				$.ig.locale.ja.GridSorting.sortedColumnTooltip
+					.replace("${direction}", $.ig.locale.ja.GridSorting[$("#grid_UnitsInStock").attr("aria-sort")]),
+				"The title of the sorted columns is correct");
+			equal($("#grid_UnitPrice").attr("title"),
+				$.ig.locale.ja.GridSorting.sortedColumnTooltip
+					.replace("${direction}", $.ig.locale.ja.GridSorting[$("#grid_UnitPrice").attr("aria-sort")]),
+				"The title of the sorted columns is correct");
+		});
+
 		test("Test igGrid Summaries locales", 5, function () {
 			createGrid({
 				language: "bg",
