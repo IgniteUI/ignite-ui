@@ -49,9 +49,9 @@
     <Reference Include="dotless.ClientOnly">
       <HintPath>packages\DotlessClientOnly.1.4.1.0\lib\dotless.ClientOnly.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc, Version=4.14.1.1, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+    <Reference Include="Infragistics.Web.Mvc, Version=4.17.1.1, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Infragistics.Web.Mvc\bin\Infragistics.Web.Mvc.dll</HintPath>
+      <HintPath>..\modules\samples-browser\IgniteUI.SamplesBrowser\lib\Infragistics.Web.Mvc.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -119,7 +119,7 @@
   <ItemGroup>
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
-    <Compile Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_GlobalResources\Main2.Designer.cs">
+    <Compile Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_GlobalResources\Main2.Designer.cs">
       <Link>Content\Main2.Designer.cs</Link>
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -236,16 +236,16 @@
     </Content>
     <Content Include="Views\Web.config" />
     <Content Include="Views\ThemeExporter\ThemeExporter.cshtml" />
-    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HamburgerMenu.cshtml">
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HamburgerMenu.cshtml">
       <Link>Views\Shared\_HamburgerMenu.cshtml</Link>
     </Content>
-    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_MasterLayout.cshtml">
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_MasterLayout.cshtml">
       <Link>Views\Shared\_MasterLayout.cshtml</Link>
     </Content>
-    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_CodeViewer.cshtml">
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_CodeViewer.cshtml">
       <Link>Views\Shared\_CodeViewer.cshtml</Link>
     </Content>
-    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_GA.cshtml">
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_GA.cshtml">
       <Link>Views\Shared\_GA.cshtml</Link>
     </Content>
   </ItemGroup>
@@ -265,20 +265,14 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Samples\IgniteUI.SamplesBrowser\Infragistics.IgniteUI.SamplesBrowser.Shared\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj">
-      <Project>{59a5008f-7fe3-4d28-a350-862e72f6ff90}</Project>
-      <Name>Infragistics.IgniteUI.SamplesBrowser.Shared</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_GlobalResources\Main.ja.resx">
+    <EmbeddedResource Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_GlobalResources\Main.ja.resx">
       <Link>Content\Main.ja.resx</Link>
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Main.ja.Designer.cs</LastGenOutput>
       <CustomToolNamespace>Resources</CustomToolNamespace>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_GlobalResources\Main.resx">
+    <EmbeddedResource Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_GlobalResources\Main.resx">
       <Link>Content\Main.resx</Link>
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Main2.Designer.cs</LastGenOutput>
@@ -374,22 +368,28 @@
     <Content Include="IgniteUI\css\themes\superhero\theme.zip" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Footer.cshtml">
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Footer.cshtml">
       <Link>Views\Shared\_Footer.cshtml</Link>
     </Content>
-    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Header.cshtml">
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Header.cshtml">
       <Link>Views\Shared\_Header.cshtml</Link>
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_TopMenu.cshtml">
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_TopMenu.cshtml">
       <Link>Views\Shared\_TopMenu.cshtml</Link>
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HeaderSecondary.cshtml">
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HeaderSecondary.cshtml">
       <Link>Views\Shared\_HeaderSecondary.cshtml</Link>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\Infragistics.IgniteUI.SamplesBrowser.Shared\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj">
+      <Project>{59a5008f-7fe3-4d28-a350-862e72f6ff90}</Project>
+      <Name>Infragistics.IgniteUI.SamplesBrowser.Shared</Name>
+    </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
@@ -433,11 +433,11 @@
        Other similar extension points exist, see Microsoft.Common.targets.-->
   <Target Name="BeforeBuild">
     <ItemGroup>
-      <MetadataFiles Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_Data\metadata\**\*.xml" />
+      <MetadataFiles Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_Data\metadata\**\*.xml" />
     </ItemGroup>
     <Copy SourceFiles="@(MetadataFiles)" DestinationFiles="@(MetadataFiles->'$(MSBuildProjectDirectory)\App_Data\metadata\%(RecursiveDir)%(Filename)%(Extension)')" />
     <ItemGroup>
-      <SharedViews Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_GA.cshtml;&#xD;&#xA;                   ..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HamburgerMenu.cshtml;&#xD;&#xA;                   ..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_MasterLayout.cshtml;&#xD;&#xA;                   ..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_CodeViewer.cshtml;&#xD;&#xA;                   ..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_TopMenu.cshtml;&#xD;&#xA;                   ..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Header.cshtml;&#xD;&#xA;                   ..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Footer.cshtml;&#xD;&#xA;                   ..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HeaderSecondary.cshtml" />
+      <SharedViews Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_GA.cshtml;&#xD;&#xA;                   ..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HamburgerMenu.cshtml;&#xD;&#xA;                   ..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_MasterLayout.cshtml;&#xD;&#xA;                   ..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_CodeViewer.cshtml;&#xD;&#xA;                   ..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_TopMenu.cshtml;&#xD;&#xA;                   ..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Header.cshtml;&#xD;&#xA;                   ..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Footer.cshtml;&#xD;&#xA;                   ..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HeaderSecondary.cshtml" />
     </ItemGroup>
     <Copy SourceFiles="@(SharedViews)" DestinationFiles="@(SharedViews->'$(MSBuildProjectDirectory)\Views\Shared\%(Filename)%(Extension)')" />
   </Target>
