@@ -1006,7 +1006,7 @@ $(".selector").igFunnelChart({
     <event name="sliceClicked" cancel="false">
       <description>
         <en>Event which is raised when a slice is clicked.<![CDATA[<br/>]]>	Function takes first argument null and second argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to igFunnelChart.<![CDATA[<br/>]]>	Use ui.index to obtain index of clicked slice.<![CDATA[<br/>]]>	Use ui.item to obtain reference to clicked slice item.<![CDATA[<br/>]]>	Use ui.selected to check if slice became selected.</en>
-        <ja>スライスがクリックされたときに発生されるイベント。<![CDATA[<br/>]]>	関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>	ui.owner を使用して igFunnelChart へを取得します。<![CDATA[<br/>]]>	クリックされたスライスを取得するための ui.index を使用します。<![CDATA[<br/>]]>	クリックされたスライス項目への参照を取得するために ui.item を使用します。<![CDATA[<br/>]]>	スライスが選択されたかどうかをチェックするために ui.selected を使用します。</ja>
+        <ja>スライスがクリックされたときに発生するイベント。<![CDATA[<br/>]]>	関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>	ui.owner を使用して igFunnelChart への参照を取得します。<![CDATA[<br/>]]>	クリックされたスライスを取得するために ui.index を使用します。<![CDATA[<br/>]]>	クリックされたスライス項目への参照を取得するために ui.item を使用します。<![CDATA[<br/>]]>	スライスが選択されたかどうかをチェックするために ui.selected を使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 //Delegate
