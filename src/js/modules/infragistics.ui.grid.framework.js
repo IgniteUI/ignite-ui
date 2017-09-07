@@ -5345,6 +5345,14 @@
 							this._getLocaleValue("columnVirtualizationNotSupportedWithPercentageWidth")
 						);
 					}
+					if (this._isMultiRowGrid() &&
+						(this.options.virtualization === true || this.options.rowVirtualization === true) &&
+						this.options.virtualizationMode !== "continuous") {
+						throw new Error(
+							this._getLocaleValue("featureNotSupportedWithMRL")
+							.replace("{featureName}", "Fixed Virtualization")
+						);
+					}
 					this._createVirtualGrid();
 				} else if (this.options.height !== null || this.options.width !== null) {
 					this._createScrollingGrid();

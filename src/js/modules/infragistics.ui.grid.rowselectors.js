@@ -1923,6 +1923,12 @@
 			if (this._checkForRequireSelectionWithCheckboxes()) {
 			    throw new Error(this._getLocaleValue("requireSelectionWithCheckboxes"));
 			}
+			if (this.grid._isMultiRowGrid()) {
+				throw new Error(
+					this._getLocaleValue("featureNotSupportedWithMRL")
+					.replace("{featureName}", this.widgetName)
+				);
+			}
 			if (String(this.grid.options.templatingEngine).toLowerCase() === "jsrender") {
 				this._jsr = true;
 				if (this.options.selectAllForPagingTemplate &&

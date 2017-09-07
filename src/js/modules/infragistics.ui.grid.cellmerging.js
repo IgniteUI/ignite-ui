@@ -720,6 +720,12 @@
 			/* merged cells need to know if the grid is virtual */
 			this._v = this.grid.options.virtualization === true ||
 				this.grid.options.rowVirtualization === true;
+			if (this.grid._isMultiRowGrid()) {
+				throw new Error(
+					this._getLocaleValue("featureNotSupportedWithMRL")
+					.replace("{featureName}", this.widgetName)
+				);
+			}
 			this._createHandlers();
 			this._unregisterEvents();
 			this._registerEvents();

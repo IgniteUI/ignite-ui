@@ -703,6 +703,12 @@
 				throw new Error(
 					this._getLocaleValue("multiColumnHeadersNotSupportedWithColumnVirtualization"));
 			}
+			if (this.grid._isMultiRowGrid()) {
+				throw new Error(
+					this._getLocaleValue("featureNotSupportedWithMRL")
+					.replace("{featureName}", this.widgetName)
+				);
+			}
 		},
 		destroy: function () {
 			/* destroys the multicolumn widget

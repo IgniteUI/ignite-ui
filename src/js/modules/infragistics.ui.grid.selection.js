@@ -3121,6 +3121,12 @@
 		_injectGrid: function (gridInstance, isRebind) {
 			var i;
 			this.grid = gridInstance;
+			if (this.grid._isMultiRowGrid()) {
+				throw new Error(
+					this._getLocaleValue("featureNotSupportedWithMRL")
+					.replace("{featureName}", this.widgetName)
+				);
+			}
 			/* selection is always inheritable ! */
 			for (i = 0; i < this.grid.options.features.length; i++) {
 				if (this.grid.options.features[ i ].name === "Selection") {

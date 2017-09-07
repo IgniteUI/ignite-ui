@@ -3666,7 +3666,13 @@ if (grid._isMultiColumnGrid) {
 				/* Throw an exception for unsupported integration scenarios */
 				if (this.grid.options._isHierarchicalGrid) {
 					throw new Error(this._getLocaleValue("hierarchicalGridNotSupported"));
-			}
+				}
+				if (this.grid._isMultiRowGrid()) {
+					throw new Error(
+						this._getLocaleValue("featureNotSupportedWithMRL")
+						.replace("{featureName}", this.widgetName)
+					);
+				}
 			var i, featureName,
 				gridOptions = this.grid.options, cols = gridOptions.columns,
 				dW = gridOptions.defaultColumnWidth,

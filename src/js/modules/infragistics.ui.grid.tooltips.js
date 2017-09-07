@@ -545,6 +545,12 @@
 				return;
 			}
 			this.grid = gridInstance;
+			if (this.grid._isMultiRowGrid()) {
+				throw new Error(
+					this._getLocaleValue("featureNotSupportedWithMRL")
+					.replace("{featureName}", this.widgetName)
+				);
+			}
 			this._createHandlers();
 			this._unregisterGridEvents();
 			this._registerGridEvents();

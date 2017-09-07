@@ -1500,6 +1500,12 @@
 				/* igGridResponsive is not supported with fixed virtualization */
 				throw new Error(this._getLocaleValue("fixedVirualizationNotSupported"));
 			}
+			if (this.grid._isMultiRowGrid()) {
+				throw new Error(
+					this._getLocaleValue("featureNotSupportedWithMRL")
+					.replace("{featureName}", this.widgetName)
+				);
+			}
 		}
 	});
 	$.extend($.ui.igGridResponsive, { version: "<build_number>" });
