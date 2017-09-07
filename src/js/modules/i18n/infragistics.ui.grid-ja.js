@@ -244,7 +244,7 @@
 
 		$.ig.locale.ja.GridSorting = {
 				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
-				sortedColumnTooltipFormat: '${direction}で並べ替え済み',
+				sortedColumnTooltip: '${direction}で並べ替え済み',
 				unsortedColumnTooltip: '列の並べ替え',
 				ascending: '昇順',
 				descending: '降順',
