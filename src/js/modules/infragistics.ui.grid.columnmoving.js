@@ -2858,12 +2858,6 @@
 			if (this._checkForColumnVirtualization()) {
 				throw new Error(this._getLocaleValue("columnVirtualizationEnabled"));
 			}
-			if (this.grid._isMultiRowGrid()) {
-				throw new Error(
-					this._getLocaleValue("featureNotSupportedWithMRL")
-					.replace("{featureName}", this.widgetName)
-				);
-			}
 			this._gridMoveColumn = this.grid.moveColumn;
 			this.grid.moveColumn = $.proxy(this._moveColumnOverwrite, this);
 			this._createHandlers();

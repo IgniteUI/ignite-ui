@@ -49,8 +49,7 @@
 		multiRowLayoutNotComplete: "La mise en page à lignes multiples est incomplète. La définition de colonne crée une mise en page contenant des espaces vides et qui ne peut pas s’afficher correctement.",
 		multiRowLayoutMixedWidths: "Les largeurs mixtes (pourcentage et pixels) ne sont pas prises en charge pour la mise en page à lignes multiples. Configurez l’ensemble des largeurs de colonne soit en pixels, soit en pourcentage. ",
 		multiRowLayoutHidingNotSupported: "The multi-row layout does not support hidden columns. Please remove hidden columns from the column definitions.",
-		scrollableGridAreaNotVisible: "Les zones d’en-tête et de pied de page fixes sont supérieures à la hauteur de grille disponible. La zone de défilement n’est pas visible. Configurez une plus grande hauteur de grille.",
-		featureNotSupportedWithMRL: "{featureName} is not supported with multi-row layout. Please remove the feature from the features' list."
+		scrollableGridAreaNotVisible: "Les zones d’en-tête et de pied de page fixes sont supérieures à la hauteur de grille disponible. La zone de défilement n’est pas visible. Configurez une plus grande hauteur de grille."
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};

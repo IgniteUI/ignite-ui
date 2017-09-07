@@ -4215,12 +4215,6 @@
 			} else {
 				throw new Error(this._getLocaleValue("featureChooserNotReferenced"));
 			}
-			if (this.grid._isMultiRowGrid()) {
-				throw new Error(
-					this._getLocaleValue("featureNotSupportedWithMRL")
-					.replace("{featureName}", this.widgetName)
-				);
-			}
 		}
 	});
 	$.extend($.ui.igGridSummaries, { version: "<build_number>" });

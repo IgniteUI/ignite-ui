@@ -49,8 +49,7 @@
 			multiRowLayoutNotComplete: "The multi-row-layout is not complete. The column definition creates a layout that has empty spaces and cannot be rendered correctly.",
 			multiRowLayoutMixedWidths: "Mixed widths (percentage and pixels) are not supported in the Multi-Row Layout. Please define all column widths in either pixels or percentage. ",
 			multiRowLayoutHidingNotSupported: "The multi-row layout does not support hidden columns. Please remove hidden columns from the column definitions.",
-			scrollableGridAreaNotVisible: "Fixed header and footer areas are larger than the available grid height. The scrollable area is not visible.Please set a larger grid height.",
-			featureNotSupportedWithMRL: "{featureName} is not supported with multi-row layout. Please remove the feature from the features' list."
+			scrollableGridAreaNotVisible: "Fixed header and footer areas are larger than the available grid height. The scrollable area is not visible.Please set a larger grid height."
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};

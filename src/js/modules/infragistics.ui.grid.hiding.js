@@ -2439,12 +2439,6 @@
 			} else {
 				throw new Error(this._getLocaleValue("featureChooserNotReferenced"));
 			}
-			if (this.grid._isMultiRowGrid()) {
-				throw new Error(
-					this._getLocaleValue("featureNotSupportedWithMRL")
-					.replace("{featureName}", this.widgetName)
-				);
-			}
 			/* apply hidden column settings */
 			for (i = 0; i < this.options.columnSettings.length; i++) {
 				cs = this.options.columnSettings[ i ];

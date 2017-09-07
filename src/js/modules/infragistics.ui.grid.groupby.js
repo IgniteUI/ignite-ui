@@ -5794,12 +5794,6 @@
 				/*Grouping not working with fixed virtualization */
 				throw new Error(this._getLocaleValue("fixedVirualizationNotSupported"));
 			}
-			if (this.grid._isMultiRowGrid()) {
-				throw new Error(
-					this._getLocaleValue("featureNotSupportedWithMRL")
-					.replace("{featureName}", this.widgetName)
-				);
-			}
 		}
 	});
 	$.extend($.ui.igGridGroupBy, { version: "<build_number>" });

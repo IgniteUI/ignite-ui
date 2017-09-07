@@ -355,15 +355,9 @@
 
 			if (this.grid.options.virtualization || this.grid.options.rowVirtualization ||
 				this.grid.options.columnVirtualization) {
-				throw new Error(this._getLocaleValue("virtualizationNotSupported"));
+			    throw new Error(this._getLocaleValue("virtualizationNotSupported"));
 			}
 
-			if (this.grid._isMultiRowGrid()) {
-				throw new Error(
-					this._getLocaleValue("featureNotSupportedWithMRL")
-					.replace("{featureName}", this.widgetName)
-				);
-			}
 			var i, featureName,
 			features = this.grid.options.features, featuresLength = features.length;
 			if (featuresLength === 1) {

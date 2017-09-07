@@ -1624,12 +1624,6 @@
 				/* The column resizing feature does not work when fixed virtualization is enabled. */
 				throw new Error(this._getLocaleValue("resizingAndFixedVirtualizationNotSupported"));
 			}
-			if (this.grid._isMultiRowGrid()) {
-				throw new Error(
-					this._getLocaleValue("featureNotSupportedWithMRL")
-					.replace("{featureName}", this.widgetName)
-				);
-			}
 		}
 	});
 	$.extend($.ui.igGridResizing, { version: "<build_number>" });
