@@ -3440,8 +3440,7 @@
 			if (this.options.modalDialogSortOnClick === true) {
 				return;
 			}
-			var o = this.options,
-				resetButtonId = this.grid.element[ 0 ].id + "_sorting_modalDialog_reset_button",
+			var resetButtonId = this.grid.element[ 0 ].id + "_sorting_modalDialog_reset_button",
 				modalDialog = $("#" + this.grid.element[ 0 ].id + "_multiplesorting_modalDialog"),
 				$captionButtonContainer,
 				$resetButton;
@@ -3451,7 +3450,7 @@
 					.attr("id", resetButtonId)
 					.appendTo($captionButtonContainer);
 				$resetButton.igButton({
-					labelText: o.modalDialogResetButtonLabel,
+					labelText: this._getLocaleValue("modalDialogResetButton"),
 					click: $.proxy(this._onDialogButtonClearAllClick, this)
 				});
 			}

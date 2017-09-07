@@ -188,7 +188,7 @@
 					{ name: "GroupBy", modalDialogAnimationDuration: 0 }
 				],
 			});
-			ok($("#grid_groupbyarea").find("span").text() == "Издърпайте колона до тук или изберете колони за да групирате", "GroupBy area is not localized correctly.");
+			ok($("#grid_groupbyarea").find("span").text() === $.ig.locale.bg.GridGroupBy.emptyGroupByAreaContent.replace("{0}", $.ig.locale.bg.GridGroupBy.emptyGroupByAreaContentSelectColumnsCaption), "GroupBy area is not localized correctly.");
 			$("#grid").igGridGroupBy("groupByColumn", "ProductID");
 			$("#grid").igGridGroupBy("openGroupByDialog");
 			ok($("#grid_groupby_modalDialog").children("div.ui-dialog-titlebar").find("span.ui-dialog-title").text() == $.ig.locale.bg.GridGroupBy.modalDialogCaptionText, "GroupBy modal dialog caption is not localized correctly.");
@@ -229,7 +229,10 @@
 				],
 			});
 			$("#grid_headers").find("[data-role='rs']").children().click();
-			ok($("#grid_select_all_overlay").text() == "Вие избрахте "+ $("#grid").igGrid("allRows").length +" записи. Избор на всички "+ $("#grid").data("igGrid").dataSource.data().length +" записи", "RowSelectors overlay is not localized correctly.");
+			ok($("#grid_select_all_overlay").text() ===
+				$.ig.locale.bg.GridRowSelectors.selectedRecordsText.replace("${checked}", $("#grid").igGrid("allRows").length) + " " +
+				$.ig.locale.bg.GridRowSelectors.selectAllText.replace("${totalRecordsCount}", $("#grid").data("igGrid").dataSource.data().length));
+				//"Вие избрахте "+ $("#grid").igGrid("allRows").length +" записи. Избор на всички "+ $("#grid").data("igGrid").dataSource.data().length +" записи", "RowSelectors overlay is not localized correctly.");
 			$("#grid").igGridSelection("clearSelection");
 		});
 		test("Test igGrid Sorting locales", 8, function () {

@@ -2720,7 +2720,7 @@
 				/* later we would need to restore the data source to the original external options object */
 				this._originalOptions = options;
 			}
-			$.Widget.prototype._createWidget.apply(this, arguments);
+			this._superApply(arguments);
 		},
 		dataBind: function () {
 			/* Data binds the hierarchical grid. No child grids will be created or rendered by default, unless there is initialExpandDepth >= 0 set.
