@@ -15,7 +15,7 @@
 	<script type="text/javascript" src="../../../../bower_components/jquery-tmpl/jquery.tmpl.js"></script>
 	<script type="text/javascript" src="../../../../bower_components/jquery-ui/jquery-ui.js"></script>
 	<script type="text/javascript" src="../../../../bower_components/qunit/qunit/qunit.js"></script>
-	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.datasource-en.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.editors-en.js"></script>
@@ -26,7 +26,7 @@
     <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
-	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.datasource.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
     <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
     <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
@@ -924,13 +924,13 @@
 				$("#grid3").igGridFiltering("filter", [{ fieldName: "Color", expr: "Silver", cond: "equals" }]);
 				equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 2);
 				equal($("#grid3").find("tr").length, 15);
-				$("#grid3").data("igGrid").scrollContainer().scrollTop($("#grid3").data("igGrid").scrollContainer().height());
+				$("#grid3").data("igGrid").scrollContainer().scrollTop($("#grid3").data("igGrid").scrollContainer().height() - 1);
 				stop();
 				setTimeout(function () {
 					equal($("#grid3").find("tr").length, 20);
 					equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 3);
 					start();
-				}, 1000);
+				}, 2000);
 			});
 
 			// bug 185524 - Changing the filter after sorting cause the AppendRowsOnDemand to stop functioning.
@@ -1270,7 +1270,7 @@
 			teardown: function () {
 				$("#grid1").igGrid('destroy').remove();
 				$("#grid2").igGrid('destroy').remove();
-				$("#grid3").igGrid('destroy').remove();
+				//$("#grid3").igGrid('destroy').remove();
 			}
 		});
 		// run tests
@@ -1952,7 +1952,7 @@
 			teardown: function () {
 				$("#grid1").igGrid('destroy').remove();
 				$("#grid2").igGrid('destroy').remove();
-				$("#grid3").igGrid('destroy').remove();
+				//$("#grid3").igGrid('destroy').remove();
 			}
 		});
 		runAppendRowsOnDemandIntegarionWithSortingAndFilteringTests();
