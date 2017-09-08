@@ -4603,7 +4603,7 @@
 				paramType="object" The data row JavaScript object.
 				paramType="string" optional="true" Identifier/key of row. If missing, then number of rows in grid is used.
 			*/
-			var tbody = this.element.children("tbody"), index, row, self = this,
+			var tbody = this.element.children("tbody"), index, self = this,
 				virt = this.options.virtualization === true ||
 				this.options.rowVirtualization === true,
 				fv = this.options.virtualizationMode === "fixed";
@@ -4624,12 +4624,10 @@
 				rendering of regular and templated records. */
 				MSApp.execUnsafeLocalFunction(function () {
 					if (self._isMultiRowGrid()) {
-						row = self._renderRecordFromLayout(rec, Math.floor(index / self._rlp.length));
+						tbody.append(self._renderRecordFromLayout(rec, Math.floor(index / self._rlp.length)));
 					} else {
-						row = self._renderRecord(rec, index);
+						tbody.append(self._renderRecord(rec, index));
 					}
-					tbody.append(row);
-					self._fireInternalEvent("_rowAdded", row);
 				});
 
 			}
@@ -10007,7 +10005,7 @@
 			if (_hovTR !== tr) {
 				// A.T. data-container=true => child row container. don't hover such rows.
 				if (_hovTR && $(_hovTR).attr("data-container") !== "true") {
-					$("td", _hovTR).removeClass(css);
+					$("td,th", _hovTR).removeClass(css);
 				}
 				/* I.I. bug fix for 100872 (if virtualization is on for child grid,
 				hovering the scroller should not hover all the child grid"s tds */
@@ -10017,7 +10015,7 @@
 					topmostGrid = this.element.closest(".ui-iggrid-root").data("igGrid") || this;
 					tr = $tr.add($tr.siblings("[data-id='" + $tr.attr("data-id") + "']"));
 					if (!topmostGrid._cancelHoveringEffects) {
-						$("td", tr).addClass(css);
+						$("td,th", tr).addClass(css);
 					}
 				}
 				_hovTR = tr;
@@ -10026,7 +10024,7 @@
 		_mouseleaveTr: function () {
 			var css = "ui-state-hover";
 			if (_hovTR) {
-				$("td", _hovTR).removeClass(css);
+				$("td,th", _hovTR).removeClass(css);
 				_hovTR = null;
 			}
 		},
