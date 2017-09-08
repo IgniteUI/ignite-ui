@@ -1084,21 +1084,17 @@
 			}
 		},
 		_updateHeader: function () {
-			var dvl, sl, checkboxes, check = true, i;
+			var sl, check = true, i,
+				dv = this._getDataView(), dvl = dv.length,
+				selection = this._getSelectionInstance(), pk = selection._pkProp;
 			if (this.grid.element.data("igGridPaging")) {
-				checkboxes = this._allCheckboxes();
-				if (checkboxes.length === 0) {
-					check = false;
-				} else {
-					for (i = 0; i < checkboxes.length; i++) {
-						if (checkboxes.eq(i).attr("data-chk") === "off") {
-							check = false;
-							break;
-						}
+				for (i = 0; i < dvl; i++) {
+					if (!this.grid._selection.isSelected( pk !== null ? dv[ i ][ pk ] : i, this.grid)) {
+						check = false;
+						break;
 					}
 				}
 			} else {
-				dvl = this._getDataView().length;
 				sl = this.grid._selection ? this.grid._selection.selectionLength() : 0;
 				if (this.grid.dataSource.isGroupByApplied()) {
 					if (sl < dvl) {
