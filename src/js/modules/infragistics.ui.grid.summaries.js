@@ -1171,7 +1171,6 @@
 			];
 		},
 		_createWidget: function () {
-			this._initDefaultSummaryMethods();
 			/* !Strip dummy objects from options, because they are defined for documentation purposes only! */
 			this.options.columnSettings = [  ];
 			this._summariesRows = [  ];
@@ -1184,11 +1183,13 @@
 			this._customInitMethods = [  ];
 			/* feature chooser data */
 			this._fcData = {};
+			this._isInitFC = false;
 			this._isSummariesRowsHidden = false;
 			this._disallowedSummaries = [  ];
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
 		_create: function () {
+			this._initDefaultSummaryMethods();
 			/* M.H. 29 Sept. 2011 Fix for bug #88718 - first it should be called parent method and then re-initialized options */
 			var compactRenderingMode = this.options.compactRenderingMode;
 			this._setRenderSummaryCellFunction(this.options.renderSummaryCellFunc);
@@ -1469,24 +1470,23 @@
 			}
 			this.defaultSummaryMethods = null;
 			this._initDefaultSummaryMethods();
-			this._initColumnSettings();
 			$container.find("[data-localeid=summariesHeaderButtonTooltip]")
 					.each(function () {
 						self._changeLocaleForElement($(this));
-					});
-			this.grid.options.columns.forEach(function (column) {
-				self._renderDropDown(column.key);
 			});
-			if (!this._isSummariesRowsHidden) {
+			cols = this.grid.options.columns;
+			cols.forEach(function (col) {
+				this._updateColumnSettings(col.key);
+
 				// if the summary rows are visible re-render them based on their current state with updated labels
-				cols = this.grid.options.columns;
-				cols.forEach(function (col) {
+				if (!this._isSummariesRowsHidden && !col.hidden) {
 					this._updateDataLabels(col.key);
-						this._renderFooterColumnInfo(col.key, this.summariesFor(col.key));
-				}, this);
-			}
+					this._renderFooterColumnInfo(col.key, this.summariesFor(col.key));
+				}
+				this._renderDropDown(col.key);
+			}, this);
 		},
-		_changeRegional: function () {
+		changeRegional: function () {
 			var cols = this.grid._getAllFormattedColumns();
 			cols.forEach(function (col) {
 				this._renderFooterColumnInfo(col.key, this.summariesFor(col.key));
@@ -1674,6 +1674,7 @@
 			this._currentRowShownIcons = null;
 			this._customInitMethods = null;
 			this._fcData = null;
+			this._isInitFC = null;
 			this._isSummariesRowsHidden = null;
 			this._disallowedSummaries = null;
 			this._activeDialog = null;
@@ -1704,6 +1705,9 @@
 			if (this._footerRenderedHandler) {
 				this.grid.element.unbind("iggridfooterrendered", this._footerRenderedHandler);
 			}
+			if (this._headerCellRenderedHandler) {
+				this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
+			}
 			if (this._headerFooterInitHandler) {
 				this.grid.element.unbind("iggridheaderextracellsmodified", this._headerFooterInitHandler);
 			}
@@ -1715,6 +1719,18 @@
 				this.grid.element.unbind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
 			}
 		},
+		_headerCellRendered: function (event, ui) {
+			/* check for which cells should be rendered in feature chooser
+			*/
+			/*prevent handling of other grids' events in the case of hierarchical grid */
+			if (ui.owner.element.attr("id") !== this.grid.element.attr("id")) {
+				return;
+			}
+
+			if (this._isInitFC !== true) {
+				this._initFC();
+			}
+		},
 		_initFC: function () {
 			 /* instantiate feature chooser */
 			/* check whether feature chooser is defined */
@@ -1723,6 +1739,7 @@
 				cs = this.columnSettings,
 				csLength = cs.length,
 				columnKey;
+			this._isInitFC = true;
 			/* instantiate igGridFeatureChooser = if it is defined */
 			fc = this.grid.element.data("igGridFeatureChooser");
 			if (fc !== null &&
@@ -1792,7 +1809,6 @@
 				$colCell,
 				columnKey,
 				gridId = this.grid.element[ 0 ].id;
-			this._initFC();
 			for (i = 0; i < csLength; i++) {
 				if (cs[ i ].allowSummaries === false) {
 					continue;
@@ -3698,6 +3714,21 @@
 					}
 				}
 			}
+
+		},
+		_updateColumnSettings: function (columnKey) {
+			var columnSetting = this._getColumnSettingByKey(columnKey),
+				dsm = this.defaultSummaryMethods,
+				dsmLength = dsm.length, i, j;
+
+			for (i = 0; i < columnSetting.summaryOperands.length; i++) {
+				for (j = 0; j < dsmLength; j++) {
+					if (dsm[ j ].type === columnSetting.summaryOperands[ i ].type) {
+						columnSetting.summaryOperands[ i ].rowDisplayLabel = dsm[ j ].rowDisplayLabel;
+					}
+				}
+			}
+
 		},
 		_renderFooterColumnInfo: function (columnKey, data) {
 			/* render data for the column with specified columnKey */
@@ -4181,12 +4212,14 @@
 			this._detachEvents();
 			this._headerRenderedHandler = $.proxy(this._headerRendered, this);
 			this._footerRenderedHandler = $.proxy(this._footerRendered, this);
+			this._headerCellRenderedHandler = $.proxy(this._headerCellRendered, this);
 			this._headerFooterInitHandler = $.proxy(this._footerInit, this);
 			/* M.H. 12 Oct. 2011 Fix for bug #91580 */
 			this._columnsCollectionModifiedHandler = $.proxy(this._columnsCollectionModified, this);
 			/* M.H. 15 Mar 2013 Fix for bug #136429: Updating Values does not fire updating of summary */
 			this.grid.element.bind("iggridheaderrendered", this._headerRenderedHandler);
 			this.grid.element.bind("iggridfooterrendered", this._footerRenderedHandler);
+			this.grid.element.bind("iggridheadercellrendered", this._headerCellRenderedHandler);
 			this.grid.element.bind("iggridheaderextracellsmodified", this._headerFooterInitHandler);
 			/* M.H. 12 Oct. 2011 Fix for bug #91580 */
 			this.grid.element.bind("iggridcolumnscollectionmodified",

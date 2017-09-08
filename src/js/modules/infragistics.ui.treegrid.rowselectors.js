@@ -121,7 +121,7 @@
 			$(".selector").igTreeGridResizing("destroy");
 		```
 		*/
-			$.ui.igGridRowSelectors.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGridRowSelectors.prototype.widgetName);
 		},
 		changeLocale:function() {
