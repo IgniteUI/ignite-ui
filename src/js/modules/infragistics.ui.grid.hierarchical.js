@@ -4354,7 +4354,8 @@
 					o.push($.extend(true, {}, $.ui.igGrid.prototype.options,
 						{
 							language: popts.language,
-							locale: popts.locale
+							locale: popts.locale,
+							regional: popts.regional
 						}, layouts[ j ]));
 				}
 			}

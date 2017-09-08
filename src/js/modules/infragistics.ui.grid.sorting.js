@@ -2399,47 +2399,9 @@
 					.removeClass(this.css.sortableColumnHeaderFocus);
 			}
 		},
-		/* grid event handlers*/
-		_headerCellRendered: function (event, ui) {
-			/* decorate sorting logic, apply CSS classes, etc.
-			 apply sortable CSS class*/
-			var cs = this._getColumnSettingByKey(ui.columnKey), i, col, expr,
-				initialSorting,
-				featureChooserInstance = this.grid.element.data("igGridFeatureChooser");
-			/* A.T. if the event is fired from another grid, return ! (hierarchical grid scenarios where events are bubbling*/
-			if (event.target.id !== this.grid.element[ 0 ].id) {
-				return;
-			}
-			if (ui.isMultiColumnHeader === true) {
-				return;
-			}
-			if (ui.columnKey && cs) {
-				this._headers.push({ header: ui.th, index: cs.columnIndex });
-				if (this._checkSortingAllowed(ui.columnKey) !== false) {
-					ui.th.addClass(this.css.sortableColumnHeader);
-					/* apply title attributes */
-					if (cs.currentSortDirection === undefined || cs.currentSortDirection === null) {
-						this._removeHeaderAttributes(ui.th);
-					} else {
-						this._setHeaderAttributes(ui.th, cs.currentSortDirection);
-					}
-					/* render span */
-					$("<span></span>").appendTo(ui.th).addClass(this.css.sortIndicator);
-					/* keyboard navigation
-					 M.H. 11 Jul 2014 Fix for bug #175845: Sorting a column adds "#" to page's URL when you stop click event's propagation of the anchor element.
-					$(ui.th).wrapInner("<a href="javascript:void(0);"></a>");
-					 if the column has been initially sorted */
-					if (cs.currentSortDirection !== undefined) {
-						expr = this._findExpressionByColKey(cs.columnKey);
-						if (expr && !expr.isGroupBy) {
-							this._applySortStyles(cs.columnKey);
-						}
-					}
-				}/* else {
-				 M.H. 11 Jul 2014 Fix for bug #175845: Sorting a column adds "#" to page's URL when you stop click event's propagation of the anchor element.
-				$(ui.th).wrapInner("<a href="javascript:void(0);"></a>");
-				}*/
-			}
+		_initFC: function () {
+			var col, i, cs, initialSorting,
+			featureChooserInstance = this.grid.element.data("igGridFeatureChooser");
 			/* M.H. 21 March 2012 Fix for bug #105568*/
 			if (!this._featureChooserInitialized && featureChooserInstance && this.renderInFeatureChooser) {
 				this._featureChooserInitialized = true;
@@ -2529,6 +2491,54 @@
 						}
 					}
 				}
+			}
+		},
+		/* grid event handlers*/
+		_headerCellRendered: function (event, ui) {
+			/* decorate sorting logic, apply CSS classes, etc.
+			 apply sortable CSS class*/
+			var cs = this._getColumnSettingByKey(ui.columnKey), expr;
+			/* A.T. if the event is fired from another grid, return ! (hierarchical grid scenarios where events are bubbling*/
+			if (event.target.id !== this.grid.element[ 0 ].id) {
+				return;
+			}
+			if (ui.isMultiColumnHeader === true) {
+				return;
+			}
+			if (ui.columnKey && cs) {
+				this._headers.push({ header: ui.th, index: cs.columnIndex });
+				if (this._checkSortingAllowed(ui.columnKey) !== false) {
+					ui.th.addClass(this.css.sortableColumnHeader);
+					/* apply title attributes */
+					if (cs.currentSortDirection === undefined || cs.currentSortDirection === null) {
+						ui.th.attr("title", this._getLocaleValue("unsortedColumnTooltip"));
+					} else {
+						ui.th.attr("title", cs.currentSortDirection.startsWith("asc") ?
+							this._getLocaleValue("sortedColumnTooltip").replace("${direction}",
+							this._getLocaleValue("ascending")) :
+							this._getLocaleValue("sortedColumnTooltip").replace("${direction}",
+							this._getLocaleValue("descending")));
+					}
+					/* render span */
+					$("<span></span>").appendTo(ui.th).addClass(this.css.sortIndicator);
+					/* keyboard navigation
+					 M.H. 11 Jul 2014 Fix for bug #175845: Sorting a column adds "#" to page's URL when you stop click event's propagation of the anchor element.
+					$(ui.th).wrapInner("<a href="javascript:void(0);"></a>");
+					 if the column has been initially sorted */
+					if (cs.currentSortDirection !== undefined) {
+						expr = this._findExpressionByColKey(cs.columnKey);
+						if (expr && !expr.isGroupBy) {
+							this._applySortStyles(cs.columnKey);
+						}
+					}
+				}/* else {
+				 M.H. 11 Jul 2014 Fix for bug #175845: Sorting a column adds "#" to page's URL when you stop click event's propagation of the anchor element.
+				$(ui.th).wrapInner("<a href="javascript:void(0);"></a>");
+				}*/
+			}
+			if (!this._featureChooserInitialized && this.renderInFeatureChooser) {
+				this._featureChooserInitialized = true;
+				this._initFC();
 			}
 		},
 		_featureChooserMenuToggling: function (event, args) {
