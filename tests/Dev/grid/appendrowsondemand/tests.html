@@ -924,7 +924,7 @@
 				$("#grid3").igGridFiltering("filter", [{ fieldName: "Color", expr: "Silver", cond: "equals" }]);
 				equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 2);
 				equal($("#grid3").find("tr").length, 15);
-				$("#grid3").data("igGrid").scrollContainer().scrollTop($("#grid3").data("igGrid").scrollContainer().height() - 1);
+				$("#grid3").data("igGrid").scrollContainer().scrollTop($("#grid3").data("igGrid").scrollContainer().height());
 				stop();
 				setTimeout(function () {
 					equal($("#grid3").find("tr").length, 20);
@@ -1270,7 +1270,7 @@
 			teardown: function () {
 				$("#grid1").igGrid('destroy').remove();
 				$("#grid2").igGrid('destroy').remove();
-				//$("#grid3").igGrid('destroy').remove();
+				$("#grid3").igGrid('destroy').remove();
 			}
 		});
 		// run tests
@@ -1952,7 +1952,7 @@
 			teardown: function () {
 				$("#grid1").igGrid('destroy').remove();
 				$("#grid2").igGrid('destroy').remove();
-				//$("#grid3").igGrid('destroy').remove();
+				$("#grid3").igGrid('destroy').remove();
 			}
 		});
 		runAppendRowsOnDemandIntegarionWithSortingAndFilteringTests();
