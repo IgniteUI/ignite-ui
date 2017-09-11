@@ -2215,18 +2215,18 @@
 			});
 			return dataView;
 		},
-		_changeRegional: function () {
+		changeRegional: function () {
 			var dataRecords = this._getRenderedDataRecords();
 			if (!dataRecords.length) {
 				return;
 			}
+			this._setOptionsForFeatures({
+				regional: this.options.regional
+			});
 			this._getAllFormattedColumns()
 				.forEach(function (column) {
 				this._renderColumnData(column.key, dataRecords);
 			}, this);
-			this._setOptionsForFeatures({
-				regional: this.options.regional
-			});
 		},
 		_changeLanguage: function (language) {
 			this.options.language = language;
@@ -3507,8 +3507,8 @@
 			for (x = col.rowIndex; x <= totalHeight; x++) {
 				for (y = col.columnIndex; y <= totalWidth; y++) {
 					if (t[ x ][ y ]) {
-						throw new Error($.ig.Grid.locale
-							.multiRowLayoutColumnError.replace("{key1}", col.key).replace("{key2}", t[ x ][ y ]));
+						throw new Error(this._getLocaleValue("multiRowLayoutColumnError")
+							.replace("{key1}", col.key).replace("{key2}", t[ x ][ y ]));
 					}
 					t[ x ][ y ] = col.key;
 				}
@@ -3888,21 +3888,7 @@
 			return this._getCellsByColKey(rows, columnKey);
 		},
 		_getCellsByColKey: function (container, colKey) {
-			var cells = container.find("td"), cell, self = this;
-			cell = cells.filter(function () {
-				var describedBy = $(this).attr("aria-describedby"), i;
-				if (describedBy === null || describedBy === undefined) {
-					return false;
-				}
-				describedBy = describedBy.split(" ");
-				for (i = 0; i < describedBy.length; i++) {
-					if (describedBy[ i ] === self.id() + "_" + colKey) {
-						return true;
-					}
-				}
-				return false;
-			});
-			return cell;
+			return container.find("td[aria-describedby~='" + this.id() + "_" + colKey + "']");
 		},
 		/* Returns fixed table */
 		fixedTable: function () {
@@ -4617,7 +4603,7 @@
 				paramType="object" The data row JavaScript object.
 				paramType="string" optional="true" Identifier/key of row. If missing, then number of rows in grid is used.
 			*/
-			var tbody = this.element.children("tbody"), index, row, self = this,
+			var tbody = this.element.children("tbody"), index, self = this,
 				virt = this.options.virtualization === true ||
 				this.options.rowVirtualization === true,
 				fv = this.options.virtualizationMode === "fixed";
@@ -4638,12 +4624,10 @@
 				rendering of regular and templated records. */
 				MSApp.execUnsafeLocalFunction(function () {
 					if (self._isMultiRowGrid()) {
-						row = self._renderRecordFromLayout(rec, Math.floor(index / self._rlp.length));
+						tbody.append(self._renderRecordFromLayout(rec, Math.floor(index / self._rlp.length)));
 					} else {
-						row = self._renderRecord(rec, index);
+						tbody.append(self._renderRecord(rec, index));
 					}
-					tbody.append(row);
-					self._fireInternalEvent("_rowAdded", row);
 				});
 
 			}
@@ -10021,7 +10005,7 @@
 			if (_hovTR !== tr) {
 				// A.T. data-container=true => child row container. don't hover such rows.
 				if (_hovTR && $(_hovTR).attr("data-container") !== "true") {
-					$("td", _hovTR).removeClass(css);
+					$("td,th", _hovTR).removeClass(css);
 				}
 				/* I.I. bug fix for 100872 (if virtualization is on for child grid,
 				hovering the scroller should not hover all the child grid"s tds */
@@ -10031,7 +10015,7 @@
 					topmostGrid = this.element.closest(".ui-iggrid-root").data("igGrid") || this;
 					tr = $tr.add($tr.siblings("[data-id='" + $tr.attr("data-id") + "']"));
 					if (!topmostGrid._cancelHoveringEffects) {
-						$("td", tr).addClass(css);
+						$("td,th", tr).addClass(css);
 					}
 				}
 				_hovTR = tr;
@@ -10040,7 +10024,7 @@
 		_mouseleaveTr: function () {
 			var css = "ui-state-hover";
 			if (_hovTR) {
-				$("td", _hovTR).removeClass(css);
+				$("td,th", _hovTR).removeClass(css);
 				_hovTR = null;
 			}
 		},
@@ -11962,7 +11946,7 @@
 					displayStyle,
 					col.headerText,
 					this.options.tabIndex,
-					$.ig.regional[ col.regional || this.options.regional ]
+					col.regional || this.options.regional
 				);
 			}
 			/* L.A. 24 October 2012 - Fixing bug #125387 Boolean value

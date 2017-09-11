@@ -498,12 +498,14 @@
 		changeLocale: function () {
 			this._super();
 			var $combo = this.element.find("[data-combo-catalog]");
+
 			// change combo locales
 			if ($combo.data("igCombo")) {
 				$combo.igCombo("option", "locale", {
 					placeHolder: this._getLocaleValue("catalog")
 				});
 			}
+
 			// change combo cube
 			$combo = this.element.find("[data-combo-cube]");
 			if ($combo.data("igCombo")) {
@@ -511,6 +513,7 @@
 					placeHolder: this._getLocaleValue("cube")
 				});
 			}
+
 			// change combo cube
 			$combo = this.element.find("[data-combo-group]");
 			if ($combo.data("igCombo")) {

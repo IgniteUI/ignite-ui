@@ -2315,9 +2315,10 @@
 			this._superApply(arguments);
 			return this;
 		},
-		_changeRegional: function () {
-			 var regional = this.grid.options.regional, key;
-			 if (this._editors) {
+		changeRegional: function () {
+			var regional = this.grid.options.regional, key;
+			this._stopEditing();
+			if (this._editors) {
 				/*update editors regional. If the column's have specific regional set the grid global regional setting should not affect them.*/
 				for (key in this._editors) {
 					if (this._editors.hasOwnProperty(key) &&
@@ -3937,6 +3938,9 @@
 				while (--i >= 0) {
 					if (!cols[ i ].readOnly) {
 						nextCell = this.grid.cellById(rowId, cols[ i ].key);
+						if (nextCell.css("display") === "none") {
+							continue;
+						}
 						this._startEditForCell(evt, false, rowId, cols[ i ].key, nextCell, true, false);
 						evt.preventDefault();
 						return;
@@ -4067,6 +4071,9 @@
 				while (++i < cols.length) {
 					if (!cols[ i ].readOnly) {
 						nextCell = this.grid.cellById(rowId, cols[ i ].key);
+						if (nextCell.css("display") === "none") {
+							continue;
+						}
 						this._startEditForCell(evt, false, rowId, cols[ i ].key, nextCell, true, false);
 						evt.preventDefault();
 						return;
@@ -4221,7 +4228,8 @@
 			if (curRow.length) {
 				rowId = this._getRowId(curRow);
 				nextCell = this.grid.cellById(rowId, columnKey);
-				if (this.options.editMode === "row") {
+				if (this.options.editMode === "row" &&
+					nextCell.css("display") !== "none") {
 					this._startEditForRow(evt, false, rowId, columnKey, nextCell);
 				} else {
 					this._startEditForCell(evt, false, rowId, columnKey, nextCell, true, false);
@@ -4249,7 +4257,8 @@
 			if (curRow.length) {
 				rowId = this._getRowId(curRow);
 				nextCell = this.grid.cellById(rowId, columnKey);
-				if (this.options.editMode === "row") {
+				if (this.options.editMode === "row" &&
+					nextCell.css("display") !== "none") {
 					this._startEditForRow(evt, false, rowId, columnKey, nextCell);
 				} else {
 					this._startEditForCell(evt, false, rowId, columnKey, nextCell, true, false);

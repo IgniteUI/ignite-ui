@@ -434,6 +434,28 @@
 			}
 			this._prevSortedColumns = sortedColumns;
 		},
+		_internalRowAdded: function () {
+			this._unmergeColumns();
+			this._mergeColumns();
+		},
+		_internalRowDeleted: function () {
+			this._unmergeColumns();
+			this._mergeColumns();
+		},
+		_internalCellUpdated: function (args) {
+			var column = this.grid.getColumnByTD(args.cell);
+
+			if (column && column.column) {
+				this._unmergeColumn(column.column.key);
+				if (this._mergingModel[ column.column.key ].merged) {
+					this._mergeColumn(column.column.key, true);
+				}
+			}
+		},
+		_internalRowUpdated: function () {
+			this._unmergeColumns();
+			this._mergeColumns();
+		},
 		/* private methods */
 		_createModel: function () {
 			var cols = this.grid.options.columns, key,
@@ -651,7 +673,7 @@
 				"tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])"
 			);
 			cells = dataRows.children("td[aria-describedby='" +
-				this.grid.id() + "_" + key + ":not([gbsummarycell])");
+				this.grid.id() + "_" + key + "']:not([gbsummarycell])");
 			this._removeMergingFromCells(cells);
 		},
 		_unmergeColumns: function () {

@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-    <title>Column Fixing with Paging</title>
+	<title>Column Fixing with Paging</title>
 	<link type="text/css" href="../../../../../bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
 	<link type="text/css" href="../../../../../modules/igniteui/src/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" /> 
-    <link type="text/css" href="../../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" /> 
+	<link type="text/css" href="../../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" /> 
 	<link type="text/css" href="../../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" /> 
 	<link type="text/css" href="../../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
 
 	<script type="text/javascript" src="../../../../../bower_components/jquery/dist/jquery.js"></script>
 	<script type="text/javascript" src="../../../../../bower_components/jquery-tmpl/jquery.tmpl.js"></script>
@@ -28,163 +28,164 @@
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
-    <script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.notifier.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
-    <script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
-    <script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
-    
-    
+	
+	
 	<script type="text/javascript" src="../../../../../bower_components/qunit/qunit/qunit.js"></script>
-    <script type="text/javascript" src="../basicTest.js"></script>
-    <style>
+	<script type="text/javascript" src="../basicTest.js"></script>
+	<style>
 		body {
 			font-size: 0.75em;
 		}
 	</style>
 
-    <script type="text/javascript">
-        $(document).ready(function () {
-            var initialized = false;
-            function loadTestbeds() {
-                // Grid with fixed headers
-                $("#grid1").igGrid({
-                    autoGenerateColumns: false,
-                    columns: $.extend(true, [], gridColumns),
-                    primaryKey: 'ProductID',
-                    dataSource: $.extend(true, [], namedData),
-                    width: '800px',
-                    height: '300px',
-                    fixedHeaders: false,
-                    features: [
-					    {
-					        name: 'ColumnFixing'
-					    },
-                        {
-                            name: 'Paging',
-                            pageSize: 5
-                        }
-                    ]
-                });
-                // grid unfixed headers
-                $("#grid2").igGrid({
-                    virtualization: false,
-                    autoGenerateColumns: false,
-                    columns: $.extend(true, [], gridColumns),
-                    dataSource: $.extend(true, [], namedData),
-                    width: '800px',
-                    height: '300px',
-                    features: [
-					    {
-					        name: 'ColumnFixing',
-					        fixNondataColumns: false
-					    },
-                        {
-                            name: 'Paging',
-                            pageSize: 5
-                        }
-                    ]
-                });
-            }
-            module("igGridColumnFixing with Paging", {
-                setup: function () {
-                    //pause testing until grids are initialized
-                    if (!initialized) {
-                        stop();
-                        loadTestbeds();
-                        setTimeout(function () { start(); }, 100);
-                        initialized = true;
-                    }
-                }
-            });
-            var testId_1 = "Grid1 - fix 2 columns and basic tests";
-            var testId_2 = "Grid1 - go to second page. Basic tests and testing pager.";
-            var testId_3 = "Grid1 - fix column with key ProductDescription2 - basic tests.";
-            var testId_4 = "Grid2 - go to last page. Fix 2 columns - basic tests.";
-            var testId_5 = "Grid2 - unfix all columns basic tests.";
-            var testId_6 = "Grid2 - go to first page - baisc tests.";
+	<script type="text/javascript">
+		$(document).ready(function () {
+			var initialized = false;
+			function loadTestbeds() {
+				// Grid with fixed headers
+				$("#grid1").igGrid({
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], gridColumns),
+					primaryKey: 'ProductID',
+					dataSource: $.extend(true, [], namedData),
+					width: '800px',
+					height: '300px',
+					fixedHeaders: false,
+					features: [
+						{
+							name: 'ColumnFixing'
+						},
+						{
+							name: 'Paging',
+							pageSize: 5
+						}
+					]
+				});
+				// grid unfixed headers
+				$("#grid2").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], gridColumns),
+					dataSource: $.extend(true, [], namedData),
+					width: '800px',
+					height: '300px',
+					features: [
+						{
+							name: 'ColumnFixing',
+							fixNondataColumns: false
+						},
+						{
+							name: 'Paging',
+							pageSize: 5
+						}
+					]
+				});
+			}
+			module("igGridColumnFixing with Paging", {
+				setup: function () {
+					//pause testing until grids are initialized
+					if (!initialized) {
+						stop();
+						loadTestbeds();
+						setTimeout(function () { start(); }, 100);
+						initialized = true;
+					}
+				}
+			});
+			var testId_1 = "Grid1 - fix 2 columns and basic tests";
+			var testId_2 = "Grid1 - go to second page. Basic tests and testing pager.";
+			var testId_3 = "Grid1 - fix column with key ProductDescription2 - basic tests.";
+			var testId_4 = "Grid2 - go to last page. Fix 2 columns - basic tests.";
+			var testId_5 = "Grid2 - unfix all columns basic tests.";
+			var testId_6 = "Grid2 - go to first page - baisc tests.";
 
-            // test grid with fixedHeaders: false 
-            test(testId_1, function () {
-            	var id = 'grid1';
-            	$.ig.testingCF.fixColumns(id, ['UnitsInStock', 'ProductID']);
-            	stop();
-            	setTimeout(function () {
-            		setTimeout(function () {
-            			$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
-            			start();
-            		}, 200);
-            	}, 200);
-            });
-            test(testId_2, function () {
-            	var id = 'grid1';
-            	goToPage(id, 2);
-            	stop();
-            	setTimeout(function () {
-            		$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
-            		$.ig.testingCF.testPager(id, 2, 4, 'Go to second page test.');
-            		start();
-            	}, 500);
-            });
-            test(testId_3, function () {
-            	var id = 'grid1';
-            	$.ig.testingCF.fixColumns(id, ['ProductDescription2']);
-            	stop();
-            	setTimeout(function () {
-            		$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
-            		start();
-            	}, 500);
-            });
+			// test grid with fixedHeaders: false 
+			test(testId_1, function () {
+				var id = 'grid1';
+				$.ig.testingCF.fixColumns(id, ['UnitsInStock', 'ProductID']);
+				stop();
+				setTimeout(function () {
+					setTimeout(function () {
+						$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
+						start();
+					}, 200);
+				}, 200);
+			});
+			test(testId_2, function () {
+				var id = 'grid1';
+				goToPage(id, 2);
+				stop();
+				setTimeout(function () {
+					$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
+					$.ig.testingCF.testPager(id, 2, 4, 'Go to second page test.');
+					start();
+				}, 500);
+			});
+			test(testId_3, function () {
+				var id = 'grid1';
+				$.ig.testingCF.fixColumns(id, ['ProductDescription2']);
+				stop();
+				setTimeout(function () {
+					$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
+					start();
+				}, 500);
+			});
 
-        	/// GRID2
-            test(testId_4, function () {
-            	var id = 'grid2';
-            	$.ig.testingCF.resetColumnsCollections();
-            	goToPage(id, 4);
-            	stop();
-            	setTimeout(function () {
-            		$.ig.testingCF.fixColumns(id, ['UnitsInStock', 'ProductID']);
-            		setTimeout(function () {
-            			$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
-            			start();
-            		}, 400);
-            	}, 200);
-            });
-            test(testId_5, function () {
-            	var id = 'grid2';
-            	stop();
-            	$.ig.testingCF.unfixColumns(id, ['UnitsInStock', 'ProductID']);
-            	setTimeout(function () {
-            		$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
-            		start();
-            	}, 400);
-            });
-            test(testId_6, function () {
-            	var id = 'grid2';
-            	stop();
-            	goToPage(id, 1)
-            	setTimeout(function () {
-            		$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
-            		$.ig.testingCF.testPager(id, 1, 4, 'Go to 1st page.');
-            		start();
-            	}, 400);
-            });
-        });
-        module("Bug Automation");
+			/// GRID2
+			test(testId_4, function () {
+				var id = 'grid2';
+				$.ig.testingCF.resetColumnsCollections();
+				goToPage(id, 4);
+				stop();
+				setTimeout(function () {
+					$.ig.testingCF.fixColumns(id, ['UnitsInStock', 'ProductID']);
+					setTimeout(function () {
+						$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
+						start();
+					}, 400);
+				}, 200);
+			});
+			test(testId_5, function () {
+				var id = 'grid2';
+				stop();
+				$.ig.testingCF.unfixColumns(id, ['UnitsInStock', 'ProductID']);
+				setTimeout(function () {
+					$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
+					start();
+				}, 400);
+			});
+			test(testId_6, function () {
+				var id = 'grid2';
+				stop();
+				goToPage(id, 1)
+				setTimeout(function () {
+					$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
+					$.ig.testingCF.testPager(id, 1, 4, 'Go to 1st page.');
+					start();
+				}, 400);
+			});
+		});
+		module("Bug Automation");
 
-        //bug 222520
-        test("Test if horizontal scrollbar position is reset when dataBind is called and paging is enabled", function () {
-        	$("#container").append("<table id='grid_paging'></table>");
-        	var grid = $("#grid_paging");
-        	$(grid).igGrid({
-        		autoGenerateColumns: false,
-        		columns: $.extend(true, [], gridColumns),
-        		dataSource: $.extend(true, [], namedData),
-        		width: '800px',
-        		height: '300px',
-        		features: [
+		//bug 222520
+		test("Test if horizontal scrollbar position is reset when dataBind is called and paging is enabled", function () {
+			$("#container").append("<table id='grid_paging'></table>");
+			var grid = $("#grid_paging");
+			$(grid).igGrid({
+				autoGenerateColumns: false,
+				columns: $.extend(true, [], gridColumns),
+				dataSource: $.extend(true, [], namedData),
+				width: '800px',
+				height: '300px',
+				features: [
 					{
 						name: 'ColumnFixing',
 						columnSettings: [
@@ -201,60 +202,97 @@
 						name: 'Paging',
 						pageSize: 5
 					}
-        		]
-        	});
+				]
+			});
 
-        	stop();
+			stop();
 
-        	setTimeout(function () {
-        		var scrbar = $("#grid_paging_hscroller");
-        		//scroll to the right 
-        		scrbar.scrollLeft(100000);
+			setTimeout(function () {
+				var scrbar = $("#grid_paging_hscroller");
+				//scroll to the right 
+				scrbar.scrollLeft(100000);
 
-        		setTimeout(function () {
-        			var scrLeft = scrbar.scrollLeft();
-        			$(grid).igGrid("dataBind");
-        			setTimeout(function () {
-        				start();
-        				equal(scrbar.scrollLeft(), scrLeft, "Scrollbar's scrollLeft position should not change after binding.");
-        			}, 200);
-        		}, 100);
-        	}, 300);
+				setTimeout(function () {
+					var scrLeft = scrbar.scrollLeft();
+					$(grid).igGrid("dataBind");
+					setTimeout(function () {
+						start();
+						equal(scrbar.scrollLeft(), scrLeft, "Scrollbar's scrollLeft position should not change after binding.");
+						grid.igGrid("destroy").remove();
+					}, 200);
+				}, 100);
+			}, 300);
+		});
+		
+		//bug 237475
+		test("Test if adding a row properly goes to last page without errors in fixing scenario.", 1, function () {
+			var grid = $("<table></table>").attr("id", "grid_p_u").appendTo($("#container"));
+			grid.igGrid({
+				autoGenerateColumns: false,
+				columns: $.extend(true, [], gridColumns),
+				dataSource: $.extend(true, [], namedData),
+				width: "800px",
+				height: "300px",
+				primaryKey: "ProductID",
+				autoCommit: true,
+				features: [
+					{
+						name: "Paging",
+						pageSize: 5
+					},
+					{
+						name: "ColumnFixing",
+						columnSettings: [
+							{
+								columnKey: 'ProductID',
+								isFixed: true
+							}
+						]
+					},
+					{ name: "Updating" }
+				]
+			});
+			try {
+				grid.igGridUpdating("addRow", { "ProductID": 1000000, "UnitsInStock": 1000, "ProductDescription": "beer" });
+				ok(true, "Adding a row in a grid with fixing and paging didn't throw an error.");
+			} catch (ex) {
+				ok(false, "Adding a row in a grid with fixing and paging threw an error: " + ex);
+			} finally {
+				grid.igGrid("destroy").remove();
+			}
+		});
 
+		/***** Helper functions to test paging *****/
+		function goToPage(gridId, pageNumber) {
+			var $pager = $('#' + gridId + '_pager'),
+				$pagerList = $pager.find('ul.ui-iggrid-pagelist');
 
-        });
+			$pagerList.find('li:nth-child(' + pageNumber + ') a').trigger('mousedown');
+		}
 
-    	/***** Helper functions to test paging *****/
-        function goToPage(gridId, pageNumber) {
-        	var $pager = $('#' + gridId + '_pager'),
-                $pagerList = $pager.find('ul.ui-iggrid-pagelist');
+		
+		function goToPage(gridId, pageNumber) {
+			var $pager = $('#' + gridId + '_pager'),
+				$pagerList = $pager.find('ul.ui-iggrid-pagelist');
 
-        	$pagerList.find('li:nth-child(' + pageNumber + ') a').trigger('mousedown');
-        }
-
-        
-        function goToPage(gridId, pageNumber) {
-            var $pager = $('#' + gridId + '_pager'),
-                $pagerList = $pager.find('ul.ui-iggrid-pagelist');
-
-            $pagerList.find('li:nth-child(' + pageNumber + ') a').trigger('mousedown');
-        }
-    </script>
+			$pagerList.find('li:nth-child(' + pageNumber + ') a').trigger('mousedown');
+		}
+	</script>
 </head>
 <body>
-    <div style="float: right; width: 400px; overflow: auto;">
+	<div style="float: right; width: 400px; overflow: auto;">
 		<h1 id="qunit-header">Test results</h1>
 		<h2 id="qunit-banner"></h2>
 		<h2 id="qunit-userAgent"></h2>
 		<ol id="qunit-tests"></ol>
 	</div>
-	<div style="float: left;">
-        <h2>Paging - fixedHeaders: false</h2>
+	<div style="float: left;" id="container">
+		<h2>Paging - fixedHeaders: false</h2>
 		<p>Flat Grid - Column Fixing Fixed Headers with height</p>
 		<table id="grid1"></table>
 
-        <p>Paging - fixedHeaders: true</p>
+		<p>Paging - fixedHeaders: true</p>
 		<table id="grid2"></table>
-    </div>
+	</div>
 </body>
 </html>
