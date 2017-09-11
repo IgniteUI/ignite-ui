@@ -9,6 +9,7 @@
  *	jquery-1.9.1.js
  *	jquery.ui.core.js
  *	jquery.ui.widget.js
+ *	infragistics.ui.widget.js
  *	infragistics.ui.grid.framework.js
  *	infragistics.ui.shared.js
  *	infragistics.dataSource.js
@@ -36,7 +37,7 @@
 }
 (function ($) {
 
-	$.widget("ui.igGridSummaries", {
+	$.widget("ui.igGridSummaries", $.ui.igWidget, {
 		/*
 		igGridSummaries widget
 		The widget is pluggable to the element where the grid is instantiated and the actual igGrid object doesn't know about it.
@@ -95,8 +96,8 @@
 			/*jscs:enable*/
 		},
 		/* A list of default summary methods
-		   For now these are: Count, Min, Max, Sum, Avg and custom.
-		   Each of them has:
+			For now these are: Count, Min, Max, Sum, Avg and custom.
+			Each of them has:
 				text - default text shown in dropdown near the checkbox
 				type - unique string identifier for summary method name
 				allowed - for which data type columns this summary method could be applied
@@ -104,49 +105,7 @@
 					*order of custom methods should be greater or equal than default custom summary method
 				type="int" The number of digits after the decimal point.
 		*/
-		/* M.H. 13 Oct. 2011 Fix for bug 91008 */
-		defaultSummaryMethods: [
-			{
-				"rowDisplayLabel": $.ig.GridSummaries.locale.defaultSummaryRowDisplayLabelCount,
-				"type": "count", "allowed": "all", "active": true,
-				"order": 0
-			},
-			{
-				"rowDisplayLabel": $.ig.GridSummaries.locale.defaultSummaryRowDisplayLabelMin,
-				"type": "min", "allowed": [ "number", "date", "numeric" ],
-				"active": true,
-				"order": 1
-			},
-			{
-				"rowDisplayLabel": $.ig.GridSummaries.locale.defaultSummaryRowDisplayLabelMax,
-				"type": "max",
-				"allowed": [ "number", "date", "numeric" ],
-				"active": true,
-				"order": 2
-			},
-			{
-				"rowDisplayLabel": $.ig.GridSummaries.locale.defaultSummaryRowDisplayLabelSum,
-				"type": "sum",
-				"allowed": [ "number", "numeric" ],
-				"active": true,
-				"order": 3
-			},
-			{
-				"rowDisplayLabel": $.ig.GridSummaries.locale.defaultSummaryRowDisplayLabelAvg,
-				"type": "avg",
-				"allowed": [ "number", "numeric" ],
-				"active": true,
-				"order": 4
-			},
-			{
-				"rowDisplayLabel": $.ig.GridSummaries.locale.defaultSummaryRowDisplayLabelCustom,
-				"type": "custom",
-				"allowed": "all",
-				"active": true,
-				"summaryCalculator": null,
-				"order": 5
-			}
-		],
+		defaultSummaryMethods: null,
 		renderInFeatureChooser: true,
 		options: {
 			/* type="remote|local" type of summaries calculating.
@@ -171,44 +130,6 @@
 			local type="string"	When it is local calculations are made on the client
 			*/
 			type: null,
-			/* type="string" Text of the button OK in the summaries dropdown
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "Summaries",
-							dialogButtonOKText: "New Value"
-						}
-					]
-				});
-
-				//Get
-				var dialogButtonOKText = $(".selector").igGridSummaries("option", "dialogButtonOKText");
-
-				//Set
-				$(".selector").igGridSummaries("option", "dialogButtonOKText", "New Value");
-			```
-			*/
-			dialogButtonOKText: $.ig.GridSummaries.locale.dialogButtonOKText,
-			/* type="string" Text of the button Cancel in the summaries dropdown
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "Summaries",
-							dialogButtonCancelText: "New Value"
-						}
-					]
-				});
-				//Get
-				var dialogButtonCancelText = $(".selector").igGridSummaries("option", "dialogButtonCancelText");
-				//Set
-				$(".selector").igGridSummaries("option", "dialogButtonCancelText", "New Value");
-			```
-			*/
-			dialogButtonCancelText: $.ig.GridSummaries.locale.dialogButtonCancelText,
 			/* type="okcancelbuttons|onselect" Specifies when calculations are made.
 			```
 				//Initialize
@@ -229,45 +150,6 @@
 			okcancelbuttons type="string" summaries are updated only when OK button is clicked
 			*/
 			calculateRenderMode: "okcancelbuttons",//okcancelbuttons|onselect
-			/* type="string" Get or set text that is shown in the feature chooser dropdown when summaries are hidden
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "Summaries",
-							featureChooserText: "New Value"
-						}
-					]
-				});
-
-				//Get
-				var featureChooserText = $(".selector").igGridSummaries("option", "featureChooserText");
-
-				//Set
-				$(".selector").igGridSummaries("option", "featureChooserText", "New Value");
-			```
-			*/
-			featureChooserText: $.ig.GridSummaries.locale.featureChooserText,
-			/* type="string" Get or set text that is shown in the feauture chooser dropdown when summaries are shown
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "Summaries",
-							featureChooserTextHide: "Summaries"
-						}
-					]
-				});
-				//Get
-				var text = $(".selector").igGridSummaries("option", "featureChooserTextHide");
-
-				//Set
-				$(".selector").igGridSummaries("option", "featureChooserTextHide", "Summaries");
-			```
-			*/
-			featureChooserTextHide: $.ig.GridSummaries.locale.featureChooserTextHide,
 			/* type="true|false|auto" Specifies how compact the summaries are rendered.
 			```
 				//Initialize
@@ -468,46 +350,6 @@
 			```
 			*/
 			dropDownDialogAnimationDuration: 400,
-			/* type="string" Empty text template to be shown for empty cells
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "Summaries",
-							emptyCellText: "empty cell"
-						}
-					]
-				});
-
-				//Get
-				var emptyCellText = $(".selector").igGridSummaries("option", "emptyCellText");
-
-				//Set
-				$(".selector").igGridSummaries("option", "emptyCellText", "empty cell");
-			```
-			*/
-			emptyCellText: $.ig.GridSummaries.locale.emptyCellText,
-			/* type="string" Tooltip text for header cell button
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "Summaries",
-							summariesHeaderButtonTooltip: "New ToolTip Text"
-						}
-					]
-				});
-
-				//Get
-				var summariesHeaderButtonTooltip = $(".selector").igGridSummaries("option", "summariesHeaderButtonTooltip");
-
-				//Set
-				$(".selector").igGridSummaries("option", "summariesHeaderButtonTooltip", "New ToolTip Text");
-			```
-			*/
-			summariesHeaderButtonTooltip: $.ig.GridSummaries.locale.summariesHeaderButtonTooltip,
 			/* type="string" Result template for summary result(shown in table cell)
 			```
 				//Initialize
@@ -1283,6 +1125,51 @@
 			*/
 			dropDownCancelClicked: "dropDownCancelClicked"
 		},
+		_initDefaultSummaryMethods: function () {
+			/* M.H. 13 Oct. 2011 Fix for bug 91008 */
+			this.defaultSummaryMethods = this.defaultSummaryMethods || [
+				{
+					"rowDisplayLabel": this._getLocaleValue("defaultSummaryRowDisplayLabelCount"),
+					"type": "count", "allowed": "all", "active": true,
+					"order": 0
+				},
+				{
+					"rowDisplayLabel": this._getLocaleValue("defaultSummaryRowDisplayLabelMin"),
+					"type": "min", "allowed": [ "number", "date", "numeric" ],
+					"active": true,
+					"order": 1
+				},
+				{
+					"rowDisplayLabel": this._getLocaleValue("defaultSummaryRowDisplayLabelMax"),
+					"type": "max",
+					"allowed": [ "number", "date", "numeric" ],
+					"active": true,
+					"order": 2
+				},
+				{
+					"rowDisplayLabel": this._getLocaleValue("defaultSummaryRowDisplayLabelSum"),
+					"type": "sum",
+					"allowed": [ "number", "numeric" ],
+					"active": true,
+					"order": 3
+				},
+				{
+					"rowDisplayLabel": this._getLocaleValue("defaultSummaryRowDisplayLabelAvg"),
+					"type": "avg",
+					"allowed": [ "number", "numeric" ],
+					"active": true,
+					"order": 4
+				},
+				{
+					"rowDisplayLabel": this._getLocaleValue("defaultSummaryRowDisplayLabelCustom"),
+					"type": "custom",
+					"allowed": "all",
+					"active": true,
+					"summaryCalculator": null,
+					"order": 5
+				}
+			];
+		},
 		_createWidget: function () {
 			/* !Strip dummy objects from options, because they are defined for documentation purposes only! */
 			this.options.columnSettings = [  ];
@@ -1302,6 +1189,7 @@
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
 		_create: function () {
+			this._initDefaultSummaryMethods();
 			/* M.H. 29 Sept. 2011 Fix for bug #88718 - first it should be called parent method and then re-initialized options */
 			var compactRenderingMode = this.options.compactRenderingMode;
 			this._setRenderSummaryCellFunction(this.options.renderSummaryCellFunc);
@@ -1571,6 +1459,42 @@
 			}
 			return allowedMethods;
 		},
+		/* change locale */
+		changeLocale: function () {
+			var fc = this.grid.element.data("igGridFeatureChooser"), self = this,
+				$container = this.grid._rootContainer(), cols;
+			if (fc && this.renderInFeatureChooser) {
+				this._fcData = {};
+				fc._removeFeature("Summaries");
+				this._initFC();
+			}
+			this.defaultSummaryMethods = null;
+			this._initDefaultSummaryMethods();
+			$container.find("[data-localeid=summariesHeaderButtonTooltip]")
+					.each(function () {
+						self._changeLocaleForElement($(this));
+			});
+			cols = this.grid.options.columns;
+			cols.forEach(function (col) {
+				this._updateColumnSettings(col.key);
+
+				// if the summary rows are visible re-render them based on their current state with updated labels
+				if (!this._isSummariesRowsHidden && !col.hidden) {
+					this._updateDataLabels(col.key);
+					this._renderFooterColumnInfo(col.key, this.summariesFor(col.key));
+				}
+				this._renderDropDown(col.key);
+			}, this);
+		},
+		changeRegional: function () {
+			var cols = this.grid._getAllFormattedColumns();
+			cols.forEach(function (col) {
+				this._renderFooterColumnInfo(col.key, this.summariesFor(col.key));
+			}, this);
+		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* //change locale */
 		_setOption: function (key, value) {
 			/* handle new settings and update options hash */
 			var i, o = this.options,
@@ -1581,28 +1505,6 @@
 				gridId = this.grid.element[ 0 ].id;
 
 			switch (key) {
-			case "dialogButtonOKText":
-				if (o.dialogButtonOKText !== value) {
-					columns = this.grid.options.columns;
-					columnsLength = columns.length;
-					for (i = 0; i < columnsLength; i++) {
-						this.grid._rootContainer()
-							.find("#" + this._id("summaries", "dialog_button_ok", columns[ i ].key))
-							.igButton("option", "labelText", value);
-					}
-				}
-				break;
-			case "dialogButtonCancelText":
-				if (o.dialogButtonCancelText !== value) {
-					columns = this.grid.options.columns;
-					columnsLength = columns.length;
-					for (i = 0; i < columnsLength; i++) {
-						this.grid._rootContainer()
-							.find("#" + this._id("summaries", "dialog_button_cancel", columns[ i ].key))
-							.igButton("option", "labelText", value);
-					}
-				}
-				break;
 			case "calculateRenderMode":
 				if (o.calculateRenderMode !== value) {
 					o.calculateRenderMode = value;
@@ -1700,13 +1602,6 @@
 					}
 				}
 				break;
-			case "emptyCellText":
-				if (o.emptyCellText !== value) {
-					o.emptyCellText = value;
-					this._clearAllRows();
-					this.calculateSummaries();
-				}
-				break;
 			case "resultTemplate":
 				if (o.resultTemplate !== value) {
 					o.resultTemplate = value;
@@ -1734,13 +1629,13 @@
 					}
 				}
 				break;
-				case "renderSummaryCellFunc":
-					if (o.renderSummaryCellFunc !== value) {
-						this._setRenderSummaryCellFunction(value);
-					}
-					break;
+			case "renderSummaryCellFunc":
+				if (o.renderSummaryCellFunc !== value) {
+					this._setRenderSummaryCellFunction(value);
+				}
+				break;
 			}
-			$.Widget.prototype._setOption.apply(this, arguments);
+			this._superApply(arguments);
 		},
 		/* M.H. 29 Oct 2012 Fix for bug #120642 */
 		_removeHeaderColumnIcons: function () {
@@ -1797,7 +1692,7 @@
 			if (fc && this.renderInFeatureChooser) {
 				fc._removeFeature("Summaries");
 			}
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		_detachEvents: function () {
@@ -1860,19 +1755,19 @@
 						fc._renderInFeatureChooser(columnKey,
 							{
 								name: "Summaries",
-								text: o.featureChooserText,
-								textHide: o.featureChooserTextHide,
+								text: this._getLocaleValue("featureChooserText"),
+								textHide: this._getLocaleValue("featureChooserTextHide"),
 								iconClass: this.css.featureChooserIconClass,
 								iconClassOff: this.css.featureChooserIconClass,
 								/*secondaryIconClass: this.css.featureChooserIconClass, */
-								isSelected: true,
+								isSelected: !this._isSummariesRowsHidden,
 								method: $.proxy(this._togglefromfc, this),
 								updateOnClickAll: true,
 								order: 1, // order in group
 								groupName: "toggle",
 								groupOrder: 1,
 								type: "toggle",
-								state: "hide"
+								state: (this._isSummariesRowsHidden ? "show" : "hide")
 							}
 							);
 						/*fc._setSelectedState("Summaries", columnKey, false, false); */
@@ -1914,7 +1809,6 @@
 				$colCell,
 				columnKey,
 				gridId = this.grid.element[ 0 ].id;
-
 			for (i = 0; i < csLength; i++) {
 				if (cs[ i ].allowSummaries === false) {
 					continue;
@@ -2297,7 +2191,8 @@
 						this.grid._rootContainer().find("#" + this._id("summaries", "footer_row_text_container",
 									this._summariesRows[ i ].type.toLowerCase(),
 									columnKey))
-							.html(this.options.emptyCellText);
+							.attr("data-localeid", "emptyCellText")
+							.html(this._getLocaleValue("emptyCellText"));
 					}
 					for (i = max; i < summariesRowsLength; i++) {
 						this.grid._rootContainer().find("#" + this._summariesRows[ i ].id).remove();
@@ -2335,7 +2230,8 @@
 					methodNameToRemove = unactiveMethods[ i ].type.toLowerCase();
 					this.grid._rootContainer()
 						.find("#" + this._id("summaries", "footer_row_text_container", methodNameToRemove, columnKey))
-						.html(this.options.emptyCellText);
+						.attr("data-localeid", "emptyCellText")
+						.html(this._getLocaleValue("emptyCellText"));
 					this._removeDataResult(columnKey, methodNameToRemove);
 					/* M.H. 12 Oct. 2011 Fix for bug #91580 */
 					if (this._summariesRows.length <= 1) {
@@ -2944,7 +2840,9 @@
 						"href": "#",
 						"id": buttonId,
 						"tabindex": this.grid.options.tabIndex,
-						"title": this.options.summariesHeaderButtonTooltip
+						"title": this._getLocaleValue("summariesHeaderButtonTooltip"),
+						"data-localeid": "summariesHeaderButtonTooltip",
+						"data-localeattr": "title"
 					});
 			/* M.H. 31 Oct. 2011 Fix for bug 94362 */
 			$divHeaderButtonContainer = summaryHeaderIconContainer
@@ -3273,7 +3171,7 @@
 				$buttonOK.igButton({
 					/* M.H. 22 Nov. 2011 Fix for bug 84440 */
 					link: { href: "#", title: "" },
-					labelText: this.options.dialogButtonOKText,
+					labelText: this._getLocaleValue("dialogButtonOKText"),
 					/* M.H. 22 Nov. 2011 Fix for bug 84440 */
 					keydown: function (event) {
 						if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
@@ -3317,7 +3215,7 @@
 				$buttonCancel.igButton({
 					/* M.H. 22 Nov. 2011 Fix for bug 84440 */
 					link: { href: "#", title: "" },
-					labelText: this.options.dialogButtonCancelText,
+					labelText: this._getLocaleValue("dialogButtonCancelText"),
 					click: function (e) {
 						self._clickCancelButton(columnKey);
 						/* M.H. 12 Oct. 2011 Fix for bug #89777 */
@@ -3624,7 +3522,7 @@
 
 			if (ck === null || ck === undefined) {
 				/* M.H. 22 March 2012 Fix for bug #105616 */
-				throw new Error($.ig.GridSummaries.locale.calculateSummaryColumnKeyNotSpecified);
+				throw new Error(this._getLocaleValue("calculateSummaryColumnKeyNotSpecified"));
 			}
 			if (columnMethods === undefined || columnMethods === null) {
 				return;
@@ -3802,6 +3700,36 @@
 
 			return res;
 		},
+		_updateDataLabels: function(columnKey) {
+			var d = this._data[ columnKey ],
+				dLength = d.length,
+				dsm = this.defaultSummaryMethods,
+				dsmLength = dsm.length,
+				i, j;
+
+			for (i = 0; i < dLength; i++) {
+				for (j = 0; j < dsmLength; j++) {
+					if (dsm[ j ].type === d[ i ].type) {
+						d[ i ].rowDisplayLabel = dsm[ j ].rowDisplayLabel;
+					}
+				}
+			}
+
+		},
+		_updateColumnSettings: function (columnKey) {
+			var columnSetting = this._getColumnSettingByKey(columnKey),
+				dsm = this.defaultSummaryMethods,
+				dsmLength = dsm.length, i, j;
+
+			for (i = 0; i < columnSetting.summaryOperands.length; i++) {
+				for (j = 0; j < dsmLength; j++) {
+					if (dsm[ j ].type === columnSetting.summaryOperands[ i ].type) {
+						columnSetting.summaryOperands[ i ].rowDisplayLabel = dsm[ j ].rowDisplayLabel;
+					}
+				}
+			}
+
+		},
 		_renderFooterColumnInfo: function (columnKey, data) {
 			/* render data for the column with specified columnKey */
 			if (data === null || data === undefined) {
@@ -3879,7 +3807,7 @@
 		_renderCell: function (methodName, columnKey, data) {
 			var resultTemplate = this.options.resultTemplate, column,
 				value = data.result, res,
-				oColumnType, oColumnFormat,
+				oColumnType, oColumnFormat, oFormatted,
 				summaryOperand = data.type,
 				rowDisplayLabel = data.rowDisplayLabel,
 				format = data.format,
@@ -3904,16 +3832,17 @@
 				if (column !== null) {
 					oColumnFormat = column.format;
 					oColumnType = column.dataType;
+					oFormatted = column.formatted;
 					if (summaryOperand === "count")
 					{
 						column.format = "0";
 						column.dataType = "number";
 					}
-
 					/* we set column dataType and format just to apply proper formatting and after that we re-set dataType and format for the column with the cached original values */
 					value = this.grid._renderCell(value, column);
 					column.format = oColumnFormat;
 					column.dataType = oColumnType;
+					column.formatted = oFormatted;
 				}
 			} else if (applyFormat) {
 				/* If we have format specified for the summary cell and is not bool data type */
@@ -4105,20 +4034,6 @@
 					$td.css("width", gridColumns[ j ].width);
 				}
 				this._renderInnerCellMarkup($td, methodName, gridColumns[ j ].key);
-				/*
-				$textContainer = $("<div></div>")
-					.attr("id", this._id("summaries", "footer_row_text_container", methodName, gridColumns[ j ].key))
-					.addClass(this.css.footerRowTextContainer)
-					.appendTo($td)
-					.html(this.options.emptyCellText);
-				$iconContainer = $("<div></div>")
-					.attr("id", this._id("summaries", "footer_row_icon_container", methodName, gridColumns[ j ].key))
-					.addClass(this.css.footerRowIconContainer)
-					.insertBefore($textContainer);
-				if ($.ig.util.isIE7 === true) {
-					$iconContainer.addClass(this.css.baseClassIE7);
-				}
-				*/
 			}
 			/* M.H. 23 Aug 2013 Fix for bug #149880: When row selectors are enabled unchecking and checking a summary of a number column makes its Avg summary to render in the next column. */
 			if (hasFixed && this.grid.hasFixedDataSkippedColumns() &&
@@ -4135,7 +4050,8 @@
 				.attr("id", this._id("summaries", "footer_row_text_container", methodName, columnKey))
 				.addClass(this.css.footerRowTextContainer)
 				.appendTo($td)
-				.html(this.options.emptyCellText);
+				.attr("data-localeid", "emptyCellText")
+				.html(this._getLocaleValue("emptyCellText"));
 			$iconContainer = $("<div></div>")
 				.attr("id", this._id("summaries", "footer_row_icon_container", methodName, columnKey))
 				.addClass(this.css.footerRowIconContainer)
@@ -4316,7 +4232,7 @@
 			if (this.grid.element.igGridFeatureChooser !== undefined) {
 				this.grid.element.igGridFeatureChooser();
 			} else {
-				throw new Error($.ig.GridSummaries.locale.featureChooserNotReferenced);
+				throw new Error(this._getLocaleValue("featureChooserNotReferenced"));
 			}
 		}
 	});

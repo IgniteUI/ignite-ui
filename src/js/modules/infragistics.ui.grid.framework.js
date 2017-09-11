@@ -10,6 +10,7 @@
 *	jquery.ui.core.js
 *	jquery.ui.widget.js
 *	infragistics.dataSource.js
+*	infragistics.ui.widget.js
 *	infragistics.ui.shared.js
 *	infragistics.templating.js
 *	infragistics.util.js
@@ -43,7 +44,7 @@
 		and includes support for paging, sorting, filtering and selection (both local and remote)
 		the widget can be bound to various types of data sources such as JSON, XML, Remote WCF/REST services, etc.
 	*/
-	$.widget("ui.igGrid", {
+	$.widget("ui.igGrid", $.ui.igWidget, {
 		css: {
 			/* classes applied to the top container element */
 			"baseClass": "ui-widget ui-helper-clearfix ui-corner-all",
@@ -87,6 +88,8 @@
 			modifiedRecord: "ui-iggrid-modifiedrecord",
 			/* class appplied to the grid element when RTL is enabled */
 			rtl: "ui-iggrid-rtl",
+			/* class applied to the element, that wraps the igScroll scrollbars on touch environment */
+			gridScrollbarsWrapper: "iggrid-scrollbars-wrapper",
 			/* class appplied to the hidden DIV container used for measurement of width of auto resizable columns*/
 			"gridMeasurementContainerClass": "ui-iggrid-measurement-container"
 		},
@@ -2139,7 +2142,7 @@
 					}
 				}
 			}
-			$.Widget.prototype._createWidget.apply(this, arguments);
+			this._superApply(arguments);
 		},
 		/*_init: function () {
 		}, */
@@ -2164,6 +2167,73 @@
 				fHeader.hide();
 			}
 		},
+		_setOptionsForFeatures: function (options) {
+			// options hash
+			var i, f, features = this.options.features, featureInstance, fc;
+
+			// change language for features
+			for (i = 0; i < features.length; i++) {
+				f = features[ i ];
+				if (f && f.name) {
+					featureInstance = this.element.data( "igGrid" + f.name );
+					featureInstance._setOptions(options);
+				}
+			}
+
+			// change language for feature chooser
+			fc = this.element.data("igGridFeatureChooser");
+			if (fc) {
+				fc._setOptions(options);
+			}
+		},
+		_getAllFormattedColumns: function () {
+			return this.options.columns.filter(function (col) {
+				if (col.formatted) {
+					return col;
+				}
+			});
+		},
+		_getRenderedDataRecords: function (dataView) {
+			dataView = dataView || this._getDataView() || [];
+			var o = this.options, endIndex, $tr;
+			if (o.virtualization ||
+				o.rowVirtualization) {
+				if (o.virtualizationMode === "continuous") {
+					$tr = this.element.find(">tbody>tr[data-row-idx]").last();
+					endIndex = $tr.attr("data-row-idx");
+					endIndex = parseInt(endIndex, 10);
+				} else {
+					endIndex = this._startRowIndex + this.element.find(">tbody>tr").length - 1;
+				}
+				if (!endIndex) {
+					return [];
+				}
+				dataView = dataView.slice(this._startRowIndex, endIndex + 1);
+			}
+			dataView = dataView.filter(function (record) {
+				return !record.__gbRecord && !record.__gbSummaryRecord;
+			});
+			return dataView;
+		},
+		changeRegional: function () {
+			var dataRecords = this._getRenderedDataRecords();
+			if (!dataRecords.length) {
+				return;
+			}
+			this._setOptionsForFeatures({
+				regional: this.options.regional
+			});
+			this._getAllFormattedColumns()
+				.forEach(function (column) {
+				this._renderColumnData(column.key, dataRecords);
+			}, this);
+		},
+		_changeLanguage: function (language) {
+			this.options.language = language;
+			this._setOptionsForFeatures({
+				"language": language
+			});
+		},
 		_setOption: function (key, value) {
 			var isScrolling, caption, tmp, cval, t = $.type(value);
 			/* handle new settings and update options hash */
@@ -2187,7 +2257,11 @@
 				/* Value should be extended before $.Widget.prototype._setOption.apply(this, arguments); */
 				value = $.extend(this.options.scrollSettings, value);
 			}
-			$.Widget.prototype._setOption.apply(this, arguments);
+			if (key === "language") {
+				this._changeLanguage(value);
+				return this;
+			}
+			this._super(key, value);
 			/* options that are supported:
 			width, height, defaultColumnWidth, dataSource, showHeader, showFooter, header caption, scrollSettings
 			start by throwing an error for all option changes that aren"t supported after the widget has been created */
@@ -2197,16 +2271,16 @@
 				key === "columnVirtualization" ||
 				key === "fixedHeaders" ||
 				key === "scrollbars") {
-				throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", key));
+				throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
 			}
 			this._execSetOptionCallbacks(key, value);
 			if (key === "width") {
 				if (isScrolling === true) {
 					if (typeof cval === "string" && cval.indexOf("%") !== -1 && this._gridHasWidthInPixels()) {
-						throw new Error($.ig.Grid.locale.widthChangeFromPercentagesToPixelsNotSupported);
+						throw new Error(this._getLocaleValue("widthChangeFromPercentagesToPixelsNotSupported"));
 					} else if (!(typeof cval === "string" && cval.indexOf("%") !== -1) &&
 															this._gridHasWidthInPercent()) {
-						throw new Error($.ig.Grid.locale.widthChangeFromPixelsToPercentagesNotSupported);
+						throw new Error(this._getLocaleValue("widthChangeFromPixelsToPercentagesNotSupported"));
 					}
 					this._setGridWidth(value);
 					/* M.H. 7 Jun 2016 Fix for bug 220337: Resizing grid in pixels causes white line to appear in the unfixed area when fixing direction is right and virtualization is enabled */
@@ -2225,7 +2299,8 @@
 						this.scrollContainer().data("igScroll")._onElementMutation([{ attributeName: "style" }]);
 					}
 				} else {
-					throw new Error($.ig.Grid.locale.optionChangeNotScrollingGrid.replace("{optionName}", key));
+					throw new Error(this._getLocaleValue("optionChangeNotScrollingGrid")
+										.replace("{optionName}", key));
 				}
 			} else if (key === "height") {
 				// depends if the grid is scrolling or not
@@ -2273,18 +2348,9 @@
 						}
 					}
 					this._fireInternalEvent("_heightChanged");
-					/*
-					children = this.container().children();
-					height = 0;
-					for (i = 0; i < children.length; i++) {
-						if (!$(children[i]).attr('id').endsWith('_scroll') && $(children[i]).is(':visible')) {
-							height += $(children[i]).outerHeight();
-						}
-					}
-					*/
-					/* $('#' + this.element[0].id + '_scroll').height(this.container().height() - height); */
 				} else {
-					throw new Error($.ig.Grid.locale.optionChangeNotScrollingGrid.replace("{optionName}", key));
+					throw new Error(this._getLocaleValue("optionChangeNotScrollingGrid")
+										.replace("{optionName}", key));
 				}
 			} else if (key === "dataSource") {
 				this.options.dataSource = value;
@@ -2416,7 +2482,6 @@
 		},
 		_create: function () {
 			var grid = this, i, container, attr;
-
 			this._mouseClickEventHandlers = {
 				"click": function (event) {
 					grid._mouseClickEventHandler(event, grid.events.cellClick);
@@ -2488,7 +2553,7 @@
 			if (this.options.columnVirtualization === true) {
 				this.options.virtualization = true;
 				if (this.options.virtualizationMode === "continuous") {
-					throw new Error($.ig.Grid.locale.colVirtualizationDenied);
+					throw new Error(this._getLocaleValue("colVirtualizationDenied"));
 				}
 				this.options.virtualizationMode = "fixed";
 			} else if (this.options.virtualization && this.options.virtualizationMode === "continuous") {
@@ -2516,11 +2581,11 @@
 			exception when column is auto sized and virtualization is enabled. */
 			if (this.options.virtualization === true || this.options.rowVirtualization === true) {
 				if (this.options.defaultColumnWidth === "*") {
-					throw new Error($.ig.Grid.locale.virtualizationNotSupportedWithAutoSizeCols);
+					throw new Error(this._getLocaleValue("virtualizationNotSupportedWithAutoSizeCols"));
 				}
 				for (i = 0; i < this.options.columns.length; i++) {
 					if (this.options.columns[ i ].width === "*") {
-						throw new Error($.ig.Grid.locale.virtualizationNotSupportedWithAutoSizeCols);
+						throw new Error(this._getLocaleValue("virtualizationNotSupportedWithAutoSizeCols"));
 					}
 				}
 			}
@@ -2994,7 +3059,7 @@
 			for (i = 0; i < t.length; i++) {
 				for (j = 0; j < t[ i ].length; j++) {
 					if (!t[ i ][ j ]) { // checks for null
-						throw new Error($.ig.Grid.locale.multiRowLayoutNotComplete);
+						throw new Error(this._getLocaleValue("multiRowLayoutNotComplete"));
 					}
 				}
 			}
@@ -3105,7 +3170,7 @@
 			});
 			if (isPixels && isPercentage) {
 				//we have widths in percentage and pixels. This is not supported.
-				throw new Error($.ig.Grid.locale.multiRowLayoutMixedWidths);
+				throw new Error(this._getLocaleValue("multiRowLayoutMixedWidths"));
 			}
 			return isPercentage;
 		},
@@ -3442,8 +3507,8 @@
 			for (x = col.rowIndex; x <= totalHeight; x++) {
 				for (y = col.columnIndex; y <= totalWidth; y++) {
 					if (t[ x ][ y ]) {
-						throw new Error($.ig.Grid.locale
-							.multiRowLayoutColumnError.replace("{key1}", col.key).replace("{key2}", t[ x ][ y ]));
+						throw new Error(this._getLocaleValue("multiRowLayoutColumnError")
+							.replace("{key1}", col.key).replace("{key2}", t[ x ][ y ]));
 					}
 					t[ x ][ y ] = col.key;
 				}
@@ -3823,21 +3888,7 @@
 			return this._getCellsByColKey(rows, columnKey);
 		},
 		_getCellsByColKey: function (container, colKey) {
-			var cells = container.find("td"), cell, self = this;
-			cell = cells.filter(function () {
-				var describedBy = $(this).attr("aria-describedby"), i;
-				if (describedBy === null || describedBy === undefined) {
-					return false;
-				}
-				describedBy = describedBy.split(" ");
-				for (i = 0; i < describedBy.length; i++) {
-					if (describedBy[ i ] === self.id() + "_" + colKey) {
-						return true;
-					}
-				}
-				return false;
-			});
-			return cell;
+			return container.find("td[aria-describedby~='" + this.id() + "_" + colKey + "']");
 		},
 		/* Returns fixed table */
 		fixedTable: function () {
@@ -4212,7 +4263,7 @@
 					}
 				}
 				if (colFound === false) {
-					throw new Error($.ig.Grid.locale.noSuchColumnDefined);
+					throw new Error(this._getLocaleValue("noSuchColumnDefined"));
 				}
 			}
 			/* check for primary key */
@@ -4225,13 +4276,13 @@
 					rec = this.dataSource.findRecordByKey(rowId);
 				}
 				if (rec === null || rec === undefined) {
-					throw new Error($.ig.Grid.locale.recordNotFound.replace("{id}", rowId));
+					throw new Error(this._getLocaleValue("recordNotFound").replace("{id}", rowId));
 				}
 				return this.dataSource.getCellValue(colKey, rec);
 			}
 			/* validate */
 			if (id >= this._getDataView().length) {
-				throw new Error($.ig.Grid.locale.indexOutOfRange
+				throw new Error(this._getLocaleValue("indexOutOfRange")
 					.replace("{max}", this._getDataView().length));
 			}
 			if ($.type(colKey) === "string") {
@@ -4239,7 +4290,7 @@
 				return this.dataSource.getCellValue(colKey, this._getDataView()[ id ]);
 			}
 			if (cols.length <= colKey) {
-				throw new Error($.ig.Grid.locale.columnIndexOutOfRange.replace("{max}", cols.length));
+				throw new Error(this._getLocaleValue("columnIndexOutOfRange").replace("{max}", cols.length));
 			}
 			return this.dataSource.getCellValue(colKey, this._getDataView()[ id ]);
 		},
@@ -4256,7 +4307,7 @@
 			var colIndex;
 			if ($.type(colKey) === "string") {
 				if (this.columnByKey(colKey) === null) {
-					throw new Error($.ig.Grid.locale.columnNotFound.replace("{key}", colKey));
+					throw new Error(this._getLocaleValue("columnNotFound").replace("{key}", colKey));
 				}
 
 				if (this.options.primaryKey !== null) {
@@ -4273,7 +4324,7 @@
 				colIndex = colKey;
 			}
 			if (colIndex === undefined) {
-				throw new Error($.ig.Grid.locale.columnNotFound.replace("{key}", colKey));
+				throw new Error(this._getLocaleValue("columnNotFound").replace("{key}", colKey));
 			}
 			/* use with care. */
 			if (this.options.primaryKey !== null) {
@@ -4552,7 +4603,7 @@
 				paramType="object" The data row JavaScript object.
 				paramType="string" optional="true" Identifier/key of row. If missing, then number of rows in grid is used.
 			*/
-			var tbody = this.element.children("tbody"), index, row, self = this,
+			var tbody = this.element.children("tbody"), index, self = this,
 				virt = this.options.virtualization === true ||
 				this.options.rowVirtualization === true,
 				fv = this.options.virtualizationMode === "fixed";
@@ -4573,12 +4624,10 @@
 				rendering of regular and templated records. */
 				MSApp.execUnsafeLocalFunction(function () {
 					if (self._isMultiRowGrid()) {
-						row = self._renderRecordFromLayout(rec, Math.floor(index / self._rlp.length));
+						tbody.append(self._renderRecordFromLayout(rec, Math.floor(index / self._rlp.length)));
 					} else {
-						row = self._renderRecord(rec, index);
+						tbody.append(self._renderRecord(rec, index));
 					}
-					tbody.append(row);
-					self._fireInternalEvent("_rowAdded", row);
 				});
 
 			}
@@ -4594,7 +4643,9 @@
 					}
 				}
 				if (primaryKeyIndex === undefined) {
-					throw new Error($.ig.Grid.locale.columnNotFound.replace("{key}", this.options.primaryKey));
+					throw new Error(
+						this._getLocaleValue("columnNotFound")
+							.replace("{key}", this.options.primaryKey));
 				}
 				r = this.element.find("td:nth-child('" +
 					(primaryKeyIndex + 1) + "'):contains('" + key + "')").parent();
@@ -5158,7 +5209,7 @@
 				len = ds.length;
 			}
 			if (ds && len && len === 0 && this.options.columns.length === 0) {
-				throw new Error($.ig.Grid.locale.autoGenerateColumnsNoRecords);
+				throw new Error(this._getLocaleValue("autoGenerateColumnsNoRecords"));
 			}
 			if (ds && len && len > 0) {
 				//r = this._getDataView()[0];
@@ -5181,7 +5232,7 @@
 						if (this.columnByKey(i + 1) === null && $.ig.getColType(r[ i ]) !== "object") {
 							col = {
 								/*jscs:disable*/
-								headerText: hasHeaders ? this._tb_h_arr[ i ] : $.ig.Grid.locale.colPrefix + (i + 1),
+								headerText: hasHeaders ? this._tb_h_arr[ i ] : this._getLocaleValue("colPrefix") + (i + 1),
 								/*jscs:enable*/
 								/* M.H. 25 Mar 2014 Fix for bug #159801: When the grid is bound to
 								html table and the columns are autogenerated hiding does not work */
@@ -5282,14 +5333,14 @@
 					this.options.rowVirtualization === true ||
 					this.options.columnVirtualization === true) {
 					if (this.options.height === undefined || this.options.height === null) {
-						throw new Error($.ig.Grid.locale.virtualizationRequiresHeight);
+						throw new Error(this._getLocaleValue("virtualizationRequiresHeight"));
 					}
 					if (this._isColumnVirtualizationEnabled() &&
 						(this.options.width.indexOf && this.options.width.indexOf("%") > 0)) {
 						//M.K. 1/13/2014 187174: Errors should be thrown when the grid is initialized with unsupported configurations
 						//Column virtualization will not work when grid width is defined in percentage units
 						throw new Error(
-							$.ig.Grid.locale.columnVirtualizationNotSupportedWithPercentageWidth
+							this._getLocaleValue("columnVirtualizationNotSupportedWithPercentageWidth")
 						);
 					}
 					this._createVirtualGrid();
@@ -5770,19 +5821,25 @@
 				scrollbarsWrapper, vericalScrollContainer;
 			/* S.K. Fix for bug 232801: Dynamic native scrollbars on Mac OS are not displaying with virtualiztion. That's why display the igScroll's */
 			if ($.ig.util.getScrollWidth() === 0) {
+				scrollbarsWrapper = div.parent().find("." + this.css.gridScrollbarsWrapper);
+				if (scrollbarsWrapper.length) {
+					scrollbarsWrapper.remove();
+				}
+
 				/* We wrap the scrollbars in a div to keep their position relative to the igGrid scroll container */
-				scrollbarsWrapper = $("<div style='position:relative;'/>").appendTo(div.parent());
+				div.parent().css("position", "relative");
+				scrollbarsWrapper = $("<div/>").appendTo(div.parent());
+				scrollbarsWrapper.addClass(this.css.gridScrollbarsWrapper)
+					.css("position", "absolute")
+					.css("height", div.height() + "px")
+					.css("width", div.width() + "px")
+					.css("top", "0px")
+					.css("right", "0px");
 				div.igScroll("refresh");
 				div.igScroll("option", "scrollWidth", this._calculateContainerWidth());
 				div.igScroll("option", "scrollbarHParent", scrollbarsWrapper);
 				div.igScroll("option", "scrollbarVParent", scrollbarsWrapper);
 				div.igScroll("option", "scrollbarType", "custom");
-
-				vericalScrollContainer = $(".igscroll-vcontainer", this.container());
-				vericalScrollContainer
-					.css("top", (-div.height()) + "px")
-					.css("left", div.width() - vericalScrollContainer.width() + "px")
-					.css("pointerEvents", "none");
 			}
 		},
 		/* S.K. 5 Jan 2017 - Fix for bug 227168: Scroll position is not persistent when deleting/adding row */
@@ -6148,26 +6205,12 @@
 			$(document).bind(this._documentEvents);
 			/* bind scroll event handlers */
 			if (this.options.virtualization === true || this.options.rowVirtualization === true) {
-				if ($.ig.util.isIE) {
-					funcOnScroll = function (event) {
-						if (grid._scrollTimoutId) {
-							clearTimeout(grid._scrollTimoutId);
-						}
-						grid._scrollTimoutId = setTimeout(function () {
-							grid._onVirtualVerticalScroll(event);
-							/* bugs #70681  and bug #72116 */
-							grid._virtualScrollMouseDown = false;
-						}, 0);
-					};
-				} else {
-					funcOnScroll = function (event) {
+				this._scrollContainer().bind({
+					scroll: function (event) {
 						grid._onVirtualVerticalScroll(event);
 						/* bugs #70681  and bug #72116 */
 						grid._virtualScrollMouseDown = false;
-					};
-				}
-				this._scrollContainer().bind({
-					scroll: funcOnScroll,
+					},
 					mousedown: function () {
 						// this is necessary because of one special case. When we scroll just once, we want to move by 1 row always (in chrome and FF)
 						// but when we scroll continuously, we don"t want the scrollbar to jump (Refer to bugs #70681  and bug #72116
@@ -6585,7 +6628,7 @@
 			/* If we couldn't accomplish the move on an internal level there is
 			no point going on with actual DOM manipulations or grid rendering. */
 			if (found === false) {
-				throw new Error($.ig.Grid.locale.movingNotAllowedOrIncompatible);
+				throw new Error(this._getLocaleValue("movingNotAllowedOrIncompatible"));
 			}
 			if (movingParams.columnFixed === movingParams.targetFixed) {
 				/*	The nColArray is a two dimensional array that consists of column id-s (or multicolumn header ids) and the number -1
@@ -7521,7 +7564,7 @@
 				if (!this._initialized) {
 					// M.H. 6 Nov 2014 Fix for bug #184605: TypeError is thrown if all the columns are hidden from igGridHiding’s columnSettings option.
 					if (this._visibleColumns().length === 0) {
-						throw new Error($.ig.Grid.locale.allColumnsHiddenOnInitialization);
+						throw new Error(this._getLocaleValue("allColumnsHiddenOnInitialization"));
 					}
 					this._rerenderColgroups(initial);
 					this._adjustLastColumnWidth(true);
@@ -8980,67 +9023,45 @@
 			});
 			return column;
 		},
-		_renderColumnData: function (key, values) {
+		_renderColumnData: function (key, data) {
 			/*
 			Render for the column with the specified key the array of values
 			paramType="string" column key
-			paramType="array" array of objects
+			paramType="array" array of objects representing data records
 			*/
-			if (values.length === 0) {
+			data = data || this._getRenderedDataRecords();
+			if (data.length === 0) {
 				return;
 			}
-			var visibleColumns = this._visibleColumns(),
-				grid = this,
-				tdIndex,
-				index,
-				tds,
-				column,
-				ds,
-				isToConvertToString = false,
-				hasTemplate,
-				temp;
 			/* M.H. 27 Aug 2012 Fix for bug #119756 */
-			index = this.getVisibleIndexByKey(key);
-			column = visibleColumns[ index ];
-			hasTemplate = column.template && column.template.length > 0;
+			var column = this.columnByKey(key),
+				grid = this,
+				$table, hasTemplate, $tds, temp;
 			/* M.H. 5 Sep 2012 Fix for bug #120516 */
-			if (column === undefined || column === null) {
+			if (!column || !this._columnVisible(column)) {
 				return;
 			}
-			isToConvertToString = (column.dataType === "bool");
-			if (hasTemplate) {
-				ds = this._getDataView();
-			}
-			/* M.H. 5 Sep 2012 Fix for bug #120501 */
-			/* M.H. 7 Sep 2012 Fix for bug #120615 */
-			tdIndex = index + this.headersTable().find(">thead>tr:eq(0)>th[data-skip=true]").length;
-			tds = this.element.find(">tbody> tr > td:not([data-skip]):nth-child(" + (tdIndex + 1) + ")");
-			$.each(values, function (ind, val) {
-				var innerHtml;
-				/* M.H. 4 Sep 2012 Fix for bug #120306 */
-				if (val[ key ] === undefined) {
-					return true;
+			$table = column.fixed ? $("#" + this.id() + "_fixed") : this.element;
+			hasTemplate = column.template && column.template.length > 0;
+			$tds = this._getCellsByColKey($table, key);
+			$tds.slice(0, data.length)
+				.each(function (index) {
+				var record = data[ index ], html;
+				if (!record) {
+					return true; // continue
 				}
 				if (hasTemplate) {
 					// M.H. 6 Sep 2012 Fix for bug #119627
-					temp = grid._renderTemplatedCell(ds[ ind ], column);
+					temp = grid._renderTemplatedCell(record, column);
 					if (temp.indexOf("<td") === 0) {
-						innerHtml = $(temp).html();
+						html = $(temp).html();
 					} else {
-						innerHtml = temp;
+						html = temp;
 					}
 				} else {
-					innerHtml = grid._renderCell(val[ key ], column, val);
-					/* M.H. 1 Nov 2012 Fix for bug #126258 */
-					if (isToConvertToString === true) {
-						innerHtml = innerHtml.toString();
-					}
+					html = grid._renderCell(record[ key ], column, record);
 				}
-				if (!tds[ ind ]) {
-					// break;
-					return false;
-				}
-				$(tds[ ind ]).html(innerHtml);
+				$(this).html(html);
 			});
 		},
 		_renderData: function (success, errmsg, response) {
@@ -9312,7 +9333,7 @@
 				if (this.options.autoGenerateColumns === false &&
 					((this.options.columns && this.options.columns.length === 0) ||
 					!this.options.columns)) {
-					throw new Error($.ig.Grid.locale.noColumnsButAutoGenerateTrue);
+					throw new Error(this._getLocaleValue("noColumnsButAutoGenerateTrue"));
 				}
 				this._tmplWrappers = jsrnd ? $.render : {};
 				this._setTemplateDefinition(jsrnd);
@@ -9443,7 +9464,7 @@
 			}
 			this._fireInternalEvent("_gridRendered", this.container());
 			if (this._isMultiRowGrid() && this.scrollContainer() && this.scrollContainer().height() === 0) {
-				throw new Error($.ig.Grid.locale.scrollableGridAreaNotVisible);
+				throw new Error(this._getLocaleValue("scrollableGridAreaNotVisible"));
 			}
 			/* M.H. 22 Oct 2013 Fix for bug #155548: When the grid does not have width and
 			a column is hidden through columnSettings the grid is misaligned in firefox */
@@ -9984,7 +10005,7 @@
 			if (_hovTR !== tr) {
 				// A.T. data-container=true => child row container. don't hover such rows.
 				if (_hovTR && $(_hovTR).attr("data-container") !== "true") {
-					$("td", _hovTR).removeClass(css);
+					$("td,th", _hovTR).removeClass(css);
 				}
 				/* I.I. bug fix for 100872 (if virtualization is on for child grid,
 				hovering the scroller should not hover all the child grid"s tds */
@@ -9994,7 +10015,7 @@
 					topmostGrid = this.element.closest(".ui-iggrid-root").data("igGrid") || this;
 					tr = $tr.add($tr.siblings("[data-id='" + $tr.attr("data-id") + "']"));
 					if (!topmostGrid._cancelHoveringEffects) {
-						$("td", tr).addClass(css);
+						$("td,th", tr).addClass(css);
 					}
 				}
 				_hovTR = tr;
@@ -10003,7 +10024,7 @@
 		_mouseleaveTr: function () {
 			var css = "ui-state-hover";
 			if (_hovTR) {
-				$("td", _hovTR).removeClass(css);
+				$("td,th", _hovTR).removeClass(css);
 				_hovTR = null;
 			}
 		},
@@ -10457,7 +10478,7 @@
 				}
 				clientRect = cell.getBoundingClientRect();
 				w = clientRect.width;
-				/* in IE(probably in FF) the width could be returned in floating pixels - we need to get ceil value */
+				/* in IE(probably in FF) the width could be returned in floating pixels - we should get ceil value */
 				/* M.H. 17 June 2015 Fix for bug 201177: Auto sizing of the columns is not working in IE8. */
 				/* In IE8 or in IE8 mode clientRect object hasn't properties for width and height */
 				if (w !== undefined) {
@@ -10465,9 +10486,6 @@
 				} else {
 					col.width = Math.ceil(clientRect.right - clientRect.left);
 				}
-				/*if (isNaN(col.width)) {
-					col.width = $(cell).outerWidth();
-				} */
 				col._oWidth = "*";
 			}
 			$measureDiv.remove();
@@ -11080,7 +11098,7 @@
 			}
 			if (count > 0 && this.options.autoGenerateColumns && isNaN(width)) {
 				if (this.options.width === null || this.options.width === undefined) {
-					throw new Error($.ig.Grid.locale.columnVirtualizationRequiresWidth);
+					throw new Error(this._getLocaleValue("columnVirtualizationRequiresWidth"));
 				}
 				return parseInt(this.options.width, 10) / count;
 			}
@@ -11914,6 +11932,8 @@
 			}
 			type = (type === "date" || type === "number") ? type : "";
 			if (format || ((auto === true || auto === "dateandnumber") && type) || (auto && auto === type)) {
+				col.formatted = true;
+
 				// K.D. August 21st, 2012 Bug #119317 The checkBox is not rendered when column template is used in the grid.
 				// L.A. 17 October 2012 - Fixing bug #123215 The group rows of a grouped checkbox column are too large
 				return $.ig.formatter(
@@ -11925,7 +11945,8 @@
 					this._getOffsetForCol(record, col),
 					displayStyle,
 					col.headerText,
-					this.options.tabIndex
+					this.options.tabIndex,
+					col.regional || this.options.regional
 				);
 			}
 			/* L.A. 24 October 2012 - Fixing bug #125387 Boolean value
@@ -12009,12 +12030,13 @@
 			var widget = "igGrid" + featureObject.name;
 			/* validate widget */
 			if ($.type(this.element[ widget ]) !== "function") {
-				throw new Error($.ig.Grid.locale.noSuchWidget.replace("{featureName}", widget));
+				throw new Error(this._getLocaleValue("noSuchWidget").replace("{featureName}", widget));
 			}
 			/* M.H. 3 July 2012 Fix for bug #115938 */
 			if (this.element.data(widget)) {
 				this.element[ widget ]("destroy");
 			}
+			featureObject.language = this.options.language;
 			/* instantiate widget */
 			/* A.T. 4 Jan 2011 */
 			this.element[ widget ](featureObject);
@@ -12031,7 +12053,7 @@
 			var widget = "igGrid" + featureObject.name;
 			/* validate widget */
 			if ($.type(this.element[ widget ]) !== "function") {
-				throw new Error($.ig.Grid.locale.noSuchWidget.replace("{featureName}", widget));
+				throw new Error(this._getLocaleValue("noSuchWidget").replace("{featureName}", widget));
 			}
 			/* L.A. 31 July 2012 Fixing bug #113983 After a 'destroy' of a feature, 'dataBind' throws a js error */
 			if (this.element.data(widget)) {
@@ -13065,7 +13087,7 @@
 				this.element = this.container().parent();
 				this.element.empty();
 				if (notToCallDestroy !== true) {
-					$.Widget.prototype.destroy.call(this);
+					this._superApply(arguments);
 				}
 				this._revertToInitialState();
 				this.element.trigger(this.events.destroyed, { owner: this });
@@ -13086,7 +13108,7 @@
 				this.element.insertAfter(prev);
 			}
 			if (notToCallDestroy !== true) {
-				$.Widget.prototype.destroy.call(this);
+				this._superApply(arguments);
 			}
 			this.container().remove();
 			/* M.H. 15 June 2015 Fix for bug 201113: When the grid has defined height,
