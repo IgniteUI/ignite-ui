@@ -1183,6 +1183,7 @@
 			this._customInitMethods = [  ];
 			/* feature chooser data */
 			this._fcData = {};
+			this._isInitFC = false;
 			this._isSummariesRowsHidden = false;
 			this._disallowedSummaries = [  ];
 			$.Widget.prototype._createWidget.apply(this, arguments);
@@ -1485,7 +1486,7 @@
 				this._renderDropDown(col.key);
 			}, this);
 		},
-		_changeRegional: function () {
+		changeRegional: function () {
 			var cols = this.grid._getAllFormattedColumns();
 			cols.forEach(function (col) {
 				this._renderFooterColumnInfo(col.key, this.summariesFor(col.key));
@@ -1673,6 +1674,7 @@
 			this._currentRowShownIcons = null;
 			this._customInitMethods = null;
 			this._fcData = null;
+			this._isInitFC = null;
 			this._isSummariesRowsHidden = null;
 			this._disallowedSummaries = null;
 			this._activeDialog = null;
@@ -1703,6 +1705,9 @@
 			if (this._footerRenderedHandler) {
 				this.grid.element.unbind("iggridfooterrendered", this._footerRenderedHandler);
 			}
+			if (this._headerCellRenderedHandler) {
+				this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
+			}
 			if (this._headerFooterInitHandler) {
 				this.grid.element.unbind("iggridheaderextracellsmodified", this._headerFooterInitHandler);
 			}
@@ -1714,6 +1719,18 @@
 				this.grid.element.unbind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
 			}
 		},
+		_headerCellRendered: function (event, ui) {
+			/* check for which cells should be rendered in feature chooser
+			*/
+			/*prevent handling of other grids' events in the case of hierarchical grid */
+			if (ui.owner.element.attr("id") !== this.grid.element.attr("id")) {
+				return;
+			}
+
+			if (this._isInitFC !== true) {
+				this._initFC();
+			}
+		},
 		_initFC: function () {
 			 /* instantiate feature chooser */
 			/* check whether feature chooser is defined */
@@ -1722,6 +1739,7 @@
 				cs = this.columnSettings,
 				csLength = cs.length,
 				columnKey;
+			this._isInitFC = true;
 			/* instantiate igGridFeatureChooser = if it is defined */
 			fc = this.grid.element.data("igGridFeatureChooser");
 			if (fc !== null &&
@@ -1791,7 +1809,6 @@
 				$colCell,
 				columnKey,
 				gridId = this.grid.element[ 0 ].id;
-			this._initFC();
 			for (i = 0; i < csLength; i++) {
 				if (cs[ i ].allowSummaries === false) {
 					continue;
@@ -4195,12 +4212,14 @@
 			this._detachEvents();
 			this._headerRenderedHandler = $.proxy(this._headerRendered, this);
 			this._footerRenderedHandler = $.proxy(this._footerRendered, this);
+			this._headerCellRenderedHandler = $.proxy(this._headerCellRendered, this);
 			this._headerFooterInitHandler = $.proxy(this._footerInit, this);
 			/* M.H. 12 Oct. 2011 Fix for bug #91580 */
 			this._columnsCollectionModifiedHandler = $.proxy(this._columnsCollectionModified, this);
 			/* M.H. 15 Mar 2013 Fix for bug #136429: Updating Values does not fire updating of summary */
 			this.grid.element.bind("iggridheaderrendered", this._headerRenderedHandler);
 			this.grid.element.bind("iggridfooterrendered", this._footerRenderedHandler);
+			this.grid.element.bind("iggridheadercellrendered", this._headerCellRenderedHandler);
 			this.grid.element.bind("iggridheaderextracellsmodified", this._headerFooterInitHandler);
 			/* M.H. 12 Oct. 2011 Fix for bug #91580 */
 			this.grid.element.bind("iggridcolumnscollectionmodified",

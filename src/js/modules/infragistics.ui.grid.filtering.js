@@ -1711,7 +1711,7 @@
 												$summaryContainer.attr("data-filter-summary-template")));
 			}
 		},
-		_changeRegional: function() {
+		changeRegional: function() {
 			var regional = this.grid.options.regional, colKey, i;
 			if (this._editors && this._editors.length > 0) {
 				for ( i = 0; i < this._editors.length; i++) {

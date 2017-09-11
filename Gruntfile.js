@@ -313,9 +313,9 @@ module.exports = function (grunt) {
 		},
 		clean: {
 			all: ["bower_components", "jshint", "jscs", "temp"],
-			results: ["jshint", "jscs"],
-			jshint: ["jshint"],
-			jscs: ["jscs"],
+			results: ["jshint/*", "jscs/*"],
+			jshint: ["jshint/*"],
+			jscs: ["jscs/*"],
 			tests: ["tests/err"],
 			coverageTemp: [],
 			temp: ["instrumentedFiles"],

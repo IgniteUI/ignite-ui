@@ -1342,9 +1342,10 @@
 				hideText = this._getLocaleValue("columnHideText"),
 				columnChooserDisplayText = this._getLocaleValue("columnChooserDisplayText"),
 				featureChooserInstance = this.grid.element.data("igGridFeatureChooser");
-			if (!featureChooserInstance) {
+			if (this._featureChooserInitialized && !featureChooserInstance) {
 				return;
 			}
+			this._featureChooserInitialized = true;
 			this._hidingIconColumnKeys = [];
 			for (i = 0; i < cols.length; i++) {
 				col = cols[ i ];
@@ -1382,6 +1383,15 @@
 						this._hidingIconColumnKeys.push(col.key);
 					}
 				}
+			}
+		},
+		_headerCellRendered: function (event, ui) {
+			/* prevent handling of other grids' events in the case of hierarchical grid */
+			if (ui.owner.element.attr("id") !== this.grid.element.attr("id")) {
+				return;
+			}
+			if (!ui.isMultiColumnHeader && this.renderInFeatureChooser) {
+				this._initFeatureChooser();
 			}
 		},
 		_featureChooserHide: function (event, columnKey) {
@@ -1558,9 +1568,6 @@
 			//prevent handling of other grids' events in the case of hierarchical grid
 			if (ui.owner.element.attr("id") !== this.grid.element.attr("id")) {
 				return;
-			}
-			if (!ui.isMultiColumnHeader && this.renderInFeatureChooser) {
-				this._initFeatureChooser();
 			}
 			this._renderHidingIcons();
 			this._renderColumnChooser();
@@ -2410,6 +2417,10 @@
 			this._renderHiddenColumnIndicators();
 		},
 		_detachEvents: function () {
+			if (this._headerCellRenderedHandler !== null &&
+				this._headerCellRenderedHandler !== undefined) {
+				this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
+			}
 			if (this._headerRenderedHandler !== null &&
 				this._headerRenderedHandler !== undefined) {
 				this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
@@ -2427,8 +2438,11 @@
 			this.grid = gridInstance;
 			this._detachEvents();
 			this._headerRenderedHandler = $.proxy(this._headerRendered, this);
+			this._headerCellRenderedHandler = $.proxy(this._headerCellRendered, this);
 			this._virtualHorizontalScrollHandler = $.proxy(this._virtualHorizontalScroll, this);
 			this._columnsMovedHandler = $.proxy(this._columnsMoved, this);
+			/* register for headerCellRendered	 */
+			this.grid.element.bind("iggridheadercellrendered", this._headerCellRenderedHandler);
 			/* register for headerRendered	 */
 			this.grid.element.bind("iggridheaderrendered", this._headerRenderedHandler);
 			this.grid.element.bind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
