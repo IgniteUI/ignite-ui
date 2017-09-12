@@ -65,37 +65,37 @@
     </Reference>
     <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=4.16.1.1, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\..\..\..\..\Program Files (x86)\Infragistics\2016.2\Ignite UI\MVC\MVC4\Bin\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
+      <HintPath>..\lib\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Infragistics.Web.Mvc, Version=4.16.2.1028, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\..\..\..\..\Program Files (x86)\Infragistics\2016.2\Ignite UI\MVC\MVC4\Bin\Infragistics.Web.Mvc.dll</HintPath>
+      <HintPath>..\lib\Infragistics.Web.Mvc.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Infragistics.Web.Mvc.Documents.Core, Version=14.1.20141.1, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Source\Infragistics.Web.Mvc\bin\Infragistics.Web.Mvc.Documents.Core.dll</HintPath>
+      <HintPath>..\lib\Infragistics.Web.Mvc.Documents.Core.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics.Web.Mvc.Documents.Excel, Version=14.1.20141.1, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Source\Infragistics.Web.Mvc\bin\Infragistics.Web.Mvc.Documents.Excel.dll</HintPath>
+      <HintPath>..\lib\Infragistics.Web.Mvc.Documents.Excel.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics.Web.Mvc.Documents.IO, Version=14.1.20141.1, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Source\Infragistics.Web.Mvc\bin\Infragistics.Web.Mvc.Documents.IO.dll</HintPath>
+      <HintPath>..\lib\Infragistics.Web.Mvc.Documents.IO.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics.Web.Mvc.Documents.Reports, Version=14.1.20141.1, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Source\Infragistics.Web.Mvc\bin\Infragistics.Web.Mvc.Documents.Reports.dll</HintPath>
+      <HintPath>..\lib\Infragistics.Web.Mvc.Documents.Reports.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics.Web.Mvc.Documents.Word, Version=14.1.20141.1, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Source\Infragistics.Web.Mvc\bin\Infragistics.Web.Mvc.Documents.Word.dll</HintPath>
+      <HintPath>..\lib\Infragistics.Web.Mvc.Documents.Word.dll</HintPath>
     </Reference>
     <Reference Include="Ionic.Zip, Version=1.9.1.8, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\Zip\Ionic.Zip.dll</HintPath>
+      <HintPath>..\packages\Unofficial.Ionic.Zip.1.9.1.8\lib\Ionic.Zip.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="LinqToTwitter">
       <HintPath>..\lib\LinqToTwitter.dll</HintPath>
@@ -131,7 +131,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Owin">
-      <HintPath>..\lib\net40\Owin.dll</HintPath>
+      <HintPath>..\lib\Owin.dll</HintPath>
     </Reference>
     <Reference Include="PresentationFramework" />
     <Reference Include="SolrNet, Version=0.4.0.4001, Culture=neutral, processorArchitecture=MSIL">
@@ -729,6 +729,7 @@
     <Content Include="images\samples\tree-grid\opened_folder.png" />
     <Content Include="images\samples\html-editor\ig-html-editor-shutterstock.jpg" />
     <Content Include="images\shoe.jpg" />
+    <Content Include="Ionic.Zip.xml" />
     <Content Include="jspm_packages\github\jspm\nodelibs-os%400.1.0.js" />
     <Content Include="jspm_packages\github\jspm\nodelibs-os%400.1.0\index.js" />
     <Content Include="jspm_packages\github\systemjs\plugin-css%400.1.27.js" />
@@ -2196,7 +2197,7 @@
       </FlavorProperties>
     </VisualStudio>
   </ProjectExtensions>
-  <Import Project="..\packages\OctoPack.2.0.20\targets\OctoPack.targets" />
+  <!--<Import Project="..\packages\OctoPack.2.0.20\targets\OctoPack.targets" />-->
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
