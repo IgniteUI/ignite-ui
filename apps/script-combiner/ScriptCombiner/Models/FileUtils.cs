@@ -16,8 +16,8 @@ namespace Infragistics.ScriptCombiner.Models
 			//try
 			//{
 				System.IO.FileStream fs = new System.IO.FileStream(fileName, System.IO.FileMode.Create);
-				System.IO.StreamWriter writer = new System.IO.StreamWriter(fs);
-			writer.Write(text);
+				System.IO.StreamWriter writer = new System.IO.StreamWriter(fs, new UTF8Encoding(true)); //Set the encoding to UTF-8-BOM, because the minimized files are in the same.
+				writer.Write(text);
 				writer.Close();
 				fs.Close();
 			//}
