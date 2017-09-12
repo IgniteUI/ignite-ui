@@ -1,11 +1,6 @@
 ﻿#region using
-using System;
-using System.Text;
-using System.Collections;
 using System.Collections.Generic;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
-using Microsoft.AspNetCore.Html;
 #endregion
 
 namespace Infragistics.Web.Mvc

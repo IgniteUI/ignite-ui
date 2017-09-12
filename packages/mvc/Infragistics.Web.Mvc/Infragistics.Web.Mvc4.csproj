@@ -327,6 +327,8 @@
     <Compile Include="Editors\EditorExtensions.cs" />
     <Compile Include="Editors\EditorModelHelper.cs" />
     <Compile Include="Editors\EditorRenderer.cs" />
+	<Compile Include="Editors\EditorSpinDelta.cs" />
+    <Compile Include="Editors\EditorSpinDeltaWrapper.cs" />
     <Compile Include="Editors\IEditorModel.cs" />
     <Compile Include="Editors\INumericEditorModel.cs" />
     <Compile Include="Editors\MaskEditorModel.cs" />
