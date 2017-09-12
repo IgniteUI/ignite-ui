@@ -17,7 +17,7 @@ namespace Infragistics.ScriptCombiner.Models
 			//{
 				System.IO.FileStream fs = new System.IO.FileStream(fileName, System.IO.FileMode.Create);
 				System.IO.StreamWriter writer = new System.IO.StreamWriter(fs);
-				writer.Write(text);
+			writer.Write(text);
 				writer.Close();
 				fs.Close();
 			//}
@@ -28,6 +28,33 @@ namespace Infragistics.ScriptCombiner.Models
 		#endregion
 
 		#region CopyFiles
+		// copy single file from source to destinationRoot
+		internal static bool CopyFile(string source, string destinationRoot, string destinationDir)
+		{
+			if (!System.IO.File.Exists(source))
+				return false;
+			if (!System.IO.Directory.Exists(destinationRoot))
+			{
+				System.IO.Directory.CreateDirectory(destinationRoot);
+				System.IO.DirectoryInfo dirInfo = new System.IO.DirectoryInfo(destinationRoot);
+				dirInfo.Attributes &= ~System.IO.FileAttributes.ReadOnly;
+			}
+
+			string destPath, fileName;
+			destinationDir = System.IO.Path.Combine(destinationRoot, destinationDir);
+			if (!System.IO.Directory.Exists(destinationDir))
+				System.IO.Directory.CreateDirectory(destinationDir);
+
+			fileName = System.IO.Path.GetFileName(source);
+			destPath = System.IO.Path.Combine(destinationDir, fileName);
+
+			System.IO.File.Copy(source, destPath, true);
+			System.IO.FileInfo fileInfo = new System.IO.FileInfo(destPath);
+			fileInfo.IsReadOnly = false;
+
+			return true;
+		}
+
 		// copy files from source to destinationRoot with all children
 		internal static bool CopyFiles(string source, string destinationRoot, string destinationDir)
 		{
@@ -37,7 +64,7 @@ namespace Infragistics.ScriptCombiner.Models
 			{
 				//System.Security.AccessControl.DirectorySecurity securityRules = new System.Security.AccessControl.DirectorySecurity();
 				//securityRules.AddAccessRule(new System.Security.AccessControl.FileSystemAccessRule("", System.Security.AccessControl.FileSystemRights.FullControl, System.Security.AccessControl.AccessControlType.Allow));
-            //System.IO.Directory.CreateDirectory(destinationRoot, securityRules);
+				//System.IO.Directory.CreateDirectory(destinationRoot, securityRules);
 				System.IO.Directory.CreateDirectory(destinationRoot);
 				System.IO.DirectoryInfo dirInfo = new System.IO.DirectoryInfo(destinationRoot);
 				dirInfo.Attributes &= ~System.IO.FileAttributes.ReadOnly;
@@ -46,17 +73,10 @@ namespace Infragistics.ScriptCombiner.Models
 			if (!System.IO.Directory.Exists(destinationDir))
 				System.IO.Directory.CreateDirectory(destinationDir);
 			string[] files = System.IO.Directory.GetFiles(source);
-			string destPath, fileName;
 			// copy first level files
 			foreach (string s in files)
 			{
-				fileName = System.IO.Path.GetFileName(s);
-				destPath = System.IO.Path.Combine(destinationDir, fileName);
-				if (System.IO.File.Exists(destPath))
-					continue;
-				System.IO.File.Copy(s, destPath, true);
-				System.IO.FileInfo fileInfo = new System.IO.FileInfo(destPath);
-				fileInfo.IsReadOnly = false;
+				CopyFile(s, destinationRoot, destinationDir);
 			}
 			string[] dirs = System.IO.Directory.GetDirectories(source);
 			foreach (string dir in dirs)
@@ -157,23 +177,37 @@ namespace Infragistics.ScriptCombiner.Models
 
 		#region EnsureThemeFiles
 		// ensure that theme files are copied, if not then copy all files for required theme from resources
-		internal static void EnsureThemeFiles(string theme, string pathTemp, string pathResources)
+		internal static void EnsureThemeFiles(string theme, ThemeElement[] themeContent, string pathTemp, string pathResources)
 		{
 			if ("none".Equals(theme) || string.IsNullOrEmpty(theme))
 				return;
 			string path = System.IO.Path.Combine(pathTemp, "css", "themes");
 			string resPath = System.IO.Path.Combine(pathResources, "css", "themes");
-			int split = theme.IndexOf('_');
-			if (split > 0)
+			for (int i = 0; i < themeContent.Length; i++)
 			{
-				theme = System.IO.Path.Combine(theme.Substring(0, split), theme.Substring(split + 1));
+				//Only .css or .less files can be specified, other types for examples images should be in their own folder.
+				if(themeContent[i] is ThemeFile)
+				{
+					ThemeFile file = themeContent[i] as ThemeFile;
+					string sourcePath = System.IO.Path.Combine(resPath, file.FileDest);
+					if (!System.IO.File.Exists(sourcePath))
+					{
+						throw new Exception("Server should have file \"" + sourcePath + "\"");
+					}
+					FileUtils.CopyFile(sourcePath, path, theme);
+				}
+				else if (themeContent[i] is ThemeFolder)
+				{
+					ThemeFolder folder = themeContent[i] as ThemeFolder;
+					string sourcePath = System.IO.Path.Combine(resPath, folder.Name);
+					if (!System.IO.Directory.Exists(sourcePath))
+					{
+						throw new Exception("Server should have directory \"" + sourcePath + "\"");
+					}
+					FileUtils.CopyFiles(sourcePath, path, folder.Name);
+				}
+				
 			}
-			resPath = System.IO.Path.Combine(resPath, theme);
-			if (!System.IO.Directory.Exists(resPath))
-			{
-				throw new Exception("Server should have directory \"" + resPath + "\"");
-			}
-			FileUtils.CopyFiles(resPath, path, theme);
 		}
 		#endregion
 
