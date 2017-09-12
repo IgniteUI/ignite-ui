@@ -66,8 +66,8 @@
       <HintPath>packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>packages\Newtonsoft.Json.6.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Newtonsoft.Json, Version=10.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>packages\Newtonsoft.Json.10.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System" />
@@ -81,6 +81,30 @@
     <Reference Include="System.Web.ApplicationServices" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Extensions" />
@@ -90,25 +114,15 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Web.Services" />
     <Reference Include="System.EnterpriseServices" />
-    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <Private>True</Private>
-      <HintPath>.\packages\Microsoft.AspNet.WebPages.3.0.0\lib\net45\System.Web.Helpers.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Web.Mvc, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <Private>True</Private>
-      <HintPath>.\packages\Microsoft.AspNet.Mvc.5.0.0\lib\net45\System.Web.Mvc.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <Private>True</Private>
-      <HintPath>.\packages\Microsoft.AspNet.WebPages.3.0.0\lib\net45\System.Web.WebPages.dll</HintPath>
-    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AssemblyVersion.cs" />
     <Compile Include="Barcode\BarcodeEnums.cs" />
     <Compile Include="Barcode\BarcodeEvents.cs" />
     <Compile Include="Barcode\BarcodeExtensions.cs" />
-    <Compile Include="Barcode\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Barcode\Generated\**">
+      <Link>Barcode\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="Barcode\QRCodeBarcode.cs" />
     <Compile Include="Barcode\QRCodeBarcodeRenderer.cs" />
     <Compile Include="Barcode\XamBarcode.cs" />
@@ -120,8 +134,12 @@
     <Compile Include="Chart\LegendBase.cs" />
     <Compile Include="Chart\LegendBaseModel.cs" />
     <Compile Include="Chart\SliceSelectionMode.cs" />
-    <Compile Include="DoughnutChart\Generated\**" />
-    <Compile Include="Gauge\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\DoughnutChart\Generated\**">
+      <Link>DoughnutChart\Generated\%(FileName)</Link>
+    </Compile>
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Gauge\Generated\**">
+      <Link>Gauge\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="CategoryChart\CategoryChart.cs" />
     <Compile Include="CategoryChart\CategoryChartEnums.cs" />
     <Compile Include="CategoryChart\CategoryChartExtensions.cs" />
@@ -135,8 +153,12 @@
     <Compile Include="Chart\Brush\ColorStopsBuilder.cs" />
     <Compile Include="Chart\CategorySeriesMarkerCollisionAvoidance.cs" />
     <Compile Include="Chart\ChartHitTestMode.cs" />
-    <Compile Include="CategoryChart\Generated\**" />
-    <Compile Include="Map\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\CategoryChart\Generated\**">
+      <Link>CategoryChart\Generated\%(FileName)</Link>
+    </Compile>
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Map\Generated\**">
+      <Link>Map\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="Chart\SeriesHitTestMode.cs" />
     <Compile Include="Chart\ViewerSurfaceUsage.cs" />
     <Compile Include="Combo\ComboGrouping.cs" />
@@ -226,7 +248,9 @@
     <Compile Include="Chart\FillScale\ValueBrushScale.cs" />
     <Compile Include="Chart\FillScale\ValueBrushScaleModel.cs" />
     <Compile Include="Chart\FinancialSeries.cs" />
-    <Compile Include="Chart\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Chart\Generated\**">
+      <Link>Chart\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="Chart\Legend.cs" />
     <Compile Include="Chart\LegendClientEvents.cs" />
     <Compile Include="Chart\LegendModel.cs" />
@@ -324,7 +348,9 @@
     <Compile Include="FunnelChart\FunnelChartExtensions.cs" />
     <Compile Include="FunnelChart\FunnelChartModel.cs" />
     <Compile Include="FunnelChart\FunnelChartRenderer.cs" />
-    <Compile Include="FunnelChart\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\FunnelChart\Generated\**">
+      <Link>FunnelChart\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="Gauge\RadialGaugeExtensions.cs" />
     <Compile Include="Gauge\RadialGauge.cs" />
     <Compile Include="Gauge\RadialGaugeClientEvents.cs" />
@@ -640,7 +666,9 @@
     <Compile Include="RadialMenu\RadialMenuColorItemModel.cs" />
     <Compile Include="RadialMenu\RadialMenuColorWell.cs" />
     <Compile Include="RadialMenu\RadialMenuEnums.cs" />
-    <Compile Include="RadialMenu\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\RadialMenu\Generated\**">
+      <Link>RadialMenu\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="RadialMenu\RadialMenu.cs" />
     <Compile Include="RadialMenu\RadialMenuExtensions.cs" />
     <Compile Include="RadialMenu\RadialMenuItem.cs" />
@@ -665,8 +693,9 @@
     <Compile Include="Rating\RatingVoteCSSWrapper.cs" />
     <Compile Include="Rating\RatingWrapper.cs" />
     <Compile Include="Sparkline\SparklineClientEvents.cs" />
-    <Compile Include="Sparkline\Generated\Sparkline.g.cs" />
-    <Compile Include="Sparkline\Generated\SparklineModel.g.cs" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Sparkline\Generated\**">
+      <Link>Sparkline\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="Sparkline\SparklineExtensions.cs" />
     <Compile Include="Sparkline\SparklineRenderer.cs" />
     <Compile Include="Sparkline\Sparkline.cs" />
