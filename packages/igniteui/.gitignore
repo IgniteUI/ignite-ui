@@ -259,3 +259,4 @@ jscs/
 jshint/
 instrumentedFiles/
 Tests/err
+Tests/qunitReport.*

@@ -60,7 +60,7 @@
 			$(".selector").%%WidgetName%%("destroy");
 		```
 		*/
-			$.ui.igGridSelection.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGridSelection.prototype.widgetName);
 		},
 		_keyDown: function (event) {
