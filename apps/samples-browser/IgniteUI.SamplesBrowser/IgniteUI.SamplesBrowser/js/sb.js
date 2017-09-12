@@ -579,7 +579,7 @@ window.sbSideNav = {
 	 */
 	expandSampleGroup: function (urlPath) {
 		var target = this.selectedSample, control, controlGroup, targetControl, targetGroup, self;
-		if (!this.initialized) {
+		if (!this.initialized || this.selectedSample.length === 0) {
 			return;
 		}
 		if (urlPath) {
