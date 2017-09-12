@@ -13,20 +13,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{88E88E
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScriptCombiner", "ScriptCombiner.csproj", "{20B31429-E3B3-4D8C-9678-450EFE993539}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infragistics.IgniteUI.SamplesBrowser.Shared", "..\..\Samples\IgniteUI.SamplesBrowser\Infragistics.IgniteUI.SamplesBrowser.Shared\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj", "{59A5008F-7FE3-4D28-A350-862E72F6FF90}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infragistics.IgniteUI.SamplesBrowser.Shared", "..\modules\samples-browser\IgniteUI.SamplesBrowser\Infragistics.IgniteUI.SamplesBrowser.Shared\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj", "{59A5008F-7FE3-4D28-A350-862E72F6FF90}"
 EndProject
 Global
-	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 3
-		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccTeamFoundationServer = http://tfs.infragistics.local:8080/tfs/engineering
-		SccLocalPath0 = .
-		SccProjectUniqueName1 = ScriptCombiner.csproj
-		SccLocalPath1 = .
-		SccProjectUniqueName2 = ..\\..\\Samples\\IgniteUI.SamplesBrowser\\Infragistics.IgniteUI.SamplesBrowser.Shared\\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj
-		SccProjectName2 = ../../Samples/IgniteUI.SamplesBrowser/Infragistics.IgniteUI.SamplesBrowser.Shared
-		SccLocalPath2 = ..\\..\\Samples\\IgniteUI.SamplesBrowser\\Infragistics.IgniteUI.SamplesBrowser.Shared
-	EndGlobalSection
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
