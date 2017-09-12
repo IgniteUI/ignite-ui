@@ -2417,7 +2417,8 @@
 			for (i = 0; i < this._editors.length || 0; i++) {
 				editor = this._editors[ i ];
 				if (editor.widgetName &&
-					(editor.widgetName === "igDateEditor" || editor.widgetName === "igDatePicker")) {
+					(editor.widgetName === "igDateEditor" || editor.widgetName === "igDatePicker") &&
+					$.contains(document.documentElement, editor.element)) {
 					editor._setOption("displayTimeOffset",
 						this.grid._calcOffsetForCol(
 							null,
