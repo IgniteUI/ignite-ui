@@ -209,7 +209,97 @@ module.exports = {
                 "./dist/js/modules/infragistics.ui.treegrid.rowselectors.js",
                 "./dist/js/modules/infragistics.ui.treegrid.columnmoving.js",
                 "./dist/js/modules/infragistics.ui.treegrid.resizing.js"
-                ]
+			]
+		},
+		dv: { 
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+						'			"jquery-ui/ui/core",\n' +
+						'			"jquery-ui/ui/data",\n' +
+						'			"jquery-ui/ui/focusable",\n' +
+						'			"jquery-ui/ui/keycode",\n' +
+						'			"jquery-ui/ui/tabbable",\n' +
+						'			"jquery-ui/ui/version",\n' +
+						'			"jquery-ui/ui/widget",\n' +
+						'			"jquery-ui/ui/widgets/mouse",\n' +
+						'			"jquery-ui/ui/widgets/datepicker",\n' +
+						'			"jquery-ui/ui/widgets/draggable",\n' +
+						'			"jquery-ui/ui/widgets/droppable",\n' +
+						'			"jquery-ui/ui/widgets/mouse",\n' +
+						'			"jquery-ui/ui/widgets/resizable",\n' +
+						'			"./infragistics.core"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/js/infragistics.dv.js",
+            src: [
+                "./dist/js/modules/infragistics.ext_core.js",
+                "./dist/js/modules/infragistics.ext_collections.js",
+                "./dist/js/modules/infragistics.ext_collectionsextended.js",
+                "./dist/js/modules/infragistics.ext_text.js",
+                "./dist/js/modules/infragistics.ext_io.js",
+                "./dist/js/modules/infragistics.ext_threading.js",
+                "./dist/js/modules/infragistics.ext_ui.js",
+                "./dist/js/modules/infragistics.ext_xml.js",
+                "./dist/js/modules/infragistics.ext_web.js",
+                "./dist/js/modules/infragistics.dv_jquerydom.js",
+                "./dist/js/modules/infragistics.dv_core.js",
+                "./dist/js/modules/infragistics.dv_geometry.js",
+                "./dist/js/modules/infragistics.dv_datasource.js",
+                "./dist/js/modules/infragistics.dv_dataseriesadapter.js",
+                "./dist/js/modules/infragistics.dv_geo.js",
+                "./dist/js/modules/infragistics.dv_opd.js",
+                "./dist/js/modules/infragistics.legend.js",
+                "./dist/js/modules/infragistics.datachart_core.js",
+                "./dist/js/modules/infragistics.datachart_extendedaxes.js",
+                "./dist/js/modules/infragistics.datachart_categorycore.js",
+                "./dist/js/modules/infragistics.datachart_category.js",
+                "./dist/js/modules/infragistics.datachart_verticalcategory.js",
+                "./dist/js/modules/infragistics.datachart_rangecategory.js",
+                "./dist/js/modules/infragistics.datachart_financial.js",
+                "./dist/js/modules/infragistics.datachart_extendedfinancial.js",
+                "./dist/js/modules/infragistics.datachart_scatter.js",
+                "./dist/js/modules/infragistics.datachart_polar.js",
+                "./dist/js/modules/infragistics.datachart_radial.js",
+                "./dist/js/modules/infragistics.datachart_stacked.js",
+                "./dist/js/modules/infragistics.datachart_annotation.js",
+                "./dist/js/modules/infragistics.categorychart.js",
+                "./dist/js/modules/infragistics.piechart.js",
+                "./dist/js/modules/infragistics.doughnutchart.js",
+                "./dist/js/modules/infragistics.funnelchart.js",
+                "./dist/js/modules/infragistics.geographicmap_core.js",
+                "./dist/js/modules/infragistics.radialgauge.js",
+                "./dist/js/modules/infragistics.radialmenu.js",
+                "./dist/js/modules/infragistics.bulletgraph.js",
+                "./dist/js/modules/infragistics.lineargauge.js",
+                "./dist/js/modules/infragistics.sparkline.js",
+                "./dist/js/modules/infragistics.barcode.js",
+                "./dist/js/modules/infragistics.dvcommonwidget.js",
+                "./dist/js/modules/infragistics.ui.basechart.js",
+                "./dist/js/modules/infragistics.ui.chartlegend.js",
+                "./dist/js/modules/infragistics.ui.chart.js",
+                "./dist/js/modules/infragistics.ui.categorychart.js",
+                "./dist/js/modules/infragistics.ui.doughnutchart.js",
+                "./dist/js/modules/infragistics.ui.funnelchart.js",
+                "./dist/js/modules/infragistics.ui.radialgauge.js",
+                "./dist/js/modules/infragistics.ui.radialmenu.js",
+                "./dist/js/modules/infragistics.ui.bulletgraph.js",
+                "./dist/js/modules/infragistics.ui.lineargauge.js",
+                "./dist/js/modules/infragistics.ui.map.js",
+                "./dist/js/modules/infragistics.ui.sparkline.js",
+                "./dist/js/modules/infragistics.ui.barcode.js",
+                "./dist/js/modules/infragistics.ui.zoombar.js"
+			]
         }
     }
 };

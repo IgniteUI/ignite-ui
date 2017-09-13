@@ -67,21 +67,6 @@ module.exports = function (grunt) {
 			}
 		},
 		copy: {
-			coverage: {
-				files: [
-				  { expand: true, src: ['Source/**'], dest: 'tests/coverageReport/', filter: 'isFile' },
-				]
-			},
-			syncFiles: {
-				files: [
-					{
-						expand: true,
-						cwd: "<%= config.ossDir %>",
-						src: ['**'],
-						dest: "<%= config.sourceDir %>"
-					}
-				]
-			},
 			js: {
 				expand: true,
 				cwd: './Source/ClientUI/',
@@ -96,6 +81,17 @@ module.exports = function (grunt) {
 			ossJs: {
 				expand: true,
 				cwd: './modules/igniteui/src/',
+				src: 'js/**/*.js',
+				dest: './dist/',
+				options: {
+					process: function (content, srcpath) {
+						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
+					}
+				},
+			},
+			dvJs: {
+				expand: true,
+				cwd: './node_modules/@infragistics/ignite-ui-xplatform/',
 				src: 'js/**/*.js',
 				dest: './dist/',
 				options: {
