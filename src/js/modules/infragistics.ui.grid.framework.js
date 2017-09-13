@@ -5343,6 +5343,14 @@
 							this._getLocaleValue("columnVirtualizationNotSupportedWithPercentageWidth")
 						);
 					}
+					if (this._isMultiRowGrid() &&
+						(this.options.virtualization === true || this.options.rowVirtualization === true) &&
+						this.options.virtualizationMode !== "continuous") {
+						throw new Error(
+							this._getLocaleValue("featureNotSupportedWithMRL")
+							.replace("{featureName}", "Fixed Virtualization")
+						);
+					}
 					this._createVirtualGrid();
 				} else if (this.options.height !== null || this.options.width !== null) {
 					this._createScrollingGrid();
@@ -9455,6 +9463,10 @@
 					this._initializeHeights();
 				}
 				if (this._initialHiddenColumns !== undefined && this._initialHiddenColumns.length > 0) {
+					if (this._isMultiRowGrid()) {
+						/*not supported scenario*/
+						throw new Error(this._getLocaleValue("multiRowLayoutHidingNotSupported"));
+					}
 					this._setHiddenColumns(this._initialHiddenColumns, true, true);
 					/* M.H. 18 July 2012 Fix for bug #113972 */
 					if (this._initialHiddenCells !== undefined && this._initialHiddenCells.length > 0) {
@@ -12098,6 +12110,12 @@
 			}
 		},
 		_initFeature: function (featureObject) {
+			var widget, featureNotSupportedWithMrl = [
+				"Hiding", "ColumnMoving", "GroupBy",
+				"CellMerging", "AppendRowsOnDemand", "MultiColumnHeaders",
+				"ColumnFixing", "Resizing", "Responsive", "RowSelectors",
+				"Selection", "Summaries", "Tooltips" ];
+
 			if (!featureObject) {
 				return;
 			}
@@ -12105,7 +12123,15 @@
 			if (featureObject.name === undefined) {
 				return;
 			}
-			var widget = "igGrid" + featureObject.name;
+
+			if (this._isMultiRowGrid() &&
+				featureNotSupportedWithMrl.indexOf(featureObject.name) > -1) {
+				throw new Error(
+					this._getLocaleValue("featureNotSupportedWithMRL")
+					.replace("{featureName}", featureObject.name)
+				);
+			}
+			widget = "igGrid" + featureObject.name;
 			/* validate widget */
 			if ($.type(this.element[ widget ]) !== "function") {
 				throw new Error(this._getLocaleValue("noSuchWidget").replace("{featureName}", widget));
