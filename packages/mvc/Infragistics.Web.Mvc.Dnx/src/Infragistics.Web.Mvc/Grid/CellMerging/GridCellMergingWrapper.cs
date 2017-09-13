@@ -61,7 +61,7 @@ namespace Infragistics.Web.Mvc
 		}
 
 		/// <summary>
-		/// sorting column settings 
+		/// cell merging column settings
 		/// </summary>
 		/// <param name="builder"></param>
 		/// <returns></returns>

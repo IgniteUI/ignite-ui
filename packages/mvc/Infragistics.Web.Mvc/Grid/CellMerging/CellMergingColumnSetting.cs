@@ -9,7 +9,7 @@ namespace Infragistics.Web.Mvc
 {
 	#region CellMergingColumnSetting
 	/// <summary>
-	/// custom settings per column (igGrid Column Merging)
+	/// custom settings per column (igGrid Cell Merging)
 	/// </summary>
 	public class CellMergingColumnSetting : ColumnSetting
 	{
