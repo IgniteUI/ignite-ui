@@ -18,6 +18,8 @@
             scriptPath: "../../igniteui/js/",
             cssPath: "../../igniteui/css/",
             resources: "igScheduler",
+            locale: "$$(locale)",
+            regional: "$$(locale)",
             ready: function () {
             var scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource(),
                 appointmentsDS = new $.ig.DataSource({
@@ -36,6 +38,8 @@
                     agendaViewSettings: {
                         dateRangeInterval: 10
                     },
+                    locale: "$$(locale)",
+                    regional: "$$(locale)",
                     views: ["agendaView"],
                     selectedDate: today,
                     dataSource: scheduleListDataSource

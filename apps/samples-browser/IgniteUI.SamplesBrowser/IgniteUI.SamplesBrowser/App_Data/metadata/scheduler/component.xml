@@ -7,10 +7,15 @@
     <Description></Description>
     <ShortDescription></ShortDescription>
     <PageKeywords>Scheduler</PageKeywords>
+    <SampleStrings>
+      <LocalizedSampleString Key="locale" Value="en" />
+    </SampleStrings>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Name>Schedule</Name>
     <SampleStrings>
+      <!-- Do not translate the string bellow  -->
+      <LocalizedSampleString Key="locale" Value="ja" />
     </SampleStrings>
     <Description></Description>
     <ShortDescription></ShortDescription>
