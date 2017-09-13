@@ -324,10 +324,21 @@ namespace Infragistics.Web.Mvc
             this.Model.SuppressNotifications = suppressNotifications;
             return this as TOut;
         }
-        #endregion //Setters (Chaining)
 
-        #region Methods
-        internal override HtmlString RenderInternal(bool useExistingElement = false)
+		/// <summary>
+		/// <see cref="TextEditorModel.SuppressKeyboard"/>
+		/// </summary>
+		/// <param name="supress"></param>
+		/// <returns></returns>
+		public TOut SuppressKeyboard(bool supress)
+		{
+			this.Model.SuppressKeyboard = supress;
+			return this as TOut;
+		}
+		#endregion //Setters (Chaining)
+
+		#region Methods
+		internal override HtmlString RenderInternal(bool useExistingElement = false)
         {
             return new HtmlString(new BaseEditorRenderer<TextEditorModel>(this._helper, this.Model).Render(useExistingElement));
         }

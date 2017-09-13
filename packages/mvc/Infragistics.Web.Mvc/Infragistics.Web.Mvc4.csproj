@@ -62,6 +62,12 @@
     <DocumentationFile>bin\Infragistics.Web.Mvc.XML</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Infragistics.Web.FileUpload">
+      <HintPath>assembly\Infragistics.Web.FileUpload.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics.Web.Olap.Core">
+      <HintPath>assembly\Infragistics.Web.Olap.Core.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
@@ -84,14 +90,19 @@
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
-    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.Helpers.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.Mvc.4.0.40804.0\lib\net40\System.Web.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.Razor.2.0.20710.0\lib\net40\System.Web.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System.Web.Routing" />
     <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.dll</HintPath>
@@ -112,464 +123,13 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\Enums.cs">
-      <Link>FileUploadModule\Enums.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\FileUploadingEventArgs.cs">
-      <Link>FileUploadModule\FileUploadingEventArgs.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\FileWriter.cs">
-      <Link>FileUploadModule\FileWriter.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\RequestProcessor.cs">
-      <Link>FileUploadModule\RequestProcessor.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\SafeDictionary.cs">
-      <Link>FileUploadModule\SafeDictionary.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadBaseEventArgs.cs">
-      <Link>FileUploadModule\UploadBaseEventArgs.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadCancellableBaseEventArgs.cs">
-      <Link>FileUploadModule\UploadCancellableBaseEventArgs.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadFinishedEventArgs.cs">
-      <Link>FileUploadModule\UploadFinishedEventArgs.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadFinishingEventArgs.cs">
-      <Link>FileUploadModule\UploadFinishingEventArgs.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadInfo.cs">
-      <Link>FileUploadModule\UploadInfo.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadModule.cs">
-      <Link>FileUploadModule\UploadModule.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadProgressManager.cs">
-      <Link>FileUploadModule\UploadProgressManager.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadSettings.cs">
-      <Link>FileUploadModule\UploadSettings.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadStartingEventArgs.cs">
-      <Link>FileUploadModule\UploadStartingEventArgs.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadStatusHandler.cs">
-      <Link>FileUploadModule\UploadStatusHandler.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Cube.cs">
-      <Link>Olap\Base\DataProvider\Core\Data\Cube.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Database.cs">
-      <Link>Olap\Base\DataProvider\Core\Data\Database.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Dimension.cs">
-      <Link>Olap\Base\DataProvider\Core\Data\Dimension.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Enums.cs">
-      <Link>Olap\Base\DataProvider\Core\Data\Enums.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Hierarchy.cs">
-      <Link>Olap\Base\DataProvider\Core\Data\Hierarchy.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\ICoreOlapElement.cs">
-      <Link>Olap\Base\DataProvider\Core\Data\ICoreOlapElement.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Kpi.cs">
-      <Link>Olap\Base\DataProvider\Core\Data\Kpi.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Level.cs">
-      <Link>Olap\Base\DataProvider\Core\Data\Level.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Measure.cs">
-      <Link>Olap\Base\DataProvider\Core\Data\Measure.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\MeasureGroup.cs">
-      <Link>Olap\Base\DataProvider\Core\Data\MeasureGroup.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\MeasureGroupDimension.cs">
-      <Link>Olap\Base\DataProvider\Core\Data\MeasureGroupDimension.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Member.cs">
-      <Link>Olap\Base\DataProvider\Core\Data\Member.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Result.cs">
-      <Link>Olap\Base\DataProvider\Core\Data\Result.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\IConnection.cs">
-      <Link>Olap\Base\DataProvider\Core\IConnection.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\IDataProvider.cs">
-      <Link>Olap\Base\DataProvider\Core\IDataProvider.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\Framework\KeyValueItem.cs">
-      <Link>Olap\Base\KeyValueItem.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\DataProvider.cs">
-      <Link>Olap\Base\DataProvider\Core\DataProvider.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Catalog.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Catalog.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Column.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Column.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\ProviderType.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\ProviderType.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Table.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Table.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\DbSchema.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\DbSchema.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Catalog.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Catalog.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Column.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Column.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\ProviderType.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\ProviderType.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Table.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Table.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Cube.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Cube.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Dimension.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Dimension.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Hierarchy.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Hierarchy.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Kpi.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Kpi.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Level.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Level.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Measure.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Measure.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\MeasureGroup.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\MeasureGroup.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\MeasureGroupDimension.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\MeasureGroupDimension.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Member.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Member.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\OlapSchema.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\OlapSchema.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Cube.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Cube.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Dimension.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Dimension.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Hierarchy.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Hierarchy.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Kpi.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Kpi.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Level.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Level.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Measure.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Measure.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\MeasureGroup.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\MeasureGroup.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\MeasureGroupDimension.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\MeasureGroupDimension.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Member.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Member.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\IXmlaConnection.cs">
-      <Link>Olap\Base\DataProvider\Core\IXmlaConnection.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\ArraySerializer.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\ArraySerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\AxisXmlTypeSerializer.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\AxisXmlTypeSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\CubeXmlTypeSerializer.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\CubeXmlTypeSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\DatabaseXmlTypeSerializer.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\DatabaseXmlTypeSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\DimensionXmlTypeSerializer.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\DimensionXmlTypeSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\ErrorXmlTypeSerializer.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\ErrorXmlTypeSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\HierarchyXmlTypeSerializer.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\HierarchyXmlTypeSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\IXmlTypeSerializer.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\IXmlTypeSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\KpiXmlTypeSerializer.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\KpiXmlTypeSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\LevelXmlTypeSerializer.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\LevelXmlTypeSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\MeasureGroupDimensionXmlTypeSerializer.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\MeasureGroupDimensionXmlTypeSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\MeasureGroupXmlTypeSerializer.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\MeasureGroupXmlTypeSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\MeasureXmlTypeSerializer.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\MeasureXmlTypeSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\MemberXmlTypeSerializer.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\MemberXmlTypeSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\ResultXmlTypeSerializer.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\ResultXmlTypeSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\SerializerUtils.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\SerializerUtils.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\XmlaConstants.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\XmlaConstants.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\XmlaSoapFaultXmlTypeSerializer.cs">
-      <Link>Olap\Xmla\DataProvider\Core\Serializer\XmlaSoapFaultXmlTypeSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\DiscoverResponseResult.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\DiscoverResponseResult.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\Enums.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\Enums.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\Error.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\Error.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\EventArgs.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\EventArgs.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\ExecuteResponseResult.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\ExecuteResponseResult.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\FaultDetail.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\FaultDetail.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\IXmlaMethodResult.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\IXmlaMethodResult.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\IXmlaSoapMethod.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\IXmlaSoapMethod.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaNamespace.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\XmlaNamespace.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaNetworkCredential.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\XmlaNetworkCredential.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaCompression.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\XmlaCompression.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaPropertiesCollection.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\XmlaPropertiesCollection.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaProperty.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\XmlaProperty.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapFault.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapFault.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapMessageBuilder.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapMessageBuilder.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapMethod.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapMethod.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapMethodDiscover.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapMethodDiscover.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapMethodExecute.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapMethodExecute.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapMethodResult.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapMethodResult.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapWebClient.cs">
-      <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapWebClient.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IAxisFilterElement.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IAxisFilterElement.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxAxis.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxAxis.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxAxisProvider.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxAxisProvider.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxCollectionElement.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxCollectionElement.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxElement.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxElement.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxExpression.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxExpression.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxExtendedFilterInfo.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxExtendedFilterInfo.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxFilterInfo.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxFilterInfo.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxItemElement.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxItemElement.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxQuery.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxQuery.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxSet.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxSet.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxAxis.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxAxis.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxAxisFilterElement.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxAxisFilterElement.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxCalculatedMembersCache.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxCalculatedMembersCache.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxChildrenCollectionElement.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxChildrenCollectionElement.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxConstantElement.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxConstantElement.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElement.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElement.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElementCollectionElement.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElementCollectionElement.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElementType.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElementType.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxLevelMembersElement.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxLevelMembersElement.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxQueryBuilder.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxQueryBuilder.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSet.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSet.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSettings.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSettings.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSingleElement.cs">
-      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSingleElement.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\IRemoteXmlaRequestSerializer.cs">
-      <Link>Olap\Xmla\DataSource\Remote\IRemoteXmlaRequestSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\IRemoteXmlaResponseSerializer.cs">
-      <Link>Olap\Xmla\DataSource\Remote\IRemoteXmlaResponseSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonRemoteXmlaRequestSerializer.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonRemoteXmlaRequestSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonRemoteXmlaResponseSerializer.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonRemoteXmlaResponseSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\ArrayJsonSerializer.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\ArrayJsonSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\AxisJsonTypeSeriazlier.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\AxisJsonTypeSeriazlier.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\AxisMemberJsonTypeSeriazlier.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\AxisMemberJsonTypeSeriazlier.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\CatalogJsonTypeSeriazlier.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\CatalogJsonTypeSeriazlier.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\CellJsonTypeSeriazlier.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\CellJsonTypeSeriazlier.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\CubeJsonTypeSeriazlier.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\CubeJsonTypeSeriazlier.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\DimensionJsonTypeSeriazlier.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\DimensionJsonTypeSeriazlier.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\HierarchyJsonTypeSeriazlier.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\HierarchyJsonTypeSeriazlier.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\IJsonTypeSerializer.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\IJsonTypeSerializer.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\JsonSerializerUtils.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\JsonSerializerUtils.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\JsonTypeSeriazlierBase.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\JsonTypeSeriazlierBase.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\KpiJsonTypeSeriazlier.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\KpiJsonTypeSeriazlier.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\LevelJsonTypeSeriazlier.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\LevelJsonTypeSeriazlier.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureGroupDimensionJsonTypeSeriazlier.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureGroupDimensionJsonTypeSeriazlier.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureGroupJsonTypeSeriazlier.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureGroupJsonTypeSeriazlier.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureJsonTypeSeriazlier.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureJsonTypeSeriazlier.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\MemberJsonTypeSeriazlier.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\MemberJsonTypeSeriazlier.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\RemoteXmlaRequestJsonTypeSeriazlier.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\RemoteXmlaRequestJsonTypeSeriazlier.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\ResultJsonTypeSeriazlier.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\ResultJsonTypeSeriazlier.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\TupleJsonTypeSeriazlier.cs">
-      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\TupleJsonTypeSeriazlier.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\RemoteXmlaDataProvder.cs">
-      <Link>Olap\Xmla\DataSource\Remote\RemoteXmlaDataProvder.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\RemoteXmlaRequest.cs">
-      <Link>Olap\Xmla\DataSource\Remote\RemoteXmlaRequest.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\RemoteXmlaRequestType.cs">
-      <Link>Olap\Xmla\DataSource\Remote\RemoteXmlaRequestType.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\XmlaConnection.cs">
-      <Link>Olap\Xmla\DataSource\XmlaConnection.cs</Link>
-    </Compile>
     <Compile Include="AssemblyVersion.cs" />
     <Compile Include="Barcode\BarcodeEnums.cs" />
     <Compile Include="Barcode\BarcodeEvents.cs" />
     <Compile Include="Barcode\BarcodeExtensions.cs" />
-    <Compile Include="Barcode\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Barcode\Generated\**">
+      <Link>Barcode\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="Barcode\QRCodeBarcode.cs" />
     <Compile Include="Barcode\QRCodeBarcodeRenderer.cs" />
     <Compile Include="Barcode\XamBarcode.cs" />
@@ -580,7 +140,9 @@
     <Compile Include="CategoryChart\CategoryChartEnums.cs" />
     <Compile Include="CategoryChart\CategoryChartModel.cs" />
     <Compile Include="CategoryChart\CategoryChartRenderer.cs" />
-    <Compile Include="CategoryChart\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\CategoryChart\Generated\**">
+      <Link>CategoryChart\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="CategoryChart\CategoryChartExtensions.cs" />
     <Compile Include="Chart\Brush\Brush.cs" />
     <Compile Include="Chart\Brush\BrushModel.cs" />
@@ -597,7 +159,9 @@
     <Compile Include="Chart\SeriesHitTestMode.cs" />
     <Compile Include="Chart\SliceSelectionMode.cs" />
     <Compile Include="Chart\ViewerSurfaceUsage.cs" />
-    <Compile Include="Chart\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Chart\Generated\**">
+      <Link>Chart\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="Combo\ComboClientEvents.cs" />
     <Compile Include="Combo\ComboDataSourceActionAttribute.cs" />
     <Compile Include="Combo\ComboEnums.cs" />
@@ -742,7 +306,9 @@
     <Compile Include="DoughnutChart\DoughnutChartExtensions.cs" />
     <Compile Include="DoughnutChart\DoughnutChartModel.cs" />
     <Compile Include="DoughnutChart\DoughnutChartRenderer.cs" />
-    <Compile Include="DoughnutChart\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\DoughnutChart\Generated\**">
+      <Link>DoughnutChart\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="DoughnutChart\HierarchicalRingSeries.cs" />
     <Compile Include="DoughnutChart\HierarchicalRingSeriesModel.cs" />
     <Compile Include="DoughnutChart\RingSeries.cs" />
@@ -761,6 +327,8 @@
     <Compile Include="Editors\EditorExtensions.cs" />
     <Compile Include="Editors\EditorModelHelper.cs" />
     <Compile Include="Editors\EditorRenderer.cs" />
+	<Compile Include="Editors\EditorSpinDelta.cs" />
+    <Compile Include="Editors\EditorSpinDeltaWrapper.cs" />
     <Compile Include="Editors\IEditorModel.cs" />
     <Compile Include="Editors\INumericEditorModel.cs" />
     <Compile Include="Editors\MaskEditorModel.cs" />
@@ -785,14 +353,18 @@
     <Compile Include="FunnelChart\FunnelChartExtensions.cs" />
     <Compile Include="FunnelChart\FunnelChartModel.cs" />
     <Compile Include="FunnelChart\FunnelChartRenderer.cs" />
-    <Compile Include="FunnelChart\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\FunnelChart\Generated\**">
+      <Link>FunnelChart\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="Gauge\RadialGaugeExtensions.cs" />
     <Compile Include="Gauge\RadialGauge.cs" />
     <Compile Include="Gauge\RadialGaugeClientEvents.cs" />
     <Compile Include="Gauge\RadialGaugeEnums.cs" />
     <Compile Include="Gauge\RadialGaugeModel.cs" />
     <Compile Include="Gauge\RadialGaugeRenderer.cs" />
-    <Compile Include="Gauge\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Gauge\Generated\**">
+      <Link>Gauge\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="Gauge\Range.cs" />
     <Compile Include="Gauge\RangeModel.cs" />
     <Compile Include="Gauge\RangesBuilder.cs" />
@@ -993,7 +565,9 @@
     <Compile Include="Map\ColorScale\ColorScaleBuilder.cs" />
     <Compile Include="Map\ColorScale\CustomPalette.cs" />
     <Compile Include="Map\ColorScale\CustomPaletteModel.cs" />
-    <Compile Include="Map\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Map\Generated\**">
+      <Link>Map\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="Map\Imagery\BingMaps.cs" />
     <Compile Include="Map\Imagery\BingMapsModel.cs" />
     <Compile Include="Map\Imagery\CloudMadeMaps.cs" />
@@ -1027,8 +601,6 @@
     <Compile Include="Notifier\NotifierModel.cs" />
     <Compile Include="Notifier\NotifierRenderer.cs" />
     <Compile Include="Notifier\NotifierWrappers.cs" />
-    <Compile Include="Olap\XmlaDataSourceActionAttribute.cs" />
-    <Compile Include="Olap\XmlaDataSourceModel.cs" />
     <Compile Include="PivotGrid\DataSourceOptions\DataSourceOptions.cs" />
     <Compile Include="PivotGrid\DataSourceOptions\DataSourceOptionsWrapper.cs" />
     <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\FlatDataOptions.cs" />
@@ -1105,7 +677,9 @@
     <Compile Include="Popover\PopoverRenderer.cs" />
     <Compile Include="Popover\PopoverWrapper.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="RadialMenu\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\RadialMenu\Generated\**">
+      <Link>RadialMenu\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="RadialMenu\RadialMenu.cs" />
     <Compile Include="RadialMenu\RadialMenuClientEvents.cs" />
     <Compile Include="RadialMenu\RadialMenuColorItemModel.cs" />
@@ -1136,7 +710,9 @@
     <Compile Include="Rating\RatingVoteCSSWrapper.cs" />
     <Compile Include="Rating\RatingWrapper.cs" />
     <Compile Include="Sparkline\SparklineClientEvents.cs" />
-    <Compile Include="Sparkline\Generated\**" />
+    <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Sparkline\Generated\**">
+      <Link>Sparkline\Generated\%(FileName)</Link>
+    </Compile>
     <Compile Include="Sparkline\SparklineExtensions.cs" />
     <Compile Include="Sparkline\SparklineRenderer.cs" />
     <Compile Include="Sparkline\Sparkline.cs" />
@@ -1279,7 +855,17 @@
     <EmbeddedResource Include="Resources\ValidatorStrings.resx" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="web.config" />
+    <Content Include="web.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Olap\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config">
+      <SubType>Designer</SubType>
+    </Content>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
@@ -1292,7 +878,7 @@
     <DelaySign>true</DelaySign>
   </PropertyGroup>
   <PropertyGroup>
-    <AssemblyOriginatorKeyFile>../../../Utils/IGStrongName.key</AssemblyOriginatorKeyFile>
+    <AssemblyOriginatorKeyFile>../Utils/IGStrongName.key</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
@@ -1326,7 +912,7 @@
   </ProjectExtensions>
   <PropertyGroup>
     <PostBuildEvent>if $(ConfigurationName) == Debug (
-$(ProjectDir)\..\..\..\Utils\InstallIntoGAC4.bat $(TargetName) $(TargetPath)
+$(ProjectDir)..\Utils\InstallIntoGAC4.bat $(TargetName) $(TargetPath)
 ) ELSE (
 echo Skipped running PostBuildEvent as it's configured for Debug configuration only!
 )</PostBuildEvent>

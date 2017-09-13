@@ -66,26 +66,23 @@
     </Reference>
     <Reference Include="InfragisticsWPF4.Controls.Menus.XamDataTree.v15.1, Version=15.1.20151.2055, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\InfragisticsWPF4.Controls.Menus.XamDataTree.v15.1.dll</HintPath>
-      <Private>True</Private>
+      <HintPath>Lib\InfragisticsWPF4.Controls.Menus.XamDataTree.v15.1.dll</HintPath>
     </Reference>
     <Reference Include="InfragisticsWPF4.DataManager.v15.1, Version=15.1.20151.2055, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\InfragisticsWPF4.DataManager.v15.1.dll</HintPath>
-      <Private>True</Private>
+      <HintPath>Lib\InfragisticsWPF4.DataManager.v15.1.dll</HintPath>
     </Reference>
     <Reference Include="InfragisticsWPF4.DragDrop.v15.1, Version=15.1.20151.2055, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\InfragisticsWPF4.DragDrop.v15.1.dll</HintPath>
-      <Private>True</Private>
+      <HintPath>Lib\InfragisticsWPF4.DragDrop.v15.1.dll</HintPath>
     </Reference>
     <Reference Include="InfragisticsWPF4.Editors.v15.1, Version=15.1.20151.2055, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\InfragisticsWPF4.Editors.v15.1.dll</HintPath>
-      <Private>True</Private>
+      <HintPath>Lib\InfragisticsWPF4.Editors.v15.1.dll</HintPath>
     </Reference>
-    <Reference Include="InfragisticsWPF4.v15.1">
-      <HintPath>D:\InfragisticsWPF4.v15.1.dll</HintPath>
+    <Reference Include="InfragisticsWPF4.v15.1, Version=15.1.20151.2055, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\InfragisticsWPF4.v15.1.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.AspNet.Scaffolding.12.0, Version=12.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=x86">
       <Private>True</Private>
@@ -160,7 +157,9 @@
       <Private>True</Private>
       <HintPath>..\..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL" />
+    <Reference Include="Newtonsoft.Json, Version=10.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Newtonsoft.Json.10.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
     <Reference Include="stdole, Version=7.0.3300.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
@@ -341,6 +340,7 @@
     <Compile Include="ViewModels\ViewControllerDetailsViewModel.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="app.config" />
     <None Include="JsonMetaData\components.json" />
     <None Include="JsonMetaData\igniteui_metadata.json" />
     <None Include="JsonMetaData\scripts.json" />
@@ -348,7 +348,9 @@
     <None Include="JsonMetaData\themes.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Include="packages.config" />
+    <None Include="packages.config">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Templates\IgniteUiCodeGenerator\GridController.cs.t4">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
@@ -474,6 +476,11 @@
     <None Include="Resources\Untitled.bmp" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Lib\InfragisticsWPF4.Controls.Menus.XamDataTree.v15.1.dll" />
+    <Content Include="Lib\InfragisticsWPF4.DataManager.v15.1.dll" />
+    <Content Include="Lib\InfragisticsWPF4.DragDrop.v15.1.dll" />
+    <Content Include="Lib\InfragisticsWPF4.Editors.v15.1.dll" />
+    <Content Include="Lib\InfragisticsWPF4.v15.1.dll" />
     <Content Include="Resources\IgniteUI.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
@@ -484,7 +491,7 @@
     </PropertyGroup>
     <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
   </Target>
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
   </Target>

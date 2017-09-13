@@ -322,6 +322,17 @@ namespace Infragistics.Web.Mvc
             this.Model.SuppressNotifications = suppressNotifications;
             return this as TOut;
         }
+
+        /// <summary>
+        /// <see cref="TextEditorModel.SuppressKeyboard"/>
+        /// </summary>
+        /// <param name="supress"></param>
+        /// <returns></returns>
+        public TOut SuppressKeyboard(bool supress)
+        {
+            this.Model.SuppressKeyboard = supress;
+            return this as TOut;
+        }
 		#endregion //Setters (Chaining)
 
         #region Methods
