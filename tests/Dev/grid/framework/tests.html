@@ -204,6 +204,7 @@
 			equal($("#" + gridId + "_hscroller_container").outerWidth(), width, "Width of headers table should be 1000px");
 			equal($("#" + gridId + "_container").outerWidth(), width, "Width of headers table should be 1000px");
 		}
+
 		$(function () {
 			module("Test caption", {
 			});
@@ -1252,7 +1253,7 @@
 					thirdColWidth = parseInt(grid.igGrid("option", "columns")[2].width, 10),
 					fourthColWidth = parseInt(grid.igGrid("option", "columns")[3].width, 10),
 					lastColWidth = parseInt(grid.igGrid("option", "columns")[4].width, 10);
-				grid.igGridHiding("hideColumn", 4, false, function () {
+				grid.igGridHiding("hideColumn", 4, function () {
 					start();
 					ok(grid.width() < initGridWidth, "Remain columns should not expand their width to fit grid width");
 					equal(initGridWidth - lastColWidth, 400, "Remain grid width after last column hiding should be 400px")
@@ -4439,6 +4440,101 @@
 					"Header height remains somewhat similar for grids with feature chooser enabled.");
 				grid.igGrid("destroy").remove();
 			});
+
+			//bug 241003
+			test("Test hiding Multi-Column Header with igGrid.hideColumn API", function () {
+				var gridColumnHeaderTextsEqual = function (gridId, fixedHeaders, expectedHeaderTexts, message) {
+					var gridHeaderTexts = 
+					getGridHeaders(gridId, fixedHeaders)
+					.map(function (index, th) {
+						return $(th).find("span.ui-iggrid-headertext").text();
+					})
+					.get();
+		
+					deepEqual(gridHeaderTexts, expectedHeaderTexts, message);
+				}
+				var grid = $("<table id='grid_241003'></table>").appendTo($("#testbed"));
+				var columns = [{headerText: "North America", key: "NA", type: "string", group: [
+						{ headerText: "United States", key: "US", dataType: "string" },
+						{ headerText: "Canada", key: "CA", dataType: "string" },
+						{ headerText: "Mexico", key: "MX", dataType: "string" }
+					]},
+					{headerText: "Europe", key: "EU", type: "string", group: [
+						{ headerText: "UK", key: "UK", dataType: "string" },
+						{ headerText: "Germany", key: "GE", dataType: "string" },
+						{ headerText: "France", key: "FR", dataType: "string" },
+						{ headerText: "Spain", key: "SP", dataType: "string" }
+					]}
+				];
+				grid.igGrid({
+					width: "500px",
+					height: 200,
+					columns: columns,
+					dataSource: [],
+					defaultColumnWidth: "100px",
+					features: [{name: "MultiColumnHeaders"}]
+				});
+				stop();
+				$(grid).igGrid("hideColumn", "NA", function (columns, isHidden) {
+					start();
+					//verify mch is hidden
+					equal(isHidden, true, "Checks argument for hidden columns");
+					equal(columns.length, 3, "Checks only one column is hidden");
+					equal(columns[0].key, "US", "Checks the correct column is hidden");
+					equal(columns[1].key, "CA", "Checks the correct column is hidden");
+					equal(columns[2].key, "MX", "Checks the correct column is hidden");
+
+				gridColumnHeaderTextsEqual(
+					"grid_241003", 
+					true, 
+					[
+						"Europe", 
+						"UK", 
+						"Germany",
+						"France",
+						"Spain"
+					],
+					"Check headers.");
+				});
+				stop();
+				$(grid).igGrid("showColumn", "NA", function (columns, isHidden) {
+					start();
+					//verify mch is hidden
+					equal(isHidden, false, "Checks argument for hidden columns");
+					equal(columns.length, 3, "Checks only one column is hidden");
+					equal(columns[0].key, "US", "Checks the correct column is hidden");
+					equal(columns[1].key, "CA", "Checks the correct column is hidden");
+					equal(columns[2].key, "MX", "Checks the correct column is hidden");
+
+					gridColumnHeaderTextsEqual(
+					"grid_241003", 
+					true, 
+					[
+						"North America",
+						"Europe",
+						"United States",
+						"Canada",
+						"Mexico",
+						"UK",
+						"Germany",
+						"France",
+						"Spain"
+					],
+					"Check headers.");
+				});
+			});
+			function getGridHeaders(gridId, fixedHeaders, columnIndex) {
+				return getGridHeaderTable(gridId, fixedHeaders)
+				.children("thead")
+				.children("tr")
+				.not("[data-skip=true]")
+				.children("th:visible")
+				.not("[data-skip=true]");
+			}
+			function getGridHeaderTable(gridId, fixedHeaders) {
+				var headerTableId = fixedHeaders ? gridId + "_headers" : gridId;
+				return $("#" + headerTableId);
+			}
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>

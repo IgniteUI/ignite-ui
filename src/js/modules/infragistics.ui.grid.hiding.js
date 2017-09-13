@@ -976,7 +976,7 @@
 			*/
 			this._closeColumnChooser(false);
 		},
-		showColumn: function (column, isMultiColumnHeader, callback) {
+		showColumn: function (column, callback) {
 			/* Shows a hidden column. If the column is not hidden the method does nothing.
 			Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.
 			```
@@ -995,24 +995,9 @@
 			paramType="bool" optional="true" If it is true then the column is of type multicolumnheader. An identifier for the column should be of type string.
 			paramType="function" optional="true" Specifies a custom function to be called when the column(s) is shown(optional)
 			*/
-			var i, colToShow, len, arrIds = [];
-			if (isMultiColumnHeader === true) {
-				colToShow = this.grid._getMultiHeaderColumnById(column);
-				if (colToShow === null) {
-					return;
-				}
-				len = colToShow.children.length;
-				for (i = 0; i < len; i++) {
-					arrIds.push(colToShow.children[ i ].key);
-				}
-				this.showMultiColumns(arrIds, callback);
-				colToShow.hidden = false;
-				colToShow.colspan = len;
-			} else {
-				this.grid.showColumn(column, callback);
-			}
+			this.grid.showColumn(column, callback);
 		},
-		hideColumn: function (column, isMultiColumnHeader, callback) {
+		hideColumn: function (column, callback) {
 			/* Hides a visible column. If the column is hidden the method does nothing.
 			Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.
 			```
@@ -1028,25 +1013,9 @@
 				});
 			```
 			paramType="number|string" An identifier for the column. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.
-			paramType="bool" optional="true" If it is true then the column is of type multicolumnheader. An identifier for the column should be of type string.
 			paramType="function" optional="true" Specifies a custom function to be called when the column is hidden(optional)
 			*/
-			var i, colToHide, len, arrIds = [];
-			if (isMultiColumnHeader === true) {
-				colToHide = this.grid._getMultiHeaderColumnById(column);
-				if (colToHide === null) {
-					return;
-				}
-				len = colToHide.children.length;
-				for (i = 0; i < len; i++) {
-					arrIds.push(colToHide.children[ i ].key);
-				}
-				this.hideMultiColumns(arrIds, callback);
-				colToHide.hidden = true;
-				colToHide.colspan = 0;
-			} else {
-				this.grid.hideColumn(column, callback);
-			}
+			this.grid.hideColumn(column, callback);
 		},
 		hideMultiColumns: function (columns, callback) {
 			/* Hides visible columns specified by the array. If the column is hidden the method does nothing.
@@ -1066,7 +1035,7 @@
 			paramType="array" An array of identifiers for the columns. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.
 			paramType="function" optional="true" Specifies a custom function to be called when all columns are hidden(optional)
 			*/
-			this._setHiddenMultipleColumns([], columns, false, callback);
+			this.grid._setHiddenMultipleColumns([], columns, callback);
 		},
 		showMultiColumns: function (columns, callback) {
 			/* Show visible columns specified by the array. If the column is shown the method does nothing.
@@ -1086,7 +1055,7 @@
 			paramType="array" An array of identifiers for the columns. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.
 			paramType="function" optional="true" Specifies a custom function to be called when all columns are shown(optional)
 			*/
-			this._setHiddenMultipleColumns(columns, [], false, callback);
+			this.grid._setHiddenMultipleColumns(columns, [], callback);
 		},
 		_showColumnFromUI: function (column) {
 			var columnKey,

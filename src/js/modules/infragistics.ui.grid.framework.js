@@ -7297,19 +7297,34 @@
 				paramType="number|string" An identifier for the column. If a number is provided it will be used as a column index. If a string is provided it will be used as a column key.
 				paramType="function" Specifies a custom function to be called when the column is shown(optional)
 			*/
-			var grid = this;
+			var grid = this, i, colToShow, len, arrIds = [];
 			this._loadingIndicator.show();
 			if (!this._isShowingAllowed([ column ])) {
 				return false;
 			}
-			setTimeout(function () {
-				var col;
-				col = grid._setHidden(column, false);
-				grid._loadingIndicator.hide();
-				if (callback) {
-					$.ig.util.invokeCallback(callback, [ [ col ], false ]);
+			if (this.isGroupHeader(column)) {
+				//MCH
+				colToShow = grid._getMultiHeaderColumnById(column);
+				if (colToShow === null) {
+					return;
 				}
-			}, 0);
+				len = colToShow.children.length;
+				for (i = 0; i < len; i++) {
+					arrIds.push(colToShow.children[ i ].key);
+				}
+				this._setHiddenMultipleColumns(arrIds, [], callback);
+				colToShow.hidden = false;
+				colToShow.colspan = len;
+			} else {
+				setTimeout(function () {
+					var col;
+					col = grid._setHidden(column, false);
+					grid._loadingIndicator.hide();
+					if (callback) {
+						$.ig.util.invokeCallback(callback, [ [ col ], false ]);
+					}
+				}, 0);
+			}
 			return true;
 		},
 		hideColumn: function (column, callback) {
@@ -7322,7 +7337,8 @@
 				paramType="number|string" An identifier for the column. If a number is provided it will be used as a column index else if a string is provided it will be used as a column key.
 				paramType="function" Specifies a custom function to be called when the column is hidden(optional)
 			*/
-			var grid = this;
+			var grid = this, i, colToHide, len, arrIds = [];
+
 			if (!this._isHidingAllowed([ column ])) {
 				return false;
 			}
@@ -7333,15 +7349,77 @@
 				return false;
 			}
 			this._loadingIndicator.show();
+			if (this.isGroupHeader(column)) {
+				//MCH
+				colToHide = grid._getMultiHeaderColumnById(column);
+				if (colToHide === null) {
+					return;
+				}
+				len = colToHide.children.length;
+				for (i = 0; i < len; i++) {
+					arrIds.push(colToHide.children[ i ].key);
+				}
+				this._setHiddenMultipleColumns([], arrIds, callback);
+				colToHide.hidden = true;
+				colToHide.colspan = 0;
+			} else {
+				setTimeout(function () {
+					var col;
+					col = grid._setHidden(column, true);
+					grid._loadingIndicator.hide();
+					if (callback) {
+						$.ig.util.invokeCallback(callback, [ [ col ], true ]);
+					}
+				}, 0);
+			}
+			return true;
+		},
+		_setHiddenMultipleColumns: function (columnsToShow, columnsToHide, callback) {
+			/* first it should be processed columnsToShow then columnsToHide */
+			/* if columnsToHide is processed first then it will not be hidden all of them, because it will not hide the column because it will be shown at least 1 column */
+			var grid = this,
+				columnKey,
+				columnIndex;
+			grid._loadingIndicator.show();
 			setTimeout(function () {
-				var col;
-				col = grid._setHidden(column, true);
+				var i, column, cols = [], c;
+				for (i = 0; i < columnsToShow.length; i++) {
+					column = columnsToShow[ i ];
+					if (typeof column === "number") {
+						columnIndex = column;
+					} else {
+						columnKey = column;
+					}
+					c = grid._setHidden(column, false);
+					if (c) {
+						cols.push(c);
+					}
+				}
+				for (i = 0; i < columnsToHide.length; i++) {
+					column = columnsToHide[ i ];
+					if (grid._visibleColumns().length === 1) {
+						/* hiding the last column through the UI should be forbidden */
+						break;
+					}
+					if (typeof column === "number") {
+						columnIndex = column;
+					} else {
+						columnKey = column;
+					}
+					c = grid._setHidden(column, true);
+					if (c) {
+						cols.push(c);
+					}
+				}
+				/* M.H. 24 Nov 2015 Fix for bug 206738: Length of the data rows when hiding a multicolumn header in igGrid does not get updated in Mozilla Firefox */
+				if (!grid._allColumnWidthsInPixels && $.ig.util.isFF) {
+					grid._refreshUI();
+				}
 				grid._loadingIndicator.hide();
 				if (callback) {
-					$.ig.util.invokeCallback(callback, [ [ col ], true ]);
+					$.ig.util.invokeCallback(callback, [ cols, columnsToShow.length === 0 ]);
 				}
 			}, 0);
-			return true;
 		},
 		_setHidden: function (column, hidden) {
 			var col, applied = false;
