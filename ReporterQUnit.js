@@ -4,7 +4,6 @@
 	modulesInTest = "",
 	errorsTableHTML = "",
 	exceptionCounter = 1,
-	reportIndex = 0,
 	tableHeader = "<tr style='background-color:#E8FFCF;'><th>Module Names</th><th>Passed</th><th>Failed</th><th>Total</th><th>Execution Time</th></tr>",
 	totalPassed, totalFailed, totalTotal, totalTime, jsonObj;
 
@@ -111,7 +110,7 @@ module.exports.endTest = function(failed, passed, total, runtime) {
 			"DeviceName": "PhantomJS"
 		}
 	};
-	jsonObj["TestRunDetails"].push(testRunDetails);
+	jsonObj.TestRunDetails.push(testRunDetails);
 
 	totalPassed += passed;
 	totalFailed += failed;
@@ -121,7 +120,7 @@ module.exports.endTest = function(failed, passed, total, runtime) {
 };
 
 module.exports.onError = function (message, source, result, actual, expected) {
-	var fs, name, 
+	var fs,
 		isReferenceErr = message && message.indexOf("ReferenceError") >= 0,
 		preModule = "";
 
