@@ -650,10 +650,10 @@
 		_pendingChildrenCount: function (parentId) {
 			var t = this.grid.pendingTransactions(), count = 0;
 			for (var i = 0; i < t.length; i++) {
-				if (t[i].type === "insertnode" && t[i].parentRowId === parentId) {
+				if (t[ i ].type === "insertnode" && t[ i ].parentRowId === parentId) {
 					count++;
 					for (var j = 0; j < t.length; j++) {
-						if (t[j].rowId === t[i].rowId && t[j].type === "deleterow") {
+						if (t[ j ].rowId === t[ i ].rowId && t[ j ].type === "deleterow") {
 							count--;
 						}
 					}
