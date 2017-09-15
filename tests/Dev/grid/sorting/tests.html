@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<meta charset="UTF-8" />
@@ -11,7 +11,7 @@
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
 
 	<script type="text/javascript" src="DB.js"></script>
 	<script type="text/javascript" src="../../../../bower_components/jquery/dist/jquery.js"></script>
@@ -24,7 +24,7 @@
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.editors-en.js"></script>
-	
+
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
@@ -37,7 +37,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.summaries.js"></script>
@@ -564,7 +564,7 @@
 					grid.igGrid("destroy").remove();
 				}, 500);
 			});
-						
+
 			//bug 238498
 			test("Test that if there are columnsSettings with currentSortDirection set to null the Reset button in the sorting dialog behaves as expected.", function () {
 				var grid = $("<table id='currSortDir'></table>").appendTo("body");
@@ -577,21 +577,21 @@
 						{
 							name: "Sorting",
 							mode: "multi",
-								columnSettings : [{
-									columnKey: "ProductID",
-									currentSortDirection: null
-								},
-								{
-									columnKey: "ProductGroup",
-									currentSortDirection: undefined
-								},
-								{
-									columnKey: "Name",
-									currentSortDirection: "asc"
-								}
-								]
+							columnSettings: [{
+								columnKey: "ProductID",
+								currentSortDirection: null
+							},
+							{
+								columnKey: "ProductGroup",
+								currentSortDirection: undefined
+							},
+							{
+								columnKey: "Name",
+								currentSortDirection: "asc"
+							}
+							]
 						},
-						{name: "Hiding"}
+						{ name: "Hiding" }
 					],
 					dataSource: [
 						{ "ProductID": 1, "ProductGroup": "9001", "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
@@ -605,19 +605,19 @@
 					start();
 					var dialog = $("#currSortDir_multiplesorting_modalDialog"), btn = dialog.find("#currSortDir_sorting_modalDialog_reset_button");
 					//verify Reset button is not rendered.
-					ok(btn.length === 0 , "Reset button should not be rendered.");
+					ok(btn.length === 0, "Reset button should not be rendered.");
 
 					//sort column
 					$("#currSortDir_ProductID_multiplesorting_unsorted_li").click();
 
 					//verify Reset button is rendered.
 					btn = dialog.find("#currSortDir_sorting_modalDialog_reset_button");
-					ok(btn.length === 1 , "Reset button should be rendered.");
+					ok(btn.length === 1, "Reset button should be rendered.");
 
 					//verify clicking the reset button reverts to the original state of the grid - only Name column should be sorted.
 					btn.click();
 
-					
+
 					ok($("#currSortDir_ProductID_multiplesorting_unsorted_li").length === 1, "ProductID should be unsorted.");
 					ok($("#currSortDir_Name_multiplesorting_sorted_li").length === 1, "Name should be sorted.");
 
@@ -631,7 +631,7 @@
 						start();
 						btn = dialog.find("#currSortDir_sorting_modalDialog_reset_button");
 						//verify that when the dialog is opened again the Reset button is rendered and clicking it reverts to the original state of the grid - only Name column should be sorted.
-						ok(btn.length === 1 , "Reset button should be rendered.");
+						ok(btn.length === 1, "Reset button should be rendered.");
 						btn.click();
 						ok($("#currSortDir_ProductID_multiplesorting_unsorted_li").length === 1, "ProductID should be unsorted.");
 						ok($("#currSortDir_Name_multiplesorting_sorted_li").length === 1, "Name should be sorted.");
@@ -861,7 +861,7 @@
 				equal(__ui.columnKey, "CustomerID", "Test event SortingChanged whether event argument columnKey is properly set");
 				equal(__ui.isAsc, false, "Test event SortingChanged whether event argument isAscending is properly set");
 				ok($('#grid1_sorting_modalDialog_reset_button').is(":visible"), "Button reset is rendered");
-					
+
 				// click to unsort
 				$('#grid1_CustomerID_multiplesorting_modalDialog_sortedcolumns_buttonunsort').click();
 				ok(handlerButtonUnsortClickCalled, "Modal dialog event handlerButtonUnsortClick should be called");
@@ -1081,11 +1081,11 @@
 								{ headerText: "ProductNumber", key: "ProductNumber", dataType: "string", width: "150px" }
 							]
 						}
-						],
+					],
 					features: [
 						{
 							name: "Selection",
-							multipleSelection : true
+							multipleSelection: true
 						},
 						{
 							name: "RowSelectors",
@@ -1432,53 +1432,53 @@
 
 				}, 200);
 			});
-		test("Check if unsorting removes styles from related cells is cells have additional values in the aria-described by attr.", function () {
-			stop();
-			var table = $(document.body).append("<table id='grid_unsort_AriaDescBy'></table>");
-			$("#grid_unsort_AriaDescBy").igGrid({
-				autoGenerateColumns: false,
-				width: "100%",
-				columns: [
-					{ headerText: "Employee ID", key: "EmployeeID", dataType: "number", width: "15%" },
-					{ headerText: "First Name", key: "FirstName", dataType: "string", width: "20%" },
-					{ headerText: "Last Name", key: "LastName", dataType: "string", width: "20%" },
-					{ headerText: "Birth Date", key: "BirthDate", dataType: "date", width: "15%" },
-					{ headerText: "City", key: "City", dataType: "string", width: "15%" },
-					{ headerText: "Postal Code", key: "PostalCode", dataType: "string", width: "15%" }
-				],
-				dataSource: northwind,
-				responseDataKey: "value",
-				features: [
-					{
-						name: "Sorting",
-						type: "local"
+			test("Check if unsorting removes styles from related cells is cells have additional values in the aria-described by attr.", function () {
+				stop();
+				var table = $(document.body).append("<table id='grid_unsort_AriaDescBy'></table>");
+				$("#grid_unsort_AriaDescBy").igGrid({
+					autoGenerateColumns: false,
+					width: "100%",
+					columns: [
+						{ headerText: "Employee ID", key: "EmployeeID", dataType: "number", width: "15%" },
+						{ headerText: "First Name", key: "FirstName", dataType: "string", width: "20%" },
+						{ headerText: "Last Name", key: "LastName", dataType: "string", width: "20%" },
+						{ headerText: "Birth Date", key: "BirthDate", dataType: "date", width: "15%" },
+						{ headerText: "City", key: "City", dataType: "string", width: "15%" },
+						{ headerText: "Postal Code", key: "PostalCode", dataType: "string", width: "15%" }
+					],
+					dataSource: northwind,
+					responseDataKey: "value",
+					features: [
+						{
+							name: "Sorting",
+							type: "local"
+						}
+					],
+					rendered: function () {
+						var row = $("#grid_unsort_AriaDescBy").find("tbody > tr");
+						var tds = row.find("td:last");
+						tds.each(function () {
+							var td = $(this);
+							//modify aria-describeBy
+							var desc = td.attr("aria-describedBy");
+							td.attr("aria-describedBy", desc + " customDesc");
+						});
 					}
-				],
-				rendered: function () {
+				});
+				setTimeout(function () {
+					start();
+					//sort
+					$("#grid_unsort_AriaDescBy_PostalCode").click();
+					//unsort
+					$("#grid_unsort_AriaDescBy").igGridSorting("unsortColumn", "PostalCode");
+
 					var row = $("#grid_unsort_AriaDescBy").find("tbody > tr");
 					var tds = row.find("td:last");
 					tds.each(function () {
-						var td = $(this);
-						//modify aria-describeBy
-						var desc = td.attr("aria-describedBy");
-						td.attr("aria-describedBy", desc + " customDesc");
+						ok(!$(this).hasClass("ui-iggrid-colasc"), "Cells should not have sorting style applied.");
 					});
-				}
+				}, 300);
 			});
-			setTimeout(function () {
-				start();
-				//sort
-				$("#grid_unsort_AriaDescBy_PostalCode").click();
-				//unsort
-				$("#grid_unsort_AriaDescBy").igGridSorting("unsortColumn", "PostalCode");
-
-				var row = $("#grid_unsort_AriaDescBy").find("tbody > tr");
-				var tds = row.find("td:last");
-				tds.each(function () {
-					ok(!$(this).hasClass("ui-iggrid-colasc"), "Cells should not have sorting style applied.");
-				});
-			}, 300);
-		});
 
 			//bug #227092 - Custom dialog calls should be usable for closing the dialog
 			asyncTest("Test if a custom sorting dialog can be closed with the X button", 1, function () {
@@ -1518,6 +1518,132 @@
 						grid.igGrid("destroy").remove();
 					}, 300);
 				}, 300);
+			});
+
+			//bug #237873
+			test("Test programmatically sorting a column with by allowSorting:false", function () {
+				var data = [{
+
+					"EmployeeID": 0,
+					"Enum": "a",
+					"SomeDate": "2017-05-22",
+					"Title": false,
+					"Custom": false
+
+				}, {
+
+					"EmployeeID": 1,
+					"Enum": "b",
+					"SomeDate": "2017-05-22",
+					"Title": true,
+					"Custom": true
+
+				}, {
+
+					"EmployeeID": 2,
+					"Enum": "c",
+					"SomeDate": "2017-05-22",
+					"Title": false,
+					"Custom": false
+
+				}];
+
+				var grid = $("<table></table>").attr("id", "grid_237873").appendTo(document.body);
+				grid.igGrid({
+					autoGenerateColumns: false,
+					columns: [{
+
+						headerText: "Employee ID",
+						key: "EmployeeID",
+						dataType: "number",
+						width: "35px"
+
+					}, {
+
+						headerText: "Custom",
+						key: "Custom",
+						dataType: "bool",
+						headerText: "Custom",
+						width: "135px"
+
+					}, {
+
+						headerText: "Enum",
+						key: "Enum",
+						dataType: "string",
+						width: "135px"
+					}, {
+
+						headerText: "SomeDate",
+						key: "SomeDate",
+						dataType: "date",
+						format: "dd MMM yyyy",
+						width: "135px"
+
+					}, {
+
+						headerText: "Title",
+						key: "Title",
+						dataType: "bool",
+						width: "135px"
+
+					}],
+					width: "600px",
+					height: "200px",
+					defaultColumnWidth: "100px",
+					features: [
+					{
+						name: "Sorting",
+						columnSettings: [{
+							columnKey: "Custom",
+							allowSorting: false
+						}]
+					}
+					],
+					dataSource: data
+				});
+
+				//verify column is not sortable by the user.
+				var th = $("#grid_237873_Custom");
+				ok(!th.hasClass("th.ui-iggrid-sortableheader"), "Column with allowSorting:false should not have sortabel css class.");
+				//sort
+				th.click();
+				equal($(grid).data("igGrid").dataSource.settings.sorting.expressions.length, 0, "There should be no sorting expressions applied.");
+
+				//verify column can be sorted/unsorted via the API
+
+				$(grid).igGridSorting("sortColumn", "Custom", "asc");
+
+				testHeaderCells($(grid).attr("id"), [{
+					key: "Custom",
+					dir: "asc"
+				}]);
+				equal($(grid).data("igGrid").dataSource.settings.sorting.expressions.length, 1, "There should be 1 sorting expression applied.");
+
+				$(grid).igGridSorting("unsortColumn", "Custom");
+
+				testHeaderCells($(grid).attr("id"), []);
+
+				equal($(grid).data("igGrid").dataSource.settings.sorting.expressions.length, 0, "There should be no sorting expressions applied.");
+
+
+				//verify programatically sorted column is cleared when another is sorted.
+
+				$(grid).igGridSorting("sortColumn", "Custom", "asc");
+
+				th = $("#grid_237873_EmployeeID");
+				th.click();
+
+				testHeaderCells($(grid).attr("id"), [{
+					key: "EmployeeID",
+					dir: "asc"
+				}]);
+
+				var exprs = $(grid).data("igGrid").dataSource.settings.sorting.expressions;
+				equal(exprs.length, 1, "There should be 1 sorting expression applied.");
+				equal(exprs[0].fieldName, "EmployeeID", "Only EmployeeID should be sorted.");
+
+				$(grid).igGrid("destroy").remove();
 			});
 
 			function CheckSorting(columnKey, isAsc) {
