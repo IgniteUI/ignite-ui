@@ -488,10 +488,10 @@
 				stop();
 				$("#northWind4").igGridSorting("sortColumn", "ProductName", "descending");
 				setTimeout(function () {
-					$("#northWind4").igGridHiding("hideColumn", "ProductName", false, function () {
+					$("#northWind4").igGridHiding("hideColumn", "ProductName", function () {
 						$("#northWind4").igGridSorting("sortColumn", "ID", "descending");
 						setTimeout(function () {
-							$("#northWind4").igGridHiding("showColumn", "ProductName", false, function () {
+							$("#northWind4").igGridHiding("showColumn", "ProductName", function () {
 								checkColumnCellsForClass($("#northWind4").data("igGrid"), "ProductName", "ui-state-highlight", true);
 								equal($("th#northWind4_ProductName").find("div span").eq(1).hasClass("ui-iggrid-colindicator-desc ui-icon"), false, "Sorting arrow should not be presented");
 								start();
@@ -904,8 +904,8 @@
 			test(testId_16, function () {
 				$("#grid1_TerritoryID").trigger("click");
 				stop();
-				$("#grid1").igGridHiding("hideColumn", "TerritoryID", false, function () {
-					$("#grid1").igGridHiding("showColumn", 'TerritoryID', false, function () {
+				$("#grid1").igGridHiding("hideColumn", "TerritoryID", function () {
+					$("#grid1").igGridHiding("showColumn", 'TerritoryID', function () {
 						ok($("#grid1_TerritoryID").hasClass("ui-iggrid-sortableheaderactive") == true, "Sorted column's header should apply 'ui-iggrid-sortableheaderactive' class");
 						checkColumnCellsForClass($("#grid1").data("igGrid"), "TerritoryID", "ui-state-highlight");
 						start();
