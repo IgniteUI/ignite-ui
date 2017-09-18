@@ -1907,7 +1907,7 @@
 			});
 
 			//bug 229168
-			testName = "test row selectors(hierarchical numbering mode) with paging and adding child";
+			testName = "test row selectors(hierarchical numbering mode) with paging and adding child and parent";
 			test(testName, function() {
 				stop();
 				createTreeGrid({
@@ -1941,6 +1941,15 @@
 				equal(rsNumberByRowId("treegrid", 22),
 					"1.1.1.1",
 					"Added children should have correct row number");
+				$("#treegrid").igTreeGridUpdating("addRow", {
+					"employeeID": 23,
+					"firstName": "George",
+					"lastName": "Clan",
+					"reportsTo": "-"
+				});
+				equal(rsNumberByRowId("treegrid", 23),
+					"5",
+					"Added row parent should have correct row number");
 			});
 
 			testName = "test row selectors(sequiential numbering mode) with paging and adding child";
