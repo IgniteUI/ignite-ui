@@ -1481,7 +1481,7 @@
 			if (apiCall) {
 				this._clearActiveHeader();
 			}
-			if (!s || !this._checkSortingAllowed(colKey)) {
+			if (!s || (!apiCall && !this._checkSortingAllowed(colKey))) {
 				return;
 			}
 			/* M.H. 14 Apr 2015 Fix for bug 192560: When sorting is disabled hiding and showing a column applies the sorting style*/
@@ -1542,7 +1542,6 @@
 					/* clear all sort states except the one with specified colKey. If colKey is NOT specified will clear all*/
 					for (i = 0; i < this.grid.options.columns.length; i++) {
 						if (this.options.columnSettings[ i ] &&
-							this.options.columnSettings[ i ].allowSorting !== false &&
 							this.options.columnSettings[ i ].columnKey !== colKey) {
 							delete this.options.columnSettings[ i ].currentSortDirection;
 							this._clearSortStyles(this.options.columnSettings[ i ].columnKey);
