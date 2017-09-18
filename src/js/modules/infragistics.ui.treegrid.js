@@ -720,7 +720,7 @@
 			var schema, i, j, rec, prop, cols = this._getDataColumns(this.options.columns),
 				k, c, ds = this.options.dataSource;
 			/* generate top level schema */
-			if (cols.length > 0 && !this.options.autoGenerateColumns) {
+			if (cols.length > 0) {
 				/* if autoGenerateColumns is true, fields for all columns in the data source must be specified */
 				schema = {};
 				schema.fields = [];
@@ -1199,6 +1199,19 @@
 		_rerenderColgroups: function () {
 			$.ui.igGrid.prototype._rerenderColgroups.apply(this, arguments);
 			this._addDataSkipColumn();
+		},
+		_columnsGenerating: function () {
+			var cols = this.options.columns,
+				key, i,
+				sDS = this.options.dataSourceSettings,
+				arrSkipColumns = [this.options.childDataKey];
+			for (i = 0; i < cols.length; i++) {
+				key = cols[i].key;
+				if ($.inArray(key, arrSkipColumns) !== -1) {
+					$.ig.removeFromArray(cols, i);
+					i--;
+				}
+			}
 		},
 		/* M.H. 24 Jan 2015 Fix for bug #187687: When columns are auto generated extra columns are rendered in treegrid */
 		_columnsGenerated: function () {
@@ -1798,7 +1811,10 @@
 		},
 		_detachEvents: function () {
 			if (this._columnsGeneratedHandler) {
-				this.element.unbind("igtreegrid_columnsgenerated", this._columnsGeneratedHandler);
+				this.element.unbind("igtreegridcolumnsgenerated", this._columnsGeneratedHandler);
+			}
+			if (this._columnsGeneratingHandler) {
+				this.element.unbind("igtreegrid_columnsgenerated", this._columnsGeneratingHandler);
 			}
 			if (this._containersRenderedHandler) {
 				this.element.unbind("iggrid_gridcontainersrendered", this._containersRenderedHandler);
@@ -1812,8 +1828,10 @@
 		_attachEvents: function () {
 			/* column fixing events */
 			/* M.H. 24 Jan 2015 Fix for bug #187687: When columns are auto generated extra columns are rendered in treegrid */
+			this._columnsGeneratingHandler = $.proxy(this._columnsGenerating, this);
 			this._columnsGeneratedHandler = $.proxy(this._columnsGenerated, this);
-			this.element.bind("igtreegrid_columnsgenerated", this._columnsGeneratedHandler);
+			this.element.bind("igtreegrid_columnsgenerated", this._columnsGeneratingHandler);
+			this.element.bind("igtreegridcolumnsgenerated", this._columnsGeneratedHandler);
 
 			this._containersRenderedHandler = $.proxy(this._containersRendered, this);
 			this.element.bind("iggrid_gridcontainersrendered", this._containersRenderedHandler);
