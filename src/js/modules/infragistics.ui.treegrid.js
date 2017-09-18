@@ -119,7 +119,7 @@
 			```
 			*/
 			initialExpandDepth: -1,
-			/* type="number" Specifies the foreign key value in the data source to treat as the root level once the grid is data bound. Defaults to -1 (which includes the entire data source)
+			/* type="number|string" Specifies the foreign key value in the data source to treat as the root level once the grid is data bound. Defaults to -1 (which includes the entire data source)
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
