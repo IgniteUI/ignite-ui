@@ -1,0 +1,83 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace Infragistics.Web.Mvc
+{
+    #region enum SchedulerAgendaVisibilityType
+    /// <summary>
+    /// Specifies the scope of appointments that are displayed in a MonthView's AgendaView.
+    /// </summary>
+    public enum SchedulerAgendaVisibilityType
+    {
+        /// <summary>
+        ///  Indicates that appointments for all days should be displayed in an AgendaView when it is a secondary view within a MonthView.
+        /// </summary>
+        AllApointments,
+        /// <summary>
+        ///  Indicates that only appointments for the day that is current selected in the associated MonthView should be displayed in an AgendaView that is associated with a MonthView as a secondary view.
+        /// </summary>
+        OnlyAppointmentsForSelectedMonthViewDay
+    }
+    #endregion
+
+    #region enum SchedulerAppointmentMode
+    /// <summary>
+    /// Specifies the type of content displayed in a MonthView day.
+    /// </summary>
+    public enum SchedulerAppointmentMode
+    {
+        /// <summary>
+        ///  Depending on the screen size, indicates square indicator mode for the appointment in the Month View, if scheduler size is larger than 768px, otherwise identifies horizontal one.
+        /// </summary>
+        Auto,
+        /// <summary>
+        ///  Indicates that a square indicator should be displayed.
+        /// </summary>
+        Indicator,
+        /// <summary>
+        ///  Indicates that the subject should be displayed.
+        /// </summary>
+        Detailed
+    }
+    #endregion
+
+    #region enum SchedulerViewSplitOrientation
+    /// <summary>
+    /// Specifies the orientation, which determines whether the MonthView and AgendaView views are split vertically or horizontally. This option can be used when the AgendaView is displayed in the MonthView.
+    /// </summary>
+    public enum SchedulerViewSplitOrientation
+    {
+        /// <summary>
+        /// Depending on the screen size, identifies vertical split if scheduler size is larger than 768px, otherwise identifies horizontal one.
+        /// </summary>
+        Auto,
+        /// <summary>
+        ///  Identifies a vertical split between the Scheduler's views.
+        /// </summary>
+        Vertical,
+        /// <summary>
+        ///  Identifies a horizontal split between the Scheduler's views.
+        /// </summary>
+        Horizontal
+    }
+    #endregion
+
+    #region enum SchedulerViewMode
+    /// <summary>
+    /// Specifies the current view mode in the Scheduler. If this options is not defined, then the first defined view in the views property is taken.
+    /// </summary>
+    public enum SchedulerViewMode
+    {
+        /// <summary>
+        /// Enables MonthView in the Scheduler.
+        /// </summary>
+        MonthView,
+        /// <summary>
+        /// Enables AgendaView in the Scheduler.
+        /// </summary>
+        AgendaView
+    }
+    #endregion
+}
