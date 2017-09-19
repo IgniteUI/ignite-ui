@@ -214,6 +214,255 @@
 			```
 			*/
 			dropDownAnimationDuration: 500,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			The caption of the column chooser dialog. Use option [locale.columnChooserCaptionText](ui.iggridhiding#options:locale.columnChooserCaptionText).*/
+			columnChooserCaptionText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			The text used in the drop down tools menu(Feature Chooser) to launch the column chooser dialog. Use option [locale.columnChooserDisplayText](ui.iggridhiding#options:locale.columnChooserDisplayText).*/
+			columnChooserDisplayText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			The text displayed in the tooltip of the hidden column indicator. Use option [locale.hiddenColumnIndicatorTooltipText](ui.iggridhiding#options:locale.hiddenColumnIndicatorTooltipText).*/
+			hiddenColumnIndicatorTooltipText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			The text used in the drop down tools menu(Feature Chooser) to hide a column. Use option [locale.columnHideText](ui.iggridhiding#options:locale.columnHideText).*/
+			columnHideText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			The text used in the column chooser to show column. Use option [locale.columnChooserShowText](ui.iggridhiding#options:locale.columnChooserShowText).*/
+			columnChooserShowText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			The text used in the column chooser to hide column. Use option [locale.columnChooserHideText](ui.iggridhiding#options:locale.columnChooserHideText).*/
+			columnChooserHideText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Text label for reset button. Use option [locale.columnChooserResetButtonLabel](ui.iggridhiding#options:locale.columnChooserResetButtonLabel).*/
+			columnChooserResetButtonLabel: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies text of button which apply changes in modal dialog. Use option [locale.columnChooserButtonApplyText](ui.iggridhiding#options:locale.columnChooserButtonApplyText).*/
+			columnChooserButtonApplyText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies text of button which cancel changes in modal dialog. Use option [locale.columnChooserButtonCancelText](ui.iggridhiding#options:locale.columnChooserButtonCancelText).*/
+			columnChooserButtonCancelText: undefined,
+			locale: {
+				/* type="string" The text used in the drop down tools menu(Feature Chooser) to launch the column chooser dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserDisplayText: "New Text"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserDisplayText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserDisplayText: "New Text" });
+				```
+				*/
+				columnChooserDisplayText: undefined,
+				/* type="string" The text displayed in the tooltip of the hidden column indicator.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							hiddenColumnIndicatorTooltipText: "New Tooltip Text"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").hiddenColumnIndicatorTooltipText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { hiddenColumnIndicatorTooltipText: "New Tooltip Text" });
+				```
+				*/
+				hiddenColumnIndicatorTooltipText: undefined,
+				/* type="string" The text used in the drop down tools menu(Feature Chooser) to hide a column.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnHideText: "New Tooltip Text"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnHideText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnHideText: "New Tooltip Text" });
+				```
+				*/
+				columnHideText: undefined,
+				/* type="string" The caption of the column chooser dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserCaptionLabel: "New Caption"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserCaptionLabel;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserCaptionLabel: "New Caption" });
+				```
+				*/
+				columnChooserCaptionLabel: undefined,
+				/* type="string" The close button tooltip of the column chooser dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserCloseButtonTooltip: "Close"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserCloseButtonTooltip;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserCloseButtonTooltip: "Close" });
+				```
+				*/
+				columnChooserCloseButtonTooltip: undefined,
+				/* type="string" Specifies the hiding column icon tooltip.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							hideColumnIconTooltip: "Hide"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").hideColumnIconTooltip;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { hideColumnIconTooltip: "Hide" });
+				```
+				*/
+				hideColumnIconTooltip: undefined,
+				/* type="string" The text used in the column chooser to show column.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserShowText: "Show Column"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserShowText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserShowText: "Show Column" });
+				```
+				*/
+				columnChooserShowText: undefined,
+				/* type="string" The text used in the column chooser to hide column.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserHideText: "Hide Column"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserHideText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserHideText: "Hide Column" });
+				```
+				*/
+				columnChooserHideText: undefined,
+				/* type="string" Text label for reset button.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserResetButtonLabel: "Reset"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserResetButtonLabel;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserResetButtonLabel: "Reset" });
+				```
+				*/
+				columnChooserResetButtonLabel: undefined,
+				/* type="string" Specifies the text of the button which applies changes in the modal dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserButtonApplyText: "Apply"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserButtonApplyText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserButtonApplyText: "Apply" });
+				```
+				*/
+				columnChooserButtonApplyText: undefined,
+				/* type="string" Specifies the text of the button which cancels changes in the modal dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserButtonCancelText: "Cancel"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserButtonCancelText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserButtonCancelText: "Cancel" });
+				```
+				*/
+				columnChooserButtonCancelText: undefined
+			},
 			/* type="bool" Specifies on click show/hide directly to be shown/hidden columns. If columnChooserHideOnClick is false then Apply and Cancel Buttons are shown on the bottom of modal dialog. Columns are Shown/Hidden after the Apply button is clicked
 			```
 				//Initialize

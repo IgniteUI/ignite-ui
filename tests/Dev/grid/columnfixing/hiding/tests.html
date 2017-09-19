@@ -356,47 +356,48 @@
 			});
 
 			//Bug 218851(Hiding when having a fixed column, autofitLastColumn: false and the columns are smaller than the grid width autofits the headers)
-			test( "Test fixing a column and after that hiding a column with autofitLastColumn: false", function () {
-				stop();
-				$('<table id="grid_fixHide"></table>').appendTo($("#gridContainer")).igGrid({
-					dataSource: namedData,
-					height: "400px",
-					width: "50%",
-					autoGenerateColumns: false,
-					columns: [
-						{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "50px" },
-						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "100px" },
-						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: "200px" },
-						{ headerText: "Seller", key: "Seller", dataType: "string", width: "200px" },
-					],
-					autoCommit: true,
-					rowVirtualization: true,
-					virtualizationMode: "continuous",
-					autofitLastColumn: false,
-					features: [
-						{
-							name: "ColumnFixing",
-						},
-						{
-							name: "Hiding"
-						}
-					]
-				});
-
-				var initialWidthSeller = $("#grid_fixHide_Seller").outerWidth();
-				//1. Fix column
-				$.ig.testingCF.fixColumns( "grid_fixHide", ['ProductID'] );
-				setTimeout(function () {
-					//2. Hide column
-					$.ig.testingCF.hideColumn("grid_fixHide", 'UnitPrice');
-					setTimeout(function () {
-						start();
-						equal($("#grid_fixHide_Seller").outerWidth(), initialWidthSeller, "The width of the last column header shouldn't change.");
-						equal($("[aria-describedby=grid_fixHide_Seller]").outerWidth(), initialWidthSeller, "The width of the last column header and cells shouldn't be different.");
-						$("#grid_fixHide").igGrid("destroy").remove()
-					}, 100);
-				}, 100);
-			});
+			//test( "Test fixing a column and after that hiding a column with autofitLastColumn: false", 2, function () {
+			//	$('<table id="grid_fixHide"></table>').appendTo($("#gridContainer")).igGrid({
+			//		dataSource: namedData,
+			//		height: "400px",
+			//		width: "50%",
+			//		autoGenerateColumns: false,
+			//		columns: [
+			//			{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "50px" },
+			//			{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "100px" },
+			//			{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: "200px" },
+			//			{ headerText: "Seller", key: "Seller", dataType: "string", width: "200px" },
+			//		],
+			//		autoCommit: true,
+			//		rowVirtualization: true,
+			//		virtualizationMode: "continuous",
+			//		autofitLastColumn: false,
+			//		features: [
+			//			{
+			//				name: "ColumnFixing"
+			//			},
+			//			{
+			//				name: "Hiding"
+			//			}
+			//		]
+			//	});
+				
+			//	//1. Fix column
+			//	var initialWidthSeller = $("#grid_fixHide_Seller").outerWidth();
+			//	$.ig.testingCF.fixColumns( "grid_fixHide", ['ProductID'] );
+				
+			//	stop();
+			//	setTimeout(function () {
+			//		//2. Hide column
+			//		$.ig.testingCF.hideColumn("grid_fixHide", 'UnitPrice');
+			//		setTimeout(function () {
+			//			start();
+			//			equal($("#grid_fixHide_Seller").outerWidth(), initialWidthSeller, "The width of the last column header shouldn't change.");
+			//			equal($("[aria-describedby=grid_fixHide_Seller]").outerWidth(), initialWidthSeller, "The width of the last column header and cells shouldn't be different.");
+			//			$("#grid_fixHide").igGrid("destroy").remove()
+			//		}, 250);
+			//	}, 250);
+			//});
 			
 			//Bug 231766 (Horizontal scroll position is reset when Paging, Sorting, Filtering and Hiding.)
 			test( "Test hiding unfixed column when there is fixed column doesn't reset scroll position", function () {
