@@ -237,6 +237,48 @@
 			```
 			*/
 			animationDuration: 500,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the default tooltip applied to an expand column cell, that is currently collapsed. Use option [locale.columnChooserCaptionText](ui.ighierarchicalgrid#options:locale.expandTooltip).*/
+			expandTooltip: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the default tooltip applied to an expand column cell, that is currently expanded. Use option [locale.collapseTooltip](ui.ighierarchicalgrid#options:locale.collapseTooltip).*/
+			collapseTooltip: undefined,
+			locale: {
+				/* type="string" Specifies the default tooltip applied to an expand column cell, that is currently collapsed.
+				```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					locale: {
+						expandTooltip: "Expand"
+					}
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").expandTooltip;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { expandTooltip: "Expand" });
+				```
+				*/
+				expandTooltip: undefined,
+				/* type="string" Specifies the default tooltip applied to an expand column cell, that is currently expanded.
+				```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					locale: {
+						collapseTooltip: "Collapse"
+					}
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").collapseTooltip;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { collapseTooltip: "Collapse" });
+				```
+				*/
+				collapseTooltip: undefined
+			},
 			/* type="array" List of columnLayout objects that specify the structure of the child grids. All options that are applicable to a flat grid are also applicable here
 			```
 			//Initialize
@@ -2678,7 +2720,7 @@
 				/* later we would need to restore the data source to the original external options object */
 				this._originalOptions = options;
 			}
-			$.Widget.prototype._createWidget.apply(this, arguments);
+			this._superApply(arguments);
 		},
 		dataBind: function () {
 			/* Data binds the hierarchical grid. No child grids will be created or rendered by default, unless there is initialExpandDepth >= 0 set.

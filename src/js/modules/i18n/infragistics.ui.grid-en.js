@@ -40,6 +40,8 @@
 			colVirtualizationDenied: "columnVirtualization requires a different virtualizationMode setting. The virtualizationMode should be set to 'fixed'.",
 			noColumnsButAutoGenerateTrue: "autoGenerateColumns is disabled and no columns are defined for the grid. Either enable autoGenerateColumns or manually specify the columns.",
 			//templatingEnabledButNoTemplate: "Enabling the jQueryTemplating works only when a template is defined. The template should be set through the rowTemplate option.",
+			expandTooltip: "Expand Row",
+			collapseTooltip: "Collapse Row",
 			movingNotAllowedOrIncompatible: "The specified column could not be moved. Verify that such a column exists and its end position would not break the column layout.",
 			allColumnsHiddenOnInitialization: "All columns cannot be hidden during initialization. At least one column should be configured as visible.",
 			virtualizationNotSupportedWithAutoSizeCols: "Virtualization requires a different column width configuration than '*'. The column width should be set as a number in pixels.",

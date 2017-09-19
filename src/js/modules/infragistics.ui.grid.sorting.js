@@ -337,6 +337,368 @@
 			```
 			*/
 			modalDialogSortOnClick: false,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies sortby button text for each unsorted column in multiple sorting dialog.
+			Use option [locale.modalDialogSortByButtonText](ui.iggridsorting#options:locale.modalDialogSortByButtonText).
+			*/
+			modalDialogSortByButtonText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies reset button text in multiple sorting dialog.
+			Use option [locale.modalDialogResetButton](ui.iggridsorting#options:locale.modalDialogResetButton).
+			*/
+			modalDialogResetButtonLabel: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption for each descending sorted column in multiple sorting dialog.
+			Use option [locale.modalDialogCaptionButtonDesc](ui.iggridsorting#options:locale.modalDialogCaptionButtonDesc).
+			*/
+			modalDialogCaptionButtonDesc: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption for each ascending sorted column in multiple sorting dialog.
+			Use option [locale.modalDialogCaptionButtonAsc](ui.iggridsorting#options:locale.modalDialogCaptionButtonAsc).
+			*/
+			modalDialogCaptionButtonAsc: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption for unsort button in multiple sorting dialog.
+			Use option [locale.modalDialogCaptionButtonUnsort](ui.iggridsorting#options:locale.modalDialogCaptionButtonUnsort).
+			*/
+			modalDialogCaptionButtonUnsort: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the text of the feature chooser sorting button.
+			Use option [locale.featureChooserText](ui.iggridsorting#options:locale.featureChooserText).
+			*/
+			featureChooserText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Custom unsorted column tooltip in [igTemplating](http://www.igniteui.com/help/igtemplating-overview) format.
+			Use option [locale.unsortedColumnTooltip](ui.iggridsorting#options:locale.unsortedColumnTooltip).
+			*/
+			unsortedColumnTooltip: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption text for multiple sorting dialog.
+			Use option [locale.modalDialogCaptionText](ui.iggridsorting#options:locale.modalDialogCaptionText).
+			*/
+			modalDialogCaptionText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies text of button which apply changes in modal dialog.
+			Use option [locale.modalDialogButtonApplyText](ui.iggridsorting#options:locale.modalDialogButtonApplyText).
+			*/
+			modalDialogButtonApplyText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies text of button which cancels the changes in the advanced sorting modal dialog.
+			Use option [locale.modalDialogButtonCancelText](ui.iggridsorting#options:locale.modalDialogButtonCancelText).
+			*/
+			modalDialogButtonCancelText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the text shown in the feature chooser item for sorting in ascending order (displayed only on touch environment).
+			Use option [locale.featureChooserSortAsc](ui.iggridsorting#options:locale.featureChooserSortAsc).
+			*/
+			featureChooserSortAsc: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the text shown in the feature chooser item for sorting in descending order (displayed only on touch environment).
+			Use option [locale.featureChooserSortDesc](ui.iggridsorting#options:locale.featureChooserSortDesc).
+			*/
+			featureChooserSortDesc: undefined,
+			locale: {
+				/* type="string" Custom sorted column tooltip in [igTemplating](http://www.igniteui.com/help/igtemplating-overview) format.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Sorting",
+						locale: {
+							sortedColumnTooltipFormat: "Sorted ${direction}"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").sortedColumnTooltipFormat;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { sortedColumnTooltipFormat: "Sorted ${direction}" });
+				```
+				*/
+				sortedColumnTooltipFormat: undefined,
+				/* type="string" Unsorted column tooltip.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Sorting",
+						locale: {
+							unsortedColumnTooltip: "Sort column"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").unsortedColumnTooltip;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { unsortedColumnTooltip: "Sort column" });
+				```
+				*/
+				unsortedColumnTooltip: undefined,
+				/* type="string" Ascending text used for header title.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Sorting",
+						locale: {
+							ascending: "Ascending"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").ascending;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { ascending: "Ascending" });
+				```
+				*/
+				ascending: undefined,
+				/* type="string" Descending text used for header title.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Sorting",
+						locale: {
+							ascending: "Ascending"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").ascending;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { ascending: "Ascending" });
+				```
+				*/
+				descending: undefined,
+				/* type="string" Specifies sortby button text for each unsorted column in multiple sorting dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Sorting",
+						locale: {
+							modalDialogSortByButtonText: "Sort By"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").modalDialogSortByButtonText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { modalDialogSortByButtonText: "Sort By" });
+				```
+				*/
+				modalDialogSortByButtonText: undefined,
+				/* type="string" Specifies reset button text in the modal dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Sorting",
+						locale: {
+							modalDialogResetButton: "Reset"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").modalDialogResetButton;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { modalDialogResetButton: "Reset" });
+				```
+				*/
+				modalDialogResetButton: undefined,
+				/* type="string" Specifies caption for each descending sorted column in multiple sorting dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Sorting",
+						locale: {
+							modalDialogCaptionButtonDesc: "Descending"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").modalDialogCaptionButtonDesc;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { modalDialogCaptionButtonDesc: "Descending" });
+				```
+				*/
+				modalDialogCaptionButtonDesc: undefined,
+				/* type="string" Specifies caption for each ascending sorted column in multiple sorting dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Sorting",
+						locale: {
+							modalDialogCaptionButtonAsc: "Ascending"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").modalDialogCaptionButtonAsc;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { modalDialogCaptionButtonAsc: "Ascending" });
+				```
+				*/
+				modalDialogCaptionButtonAsc: undefined,
+				/* type="string" Specifies caption for unsort button in multiple sorting dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Sorting",
+						locale: {
+							modalDialogCaptionButtonUnsort: "Unsort"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").modalDialogCaptionButtonUnsort;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { modalDialogCaptionButtonUnsort: "Unsort" });
+				```
+				*/
+				modalDialogCaptionButtonUnsort: undefined,
+				/* type="string" Specifies the text of the feature chooser sorting button.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Sorting",
+						locale: {
+							featureChooserText: "Sorting"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").featureChooserText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { featureChooserText: "Sorting" });
+				```
+				*/
+				featureChooserText: undefined,
+				/* type="string" Specifies caption text for multiple sorting dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Sorting",
+						locale: {
+							modalDialogCaptionText: "Multiple Sorting"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").modalDialogCaptionText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { modalDialogCaptionText: "Multiple Sorting" });
+				```
+				*/
+				modalDialogCaptionText: undefined,
+				/* type="string" Specifies text of button which applies changes in modal dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Sorting",
+						locale: {
+							modalDialogButtonApplyText: "Apply"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").modalDialogButtonApplyText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { modalDialogButtonApplyText: "Apply" });
+				```
+				*/
+				modalDialogButtonApplyText: undefined,
+				/* type="string" Specifies text of button which cancels the changes in the advanced sorting modal dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Sorting",
+						locale: {
+							modalDialogButtonCancelText: "Cancel"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").modalDialogButtonCancelText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { modalDialogButtonCancelText: "Cancel" });
+				```
+				*/
+				modalDialogButtonCancelText: undefined,
+				/* type="string" Specifies the text shown in the feature chooser item for sorting in ascending order (displayed only on touch environment).
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Sorting",
+						locale: {
+							featureChooserSortAsc: "Sort A to Z"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").featureChooserSortAsc;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { featureChooserSortAsc: "Sort A to Z" });
+				```
+				*/
+				featureChooserSortAsc: undefined,
+				/* type="string" Specifies the text shown in the feature chooser item for sorting in descending order (displayed only on touch environment).
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Sorting",
+						locale: {
+							featureChooserSortDesc: "Sort Z to A"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").featureChooserSortDesc;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { featureChooserSortDesc: "Sort Z to A" });
+				```
+				*/
+				featureChooserSortDesc: undefined
+			},
 			/* type="string|number" Specifies width of multiple sorting dialog.
 			```
 				// Initialize
@@ -3087,8 +3449,7 @@
 			if (this.options.modalDialogSortOnClick === true) {
 				return;
 			}
-			var o = this.options,
-				resetButtonId = this.grid.element[ 0 ].id + "_sorting_modalDialog_reset_button",
+			var resetButtonId = this.grid.element[ 0 ].id + "_sorting_modalDialog_reset_button",
 				modalDialog = $("#" + this.grid.element[ 0 ].id + "_multiplesorting_modalDialog"),
 				$captionButtonContainer,
 				$resetButton;
@@ -3098,7 +3459,7 @@
 					.attr("id", resetButtonId)
 					.appendTo($captionButtonContainer);
 				$resetButton.igButton({
-					labelText: o.modalDialogResetButtonLabel,
+					labelText: this._getLocaleValue("modalDialogResetButton"),
 					click: $.proxy(this._onDialogButtonClearAllClick, this)
 				});
 			}
