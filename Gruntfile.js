@@ -308,7 +308,7 @@ module.exports = function (grunt) {
 			}
 		},
 		clean: {
-			all: ["bower_components", "jshint", "jscs", "temp"],
+			all: ["jshint", "jscs", "temp"],
 			results: ["jshint/*", "jscs/*"],
 			jshint: ["jshint/*"],
 			jscs: ["jscs/*"],
@@ -524,7 +524,7 @@ module.exports = function (grunt) {
 	        	grunt.task.run("hint:" + control, "cs:" + control, "test:" + control);
 	        }
 	    } else {
-	    	grunt.task.run("hint", "cs", "test", "sendmail");
+	    	grunt.task.run("clean", "hint", "cs", "test", "sendmail");
 		}
 	});
 	grunt.task.registerTask("build", "Combine output files and prepare output", function() {
