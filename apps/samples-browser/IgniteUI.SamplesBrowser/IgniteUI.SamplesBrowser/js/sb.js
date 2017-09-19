@@ -447,24 +447,6 @@ window.sbSideNav = {
 			this.navContainer.height(this.getAvailableHeight());
 
 			if (this.navContainer.igScroll) {
-				// TODO: Temp adjustment to hide scroll arrows on IE/Edge (opacity+:before)
-				var oldMethod = $.ui.igScroll.prototype._setScrollBarsOpacity;
-				$.ui.igScroll.prototype._setScrollBarsOpacity = function (newOpacity) {
-					oldMethod.apply(this, arguments);
-					if (this._vBarDrag && (this._percentInViewV < 1)) {
-						newOpacity = newOpacity < 0 ? 0 : newOpacity;
-						this._vBarArrowUp.css("visibility", newOpacity ? "" : "hidden");
-						this._vBarArrowDown.css("visibility", newOpacity ? "" : "hidden");
-					}
-				};
-				var oldToSimple = $.ui.igScroll.prototype._toSimpleScrollbar;
-				$.ui.igScroll.prototype._toSimpleScrollbar = function () {
-					oldToSimple.apply(this, arguments);
-					if (this._vBarDrag && (this._percentInViewV < 1)) {
-						this._vBarArrowUp.css("visibility", "hidden");
-						this._vBarArrowDown.css("visibility", "hidden");
-					}
-				};
 				this.navContainer.igScroll();
 				// scroll adjustments
 				this.navContainer.find(".igscroll-content").width("100%");
