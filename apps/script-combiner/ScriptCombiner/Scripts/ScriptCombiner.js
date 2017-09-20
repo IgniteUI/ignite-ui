@@ -221,7 +221,9 @@ $(document).ready(function () {
     	var version = $("#version option:selected").text().trim();
     	var label = version.length > 6 ? "Download Custom Build Trial" : "Download Custom Build Licensed";
     	label += " " + version;
-    	ga('send', 'event', 'IgniteUI.com - Download custom build.', 'Download', label);
+    	if (typeof ga !== "undefined") {
+			ga('send', 'event', 'IgniteUI.com - Download custom build.', 'Download', label);
+		}
     });
     $("#submit").click(function (evt) {
     	updateUserValue();

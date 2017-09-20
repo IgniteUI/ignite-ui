@@ -110,67 +110,70 @@ namespace Infragistics.ScriptCombiner.Models
                 text = text.Replace(";\nwm.css", ";wm.css");
             }
 
-            //That file has some strange AMD dependencies and behaviour that we could not detect
-            if (fileName.EndsWith("infragistics.documents.core_openxml.js"))
-            {
-                return text;
-            }
+			bool hasAMDDeclarations = Regex.IsMatch(text, @"\(function\s*\(factory\)\s*\{[\s\S]*?\(function\s*\((\$?)\)\s*\{");
+			if (hasAMDDeclarations)
+			{
+				//That file has some strange AMD dependencies and behaviour that we could not detect
+				if (fileName.EndsWith("infragistics.documents.core_openxml.js"))
+				{
+					return text;
+				}
 
-            //Replace last newline symbol, since it can interfere with finding the license at the end of the file
-            var lastNewLine = text.LastIndexOf("\n");
-            if (lastNewLine >= 0)
-            {
-                text = text.Substring(0, lastNewLine) + text.Substring(lastNewLine + 1);
-            }
+				//Replace last newline symbol, since it can interfere with finding the license at the end of the file
+				var lastNewLine = text.LastIndexOf("\n");
+				if (lastNewLine >= 0)
+				{
+					text = text.Substring(0, lastNewLine) + text.Substring(lastNewLine + 1);
+				}
 
-            var newEndIndex = text.IndexOf(license);
-            var jqueryStr = "(jQuery)";
-            bool hasLicence = newEndIndex >= 0;
+				var newEndIndex = text.IndexOf(license);
+				var jqueryStr = "(jQuery)";
+				bool hasLicence = newEndIndex >= 0;
 
-            //Remove license first
-            if (hasLicence)
-            {
-                text = text.Substring(0, newEndIndex);
-            }
+				//Remove license first
+				if (hasLicence)
+				{
+					text = text.Substring(0, newEndIndex);
+				}
 
-            //Remove amd declaration from the file
-            text = Regex.Replace(text, @"\(function\s*\(factory\)\s*\{[\s\S]*?\(function\s*\((\$?)\)\s*\{", "(function ($) {");
+				//Remove amd declaration from the file
+				text = Regex.Replace(text, @"\(function\s*\(factory\)\s*\{[\s\S]*?\(function\s*\((\$?)\)\s*\{", "(function ($) {");
 
-            //See if this file is minimized, for later logic. Minimized files does not contain incode comments
-            var isMinimized = !Regex.Match(text, @"\}\)\)\;\s*\/\/\s*REMOVE_FROM_COMBINED_FILE.*").Success;
+				//See if this file is minimized, for later logic. Minimized files does not contain incode comments
+				var isMinimized = !Regex.Match(text, @"\}\)\)\;\s*\/\/\s*REMOVE_FROM_COMBINED_FILE.*").Success;
 
-            //Replace all remaining declaration for things that need to be removed from combined file
-            text = Regex.Replace(text, @"\}\)\)\;\s*\/\/\s*REMOVE_FROM_COMBINED_FILE.*", "})($);");
+				//Replace all remaining declaration for things that need to be removed from combined file
+				text = Regex.Replace(text, @"\}\)\)\;\s*\/\/\s*REMOVE_FROM_COMBINED_FILE.*", "})($);");
 
-            //If the text ends with (jQuery), replace it with ($). This is after we removed the license at the end
-            if (text.LastIndexOf(jqueryStr) + jqueryStr.Length == text.Length)
-            {
-                text = text.Replace(jqueryStr, "($);");
-                sb.Append(text);
-            }
-            else if (isMinimized)
-            {
-                if(text.EndsWith(";"))
-                {
-                    text = text.Substring(0, text.Length - 1) + "($);";
-                }
-                else
-                {
-                    text = text + "($)";
-                }
-                sb.Append(text);
-            }
-            else
-            {
-                sb.Append(text);
-            }
+				//If the text ends with (jQuery), replace it with ($). This is after we removed the license at the end
+				if (text.LastIndexOf(jqueryStr) + jqueryStr.Length == text.Length)
+				{
+					text = text.Replace(jqueryStr, "($);");
+					sb.Append(text);
+				}
+				else if (isMinimized)
+				{
+					if (text.EndsWith(";"))
+					{
+						text = text.Substring(0, text.Length - 1) + "($);";
+					}
+					else
+					{
+						text = text + "($)";
+					}
+					sb.Append(text);
+				}
+				else
+				{
+					sb.Append(text);
+				}
 
-            //Append license back if we removed one earlier
-            if (hasLicence)
-            {
-                sb.Append(license);
-            }
-
+				//Append license back if we removed one earlier
+				if (hasLicence)
+				{
+					sb.Append(license);
+				}
+			}
             return sb.Length > 0 ? sb.ToString() : text;
 		}
 		#endregion
