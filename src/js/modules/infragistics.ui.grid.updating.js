@@ -3504,7 +3504,7 @@
 			}
 			if (editor) {
 				// P.Zh. 12 Mar 2016 Fix for bug #214414: Expansion indicator is visible in edit mode
-				providerWrapper.css("z-index", 1);
+				providerWrapper.css("z-index", $.ig.getZIndex(this.grid.container()) + 1);
 				providerWrapper.prependTo(element);
 				provider.setSize(Math.max(8, width), Math.max(10, height));
 				validator = provider.validator();
