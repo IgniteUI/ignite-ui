@@ -794,7 +794,7 @@
 			eventArgument="args.columnIndex" argType="number" Gets the column index of the column being dragged.
 			eventArgument="args.owner" argType="$" Gets a reference to the widget.
 			eventArgument="args.header" argType="$" Gets a reference to the orginal th being dragged.
-			eventArgument="args.header" argType="$" Gets a reference to cloned DOM element that's actually being dragged.
+			eventArgument="args.helper" argType="$" Gets a reference to cloned DOM element that's actually being dragged.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columndragstart", function (evt, args) {
