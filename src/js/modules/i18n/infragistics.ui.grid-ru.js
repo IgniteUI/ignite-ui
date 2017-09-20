@@ -10,58 +10,67 @@
 /*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [], factory );
 	} else {
-		factory(jQuery);
+		factory();
 	}
 }
-(function ($) {
-$.ig = $.ig || {};
+(function () {
+	$.ig = $.ig || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.ru = $.ig.locale.ru || {};
 
-if (!$.ig.Grid) {
-	$.ig.Grid = {};
+	$.ig.Grid = $.ig.Grid || {};
+	$.ig.locale.ru.Grid = {
+		noSuchWidget: "{featureName} не распознано. Проверьте, что такая функция существует и правильность написания.",
+		autoGenerateColumnsNoRecords: "Установлена опция autoGenerateColumns, но исходные данные не содержат записей и поэтому невозможно определить поля",
+		optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
+		optionChangeNotScrollingGrid: "Нельзя редактировать {optionName} после инициализации, поскольку на начальном этапе ваша сетка не будет прокручиваться и потребуется полная перерисовка сетки. Этот параметр следует задать в процессе инициализации.",
+		widthChangeFromPixelsToPercentagesNotSupported: "Динамическая замена значения ширины сетки в пикселах на значение в процентах невозможна.",
+		widthChangeFromPercentagesToPixelsNotSupported: "Динамическая замена значения ширины сетки в процентах на значение в пикселах невозможна.",
+		noPrimaryKeyDefined: "Первичный ключ не определен. Чтобы использовать такие возможности как редактирование (Grid Updating), необходимо установить первичный ключ.",
+		indexOutOfRange: "Недопустимое значение указанного индекса строки. Следует указать индекс строки в диапазоне от {0} до {max}.",
+		noSuchColumnDefined: "Указанный идентификатор колонки не соответствует ни одной колонке в таблице.",
+		columnIndexOutOfRange: "Недопустимое значение указанного индекса столбца. Следует указать индекс столбца в диапазоне от {0} до {max}.",
+		recordNotFound: "Не удалось найти запись с идентификатором {id} в представленных данных. Проверьте идентификатор, который вы использовали для поиска и, при необходимости, выполните правку.",
+		columnNotFound: "Не удалось найти столбец с ключом {key}. Проверьте ключ, который вы использовали для поиска и, при необходимости, выполните правку.",
+		colPrefix: "Колонка ",
+		columnVirtualizationRequiresWidth: "Опция virtualization / columnVirtualization установлена в true, но ширина таблицы не может быть определена по колонкам. Необходимо установить a) ширину таблицы (width), b) defaultColumnWidth, c) ширину каждой колонки",
+		virtualizationRequiresHeight: "Опция virtualization установлена в true, что требует определения высоты таблицы (height).",
+		colVirtualizationDenied: "Установка опции columnVirtualization разрешена только при фиксированной виртуализации.",
+		noColumnsButAutoGenerateTrue: "Опция autoGenerateColumns установлена в false, но таблица не содержит определений колонок. Установите autoGenerateColumns в true или определите колонки программно.",
+		templatingEnabledButNoTemplate: "Опция jQueryTemplating установлена в true, но опция rowTemplate не определена.",
+		expandTooltip: "Развернуть",
+		collapseTooltip: "Свернуть",
+		movingNotAllowedOrIncompatible: "Невозможно переместить колонку. Колонка не найдена или конечный результат несовместим с заданным расположением колонок.",
+		allColumnsHiddenOnInitialization: "Все столбцы сетки не могут быть скрыты. Задайте хотя бы один столбец, который будет отображаться.",
+		virtualizationNotSupportedWithAutoSizeCols: "Для Virtualization требуются конфигурация ширины столбца, отличная от '*'. Следует задать численное значение ширины столбца в пикселях.",
+		columnVirtualizationNotSupportedWithPercentageWidth: "Если ширина сетки задана в процентах, виртуализация столбцов не поддерживается.",
+		mixedWidthsNotSupported: "Смешанные/частичные установки ширины столбца не поддерживаются. Не поддерживаются варианты, когда ширина некоторых столбцов задана в процентах, а ширина других – в пикселах (либо вообще не задана).",
+		multiRowLayoutColumnError: "Столбец с ключом {key1} не удалось добавить в макет с несколькими строками, поскольку его место в макете было занято столбцом с ключом {key2}.",
+		multiRowLayoutNotComplete: "Макет с несколькими строками не завершен. Определение столбца создает макет с пустыми местами, который невозможно корректно отобразить.",
+		multiRowLayoutMixedWidths: "Смешанные значения ширины (в процентах и пикселах) в макете с несколькими строками не поддерживаются. Определяйте ширину или в пикселах, или в процентах для всех столбцов.",
+		multiRowLayoutHidingNotSupported: "The multi-row layout does not support hidden columns. Please remove hidden columns from the column definitions.",
+		scrollableGridAreaNotVisible: "Области фиксированных верхнего и нижнего колонтитулов превышают доступную высоту сетки. Прокручиваемая область невидима. Установите большую высоту сетки.",
+		featureNotSupportedWithMRL: "{featureName} is not supported with multi-row layout. Please remove the feature from the features' list."
+	};
 
-	$.extend($.ig.Grid, {
+	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
+	$.ig.locale.ru.HierarchicalGrid = {
+		noPrimaryKey: "Для компонента igHierarchicalGrid необходимо задать первичный ключ.",
+		expandTooltip: "Развернуть",
+		collapseTooltip: "Свернуть"
+	};
 
-		locale: {
-		    noSuchWidget: "{featureName} не распознано. Проверьте, что такая функция существует и правильность написания.",
-			autoGenerateColumnsNoRecords: "Установлена опция autoGenerateColumns, но исходные данные не содержат записей и поэтому невозможно определить поля",
-			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
-			optionChangeNotScrollingGrid: "Нельзя редактировать {optionName} после инициализации, поскольку на начальном этапе ваша сетка не будет прокручиваться и потребуется полная перерисовка сетки. Этот параметр следует задать в процессе инициализации.",
-			widthChangeFromPixelsToPercentagesNotSupported: "Динамическая замена значения ширины сетки в пикселах на значение в процентах невозможна.",
-			widthChangeFromPercentagesToPixelsNotSupported: "Динамическая замена значения ширины сетки в процентах на значение в пикселах невозможна.",
-			noPrimaryKeyDefined: "Первичный ключ не определен. Чтобы использовать такие возможности как редактирование (Grid Updating), необходимо установить первичный ключ.",
-			indexOutOfRange: "Недопустимое значение указанного индекса строки. Следует указать индекс строки в диапазоне от {0} до {max}.",
-			noSuchColumnDefined: "Указанный идентификатор колонки не соответствует ни одной колонке в таблице.",
-			columnIndexOutOfRange: "Недопустимое значение указанного индекса столбца. Следует указать индекс столбца в диапазоне от {0} до {max}.",
-			recordNotFound: "Не удалось найти запись с идентификатором {id} в представленных данных. Проверьте идентификатор, который вы использовали для поиска и, при необходимости, выполните правку.",
-			columnNotFound: "Не удалось найти столбец с ключом {key}. Проверьте ключ, который вы использовали для поиска и, при необходимости, выполните правку.",
-			colPrefix: "Колонка ",
-			columnVirtualizationRequiresWidth: "Опция virtualization / columnVirtualization установлена в true, но ширина таблицы не может быть определена по колонкам. Необходимо установить a) ширину таблицы (width), b) defaultColumnWidth, c) ширину каждой колонки",
-			virtualizationRequiresHeight: "Опция virtualization установлена в true, что требует определения высоты таблицы (height).",
-			colVirtualizationDenied: "Установка опции columnVirtualization разрешена только при фиксированной виртуализации.",
-			noColumnsButAutoGenerateTrue: "Опция autoGenerateColumns установлена в false, но таблица не содержит определений колонок. Установите autoGenerateColumns в true или определите колонки программно.",
-			noPrimaryKey: "Для компонента igHierarchicalGrid необходимо задать первичный ключ.",
-			templatingEnabledButNoTemplate: "Опция jQueryTemplating установлена в true, но опция rowTemplate не определена.",
-			expandTooltip: "Развернуть",
-			collapseTooltip: "Свернуть",
-			featureChooserTooltip: "Селектор функций",
-			movingNotAllowedOrIncompatible: "Невозможно переместить колонку. Колонка не найдена или конечный результат несовместим с заданным расположением колонок.",
-			allColumnsHiddenOnInitialization: "Все столбцы сетки не могут быть скрыты. Задайте хотя бы один столбец, который будет отображаться.",
-			virtualizationNotSupportedWithAutoSizeCols: "Для Virtualization требуются конфигурация ширины столбца, отличная от '*'. Следует задать численное значение ширины столбца в пикселях.",
-			columnVirtualizationNotSupportedWithPercentageWidth: "Если ширина сетки задана в процентах, виртуализация столбцов не поддерживается.",
-			mixedWidthsNotSupported: "Смешанные/частичные установки ширины столбца не поддерживаются. Не поддерживаются варианты, когда ширина некоторых столбцов задана в процентах, а ширина других – в пикселах (либо вообще не задана).",
-			multiRowLayoutColumnError: "Столбец с ключом {key1} не удалось добавить в макет с несколькими строками, поскольку его место в макете было занято столбцом с ключом {key2}.",
-			multiRowLayoutNotComplete: "Макет с несколькими строками не завершен. Определение столбца создает макет с пустыми местами, который невозможно корректно отобразить.",
-			multiRowLayoutMixedWidths: "Смешанные значения ширины (в процентах и пикселах) в макете с несколькими строками не поддерживаются. Определяйте ширину или в пикселах, или в процентах для всех столбцов.",
-			scrollableGridAreaNotVisible: "Области фиксированных верхнего и нижнего колонтитулов превышают доступную высоту сетки. Прокручиваемая область невидима. Установите большую высоту сетки."
-		}
-	});
+	$.ig.GridFeatureChooser = $.ig.GridFeatureChooser || {};
+	$.ig.locale.ru.GridFeatureChooser = {
+		featureChooserTooltip: "Селектор функций"
+	};
 
 	$.ig.GridFiltering = $.ig.GridFiltering || {};
 
-	$.extend($.ig.GridFiltering, {
-		locale: {
+	$.ig.locale.ru.GridFiltering = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			startsWithNullText: "Начинается с...",
 			endsWithNullText: "Оканчивается на...",
 			containsNullText: "Содержит...",
@@ -133,13 +142,12 @@ if (!$.ig.Grid) {
 			conditionListLengthCannotBeZero: "Массив conditionList в параметре columnSettings пуст. Нужно указать подходящий массив для conditionList.",
 			conditionNotValidForColumnType: "Условие '{0}' неприменимо для текущей конфигурации. Следует заменить его на условие, подходящее для столбца типа {1}.",
 			defaultConditionContainsInvalidCondition: "defaultExpression для столбца '{0}' содержит недопустимое условие. Следует заменить его на условие, подходящее для столбца типа {0}."
-		}
-	});
+	};
 
 	$.ig.GridGroupBy = $.ig.GridGroupBy || {};
 
-	$.extend($.ig.GridGroupBy, {
-		locale: {
+	$.ig.locale.ru.GridGroupBy = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			emptyGroupByAreaContent: "Поместите колонку сюда или {0} для группировки",
 			emptyGroupByAreaContentSelectColumns: "выберите колонки",
 			emptyGroupByAreaContentSelectColumnsCaption: "выберите колонки",
@@ -160,13 +168,12 @@ if (!$.ig.Grid) {
 			fixedVirualizationNotSupported: 'Функция GroupBy не работает с фиксированной виртуализацией.',
 			summaryRowTitle: 'Группирование строки итогов',
 			summaryIconTitle: "Сводка для {0}: {1}"
-		}
-	});
+	};
 
 	$.ig.GridHiding = $.ig.GridHiding || {};
 
-	$.extend($.ig.GridHiding, {
-		locale: {
+	$.ig.locale.ru.GridHiding = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			columnChooserDisplayText: "Выбор колонок",
 			hiddenColumnIndicatorTooltipText: "Скрытые колонки",
 			columnHideText: "Скрыть",
@@ -181,23 +188,20 @@ if (!$.ig.Grid) {
 			columnChooserResetButtonLabel: "сброс",
 			columnChooserButtonApplyText: 'Готово',
 			columnChooserButtonCancelText: 'Отмена'
-		}
-	});
+	};
 
 		$.ig.GridResizing = $.ig.GridResizing || {};
 
-		$.extend($.ig.GridResizing, {
-			locale: {
+		$.ig.locale.ru.GridResizing = {
+				optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			    noSuchVisibleColumn: "Не удалось найти видимый столбец с заданным ключом. Изменение размера возможно только для видимых столбцов.",
 			    resizingAndFixedVirtualizationNotSupported: "Если включена виртуализация либо виртуализация столбцов и для параметра virtualizationMode установлено значение фиксированная, функция изменения размера не работает. Чтобы избежать этого, установите для параметра virtualizationMode значение 'continuous' либо используйте только опцию rowVirtualization."
-			}
-		});
+		};
 
 	$.ig.GridPaging = $.ig.GridPaging || {};
 
-	$.extend($.ig.GridPaging, {
-
-		locale: {
+	$.ig.locale.ru.GridPaging = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			pageSizeDropDownLabel: "Показать ",
 			pageSizeDropDownTrailingLabel: "записей",
 			//pageSizeDropDownTemplate: "Show ${dropdown} records",
@@ -218,22 +222,19 @@ if (!$.ig.Grid) {
 			pageTooltipFormat: "страница ${index}",
 			    pagerRecordsLabelTemplate: "${startRecord} - ${endRecord} из ${recordCount} записей",
 			    invalidPageIndex: "Недопустимый индекс страницы: индекс должен быть больше или равен 0 и не должен превышать количество страниц"
-		}
-	});
+	};
 
     $.ig.GridSelection = $.ig.GridSelection || {};
 
-    $.extend($.ig.GridSelection, {
-        locale: {
+   $.ig.locale.ru.GridSelection = {
+	   		optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
         	persistenceImpossible: "Сохранение состояния селекции при обновлении возможно только при установки опции primaryKey в igGrid. Чтобы избежать этой ошибки, пожалуйста, установите первичный ключ или отключите сохранение состояния."
-        }
-    });
+    };
 
 	$.ig.GridRowSelectors = $.ig.GridRowSelectors || {};
 
-	$.extend($.ig.GridRowSelectors, {
-
-		locale: {
+	$.ig.locale.ru.GridRowSelectors = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			selectionNotLoaded: "igGridSelection не включена. Чтобы избежать этого сообщения об ошибке, включите опцию селекции (Selection) в таблице или установите опцию requireSelection в модуле Row Selectors в false.",
 			columnVirtualizationEnabled: "Если включена виртуализация столбцов, опция igGridRowSelectors не поддерживается. Используйте опцию rowVirtualization или установите для параметра virtualizationMode значение 'continuous'.",
 			selectedRecordsText: "Вы выделили ${checked} записей.",
@@ -241,14 +242,13 @@ if (!$.ig.Grid) {
 			selectAllText: "Выделить записи, всего ${totalRecordsCount}",
 			deselectAllText: "Снимите выделение со всех ${totalRecordsCount} записей",
 			requireSelectionWithCheckboxes: "Выделение требуется, когда имеются флажки"
-		}
-	});
+	};
 
 	$.ig.GridSorting = $.ig.GridSorting || {};
 
-	$.extend($.ig.GridSorting, {
-		locale: {
-			sortedColumnTooltipFormat: 'отсортировано ${direction}',
+	$.ig.locale.ru.GridSorting = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
+			sortedColumnTooltip: 'отсортировано ${direction}',
 			unsortedColumnTooltip: 'нажмите для сортировки колонки',
 			ascending: 'по возрастанию',
 			descending: 'по убыванию',
@@ -265,13 +265,12 @@ if (!$.ig.Grid) {
 			featureChooserSortAsc: 'Порядок А-Я',
 			featureChooserSortDesc: 'Порядок Я-А'
 			//modalDialogButtonSlideCaption: "Нажмите для показа/скрытия отсортированных колонок"
-		}
-	});
+	};
 
 	$.ig.GridSummaries = $.ig.GridSummaries || {};
 
-	$.extend($.ig.GridSummaries, {
-		locale: {
+	$.ig.locale.ru.GridSummaries = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			featureChooserText: "Скрыть сводки",
 			featureChooserTextHide: "Показать сводки",
 			dialogButtonOKText: 'OK',
@@ -287,13 +286,12 @@ if (!$.ig.Grid) {
 			defaultSummaryRowDisplayLabelCustom: 'Вычисление',
 			calculateSummaryColumnKeyNotSpecified: "Установите идентификатор поля (column key) для вычисления сводки",
 			featureChooserNotReferenced: "Скрипт модуля выбора опций отсутствует. Чтобы избежать этой ошибки, добавьте ссылку на файл ig.ui.grid.featurechooser.js, используйте загрузчик или ссылку на комбинированный скрипт."
-		}
-	});
+	};
 
 	$.ig.GridUpdating = $.ig.GridUpdating || {};
 
-	$.extend($.ig.GridUpdating, {
-		locale: {
+	$.ig.locale.ru.GridUpdating = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			doneLabel: 'Готово',
 			doneTooltip: 'Завершить редактирование и обновить',
 			cancelLabel: 'Отмена',
@@ -326,13 +324,19 @@ if (!$.ig.Grid) {
 			addChildTooltip: 'Добавьте дочернюю строку',
 			multiRowGridNotSupportedWithCurrentEditMode: "Если для сетки включен макет с несколькими строками, поддерживается только режим редактирования диалога.",
 			virtualizationNotSupportedWithoutAutoCommit: "Пока деактивирована опция autoCommit, включение обновления и виртуализации не поддерживается. Активируйте опцию сетки autoCommit."
-		}
-	});
+	};
+
+	$.ig.CellMerging = $.ig.CellMerging || {};
+
+	$.ig.locale.ru.CellMerging = {
+		optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
+		mergeStrategyNotAFunction: "The mergeStrategy specified is not recognized as a valid pre-defined value or a function with this name is not found."
+	};
 
     $.ig.ColumnMoving = $.ig.ColumnMoving || {};
 
-    $.extend($.ig.ColumnMoving, {
-        locale: {
+    $.ig.locale.ru.ColumnMoving = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
             movingDialogButtonApplyText: 'Готово',
             movingDialogButtonCancelText: 'Отмена',
             movingDialogCaptionButtonDesc: 'Переместить вверх',
@@ -349,13 +353,12 @@ if (!$.ig.Grid) {
             movingToolTipMove: 'Переместить',
             featureChooserSubmenuText: 'Двигать',
             columnVirtualizationEnabled: "Для перемещения столбца требуется другая установка виртуализации. Используйте опцию rowVirtualization или установите для параметра virtualizationMode значение 'continuous'."
-        }
-    });
+    };
 
     $.ig.ColumnFixing = $.ig.ColumnFixing || {};
 
-    $.extend($.ig.ColumnFixing, {
-        locale: {
+    $.ig.locale.ru.ColumnFixing = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
             headerFixButtonText: 'Нажмите для закрепления этой колонки',
             headerUnfixButtonText: 'Нажмите для открепления этой колонки',
             featureChooserTextFixedColumn: 'Закрепить колонку',
@@ -375,51 +378,64 @@ if (!$.ig.Grid) {
             excelNavigationNotSupportedWithCurrentEditMode: "Режим навигации Excel поддерживается только для режимов редактирования ячейки и редактирования строки. Для предотвращения этой ошибки отключите опцию excelNavigationMode либо установите с помощью параметра editMode режим редактирования ячейки или строки.",
             initialFixingNotApplied: 'Исходная фиксация не может быть применена к столбцу с ключом: {0}. Причина: {1}', // {0} is placeholder for columnKey, {1} error message
             setOptionGridWidthException: 'Неверное значение для ширины сетки. При наличии зафиксированных столбцов ширина видимой области незафиксированного(-ых) столбца(-ов) должна превышать или равняться значению minimalVisibleAreaWidth.',
-            internalErrors: {
-                none: 'Ошибки отсутствуют',
-                notValidIdentifier: 'Столбец с указанным идентификатором отсутствует',
-                fixingRefused: 'Фиксация невозможна, поскольку имеется ТОЛЬКО один видимый незафиксированный столбец',
-                fixingRefusedMinVisibleAreaWidth: 'Фиксация столбца недопустима вследствие минимальной ширины видимой области для незафиксированных столбцов',
-                alreadyHidden: 'Попытка зафиксировать / отменить фиксацию скрытого столбца',
-                alreadyUnfixed: 'Попытка отменить фиксацию незафиксированного столбца',
-                alreadyFixed: 'Попытка зафиксировать ранее зафиксированный столбец',
-				unfixingRefused: 'Отмена фиксации невозможна, поскольку имеется только один видимый зафиксированный столбец и, по крайней мере, один скрытый зафиксированный столбец.',
-				targetNotFound: 'Не удалось найти целевой столбец с ключом {key}. Проверьте ключ, который вы использовали для поиска и, при необходимости, выполните правку.'
-            }
-        }
-    });
+			noneError: 'Ошибки отсутствуют',
+			notValidIdentifierError: 'Столбец с указанным идентификатором отсутствует',
+			fixingRefusedError: 'Фиксация невозможна, поскольку имеется ТОЛЬКО один видимый незафиксированный столбец',
+			fixingRefusedMinVisibleAreaWidthError: 'Фиксация столбца недопустима вследствие минимальной ширины видимой области для незафиксированных столбцов',
+			alreadyHiddenError: 'Попытка зафиксировать / отменить фиксацию скрытого столбца',
+			alreadyUnfixedError: 'Попытка отменить фиксацию незафиксированного столбца',
+			alreadyFixedError: 'Попытка зафиксировать ранее зафиксированный столбец',
+			unfixingRefusedError: 'Отмена фиксации невозможна, поскольку имеется только один видимый зафиксированный столбец и, по крайней мере, один скрытый зафиксированный столбец.',
+			targetNotFoundError: 'Не удалось найти целевой столбец с ключом {key}. Проверьте ключ, который вы использовали для поиска и, при необходимости, выполните правку.'
+    };
 
     $.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
-    $.extend($.ig.GridAppendRowsOnDemand, {
-    	locale: {
+    $.ig.locale.ru.GridAppendRowsOnDemand = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
     		loadMoreDataButtonText: 'Загрузить больше данных',
     		appendRowsOnDemandRequiresHeight: 'Требуется установить высоту для использования AppendRowsOnDemand',
     		groupByNotSupported: 'igGridGroupBy не поддерживается вместе с AppendRowsOnDemand',
     		pagingNotSupported: 'igGridPaging не поддерживается вместе с AppendRowsOnDemand',
     		cellMergingNotSupported: 'igGridCellMerging не поддерживается вместе с AppendRowsOnDemand',
     		virtualizationNotSupported: 'Виртуализация не поддерживается вместе с AppendRowsOnDemand'
-    	}
-    });
+    };
 
     $.ig.igGridResponsive = $.ig.igGridResponsive || {};
 
-    $.extend($.ig.igGridResponsive, {
-    	locale: {
+    $.ig.locale.ru.igGridResponsive = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
     	    fixedVirualizationNotSupported: 'Опция igGridResponsive не поддерживается с фиксированной виртуализацией'
-    	}
-    });
+    };
 
     $.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
-    $.extend($.ig.igGridMultiColumnHeaders, {
-    	locale: {
+    $.ig.locale.ru.igGridMultiColumnHeaders = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
     	    multiColumnHeadersNotSupportedWithColumnVirtualization: 'Заголовки для нескольких столбцов не поддерживаются с опцией columnVirtualization',
     	    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'При растягивании или сжатии заголовка для нескольких столбцов у вас должен отображаться хотя бы один столбец.',
     	    collapsedColumnIconTooltip: "Растянуть",
     	    expandedColumnIconTooltip: "Сжать"
-    	}
-    });
+    };
 
-}
+    $.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.ru.Grid;
+	$.ig.GridFeatureChooser.locale = $.ig.GridFeatureChooser.locale || $.ig.locale.ru.GridFeatureChooser;
+	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.ru.GridFiltering;
+	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.ru.GridGroupBy;
+	$.ig.GridHiding.locale = $.ig.GridHiding.locale || $.ig.locale.ru.GridHiding;
+	$.ig.GridResizing.locale = $.ig.GridResizing.locale || $.ig.locale.ru.GridResizing;
+	$.ig.GridPaging.locale = $.ig.GridPaging.locale || $.ig.locale.ru.GridPaging;
+	$.ig.GridSelection.locale = $.ig.GridSelection.locale || $.ig.locale.ru.GridSelection;
+	$.ig.GridRowSelectors.locale = $.ig.GridRowSelectors.locale || $.ig.locale.ru.GridRowSelectors;
+	$.ig.GridSorting.locale = $.ig.GridSorting.locale || $.ig.locale.ru.GridSorting;
+	$.ig.GridSummaries.locale = $.ig.GridSummaries.locale || $.ig.locale.ru.GridSummaries;
+	$.ig.GridUpdating.locale = $.ig.GridUpdating.locale || $.ig.locale.ru.GridUpdating;
+	$.ig.CellMerging.locale = $.ig.CellMerging.locale || $.ig.locale.ru.CellMerging;
+	$.ig.ColumnMoving.locale = $.ig.ColumnMoving.locale || $.ig.locale.ru.ColumnMoving;
+	$.ig.ColumnFixing.locale = $.ig.ColumnFixing.locale || $.ig.locale.ru.ColumnFixing;
+	$.ig.GridAppendRowsOnDemand.locale = $.ig.GridAppendRowsOnDemand.locale || $.ig.locale.ru.GridAppendRowsOnDemand;
+	$.ig.igGridResponsive.locale = $.ig.igGridResponsive.locale || $.ig.locale.ru.igGridResponsive;
+	$.ig.igGridMultiColumnHeaders.locale = $.ig.igGridMultiColumnHeaders.locale || $.ig.locale.ru.igGridMultiColumnHeaders;
+	$.ig.HierarchicalGrid.locale = $.ig.HierarchicalGrid.locale || $.ig.locale.ru.HierarchicalGrid;
+	return $.ig.locale.ru;
 }));// REMOVE_FROM_COMBINED_FILES

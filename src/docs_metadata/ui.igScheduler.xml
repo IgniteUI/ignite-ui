@@ -181,16 +181,13 @@
     <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
     <dependency>infragistics.scheduler.core.js</dependency>
-    <dependency>infragistics.ui.scheduler.js</dependency>
+    <dependency>infragistics.ui.scheduler.core.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
     <dependency>infragistics.ui.popover.js</dependency>
     <dependency>infragistics.ui.validator.js</dependency>
-    <dependency>infragistics.ui.editors.js</dependency>
     <dependency>infragistics.ui.notifier.js</dependency>
-    <dependency>infragistics.ui.shared.js</dependency>
-    <dependency>infragistics.ui.toolbarbutton.js</dependency>
-    <dependency>infragistics.ui.splitbutton.js</dependency>
-    <dependency>infragistics.ui.colorpicker.js</dependency>
-    <dependency>infragistics.ui.colorpickersplitbutton.js</dependency>
+    <dependency>infragistics.ui.editors.js</dependency>
+    <dependency>infragistics.ui.combo.js</dependency>
   </dependencies>
   <options>
     <option name="agendaViewSettings" type="object" defValue="{}">

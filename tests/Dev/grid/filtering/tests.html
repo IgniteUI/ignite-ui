@@ -2607,6 +2607,7 @@
 					});
 				}, 200);
 			});
+<<<<<<< HEAD
 			
 			//bug 237638
 			test("Test that if renderFilterButton is false columns with conditions that don't require input (boolean column, date column, custom condition with requireExpr:false etc.) open the conditions drop-down on click.", function () {
@@ -2715,6 +2716,33 @@
 				},100);
 			});
 
+=======
+
+			// bug 241197
+			test("Test if hidden date columns cause exceptions during filtering.", 1, function () {
+				var grid = $("<table></table>").attr("id", "grid_hiding_filtering_date").appendTo($("#testbed"));
+				grid.igGrid({
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Date", key: "Date", dataType: "date" },
+						{ headerText: "Report Date", key: "ReportDate", dataType: "date", hidden: true }
+					],
+					width: "500px",
+					dataSource: [
+						{ "ProductID": 1, "Date": "2012-04-23T18:25:43.511Z", "ReportDate": "2012-04-23T18:25:43.511Z" }
+					],
+					features: [{ name: "Filtering" }]
+				});
+				try {
+					grid.igGridFiltering("filter", [{ fieldName: "Date", expr: new Date(), cond: "on", logic: "AND" }]);
+					ok(true, "No exception was thrown when filtering with a hidden date column.");
+				} catch (ex) {
+					ok(false, "An exception is thrown when filtering with a hidden date column: " + ex);
+				} finally {
+					grid.igGrid("destroy").remove();
+				}
+			});
+>>>>>>> e752f203f4d1bf0b5e87b61530e2f79806ad269b
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>

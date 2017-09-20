@@ -10,20 +10,18 @@
 /*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [], factory );
 	} else {
-		factory(jQuery);
+		factory();
 	}
 }
-(function ($) {
-$.ig = $.ig || {};
+(function () {
+	$.ig = $.ig || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.en = $.ig.locale.en || {};
 
-if (!$.ig.Grid) {
-	$.ig.Grid = {};
-
-	$.extend($.ig.Grid, {
-
-		locale: {
+	$.ig.Grid = $.ig.Grid || {};
+	$.ig.locale.en.Grid = {
 			noSuchWidget: "{featureName} was not recognized. Verify that such a feature exists and the spelling is correct.",
 			autoGenerateColumnsNoRecords: "autoGenerateColumns is enabled, but there are no records in the data source. Load a data source with records to be able to determine the columns.",
 			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
@@ -41,11 +39,9 @@ if (!$.ig.Grid) {
 			virtualizationRequiresHeight: "Virtualization requires the height of the grid to be set. A value for the grid height should be provided.",
 			colVirtualizationDenied: "columnVirtualization requires a different virtualizationMode setting. The virtualizationMode should be set to 'fixed'.",
 			noColumnsButAutoGenerateTrue: "autoGenerateColumns is disabled and no columns are defined for the grid. Either enable autoGenerateColumns or manually specify the columns.",
-			noPrimaryKey: "igHierarchicalGrid requires a primary key to be defined. A primary key should be provided.",
 			//templatingEnabledButNoTemplate: "Enabling the jQueryTemplating works only when a template is defined. The template should be set through the rowTemplate option.",
 			expandTooltip: "Expand Row",
 			collapseTooltip: "Collapse Row",
-			featureChooserTooltip: "Feature chooser",
 			movingNotAllowedOrIncompatible: "The specified column could not be moved. Verify that such a column exists and its end position would not break the column layout.",
 			allColumnsHiddenOnInitialization: "All columns cannot be hidden during initialization. At least one column should be configured as visible.",
 			virtualizationNotSupportedWithAutoSizeCols: "Virtualization requires a different column width configuration than '*'. The column width should be set as a number in pixels.",
@@ -54,14 +50,27 @@ if (!$.ig.Grid) {
 			multiRowLayoutColumnError: "The column with key: {key1} could not be added to the multi-row-layout because its place in the layout has already been taken by the column with key: {key2} .",
 			multiRowLayoutNotComplete: "The multi-row-layout is not complete. The column definition creates a layout that has empty spaces and cannot be rendered correctly.",
 			multiRowLayoutMixedWidths: "Mixed widths (percentage and pixels) are not supported in the Multi-Row Layout. Please define all column widths in either pixels or percentage. ",
-			scrollableGridAreaNotVisible: "Fixed header and footer areas are larger than the available grid height. The scrollable area is not visible.Please set a larger grid height."
-		}
-	});
+			multiRowLayoutHidingNotSupported: "The multi-row layout does not support hidden columns. Please remove hidden columns from the column definitions.",
+			scrollableGridAreaNotVisible: "Fixed header and footer areas are larger than the available grid height. The scrollable area is not visible.Please set a larger grid height.",
+			featureNotSupportedWithMRL: "{featureName} is not supported with multi-row layout. Please remove the feature from the features' list."
+	};
+
+	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
+	$.ig.locale.en.HierarchicalGrid = {
+		noPrimaryKey: "igHierarchicalGrid requires a primary key to be defined. A primary key should be provided.",
+		expandTooltip: "Expand Row",
+		collapseTooltip: "Collapse Row"
+	};
+
+	$.ig.GridFeatureChooser = $.ig.GridFeatureChooser || {};
+	$.ig.locale.en.GridFeatureChooser = {
+		featureChooserTooltip: "Feature chooser"
+	};
 
 	$.ig.GridFiltering = $.ig.GridFiltering || {};
 
-	$.extend($.ig.GridFiltering, {
-		locale: {
+	$.ig.locale.en.GridFiltering = {
+		    optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			startsWithNullText: "Starts with...",
 			endsWithNullText: "Ends with...",
 			containsNullText: "Contains...",
@@ -133,13 +142,12 @@ if (!$.ig.Grid) {
 			conditionListLengthCannotBeZero: "The conditionList array in columnSettings is empty. A suitable array for the conditionList should be provided.",
 			conditionNotValidForColumnType: "The condition '{0}' is not valid for the current configuration. It should be replaced with a condition suitable for {1} column type.",
 			defaultConditionContainsInvalidCondition: "defaultExpression for the '{0}' column contains a condition that is not allowed. It should be replaced it with a condition suitable for {0} column type."
-		}
-	});
+	};
 
 	$.ig.GridGroupBy = $.ig.GridGroupBy || {};
 
-	$.extend($.ig.GridGroupBy, {
-		locale: {
+	$.ig.locale.en.GridGroupBy = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			emptyGroupByAreaContent: "Drag a column here or {0} to Group By",
 			emptyGroupByAreaContentSelectColumns: "select columns",
 			emptyGroupByAreaContentSelectColumnsCaption: "select columns",
@@ -160,13 +168,12 @@ if (!$.ig.Grid) {
 			fixedVirualizationNotSupported: "Group By requires another virtualization setting. The virtualizationMode should be set to 'continuous'.",
 			summaryRowTitle: 'Grouping summary row',
 			summaryIconTitle: "Summary for {0}: {1}"
-		}
-	});
+	};
 
 	$.ig.GridHiding = $.ig.GridHiding || {};
 
-	$.extend($.ig.GridHiding, {
-		locale: {
+	$.ig.locale.en.GridHiding = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			columnChooserDisplayText: "Column Chooser",
 			hiddenColumnIndicatorTooltipText: "Hidden Column(s)",
 			columnHideText: "Hide",
@@ -181,23 +188,20 @@ if (!$.ig.Grid) {
 			columnChooserResetButtonLabel: "Reset",
 			columnChooserButtonApplyText: 'Apply',
 			columnChooserButtonCancelText: 'Cancel'
-		}
-	});
+	};
 
 	$.ig.GridResizing = $.ig.GridResizing || {};
 
-	$.extend($.ig.GridResizing, {
-		locale: {
+	$.ig.locale.en.GridResizing = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			noSuchVisibleColumn: "There is no visible column for the specified key. The showColumn() method should be used on the column before trying to resize it.",
 			resizingAndFixedVirtualizationNotSupported: "Resizing columns requires a different virtualization setting. Use rowVirtualization and set the virtualizationMode to 'continuous'."
-		}
-	});
+	};
 
 	$.ig.GridPaging = $.ig.GridPaging || {};
 
-	$.extend($.ig.GridPaging, {
-
-		locale: {
+	$.ig.locale.en.GridPaging = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			pageSizeDropDownLabel: "Show ",
 			pageSizeDropDownTrailingLabel: "records",
 			//pageSizeDropDownTemplate: "Show ${dropdown} records",
@@ -218,21 +222,19 @@ if (!$.ig.Grid) {
 			pageTooltipFormat: "Page ${index}",
 			pagerRecordsLabelTemplate: "${startRecord} - ${endRecord} of ${recordCount} records",
 			invalidPageIndex: "The specified page index is not valid. Provide a page index that is greater than or equal to 0 and less than the total number of pages."
-		}
-	});
+	};
 
 	$.ig.GridSelection = $.ig.GridSelection || {};
 
-	$.extend($.ig.GridSelection, {
-		locale: {
+	$.ig.locale.en.GridSelection = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			persistenceImpossible: "Persisting selection requires a different configuration. The primary key option of the grid should be configured."
-		}
-	});
+	};
 
 	$.ig.GridRowSelectors = $.ig.GridRowSelectors || {};
 
-	$.extend($.ig.GridRowSelectors, {
-		locale: {
+	$.ig.locale.en.GridRowSelectors = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			selectionNotLoaded: "igGridSelection has not been initialized. Selection should be enabled for the grid.",
 			columnVirtualizationEnabled: "Row Selectors require a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'.",
 			selectedRecordsText: "You have selected ${checked} records.",
@@ -240,14 +242,13 @@ if (!$.ig.Grid) {
 			selectAllText: "Select all ${totalRecordsCount} records",
 			deselectAllText: "Deselect all ${totalRecordsCount} records",
 			requireSelectionWithCheckboxes: "Selection is required when there are checkboxes enabled"
-		}
-	});
+	};
 
 	$.ig.GridSorting = $.ig.GridSorting || {};
 
-	$.extend($.ig.GridSorting, {
-		locale: {
-			sortedColumnTooltipFormat: 'Sorted ${direction}',
+	$.ig.locale.en.GridSorting = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
+			sortedColumnTooltip: 'Sorted ${direction}',
 			unsortedColumnTooltip: 'Sort column',
 			ascending: 'ascending',
 			descending: 'descending',
@@ -264,13 +265,12 @@ if (!$.ig.Grid) {
 			featureChooserSortAsc: 'Sort ascending',
 			featureChooserSortDesc: 'Sort descending'
 			//modalDialogButtonSlideCaption: "Click to show/hide sorted columns"
-		}
-	});
+	};
 
 	$.ig.GridSummaries = $.ig.GridSummaries || {};
 
-	$.extend($.ig.GridSummaries, {
-		locale: {
+	$.ig.locale.en.GridSummaries = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			featureChooserText: "Hide Summaries",
 			featureChooserTextHide: "Show Summaries",
 			dialogButtonOKText: 'OK',
@@ -286,13 +286,12 @@ if (!$.ig.Grid) {
 			defaultSummaryRowDisplayLabelCustom: 'Custom',
 			calculateSummaryColumnKeyNotSpecified: "Column key is missing. A column key should be specified to calculate summaries.",
 			featureChooserNotReferenced: "A reference to Feature Chooser is missing. Include infragistics.ui.grid.featurechooser.js in your project or use one of the combined script files."
-		}
-	});
+	};
 
 	$.ig.GridUpdating = $.ig.GridUpdating || {};
 
-	$.extend($.ig.GridUpdating, {
-		locale: {
+	$.ig.locale.en.GridUpdating = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			doneLabel: 'Done',
 			doneTooltip: 'Stop editing and update',
 			cancelLabel: 'Cancel',
@@ -325,13 +324,19 @@ if (!$.ig.Grid) {
 			addChildTooltip: 'Add a child row',
 			multiRowGridNotSupportedWithCurrentEditMode: "When the grid has multi-row-layout enabled only dialog edit mode is supported.",
 			virtualizationNotSupportedWithoutAutoCommit: " Enabling Updating and Virtualization while autoCommit is set to false is not supported. Please set the grid's autoCommit option to true."
-		}
-	});
+	};
+
+	$.ig.CellMerging = $.ig.CellMerging || {};
+
+	$.ig.locale.en.CellMerging = {
+		optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
+		mergeStrategyNotAFunction: "The mergeStrategy specified is not recognized as a valid pre-defined value or a function with this name is not found."
+	};
 
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
 	
-	$.extend($.ig.ColumnMoving, {
-		locale: {
+	$.ig.locale.en.ColumnMoving = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			movingDialogButtonApplyText: 'Apply',
 			movingDialogButtonCancelText: 'Cancel',
 			movingDialogCaptionButtonDesc: 'Move down',
@@ -348,13 +353,12 @@ if (!$.ig.Grid) {
 			movingToolTipMove: 'Move',
 			featureChooserSubmenuText: 'Move To',
 			columnVirtualizationEnabled: "Column Moving requires a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'."
-		}
-	});
+	};
 
 	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
 	
-	$.extend($.ig.ColumnFixing, {
-		locale: {
+	$.ig.locale.en.ColumnFixing = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			headerFixButtonText: 'Fix this column',
 			headerUnfixButtonText: 'Unfix this column',
 			featureChooserTextFixedColumn: 'Fix column',
@@ -374,51 +378,64 @@ if (!$.ig.Grid) {
 			excelNavigationNotSupportedWithCurrentEditMode: "Excel Navigation requires a different configuration. editMode should be set to 'cell' or 'row'.",
 			initialFixingNotApplied: 'Initial fixing could not be applied for column with key: {0}. Reason: {1}', // {0} is placeholder for columnKey, {1} error message
 			setOptionGridWidthException: 'Incorrect value for option grid width. When there are fixed columns width of the visible area of unfixed column(s) should be greater that or equal to value of minimalVisibleAreaWidth.',
-			internalErrors: {
-				none: 'Your grid configuration is successful!',
-				notValidIdentifier: 'The specified column key is not valid. Provide a column key that matches the key of one of the defined grid columns.',
-				fixingRefused: 'Fixing this column is not currently supported. Unfix another visible column or use the showColumn() method on any hidden unfixed column first.',
-				fixingRefusedMinVisibleAreaWidth: 'This column cannot be fixed. Its width exceeds the available space for fixing a column in the grid.',
-				alreadyHidden: 'Fixing/Unfixing this column is currently not possible. The showColumn() method should be used on the column first.',
-				alreadyUnfixed: 'This column is already unfixed.',
-				alreadyFixed: 'This column is already fixed.',
-				unfixingRefused: 'Unfixing this column is currently not possible. The showColumn() method should be used on any hidden fixed column first.',
-				targetNotFound: 'Target column with key {key} could not be found. Verify the key used for the search and adjust it if necessary.'
-			}
-		}
-	});
+			noneError: 'Your grid configuration is successful!',
+			notValidIdentifierError: 'The specified column key is not valid. Provide a column key that matches the key of one of the defined grid columns.',
+			fixingRefusedError: 'Fixing this column is not currently supported. Unfix another visible column or use the showColumn() method on any hidden unfixed column first.',
+			fixingRefusedMinVisibleAreaWidthError: 'This column cannot be fixed. Its width exceeds the available space for fixing a column in the grid.',
+			alreadyHiddenError: 'Fixing/Unfixing this column is currently not possible. The showColumn() method should be used on the column first.',
+			alreadyUnfixedError: 'This column is already unfixed.',
+			alreadyFixedError: 'This column is already fixed.',
+			unfixingRefusedError: 'Unfixing this column is currently not possible. The showColumn() method should be used on any hidden fixed column first.',
+			targetNotFoundError: 'Target column with key {key} could not be found. Verify the key used for the search and adjust it if necessary.'
+	};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
-	$.extend($.ig.GridAppendRowsOnDemand, {
-		locale: {
+	$.ig.locale.en.GridAppendRowsOnDemand = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			loadMoreDataButtonText: 'Load more data',
 			appendRowsOnDemandRequiresHeight: 'Append Rows On Demand requires a different configuration. The grid height should be set.',
 			groupByNotSupported: 'Append Rows On Demand requires a different configuration. Group By should be disabled.',
 			pagingNotSupported: 'Append Rows On Demand requires a different configuration. Paging should be disabled.',
 			cellMergingNotSupported: 'Append Rows On Demand requires a different configuration. Cell Merging should be disabled.',
 			virtualizationNotSupported: 'Append Rows On Demand requires a different configuration. Virtualization should be disabled.'
-		}
-	});
+	};
 
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
 
-	$.extend($.ig.igGridResponsive, {
-		locale: {
+	$.ig.locale.en.igGridResponsive = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			fixedVirualizationNotSupported: 'The Responsive functionality requires a different virtualization setting. virtualizationMode should be set to "continuous".'
-		}
-	});
+	};
 
 	$.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
-	$.extend($.ig.igGridMultiColumnHeaders, {
-		locale: {
-		    multiColumnHeadersNotSupportedWithColumnVirtualization: 'Multi-column headers require a different configuration. columnVirtualization should be disabled.',
-		    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'You should have at least one column shown when you expand or collapse a multi-column header.',
-		    collapsedColumnIconTooltip: "Expand",
-            expandedColumnIconTooltip: "Collapse"
-		}
-	});
-
-}
+	$.ig.locale.en.igGridMultiColumnHeaders = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
+			multiColumnHeadersNotSupportedWithColumnVirtualization: 'Multi-column headers require a different configuration. columnVirtualization should be disabled.',
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'You should have at least one column shown when you expand or collapse a multi-column header.',
+			collapsedColumnIconTooltip: "Expand",
+			expandedColumnIconTooltip: "Collapse"
+	};
+	
+	
+	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.en.Grid;
+	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.en.GridFiltering;
+	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.en.GridGroupBy;
+	$.ig.GridHiding.locale = $.ig.GridHiding.locale || $.ig.locale.en.GridHiding;
+	$.ig.GridResizing.locale = $.ig.GridResizing.locale || $.ig.locale.en.GridResizing;
+	$.ig.GridPaging.locale = $.ig.GridPaging.locale || $.ig.locale.en.GridPaging;
+	$.ig.GridSelection.locale = $.ig.GridSelection.locale || $.ig.locale.en.GridSelection;
+	$.ig.GridRowSelectors.locale = $.ig.GridRowSelectors.locale || $.ig.locale.en.GridRowSelectors;
+	$.ig.GridSorting.locale = $.ig.GridSorting.locale || $.ig.locale.en.GridSorting;
+	$.ig.GridSummaries.locale = $.ig.GridSummaries.locale || $.ig.locale.en.GridSummaries;
+	$.ig.GridUpdating.locale = $.ig.GridUpdating.locale || $.ig.locale.en.GridUpdating;
+	$.ig.CellMerging.locale = $.ig.CellMerging.locale || $.ig.locale.en.CellMerging;
+	$.ig.ColumnMoving.locale = $.ig.ColumnMoving.locale || $.ig.locale.en.ColumnMoving;
+	$.ig.ColumnFixing.locale = $.ig.ColumnFixing.locale || $.ig.locale.en.ColumnFixing;
+	$.ig.GridAppendRowsOnDemand.locale = $.ig.GridAppendRowsOnDemand.locale || $.ig.locale.en.GridAppendRowsOnDemand;
+	$.ig.igGridResponsive.locale = $.ig.igGridResponsive.locale || $.ig.locale.en.igGridResponsive;
+	$.ig.igGridMultiColumnHeaders.locale = $.ig.igGridMultiColumnHeaders.locale || $.ig.locale.en.igGridMultiColumnHeaders;
+	$.ig.HierarchicalGrid.locale = $.ig.HierarchicalGrid.locale || $.ig.locale.en.HierarchicalGrid;
+	return $.ig.locale.en;
 }));// REMOVE_FROM_COMBINED_FILES

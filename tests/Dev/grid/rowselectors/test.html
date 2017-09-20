@@ -1156,6 +1156,48 @@
 				ok(row.children().last().hasClass("ui-iggrid-selectedcell"), "The row is selected.");
 				grid.igGrid("destroy").remove();
 			});
+			
+			//bug 241412
+			test("Test is header checkbox retains correct state when paging and virtualization is enabled.", function () {
+				var grid = $("<table></table>").attr("id", "grid_241412").appendTo(".mainContainer");
+				var data = [];
+				for (var i = 0; i < 1000; i++) {
+					data.push({Name: "Name" + i});
+				}
+				grid.igGrid({
+					height: 400,
+					width: 700,
+					rowVirtualization: true,
+					virtualizationMode: 'continuous',
+					autoGenerateColumns: false,
+					showHeaders: true,
+					dataSource: data,
+					columns: [
+						{ key: "Name", headerText: "Name", dataType: "string" }
+					],
+					features: [
+						{ name: "Selection",  multipleSelection: true },
+						{ name: "RowSelectors", enableCheckBoxes: true },
+						{ name: "Paging", pageSize: 100 }
+					],
+					width: "300px"
+				});
+				var rsHeader = grid.igGrid("container").find("th.ui-iggrid-rowselector-header > span");
+				//select all
+				rsHeader.click();
+				//deselect 1
+				grid.igGridSelection("deselectRow", 1);
+				//scroll to botton
+				$("#grid_241412_scrollContainer")[0].scrollTop = $("#grid_241412_scrollContainer")[0].scrollHeight;
+				stop();
+				setTimeout(function () {
+					start();
+					rsHeader = grid.igGrid("container").find("th.ui-iggrid-rowselector-header > span");
+					equal(rsHeader.attr("data-chk"), "off", "Header chekcbox should be unchecked.");
+					grid.igGrid("destroy").remove();
+				}, 200);
+			});
+
 
 			function checkClass(cont, classToCheck) {
 				ok(cont.hasClass(classToCheck), 'The control with id: ' + cont[0].id + ' does not contain the class: ' + classToCheck);

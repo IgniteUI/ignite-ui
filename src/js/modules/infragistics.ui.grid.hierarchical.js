@@ -9,6 +9,7 @@
  *	jquery-1.9.1.js
  *	jquery.ui.core.js
  *	jquery.ui.widget.js
+ *	infragistics.ui.widget.js
  *	infragistics.dataSource.js
  *	infragistics.ui.shared.js
  *	infragistics.util.js
@@ -50,7 +51,7 @@
 }
 (function ($) {
 
-	$.widget("ui.igHierarchicalGrid", {
+	$.widget("ui.igHierarchicalGrid", $.ui.igWidget, {
 		// check the parent path. the path has the following format PrimaryKeyID/ChildKeyID1/childKeyID2[band_name]. for example an empty key gives the root grid
 		// a key of "1[0]" specifies the first child band of the second root row, a key of "1[0]/2[0]" specifies the first child band of the third child row of the
 		// first band of the second parent row.
@@ -236,37 +237,48 @@
 			```
 			*/
 			animationDuration: 500,
-			/* type="string" Specifies the default tooltip applied to an expand column cell, that is currently collapsed
-			```
-			//Initialize
-			$(".selector").%%WidgetName%%({
-				expandTooltip: "Custom expnad tooltip text"
-			});
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the default tooltip applied to an expand column cell, that is currently collapsed. Use option [locale.columnChooserCaptionText](ui.ighierarchicalgrid#options:locale.expandTooltip).*/
+			expandTooltip: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the default tooltip applied to an expand column cell, that is currently expanded. Use option [locale.collapseTooltip](ui.ighierarchicalgrid#options:locale.collapseTooltip).*/
+			collapseTooltip: undefined,
+			locale: {
+				/* type="string" Specifies the default tooltip applied to an expand column cell, that is currently collapsed.
+				```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					locale: {
+						expandTooltip: "Expand"
+					}
+				});
 
-			//Get
-			var accessibility = $(".selector").%%WidgetName%%("option", "expandTooltip");
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").expandTooltip;
 
-			//Set
-			$(".selector").%%WidgetName%%("option", "expandTooltip", "Custom expnad tooltip text");
-			$(".selector").%%WidgetName%%("dataBind");
-			```
-			*/
-			expandTooltip: $.ig.Grid.locale.expandTooltip,
-			/* type="string" Specifies the default tooltip applied to an expand column cell, that is currently expanded
-			```
-			//Initialize
-			$(".selector").%%WidgetName%%({
-				collapseTooltip: "Custom Collapse Tooltip Text"
-			});
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { expandTooltip: "Expand" });
+				```
+				*/
+				expandTooltip: undefined,
+				/* type="string" Specifies the default tooltip applied to an expand column cell, that is currently expanded.
+				```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					locale: {
+						collapseTooltip: "Collapse"
+					}
+				});
 
-			//Get
-			var accessibility = $(".selector").%%WidgetName%%("option", "collapseTooltip");
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").collapseTooltip;
 
-			//Set
-			$(".selector").%%WidgetName%%("option", "collapseTooltip", "Custom Collapse Tooltip Text");
-			```
-			*/
-			collapseTooltip: $.ig.Grid.locale.collapseTooltip,
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { collapseTooltip: "Collapse" });
+				```
+				*/
+				collapseTooltip: undefined
+			},
 			/* type="array" List of columnLayout objects that specify the structure of the child grids. All options that are applicable to a flat grid are also applicable here
 			```
 			//Initialize
@@ -2592,24 +2604,81 @@
 			*/
 			destroyed: "igcontroldestroyed"
 		},
-		_setOption: function (key, value) {
-			// handle new settings and update options hash
-			// delegate to the flat root grid
-			if (key === "dataSource") {
-				this.options.dataSource = value;
-				this.dataBind();
-			} else if (key === "initialDataBindDepth" ||
-					key === "initialExpandDepth" ||
-					key === "expandColWidth") {
-				throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", key));
+		/* change locale */
+		_changeLanguage: function (language) {
+			/*
+			change option language for rootWidget and every child grid
+			*/
+			var rootWidget = this.rootWidget();
+			if (rootWidget) {
+				rootWidget._setOption("language", language);
+				this.allChildren()
+					.each(function () {
+						$(this).igGrid("option", "language", language);
+					});
 			}
-			if (key === "odata" || key === "defaultChildrenDataProperty" ||
-					key === "expandTooltip" || key === "collapseTooltip" ||
-					key === "autoGenerateLayouts" || key === "expandCollapseAnimations" ||
-					key === "animationDuration") {
-				$.Widget.prototype._setOption.apply(this, arguments);
-			} else if (this.rootWidget() && key !== "dataSource") {
-				this.rootWidget()._setOption(key, value);
+		},
+		changeLocale: function () {
+			var self = this, rootWidget = this.rootWidget();
+			if (rootWidget) {
+				rootWidget.container()
+					.find("[data-toggle-button]")
+					.each(function () {
+						self._changeLocaleForElement($(this));
+					});
+			}
+		},
+		/* //change locale */
+		/* change regional */
+		changeRegional: function () {
+			var rootWidget = this.rootWidget(), regional = this.options.regional;
+			if (rootWidget) {
+				rootWidget._setOption("regional", regional);
+				this.allChildren()
+					.each(function () {
+						$(this).igGrid("option", "regional", regional);
+					});
+			}
+		},
+		/* //change regional */
+		_setOption: function (key, value) {
+			var rootWidget = this.rootWidget();
+			/* handle new settings and update options hash
+			delegate to the flat root grid*/
+			switch (key) {
+				case "dataSource":
+					this.options.dataSource = value;
+					this.dataBind();
+					break;
+				case "initialDataBindDepth":
+				case "initialExpandDepth":
+				case "expandColWidth":
+					throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
+				case "odata":
+				case "defaultChildrenDataProperty":
+				case "autoGenerateLayouts":
+				case "expandCollapseAnimations":
+				case "animationDuration":
+					this._superApply(arguments);
+					break;
+				case "regional":
+					this._superApply(arguments);
+					break;
+				case "locale":
+					rootWidget._setOption(key, value);
+					this._superApply(arguments);
+					break;
+				case "language":
+					if (this.options.language !== value) {
+						this._superApply(arguments);
+						this._changeLanguage(value);
+					}
+					break;
+				default:
+					if (rootWidget) {
+						rootWidget._setOption(key, value);
+					}
+					break;
 			}
 		},
 		_create: function () {
@@ -2651,7 +2720,7 @@
 				/* later we would need to restore the data source to the original external options object */
 				this._originalOptions = options;
 			}
-			$.Widget.prototype._createWidget.apply(this, arguments);
+			this._superApply(arguments);
 		},
 		dataBind: function () {
 			/* Data binds the hierarchical grid. No child grids will be created or rendered by default, unless there is initialExpandDepth >= 0 set.
@@ -2903,7 +2972,11 @@
 					tr.next().find("> td > div").show();
 					c.addClass(this.css.expandColumnExpanded).find(".ui-iggrid-expandbutton")
 						.removeClass(this.css.expandButton).addClass(this.css.expandButtonExpanded)
-						.attr("title", this.options.collapseTooltip);
+						.attr({
+							"title": this._getLocaleValue("collapseTooltip"),
+							"data-localeid": "collapseTooltip",
+							"data-localeattr": "title"
+						});
 				}
 				tr.attr("state", "e");
 				tr.attr("aria-expanded", true);
@@ -2947,7 +3020,11 @@
 			expcellspan = expcell.find(".ui-iggrid-expandbutton");
 			expcell.addClass(rootgrid.css.expandColumnExpanded);
 			expcellspan.removeClass(rootgrid.css.expandButton)
-				.addClass(rootgrid.css.expandButtonExpanded).attr("title", rootgrid.options.collapseTooltip);
+				.addClass(rootgrid.css.expandButtonExpanded).attr({
+					"title": rootgrid._getLocaleValue("collapseTooltip"),
+					"data-localeid": "collapseTooltip",
+					"data-localeattr": "title"
+				});
 			rootgrid._rowExpanded({ owner: rootgrid, parentrow: prow });
 			if (rootgrid._animationQueue[ prow.attr("data-id") + "_" + prow.index() ] === true) {
 				delete rootgrid._animationQueue[ prow.attr("data-id") + "_" + prow.index() ];
@@ -2979,7 +3056,12 @@
 			expcellspan = expcell.find(".ui-iggrid-expandbutton");
 			expcell.removeClass(rootgrid.css.expandColumnExpanded);
 			expcellspan.removeClass(rootgrid.css.expandButtonExpanded)
-				.addClass(rootgrid.css.expandButton).attr("title", rootgrid.options.expandTooltip);
+				.addClass(rootgrid.css.expandButton)
+				.attr({
+					"title": rootgrid._getLocaleValue("expandTooltip"),
+					"data-localeid": "expandTooltip",
+					"data-localeattr": "title"
+				});
 			if (rootgrid._animationQueue[ prow.attr("data-id") + "_" + prow.index() ] === true) {
 				delete rootgrid._animationQueue[ prow.attr("data-id") + "_" + prow.index() ];
 			}
@@ -3050,7 +3132,12 @@
 						.addClass(this.css.childGridAreaCollapsed);
 					tr.next().css("display", "none").css("visibility", "hidden");
 					c.find(".ui-iggrid-expandbutton").removeClass(this.css.expandButtonExpanded)
-						.addClass(this.css.expandButton).attr("title", this.options.expandTooltip);
+						.addClass(this.css.expandButton)
+						.attr({
+							"title": this._getLocaleValue("expandTooltip"),
+							"data-localeid": "expandTooltip",
+							"data-localeattr": "title"
+						});
 					if (!suppressEvents) {
 						this._trigger(this.events.rowCollapsed, null, { owner: this, parentrow: tr });
 					} else if (callback) {
@@ -3358,7 +3445,7 @@
 							if (opts[ i ].dataSource &&
 									typeof opts[ i ].dataSource._xmlToArray === "function" &&
 									typeof opts[ i ].dataSource._encodePkParams === "function") {
-								throw new Error($.ig.Grid.locale.noPrimaryKey);
+								throw new Error(this._getLocaleValue("noPrimaryKey"));
 							}
 							tmpgrid = childgrids[ i ].data("igGrid");
 							tmpkey = tmpgrid.dataSource.schema().schema.searchField;
@@ -3977,7 +4064,6 @@
 				}
 			}
 			if (this.options.primaryKey === null || this.options.primaryKey === undefined) {
-				//throw new Error($.ig.Grid.locale.noPrimaryKey);
 				this.options.primaryKey = "ig_pk";
 				val = hg._getVal(data);
 				dstr += " data-id='" + val + "'";
@@ -4050,8 +4136,10 @@
 			}
 			if (hasChildren) {
 				markup = "<span class='ui-iggrid-expandbuttoncontainer'>" +
-					"<span class='ui-iggrid-expandbutton ui-icon ui-icon-plus' title='" +
-					hg.options.expandTooltip + "'></span></span>";
+					"<span class='ui-iggrid-expandbutton ui-icon ui-icon-plus' " +
+					"data-toggle-button='true' " +
+					"data-localeid='expandTooltip' data-localeattr='title' " +
+					"title='" + hg._getLocaleValue("expandTooltip") + "'></span></span>";
 			}
 			dstr += "<td tabindex='0' class='ui-iggrid-expandcolumn" + grid._addCellStyle(data, -1)
 				.replace(/class=\"/, "").replace(/\"/, "") +
@@ -4263,7 +4351,12 @@
 				for (j = 0; j < layouts.length; j++) {
 					// handle features inheritance. Parameters passed - parent options and child options
 					this._inherit(popts, layouts[ j ]);
-					o.push($.extend(true, {}, $.ui.igGrid.prototype.options, layouts[ j ]));
+					o.push($.extend(true, {}, $.ui.igGrid.prototype.options,
+						{
+							language: popts.language,
+							locale: popts.locale,
+							regional: popts.regional
+						}, layouts[ j ]));
 				}
 			}
 			/* L.A. 15 January 2013 - Fixing bug #130730 */
@@ -4659,7 +4752,7 @@
 			*/
 			this._clearVariablesAndEvents();
 			this.rootWidget().destroy();
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 		}
 	});
 	$.extend($.ui.igHierarchicalGrid, { version: "<build_number>" });
