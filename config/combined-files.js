@@ -18,7 +18,7 @@ function buildLocaleMergePairs (locale) {
     var pairs = {}, i,
         modulePath = "./dist/js/modules/",
         i18nPath = modulePath + "i18n/",
-        srcPath = "./src/js/modules/i18n/",
+        srcPath = "./dist/js/modules/i18n/",
         fileName = "",
         grunt = require('grunt'),
         localeFiles = grunt.file.expand(srcPath + "*-" + locale + ".js");
