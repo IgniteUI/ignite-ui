@@ -110,6 +110,11 @@ module.exports = function (grunt) {
 						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
 					}
 				}
+			},
+			package: {
+				expand: true,
+				src: 'package.json',
+				dest: './dist/'
 			}
 		},
 		cssmin: {
