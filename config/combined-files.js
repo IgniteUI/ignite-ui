@@ -53,7 +53,7 @@ module.exports = {
         source: {
             cwd: 'dist/',
             expand: true,
-            src: ['js/**/*.js', '!js/modules/i18n/**/*.js'],
+            src: ['js/**/*.js', '!js/modules/i18n/**/*.js', '!js/debug/**/*.js'],
             dest: 'dist/',
             options: {
                 preserveComments: /(?:^!|@(?:license|preserve|cc_on))/,
