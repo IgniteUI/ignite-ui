@@ -103,13 +103,8 @@ module.exports = function (grunt) {
 			css: {
 				expand: true,
 				cwd: './modules/igniteui/src/',
-				src: 'css/**/*.*',
-				dest: './dist/',
-				options: {
-					process: function (content, srcpath) {
-						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
-					}
-				}
+				src: 'css/**',
+				dest: './dist/'
 			},
 			package: {
 				expand: true,
