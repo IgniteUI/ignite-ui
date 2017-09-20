@@ -32,6 +32,7 @@
     <TargetFrameworkProfile />
     <MvcProjectUpgradeChecked>true</MvcProjectUpgradeChecked>
     <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -327,7 +328,7 @@
     <Compile Include="Editors\EditorExtensions.cs" />
     <Compile Include="Editors\EditorModelHelper.cs" />
     <Compile Include="Editors\EditorRenderer.cs" />
-	<Compile Include="Editors\EditorSpinDelta.cs" />
+    <Compile Include="Editors\EditorSpinDelta.cs" />
     <Compile Include="Editors\EditorSpinDeltaWrapper.cs" />
     <Compile Include="Editors\IEditorModel.cs" />
     <Compile Include="Editors\INumericEditorModel.cs" />
@@ -433,7 +434,7 @@
     <Compile Include="Grid\IRecordCountProvider.cs" />
     <Compile Include="Grid\CellMerging\GridCellMerging.cs" />
     <Compile Include="Grid\CellMerging\GridCellMergingWrapper.cs" />
-	<Compile Include="Grid\CellMerging\CellMergingColumnSetting.cs" />
+    <Compile Include="Grid\CellMerging\CellMergingColumnSetting.cs" />
     <Compile Include="Grid\CellMerging\CellMergingColumnSettingBuilder.cs" />
     <Compile Include="Grid\CellMerging\CellMergingColumnSettingWrapper.cs" />
     <Compile Include="Grid\Paging\GridPaging.cs" />
@@ -709,6 +710,17 @@
     <Compile Include="Rating\RatingVoteCSSListHelperModel.cs" />
     <Compile Include="Rating\RatingVoteCSSWrapper.cs" />
     <Compile Include="Rating\RatingWrapper.cs" />
+    <Compile Include="Scheduler\SchedulerAgendaViewSettings.cs" />
+    <Compile Include="Scheduler\SchedulerAgendaViewSettingsBuilder.cs" />
+    <Compile Include="Scheduler\SchedulerAgendaViewSettingsWrapper.cs" />
+    <Compile Include="Scheduler\SchedulerClientEvents.cs" />
+    <Compile Include="Scheduler\SchedulerEnums.cs" />
+    <Compile Include="Scheduler\SchedulerModel.cs" />
+    <Compile Include="Scheduler\SchedulerMonthViewSettings.cs" />
+    <Compile Include="Scheduler\SchedulerMonthViewSettingBuilder.cs" />
+    <Compile Include="Scheduler\SchedulerMonthViewSettingWrapper.cs" />
+    <Compile Include="Scheduler\SchedulerRenderer.cs" />
+    <Compile Include="Scheduler\SchedulerWrapper.cs" />
     <Compile Include="Sparkline\SparklineClientEvents.cs" />
     <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Sparkline\Generated\**">
       <Link>Sparkline\Generated\%(FileName)</Link>
@@ -883,7 +895,7 @@
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
   </Target>

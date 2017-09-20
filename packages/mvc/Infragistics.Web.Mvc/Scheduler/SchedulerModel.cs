@@ -15,10 +15,31 @@ namespace Infragistics.Web.Mvc
     /// </summary>
     public class SchedulerModel : ModelWidgetBase
     {
+        #region Properties: IDictionary
+        /// <summary>
+        /// Sets custom attributes for the main html element used by the control
+        /// </summary>
+        /// <remarks>
+        /// <p class="body">Dictionary of attributes passed to <c>TagBuilder.MergeAttributes(value)</c>.</p>
+        /// </remarks>
+        public IDictionary<string, object> HtmlAttributes { get; set; }
+        #endregion
+
+        #region Properties: DataSource
+        /// <summary>
+        /// Gets and sets the data source of the Scheduler.
+        /// </summary>
+        public object DataSource
+        {
+            get { return GetValue<object>("dataSource"); }
+            set { SetValue<object>("dataSource", value); }
+        }
+        #endregion
+
         #region Properties: AgendaViewSettings, MonthViewSettings
 
         /// <summary>
-        /// Gets/Sets AgendaView settings.
+        /// Gets and sets the AgendaView settings.
         /// </summary>
         public SchedulerAgendaViewSettings AgendaViewSettings
         {
@@ -37,6 +58,11 @@ namespace Infragistics.Web.Mvc
         #endregion
 
         #region Properties: string
+
+        /// <summary>
+        /// Gets and sets the ID of the element that will contain the Scheduler.
+        /// </summary>
+        public string ID { get; set; }
 
         /// <summary>
         /// Gets and sets the width of the scheduler.
