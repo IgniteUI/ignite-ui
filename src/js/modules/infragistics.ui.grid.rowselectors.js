@@ -1017,7 +1017,7 @@
 			if (overlay) {
 				overlay.css({
 					"z-index": "1000",
-					"width": this.grid.container().width(),
+					"width": "100%",
 					"position": "absolute",
 					/* parent of hTable is direct child to the container
 					use first thead height for cases of MCH or fixedHeaders: false */

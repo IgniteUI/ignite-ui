@@ -5934,7 +5934,7 @@
 				scrollbarWidth,
 				w = 0,
 				virtualGridMarkup = "<div id=\"" + id + "_container\" style=\"margin:0px; border:0px; " +
-					"padding:0px;\"><table border=\"0\" cellspacing=\"0\" cellpadding=\"0\" " +
+					"padding:0px;position:relative;\"><table border=\"0\" cellspacing=\"0\" cellpadding=\"0\" " +
 					"class=\"ui-iggrid-layout-helper\" style=\"border-spacing:0px\" id=\"" + id +
 					"_virtualContainer\" ><tbody role=\"rowgroup\"><tr><td colspan=\"2\" " +
 					"style=\"border-width:0px\"><div id=\"" + id + "_headers_v\" " +
