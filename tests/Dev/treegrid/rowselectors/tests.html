@@ -1773,6 +1773,41 @@
 				equal(overlay.width(), tbodyOffsetParent.width());
 			});
 
+			// bug #239301 - Select-Deselect overlay renders beyound the grid table
+			testName = "test position of the select all overlay template when width is in percentages with virtualization";
+			test(testName, function () {
+				var overlay, tbody, tbodyOffsetParent;
+				stop();
+				createTreeGrid({
+					virtualization: true,
+					virtualizationMode: "continuous",
+					height: 300,
+					width: "50%",
+					features: [
+						{
+							name: "Paging",
+							pageSize: 2
+						},
+						{
+							name: "Selection",
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState",
+							selectAllForPagingTemplate: "<div id='paging_overlay'><div>You have selected ${checked} records. <a data-rs-select-all>Select all ${totalRecordsCount} records</a><span data-rs-close-all></span></div></div>"
+						}
+					]
+				});
+				$("#treegrid_container thead th.ui-iggrid-rowselector-header span[data-role='checkbox']").click();
+				overlay = $("#treegrid_container #paging_overlay");
+				tbody = $("#treegrid tbody");
+				tbodyOffsetParent = $("#treegrid tbody").offsetParent();
+				ok(Math.abs(overlay.position().top - (tbody.position().top + tbodyOffsetParent.position().top)) <= 1);
+				equal(overlay.position().left, tbody.position().left);
+				equal(overlay.width(), $("#treegrid_container").width());
+			});
+
 			// bug #211091 - Header checkbox for TreeGrid with RowSelectors in triState mode doesn't get checked/unchecked properly when all rows are selected.
 			testName = "test header checkbox is updated properly";
 			test(testName, function () {
