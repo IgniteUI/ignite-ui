@@ -38,7 +38,7 @@
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
     <OutputPath>bin\</OutputPath>
-    <DefineConstants>TRACE;DEBUG;CLR4;MVC</DefineConstants>
+    <DefineConstants>TRACE;DEBUG;CLR4;MVC;MVC4</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <DocumentationFile>bin\Infragistics.Web.Mvc.XML</DocumentationFile>
@@ -327,7 +327,7 @@
     <Compile Include="Editors\EditorExtensions.cs" />
     <Compile Include="Editors\EditorModelHelper.cs" />
     <Compile Include="Editors\EditorRenderer.cs" />
-	<Compile Include="Editors\EditorSpinDelta.cs" />
+    <Compile Include="Editors\EditorSpinDelta.cs" />
     <Compile Include="Editors\EditorSpinDeltaWrapper.cs" />
     <Compile Include="Editors\IEditorModel.cs" />
     <Compile Include="Editors\INumericEditorModel.cs" />
@@ -433,7 +433,7 @@
     <Compile Include="Grid\IRecordCountProvider.cs" />
     <Compile Include="Grid\CellMerging\GridCellMerging.cs" />
     <Compile Include="Grid\CellMerging\GridCellMergingWrapper.cs" />
-	<Compile Include="Grid\CellMerging\CellMergingColumnSetting.cs" />
+    <Compile Include="Grid\CellMerging\CellMergingColumnSetting.cs" />
     <Compile Include="Grid\CellMerging\CellMergingColumnSettingBuilder.cs" />
     <Compile Include="Grid\CellMerging\CellMergingColumnSettingWrapper.cs" />
     <Compile Include="Grid\Paging\GridPaging.cs" />
@@ -863,9 +863,7 @@
     <Folder Include="Olap\" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="packages.config">
-      <SubType>Designer</SubType>
-    </Content>
+    <None Include="packages.Infragistics.Web.Mvc4.config" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
