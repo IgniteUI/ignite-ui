@@ -47,7 +47,7 @@
     <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
     <OutputPath>bin\</OutputPath>
-    <DefineConstants>TRACE;CLR4;MVC;RELEASE</DefineConstants>
+    <DefineConstants>TRACE;CLR4;MVC;RELEASE;MVC4</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <DocumentationFile>bin\Infragistics.Web.Mvc.XML</DocumentationFile>
@@ -56,7 +56,7 @@
     <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
     <OutputPath>bin\</OutputPath>
-    <DefineConstants>TRACE;CLR4;MVC;TRIAL</DefineConstants>
+    <DefineConstants>TRACE;CLR4;MVC;TRIAL;MVC4</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <DocumentationFile>bin\Infragistics.Web.Mvc.XML</DocumentationFile>
