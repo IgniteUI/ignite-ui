@@ -1,4 +1,5 @@
 ﻿#region using
+using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
 #endregion
@@ -15,8 +16,29 @@ namespace Infragistics.Web.Mvc
         /// </summary>
         public TextEditorButtonType? ButtonType
         {
-            get { return GetStringEnum<TextEditorButtonType>("buttonType"); }
-            set { SetStringEnum<TextEditorButtonType>("buttonType", value); }
+            get
+			{
+				string value = this.GetString("buttonType");
+				if (value != null && value.Contains(","))
+				{
+					value = value.Replace(",", "and");
+					return (TextEditorButtonType?)Enum.Parse(typeof(TextEditorButtonType), value, true);
+				}
+				return GetStringEnum<TextEditorButtonType>("buttonType");
+			}
+			set
+			{
+				string val = value.ToString().ToLowerInvariant();
+				if (val.Contains("and"))
+				{
+					val = val.Replace("and", ",");
+					SetString("buttonType", val);
+				}
+				else
+				{
+					SetStringEnum<TextEditorButtonType>("buttonType", value);
+				}
+			}
         }
 
         /// <summary>
