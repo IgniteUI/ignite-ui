@@ -38,7 +38,7 @@
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
     <OutputPath>bin\</OutputPath>
-    <DefineConstants>TRACE;DEBUG;CLR4;MVC</DefineConstants>
+    <DefineConstants>TRACE;DEBUG;CLR4;MVC;MVC4</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <DocumentationFile>bin\Infragistics.Web.Mvc.XML</DocumentationFile>
