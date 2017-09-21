@@ -2038,8 +2038,16 @@
 				return;
 			}
 			s.currentSortDirection = undefined;
+			if (!apiCall) {
+				noCancel = this._trigger(this.events.columnSorting, null, {
+					columnKey: colKey,
+					direction: s.currentSortDirection,
+					owner: this,
+					expressions: this.grid.dataSource.settings.sorting.expressions
+				});
+			}
 			/* there is not found sorting expressions with the specified colKey*/
-			if (!this._removeExprByKey(colKey, expr)) {
+			if (!this._removeExprByKey(colKey, expr) && !noCancel) {
 				return;
 			}
 			if (!apiCall &&

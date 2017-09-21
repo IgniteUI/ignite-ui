@@ -1025,7 +1025,47 @@
 					//$("#gridBA").igGrid("destroy");
 				}
 			});
-
+			//bug #237553 - When unsort a column using click + Shift key - it is triggered event columnSorted
+			test("Test sorting events life cycle after unsorting column", function () {
+				var grid = $("<table id='test237553'></table>").appendTo("body");
+				var $gridElem = $("#test237553"), isColSortingFired = false, isColSortedFired = false;
+				//Delegate
+				$(document).delegate("#test237553", "iggridsortingcolumnsorting", function (evt, ui) {
+					isColSortingFired = true;
+				});
+				//Delegate
+				$(document).delegate("#test237553", "iggridsortingcolumnsorted", function (evt, ui) {
+					isColSortedFired = true;
+				});
+				grid.igGrid({
+					autoGenerateColumns: true,
+					width: "600px",
+					height: "200px",
+					defaultColumnWidth: "100px",
+					features: [
+						{
+							name: "Sorting",
+							mode: "multi",
+							modalDialogAnimationDuration: 0
+						}
+					],
+					dataSource: [
+						{ "ProductID": 1, "ProductGroup": "9001", "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+						{ "ProductID": 2, "ProductGroup": "9001", "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+						{ "ProductID": 3, "ProductGroup": "8010", "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" }
+					]
+				});
+				var shiftClick = jQuery.Event("click");
+				shiftClick.shiftKey = true;
+				$("#test237553_headers").find('thead tr th:nth-child(2)').trigger("click");
+				ok(isColSortingFired, "columnSorting event is not fired");
+				ok(isColSortedFired, "columnSorted event is not fired");
+				isColSortingFired = false;
+				isColSortedFired = false;
+				$("#test237553_headers").find('thead tr th:nth-child(2)').trigger(shiftClick);
+				ok(isColSortingFired, "columnSorting event is not fired");
+				ok(isColSortedFired, "columnSorted event is not fired");
+			});
 			//bug #172003 - JavaScript error when sorting rows that are selected and some value contains brackets (Selection and RowSelectors features are enabled)
 			test("Test sorting when record with special symbol primary key is selected", function () {
 				stop();
