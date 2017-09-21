@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <Description>Infragistics.Web.Mvc Class Library</Description>
-    <VersionPrefix>6.17.1.1</VersionPrefix>
+    <VersionPrefix>6.17.2.1</VersionPrefix>
     <Authors>Infragistics</Authors>
     <TargetFrameworks>netcoreapp1.0;netcoreapp1.1;netcoreapp2.0;net46</TargetFrameworks>
     <DelaySign>true</DelaySign>
