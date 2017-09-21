@@ -56,6 +56,11 @@ namespace Infragistics.Web.Mvc
 				return JsonFromDouble((double)o);
 			}
 
+			if (o is float)
+			{
+				return JsonFromFloat((float)o);
+			}
+
 			if (o is Enum)
 			{
 				return JsonFromString(o.ToString().ToLowerInvariant());
@@ -151,6 +156,19 @@ namespace Infragistics.Web.Mvc
 				return "Number.NaN";
 			else
 			return d.ToString(CultureInfo.InvariantCulture);
+		}
+
+		/// <summary>
+		/// Serializes a float object into json.
+		/// </summary>
+		/// <param name="f">The float which is to be serialized.</param>
+		/// <returns>The result of the serialization.</returns>
+		protected virtual string JsonFromFloat(float f)
+		{
+			if (f == float.NaN)
+				return "Number.NaN";
+			else
+				return f.ToString(CultureInfo.InvariantCulture);
 		}
 
 		/// <summary>
