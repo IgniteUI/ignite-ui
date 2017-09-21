@@ -320,17 +320,15 @@
 					self.Records.push(new Item(data[i].ID, data[i].Name, data[i].Products));
 				}
 			}
-			$(function () {
-				
+			$(function() {
 				var itemsVM = new ItemsViewModel();
 				ko.applyBindings(itemsVM);
-				
-				ds = new $.ig.KnockoutDataSource({ 
+				ds = new $.ig.KnockoutDataSource({
 					dataSource: itemsVM.Records(),
-					type: 'json',
-				}); 
-				ds.dataBind();  
-				//get the data based on the following path: ID:2 > Products > ID:2 > Brands
+					type:'json',
+				});
+				ds.dataBind();
+				//get the data based on the following path:	ID:2 > Products > ID:2 > Brands
 				var dataAt = ds.dataAt("ID:2/ID:2", "Products/Brands");
 			});
 			```
