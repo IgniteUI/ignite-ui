@@ -281,7 +281,7 @@
 		dataAt: function (path, keyspath) {
 			/* Searches the hierarchial data based on the path of ids and layouts. Returns the data for the child from the related layout.
 			```
-			var ds, customerOrdersModel, modifiedDataSource = {}, Records = [], data = [
+			var ds, data = [
 				{
 					ID: 1,
 					Name: "Food",
@@ -307,30 +307,14 @@
 			];
 
 			$(function () {
-
-				for (var i = 0; i < data.length; i++) {
-					var currentItem = {};
-					currentItem["ID"] = data[i].ID;
-					currentItem["Name"] = data[i].Name;
-					var products = data[i].Products;
-					var brands = data[i].Brands;
-					currentItem["Products"] = products;
-					currentItem["Brands"] = brands;
-					Records.push(currentItem);
-				}
-
-				modifiedDataSource["Records"] = Records;
-				customerOrdersModel = ko.mapping.fromJS( modifiedDataSource );
-				ko.applyBindings(customerOrdersModel);
-				
 				ds = new $.ig.KnockoutDataSource({ 
-					dataSource: customerOrdersModel.Records(),
+					dataSource: data,
 					type: 'json',
 				}); 
 				ds.dataBind(); 
 				
 				//get the data based on the following path: ID:2 > Products > ID:2 > Brands
-				var dataAt = ds.dataAt("ID:2/ID:2", "Products/Brands")();
+				var dataAt = ds.dataAt("ID:2/ID:2", "Products/Brands");
 			});
 			
 			
