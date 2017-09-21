@@ -13,6 +13,11 @@
         "jquery-ui": "1.12.1"
       }
     },
+    "@types/ignite-ui": {
+      "version": "0.0.4",
+      "resolved": "https://registry.npmjs.org/@types/ignite-ui/-/ignite-ui-0.0.4.tgz",
+      "integrity": "sha512-ABFpdOwu7kqe60Cd5Mqqj3wEZM5y/lZHs1K2yehw5CHtYzDDfAeaWuVxeb8ckWjjozWAkVbaE3iT9ZoSrKuuMg=="
+    },
     "abbrev": {
       "version": "1.1.0",
       "resolved": "https://registry.npmjs.org/abbrev/-/abbrev-1.1.0.tgz",
