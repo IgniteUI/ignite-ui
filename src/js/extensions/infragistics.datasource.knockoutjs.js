@@ -313,7 +313,9 @@
 					currentItem["ID"] = data[i].ID;
 					currentItem["Name"] = data[i].Name;
 					var products = data[i].Products;
+					var brands = data[i].Brands;
 					currentItem["Products"] = products;
+					currentItem["Brands"] = brands;
 					Records.push(currentItem);
 				}
 
@@ -325,12 +327,13 @@
 					dataSource: customerOrdersModel.Records(),
 					type: 'json',
 				}); 
-				ds.dataBind();  
+				ds.dataBind(); 
 				
+				//get the data based on the following path: ID:2 > Products > ID:2 > Brands
+				var dataAt = ds.dataAt("ID:2/ID:2", "Products/Brands")();
 			});
 			
-			//get the data based on the following path: ID:1 > Products
-			var dataAt = ds.dataAt("ID:1", "Products")();
+			
 			```
 			paramType="string" path - a string that lists the expanded records' keys in the format "pk:value", separted via the specified pathSeparator, for example: "ID:0/ID:1"
 			paramType="string" keyspath - a string that lists the parent layouts hierarchy, for example: "Layout1/Layout2"
