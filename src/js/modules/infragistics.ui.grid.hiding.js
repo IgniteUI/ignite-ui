@@ -214,6 +214,255 @@
 			```
 			*/
 			dropDownAnimationDuration: 500,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			The caption of the column chooser dialog. Use option [locale.columnChooserCaptionText](ui.iggridhiding#options:locale.columnChooserCaptionText).*/
+			columnChooserCaptionText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			The text used in the drop down tools menu(Feature Chooser) to launch the column chooser dialog. Use option [locale.columnChooserDisplayText](ui.iggridhiding#options:locale.columnChooserDisplayText).*/
+			columnChooserDisplayText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			The text displayed in the tooltip of the hidden column indicator. Use option [locale.hiddenColumnIndicatorTooltipText](ui.iggridhiding#options:locale.hiddenColumnIndicatorTooltipText).*/
+			hiddenColumnIndicatorTooltipText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			The text used in the drop down tools menu(Feature Chooser) to hide a column. Use option [locale.columnHideText](ui.iggridhiding#options:locale.columnHideText).*/
+			columnHideText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			The text used in the column chooser to show column. Use option [locale.columnChooserShowText](ui.iggridhiding#options:locale.columnChooserShowText).*/
+			columnChooserShowText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			The text used in the column chooser to hide column. Use option [locale.columnChooserHideText](ui.iggridhiding#options:locale.columnChooserHideText).*/
+			columnChooserHideText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Text label for reset button. Use option [locale.columnChooserResetButtonLabel](ui.iggridhiding#options:locale.columnChooserResetButtonLabel).*/
+			columnChooserResetButtonLabel: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies text of button which apply changes in modal dialog. Use option [locale.columnChooserButtonApplyText](ui.iggridhiding#options:locale.columnChooserButtonApplyText).*/
+			columnChooserButtonApplyText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies text of button which cancel changes in modal dialog. Use option [locale.columnChooserButtonCancelText](ui.iggridhiding#options:locale.columnChooserButtonCancelText).*/
+			columnChooserButtonCancelText: undefined,
+			locale: {
+				/* type="string" The text used in the drop down tools menu(Feature Chooser) to launch the column chooser dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserDisplayText: "New Text"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserDisplayText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserDisplayText: "New Text" });
+				```
+				*/
+				columnChooserDisplayText: undefined,
+				/* type="string" The text displayed in the tooltip of the hidden column indicator.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							hiddenColumnIndicatorTooltipText: "New Tooltip Text"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").hiddenColumnIndicatorTooltipText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { hiddenColumnIndicatorTooltipText: "New Tooltip Text" });
+				```
+				*/
+				hiddenColumnIndicatorTooltipText: undefined,
+				/* type="string" The text used in the drop down tools menu(Feature Chooser) to hide a column.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnHideText: "New Tooltip Text"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnHideText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnHideText: "New Tooltip Text" });
+				```
+				*/
+				columnHideText: undefined,
+				/* type="string" The caption of the column chooser dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserCaptionLabel: "New Caption"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserCaptionLabel;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserCaptionLabel: "New Caption" });
+				```
+				*/
+				columnChooserCaptionLabel: undefined,
+				/* type="string" The close button tooltip of the column chooser dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserCloseButtonTooltip: "Close"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserCloseButtonTooltip;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserCloseButtonTooltip: "Close" });
+				```
+				*/
+				columnChooserCloseButtonTooltip: undefined,
+				/* type="string" Specifies the hiding column icon tooltip.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							hideColumnIconTooltip: "Hide"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").hideColumnIconTooltip;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { hideColumnIconTooltip: "Hide" });
+				```
+				*/
+				hideColumnIconTooltip: undefined,
+				/* type="string" The text used in the column chooser to show column.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserShowText: "Show Column"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserShowText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserShowText: "Show Column" });
+				```
+				*/
+				columnChooserShowText: undefined,
+				/* type="string" The text used in the column chooser to hide column.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserHideText: "Hide Column"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserHideText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserHideText: "Hide Column" });
+				```
+				*/
+				columnChooserHideText: undefined,
+				/* type="string" Text label for reset button.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserResetButtonLabel: "Reset"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserResetButtonLabel;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserResetButtonLabel: "Reset" });
+				```
+				*/
+				columnChooserResetButtonLabel: undefined,
+				/* type="string" Specifies the text of the button which applies changes in the modal dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserButtonApplyText: "Apply"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserButtonApplyText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserButtonApplyText: "Apply" });
+				```
+				*/
+				columnChooserButtonApplyText: undefined,
+				/* type="string" Specifies the text of the button which cancels changes in the modal dialog.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserButtonCancelText: "Cancel"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").columnChooserButtonCancelText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { columnChooserButtonCancelText: "Cancel" });
+				```
+				*/
+				columnChooserButtonCancelText: undefined
+			},
 			/* type="bool" Specifies on click show/hide directly to be shown/hidden columns. If columnChooserHideOnClick is false then Apply and Cancel Buttons are shown on the bottom of modal dialog. Columns are Shown/Hidden after the Apply button is clicked
 			```
 				//Initialize
@@ -976,7 +1225,7 @@
 			*/
 			this._closeColumnChooser(false);
 		},
-		showColumn: function (column, isMultiColumnHeader, callback) {
+		showColumn: function (column, callback) {
 			/* Shows a hidden column. If the column is not hidden the method does nothing.
 			Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.
 			```
@@ -995,24 +1244,9 @@
 			paramType="bool" optional="true" If it is true then the column is of type multicolumnheader. An identifier for the column should be of type string.
 			paramType="function" optional="true" Specifies a custom function to be called when the column(s) is shown(optional)
 			*/
-			var i, colToShow, len, arrIds = [];
-			if (isMultiColumnHeader === true) {
-				colToShow = this.grid._getMultiHeaderColumnById(column);
-				if (colToShow === null) {
-					return;
-				}
-				len = colToShow.children.length;
-				for (i = 0; i < len; i++) {
-					arrIds.push(colToShow.children[ i ].key);
-				}
-				this.showMultiColumns(arrIds, callback);
-				colToShow.hidden = false;
-				colToShow.colspan = len;
-			} else {
-				this.grid.showColumn(column, callback);
-			}
+			this.grid.showColumn(column, callback);
 		},
-		hideColumn: function (column, isMultiColumnHeader, callback) {
+		hideColumn: function (column, callback) {
 			/* Hides a visible column. If the column is hidden the method does nothing.
 			Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.
 			```
@@ -1028,25 +1262,9 @@
 				});
 			```
 			paramType="number|string" An identifier for the column. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.
-			paramType="bool" optional="true" If it is true then the column is of type multicolumnheader. An identifier for the column should be of type string.
 			paramType="function" optional="true" Specifies a custom function to be called when the column is hidden(optional)
 			*/
-			var i, colToHide, len, arrIds = [];
-			if (isMultiColumnHeader === true) {
-				colToHide = this.grid._getMultiHeaderColumnById(column);
-				if (colToHide === null) {
-					return;
-				}
-				len = colToHide.children.length;
-				for (i = 0; i < len; i++) {
-					arrIds.push(colToHide.children[ i ].key);
-				}
-				this.hideMultiColumns(arrIds, callback);
-				colToHide.hidden = true;
-				colToHide.colspan = 0;
-			} else {
-				this.grid.hideColumn(column, callback);
-			}
+			this.grid.hideColumn(column, callback);
 		},
 		hideMultiColumns: function (columns, callback) {
 			/* Hides visible columns specified by the array. If the column is hidden the method does nothing.
@@ -1066,7 +1284,7 @@
 			paramType="array" An array of identifiers for the columns. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.
 			paramType="function" optional="true" Specifies a custom function to be called when all columns are hidden(optional)
 			*/
-			this._setHiddenMultipleColumns([], columns, false, callback);
+			this.grid._setHiddenMultipleColumns([], columns, callback);
 		},
 		showMultiColumns: function (columns, callback) {
 			/* Show visible columns specified by the array. If the column is shown the method does nothing.
@@ -1086,7 +1304,7 @@
 			paramType="array" An array of identifiers for the columns. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.
 			paramType="function" optional="true" Specifies a custom function to be called when all columns are shown(optional)
 			*/
-			this._setHiddenMultipleColumns(columns, [], false, callback);
+			this.grid._setHiddenMultipleColumns(columns, [], callback);
 		},
 		_showColumnFromUI: function (column) {
 			var columnKey,
@@ -1342,9 +1560,10 @@
 				hideText = this._getLocaleValue("columnHideText"),
 				columnChooserDisplayText = this._getLocaleValue("columnChooserDisplayText"),
 				featureChooserInstance = this.grid.element.data("igGridFeatureChooser");
-			if (!featureChooserInstance) {
+			if (this._featureChooserInitialized && !featureChooserInstance) {
 				return;
 			}
+			this._featureChooserInitialized = true;
 			this._hidingIconColumnKeys = [];
 			for (i = 0; i < cols.length; i++) {
 				col = cols[ i ];
@@ -1382,6 +1601,15 @@
 						this._hidingIconColumnKeys.push(col.key);
 					}
 				}
+			}
+		},
+		_headerCellRendered: function (event, ui) {
+			/* prevent handling of other grids' events in the case of hierarchical grid */
+			if (ui.owner.element.attr("id") !== this.grid.element.attr("id")) {
+				return;
+			}
+			if (!ui.isMultiColumnHeader && this.renderInFeatureChooser) {
+				this._initFeatureChooser();
 			}
 		},
 		_featureChooserHide: function (event, columnKey) {
@@ -1558,9 +1786,6 @@
 			//prevent handling of other grids' events in the case of hierarchical grid
 			if (ui.owner.element.attr("id") !== this.grid.element.attr("id")) {
 				return;
-			}
-			if (!ui.isMultiColumnHeader && this.renderInFeatureChooser) {
-				this._initFeatureChooser();
 			}
 			this._renderHidingIcons();
 			this._renderColumnChooser();
@@ -2410,6 +2635,10 @@
 			this._renderHiddenColumnIndicators();
 		},
 		_detachEvents: function () {
+			if (this._headerCellRenderedHandler !== null &&
+				this._headerCellRenderedHandler !== undefined) {
+				this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
+			}
 			if (this._headerRenderedHandler !== null &&
 				this._headerRenderedHandler !== undefined) {
 				this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
@@ -2427,8 +2656,11 @@
 			this.grid = gridInstance;
 			this._detachEvents();
 			this._headerRenderedHandler = $.proxy(this._headerRendered, this);
+			this._headerCellRenderedHandler = $.proxy(this._headerCellRendered, this);
 			this._virtualHorizontalScrollHandler = $.proxy(this._virtualHorizontalScroll, this);
 			this._columnsMovedHandler = $.proxy(this._columnsMoved, this);
+			/* register for headerCellRendered	 */
+			this.grid.element.bind("iggridheadercellrendered", this._headerCellRenderedHandler);
 			/* register for headerRendered	 */
 			this.grid.element.bind("iggridheaderrendered", this._headerRenderedHandler);
 			this.grid.element.bind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);

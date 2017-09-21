@@ -40,6 +40,8 @@
 		colVirtualizationDenied: "Установка опции columnVirtualization разрешена только при фиксированной виртуализации.",
 		noColumnsButAutoGenerateTrue: "Опция autoGenerateColumns установлена в false, но таблица не содержит определений колонок. Установите autoGenerateColumns в true или определите колонки программно.",
 		templatingEnabledButNoTemplate: "Опция jQueryTemplating установлена в true, но опция rowTemplate не определена.",
+		expandTooltip: "Развернуть",
+		collapseTooltip: "Свернуть",
 		movingNotAllowedOrIncompatible: "Невозможно переместить колонку. Колонка не найдена или конечный результат несовместим с заданным расположением колонок.",
 		allColumnsHiddenOnInitialization: "Все столбцы сетки не могут быть скрыты. Задайте хотя бы один столбец, который будет отображаться.",
 		virtualizationNotSupportedWithAutoSizeCols: "Для Virtualization требуются конфигурация ширины столбца, отличная от '*'. Следует задать численное значение ширины столбца в пикселях.",
@@ -48,7 +50,9 @@
 		multiRowLayoutColumnError: "Столбец с ключом {key1} не удалось добавить в макет с несколькими строками, поскольку его место в макете было занято столбцом с ключом {key2}.",
 		multiRowLayoutNotComplete: "Макет с несколькими строками не завершен. Определение столбца создает макет с пустыми местами, который невозможно корректно отобразить.",
 		multiRowLayoutMixedWidths: "Смешанные значения ширины (в процентах и пикселах) в макете с несколькими строками не поддерживаются. Определяйте ширину или в пикселах, или в процентах для всех столбцов.",
-		scrollableGridAreaNotVisible: "Области фиксированных верхнего и нижнего колонтитулов превышают доступную высоту сетки. Прокручиваемая область невидима. Установите большую высоту сетки."
+		multiRowLayoutHidingNotSupported: "The multi-row layout does not support hidden columns. Please remove hidden columns from the column definitions.",
+		scrollableGridAreaNotVisible: "Области фиксированных верхнего и нижнего колонтитулов превышают доступную высоту сетки. Прокручиваемая область невидима. Установите большую высоту сетки.",
+		featureNotSupportedWithMRL: "{featureName} is not supported with multi-row layout. Please remove the feature from the features' list."
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};

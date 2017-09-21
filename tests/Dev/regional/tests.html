@@ -14,16 +14,15 @@
 	<script type="text/javascript" src="../../../bower_components/jquery-ui/jquery-ui.js"></script>
 	<script type="text/javascript" src="../../../bower_components/qunit/qunit/qunit.js"></script>
 
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/i18n/infragistics.datasource-en.js"></script>
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/i18n/regional/infragistics.ui.regional-i18n.js"></script>
 
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.datasource.js"></script>
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
@@ -302,6 +301,28 @@
 			
 			ok(summariesMin.children().eq(4).text() == "Min = 1995/06/09");
 			ok(summariesMax.children().eq(4).text() == "Max = 2009/10/30");
+		});
+		test("Test igGrid Filtering editors are not broken when there is no height", 2, function () {
+			createGrid({
+				regional: "de",
+				height: null,
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px" }
+				],
+				features: [
+					{ name: "Filtering", mode: "simple" }
+				]
+			});
+			$("#grid").igGrid("option", "regional", "en");
+			ok($("#grid_container td.ui-iggrid-filtercell[aria-describedby='grid_UnitPrice']")
+			.find("[data-filter-editor='true']").data('igNumericEditor') !== undefined, "The filtering editors are retained");
+			ok($("#grid_container td.ui-iggrid-filtercell[aria-describedby='grid_DateAdded']")
+			.find("[data-filter-editor='true']").data('igDatePicker') !== undefined, "The filtering editors are retained");
+
 		});
 		/*test("Test igGrid regional with simple Filtering", 16, function () {
 			createGrid({

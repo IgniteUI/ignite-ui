@@ -40,6 +40,8 @@
 		colVirtualizationDenied: "columnVirtualization に異なる virtualizationMode 設定を使用してください。virtualizationMode は 'fixed' に設定してください。",
 		noColumnsButAutoGenerateTrue: "autoGenerateColumns は無効で、グリッドに列が定義されていません。autoGenerateColumns を有効にするか、手動的に列を指定してください。",
 		templatingEnabledButNoTemplate: "jQueryTemplating の有効化は、テンプレートを定義してください。テンプレートは rowTemplate オプションで設定してください。",
+		expandTooltip: "行の展開",
+		collapseTooltip: "行の縮小",
 		movingNotAllowedOrIncompatible: "指定した列は移動できません。列が存在し、その終了位置が列のレイアウトを崩さないかを確認してください。",
 		allColumnsHiddenOnInitialization: "すべての列を初期化で非表示にすることはできません。少なくとも 1 列は表示するよう設定してしてください。",
 		virtualizationNotSupportedWithAutoSizeCols: "仮想化には '*' 以外の列幅を設定してください。列幅をピクセル単位の数値で設定してください。",
@@ -48,7 +50,9 @@
 		multiRowLayoutColumnError: "{key1} のキーを持つ列を複数行レイアウトに追加できません。レイアウトの指定した位置に {key2} のキーを持つ列は配置されています。",
 		multiRowLayoutNotComplete: "複数行レイアウトは完了ではありません。列定義は、空スペースを持つレイアウトを作成するため、正しく描画できません。",
 		multiRowLayoutMixedWidths: "混合幅 (パーセンテージおよびピクセル単位) は複数行レイアウトでサポートされていません。すべての列幅をピクセル単位またはパーセンテージで定義してください。 ",
-		scrollableGridAreaNotVisible: "固定ヘッダーおよび固定フッター領域は利用可能なグリッドの高さより大きくなります。スクロール可能な領域が表示されていません。グリッドの高さをより大きく設定してください。"
+		multiRowLayoutHidingNotSupported: "複数行レイアウトは非表示の列をサポートしません。非表示の列を列定義から削除してください。",
+		scrollableGridAreaNotVisible: "固定ヘッダーおよび固定フッター領域は利用可能なグリッドの高さより大きくなります。スクロール可能な領域が表示されていません。グリッドの高さをより大きく設定してください。",
+		featureNotSupportedWithMRL: "{featureName} は複数行レイアウトでサポートされません。機能リストから機能を削除してください。"
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -242,7 +246,7 @@
 
 		$.ig.locale.ja.GridSorting = {
 				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
-				sortedColumnTooltipFormat: '${direction}で並べ替え済み',
+				sortedColumnTooltip: '${direction}で並べ替え済み',
 				unsortedColumnTooltip: '列の並べ替え',
 				ascending: '昇順',
 				descending: '降順',

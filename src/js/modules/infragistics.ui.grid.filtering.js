@@ -115,6 +115,10 @@
 			```
 			*/
 			renderFC: true,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'. Use option [locale.filterSummaryTemplate](ui.iggridfiltering#options:locale.filterSummaryTemplate).
+			*/
+			filterSummaryTemplate: undefined,
 			/*
 				type="linear|none" Type of animations for the column filter dropdowns.
 				linear type="string" The column filtering drop downs are shown with a linear animation.
@@ -306,7 +310,7 @@
 								name : "Filtering",
 								columnSettings : [
 									{
-										columnIndex: 0, 
+										columnIndex: 0,
 										allowFiltering: false
 									}
 								]
@@ -746,6 +750,1426 @@
 				right type="string" The button is rendered on the right.
 			*/
 			filterButtonLocation: "left",
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				List of configurable and localized null texts that will be used for the filter editors. Use option [locale](ui.iggridfiltering#options:locale).
+			*/
+			nullTexts: {
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.*/
+				"startsWith": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"endsWith": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"contains": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"doesNotContain": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"equals": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"doesNotEqual": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"greaterThan": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"lessThan": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"greaterThanOrEqualTo": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"lessThanOrEqualTo": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"on": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"notOn": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"after": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"before": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"thisMonth": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"lastMonth": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"nextMonth": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"thisYear": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"lastYear": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"nextYear": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"empty": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"notEmpty": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"null": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"notNull": undefined
+			},
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns. Use option [locale](ui.iggridfiltering#options:locale).*/
+			labels: {
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				noFilter: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				clear: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				startsWith: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				endsWith: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				contains: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				doesNotContain: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				equals: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				doesNotEqual: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				greaterThan: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				lessThan: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				greaterThanOrEqualTo: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				lessThanOrEqualTo: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				trueLabel: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				falseLabel: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				after: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				before: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				today: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				yesterday: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				thisMonth: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				lastMonth: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				nextMonth: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				thisYear: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				lastYear: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				nextYear: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				on: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				notOn: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				advancedButtonLabel: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				filterDialogCaptionLabel: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				filterDialogConditionLabel1: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				filterDialogConditionLabel2: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				filterDialogOkLabel: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				filterDialogCancelLabel: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				filterDialogAnyLabel: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				filterDialogAllLabel: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				filterDialogAddLabel: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				filterDialogErrorLabel: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				filterSummaryTitleLabel: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				filterDialogClearAllLabel: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				empty: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				notEmpty: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				nullLabel: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				notNull: undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"true": undefined,
+				/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. */
+				"false": undefined
+			},
+			/*@Removed@ type="string"This option has been removed as of 2017.2 Volume release.
+			Custom tooltip template for the filter button, when a filter is applied. Use option [locale.tooltipTemplate](ui.iggridfiltering#options:locale.tooltipTemplate).*/
+			tooltipTemplate: undefined,
+			/*@Removed@ type="string"This option has been removed as of 2017.2 Volume release.
+			Feature chooser text when filter is shown and filter [mode](ui.iggridfiltering#options:mode) is simple. Use option [locale.featureChooserText](ui.iggridfiltering#options:locale.featureChooserText).
+			*/
+			featureChooserText: undefined,
+			/*@Removed@ type="string"This option has been removed as of 2017.2 Volume release.
+			Feature chooser text when filter is hidden and filter [mode](ui.iggridfiltering#options:mode) is simple. Use option [locale.featureChooserTextHide](ui.iggridfiltering#options:locale.featureChooserTextHide).*/
+			featureChooserTextHide: undefined,
+			/*@Removed@ type="string"This option has been removed as of 2017.2 Volume release.
+			Feature chooser text when filter [mode](ui.iggridfiltering#options:mode) is advanced. Use option [locale.featureChooserTextAdvancedFilter](ui.iggridfiltering#options:locale.featureChooserTextAdvancedFilter).*/
+			featureChooserTextAdvancedFilter: undefined,
+			locale: {
+				/* type="string" startsWith null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { startsWithNullText : "Starts With"}
+							}
+						]
+					});
+
+					//Get
+					var startsWithNullText = $(".selector").%%WidgetName%%("option", "locale").startsWithNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {startsWithNullText : "Starts With"});
+				```
+				*/
+				startsWithNullText: undefined,
+				/* type="string" endsWith null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { endsWithNullText : "Ends With"}
+							}
+						]
+					});
+
+					//Get
+					var endsWithNullText = $(".selector").%%WidgetName%%("option", "locale").endsWithNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {endsWithNullText : "Ends With"});
+				```
+				*/
+				endsWithNullText: undefined,
+				/* type="string" contains null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { containsNullText : "Contains"}
+							}
+						]
+					});
+
+					//Get
+					var endsWithNullText = $(".selector").%%WidgetName%%("option", "locale").containsNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {containsNullText : "Contains"});
+				```
+				*/
+				containsNullText: undefined,
+				/* type="string" does not contain null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { doesNotContainNullText : "Doesn't contain"}
+							}
+						]
+					});
+
+					//Get
+					var doesNotContainNullText = $(".selector").%%WidgetName%%("option", "locale").doesNotContainNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {doesNotContainNullText : "Doesn't contain"});
+				```
+				*/
+				doesNotContainNullText: undefined,
+				/* type="string" equals null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { equalsNullText : "Equals"}
+							}
+						]
+					});
+
+					//Get
+					var equalsNullText = $(".selector").%%WidgetName%%("option", "locale").equalsNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {equalsNullText : "Equals"});
+				```
+				*/
+				equalsNullText: undefined,
+				/* type="string" does not equal null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { doesNotEqualNullText : "Equals"}
+							}
+						]
+					});
+
+					//Get
+					var doesNotEqualNullText = $(".selector").%%WidgetName%%("option", "locale").doesNotEqualNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {doesNotEqualNullText : "Equals"});
+				```
+				*/
+				doesNotEqualNullText: undefined,
+				/* type="string" greater than null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { greaterThanNullText : "Greater than"}
+							}
+						]
+					});
+
+					//Get
+					var greaterThanNullText = $(".selector").%%WidgetName%%("option", "locale").greaterThanNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {greaterThanNullText : "Greater than"});
+				```
+				*/
+				greaterThanNullText: undefined,
+				/* type="string" less than null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { lessThanNullText : "Equals"}
+							}
+						]
+					});
+
+					//Get
+					var lessThanNullText = $(".selector").%%WidgetName%%("option", "locale").lessThanNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {lessThanNullText : "Equals"});
+				```
+				*/
+				lessThanNullText: undefined,
+				/* type="string" greater than or equal to null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { greaterThanOrEqualToNullText : "Greater Than or Equals to"}
+							}
+						]
+					});
+
+					//Get
+					var greaterThanOrEqualToNullText = $(".selector").%%WidgetName%%("option", "locale").greaterThanOrEqualToNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {greaterThanOrEqualToNullText : "Greater Than or Equals to"});
+				```
+				*/
+				greaterThanOrEqualToNullText: undefined,
+				/* type="string" less than or equal to null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { lessThanOrEqualToNullText : "Less Than or Equals to"}
+							}
+						]
+					});
+
+					//Get
+					var lessThanOrEqualToNullText = $(".selector").%%WidgetName%%("option", "locale").lessThanOrEqualToNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {lessThanOrEqualToNullText : "Less Than or Equals to"});
+				```
+				*/
+				lessThanOrEqualToNullText: undefined,
+				/* type="string" on null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { onNullText : "On"}
+							}
+						]
+					});
+
+					//Get
+					var onNullText = $(".selector").%%WidgetName%%("option", "locale").onNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {onNullText : "On"});
+				```
+				*/
+				onNullText: undefined,
+				/* type="string" not on null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { notOnNullText : "Not On"}
+							}
+						]
+					});
+
+					//Get
+					var notOnNullText = $(".selector").%%WidgetName%%("option", "locale").notOnNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {notOnNullText : "Not On"});
+				```
+				*/
+				notOnNullText: undefined,
+				/* type="string" after null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { afterNullText : "After"}
+							}
+						]
+					});
+
+					//Get
+					var afterNullText = $(".selector").%%WidgetName%%("option", "locale").afterNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {afterNullText : "After"});
+				```
+				*/
+				afterNullText: undefined,
+				/* type="string" before null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { beforeNullText : "Before"}
+							}
+						]
+					});
+
+					//Get
+					var beforeNullText = $(".selector").%%WidgetName%%("option", "locale").beforeNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {beforeNullText : "Before"});
+				```
+				*/
+				beforeNullText: undefined,
+				/* type="string" empty null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { beforeNullText : "Before"}
+							}
+						]
+					});
+
+					//Get
+					var beforeNullText = $(".selector").%%WidgetName%%("option", "locale").beforeNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {beforeNullText : "Before"});
+				```
+				*/
+				emptyNullText: undefined,
+				/* type="string" not empty null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { notEmptyNullText : "Empty"}
+							}
+						]
+					});
+
+					//Get
+					var notEmptyNullText = $(".selector").%%WidgetName%%("option", "locale").notEmptyNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {notEmptyNullText : "Empty"});
+				```
+				*/
+				notEmptyNullText: undefined,
+				/* type="string" not empty null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { nullNullText : "Null"}
+							}
+						]
+					});
+
+					//Get
+					var nullNullText = $(".selector").%%WidgetName%%("option", "locale").nullNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {nullNullText : "Null"});
+				```
+				*/
+				nullNullText: undefined,
+				/* type="string" not empty null text that will be used for the filter editors.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { notNullNullText : "Not Null"}
+							}
+						]
+					});
+
+					//Get
+					var notNullNullText = $(".selector").%%WidgetName%%("option", "locale").notNullNullText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {notNullNullText : "Not Null"});
+				```
+				*/
+				notNullNullText: undefined,
+				/* type="string" 'Starts with' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { startsWithLabel : "Starts With"}
+							}
+						]
+					});
+
+					//Get
+					var startsWithLabel = $(".selector").%%WidgetName%%("option", "locale").startsWithLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {startsWithLabel : "Starts With"});
+				```
+				*/
+				startsWithLabel: undefined,
+				/* type="string" 'Starts with' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { endsWithLabel : "Starts With"}
+							}
+						]
+					});
+
+					//Get
+					var endsWithLabel = $(".selector").%%WidgetName%%("option", "locale").endsWithLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {endsWithLabel : "Ends With"});
+				```
+				*/
+				endsWithLabel: undefined,
+				/* type="string" 'Contains' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { containsLabel : "Contains"}
+							}
+						]
+					});
+
+					//Get
+					var containsLabel = $(".selector").%%WidgetName%%("option", "locale").containsLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {containsLabel : "Contains"});
+				```
+				*/
+				containsLabel: undefined,
+				/* type="string" 'Does not contain' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { doesNotContainLabel : "Does not contain"}
+							}
+						]
+					});
+
+					//Get
+					var doesNotContainLabel = $(".selector").%%WidgetName%%("option", "locale").doesNotContainLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {doesNotContainLabel : "Does not contain"});
+				```
+				*/
+				doesNotContainLabel: undefined,
+				/* type="string" 'Equals' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { equalsLabel : "Equals"}
+							}
+						]
+					});
+
+					//Get
+					var equalsLabel = $(".selector").%%WidgetName%%("option", "locale").equalsLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {equalsLabel : "Equals"});
+				```
+				*/
+				equalsLabel: undefined,
+				/* type="string" 'Does not Equal' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { doesNotEqualLabel : "Does not Equal"}
+							}
+						]
+					});
+
+					//Get
+					var doesNotEqualLabel = $(".selector").%%WidgetName%%("option", "locale").doesNotEqualLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {doesNotEqualLabel : "Does not Equal"});
+				```
+				*/
+				doesNotEqualLabel: undefined,
+				/* type="string" 'Greater Than' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { greaterThanLabel : "Greater Than"}
+							}
+						]
+					});
+
+					//Get
+					var greaterThanLabel = $(".selector").%%WidgetName%%("option", "locale").greaterThanLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {greaterThanLabel : "Greater Than"});
+				```
+				*/
+				greaterThanLabel: undefined,
+				/* type="string" 'Less Than' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { lessThanLabel : "Less Than"}
+							}
+						]
+					});
+
+					//Get
+					var lessThanLabel = $(".selector").%%WidgetName%%("option", "locale").lessThanLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {lessThanLabel : "Less Than"});
+				```
+				*/
+				lessThanLabel: undefined,
+				/* type="string" 'Greater Than or Equal' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { greaterThanOrEqualToLabel : "Greater Than or Equal"}
+							}
+						]
+					});
+
+					//Get
+					var greaterThanOrEqualToLabel = $(".selector").%%WidgetName%%("option", "locale").greaterThanOrEqualToLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {greaterThanOrEqualToLabel : "Greater Than or Equal"});
+				```
+				*/
+				greaterThanOrEqualToLabel: undefined,
+				/* type="string" 'Less Than or Equal' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { lessThanOrEqualToLabel : "Less Than or Equal"}
+							}
+						]
+					});
+
+					//Get
+					var lessThanOrEqualToLabel = $(".selector").%%WidgetName%%("option", "locale").lessThanOrEqualToLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {lessThanOrEqualToLabel : "Less Than or Equal"});
+				```
+				*/
+				lessThanOrEqualToLabel: undefined,
+				/* type="string" 'True' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { trueLabel : "True"}
+							}
+						]
+					});
+
+					//Get
+					var trueLabel = $(".selector").%%WidgetName%%("option", "locale").trueLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {trueLabel : "True"});
+				```
+				*/
+				trueLabel: undefined,
+				/* type="string" 'False' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { falseLabel : "False"}
+							}
+						]
+					});
+
+					//Get
+					var falseLabel = $(".selector").%%WidgetName%%("option", "locale").falseLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {falseLabel : "False"});
+				```
+				*/
+				falseLabel: undefined,
+				/* type="string" 'After' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { afterLabel : "After"}
+							}
+						]
+					});
+
+					//Get
+					var afterLabel = $(".selector").%%WidgetName%%("option", "locale").afterLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {afterLabel : "After"});
+				```
+				*/
+				afterLabel: undefined,
+				/* type="string" 'Before' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { beforeLabel : "Before"}
+							}
+						]
+					});
+
+					//Get
+					var beforeLabel = $(".selector").%%WidgetName%%("option", "locale").beforeLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {beforeLabel : "Before"});
+				```
+				*/
+				beforeLabel: undefined,
+				/* type="string" 'Today' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { todayLabel : "Today"}
+							}
+						]
+					});
+
+					//Get
+					var todayLabel = $(".selector").%%WidgetName%%("option", "locale").todayLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {todayLabel : "Today"});
+				```
+				*/
+				todayLabel: undefined,
+				/* type="string" 'Yesterday' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { yesterdayLabel : "Yesterday"}
+							}
+						]
+					});
+
+					//Get
+					var yesterdayLabel = $(".selector").%%WidgetName%%("option", "locale").yesterdayLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {yesterdayLabel : "Yesterday"});
+				```
+				*/
+				yesterdayLabel: undefined,
+				/* type="string" 'This Month' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { thisMonthLabel : "This Month"}
+							}
+						]
+					});
+
+					//Get
+					var thisMonthLabel = $(".selector").%%WidgetName%%("option", "locale").thisMonthLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {thisMonthLabel : "This Month"});
+				```
+				*/
+				thisMonthLabel: undefined,
+				/* type="string" 'Last Month' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { lastMonthLabel : "Last Month"}
+							}
+						]
+					});
+
+					//Get
+					var lastMonthLabel = $(".selector").%%WidgetName%%("option", "locale").lastMonthLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {lastMonthLabel : "Last Month"});
+				```
+				*/
+				lastMonthLabel: undefined,
+				/* type="string" 'Next Month' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { nextMonthLabel : "Next Month"}
+							}
+						]
+					});
+
+					//Get
+					var nextMonthLabel = $(".selector").%%WidgetName%%("option", "locale").nextMonthLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {nextMonthLabel : "Next Month"});
+				```
+				*/
+				nextMonthLabel: undefined,
+				/* type="string" 'This Year' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { thisYearLabel : "Next Month"}
+							}
+						]
+					});
+
+					//Get
+					var thisYearLabel = $(".selector").%%WidgetName%%("option", "locale").thisYearLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {thisYearLabel : "Next Month"});
+				```
+				*/
+				thisYearLabel: undefined,
+				/* type="string" 'Last Year' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { lastYearLabel : "Last Year"}
+							}
+						]
+					});
+
+					//Get
+					var lastYearLabel = $(".selector").%%WidgetName%%("option", "locale").lastYearLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {lastYearLabel : "Last Year"});
+				```
+				*/
+				lastYearLabel: undefined,
+				/* type="string" 'Next Year' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { nextYearLabel : "Next Year"}
+							}
+						]
+					});
+
+					//Get
+					var nextYearLabel = $(".selector").%%WidgetName%%("option", "locale").nextYearLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {nextYearLabel : "Next Year"});
+				```
+				*/
+				nextYearLabel: undefined,
+				/* type="string" 'Clear' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { clearLabel : "Clear"}
+							}
+						]
+					});
+
+					//Get
+					var clearLabel = $(".selector").%%WidgetName%%("option", "locale").clearLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {clearLabel : "Clear"});
+				```
+				*/
+				clearLabel: undefined,
+				/* type="string" 'No Filter' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { noFilterLabel : "No Filter"}
+							}
+						]
+					});
+
+					//Get
+					var noFilterLabel = $(".selector").%%WidgetName%%("option", "locale").noFilterLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {noFilterLabel : "No Filter"});
+				```
+				*/
+				noFilterLabel: undefined,
+				/* type="string" 'On' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { onLabel : "On"}
+							}
+						]
+					});
+
+					//Get
+					var onLabel = $(".selector").%%WidgetName%%("option", "locale").onLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {onLabel : "On"});
+				```
+				*/
+				onLabel: undefined,
+				/* type="string" 'Not On' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { notOnLabel : "Not On"}
+							}
+						]
+					});
+
+					//Get
+					var notOnLabel = $(".selector").%%WidgetName%%("option", "locale").notOnLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {notOnLabel : "Not On"});
+				```
+				*/
+				notOnLabel: undefined,
+				/* type="string" 'Advance Button' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { advancedButtonLabel : "Advance Button"}
+							}
+						]
+					});
+
+					//Get
+					var advancedButtonLabel = $(".selector").%%WidgetName%%("option", "locale").advancedButtonLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {advancedButtonLabel : "Advance Button"});
+				```
+				*/
+				advancedButtonLabel: undefined,
+				/* type="string" Specifies the filter dialog caption label.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogCaptionLabel : "Label"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogCaptionLabel = $(".selector").%%WidgetName%%("option", "locale").filterDialogCaptionLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {filterDialogCaptionLabel : "Label"});
+				```
+				*/
+				filterDialogCaptionLabel: undefined,
+				/* type="string" Specifies the filter condition label.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogConditionLabel1 : "Show records matching"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogConditionLabel1 = $(".selector").%%WidgetName%%("option", "locale").filterDialogConditionLabel1;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {filterDialogConditionLabel1 : "Show records matching"});
+				```
+				*/
+				filterDialogConditionLabel1: undefined,
+				/* type="string" Specifies the filter condition label.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogConditionLabel2 : " of the following criteria"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogConditionLabel2 = $(".selector").%%WidgetName%%("option", "locale").filterDialogConditionLabel2;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {filterDialogConditionLabel2 : " of the following criteria"});
+				```
+				*/
+				filterDialogConditionLabel2: undefined,
+				/* type="string" Specifies the filter condition drop-down label.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogConditionDropDownLabel : "Filtering condition"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogConditionDropDownLabel = $(".selector").%%WidgetName%%("option", "locale").filterDialogConditionDropDownLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {filterDialogConditionDropDownLabel : "Filtering condition"});
+				```
+				*/
+				filterDialogConditionDropDownLabel: undefined,
+				/* type="string" Specifies the dialog's Ok button label.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogOkLabel : "Search"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogOkLabel = $(".selector").%%WidgetName%%("option", "locale").filterDialogOkLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {filterDialogOkLabel : "Search"});
+				```
+				*/
+				filterDialogOkLabel: undefined,
+				/* type="string" Specifies the dialog's Cancel button label.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogCancelLabel : "Search"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogCancelLabel = $(".selector").%%WidgetName%%("option", "locale").filterDialogCancelLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {filterDialogCancelLabel : "Search"});
+				```
+				*/
+				filterDialogCancelLabel: undefined,
+				/* type="string" Specifies the Any label for the filtering dialog.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogAnyLabel : "Any"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogAnyLabel = $(".selector").%%WidgetName%%("option", "locale").filterDialogAnyLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {filterDialogAnyLabel : "Any"});
+				```
+				*/
+				filterDialogAnyLabel: undefined,
+				/* type="string" Specifies the All label for the filtering dialog.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogAllLabel : "All"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogAllLabel = $(".selector").%%WidgetName%%("option", "locale").filterDialogAllLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {filterDialogAllLabel : "All"});
+				```
+				*/
+				filterDialogAllLabel: undefined,
+				/* type="string" Specifies the Add button label for the filtering dialog.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogAddLabel : "Add"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogAddLabel = $(".selector").%%WidgetName%%("option", "locale").filterDialogAddLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {filterDialogAddLabel : "Add"});
+				```
+				*/
+				filterDialogAddLabel: undefined,
+				/* type="string" Specifies the Error label for the filtering dialog.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogErrorLabel : "You reached the maximum number of filters supported."}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogErrorLabel = $(".selector").%%WidgetName%%("option", "locale").filterDialogErrorLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {filterDialogErrorLabel : "You reached the maximum number of filters supported."});
+				```
+				*/
+				filterDialogErrorLabel: undefined,
+				/* type="string" Specifies the Close label for the filtering dialog.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogCloseLabel : "Close"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogCloseLabel = $(".selector").%%WidgetName%%("option", "locale").filterDialogCloseLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {filterDialogCloseLabel : "Close"});
+				```
+				*/
+				filterDialogCloseLabel: undefined,
+				/* type="string" Specifies the Filtering summary title.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterSummaryTitleLabel : "Search results"}
+							}
+						]
+					});
+
+					//Get
+					var filterSummaryTitleLabel = $(".selector").%%WidgetName%%("option", "locale").filterSummaryTitleLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {filterSummaryTitleLabel : "Search results"});
+				```
+				*/
+				filterSummaryTitleLabel: undefined,
+				/* type="string" Specifies the summary template for the matching records.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterSummaryTemplate : "${matches} matching records"}
+							}
+						]
+					});
+
+					//Get
+					var filterSummaryTemplate = $(".selector").%%WidgetName%%("option", "locale").filterSummaryTemplate;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {filterSummaryTemplate : "${matches} matching records"});
+				```
+				*/
+				filterSummaryTemplate: undefined,
+				/* type="string" Specifies clear all label in the filter dialog.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogClearAllLabel : "Clear ALL"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogClearAllLabel = $(".selector").%%WidgetName%%("option", "locale").filterDialogClearAllLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {filterDialogClearAllLabel : "Clear ALL"});
+				```
+				*/
+				filterDialogClearAllLabel: undefined,
+				/* type="string" Custom tooltip template for the filter button, when a filter is applied. 
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { tooltipTemplate : "${condition} filter applied"}
+							}
+						]
+					});
+
+					//Get
+					var tooltipTemplate = $(".selector").%%WidgetName%%("option", "locale").tooltipTemplate;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {tooltipTemplate : "${condition} filter applied"});
+				```
+				*/
+				tooltipTemplate: undefined,
+				/* type="string" Feature chooser text when filter is shown and filter [mode](ui.iggridfiltering#options:mode) is simple.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { featureChooserText : "Hide Filter"}
+							}
+						]
+					});
+
+					//Get
+					var featureChooserText = $(".selector").%%WidgetName%%("option", "locale").featureChooserText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {featureChooserText : "Hide Filter"});
+				```
+				*/
+				featureChooserText: undefined,
+				/* type="string" Feature chooser text when filter is hidden and filter [mode](ui.iggridfiltering#options:mode) is simple.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { featureChooserTextHide : "Hide Filter"}
+							}
+						]
+					});
+
+					//Get
+					var featureChooserTextHide = $(".selector").%%WidgetName%%("option", "locale").featureChooserTextHide;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {featureChooserTextHide : "Hide Filter"});
+				```
+				*/
+				featureChooserTextHide: undefined,
+				/* type="string" Feature chooser text when filter [mode](ui.iggridfiltering#options:mode) is advanced.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { featureChooserTextAdvancedFilter : "Advanced Filter"}
+							}
+						]
+					});
+
+					//Get
+					var featureChooserTextAdvancedFilter = $(".selector").%%WidgetName%%("option", "locale").featureChooserTextAdvancedFilter;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {featureChooserTextAdvancedFilter : "Advanced Filter"});
+				```
+				*/
+				featureChooserTextAdvancedFilter: undefined,
+			},
 			/* type="string" Custom template for add condition area in the filter dialog. The default template is "<div><span>${label1}</span><div><select></select></div><span>${label2}</span></div>".
 			```
 			// Initialize
@@ -2417,7 +3841,8 @@
 			for (i = 0; i < this._editors.length || 0; i++) {
 				editor = this._editors[ i ];
 				if (editor.widgetName &&
-					(editor.widgetName === "igDateEditor" || editor.widgetName === "igDatePicker")) {
+					(editor.widgetName === "igDateEditor" || editor.widgetName === "igDatePicker") &&
+					$.contains(document.documentElement, editor.element)) {
 					editor._setOption("displayTimeOffset",
 						this.grid._calcOffsetForCol(
 							null,

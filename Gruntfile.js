@@ -14,7 +14,7 @@ var year = new Date().getFullYear(),
 		// excelTestsDir: "../../../../XPlatform/2017.1/Source/Excel.JS/UnitTests/bin/scripts",
 		// excelFilesDir: "../../../../XPlatform/2017.1/Source/Excel.JS/bin/scripts",
 		// translatorDir: "../../../../Common/Translator/v02/Source/bin/build",
-		currentBuildNumberPrefix: "17.2.20172.",
+		currentBuildNumberPrefix: "17.2.",
 		currentBuildNumberPrefixCI: "2017.2",
 		sourceDir: "Source/ClientUI/",
 		ossDir: "C:/oss/ignite-ui/src"
@@ -67,21 +67,6 @@ module.exports = function (grunt) {
 			}
 		},
 		copy: {
-			coverage: {
-				files: [
-				  { expand: true, src: ['Source/**'], dest: 'tests/coverageReport/', filter: 'isFile' },
-				]
-			},
-			syncFiles: {
-				files: [
-					{
-						expand: true,
-						cwd: "<%= config.ossDir %>",
-						src: ['**'],
-						dest: "<%= config.sourceDir %>"
-					}
-				]
-			},
 			js: {
 				expand: true,
 				cwd: './Source/ClientUI/',
@@ -104,16 +89,33 @@ module.exports = function (grunt) {
 					}
 				},
 			},
-			css: {
+			dvJs: {
 				expand: true,
-				cwd: './modules/igniteui/src/',
-				src: 'css/**/*.*',
+				cwd: './node_modules/@infragistics/ignite-ui-xplatform/',
+				src: 'js/**/*.js',
 				dest: './dist/',
 				options: {
 					process: function (content, srcpath) {
 						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
 					}
-				}
+				},
+			},
+			css: {
+				expand: true,
+				cwd: './modules/igniteui/src/',
+				src: 'css/**',
+				dest: './dist/'
+			},
+			package: {
+				expand: true,
+				src: 'package.json',
+				dest: './dist/'
+			},
+			jsdebug: {
+				expand: true,
+				cwd: './dist/js/',
+				src: '**/*.js',
+				dest: './dist/js/debug/'
 			}
 		},
 		cssmin: {
@@ -312,10 +314,10 @@ module.exports = function (grunt) {
 			}
 		},
 		clean: {
-			all: ["bower_components", "jshint", "jscs", "temp"],
-			results: ["jshint", "jscs"],
-			jshint: ["jshint"],
-			jscs: ["jscs"],
+			all: ["jshint", "jscs", "temp"],
+			results: ["jshint/*", "jscs/*"],
+			jshint: ["jshint/*"],
+			jscs: ["jscs/*"],
 			tests: ["tests/err"],
 			coverageTemp: [],
 			temp: ["instrumentedFiles"],
@@ -528,10 +530,13 @@ module.exports = function (grunt) {
 	        	grunt.task.run("hint:" + control, "cs:" + control, "test:" + control);
 	        }
 	    } else {
-	    	grunt.task.run("hint", "cs", "test", "sendmail");
+	    	grunt.task.run("clean", "hint", "cs", "test", "sendmail");
 		}
 	});
-	grunt.task.registerTask("build", "Combine output files and prepare output", function() {
+	grunt.task.registerTask("build", "Combine output files and prepare output", function(version) {
+		if (version) {
+			buildVersion = version;
+		}
 		grunt.task.run("clean:build");
 		grunt.task.run("copy");
 		grunt.task.run("concat");

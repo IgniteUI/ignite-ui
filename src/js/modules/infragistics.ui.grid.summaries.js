@@ -130,6 +130,36 @@
 			local type="string"	When it is local calculations are made on the client
 			*/
 			type: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Text of the button OK in the summaries dropdown
+			Use option [locale.dialogButtonOKText](ui.iggridsummaries#options:locale.dialogButtonOKText).
+			*/
+			dialogButtonOKText: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Text of the button Cancel in the summaries dropdown
+			Use option [locale.dialogButtonCancelText](ui.iggridsummaries#options:locale.dialogButtonCancelText).
+			*/
+			dialogButtonCancelText: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Get or set text that is shown in the feature chooser dropdown when summaries are hidden
+			Use option [locale.featureChooserText](ui.iggridsummaries#options:locale.featureChooserText).
+			*/
+			featureChooserText: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Get or set text that is shown in the feauture chooser dropdown when summaries are shown
+			Use option [locale.featureChooserTextHide](ui.iggridsummaries#options:locale.featureChooserTextHide).
+			*/
+			featureChooserTextHide: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Empty text template to be shown for empty cells
+			Use option [locale.emptyCellText](ui.iggridsummaries#options:locale.emptyCellText).
+			*/
+			emptyCellText: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Tooltip text for header cell button
+			Use option [locale.summariesHeaderButtonTooltip](ui.iggridsummaries#options:locale.summariesHeaderButtonTooltip).
+			*/
+			summariesHeaderButtonTooltip: null,
 			/* type="okcancelbuttons|onselect" Specifies when calculations are made.
 			```
 				//Initialize
@@ -779,7 +809,138 @@
 				}
 			],
 			/* type="bool" Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid. */
-			inherit: false
+			inherit: false,
+			locale: {
+				/* type="string" Text of the button OK in the summaries dropdown
+				```
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name: "Summaries",
+								locale: {
+									dialogButtonOKText: "New Value"
+								}
+							}
+						]
+					});
+
+					//Get
+					var dialogButtonOKText = $(".selector").igGridSummaries("option", "locale").dialogButtonOKText;
+
+					//Set
+					$(".selector").igGridSummaries("option", "locale", { "dialogButtonOKText": "New Value" });
+				```
+				*/
+				dialogButtonOKText: undefined,
+				/* type="string" Text of the button Cancel in the summaries dropdown
+				```
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name: "Summaries",
+								locale: {
+									dialogButtonCancelText: "New Value"
+								}
+							}
+						]
+					});
+					//Get
+					var dialogButtonCancelText = $(".selector").igGridSummaries("option", "locale").dialogButtonCancelText;
+					//Set
+					$(".selector").igGridSummaries("option", "locale", { "dialogButtonCancelText": "New Value"});
+				```
+				*/
+				dialogButtonCancelText: undefined,
+				/* type="string" Get or set text that is shown in the feature chooser dropdown when summaries are hidden
+				```
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name: "Summaries",
+								locale: {
+									featureChooserText: "New Value"
+								}
+							}
+						]
+					});
+
+					//Get
+					var featureChooserText = $(".selector").igGridSummaries("option", "locale").featureChooserText;
+
+					//Set
+					$(".selector").igGridSummaries("option", "locale", { "featureChooserText": "New Value" });
+				```
+				*/
+				featureChooserText: undefined,
+				/* type="string" Get or set text that is shown in the feauture chooser dropdown when summaries are shown
+				```
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name: "Summaries",
+								locale: {
+									featureChooserTextHide: "Summaries"
+								}
+							}
+						]
+					});
+					//Get
+					var text = $(".selector").igGridSummaries("option", "locale").featureChooserTextHide;
+
+					//Set
+					$(".selector").igGridSummaries("option", "locale", { "featureChooserTextHide": "Summaries" });
+				```
+				*/
+				featureChooserTextHide: undefined,
+				/* type="string" Empty text template to be shown for empty cells
+				```
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name: "Summaries",
+								locale: {
+									emptyCellText: "empty cell"
+								}
+							}
+						]
+					});
+
+					//Get
+					var emptyCellText = $(".selector").igGridSummaries("option", "locale").emptyCellText;
+
+					//Set
+					$(".selector").igGridSummaries("option", "locale", { "emptyCellText": "empty cell" });
+				```
+				*/
+				emptyCellText: undefined,
+				/* type="string" Tooltip text for header cell button
+				```
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name: "Summaries",
+								locale: {
+									summariesHeaderButtonTooltip: "New ToolTip Text"
+								}
+							}
+						]
+					});
+
+					//Get
+					var summariesHeaderButtonTooltip = $(".selector").igGridSummaries("option", "locale").summariesHeaderButtonTooltip;
+
+					//Set
+					$(".selector").igGridSummaries("option", "locale", { "summariesHeaderButtonTooltip": "New ToolTip Text" });
+				```
+				*/
+				summariesHeaderButtonTooltip: undefined
+			}
 		},
 		events: {
 			/* cancel="true" Event fired before drop down is opened for a specific column summary
@@ -1183,6 +1344,7 @@
 			this._customInitMethods = [  ];
 			/* feature chooser data */
 			this._fcData = {};
+			this._isInitFC = false;
 			this._isSummariesRowsHidden = false;
 			this._disallowedSummaries = [  ];
 			$.Widget.prototype._createWidget.apply(this, arguments);
@@ -1673,6 +1835,7 @@
 			this._currentRowShownIcons = null;
 			this._customInitMethods = null;
 			this._fcData = null;
+			this._isInitFC = null;
 			this._isSummariesRowsHidden = null;
 			this._disallowedSummaries = null;
 			this._activeDialog = null;
@@ -1703,6 +1866,9 @@
 			if (this._footerRenderedHandler) {
 				this.grid.element.unbind("iggridfooterrendered", this._footerRenderedHandler);
 			}
+			if (this._headerCellRenderedHandler) {
+				this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
+			}
 			if (this._headerFooterInitHandler) {
 				this.grid.element.unbind("iggridheaderextracellsmodified", this._headerFooterInitHandler);
 			}
@@ -1714,6 +1880,18 @@
 				this.grid.element.unbind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
 			}
 		},
+		_headerCellRendered: function (event, ui) {
+			/* check for which cells should be rendered in feature chooser
+			*/
+			/*prevent handling of other grids' events in the case of hierarchical grid */
+			if (ui.owner.element.attr("id") !== this.grid.element.attr("id")) {
+				return;
+			}
+
+			if (this._isInitFC !== true) {
+				this._initFC();
+			}
+		},
 		_initFC: function () {
 			 /* instantiate feature chooser */
 			/* check whether feature chooser is defined */
@@ -1722,6 +1900,7 @@
 				cs = this.columnSettings,
 				csLength = cs.length,
 				columnKey;
+			this._isInitFC = true;
 			/* instantiate igGridFeatureChooser = if it is defined */
 			fc = this.grid.element.data("igGridFeatureChooser");
 			if (fc !== null &&
@@ -1791,7 +1970,6 @@
 				$colCell,
 				columnKey,
 				gridId = this.grid.element[ 0 ].id;
-			this._initFC();
 			for (i = 0; i < csLength; i++) {
 				if (cs[ i ].allowSummaries === false) {
 					continue;
@@ -4195,12 +4373,14 @@
 			this._detachEvents();
 			this._headerRenderedHandler = $.proxy(this._headerRendered, this);
 			this._footerRenderedHandler = $.proxy(this._footerRendered, this);
+			this._headerCellRenderedHandler = $.proxy(this._headerCellRendered, this);
 			this._headerFooterInitHandler = $.proxy(this._footerInit, this);
 			/* M.H. 12 Oct. 2011 Fix for bug #91580 */
 			this._columnsCollectionModifiedHandler = $.proxy(this._columnsCollectionModified, this);
 			/* M.H. 15 Mar 2013 Fix for bug #136429: Updating Values does not fire updating of summary */
 			this.grid.element.bind("iggridheaderrendered", this._headerRenderedHandler);
 			this.grid.element.bind("iggridfooterrendered", this._footerRenderedHandler);
+			this.grid.element.bind("iggridheadercellrendered", this._headerCellRenderedHandler);
 			this.grid.element.bind("iggridheaderextracellsmodified", this._headerFooterInitHandler);
 			/* M.H. 12 Oct. 2011 Fix for bug #91580 */
 			this.grid.element.bind("iggridcolumnscollectionmodified",

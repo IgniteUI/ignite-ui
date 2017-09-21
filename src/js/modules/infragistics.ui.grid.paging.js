@@ -270,6 +270,421 @@
 			```
 			*/
 			showPageSizeDropDown: true,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Text rendered in front of the page size dropdown, when [showPageSizeDropDown](ui.iggridpaging#options:showPageSizeDropDown) is set to true.
+			Use option [locale.pageSizeDropDownLabel](ui.iggridpaging#options:locale.pageSizeDropDownLabel).
+			*/
+			pageSizeDropDownLabel: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Trailing text for the page size dropdown, when [showPageSizeDropDown](ui.iggridpaging#options:showPageSizeDropDown) is set to true.
+				Use option [locale.pageSizeDropDownTrailingLabel](ui.iggridpaging#options:locale.pageSizeDropDownTrailingLabel).
+			*/
+			pageSizeDropDownTrailingLabel: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Custom pager records label template - in [igTemplating](http://www.igniteui.com/help/igtemplating-overview) style and syntax.
+				Use option [locale.pagerRecordsLabelTemplate](ui.iggridpaging#options:locale.pagerRecordsLabelTemplate).
+			*/
+			pagerRecordsLabelTemplate: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Text for the next page label. Use option [locale.nextPageLabelText](ui.iggridpaging#options:locale.nextPageLabelText).
+			*/
+			nextPageLabelText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Text for the previous page label. Use option [locale.prevPageLabelText](ui.iggridpaging#options:locale.prevPageLabelText).
+			*/
+			prevPageLabelText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Text for the first page label. Use option [locale.firstPageLabelText](ui.iggridpaging#options:locale.firstPageLabelText).
+			*/
+			firstPageLabelText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Text for the last page label. Use option [locale.lastPageLabelText](ui.iggridpaging#options:locale.lastPageLabelText).
+			*/
+			lastPageLabelText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Leading label text for the drop down from where the page index can be switched. Use option [locale.currentPageDropDownLeadingLabel](ui.iggridpaging#options:locale.currentPageDropDownLeadingLabel).
+			*/
+			currentPageDropDownLeadingLabel: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Trailing label text for the drop down from where the page index can be switched. Use option [locale.currentPageDropDownTrailingLabel](ui.iggridpaging#options:locale.currentPageDropDownTrailingLabel).
+			*/
+			currentPageDropDownTrailingLabel: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Tooltip text for the page index drop down. Use option [locale.currentPageDropDownTooltip](ui.iggridpaging#options:locale.currentPageDropDownTooltip).
+			*/
+			currentPageDropDownTooltip: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Tooltip text for the page size drop down. Use option [locale.pageSizeDropDownTooltip](ui.iggridpaging#options:locale.pageSizeDropDownTooltip).
+			*/
+			pageSizeDropDownTooltip: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Tooltip text for the pager records label. Use option [locale.pagerRecordsLabelTooltip](ui.iggridpaging#options:locale.pagerRecordsLabelTooltip).
+			*/
+			pagerRecordsLabelTooltip: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Tooltip text for the previous page button. Use option [locale.prevPageTooltip](ui.iggridpaging#options:locale.prevPageTooltip).
+			*/
+			prevPageTooltip: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Tooltip text for the next page button. Use option [locale.nextPageTooltip](ui.iggridpaging#options:locale.nextPageTooltip).
+			*/
+			nextPageTooltip: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Tooltip text for the first page button. Use option [locale.firstPageTooltip](ui.iggridpaging#options:locale.firstPageTooltip).
+			*/
+			firstPageTooltip: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Tooltip text for the last page button. Use option [locale.lastPageTooltip](ui.iggridpaging#options:locale.lastPageTooltip).
+			*/
+			lastPageTooltip: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Tooltip text templates of buttons that navigate to a particular page. The format string follows the [igTemplating](http://www.igniteui.com/help/igtemplating-overview) style and syntax. See also the [pageCountLimit](ui.iggridpaging#options:pageCountLimit) option.
+				Use option [locale.pageTooltipFormat](ui.iggridpaging#options:locale.pageTooltipFormat).
+			*/
+			pageTooltipFormat: undefined,
+			locale: {
+				/* type="string" Text rendered in front of the page size dropdown, when [showPageSizeDropDown](ui.iggridpaging#options:showPageSizeDropDown) is set to true.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							pageSizeDropDownLabel: "Show "
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").pageSizeDropDownLabel;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { pageSizeDropDownLabel: "Show " });
+				```
+				*/
+				pageSizeDropDownLabel: undefined,
+				/* type="string" Trailing text for the page size dropdown, when [showPageSizeDropDown](ui.iggridpaging#options:showPageSizeDropDown) is set to true.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							pageSizeDropDownTrailingLabel: "Show "
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").pageSizeDropDownTrailingLabel;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { pageSizeDropDownTrailingLabel: "Show " });
+				```
+				*/
+				pageSizeDropDownTrailingLabel: undefined,
+				/* type="string" Text for the next page label.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							nextPageLabelText: "Next "
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").nextPageLabelText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { nextPageLabelText: "Next " });
+				```
+				*/
+				nextPageLabelText: undefined,
+				/* type="string" Text for the previous page label.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							prevPageLabelText: "Previous "
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").prevPageLabelText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { prevPageLabelText: "Previous " });
+				```
+				*/
+				prevPageLabelText: undefined,
+				/* type="string" Text for the first page label.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							firstPageLabelText: "First "
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").firstPageLabelText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { firstPageLabelText: "First " });
+				```
+				*/
+				firstPageLabelText: undefined,
+				/* type="string" Text for the last page label.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							lastPageLabelText: "Last "
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").lastPageLabelText;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { lastPageLabelText: "Last " });
+				```
+				*/
+				lastPageLabelText: undefined,
+				/* type="string" Leading label text for the drop down from where the page index can be switched.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							currentPageDropDownLeadingLabel: "Current Page"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").currentPageDropDownLeadingLabel;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { currentPageDropDownLeadingLabel: "Current Page" });
+				```
+				*/
+				currentPageDropDownLeadingLabel: undefined,
+				/* type="string" Trailing label text for the drop down from where the page index can be switched.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							currentPageDropDownTrailingLabel: "Pages"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").currentPageDropDownTrailingLabel;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { currentPageDropDownTrailingLabel: "Pages" });
+				```
+				*/
+				currentPageDropDownTrailingLabel: undefined,
+				/* type="string" Tooltip text for the page index drop down.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							currentPageDropDownTooltip: "Choose Page"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").currentPageDropDownTooltip;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { currentPageDropDownTooltip: "Choose Page" });
+				```
+				*/
+				currentPageDropDownTooltip: undefined,
+				/* type="string" Tooltip text for the page size drop down.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							pageSizeDropDownTooltip: "Choose page size"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").pageSizeDropDownTooltip;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { pageSizeDropDownTooltip: "Choose page size" });
+				```
+				*/
+				pageSizeDropDownTooltip: undefined,
+				/* type="string" Tooltip text for the pager records label.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							pagerRecordsLabelTooltip: "Current records"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").pagerRecordsLabelTooltip;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { pagerRecordsLabelTooltip: "Current records" });
+				```
+				*/
+				pagerRecordsLabelTooltip: undefined,
+				/* type="string" Tooltip text for the previous page button.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							prevPageTooltip: "Go to previous page"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").prevPageTooltip;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { prevPageTooltip: "Go to previous page" });
+				```
+				*/
+				prevPageTooltip: undefined,
+				/* type="string" Tooltip text for the next page button.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							pageTooltipFormat: "Go to next page"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").pageTooltipFormat;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { pageTooltipFormat: "Go to next page" });
+				```
+				*/
+				nextPageTooltip: undefined,
+				/* type="string" Tooltip text for the first page button.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							firstPageTooltip: "Go to first page"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").firstPageTooltip;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { firstPageTooltip: "Go to first page" });
+				```
+				*/
+				firstPageTooltip: undefined,
+				/* type="string" Tooltip text for the last page button.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							lastPageTooltip: "Go to last page"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").lastPageTooltip;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { lastPageTooltip: "Go to last page" });
+				```
+				*/
+				lastPageTooltip: undefined,
+				/* type="string" Tooltip text templates of buttons that navigate to a particular page. The format string follows the [igTemplating](http://www.igniteui.com/help/igtemplating-overview) style and syntax.
+				See also the [pageCountLimit](ui.iggridpaging#options:pageCountLimit) option.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							pageTooltipFormat: "Page ${index}"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").pageTooltipFormat;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { pageTooltipFormat: "Page ${index}" });
+				```
+				*/
+				pageTooltipFormat: undefined,
+				/* type="string" Custom pager records label template - in [igTemplating](http://www.igniteui.com/help/igtemplating-overview) style and syntax.
+				```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features: [{
+						name: "Paging",
+						locale: {
+							pagerRecordsLabelTemplate: "From ${startRecord} to ${endRecord} of ${recordCount}"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").%%WidgetName%%("option", "locale").pagerRecordsLabelTemplate;
+
+				//	Set
+				$(".selector").%%WidgetName%%("option", "locale", { pagerRecordsLabelTemplate: "From ${startRecord} to ${endRecord} of ${recordCount}" });
+				```
+				*/
+				pagerRecordsLabelTemplate: undefined
+			},
 			/* type="above|inpager" Page size dropdown location, when [showPageSizeDropDown](ui.iggridpaging#options:showPageSizeDropDown) is set to true. Can be rendered above the grid header or inside the pager, next to the page links.
 			```
 				// Initialize
@@ -732,9 +1147,9 @@
 		changeLocale: function () {
 			this._changeLocaleForPager();
 			/* change locale for container which holds drop down(which changes page size)*/
-			$.ui.igWidget.prototype.changeLocale.call(this,
-					this.grid.container()
+			this._super(this.grid.container()
 							.find("[data-pagesize-dd-container='" + this.grid.id() + "']"));
+			this._superApply(arguments);
 		},
 		_registerWidget: $.noop,
 		_unregisterWidget: $.noop,
@@ -1140,7 +1555,11 @@
 			if (this.options.type === "remote") {
 				return;
 			}
-			this.pageIndex(this.options.currentPageIndex);
+			if (this.options.currentPageIndex > this.grid.dataSource.pageCount() - 1) {
+				this.pageIndex(this.grid.dataSource.pageCount() - 1);
+			} else {
+				this.pageIndex(this.options.currentPageIndex);
+			}
 			return true;
 		},
 		_plabel: function () {

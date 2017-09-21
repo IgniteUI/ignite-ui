@@ -40,6 +40,8 @@
 		colVirtualizationDenied: "columnVirtualization est applicable à la virtualisation fixe uniquement",
 		noColumnsButAutoGenerateTrue: "L'option autoGenerateColumns est définie sur faux, mais aucune colonne du tableau n'est définie. Définissez l'option autoGenerateColumns sur vrai ou spécifiez des colonnes manuellement",
 		templatingEnabledButNoTemplate: "L'option jQueryTemplating est définie sur vrai, mais aucun rowTemplate n'est défini.",
+		expandTooltip: "Étendre la ligne",
+		collapseTooltip: "Réduire la ligne",
 		movingNotAllowedOrIncompatible: "Impossible de déplacer la colonne demandée. La colonne n'a pas été trouvée ou le résultat n'était pas compatible avec la disposition des colonnes.",
 		allColumnsHiddenOnInitialization: "Impossible de masquer toutes les colonnes de la grille. Veuillez définir au moins une des colonnes à afficher.",
 		virtualizationNotSupportedWithAutoSizeCols: "La virtualisation nécessite une configuration de largeur de colonne différente de ’*’. La largeur de colonne doit être définie avec un nombre de pixels.",
@@ -48,7 +50,9 @@
 		multiRowLayoutColumnError: "La colonne avec la touche {key1} n’a pas pu être ajoutée à la mise en page à lignes multiples car son emplacement dans la mise en page est déjà occupé par la colonne avec la touche {key2}.",
 		multiRowLayoutNotComplete: "La mise en page à lignes multiples est incomplète. La définition de colonne crée une mise en page contenant des espaces vides et qui ne peut pas s’afficher correctement.",
 		multiRowLayoutMixedWidths: "Les largeurs mixtes (pourcentage et pixels) ne sont pas prises en charge pour la mise en page à lignes multiples. Configurez l’ensemble des largeurs de colonne soit en pixels, soit en pourcentage. ",
-		scrollableGridAreaNotVisible: "Les zones d’en-tête et de pied de page fixes sont supérieures à la hauteur de grille disponible. La zone de défilement n’est pas visible. Configurez une plus grande hauteur de grille."
+		multiRowLayoutHidingNotSupported: "The multi-row layout does not support hidden columns. Please remove hidden columns from the column definitions.",
+		scrollableGridAreaNotVisible: "Les zones d’en-tête et de pied de page fixes sont supérieures à la hauteur de grille disponible. La zone de défilement n’est pas visible. Configurez une plus grande hauteur de grille.",
+			featureNotSupportedWithMRL: "{featureName} is not supported with multi-row layout. Please remove the feature from the features' list."
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};

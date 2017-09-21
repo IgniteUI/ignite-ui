@@ -176,6 +176,19 @@
 			breadcrumb type="string" Renders a read-only breadcrumb trail representing the full path through all ancestors
 			*/
 			contextRowMode: "none",
+			/* @Removed@ type="string"
+				This option has been deprecated as of the 2017.2 Volume release.
+				Sets/gets the text message shown while loading content of the context row(while processing breadcrumb/immediate parent row). It is set via $.html(). If set to null loading message is not shown.
+				Use option [locale.contextRowLoadingText](ui.igtreegridpaging#options:locale.contextRowLoadingText)
+
+			*/
+			contextRowLoadingText: null,
+			/* @Removed@ type="string"
+				This option has been deprecated as of the 2017.2 Volume release.
+				Sets/gets the content of the context row when the first record in the page is root(hasn't ancestors) record. It is set via $.html()
+				Use option [locale.contextRowRootText](ui.igtreegridpaging#options:locale.contextRowRootText)
+			*/
+			contextRowRootText: null,
 			/* type="string" Sets/gets the column key of ancestor to be shown in the breadcrumb trail. It is used only when contextRowMode is breadcrumb
 			```
 				//Initialize
@@ -247,7 +260,55 @@
 				$(".selector").%%WidgetName%%("option", "renderContextRowFunc", contextRowFunc);
 			```
 			*/
-			renderContextRowFunc: null
+			renderContextRowFunc: null,
+			locale: {
+				/* type="string" Sets/gets the text message shown while loading content of the context row(while processing breadcrumb/immediate parent row). It is set via $.html(). If set to null loading message is not shown.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features : [
+							{
+								name : "Paging",
+								contextRowMode: "breadcrumb",
+								locale: {
+									contextRowLoadingText:"Loading context row"
+								}
+							}
+						]
+					});
+
+					//Get
+					var loadingText = $(".selector").%%WidgetName%%("option", "locale").contextRowLoadingText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", { "contextRowLoadingText": "Loading context row"} );
+				```
+				*/
+				contextRowLoadingText: undefined,
+				/* type="string" Sets/gets the content of the context row when the first record in the page is root(hasn't ancestors) record. It is set via $.html()
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features : [
+							{
+								name : "Paging",
+								contextRowMode: 'breadcrumb',
+								locale: {
+									contextRowRootText: "First page"
+								}
+							}
+						]
+					});
+
+					//Get
+					var rootText = $(".selector").%%WidgetName%%("option", "locale").contextRowRootText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", { "contextRowRootText": "First page" });
+				```
+				*/
+				contextRowRootText: undefined
+			}
 		},
 		_create: function () {
 			this.element.data(
@@ -259,6 +320,7 @@
 		/* change locale */
 		changeLocale: function () {
 			this._super(this.grid.container().find("[data-treegrid-contextrow-content]"));
+			this._renderContextRow(this.options.contextRowMode);
 		},
 		/* //change locale */
 		/* M.H. 26 June 2015 Fix for bug 201835: When filtering and paging are enabled for TreeGrid and filter and after that change the page pager label is not correct */
@@ -275,7 +337,7 @@
 				$(".selector").igTreeGridPaging("destroy");
 			```
 			*/
-			$.ui.igGridPaging.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGridPaging.prototype.widgetName);
 		},
 		_dataRendered: function () {

@@ -57,7 +57,7 @@
 			$(".selector").%%WidgetName%%("destroy");
 		```
 		*/
-			$.ui.igGridColumnMoving.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGridColumnMoving.prototype.widgetName);
 		},
 		_injectGrid: function (grid, isRebind) {
@@ -76,7 +76,6 @@
 				if (this.grid.element.data("igTreeGridSorting")) {
 					this.grid.element.data("igTreeGridSorting")._initDefaultSettings();
 				}
-				this.grid._fireInternalEvent("_dataRendered");
 			}
 			if (!this._gridReady()) {
 				setTimeout(function () {

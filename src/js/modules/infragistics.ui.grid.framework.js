@@ -2220,13 +2220,13 @@
 			if (!dataRecords.length) {
 				return;
 			}
+			this._setOptionsForFeatures({
+				regional: this.options.regional
+			});
 			this._getAllFormattedColumns()
 				.forEach(function (column) {
 				this._renderColumnData(column.key, dataRecords);
 			}, this);
-			this._setOptionsForFeatures({
-				regional: this.options.regional
-			});
 		},
 		_changeLanguage: function (language) {
 			this.options.language = language;
@@ -3507,8 +3507,8 @@
 			for (x = col.rowIndex; x <= totalHeight; x++) {
 				for (y = col.columnIndex; y <= totalWidth; y++) {
 					if (t[ x ][ y ]) {
-						throw new Error($.ig.Grid.locale
-							.multiRowLayoutColumnError.replace("{key1}", col.key).replace("{key2}", t[ x ][ y ]));
+						throw new Error(this._getLocaleValue("multiRowLayoutColumnError")
+							.replace("{key1}", col.key).replace("{key2}", t[ x ][ y ]));
 					}
 					t[ x ][ y ] = col.key;
 				}
@@ -4603,7 +4603,7 @@
 				paramType="object" The data row JavaScript object.
 				paramType="string" optional="true" Identifier/key of row. If missing, then number of rows in grid is used.
 			*/
-			var tbody = this.element.children("tbody"), index, row, self = this,
+			var tbody = this.element.children("tbody"), index, self = this,
 				virt = this.options.virtualization === true ||
 				this.options.rowVirtualization === true,
 				fv = this.options.virtualizationMode === "fixed";
@@ -4624,12 +4624,10 @@
 				rendering of regular and templated records. */
 				MSApp.execUnsafeLocalFunction(function () {
 					if (self._isMultiRowGrid()) {
-						row = self._renderRecordFromLayout(rec, Math.floor(index / self._rlp.length));
+						tbody.append(self._renderRecordFromLayout(rec, Math.floor(index / self._rlp.length)));
 					} else {
-						row = self._renderRecord(rec, index);
+						tbody.append(self._renderRecord(rec, index));
 					}
-					tbody.append(row);
-					self._fireInternalEvent("_rowAdded", row);
 				});
 
 			}
@@ -5343,6 +5341,14 @@
 						//Column virtualization will not work when grid width is defined in percentage units
 						throw new Error(
 							this._getLocaleValue("columnVirtualizationNotSupportedWithPercentageWidth")
+						);
+					}
+					if (this._isMultiRowGrid() &&
+						(this.options.virtualization === true || this.options.rowVirtualization === true) &&
+						this.options.virtualizationMode !== "continuous") {
+						throw new Error(
+							this._getLocaleValue("featureNotSupportedWithMRL")
+							.replace("{featureName}", "Fixed Virtualization")
 						);
 					}
 					this._createVirtualGrid();
@@ -7299,19 +7305,34 @@
 				paramType="number|string" An identifier for the column. If a number is provided it will be used as a column index. If a string is provided it will be used as a column key.
 				paramType="function" Specifies a custom function to be called when the column is shown(optional)
 			*/
-			var grid = this;
+			var grid = this, i, colToShow, len, arrIds = [];
 			this._loadingIndicator.show();
 			if (!this._isShowingAllowed([ column ])) {
 				return false;
 			}
-			setTimeout(function () {
-				var col;
-				col = grid._setHidden(column, false);
-				grid._loadingIndicator.hide();
-				if (callback) {
-					$.ig.util.invokeCallback(callback, [ [ col ], false ]);
+			if (this.isGroupHeader(column)) {
+				//MCH
+				colToShow = grid._getMultiHeaderColumnById(column);
+				if (colToShow === null) {
+					return;
 				}
-			}, 0);
+				len = colToShow.children.length;
+				for (i = 0; i < len; i++) {
+					arrIds.push(colToShow.children[ i ].key);
+				}
+				this._setHiddenMultipleColumns(arrIds, [], callback);
+				colToShow.hidden = false;
+				colToShow.colspan = len;
+			} else {
+				setTimeout(function () {
+					var col;
+					col = grid._setHidden(column, false);
+					grid._loadingIndicator.hide();
+					if (callback) {
+						$.ig.util.invokeCallback(callback, [ [ col ], false ]);
+					}
+				}, 0);
+			}
 			return true;
 		},
 		hideColumn: function (column, callback) {
@@ -7324,7 +7345,8 @@
 				paramType="number|string" An identifier for the column. If a number is provided it will be used as a column index else if a string is provided it will be used as a column key.
 				paramType="function" Specifies a custom function to be called when the column is hidden(optional)
 			*/
-			var grid = this;
+			var grid = this, i, colToHide, len, arrIds = [];
+
 			if (!this._isHidingAllowed([ column ])) {
 				return false;
 			}
@@ -7335,15 +7357,77 @@
 				return false;
 			}
 			this._loadingIndicator.show();
+			if (this.isGroupHeader(column)) {
+				//MCH
+				colToHide = grid._getMultiHeaderColumnById(column);
+				if (colToHide === null) {
+					return;
+				}
+				len = colToHide.children.length;
+				for (i = 0; i < len; i++) {
+					arrIds.push(colToHide.children[ i ].key);
+				}
+				this._setHiddenMultipleColumns([], arrIds, callback);
+				colToHide.hidden = true;
+				colToHide.colspan = 0;
+			} else {
+				setTimeout(function () {
+					var col;
+					col = grid._setHidden(column, true);
+					grid._loadingIndicator.hide();
+					if (callback) {
+						$.ig.util.invokeCallback(callback, [ [ col ], true ]);
+					}
+				}, 0);
+			}
+			return true;
+		},
+		_setHiddenMultipleColumns: function (columnsToShow, columnsToHide, callback) {
+			/* first it should be processed columnsToShow then columnsToHide */
+			/* if columnsToHide is processed first then it will not be hidden all of them, because it will not hide the column because it will be shown at least 1 column */
+			var grid = this,
+				columnKey,
+				columnIndex;
+			grid._loadingIndicator.show();
 			setTimeout(function () {
-				var col;
-				col = grid._setHidden(column, true);
+				var i, column, cols = [], c;
+				for (i = 0; i < columnsToShow.length; i++) {
+					column = columnsToShow[ i ];
+					if (typeof column === "number") {
+						columnIndex = column;
+					} else {
+						columnKey = column;
+					}
+					c = grid._setHidden(column, false);
+					if (c) {
+						cols.push(c);
+					}
+				}
+				for (i = 0; i < columnsToHide.length; i++) {
+					column = columnsToHide[ i ];
+					if (grid._visibleColumns().length === 1) {
+						/* hiding the last column through the UI should be forbidden */
+						break;
+					}
+					if (typeof column === "number") {
+						columnIndex = column;
+					} else {
+						columnKey = column;
+					}
+					c = grid._setHidden(column, true);
+					if (c) {
+						cols.push(c);
+					}
+				}
+				/* M.H. 24 Nov 2015 Fix for bug 206738: Length of the data rows when hiding a multicolumn header in igGrid does not get updated in Mozilla Firefox */
+				if (!grid._allColumnWidthsInPixels && $.ig.util.isFF) {
+					grid._refreshUI();
+				}
 				grid._loadingIndicator.hide();
 				if (callback) {
-					$.ig.util.invokeCallback(callback, [ [ col ], true ]);
+					$.ig.util.invokeCallback(callback, [ cols, columnsToShow.length === 0 ]);
 				}
 			}, 0);
-			return true;
 		},
 		_setHidden: function (column, hidden) {
 			var col, applied = false;
@@ -9045,7 +9129,7 @@
 			}
 			$table = column.fixed ? $("#" + this.id() + "_fixed") : this.element;
 			hasTemplate = column.template && column.template.length > 0;
-			$tds = this._getCellsByColKey($table, key);
+			$tds = this._getCellsByColKey($table.find("tbody"), key);
 			$tds.slice(0, data.length)
 				.each(function (index) {
 				var record = data[ index ], html;
@@ -9379,6 +9463,10 @@
 					this._initializeHeights();
 				}
 				if (this._initialHiddenColumns !== undefined && this._initialHiddenColumns.length > 0) {
+					if (this._isMultiRowGrid()) {
+						/*not supported scenario*/
+						throw new Error(this._getLocaleValue("multiRowLayoutHidingNotSupported"));
+					}
 					this._setHiddenColumns(this._initialHiddenColumns, true, true);
 					/* M.H. 18 July 2012 Fix for bug #113972 */
 					if (this._initialHiddenCells !== undefined && this._initialHiddenCells.length > 0) {
@@ -10007,7 +10095,7 @@
 			if (_hovTR !== tr) {
 				// A.T. data-container=true => child row container. don't hover such rows.
 				if (_hovTR && $(_hovTR).attr("data-container") !== "true") {
-					$("td", _hovTR).removeClass(css);
+					$("td,th", _hovTR).removeClass(css);
 				}
 				/* I.I. bug fix for 100872 (if virtualization is on for child grid,
 				hovering the scroller should not hover all the child grid"s tds */
@@ -10017,7 +10105,7 @@
 					topmostGrid = this.element.closest(".ui-iggrid-root").data("igGrid") || this;
 					tr = $tr.add($tr.siblings("[data-id='" + $tr.attr("data-id") + "']"));
 					if (!topmostGrid._cancelHoveringEffects) {
-						$("td", tr).addClass(css);
+						$("td,th", tr).addClass(css);
 					}
 				}
 				_hovTR = tr;
@@ -10026,7 +10114,7 @@
 		_mouseleaveTr: function () {
 			var css = "ui-state-hover";
 			if (_hovTR) {
-				$("td", _hovTR).removeClass(css);
+				$("td,th", _hovTR).removeClass(css);
 				_hovTR = null;
 			}
 		},
@@ -11948,7 +12036,7 @@
 					displayStyle,
 					col.headerText,
 					this.options.tabIndex,
-					$.ig.regional[ col.regional || this.options.regional ]
+					col.regional || this.options.regional
 				);
 			}
 			/* L.A. 24 October 2012 - Fixing bug #125387 Boolean value
@@ -12022,6 +12110,12 @@
 			}
 		},
 		_initFeature: function (featureObject) {
+			var widget, featureNotSupportedWithMrl = [
+				"Hiding", "ColumnMoving", "GroupBy",
+				"CellMerging", "AppendRowsOnDemand", "MultiColumnHeaders",
+				"ColumnFixing", "Resizing", "Responsive", "RowSelectors",
+				"Selection", "Summaries", "Tooltips" ];
+
 			if (!featureObject) {
 				return;
 			}
@@ -12029,7 +12123,15 @@
 			if (featureObject.name === undefined) {
 				return;
 			}
-			var widget = "igGrid" + featureObject.name;
+
+			if (this._isMultiRowGrid() &&
+				featureNotSupportedWithMrl.indexOf(featureObject.name) > -1) {
+				throw new Error(
+					this._getLocaleValue("featureNotSupportedWithMRL")
+					.replace("{featureName}", featureObject.name)
+				);
+			}
+			widget = "igGrid" + featureObject.name;
 			/* validate widget */
 			if ($.type(this.element[ widget ]) !== "function") {
 				throw new Error(this._getLocaleValue("noSuchWidget").replace("{featureName}", widget));

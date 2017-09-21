@@ -40,6 +40,8 @@
 			colVirtualizationDenied: "columnVirtualization solo es aplicable a la virtualización fija",
 			noColumnsButAutoGenerateTrue: "autoGenerateColumns está establecido como Falso, pero no hay columnas definidas en la cuadrícula. Establezca autoGenerateColumns como Verdadero o especifique las columnas manualmente",
 			templatingEnabledButNoTemplate: "jQueryTemplating está establecido como Verdadero, pero no se ha definido ninguna rowTemplate.",
+			expandTooltip: "Expandir fila",
+			collapseTooltip: "Contraer fila",
 			movingNotAllowedOrIncompatible: "No se ha podido desplazar la columna deseada. No se ha encontrado la columna o el resultado no era compatible con el diseño de columna.",
 			allColumnsHiddenOnInitialization: "No es posible ocultar todas las columnas de cuadrícula. Permita que se muestre al menos una de las columnas.",
 			virtualizationNotSupportedWithAutoSizeCols: "Virtualization requiere una configuración de ancho de columna diferente de '*'. El ancho de columna debe ajustarse como una cantidad en píxeles.",
@@ -48,7 +50,9 @@
 			multiRowLayoutColumnError: "No se ha podido añadir la columna con la clave: {key1} a la disposición de renglón múltiple debido a que su lugar en la disposición ya está ocupado por la columna con la clave: {key2}.",
 			multiRowLayoutNotComplete: "La disposición de renglón múltiple no se ha completado. La definición de columna crea una disposición con espacios vacíos y no se puede representar correctamente.",
 			multiRowLayoutMixedWidths: "Las anchuras mixtas (porcentaje y píxeles) no son compatibles en la disposición de renglón múltiple. Defina todos los anchos de columna en píxeles o porcentajes.",
-			scrollableGridAreaNotVisible: "Las áreas fijas de encabezado y pie de página son más grandes que la altura disponible de la cuadrícula. El área desplegable no es visible. Configure una altura de cuadrícula más grande."
+			multiRowLayoutHidingNotSupported: "The multi-row layout does not support hidden columns. Please remove hidden columns from the column definitions.",
+			scrollableGridAreaNotVisible: "Las áreas fijas de encabezado y pie de página son más grandes que la altura disponible de la cuadrícula. El área desplegable no es visible. Configure una altura de cuadrícula más grande.",
+			featureNotSupportedWithMRL: "{featureName} is not supported with multi-row layout. Please remove the feature from the features' list."
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -246,7 +250,6 @@
 			optionChangeNotSupported: "{optionName} no se puede editar tras la inicialización. Su valor debe establecerse durante la inicialización.",
 			sortedColumnTooltip: 'ordenado ${direction}',
 			unsortedColumnTooltip: 'haga clic para ordenar la columna',
-			sortedColumnTooltip: 'Unsort column',
 			ascending: 'ascendente',
 			descending: 'descendente',
 			modalDialogSortByButtonText: 'ordenar por',

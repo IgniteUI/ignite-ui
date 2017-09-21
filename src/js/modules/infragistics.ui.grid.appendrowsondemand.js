@@ -159,7 +159,33 @@
 			auto type="string" new record will be appended to the grid while the user scrolls the scrollbar
 			button type="string" a button will be rendered at the bottom of the grid. The user should press it to load more rows
 			*/
-			loadTrigger: "auto"
+			loadTrigger: "auto",
+		    /* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+            Specifies caption text for the "load more data" button. Use option [locale.loadMoreDataButtonText](ui.iggridappendrowsondemand#options:locale.loadMoreDataButtonText).
+            */
+			loadMoreDataButtonText: undefined,
+			locale: {
+			    /* type="string"  Specifies caption text for the "load more data" button.
+                ```
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "AppendRowsOnDemand",
+                            locale: { loadMoreDataButtonText : "Load next chunk"}
+						}
+					]
+				});
+
+				//Get
+				var loadMoreDataButtonText = $(".selector").igGridAppendRowsOnDemand("option", "locale").loadMoreDataButtonText;
+
+                //Set
+                $(".selector").igGridAppendRowsOnDemand("option", "locale", {loadMoreDataButtonText : "Load next chunk"});
+			    ```
+                */
+			    loadMoreDataButtonText: undefined
+			}
 		},
 		events: {
 			/* cancel="true" Event fired before the rows are requested from the remote endpoint.
@@ -386,7 +412,7 @@
 			/* options that are supported:
 			 start by throwing an error for the options that aren't supported */
 			if (key === "defaultChunkIndex") {
-				throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", key));
+				throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
 			}
 			if (key === "currentChunkIndex" || key === "chunkSize") {
 				this._keepCurrentChunkIndex = true;

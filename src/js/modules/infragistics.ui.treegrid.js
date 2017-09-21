@@ -95,6 +95,16 @@
 			```
 			*/
 			showExpansionIndicator: true,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the expansion indicator tooltip text.
+			Use option [locale.expandTooltipText](ui.igtreegrid#options:locale.expandTooltipText).
+			*/
+			expandTooltipText: null,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies the collapse indicator tooltip text.
+			Use option [locale.collapseTooltipText](ui.igtreegrid#options:locale.collapseTooltipText).
+			*/
+			collapseTooltipText: null,
 			/* type="string" Unique identifier used in a self-referencing flat data source. Used with primaryKey to create a relationship among flat data sources.
 			```
 				//Initialize
@@ -293,6 +303,37 @@
 				```
 				*/
 				initialFlatDataView: false
+			},
+			locale: {
+				/* type="string" Specifies the expansion indicator tooltip text.
+				```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						locale: {
+							expandTooltipText : "Click here to expand the row"
+						}
+					});
+
+					//Get
+					var collapseTooltip = $(".selector").%%WidgetName%%("option", "locale").expandTooltipText;
+				```
+				*/
+				expandTooltipText: undefined,
+				/* type="string" Specifies the collapse indicator tooltip text.
+				```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						locale: {
+							collapseTooltip : "Click here to collapse the row"
+						}
+					});
+
+					//Get
+					var collapseTooltip = $(".selector").%%WidgetName%%("option", "locale").collapseTooltipText;
+				```
+				*/
+				collapseTooltipText: undefined
+			}
 			},
 			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
 			restSettings: {}
@@ -1839,6 +1880,7 @@
 				if (this.element.data(widgetTreeGrid)) {
 					this.element[ widgetTreeGrid ]("destroy");
 				}
+				featureObject.language = this.options.language;
 				/* instantiate widget */
 				this.element[ widgetTreeGrid ](featureObject);
 				this.element.data(widgetTreeGrid)._injectGrid(this);
@@ -1865,7 +1907,7 @@
 			returnType="object" Returns reference to this igTreeGrid.
 			*/
 			this._detachEvents();
-			$.ui.igGrid.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGrid.prototype.widgetName);
 			this._removeOverridenFunction();
 			return this;
