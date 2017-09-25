@@ -72,12 +72,8 @@
     <SccLocalPath>SAK</SccLocalPath>
   </PropertyGroup>
 
-  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+  <PropertyGroup>
     <DefineConstants>$(DefineConstants);MVC5;MVC;CLR5;DNX451;DNX</DefineConstants>
-  </PropertyGroup>
-
-  <PropertyGroup Condition=" '$(Configuration)' == 'Trial' ">
-    <DefineConstants>$(DefineConstants);TRIAL</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
