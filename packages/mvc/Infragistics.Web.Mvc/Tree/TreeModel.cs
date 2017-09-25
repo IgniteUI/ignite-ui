@@ -613,10 +613,9 @@ namespace Infragistics.Web.Mvc
 			foreach (object record in queryable)
 			{
 				Dictionary<string, object> d = new Dictionary<string, object>();
-				if (t == null)
-				{
-					t = record.GetType();
-				}
+				// N.A. 9/25/2017 #238881: Get type for each node (instead of getting the type of the first node), cause nodes from the same level can have different types (if all node types implement a common interface).
+				// The previos fix was reverted cause it causes the load on demand feature to stop working (bug #240937).
+				t = record.GetType();
 				// for each column on the root level, add the property value which corresponds to it 
 				foreach (string key in keys)
 				{
