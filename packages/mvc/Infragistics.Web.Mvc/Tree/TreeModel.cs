@@ -615,9 +615,7 @@ namespace Infragistics.Web.Mvc
 				Dictionary<string, object> d = new Dictionary<string, object>();
 				if (t == null)
 				{
-					// I.G. Jun 23rd, 2017 Bug #238881 Data binding does not work when using model of type interface.
-					// Passing the current type as it can change
-					t = queryable.ElementType;
+					t = record.GetType();
 				}
 				// for each column on the root level, add the property value which corresponds to it 
 				foreach (string key in keys)
