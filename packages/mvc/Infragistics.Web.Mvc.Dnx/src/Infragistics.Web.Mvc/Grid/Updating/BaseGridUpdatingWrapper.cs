@@ -1,19 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
-
+using Infragistics.Web.Mvc.Framework;
 namespace Infragistics.Web.Mvc
 {
 	/// <summary>
 	/// wrapper around the grid Updating object
 	/// </summary>
-	public abstract class BaseGridUpdatingWrapper<T, TOut>
+	public abstract class BaseGridUpdatingWrapper<T, TOut> : LocalizationFeatureWrapper<T, TOut>
 		where T : GridUpdating, new()
 		where TOut : BaseGridUpdatingWrapper<T, TOut>
-	{
-		#region Members
-		internal T u = new T();
-		#endregion //Members
-
+	{ 
 		#region Public properties
 		/// <summary>
 		/// <see cref="GridUpdating"/>
@@ -22,12 +18,24 @@ namespace Infragistics.Web.Mvc
 		{
 			get
 			{
-				return this.u;
+				return this.f;
 			}
 		}
 		#endregion
 
 		#region Chained Methods
+		/// <summary>
+		/// <see cref="GridUpdating.Locale"/>
+		/// </summary>
+		/// <param name="builder"></param>
+		/// <returns></returns>
+		public TOut Locale(Action<Infragistics.Web.Mvc.Grid.Updating.UpdatingLocaleBuilder<Infragistics.Web.Mvc.Grid.Updating.UpdatingLocale>> builder)
+		{
+			var b = new Infragistics.Web.Mvc.Grid.Updating.UpdatingLocaleBuilder<Infragistics.Web.Mvc.Grid.Updating.UpdatingLocale>();
+			builder(b);
+			this.f.Locale = b.Locale;
+			return this as TOut;
+		}
 		/// <summary>
 		/// updating column settings 
 		/// </summary>
@@ -37,7 +45,7 @@ namespace Infragistics.Web.Mvc
 		{
 			var b = new ColumnUpdatingSettingBuilder<ColumnUpdatingSetting>();
 			builder(b);
-			u.ColumnSettings = b.Settings;
+			this.f.ColumnSettings = b.Settings;
 			return this as TOut;
 		}
 		/// <summary>
@@ -47,7 +55,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut HorizontalMoveOnEnter(bool? horizontalMoveOnEnter)
 		{
-			u.HorizontalMoveOnEnter = horizontalMoveOnEnter;
+			this.f.HorizontalMoveOnEnter = horizontalMoveOnEnter;
 			return this as TOut;
 		}
 		/// <summary>
@@ -57,7 +65,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ExcelNavigationMode(bool? excelNavigationMode)
 		{
-			u.ExcelNavigationMode = excelNavigationMode;
+			this.f.ExcelNavigationMode = excelNavigationMode;
 			return this as TOut;
 		}
 		/// <summary>
@@ -68,7 +76,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut SaveChangesSuccessHandler(string saveChangesSuccessHandler)
 		{
-			u.SaveChangesSuccessHandler = saveChangesSuccessHandler;
+			this.f.SaveChangesSuccessHandler = saveChangesSuccessHandler;
 			return this as TOut;
 		}
 		/// <summary>
@@ -79,7 +87,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut SaveChangesErrorHandler(string saveChangesErrorHandler)
 		{
-			u.SaveChangesErrorHandler = saveChangesErrorHandler;
+			this.f.SaveChangesErrorHandler = saveChangesErrorHandler;
 			return this as TOut;
 		}
 		/// <summary>
@@ -89,7 +97,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ShowReadonlyEditors(bool? showReadonlyEditors)
 		{
-			u.ShowReadonlyEditors = showReadonlyEditors;
+			this.f.ShowReadonlyEditors = showReadonlyEditors;
 			return this as TOut;
 		}
 		/// <summary>
@@ -99,7 +107,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut SwipeDistance(string distance)
 		{
-			u.SwipeDistance = distance;
+			this.f.SwipeDistance = distance;
 			return this as TOut;
 		}
 		/// <summary>
@@ -109,7 +117,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut WrapAround(bool? wrap)
 		{
-			u.WrapAround = wrap;
+			this.f.WrapAround = wrap;
 			return this as TOut;
 		}
 		/// <summary>
@@ -121,7 +129,7 @@ namespace Infragistics.Web.Mvc
 		{
 			var b = new RowEditDialogOptionsWrapper();
 			config(b);
-			u.RowEditDialogOptions = b.RowEditDialogOptions;
+			this.f.RowEditDialogOptions = b.RowEditDialogOptions;
 			return this as TOut;
 		}
 		/// <summary>
@@ -131,7 +139,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns>this</returns>
 		public TOut EditMode(GridEditMode mode)
 		{
-			u.EditMode = mode;
+			this.f.EditMode = mode;
 			return this as TOut;
 		}
 		/// <summary>
@@ -141,7 +149,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns>this</returns>
 		public TOut StartEditTriggers(GridStartEditTriggers triggers)
 		{
-			u.StartEditTriggers = triggers;
+			this.f.StartEditTriggers = triggers;
 			return this as TOut;
 		}
 		/// <summary>
@@ -151,7 +159,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns>this</returns>
 		public TOut EnableAddRow(bool? enable)
 		{
-			u.EnableAddRow = enable;
+			this.f.EnableAddRow = enable;
 			return this as TOut;
 		}
 		/// <summary>
@@ -161,7 +169,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns>this</returns>
 		public TOut EnableDeleteRow(bool? enable)
 		{
-			u.EnableDeleteRow = enable;
+			this.f.EnableDeleteRow = enable;
 			return this as TOut;
 		}
 		/// <summary>
@@ -171,7 +179,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns>this</returns>
 		public TOut ShowDoneCancelButtons(bool? enable)
 		{
-			u.ShowDoneCancelButtons = enable;
+			this.f.ShowDoneCancelButtons = enable;
 			return this as TOut;
 		}
 		/// <summary>
@@ -181,7 +189,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns>this</returns>
 		public TOut Validation(bool? enable)
 		{
-			u.Validation = enable;
+			this.f.Validation = enable;
 			return this as TOut;
 		}
 		/// <summary>
@@ -191,90 +199,9 @@ namespace Infragistics.Web.Mvc
 		/// <returns>this</returns>
 		public TOut EnableDataDirtyException(bool? enable)
 		{
-			u.EnableDataDirtyException = enable;
+			this.f.EnableDataDirtyException = enable;
 			return this as TOut;
 		}
-		/// <summary>
-		/// text for Done button
-		/// </summary>
-		/// <param name="text">Text for Done button</param>
-		/// <returns>this</returns>
-		public TOut DoneLabel(string text)
-		{
-			u.DoneLabel = text;
-			return this as TOut;
-		}
-		/// <summary>
-		/// tooltip for Done button
-		/// </summary>
-		/// <param name="text">Tooltip for Done button</param>
-		/// <returns>this</returns>
-		public TOut DoneTooltip(string text)
-		{
-			u.DoneTooltip = text;
-			return this as TOut;
-		}
-		/// <summary>
-		/// text for Cancel button
-		/// </summary>
-		/// <param name="text">Text for Cancel button</param>
-		/// <returns>this</returns>
-		public TOut CancelLabel(string text)
-		{
-			u.CancelLabel = text;
-			return this as TOut;
-		}
-		/// <summary>
-		/// tooltip for Cancel button
-		/// </summary>
-		/// <param name="text">Tooltip for Cancel button</param>
-		/// <returns>this</returns>
-		public TOut CancelTooltip(string text)
-		{
-			u.CancelTooltip = text;
-			return this as TOut;
-		}
-		/// <summary>
-		/// text for add-new-row button
-		/// </summary>
-		/// <param name="text">Text for add-new-row button</param>
-		/// <returns>this</returns>
-		public TOut AddRowLabel(string text)
-		{
-			u.AddRowLabel = text;
-			return this as TOut;
-		}
-		/// <summary>
-		/// tooltip for add-new-row button
-		/// </summary>
-		/// <param name="text">Tooltip for add-new-row button</param>
-		/// <returns>this</returns>
-		public TOut AddRowTooltip(string text)
-		{
-			u.AddRowTooltip = text;
-			return this as TOut;
-		}
-		/// <summary>
-		/// text for delete-row button
-		/// </summary>
-		/// <param name="text">Text for delete-row button</param>
-		/// <returns>this</returns>
-		public TOut DeleteRowLabel(string text)
-		{
-			u.DeleteRowLabel = text;
-			return this as TOut;
-		}
-		/// <summary>
-		/// tooltip for delete-row button
-		/// </summary>
-		/// <param name="text">Tooltip for delete-row button</param>
-		/// <returns>this</returns>
-		public TOut DeleteRowTooltip(string text)
-		{
-			u.DeleteRowTooltip = text;
-			return this as TOut;
-		}
-
 		/// <summary>
 		/// <see cref="GridUpdating.DialogWidget"/>
 		/// </summary>
@@ -282,7 +209,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut DialogWidget(string dialogWidget)
 		{
-			u.DialogWidget = dialogWidget;
+			this.f.DialogWidget = dialogWidget;
 			return this as TOut;
 		}
 
@@ -293,7 +220,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut Inherit(bool? inherit)
 		{
-			u.Inherit = inherit;
+			this.f.Inherit = inherit;
 			return this as TOut;
 		}
 
@@ -304,7 +231,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ClientEvents(Dictionary<string, string> clientEvents)
 		{
-			u.ClientEvents = clientEvents;
+			this.f.ClientEvents = clientEvents;
 			return this as TOut;
 		}
 
@@ -316,7 +243,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut AddClientEvent(string eventName, string eventHandler)
 		{
-			u.AddClientEvent(eventName, eventHandler);
+			this.f.AddClientEvent(eventName, eventHandler);
 			return this as TOut;
 		}
 		#endregion

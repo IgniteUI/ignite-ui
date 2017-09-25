@@ -3,24 +3,18 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
 	/// <summary>
 	/// Wrapper for <see cref="VideoPlayerModel"/> model.
 	/// </summary>
-	public class VideoPlayerWrapper
+    public class VideoPlayerWrapper : LocalizationBaseWrapper<VideoPlayerModel, VideoPlayerWrapper>
 	{
 		#region Members
 		private HtmlHelper _helper;
 		#endregion // Members
-
-		#region Public properties
-		/// <summary>
-		/// A reference to the model for this wrapper.
-		/// </summary>
-		public VideoPlayerModel Model { get; set; }
-		#endregion
 
 		#region Constructor
 		/// <summary>

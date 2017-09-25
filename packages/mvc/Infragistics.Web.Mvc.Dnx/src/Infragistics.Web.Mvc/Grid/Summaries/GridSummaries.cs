@@ -61,52 +61,32 @@ namespace Infragistics.Web.Mvc
                 return GetString("name");
             }
         }
-        #endregion
+		#endregion
 
-        #region Public Properties
-        /// <summary>
-        /// operation Type - Local or Remote
-        /// </summary>
-        public OpType? Type
+		#region Public Properties
+		/// <summary>
+		/// a list of configurable and localized labels. 
+		/// </summary>
+		public Infragistics.Web.Mvc.Grid.Summaries.SummariesLocale Locale
+		{
+			get { return GetValue<Infragistics.Web.Mvc.Grid.Summaries.SummariesLocale>("locale"); }
+			set { SetValue<Infragistics.Web.Mvc.Grid.Summaries.SummariesLocale>("locale", value); }
+		}
+		/// <summary>
+		/// operation Type - Local or Remote
+		/// </summary>
+		public OpType? Type
         {
             get { return GetString("type") == null ? null : (OpType?)Enum.Parse(typeof(OpType), GetString("type"), true); }
             set { SetString("type", value == null ? null : value.ToString().ToLower()); }
         }
-
-        /// <summary>
-        /// Text for dropdown dialog button OK
-        /// </summary>
-        public string DialogButtonOKText
-        {
-            get { return GetString("dialogButtonOKText"); }
-            set { SetString("dialogButtonOKText", value); }
-        }
-
-        /// <summary>
-        /// Text for dropdown dialog button Cancel
-        /// </summary>
-        public string DialogButtonCancelText
-        {
-            get { return GetString("dialogButtonCancelText"); }
-            set { SetString("dialogButtonCancelText", value); }
-        }
-
-        /// <summary>
+		/// <summary>
         /// Render mode for igGridSummaries Dropdowns 
         /// </summary>
         public SummaryCalculateRenderMode? CalculateRenderMode
         {
             get { return GetStringEnum<SummaryCalculateRenderMode>("calculateRenderMode"); }
             set { SetStringEnum<SummaryCalculateRenderMode>("calculateRenderMode", value); }
-        }
-
-        /// <summary>
-        /// Text for summaries feature in the feature chooser
-        /// </summary>
-        public string FeatureChooserText
-        {
-            get { return GetString("featureChooserText"); }
-            set { SetString("featureChooserText", value); }
         }
 
         /// <summary>
@@ -171,8 +151,7 @@ namespace Infragistics.Web.Mvc
             get { return GetString("dropDownWidth"); }
             set { SetString("dropDownWidth", value); }
         }
-
-        /// <summary>
+		/// <summary>
         /// Show/hide icon chooser in the footer
         /// </summary>
         public bool? ShowDropDownButton
@@ -180,8 +159,7 @@ namespace Infragistics.Web.Mvc
             get { return GetBool("showDropDownButton"); }
             set { SetBool("showDropDownButton", value); }
         }
-
-        /// <summary>
+		/// <summary>
         /// Determines when the summary values are calculated
         /// </summary>
         public SummaryExecutionMode? SummaryExecution
@@ -197,26 +175,6 @@ namespace Infragistics.Web.Mvc
             get { return GetInt("dropDownDialogAnimationDuration"); }
             set { SetInt("dropDownDialogAnimationDuration", value); }
         }
-
-
-        /// <summary>
-        /// Sets/gets empty cell text
-        /// </summary>
-        public string EmptyCellText
-        {
-            get { return GetString("emptyCellText"); }
-            set { SetString("emptyCellText", value); }
-        }
-
-        /// <summary>
-        /// Sets/gets tooltip text for header cell button
-        /// </summary>
-        public string SummariesHeaderButtonTooltip
-        {
-            get { return GetString("summariesHeaderButtonTooltip"); }
-            set { SetString("summariesHeaderButtonTooltip", value); }
-        }
-
         /// <summary>
         /// Sets/gets template how to be shown summaries result
         /// </summary>
@@ -224,9 +182,7 @@ namespace Infragistics.Web.Mvc
         {
             get { return GetString("resultTemplate"); }
             set { SetString("resultTemplate", value); }
-        }
-
-        /// <summary>
+        }/// <summary>
         /// list of column settings 
         /// </summary>
         public List<ColumnSummariesSetting> ColumnSettings

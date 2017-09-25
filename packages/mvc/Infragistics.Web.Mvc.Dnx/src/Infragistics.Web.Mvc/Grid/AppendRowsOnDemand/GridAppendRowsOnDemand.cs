@@ -56,13 +56,21 @@ namespace Infragistics.Web.Mvc
                 return GetString("name");
             }
         }
-        #endregion
+		#endregion
 
-        #region Public Properties
-        /// <summary>
-        /// operation Type - Local or Remote
-        /// </summary>
-        public OpType? Type
+		#region Public Properties
+		/// <summary>
+		/// a list of configurable and localized labels. 
+		/// </summary>
+		public Infragistics.Web.Mvc.Grid.AppendRowsOnDemand.AppendRowsOnDemandLocale Locale
+		{
+			get { return GetValue<Infragistics.Web.Mvc.Grid.AppendRowsOnDemand.AppendRowsOnDemandLocale>("locale"); }
+			set { SetValue<Infragistics.Web.Mvc.Grid.AppendRowsOnDemand.AppendRowsOnDemandLocale>("locale", value); }
+		}
+		/// <summary>
+		/// operation Type - Local or Remote
+		/// </summary>
+		public OpType? Type
         {
             get { return GetString("type") == null ? null : (OpType?)Enum.Parse(typeof(OpType), GetString("type"), true); }
             set { SetString("type", value == null ? null : value.ToString().ToLower()); }

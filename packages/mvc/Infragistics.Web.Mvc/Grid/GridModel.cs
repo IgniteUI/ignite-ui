@@ -97,6 +97,14 @@ namespace Infragistics.Web.Mvc
 		#endregion
 
 		#region Public properties
+        /// <summary>
+        /// a list of configurable and localized labels. 
+        /// </summary>
+        public Infragistics.Web.Mvc.Grid.GridLocale Locale
+        {
+            get { return GetValue<Infragistics.Web.Mvc.Grid.GridLocale>("locale"); }
+            set { SetValue<Infragistics.Web.Mvc.Grid.GridLocale>("locale", value); }
+        }
 		/// <summary>
 		/// Sets the ID of the grid element that will contain all data rows when rendered 
 		/// <see cref="IGridModel.ID"/>
@@ -120,33 +128,6 @@ namespace Infragistics.Web.Mvc
 			get { return GetString("height"); }
 			set { SetString("height", value); }
 		}
-        /// <summary>
-        /// Gets/sets Language the grid 
-        /// <see cref="IGridModel.Language"/>
-        /// </summary>
-        public string Language
-        {
-            get { return GetString("language"); }
-            set { SetString("language", value); }
-        }
-        /// <summary>
-        /// Gets/sets the Regional of the grid 
-        /// <see cref="IGridModel.Regional"/>
-        /// </summary>
-        public string Regional
-        {
-            get { return GetString("regional"); }
-            set { SetString("regional", value); }
-        }
-        /// <summary>
-        /// Gets/sets the Locale of the grid 
-        /// <see cref="IGridModel.Locale"/>
-        /// </summary>
-        //public Locale Locale
-        //{
-        //    get { return GetValue<Locale>("locale"); }
-        //    set { SetValue<Locale>("locale", value); }
-        //}
 		/// <summary>
 		/// Sets the average row height for rows (through CSS)
 		/// <see cref="IGridModel.AvgRowHeight"/>

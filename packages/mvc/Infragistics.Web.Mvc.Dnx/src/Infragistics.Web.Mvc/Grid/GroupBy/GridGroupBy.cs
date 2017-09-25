@@ -57,6 +57,16 @@ namespace Infragistics.Web.Mvc
 		#endregion
 
 		#region Public Properties
+		#region Locale
+		/// <summary>
+		/// a list of configurable and localized labels that are used for the predefined GroupBy localizable strings
+		/// </summary>
+		public Infragistics.Web.Mvc.Grid.GroupBy.GroupByLocale Locale
+		{
+			get { return GetValue<Infragistics.Web.Mvc.Grid.GroupBy.GroupByLocale>("locale"); }
+			set { SetValue<Infragistics.Web.Mvc.Grid.GroupBy.GroupByLocale>("locale", value); }
+		}
+		#endregion
 		#region InitialExpand
 		/// <summary>
 		/// initial expansion of grouped rows

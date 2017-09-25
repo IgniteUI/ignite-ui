@@ -42,6 +42,14 @@ namespace Infragistics.Web.Mvc
 
         #region Public Properties
         /// <summary>
+        /// a list of configurable and localized options. 
+        /// </summary>
+        public Infragistics.Web.Mvc.Grid.ColumnMoving.ColumnMovingLocale Locale
+        {
+            get { return GetValue<Infragistics.Web.Mvc.Grid.ColumnMoving.ColumnMovingLocale>("locale"); }
+            set { SetValue<Infragistics.Web.Mvc.Grid.ColumnMoving.ColumnMovingLocale>("locale", value); }
+        }
+        /// <summary>
 		/// Specify the drag-and-drop mode for the feature
         /// </summary>
         public MovingMode? Mode
@@ -169,52 +177,6 @@ namespace Infragistics.Web.Mvc
 			get { return GetDouble("dragHelperOpacity"); }
 			set { SetDouble("dragHelperOpacity", value); }
 		}
-
-        /// <summary>
-		/// Specifies caption for each move down button in the column moving dialog
-        /// </summary>
-		public string MovingDialogCaptionButtonDesc
-        {
-			get { return GetString("movingDialogCaptionButtonDesc"); }
-			set { SetString("movingDialogCaptionButtonDesc", value); }
-        }
-
-		/// <summary>
-		/// Specifies caption for each move up button in the column moving dialog
-		/// </summary>
-		public string MovingDialogCaptionButtonAsc
-		{
-			get { return GetString("movingDialogCaptionButtonAsc"); }
-			set { SetString("movingDialogCaptionButtonAsc", value); }
-		}
-
-        /// <summary>
-		/// Specifies caption text for the column moving dialog
-        /// </summary>
-		public string MovingDialogCaptionText
-		{
-			get { return GetString("movingDialogCaptionText"); }
-			set { SetString("movingDialogCaptionText", value); }
-		}
-
-		/// <summary>
-		/// Specifies caption text for the feature chooser entry
-		/// </summary>
-		public string MovingDialogDisplayText
-		{
-			get { return GetString("movingDialogDisplayText"); }
-			set { SetString("movingDialogDisplayText", value); }
-		}
-
-        /// <summary>
-        /// Specifies text for drop tooltip in column moving dialog
-        /// </summary>
-        public string MovingDialogDropTooltipText
-        {
-            get { return GetString("movingDialogDropTooltipText"); }
-            set { SetString("movingDialogDropTooltipText", value); }
-        }
-
         /// <summary>
         /// Specifies markup for drop tooltip in column moving dialog
         /// </summary>
@@ -223,50 +185,6 @@ namespace Infragistics.Web.Mvc
             get { return GetString("movingDialogDropTooltipMarkup"); }
             set { SetString("movingDialogDropTooltipMarkup", value); }
         }
-
-		/// <summary>
-		/// Specifies caption for the move left dropdown button
-		/// </summary>
-		public string DropDownMoveLeftText
-		{
-			get { return GetString("dropDownMoveLeftText"); }
-			set { SetString("dropDownMoveLeftText", value); }
-		}
-
-		/// <summary>
-		/// Specifies caption for the move right dropdown button
-		/// </summary>
-		public string DropDownMoveRightText
-		{
-			get { return GetString("dropDownMoveRightText"); }
-			set { SetString("dropDownMoveRightText", value); }
-		}
-
-		/// <summary>
-		/// Specifies caption for the move first dropdown button
-		/// </summary>
-		public string DropDownMoveFirstText
-		{
-			get { return GetString("dropDownMoveFirstText"); }
-			set { SetString("dropDownMoveFirstText", value); }
-		}
-
-		/// <summary>
-		/// Specifies caption for the move last dropdown button
-		/// </summary>
-		public string DropDownMoveLastText
-		{
-			get { return GetString("dropDownMoveLastText"); }
-			set { SetString("dropDownMoveLastText", value); }
-		}
-        /// <summary>
-        /// Specifies caption text for the feature chooser submenu button
-        /// </summary>
-        public string FeatureChooserSubmenuText
-		{
-            get { return GetString("featureChooserSubmenuText"); }
-            set { SetString("featureChooserSubmenuText", value); }
-		}
         /// <summary>
         /// list of column settings 
         /// </summary>

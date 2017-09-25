@@ -11,6 +11,7 @@ using Newtonsoft.Json;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Infragistics.Web.Mvc.Framework;
 
 using Constants = Infragistics.Web.Mvc.TagHelpers.Combo.Constants.ComboTagHelper;
 #endregion
@@ -20,7 +21,7 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// Class describing options available for the Combo.
     /// </summary>
-    public class ComboModel : ModelWidgetBase
+    public class ComboModel : LocalizationBaseModel
     {
         #region Constants
         private const string INDEX_KEY = "indexKey";

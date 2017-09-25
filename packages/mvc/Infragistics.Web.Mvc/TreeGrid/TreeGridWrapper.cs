@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Infragistics.Web.Mvc.TreeGrid;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -32,7 +33,18 @@ namespace Infragistics.Web.Mvc
 
 
 		#region Setters (Chaining)
-
+        /// <summary>
+        /// locale settings 
+        /// </summary>
+        /// <param name="builder"></param>
+        /// <returns></returns>
+        public TreeGridWrapper<T> Locale(Action<TreeGridLocaleBuilder<TreeGridLocale>> builder)
+        {
+            var b = new TreeGridLocaleBuilder<TreeGridLocale>();
+            builder(b);
+            this.Model.Locale = b.Locale;
+            return this;
+        }
 		/// <summary>
 		/// a list of grid features (Paging, Sorting, Filtering, etc.)
 		/// </summary>

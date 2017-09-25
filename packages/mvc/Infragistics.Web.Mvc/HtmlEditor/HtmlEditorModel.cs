@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
 	/// <summary>
 	/// Model containing the options for the HtmlEditor widget.
 	/// </summary>
-	public class HtmlEditorModel : ModelWidgetBase
+    public class HtmlEditorModel : LocalizationBaseModel
 	{
 		#region Constructor
 		/// <summary>

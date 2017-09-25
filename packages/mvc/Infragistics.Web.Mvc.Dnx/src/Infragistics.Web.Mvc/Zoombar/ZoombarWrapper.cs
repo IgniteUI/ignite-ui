@@ -6,6 +6,7 @@ using System.Linq;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Html;
+using Infragistics.Web.Mvc.Framework;
 #endregion //usings
 
 namespace Infragistics.Web.Mvc
@@ -14,10 +15,9 @@ namespace Infragistics.Web.Mvc
 	/// <summary>
 	/// Wrapper for <see cref="ZoombarModel" />
 	/// </summary>
-	public class ZoombarWrapper
+	public class ZoombarWrapper: LocalizationBaseWrapper<ZoombarModel, ZoombarWrapper>
 	{
 		#region Members
-		private ZoombarModel m;
 		private IHtmlHelper h;
 		#endregion Members
 
@@ -28,7 +28,7 @@ namespace Infragistics.Web.Mvc
 		/// <param name="helper"></param>
 		public ZoombarWrapper(IHtmlHelper helper)
 		{
-			this.m = new ZoombarModel();
+			this.Model = new ZoombarModel();
 			this.h = helper;
 		}
 		#endregion Constructors
@@ -41,7 +41,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public ZoombarWrapper ID(string id)
 		{
-			this.m.ID = id;
+			this.Model.ID = id;
 			return this;
 		}
 		/// <summary>
@@ -51,7 +51,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public ZoombarWrapper Type(ZoomableWidgetType Type)
 		{
-			this.m.Type = Type;
+			this.Model.Type = Type;
 			return this;
 		}
 		/// <summary>
@@ -60,7 +60,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public ZoombarWrapper Target(string target)
 		{
-			this.m.Target = target;
+			this.Model.Target = target;
 			return this;
 		}
 		/// <summary>
@@ -70,7 +70,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public ZoombarWrapper SetZoombarCloneAuto(ZoombarCloneConfig config)
 		{
-			this.m.Clone = config;
+			this.Model.Clone = config;
 			return this;
 		}
 		/// <summary>
@@ -80,7 +80,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public ZoombarWrapper SetZoombarCloneByModel(IModel model)
 		{
-			this.m.Clone = model;
+			this.Model.Clone = model;
 			return this;
 		}
 		/// <summary>
@@ -90,7 +90,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public ZoombarWrapper Width(string width)
 		{
-			this.m.Width = width;
+			this.Model.Width = width;
 			return this;
 		}
 		/// <summary>
@@ -100,7 +100,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public ZoombarWrapper Height(string height)
 		{
-			this.m.Height = height;
+			this.Model.Height = height;
 			return this;
 		}
 		/// <summary>
@@ -110,7 +110,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public ZoombarWrapper ZoomAction(ZoomActionType action)
 		{
-			this.m.ZoomAction = action;
+			this.Model.ZoomAction = action;
 			return this;
 		}
 		/// <summary>
@@ -122,7 +122,7 @@ namespace Infragistics.Web.Mvc
 		{
 			var zww = new ZoomWindowWrapper();
 			defaultZoomWindow(zww);
-			this.m.DefaultZoomWindow = zww.ZoomWindow;
+			this.Model.DefaultZoomWindow = zww.ZoomWindow;
 			return this;
 		}
 		/// <summary>
@@ -132,7 +132,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public ZoombarWrapper HoverStyleAnimationDuration(int dur)
 		{
-			this.m.HoverStyleAnimationDuration = dur;
+			this.Model.HoverStyleAnimationDuration = dur;
 			return this;
 		}
 		/// <summary>
@@ -142,7 +142,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public ZoombarWrapper WindowPanDuration(int dur)
 		{
-			this.m.WindowPanDuration = dur;
+			this.Model.WindowPanDuration = dur;
 			return this;
 		}
 		/// <summary>
@@ -152,7 +152,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public ZoombarWrapper TabIndex(int index)
 		{
-			this.m.TabIndex = index;
+			this.Model.TabIndex = index;
 			return this;
 		}
 		/// <summary>
@@ -162,7 +162,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public ZoombarWrapper HtmlAttributes(IDictionary<string, object> htmlAttributes)
 		{
-			this.m.HtmlAttributes = htmlAttributes;
+			this.Model.HtmlAttributes = htmlAttributes;
 			return this;
 		}
 		#endregion Chained Methods
@@ -174,7 +174,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns>Html String</returns>
 		public HtmlString Render()
 		{
-			return new HtmlString(new ZoombarRenderer(this.h, this.m).Render());
+			return new HtmlString(new ZoombarRenderer(this.h, this.Model).Render());
 		}
 		#endregion Public Methods
 
@@ -186,7 +186,7 @@ namespace Infragistics.Web.Mvc
 		{
 			get
 			{
-				return this.m;
+				return this.Model;
 			}
 		}
 		#endregion Reference to ZoombarModel

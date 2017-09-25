@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Razor.TagHelpers;
-
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
@@ -14,7 +14,7 @@ namespace Infragistics.Web.Mvc
 #if DNX4
 	[Serializable]
 #endif
-	public class PopoverModel : ModelWidgetBase
+	public class PopoverModel : LocalizationBaseModel
 	{
 		#region Contructors
 		/// <summary>

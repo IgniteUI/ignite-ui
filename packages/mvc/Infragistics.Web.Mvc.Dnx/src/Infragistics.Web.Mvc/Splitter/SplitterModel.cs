@@ -1,13 +1,14 @@
 ﻿using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Razor.TagHelpers;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
     /// <summary>
     /// Model containing the options for the igTree widget
     /// </summary>
-    public class SplitterModel : ModelWidgetBase
+    public class SplitterModel : LocalizationBaseModel
     {
         #region Contructors
 

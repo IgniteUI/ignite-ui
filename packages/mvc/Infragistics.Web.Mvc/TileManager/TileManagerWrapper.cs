@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
     /// <summary>
     /// Wrapper for the <see cref="TileManagerModel"/> widget
     /// </summary>
-    public class TileManagerWrapper
+    public class TileManagerWrapper : LocalizationBaseWrapper<TileManagerModel,TileManagerWrapper>
     {
         #region Members
 
@@ -28,18 +29,6 @@ namespace Infragistics.Web.Mvc
             _helper = helper;
             this.Model = new TileManagerModel();
         }
-
-        #endregion
-
-        #region Properties
-
-        /// <summary>
-        /// Gets or sets the model.
-        /// </summary>
-        /// <value>
-        /// The model.
-        /// </value>
-        private TileManagerModel Model { get; set; }
 
         #endregion
 

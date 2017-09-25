@@ -2,13 +2,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
 	/// <summary>
 	/// Model containing the options for the Upload widget.
 	/// </summary>
-	public class UploadModel : ModelWidgetBase
+	public class UploadModel : LocalizationBaseModel
 	{
 		#region Constructor
 		/// <summary>

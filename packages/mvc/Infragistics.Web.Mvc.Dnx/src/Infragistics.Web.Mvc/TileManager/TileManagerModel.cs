@@ -6,6 +6,7 @@ using System.Collections;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using Newtonsoft.Json;
+using Infragistics.Web.Mvc.Framework;
 
 using Constants = Infragistics.Web.Mvc.TagHelpers.TileManager.Constants.TileManagerTagHelper;
 
@@ -14,7 +15,7 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// Model describing the igTileManager widget
     /// </summary>
-    public class TileManagerModel : ModelWidgetBase
+    public class TileManagerModel : LocalizationBaseModel
     {
         #region Constructors
 

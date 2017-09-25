@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
@@ -10,7 +11,7 @@ namespace Infragistics.Web.Mvc
 	/// Model containing the options for the igPopover widget
 	/// </summary>
 	[Serializable]
-	public class PopoverModel : ModelWidgetBase
+    public class PopoverModel : LocalizationBaseModel
 	{
 		#region Contructors
 		/// <summary>

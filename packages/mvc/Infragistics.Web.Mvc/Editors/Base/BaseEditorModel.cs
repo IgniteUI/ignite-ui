@@ -2,13 +2,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
     /// <summary>
     /// Class describing base options available for the igEditors.
     /// </summary>
-    public abstract class BaseEditorModel : ModelWidgetBase
+    public abstract class BaseEditorModel : LocalizationBaseModel
     {
         internal BaseEditorModel() { }
         /// <summary>

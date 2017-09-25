@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Infragistics.Web.Mvc.Framework;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -12,7 +13,7 @@ namespace Infragistics.Web.Mvc
 	/// </summary>
 	/// <typeparam name="T"></typeparam>
 	/// <typeparam name="TOut"></typeparam>
-	public abstract class BaseGridWrapper<T, TOut>
+    public abstract class BaseGridWrapper<T, TOut> : LocalizationBaseWrapper<T, TOut>
 		where T : GridModel, new()
 		where TOut : BaseGridWrapper<T, TOut>
 	{
@@ -20,7 +21,6 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// a reference to the model where all configurations are set as properties
         /// </summary>
-        public T Model { get; set; }
         #endregion
 
         #region Setters (Chaining)
@@ -35,26 +35,8 @@ namespace Infragistics.Web.Mvc
             this.Model.ID = id;
             return this as TOut;
         }
-        /// <summary>
-        ///Set grid language. Possible values are: "en", "bg", "ru", "ja", "fr", "es", "de"
-        /// </summary>
-        /// <param name="language"></param>
-        /// <returns></returns>
-        public TOut Language(string language)
-        {
-            this.Model.Language = language;
-            return this as TOut;
-        }
-        /// <summary>
-        ///Set grid regional. Example: "en" or "en-GB"
-        /// </summary>
-        /// <param name="regional"></param>
-        /// <returns></returns>
-        public TOut Regional(string regional)
-        {
-            this.Model.Regional = regional;
-            return this as TOut;
-        }
+
+
         /// <summary>
         /// Set HtmlAttributes to the HTML div element
         /// </summary>

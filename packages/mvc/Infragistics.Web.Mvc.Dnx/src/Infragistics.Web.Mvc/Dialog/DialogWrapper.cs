@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Html;
+using Infragistics.Web.Mvc.Framework;
 #endregion
 
 namespace Infragistics.Web.Mvc
@@ -11,7 +12,7 @@ namespace Infragistics.Web.Mvc
 	/// <summary>
 	/// Wrapper for <see cref="DialogModel"/> model.
 	/// </summary>
-	public class DialogWrapper
+	public class DialogWrapper : LocalizationBaseWrapper<DialogModel, DialogWrapper>
 	{
 		#region Members
 		private IHtmlHelper _helper;
@@ -27,13 +28,6 @@ namespace Infragistics.Web.Mvc
 			this._helper = helper;
 			this.Model = new DialogModel();
 		}
-		#endregion
-
-		#region Properties
-		/// <summary>
-		/// A reference to the model for this wrapper.
-		/// </summary>
-		public DialogModel Model { get; set; }
 		#endregion
 
 		#region Setters (Chaining): string

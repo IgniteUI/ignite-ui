@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Infragistics.Web.Mvc.Grid;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -22,7 +23,7 @@ namespace Infragistics.Web.Mvc
 		/// 
 		/// </summary>
 		/// <param name="helper"></param>
-		public GridWrapper(HtmlHelper helper)
+        public GridWrapper(HtmlHelper helper)
 		{
 			this._helper = helper;
             this.Model = new GridModel();
@@ -38,7 +39,18 @@ namespace Infragistics.Web.Mvc
 			#endregion
 
 		#region Setters (Chaining)
-
+        /// <summary>
+        /// locale settings 
+        /// </summary>
+        /// <param name="builder"></param>
+        /// <returns></returns>
+        public GridWrapper<T> Locale(Action<GridLocaleBuilder<GridLocale>> builder)
+        {
+            var b = new GridLocaleBuilder<GridLocale>();
+            builder(b);
+            this.Model.Locale = b.Locale;
+            return this;
+        }
 		/// <summary>
 		/// a list of grid features (Paging, Sorting, Filtering, etc.)
 		/// </summary>

@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Infragistics.Web.Mvc.Framework;
 
 using Constants = Infragistics.Web.Mvc.TagHelpers.PivotView.Constants.PivotViewTagHelper;
 #endregion
@@ -17,8 +18,8 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// Class describing options available for the PivotView.
     /// </summary>
-    public class PivotViewModel : ModelWidgetBase
-    {
+    public class PivotViewModel : LocalizationBaseModel
+	{
         #region Constructor
         /// <summary>
         /// Create PivotViewModel

@@ -2,20 +2,17 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
 		/// <summary>
 		/// wrapper around the grid Filtering object
 		/// </summary>
-		public abstract class BaseGridFilteringWrapper<T, TOut>
+		public abstract class BaseGridFilteringWrapper<T, TOut> :LocalizationFeatureWrapper<T, TOut>
 		where T : GridFiltering, new()
 		where TOut : BaseGridFilteringWrapper<T, TOut>
 		{
-			//#region Members
-			internal T f = new T();
-			//#endregion // Members
-
 			#region Public properties
 			/// <summary>
 			/// a reference to the model where all configurations are set as properties
@@ -28,8 +25,6 @@ namespace Infragistics.Web.Mvc
 				}
 			}
 			#endregion
-
-
 
 			#region Chained methods
 			/// <summary>
@@ -46,7 +41,7 @@ namespace Infragistics.Web.Mvc
 			}
 
             /// <summary>
-            /// <see cref="GridFiltering.Labels"/>
+            /// <see cref="GridFiltering.Locale"/>
             /// </summary>
             /// <param name="builder"></param>
             /// <returns></returns>
@@ -65,7 +60,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterExprUrlKey(string key)
 			{
-				f.FilterExprUrlKey = key;
+				this.f.FilterExprUrlKey = key;
 				return this as TOut;
 			}
 
@@ -76,7 +71,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut CaseSensitive(bool caseSensitive)
 			{
-				f.CaseSensitive = caseSensitive;
+				this.f.CaseSensitive = caseSensitive;
 				return this as TOut;
 			}
 
@@ -87,7 +82,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDropDownAnimations(AnimationType filterDropDownAnimations)
 			{
-				f.FilterDropDownAnimations = filterDropDownAnimations;
+				this.f.FilterDropDownAnimations = filterDropDownAnimations;
 				return this as TOut;
 			}
 
@@ -98,7 +93,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDropDownAnimationDuration(int duration)
 			{
-				f.FilterDropDownAnimationDuration = duration;
+				this.f.FilterDropDownAnimationDuration = duration;
 				return this as TOut;
 			}
 
@@ -109,7 +104,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDropDownWidth(string width)
 			{
-				f.FilterDropDownWidth = width;
+				this.f.FilterDropDownWidth = width;
 				return this as TOut;
 			}
 
@@ -120,7 +115,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDropDownHeight(string height)
 			{
-				f.FilterDropDownHeight = height;
+				this.f.FilterDropDownHeight = height;
 				return this as TOut;
 			}
 
@@ -131,7 +126,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDropDownItemIcons(bool filterDropDownItemIcons)
 			{
-				f.FilterDropDownItemIcons = filterDropDownItemIcons;
+				this.f.FilterDropDownItemIcons = filterDropDownItemIcons;
 				return this as TOut;
 			}
 
@@ -142,7 +137,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut Type(OpType type)
 			{
-				f.Type = type;
+				this.f.Type = type;
 				return this as TOut;
 			}
 
@@ -153,7 +148,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut Inherit(bool? inherit)
 			{
-				f.Inherit = inherit;
+				this.f.Inherit = inherit;
 				return this as TOut;
 			}
 
@@ -164,7 +159,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDelay(int delay)
 			{
-				f.FilterDelay = delay;
+				this.f.FilterDelay = delay;
 				return this as TOut;
 			}
 
@@ -175,7 +170,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut Mode(FilterMode mode)
 			{
-				f.Mode = mode;
+				this.f.Mode = mode;
 				return this as TOut;
 			}
 
@@ -186,7 +181,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDialogWidth(string filterDialogWidth)
 			{
-				f.FilterDialogWidth = filterDialogWidth;
+				this.f.FilterDialogWidth = filterDialogWidth;
 				return this as TOut;
 			}
 			/// <summary>
@@ -196,7 +191,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDialogMaxFilterCount(string filterDialogMaxFilterCount)
 			{
-				f.FilterDialogMaxFilterCount = filterDialogMaxFilterCount;
+				this.f.FilterDialogMaxFilterCount = filterDialogMaxFilterCount;
 				return this as TOut;
 			}
 
@@ -207,7 +202,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDialogContainment(string filterDialogContainment)
 			{
-				f.FilterDialogContainment = filterDialogContainment;
+				this.f.FilterDialogContainment = filterDialogContainment;
 				return this as TOut;
 			}
 
@@ -218,7 +213,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDialogHeight(string filterDialogHeight)
 			{
-				f.FilterDialogHeight = filterDialogHeight;
+				this.f.FilterDialogHeight = filterDialogHeight;
 				return this as TOut;
 			}
 
@@ -229,7 +224,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDialogColumnDropDownDefaultWidth(string filterDialogColumnDropDownDefaultWidth)
 			{
-				f.FilterDialogColumnDropDownDefaultWidth = filterDialogColumnDropDownDefaultWidth;
+				this.f.FilterDialogColumnDropDownDefaultWidth = filterDialogColumnDropDownDefaultWidth;
 				return this as TOut;
 			}
 			/// <summary>
@@ -239,7 +234,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDialogFilterDropDownDefaultWidth(string filterDialogFilterDropDownDefaultWidth)
 			{
-				f.FilterDialogFilterDropDownDefaultWidth = filterDialogFilterDropDownDefaultWidth;
+				this.f.FilterDialogFilterDropDownDefaultWidth = filterDialogFilterDropDownDefaultWidth;
 				return this as TOut;
 			}
 			/// <summary>
@@ -249,7 +244,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDialogExprInputDefaultWidth(string filterDialogExprInputDefaultWidth)
 			{
-				f.FilterDialogExprInputDefaultWidth = filterDialogExprInputDefaultWidth;
+				this.f.FilterDialogExprInputDefaultWidth = filterDialogExprInputDefaultWidth;
 				return this as TOut;
 			}
 
@@ -260,7 +255,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut RenderFilterButton(bool renderFilterButton)
 			{
-				f.RenderFilterButton = renderFilterButton;
+				this.f.RenderFilterButton = renderFilterButton;
 				return this as TOut;
 			}
 
@@ -271,18 +266,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterButtonLocation(Location location)
 			{
-				f.FilterButtonLocation = location;
-				return this as TOut;
-			}
-
-			/// <summary>
-			/// <see cref="GridFiltering.TooltipTemplate"/>
-			/// </summary>
-			/// <param name="tooltipTemplate"></param>
-			/// <returns></returns>
-			public TOut TooltipTemplate(string tooltipTemplate)
-			{
-				f.TooltipTemplate = tooltipTemplate;
+				this.f.FilterButtonLocation = location;
 				return this as TOut;
 			}
 
@@ -293,7 +277,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut ShowEmptyConditions(bool showEmptyConditions)
 			{
-				f.ShowEmptyConditions = showEmptyConditions;
+				this.f.ShowEmptyConditions = showEmptyConditions;
 				return this as TOut;
 			}
 
@@ -304,18 +288,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut ShowNullConditions(bool showNullConditions)
 			{
-				f.ShowNullConditions = showNullConditions;
-				return this as TOut;
-			}
-
-			/// <summary>
-			/// feature chooser text when mode is simple
-			/// </summary>
-			/// <param name="featureChooserText"></param>
-			/// <returns></returns>
-			public TOut FeatureChooserText(string featureChooserText)
-			{
-				f.FeatureChooserText = featureChooserText;
+				this.f.ShowNullConditions = showNullConditions;
 				return this as TOut;
 			}
 
@@ -326,7 +299,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut AdvancedModeEditorsVisible(bool advancedModeEditorsVisible)
 			{
-				f.AdvancedModeEditorsVisible = advancedModeEditorsVisible;
+				this.f.AdvancedModeEditorsVisible = advancedModeEditorsVisible;
 				return this as TOut;
 			}
 			/// <summary>
@@ -336,7 +309,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut AdvancedModeHeaderButtonLocation(string advancedModeHeaderButtonLocation)
 			{
-				f.AdvancedModeHeaderButtonLocation = advancedModeHeaderButtonLocation;
+				this.f.AdvancedModeHeaderButtonLocation = advancedModeHeaderButtonLocation;
 				return this as TOut;
 			}
 			/// <summary>
@@ -346,7 +319,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDialogAddButtonWidth(string filterDialogAddButtonWidth)
 			{
-				f.FilterDialogAddButtonWidth = filterDialogAddButtonWidth;
+				this.f.FilterDialogAddButtonWidth = filterDialogAddButtonWidth;
 				return this as TOut;
 			}
 			/// <summary>
@@ -356,7 +329,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDialogAddConditionDropDownTemplate(string filterDialogAddConditionDropDownTemplate)
 			{
-				f.FilterDialogAddConditionDropDownTemplate = filterDialogAddConditionDropDownTemplate;
+				this.f.FilterDialogAddConditionDropDownTemplate = filterDialogAddConditionDropDownTemplate;
 				return this as TOut;
 			}
 			/// <summary>
@@ -366,7 +339,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDialogAddConditionTemplate(string filterDialogAddConditionTemplate)
 			{
-				f.FilterDialogAddConditionTemplate = filterDialogAddConditionTemplate;
+				this.f.FilterDialogAddConditionTemplate = filterDialogAddConditionTemplate;
 				return this as TOut;
 			}
 			/// <summary>
@@ -376,7 +349,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDialogFilterConditionTemplate(string filterDialogFilterConditionTemplate)
 			{
-				f.FilterDialogFilterConditionTemplate = filterDialogFilterConditionTemplate;
+				this.f.FilterDialogFilterConditionTemplate = filterDialogFilterConditionTemplate;
 				return this as TOut;
 			}
 			/// <summary>
@@ -386,7 +359,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDialogFilterTemplate(string filterDialogFilterTemplate)
 			{
-				f.FilterDialogFilterTemplate = filterDialogFilterTemplate;
+				this.f.FilterDialogFilterTemplate = filterDialogFilterTemplate;
 				return this as TOut;
 			}
 			/// <summary>
@@ -396,7 +369,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterDialogOkCancelButtonWidth(string filterDialogOkCancelButtonWidth)
 			{
-				f.FilterDialogOkCancelButtonWidth = filterDialogOkCancelButtonWidth;
+				this.f.FilterDialogOkCancelButtonWidth = filterDialogOkCancelButtonWidth;
 				return this as TOut;
 			}
 			/// <summary>
@@ -406,19 +379,10 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterSummaryAlwaysVisible(bool filterSummaryAlwaysVisible)
 			{
-				f.FilterSummaryAlwaysVisible = filterSummaryAlwaysVisible;
+				this.f.FilterSummaryAlwaysVisible = filterSummaryAlwaysVisible;
 				return this as TOut;
 			}
-			/// <summary>
-			/// <see cref="GridFiltering.FilterSummaryTemplate"/>
-			/// </summary>
-			/// <param name="filterSummaryTemplate"></param>
-			/// <returns></returns>
-			public TOut FilterSummaryTemplate(string filterSummaryTemplate)
-			{
-				f.FilterSummaryTemplate = filterSummaryTemplate;
-				return this as TOut;
-			}
+
 			/// <summary>
 			/// <see cref="GridFiltering.RenderFC"/>
 			/// </summary>
@@ -426,7 +390,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut RenderFC(bool renderFC)
 			{
-				f.RenderFC = renderFC;
+				this.f.RenderFC = renderFC;
 				return this as TOut;
 			}
 			/// <summary>
@@ -436,7 +400,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut Persist(bool persist)
 			{
-				f.Persist = persist;
+				this.f.Persist = persist;
 				return this as TOut;
 			}
 			/// <summary>
@@ -446,31 +410,10 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut FilterLogicUrlKey(string filterLogicUrlKey)
 			{
-				f.FilterLogicUrlKey = filterLogicUrlKey;
+				this.f.FilterLogicUrlKey = filterLogicUrlKey;
 				return this as TOut;
 			}
 
-			/// <summary>
-			/// feature chooser text hide when mode is simple
-			/// </summary>
-			/// <param name="featureChooserTextHide"></param>
-			/// <returns></returns>
-			public TOut FeatureChooserTextHide(string featureChooserTextHide)
-			{
-				f.FeatureChooserTextHide = featureChooserTextHide;
-				return this as TOut;
-			}
-
-			/// <summary>
-			/// feature chooser text when mode is advanced
-			/// </summary>
-			/// <param name="featureChooserTextAdvancedFilter"></param>
-			/// <returns></returns>
-			public TOut FeatureChooserTextAdvancedFilter(string featureChooserTextAdvancedFilter)
-			{
-				f.FeatureChooserTextAdvancedFilter = featureChooserTextAdvancedFilter;
-				return this as TOut;
-			}
 			/// <summary>
 			/// <see cref="GridFiltering.DialogWidget"/>
 			/// </summary>
@@ -478,7 +421,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut DialogWidget(string dialogWidget)
 			{
-				f.DialogWidget = dialogWidget;
+				this.f.DialogWidget = dialogWidget;
 				return this as TOut;
 			}
 			/// <summary>
@@ -488,7 +431,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut ClientEvents(Dictionary<string, string> clientEvents)
 			{
-				f.ClientEvents = clientEvents;
+				this.f.ClientEvents = clientEvents;
 				return this as TOut;
 			}
 
@@ -500,7 +443,7 @@ namespace Infragistics.Web.Mvc
 			/// <returns></returns>
 			public TOut AddClientEvent(string eventName, string eventHandler)
 			{
-				f.AddClientEvent(eventName, eventHandler);
+				this.f.AddClientEvent(eventName, eventHandler);
 				return this as TOut;
 			}
 			#endregion //Chained methods

@@ -69,6 +69,14 @@ namespace Infragistics.Web.Mvc
 
         #region Public Properties
         /// <summary>
+        /// a list of configurable and localized labels. 
+        /// </summary>
+        public Infragistics.Web.Mvc.Grid.Paging.PagingLocale Locale
+        {
+            get { return GetValue<Infragistics.Web.Mvc.Grid.Paging.PagingLocale>("locale"); }
+            set { SetValue<Infragistics.Web.Mvc.Grid.Paging.PagingLocale>("locale", value); }
+        }
+        /// <summary>
         /// Page Size
         /// </summary>
         public int? PageSize 
@@ -130,25 +138,6 @@ namespace Infragistics.Web.Mvc
             get { return GetBool("showPageSizeDropDown"); }
             set { SetBool("showPageSizeDropDown", value); }
         }
-
-        /// <summary>
-        /// label in front of the page size dropdown
-        /// </summary>
-        public string PageSizeDropDownLabel 
-        {
-            get { return GetString("pageSizeDropDownLabel"); }
-            set { SetString("pageSizeDropDownLabel", value); }
-        }
-
-        /// <summary>
-        /// trailing label for the page size dropdown 
-        /// </summary>
-        public string PageSizeDropDownTrailingLabel 
-        {
-            get { return GetString("pageSizeDropDownTrailingLabel"); }
-            set { SetString("pageSizeDropDownTrailingLabel", value); }
-        }
-
         /// <summary>
         /// location of the page size dropdown. Accepted values are "above" and "inpager"
         /// </summary>
@@ -166,16 +155,6 @@ namespace Infragistics.Web.Mvc
             get { return GetBool("showPagerRecordsLabel"); }
             set { SetBool("showPagerRecordsLabel", value); }
         }
-
-        /// <summary>
-        /// custom template for the pager records label
-        /// </summary>
-        public string PagerRecordsLabelTemplate 
-        {
-            get { return GetString("pagerRecordsLabelTemplate"); }
-            set { SetString("pagerRecordsLabelTemplate", value); }
-        }
-
         /// <summary>
         /// text for teh previous page label 
         /// </summary>
@@ -183,33 +162,6 @@ namespace Infragistics.Web.Mvc
         {
             get { return GetString("prevPageLabelText"); }
             set { SetString("prevPageLabelText", value); }
-        }
-
-        /// <summary>
-        /// text for the next page label
-        /// </summary>
-        public string NextPageLabelText 
-        {
-            get { return GetString("nextPageLabelText"); }
-            set { SetString("nextPageLabelText", value); }
-        }
-
-        /// <summary>
-        /// text for the first page label
-        /// </summary>
-        public string FirstPageLabelText 
-        {
-            get { return GetString("firstPageLabelText"); }
-            set { SetString("firstPageLabelText", value); }
-        }
-
-        /// <summary>
-        /// text for the last page label 
-        /// </summary>
-        public string LastPageLabelText 
-        {
-            get { return GetString("lastPageLabelText"); }
-            set { SetString("lastPageLabelText", value); }
         }
         /// <summary>
         /// enables / disables rendering of teh first and last page buttons (Default is true)
@@ -226,86 +178,6 @@ namespace Infragistics.Web.Mvc
         {
             get { return GetBool("showPrevNextPages"); }
             set { SetBool("showPrevNextPages", value); }
-        }
-        /// <summary>
-        /// leading label in front of the dropdown from where the page index can be changed
-        /// </summary>
-        public string CurrentPageDropDownLeadingLabel 
-        {
-            get { return GetString("currentPageDropDownLeadingLabel"); }
-            set { SetString("currentPageDropDownLeadingLabel", value); }
-        }
-        /// <summary>
-        /// trailing label from where the page index can be changed. Usage: "of ${count}"
-        /// </summary>
-        public string CurrentPageDropDownTrailingLabel 
-        {
-            get { return GetString("currentPageDropDownTrailingLabel"); }
-            set { SetString("currentPageDropDownTrailingLabel", value); }
-        }   
-        /// <summary>
-        /// tooltip for the page index dropdown 
-        /// </summary>
-        public string CurrentPageDropDownTooltip 
-        {
-            get { return GetString("currentPageDropDownTooltip"); }
-            set { SetString("currentPageDropDownTooltip", value); }
-        }
-        /// <summary>
-        /// tooltip for the page size dropdown 
-        /// </summary>
-        public string PageSizeDropDownTooltip 
-        {
-            get { return GetString("pageSizeDropDownTooltip"); }
-            set { SetString("pageSizeDropDownTooltip", value); }
-        }
-        /// <summary>
-        /// tooltip for the pager records label 
-        /// </summary>
-        public string PagerRecordsLabelTooltip 
-        {
-            get { return GetString("pagerRecordsLabelTooltip"); }
-            set { SetString("pagerRecordsLabelTooltip", value); }
-        }
-        /// <summary>
-        /// tooltip for the previous page button 
-        /// </summary>
-        public string PrevPageTooltip 
-        {
-            get { return GetString("prevPageTooltip"); }
-            set { SetString("prevPageTooltip", value); }
-        }
-        /// <summary>
-        /// tooltip for the next page button 
-        /// </summary>
-        public string NextPageTooltip 
-        {
-            get { return GetString("nextPageTooltip"); }
-            set { SetString("nextPageTooltip", value); }
-        }
-        /// <summary>
-        /// tooltip for the first page button 
-        /// </summary>
-        public string FirstPageTooltip 
-        {
-            get { return GetString("firstPageTooltip"); }
-            set { SetString("firstPageTooltip", value); }
-        }
-        /// <summary>
-        /// tooltip for the last page button 
-        /// </summary>
-        public string LastPageTooltip 
-        {
-            get { return GetString("lastPageTooltip"); }
-            set { SetString("lastPageTooltip", value); }
-        }
-        /// <summary>
-        /// tooltip format for the page list item. Follows jQuery templating conventions. Usage: "page ${index}"
-        /// </summary>
-        public string PageTooltipFormat 
-        {
-            get { return GetString("pageTooltipFormat"); }
-            set { SetString("pageTooltipFormat", value); }
         }
         /// <summary>
         /// a list of page sizes that will fill the page size dropdown 

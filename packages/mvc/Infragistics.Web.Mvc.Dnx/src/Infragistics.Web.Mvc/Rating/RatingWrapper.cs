@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Html;
+using Infragistics.Web.Mvc.Framework;
 #endregion
 
 namespace Infragistics.Web.Mvc
@@ -10,18 +11,11 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// Wrapper for <see cref="RatingModel"/> model.
     /// </summary>
-    public class RatingWrapper
+    public class RatingWrapper : LocalizationBaseWrapper<RatingModel, RatingWrapper>
 	{
 		#region Members
 		private IHtmlHelper _helper;
 		#endregion // Members
-
-		#region Public properties
-		/// <summary>
-		/// A reference to the model for this wrapper.
-		/// </summary>
-		public RatingModel Model { get; set; }
-		#endregion
 
 		#region Constructor
 		/// <summary>

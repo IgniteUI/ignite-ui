@@ -8,6 +8,46 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
     public class FilteringLocale : ModelBase
     {
         /// <summary>
+        /// Filter summary template
+        /// </summary>
+        public string FilterSummaryTemplate
+        {
+            get { return GetString("filterSummaryTemplate"); }
+            set { SetString("filterSummaryTemplate", value); }
+        }
+        /// <summary>
+        /// Tooltip template
+        /// </summary>
+        public string TooltipTemplate
+        {
+            get { return GetString("tooltipTemplate"); }
+            set { SetString("tooltipTemplate", value); }
+        }
+        /// <summary>
+        /// Feature chooser text
+        /// </summary>
+        public string FeatureChooserText
+        {
+            get { return GetString("featureChooserText"); }
+            set { SetString("featureChooserText", value); }
+        }
+        /// <summary>
+        /// Feature chooser text hide
+        /// </summary>
+        public string FeatureChooserTextHide
+        {
+            get { return GetString("featureChooserTextHide"); }
+            set { SetString("featureChooserTextHide", value); }
+        }
+        /// <summary>
+        /// Feature chooser text advanced filter
+        /// </summary>
+        public string FeatureChooserTextAdvancedFilter
+        {
+            get { return GetString("featureChooserTextAdvancedFilter"); }
+            set { SetString("featureChooserTextAdvancedFilter", value); }
+        }
+        /// <summary>
         /// Advanced filtering button label text
         /// </summary>
         public string AdvancedButtonLabel

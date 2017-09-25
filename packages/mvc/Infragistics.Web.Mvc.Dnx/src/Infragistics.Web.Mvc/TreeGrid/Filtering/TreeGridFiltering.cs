@@ -65,13 +65,21 @@ namespace Infragistics.Web.Mvc
             this.MatchFiltering = MATCH_FILTERING;
             this.RecordCountKey = TreeGridPaging.RECORD_COUNT_KEY;
         }
-        #endregion
+		#endregion
 
-        #region Public Properties
-        /// <summary>
-        /// Record Count Key (JSON property)
-        /// </summary>
-        internal string RecordCountKey
+		#region Public Properties
+		/// <summary>
+		/// Defines locale specific options of igTreeGrid
+		/// </summary>
+		public Infragistics.Web.Mvc.TreeGrid.Filtering.TreeGridFilteringLocale Locale
+		{
+			get { return GetValue<Infragistics.Web.Mvc.TreeGrid.Filtering.TreeGridFilteringLocale>("locale"); }
+			set { SetValue<Infragistics.Web.Mvc.TreeGrid.Filtering.TreeGridFilteringLocale>("locale", value); }
+		}
+		/// <summary>
+		/// Record Count Key (JSON property)
+		/// </summary>
+		internal string RecordCountKey
         {
             get { return GetString("recordCountKey"); }
             set { SetString("recordCountKey", value); }

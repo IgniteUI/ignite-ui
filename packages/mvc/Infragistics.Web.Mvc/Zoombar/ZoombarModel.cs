@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Infragistics.Web.Mvc.Framework;
 #endregion //usings
 
 namespace Infragistics.Web.Mvc
@@ -12,7 +13,7 @@ namespace Infragistics.Web.Mvc
 	/// Model containing the options for the igZoombar widget
 	/// </summary>
 	[Serializable]
-	public class ZoombarModel : ModelWidgetBase
+	public class ZoombarModel : LocalizationBaseModel
 	{
 		#region Contructors
 		/// <summary>
@@ -22,6 +23,7 @@ namespace Infragistics.Web.Mvc
 		{
 
 		}
+
 		#endregion Contructors
 
 		#region Properties

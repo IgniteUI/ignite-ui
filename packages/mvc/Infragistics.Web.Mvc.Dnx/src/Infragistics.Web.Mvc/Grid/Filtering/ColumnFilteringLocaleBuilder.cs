@@ -22,14 +22,64 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
                 return this.settings;
             }
         }
-        #endregion 
+		#endregion
+		/// <summary>
+		/// see FilteringLocale.filterSummaryTemplate
+		/// </summary>
+		/// <param name="filterSummaryTemplate"></param>
+		/// <returns></returns>
+		public ColumnFilteringLocaleBuilder<T> FilterSummaryTemplate(string filterSummaryTemplate)
+		{
+			this.settings.FilterSummaryTemplate = filterSummaryTemplate;
+			return this;
+		}
+		/// <summary>
+		/// see FilteringLocale.tooltipTemplate
+		/// </summary>
+		/// <param name="tooltipTemplate"></param>
+		/// <returns></returns>
+		public ColumnFilteringLocaleBuilder<T> TooltipTemplate(string tooltipTemplate)
+		{
+			this.settings.TooltipTemplate = tooltipTemplate;
+			return this;
+		}
+		/// <summary>
+		/// see FilteringLocale.featureChooserText
+		/// </summary>
+		/// <param name="featureChooserText"></param>
+		/// <returns></returns>
+		public ColumnFilteringLocaleBuilder<T> FeatureChooserText(string featureChooserText)
+		{
+			this.settings.FeatureChooserText = featureChooserText;
+			return this;
+		}
+		/// <summary>
+		/// see FilteringLocale.featureChooserTextHide
+		/// </summary>
+		/// <param name="featureChooserTextHide"></param>
+		/// <returns></returns>
+		public ColumnFilteringLocaleBuilder<T> FeatureChooserTextHide(string featureChooserTextHide)
+		{
+			this.settings.FeatureChooserTextHide = featureChooserTextHide;
+			return this;
+		}
+		/// <summary>
+		/// see FilteringLocale.featureChooserTextAdvancedFilter
+		/// </summary>
+		/// <param name="featureChooserTextAdvancedFilter"></param>
+		/// <returns></returns>
+		public ColumnFilteringLocaleBuilder<T> FeatureChooserTextAdvancedFilter(string featureChooserTextAdvancedFilter)
+		{
+			this.settings.FeatureChooserTextAdvancedFilter = featureChooserTextAdvancedFilter;
+			return this;
+		}
 
-        /// <summary>
-        /// see FilteringLocale.advancedButtonLabel
-        /// </summary>
-        /// <param name="advancedButtonLabel"></param>
-        /// <returns></returns>
-        public ColumnFilteringLocaleBuilder<T> AdvancedButtonLabel(string advancedButtonLabel)
+		/// <summary>
+		/// see FilteringLocale.advancedButtonLabel
+		/// </summary>
+		/// <param name="advancedButtonLabel"></param>
+		/// <returns></returns>
+		public ColumnFilteringLocaleBuilder<T> AdvancedButtonLabel(string advancedButtonLabel)
         {
             this.settings.AdvancedButtonLabel = advancedButtonLabel;
             return this;

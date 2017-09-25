@@ -5,6 +5,7 @@ using System.Text;
 using System.Web.Routing;
 using System.Collections;
 using System.Collections.Generic;
+using Infragistics.Web.Mvc.Framework;
 #endregion
 
 namespace Infragistics.Web.Mvc
@@ -12,18 +13,11 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// Wrapper for <see cref="PivotViewModel"/> model.
     /// </summary>
-    public class PivotViewWrapper
+    public class PivotViewWrapper : LocalizationBaseWrapper<PivotViewModel, PivotViewWrapper>
     {
         #region Members
         private HtmlHelper _helper;
         #endregion // Members
-
-        #region Public properties
-        /// <summary>
-        /// A reference to the model for this wrapper.
-        /// </summary>
-        public PivotViewModel Model { get; set; }
-        #endregion
 
         #region Constructor
         /// <summary>

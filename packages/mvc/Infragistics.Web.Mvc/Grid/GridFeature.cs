@@ -1,4 +1,5 @@
 ﻿#region usings
+using Infragistics.Web.Mvc.Framework;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -13,7 +14,7 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// base class for all grid features
     /// </summary>
-    public abstract class GridFeature : ModelWidgetBase
+    public abstract class GridFeature : LocalizationBaseModel
     {
         #region Abstract Method definitions
         /// <summary>
