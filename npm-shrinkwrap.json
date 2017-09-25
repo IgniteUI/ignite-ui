@@ -1,6 +1,6 @@
 {
-  "name": "ignite-ui",
-  "version": "17.2.0",
+  "name": "@infragistics/ignite-ui-full",
+  "version": "17.2.123",
   "lockfileVersion": 1,
   "requires": true,
   "dependencies": {
@@ -12,6 +12,11 @@
         "jquery": "3.2.1",
         "jquery-ui": "1.12.1"
       }
+    },
+    "@types/ignite-ui": {
+      "version": "0.0.4",
+      "resolved": "https://registry.npmjs.org/@types/ignite-ui/-/ignite-ui-0.0.4.tgz",
+      "integrity": "sha512-ABFpdOwu7kqe60Cd5Mqqj3wEZM5y/lZHs1K2yehw5CHtYzDDfAeaWuVxeb8ckWjjozWAkVbaE3iT9ZoSrKuuMg=="
     },
     "abbrev": {
       "version": "1.1.0",

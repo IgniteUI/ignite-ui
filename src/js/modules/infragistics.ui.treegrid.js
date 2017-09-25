@@ -129,7 +129,7 @@
 			```
 			*/
 			initialExpandDepth: -1,
-			/* type="number" Specifies the foreign key value in the data source to treat as the root level once the grid is data bound. Defaults to -1 (which includes the entire data source)
+			/* type="number|string" Specifies the foreign key value in the data source to treat as the root level once the grid is data bound. Defaults to -1 (which includes the entire data source)
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -333,7 +333,9 @@
 				```
 				*/
 				collapseTooltipText: undefined
-			}
+			},
+			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
+			restSettings: undefined
 		},
 		events: {
 			/* cancel="true" Fired when a row is about to be expanded.

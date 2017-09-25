@@ -14,7 +14,7 @@ var year = new Date().getFullYear(),
 		// excelTestsDir: "../../../../XPlatform/2017.1/Source/Excel.JS/UnitTests/bin/scripts",
 		// excelFilesDir: "../../../../XPlatform/2017.1/Source/Excel.JS/bin/scripts",
 		// translatorDir: "../../../../Common/Translator/v02/Source/bin/build",
-		currentBuildNumberPrefix: "17.2.20172.",
+		currentBuildNumberPrefix: "17.2.",
 		currentBuildNumberPrefixCI: "2017.2",
 		sourceDir: "Source/ClientUI/",
 		ossDir: "C:/oss/ignite-ui/src"
@@ -103,13 +103,19 @@ module.exports = function (grunt) {
 			css: {
 				expand: true,
 				cwd: './modules/igniteui/src/',
-				src: 'css/**/*.*',
-				dest: './dist/',
-				options: {
-					process: function (content, srcpath) {
-						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
-					}
-				}
+				src: 'css/**',
+				dest: './dist/'
+			},
+			package: {
+				expand: true,
+				src: 'package.json',
+				dest: './dist/'
+			},
+			jsdebug: {
+				expand: true,
+				cwd: './dist/js/',
+				src: '**/*.js',
+				dest: './dist/js/debug/'
 			}
 		},
 		cssmin: {
@@ -527,7 +533,10 @@ module.exports = function (grunt) {
 	    	grunt.task.run("clean", "hint", "cs", "test", "sendmail");
 		}
 	});
-	grunt.task.registerTask("build", "Combine output files and prepare output", function() {
+	grunt.task.registerTask("build", "Combine output files and prepare output", function(version) {
+		if (version) {
+			buildVersion = version;
+		}
 		grunt.task.run("clean:build");
 		grunt.task.run("copy");
 		grunt.task.run("concat");

@@ -1,16 +1,16 @@
 {
-  "name": "ignite-ui",
-  "version": "17.2.0",
+  "name": "@infragistics/ignite-ui-full",
+  "version": "17.2.123",
   "repository": {
     "url": "http://tfs3.infragistics.local:8080/tfs/Engineering/NetAdvantage/_git/ignite-ui"
   },
   "dependencies": {
     "@infragistics/ignite-ui-xplatform": "*",
+    "@types/ignite-ui": "0.0.4",
     "npm": "^5.3.0"
   },
   "scripts": {
-    "preinstall": "npm install -g bower",
-    "postinstall": "npm install -g grunt-cli && bower install"
+    "postinstall": "bower install"
   },
   "devDependencies": {
     "bower": "1.4.1",
