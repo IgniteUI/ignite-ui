@@ -20,7 +20,7 @@
 		/// New cell ranges are added to the cellRanges without needing to hold down the ctrl key when dragging via the mouse and a range is added with the first arrow key navigation after entering the mode.
 		/// One can enter the mode by pressing Shift+F8.
 		/// </summary>
-		addToSelection
+		AddToSelection
 	}
 
 	/// <summary>

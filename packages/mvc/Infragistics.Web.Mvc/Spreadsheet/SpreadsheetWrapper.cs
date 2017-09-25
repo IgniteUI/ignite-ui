@@ -320,7 +320,7 @@ namespace Infragistics.Web.Mvc
 
 		#region Public Methods
 		/// <summary>
-		/// Render the rating widget with the accumulated model changes in the wrapper.
+		/// Render the spreadsheet widget with the accumulated model changes in the wrapper.
 		/// </summary>
 		/// <returns>A HTML div with an input inside it and a script tag bellow the div that adds the video player widget to the div.</returns>
 		public MvcHtmlString Render()

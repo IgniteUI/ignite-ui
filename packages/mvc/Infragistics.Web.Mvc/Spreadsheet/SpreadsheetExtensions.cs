@@ -12,7 +12,7 @@ namespace Infragistics.Web.Mvc
 		/// <summary>
 		/// Helper to configure a Spreadsheet widget.
 		/// </summary>
-		/// <returns>New instance of RatingWrapper</returns>
+		/// <returns>New instance of SpreadsheetWrapper</returns>
 		public SpreadsheetWrapper Spreadsheet()
 		{
 			return new SpreadsheetWrapper(null, this.Helper);
@@ -22,7 +22,7 @@ namespace Infragistics.Web.Mvc
 		/// Helper to configure a Spreadsheet with ID.
 		/// </summary>
 		/// <param name="id">ID of control and name of field.</param>
-		/// <returns>New instance of RatingWrapper</returns>
+		/// <returns>New instance of SpreadsheetWrapper</returns>
 		public SpreadsheetWrapper Spreadsheet(string id)
 		{
 			return this.Spreadsheet(id, (IDictionary<string, object>)null);
@@ -33,7 +33,7 @@ namespace Infragistics.Web.Mvc
 		/// </summary>
 		/// <param name="id">ID of control and name of field.</param>
 		/// <param name="htmlAttributes">Setter for HtmlAttributes property</param>
-		/// <returns>New instance of RatingWrapper</returns>
+		/// <returns>New instance of SpreadsheetWrapper</returns>
 		public SpreadsheetWrapper Spreadsheet(string id, IDictionary<string, object> htmlAttributes)
 		{
 			if (string.IsNullOrEmpty(id))
@@ -42,6 +42,17 @@ namespace Infragistics.Web.Mvc
 			if (htmlAttributes != null)
 				wrapper.HtmlAttributes(htmlAttributes);
 			return wrapper;
+		}
+
+		/// <summary>
+		/// Helper to configure a Spreadsheet with ID and htmlAttributes.
+		/// </summary>
+		/// <param name="id">ID of control and name of field.</param>
+		/// <param name="htmlAttributes">Setter for HtmlAttributes property</param>
+		/// <returns>New instance of SpreadsheetWrapper</returns>
+		public SpreadsheetWrapper Spreadsheet(string id, object htmlAttributes)
+		{
+			return this.Spreadsheet(id, Helper.AnonymousObjectToAttributes(htmlAttributes));
 		}
 
 		/// <summary>
@@ -63,7 +74,7 @@ namespace Infragistics.Web.Mvc
 		/// <param name="id">ID of control and name of field.</param>
 		/// <param name="model">Instance of SpreadsheetModel</param>
 		/// <returns>String that represents control</returns>
-		public MvcHtmlString TextEditor(string id, SpreadsheetModel model)
+		public MvcHtmlString Spreadsheet(string id, SpreadsheetModel model)
 		{
 			if (string.IsNullOrEmpty(id))
 				throw new ArgumentNullException("id");
