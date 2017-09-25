@@ -10,8 +10,8 @@
     <description>Ignite UI MVC 4 Wrappers</description>
   </metadata>
   <files>
-    <file src="bin\Infragistics.Web.Mvc.dll" target="" /> 
-	<file src="bin\Infragistics.Web.Mvc.xml" target="" /> 
-	<file src="bin\ja\Infragistics.Web.Mvc.resources.dll" target="" /> 
+    <file src="bin\Infragistics.Web.Mvc.dll" target="lib" /> 
+    <file src="bin\Infragistics.Web.Mvc.xml" target="lib" /> 
+    <file src="bin\ja\Infragistics.Web.Mvc.resources.dll" target="lib\ja" />
   </files>
 </package>
