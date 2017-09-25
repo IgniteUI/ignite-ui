@@ -2826,9 +2826,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public List<Transaction<T>> LoadTransactions<T>(string postdata) where T : class
 		{
-			DataContractJsonSerializer serializer = new DataContractJsonSerializer(typeof(List<Transaction<T>>));
-			UTF8Encoding encoding = new UTF8Encoding();
-			List<Transaction<T>> transactions = (List<Transaction<T>>)serializer.ReadObject(new MemoryStream(encoding.GetBytes(postdata)));
+			List<Transaction<T>> transactions = JsonConvert.DeserializeObject<List<Transaction<T>>>(postdata);
 			return transactions;
 		}
 
