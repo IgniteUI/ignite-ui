@@ -22,8 +22,8 @@
       このサンプルは、igScheduler を月ビューおよび予定件名とともに初期化する方法を紹介します。時間間隔の間で移動し、アクティビティを作成、編集、または削除できます。
     </Description>
     <HelpTopics>
-      <HelpTopic Title="Schedule Help Overview" TopicName="igscheduler-overview" />
-      <HelpTopic Title="Configuring igScheduler" TopicName="igscheduler-configuring" />
+      <HelpTopic Title="スケジュール ヘルプ概要" TopicName="igscheduler-overview" />
+      <HelpTopic Title="igScheduler の構成" TopicName="igscheduler-configuring" />
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>

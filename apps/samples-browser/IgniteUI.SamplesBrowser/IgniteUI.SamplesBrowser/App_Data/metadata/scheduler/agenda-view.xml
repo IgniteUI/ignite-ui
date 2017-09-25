@@ -23,8 +23,8 @@
       予定一覧ビューで表示される日は選択した日から開始し、日数を設定できます。
     </Description>
     <HelpTopics>
-      <HelpTopic Title="Schedule Help Overview" TopicName="igscheduler-overview" />
-      <HelpTopic Title="Configuring Views" TopicName="igscheduler-configure-views" />
+      <HelpTopic Title="スケジュール ヘルプ概要" TopicName="igscheduler-overview" />
+      <HelpTopic Title="ビューの構成" TopicName="igscheduler-configure-views" />
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
