@@ -478,15 +478,13 @@ namespace Infragistics.Web.Mvc
 
 			object ds;
 
-			// N.A. 8/11/2017 Bug #240937: Don't transform data cause it seems to be unnecessary operation on server-side, which is slowing rendering.
-			// It's better to send larger JSON object rather than using Reflection to serialize defined bindings (Discussed with K.D.).
-			//List<object> trimmedData = TransformData(queryableDS, this.Bindings, 0);
+			List<object> trimmedData = TransformData(queryableDS, this.Bindings, 0);
 
 			if (this.DataView == null)
 			{
 				this.DataView = new LargeJsonResult();
-				this.DataView.Data = queryableDS;
-				ds = queryableDS;
+				this.DataView.Data = trimmedData;
+				ds = trimmedData;
 			}
 			else
 				ds = this.DataView.Data;
@@ -569,11 +567,8 @@ namespace Infragistics.Web.Mvc
 				{
 					throw new Exception("The supplied DataSource for key: " + searchField + " must be of type IEnumerable or IQueryable");
 				}
-
-				// N.A. 8/11/2017 Bug #240937: Don't transform data cause it seems to be unnecessary operation on server-side, which is slowing rendering.
-				// It's better to send larger JSON object rather than using Reflection to serialize defined bindings (Discussed with K.D.).
-				//List<object> trimmedData = TransformData(queryableDS, this.Bindings, 0);
-				this.DataView.Data = queryableDS;
+				List<object> trimmedData = TransformData(queryableDS, this.Bindings, 0);
+				this.DataView.Data = trimmedData;
 			}
 		}
 
@@ -620,8 +615,9 @@ namespace Infragistics.Web.Mvc
 				Dictionary<string, object> d = new Dictionary<string, object>();
 				if (t == null)
 				{
-					// N.A. 8/11/2017 Bug #240937: Revert I.G. change cause it is a regression. If it happens to revert that changeset this should stay!
-					t = record.GetType();
+					// I.G. Jun 23rd, 2017 Bug #238881 Data binding does not work when using model of type interface.
+					// Passing the current type as it can change
+					t = queryable.ElementType;
 				}
 				// for each column on the root level, add the property value which corresponds to it 
 				foreach (string key in keys)
