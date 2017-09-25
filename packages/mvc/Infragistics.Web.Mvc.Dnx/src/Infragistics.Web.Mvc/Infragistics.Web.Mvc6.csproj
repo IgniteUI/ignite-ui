@@ -16,6 +16,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\Enums.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\FileUploadingEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\FileWriter.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\RequestProcessor.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\SafeDictionary.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadBaseEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadCancellableBaseEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadFinishedEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadFinishingEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadInfo.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadModule.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadProgressManager.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadSettings.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadStartingEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadStatusHandler.cs" Exclude="bin\**;obj\**;**\*.xproj;packages\**" />
     <None Update="..\..\..\..\ProductGuidance\Documentation\API\JP\MVC6\Infragistics.Web.Mvc.XML">
       <PackagePath>lib\net46\ja</PackagePath>
       <Pack>true</Pack>
@@ -84,11 +85,4 @@
     <DotNetCliToolReference Include="Microsoft.Extensions.SecretManager.Tools" Version="1.0.0" />
     <DotNetCliToolReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Tools" Version="1.0.0" />
   </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="Infragistics.Web.Olap.Core">
-      <HintPath>..\..\..\Infragistics.Web.Mvc\assembly\Infragistics.Web.Olap.Core.dll</HintPath>
-    </Reference>
-  </ItemGroup>
-
 </Project>
