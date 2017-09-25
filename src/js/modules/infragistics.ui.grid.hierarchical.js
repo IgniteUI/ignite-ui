@@ -2704,6 +2704,7 @@
 			// and bind the child data to them
 			this._eventQueue = [];
 			this._animationQueue = [];
+			this._firstBind = true;
 			this.dataBind();
 			/* multicolumn headers could be set only for some of the column layouts */
 			this.rootWidget()._isMultiColumnGrid = this._checkIsMultiColumnHeader(this.options);
@@ -2784,6 +2785,10 @@
 				}
 				this._root = this.element;
 				this.element.igGrid(opts);
+				if (this.options.dataSourceUrl !== null && this._firstBind) {
+					this.options.dataSource = this.options.dataSourceUrl;
+					this._firstBind = false;
+				}
 			}
 			/* init loading indicator */
 			if (this.rootWidget().container().data("igLoading")) {
