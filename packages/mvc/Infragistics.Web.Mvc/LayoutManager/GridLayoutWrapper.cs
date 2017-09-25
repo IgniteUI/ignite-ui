@@ -82,6 +82,28 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
+        /// See the <see cref="Infragistics.Web.Mvc.GridLayoutModel.ColumnsWidth"/>
+        /// </summary>
+        /// <param name="columnsWidth">A list of strings representing the columns widths.</param>
+        /// <returns>self</returns>
+        public GridLayoutWrapper ColumnsWidth(List<string> columnsWidth)
+        {
+            this.Model.ColumnsWidth = columnsWidth;
+            return this;
+        }
+
+        /// <summary>
+        /// See the <see cref="Infragistics.Web.Mvc.GridLayoutModel.ColumnsHeight"/>
+        /// </summary>
+        /// <param name="columnsHeight">A list of strings representing the columns heights.</param>
+        /// <returns>self</returns>
+        public GridLayoutWrapper ColumnsHeight(List<string> columnsHeight)
+        {
+            this.Model.ColumnsHeight = columnsHeight;
+            return this;
+        }
+
+        /// <summary>
         /// Sets the <see cref="Infragistics.Web.Mvc.GridLayoutModel.MarginTop"/>.
         /// </summary>
         /// <param name="marginTop">The margin top.</param>
