@@ -813,7 +813,6 @@
     <Compile Include="Editors\TextEditorModel.cs" />
     <Compile Include="Editors\TextEditorWrapper.cs" />
 	<Compile Include="Framework\LocalizationFeatureWrapper.cs" />
-    <Compile Include="Framework\LocalizationBaseWrapper.cs" />
     <Compile Include="Framework\ChartModelBase.cs" />
     <Compile Include="Framework\DataSourceActionAttribute.cs" />
     <Compile Include="Framework\Enumerations.cs" />
