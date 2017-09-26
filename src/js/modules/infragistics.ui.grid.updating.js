@@ -4530,26 +4530,26 @@
 			if (!this.grid._hasUnboundColumns) {
 				return;
 			}
-			var i, uc = this.grid._unboundColumns, col, f, rec;
+			var i, uc = this.grid._unboundColumns, col, f, dataRec,
+				key = row[this.grid.options.primaryKey], ind;
 			if (!uc || !uc.length) {
 				return;
 			}
-			if ($.type(row) === "object") {
-				rec = row;
-			}
 			for (i = 0; i < uc.length; i++) {
-				col = uc[ i ];
+				col = uc[i];
 				if (col && col.editModeUnboundValues !== "manual" && col.formula) {
 					if (col.formula) {
 						f = this.grid._getUnboundColumnFormula(col);
 						if (f) {
-							if (!rec) {
-								rec = this.grid.findRecordByKey(row);
-							}
-							if (!rec) {
+							row[col.key] = f.apply(col, [row, this.grid.element]);
+							dataRec = this.grid.findRecordByKey(key);
+							if (!dataRec) {
 								return;
 							}
-							rec[ col.key ] = f.apply(col, [ rec, this.grid.element ]);
+							ind = this.grid.dataSource.data()
+									.indexOf(dataRec);
+							dataRec[col.key] = f.apply(col, [dataRec, this.grid.element]);
+							this.grid._addUnboundColumnValue(col.key, row[col.key], ind);
 						}
 					}
 				}
