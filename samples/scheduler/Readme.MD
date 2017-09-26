@@ -1,0 +1,1 @@
+To run the samples get the submodules and copy the generated scripts(charts, scheduler, documents etc...) into igniteui directory.
