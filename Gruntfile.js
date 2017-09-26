@@ -102,11 +102,6 @@ module.exports = function (grunt) {
 				src: 'css/**',
 				dest: './dist/'
 			},
-			package: {
-				expand: true,
-				src: 'package.json',
-				dest: './dist/'
-			},
 			jsdebug: {
 				expand: true,
 				cwd: './dist/js/',
