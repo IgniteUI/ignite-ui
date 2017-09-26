@@ -1076,6 +1076,8 @@
     <Compile Include="Notifier\NotifierModel.cs" />
     <Compile Include="Notifier\NotifierRenderer.cs" />
     <Compile Include="Notifier\NotifierWrappers.cs" />
+    <Compile Include="Olap\XmlaDataSourceActionAttribute.cs" />
+    <Compile Include="Olap\XmlaDataSourceModel.cs" />
     <Compile Include="PivotGrid\DataSourceOptions\DataSourceOptions.cs" />
     <Compile Include="PivotGrid\DataSourceOptions\DataSourceOptionsWrapper.cs" />
     <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\FlatDataOptions.cs" />
@@ -1340,9 +1342,7 @@
       <SubType>Designer</SubType>
     </Content>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Olap\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <None Include="packages.Infragistics.Web.Mvc4.config" />
   </ItemGroup>

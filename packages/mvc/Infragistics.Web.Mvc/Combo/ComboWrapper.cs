@@ -18,10 +18,6 @@ namespace Infragistics.Web.Mvc
         #region Members
         private HtmlHelper _helper;
         #endregion
-
-        #region Properties
-        #endregion
-
         #region Constructor
         /// <summary>
         /// 

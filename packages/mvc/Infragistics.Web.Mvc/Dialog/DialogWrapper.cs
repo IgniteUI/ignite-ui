@@ -27,10 +27,6 @@ namespace Infragistics.Web.Mvc
 			this.Model = new DialogModel();
 		}
 		#endregion
-
-		#region Properties
-		#endregion
-
 		#region Setters (Chaining): string
 		/// <summary>
 		/// <see cref="DialogModel.ID"/>
