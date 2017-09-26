@@ -291,6 +291,7 @@
       <LocalizedSampleString Key="GroupAPI_ExpandAll" Value="Expand All" />
       <LocalizedSampleString Key="GroupAPI_CollapseAll" Value="Collapse All" /> 
       <LocalizedSampleString Key="ColumnFixing_ConfigureDirection" Value="Configure Grid's fixing direction" />
+			<LocalizedSampleString Key="ColumnFixing_DeleteRowTemplateButton" Value="Delete row" />
       <LocalizedSampleString Key="ColumnFixing_LeftDirection" Value="set 'fixingDirection' to 'left'" />
       <LocalizedSampleString Key="Positive" Value="Positive" />
       <LocalizedSampleString Key="Negative" Value="Negative" />
@@ -615,6 +616,7 @@
       <LocalizedSampleString Key="GroupAPI_ExpandAll" Value="すべて展開" />
       <LocalizedSampleString Key="GroupAPI_CollapseAll" Value="すべて縮小" /> 
       <LocalizedSampleString Key="ColumnFixing_ConfigureDirection" Value="グリッドの固定方向を構成" />
+			<LocalizedSampleString Key="ColumnFixing_DeleteRowTemplateButton" Value="Delete row" />
       <LocalizedSampleString Key="ColumnFixing_LeftDirection" Value="'fixingDirection' を 'left' に設定" />
       <LocalizedSampleString Key="Positive" Value="正数" />
       <LocalizedSampleString Key="Negative" Value="負数" />
