@@ -29,9 +29,7 @@ module.exports = function (grunt) {
 			all: grunt.file.readJSON('config/all/jshint.json').config,
 			options: {
 				jshintrc: true,
-				ignores: grunt.file.readJSON('config/all/jshintIgnore.json').config,
-				reporter: "ReporterJSHint.js",
-				reporterOutput: "jshint/report.html"
+				ignores: grunt.file.readJSON('config/all/jshintIgnore.json').config
 			}
 		},
 		jscs: {
@@ -39,8 +37,6 @@ module.exports = function (grunt) {
 			options: {
 				config: ".jscsrc",
 				maxErrors: null,
-				reporter: "ReporterJSCS.js",
-				reporterOutput: "jscs/report.html",
 				excludeFiles: grunt.file.readJSON('config/all/jshintIgnore.json').config
 			}
 		},
@@ -432,7 +428,7 @@ module.exports = function (grunt) {
 	
 	// Create custom tasks
 	grunt.task.registerTask("hint", "A sample task to run JSHINT", function(control) {
-		grunt.task.run("clean:jshint");
+		//grunt.task.run("clean:jshint");
 		if (!!control) {
 			if (control.indexOf("grid-") >= 0) {
 				control = control.indexOf("treegrid-") >= 0 ? "treegrid" : "grid";
@@ -446,7 +442,7 @@ module.exports = function (grunt) {
 		}
 	});
 	grunt.task.registerTask("cs", "A sample task to run JSCS", function (control) {
-		grunt.task.run("clean:jscs");
+		//grunt.task.run("clean:jscs");
 		if (!!control) {
 			if (control.indexOf("grid-") >= 0) {
 				control = control.indexOf("treegrid-") >= 0 ? "treegrid" : "grid";
