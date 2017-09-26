@@ -323,6 +323,7 @@ namespace Infragistics.Web.Mvc
 		/// <summary>
 		/// Render the spreadsheet widget with the accumulated model changes in the wrapper.
 		/// </summary>
+		/// <param name="useExistingElement">Flag to skip rendering the HTML element to initialize the control on.</param>
 		/// <returns>A HTML div with an input inside it and a script tag bellow the div that adds the video player widget to the div.</returns>
 		public HtmlString Render(bool useExistingElement = false)
 		{

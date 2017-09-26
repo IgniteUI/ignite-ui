@@ -4,6 +4,9 @@ using System.Web.Mvc;
 
 namespace Infragistics.Web.Mvc
 {
+	/// <summary>
+	/// Renderer class for spreadsheet control
+	/// </summary>
 	public class SpreadsheetRenderer: RendererBase
 	{
 		#region Constructor

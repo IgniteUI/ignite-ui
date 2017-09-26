@@ -4,6 +4,9 @@ using System.Text;
 
 namespace Infragistics.Web.Mvc
 {
+	/// <summary>
+	/// Renderer class for spreadsheet control
+	/// </summary>
 	public class SpreadsheetRenderer: RendererBase
 	{
 		#region Constructor
@@ -101,7 +104,7 @@ namespace Infragistics.Web.Mvc
 					builder.Append("var responseArray = new Uint8Array(this.response);");
 					builder.Append("$.ig.excel.Workbook.load(responseArray,");
 						builder.Append("function() { workbook = arguments[0]; $('#" + this._model.ID + "').igSpreadsheet('option', 'workbook', workbook); },");
-						builder.Append("function(err) { console.log(err); }) };");
+						builder.Append("function(err) { console.log(err.message()); }) };");
 
 				builder.Append("xhr.send();");
 			}
