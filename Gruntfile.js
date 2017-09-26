@@ -321,7 +321,7 @@ module.exports = function (grunt) {
 			tests: ["tests/err"],
 			coverageTemp: [],
 			temp: ["instrumentedFiles"],
-			build: ["dist/**/*", "!dist/.git/**/*"]
+			build: ["dist/**/*", "!dist/.git/**/*", "!dist/package.json"]
 		},
 		watch: {
 			scripts: {
