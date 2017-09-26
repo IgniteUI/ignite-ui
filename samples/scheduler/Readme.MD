@@ -1,1 +1,4 @@
-To run the samples get the submodules and copy the generated scripts(charts, scheduler, documents etc...) into igniteui directory.
+# To run the sample 
+
+`git submodule update --force`  
+`grunt build`
