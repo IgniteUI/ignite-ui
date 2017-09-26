@@ -2,7 +2,7 @@
 <Sample>
   <RedirectToSample CopyTargetTitleAndDescription="none">scheduler/agenda-view</RedirectToSample>
   <LocalizedContent Language="en">
-    <Title>Agenda view</Title>
+    <Title>Agenda View</Title>
     <ShortDescription>
       Тhe igScheduler can be configured in agenda view mode only.
     </ShortDescription>
