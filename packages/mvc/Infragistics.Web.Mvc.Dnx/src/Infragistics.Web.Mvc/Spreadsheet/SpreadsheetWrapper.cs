@@ -324,9 +324,9 @@ namespace Infragistics.Web.Mvc
 		/// Render the spreadsheet widget with the accumulated model changes in the wrapper.
 		/// </summary>
 		/// <returns>A HTML div with an input inside it and a script tag bellow the div that adds the video player widget to the div.</returns>
-		public HtmlString Render()
+		public HtmlString Render(bool useExistingElement = false)
 		{
-			return new HtmlString(new SpreadsheetRenderer(this._helper, this.Model).Render());
+			return new HtmlString(new SpreadsheetRenderer(this._helper, this.Model).Render(useExistingElement));
 		}
 		#endregion // Public Methods
 	}

@@ -199,7 +199,7 @@ namespace Infragistics.Web.Mvc
 		public SpreadsheetSelectionMode? SelectionMode
 		{
 			get { return GetStringEnum<SpreadsheetSelectionMode>("selectionMode"); }
-			set { SetStringEnum<SpreadsheetSelectionMode>("selectionMode", value); }
+			set { SetCamelizedStringEnum<SpreadsheetSelectionMode>("selectionMode", value); }
 		}
 
 		/// <summary>

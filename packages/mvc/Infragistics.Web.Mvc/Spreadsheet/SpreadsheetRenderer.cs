@@ -89,7 +89,7 @@ namespace Infragistics.Web.Mvc
 		private StringBuilder RenderExcelLoadingScript(StringBuilder builder)
 		{
 			string url = this._model.WorkbookURL;
-			if (url != null && url != String.Empty)
+			if (!string.IsNullOrEmpty(url))
 			{
 				builder.Append("var workbook = null;");
 				builder.Append("var xhr = new XMLHttpRequest();");
@@ -100,7 +100,7 @@ namespace Infragistics.Web.Mvc
 					builder.Append("var responseArray = new Uint8Array(this.response);");
 					builder.Append("$.ig.excel.Workbook.load(responseArray,");
 						builder.Append("function() { workbook = arguments[0]; $('#" + this._model.ID + "').igSpreadsheet('option', 'workbook', workbook); },");
-						builder.Append("function() { console.log('fail'); }) };");
+						builder.Append("function(err) { console.log(err.message()); }) };");
 
 				builder.Append("xhr.send();");
 			}
