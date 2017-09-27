@@ -10,6 +10,7 @@ using Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories;
 using IgniteUI.SamplesBrowser.Application.Model;
 using Infragistics.ScriptCombiner.Content;
 using System.Globalization;
+using System.Configuration;
 #endregion
 
 namespace Infragistics.ScriptCombiner.Controllers
@@ -24,10 +25,20 @@ namespace Infragistics.ScriptCombiner.Controllers
 		// raised on initial load
 		public ActionResult ScriptCombiner()
 		{
-            ScriptCombinerModel model = ObjectFactory.CreateScriptCombinerModel();
-			model.InitModel(this.HttpContext);
-			this._model = model;
-			return View(model);
+			string requestUrl = Request.Url.ToString().Replace(Request.Url.Scheme + ":", "").TrimEnd('/');
+			string mainPageUrl = ConfigurationManager.AppSettings["MainScriptCombinerUrl"];
+			if (mainPageUrl == "" ||
+				(mainPageUrl == requestUrl))
+			{
+				ScriptCombinerModel model = ObjectFactory.CreateScriptCombinerModel();
+				model.InitModel(this.HttpContext);
+				this._model = model;
+				return View(model);
+			}
+			else
+			{
+				return Redirect(mainPageUrl);
+			}
 		}
 
 		// raised when user requested combined files
