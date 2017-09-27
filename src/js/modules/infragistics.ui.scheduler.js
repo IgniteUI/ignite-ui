@@ -1451,6 +1451,8 @@
 				$.proxy(this._onAppointmentSelected, this));
 			this._options.$scheduler.on("igschedulercoreappointmentclicked",
 				$.proxy(this._onAppointmentClicked, this));
+			this._options.$scheduler.on("igschedulercoretimeslotclicked",
+				$.proxy(this._onTimeSlotClicked, this));
 		},
 		_detachSchedulerEventHandlers: function () {
 			this._options.$scheduler.off("igschedulercoredayclicked",
@@ -1541,6 +1543,20 @@
 			this.options.selectedDate = newSelectedDay;
 			this._dateRangeButtonText(newSelectedDay);
 			this._options.$calendar.datepicker("setDate", newSelectedDay);
+		},
+		_onTimeSlotClicked: function (event, args) {
+			// Should be implemented a selection indicator for week and day views, as it is in Month View
+			// For the already existing appointment it already exists
+
+			// if (this._options.$dayPopover === undefined) {
+			// 	this._renderDayPopover();
+			// }
+
+			// setTimeout(function (self, clickedInDate) {
+			// 	var selectedDayElement =
+			// 		self._options.$scheduler.igSchedulerCore("getElementForDay", clickedInDate);
+			// 	self._options.$dayPopover.igPopover("show", $(selectedDayElement));
+			// }, 100, this, args.clickedInDate);
 		},
 		_openAppointmentDialogForCreating: function () {
 			var noCancel;
