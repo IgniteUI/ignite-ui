@@ -41,15 +41,13 @@ module.exports = function (grunt) {
 			}
 		},
 		qunit: {
-			all: ["<%= config.devTests%>"],
+			all: ["<%= config.devTests %>"],
 			options: {
 				timeout: 180000,
 				"--web-security": "no",
 				coverage: {
 					src: grunt.file.readJSON('config/all/instrument.json').config,
 					instrumentedFiles: "instrumentedFiles",
-					htmlReport: "tests/coverageReport",
-					jsonSummaryReport: "tests/coverageReportJSON",
 					disposeCollector: true,
 					reportOnFail: true,
 					linesThresholdPct: 0,
@@ -354,42 +352,42 @@ module.exports = function (grunt) {
 	});
 
 	// Event handling
-	grunt.event.on("qunit.moduleStart", function (name) {
-		require('./ReporterQUnit.js').initModule(name);
-	});
-	grunt.event.on("qunit.moduleDone", function(name, failed, passed, total) {
-		require('./ReporterQUnit.js').endModule(name, failed, passed, total);
-	});
+	// grunt.event.on("qunit.moduleStart", function (name) {
+	// 	require('./ReporterQUnit.js').initModule(name);
+	// });
+	// grunt.event.on("qunit.moduleDone", function(name, failed, passed, total) {
+	// 	require('./ReporterQUnit.js').endModule(name, failed, passed, total);
+	// });
 
-	grunt.event.on("qunit.done", function(failed, passed, total, runtime) {
-		require('./ReporterQUnit.js').endTest(failed, passed, total, runtime);
-	});
+	// grunt.event.on("qunit.done", function(failed, passed, total, runtime) {
+	// 	require('./ReporterQUnit.js').endTest(failed, passed, total, runtime);
+	// });
 	
-	grunt.event.on("qunit.error.onError", function (message, stackTrace) {
-		require('./ReporterQUnit.js').onError(message, stackTrace);
-	});
+	// grunt.event.on("qunit.error.onError", function (message, stackTrace) {
+	// 	require('./ReporterQUnit.js').onError(message, stackTrace);
+	// });
 	
-	grunt.event.on("qunit.fail", function (message, stackTrace) {
-		require('./ReporterQUnit.js').onError(message, stackTrace);
-	});
+	// grunt.event.on("qunit.fail", function (message, stackTrace) {
+	// 	require('./ReporterQUnit.js').onError(message, stackTrace);
+	// });
 
-	grunt.event.on("qunit.fail.timeout", function () {
-		require('./ReporterQUnit.js').onError("Timeout due to wrong references: Qunit and all other external references should reference files in Bower folder. The IgniteUI files should reference Source folder; ");
-	});
+	// grunt.event.on("qunit.fail.timeout", function () {
+	// 	require('./ReporterQUnit.js').onError("Timeout due to wrong references: Qunit and all other external references should reference files in Bower folder. The IgniteUI files should reference Source folder; ");
+	// });
 
-	grunt.event.on("qunit.error", function (message, stackTrace) {
-		require('./ReporterQUnit.js').onError(message, stackTrace);
-	});
+	// grunt.event.on("qunit.error", function (message, stackTrace) {
+	// 	require('./ReporterQUnit.js').onError(message, stackTrace);
+	// });
 
-	grunt.event.on("qunit.error.onError", function (message, stackTrace) {
-		require('./ReporterQUnit.js').onError(message, stackTrace);
-	});
+	// grunt.event.on("qunit.error.onError", function (message, stackTrace) {
+	// 	require('./ReporterQUnit.js').onError(message, stackTrace);
+	// });
 
-	grunt.event.on('qunit.log', function (result, actual, expected, message, source) {
-		if (!result) {
-			require('./ReporterQUnit.js').onError(message, source, result, actual, expected);
-		}
-	});
+	// grunt.event.on('qunit.log', function (result, actual, expected, message, source) {
+	// 	if (!result) {
+	// 		require('./ReporterQUnit.js').onError(message, source, result, actual, expected);
+	// 	}
+	// });
 
 	// on watch events configure jshint:changed to only run on changed files
 	var changedFiles = Object.create(null);
@@ -464,10 +462,10 @@ module.exports = function (grunt) {
 				grunt.config("qunit.all", grunt.file.readJSON('config/' + control + '/tests.json').config);
 			}
 
-			grunt.task.run("qunitReport:init");
+			//grunt.task.run("qunitReport:init");
 			grunt.task.run("qunit:all");
-			grunt.task.run("qunitReport:finalize");
-			grunt.task.run("open:qunit");
+			//grunt.task.run("qunitReport:finalize");
+			//grunt.task.run("open:qunit");
 			grunt.task.run("copy:coverage");
 			try {
 				var done = this.async();
@@ -484,18 +482,18 @@ module.exports = function (grunt) {
 			grunt.config("qunit.all", grunt.file.readJSON('config/all/tests.json').config);
 			// The next task is similar to qunit:all, in difference that the coverage results will be shown control by control
 			// This is beacuse if a single test fails then the coverage is not shown at all.
-			grunt.task.run("qunitReport:init");
+			//grunt.task.run("qunitReport:init");
 			grunt.task.run("qunit:all");
-			grunt.task.run("qunitReport:finalize");
+			//grunt.task.run("qunitReport:finalize");
 		}
 	});
-	grunt.task.registerTask("qunitReport", "Write Qunit report to file", function(phase) {
-		var done;
-		if(phase === "finalize") {
-			done = this.async();
-		}
-		require('./ReporterQUnit.js').writeReport(phase, done);
-	});
+	// grunt.task.registerTask("qunitReport", "Write Qunit report to file", function(phase) {
+	// 	var done;
+	// 	if(phase === "finalize") {
+	// 		done = this.async();
+	// 	}
+	// 	require('./ReporterQUnit.js').writeReport(phase, done);
+	// });
 	grunt.registerTask("coverage", ["test"]);
 	grunt.task.registerTask("sendmail", "Send mail with jshint and tests results.", function () {
 	    if (grunt.config("nodemailer.reportJSHint.options.subject").indexOf(config.currentBuildNumberPrefix) < 0 && grunt.config("nodemailer.reportJSHint.options.subject").indexOf(config.currentBuildNumberPrefixCI) < 0) {
@@ -521,7 +519,7 @@ module.exports = function (grunt) {
 	        	grunt.task.run("hint:" + control, "cs:" + control, "test:" + control);
 	        }
 	    } else {
-	    	grunt.task.run("clean", "hint", "cs", "test", "sendmail");
+	    	grunt.task.run("clean", "hint", "cs", "test");
 		}
 	});
 	grunt.task.registerTask("build", "Combine output files and prepare output", function(version) {
