@@ -1507,7 +1507,9 @@
 				return;
 			}
 
-			if (args.viewMode === $.ig.scheduler.SchedulerViewMode.monthView) {
+			if (args.viewMode === $.ig.scheduler.SchedulerViewMode.monthView ||
+				args.viewMode === $.ig.scheduler.SchedulerViewMode.weekView ||
+					args.viewMode === $.ig.scheduler.SchedulerViewMode.dayView) {
 				var element, fromTo;
 				this._options.preventDayClickedEvent = true;
 
