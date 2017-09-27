@@ -4637,6 +4637,61 @@
 			equal(textSpan.text(),"ID & ¥ © Stuff", "The text should display special characters.");
 		});
 
+		//bug 237417 
+		test("Test expanding a grouped row in a 'rendered' event handler.", function () {
+			var count = 0, products = [];
+			for (var i = 0; i < 10; i++) {
+				products.push({ "ProductID": i, "Name": "Adjustable Race", "ProductNumber": "AR-5381" });
+			}
+			stop();
+			createGrid({
+				primaryKey: "ProductID",
+				autoCommit: false,
+				columns: [
+					{
+						headerText: "Product ID",
+						key: "ProductID",
+						width: "150px",
+						dataType: "number"
+					},
+					{
+						headerText: "Name",
+						key: "Name",
+						dataType: "String"
+					},
+					{
+						headerText: "Product Number",
+						key: "ProductNumber",
+					}
+				],
+				width: "600px",
+				height: "600px",
+				dataSource: products,
+				features: [
+					{
+						name: "GroupBy",
+						columnSettings: [
+						{
+							columnKey: "Name",
+							isGroupBy: true
+						}]
+					}
+				],
+				rendered: function (e, ui) {
+					count++;
+					var grid = $("#grid"),
+						groupRows = $("#grid").find("tr[data-grouprow]");
+					grid.igGridGroupBy("collapse", $(groupRows[0]).attr("data-id"));
+				}
+			});
+
+			setTimeout(function () {
+				start();
+				equal(count, 1, "Rendered event should be called only once.");
+			}, 400);
+
+		});
+
 
 		module("Test GroupBy with caption", {
 			teardown: function () {

@@ -9538,10 +9538,10 @@
 				/* this.options.dataSourceType = "remoteUrl"; */
 			}
 			if (!this._initialized) {
+				this._initialized = true;
 				this._trigger(this.events.rendered, null, { owner: this });
 				/* is this grid an hierarchical container or not */
 				this._hc = this.container().find(".ui-iggrid-expandheadercell").length > 0;
-				this._initialized = true;
 				/* M.H. 11 Feb 2013 Fix for bug #131558 */
 				if (document.documentMode === 7 || $.ig.util.isIE7) {
 					$.each($("#" + this.id() + "_container colgroup col"), function () {
