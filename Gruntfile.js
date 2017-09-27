@@ -448,43 +448,27 @@ module.exports = function (grunt) {
 			grunt.task.run("jscs");
 		}
 	});
-	grunt.task.registerTask("test", "A sample task to run dev tests and coverage for a single control or for all of them.", function(control) {
-		var i, matches, path = "";
-		grunt.task.run("clean:tests");
-		if(!!control) {
-			matches = control.split("-");
-			if (matches.length > 1) {
-				for (i = 0; i < matches.length; i++) {
-					path += matches[i] + "/";
-				}
-				grunt.config("qunit.all", ["<%= config.devTestsDir %>/" + path + "**/*test*.htm*"]);
-			} else {
-				grunt.config("qunit.all", grunt.file.readJSON('config/' + control + '/tests.json').config);
-			}
+	grunt.task.registerTask("test", "Task to run dev tests and generate coverage for a single control or for all of them.", function(control) {
+		var config, report = grunt.option('report');
 
-			//grunt.task.run("qunitReport:init");
-			grunt.task.run("qunit:all");
-			//grunt.task.run("qunitReport:finalize");
-			//grunt.task.run("open:qunit");
-			grunt.task.run("copy:coverage");
-			try {
-				var done = this.async();
-				setTimeout(function () {
-					if (grunt.file.exists("tests/coverageReport/index.html")) {
-						grunt.task.run("open:coverage");
-					}
-					done();
-				}, 5000);
-				grunt.task.run("clean:coverageTemp");
-			} catch (e) { }
+		if (!control) {
+			control = grunt.option('control');
+		}
 
+		if (!!control) {
+			config = grunt.file.readJSON('config/' + control + '/tests.json').config;
 		} else {
-			grunt.config("qunit.all", grunt.file.readJSON('config/all/tests.json').config);
-			// The next task is similar to qunit:all, in difference that the coverage results will be shown control by control
-			// This is beacuse if a single test fails then the coverage is not shown at all.
-			//grunt.task.run("qunitReport:init");
-			grunt.task.run("qunit:all");
-			//grunt.task.run("qunitReport:finalize");
+			config = grunt.file.readJSON('config/all/tests.json').config;
+		}
+		grunt.task.run("clean:tests");
+		grunt.config("qunit.all", config);
+		grunt.config("qunit.options.coverage.htmlReport", report !== undefined ? "coverage/reportHTML" : undefined);
+		if (report !== undefined) {
+			grunt.task.run("qunitReport:init");
+		}
+		grunt.task.run("qunit:all");
+		if (report !== undefined) {
+			grunt.task.run("qunitReport:finalize");
 		}
 	});
 	// grunt.task.registerTask("qunitReport", "Write Qunit report to file", function(phase) {
@@ -511,15 +495,11 @@ module.exports = function (grunt) {
 			// grunt.task.run("nodemailer:reportCoverage");
 		}
 	});
-	grunt.task.registerTask("verify", "A sample task to run jshint, instrument files, dev tests and coverage.", function(control) {
+	grunt.task.registerTask("verify", "A sample task to run jshint, jscs, instrument files, run dev tests and produce coverage report.", function(control) {
 	    if (!!control) {
-	        if (control === "excel") {
-	        	grunt.task.run("shell:startServer", "hint:" + control, "cs:" + control, "test:" + control, "shell:stopServer");
-	        } else {
-	        	grunt.task.run("hint:" + control, "cs:" + control, "test:" + control);
-	        }
+	        grunt.task.run("hint:" + control, "cs:" + control, "test:" + control);
 	    } else {
-	    	grunt.task.run("clean", "hint", "cs", "test");
+	    	grunt.task.run("hint", "jscs", "test");
 		}
 	});
 	grunt.task.registerTask("build", "Combine output files and prepare output", function(version) {
