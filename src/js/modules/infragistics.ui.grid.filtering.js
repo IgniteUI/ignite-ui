@@ -6445,14 +6445,20 @@
 			}
 		},
 		_closeDropDown: function (event) {
-			var buttonId = $(event.target).closest("div").attr("id") + "_button",
+			var colKey = this.grid.getColumnByTD($(event.currentTarget).closest("td")) &&
+				this.grid.getColumnByTD($(event.currentTarget).closest("td")).column.key,
+				id = this.grid.element[ 0 ].id + "_dd_" + colKey,
+				buttonId = ($(event.target).closest("div").attr("id") ?
+					$(event.target).closest("div").attr("id") : id) + "_button",
 			$target = this.grid.container().find("#" + buttonId), dd;
 			if (this._openingTarget &&
 				event.target.id === this._openingTarget.attr("id") &&
 				this._openingAnimation === true) {
 				return;
 			}
-			dd =  $(event.currentTarget).closest("ul");
+			dd = $(event.currentTarget).closest("ul").length !== 0 ?
+				$(event.currentTarget).closest("ul") :
+				this.grid._rootContainer().find("#" + id);
 			if (dd && !dd.is(":visible")) {
 				/* remove focus styles */
 				$target.removeClass(this.css.filterButtonActive);
