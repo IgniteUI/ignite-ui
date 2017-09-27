@@ -10,6 +10,7 @@ using ThemeExporter.Models;
 using System.Text;
 using dotless.Core.configuration;
 using System.Text.RegularExpressions;
+using System.Configuration;
 
 namespace Infragistics.ThemeExporter.Controllers
 {
@@ -21,15 +22,25 @@ namespace Infragistics.ThemeExporter.Controllers
 
 		public ActionResult ThemeExporter(string theme = "default")
 		{
-			ThemeExporterModel model = ObjectFactory.CreateThemeExporterModel();
-			model.InitModel(this.HttpContext);
-			this._model = model;
-			string sessionId = System.Web.HttpContext.Current.Session.SessionID;
-			Session.Add(sessionId, "something");
-			model.Theme = theme;
-			model.CustomizedThemeDir = "~/igniteui/css/themes/bootstrap/" + theme;
-			model.PageTitle = theme.Substring(0, 1).ToUpper() + theme.Substring(1) + " - " + Infragistics.ThemeExporter.Content.Strings.PageSEOTitle;
-			return View(model);
+			string requestUrl = Request.Url.ToString().Replace(Request.Url.Scheme + ":", "").TrimEnd('/');
+			string mainPageUrl = ConfigurationManager.AppSettings["MainThemeExporterUrl"];
+			if (mainPageUrl == "" ||
+				(mainPageUrl == requestUrl))
+			{
+				ThemeExporterModel model = ObjectFactory.CreateThemeExporterModel();
+				model.InitModel(this.HttpContext);
+				this._model = model;
+				string sessionId = System.Web.HttpContext.Current.Session.SessionID;
+				Session.Add(sessionId, "something");
+				model.Theme = theme;
+				model.CustomizedThemeDir = "~/igniteui/css/themes/bootstrap/" + theme;
+				model.PageTitle = theme.Substring(0, 1).ToUpper() + theme.Substring(1) + " - " + Infragistics.ThemeExporter.Content.Strings.PageSEOTitle;
+				return View(model);
+			}
+			else
+			{
+				return Redirect(mainPageUrl);
+			}
 		}
 
 		public ActionResult Upload()
