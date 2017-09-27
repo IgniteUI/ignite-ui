@@ -88,7 +88,7 @@
 				var views = $(".selector").%%WidgetName%%("option", "views");
 				```
 			*/
-			views: [ "monthView", "agendaView" ],
+			views: [ "monthView", "agendaView", "weekView", "dayView" ],
 			/* type="monthView|agendaView" Gets/Sets current view mode in the Scheduler. If this options is not defined, then the first defined view in the views property is taken.
 				```
 				//Initialize
@@ -1230,6 +1230,13 @@
 					case "agendaView":
 						this._viewMode("agendaView");
 						break;
+					case "weekView":
+						this._viewMode("weekView");
+						break;
+
+					case "dayView":
+						this._viewMode("dayView");
+						break;
 				}
 				this._triggerViewChanged(event, mode);
 			}
@@ -1253,6 +1260,12 @@
 					if (this._options.$agendaViewButton) {
 						this._options.$agendaViewButton.removeClass(this.css.selectedTab);
 					}
+					if (this._options.$weekViewButton) {
+						this._options.$weekViewButton.removeClass(this.css.selectedTab);
+					}
+					if (this._options.$dayViewButton) {
+						this._options.$dayViewButton.removeClass(this.css.selectedTab);
+					}
 					break;
 
 				case "agendaView":
@@ -1269,6 +1282,42 @@
 					}
 					if (this._options.$monthViewButton) {
 						this._options.$monthViewButton.removeClass(this.css.selectedTab);
+					}
+					if (this._options.$weekViewButton) {
+						this._options.$weekViewButton.removeClass(this.css.selectedTab);
+					}
+					if (this._options.$dayViewButton) {
+						this._options.$dayViewButton.removeClass(this.css.selectedTab);
+					}
+					break;
+				case "weekView":
+					this._options.$scheduler.igSchedulerCore("option", "viewMode", "weekView");
+					if (this._options.$agendaViewButton) {
+						this._options.$agendaViewButton.removeClass(this.css.selectedTab);
+					}
+					if (this._options.$monthViewButton) {
+						this._options.$monthViewButton.removeClass(this.css.selectedTab);
+					}
+					if (this._options.$weekViewButton) {
+						this._options.$weekViewButton.addClass(this.css.selectedTab);
+					}
+					if (this._options.$dayViewButton) {
+						this._options.$dayViewButton.removeClass(this.css.selectedTab);
+					}
+					break;
+				case "dayView":
+					this._options.$scheduler.igSchedulerCore("option", "viewMode", "dayView");
+					if (this._options.$agendaViewButton) {
+						this._options.$agendaViewButton.removeClass(this.css.selectedTab);
+					}
+					if (this._options.$monthViewButton) {
+						this._options.$monthViewButton.removeClass(this.css.selectedTab);
+					}
+					if (this._options.$weekViewButton) {
+						this._options.$weekViewButton.removeClass(this.css.selectedTab);
+					}
+					if (this._options.$dayViewButton) {
+						this._options.$dayViewButton.addClass(this.css.selectedTab);
 					}
 					break;
 			}
@@ -1364,6 +1413,18 @@
 					self._tabSwitcher("agendaView", event);
 				});
 			}
+
+			if (this._options.$weekViewButton) {
+				this._options.$weekViewButton.on("click", function (event) {
+					self._tabSwitcher("weekView", event);
+				});
+			}
+
+			if (this._options.$dayViewButton) {
+				this._options.$dayViewButton.on("click", function (event) {
+					self._tabSwitcher("dayView", event);
+				});
+			}
 		},
 		_detachHeaderEventHandlers: function () {
 			this._options.$todayButton.off();
@@ -1375,6 +1436,12 @@
 			}
 			if (this._options.$agendaViewButton) {
 				this._options.$agendaViewButton.off();
+			}
+			if (this._options.$weekViewButton) {
+				this._options.$weekViewButton.off();
+			}
+			if (this._options.$dayViewButton) {
+				this._options.$dayViewButton.off();
 			}
 		},
 		_attachSchedulerEventHandlers: function () {

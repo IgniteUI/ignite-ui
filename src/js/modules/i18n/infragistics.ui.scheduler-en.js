@@ -25,6 +25,8 @@
 		tag: "en-US", // DO NOT TRANSLATE
 		agenda: "Agenda",
 		month: "Month",
+		week: "Week",
+		day: "Day",
 		next: "Next",
 		previous: "Previous",
 		dateRange: "Date Range",
