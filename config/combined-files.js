@@ -257,6 +257,7 @@ module.exports = {
                 "./dist/js/modules/infragistics.dv_geometry.js",
                 "./dist/js/modules/infragistics.dv_datasource.js",
                 "./dist/js/modules/infragistics.dv_dataseriesadapter.js",
+                "./dist/js/modules/infragistics.dv_interactivity.js",
                 "./dist/js/modules/infragistics.dv_geo.js",
                 "./dist/js/modules/infragistics.dv_opd.js",
                 "./dist/js/modules/infragistics.legend.js",
@@ -272,6 +273,7 @@ module.exports = {
                 "./dist/js/modules/infragistics.datachart_polar.js",
                 "./dist/js/modules/infragistics.datachart_radial.js",
                 "./dist/js/modules/infragistics.datachart_stacked.js",
+                "./dist/js/modules/infragistics.datachart_shape.js",
                 "./dist/js/modules/infragistics.datachart_annotation.js",
                 "./dist/js/modules/infragistics.categorychart.js",
                 "./dist/js/modules/infragistics.piechart.js",
@@ -284,6 +286,7 @@ module.exports = {
                 "./dist/js/modules/infragistics.lineargauge.js",
                 "./dist/js/modules/infragistics.sparkline.js",
                 "./dist/js/modules/infragistics.barcode.js",
+                "./dist/js/modules/infragistics.shapechart.js",
                 "./dist/js/modules/infragistics.dvcommonwidget.js",
                 "./dist/js/modules/infragistics.ui.basechart.js",
                 "./dist/js/modules/infragistics.ui.chartlegend.js",
@@ -298,6 +301,7 @@ module.exports = {
                 "./dist/js/modules/infragistics.ui.map.js",
                 "./dist/js/modules/infragistics.ui.sparkline.js",
                 "./dist/js/modules/infragistics.ui.barcode.js",
+                "./dist/js/modules/infragistics.ui.shapechart.js",
                 "./dist/js/modules/infragistics.ui.zoombar.js"
 			]
         }
