@@ -112,11 +112,6 @@ namespace Infragistics.Web.Mvc
 		Float,
 
 		/// <summary>
-		/// The numeric value with limits of decimal is used by the get/set value() method.
-		/// </summary>
-		Decimal,
-
-		/// <summary>
 		/// The numeric value with limits of long is used by the get/set value() method.
 		/// </summary>
 		Long,
@@ -160,7 +155,8 @@ namespace Infragistics.Web.Mvc
 
 	#region TextEditorButtonType
 	/// <summary>
-	/// Specifies the type of the buttons rendered by the TextEditor widgets.
+	/// Specifies the type of the buttons rendered by the Editor widgets.
+	/// Note: Not all button types are supported by each widget.
 	/// </summary>
 	public enum TextEditorButtonType
 	{
@@ -171,38 +167,38 @@ namespace Infragistics.Web.Mvc
 
 		/// <summary>
 		/// Drop-down button is rendered on right side of editor.
-		/// Note: if application uses direction:rtl, then button is rendered on left side.
 		/// </summary>
 		DropDown,
 
 		/// <summary>
 		/// Spin buttons are rendered on right side of editor.
-		/// Note: if application uses direction:rtl, then buttons are rendered on left side.
 		/// </summary>
 		Spin,
 
 		/// <summary>
 		/// Drop-down and spin buttons are rendered on right side of editor.
-		/// Note: if application uses direction:rtl, then buttons are rendered on left side.
 		/// </summary>
 		DropDownAndSpin,
 
 		/// <summary>
 		/// Clear-value button is rendered on right side of editor.
-		/// Note: if application uses direction:rtl, then button is rendered on left side.
 		/// </summary>
 		Clear,
 
 		/// <summary>
 		/// Clear-value and spin buttons are rendered on right side of editor.
-		/// Note: if application uses direction:rtl, then buttons are rendered on left side.
 		/// </summary>
 		ClearAndSpin,
+
 		/// <summary>
 		/// Drop-down and spin buttons are rendered on right side of editor
-		/// Note: if application uses direction:rtl, then buttons are rendered on left side.
 		/// </summary>
-		DropDownAndClear
+		DropDownAndClear,
+
+		/// <summary>
+		/// Drop-down, clear and spin buttons are rendered on right side of editor
+		/// </summary>
+		DropDownAndClearAndSpin
 	}
 	#endregion
 
