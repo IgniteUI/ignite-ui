@@ -68,10 +68,8 @@
       <HintPath>..\lib\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc, Version=4.16.2.1028, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\lib\Infragistics.Web.Mvc.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="Infragistics.Web.Mvc, Version=4.17.2.79, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Mvc.4.17.2.79\lib\Infragistics.Web.Mvc.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics.Web.Mvc.Documents.Core, Version=14.1.20141.1, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -106,8 +104,9 @@
     <Reference Include="Microsoft.AspNet.SignalR.Owin">
       <HintPath>..\packages\Microsoft.AspNet.SignalR.Owin.1.1.4\lib\net40\Microsoft.AspNet.SignalR.Owin.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.AspNet.SignalR.SystemWeb">
+    <Reference Include="Microsoft.AspNet.SignalR.SystemWeb, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.SignalR.SystemWeb.1.1.4\lib\net40\Microsoft.AspNet.SignalR.SystemWeb.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Data.Edm, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -2168,6 +2167,9 @@
   <ItemGroup>
     <Content Include="data-files\FormattingData.xlsx" />
     <Content Include="data-files\statistic.xlsx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="package.json" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
