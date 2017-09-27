@@ -2402,8 +2402,7 @@
 			var col, i, cs, initialSorting,
 			featureChooserInstance = this.grid.element.data("igGridFeatureChooser");
 			/* M.H. 21 March 2012 Fix for bug #105568*/
-			if (!this._featureChooserInitialized && featureChooserInstance && this.renderInFeatureChooser) {
-				this._featureChooserInitialized = true;
+			if (featureChooserInstance && this.renderInFeatureChooser) {
 				if (this._featureChooserMenuTogglingHandler) {
 					this.grid.element.unbind("iggridfeaturechoosermenutoggling",
 						this._featureChooserMenuTogglingHandler);
