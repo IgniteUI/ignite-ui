@@ -14,9 +14,9 @@
       }
     },
     "@types/ignite-ui": {
-      "version": "0.0.4",
-      "resolved": "https://registry.npmjs.org/@types/ignite-ui/-/ignite-ui-0.0.4.tgz",
-      "integrity": "sha512-ABFpdOwu7kqe60Cd5Mqqj3wEZM5y/lZHs1K2yehw5CHtYzDDfAeaWuVxeb8ckWjjozWAkVbaE3iT9ZoSrKuuMg=="
+      "version": "0.0.5",
+      "resolved": "https://registry.npmjs.org/@types/ignite-ui/-/ignite-ui-0.0.5.tgz",
+      "integrity": "sha512-ex6T0wYOBT/ycCRmMUgiw08qnb2AHpFZDnrhcopsfO7IkLLm+gVEwHvxBKdO/f+1XXI5qEDA2uvknDF7GVB2tA=="
     },
     "abbrev": {
       "version": "1.1.0",

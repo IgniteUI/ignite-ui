@@ -6,7 +6,7 @@
   },
   "dependencies": {
     "@infragistics/ignite-ui-xplatform": "^17.2",
-    "@types/ignite-ui": "*",
+    "@types/ignite-ui": "^0.0.5",
     "npm": "^5.3.0"
   },
   "scripts": {
