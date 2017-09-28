@@ -68,8 +68,8 @@
       <HintPath>..\lib\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc, Version=4.17.2.79, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Mvc.4.17.2.79\lib\Infragistics.Web.Mvc.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc, Version=4.17.2.91, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Mvc.4.17.2.91\lib\Infragistics.Web.Mvc.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics.Web.Mvc.Documents.Core, Version=14.1.20141.1, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
