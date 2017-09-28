@@ -1547,16 +1547,26 @@
 		_onTimeSlotClicked: function (event, args) {
 			// Should be implemented a selection indicator for week and day views, as it is in Month View
 			// For the already existing appointment it already exists
+			var element;
 
-			// if (this._options.$dayPopover === undefined) {
-			// 	this._renderDayPopover();
-			// }
+			if (this._options.$dayPopover === undefined) {
+				this._renderDayPopover();
+			}
 
-			// setTimeout(function (self, clickedInDate) {
-			// 	var selectedDayElement =
-			// 		self._options.$scheduler.igSchedulerCore("getElementForDay", clickedInDate);
-			// 	self._options.$dayPopover.igPopover("show", $(selectedDayElement));
-			// }, 100, this, args.clickedInDate);
+			// should be using the new getElement method that will be timeslot specific
+			element = this._options.$scheduler
+				.igSchedulerCore("getElementForActivity", args.appointment,
+				args.viewMode, args.clickedInDate);
+
+			setTimeout(function (self) {
+				self._options.$appointmentPopover.igPopover("show", $(element));
+			}, 0, this);
+
+			setTimeout(function (self, clickedInDate) {
+				var selectedDayElement =
+					self._options.$scheduler.igSchedulerCore("getElementForDay", clickedInDate);
+				self._options.$dayPopover.igPopover("show", $(selectedDayElement));
+			}, 100, this, args.clickedInDate);
 		},
 		_openAppointmentDialogForCreating: function () {
 			var noCancel;
