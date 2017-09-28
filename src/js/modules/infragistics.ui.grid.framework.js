@@ -65,11 +65,11 @@
 			"baseHeaderClass": "ui-widget-header",
 			/* classes applied to the TABLE which holds the grid records */
 			"gridTableClass": "ui-iggrid-table ui-widget-content",
-			/* class applied to the grid TABLE when MRL is used */
+			/* class applied to the grid TABLE when Multi-Row-Layout is used */
 			"mrlGridTableClass": "ui-iggrid-table-mrl ui-widget-content",
 			/* when fixed headers is enabled, this class is applied to the table that holds the header TH elements */
 			"gridHeaderTableClass": "ui-iggrid-headertable",
-			/* when Multi-Row-Layout is enabled, this class is applied to the table that holds the mrl header */
+			/* when Multi-Row-Layout is enabled, this class is applied to the table that holds the Multi-Row-Layout header */
 			"mrlGridHeaderTableClass": "ui-iggrid-headertable-mrl",
 			/* when fixed footers is enabled, this class is applied to the table that holds the footer TD elements */
 			"gridFooterTableClass": "ui-iggrid-footertable ui-widget-footer",
