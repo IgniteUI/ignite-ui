@@ -251,3 +251,7 @@ paket-files/
 # JetBrains Rider
 .idea/
 *.sln.iml
+
+# Samples Browser Metadata
+/ThemeExporter/App_Data/metadata
+/ThemeExporter/Views/Shared
