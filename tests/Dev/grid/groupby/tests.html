@@ -4692,6 +4692,41 @@
 
 		});
 
+		//bug 242363
+		test("Test renderNewRow API in grid with grouped columns.", function () {
+			stop();
+			createGrid({
+				autoGenerateColumns: true,
+				autoCommit: false,
+				primaryKey: "ID",
+				dataSource: [],
+				height: "300px",
+				width: '800px',
+				columns: [
+					{ headerText: "ID", key: "ID", width: "150px", dataType: "number" },
+					{ headerText: "Name", key: "Name", dataType: "String" },
+					{ headerText: "Age",  key: "Age", dataType: "number" },
+					{ headerText: "active",  key: "active", dataType: "bool" }
+				],
+				features: [
+					{
+						name: "GroupBy",
+						columnSettings: [{
+							columnKey: "active",
+							isGroupBy: true
+						}]
+					}
+				],
+				rendered: function() {
+					start();
+				}
+			});
+
+			$("#grid").igGrid("renderNewRow",{ID: 100,Name: "Name", PatientName: "John Doe", active: true });
+			var dataSkipCol = $("#grid").find("tr[data-id='100'] > td[data-skip]");
+			equal(dataSkipCol.length, 1, "There should be a data-skip column rendered.");
+
+			});
 
 		module("Test GroupBy with caption", {
 			teardown: function () {

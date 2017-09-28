@@ -43,7 +43,7 @@ module.exports = function (grunt) {
 		qunit: {
 			all: ["<%= config.devTests %>"],
 			options: {
-				timeout: 180000,
+				timeout: 360000,
 				"--web-security": "no",
 				coverage: {
 					src: grunt.file.readJSON('config/all/instrument.json').config,

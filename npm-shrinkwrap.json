@@ -5,18 +5,18 @@
   "requires": true,
   "dependencies": {
     "@infragistics/ignite-ui-xplatform": {
-      "version": "17.2.202",
-      "resolved": "http://proget.infragistics.local:81/npm/IgniteUI/@infragistics/ignite-ui-xplatform/-/ignite-ui-xplatform-17.2.202.tgz",
-      "integrity": "sha1-zSw6taptWulp24OPAZcLpvxhwm4=",
+      "version": "17.2.229",
+      "resolved": "http://proget.infragistics.local:81/npm/IgniteUI/@infragistics/ignite-ui-xplatform/-/ignite-ui-xplatform-17.2.229.tgz",
+      "integrity": "sha1-5dR3IFYeWVbIqLqyxrWcIBdIjrQ=",
       "requires": {
         "jquery": "3.2.1",
         "jquery-ui": "1.12.1"
       }
     },
     "@types/ignite-ui": {
-      "version": "0.0.4",
-      "resolved": "https://registry.npmjs.org/@types/ignite-ui/-/ignite-ui-0.0.4.tgz",
-      "integrity": "sha512-ABFpdOwu7kqe60Cd5Mqqj3wEZM5y/lZHs1K2yehw5CHtYzDDfAeaWuVxeb8ckWjjozWAkVbaE3iT9ZoSrKuuMg=="
+      "version": "0.0.5",
+      "resolved": "https://registry.npmjs.org/@types/ignite-ui/-/ignite-ui-0.0.5.tgz",
+      "integrity": "sha512-ex6T0wYOBT/ycCRmMUgiw08qnb2AHpFZDnrhcopsfO7IkLLm+gVEwHvxBKdO/f+1XXI5qEDA2uvknDF7GVB2tA=="
     },
     "abbrev": {
       "version": "1.1.0",
