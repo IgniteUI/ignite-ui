@@ -25,8 +25,6 @@
 		tag: "bg-BG", // DO NOT TRANSLATE
 		agenda: "График",
 		month: "Месец",
-		week: "Week",
-		day: "Day",
 		next: "Следващ",
 		previous: "Предишен",
 		dateRange: "Диапазон от дати",
