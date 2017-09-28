@@ -493,6 +493,10 @@
 			monthTabIcon: "ui-icon ui-icon-calendar",
 			/* Class applied to the agenda view tab icon. Default value is 'ui-icon ui-icon-note' */
 			agendaTabIcon: "ui-icon ui-icon-note",
+			/* Class applied to the agenda view tab icon. Default value is 'ui-icon ui-icon-calendar-week' */
+			weekTabIcon: "ui-icon ui-icon-calendar-week",
+			/* Class applied to the agenda view tab icon. Default value is 'ui-icon-calendar-day' */
+			dayTabIcon: "ui-icon ui-icon-calendar-day",
 			/* Class applied to the selected view tab. Default value is 'ui-igscheduler-tabs-selected' */
 			selectedTab: "ui-igscheduler-tabs-selected",
 			/* Class applied to side by side group of input fields in the appointment dialog. Default value is 'ui-igscheduler-side-by-side-group'. */
@@ -706,6 +710,92 @@
 				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler that performed the rendering.
 			*/
 			rendered: "rendered",
+			/* cancel="true" Fired before changing the week begins, when using previous and next buttons (fired only in Week View)
+			```
+				//Bind
+				$(document).delegate(".selector", "igschedulerweekchanging", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the new selected date.
+					ui.newSelectedDate;
+					//return reference to the currently selected date.
+					ui.currentSelectedDate;
+				});
+
+				//Initialize
+				$(".selector").igScheduler({
+					weekChanging: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.newSelectedDate" argType="object" Gets a reference to newly selected date.
+				eventArgument="ui.currentSelectedDate" argType="object" Gets a reference to the currently selected date.
+			*/
+			weekChanging: "weekChanging",
+			/* cancel="false" Fired after week is changed when using previous and next buttons (fired only in Week View)
+			```
+				//Bind
+				$(document).delegate(".selector", "igschedulerweekchanged", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the selected date.
+					ui.newSelectedDate;
+				});
+
+				//Initialize
+				$(".selector").igScheduler({
+					weekChanged: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.newSelectedDate" argType="object" Gets a reference to newly selected date.
+			*/
+			weekChanged: "weekChanged",
+			/* cancel="true" Fired before changing the day begins, when using previous and next buttons (fired only in Day View)
+			```
+				//Bind
+				$(document).delegate(".selector", "igschedulerdaychanging", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the new selected date.
+					ui.newSelectedDate;
+					//return reference to the currently selected date.
+					ui.currentSelectedDate;
+				});
+
+				//Initialize
+				$(".selector").igScheduler({
+					dayChanging: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.newSelectedDate" argType="object" Gets a reference to newly selected date.
+				eventArgument="ui.currentSelectedDate" argType="object" Gets a reference to the currently selected date.
+			*/
+			dayChanging: "dayChanging",
+			/* cancel="false" Fired after day is changed when using previous and next buttons (fired only in Day View)
+			```
+				//Bind
+				$(document).delegate(".selector", "igschedulerdaychanged", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the selected date.
+					ui.newSelectedDate;
+				});
+
+				//Initialize
+				$(".selector").igScheduler({
+					dayChanged: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.newSelectedDate" argType="object" Gets a reference to newly selected date.
+			*/
+			dayChanged: "dayChanged",
 			/* cancel="true" Fired before the view is changed, when using the menu buttons.
 			```
 				//Bind
@@ -1237,7 +1327,9 @@
 
 			if (viewMode === "monthView") {
 				pattern = this._options.monthFormat;
-			} else if (viewMode === "agendaView") {
+			} else if (viewMode === "agendaView" ||
+					viewMode === "weekView" ||
+					viewMode === "dayView") {
 				pattern = this._options.agendaFormat;
 			}
 			/* 10.07.2017 H.A.fix bug #234875: Last igScheduler on the page overwrites the date range button text of all other schedulers */
@@ -1253,9 +1345,14 @@
 					case "monthView":
 						this._viewMode("monthView");
 						break;
-
 					case "agendaView":
 						this._viewMode("agendaView");
+						break;
+					case "weekView":
+						this._viewMode("weekView");
+						break;
+					case "dayView":
+						this._viewMode("dayView");
 						break;
 				}
 				this._triggerViewChanged(event, mode);
@@ -1280,8 +1377,13 @@
 					if (this._options.$agendaViewButton) {
 						this._options.$agendaViewButton.removeClass(this.css.selectedTab);
 					}
+					if (this._options.$weekViewButton) {
+						this._options.$weekViewButton.removeClass(this.css.selectedTab);
+					}
+					if (this._options.$dayViewButton) {
+						this._options.$dayViewButton.removeClass(this.css.selectedTab);
+					}
 					break;
-
 				case "agendaView":
 					this._options.$scheduler.igSchedulerCore("option", "viewMode", "agendaView");
 					this.options.viewMode = "agendaView";
@@ -1297,11 +1399,58 @@
 					if (this._options.$monthViewButton) {
 						this._options.$monthViewButton.removeClass(this.css.selectedTab);
 					}
+					if (this._options.$weekViewButton) {
+						this._options.$weekViewButton.removeClass(this.css.selectedTab);
+					}
+					if (this._options.$dayViewButton) {
+						this._options.$dayViewButton.removeClass(this.css.selectedTab);
+					}
+					break;
+				case "weekView":
+					this._options.$scheduler.igSchedulerCore("option", "viewMode", "weekView");
+					this.options.viewMode = "weekView";
+					this._options.$calendar
+						.datepicker("option", "dateFormat", this._options.agendaFormat);
+					this._selectDate(this._options.$scheduler
+						.igSchedulerCore("option", "selectedDate"));
+					if (this._options.$agendaViewButton) {
+						this._options.$agendaViewButton.removeClass(this.css.selectedTab);
+					}
+					if (this._options.$monthViewButton) {
+						this._options.$monthViewButton.removeClass(this.css.selectedTab);
+					}
+					if (this._options.$weekViewButton) {
+						this._options.$weekViewButton.addClass(this.css.selectedTab);
+					}
+					if (this._options.$dayViewButton) {
+						this._options.$dayViewButton.removeClass(this.css.selectedTab);
+					}
+					break;
+				case "dayView":
+					this._options.$scheduler.igSchedulerCore("option", "viewMode", "dayView");
+					this.options.viewMode = "dayView";
+					this._options.$calendar
+						.datepicker("option", "dateFormat", this._options.agendaFormat);
+					this._selectDate(this._options.$scheduler
+						.igSchedulerCore("option", "selectedDate"));
+					if (this._options.$agendaViewButton) {
+						this._options.$agendaViewButton.removeClass(this.css.selectedTab);
+					}
+					if (this._options.$monthViewButton) {
+						this._options.$monthViewButton.removeClass(this.css.selectedTab);
+					}
+					if (this._options.$weekViewButton) {
+						this._options.$weekViewButton.removeClass(this.css.selectedTab);
+					}
+					if (this._options.$dayViewButton) {
+						this._options.$dayViewButton.addClass(this.css.selectedTab);
+					}
 					break;
 			}
 		},
 		_changeTimePeriod: function (event, delta) {
-			var newDate, startAgendaRangeDate, agendaRange, noCancel;
+			var newDate, startAgendaRangeDate, agendaRange, noCancel,
+				daysInWeek = 7;
 
 			if (this._options.$scheduler.igSchedulerCore("option", "viewMode") === "monthView") {
 				newDate = new Date(this._options.$scheduler
@@ -1313,8 +1462,7 @@
 					this._selectDate(newDate);
 					this._triggerMonthChanged(event);
 				}
-
-			} else {
+			} else if (this._options.$scheduler.igSchedulerCore("option", "viewMode") === "agendaView") {
 				agendaRange = this.options.agendaViewSettings.dateRangeInterval;
 				startAgendaRangeDate =
 					this._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate");
@@ -1327,8 +1475,27 @@
 					this._selectDate(startAgendaRangeDate);
 					this._triggerAgendaRangeChanged(event);
 				}
-			}
+			} else if (this._options.$scheduler.igSchedulerCore("option", "viewMode") === "weekView") {
+				newDate = new Date(this._options.$scheduler
+					.igSchedulerCore("option", "selectedDate"));
+				newDate.setDate(newDate.getDate() + daysInWeek * delta);
+				noCancel = this._triggerWeekChanging(event, newDate);
 
+				if (noCancel) {
+					this._selectDate(newDate);
+					this._triggerWeekChanged(event);
+				}
+			} else if (this._options.$scheduler.igSchedulerCore("option", "viewMode") === "dayView") {
+				newDate = new Date(this._options.$scheduler
+					.igSchedulerCore("option", "selectedDate"));
+				newDate.setDate(newDate.getDate() + delta);
+				noCancel = this._triggerDayChanging(event, newDate);
+
+				if (noCancel) {
+					this._selectDate(newDate);
+					this._triggerDayChanged(event);
+				}
+			}
 		},
 		_selectDate: function (date) {
 			var monthDate = this._options.$scheduler.igSchedulerCore("option", "selectedDate");
@@ -1345,6 +1512,8 @@
 			}
 			this._options.$scheduler.igSchedulerCore("ensureMonthVisibleInMonthView", date);
 			this._options.$scheduler.igSchedulerCore("ensureDayVisibleInMonthView", date);
+			this._options.$scheduler.igSchedulerCore("ensureDayVisibleInAgendaView", date);
+			this._options.$scheduler.igSchedulerCore("ensureDayVisibleInDayOrWeekView", date);
 
 			this._setOption("agendaViewMinimumDate", date);
 			this._setOption("agendaViewMaximumDate", new $.ig.Date.prototype.addDays(date,
@@ -1391,6 +1560,18 @@
 					self._tabSwitcher("agendaView", event);
 				});
 			}
+
+			if (this._options.$weekViewButton) {
+				this._options.$weekViewButton.on("click", function (event) {
+					self._tabSwitcher("weekView", event);
+				});
+			}
+
+			if (this._options.$dayViewButton) {
+				this._options.$dayViewButton.on("click", function (event) {
+					self._tabSwitcher("dayView", event);
+				});
+			}
 		},
 		_detachHeaderEventHandlers: function () {
 			this._options.$todayButton.off();
@@ -1402,6 +1583,12 @@
 			}
 			if (this._options.$agendaViewButton) {
 				this._options.$agendaViewButton.off();
+			}
+			if (this._options.$weekViewButton) {
+				this._options.$weekViewButton.off();
+			}
+			if (this._options.$dayViewButton) {
+				this._options.$dayViewButton.off();
 			}
 		},
 		_attachSchedulerEventHandlers: function () {
@@ -2626,7 +2813,40 @@
 				newAgendaRangeStartDate: this.options.selectedDate
 			};
 			this._trigger(this.events.agendaRangeChanged, event, args);
-
+		},
+		_triggerWeekChanging: function(event, newSelectedDate) {
+			var args = {
+				owner: this,
+				element: event.target,
+				currentSelectedDate: this.options.selectedDate,
+				newSelectedDate: newSelectedDate
+			};
+			return this._trigger(this.events.weekChanging, event, args);
+		},
+		_triggerWeekChanged: function(event) {
+			var args = {
+				owner: this,
+				element: event.target,
+				newSelectedDate: this.options.selectedDate
+			};
+			this._trigger(this.events.weekChanged, event, args);
+		},
+		_triggerDayChanging: function(event, newSelectedDate) {
+			var args = {
+				owner: this,
+				element: event.target,
+				currentSelectedDate: this.options.selectedDate,
+				newSelectedDate: newSelectedDate
+			};
+			return this._trigger(this.events.dayChanging, event, args);
+		},
+		_triggerDayChanged: function(event) {
+			var args = {
+				owner: this,
+				element: event.target,
+				newSelectedDate: this.options.selectedDate
+			};
+			this._trigger(this.events.dayChanged, event, args);
 		},
 		_triggerAppointmentDialogOpening: function (isAppointmentNew) {
 			var args = {
