@@ -5308,7 +5308,7 @@
 			/* we need to set the data source schema */
 			if (this.dataSource.schema() === null ||
 				this.dataSource.schema().fields().length === 0 ||
-				this.options.columns.length !== this.dataSource.schema().fields().length) {
+				this.dataSource.settings.localSchemaTransform !== this.options.localSchemaTransform ) {
 				this.dataSource.settings.schema = this._generateDataSourceSchema();
 				this.dataSource._initSchema();
 				this.dataSource.settings.localSchemaTransform = this.options.localSchemaTransform;
