@@ -200,6 +200,7 @@
 						this._applyNumberToNewChild(directParent, row);
 					}
 				}
+				this._numberRecordsWithParents(this.grid.dataSource.data(), "");
 			}
 		},
 		_redirectFunctions: function () {
