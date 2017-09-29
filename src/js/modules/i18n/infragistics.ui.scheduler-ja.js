@@ -25,6 +25,8 @@
 		tag: "ja-JP", // DO NOT TRANSLATE
 		agenda: "予定一覧",
 		month: "月表示",
+		week: "Week",
+		day: "Day",
 		next: "次へ",
 		previous: "前へ",
 		dateRange: "日付範囲",

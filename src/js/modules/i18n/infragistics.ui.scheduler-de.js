@@ -25,6 +25,8 @@
 		tag: "de-DE", // DO NOT TRANSLATE
 		agenda: "Terminübersicht",
 		month: "Monat",
+		week: "Week",
+		day: "Day",
 		next: "Nächster",
 		previous: "Vorheriger",
 		dateRange: "Datenbereich",
