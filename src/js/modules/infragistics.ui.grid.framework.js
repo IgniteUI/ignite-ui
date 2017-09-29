@@ -66,9 +66,11 @@
 			"baseHeaderClass": "ui-widget-header",
 			/* classes applied to the TABLE which holds the grid records */
 			"gridTableClass": "ui-iggrid-table ui-widget-content",
+			/* class applied to the grid TABLE when Multi-Row-Layout is used */
 			"mrlGridTableClass": "ui-iggrid-table-mrl ui-widget-content",
 			/* when fixed headers is enabled, this class is applied to the table that holds the header TH elements */
 			"gridHeaderTableClass": "ui-iggrid-headertable",
+			/* when Multi-Row-Layout is enabled, this class is applied to the table that holds the Multi-Row-Layout header */
 			"mrlGridHeaderTableClass": "ui-iggrid-headertable-mrl",
 			/* when fixed footers is enabled, this class is applied to the table that holds the footer TD elements */
 			"gridFooterTableClass": "ui-iggrid-footertable ui-widget-footer",
@@ -5934,7 +5936,7 @@
 				scrollbarWidth,
 				w = 0,
 				virtualGridMarkup = "<div id=\"" + id + "_container\" style=\"margin:0px; border:0px; " +
-					"padding:0px;\"><table border=\"0\" cellspacing=\"0\" cellpadding=\"0\" " +
+					"padding:0px;position:relative;\"><table border=\"0\" cellspacing=\"0\" cellpadding=\"0\" " +
 					"class=\"ui-iggrid-layout-helper\" style=\"border-spacing:0px\" id=\"" + id +
 					"_virtualContainer\" ><tbody role=\"rowgroup\"><tr><td colspan=\"2\" " +
 					"style=\"border-width:0px\"><div id=\"" + id + "_headers_v\" " +
@@ -9538,10 +9540,10 @@
 				/* this.options.dataSourceType = "remoteUrl"; */
 			}
 			if (!this._initialized) {
+				this._initialized = true;
 				this._trigger(this.events.rendered, null, { owner: this });
 				/* is this grid an hierarchical container or not */
 				this._hc = this.container().find(".ui-iggrid-expandheadercell").length > 0;
-				this._initialized = true;
 				/* M.H. 11 Feb 2013 Fix for bug #131558 */
 				if (document.documentMode === 7 || $.ig.util.isIE7) {
 					$.each($("#" + this.id() + "_container colgroup col"), function () {
