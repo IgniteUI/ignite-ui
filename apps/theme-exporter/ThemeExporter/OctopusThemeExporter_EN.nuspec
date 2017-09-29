@@ -13,7 +13,7 @@
     <!--<file src="\..\..\..\BuildZone\Install Image\EN\ThemeExporter\**\*.*" target="" />
     <file src="\..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_Data\metadata\**\*.*" target="App_Data\metadata" />-->
     <file src="**\*.*" target="" exclude="App_Start\*.*;Controllers\**\*.*;Models\**\*.*;*.ps1;*.bat;*.cs;*.nuspec;*.json;*.sln;*.csproj;" />
-    <file src="..\Builds\EN\Web.*.config" target="" />
+    <file src="..\Build\EN\Web.*.config" target="" />
   </files>
 </package>
 
