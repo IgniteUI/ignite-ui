@@ -456,6 +456,14 @@
 			this._unmergeColumns();
 			this._mergeColumns();
 		},
+		_rowExpanded: function () {
+			this._unmergeColumns();
+			this._mergeColumns();
+		},
+		_rowCollapsed: function () {
+			this._unmergeColumns();
+			this._mergeColumns();
+		},
 		/* private methods */
 		_createModel: function () {
 			var cols = this.grid.options.columns, key,
@@ -548,6 +556,16 @@
 				}
 			}
 		},
+		_addDummyChildGridElements: function (tbody, dv, elements) {
+			var childGridContainerRows = tbody.children("tr[data-container]:visible"), i, row, index,
+			allVisibleRows = tbody.children("tr:visible");
+			for (i = 0; i < childGridContainerRows.length; i++) {
+				row = childGridContainerRows.eq(i);
+				index = allVisibleRows.index(row);
+				elements.splice(index, 0, $());
+				dv.splice(index, 0, $());
+			}
+		},
 		/* predefined merge strategy funcs */
 		_mergeDuplicate: function (prevRec, curRec, columnKey) {
 			if ($.type(prevRec[ columnKey ]) === "string" &&
@@ -589,6 +607,11 @@
 			cells = tbody.find("tr>td[aria-describedby=\'" + cellAria + "\']:not([gbsummarycell])");
 			if (this._hasGroupedColumns()) {
 				this._addDummyGroupElements(dv, cells);
+			}
+			if (this.grid._isHierarchicalGrid) {
+				/*use copy of data view*/
+				dv = dv.slice(0);
+				this._addDummyChildGridElements(tbody, dv, cells);
 			}
 			i = sri > 0 ? sri - 1 : 0;
 			prevCell = this.options.mergeType === "visual" ?
@@ -704,12 +727,16 @@
 			this._virtualRowsHandler = $.proxy(this._rrn, this);
 			this._virtualColumnsHandler = $.proxy(this._rcn, this);
 			this._columnsCollectionModifiedHandler = $.proxy(this._columnsCollectionModified, this);
+			this._rowExpandedHandler = $.proxy(this._rowExpanded, this);
+			this._rowCollapsedHandler = $.proxy(this._rowCollapsed, this);
 		},
 		_registerEvents: function () {
 			this.grid.element.on({
 				"iggridvirtualrecordsrender.cellmerging": this._virtualRowsHandler,
 				"iggridvirtualhorizontalscroll.cellmerging": this._virtualColumnsHandler,
-				"iggridcolumnscollectionmodified.cellmerging": this._columnsCollectionModifiedHandler
+				"iggridcolumnscollectionmodified.cellmerging": this._columnsCollectionModifiedHandler,
+				"ighierarchicalgridrowexpanded.cellmerging": this._rowExpandedHandler,
+				"ighierarchicalgridrowcollapsed.cellmerging": this._rowCollapsedHandler
 			});
 		},
 		_unregisterEvents: function () {
