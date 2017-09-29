@@ -61,11 +61,22 @@ module.exports = function (grunt) {
 			}
 		},
 		copy: {
+			dvJs: {
+				expand: true,
+				cwd: './node_modules/@infragistics/ignite-ui-xplatform/',
+				src: ['js/modules/*.js', '!js/modules/*.util.*.js', '!js/modules/infragistcs.datasource.js', '!js/modules/infragistcs.templating.js', 'js/extensions/infragistics.ui.datachart.knockout-extensions.js'],
+				dest: './dist/debug/',
+				options: {
+					process: function (content, srcpath) {
+						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
+					}
+				},
+			},
 			js: {
 				expand: true,
 				cwd: './Source/ClientUI/',
 				src: 'js/**/*.js',
-				dest: './dist/',
+				dest: './dist/debug/',
 				options: {
 					process: function (content, srcpath) {
 						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
@@ -76,18 +87,7 @@ module.exports = function (grunt) {
 				expand: true,
 				cwd: './modules/igniteui/src/',
 				src: 'js/**/*.js',
-				dest: './dist/',
-				options: {
-					process: function (content, srcpath) {
-						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
-					}
-				},
-			},
-			dvJs: {
-				expand: true,
-				cwd: './node_modules/@infragistics/ignite-ui-xplatform/',
-				src: 'js/**/*.js',
-				dest: './dist/',
+				dest: './dist/debug/',
 				options: {
 					process: function (content, srcpath) {
 						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
@@ -98,13 +98,19 @@ module.exports = function (grunt) {
 				expand: true,
 				cwd: './modules/igniteui/src/',
 				src: 'css/**',
-				dest: './dist/'
+				dest: './dist'
 			},
-			jsdebug: {
+			jsen: {
 				expand: true,
-				cwd: './dist/js/',
+				cwd: './dist/debug/js/',
 				src: '**/*.js',
-				dest: './dist/js/debug/'
+				dest: './dist/js/en'
+			},
+			jsja: {
+				expand: true,
+				cwd: './dist/debug/js/',
+				src: '**/*.js',
+				dest: './dist/js/ja'
 			}
 		},
 		cssmin: {
@@ -310,6 +316,7 @@ module.exports = function (grunt) {
 			tests: ["tests/err"],
 			coverageTemp: [],
 			temp: ["instrumentedFiles"],
+			xplatbuild: [],
 			build: ["dist/**/*", "!dist/.git/**/*", "!dist/package.json"]
 		},
 		watch: {
