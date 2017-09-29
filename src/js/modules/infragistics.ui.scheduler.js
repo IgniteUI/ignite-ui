@@ -1609,6 +1609,8 @@
 				$.proxy(this._onAppointmentSelected, this));
 			this._options.$scheduler.off("igschedulercoreappointmentclicked",
 				$.proxy(this._onAppointmentClicked, this));
+			this._options.$scheduler.off("igschedulercoretimeslotclicked",
+				$.proxy(this._onTimeSlotClicked, this));
 		},
 		_attachDocumentEventHandlers: function () {
 			$(document).on("click", $.proxy(this._onDocumentClicked, this));
