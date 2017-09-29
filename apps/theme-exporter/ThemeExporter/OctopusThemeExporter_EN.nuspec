@@ -12,7 +12,7 @@
   <files>
     <!--<file src="\..\..\..\BuildZone\Install Image\EN\ThemeExporter\**\*.*" target="" />
     <file src="\..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_Data\metadata\**\*.*" target="App_Data\metadata" />-->
-    <file src="**\*.*" target="" exclude="**\node_modules\**\*.*;App_Start\*.*;Controllers\**\*.*;Models\**\*.*;*.ps1;*.bat;*.cs;*.nuspec;*.json;*.sln;*.csproj;" />
+    <file src="**\*.*" target="" exclude="**\node_modules\**\*.*;App_Start\*.*;Controllers\**\*.*;Models\**\*.*;*.ps1;*.bat;*.cs;*.nuspec;*.json;*.sln;*.csproj;node_modules\**\*.*" />
     <file src="..\Build\EN\Web.*.config" target="" />
   </files>
 </package>
