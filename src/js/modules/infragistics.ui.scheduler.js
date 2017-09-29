@@ -1112,6 +1112,7 @@
 				appointmentDialogDefaultFromTimeHours: 9,
 				appointmentDialogDefaultToTimeHours: 18,
 				appointmentDialogSpinMinutesDelta: 15,
+				appointmentHalfHourTimeRange: 1800000,
 				appointmentDialogWidth: "500px",
 				appointmentDialogMobileWidth: "100%",
 				appointmentDialogPosition: "center",
@@ -1598,6 +1599,8 @@
 				$.proxy(this._onAppointmentSelected, this));
 			this._options.$scheduler.on("igschedulercoreappointmentclicked",
 				$.proxy(this._onAppointmentClicked, this));
+			this._options.$scheduler.on("igschedulercoretimeslotclicked",
+				$.proxy(this._onTimeSlotClicked, this));
 		},
 		_detachSchedulerEventHandlers: function () {
 			this._options.$scheduler.off("igschedulercoredayclicked",
@@ -1606,6 +1609,8 @@
 				$.proxy(this._onAppointmentSelected, this));
 			this._options.$scheduler.off("igschedulercoreappointmentclicked",
 				$.proxy(this._onAppointmentClicked, this));
+			this._options.$scheduler.off("igschedulercoretimeslotclicked",
+				$.proxy(this._onTimeSlotClicked, this));
 		},
 		_attachDocumentEventHandlers: function () {
 			$(document).on("click", $.proxy(this._onDocumentClicked, this));
@@ -1688,6 +1693,22 @@
 			this.options.selectedDate = newSelectedDay;
 			this._dateRangeButtonText(newSelectedDay);
 			this._options.$calendar.datepicker("setDate", newSelectedDay);
+		},
+		_onTimeSlotClicked: function (event, args) {
+			var element;
+
+			if (this._options.$dayPopover === undefined) {
+				this._renderDayPopover();
+			}
+
+			setTimeout(function (self) {
+				element = self._options.$scheduler
+					.igSchedulerCore("getSelectedTimeSlotElement", args.appointment,
+					args.viewMode, args.clickedInDate);
+
+				self._selectDate(new Date(args.clickedInDate.getTime() + args.clickedTimeRange.start()));
+				self._options.$dayPopover.igPopover("show", $(element));
+			}, 100, this);
 		},
 		_openAppointmentDialogForCreating: function () {
 			var noCancel;
@@ -1845,11 +1866,18 @@
 			var selectedDate = this.options.selectedDate,
 				selectedDateYear = selectedDate.getFullYear(),
 				selectedDateMonth = selectedDate.getMonth(),
-				selectedDateDay = selectedDate.getDate(),
+				selectedDateDay = selectedDate.getDate()
+				selectedDateHours = selectedDate.getHours(),
+				selectedDateMinutes = selectedDate.getMinutes(),
 				fromDate = new Date(selectedDateYear, selectedDateMonth, selectedDateDay,
-					this._options.appointmentDialogDefaultFromTimeHours),
+					selectedDateHours === 0 ?
+						this._options.appointmentDialogDefaultFromTimeHours : selectedDateHours,
+					selectedDateMinutes),
 				toDate = new Date(selectedDateYear, selectedDateMonth, selectedDateDay,
-					this._options.appointmentDialogDefaultToTimeHours);
+					selectedDateHours === 0 ?
+						this._options.appointmentDialogDefaultToTimeHours :
+							new Date(selectedDate.getTime() + this._options.appointmentHalfHourTimeRange).getHours(),
+							new Date(selectedDate.getTime() + this._options.appointmentHalfHourTimeRange).getMinutes());
 
 			this._setAppointmentDialogFromToDates(fromDate, toDate);
 		},
