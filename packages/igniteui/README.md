@@ -12,7 +12,7 @@ How to get started?
 4. Setup the staging proget registry for the @infragistics scope  
 	run  
 	`npm adduser --registry=http://proget.infragistics.local:81/npm/IgniteUI/ --scope=@infragistics --always-auth`  
-	login with your staging credentials, and then  
+	login with your staging credentials, replacing '@' in your username with '!!', and then  
 	`npm config set @infragistics:registry http://proget.infragistics.local:81/npm/IgniteUI/`  
 5. (option A) Right click on the IgniteUI file and click "Run with PowerShell". This is mandatory for GitBash > 2.0, bacause using it you cannot execute PowerShell scripts.
    From there on, you can use only GitBash.
