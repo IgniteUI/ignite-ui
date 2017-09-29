@@ -88,7 +88,7 @@
 				var views = $(".selector").%%WidgetName%%("option", "views");
 				```
 			*/
-			views: [ "monthView", "agendaView" ],
+			views: [ "monthView", "agendaView", "weekView", "dayView" ],
 			/* type="monthView|agendaView" Gets/Sets current view mode in the Scheduler. If this options is not defined, then the first defined view in the views property is taken.
 				```
 				//Initialize
@@ -493,10 +493,10 @@
 			monthTabIcon: "ui-icon ui-icon-calendar",
 			/* Class applied to the agenda view tab icon. Default value is 'ui-icon ui-icon-note' */
 			agendaTabIcon: "ui-icon ui-icon-note",
-			/* Class applied to the agenda view tab icon. Default value is 'ui-icon ui-icon-calendar-week' */
-			weekTabIcon: "ui-icon ui-icon-calendar-week",
-			/* Class applied to the agenda view tab icon. Default value is 'ui-icon-calendar-day' */
-			dayTabIcon: "ui-icon ui-icon-calendar-day",
+			/* Class applied to the week view tab icon. Default value is 'ui-icon ui-icon-week' */
+			weekTabIcon: "ui-icon ui-icon-week",
+			/* Class applied to the day view tab icon. Default value is 'ui-icon ui-icon-day' */
+			dayTabIcon: "ui-icon ui-icon-day",
 			/* Class applied to the selected view tab. Default value is 'ui-igscheduler-tabs-selected' */
 			selectedTab: "ui-igscheduler-tabs-selected",
 			/* Class applied to side by side group of input fields in the appointment dialog. Default value is 'ui-igscheduler-side-by-side-group'. */
@@ -1654,7 +1654,9 @@
 				return;
 			}
 
-			if (args.viewMode === $.ig.scheduler.SchedulerViewMode.monthView) {
+			if (args.viewMode === $.ig.scheduler.SchedulerViewMode.monthView ||
+				args.viewMode === $.ig.scheduler.SchedulerViewMode.weekView ||
+					args.viewMode === $.ig.scheduler.SchedulerViewMode.dayView) {
 				var element, fromTo;
 				this._options.preventDayClickedEvent = true;
 
