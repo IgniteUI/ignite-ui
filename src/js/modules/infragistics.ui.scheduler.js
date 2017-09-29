@@ -1549,28 +1549,20 @@
 			this._options.$calendar.datepicker("setDate", newSelectedDay);
 		},
 		_onTimeSlotClicked: function (event, args) {
-			// Should be implemented a selection indicator for week and day views, as it is in Month View
-			// For the already existing appointment it already exists
 			var element;
 
 			if (this._options.$dayPopover === undefined) {
 				this._renderDayPopover();
 			}
 
-			// should be using the new getElement method that will be timeslot specific
-			element = this._options.$scheduler
-				.igSchedulerCore("getElementForActivity", args.appointment,
-				args.viewMode, args.clickedInDate);
-
 			setTimeout(function (self) {
-				self._options.$appointmentPopover.igPopover("show", $(element));
-			}, 0, this);
+				element = self._options.$scheduler
+					.igSchedulerCore("getSelectedTimeSlotElement", args.appointment,
+					args.viewMode, args.clickedInDate);
 
-			setTimeout(function (self, clickedInDate) {
-				var selectedDayElement =
-					self._options.$scheduler.igSchedulerCore("getElementForDay", clickedInDate);
-				self._options.$dayPopover.igPopover("show", $(selectedDayElement));
-			}, 100, this, args.clickedInDate);
+				self._selectDate(new Date(args.clickedInDate.getTime() + args.clickedTimeRange.start()));
+				self._options.$dayPopover.igPopover("show", $(element));
+			}, 100, this);
 		},
 		_openAppointmentDialogForCreating: function () {
 			var noCancel;
@@ -1728,11 +1720,18 @@
 			var selectedDate = this.options.selectedDate,
 				selectedDateYear = selectedDate.getFullYear(),
 				selectedDateMonth = selectedDate.getMonth(),
-				selectedDateDay = selectedDate.getDate(),
+				selectedDateDay = selectedDate.getDate()
+				selectedDateHours = selectedDate.getHours(),
+				selectedDateMinutes = selectedDate.getMinutes(),
 				fromDate = new Date(selectedDateYear, selectedDateMonth, selectedDateDay,
-					this._options.appointmentDialogDefaultFromTimeHours),
+					selectedDateHours === 0 ?
+						this._options.appointmentDialogDefaultFromTimeHours : selectedDateHours,
+					selectedDateMinutes),
 				toDate = new Date(selectedDateYear, selectedDateMonth, selectedDateDay,
-					this._options.appointmentDialogDefaultToTimeHours);
+					selectedDateHours === 0 ?
+						this._options.appointmentDialogDefaultToTimeHours :
+							new Date(selectedDate.getTime() + 1800000).getHours(),
+							new Date(selectedDate.getTime() + 1800000).getMinutes());
 
 			this._setAppointmentDialogFromToDates(fromDate, toDate);
 		},
