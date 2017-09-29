@@ -8,8 +8,8 @@
 (function (factory) {
     if (typeof define === "function" && define.amd) {
 
-        // AMD. Register as an anonymous module.
-        define( [
+        // AMD. Register as non anonymous module.
+        define("watermark", [
 			"jquery"
         ], factory );
     } else {

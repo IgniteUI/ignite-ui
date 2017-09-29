@@ -5807,6 +5807,9 @@
 			if (this._renderRecordsForVirtRowCountHandler) {
 				this.grid._renderRecordsForVirtRowCount = this._renderRecordsForVirtRowCountHandler;
 			}
+			if (this._renderNewRowHandler) {
+				this.grid.renderNewRow = this._renderNewRowHandler;
+			}
 		},
 		_overrideFunctions: function () {
 			if (!this._getDataViewHandler) {
@@ -5817,6 +5820,11 @@
 				this._renderRecordsForVirtRowCountHandler =
 					$.proxy(this.grid._renderRecordsForVirtRowCount, this.grid);
 				this.grid._renderRecordsForVirtRowCount = $.proxy(this._renderRecordsForVirtRowCount, this);
+			}
+
+			if (!this._renderNewRowHandler) {
+				this._renderNewRowHandler =  $.proxy(this.grid.renderNewRow, this.grid);
+				this.grid.renderNewRow = $.proxy(this._renderNewRow, this);
 			}
 		},
 		_renderRecordsForVirtRowCount: function (ds, rowNumber) {

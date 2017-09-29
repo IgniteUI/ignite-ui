@@ -113,12 +113,12 @@
 	<!-- <script src="../../../modules/igniteui/src/js/modules/i18n/regional/infragistics.ui.regional-ja.js"></script> -->
 
 	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-en.js"></script>
-	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-bg.js"></script>
+	<!-- <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-bg.js"></script>
 	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-es.js"></script>
 	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-de.js"></script>
 	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-ja.js"></script>
 	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-fr.js"></script>
-	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-ru.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-ru.js"></script> -->
     <script src="../../../Source/ClientUI/js/modules/infragistics.ui.scheduler.js"></script>
 
 
@@ -141,7 +141,7 @@
 				dataSource: appointments
 			});
 
-            appointmentsDateSource.dataBind();
+            // appointmentsDateSource.dataBind();
 
             var scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
 
@@ -172,6 +172,7 @@
                     //showPreviousMonthDays: true, //monthViewLeadingDayVisibility: "collapsed",
                     //showNextMonthDays: true //monthViewTrai
                 },
+                views: [ "monthView", "agendaView", "weekView", "dayView" ],
                 viewChanging: function () {
                     //return false;
                 },
