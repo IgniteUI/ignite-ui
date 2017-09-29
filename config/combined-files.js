@@ -304,6 +304,111 @@ module.exports = {
                 "./dist/js/modules/infragistics.ui.shapechart.js",
                 "./dist/js/modules/infragistics.ui.zoombar.js"
 			]
+        },
+        excel: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/js/infragistics.excel-bundled.js",
+            src: [
+                "./dist/js/modules/infragistics.ext_core.js",
+                "./dist/js/modules/infragistics.ext_collections.js",
+                "./dist/js/modules/infragistics.ext_text.js",
+                "./dist/js/modules/infragistics.ext_io.js",
+                "./dist/js/modules/infragistics.ext_ui.js",
+                "./dist/js/modules/infragistics.documents.core_core.js",
+                "./dist/js/modules/infragistics.ext_collectionsextended.js",
+                "./dist/js/modules/infragistics.excel_core.js",
+                "./dist/js/modules/infragistics.excel_functions.js",
+                "./dist/js/modules/infragistics.ext_threading.js",
+                "./dist/js/modules/infragistics.ext_web.js",
+                "./dist/js/modules/infragistics.xml.js",
+                "./dist/js/modules/infragistics.documents.core_openxml.js",
+                "./dist/js/modules/infragistics.excel_serialization_biff8.js",
+                "./dist/js/modules/infragistics.excel_serialization_openxml.js",
+                "./dist/js/modules/infragistics.dv_core.js",
+                "./dist/js/modules/infragistics.dv_jquerydom.js",
+                "./dist/js/modules/infragistics.undo.js",
+                "./dist/js/modules/infragistics.spreadsheet.js",
+                "./dist/js/modules/infragistics.ui.spreadsheet.js"
+            ]
+        },
+        spreadsheet: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob",\n' +
+                        '           "./infragistics.excel-bundled"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/js/infragistics.spreadsheet-bundled.js",
+            src: [
+                "./dist/js/modules/infragistics.spreadsheet.js",
+                "./dist/js/modules/infragistics.ui.spreadsheet.js"
+            ]
+        },
+        scheduler: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/js/infragistics.scheduler-bundled.js",
+            src: [
+                "./dist/js/modules/infragistics.ext_core.js",
+                "./dist/js/modules/infragistics.ext_text.js",
+                "./dist/js/modules/infragistics.ext_collections.js",
+                "./dist/js/modules/infragistics.ext_io.js",
+                "./dist/js/modules/infragistics.ext_ui.js",
+                "./dist/js/modules/infragistics.ext_collectionsextended.js",
+                "./dist/js/modules/infragistics.ext_threading.js",
+                "./dist/js/modules/infragistics.ext_web.js",
+                "./dist/js/modules/infragistics.xml.js",
+                "./dist/js/modules/infragistics.dv_core.js",
+                "./dist/js/modules/infragistics.dv_jquerydom.js",
+                "./dist/js/modules/infragistics.dv_interactivity.js",
+                "./dist/js/modules/infragistics.dv_visualdata.js",
+                "./dist/js/modules/infragistics.scheduler.core.js",
+                "./dist/js/modules/infragistics.ui.scheduler.core.js",
+                "./dist/js/modules/infragistics.ui.scheduler.js"
+            ]
         }
     }
 };

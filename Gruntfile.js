@@ -61,6 +61,17 @@ module.exports = function (grunt) {
 			}
 		},
 		copy: {
+			dvJs: {
+				expand: true,
+				cwd: './node_modules/@infragistics/ignite-ui-xplatform/',
+				src: 'js/**/*.js',
+				dest: './dist/',
+				options: {
+					process: function (content, srcpath) {
+						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
+					}
+				},
+			},
 			js: {
 				expand: true,
 				cwd: './Source/ClientUI/',
@@ -75,17 +86,6 @@ module.exports = function (grunt) {
 			ossJs: {
 				expand: true,
 				cwd: './modules/igniteui/src/',
-				src: 'js/**/*.js',
-				dest: './dist/',
-				options: {
-					process: function (content, srcpath) {
-						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
-					}
-				},
-			},
-			dvJs: {
-				expand: true,
-				cwd: './node_modules/@infragistics/ignite-ui-xplatform/',
 				src: 'js/**/*.js',
 				dest: './dist/',
 				options: {
