@@ -1112,6 +1112,7 @@
 				appointmentDialogDefaultFromTimeHours: 9,
 				appointmentDialogDefaultToTimeHours: 18,
 				appointmentDialogSpinMinutesDelta: 15,
+				appointmentHalfHourTimeRange: 1800000,
 				appointmentDialogWidth: "500px",
 				appointmentDialogMobileWidth: "100%",
 				appointmentDialogPosition: "center",
@@ -1873,8 +1874,8 @@
 				toDate = new Date(selectedDateYear, selectedDateMonth, selectedDateDay,
 					selectedDateHours === 0 ?
 						this._options.appointmentDialogDefaultToTimeHours :
-							new Date(selectedDate.getTime() + 1800000).getHours(),
-							new Date(selectedDate.getTime() + 1800000).getMinutes());
+							new Date(selectedDate.getTime() + this._options.appointmentHalfHourTimeRange).getHours(),
+							new Date(selectedDate.getTime() + this._options.appointmentHalfHourTimeRange).getMinutes());
 
 			this._setAppointmentDialogFromToDates(fromDate, toDate);
 		},
