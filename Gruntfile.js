@@ -65,7 +65,7 @@ module.exports = function (grunt) {
 				expand: true,
 				cwd: './node_modules/@infragistics/ignite-ui-xplatform/',
 				src: ['js/modules/*.js', '!js/modules/*.util.*.js', '!js/modules/infragistcs.datasource.js', '!js/modules/infragistcs.templating.js', 'js/extensions/infragistics.ui.datachart.knockout-extensions.js'],
-				dest: './dist/debug/',
+				dest: './dist/RELEASE/debug/',
 				options: {
 					process: function (content, srcpath) {
 						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
@@ -76,7 +76,7 @@ module.exports = function (grunt) {
 				expand: true,
 				cwd: './Source/ClientUI/',
 				src: 'js/**/*.js',
-				dest: './dist/debug/',
+				dest: './dist/RELEASE/debug/',
 				options: {
 					process: function (content, srcpath) {
 						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
@@ -87,7 +87,7 @@ module.exports = function (grunt) {
 				expand: true,
 				cwd: './modules/igniteui/src/',
 				src: 'js/**/*.js',
-				dest: './dist/debug/',
+				dest: './dist/RELEASE/debug/',
 				options: {
 					process: function (content, srcpath) {
 						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
@@ -98,28 +98,46 @@ module.exports = function (grunt) {
 				expand: true,
 				cwd: './modules/igniteui/src/',
 				src: 'css/**',
-				dest: './dist'
+				dest: './dist/RELEASE/'
+			},
+			cssTrial: {
+				expand: true,
+				cwd: './modules/igniteui/src/',
+				src: 'css/**',
+				dest: './dist/TRIAL/'
 			},
 			jsen: {
 				expand: true,
-				cwd: './dist/debug/js/',
+				cwd: './dist/RELEASE/debug/js/',
 				src: '**/*.js',
-				dest: './dist/js/en'
+				dest: './dist/RELEASE/js/en'
 			},
 			jsja: {
 				expand: true,
-				cwd: './dist/debug/js/',
+				cwd: './dist/RELEASE/debug/js/',
 				src: '**/*.js',
-				dest: './dist/js/ja'
+				dest: './dist/RELEASE/js/ja'
+			},
+			jstrialen: {
+				expand: true,
+				cwd: './dist/RELEASE/debug/js/',
+				src: '**/*.js',
+				dest: './dist/TRIAL/js/en'
+			},
+			jstrialja: {
+				expand: true,
+				cwd: './dist/RELEASE/debug/js/',
+				src: '**/*.js',
+				dest: './dist/TRIAL/js/ja'
 			}
 		},
 		cssmin: {
 			all: {
 				files: [{
 					expand: true,
-					cwd: 'dist/css/',
+					cwd: 'dist/',
 					src: ['**/*.css', '!**/*.min.css'],
-					dest: 'dist/css'
+					dest: 'dist/RELEASE/css'
 				}]
 			},
 			structure: {
@@ -127,7 +145,7 @@ module.exports = function (grunt) {
 					rebase: true
 				},
 				files: [{
-					'dist/css/structure/infragistics.css': ['dist/css/structure/modules/*.css']
+					'dist/RELEASE/css/structure/infragistics.css': ['dist/RELEASE/css/structure/modules/*.css']
 				}]
 			}
 		},
@@ -317,7 +335,7 @@ module.exports = function (grunt) {
 			coverageTemp: [],
 			temp: ["instrumentedFiles"],
 			xplatbuild: [],
-			build: ["dist/**/*", "!dist/.git/**/*", "!dist/package.json"]
+			build: ["dist/**/*", "!dist/.git/**/*", "!dist/TRIAL", "!dist/RELEASE", "!dist/TRIAL/package.json", "!dist/RELEASE/package.json"]
 		},
 		watch: {
 			scripts: {
