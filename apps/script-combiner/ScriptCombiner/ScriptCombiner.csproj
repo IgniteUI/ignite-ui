@@ -58,6 +58,10 @@
     <Reference Include="Elmah.Mvc">
       <HintPath>packages\Elmah.MVC.2.1.1\lib\net40\Elmah.Mvc.dll</HintPath>
     </Reference>
+    <Reference Include="Infragistics.Web.Mvc, Version=4.17.2.91, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>packages\Infragistics.Web.Mvc.4.17.2.91\lib\Infragistics.Web.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="Ionic.Zip, Version=1.9.1.8, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
       <HintPath>packages\Unofficial.Ionic.Zip.1.9.1.8\lib\Ionic.Zip.dll</HintPath>
       <Private>True</Private>
@@ -240,6 +244,7 @@
     <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HeaderSecondary.cshtml">
       <Link>Views\Shared\_HeaderSecondary.cshtml</Link>
     </Content>
+    <Content Include="package.json" />
     <None Include="Service References\CustomerService\CustomerService.disco" />
     <None Include="Service References\CustomerService\configuration91.svcinfo" />
     <None Include="Service References\CustomerService\configuration.svcinfo" />
@@ -343,7 +348,9 @@
     <Content Include="Views\ScriptCombiner\ScriptCombiner.cshtml" />
     <Content Include="Views\Web.config" />
     <None Include="Service References\CustomerService\CustomerService.wsdl" />
-    <Content Include="packages.config" />
+    <Content Include="packages.config">
+      <SubType>Designer</SubType>
+    </Content>
     <None Include="Service References\CustomerService\CustomerService.xsd">
       <SubType>Designer</SubType>
     </None>
