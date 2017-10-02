@@ -759,7 +759,7 @@
 			var schema, i, j, rec, prop, cols = this._getDataColumns(this.options.columns),
 				k, c, ds = this.options.dataSource;
 			/* generate top level schema */
-			if (cols.length > 0 && !this.options.autoGenerateColumns) {
+			if (cols.length > 0) {
 				/* if autoGenerateColumns is true, fields for all columns in the data source must be specified */
 				schema = {};
 				schema.fields = [];

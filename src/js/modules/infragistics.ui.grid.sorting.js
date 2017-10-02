@@ -1623,6 +1623,7 @@
 				fc._removeFeature("SortingAscending");
 				fc._removeFeature("SortingDescending");
 				fc._removeFeature("MultipleSorting");
+				this._featureChooserInitialized = false;
 				this._initFC();
 			}
 		},
@@ -2399,7 +2400,6 @@
 			featureChooserInstance = this.grid.element.data("igGridFeatureChooser");
 			/* M.H. 21 March 2012 Fix for bug #105568*/
 			if (!this._featureChooserInitialized && featureChooserInstance && this.renderInFeatureChooser) {
-				this._featureChooserInitialized = true;
 				if (this._featureChooserMenuTogglingHandler) {
 					this.grid.element.unbind("iggridfeaturechoosermenutoggling",
 						this._featureChooserMenuTogglingHandler);
@@ -2486,6 +2486,7 @@
 						}
 					}
 				}
+				this._featureChooserInitialized = true;
 			}
 		},
 		/* grid event handlers*/
@@ -2531,10 +2532,7 @@
 				$(ui.th).wrapInner("<a href="javascript:void(0);"></a>");
 				}*/
 			}
-			if (!this._featureChooserInitialized && this.renderInFeatureChooser) {
-				this._featureChooserInitialized = true;
-				this._initFC();
-			}
+			this._initFC();
 		},
 		_featureChooserMenuToggling: function (event, args) {
 			var i, expr, isAsc, hasSorting = false,
