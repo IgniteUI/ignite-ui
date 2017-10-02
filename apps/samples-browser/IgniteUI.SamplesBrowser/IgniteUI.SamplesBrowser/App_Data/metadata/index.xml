@@ -144,18 +144,18 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <ControlGroups>
-      <ControlGroup ID="1">Grids &amp; Lists</ControlGroup>
-      <ControlGroup ID="2">Charts</ControlGroup>
-      <ControlGroup ID="3">Gauges</ControlGroup>
-      <ControlGroup ID="4">Data Visualizations</ControlGroup>
-      <ControlGroup ID="5">Barcodes</ControlGroup>
-      <ControlGroup ID="6">Data Entry &amp; Display</ControlGroup>
-      <ControlGroup ID="7">Interactions</ControlGroup>
-      <ControlGroup ID="8">Menus</ControlGroup>
-      <ControlGroup ID="9">Layouts</ControlGroup>
-      <ControlGroup ID="10">Styling &amp; Theming</ControlGroup>
-      <ControlGroup ID="11">Scheduling</ControlGroup>
-      <ControlGroup ID="12">Frameworks</ControlGroup>
+      <ControlGroup ID="1">グリッドとリスト</ControlGroup>
+      <ControlGroup ID="2">チャート</ControlGroup>
+      <ControlGroup ID="3">ゲージ</ControlGroup>
+      <ControlGroup ID="4">データ ビジュアライゼーション</ControlGroup>
+      <ControlGroup ID="5">バーコード</ControlGroup>
+      <ControlGroup ID="6">データ入力と表示</ControlGroup>
+      <ControlGroup ID="7">操作</ControlGroup>
+      <ControlGroup ID="8">メニュー</ControlGroup>
+      <ControlGroup ID="9">レイアウト</ControlGroup>
+      <ControlGroup ID="10">スタイルとテーマ</ControlGroup>
+      <ControlGroup ID="11">スケジュール</ControlGroup>
+      <ControlGroup ID="12">フレームワーク</ControlGroup>
     </ControlGroups>
     <TocGroups>
       <TocGroup ID="1">jQuery コントロール</TocGroup>
