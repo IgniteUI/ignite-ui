@@ -59,7 +59,7 @@
 		</SampleGroups>
 	</LocalizedContent>
 	<LocalizedContent Language="ja">
-		<Name>Category Chart</Name>
+		<Name>カテゴリ チャート</Name>
     <SampleStrings>
       <LocalizedSampleString Key="Chart_lbl_chartType" Value="以下のコンボを使用してカテゴリ チャート タイプを変更します。" />
       <LocalizedSampleString Key="combo_placeholder_chart_types" Value="チャート タイプの選択" />

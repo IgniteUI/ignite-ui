@@ -347,7 +347,7 @@
     </SampleGroups>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Data Chart</Name>
+    <Name>データ チャート</Name>
     <SampleStrings>
       <LocalizedSampleString Key="Chart_lbl_AxisStokeLines" Value="軸のストローク線" />
       <LocalizedSampleString Key="Chart_lbl_AxisMajorLines" Value="軸の主線" />

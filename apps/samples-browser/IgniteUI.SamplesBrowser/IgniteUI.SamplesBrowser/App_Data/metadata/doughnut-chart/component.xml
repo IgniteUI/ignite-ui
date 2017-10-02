@@ -61,7 +61,7 @@
     <PageKeywords>igDoughnutChart</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Doughnut Chart</Name>
+    <Name>ドーナツ型チャート</Name>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="1990Population" Value="1990 年の人口"/>
       <LocalizedSampleString Key="2008Population" Value="2008 年の人口"/>

@@ -51,7 +51,7 @@
     <PageKeywords>igPieChart</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Pie Chart</Name>
+    <Name>円チャート</Name>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="UnitedStates" Value="米国"/>
       <LocalizedSampleString Key="Indonesia" Value="インドネシア"/>

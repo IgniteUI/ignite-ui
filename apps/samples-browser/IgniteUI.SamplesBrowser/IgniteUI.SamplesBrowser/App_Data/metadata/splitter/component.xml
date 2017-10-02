@@ -35,7 +35,7 @@
     <PageKeywords>igSplitter</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Splitter</Name>
+    <Name>スプリッター</Name>
     <Description>
       サイズ変更可能で縮小可能なパネルを使用した動的なレイアウトを作成します。このユニークなコントロールは、水平または垂直の表示、Left、 Right、または Collapse のボタンを使用できます。また、コンテナー ウィジェットのサイズ変更に応じたドラッグが可能です。Collapse、Expand、および Resize のプログラム可能なイベントでデザインされており、キーボード操作が完全にサポートされます。
     </Description>

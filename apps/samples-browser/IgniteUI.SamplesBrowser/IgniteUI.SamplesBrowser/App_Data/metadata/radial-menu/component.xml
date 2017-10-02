@@ -33,7 +33,7 @@
     </SampleGroups>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Radial Menu</Name>
+    <Name>ラジアル メニュー</Name>
     <Description>円配置で項目を表示するコンテキスト メニュー。</Description>
 <ShortDescription>円配置で項目を表示するコンテキスト メニュー。</ShortDescription>
     <LocalizedSampleStrings>

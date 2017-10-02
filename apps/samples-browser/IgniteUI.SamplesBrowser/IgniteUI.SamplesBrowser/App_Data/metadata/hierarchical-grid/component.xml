@@ -144,7 +144,7 @@
       </SampleGroups>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Hierarchical Grid</Name>
+    <Name>階層グリッド</Name>
     <SampleString>
       <LocalizedSampleString Key="BasicEditing_SaveChanges" Value="変更の保存"/>
       <LocalizedSampleString Key="BasicEditing_Undo" Value="元に戻す"/>

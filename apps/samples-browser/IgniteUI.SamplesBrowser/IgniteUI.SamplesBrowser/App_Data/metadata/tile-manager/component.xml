@@ -66,7 +66,7 @@ The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for t
     <PageKeywords>igTileManager</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Tile Manager</Name>
+    <Name>タイル マネージャー</Name>
     <Description>
       静的なレスポンシブ UI でもタイルマネージャーを使用することにより、HTML ページに豊かな機能を追加できます。レイアウト マネージャー コントロールに基づいて、タイル マネージャーは、展開、縮小、ウィジェットの移動など、タブレットでレスポンシブな UI を提供します。ウィジェットを定義済みの列または行スパンでホストする HTML でグリッドベースのレイアウトを作成できます。
     </Description>

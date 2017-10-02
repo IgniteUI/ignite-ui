@@ -31,7 +31,7 @@
     <PageKeywords>igRating</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Rating</Name>
+    <Name>レーティング</Name>
     <Description>
       jQuery レーティング コントロールおよび ASP.NET MVC 用のコントロールでは、エンド ユーザーのレーティングを取得します。 ソーシャル メディア サイトや Web 2.0 アプリケーションなどでレーティング機能はよく使用されています。igRating はレーティング機能を簡単に追加できます。
     </Description>

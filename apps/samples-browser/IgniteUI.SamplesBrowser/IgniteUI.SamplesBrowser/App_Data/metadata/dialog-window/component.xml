@@ -31,7 +31,7 @@
     <PageKeywords>igDialog</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Dialog Window</Name>
+    <Name>ダイアログ ウィンドウ</Name>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="open" Value="ダイアログを開く" />
       <LocalizedSampleString Key="closeButtonTitle" Value="ダイアログ ウィンドウを閉じる" />

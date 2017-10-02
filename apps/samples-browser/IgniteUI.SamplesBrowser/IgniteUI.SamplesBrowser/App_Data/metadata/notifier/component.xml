@@ -47,7 +47,7 @@
     <PageKeywords>Notifier</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Notifier</Name>
+    <Name>通知メッセージ</Name>
     <Description>
       Notifier ウィジェットの機能を紹介します。
     </Description>

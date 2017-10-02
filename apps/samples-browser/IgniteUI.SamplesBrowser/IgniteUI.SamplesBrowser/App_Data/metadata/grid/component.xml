@@ -325,7 +325,7 @@
     </SampleGroups>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Grid</Name>
+    <Name>グリッド</Name>
     <SampleStrings>
       <LocalizedSampleString Key="legend_lbl_editSettings" Value="設定の編集"/>
       <LocalizedSampleString Key="lbl_showButtons" Value="完了/キャンセル ボタンの表示"/>

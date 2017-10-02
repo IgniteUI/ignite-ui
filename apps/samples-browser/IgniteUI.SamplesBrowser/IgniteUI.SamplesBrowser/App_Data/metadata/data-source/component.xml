@@ -23,7 +23,7 @@
     <PageKeywords>ig.DataSource</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Data Source</Name>
+    <Name>データ ソース</Name>
     <SampleStrings>
       <LocalizedSampleString Key="button_lbl_databind" Value="データバインド"/>
       <LocalizedSampleString Key="column_lbl_name" Value="名前"/>
