@@ -21,9 +21,6 @@
 
 		// AMD. Register as an anonymous module.
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
 			"./infragistics.ui.grid.framework"
 		], factory );
 	} else {

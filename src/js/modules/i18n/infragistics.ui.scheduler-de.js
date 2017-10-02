@@ -8,15 +8,14 @@
 */
 
 (function (factory) {
-    if (typeof define === "function" && define.amd) {
-        define(["jquery"], factory);
-    } else {
-        factory(jQuery);
-    }
+	if (typeof define === "function" && define.amd) {
+		define( ["jquery"], factory );
+	} else {
+		return factory(jQuery);
+	}
 }
-(function () {
-	$ = $ || {};
-    $.ig = $.ig || {};
+(function ($) {
+	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.de = $.ig.locale.de || {};
 	

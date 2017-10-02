@@ -10,13 +10,13 @@
 /*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jQuery"], factory );
+		define( ["jquery"], factory );
 	} else {
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {
-    $.ig = $.ig || {};
+	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.en = $.ig.locale.en || {};
 	$.ig.TreeGridHiding = $.ig.TreeGridHiding || {};
