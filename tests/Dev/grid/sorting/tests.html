@@ -18,7 +18,7 @@
 	<script type="text/javascript" src="../../../../bower_components/jquery-tmpl/jquery.tmpl.js"></script>
 	<script type="text/javascript" src="../../../../bower_components/jquery-ui/jquery-ui.js"></script>
 
-
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-ja.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
@@ -1730,6 +1730,51 @@
 				//verify state
 				ok(col1FCSortAsc.attr("data-fc-selected") === "false" && !col1FCSortAsc.hasClass("item-selected"), "Feature Chooser element for previously sorted column should not be selected.");
 
+				grid.igGrid("destroy").remove();
+			});
+
+            //242941
+			test("Test if multi-sort icon is rendered in FeatureChooser.", function () {
+				var grid = $("<table></table>").attr("id", "grid_242941").appendTo(document.body);
+				grid.igGrid({
+				dataSource: [],
+				primaryKey: "OrderID",
+				columns: [
+						{ headerText: "Order ID", key: "OrderID", dataType: "number", hidden: false },
+						{ headerText: "Ship Country", key: "ShipCountry", dataType: "string" },
+						{ headerText: "Order Date", key: "OrderDate", dataType: "date", format: "yyyy/MM/dd" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string" },
+						{ headerText: "Discount", key: "Discount", dataType: "string" },
+						{ headerText: "Ship Name", key: "ShipName", dataType: "string" },
+						{ headerText: "Ship City", key: "ShipCity", dataType: "string" },
+						{ headerText: "Customer City", key: "City", dataType: "string" }
+					],
+				width: '95%',
+				height: '430px',
+				autofitLastColumn: false,
+				autoGenerateColumns: false,
+				responseDataKey: "results",
+				dataSourceType: "json",
+				features: [
+					{
+						name: "Sorting",
+						mode : "multi"
+					},
+					{
+						name: "Hiding"
+					}
+				]
+				});
+				//open fc
+				$("#grid_242941_featureChooser_headerButton_OrderID").mousedown();
+				var fcSorting = $("#grid_242941_featurechooser_dd_li_OrderID_MultipleSorting");
+				equal(fcSorting.length, 1, "FeatureChooser should contain Multi-sorting icon.");
+				//change language
+				grid.igGrid("option", "language", "ja");
+				//verify language changes
+				$("#grid_242941_featureChooser_headerButton_OrderID").mousedown();
+				fcText = $("#grid_242941_featurechooser_dd_li_OrderID_MultipleSorting").find("span.ui-iggrid-featurechooserddlistitemtext").text();
+				equal(fcText, $.ig.locale.ja.GridSorting.featureChooserText, "Verify text is changed.");
 				grid.igGrid("destroy").remove();
 			});
 
