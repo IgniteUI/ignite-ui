@@ -456,14 +456,24 @@ module.exports = function (grunt) {
 		}
 	});
 	grunt.task.registerTask("test", "Task to run dev tests and generate coverage for a single control or for all of them.", function(control) {
-		var config, report = grunt.option('report');
+		var i, matches, config,
+			path = "",
+			report = grunt.option('report');
 
 		if (!control) {
 			control = grunt.option('control');
 		}
 
 		if (!!control) {
-			config = grunt.file.readJSON('config/' + control + '/tests.json').config;
+			matches = control.split("-");
+			if (matches.length > 1) {
+				for (i = 0; i < matches.length; i++) {
+					path += matches[i] + "/";
+				}
+				config = ["<%= config.devTestsDir %>/" + path + "**/*test*.htm*"];
+			} else {
+				config = grunt.file.readJSON('config/' + control + '/tests.json').config;
+			}
 		} else {
 			config = grunt.file.readJSON('config/all/tests.json').config;
 		}
