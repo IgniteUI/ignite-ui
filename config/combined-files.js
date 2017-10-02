@@ -193,6 +193,29 @@ function dvBundle (rootPath, trial) {
 }
 
 /**
+ * Returns source files for the DV bundle
+ * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
+ * @param {bool} trial Add licensing file
+ */
+function allModuleTrialFiles (rootPath, trial) {
+    var files = grunt.file.expand(rootPath + "/*.js"),
+        pairs = {};
+    
+    files = files.concat(grunt.file.expand(rootPath + "../infragistics.loader.js"));
+    for (var i = 0; i < files.length; i++) {
+        if (files[i].indexOf("licensing") === -1) {
+            pairs[ files[i] ] = [ 
+                files[i],
+                `${rootPath}/licensing.js`
+            ];
+            console.log(JSON.stringify( pairs[ files[i] ]));
+        }
+    }
+
+    return pairs;
+}
+
+/**
  * Get all locale files per locale and return merge pairs like:
  * { "modules/*.js": ["i18n/*-en.js", "modules/*.js"] }
  */
@@ -522,12 +545,15 @@ module.exports = {
             dest: "./dist/RELEASE/js/ja/infragistics.dv.js",
             src: dvBundle("./dist/RELEASE/debug")
         },
-        controlsTrial: {
+        controlsTrialLocale: {
             files: buildLocaleMergePairs("en", "./dist/TRIAL/"),
             options: {
                 // Process locale pairs
-                process: processLocaleFiles("controlsTrial", "en")
+                process: processLocaleFiles("controlsTrialLocale", "en")
             }
+        },
+        controlsTrialEn: {
+            files: allModuleTrialFiles("./dist/TRIAL/js/en/modules")
         },
 		coretrialen: { 
             options: {
@@ -622,12 +648,15 @@ module.exports = {
             dest: "./dist/TRIAL/js/en/infragistics.dv.js",
             src: dvBundle("./dist/RELEASE/debug", true)
         },
-        controlsTrialJa: {
+        controlsTrialJaLocale: {
             files: buildLocaleMergePairs("ja", "./dist/TRIAL/"),
             options: {
                 // Process locale pairs
-                process: processLocaleFiles("controlsTrialJa", "ja")
+                process: processLocaleFiles("controlsTrialJaLocale", "ja")
             }
+        },
+        controlsTrialJa: {
+            files: allModuleTrialFiles("./dist/TRIAL/js/ja/modules")
         },
         coreTrialJa: { 
             options: {
