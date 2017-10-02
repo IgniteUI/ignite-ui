@@ -19,18 +19,13 @@
         <Component>tree</Component>
       </ControlGroup>
       <ControlGroup ID="2" Class="data-visualization" LinkUrl="data-visualization" Status="None">
-        <Component>category-chart</Component>
-        <Component>data-chart</Component>
-        <Component>pie-chart</Component>
-        <Component>doughnut-chart</Component>
-        <Component>funnel-chart</Component>
-        <Component>sparkline</Component>
-        <!--<Component>polar-charts</Component>
+        <Component>business-charts</Component>
+        <Component>polar-charts</Component>
         <Component>radial-charts</Component>
         <Component>range-charts</Component>
         <Component>spline-charts</Component>
         <Component>stacked-charts</Component>
-        <Component>step-charts</Component>-->
+        <Component>step-charts</Component>
       </ControlGroup>
       <ControlGroup ID="3" Class="gauges" LinkUrl="gauges" Status="None">
         <Component>radial-gauge</Component>
