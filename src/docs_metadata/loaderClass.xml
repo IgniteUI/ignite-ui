@@ -217,7 +217,7 @@
         </option>
         <option name="regional" type="string" defValue="null">
           <description>
-            <en>Regional code. Can be two or five characters long ("en", "en-GB"). Defaults to "en".</en>
+            <en>A list of regional codes separated with ',' that will be loaded by the loader. Example: "en,fr,de". Each regional code can be two or five characters long ("en", "en-GB"). Defaults to "en".</en>
             <ja>領域コード。2 文字長または 5 文字長にすることができます ('en'、'en-GB')。デフォルトは 'en' です。</ja>
           </description>
           <codeSamples><![CDATA[ 

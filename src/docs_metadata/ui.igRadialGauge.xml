@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igRadialGauge" version="17.1.20171.808">
+<widget name="ui.igRadialGauge" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[
@@ -1541,14 +1541,13 @@ $(".selector").igRadialGauge("option", "pixelScalingRatio", 2);
       <choices>
         <choice name="counterclockwise" type="string">
           <description>
-            <en>.</en>
+            <en>In a direction opposite the typical forward movement of the hands of a clock.</en>
             <ja>.</ja>
           </description>
         </choice>
         <choice name="clockwise" type="string">
           <description>
-            <en>
-            </en>
+            <en>In a direction corresponding to the typical forward movement of the hands of a clock.</en>
             <ja />
           </description>
         </choice>

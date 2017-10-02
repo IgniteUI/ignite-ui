@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTextEditor" version="17.1.20171.808">
+<widget name="ui.igTextEditor" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[
@@ -105,6 +105,7 @@
     <dependency>jquery.ui-1.9.0.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.scroll.js</dependency>
     <dependency>infragistics.ui.validator.js</dependency>
   </dependencies>
@@ -373,6 +374,26 @@
 				$(".selector").igTextEditor("option", "isLimitedToListValues", false);
 			 ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igTextEditor({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igTextEditor("option", "language");
+
+				// Set
+				$(".selector").igTextEditor("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
     <option name="listItemHoverDuration" type="number" defValue="0">
       <description>
         <en>Gets/Sets the hover/unhover animation duration of a drop-down list item.</en>
@@ -431,24 +452,22 @@
 				$(".selector").igTextEditor("option", "listWidth", 200);
 			 ]]></codeSamples>
     </option>
-    <option name="locale" type="object" defValue="null">
+    <option name="locale" type="object" defValue="null" inherited="true">
       <description>
-        <en>Gets/Sets the strings used for the localization of the component. This includes button titles, error messages etc. Value of the object should contain pairs or key:value members. Note: any sub-option of locale can appear within the main option of igEditor. In this case those values within main options will have highest priority and override corresponding value in locale.</en>
+        <en>Set/Get the locale setting for the widget.</en>
         <ja>コンポーネントのローカライズで使用される文字列を取得または設定します。ボタンのタイトル、エラー メッセージなどを含みます。オブジェクトの値がペアまたは key:value メンバーを含む必要があります。注:ロケールのサブオプションは igEditor のメイン オプションに表示されます。このケースではメインオプションの中の値は最優先でロケールに対応する値をオーバーライドします。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTextEditor({
-					locale: {
-							spinUpperTitle: 'SpinUp'
-					}
+					locale: {}
 				});
 
-				//Get
+				// Get
 				var locale = $(".selector").igTextEditor("option", "locale");
 
-				//Set
-				$(".selector").igTextEditor("option", "locale", {spinUpperTitle: 'SpinUp'});
+				// Set
+				$(".selector").igTextEditor("option", "locale", {});
 			 ]]></codeSamples>
     </option>
     <option name="maxLength" type="number" defValue="null">
@@ -542,6 +561,26 @@
 				$(".selector").igTextEditor("option", "readOnly", true);
 			 ]]></codeSamples>
     </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igTextEditor("option", "regional");
+				// Set
+				$(".selector").igTextEditor("option", "regional", "ja");
+			 ]]></codeSamples>
+    </option>
     <option name="revertIfNotValid" type="bool" defValue="true">
       <description>
         <en>Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.</en>
@@ -619,6 +658,26 @@
 				//Set
 				$(".selector").igTextEditor("option", "spinWrapAround", true);
 			 ]]></codeSamples>
+    </option>
+	<option name="suppressKeyboard" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets whether the onscreen keyboard (if available on device) should be shown when the dropdown button is clicked/tapped. This option prevents initial focus or removes it when the drop button is clicked/tapped.<![CDATA[<br/>]]>				Note: The option does not perform device detection so its behavior is always active if enabled.<![CDATA[<br/>]]>				Note: When drop down is opened the only way to close it will be using the drop down button.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					suppressKeyboard : true
+				});
+
+				//Get
+				var readOnly = $(".selector").igTextEditor("option", "suppressKeyboard");
+
+				//Set
+				$(".selector").igTextEditor("option", "suppressKeyboard", true);
+				 ]]></codeSamples>
     </option>
     <option name="suppressNotifications" type="bool" defValue="false">
       <description>
@@ -1207,7 +1266,7 @@
     </event>
     <event name="valueChanged" cancel="false" inherited="true">
       <description>
-        <en>Event which is raised after the editor value is changed. It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the original value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</en>
+        <en>Event which is raised after the editor value is changed. It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the value entered from the user after internal formatting.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the value entered from the user before internal formatting.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</en>
         <ja>エディター内の値が変更された後に発生するイベント。フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.newValue を使用して新しい値を取得します。<![CDATA[<br/>]]>				ui.originalValue を使用して、元の値を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -1337,6 +1396,36 @@
     </class>
   </classes>
   <methods>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="clearButton">
       <description>
         <en>Returns a reference to the clear button UI element of the editor.</en>

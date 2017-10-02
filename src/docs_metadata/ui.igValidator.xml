@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igValidator" version="17.1.20171.808">
+<widget name="ui.igValidator" version="17.2.20172.23">
   <overview>
     <en>
       <description />
@@ -120,6 +120,7 @@
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.popover.js</dependency>
     <dependency>infragistics.ui.notifier.js</dependency>
   </dependencies>
@@ -338,6 +339,26 @@
 
 			//Set
 			$(".selector").igValidator("option", "errorMessage", 'This field is required!');
+		 ]]></codeSamples>
+    </option>
+	<option name="executeAllRules" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets if all rules for a field should be checked, so even if one fails the rest will continue executing.<![CDATA[<br/>]]>			Note: This will not force checks on an empty field for rules that don't normally execute without a value.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$('.selector').igValidator({
+				executeAllRules: true
+			});
+
+			//Get
+			var executeAllRules = $(".selector").igValidator("option", "executeAllRules");
+
+			//Set
+			$(".selector").igValidator("option", "executeAllRules", true);
 		 ]]></codeSamples>
     </option>
     <option name="fields" type="array" elementType="object" defValue="[]">
@@ -769,19 +790,134 @@
   <events>
     <event name="error" cancel="false">
       <description>
-        <en>Event raised for invalid field after value was validated but before any action takes effect.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.rule is populated with the name of the rule that failed validation.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
-        <ja>無効なフィールドの場合、値の検証後、なんらかの操作が有効になる前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.value を使用して、ターゲット内の現在の値を取得します。 <![CDATA[<br/>]]>                検証の結果を決定するために ui.valid を使用します。<![CDATA[<br/>]]>			ui.message を使用して、メッセージのテキストを取得します。<![CDATA[<br/>]]>                ui.rule は (ある場合) 検証を失敗したルールの名前に設定されます。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+        <en>Event raised for invalid field after value was validated but before any action takes effect.<![CDATA[<br/>]]>			Function takes arguments evt and ui.</en>
+        <ja>無効なフィールドの場合、値の検証後、なんらかの操作が有効になる前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。</ja>
       </description>
+	  <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>jQuery イベント オブジェクト。</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igValidator widget.</en>
+                <ja>igValidator ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="value">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the current value in target.</en>
+                <ja>ターゲット内の現在の値を取得します。 </ja>
+              </description>
+            </argument>
+            <argument name="valid">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Determine the outcome of the validation.</en>
+                <ja>検証の結果を決定します。</ja>
+              </description>
+            </argument>
+            <argument name="message">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Get the formatted message text.</en>
+                <ja>メッセージのテキストを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="messages">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Get all messages. May be more than one if <![CDATA[<a href="ui.igvalidator#options:executeAllRules" target="_blank">executeAllRules</a>]]> is enabled.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+            <argument name="rule">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Deprecated. Populated with the name of the rule that failed validation.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+            <argument name="rules">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Populated with the names of rule that failed validation.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+            <argument name="fieldOptions">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Populated with options for the specific field in the collection or null.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igvalidatorerror", function (evt, ui) {
 					//get reference to the igValidator widget
 					ui.owner;
 					//get current value in target
 					ui.value;
-					//determine the outcome of the validation
-					ui.valid;
-					//get name of the rule that failed validation
-					ui.rule;
+					//get rules that failed validation
+					ui.rules;
 					//gets text of message
 					ui.message;
 					//get the options of the specific field in the collection
@@ -798,9 +934,76 @@
     </event>
     <event name="errorHidden" cancel="false">
       <description>
-        <en>Event which is raised after error message was hidden.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
-        <ja>エラー メッセージが非表示になった後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+        <en>Event which is raised after error message was hidden.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.</en>
+        <ja>エラー メッセージが非表示になった後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。</ja>
       </description>
+	  <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igValidator widget.</en>
+                <ja>igValidator ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="message">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the text of message.</en>
+                <ja>メッセージのテキストを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="target">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the target of the message.</en>
+                <ja>メッセージの対象要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fieldOptions">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Populated with options for the specific field in the collection or null.</en>
+                <ja>コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 			$(document).delegate(".selector", "igvalidatorerrorhidden", function (evt, ui) {
 				//get reference to the igValidator widget
@@ -823,9 +1026,76 @@
     </event>
     <event name="errorHiding" cancel="true">
       <description>
-        <en>Event which is raised before error message is hidden.<![CDATA[<br/>]]>			Return false in order to keep the error message displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
-        <ja>エラー メッセージが非表示になる前に発生するイベント。<![CDATA[<br/>]]>                エラー メッセージを表示し続けるには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+        <en>Event which is raised before error message is hidden.<![CDATA[<br/>]]>			Return false in order to keep the error message displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.</en>
+        <ja>エラー メッセージが非表示になる前に発生するイベント。<![CDATA[<br/>]]>                エラー メッセージを表示し続けるには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。</ja>
       </description>
+	  <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igValidator widget.</en>
+                <ja>igValidator ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="message">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the text of message.</en>
+                <ja>メッセージのテキストを取得します。 </ja>
+              </description>
+            </argument>
+            <argument name="target">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the target of the message.</en>
+                <ja>メッセージの対象要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fieldOptions">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Populated with options for the specific field in the collection or null.</en>
+                <ja>コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igvalidatorerrorhiding", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -849,9 +1119,76 @@
     </event>
     <event name="errorShowing" cancel="true">
       <description>
-        <en>Event which is raised before error message is displayed.<![CDATA[<br/>]]>			Return false in order to prevent error message display.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
-        <ja>エラー メッセージが表示される前に発生するイベント。<![CDATA[<br/>]]>                エラー メッセージが表示されないようにするには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+        <en>Event which is raised before error message is displayed.<![CDATA[<br/>]]>			Return false in order to prevent error message display.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.</en>
+        <ja>エラー メッセージが表示される前に発生するイベント。<![CDATA[<br/>]]>                エラー メッセージが表示されないようにするには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。</ja>
       </description>
+	  <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igValidator widget.</en>
+                <ja>igValidator ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="message">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the text of message.</en>
+                <ja>メッセージのテキストを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="target">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the target of the message.</en>
+                <ja>メッセージの対象要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fieldOptions">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Populated with options for the specific field in the collection or null.</en>
+                <ja>コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igvalidatorerrorshowing", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -874,9 +1211,76 @@
     </event>
     <event name="errorShown" cancel="false">
       <description>
-        <en>Event which is raised after error message was displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
-        <ja>エラー メッセージが表示された後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+        <en>Event which is raised after error message was displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.</en>
+        <ja>エラー メッセージが表示された後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。</ja>
       </description>
+	  <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igValidator widget.</en>
+                <ja>igValidator ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="message">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the text of message.</en>
+                <ja>メッセージのテキストを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="target">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the target of the message.</en>
+                <ja>メッセージの対象要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fieldOptions">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Populated with options for the specific field in the collection or null.</en>
+                <ja>コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 			$(document).delegate(".selector", "igvalidatorerrorshown", function (evt, ui) {
 				//get reference to the igValidator widget
@@ -899,9 +1303,56 @@
     </event>
     <event name="formError" cancel="false">
       <description>
-        <en>Event triggered on Validator instance level after failed validation on form submit event.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</en>
-        <ja>フォームの送信イベントで検証を失敗した後で Validator インスタンス レベルにトリガーされるイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.target を使用して、イベントのターゲット フォームへの参照を取得します。</ja>
+        <en>Event triggered on Validator instance level after failed validation on form submit event.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.</en>
+        <ja>フォームの送信イベントで検証を失敗した後で Validator インスタンス レベルにトリガーされるイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。</ja>
       </description>
+	  <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igValidator widget.</en>
+                <ja>igValidator ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="target">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the event target form.</en>
+                <ja>イベントのターゲット フォームへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 			$(document).delegate(".selector", "igvalidatorformerror", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -920,9 +1371,56 @@
     </event>
     <event name="formSuccess" cancel="false">
       <description>
-        <en>Event triggered on Validator instance level after successful validation on form submit event.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</en>
-        <ja>フォームの送信イベントで検証を成功にした後で Validator インスタンス レベルにトリガーされるイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.target を使用して、イベントのターゲット フォームへの参照を取得します。</ja>
+        <en>Event triggered on Validator instance level after successful validation on form submit event.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.</en>
+        <ja>フォームの送信イベントで検証を成功にした後で Validator インスタンス レベルにトリガーされるイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。</ja>
       </description>
+	  <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igValidator widget.</en>
+                <ja>igValidator ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="target">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the event target form.</en>
+                <ja>イベントのターゲット フォームへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 			$(document).delegate(".selector", "igvalidatorformsuccess", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -941,9 +1439,66 @@
     </event>
     <event name="formValidated" cancel="false">
       <description>
-        <en>Event triggered on Validator instance level after validation on form submit event..<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.</en>
-        <ja>フォームの送信イベントで検証後で Validator インスタンス レベルにトリガーされるイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.target を使用して、イベントのターゲット フォームへの参照を取得します。<![CDATA[<br/>]]>                検証の結果を決定するために ui.valid を使用します。</ja>
+        <en>Event triggered on Validator instance level after validation on form submit event..<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.</en>
+        <ja>フォームの送信イベントで検証後で Validator インスタンス レベルにトリガーされるイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。</ja>
       </description>
+	  <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igValidator widget.</en>
+                <ja>igValidator ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="target">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the event target form.</en>
+                <ja>イベントのターゲット フォームへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="valid">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Determine the outcome of the validation.</en>
+                <ja>検証の結果を決定します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 			$(document).delegate(".selector", "igvalidatorformvalidated", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -964,9 +1519,56 @@
     </event>
     <event name="formValidating" cancel="true">
       <description>
-        <en>Event triggered on Validator instance level before handling a form submit event.<![CDATA[<br/>]]>			Return false to cancel to skip validating and potentially allow the submit if no other other validators return erros.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</en>
-        <ja>フォームの送信イベントを処理する前に Validator インスタンス レベルにトリガーされるイベント。 <![CDATA[<br/>]]>                検証をスキップし、その他の検証コントロールがエラーを返さない場合、送信を許可することを可能になるために false を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.target を使用して、イベントのターゲット フォームへの参照を取得します。</ja>
+        <en>Event triggered on Validator instance level before handling a form submit event.<![CDATA[<br/>]]>			Return false to cancel to skip validating and potentially allow the submit if no other other validators return erros.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.</en>
+        <ja>フォームの送信イベントを処理する前に Validator インスタンス レベルにトリガーされるイベント。 <![CDATA[<br/>]]>                検証をスキップし、その他の検証コントロールがエラーを返さない場合、送信を許可することを可能になるために false を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。</ja>
       </description>
+	  <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igValidator widget.</en>
+                <ja>igValidator ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="target">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the event target form.</en>
+                <ja>イベントのターゲット フォームへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igvalidatorformvalidating", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -985,9 +1587,86 @@
     </event>
     <event name="success" cancel="false">
       <description>
-        <en>Event raised for valid field after value was validated but before any action takes effect.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
-        <ja>有効なフィールドの場合、値の検証後、なんらかの操作が有効になる前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.value を使用して、ターゲット内の現在の値を取得します。 <![CDATA[<br/>]]>                検証の結果を決定するために ui.valid を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+        <en>Event raised for valid field after value was validated but before any action takes effect.<![CDATA[<br/>]]>			Function takes arguments evt and ui.</en>
+        <ja>有効なフィールドの場合、値の検証後、なんらかの操作が有効になる前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。</ja>
       </description>
+	  <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igValidator widget.</en>
+                <ja>igValidator ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="value">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the current value in target.</en>
+                <ja>ターゲット内の現在の値を取得します。 </ja>
+              </description>
+            </argument>
+            <argument name="valid">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Determine the outcome of the validation.</en>
+                <ja>検証の結果を決定します。</ja>
+              </description>
+            </argument>
+            <argument name="message">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Get the formatted message text, if any.</en>
+                <ja>メッセージのテキストを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fieldOptions">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Populated with options for the specific field in the collection or null.</en>
+                <ja>コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igvalidatorsuccess", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -1010,9 +1689,96 @@
     </event>
     <event name="successHidden" cancel="false">
       <description>
-        <en>Event which is raised after success message was hidden.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
-        <ja>成功メッセージが非表示になった後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+        <en>Event which is raised after success message was hidden.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.</en>
+        <ja>成功メッセージが非表示になった後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。</ja>
       </description>
+	  <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igValidator widget.</en>
+                <ja>igValidator ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="value">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the current value in target.</en>
+                <ja>ターゲット内の現在の値を取得します。 </ja>
+              </description>
+            </argument>
+            <argument name="valid">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Determine the outcome of the validation.</en>
+                <ja>検証の結果を決定します。</ja>
+              </description>
+            </argument>
+            <argument name="message">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Get the formatted message text, if any.</en>
+                <ja>メッセージのテキストを取得します。</ja>
+              </description>
+            </argument>
+			<argument name="target">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the target of the message.</en>
+                <ja>メッセージの対象要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fieldOptions">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Populated with options for the specific field in the collection or null.</en>
+                <ja>コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 			$(document).delegate(".selector", "igvalidatorsuccesshidden", function (evt, ui) {
 				//get reference to the igValidator widget
@@ -1035,9 +1801,96 @@
     </event>
     <event name="successHiding" cancel="true">
       <description>
-        <en>Event which is raised before success message is hidden.<![CDATA[<br/>]]>			Return false in order to keep success message displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
-        <ja>成功メッセージが非表示になる前に発生するイベント。<![CDATA[<br/>]]>                成功メッセージを表示し続けるには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+        <en>Event which is raised before success message is hidden.<![CDATA[<br/>]]>			Return false in order to keep success message displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.</en>
+        <ja>成功メッセージが非表示になる前に発生するイベント。<![CDATA[<br/>]]>                成功メッセージを表示し続けるには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。</ja>
       </description>
+	  <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igValidator widget.</en>
+                <ja>igValidator ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="value">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the current value in target.</en>
+                <ja>ターゲット内の現在の値を取得します。 </ja>
+              </description>
+            </argument>
+            <argument name="valid">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Determine the outcome of the validation.</en>
+                <ja>検証の結果を決定します。</ja>
+              </description>
+            </argument>
+            <argument name="message">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Get the formatted message text, if any.</en>
+                <ja>メッセージのテキストを取得します。</ja>
+              </description>
+            </argument>
+			<argument name="target">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the target of the message.</en>
+                <ja>メッセージの対象要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fieldOptions">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Populated with options for the specific field in the collection or null.</en>
+                <ja>コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 			$(document).delegate(".selector", "igvalidatorsuccesshiding", function (evt, ui) {
 				//get reference to the igValidator widget
@@ -1060,9 +1913,96 @@
     </event>
     <event name="successShowing" cancel="true">
       <description>
-        <en>Event which is raised before success message is displayed.<![CDATA[<br/>]]>			Return false in order to prevent success message display.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
-        <ja>成功メッセージが表示される前に発生するイベント。<![CDATA[<br/>]]>                成功メッセージが表示されないようにするには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+        <en>Event which is raised before success message is displayed.<![CDATA[<br/>]]>			Return false in order to prevent success message display.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.</en>
+        <ja>成功メッセージが表示される前に発生するイベント。<![CDATA[<br/>]]>                成功メッセージが表示されないようにするには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。</ja>
       </description>
+	  <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igValidator widget.</en>
+                <ja>igValidator ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="value">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the current value in target.</en>
+                <ja>ターゲット内の現在の値を取得します。 </ja>
+              </description>
+            </argument>
+            <argument name="valid">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Determine the outcome of the validation.</en>
+                <ja>検証の結果を決定します。</ja>
+              </description>
+            </argument>
+            <argument name="message">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Get the formatted message text, if any.</en>
+                <ja>メッセージのテキストを取得します。</ja>
+              </description>
+            </argument>
+			<argument name="target">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the target of the message.</en>
+                <ja>メッセージの対象要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fieldOptions">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Populated with options for the specific field in the collection or null.</en>
+                <ja>コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igvalidatorsuccessshowing", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -1085,9 +2025,96 @@
     </event>
     <event name="successShown" cancel="false">
       <description>
-        <en>Event which is raised after success message was displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
-        <ja>成功メッセージが表示された後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+        <en>Event which is raised after success message was displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.</en>
+        <ja>成功メッセージが表示された後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。</ja>
       </description>
+	  <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igValidator widget.</en>
+                <ja>igValidator ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="value">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the current value in target.</en>
+                <ja>ターゲット内の現在の値を取得します。 </ja>
+              </description>
+            </argument>
+            <argument name="valid">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Determine the outcome of the validation.</en>
+                <ja>検証の結果を決定します。</ja>
+              </description>
+            </argument>
+            <argument name="message">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Get the formatted message text, if any.</en>
+                <ja>メッセージのテキストを取得します。</ja>
+              </description>
+            </argument>
+			<argument name="target">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the target of the message.</en>
+                <ja>メッセージの対象要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fieldOptions">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Populated with options for the specific field in the collection or null.</en>
+                <ja>コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igvalidatorsuccessshown", function (evt, ui) {
 						//get reference to the igValidator widget
@@ -1110,9 +2137,124 @@
     </event>
     <event name="validated" cancel="false">
       <description>
-        <en>Event which is raised after value was validated but before any action takes effect.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.rule is populated with the name of the rule that failed validation, if any.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
-        <ja>値の検証後、なんらかの操作が有効になる前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.value を使用して、ターゲット内の現在の値を取得します。 <![CDATA[<br/>]]>                検証の結果を決定するために ui.valid を使用します。<![CDATA[<br/>]]>			ui.message を使用して、メッセージのテキストを取得します。<![CDATA[<br/>]]>                ui.rule は (ある場合) 検証を失敗したルールの名前に設定されます。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+        <en>Event which is raised after value was validated but before any action takes effect.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.</en>
+        <ja>値の検証後、なんらかの操作が有効になる前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。</ja>
       </description>
+	  <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igValidator widget.</en>
+                <ja>igValidator ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="value">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the current value in target.</en>
+                <ja>ターゲット内の現在の値を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="valid">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Determine the outcome of the validation.</en>
+                <ja>検証の結果を決定します。</ja>
+              </description>
+            </argument>
+            <argument name="message">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Get the formatted message text, if any.</en>
+                <ja>メッセージのテキストを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="messages">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Get all messages, if any. May be more than one if <![CDATA[<a href="ui.igvalidator#options:executeAllRules" target="_blank">executeAllRules</a>]]> is enabled.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+            <argument name="rule">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Deprecated. Populated with the name of the rule that failed validation, if any.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+            <argument name="rules">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Populated with the names of rule that failed validation, if any.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+            <argument name="fieldOptions">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Populated with options for the specific field in the collection or null.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 			$(document).delegate(".selector", "igvalidatorvalidated", function (evt, ui) {
 				//get reference to the igValidator widget
@@ -1121,12 +2263,6 @@
 				ui.value;
 				//determine the outcome of the validation
 				ui.valid;
-				//gets text of message if available
-				ui.message;
-				//get name of the rule that failed validation, if any.
-				ui.rule;
-				//get the options of the specific field in the collection
-				ui.fieldOptions;
 			});
 
 			//Initialize
@@ -1139,9 +2275,66 @@
     </event>
     <event name="validating" cancel="true">
       <description>
-        <en>Event which is raised on validation before default validation logic is applied.<![CDATA[<br/>]]>			Return false in order to cancel the event and consider the field valid.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
-        <ja>検証時、デフォルトの検証ロジックが適用される前に発生するイベント。<![CDATA[<br/>]]>                イベントをキャンセルし、フィールドを有効として実行するために false を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.value を使用して、ターゲット内の現在の値を取得します。 <![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+        <en>Event which is raised on validation before default validation logic is applied.<![CDATA[<br/>]]>			Return false in order to cancel the event and consider the field valid.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.</en>
+        <ja>検証時、デフォルトの検証ロジックが適用される前に発生するイベント。<![CDATA[<br/>]]>                イベントをキャンセルし、フィールドを有効として実行するために false を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。</ja>
       </description>
+	  <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igValidator widget.</en>
+                <ja>igValidator ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="value">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the current value in target.</en>
+                <ja>ターゲット内の現在の値を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fieldOptions">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Populated with options for the specific field in the collection or null.</en>
+                <ja>コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igvalidatorvalidating", function (evt, ui) {
 					//get reference to the igValidator widget

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igFunnelChart" version="17.1.20171.808">
+<widget name="ui.igFunnelChart" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[
@@ -294,8 +294,8 @@ $(".selector").igFunnelChart("option", "dataSourceUrl", "http://www.example.com"
     </option>
     <option name="formatInnerLabel" type="object" defValue="null">
       <description>
-        <en>Gets or sets the formatter function for inner labels. Function should return string and it takes 3 parameters: 1st-value of item to format, 2nd-index of item within data, 3rd-reference to igFunnelChart.</en>
-        <ja>インナー ラベルのフォーマッタ関数を取得または設定します。関数は文字列を返す必要があるため、3 つのパラメーターを取ります。最初のパラメーターは書式設定する項目の値、2 番目のパラメーターはデータ内の項目のインデックス、3 番目のパラメーターは igFunnelChart への参照です。</ja>
+        <en>Gets or sets the formatter function for inner labels. Function should return string and it takes 3 parameters: 1st-value of item to format, 2nd-index of item within data, 3rd-reference to the funnel chart.</en>
+        <ja>インナー ラベルのフォーマッタ関数を取得または設定します。関数は文字列を返す必要があるため、3 つのパラメーターを取ります。最初のパラメーターは書式設定する項目の値、2 番目のパラメーターはデータ内の項目のインデックス、3 番目のパラメーターはファンネル チャートへの参照です。</ja>
       </description>
       <codeSamples><![CDATA[ 
 function formatFunction(val) {
@@ -315,8 +315,8 @@ $(".selector").igFunnelChart("option", "formatInnerLabel", formatFunction);     
     </option>
     <option name="formatOuterLabel" type="object" defValue="null">
       <description>
-        <en>Gets or sets the formatter function for outer labels. Function should return string and it takes 3 parameters: 1st-value of item to format, 2nd-index of item within data, 3rd-reference to igFunnelChart.</en>
-        <ja>アウター ラベルのフォーマッタ関数を取得または設定します。関数は文字列を返す必要があるため、3 つのパラメーターを取ります。最初のパラメーターは書式設定する項目の値、2 番目のパラメーターはデータ内の項目のインデックス、3 番目のパラメーターは igFunnelChart への参照です。</ja>
+        <en>Gets or sets the formatter function for outer labels. Function should return string and it takes 3 parameters: 1st-value of item to format, 2nd-index of item within data, 3rd-reference to the funnel chart.</en>
+        <ja>アウター ラベルのフォーマッタ関数を取得または設定します。関数は文字列を返す必要があるため、3 つのパラメーターを取ります。最初のパラメーターは書式設定する項目の値、2 番目のパラメーターはデータ内の項目のインデックス、3 番目のパラメーターはファンネル チャートへの参照です。</ja>
       </description>
       <codeSamples><![CDATA[ 
 function formatFunction(val) {
@@ -401,18 +401,17 @@ var path = $(".selector").igFunnelChart("option", "innerLabelMemberPath");
 // Set
 $(".selector").igFunnelChart("option", "innerLabelMemberPath", "value");     ]]></codeSamples>
     </option>
-    <option name="innerLabelVisibility" type="enumeration" defValue="null">
+    <option name="innerLabelVisibility" type="enumeration" defValue="visible">
       <choices>
         <choice name="visible" type="string">
           <description>
-            <en>.</en>
+            <en>Display the element.</en>
             <ja>.</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en>
-            </en>
+            <en>Do not display the element.</en>
             <ja />
           </description>
         </choice>
@@ -562,7 +561,13 @@ var path = $(".selector").igFunnelChart("option", "outerLabelMemberPath");
 // Set
 $(".selector").igFunnelChart("option", "outerLabelMemberPath", "value");         ]]></codeSamples>
     </option>
-    <option name="outerLabelTextColor" type="object" defValue="null">
+    <option name="outerLabelTextColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the brush used for the outer labels.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igFunnelChart({
@@ -594,18 +599,17 @@ var textStyle = $(".selector").igFunnelChart("option", "outerLabelTextStyle");
 $(".selector").igFunnelChart("option", "outerLabelTextStyle", "16pt Verdona");
 	  ]]></codeSamples>
     </option>
-    <option name="outerLabelVisibility" type="enumeration" defValue="null">
+    <option name="outerLabelVisibility" type="enumeration" defValue="collapsed">
       <choices>
         <choice name="visible" type="string">
           <description>
-            <en>.</en>
+            <en>Display the element.</en>
             <ja>.</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en>
-            </en>
+            <en>Do not display the element.</en>
             <ja />
           </description>
         </choice>
@@ -735,7 +739,13 @@ var style = $(".selector").igFunnelChart("option", "selectedSliceStyle");
 $(".selector").igFunnelChart("option", "selectedSliceStyle", { fill: "lightblue", stroke: "black" });            
      ]]></codeSamples>
     </option>
-    <option name="textColor" type="object" defValue="null">
+    <option name="textColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the brush used for the inner labels.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igFunnelChart({

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridPaging" version="17.1.20171.808">
+<widget name="ui.igGridPaging" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[
@@ -1427,7 +1427,7 @@
     </event>
     <event name="pageSizeChanging" cancel="true">
       <description>
-        <en>Event fired when the page size is about to be changed from the page size dropdown.<![CDATA[<br/>]]>			Return false in order to cancel page size changing.</en>
+        <en>Event fired when the page size is about to be changed from the page size dropdown.<![CDATA[<br/>]]>			Return false in order to cancel page size changing.<![CDATA[<br/>]]>			Use ui.newPageSize to get new page size.</en>
         <ja>ページ サイズ ドロップダウンからページ サイズが変更されようとしているときに発生するイベント。<![CDATA[<br/>]]>			ページ サイズの変更をキャンセルするには、false を返します。</ja>
       </description>
       <arguments>

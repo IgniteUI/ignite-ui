@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igUpload" version="17.1.20171.808">
+<widget name="ui.igUpload" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[
@@ -121,6 +121,7 @@
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.shared.js</dependency>
   </dependencies>
   <options>
@@ -196,9 +197,9 @@
 				</style>
 			 ]]></codeSamples>
     </option>
-    <option name="errorMessageAJAXRequestFileSize" type="string" defValue="">
+    <option name="errorMessageAJAXRequestFileSize" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set error message when AJAX Request to get file size throws error.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when AJAX Request to get file size throws error.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageAJAXRequestFileSize" target="_blank">locale.errorMessageAJAXRequestFileSize</a>]]>.</en>
         <ja>ファイルサイズを取得する AJAX リクエストでエラーがスローされたときのエラー メッセージを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -214,9 +215,9 @@
 				$(".selector").igUpload("option", "errorMessageAJAXRequestFileSize", "File must be smaller than 50 mb.");
 			 ]]></codeSamples>
     </option>
-    <option name="errorMessageCancelUpload" type="string" defValue="">
+    <option name="errorMessageCancelUpload" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set error message when ajax call to send cancel upload command.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when ajax call to send cancel upload command.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageCancelUpload" target="_blank">locale.errorMessageCancelUpload</a>]]>.</en>
         <ja>アップロードをキャンセルするコマンドを送信する AJAX 呼び出しでのエラー メッセージを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -232,16 +233,16 @@
 				$(".selector").igUpload("option", "errorMessageCancelUpload", "Upload Cancelled");
 			 ]]></codeSamples>
     </option>
-    <option name="errorMessageDropMultipleFilesWhenSingleModel" type="string" defValue="">
+    <option name="errorMessageDropMultipleFilesWhenSingleModel" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set error message when trying to drop more than 1 file and mode is single.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when trying to drop more than 1 file and mode is single.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageDropMultipleFilesWhenSingleModel" target="_blank">locale.errorMessageDropMultipleFilesWhenSingleModel</a>]]>.</en>
         <ja>複数のファイルのドロップ操作で、モードが single の場合に表示されるエラー メッセージを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="errorMessageGetFileStatus" type="string" defValue="">
+    <option name="errorMessageGetFileStatus" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set error message when ajax call to get file status throws error.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when ajax call to get file status throws error.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageGetFileStatus" target="_blank">locale.errorMessageGetFileStatus</a>]]>.</en>
         <ja>ファイル状態を取得する AJAX 呼び出しでエラーが発生したときに表示されるエラー メッセージを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -257,9 +258,9 @@
 				$(".selector").igUpload("option", "errorMessageGetFileStatus", "Unable to determine upload progress");
 			 ]]></codeSamples>
     </option>
-    <option name="errorMessageMaxFileSizeExceeded" type="string" defValue="">
+    <option name="errorMessageMaxFileSizeExceeded" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set message shown when max file size of the uploaded file exceeds the limit.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set message shown when max file size of the uploaded file exceeds the limit.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageMaxFileSizeExceeded" target="_blank">locale.errorMessageMaxFileSizeExceeded</a>]]>.</en>
         <ja>アップロードするファイルの最大ファイル サイズが上限を超えたときに表示されるメッセージを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -275,9 +276,9 @@
 				$(".selector").igUpload("option", "errorMessageMaxFileSizeExceeded", "File must be smaller than 50 mb.");
 			 ]]></codeSamples>
     </option>
-    <option name="errorMessageMaxSimultaneousFiles" type="string" defValue="">
+    <option name="errorMessageMaxSimultaneousFiles" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set error message when maximum simultaneous files is less or equal to 0.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when maximum simultaneous files is less or equal to 0.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageMaxSimultaneousFiles" target="_blank">locale.errorMessageMaxSimultaneousFiles</a>]]>.</en>
         <ja>同時ファイル アップロードの最大数を 0 以下に設定したときに表示されるエラー メッセージを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -293,9 +294,9 @@
 				$(".selector").igUpload("option", "errorMessageMaxSimultaneousFiles", "Can only upload 2 files at a time");
 			 ]]></codeSamples>
     </option>
-    <option name="errorMessageMaxUploadedFiles" type="string" defValue="">
+    <option name="errorMessageMaxUploadedFiles" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set error message when maximum allowed files exceeded.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when maximum allowed files exceeded.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageMaxUploadedFiles" target="_blank">locale.errorMessageMaxUploadedFiles</a>]]>.</en>
         <ja>ファイルの最大数を越えたときに表示されるエラー メッセージを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -311,9 +312,9 @@
 				$(".selector").igUpload("option", "errorMessageMaxUploadedFiles", "File upload limit reached");
 			 ]]></codeSamples>
     </option>
-    <option name="errorMessageNoSuchFile" type="string" defValue="">
+    <option name="errorMessageNoSuchFile" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set error message when file is not found.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when file is not found.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageNoSuchFile" target="_blank">locale.errorMessageNoSuchFile</a>]]>.</en>
         <ja>ファイルが見つからないときに表示されるエラー メッセージを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -329,9 +330,9 @@
 				$(".selector").igUpload("option", "errorMessageNoSuchFile", "File not found");
 			 ]]></codeSamples>
     </option>
-    <option name="errorMessageOther" type="string" defValue="">
+     <option name="errorMessageOther" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set error message different from the other messages.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			 Get or set error message different from the other messages.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageOther" target="_blank">locale.errorMessageOther</a>]]>.</en>
         <ja>他のメッセージと異なるエラー メッセージを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -347,9 +348,9 @@
 				$(".selector").igUpload("option", "errorMessageOther", "An error has occurred");
 			 ]]></codeSamples>
     </option>
-    <option name="errorMessageTryToRemoveNonExistingFile" type="string" defValue="">
+	<option name="errorMessageTryToRemoveNonExistingFile" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set error message when trying to remove non existing file.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when trying to remove non existing file.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageTryToRemoveNonExistingFile" target="_blank">locale.errorMessageTryToRemoveNonExistingFile</a>]]>.</en>
         <ja>存在しないファイルを削除しようとしたときに表示されるエラー メッセージを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -365,9 +366,9 @@
 				$(".selector").igUpload("option", "errorMessageTryToRemoveNonExistingFile", "File does not exist");
 			 ]]></codeSamples>
     </option>
-    <option name="errorMessageTryToStartNonExistingFile" type="string" defValue="">
+    <option name="errorMessageTryToStartNonExistingFile" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set error message when trying to start non existing file.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when trying to start non existing file.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageTryToStartNonExistingFile" target="_blank">locale.errorMessageTryToStartNonExistingFile</a>]]>.</en>
         <ja>存在しないファイルを開始しようとしたときに表示されるエラー メッセージを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -383,9 +384,9 @@
 				$(".selector").igUpload("option", "errorMessageTryToStartNonExistingFile", "File does not exist");
 			 ]]></codeSamples>
     </option>
-    <option name="errorMessageValidatingFileExtension" type="string" defValue="">
+    <option name="errorMessageValidatingFileExtension" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set error message when file extension validation failed.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when file extension validation failed.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageValidatingFileExtension" target="_blank">locale.errorMessageValidatingFileExtension</a>]]>.</en>
         <ja>ファイル拡張子の検証に失敗したときに表示されるエラー メッセージを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -618,9 +619,9 @@
 				$(".selector").igUpload("option", "height", 300);
 			 ]]></codeSamples>
     </option>
-    <option name="labelAddButton" type="string" defValue="">
+    <option name="labelAddButton" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set label for browse button in main container.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set label for browse button in main container.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelAddButton" target="_blank">locale.labelAddButton</a>]]>.</en>
         <ja>メイン コンテナーの参照ボタンのラベルを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -636,9 +637,9 @@
 				$(".selector").igUpload("option", "labelAddButton", "Choose File");
 			 ]]></codeSamples>
     </option>
-    <option name="labelClearAllButton" type="string" defValue="">
+    <option name="labelClearAllButton" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set label for summary Clear all button. It will be shown only in multiple upload mode.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set label for summary Clear all button. It will be shown only in multiple upload mode.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelClearAllButton" target="_blank">locale.labelClearAllButton</a>]]>.</en>
         <ja>サマリーのすべてをクリアするボタンのラベルを取得または設定します。複数アップロード モードのときのみ表示されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -654,9 +655,9 @@
 				$(".selector").igUpload("option", "labelClearAllButton", "Clear Uploads");
 			 ]]></codeSamples>
     </option>
-    <option name="labelHideDetails" type="string" defValue="">
+    <option name="labelHideDetails" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set label for show/hide details button when main container is shown.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set label for show/hide details button when main container is shown.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelHideDetails" target="_blank">locale.labelHideDetails</a>]]>.</en>
         <ja>メイン コンテナーが表示されるときの詳細の表示/非表示ボタンのラベルを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -672,9 +673,9 @@
 				$(".selector").igUpload("option", "labelHideDetails", "Hide Upload Details");
 			 ]]></codeSamples>
     </option>
-    <option name="labelProgressBarFileNameContinue" type="string" defValue="">
+    <option name="labelProgressBarFileNameContinue" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set filename when it could not be shown the whole file name and should be shorten.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set filename when it could not be shown the whole file name and should be shorten.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelProgressBarFileNameContinue" target="_blank">locale.labelProgressBarFileNameContinue</a>]]>.</en>
         <ja>ファイル名全体を表示できないため短縮する必要があるときのファイル名を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -690,9 +691,9 @@
 				$(".selector").igUpload("option", "labelProgressBarFileNameContinue", "Continue with upload");
 			 ]]></codeSamples>
     </option>
-    <option name="labelShowDetails" type="string" defValue="">
+    <option name="labelShowDetails" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set label for show/hide details button when main container is hidden.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set label for show/hide details button when main container is hidden.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelShowDetails" target="_blank">locale.labelShowDetails</a>]]>.</en>
         <ja>メイン コンテナーが非表示のときの詳細の表示/非表示ボタンのラベルを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -708,9 +709,9 @@
 				$(".selector").igUpload("option", "labelShowDetails", "More Details");
 			 ]]></codeSamples>
     </option>
-    <option name="labelSummaryProgressBarTemplate" type="string" defValue="">
+    <option name="labelSummaryProgressBarTemplate" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set template for showing uploading information in summary progress bar. It will be shown only in multiple upload mode. {0} uploaded filesize. {1} - total file size.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set template for showing uploading information in summary progress bar. It will be shown only in multiple upload mode. {0} uploaded filesize. {1} - total file size.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelSummaryProgressBarTemplate" target="_blank">locale.labelSummaryProgressBarTemplate</a>]]>.</en>
         <ja>サマリー プログレス バーでアップロード情報を表示するテンプレートを取得または設定します。複数アップロード モードのときのみ表示されます。{0} はアップロード済みのファイル サイズです。{1} - は合計ファイル サイズです。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -726,9 +727,9 @@
 				$(".selector").igUpload("option", "labelSummaryProgressBarTemplate", "{0} uploaded from {1}, which is {2}%");
 			 ]]></codeSamples>
     </option>
-    <option name="labelSummaryProgressButtonCancel" type="string" defValue="">
+    <option name="labelSummaryProgressButtonCancel" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set label for button cancelling all files. Shown only in multiple upload mode.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set label for button cancelling all files. Shown only in multiple upload mode.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelSummaryProgressButtonCancel" target="_blank">locale.labelSummaryProgressButtonCancel</a>]]>.</en>
         <ja>すべてのファイルをキャンセルするボタンのラベルを取得または設定します。複数アップロード モードでのみ表示されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -744,9 +745,9 @@
 				$(".selector").igUpload("option", "labelSummaryProgressButtonCancel", "Cancel All Uploads");
 			 ]]></codeSamples>
     </option>
-    <option name="labelSummaryProgressButtonContinue" type="string" defValue="">
+    <option name="labelSummaryProgressButtonContinue" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set label for start upload batch files. Shown only in multiple upload mode and autostartupload is false.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set label for start upload batch files. Shown only in multiple upload mode and autostartupload is false.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelSummaryProgressButtonContinue" target="_blank">locale.labelSummaryProgressButtonContinue</a>]]>.</en>
         <ja>複数ファイルのアップロードを開始するラベルを取得または設定します。複数アップロード モードでのみ表示され、autostartupload は False です。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -762,9 +763,9 @@
 				$(".selector").igUpload("option", "labelSummaryProgressButtonContinue", "Continue Uploading");
 			 ]]></codeSamples>
     </option>
-    <option name="labelSummaryProgressButtonDone" type="string" defValue="">
+    <option name="labelSummaryProgressButtonDone" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set label when upload is finished. Shown only in multiple upload mode.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set label when upload is finished. Shown only in multiple upload mode.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelSummaryProgressButtonDone" target="_blank">locale.labelSummaryProgressButtonDone</a>]]>.</en>
         <ja>アップロードが完了するときのラベルを取得または設定します。複数アップロード モードでのみ表示されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -780,9 +781,9 @@
 				$(".selector").igUpload("option", "labelSummaryProgressButtonDone", "File Upload Complete!");
 			 ]]></codeSamples>
     </option>
-    <option name="labelSummaryTemplate" type="string" defValue="">
+    <option name="labelSummaryTemplate" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set template for showing summary template. {0} is count of uploaded files. {1} is total count of file to be uploaded.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set template for showing summary template. {0} is count of uploaded files. {1} is total count of file to be uploaded.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelSummaryTemplate" target="_blank">locale.labelSummaryTemplate</a>]]>.</en>
         <ja>サマリー テンプレートを表示するテンプレートを取得または設定します。{0} は、アップロード済みファイルの数です。{1} は、アップロードするファイルの合計数です。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -798,9 +799,9 @@
 				$(".selector").igUpload("option", "labelSummaryTemplate", "{0} uploaded from {1}");
 			 ]]></codeSamples>
     </option>
-    <option name="labelUploadButton" type="string" defValue="">
+    <option name="labelUploadButton" type="string" defValue="" removed="true">
       <description>
-        <en>Get or set label for the first shown browse button. When file is selected for the first time this button is hidden.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set label for the first shown browse button. When file is selected for the first time this button is hidden.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelUploadButton" target="_blank">locale.labelUploadButton</a>]]>.</en>
         <ja>最初に表示される参照ボタンのラベルを取得または設定します。ファイルが初めて選択されると、このボタンは非表示になります。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -815,6 +816,766 @@
 				//Set
 				$(".selector").igUpload("option", "labelUploadButton", "Choose File");
 			 ]]></codeSamples>
+    </option>
+	<option name="locale" type="object" defValue="{}">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="errorMessageAJAXRequestFileSize" type="string" defValue="">
+          <description>
+            <en>Get or set error message when AJAX Request to get file size throws error.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							errorMessageAJAXRequestFileSize: "File must be smaller than 50 mb."
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").errorMessageAJAXRequestFileSize;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { errorMessageAJAXRequestFileSize: "File must be smaller than 50 mb." });
+				 ]]></codeSamples>
+        </option>
+        <option name="errorMessageCancelUpload" type="string" defValue="">
+          <description>
+            <en>Get or set error message when ajax call to send cancel upload command.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							errorMessageCancelUpload: "Upload Cancelled"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").errorMessageCancelUpload;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { errorMessageCancelUpload: "Upload Cancelled" });
+				 ]]></codeSamples>
+        </option>
+        <option name="errorMessageDropMultipleFilesWhenSingleModel" type="string" defValue="">
+          <description>
+            <en>Get or set error message when trying to drop more than 1 file and mode is single.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							errorMessageDropMultipleFilesWhenSingleModel: "Can only drop one file."
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").errorMessageDropMultipleFilesWhenSingleModel;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { errorMessageDropMultipleFilesWhenSingleModel: "Can only drop one file." });
+				 ]]></codeSamples>
+        </option>
+        <option name="errorMessageFileSizeExceeded" type="string" defValue="">
+          <description>
+            <en>Get or set message shown when max file size of the uploaded file exceeds the limit.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							errorMessageFileSizeExceeded: "Unable to determine upload progress"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").errorMessageFileSizeExceeded;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { errorMessageFileSizeExceeded: "Unable to determine upload progress" });
+				 ]]></codeSamples>
+        </option>
+        <option name="errorMessageGetFileStatus" type="string" defValue="">
+          <description>
+            <en>Get or set error message when ajax call to get file status throws error.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							errorMessageGetFileStatus: "Unable to determine upload progress"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").errorMessageGetFileStatus;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { errorMessageGetFileStatus: "Unable to determine upload progress" });
+				 ]]></codeSamples>
+        </option>
+        <option name="errorMessageMaxSimultaneousFiles" type="string" defValue="">
+          <description>
+            <en>Get or set error message when maximum simultaneous files is less or equal to 0.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							errorMessageMaxSimultaneousFiles: "Can only upload 2 files at a time"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").errorMessageMaxSimultaneousFiles;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { errorMessageMaxSimultaneousFiles: "Can only upload 2 files at a time" });
+				 ]]></codeSamples>
+        </option>
+        <option name="errorMessageMaxUploadedFiles" type="string" defValue="">
+          <description>
+            <en>Get or set error message when maximum allowed files exceeded.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							errorMessageMaxUploadedFiles: "File must be smaller than 50 mb."
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").errorMessageMaxUploadedFiles;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { errorMessageMaxUploadedFiles: "File must be smaller than 50 mb." });
+				 ]]></codeSamples>
+        </option>
+        <option name="errorMessageNoSuchFile" type="string" defValue="">
+          <description>
+            <en>Get or set error message when file is not found.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							errorMessageNoSuchFile: "File not found"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").errorMessageNoSuchFile;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { errorMessageNoSuchFile: "File not found" });
+				 ]]></codeSamples>
+        </option>
+        <option name="errorMessageOther" type="string" defValue="">
+          <description>
+            <en>Get or set error message different from the other messages.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							errorMessageOther: "An error has occurred"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").errorMessageOther;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { errorMessageOther: "An error has occurred" });
+				 ]]></codeSamples>
+        </option>
+        <option name="errorMessageTryToRemoveNonExistingFile" type="string" defValue="">
+          <description>
+            <en>Get or set error message when trying to remove non existing file.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							errorMessageTryToRemoveNonExistingFile: "Can only upload 2 files at a time"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").errorMessageTryToRemoveNonExistingFile;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { errorMessageTryToRemoveNonExistingFile: "Can only upload 2 files at a time" });
+				 ]]></codeSamples>
+        </option>
+        <option name="errorMessageTryToStartNonExistingFile" type="string" defValue="">
+          <description>
+            <en>Get or set error message when trying to start non existing file.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							errorMessageTryToStartNonExistingFile: "File does not exist"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").errorMessageTryToStartNonExistingFile;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { errorMessageTryToStartNonExistingFile: "File does not exist" });
+				 ]]></codeSamples>
+        </option>
+        <option name="errorMessageValidatingFileExtension" type="string" defValue="">
+          <description>
+            <en>Get or set error message when file extension validation failed.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							errorMessageValidatingFileExtension: "File extension not supported"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").errorMessageValidatingFileExtension;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { errorMessageValidatingFileExtension: "File extension not supported" });
+				 ]]></codeSamples>
+        </option>
+        <option name="labelAddButton" type="string" defValue="">
+          <description>
+            <en>Get or set label for browse button in main container.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							labelAddButton: "Choose File"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").labelAddButton;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { labelAddButton: "Choose File" });
+				 ]]></codeSamples>
+        </option>
+        <option name="labelClearAllButton" type="string" defValue="">
+          <description>
+            <en>Get or set label for summary Clear all button. It will be shown only in multiple upload mode.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							labelClearAllButton: "Clear all"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").labelClearAllButton;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { labelClearAllButton: "Clear all" });
+				 ]]></codeSamples>
+        </option>
+        <option name="labelHideDetails" type="string" defValue="">
+          <description>
+            <en>Get or set label for show/hide details button when main container is shown.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							labelHideDetails: "Hide Upload Details"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").labelHideDetails;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { labelHideDetails: "Hide Upload Details" });
+				 ]]></codeSamples>
+        </option>
+        <option name="labelProgressBarFileNameContinue" type="string" defValue="">
+          <description>
+            <en>Get or set filename when it could not be shown the whole file name and should be shorten.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							labelProgressBarFileNameContinue: "Continue with upload"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").labelProgressBarFileNameContinue;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { labelProgressBarFileNameContinue: "Continue with upload" });
+				 ]]></codeSamples>
+        </option>
+        <option name="labelShowDetails" type="string" defValue="">
+          <description>
+            <en>Get or set label for show/hide details button when main container is hidden.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							labelShowDetails: "More Details"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").labelShowDetails;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { labelShowDetails: "More Details" });
+				 ]]></codeSamples>
+        </option>
+        <option name="labelSummaryProgressBarTemplate" type="string" defValue="">
+          <description>
+            <en>Get or set template for showing uploading information in summary progress bar. It will be shown only in multiple upload mode. {0} uploaded filesize. {1} - total file size.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							labelSummaryProgressBarTemplate: "{0} uploaded from {1}, which is {2}%"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").labelSummaryProgressBarTemplate;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { labelSummaryProgressBarTemplate: "{0} uploaded from {1}, which is {2}%" });
+				 ]]></codeSamples>
+        </option>
+        <option name="labelSummaryProgressButtonCancel" type="string" defValue="">
+          <description>
+            <en>Get or set label for button cancelling all files. Shown only in multiple upload mode.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							labelSummaryProgressButtonCancel: "Cancel All Uploads"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").labelSummaryProgressButtonCancel;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { labelSummaryProgressButtonCancel: "Cancel All Uploads" });
+				 ]]></codeSamples>
+        </option>
+        <option name="labelSummaryProgressButtonContinue" type="string" defValue="">
+          <description>
+            <en>Get or set label for start upload batch files. Shown only in multiple upload mode and autostartupload is false.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							labelSummaryProgressButtonContinue: "Continue Uploading"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").labelSummaryProgressButtonContinue;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { labelSummaryProgressButtonContinue: "Continue Uploading" });
+				 ]]></codeSamples>
+        </option>
+        <option name="labelSummaryProgressButtonDone" type="string" defValue="">
+          <description>
+            <en>Get or set label when upload is finished. Shown only in multiple upload mode.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							labelSummaryProgressButtonDone: "File Upload Complete!"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").labelSummaryProgressButtonDone;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { labelSummaryProgressButtonDone: "File Upload Complete!" });
+				 ]]></codeSamples>
+        </option>
+        <option name="labelSummaryTemplate" type="string" defValue="">
+          <description>
+            <en>Get or set template for showing summary template. {0} is count of uploaded files. {1} is total count of file to be uploaded.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							labelSummaryTemplate: "{0} uploaded from {1}"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").labelSummaryTemplate;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { labelSummaryTemplate: "{0} uploaded from {1}" });
+				 ]]></codeSamples>
+        </option>
+        <option name="labelUploadButton" type="string" defValue="">
+          <description>
+            <en>Get or set label for the first shown browse button. When file is selected for the first time this button is hidden.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							labelUploadButton: "Upload File"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").labelUploadButton;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { labelUploadButton: "Upload File" });
+				 ]]></codeSamples>
+        </option>
+        <option name="titleAddFileButton" type="string" defValue="">
+          <description>
+            <en>Get or set title for browse button in main container.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							titleAddFileButton: "Add File"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").titleAddFileButton;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { titleAddFileButton: "Add File" });
+				 ]]></codeSamples>
+        </option>
+        <option name="titleCancelUploadButton" type="string" defValue="">
+          <description>
+            <en>Get or set title for the cancel upload button.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							titleCancelUploadButton: "Cancel"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").titleCancelUploadButton;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { titleCancelUploadButton: "Cancel" });
+				 ]]></codeSamples>
+        </option>
+        <option name="titleClearAllButton" type="string" defValue="">
+          <description>
+            <en>Get or set title for summary Clear all button. It will be shown only in multiple upload mode.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							titleClearAllButton: "Clear"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").titleClearAllButton;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { titleClearAllButton: "Clear"});
+				 ]]></codeSamples>
+        </option>
+        <option name="titleClearUploaded" type="string" defValue="">
+          <description>
+            <en>Get or set title for summary Clear all button. It will be shown only in multiple upload mode.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							titleClearUploaded: "Clear"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").titleClearUploaded;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { titleClearUploaded: "Clear" });
+				 ]]></codeSamples>
+        </option>
+        <option name="titleHideDetailsButton" type="string" defValue="">
+          <description>
+            <en>Get or set title for hide details button.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							titleHideDetailsButton: "Hide details"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").titleHideDetailsButton;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { titleHideDetailsButton: "Hide details" });
+				 ]]></codeSamples>
+        </option>
+        <option name="titleShowDetailsButton" type="string" defValue="">
+          <description>
+            <en>Get or set title for show details button.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							titleShowDetailsButton: "Show details"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").titleShowDetailsButton;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { titleShowDetailsButton: "Show details" });
+				 ]]></codeSamples>
+        </option>
+        <option name="titleSingleUploadButtonContinue" type="string" defValue="">
+          <description>
+            <en>Get or set title for Continue button.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							titleSingleUploadButtonContinue: "Upload"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").titleSingleUploadButtonContinue;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { titleSingleUploadButtonContinue: "Upload"});
+				 ]]></codeSamples>
+        </option>
+        <option name="titleSummaryProgressButtonCancel" type="string" defValue="">
+          <description>
+            <en>Get or set title for button cancelling all files. Shown only in multiple upload mode.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							titleSummaryProgressButtonCancel: "Cancel All Uploads"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").titleSummaryProgressButtonCancel;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { titleSummaryProgressButtonCancel: "Cancel All Uploads" });
+				 ]]></codeSamples>
+        </option>
+        <option name="titleSummaryProgressButtonContinue" type="string" defValue="">
+          <description>
+            <en>Get or set title for start upload batch files. Shown only in multiple upload mode and autostartupload is false.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							titleSummaryProgressButtonContinue: "Continue Uploading"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").titleSummaryProgressButtonContinue;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { titleSummaryProgressButtonContinue: "Continue Uploading" });
+				 ]]></codeSamples>
+        </option>
+        <option name="titleSummaryProgressButtonDone" type="string" defValue="">
+          <description>
+            <en>Get or set title when upload is finished. Shown only in multiple upload mode.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							titleSummaryProgressButtonDone: "File Upload Complete!"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").titleSummaryProgressButtonDone;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { titleSummaryProgressButtonDone: "File Upload Complete!"});
+				 ]]></codeSamples>
+        </option>
+        <option name="titleUploadFileButtonInit" type="string" defValue="">
+          <description>
+            <en>Get or set title for the first shown browse button. When file is selected for the first time this button is hidden.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igUpload({
+						locale: {
+							titleUploadFileButtonInit: "Upload"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igUpload("option", "locale").titleUploadFileButtonInit;
+
+					//Set
+					$(".selector").igUpload("option", "locale", { titleUploadFileButtonInit: "Upload" });
+				 ]]></codeSamples>
+        </option>
+      </children>
     </option>
     <option name="maxFileSize" type="object" defValue="null">
       <description>
@@ -2115,6 +2876,16 @@
         <en>			id of the form which should be cancelled.</en>
         <ja>				キャンセルする必要があるフォームの ID。</ja>
       </param>
+    </method>
+	<method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="clearAll">
       <description>

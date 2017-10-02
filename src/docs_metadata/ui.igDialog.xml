@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igDialog" version="17.1.20171.808">
+<widget name="ui.igDialog" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[
@@ -130,6 +130,7 @@
     <dependency>jquery.ui.resizable.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
   </dependencies>
   <options>
     <option name="closeAnimation" type="object" defValue="null">
@@ -150,9 +151,9 @@
 				$(".selector").igDialog("option", "closeAnimation", "slide");
 				 ]]></codeSamples>
     </option>
-    <option name="closeButtonTitle" type="string" defValue="null">
+    <option name="closeButtonTitle" type="string" defValue="" removed="true">
       <description>
-        <en>Gets/Sets the title/tooltip for the close button in the dialog. That is an override for $.ig.Dialog.locale.closeButtonTitle.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Gets/Sets the title/tooltip for the close button in the dialog. Use option <![CDATA[<a href="ui.igdialog#options:locale.closeButtonTitle" target="_blank">locale.closeButtonTitle</a>]]>.</en>
         <ja>ダイアログの閉じるボタンのタイトル / ツールチップを設定、取得します。$.ig.Dialog.locale.closeButtonTitle のオーバーライドです。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -339,6 +340,150 @@
 				var class = $(".selector").igDialog("option", "imageClass");
 				 ]]></codeSamples>
     </option>
+	<option name="locale" type="object" defValue="{}">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="closeButtonTitle" type="string" defValue="">
+          <description>
+            <en>Gets/Sets the title/tooltip for the close button in the dialog.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					locale: {
+						closeButtonTitle : "Close"
+					}
+				});
+
+				//Get
+				var text = $(".selector").igDialog("option", "locale").closeButtonTitle;
+
+				//Set
+				$(".selector").igDialog("option", "locale", { closeButtonTitle: "Close"});
+				 ]]></codeSamples>
+        </option>
+        <option name="maximizeButtonTitle" type="string" defValue="">
+          <description>
+            <en>Gets/Sets the title/tooltip for the maximize button in the dialog.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					locale: {
+						maximizeButtonTitle : "Maximize"
+					}
+				});
+
+				//Get
+				var text = $(".selector").igDialog("option", "locale").maximizeButtonTitle;
+
+				//Set
+				$(".selector").igDialog("option", "locale", { maximizeButtonTitle: "Maximize"});
+				 ]]></codeSamples>
+        </option>
+        <option name="minimizeButtonTitle" type="string" defValue="">
+          <description>
+            <en>Gets/Sets the title/tooltip for the minimize button in the dialog.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					locale: {
+						minimizeButtonTitle : "Minimize"
+					}
+				});
+
+				//Get
+				var text = $(".selector").igDialog("option", "locale").minimizeButtonTitle;
+
+				//Set
+				$(".selector").igDialog("option", "locale", { minimizeButtonTitle: "Minimize"});
+				 ]]></codeSamples>
+        </option>
+        <option name="pinButtonTitle" type="string" defValue="">
+          <description>
+            <en>Gets/Sets the title/tooltip for the pin button in the dialog.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					locale: {
+						pinButtonTitle : "Pin"
+					}
+				});
+
+				//Get
+				var text = $(".selector").igDialog("option", "locale").pinButtonTitle;
+
+				//Set
+				$(".selector").igDialog("option", "locale", { pinButtonTitle: "Pin"});
+				 ]]></codeSamples>
+        </option>
+        <option name="restoreButtonTitle" type="string" defValue="">
+          <description>
+            <en>Gets/Sets the title/tooltip for the restore button in the dialog.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					locale: {
+						restoreButtonTitle : "Restore"
+					}
+				});
+
+				//Get
+				var text = $(".selector").igDialog("option", "locale").restoreButtonTitle;
+
+				//Set
+				$(".selector").igDialog("option", "locale", { restoreButtonTitle: "Restore"});
+				 ]]></codeSamples>
+        </option>
+        <option name="unpinButtonTitle" type="string" defValue="">
+          <description>
+            <en>Gets/Sets the title/tooltip for the pin button in the dialog.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					locale: {
+						unpinButtonTitle : "Unpin"
+					}
+				});
+
+				//Get
+				var text = $(".selector").igDialog("option", "locale").unpinButtonTitle;
+
+				//Set
+				$(".selector").igDialog("option", "locale", { unpinButtonTitle: "Unpin"});
+				 ]]></codeSamples>
+        </option>
+      </children>
+    </option>
     <option name="mainElement" type="domelement" defValue="null">
       <description>
         <en>Gets the jquery DIV object which is used as the main container for the dialog.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				1. That object is optional and it should not contain any children.<![CDATA[<br/>]]>				2. It should not have parent.<![CDATA[<br/>]]>				3. It should not contain attributes which might destroy layout or appearance of the dialog.<![CDATA[<br/>]]>				4. Change of that option is not supported.</en>
@@ -372,9 +517,9 @@
 				$(".selector").igDialog("option", "maxHeight", 1000);
 				 ]]></codeSamples>
     </option>
-    <option name="maximizeButtonTitle" type="string" defValue="null">
+    <option name="maximizeButtonTitle" type="string" defValue="" removed="true">
       <description>
-        <en>Gets/Sets the title/tooltip for the maximize button in the dialog. That is an override for $.ig.Dialog.locale.maximizeButtonTitle.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Gets/Sets the title/tooltip for the maximize button in the dialog. Use option <![CDATA[<a href="ui.igdialog#options:locale.minimizeButtonTitle" target="_blank">locale.minimizeButtonTitle</a>]]>.</en>
         <ja>ダイアログの最大化ボタンのタイトル/ツールチップを設定、取得します。$.ig.Dialog.locale.maximizeButtonTitle のオーバーライドです。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -426,9 +571,9 @@
 				$(".selector").igDialog("option", "minHeight", 100);
 				 ]]></codeSamples>
     </option>
-    <option name="minimizeButtonTitle" type="string" defValue="null">
+    <option name="minimizeButtonTitle" type="string" defValue="" removed="true">
       <description>
-        <en>Gets/Sets the title/tooltip for the minimize button in the dialog. That is an override for $.ig.Dialog.locale.minimizeButtonTitle.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Gets/Sets the title/tooltip for the minimize button in the dialog. Use option <![CDATA[<a href="ui.igdialog#options:locale.minimizeButtonTitle" target="_blank">locale.minimizeButtonTitle</a>]]>.</en>
         <ja>ダイアログの最小化ボタンのタイトル/ツールチップを設定、取得します。$.ig.Dialog.locale.minimizeButtonTitle のオーバーライドです。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -498,9 +643,9 @@
 				$(".selector").igDialog("option", "openAnimation", "explode");
 				 ]]></codeSamples>
     </option>
-    <option name="pinButtonTitle" type="string" defValue="null">
+    <option name="pinButtonTitle" type="string" defValue="" removed="true">
       <description>
-        <en>Gets/Sets the title/tooltip for the pin button in the dialog. That is an override for $.ig.Dialog.locale.pinButtonTitle.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Gets/Sets the title/tooltip for the pin button in the dialog. Use option <![CDATA[<a href="ui.igdialog#options:locale.pinButtonTitle" target="_blank">locale.pinButtonTitle</a>]]>.</en>
         <ja>ダイアログの固定ボタンのタイトル/ツールチップを設定、取得します。$.ig.Dialog.locale.pinButtonTitle のオーバーライドです。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -588,9 +733,9 @@
 				$(".selector").igDialog("option", "resizable", false);
 				 ]]></codeSamples>
     </option>
-    <option name="restoreButtonTitle" type="string" defValue="null">
+    <option name="restoreButtonTitle" type="string" defValue="" removed="true">
       <description>
-        <en>Gets/Sets the title/tooltip for the restore button in the dialog. That is an override for $.ig.Dialog.locale.restoreButtonTitle.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Gets/Sets the title/tooltip for the restore button in the dialog.  Use option <![CDATA[<a href="ui.igdialog#options:locale.restoreButtonTitle" target="_blank">locale.restoreButtonTitle</a>]]>.</en>
         <ja>ダイアログの復元ボタンのタイトル/ツールチップを設定、取得します。$.ig.Dialog.locale.restoreButtonTitle のオーバーライドです。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -807,9 +952,9 @@
 				$(".selector").igDialog("option", "trackFocus", false);
 				 ]]></codeSamples>
     </option>
-    <option name="unpinButtonTitle" type="string" defValue="null">
+    <option name="unpinButtonTitle" type="string" defValue="" removed="true">
       <description>
-        <en>Gets/Sets the title/tooltip for the unpin button in the dialog. That is an override for $.ig.Dialog.locale.unpinButtonTitle.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Gets/Sets the title/tooltip for the unpin button in the dialog. Use option <![CDATA[<a href="ui.igdialog#options:locale.unpinButtonTitle" target="_blank">locale.unpinButtonTitle</a>]]>.</en>
         <ja>ダイアログの固定の解除ボタンのタイトル/ツールチップを設定、取得します。$.ig.Dialog.locale.unpinButtonTitle のオーバーライドです。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -1118,6 +1263,16 @@
     </class>
   </classes>
   <methods>
+	<method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="close">
       <description>
         <en>Closes the dialog if it is opened.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				1. If the state of the dialog changes, then stateChanging and stateChanged events are raised.<![CDATA[<br/>]]>				2. That method does not change minimized or maximized state of the dialog.<![CDATA[<br/>]]>				It means that method "open" will open the dialog and keep previous minimized or maximized state.</en>

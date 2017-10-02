@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igSchedulerCore" version="17.1.20171.808">
+<widget name="ui.igSchedulerCore" version="17.2.20172.23">
   <overview>
     <en>
       <description />
@@ -29,6 +29,7 @@
     <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.scroll.js</dependency>
     <dependency>infragistics.ext_core.js</dependency>
     <dependency>infragistics.ext_collections.js</dependency>
@@ -38,10 +39,20 @@
     <dependency>infragistics.ext_web.js</dependency>
     <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.dv_jquerydom.js</dependency>
+	<dependency>infragistics.dv_interactivity.js</dependency>
     <dependency>infragistics.ext_ui.js</dependency>
     <dependency>infragistics.scheduler.core.js</dependency>
   </dependencies>
   <options>
+	<option name="activityGroupingMode" type="string" defValue="noGrouping">
+      <description>
+        <en>Returns/sets how a DayView or WeekView visually groups activities with respect to their associated ig.scheduler.ScheduleResource.<![CDATA[<br/>]]>	noGrouping  Identifies a layout for DayView or WeekView that does not visually group activities based on their associated ig.scheduler.ScheduleResource - activity for all resources are displayed together within each visible day.<![CDATA[<br/>]]>	datesWithinResource  Identifies a layout for DayView or WeekView that visually groups activities by date within ig.scheduler.ScheduleResource - only activity for a given resource will be displayed in each visible day.<![CDATA[<br/>]]>	resourcesWithinDate  Identifies a layout for DayView or WeekView that visually groups activities by ig.scheduler.ScheduleResource within date.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="agendaViewAppointmentEndTimeBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the Background of an ig.scheduler.Appointment end time in an AgendaView.</en>
@@ -256,6 +267,63 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+	<option name="allDayEventAreaBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of the all-day event area in DayView and WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="allDayEventAreaVisibility" type="enumeration" defValue="visible">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>Display the element.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>Do not display the element.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Returns/sets the visibility of the all-day event area.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="allDayEventBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of an all-day event in the all-day event area in DayView and WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="allDayEventFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="allDayEventTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for an all-day event in the all-day event area in DayView and WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="cultureName" type="string" defValue="null">
       <description>
         <en>Returns or sets the ISO-639<![CDATA[<br/>]]>	language code which identifies the culture used for formatting dates and times.</en>
@@ -268,6 +336,188 @@
         <en>Returns/sets the ig.scheduler.ScheduleDataSource to use for obtaining the activity data to display in the control.</en>
         <ja>コントロールで表示するアクティビティ データの取得で使用する ig.scheduler.ScheduleDataSource を返すか、設定します。</ja>
       </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="dayHeaderBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of a day header in a DayView or WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dayHeaderFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dayHeaderTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for a day header in a DayView or WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="daysOfWeekSettings" type="object" defValue="null">
+      <description>
+        <en>Returns or sets an object which determines the workdays and working<![CDATA[<br/>]]>	hours for the control.<![CDATA[<br/>]]>	By default, all days except for Saturday and Sunday are considered workdays,<![CDATA[<br/>]]>	and working hours are 9AM to 5PM.<![CDATA[<br/>]]>	Use this property to change the working hours or workday status <![CDATA[<br/>]]>	for a specific day of the week.<![CDATA[<br/>]]>	Note that the workday status and working hours can be customized on<![CDATA[<br/>]]>	a per-resource basis using the daysOfWeekSettings<![CDATA[<br/>]]>	property. An explicit setting at the resource level overrides the corresponding<![CDATA[<br/>]]>	control-level setting for that resource.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dayViewAppointmentBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the background of an ig.scheduler.Appointment in a DayView or WeekView when there <![CDATA[<br/>]]>	is no resource assigned to the ig.scheduler.Appointment.  When there IS a ig.scheduler.ScheduleResource assigned to the <![CDATA[<br/>]]>	ig.scheduler.Appointment this property is ignored and the brush associated with the ig.scheduler.ScheduleResource is used instead.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dayViewAppointmentLocationBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of an ig.scheduler.Appointment location in a DayView or WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dayViewAppointmentLocationFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dayViewAppointmentLocationTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for an ig.scheduler.Appointment location in a DayView or WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dayViewAppointmentSubjectBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of an ig.scheduler.Appointment subject in a DayView or WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dayViewAppointmentSubjectFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dayViewAppointmentSubjectTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for an ig.scheduler.Appointment subject in a DayView or WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dayViewBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of a DayView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dayViewNavigationHeaderDateFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dayViewNavigationHeaderDateTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for a navigation header date in Scheduler in a DayView or WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dayViewNumberOfDays" type="number" defValue="1">
+      <description>
+        <en>Returns/sets the number of days displayed in a DayView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="firstDayOfWeekOverride" type="enumeration" defValue="null">
+      <choices>
+        <choice name="sunday" type="string">
+          <description>
+            <en>.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+        <choice name="monday" type="string">
+          <description>
+            <en>.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+        <choice name="tuesday" type="string">
+          <description>
+            <en>.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+        <choice name="wednesday" type="string">
+          <description>
+            <en>.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+        <choice name="thursday" type="string">
+          <description>
+            <en>.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+        <choice name="friday" type="string">
+          <description>
+            <en>.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+        <choice name="saturday" type="string">
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Returns/sets the DayOfWeek to use as the first day of the week instead of the current culture's default first day of the week.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="height" type="number" defValue="0">
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="height" type="enumeration" defValue="null">
@@ -291,8 +541,45 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="height" type="number" defValue="0">
-      <codeSamples><![CDATA[  ]]></codeSamples>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igSchedulerCore({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igSchedulerCore("option", "language");
+
+				// Set
+				$(".selector").igSchedulerCore("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igSchedulerCore({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igSchedulerCore("option", "locale");
+
+				// Set
+				$(".selector").igSchedulerCore("option", "locale", {});
+			 ]]></codeSamples>
     </option>
     <option name="maximumDate" type="object" defValue="null">
       <description>
@@ -312,7 +599,7 @@
       <choices>
         <choice name="visible" type="string">
           <description>
-            <en>.</en>
+            <en>Display the element.</en>
             <ja>
               <br />
             </ja>
@@ -320,8 +607,7 @@
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en>
-            </en>
+            <en>Do not display the element.</en>
             <ja>
               <br />
             </ja>
@@ -346,7 +632,7 @@
     </option>
     <option name="monthViewDayActivityIndicatorBrush" type="string" defValue="null">
       <description>
-        <en>Returns/sets the brush to use for filling the ActivityIndicator of a day in a MonthView.</en>
+        <en>Returns/sets the brush to use for filling the activity content (indicator or subject) within a day in a MonthView when there <![CDATA[<br/>]]>	is no resource assigned to an ig.scheduler.Appointment.  When there IS a ig.scheduler.ScheduleResource assigned to an <![CDATA[<br/>]]>	ig.scheduler.Appointment this property is ignored and the brush associated with the ig.scheduler.ScheduleResource is used instead.</en>
         <ja>MonthView で日の ActivityIndicator を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -396,7 +682,7 @@
       <choices>
         <choice name="visible" type="string">
           <description>
-            <en>.</en>
+            <en>Display the element.</en>
             <ja>
               <br />
             </ja>
@@ -404,8 +690,7 @@
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en>
-            </en>
+            <en>Do not display the element.</en>
             <ja>
               <br />
             </ja>
@@ -429,7 +714,7 @@
       <choices>
         <choice name="visible" type="string">
           <description>
-            <en>.</en>
+            <en>Display the element.</en>
             <ja>
               <br />
             </ja>
@@ -437,8 +722,7 @@
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en>
-            </en>
+            <en>Do not display the element.</en>
             <ja>
               <br />
             </ja>
@@ -479,7 +763,7 @@
       <choices>
         <choice name="visible" type="string">
           <description>
-            <en>.</en>
+            <en>Display the element.</en>
             <ja>
               <br />
             </ja>
@@ -487,8 +771,7 @@
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en>
-            </en>
+            <en>Do not display the element.</en>
             <ja>
               <br />
             </ja>
@@ -532,11 +815,11 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="monthViewNameVisibility" type="enumeration" defValue="visible">
+    <option name="monthViewNameVisibility" type="enumeration" defValue="collapsed">
       <choices>
         <choice name="visible" type="string">
           <description>
-            <en>.</en>
+            <en>Display the element.</en>
             <ja>
               <br />
             </ja>
@@ -544,8 +827,7 @@
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en>
-            </en>
+            <en>Do not display the element.</en>
             <ja>
               <br />
             </ja>
@@ -553,8 +835,20 @@
         </choice>
       </choices>
       <description>
-        <en>Returns/sets the visibility of the month name of a MonthView.</en>
+        <en>Returns/sets the visibility of the month name of a MonthView.	NOTE: If the navigationHeaderVisibility property is set to Visible, then the setting of this <![CDATA[<br/>]]>	property is ignored and the MonthName will not be displayed.</en>
         <ja>MonthView で月名の表示状態を返すか、設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="monthViewNavigationHeaderDateFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewNavigationHeaderDateTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for a navigation header date in Scheduler in a MonthView.</en>
+        <ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -621,7 +915,7 @@
       <choices>
         <choice name="visible" type="string">
           <description>
-            <en>.</en>
+            <en>Display the element.</en>
             <ja>
               <br />
             </ja>
@@ -629,8 +923,7 @@
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en>
-            </en>
+            <en>Do not display the element.</en>
             <ja>
               <br />
             </ja>
@@ -647,7 +940,7 @@
       <choices>
         <choice name="visible" type="string">
           <description>
-            <en>.</en>
+            <en>Display the element.</en>
             <ja>
               <br />
             </ja>
@@ -655,8 +948,7 @@
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en>
-            </en>
+            <en>Do not display the element.</en>
             <ja>
               <br />
             </ja>
@@ -690,7 +982,7 @@
       <choices>
         <choice name="visible" type="string">
           <description>
-            <en>.</en>
+            <en>Display the element.</en>
             <ja>
               <br />
             </ja>
@@ -698,8 +990,7 @@
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en>
-            </en>
+            <en>Do not display the element.</en>
             <ja>
               <br />
             </ja>
@@ -709,6 +1000,92 @@
       <description>
         <en>Returns/sets the visibility of the week numbers in a MonthView.</en>
         <ja>MonthView で週番号の表示状態を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="navigationHeaderBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of a navigation header in Scheduler views that support a navigation header.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="navigationHeaderBorderBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the border of a navigation header in Scheduler views that support a navigation header.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="navigationHeaderVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>Display the element.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>Do not display the element.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Returns/sets the visibility of the navigation header in Scheduler views that support a navigation header.  When true, supported views will display a header with buttons for navigating from page to page.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igSchedulerCore({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igSchedulerCore("option", "regional");
+				// Set
+				$(".selector").igSchedulerCore("option", "regional", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="resourceHeaderBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of a resource header in a DayView or WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	 <option name="resourceHeaderFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="resourceHeaderTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for a resource header in a DayView or WeekView.</en>
+        <ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -726,9 +1103,210 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+	<option name="timeSlotDescriptorBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the background of a time slot descriptor in a DayView or WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="timeSlotDescriptorFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="timeSlotDescriptorTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for a time slot descriptor in a DayView or WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="timeSlotInterval" type="string" defValue="thirtyMinutes">
+      <description>
+        <en>Returns/sets the amount of time represented by each time slot in a DayView or WeekView.<![CDATA[<br/>]]>	fiveMinutes  Identifies a time slot interval of 5 minutes.<![CDATA[<br/>]]>	sixMinutes  Identifies a time slot interval of 6 minutes.<![CDATA[<br/>]]>	tenMinutes  Identifies a time slot interval of 10 minutes.<![CDATA[<br/>]]>	fifteenMinutes  Identifies a time slot interval of 15 minutes.<![CDATA[<br/>]]>	thirtyMinutes  Identifies a time slot interval of 30 minutes.<![CDATA[<br/>]]>	sixtyMinutes  Identifies a time slot interval of 60 minutes.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="timeSlotMajorHorizontalSeparatorBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for rendering the horizontal separators between the major groupings of time slots in a DayView or WeekView.<![CDATA[<br/>]]>	Timeslots are considered 'major' when they fall on an hour boundary - all other time slots are considered 'minor'.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="timeSlotMajorHorizontalSeparatorVisibility" type="enumeration" defValue="visible">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>Display the element.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>Do not display the element.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Returns/sets the visibility of the horizontal separators between 'major' time slots in a DayView or WeekView.	Timeslots are considered 'major' when they fall on an hour boundary - all other time slots are considered 'minor'.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="timeSlotMajorVerticalSeparatorBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for rendering the vertical separators between the major groupings of time slots in a DayView or WeekView.<![CDATA[<br/>]]>	Timeslots are grouped when the activityGroupingMode is set to datesWithinResource or <![CDATA[<br/>]]>	resourcesWithinDate.  For example, when activityGroupingMode is set to datesWithinResource<![CDATA[<br/>]]>	'Resource' is considered the 'major' grouping and 'Date' is considered the minor grouping.  when activityGroupingMode is set <![CDATA[<br/>]]>	to noGrouping 'minor' vertical separators are used.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="timeSlotMajorVerticalSeparatorVisibility" type="enumeration" defValue="visible">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>Display the element.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>Do not display the element.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Returns/sets the visibility of the vertical separators between the major groupings of time slots in a DayView or WeekView.	Timeslots are grouped when the activityGroupingMode is set to datesWithinResource or <![CDATA[<br/>]]>	resourcesWithinDate.  For example, when activityGroupingMode is set to datesWithinResource<![CDATA[<br/>]]>	'Resource' is considered the 'major' grouping and 'Date' is considered the minor grouping.  when activityGroupingMode is set <![CDATA[<br/>]]>	to noGrouping 'minor' vertical separators are used.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="timeSlotMinorHorizontalSeparatorBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for rendering the horizontal separators between the minor groupings of time slots in a DayView or WeekView.<![CDATA[<br/>]]>	Timeslots are considered 'major' when they fall on an hour boundary - all other time slots are considered 'minor'.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="timeSlotMinorHorizontalSeparatorVisibility" type="enumeration" defValue="visible">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>Display the element.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>Do not display the element.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Returns/sets the visibility of the horizontal separators between 'minor' time slots in a DayView or WeekView.	Timeslots are considered 'major' when they fall on an hour boundary - all other time slots are considered 'minor'.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="timeSlotMinorVerticalSeparatorBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for rendering the vertical separators between the minor groupings of time slots in a DayView or WeekView.<![CDATA[<br/>]]>	Timeslots are grouped when the activityGroupingMode is set to datesWithinResource or <![CDATA[<br/>]]>	resourcesWithinDate.  For example, when activityGroupingMode is set to datesWithinResource<![CDATA[<br/>]]>	'Resource' is considered the 'major' grouping and 'Date' is considered the minor grouping.  when activityGroupingMode is set <![CDATA[<br/>]]>	to noGrouping 'minor' vertical separators are used.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="timeSlotMinorVerticalSeparatorVisibility" type="enumeration" defValue="visible">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>Display the element.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>Do not display the element.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Returns/sets the visibility of the vertical separators between the minor groupings of time slots in a DayView or WeekView.	Timeslots are grouped when the activityGroupingMode is set to datesWithinResource or <![CDATA[<br/>]]>	resourcesWithinDate.  For example, when activityGroupingMode is set to datesWithinResource<![CDATA[<br/>]]>	'Resource' is considered the 'major' grouping and 'Date' is considered the minor grouping.  when activityGroupingMode is set <![CDATA[<br/>]]>	to noGrouping 'minor' vertical separators are used.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="timeSlotNonWorkingHourBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the background of a non-working hour time slot in a DayView or WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="timeSlotSelectedBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the background of a selected time slot in a DayView or WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="timeSlotWorkingHourBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the background of a working hour time slot in a DayView or WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="viewMode" type="object" defValue="null">
       <description>
-        <en>Returns/sets the ig.scheduler.SchedulerViewMode which determines which view is currently displayed in the component.<![CDATA[<br/>]]>	monthView  Identifies a Scheduler view mode that shows activity for all days in one or more months.<![CDATA[<br/>]]>	agendaView  Identifies a Scheduler view mode that shows activity for one or more days in a list type view.</en>
+        <en>Returns/sets the ig.scheduler.SchedulerViewMode which determines which view is currently displayed in the component.<![CDATA[<br/>]]>	monthView  Identifies a Scheduler view mode that shows activity for all days in one or more months.<![CDATA[<br/>]]>	agendaView  Identifies a Scheduler view mode that shows activity for one or more days in a list type view.<![CDATA[<br/>]]>	dayView  Identifies a Scheduler view mode that shows activity arranged in timeslots for one or more days.<![CDATA[<br/>]]>	weekView  Identifies a Scheduler view mode that shows activity for all timeslots in a week.</en>
         <ja>コンポーネントで表示されているビューを決定する ig.scheduler.SchedulerViewMode を返すか、設定します。<![CDATA[<br/>]]>	monthView - 1 か月以上のすべての日のアクティビティを表示する Scheduler ビュー モードを識別します。<![CDATA[<br/>]]>	agendaView - リスト型ビューの 1 日以上のアクティビティを表示する Scheduler ビュー モードを識別します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -738,6 +1316,27 @@
         <en>Returns/sets the ig.scheduler.SchedulerViewSplitOrientation which determines whether the primary and secondary views are split vertically or horizontally.<![CDATA[<br/>]]>	vertical  Identifies a vertical split between the Scheduler's views.<![CDATA[<br/>]]>	horizontal  Identifies a horizontal split between the Scheduler's views.</en>
         <ja>プライマリおよびセコンダリ ビューが垂直方向または水平方向に分割されるかどうかを決定する ig.scheduler.SchedulerViewSplitOrientation を返すか、設定します。<![CDATA[<br/>]]>	vertical - Scheduler のビューの間の垂直分割を識別します。<![CDATA[<br/>]]>	horizontal - Scheduler のビューの間の水平分割を識別します。</ja>
       </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="weekViewBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of a WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="weekViewDisplayMode" type="string" defValue="all7Days">
+      <description>
+        <en>Returns/sets whether a WeekView displays activity for all 7 days in a week or just for the days designated as working days for the selected resources.<![CDATA[<br/>]]>	workingDaysOnly  Identifies a mode in WeekView that only displays activity for the days designated as working days for all selected resources.<![CDATA[<br/>]]>	all7Days  Identifies a mode in WeekView that displays activity for all 7 days of the week regardless of the working hours designated for all selected resources.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="width" type="number" defValue="0">
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="width" type="enumeration" defValue="null">
@@ -761,9 +1360,13 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="width" type="number" defValue="0">
-      <codeSamples><![CDATA[  ]]></codeSamples>
-    </option>
+	<option name="workingHoursDisplayMode" type="string" defValue="workingHoursAndNonWorkingHours">
+      <description>
+        <en>Returns/sets whether a DayView or WeekView displays activity for working and/or non-working hours.<![CDATA[<br/>]]>	workingHoursOnly  Identifies a mode that displays activity for working hours only in a DayView or WeekView.<![CDATA[<br/>]]>	workingHoursAndNonWorkingHours  Identifies a mode that displays activity for both working hours and non-working hours in a DayView or WeekView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
   </options>
   <events>
     <event name="appointmentClicked" cancel="false">
@@ -826,6 +1429,24 @@
       <description>
         <en>Occurs when a new date is selected in the Scheduler.</en>
         <ja>Scheduler で新しい日付が選択されたときに発生します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+	<event name="timeSlotClicked" cancel="false">
+      <description>
+        <en>Occurs when an TimeSlot is clicked in the Scheduler.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="timeSlotSelected" cancel="false">
+      <description>
+        <en>Occurs when an TimeSlot is selected in the Scheduler.</en>
+        <ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
@@ -922,6 +1543,13 @@
         <br />
       </ja>
     </class>
+	<class name="agendaDayHeaderHorizontalSeparator" value="ui-igscheduler-agendaview-day-header-horizontal-separator">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
     <class name="agendaView" value="ui-igscheduler-agendaview">
       <en>
       </en>
@@ -943,7 +1571,133 @@
         <br />
       </ja>
     </class>
-    <class name="dayView" value="ui-igscheduler-dayview">
+	<class name="allDayEventArea" value="ui-igscheduler-allday-event-area">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="allDayEventSubject" value="ui-igscheduler-allday-event-subject">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekAppt" value="ui-igscheduler-dayweek-appt">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekApptColorBar" value="ui-igscheduler-dayweek-appt-color-bar">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekApptLocation" value="ui-igscheduler-dayweek-appt-location">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekApptSubject" value="ui-igscheduler-dayweek-appt-subject">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekDayHeader" value="ui-igscheduler-dayweek-day-header">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekHeaderAreaBackground" value="ui-igscheduler-dayweek-header-area">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekHorizontalSeparator" value="ui-igscheduler-dayweek-horizontal-separator">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekNavigationHeaderDateText" value="ui-igscheduler-dayweek-navigation-header-date-text">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekResourceHeader" value="ui-igscheduler-dayweek-resource-header">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekTimeSlot" value="ui-igscheduler-dayweek-timeslot">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekTimeSlotDescriptor" value="ui-igscheduler-dayweek-timeslot-descriptor">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekTimeSlotDescriptorAreaBackground" value="ui-igscheduler-dayweek-timeslot-descriptor-area">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekTimeSlotSelected" value="ui-igscheduler-dayweek-timeslot-selected">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekTimeSlotWorkingHour" value="ui-igscheduler-dayweek-timeslot-working-hour">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekTopLeftCornerBackground" value="ui-igscheduler-dayweek-topleft-corner">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekVerticalSeparator" value="ui-igscheduler-dayweek-vertical-separator">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="dayWeekView" value="ui-igscheduler-dayweekview">
       <en>
       </en>
       <ja>
@@ -1055,7 +1809,42 @@
         <br />
       </ja>
     </class>
+	<class name="monthViewNavigationHeaderDateText" value="ui-igscheduler-monthview-navigation-header-date-text">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
     <class name="monthViewWeekHeader" value="ui-igscheduler-monthview-week-header">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+	<class name="navigationHeader" value="ui-igscheduler-navigation-header">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="navigationHeaderBorder" value="ui-igscheduler-navigation-header-border">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="navigationHeaderNavigateNextButton" value="ui-igscheduler-navigation-header-navigate-next-button">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="navigationHeaderNavigatePreviousButton" value="ui-igscheduler-navigation-header-navigate-previous-button">
       <en>
       </en>
       <ja>
@@ -1081,15 +1870,45 @@
         <br />
       </ja>
     </class>
-    <class name="weekView" value="ui-igscheduler-weekview">
-      <en>
-      </en>
-      <ja>
-        <br />
-      </ja>
-    </class>
   </classes>
   <methods>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
     <method name="destroy">
       <description>
         <en>Destroys the widget.</en>
@@ -1118,6 +1937,29 @@
         </ja>
       </param>
       <param name="scrollDayToTop" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+	<method name="ensureDayVisibleInDayOrWeekView">
+      <description>
+        <en>Ensures that the specified date is visible in the DayView or WeekView, and if not scrolls<![CDATA[<br/>]]>		        the day into view.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="date" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="animate" type="object" optional="false">
         <en>
         </en>
         <ja>
