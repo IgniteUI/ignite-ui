@@ -2960,10 +2960,15 @@ span.mobiletoggleswitch
 		display : block !important;
     }
     
-	.hamburgerMenu + .igw-mainContainer .sample-page,
-	.igw-mainContainer.searchContainer .sample-page
+	.hamburgerMenu + .igw-mainContainer .sample-page
 	{
 		padding : 0 15px 20px 15px;
+    }
+
+	/* D.P. Add search results top padding due to diff layout */
+	.igw-mainContainer.searchContainer .sample-page
+	{
+		padding : 20px 15px 20px 15px;
     }
     
 	.igw-mainContainer
