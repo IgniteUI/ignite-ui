@@ -9,9 +9,189 @@ function buildLocaleBundles () {
 
     for (i = 0; i < locales.length; i++) {
         newFiles["./dist/RELEASE/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/RELEASE/js/en/modules/i18n/*-" + locales[i] + ".js"; 
+        newFiles["./dist/TRIAL/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/TRIAL/js/en/modules/i18n/*-" + locales[i] + ".js";
+        newFiles["./dist/RELEASE/debug/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/RELEASE/debug/js/en/modules/i18n/*-" + locales[i] + ".js"; 
     }
     return newFiles;
 }
+
+/**
+ * Returns source files for the core bundle
+ * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
+ * @param {string} locale Locale name to combine in file (en|ja)
+ * @param {bool} trial Add licensing file
+ */
+function coreBundle (rootPath, locale, trial) {
+    var files = [
+        `${rootPath}/js/i18n/infragistics-${locale}.js`,
+        `${rootPath}/js/modules/infragistics.util.js`,
+        `${rootPath}/js/modules/infragistics.util.jquery.js`,
+        `${rootPath}/js/modules/infragistics.util.jquerydeferred.js`,
+        `${rootPath}/js/modules/infragistics.datasource.js`,
+        `${rootPath}/js/modules/infragistics.templating.js`,
+        `${rootPath}/js/modules/infragistics.ui.widget.js`,
+        `${rootPath}/js/modules/infragistics.ui.shared.js`,
+        `${rootPath}/js/modules/infragistics.ui.scroll.js`
+    ];
+
+    if (trial) {
+        files.push(`${rootPath}/js/modules/licensing.js`)
+    }
+
+    return files;
+}
+
+/**
+ * Returns source files for the LoB bundle
+ * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
+ * @param {bool} trial Add licensing file
+ */
+function lobBundle (rootPath, trial) {
+    var files = [
+        `${rootPath}/js/modules/infragistics.ui.combo.js`,
+        `${rootPath}/js/modules/infragistics.ui.dialog.js`,
+        `${rootPath}/js/modules/infragistics.ui.popover.js`,
+        `${rootPath}/js/modules/infragistics.ui.notifier.js`,
+        `${rootPath}/js/modules/infragistics.ui.editors.js`,
+        `${rootPath}/js/modules/infragistics.ui.tree.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.framework.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.shared.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.columnfixing.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.columnmoving.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.featurechooser.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.filtering.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.groupby.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.hiding.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.hierarchical.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.cellmerging.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.appendrowsondemand.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.multicolumnheaders.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.paging.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.resizing.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.responsive.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.rowselectors.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.selection.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.sorting.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.summaries.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.tooltips.js`,
+        `${rootPath}/js/modules/infragistics.ui.grid.updating.js`,
+        `${rootPath}/js/modules/infragistics.ui.layoutmanager.js`,
+        `${rootPath}/js/modules/infragistics.ui.splitter.js`,
+        `${rootPath}/js/modules/infragistics.ui.splitbutton.js`,
+        //`${rootPath}/js/modules/infragistics.olapxmladatasource.js`,
+        //`${rootPath}/js/modules/infragistics.olapflatdatasource.js`,
+        `${rootPath}/js/modules/infragistics.ui.pivot.shared.js`,
+        `${rootPath}/js/modules/infragistics.ui.pivotdataselector.js`,
+        `${rootPath}/js/modules/infragistics.ui.pivotgrid.js`,
+        `${rootPath}/js/modules/infragistics.ui.pivotview.js`,
+        `${rootPath}/js/modules/infragistics.ui.rating.js`,
+        `${rootPath}/js/modules/infragistics.ui.toolbarbutton.js`,
+        `${rootPath}/js/modules/infragistics.ui.colorpicker.js`,
+        `${rootPath}/js/modules/infragistics.ui.colorpickersplitbutton.js`,
+        `${rootPath}/js/modules/infragistics.ui.toolbar.js`,
+        `${rootPath}/js/modules/infragistics.ui.tilemanager.js`,
+        `${rootPath}/js/modules/infragistics.ui.upload.js`,
+        `${rootPath}/js/modules/infragistics.ui.validator.js`,
+        `${rootPath}/js/modules/infragistics.ui.htmleditor.js`,
+        `${rootPath}/js/modules/infragistics.ui.videoplayer.js`,
+        `${rootPath}/js/modules/infragistics.ui.treegrid.js`,
+        `${rootPath}/js/modules/infragistics.ui.treegrid.columnfixing.js`,
+        `${rootPath}/js/modules/infragistics.ui.treegrid.filtering.js`,
+        `${rootPath}/js/modules/infragistics.ui.treegrid.hiding.js`,
+        `${rootPath}/js/modules/infragistics.ui.treegrid.multicolumnheaders.js`,
+        `${rootPath}/js/modules/infragistics.ui.treegrid.paging.js`,
+        `${rootPath}/js/modules/infragistics.ui.treegrid.selection.js`,
+        `${rootPath}/js/modules/infragistics.ui.treegrid.sorting.js`,
+        `${rootPath}/js/modules/infragistics.ui.treegrid.tooltips.js`,
+        `${rootPath}/js/modules/infragistics.ui.treegrid.updating.js`,
+        `${rootPath}/js/modules/infragistics.ui.treegrid.rowselectors.js`,
+        `${rootPath}/js/modules/infragistics.ui.treegrid.columnmoving.js`,
+        `${rootPath}/js/modules/infragistics.ui.treegrid.resizing.js`
+    ];
+
+    if (trial) {
+        files.push(`${rootPath}/js/modules/licensing.js`)
+    }
+
+    return files;
+}
+
+/**
+ * Returns source files for the DV bundle
+ * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
+ * @param {bool} trial Add licensing file
+ */
+function dvBundle (rootPath, trial) {
+    var files = [
+        `${rootPath}/js/modules/infragistics.ext_core.js`,
+        `${rootPath}/js/modules/infragistics.ext_collections.js`,
+        `${rootPath}/js/modules/infragistics.ext_collectionsextended.js`,
+        `${rootPath}/js/modules/infragistics.ext_text.js`,
+        `${rootPath}/js/modules/infragistics.ext_io.js`,
+        `${rootPath}/js/modules/infragistics.ext_threading.js`,
+        `${rootPath}/js/modules/infragistics.ext_ui.js`,
+        `${rootPath}/js/modules/infragistics.ext_xml.js`,
+        `${rootPath}/js/modules/infragistics.ext_web.js`,
+        `${rootPath}/js/modules/infragistics.dv_jquerydom.js`,
+        `${rootPath}/js/modules/infragistics.dv_core.js`,
+        `${rootPath}/js/modules/infragistics.dv_geometry.js`,
+        `${rootPath}/js/modules/infragistics.dv_datasource.js`,
+        `${rootPath}/js/modules/infragistics.dv_dataseriesadapter.js`,
+        `${rootPath}/js/modules/infragistics.dv_interactivity.js`,
+        `${rootPath}/js/modules/infragistics.dv_geo.js`,
+        `${rootPath}/js/modules/infragistics.dv_opd.js`,
+        `${rootPath}/js/modules/infragistics.legend.js`,
+        `${rootPath}/js/modules/infragistics.datachart_core.js`,
+        `${rootPath}/js/modules/infragistics.datachart_extendedaxes.js`,
+        `${rootPath}/js/modules/infragistics.datachart_categorycore.js`,
+        `${rootPath}/js/modules/infragistics.datachart_category.js`,
+        `${rootPath}/js/modules/infragistics.datachart_verticalcategory.js`,
+        `${rootPath}/js/modules/infragistics.datachart_rangecategory.js`,
+        `${rootPath}/js/modules/infragistics.datachart_financial.js`,
+        `${rootPath}/js/modules/infragistics.datachart_extendedfinancial.js`,
+        `${rootPath}/js/modules/infragistics.datachart_scatter.js`,
+        `${rootPath}/js/modules/infragistics.datachart_polar.js`,
+        `${rootPath}/js/modules/infragistics.datachart_radial.js`,
+        `${rootPath}/js/modules/infragistics.datachart_stacked.js`,
+        `${rootPath}/js/modules/infragistics.datachart_shape.js`,
+        `${rootPath}/js/modules/infragistics.datachart_annotation.js`,
+        `${rootPath}/js/modules/infragistics.categorychart.js`,
+        `${rootPath}/js/modules/infragistics.piechart.js`,
+        `${rootPath}/js/modules/infragistics.doughnutchart.js`,
+        `${rootPath}/js/modules/infragistics.funnelchart.js`,
+        `${rootPath}/js/modules/infragistics.geographicmap_core.js`,
+        `${rootPath}/js/modules/infragistics.radialgauge.js`,
+        `${rootPath}/js/modules/infragistics.radialmenu.js`,
+        `${rootPath}/js/modules/infragistics.bulletgraph.js`,
+        `${rootPath}/js/modules/infragistics.lineargauge.js`,
+        `${rootPath}/js/modules/infragistics.sparkline.js`,
+        `${rootPath}/js/modules/infragistics.barcode.js`,
+        `${rootPath}/js/modules/infragistics.shapechart.js`,
+        `${rootPath}/js/modules/infragistics.dvcommonwidget.js`,
+        `${rootPath}/js/modules/infragistics.ui.basechart.js`,
+        `${rootPath}/js/modules/infragistics.ui.chartlegend.js`,
+        `${rootPath}/js/modules/infragistics.ui.chart.js`,
+        `${rootPath}/js/modules/infragistics.ui.categorychart.js`,
+        `${rootPath}/js/modules/infragistics.ui.doughnutchart.js`,
+        `${rootPath}/js/modules/infragistics.ui.funnelchart.js`,
+        `${rootPath}/js/modules/infragistics.ui.radialgauge.js`,
+        `${rootPath}/js/modules/infragistics.ui.radialmenu.js`,
+        `${rootPath}/js/modules/infragistics.ui.bulletgraph.js`,
+        `${rootPath}/js/modules/infragistics.ui.lineargauge.js`,
+        `${rootPath}/js/modules/infragistics.ui.map.js`,
+        `${rootPath}/js/modules/infragistics.ui.sparkline.js`,
+        `${rootPath}/js/modules/infragistics.ui.barcode.js`,
+        `${rootPath}/js/modules/infragistics.ui.shapechart.js`,
+        `${rootPath}/js/modules/infragistics.ui.zoombar.js`
+    ];
+    
+    if (trial) {
+        files.push(`${rootPath}/js/modules/licensing.js`)
+    }
+
+    return files;
+}
+
 /**
  * Get all locale files per locale and return merge pairs like:
  * { "modules/*.js": ["i18n/*-en.js", "modules/*.js"] }
@@ -174,17 +354,7 @@ module.exports = {
                 footer: '});'
             },
             dest: "./dist/RELEASE/js/en/infragistics.core.js",
-            src: [
-				"./dist/RELEASE/js/i18n/infragistics-en.js",
-				"./dist/RELEASE/js/en/modules/infragistics.util.js",
-				"./dist/RELEASE/js/en/modules/infragistics.util.jquery.js",
-				"./dist/RELEASE/js/en/modules/infragistics.util.jquerydeferred.js",
-				"./dist/RELEASE/js/en/modules/infragistics.datasource.js",
-				"./dist/RELEASE/js/en/modules/infragistics.templating.js",
-				"./dist/RELEASE/js/en/modules/infragistics.ui.widget.js",
-				"./dist/RELEASE/js/en/modules/infragistics.ui.shared.js",
-				"./dist/RELEASE/js/en/modules/infragistics.ui.scroll.js"
-			]
+            src: coreBundle("./dist/RELEASE/debug", "en")
         }, 
         lob: { 
             options: {
@@ -217,67 +387,7 @@ module.exports = {
                 footer: '});'
             },
             dest: "./dist/RELEASE/js/en/infragistics.lob.js",
-            src: [
-                "./dist/RELEASE/js/en/modules/infragistics.ui.combo.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.dialog.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.popover.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.notifier.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.editors.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.tree.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.framework.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.shared.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.columnfixing.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.columnmoving.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.featurechooser.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.filtering.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.groupby.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.hiding.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.hierarchical.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.cellmerging.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.appendrowsondemand.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.multicolumnheaders.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.paging.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.resizing.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.responsive.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.rowselectors.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.selection.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.sorting.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.summaries.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.tooltips.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.grid.updating.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.layoutmanager.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.splitter.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.splitbutton.js",
-                //./dist/RELEASE/js/en/modules/infragistics.olapxmladatasource.js",
-                //./dist/RELEASE/js/en/modules/infragistics.olapflatdatasource.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.pivot.shared.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.pivotdataselector.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.pivotgrid.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.pivotview.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.rating.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.toolbarbutton.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.colorpicker.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.colorpickersplitbutton.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.toolbar.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.tilemanager.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.upload.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.validator.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.htmleditor.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.videoplayer.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.treegrid.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.treegrid.columnfixing.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.treegrid.filtering.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.treegrid.hiding.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.treegrid.multicolumnheaders.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.treegrid.paging.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.treegrid.selection.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.treegrid.sorting.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.treegrid.tooltips.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.treegrid.updating.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.treegrid.rowselectors.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.treegrid.columnmoving.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.treegrid.resizing.js"
-			]
+            src: lobBundle("./dist/RELEASE/debug")
 		},
 		dv: { 
             options: {
@@ -310,68 +420,7 @@ module.exports = {
                 footer: '});'
             },
             dest: "./dist/RELEASE/js/en/infragistics.dv.js",
-            src: [
-                "./dist/RELEASE/js/en/modules/infragistics.ext_core.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ext_collections.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ext_collectionsextended.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ext_text.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ext_io.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ext_threading.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ext_ui.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ext_xml.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ext_web.js",
-                "./dist/RELEASE/js/en/modules/infragistics.dv_jquerydom.js",
-                "./dist/RELEASE/js/en/modules/infragistics.dv_core.js",
-                "./dist/RELEASE/js/en/modules/infragistics.dv_geometry.js",
-                "./dist/RELEASE/js/en/modules/infragistics.dv_datasource.js",
-                "./dist/RELEASE/js/en/modules/infragistics.dv_dataseriesadapter.js",
-                "./dist/RELEASE/js/en/modules/infragistics.dv_interactivity.js",
-                "./dist/RELEASE/js/en/modules/infragistics.dv_geo.js",
-                "./dist/RELEASE/js/en/modules/infragistics.dv_opd.js",
-                "./dist/RELEASE/js/en/modules/infragistics.legend.js",
-                "./dist/RELEASE/js/en/modules/infragistics.datachart_core.js",
-                "./dist/RELEASE/js/en/modules/infragistics.datachart_extendedaxes.js",
-                "./dist/RELEASE/js/en/modules/infragistics.datachart_categorycore.js",
-                "./dist/RELEASE/js/en/modules/infragistics.datachart_category.js",
-                "./dist/RELEASE/js/en/modules/infragistics.datachart_verticalcategory.js",
-                "./dist/RELEASE/js/en/modules/infragistics.datachart_rangecategory.js",
-                "./dist/RELEASE/js/en/modules/infragistics.datachart_financial.js",
-                "./dist/RELEASE/js/en/modules/infragistics.datachart_extendedfinancial.js",
-                "./dist/RELEASE/js/en/modules/infragistics.datachart_scatter.js",
-                "./dist/RELEASE/js/en/modules/infragistics.datachart_polar.js",
-                "./dist/RELEASE/js/en/modules/infragistics.datachart_radial.js",
-                "./dist/RELEASE/js/en/modules/infragistics.datachart_stacked.js",
-                "./dist/RELEASE/js/en/modules/infragistics.datachart_shape.js",
-                "./dist/RELEASE/js/en/modules/infragistics.datachart_annotation.js",
-                "./dist/RELEASE/js/en/modules/infragistics.categorychart.js",
-                "./dist/RELEASE/js/en/modules/infragistics.piechart.js",
-                "./dist/RELEASE/js/en/modules/infragistics.doughnutchart.js",
-                "./dist/RELEASE/js/en/modules/infragistics.funnelchart.js",
-                "./dist/RELEASE/js/en/modules/infragistics.geographicmap_core.js",
-                "./dist/RELEASE/js/en/modules/infragistics.radialgauge.js",
-                "./dist/RELEASE/js/en/modules/infragistics.radialmenu.js",
-                "./dist/RELEASE/js/en/modules/infragistics.bulletgraph.js",
-                "./dist/RELEASE/js/en/modules/infragistics.lineargauge.js",
-                "./dist/RELEASE/js/en/modules/infragistics.sparkline.js",
-                "./dist/RELEASE/js/en/modules/infragistics.barcode.js",
-                "./dist/RELEASE/js/en/modules/infragistics.shapechart.js",
-                "./dist/RELEASE/js/en/modules/infragistics.dvcommonwidget.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.basechart.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.chartlegend.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.chart.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.categorychart.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.doughnutchart.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.funnelchart.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.radialgauge.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.radialmenu.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.bulletgraph.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.lineargauge.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.map.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.sparkline.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.barcode.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.shapechart.js",
-                "./dist/RELEASE/js/en/modules/infragistics.ui.zoombar.js"
-			]
+            src: dvBundle("./dist/RELEASE/debug")
         },
 		controlsja: {
             files: buildLocaleMergePairs("ja", "./dist/RELEASE/"),
@@ -405,17 +454,7 @@ module.exports = {
                 footer: '});'
             },
             dest: "./dist/RELEASE/js/ja/infragistics.core.js",
-            src: [
-				"./dist/RELEASE/js/i18n/infragistics-ja.js",
-				"./dist/RELEASE/js/ja/modules/infragistics.util.js",
-				"./dist/RELEASE/js/ja/modules/infragistics.util.jquery.js",
-				"./dist/RELEASE/js/ja/modules/infragistics.util.jquerydeferred.js",
-				"./dist/RELEASE/js/ja/modules/infragistics.datasource.js",
-				"./dist/RELEASE/js/ja/modules/infragistics.templating.js",
-				"./dist/RELEASE/js/ja/modules/infragistics.ui.widget.js",
-				"./dist/RELEASE/js/ja/modules/infragistics.ui.shared.js",
-				"./dist/RELEASE/js/ja/modules/infragistics.ui.scroll.js"
-			]
+            src: coreBundle("./dist/RELEASE/debug", "ja")
         }, 
         lobja: { 
             options: {
@@ -448,67 +487,7 @@ module.exports = {
                 footer: '});'
             },
             dest: "./dist/RELEASE/js/ja/infragistics.lob.js",
-            src: [
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.combo.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.dialog.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.popover.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.notifier.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.editors.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.tree.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.framework.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.shared.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.columnfixing.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.columnmoving.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.featurechooser.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.filtering.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.groupby.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.hiding.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.hierarchical.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.cellmerging.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.appendrowsondemand.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.multicolumnheaders.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.paging.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.resizing.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.responsive.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.rowselectors.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.selection.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.sorting.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.summaries.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.tooltips.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.grid.updating.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.layoutmanager.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.splitter.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.splitbutton.js",
-                //./dist/RELEASE/js/ja/modules/infragistics.olapxmladatasource.js",
-                //./dist/RELEASE/js/ja/modules/infragistics.olapflatdatasource.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.pivot.shared.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.pivotdataselector.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.pivotgrid.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.pivotview.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.rating.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.toolbarbutton.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.colorpicker.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.colorpickersplitbutton.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.toolbar.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.tilemanager.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.upload.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.validator.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.htmleditor.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.videoplayer.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.treegrid.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.treegrid.columnfixing.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.treegrid.filtering.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.treegrid.hiding.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.treegrid.multicolumnheaders.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.treegrid.paging.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.treegrid.selection.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.treegrid.sorting.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.treegrid.tooltips.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.treegrid.updating.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.treegrid.rowselectors.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.treegrid.columnmoving.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.treegrid.resizing.js"
-			]
+            src: lobBundle("./dist/RELEASE/debug")
 		},
 		dvja: { 
             options: {
@@ -541,68 +520,7 @@ module.exports = {
                 footer: '});'
             },
             dest: "./dist/RELEASE/js/ja/infragistics.dv.js",
-            src: [
-                "./dist/RELEASE/js/ja/modules/infragistics.ext_core.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ext_collections.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ext_collectionsextended.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ext_text.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ext_io.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ext_threading.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ext_ui.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ext_xml.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ext_web.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.dv_jquerydom.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.dv_core.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.dv_geometry.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.dv_datasource.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.dv_dataseriesadapter.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.dv_interactivity.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.dv_geo.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.dv_opd.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.legend.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.datachart_core.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.datachart_extendedaxes.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.datachart_categorycore.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.datachart_category.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.datachart_verticalcategory.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.datachart_rangecategory.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.datachart_financial.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.datachart_extendedfinancial.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.datachart_scatter.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.datachart_polar.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.datachart_radial.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.datachart_stacked.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.datachart_shape.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.datachart_annotation.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.categorychart.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.piechart.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.doughnutchart.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.funnelchart.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.geographicmap_core.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.radialgauge.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.radialmenu.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.bulletgraph.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.lineargauge.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.sparkline.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.barcode.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.shapechart.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.dvcommonwidget.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.basechart.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.chartlegend.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.chart.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.categorychart.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.doughnutchart.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.funnelchart.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.radialgauge.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.radialmenu.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.bulletgraph.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.lineargauge.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.map.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.sparkline.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.barcode.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.shapechart.js",
-                "./dist/RELEASE/js/ja/modules/infragistics.ui.zoombar.js"
-			]
+            src: dvBundle("./dist/RELEASE/debug")
         },
         controlsTrial: {
             files: buildLocaleMergePairs("en", "./dist/TRIAL/"),
@@ -636,18 +554,7 @@ module.exports = {
                 footer: '});'
             },
             dest: "./dist/TRIAL/js/en/infragistics.core.js",
-            src: [
-				"./dist/RELEASE/js/i18n/infragistics-en.js",
-				"./dist/RELEASE/debug/js/modules/infragistics.util.js",
-				"./dist/RELEASE/debug/js/modules/infragistics.util.jquery.js",
-				"./dist/RELEASE/debug/js/modules/infragistics.util.jquerydeferred.js",
-				"./dist/RELEASE/debug/js/modules/infragistics.datasource.js",
-				"./dist/RELEASE/debug/js/modules/infragistics.templating.js",
-				"./dist/RELEASE/debug/js/modules/infragistics.ui.widget.js",
-				"./dist/RELEASE/debug/js/modules/infragistics.ui.shared.js",
-				"./dist/RELEASE/debug/js/modules/infragistics.ui.scroll.js",
-				"./dist/RELEASE/debug/js/modules/licensing.js"
-			]
+            src: coreBundle("./dist/RELEASE/debug", "en", true)
         }, 
         lobtrialen: { 
             options: {
@@ -680,67 +587,7 @@ module.exports = {
                 footer: '});'
             },
             dest: "./dist/TRIAL/js/en/infragistics.lob.js",
-            src: [
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.combo.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.dialog.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.popover.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.notifier.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.editors.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.tree.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.framework.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.shared.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.columnfixing.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.columnmoving.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.featurechooser.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.filtering.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.groupby.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.hiding.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.hierarchical.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.cellmerging.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.appendrowsondemand.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.multicolumnheaders.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.paging.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.resizing.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.responsive.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.rowselectors.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.selection.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.sorting.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.summaries.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.tooltips.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.grid.updating.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.layoutmanager.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.splitter.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.splitbutton.js",
-                //./dist/RELEASE/debug/js/modules/infragistics.olapxmladatasource.js",
-                //./dist/RELEASE/debug/js/modules/infragistics.olapflatdatasource.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.pivot.shared.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.pivotdataselector.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.pivotgrid.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.pivotview.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.rating.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.toolbarbutton.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.colorpicker.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.colorpickersplitbutton.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.toolbar.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.tilemanager.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.upload.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.validator.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.htmleditor.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.videoplayer.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.treegrid.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.treegrid.columnfixing.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.treegrid.filtering.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.treegrid.hiding.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.treegrid.multicolumnheaders.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.treegrid.paging.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.treegrid.selection.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.treegrid.sorting.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.treegrid.tooltips.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.treegrid.updating.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.treegrid.rowselectors.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.treegrid.columnmoving.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.treegrid.resizing.js"
-			]
+            src: lobBundle("./dist/RELEASE/debug", true)
 		},
 		dvtrialen: { 
             options: {
@@ -773,68 +620,7 @@ module.exports = {
                 footer: '});'
             },
             dest: "./dist/TRIAL/js/en/infragistics.dv.js",
-            src: [
-                "./dist/RELEASE/debug/js/modules/infragistics.ext_core.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ext_collections.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ext_collectionsextended.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ext_text.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ext_io.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ext_threading.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ext_ui.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ext_xml.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ext_web.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.dv_jquerydom.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.dv_core.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.dv_geometry.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.dv_datasource.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.dv_dataseriesadapter.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.dv_interactivity.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.dv_geo.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.dv_opd.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.legend.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.datachart_core.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.datachart_extendedaxes.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.datachart_categorycore.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.datachart_category.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.datachart_verticalcategory.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.datachart_rangecategory.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.datachart_financial.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.datachart_extendedfinancial.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.datachart_scatter.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.datachart_polar.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.datachart_radial.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.datachart_stacked.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.datachart_shape.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.datachart_annotation.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.categorychart.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.piechart.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.doughnutchart.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.funnelchart.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.geographicmap_core.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.radialgauge.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.radialmenu.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.bulletgraph.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.lineargauge.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.sparkline.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.barcode.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.shapechart.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.dvcommonwidget.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.basechart.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.chartlegend.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.chart.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.categorychart.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.doughnutchart.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.funnelchart.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.radialgauge.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.radialmenu.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.bulletgraph.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.lineargauge.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.map.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.sparkline.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.barcode.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.shapechart.js",
-                "./dist/RELEASE/debug/js/modules/infragistics.ui.zoombar.js"
-			]
+            src: dvBundle("./dist/RELEASE/debug", true)
         },
         controlsTrialJa: {
             files: buildLocaleMergePairs("ja", "./dist/TRIAL/"),
@@ -842,6 +628,99 @@ module.exports = {
                 // Process locale pairs
                 process: processLocaleFiles("controlsTrialJa", "ja")
             }
+        },
+        coreTrialJa: { 
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){' + '\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+						'			"jquery-ui/ui/core",\n' +
+						'			"jquery-ui/ui/data",\n' +
+						'			"jquery-ui/ui/focusable",\n' +
+						'			"jquery-ui/ui/keycode",\n' +
+						'			"jquery-ui/ui/tabbable",\n' +
+						'			"jquery-ui/ui/version",\n' +
+						'			"jquery-ui/ui/widget",\n' +
+						'			"jquery-ui/ui/widgets/mouse"\n' +
+						'		], factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/TRIAL/js/ja/infragistics.core.js",
+            src: coreBundle("./dist/RELEASE/debug", "ja", true)
+        }, 
+        lobTrialJa: { 
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+						'			"jquery-ui/ui/core",\n' +
+						'			"jquery-ui/ui/data",\n' +
+						'			"jquery-ui/ui/focusable",\n' +
+						'			"jquery-ui/ui/keycode",\n' +
+						'			"jquery-ui/ui/tabbable",\n' +
+						'			"jquery-ui/ui/version",\n' +
+						'			"jquery-ui/ui/widget",\n' +
+						'			"jquery-ui/ui/widgets/mouse",\n' +
+						'			"jquery-ui/ui/widgets/datepicker",\n' +
+						'			"jquery-ui/ui/widgets/draggable",\n' +
+						'			"jquery-ui/ui/widgets/droppable",\n' +
+						'			"jquery-ui/ui/widgets/mouse",\n' +
+						'			"jquery-ui/ui/widgets/resizable",\n' +
+						'			"./infragistics.core"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/TRIAL/js/ja/infragistics.lob.js",
+            src: lobBundle("./dist/RELEASE/debug", true)
+		},
+		dvTrialJa: { 
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+						'			"jquery-ui/ui/core",\n' +
+						'			"jquery-ui/ui/data",\n' +
+						'			"jquery-ui/ui/focusable",\n' +
+						'			"jquery-ui/ui/keycode",\n' +
+						'			"jquery-ui/ui/tabbable",\n' +
+						'			"jquery-ui/ui/version",\n' +
+						'			"jquery-ui/ui/widget",\n' +
+						'			"jquery-ui/ui/widgets/mouse",\n' +
+						'			"jquery-ui/ui/widgets/datepicker",\n' +
+						'			"jquery-ui/ui/widgets/draggable",\n' +
+						'			"jquery-ui/ui/widgets/droppable",\n' +
+						'			"jquery-ui/ui/widgets/mouse",\n' +
+						'			"jquery-ui/ui/widgets/resizable",\n' +
+						'			"./infragistics.core"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/TRIAL/js/ja/infragistics.dv.js",
+            src: dvBundle("./dist/RELEASE/debug", true)
         },
     }
 };
