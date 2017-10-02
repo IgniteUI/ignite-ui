@@ -1,12 +1,12 @@
 ﻿var _firefox, _focusElem, isMobileOld, scriptsHash = {}, initLoad = false, hasLoaded = false, fadeInterval = 500, _mobile = null,
-	lastSelected, initSelected, intervalID, isManual = false, prevControlIconName = null,
-	featureTimer, currStyleScripts = [], prevStyleScripts = [], index, isIE, isIE9, isIE8, isIE7, prevTitle = "", prevControlTitle = "",
-	windowLoaded = false, hasSampleLoaded = true, windowScrollLeft = 0, windowScrollTop = 0,
-	lastUrl, codeViewerPopupVisible, historyChangeFunc, History, a, ie9Bug, startUrl, hamMinWidth,
-	// list of samples with full postback
-	fullPostbacks = [],
-	// check if it is IE9 or lower and reduce max number of history-changes
-	limit = isIE9 ? 30 : 1000;
+    lastSelected, initSelected, intervalID, isManual = false, prevControlIconName = null,
+    featureTimer, currStyleScripts = [], prevStyleScripts = [], index, isIE, isIE9, isIE8, isIE7, prevTitle = "", prevControlTitle = "",
+    windowLoaded = false, hasSampleLoaded = true, windowScrollLeft = 0, windowScrollTop = 0,
+    lastUrl, codeViewerPopupVisible, historyChangeFunc, History, a, ie9Bug, startUrl, hamMinWidth,
+    // list of samples with full postback
+    fullPostbacks = [],
+    // check if it is IE9 or lower and reduce max number of history-changes
+    limit = isIE9 ? 30 : 1000;
 
 // Reloads the style sheets on the current page
 function ReloadStyleSheets() {
@@ -343,11 +343,11 @@ function loadSampleAjax(url) {
 	window.history.pushState({ "html": url, "pageTitle": null }, "", url);
 	var lastUrlClean = GetCleanURL(lastUrl);
 	var windowLocClean = GetCleanURL(window.location.href);
-
+				
 	if (lastUrlClean && windowLocClean && lastUrlClean != windowLocClean) {
 		historyChangeFunc(true);
-	}
-}
+		}
+		}
 
 function loadControlSamples(href, li) {
 	var $navContainer = $("#menuSamplesContainer"),
@@ -403,7 +403,7 @@ window.sbSideNav = {
 		controlLinkLI: ".navControlTitle",
 		scrollContainer: ".igscroll-container",
 	},
-
+	
 	/* elements */
 	selectedSample: null,
 	menuContainer: null,
@@ -424,7 +424,7 @@ window.sbSideNav = {
 			this.selectedSample = this.getSampleLink().addClass(this.css.selectedSample);
 
 			this.navContainer.height(this.getAvailableHeight());
-
+			
 			this.bodyWidth = $("body").width();
 			if (this.bodyWidth < this.mobileMinWidth) {
 				//apply igw-menu-open class when the body width is lower than 960px so that the menu can be rendered initially
@@ -485,7 +485,7 @@ window.sbSideNav = {
 			e.preventDefault();
 			var $this = $(this).parent(),
 				$current = self.navContainer.find('.sub-ul.show').prev(".navControlHeader");
-
+				
 			if ($current.length && !$current.is($this)) {
 				self.openCloseMenuItem($current, ".sub-ul", self.css.groupExpanded);
 			}
@@ -577,7 +577,7 @@ window.sbSideNav = {
 	 */
 	expandSampleGroup: function (urlPath) {
 		var target = this.selectedSample, control, controlGroup, targetControl, targetGroup, self;
-		if (!this.initialized) {
+		if (!this.initialized || this.selectedSample.length === 0) {
 			return;
 		}
 		if (urlPath) {
@@ -612,11 +612,11 @@ window.sbSideNav = {
 			// scroll to selected node after the container is open:
 			controlGroup.promise().then(function () {
 				self.navContainer.find(self.sel.scrollContainer)
-					.stop().animate({
-						scrollTop:
+				.stop().animate({
+					scrollTop:
 						self.selectedSample.offset().top - self.navContainer.offset().top // actual position of node in list
 						- self.navContainer.height() / 2 // put it in the ~middle
-					}, 250);
+				}, 250);
 			});
 		}
 	},
@@ -696,7 +696,7 @@ window.sbSideNav = {
 		var body = $('body');
 
 		body.toggleClass(this.css.menuOpen);
-
+	
 		//Ensure top scroll when opening
 		sbCommon.scrollToTop();
 
@@ -738,7 +738,7 @@ window.sbSearch = {
 		this.$mainContainer = $("#mainContainer");
 		this.$searchContainer = $("#searchContainer");
 		this.$searchLoading = this.$searchContainer.children(".loaderCss"),
-			this.$searchResults = this.$searchContainer.children(".search-results");
+		this.$searchResults = this.$searchContainer.children(".search-results");
 		this.$searchBtn = $("#searchButton");
 		this.$clearBtn = $(".searchFieldContainer .searchClearIcon");
 		this.$hint = $(".searchFieldContainer .searchHint");
@@ -766,17 +766,17 @@ window.sbSearch = {
 			sbSearch.getSearchResults(href);
 			return false;
 		})
-			.on("click", ".search-element a", function (e) {
+		.on("click", ".search-element a", function (e) {
 
-				// handle sample nav - relative part only
-				loadControlSamples(MyAppUrlSettings.hostname +
-					/^(?:https?:\/\/[^\/]+)?\/(.*)$/.exec(this.href).pop())
-				return false;
-			})
-			.on("click", ".previous-btn", function () {
-				sbSearch.clearSearhcField();
-				sbSearch.hideSearchResults();
-			});
+			// handle sample nav - relative part only
+			loadControlSamples(MyAppUrlSettings.hostname +
+				/^(?:https?:\/\/[^\/]+)?\/(.*)$/.exec(this.href).pop())
+			return false;
+		})
+		.on("click", ".previous-btn", function () {
+			sbSearch.clearSearhcField();
+			sbSearch.hideSearchResults();
+		});
 		field.bind({
 			blur: function () {
 				if (!this.value) {
@@ -857,28 +857,28 @@ window.sbSearch = {
 			$('#dvLoading').css("display", "block");
 		}
 		$.get(url)
-			.done(function (data, statusText, xhr) {
-				if (statusText === "success") {
-					sbSearch.$searchResults.html(data);
-					sbSearch.showSearchResults();
+		.done(function (data, statusText, xhr) {
+			if (statusText === "success") {
+				sbSearch.$searchResults.html(data);
+				sbSearch.showSearchResults();
 
-					if (sbSideNav.isMenuOpen()) {
-						//close menu
-						sbSideNav.setMenuClosed();
-						sbSearch.$searchField[0].blur();
-					}
-				} else if (statusText == "nocontent") {
-					sbSearch.hideSearchResults();
-					sbSearch.showNoResults();
+				if (sbSideNav.isMenuOpen()) {
+					//close menu
+					sbSideNav.setMenuClosed();
+					sbSearch.$searchField[0].blur();
 				}
-			})
-			.fail(function () {
-				console.log("error");
-			})
-			.always(function () {
-				sbSearch.$searchLoading.css("display", "none");
-				$('#dvLoading').css("display", "none");
-			})
+			} else if (statusText == "nocontent") {
+				sbSearch.hideSearchResults();
+				sbSearch.showNoResults();
+			}
+		})
+		.fail(function () {
+			console.log("error");
+		})
+		.always(function () {
+			sbSearch.$searchLoading.css("display", "none");
+			$('#dvLoading').css("display", "none");
+		})
 	},
 	hideSearchResults: function () {
 		if (!this.initialized) {
@@ -995,12 +995,12 @@ $(function () {
 	if (navigator.userAgent.match(/IEMobile\/10\.0/)) {
 		var msViewportStyle = document.createElement("style");
 		msViewportStyle.appendChild(
-			document.createTextNode(
-				"@-ms-viewport{width:auto!important;zoom:1;user-zoom:fixed;}"
-			)
-		);
+            document.createTextNode(
+                "@-ms-viewport{width:auto!important;zoom:1;user-zoom:fixed;}"
+            )
+        );
 		document.getElementsByTagName("head")[0].
-			appendChild(msViewportStyle);
+            appendChild(msViewportStyle);
 	}
 
 	// add hover effects to non-tab navigation (similar to tab)
