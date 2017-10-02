@@ -25,18 +25,13 @@
 
 		// AMD. Register as an anonymous module.
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
-			"./infragistics.ui.grid.framework",
 			"./infragistics.ui.grid.shared",
-			"./infragistics.ui.editors",
-			"./infragistics.ui.validator"
+			"./infragistics.ui.editors"
 		], factory );
 	} else {
 
 		// Browser globals
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {
@@ -4530,12 +4525,10 @@
 			if (!this.grid._hasUnboundColumns) {
 				return;
 			}
-			var i, uc = this.grid._unboundColumns, col, f, rec;
+			var i, uc = this.grid._unboundColumns, col, f, dataRec,
+				key = row[ this.grid.options.primaryKey ], ind;
 			if (!uc || !uc.length) {
 				return;
-			}
-			if ($.type(row) === "object") {
-				rec = row;
 			}
 			for (i = 0; i < uc.length; i++) {
 				col = uc[ i ];
@@ -4543,13 +4536,15 @@
 					if (col.formula) {
 						f = this.grid._getUnboundColumnFormula(col);
 						if (f) {
-							if (!rec) {
-								rec = this.grid.findRecordByKey(row);
-							}
-							if (!rec) {
+							row[ col.key ] = f.apply(col, [ row, this.grid.element ]);
+							dataRec = this.grid.findRecordByKey(key);
+							if (!dataRec) {
 								return;
 							}
-							rec[ col.key ] = f.apply(col, [ rec, this.grid.element ]);
+							ind = this.grid.dataSource.data()
+									.indexOf(dataRec);
+							dataRec[ col.key ] = f.apply(col, [ dataRec, this.grid.element ]);
+							this.grid._addUnboundColumnValue(col.key, row[ col.key ], ind);
 						}
 					}
 				}
@@ -6440,5 +6435,5 @@
 		}
 	});
 	$.extend($.ui.igGridUpdating, { version: "<build_number>" });
-	return $.ui.igGridUpdating;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES
