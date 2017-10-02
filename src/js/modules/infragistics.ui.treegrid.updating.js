@@ -22,16 +22,13 @@
 
 		// AMD. Register as an anonymous module.
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
 			"./infragistics.ui.treegrid",
 			"./infragistics.ui.grid.updating"
 		], factory );
 	} else {
 
 		// Browser globals
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {
@@ -817,5 +814,5 @@
 		/* //Override base functions */
 	});
 	$.extend($.ui.igTreeGridUpdating, { version: "<build_number>" });
-	return $.ui.igTreeGridUpdating;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES
