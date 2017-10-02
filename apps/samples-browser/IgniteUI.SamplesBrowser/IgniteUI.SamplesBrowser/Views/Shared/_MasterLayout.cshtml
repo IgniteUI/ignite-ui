@@ -90,7 +90,9 @@
 
             @if (controllerName != "themeexporter" && controllerName != "scriptcombiner")
             {
-
+                <div id="hamburger_click" class="hamburger_click">
+                    @Resources.Main.Menu
+                </div>
                 <div id="searchContainer" class="searchContainer igw-mainContainer sb-layout" style="display:none;">
                     <div class="tabs-fixed-top-placeholder">
                         <div class="tabs-fixed-top">
@@ -118,9 +120,6 @@
             }
             <div id="mainContainer" class="igw-mainContainer sb-layout">
                 @*@Html.Partial("_TopMenu", Model)*@
-                <div id="hamburger_click" class="hamburger_click">
-                    @Resources.Main.Menu
-                </div>
                 <div class="tempContainer"></div>
                 @RenderBody()
             </div>

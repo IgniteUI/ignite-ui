@@ -1,12 +1,12 @@
 ﻿var _firefox, _focusElem, isMobileOld, scriptsHash = {}, initLoad = false, hasLoaded = false, fadeInterval = 500, _mobile = null,
-    lastSelected, initSelected, intervalID, isManual = false, prevControlIconName = null,
-    featureTimer, currStyleScripts = [], prevStyleScripts = [], index, isIE, isIE9, isIE8, isIE7, prevTitle = "", prevControlTitle = "",
-    windowLoaded = false, hasSampleLoaded = true, windowScrollLeft = 0, windowScrollTop = 0,
-    lastUrl, codeViewerPopupVisible, historyChangeFunc, History, a, ie9Bug, startUrl, closeHamMenu = null, hamMinWidth,
-    // list of samples with full postback
-    fullPostbacks = [],
-    // check if it is IE9 or lower and reduce max number of history-changes
-    limit = isIE9 ? 30 : 1000;
+	lastSelected, initSelected, intervalID, isManual = false, prevControlIconName = null,
+	featureTimer, currStyleScripts = [], prevStyleScripts = [], index, isIE, isIE9, isIE8, isIE7, prevTitle = "", prevControlTitle = "",
+	windowLoaded = false, hasSampleLoaded = true, windowScrollLeft = 0, windowScrollTop = 0,
+	lastUrl, codeViewerPopupVisible, historyChangeFunc, History, a, ie9Bug, startUrl, hamMinWidth,
+	// list of samples with full postback
+	fullPostbacks = [],
+	// check if it is IE9 or lower and reduce max number of history-changes
+	limit = isIE9 ? 30 : 1000;
 
 // Reloads the style sheets on the current page
 function ReloadStyleSheets() {
@@ -364,14 +364,14 @@ function loadSampleAjax(url) {
 	sbSearch.hideSearchResults();
 	// scroll to top
 	sbCommon.scrollToTop();
-	window.history.pushState({"html":url,"pageTitle":null},"", url);
+	window.history.pushState({ "html": url, "pageTitle": null }, "", url);
 	var lastUrlClean = GetCleanURL(lastUrl);
 	var windowLocClean = GetCleanURL(window.location.href);
-				
+
 	if (lastUrlClean && windowLocClean && lastUrlClean != windowLocClean) {
 		historyChangeFunc(true);
-		}
-		}
+	}
+}
 
 function loadControlSamples(href, li) {
 	var $navContainer = $("#menuSamplesContainer"),
@@ -413,18 +413,23 @@ window.sbSideNav = {
 	initialized: false,
 	atBottom: false,
 	mobileMinWidth: 960,
+	bodyWidth: null,
 	css: {
 		selectedSample: "js-listItemSelected current",
 		controlLinkExpanded: "js-expanded",
 		groupExpanded: "js-current",
 		listVisible: "show",
-		bottom: "bottom"
+		bottom: "bottom",
+		menuOpen: "igw-menu-open"
 	},
 	/* selectors */
-	controlGroupLink: ".toggle",
-	controlLink: "a.link-level-2",
-	
-	scrollContainer: ".igscroll-container",
+	sel: {
+		controlGroupLink: ".toggle",
+		controlLink: "a.link-level-2",
+		controlLinkLI: ".navControlTitle",
+		scrollContainer: ".igscroll-container",
+	},
+
 	/* elements */
 	selectedSample: null,
 	menuContainer: null,
@@ -446,7 +451,31 @@ window.sbSideNav = {
 
 			this.navContainer.height(this.getAvailableHeight());
 
+			this.bodyWidth = $("body").width();
+			if (this.bodyWidth < this.mobileMinWidth) {
+				//apply igw-menu-open class when the body width is lower than 960px so that the menu can be rendered initially
+				this.setMenuOpened();
+			}
+
 			if (this.navContainer.igScroll) {
+				// TODO: Temp adjustment to hide scroll arrows on IE/Edge (opacity+:before)
+				var oldMethod = $.ui.igScroll.prototype._setScrollBarsOpacity;
+				$.ui.igScroll.prototype._setScrollBarsOpacity = function (newOpacity) {
+					oldMethod.apply(this, arguments);
+					if (this._vBarDrag && (this._percentInViewV < 1)) {
+						newOpacity = newOpacity < 0 ? 0 : newOpacity;
+						this._vBarArrowUp.css("visibility", newOpacity ? "" : "hidden");
+						this._vBarArrowDown.css("visibility", newOpacity ? "" : "hidden");
+					}
+				};
+				var oldToSimple = $.ui.igScroll.prototype._toSimpleScrollbar;
+				$.ui.igScroll.prototype._toSimpleScrollbar = function () {
+					oldToSimple.apply(this, arguments);
+					if (this._vBarDrag && (this._percentInViewV < 1)) {
+						this._vBarArrowUp.css("visibility", "hidden");
+						this._vBarArrowDown.css("visibility", "hidden");
+					}
+				};
 				this.navContainer.igScroll();
 				// scroll adjustments
 				this.navContainer.find(".igscroll-content").width("100%");
@@ -472,15 +501,17 @@ window.sbSideNav = {
 					self.setSelectedSample(a.parent());
 				}
 				loadSampleAjax(this.href);
+				//close menu
+				self.setMenuClosed();
 			}
 		});
 
 		/* Simple Acordeon menu */
-		this.navContainer.on("click", this.controlGroupLink, function (e) {
+		this.navContainer.on("click", this.sel.controlGroupLink, function (e) {
 			e.preventDefault();
 			var $this = $(this).parent(),
 				$current = self.navContainer.find('.sub-ul.show').prev(".navControlHeader");
-				
+
 			if ($current.length && !$current.is($this)) {
 				self.openCloseMenuItem($current, ".sub-ul", self.css.groupExpanded);
 			}
@@ -488,7 +519,7 @@ window.sbSideNav = {
 		});
 
 		// Open/Close the navSampleGroups menu of controlTitle (Control expand/collapse)
-		this.navContainer.on("click", ".navControlTitle", function (e) {
+		this.navContainer.on("click", this.sel.controlLinkLI, function (e) {
 			e.preventDefault();
 			var lastExpanded = self.navContainer.find('.navSampleGroupsList.show').prev(),
 				current = $(this);
@@ -497,6 +528,17 @@ window.sbSideNav = {
 				self.openCloseMenuItem(lastExpanded, ".navSampleGroupsList", self.css.controlLinkExpanded);
 			}
 			self.openCloseMenuItem($(this), ".navSampleGroupsList", self.css.controlLinkExpanded);
+		});
+
+		/** Hamburger */
+		//Open the hamburger menu
+		$("#hamburger_click").click(function () {
+			self.setMenuOpened();
+		});
+
+		//close the hamburger menu
+		$("#contentLayer").on("click", function () {
+			self.setMenuClosed();
 		});
 	},
 	refreshScroll: function () {
@@ -540,7 +582,7 @@ window.sbSideNav = {
 	openCloseMenuItem: function (item, childMenuSelector, toggleClass) {
 		if (item && item.length) {
 			var next = item.nextAll(childMenuSelector),
-				cssTarget = item.is(".navControlTitle") ? item.find(this.controlLink) : item;
+				cssTarget = item.is(this.sel.controlLinkLI) ? item.find(this.sel.controlLink) : item;
 
 			// open if closed
 			if (next.css("display") !== "block") {
@@ -561,7 +603,7 @@ window.sbSideNav = {
 	 */
 	expandSampleGroup: function (urlPath) {
 		var target = this.selectedSample, control, controlGroup, targetControl, targetGroup, self;
-		if (!this.initialized || this.selectedSample.length === 0) {
+		if (!this.initialized) {
 			return;
 		}
 		if (urlPath) {
@@ -577,7 +619,7 @@ window.sbSideNav = {
 
 			//Collapse previous, only close if different
 			if (control.length && !control.is(targetControl)) {
-				this.openCloseMenuItem(control.prev(".navControlTitle"), ".navSampleGroupsList", this.css.controlLinkExpanded);
+				this.openCloseMenuItem(control.prev(this.sel.controlLinkLI), ".navSampleGroupsList", this.css.controlLinkExpanded);
 				control = targetControl;
 			}
 			if (controlGroup.length && !controlGroup.is(targetGroup)) {
@@ -591,16 +633,16 @@ window.sbSideNav = {
 		}
 		if (!control.is(":visible")) {
 			self = this;
-			this.openCloseMenuItem(this.selectedSample.closest(".navControl").children(".navControlTitle"), ".navSampleGroupsList", this.css.controlLinkExpanded);
+			this.openCloseMenuItem(this.selectedSample.closest(".navControl").children(this.sel.controlLinkLI), ".navSampleGroupsList", this.css.controlLinkExpanded);
 
 			// scroll to selected node after the container is open:
 			controlGroup.promise().then(function () {
-				self.navContainer.find(self.scrollContainer)
-				.stop().animate({
-					scrollTop:
+				self.navContainer.find(self.sel.scrollContainer)
+					.stop().animate({
+						scrollTop:
 						self.selectedSample.offset().top - self.navContainer.offset().top // actual position of node in list
 						- self.navContainer.height() / 2 // put it in the ~middle
-				}, 250);
+					}, 250);
 			});
 		}
 	},
@@ -666,7 +708,24 @@ window.sbSideNav = {
 			this.menuContainer.removeClass(this.css.bottom);
 		}
 
-    }
+	},
+	/** Set menu open class on body so the side menu opens on mobile */
+	setMenuOpened: function () {
+		var body = $('body');
+
+		body.toggleClass(this.css.menuOpen);
+
+		// Clip the content on the right if there is not enough space
+		//body.css("overflow-x", "hidden");
+	},
+	/** Remove menu open class on body so the side menu closes on mobile */
+	setMenuClosed: function () {
+		var body = $('body');
+		body.removeClass(this.css.menuOpen);
+
+		// Remove scroll prevention
+		//body.css("overflow-x", "auto");
+	}
 }
 
 /**
@@ -694,7 +753,7 @@ window.sbSearch = {
 		this.$mainContainer = $("#mainContainer");
 		this.$searchContainer = $("#searchContainer");
 		this.$searchLoading = this.$searchContainer.children(".loaderCss"),
-		this.$searchResults = this.$searchContainer.children(".search-results");
+			this.$searchResults = this.$searchContainer.children(".search-results");
 		this.$searchBtn = $("#searchButton");
 		this.$clearBtn = $(".searchFieldContainer .searchClearIcon");
 		this.$hint = $(".searchFieldContainer .searchHint");
@@ -722,17 +781,17 @@ window.sbSearch = {
 			sbSearch.getSearchResults(href);
 			return false;
 		})
-		.on("click", ".search-element a", function (e) {
+			.on("click", ".search-element a", function (e) {
 
-			// handle sample nav - relative part only
-			loadControlSamples(MyAppUrlSettings.hostname +
-				/^(?:https?:\/\/[^\/]+)?\/(.*)$/.exec(this.href).pop())
-			return false;
-		})
-		.on("click", ".previous-btn", function () {
-			sbSearch.clearSearhcField();
-			sbSearch.hideSearchResults();
-		});
+				// handle sample nav - relative part only
+				loadControlSamples(MyAppUrlSettings.hostname +
+					/^(?:https?:\/\/[^\/]+)?\/(.*)$/.exec(this.href).pop())
+				return false;
+			})
+			.on("click", ".previous-btn", function () {
+				sbSearch.clearSearhcField();
+				sbSearch.hideSearchResults();
+			});
 		field.bind({
 			blur: function () {
 				if (!this.value) {
@@ -813,22 +872,24 @@ window.sbSearch = {
 			$('#dvLoading').css("display", "block");
 		}
 		$.get(url)
-		.done(function (data, statusText, xhr) {
-			if (statusText === "success") {
-				sbSearch.$searchResults.html(data);
-				sbSearch.showSearchResults();
-			} else if (statusText == "nocontent") {
-				sbSearch.hideSearchResults();
-				sbSearch.showNoResults();
-			}
-		})
-		.fail(function () {
-			console.log("error");
-		})
-		.always(function () {
-			sbSearch.$searchLoading.css("display", "none");
-			$('#dvLoading').css("display", "none");
-		})
+			.done(function (data, statusText, xhr) {
+				if (statusText === "success") {
+					sbSearch.$searchResults.html(data);
+					sbSearch.showSearchResults();
+					//close menu
+					sbSideNav.setMenuClosed();
+				} else if (statusText == "nocontent") {
+					sbSearch.hideSearchResults();
+					sbSearch.showNoResults();
+				}
+			})
+			.fail(function () {
+				console.log("error");
+			})
+			.always(function () {
+				sbSearch.$searchLoading.css("display", "none");
+				$('#dvLoading').css("display", "none");
+			})
 	},
 	hideSearchResults: function () {
 		if (!this.initialized) {
@@ -853,7 +914,7 @@ window.sbSearch = {
 			this.$clearBtn.removeClass("searchClearIconValue");
 		}
 	},
-	showSearchResults: function() {
+	showSearchResults: function () {
 		sbCommon.scrollToTop();
 		this.$searchContainer.show({ effect: "fade", easing: "easeInOutCubic" });
 		this.$mainContainer.hide({ effect: "fade", easing: "easeInOutCubic" });
@@ -938,10 +999,6 @@ $(function () {
 		//hamburgerMenu ? hamburgerMenu.css('position', 'absolute') : "";
 		//SetSBContainerWidth(containerMinWidth, containerMaxWidth);
 		//hamburgerMenu ? hamburgerMenu.css('position', 'relative') : "";
-		if (bodyWidth < 960) {
-			//apply igw-menu-open class when the body width is lower than 960px so that the menu can be rendered initially
-			body.addClass("igw-menu-open");
-		}
 
 		sbSideNav.expandSampleGroup();
 		/* VS 12/04/2013 removed */
@@ -971,9 +1028,9 @@ $(function () {
 			var containerMaxWidth = sbContainer ? sbContainer.css("max-width") : 0;
 			if (containerMaxWidth.indexOf("%") !== -1 && bodyWidth < 960) {
 				//apply igw-menu-open class when the body width is lower than 960px
-				body.addClass('igw-menu-open');
+				//body.addClass('igw-menu-open');
 			} else {
-				body.removeClass('igw-menu-open');
+				//body.removeClass('igw-menu-open');
 			}
 
 			// Fix bug for safari where contents of main container are not positioned correctly
@@ -1000,7 +1057,7 @@ $(function () {
 				if (hamburgerMenuWidth != navWidth)
 					//hamburgerMenu.width(navWidth);
 
-				var contentLayer = $('#contentLayer');
+					var contentLayer = $('#contentLayer');
 				if (!contentLayer) return;
 
 				if (bodyWidth >= containerMaxWidthFloat) {
@@ -1032,88 +1089,6 @@ $(function () {
 		sbSearch.init();
 	};
 	$(window).resize(windowResizeFn);
-
-
-
-	//Open the hamburger menu
-	$("#hamburger_click").click(function () {
-		var body = $('body');
-
-		body.toggleClass('igw-menu-open');
-
-		// Clip the content on the right if there is not enough space
-		//body.css("overflow-x", "hidden");
-	});
-
-	//close the hamburger menu
-	$("#contentLayer").click(contentLayerClick = function () {
-		try {
-			var body = $('body');
-			var sbContainer = $("#sampleBrowserContainer");
-			var contentLayer = $('#contentLayer');
-			var mainContainer = $("#mainContainer");
-			var tempContainer = $(".tempContainer");
-			var hamburgerMenu = $('.hamburgerMenu');
-			var sbHeader = $('.sbHeader');
-			var sbFooter = $('.footerArea');
-
-			var containerMinWidth = tempContainer ? tempContainer.css("min-width") : 0;
-			var containerMaxWidth = sbContainer ? sbContainer.css("max-width") : 0;
-			var containerMaxWidthFloat = parseFloat(containerMaxWidth);
-			var containerMinWidthFloat = parseFloat(containerMinWidth);
-
-			//enable all scrolling on mobile devices when menu is closed
-			contentLayer ? contentLayer.unbind('touchmove') : "";
-
-			if (hamburgerMenu && sbContainer && mainContainer && body) {
-				// Compute the original margin
-				var contentWidth = mainContainer ? mainContainer.width() : 0;
-				var bodyWidth = body.width();
-				var marginSize = Math.max(0, (bodyWidth - contentWidth) / 2);
-
-				var mainContainerOffset = mainContainer.offset();
-				var mainContainerLeft = mainContainerOffset.left;
-				var mainContainerTop = mainContainerOffset.top;
-				var hamburgerCurrLeft = hamburgerMenu.offset().left;
-				var hamburgerLeft = (bodyWidth - parseFloat(contentWidth)) / 2;
-				hamburgerLeft = hamburgerLeft < 0 ? 0 : hamburgerLeft;
-
-				var hamburgerMenuWidth = hamburgerMenu.width();
-				//mainContainer.css('float', 'none').css('margin-left', hamburgerMenuWidth);
-				//hamburgerMenu.css('z-index', '-1').css("position", "absolute").css("left", hamburgerCurrLeft).css('top', mainContainerTop);
-				var currHamburgerMenuWidth = hamburgerMenu.width();
-				var newHamburgerMenuWidth = hamburgerMenuWidth > currHamburgerMenuWidth ? hamburgerMenuWidth + (hamburgerMenuWidth - currHamburgerMenuWidth) : currHamburgerMenuWidth;
-				//hamburgerMenu.css('min-width', newHamburgerMenuWidth);
-
-				var containerNewWidth = bodyWidth >= containerMinWidthFloat ? containerMinWidthFloat : bodyWidth;
-				//mainContainer.width(containerNewWidth);
-				//$("#sampleContainer").width("auto");
-
-				//sbContainer.width(containerNewWidth);
-
-				var containerNewMargin = bodyWidth >= containerMaxWidthFloat ? hamburgerMenuWidth / 2 : hamburgerLeft;
-
-				//mainContainer.animate({ "margin-left": [containerNewMargin, 'easeOutExpo'] },
-                //                 { duration: 400, queue: false });
-				/*hamburgerMenu.animate({ "left": [hamburgerLeft, 'easeOutExpo'] },
-                                      {
-                                      	duration: 400, queue: false,
-                                      	complete: function () {*/
-                                      		body.removeClass('igw-menu-open');
-											//hamburgerMenu.css('display', 'none').css('z-index', '0').css('min-width', hamburgerMenuWidth);
-                                      		//SetSBContainerWidth(containerMinWidth, containerMaxWidth);
-                                      		//mainContainer.width("auto").css('margin', '0 auto');
-                                      		//contentLayer ? contentLayer.css('display', 'none').css('left', 'auto').css('top', 'auto') : "";
-                                      		body.css("overflow-x", "auto");
-                                      		sbHeader ? sbHeader.width("auto") : "";
-                                      		sbFooter ? sbFooter.width("auto") : "";
-                                      		closeHamMenu = true;
-                                     /* 	}
-                                      });*/
-			}
-		}
-		catch (ex) { }
-	});
 
 	// initialize search events only when menu is visible
 	setTimeout(function () {
@@ -1183,12 +1158,12 @@ $(function () {
 		if (navigator.userAgent.match(/IEMobile\/10\.0/)) {
 			var msViewportStyle = document.createElement("style");
 			msViewportStyle.appendChild(
-                document.createTextNode(
-                    "@-ms-viewport{width:auto!important;zoom:1;user-zoom:fixed;}"
-                )
-            );
+				document.createTextNode(
+					"@-ms-viewport{width:auto!important;zoom:1;user-zoom:fixed;}"
+				)
+			);
 			document.getElementsByTagName("head")[0].
-                appendChild(msViewportStyle);
+				appendChild(msViewportStyle);
 		}
 		sbSideNav.init($("#controlsMenu"), $("#menuSamplesContainer"));
 	});
