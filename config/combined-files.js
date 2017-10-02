@@ -1,3 +1,5 @@
+var grunt = require('grunt');
+
 /**
  * Prepare bundles for each localization
  */
@@ -14,13 +16,12 @@ function buildLocaleBundles () {
  * Get all locale files per locale and return merge pairs like:
  * { "modules/*.js": ["i18n/*-en.js", "modules/*.js"] }
  */
-function buildLocaleMergePairs (locale) {
+function buildLocaleMergePairs (locale, rootPath) {
     var pairs = {}, i,
-        modulePath = "./dist/RELEASE/js/" + locale + "/modules/",
+        modulePath = rootPath + "js/" + locale + "/modules/",
         i18nPath = modulePath + "i18n/",
-        srcPath = "./dist/RELEASE/js/" + locale + "/modules/i18n/",
+        srcPath = rootPath + "js/" + locale + "/modules/i18n/",
         fileName = "",
-        grunt = require('grunt'),
         localeFiles = grunt.file.expand(srcPath + "*-" + locale + ".js");
 
     for (i = 0; i < localeFiles.length; i++) {
@@ -40,6 +41,58 @@ function buildLocaleMergePairs (locale) {
     }
     return pairs;
 }
+
+/**
+ * Returns a processing function that will handle inserting the locale inside the control AMD wrap
+ * @param {string} config Property of the module export config to read files from
+ * @param {string} locale Locale of the files
+ */
+function processLocaleFiles (config, locale) {
+    //return process function
+    return function(src, filepath) {
+        var files = module.exports.concat[config].files;
+        if (!files[filepath]) {
+            //locale file
+            var test = replaceAMDWraps(src);
+            var pairName = pairNameFromLocale(filepath, locale);
+            if (files[pairName]) {
+                //save the bit of locale required and drop the file
+                files[pairName].locale = replaceAMDWraps(src);
+                return "";
+            }
+        } else if (files[filepath].locale) {
+            src = appendAfterAMDWraps(src, "<%= locale %>");
+            src = grunt.template.process(src, { data: { locale: files[filepath].locale } });
+            return src;
+        }
+        // fail miserably
+        console.log("failed to find match/locale!", filepath);
+        return src;
+    };
+}
+
+/**
+ * Gets target file of locale 
+ * @param {string} path Path of locale file
+ * @param {string} locale Path of locale file
+ */
+function pairNameFromLocale (path, locale) {
+    if (path.indexOf("/infragistics.shared") !== -1) {
+        path = path.replace("infragistics.shared", "infragistics.ui.shared");
+    }
+    return path.replace("i18n/", "").replace("-" + locale, ""); 
+}
+
+/**
+ * Add a string after the opening AMD wrap
+ * @param {string} src Source text
+ * @param {string} appendText Text to insert
+ */
+function appendAfterAMDWraps(src, appendText) {
+    src = src.replace(/\(function\s*\(factory\)\s*\{[\s\S]*?\(function\s*\((\$?)\)\s*\{/g, '$&' + appendText);
+    return src;
+}
+
 
 function replaceAMDWraps(src) {
     src = src.replace(/\(function\s*\(factory\)\s*\{[\s\S]*?\(function\s*\((\$?)\)\s*\{/g, '(function ($1) {');
@@ -90,7 +143,11 @@ module.exports = {
             files: buildLocaleBundles()
         },
         controls: {
-            files: buildLocaleMergePairs("en")
+            files: buildLocaleMergePairs("en", "./dist/RELEASE/"),
+            options: {
+                // Process locale pairs
+                process: processLocaleFiles("controls", "en")
+            }
         },
         core: { 
             options: {
@@ -317,7 +374,11 @@ module.exports = {
 			]
         },
 		controlsja: {
-            files: buildLocaleMergePairs("ja")
+            files: buildLocaleMergePairs("ja", "./dist/RELEASE/"),
+            options: {
+                // Process locale pairs
+                process: processLocaleFiles("controlsja", "ja")
+            }
         },
 		coreja: { 
             options: {
@@ -543,6 +604,13 @@ module.exports = {
                 "./dist/RELEASE/js/ja/modules/infragistics.ui.zoombar.js"
 			]
         },
+        controlsTrial: {
+            files: buildLocaleMergePairs("en", "./dist/TRIAL/"),
+            options: {
+                // Process locale pairs
+                process: processLocaleFiles("controlsTrial", "en")
+            }
+        },
 		coretrialen: { 
             options: {
                 // Replace all AMD define statements with a single one at the top
@@ -767,6 +835,13 @@ module.exports = {
                 "./dist/RELEASE/debug/js/modules/infragistics.ui.shapechart.js",
                 "./dist/RELEASE/debug/js/modules/infragistics.ui.zoombar.js"
 			]
-        }
+        },
+        controlsTrialJa: {
+            files: buildLocaleMergePairs("ja", "./dist/TRIAL/"),
+            options: {
+                // Process locale pairs
+                process: processLocaleFiles("controlsTrialJa", "ja")
+            }
+        },
     }
 };
