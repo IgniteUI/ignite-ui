@@ -625,6 +625,12 @@
     <Compile Include="Splitter\SplitterPanelSettingsWrapper.cs" />
     <Compile Include="Splitter\SplitterRenderer.cs" />
     <Compile Include="Splitter\SplitterWrapper.cs" />
+	<Compile Include="Spreadsheet\SpreadsheetClientEvents.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetEnums.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetExtensions.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetModel.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetRenderer.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetWrapper.cs" />
     <Compile Include="TreeGrid\Filtering\TreeGridFiltering.cs" />
     <Compile Include="TreeGrid\Filtering\TreeGridFilteringWrapper.cs" />
     <Compile Include="TreeGrid\ColumnMoving\TreeGridColumnMoving.cs" />
