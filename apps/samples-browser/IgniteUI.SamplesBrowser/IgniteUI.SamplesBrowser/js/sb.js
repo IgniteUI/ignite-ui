@@ -709,6 +709,14 @@ window.sbSideNav = {
 		}
 
 	},
+	/**
+	 * Returns true if the menu is open on mobile
+	 * @returns {boolean}
+	 */
+	isMenuOpen: function () {
+		var body = $('body');
+		return body.width() < this.mobileMinWidth && body.hasClass(this.css.menuOpen);
+	},
 	/** Set menu open class on body so the side menu opens on mobile */
 	setMenuOpened: function () {
 		var body = $('body');
@@ -876,8 +884,12 @@ window.sbSearch = {
 				if (statusText === "success") {
 					sbSearch.$searchResults.html(data);
 					sbSearch.showSearchResults();
-					//close menu
-					sbSideNav.setMenuClosed();
+
+					if (sbSideNav.isMenuOpen()) {
+						//close menu
+						sbSideNav.setMenuClosed();
+						sbSearch.$searchField[0].blur();
+					}
 				} else if (statusText == "nocontent") {
 					sbSearch.hideSearchResults();
 					sbSearch.showNoResults();
