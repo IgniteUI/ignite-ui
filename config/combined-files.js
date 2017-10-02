@@ -316,6 +316,111 @@ module.exports = {
                 "./dist/js/en/modules/infragistics.ui.zoombar.js"
 			]
         },
+        excel: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "/dist/js/en/infragistics.excel-bundled.js",
+            src: [
+                "./dist/js/en/modules/infragistics.ext_core.js",
+                "./dist/js/en/modules/infragistics.ext_collections.js",
+                "./dist/js/en/modules/infragistics.ext_text.js",
+                "./dist/js/en/modules/infragistics.ext_io.js",
+                "./dist/js/en/modules/infragistics.ext_ui.js",
+                "./dist/js/en/modules/infragistics.documents.core_core.js",
+                "./dist/js/en/modules/infragistics.ext_collectionsextended.js",
+                "./dist/js/en/modules/infragistics.excel_core.js",
+                "./dist/js/en/modules/infragistics.excel_functions.js",
+                "./dist/js/en/modules/infragistics.ext_threading.js",
+                "./dist/js/en/modules/infragistics.ext_web.js",
+                "./dist/js/en/modules/infragistics.xml.js",
+                "./dist/js/en/modules/infragistics.documents.core_openxml.js",
+                "./dist/js/en/modules/infragistics.excel_serialization_biff8.js",
+                "./dist/js/en/modules/infragistics.excel_serialization_openxml.js",
+                "./dist/js/en/modules/infragistics.dv_core.js",
+                "./dist/js/en/modules/infragistics.dv_jquerydom.js",
+                "./dist/js/en/modules/infragistics.undo.js",
+                "./dist/js/en/modules/infragistics.spreadsheet.js",
+                "./dist/js/en/modules/infragistics.ui.spreadsheet.js"
+            ]
+        },
+        spreadsheet: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob",\n' +
+                        '           "./infragistics.excel-bundled"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/js/en/infragistics.spreadsheet-bundled.js",
+            src: [
+                "./dist/js/en/modules/infragistics.spreadsheet.js",
+                "./dist/js/en/modules/infragistics.ui.spreadsheet.js"
+            ]
+        },
+        scheduler: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/js/en/infragistics.scheduler-bundled.js",
+            src: [
+                "./dist/js/en/modules/infragistics.ext_core.js",
+                "./dist/js/en/modules/infragistics.ext_text.js",
+                "./dist/js/en/modules/infragistics.ext_collections.js",
+                "./dist/js/en/modules/infragistics.ext_io.js",
+                "./dist/js/en/modules/infragistics.ext_ui.js",
+                "./dist/js/en/modules/infragistics.ext_collectionsextended.js",
+                "./dist/js/en/modules/infragistics.ext_threading.js",
+                "./dist/js/en/modules/infragistics.ext_web.js",
+                "./dist/js/en/modules/infragistics.xml.js",
+                "./dist/js/en/modules/infragistics.dv_core.js",
+                "./dist/js/en/modules/infragistics.dv_jquerydom.js",
+                "./dist/js/en/modules/infragistics.dv_interactivity.js",
+                "./dist/js/en/modules/infragistics.dv_visualdata.js",
+                "./dist/js/en/modules/infragistics.scheduler.core.js",
+                "./dist/js/en/modules/infragistics.ui.scheduler.core.js",
+                "./dist/js/en/modules/infragistics.ui.scheduler.js"
+            ]
+        },
 		controlsja: {
             files: buildLocaleMergePairs("ja")
         },
@@ -543,7 +648,7 @@ module.exports = {
                 "./dist/js/ja/modules/infragistics.ui.zoombar.js"
 			]
         },
-        excel: {
+        excelja: {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
@@ -561,31 +666,31 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/js/infragistics.excel-bundled.js",
+            dest: "./dist/js/ja/infragistics.excel-bundled.js",
             src: [
-                "./dist/js/modules/infragistics.ext_core.js",
-                "./dist/js/modules/infragistics.ext_collections.js",
-                "./dist/js/modules/infragistics.ext_text.js",
-                "./dist/js/modules/infragistics.ext_io.js",
-                "./dist/js/modules/infragistics.ext_ui.js",
-                "./dist/js/modules/infragistics.documents.core_core.js",
-                "./dist/js/modules/infragistics.ext_collectionsextended.js",
-                "./dist/js/modules/infragistics.excel_core.js",
-                "./dist/js/modules/infragistics.excel_functions.js",
-                "./dist/js/modules/infragistics.ext_threading.js",
-                "./dist/js/modules/infragistics.ext_web.js",
-                "./dist/js/modules/infragistics.xml.js",
-                "./dist/js/modules/infragistics.documents.core_openxml.js",
-                "./dist/js/modules/infragistics.excel_serialization_biff8.js",
-                "./dist/js/modules/infragistics.excel_serialization_openxml.js",
-                "./dist/js/modules/infragistics.dv_core.js",
-                "./dist/js/modules/infragistics.dv_jquerydom.js",
-                "./dist/js/modules/infragistics.undo.js",
-                "./dist/js/modules/infragistics.spreadsheet.js",
-                "./dist/js/modules/infragistics.ui.spreadsheet.js"
+                "./dist/js/ja/modules/infragistics.ext_core.js",
+                "./dist/js/ja/modules/infragistics.ext_collections.js",
+                "./dist/js/ja/modules/infragistics.ext_text.js",
+                "./dist/js/ja/modules/infragistics.ext_io.js",
+                "./dist/js/ja/modules/infragistics.ext_ui.js",
+                "./dist/js/ja/modules/infragistics.documents.core_core.js",
+                "./dist/js/ja/modules/infragistics.ext_collectionsextended.js",
+                "./dist/js/ja/modules/infragistics.excel_core.js",
+                "./dist/js/ja/modules/infragistics.excel_functions.js",
+                "./dist/js/ja/modules/infragistics.ext_threading.js",
+                "./dist/js/ja/modules/infragistics.ext_web.js",
+                "./dist/js/ja/modules/infragistics.xml.js",
+                "./dist/js/ja/modules/infragistics.documents.core_openxml.js",
+                "./dist/js/ja/modules/infragistics.excel_serialization_biff8.js",
+                "./dist/js/ja/modules/infragistics.excel_serialization_openxml.js",
+                "./dist/js/ja/modules/infragistics.dv_core.js",
+                "./dist/js/ja/modules/infragistics.dv_jquerydom.js",
+                "./dist/js/ja/modules/infragistics.undo.js",
+                "./dist/js/ja/modules/infragistics.spreadsheet.js",
+                "./dist/js/ja/modules/infragistics.ui.spreadsheet.js"
             ]
         },
-        spreadsheet: {
+        spreadsheetja: {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
@@ -604,13 +709,13 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/js/infragistics.spreadsheet-bundled.js",
+            dest: "./dist/js/ja/infragistics.spreadsheet-bundled.js",
             src: [
-                "./dist/js/modules/infragistics.spreadsheet.js",
-                "./dist/js/modules/infragistics.ui.spreadsheet.js"
+                "./dist/js/ja/modules/infragistics.spreadsheet.js",
+                "./dist/js/ja/modules/infragistics.ui.spreadsheet.js"
             ]
         },
-        scheduler: {
+        schedulerja: {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
@@ -628,24 +733,24 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/js/infragistics.scheduler-bundled.js",
+            dest: "./dist/js/ja/infragistics.scheduler-bundled.js",
             src: [
-                "./dist/js/modules/infragistics.ext_core.js",
-                "./dist/js/modules/infragistics.ext_text.js",
-                "./dist/js/modules/infragistics.ext_collections.js",
-                "./dist/js/modules/infragistics.ext_io.js",
-                "./dist/js/modules/infragistics.ext_ui.js",
-                "./dist/js/modules/infragistics.ext_collectionsextended.js",
-                "./dist/js/modules/infragistics.ext_threading.js",
-                "./dist/js/modules/infragistics.ext_web.js",
-                "./dist/js/modules/infragistics.xml.js",
-                "./dist/js/modules/infragistics.dv_core.js",
-                "./dist/js/modules/infragistics.dv_jquerydom.js",
-                "./dist/js/modules/infragistics.dv_interactivity.js",
-                "./dist/js/modules/infragistics.dv_visualdata.js",
-                "./dist/js/modules/infragistics.scheduler.core.js",
-                "./dist/js/modules/infragistics.ui.scheduler.core.js",
-                "./dist/js/modules/infragistics.ui.scheduler.js"
+                "./dist/js/ja/modules/infragistics.ext_core.js",
+                "./dist/js/ja/modules/infragistics.ext_text.js",
+                "./dist/js/ja/modules/infragistics.ext_collections.js",
+                "./dist/js/ja/modules/infragistics.ext_io.js",
+                "./dist/js/ja/modules/infragistics.ext_ui.js",
+                "./dist/js/ja/modules/infragistics.ext_collectionsextended.js",
+                "./dist/js/ja/modules/infragistics.ext_threading.js",
+                "./dist/js/ja/modules/infragistics.ext_web.js",
+                "./dist/js/ja/modules/infragistics.xml.js",
+                "./dist/js/ja/modules/infragistics.dv_core.js",
+                "./dist/js/ja/modules/infragistics.dv_jquerydom.js",
+                "./dist/js/ja/modules/infragistics.dv_interactivity.js",
+                "./dist/js/ja/modules/infragistics.dv_visualdata.js",
+                "./dist/js/ja/modules/infragistics.scheduler.core.js",
+                "./dist/js/ja/modules/infragistics.ui.scheduler.core.js",
+                "./dist/js/ja/modules/infragistics.ui.scheduler.js"
             ]
         }
     }
