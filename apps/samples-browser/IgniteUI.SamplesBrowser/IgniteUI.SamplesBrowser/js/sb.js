@@ -669,7 +669,7 @@ window.sbSideNav = {
 	 */
 	syncSidebarHeight: function () {
 		var $window = $(window), newHeight;
-		if (!this.initialized || $window.width() <= this.mobileMinWidth) {
+		if (!this.initialized) {
 			return;
 		}
 		if (this.atBottom) {
@@ -722,6 +722,9 @@ window.sbSideNav = {
 		var body = $('body');
 
 		body.toggleClass(this.css.menuOpen);
+
+		//Ensure top scroll when opening
+		sbCommon.scrollToTop();
 
 		// Clip the content on the right if there is not enough space
 		//body.css("overflow-x", "hidden");
