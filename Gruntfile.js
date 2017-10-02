@@ -64,7 +64,13 @@ module.exports = function (grunt) {
 			dvJs: {
 				expand: true,
 				cwd: './node_modules/@infragistics/ignite-ui-xplatform/',
-				src: ['js/modules/*.js', '!js/modules/*.util.*.js', '!js/modules/infragistcs.datasource.js', '!js/modules/infragistcs.templating.js', 'js/extensions/infragistics.ui.datachart.knockout-extensions.js'],
+				src: [
+					'js/modules/**/*.js', // Must also include /encoding and dv /i18n folders
+					'js/extensions/infragistics.ui.datachart.knockout-extensions.js',
+					//exclude:
+					'!js/modules/*.util.*.js',
+					'!js/modules/infragistcs.datasource.js',
+					'!js/modules/infragistcs.templating.js' ],
 				dest: './dist/RELEASE/debug/',
 				options: {
 					process: function (content, srcpath) {
@@ -136,8 +142,8 @@ module.exports = function (grunt) {
 				files: [{
 					expand: true,
 					cwd: 'dist/',
-					src: ['**/*.css', '!**/*.min.css'],
-					dest: 'dist/RELEASE/css'
+					src: ['**/*.css', '!**/*.min.css', '!RELEASE/debug/**/*'],
+					dest: 'dist/'
 				}]
 			},
 			structure: {
@@ -145,7 +151,8 @@ module.exports = function (grunt) {
 					rebase: true
 				},
 				files: [{
-					'dist/RELEASE/css/structure/infragistics.css': ['dist/RELEASE/css/structure/modules/*.css']
+					'dist/RELEASE/css/structure/infragistics.css': ['dist/RELEASE/css/structure/modules/*.css'],
+					'dist/TRIAL/css/structure/infragistics.css': ['dist/TRIAL/css/structure/modules/*.css']
 				}]
 			}
 		},
