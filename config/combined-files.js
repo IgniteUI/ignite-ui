@@ -18,7 +18,7 @@ function buildLocaleMergePairs (locale) {
     var pairs = {}, i,
         modulePath = "./dist/RELEASE/js/" + locale + "/modules/",
         i18nPath = modulePath + "i18n/",
-        srcPath = "./dist/RELEASE/js/" + locale + "modules/i18n/",
+        srcPath = "./dist/RELEASE/js/" + locale + "/modules/i18n/",
         fileName = "",
         grunt = require('grunt'),
         localeFiles = grunt.file.expand(srcPath + "*-" + locale + ".js");
@@ -53,7 +53,7 @@ module.exports = {
         source: {
             cwd: 'dist/',
             expand: true,
-            src: ['js/**/*.js', '!js/**/modules/i18n/**/*.js', '!js/debug/**/*.js'],
+            src: ['RELEASE/js/**/*.js', '!RELEASE/js/**/modules/i18n/**/*.js', '!RELEASE/js/debug/**/*.js', 'TRIAL/js/**/*.js'],
             dest: 'dist/',
             options: {
                 preserveComments: /(?:^!|@(?:license|preserve|cc_on))/,
