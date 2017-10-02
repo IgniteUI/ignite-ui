@@ -1729,41 +1729,43 @@
 
 				//verify state
 				ok(col1FCSortAsc.attr("data-fc-selected") === "false" && !col1FCSortAsc.hasClass("item-selected"), "Feature Chooser element for previously sorted column should not be selected.");
-
-				grid.igGrid("destroy").remove();
+				setTimeout(function () {
+					//there is a timeout before the drop-down closes/opens so wait before destroying the grid.
+					grid.igGrid("destroy").remove();
+				}, 200);
 			});
 
-            //242941
+			//242941
 			test("Test if multi-sort icon is rendered in FeatureChooser.", function () {
 				var grid = $("<table></table>").attr("id", "grid_242941").appendTo(document.body);
 				grid.igGrid({
-				dataSource: [],
-				primaryKey: "OrderID",
-				columns: [
-						{ headerText: "Order ID", key: "OrderID", dataType: "number", hidden: false },
-						{ headerText: "Ship Country", key: "ShipCountry", dataType: "string" },
-						{ headerText: "Order Date", key: "OrderDate", dataType: "date", format: "yyyy/MM/dd" },
-						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string" },
-						{ headerText: "Discount", key: "Discount", dataType: "string" },
-						{ headerText: "Ship Name", key: "ShipName", dataType: "string" },
-						{ headerText: "Ship City", key: "ShipCity", dataType: "string" },
-						{ headerText: "Customer City", key: "City", dataType: "string" }
+					dataSource: [],
+					primaryKey: "OrderID",
+					columns: [
+							{ headerText: "Order ID", key: "OrderID", dataType: "number", hidden: false },
+							{ headerText: "Ship Country", key: "ShipCountry", dataType: "string" },
+							{ headerText: "Order Date", key: "OrderDate", dataType: "date", format: "yyyy/MM/dd" },
+							{ headerText: "Unit Price", key: "UnitPrice", dataType: "string" },
+							{ headerText: "Discount", key: "Discount", dataType: "string" },
+							{ headerText: "Ship Name", key: "ShipName", dataType: "string" },
+							{ headerText: "Ship City", key: "ShipCity", dataType: "string" },
+							{ headerText: "Customer City", key: "City", dataType: "string" }
 					],
-				width: '95%',
-				height: '430px',
-				autofitLastColumn: false,
-				autoGenerateColumns: false,
-				responseDataKey: "results",
-				dataSourceType: "json",
-				features: [
-					{
-						name: "Sorting",
-						mode : "multi"
-					},
-					{
-						name: "Hiding"
-					}
-				]
+					width: '95%',
+					height: '430px',
+					autofitLastColumn: false,
+					autoGenerateColumns: false,
+					responseDataKey: "results",
+					dataSourceType: "json",
+					features: [
+						{
+							name: "Sorting",
+							mode : "multi"
+						},
+						{
+							name: "Hiding"
+						}
+					]
 				});
 				//open fc
 				$("#grid_242941_featureChooser_headerButton_OrderID").mousedown();
