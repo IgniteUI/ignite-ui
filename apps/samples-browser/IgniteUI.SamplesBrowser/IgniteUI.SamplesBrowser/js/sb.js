@@ -24,30 +24,6 @@ function ReloadStyleSheets() {
 	catch (ex) { }
 }
 
-// Syncs the height of the Hamburger menu and contentLayer to the height of the mainContainer
-/* VS 12/04/2013 removed */
-/*
-function SyncWithMainContainer() {
-    var mainContainer = $('#mainContainer');
-    var contentLayer = $('#contentLayer');
-    var hamburgerMenu = $('.hamburgerMenu');
-
-    if (mainContainer) {
-        var hamburgerMenuHeight = hamburgerMenu ? hamburgerMenu.height() : null;
-        var contentLayerHeight = contentLayer ? contentLayer.height() : null;
-        var mainContainerHeight = mainContainer.height();
-        if (hamburgerMenuHeight != mainContainerHeight) {
-            hamburgerMenu ? hamburgerMenu.height(mainContainerHeight) : "";
-            clearInterval(intervalID);
-        }
-        if (contentLayerHeight != mainContainerHeight) {
-            contentLayer ? contentLayer.height(mainContainerHeight) : "";
-            clearInterval(intervalID);
-        }
-    }
-}
-*/
-
 /* BEGIN Application Samples page */
 function CreateAppQRCode(qrZoneID, qrImageID, href) {
 	var qrOptions = {
@@ -393,8 +369,6 @@ function loadControlSamples(href, li) {
 	}
 
 }
-
-
 
 
 /**
@@ -970,220 +944,71 @@ $(function () {
 		window.location = MyAppUrlSettings ? MyAppUrlSettings.hostname : window.location.origin;
 	});
 
-	$('#gettingStartedBtn').click(function () {
-		window.location = MyAppUrlSettings ? MyAppUrlSettings.hostname + "getting-started" : window.location;
-	});
-
-	/* Start Hamburger Menu */
-
-	window.onload = setInitialSettings = function (docReady) {
-		if (isIE && (!docReady || docReady != true)) return;
-
-		// Reload the codeViewer css in the end to override styles of theme.css
-		var sampleCSS = $("head link[rel=stylesheet][href*='sb-sample.css']");
-		if (sampleCSS) {
-			var head = $("head");
-			sampleCSS.remove();
-			sampleCSS.appendTo(head);
-		}
-
-		var body = $('body');
-		var sbContainer = $("#sampleBrowserContainer");
-		var mainContainer = $('#mainContainer');
-		var hamburgerMenu = $('.hamburgerMenu');
-		var tempContainer = $(".tempContainer");
-		var contentLayer = $("#contentLayer");
-		var sbHeader = $('.sbHeader');
-		var sbFooter = $('.footerArea');
-
-		var bodyWidth = body ? body.width() : 0;
-		var containerMinWidth = tempContainer ? tempContainer.css("min-width") : 0;
-		var containerMaxWidth = sbContainer ? sbContainer.css("max-width") : 0;
-		var containerMaxWidthFloat = parseFloat(containerMaxWidth);
-
-		sbHeader ? sbHeader.width("auto") : "";
-		sbFooter ? sbFooter.width("auto") : "";
-		/* VS 12/04/2013 removed */
-		/*
-				if (bodyWidth >= containerMaxWidthFloat && mainContainer && hamburgerMenu) {
-					hamburgerMenu.css('display', 'block').css('position', 'relative').css('top', 0).css('left', 0);
-					intervalID = setInterval(SyncWithMainContainer, 100);
-				}
-		*/
-		// Fix bug for safari where contents of main container are not positioned correctly
-		//hamburgerMenu ? hamburgerMenu.css('position', 'absolute') : "";
-		//SetSBContainerWidth(containerMinWidth, containerMaxWidth);
-		//hamburgerMenu ? hamburgerMenu.css('position', 'relative') : "";
-
-		sbSideNav.expandSampleGroup();
-		/* VS 12/04/2013 removed */
-		/*
-				intervalID = setInterval(SyncWithMainContainer, 100);
-		*/
-		sbSearch.init();
-		sbSideNav.syncSidebarHeight();
-	};
-
-	var onceResized, windowResizeFn = function () {
-		onceResized = true;
-		try {
-			SetMobileFeatures();
-
-			var body = $('body');
-			var sbContainer = $("#sampleBrowserContainer");
-			var mainContainer = $("#mainContainer");
-			var tempContainer = $(".tempContainer");
-			var hamburgerMenu = $('.hamburgerMenu');
-			var sbHeader = $('.sbHeader');
-			var sbFooter = $('.footerArea');
-			var sampleContainer = $("#sampleContainer");
-
-			var bodyWidth = body ? body.width() : 0;
-			var containerMinWidth = tempContainer ? tempContainer.css("min-width") : 0;
-			var containerMaxWidth = sbContainer ? sbContainer.css("max-width") : 0;
-			if (containerMaxWidth.indexOf("%") !== -1 && bodyWidth < 960) {
-				//apply igw-menu-open class when the body width is lower than 960px
-				//body.addClass('igw-menu-open');
-			} else {
-				//body.removeClass('igw-menu-open');
-			}
-
-			// Fix bug for safari where contents of main container are not positioned correctly
-			//hamburgerMenu ? hamburgerMenu.css('position', 'absolute') : "";
-			//SetSBContainerWidth(containerMinWidth, containerMaxWidth);
-			//hamburgerMenu ? hamburgerMenu.css('position', 'relative') : "";
-
-			if (isIE9) {
-				var sbHeaderWidth = bodyWidth >= containerMaxWidthFloat ? containerMaxWidthFloat : bodyWidth;
-				sbHeader ? sbHeader.width(sbHeaderWidth) : "";
-				sbFooter ? sbFooter.width(bodyWidth) : "";
-			}
-
-			//sampleContainer ? sampleContainer.width("auto") : "";
-
-			if (hamburgerMenu && hamburgerMenu.css('display') != 'none') {
-
-				body ? body.css('overflow-x', 'hidden') : "";
-				//SetSampleContainerWidth();
-
-				// Re-adjust the width of hamburger menu to fit for smaller screens too
-				var navWidth = Math.min(containerMaxWidthFloat - parseFloat(containerMinWidth), bodyWidth * .85);
-				var hamburgerMenuWidth = hamburgerMenu ? hamburgerMenu.width() : 0;
-				if (hamburgerMenuWidth != navWidth)
-					//hamburgerMenu.width(navWidth);
-
-					var contentLayer = $('#contentLayer');
-				if (!contentLayer) return;
-
-				if (bodyWidth >= containerMaxWidthFloat) {
-					//contentLayer.css('display', 'none');
-					var mainContainerHeight = mainContainer ? mainContainer.height() : 0;
-					//hamburgerMenu.height(mainContainerHeight);
-					//contentLayer.height(mainContainerHeight);
-
-					sbHeader ? sbHeader.width("auto") : "";
-					sbFooter ? sbFooter.width("auto") : "";
-				}
-				else {
-					var sbHeaderWidth = bodyWidth >= containerMaxWidthFloat ? containerMaxWidthFloat : bodyWidth;
-					sbHeader ? sbHeader.width(sbHeaderWidth) : "";
-					sbFooter ? sbFooter.width(bodyWidth) : "";
-
-					var mainContainerWidth = tempContainer ? tempContainer.css('width') : containerMinWidth;
-					var overlayWidth = bodyWidth < containerMaxWidthFloat ? bodyWidth - navWidth : mainContainerWidth;
-					var mainContainerOffset = mainContainer.offset();
-					var contentLayerLeft = mainContainerOffset ? mainContainerOffset.left : 0;
-					var contentLayerTop = mainContainerOffset ? mainContainerOffset.top : 0;
-					//contentLayer.css('display', 'block').width(overlayWidth).css("left", contentLayerLeft).css("top", contentLayerTop);
-				}
-			}
-		}
-		catch (ex) { }
+	$(window).resize(function () {
+		SetMobileFeatures();
 		sbSideNav.updatePosition();
 		sbSideNav.syncSidebarHeight();
-		sbSearch.init();
-	};
-	$(window).resize(windowResizeFn);
-
-	// initialize search events only when menu is visible
-	setTimeout(function () {
-		sbSearch.init();
-	}, 100);
-
-	$(document).ready(function () {
-		initLoad = true;
-		lastUrl = window.location.href;
-
-		var hamburgerMenu = $(".hamburgerMenu");
-		hamMinWidth = hamburgerMenu ? parseFloat(hamburgerMenu.css('min-width')) : 0;
-
-		try {
-			a = navigator.userAgent.toLowerCase();
-			if (a.indexOf("firefox") > 0)
-				_firefox = true;
-			index = a.indexOf("msie ");
-			if (index > 0) {
-				isIE = true;
-				index = parseFloat(a.substr(index + 5));
-				if (index >= 10) {
-					index = parseFloat(document.documentMode);
-				}
-				isIE9 = index < 10;
-				isIE8 = index < 9;
-				isIE7 = index <= 7;
-			}
-
-			if (isIE)
-				setInitialSettings(true);
-
-			// Reload css for IE10
-			//if (index > 0 && index == 10)
-			//    ReloadStyleSheets();
-
-			SetMobileFeatures();
-		}
-		catch (exc) { }
-
-		// Store the js files on initial page load
-		//StoreInitScripts(document.scripts);
-
-		/* Code for Dynamic loading using history.js */
-		History = window.History;
-		if (History && !History.enabled) {
-			// History.js is disabled for this browser.
-			// This is because we can optionally choose to support HTML4 browsers or not.
-			return false;
-		}
-
-		// instantiate tabs in responsive design
-		prettyPrint();
-
-		$(".jq-ui-tabs").tabs({
-
-		});
-
-		// add hover effects to non-tab navigation (similar to tab)
-		//$("li.no-tab").hover(function () {
-		//	$(this).addClass("ui-state-hover");
-		//}, function () {
-		//	$(this).removeClass("ui-state-hover");
-		//});
-
-		// To fix issue with Mobile IE 10 and viewport width detection
-		if (navigator.userAgent.match(/IEMobile\/10\.0/)) {
-			var msViewportStyle = document.createElement("style");
-			msViewportStyle.appendChild(
-				document.createTextNode(
-					"@-ms-viewport{width:auto!important;zoom:1;user-zoom:fixed;}"
-				)
-			);
-			document.getElementsByTagName("head")[0].
-				appendChild(msViewportStyle);
-		}
-		sbSideNav.init($("#controlsMenu"), $("#menuSamplesContainer"));
 	});
 
+	// initialize search
+	sbSearch.init();
+
+	// TODO: These two should be [re]moved, also defined in sb-sample.js:
+	initLoad = true;
+	lastUrl = window.location.href;
+
+	// TODO: Is all of this still needed?
+	try {
+		a = navigator.userAgent.toLowerCase();
+		if (a.indexOf("firefox") > 0)
+			_firefox = true;
+		index = a.indexOf("msie ");
+		if (index > 0) {
+			isIE = true;
+			index = parseFloat(a.substr(index + 5));
+			if (index >= 10) {
+				index = parseFloat(document.documentMode);
+			}
+			isIE9 = index < 10;
+			isIE8 = index < 9;
+			isIE7 = index <= 7;
+		}
+	}
+	catch (exc) { }
+
+	SetMobileFeatures();
+
+	// Intialize Code Viewer
+	prettyPrint();
+	$(".jq-ui-tabs").tabs({
+
+	});
 	initSelectBehavior();
+
+	// Intialize side menu
+	sbSideNav.init($("#controlsMenu"), $("#menuSamplesContainer"));
+	// Expand to current sample
+	sbSideNav.expandSampleGroup();
+
+	// TODO: relevant still?
+	// To fix issue with Mobile IE 10 and viewport width detection
+	if (navigator.userAgent.match(/IEMobile\/10\.0/)) {
+		var msViewportStyle = document.createElement("style");
+		msViewportStyle.appendChild(
+			document.createTextNode(
+				"@-ms-viewport{width:auto!important;zoom:1;user-zoom:fixed;}"
+			)
+		);
+		document.getElementsByTagName("head")[0].
+			appendChild(msViewportStyle);
+	}
+
+	// add hover effects to non-tab navigation (similar to tab)
+	//$("li.no-tab").hover(function () {
+	//	$(this).addClass("ui-state-hover");
+	//}, function () {
+	//	$(this).removeClass("ui-state-hover");
+	//});
 
 	//$(".dd-more").click(function() {
 	//	var path = $(this).parent().attr("data-path");
