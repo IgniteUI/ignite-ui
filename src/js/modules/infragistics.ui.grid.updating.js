@@ -4531,25 +4531,25 @@
 				return;
 			}
 			var i, uc = this.grid._unboundColumns, col, f, dataRec,
-				key = row[this.grid.options.primaryKey], ind;
+				key = row[ this.grid.options.primaryKey ], ind;
 			if (!uc || !uc.length) {
 				return;
 			}
 			for (i = 0; i < uc.length; i++) {
-				col = uc[i];
+				col = uc[ i ];
 				if (col && col.editModeUnboundValues !== "manual" && col.formula) {
 					if (col.formula) {
 						f = this.grid._getUnboundColumnFormula(col);
 						if (f) {
-							row[col.key] = f.apply(col, [row, this.grid.element]);
+							row[ col.key ] = f.apply(col, [ row, this.grid.element ]);
 							dataRec = this.grid.findRecordByKey(key);
 							if (!dataRec) {
 								return;
 							}
 							ind = this.grid.dataSource.data()
 									.indexOf(dataRec);
-							dataRec[col.key] = f.apply(col, [dataRec, this.grid.element]);
-							this.grid._addUnboundColumnValue(col.key, row[col.key], ind);
+							dataRec[ col.key ] = f.apply(col, [ dataRec, this.grid.element ]);
+							this.grid._addUnboundColumnValue(col.key, row[ col.key ], ind);
 						}
 					}
 				}
