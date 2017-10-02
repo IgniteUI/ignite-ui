@@ -1866,18 +1866,25 @@
 			var selectedDate = this.options.selectedDate,
 				selectedDateYear = selectedDate.getFullYear(),
 				selectedDateMonth = selectedDate.getMonth(),
-				selectedDateDay = selectedDate.getDate()
+				selectedDateDay = selectedDate.getDate(),
 				selectedDateHours = selectedDate.getHours(),
 				selectedDateMinutes = selectedDate.getMinutes(),
-				fromDate = new Date(selectedDateYear, selectedDateMonth, selectedDateDay,
-					selectedDateHours === 0 ?
-						this._options.appointmentDialogDefaultFromTimeHours : selectedDateHours,
-					selectedDateMinutes),
-				toDate = new Date(selectedDateYear, selectedDateMonth, selectedDateDay,
-					selectedDateHours === 0 ?
-						this._options.appointmentDialogDefaultToTimeHours :
-							new Date(selectedDate.getTime() + this._options.appointmentHalfHourTimeRange).getHours(),
-							new Date(selectedDate.getTime() + this._options.appointmentHalfHourTimeRange).getMinutes());
+				fromDate,
+				fromHours = this._options.appointmentDialogDefaultFromTimeHours,
+				toDate,
+				toHours = this._options.appointmentDialogDefaultToTimeHours,
+				toMinutes = new Date(selectedDate.getTime() +
+					this._options.appointmentHalfHourTimeRange).getMinutes();
+
+			if (selectedDateHours === 0) {
+				fromHours = this._options.appointmentDialogDefaultFromTimeHours;
+				toHours = this._options.appointmentDialogDefaultToTimeHours;
+			}
+
+			fromDate = new Date(selectedDateYear, selectedDateMonth, selectedDateDay,
+				selectedDateHours, selectedDateMinutes);
+			toDate = new Date(selectedDateYear, selectedDateMonth, selectedDateDay,
+				toHours, toMinutes);
 
 			this._setAppointmentDialogFromToDates(fromDate, toDate);
 		},
