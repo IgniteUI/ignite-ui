@@ -493,6 +493,9 @@
     </ItemGroup>
     <Copy SourceFiles="@(SharedViews)" DestinationFiles="@(SharedViews->'$(MSBuildProjectDirectory)\Views\Shared\%(Filename)%(Extension)')" />
   </Target>
+  <PropertyGroup>
+    <PreBuildEvent>"$(ProjectDir)CopyMetadataFolder.bat " "$(ProjectDir)"</PreBuildEvent>
+  </PropertyGroup>
   <!--<Target Name="AfterBuild">
   </Target> -->
 </Project>
