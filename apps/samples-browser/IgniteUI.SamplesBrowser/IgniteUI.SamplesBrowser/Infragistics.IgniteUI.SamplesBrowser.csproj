@@ -758,6 +758,7 @@
     <Content Include="js\external\tether.min.js" />
     <Content Include="js\grid-modal-loading-inicator.js" />
     <Content Include="js\prismUtils.js" />
+    <Content Include="js\spreadsheet\combined.js" />
     <Content Include="js\typings\igniteui.d.ts" />
     <Content Include="js\typings\jquery.d.ts" />
     <Content Include="js\typings\jqueryui.d.ts" />
