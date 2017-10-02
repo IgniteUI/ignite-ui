@@ -729,7 +729,8 @@
 
 					ok(notPhysicallyMergedCell(tbody.find("tr[data-id='42'] td").eq(3)), "Cell for UnitPrice with row-id=42 should not be merged");
 					equal(tbody.find("tr[data-id='" + bigMergeGroupStart + "'] td[rowspan]").length, 1, "Only one cell from the row has rowspan applied");
-					ok(startOfMergeGroupCell(mergeStartTD, 30), "Cell for UnitPrice with row-id=" + bigMergeGroupStart + " should be merged and have rowspan " + 29);
+					var lengthTillEndOfChunk = mergeStartTD.parent().nextAll("tr").length + 2;
+					ok(startOfMergeGroupCell(mergeStartTD, lengthTillEndOfChunk), "Cell for UnitPrice with row-id=" + bigMergeGroupStart + " should be merged and have rowspan " + lengthTillEndOfChunk + ", Actual: " + mergeStartTD.attr("rowSpan"));
 
 					/*	All cells in the UnitPrice column after row 43 should be merged */
 					for (i = mergeStartRow.index() + 1; i < rows.length; i++) {
@@ -774,6 +775,90 @@
 						}, 100);
 					}, 100);
 				}, 100);
+			});
+
+			//bug 240626
+			test("Test cell merging in hierarchical grid.", function () {
+				var grid = $("<table id='hGrid_physicalMerge'></table>").appendTo($("#testContent"));
+				grid.igHierarchicalGrid({
+					initialDataBindDepth: 1,
+					dataSource: adventureWorksH,
+					dataSourceType: 'json',
+					responseDataKey: 'Records',
+					width: 600,
+					height: 400,
+					autoGenerateColumns: false,
+					autoGenerateLayouts: false,
+					primaryKey: "ProductID",
+					loadOnDemand: false,
+					columns: [
+						{ key: "ProductID", headerText: 'Product ID', width: 100 },
+						{ key: "Name", headerText: 'Name', width: 150 },
+						{ key: "ProductNumber", headerText: 'Product Number', dataType: "string", width: 150 },
+						{ key: "Color", headerText: 'Color', dataType: "string", width: 150 },
+					],
+					columnLayouts: [
+					{
+						key: "ProductInventories",
+						responseDataKey: "Records",
+						autoGenerateColumns: false,
+						autoGenerateLayouts: false,
+						generateCompactJSONResponse: false,
+						primaryKey: "LocationID",
+						foreignKey: "ProductID",
+						columns: [
+							{ key: "ProductID", headerText: 'Product ID', width: 100 },
+							{ key: "LocationID", headerText: 'Address ID', width: 100 },
+							{ key: "Shelf", headerText: 'Shelf', width: 100 },
+							{ key: "Bin", headerText: 'Bin' },
+							{ key: "Quantity", headerText: 'Quantity' },
+						],
+						features: [
+						{
+							name: 'CellMerging',
+							mergeOn: "sorting",
+							mergeType: "physical"
+						}]
+					}],
+					features: [
+					{
+						name: 'CellMerging',
+						mergeOn: "sorting",
+						mergeType: "physical"
+					},
+					{
+						name: 'Sorting',
+						type: 'local',
+						inherit: true
+					}]
+				});
+
+				//sort column
+				grid.igGridSorting("sortColumn", "Color", "descending");
+
+				var row = grid.find("tr").eq(2);
+				var startCell1 = grid.find("tr").first().find('td[aria-describedby="hGrid_physicalMerge_Color"]');
+				equal(parseInt(startCell1.attr("rowspan")), 5, "Merge group should contain 5 merged cells.");
+				stop();
+				//expand row
+				row.find("span.ui-iggrid-expandbutton").mousedown();
+				setTimeout(function(){
+					//verify merge groups is broken in two by the child grid.
+					equal(parseInt(startCell1.attr("rowspan")), 3, "Merge group should contain 4 merged cells.");
+					equal(startCell1.text(), "Silver", "First group should be with text 'Silver'.");
+
+					var startCell2 = row.next("tr").next("tr").find('td[aria-describedby="hGrid_physicalMerge_Color"]');
+					equal(parseInt(startCell2.attr("rowspan")), 2, "Merge group should contain 4 merged cells.");
+					equal(startCell2.text(), "Silver", "First group should be with text 'Silver'.");
+					//collapse row
+					row.find("span.ui-iggrid-expandbutton").mousedown();
+					setTimeout(function () {
+						start();
+						equal(parseInt(startCell1.attr("rowspan")), 5, "Merge group should contain 5 merged cells.");
+						$("#testContent").empty();
+					}, 800);
+				}, 800);
+
 			});
 
 			test("Cell merging rendering test with fixed row virtualization", function () {
