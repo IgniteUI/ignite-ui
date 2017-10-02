@@ -118,6 +118,9 @@
             }
             <div id="mainContainer" class="igw-mainContainer sb-layout">
                 @*@Html.Partial("_TopMenu", Model)*@
+                <div id="hamburger_click" class="hamburger_click">
+                    @Resources.Main.Menu
+                </div>
                 <div class="tempContainer"></div>
                 @RenderBody()
             </div>
