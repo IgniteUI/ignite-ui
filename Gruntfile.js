@@ -112,6 +112,12 @@ module.exports = function (grunt) {
 				src: 'css/**',
 				dest: './dist/TRIAL/'
 			},
+			cssDebug: {
+				expand: true,
+				cwd: './modules/igniteui/src/',
+				src: 'css/**',
+				dest: './dist/RELEASE/debug'
+			},
 			jsen: {
 				expand: true,
 				cwd: './dist/RELEASE/debug/js/',
@@ -154,6 +160,14 @@ module.exports = function (grunt) {
 					'dist/RELEASE/css/structure/infragistics.css': ['dist/RELEASE/css/structure/modules/*.css'],
 					'dist/TRIAL/css/structure/infragistics.css': ['dist/TRIAL/css/structure/modules/*.css']
 				}]
+			},
+			debug: {
+				options: {
+					rebase: true,
+					level: 0 //just rebase and combine, still minifies though
+				},
+				files: [{
+					'dist/RELEASE/debug/css/structure/infragistics.css': ['dist/RELEASE/debug/css/structure/modules/*.css']}]
 			}
 		},
 		replace: {
