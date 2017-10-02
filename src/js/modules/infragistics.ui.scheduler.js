@@ -437,7 +437,28 @@
 				$(".selector").%%WidgetName%%("option", "appointmentDialogSuppress", true);
 				```
 			*/
-			appointmentDialogSuppress: false
+			appointmentDialogSuppress: false,
+			/* type="object" Gets/Sets dataSource of type $.ig.scheduler.ScheduleListDataSource.
+				```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					dataSource : ds
+				});
+
+				//Get
+				var ds = $(".selector").%%WidgetName%%("option", "dataSource");
+
+				This code will return the appointments which are of type [$.ig.DataSource](ig.datasource)
+				var appointmentItemsSource = ds.appointmentItemsSource();
+
+				This code will return the resources which are array of objects
+				var appointmentItemsSource = ds.resourceItemsSource();
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "dataSource", ds);
+				```
+			*/
+			dataSource: null
 		},
 		css: {
 			/* Class applied to the main/top element. Default value is 'ui-igscheduler' */
@@ -1014,7 +1035,13 @@
 			this._superApply(arguments);
 		},
 		_create: function () {
+			var appointmentsDs = this.options.dataSource.appointmentItemsSource();
 			this._saveInitialState();
+
+			if (appointmentsDs !== null && appointmentsDs !== undefined) {
+				appointmentsDs.dataBind();
+			}
+
 			this._render();
 			this._storeResourcesColorsById();
 		},
@@ -2713,6 +2740,9 @@
 				// H.A. 11 July 2017 fix bug #238355: igScheduler: setting appointmentDialogSuppress runtime is not possible
 				case "appointmentDialogSuppress":
 					this.options.appointmentDialogSuppress = value;
+					break;
+				case "dataSource":
+					this._options.$scheduler.igSchedulerCore("option", "dataSource", value);
 					break;
 				default:
 					this._options.$scheduler.igSchedulerCore("option", key, value);
