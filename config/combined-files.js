@@ -201,7 +201,7 @@ function allModuleTrialFiles (rootPath, trial) {
     var files = grunt.file.expand(rootPath + "/*.js"),
         pairs = {};
     
-    files = files.concat(grunt.file.expand(rootPath + "../infragistics.loader.js"));
+    files = files.concat(grunt.file.expand(rootPath + "/../infragistics.loader.js"));
     for (var i = 0; i < files.length; i++) {
         if (files[i].indexOf("licensing") === -1) {
             pairs[ files[i] ] = [ 
