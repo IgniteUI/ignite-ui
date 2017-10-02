@@ -18,17 +18,14 @@
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 		define( [
-            "jquery",
-            "jquery-ui",
-            "knockout",
-            "../modules/infragistics.util",
-            "../modules/infragistics.datasource"
+            "../modules/infragistics.datasource",
+            "knockout"
             ], factory );
 	} else {
-		factory(jQuery);
+		factory(jQuery, ko);
 	}
 }
-(function ($) {
+(function ($, ko) {
 
 	$.ig.KnockoutDataSource = $.ig.KnockoutDataSource || $.ig.DataSource.extend({
 		init: function (options) {
