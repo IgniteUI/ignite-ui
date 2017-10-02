@@ -336,6 +336,15 @@
       Let your data tell the story, with the broadest range of interactive, high-performance HTML5 data charts that include support for a full range of business, scientific and financial charting scenarios, as well as animation, trend line and Touch support capabilities "right out of the box."
     </ShortDescription>
     <PageKeywords>igDataChart</PageKeywords>
+    <SampleGroups>
+      <SampleGroup ID="1">Business Charts</SampleGroup>
+      <SampleGroup ID="2">Polar Charts</SampleGroup>
+      <SampleGroup ID="3">Radial Charts</SampleGroup>
+      <SampleGroup ID="4">Range Charts</SampleGroup>
+      <SampleGroup ID="5">Spline Charts</SampleGroup>
+      <SampleGroup ID="6">Stacked Charts</SampleGroup>
+      <SampleGroup ID="7">Step Charts</SampleGroup>
+    </SampleGroups>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Name>Data Chart</Name>
