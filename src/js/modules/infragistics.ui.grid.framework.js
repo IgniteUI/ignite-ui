@@ -8419,7 +8419,7 @@
 						$hscrlbar = this._getHScrollContainerInner();
 					}
 					/* M.H. 3 Jun 2016 Fix for bug 220182: Resizing is not working properly when fixing direction is right and grid width is set in %(rowVirtualization should be enabled) */
-					w = v ? this.element.width() || w : w;
+					w = v && !$.ig.util.isIE ? this.element.width() || w : w;
 					$hscrlbar.css("width", w);
 				}
 				this._updateHScrollbarVisibility();
