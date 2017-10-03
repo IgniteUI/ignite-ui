@@ -25,17 +25,13 @@
 
 		// AMD. Register as an anonymous module.
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
-			"./infragistics.ui.grid.framework",
 			"./infragistics.ui.grid.featurechooser",
 			"./infragistics.ui.tree"
 		], factory );
 	} else {
 
 		// Browser globals
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {
@@ -4332,12 +4328,14 @@
 			row = $(this.grid._renderRecord(rec, index));
 			dataRows.last().find("td." + this.css.nonGroupRowEmptyCell)
 				.removeClass(this.css.groupByLastEmptyCell);
-			$("<td></td>")
-				.addClass(this.css.nonGroupRowEmptyCell)
-				.addClass(this.css.groupByLastEmptyCell)
-				.attr("tabindex", this.grid.options.tabIndex)
-				.attr("data-skip", true)
-				.prependTo(row);
+			if (this.groupByColumns().length > 0) {
+				$("<td></td>")
+					.addClass(this.css.nonGroupRowEmptyCell)
+					.addClass(this.css.groupByLastEmptyCell)
+					.attr("tabindex", this.grid.options.tabIndex)
+					.attr("data-skip", true)
+					.prependTo(row);
+			}
 			/* M.H. 1 Dec 2016 Fix for bug 229411: When GroupBy and Virtualization is enabled and rows are added/deleted the scrollbar does not update */
 			if (this.grid.options.virtualization) {
 				this.grid._buildVirtualDomForContinuousVirtualization();
@@ -5807,6 +5805,9 @@
 			if (this._renderRecordsForVirtRowCountHandler) {
 				this.grid._renderRecordsForVirtRowCount = this._renderRecordsForVirtRowCountHandler;
 			}
+			if (this._renderNewRowHandler) {
+				this.grid.renderNewRow = this._renderNewRowHandler;
+			}
 		},
 		_overrideFunctions: function () {
 			if (!this._getDataViewHandler) {
@@ -5817,6 +5818,11 @@
 				this._renderRecordsForVirtRowCountHandler =
 					$.proxy(this.grid._renderRecordsForVirtRowCount, this.grid);
 				this.grid._renderRecordsForVirtRowCount = $.proxy(this._renderRecordsForVirtRowCount, this);
+			}
+
+			if (!this._renderNewRowHandler) {
+				this._renderNewRowHandler =  $.proxy(this.grid.renderNewRow, this.grid);
+				this.grid.renderNewRow = $.proxy(this._renderNewRow, this);
 			}
 		},
 		_renderRecordsForVirtRowCount: function (ds, rowNumber) {
@@ -6226,5 +6232,5 @@
 		}
 	});
 	$.extend($.ui.igGridGroupBy, { version: "<build_number>" });
-	return $.ui.igGridGroupBy;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES

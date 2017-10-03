@@ -10,9 +10,9 @@
 /*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jQuery"], factory );
+		define( ["jquery"], factory );
 	} else {
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {

@@ -16,18 +16,14 @@
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 		define([
-			"jquery",
-			"jquery-ui",
-			"knockout",
-			"../modules/infragistics.util",
-			"../modules/infragistics.datasource",
-			"../modules/infragistics.ui.grid.framework"
+			"../modules/infragistics.ui.grid.framework",
+			"knockout"
 		], factory);
 	} else {
-		factory(jQuery);
+		factory(jQuery, ko);
 	}
 }
-(function ($) {
+(function ($, ko) {
 	ko.bindingHandlers.igGrid = {
 		init: function (element, valueAccessor) {
 			var grid = $(element), gridObj = grid.data("igGrid"), binding, options, key;
@@ -111,6 +107,8 @@
 				});
 				args.element.igGridKnockoutBridge();
 				args.element.igGrid(opts);
+				args.element.attr("data-path", args.path);
+				args.element.attr("data-ids", args.id);
 				opts = args.element.data("igGrid").options;
 				args.element.attr("data-create", false);
 				ko.applyBindingsToNode(args.element[ 0 ], { igGrid: {} }, observableDs);

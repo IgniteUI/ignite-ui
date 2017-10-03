@@ -4637,6 +4637,96 @@
 			equal(textSpan.text(),"ID & ¥ © Stuff", "The text should display special characters.");
 		});
 
+		//bug 237417 
+		test("Test expanding a grouped row in a 'rendered' event handler.", function () {
+			var count = 0, products = [];
+			for (var i = 0; i < 10; i++) {
+				products.push({ "ProductID": i, "Name": "Adjustable Race", "ProductNumber": "AR-5381" });
+			}
+			stop();
+			createGrid({
+				primaryKey: "ProductID",
+				autoCommit: false,
+				columns: [
+					{
+						headerText: "Product ID",
+						key: "ProductID",
+						width: "150px",
+						dataType: "number"
+					},
+					{
+						headerText: "Name",
+						key: "Name",
+						dataType: "String"
+					},
+					{
+						headerText: "Product Number",
+						key: "ProductNumber",
+					}
+				],
+				width: "600px",
+				height: "600px",
+				dataSource: products,
+				features: [
+					{
+						name: "GroupBy",
+						columnSettings: [
+						{
+							columnKey: "Name",
+							isGroupBy: true
+						}]
+					}
+				],
+				rendered: function (e, ui) {
+					count++;
+					var grid = $("#grid"),
+						groupRows = $("#grid").find("tr[data-grouprow]");
+					grid.igGridGroupBy("collapse", $(groupRows[0]).attr("data-id"));
+				}
+			});
+
+			setTimeout(function () {
+				start();
+				equal(count, 1, "Rendered event should be called only once.");
+			}, 400);
+
+		});
+
+		//bug 242363
+		test("Test renderNewRow API in grid with grouped columns.", function () {
+			stop();
+			createGrid({
+				autoGenerateColumns: true,
+				autoCommit: false,
+				primaryKey: "ID",
+				dataSource: [],
+				height: "300px",
+				width: '800px',
+				columns: [
+					{ headerText: "ID", key: "ID", width: "150px", dataType: "number" },
+					{ headerText: "Name", key: "Name", dataType: "String" },
+					{ headerText: "Age",  key: "Age", dataType: "number" },
+					{ headerText: "active",  key: "active", dataType: "bool" }
+				],
+				features: [
+					{
+						name: "GroupBy",
+						columnSettings: [{
+							columnKey: "active",
+							isGroupBy: true
+						}]
+					}
+				],
+				rendered: function() {
+					start();
+				}
+			});
+
+			$("#grid").igGrid("renderNewRow",{ID: 100,Name: "Name", PatientName: "John Doe", active: true });
+			var dataSkipCol = $("#grid").find("tr[data-id='100'] > td[data-skip]");
+			equal(dataSkipCol.length, 1, "There should be a data-skip column rendered.");
+
+			});
 
 		module("Test GroupBy with caption", {
 			teardown: function () {

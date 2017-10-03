@@ -21,9 +21,6 @@
 
 		// AMD. Register as an anonymous module.
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
 			"./infragistics.ui.grid.framework"
 		], factory );
 	} else {
@@ -129,7 +126,7 @@
 			```
 			*/
 			initialExpandDepth: -1,
-			/* type="number" Specifies the foreign key value in the data source to treat as the root level once the grid is data bound. Defaults to -1 (which includes the entire data source)
+			/* type="number|string" Specifies the foreign key value in the data source to treat as the root level once the grid is data bound. Defaults to -1 (which includes the entire data source)
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -333,7 +330,9 @@
 				```
 				*/
 				collapseTooltipText: undefined
-			}
+			},
+			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
+			restSettings: undefined
 		},
 		events: {
 			/* cancel="true" Fired when a row is about to be expanded.
@@ -760,7 +759,7 @@
 			var schema, i, j, rec, prop, cols = this._getDataColumns(this.options.columns),
 				k, c, ds = this.options.dataSource;
 			/* generate top level schema */
-			if (cols.length > 0 && !this.options.autoGenerateColumns) {
+			if (cols.length > 0) {
 				/* if autoGenerateColumns is true, fields for all columns in the data source must be specified */
 				schema = {};
 				schema.fields = [];
@@ -1911,5 +1910,5 @@
 		}
 	});
 	$.extend($.ui.igTreeGrid, { version: "<build_number>" });
-	return $.ui.igTreeGrid;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES

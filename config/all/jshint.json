@@ -33,6 +33,7 @@
 		"<%= config.modulesDir %>/infragistics.ui.map*.js",
 		"<%= config.modulesDir %>/infragistics.ui.pivot*.js",
 		"<%= config.modulesDir %>/infragistics.ui.treegrid*.js",
+		"<%= config.modulesDir %>/infragistics.ui.scheduler.js",
 		"<%= config.ossModulesDir %>/infragistics.util*.js",
 		"<%= config.modulesDir %>/licensing.js",
 		"!<%= config.scripts %>/encoding",

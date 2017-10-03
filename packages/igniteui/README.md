@@ -9,7 +9,12 @@ How to get started?
 3. Install Git and use it as CLI. You can also use Windows PowerShell. It's seems Git (http://git-scm.com/downloads) is easier solution in our case, cause there is context menu and "Git bash here" command.
    If you install a CLI and you have the option to add the paths to the PATH variable, choose it. The Git should do it by defualt.
    If you have the following problem: "error: ENOENT, stat C:\Users\RT\AppData\Roaming\npm", just manully create "npm" folder in that directory, as it is suggested here: http://stackoverflow.com/questions/25093276/node-js-windows-error-enoent-stat-c-users-rt-appdata-roaming-npm.
-4. (option A) Right click on the IgniteUI file and click "Run with PowerShell". This is mandatory for GitBash > 2.0, bacause using it you cannot execute PowerShell scripts.
+4. Setup the staging proget registry for the @infragistics scope  
+	run  
+	`npm adduser --registry=http://proget.infragistics.local:81/npm/IgniteUI/ --scope=@infragistics --always-auth`  
+	login with your staging credentials, replacing '@' in your username with '!!', and then  
+	`npm config set @infragistics:registry http://proget.infragistics.local:81/npm/IgniteUI/`  
+5. (option A) Right click on the IgniteUI file and click "Run with PowerShell". This is mandatory for GitBash > 2.0, bacause using it you cannot execute PowerShell scripts.
    From there on, you can use only GitBash.
   (option B) Open the root folder. Then right click in the folder and from the context menu select Git Bash menu item.
    If you don't have Git Bash then open the console and navigate to that folder. This is valid if you have GitBash version < 2.0.
@@ -19,20 +24,20 @@ How to get started?
 		(see devTests references are now pointing to /bower_components).
 	c. Will run verify (steps 5,6) that will run JsHint, QUnit and Coverage.
 	Inspect the `IgniteUI.ps1` file to see which command are used and go to the `IgniteUI.ps1` section below.
-5. That's all. Check the result in the console and fix any errors. For more information read the paragraphs below.
+6. That's all. Check the result in the console and fix any errors. For more information read the paragraphs below.
 
-6. Use 'grunt hint' to check if all the IgniteUI scripts are valid. 
+7. Use 'grunt hint' to check if all the IgniteUI scripts are valid. 
 	Go to jshint/report.html to see for errors.
-7. Use 'grunt cs' to check the code stlying, using JSCS.
-8. Use 'grunt test' to run qunit test and in the same time to get test coverage reports. 
+8. Use 'grunt cs' to check the code stlying, using JSCS.
+9. Use 'grunt test' to run qunit test and in the same time to get test coverage reports. 
 	Go to tests/qunitReport.html to see the generated QUnit html reports and in the tests/coverageReport folder to see coverage report.
-9. Use 'grunt verify' to run all the above (jshint, qunit, coverage). Before that you can go to 'nodemailer/options/recipients' configuration in the Gruntfile.js 
+10. Use 'grunt verify' to run all the above (jshint, qunit, coverage). Before that you can go to 'nodemailer/options/recipients' configuration in the Gruntfile.js 
 	and put only your mail if you want to receive jshint and test reports on the mail and not to send your local results to the others.
 	Mails are not send when you run verify/hint/test for specific control. In this case the results will be automatically opened in your default browser.
-10. Use 'grunt watch' to check jshint on each save of the source file, you are working on.
-11. Use 'grunt copy:syncFiles' to copy files and sub-folders from the open-source folder to your DEV branch folder. Before run this task you should configure in the Gruntfile.js variable "config/ossDir".
+11. Use 'grunt watch' to check jshint on each save of the source file, you are working on.
+12. Use 'grunt copy:syncFiles' to copy files and sub-folders from the open-source folder to your DEV branch folder. Before run this task you should configure in the Gruntfile.js variable "config/ossDir".
 NOTE: if you are specifying absolute path - use "/" as directory separator character.
-12. Use "syncOssFiles.ps1" to synchronize files between oss folder and DEV source folder. Running this script goes through all sub-folder(recursively) and files of the oss folder and creates hard symbolic links in target folder(branch source DEV folder). 
+13. Use "syncOssFiles.ps1" to synchronize files between oss folder and DEV source folder. Running this script goes through all sub-folder(recursively) and files of the oss folder and creates hard symbolic links in target folder(branch source DEV folder). 
 If there are folders that does not exist in the DEV source folder the script will automatically create. It will make a log file of all folders and files of the oss folder. This log file could be used later to remove the files from the DEV source folder.
 
 IgniteUI.ps1

@@ -26,17 +26,13 @@
 
 		// AMD. Register as an anonymous module.
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
-			"./infragistics.ui.grid.framework",
 			"./infragistics.ui.grid.featurechooser",
 			"./infragistics.ui.tree"
 		], factory );
 	} else {
 
 		// Browser globals
-		factory(jQuery);
+		return factory(jQuery);
 }
 }
 (function ($) {
@@ -794,7 +790,7 @@
 			eventArgument="args.columnIndex" argType="number" Gets the column index of the column being dragged.
 			eventArgument="args.owner" argType="$" Gets a reference to the widget.
 			eventArgument="args.header" argType="$" Gets a reference to the orginal th being dragged.
-			eventArgument="args.header" argType="$" Gets a reference to cloned DOM element that's actually being dragged.
+			eventArgument="args.helper" argType="$" Gets a reference to cloned DOM element that's actually being dragged.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columndragstart", function (evt, args) {
@@ -3185,5 +3181,5 @@
 		}
 	});
 	$.extend($.ui.igGridColumnMoving, { version: "<build_number>" });
-	return $.ui.igGridColumnMoving;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES
