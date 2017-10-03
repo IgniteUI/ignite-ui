@@ -255,7 +255,7 @@
     <PageKeywords>igEditor,igTextEditor,igNumericEditor,igMaskEditor,igCurrencyEditor,igPercentEditor,igDateEditor</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Editors</Name>
+    <Name>エディター</Name>
     <SampleStrings>
       <LocalizedSampleString Key="Basic_Editors_Date" Value="2012/07/07"/>
       <LocalizedSampleString Key="KO_IG_Editors" Value="Ignite UI エディター"/>

@@ -68,7 +68,7 @@
     <PageKeywords>igRadialGauge</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Radial Gauge</Name>
+    <Name>ラジアル ゲージ</Name>
     <Description>データの視覚化やダッシュボードにラジアルゲージを使用し、リッチなスタイルと対話機能を KPI で実現できます。パワフルな円形および半円形のゲージは、時計を使用したダッシュボード、自動車ダッシュボード、航空機コックピットなどを表示することが可能です。Ignite UI ラジアル ゲージは、NucliOS (ネイティブ iOS) および XAML (WPF and Silverlight) のゲージと互換性があり、複数プラットフォームでのビジュアルおよび機能のパリティを提供します。</Description>
 <ShortDescription>データの視覚化やダッシュボードにラジアルゲージを使用し、リッチなスタイルと対話機能を KPI で実現できます。パワフルな円形および半円形のゲージは、時計を使用したダッシュボード、自動車ダッシュボード、航空機コックピットなどを表示することが可能です。Ignite UI ラジアル ゲージは、NucliOS (ネイティブ iOS) および XAML (WPF and Silverlight) のゲージと互換性があり、複数プラットフォームでのビジュアルおよび機能のパリティを提供します。</ShortDescription>
     <LocalizedSampleStrings>

@@ -31,7 +31,7 @@
   </LocalizedContent>
   
   <LocalizedContent Language="ja">
-    <Name>Barcode</Name>
+    <Name>バーコード</Name>
     <Description></Description>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="BackingBrush" Value="バッキング ブラシ"/>

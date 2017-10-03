@@ -33,7 +33,7 @@
     <PageKeywords>igFileUpload</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>File Upload</Name>
+    <Name>ファイル アップロード</Name>
     <SampleStrings>
       <LocalizedSampleString Key="File_ID" Value="ファイル ID"/>
       <LocalizedSampleString Key="File_Path" Value="ファイル パス"/>

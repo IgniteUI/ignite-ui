@@ -298,6 +298,24 @@
     <Content Include="AngularSamples\zoombar\financial-chart.html" />
     <Content Include="AngularSamples\zoombar\financial-chart.ts.html" />
     <Content Include="App_Data\metadata\bullet-graph\typescript.xml" />
+    <Content Include="App_Data\metadata\business-charts\sparkline.xml" />
+    <Content Include="App_Data\metadata\business-charts\scatter.xml" />
+    <Content Include="App_Data\metadata\business-charts\point.xml" />
+    <Content Include="App_Data\metadata\business-charts\pie.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\business-charts\line.xml" />
+    <Content Include="App_Data\metadata\business-charts\funnel.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\business-charts\financial.xml" />
+    <Content Include="App_Data\metadata\business-charts\doughnut.xml" />
+    <Content Include="App_Data\metadata\business-charts\column.xml" />
+    <Content Include="App_Data\metadata\business-charts\bubble.xml" />
+    <Content Include="App_Data\metadata\business-charts\bar.xml" />
+    <Content Include="App_Data\metadata\business-charts\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\category-chart\aspnet-mvc-helper.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -379,6 +397,51 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\pie-chart\slice-selection.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\polar-charts\polar-spline-area.xml" />
+    <Content Include="App_Data\metadata\polar-charts\polar-spline.xml" />
+    <Content Include="App_Data\metadata\polar-charts\polar-point.xml" />
+    <Content Include="App_Data\metadata\polar-charts\polar-line.xml" />
+    <Content Include="App_Data\metadata\polar-charts\polar-area.xml" />
+    <Content Include="App_Data\metadata\polar-charts\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\radial-charts\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\radial-charts\radial-pie.xml" />
+    <Content Include="App_Data\metadata\radial-charts\radial-column.xml" />
+    <Content Include="App_Data\metadata\radial-charts\radial-line.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\radial-charts\radial-area.xml" />
+    <Content Include="App_Data\metadata\range-charts\range-column.xml" />
+    <Content Include="App_Data\metadata\range-charts\range-area.xml" />
+    <Content Include="App_Data\metadata\spline-charts\spline-area.xml" />
+    <Content Include="App_Data\metadata\spline-charts\spline.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-spline-area-100.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-spline-100.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-line-100.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-column-100.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-bar-100.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-area-100.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-spline-area.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-spline.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-line.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-column.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-bar.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-area.xml" />
+    <Content Include="App_Data\metadata\step-charts\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\stacked-charts\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\spline-charts\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\range-charts\component.xml">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\scheduler\agenda-view.xml">
@@ -474,6 +537,9 @@
     <Content Include="App_Data\metadata\spreadsheet\loading-data.xml" />
     <Content Include="App_Data\metadata\spreadsheet\overview.xml" />
     <Content Include="App_Data\metadata\spreadsheet\view-configuration.xml" />
+    <Content Include="App_Data\metadata\step-charts\waterfall.xml" />
+    <Content Include="App_Data\metadata\step-charts\step-line.xml" />
+    <Content Include="App_Data\metadata\step-charts\step-area.xml" />
     <Content Include="App_Data\metadata\themes\bootstrap4-default.xml" />
     <Content Include="App_Data\metadata\themes\component.xml" />
     <Content Include="App_Data\metadata\themes\bootstrap-default.xml" />
@@ -607,6 +673,17 @@
     <Content Include="HtmlSamples\hierarchical-grid\selection-rowselectors.html" />
     <Content Include="HtmlSamples\hierarchical-grid\typescript.html" />
     <Content Include="HtmlSamples\hierarchical-grid\unbound-column.html" />
+    <Content Include="HtmlSamples\polar-charts\polar-spline-area.html" />
+    <Content Include="HtmlSamples\polar-charts\polar-spline.html" />
+    <Content Include="HtmlSamples\polar-charts\polar-point.html" />
+    <Content Include="HtmlSamples\polar-charts\polar-line.html" />
+    <Content Include="HtmlSamples\polar-charts\polar-area.html" />
+    <Content Include="HtmlSamples\radial-charts\radial-pie.html" />
+    <Content Include="HtmlSamples\radial-charts\radial-column.html" />
+    <Content Include="HtmlSamples\radial-charts\radial-line.html" />
+    <Content Include="HtmlSamples\radial-charts\radial-area.html" />
+    <Content Include="HtmlSamples\range-charts\range-column.html" />
+    <Content Include="HtmlSamples\range-charts\range-area.html" />
     <Content Include="HtmlSamples\scheduler\agenda-view.html" />
     <Content Include="HtmlSamples\html-editor\drag-and-drop-upload.html" />
     <Content Include="HtmlSamples\html-editor\highlight-code.html" />
@@ -652,12 +729,28 @@
     <Content Include="HtmlSamples\scroll\scrolling-multiple-containers.html" />
     <Content Include="HtmlSamples\scroll\basic-usage.html" />
     <Content Include="HtmlSamples\sparkline\typescript.html" />
+    <Content Include="HtmlSamples\spline-charts\spline-area.html" />
+    <Content Include="HtmlSamples\spline-charts\spline.html" />
     <Content Include="HtmlSamples\split-button\change-shapes.html" />
     <Content Include="HtmlSamples\split-button\typescript.html" />
     <Content Include="HtmlSamples\spreadsheet\basic-usage.html" />
     <Content Include="HtmlSamples\spreadsheet\create-view-save.html" />
     <Content Include="HtmlSamples\spreadsheet\loading-data.html" />
-    <Content Include="HtmlSamples\spreadsheet\view-configuration.html" />
+    <Content Include="HtmlSamples\stacked-charts\stacked-spline-area-100.html" />
+    <Content Include="HtmlSamples\stacked-charts\stacked-spline-100.html" />
+    <Content Include="HtmlSamples\stacked-charts\stacked-line-100.html" />
+    <Content Include="HtmlSamples\stacked-charts\stacked-column-100.html" />
+    <Content Include="HtmlSamples\stacked-charts\stacked-bar-100.html" />
+    <Content Include="HtmlSamples\stacked-charts\stacked-area-100.html" />
+    <Content Include="HtmlSamples\stacked-charts\stacked-spline-area.html" />
+    <Content Include="HtmlSamples\stacked-charts\stacked-spline.html" />
+    <Content Include="HtmlSamples\stacked-charts\stacked-line.html" />
+    <Content Include="HtmlSamples\stacked-charts\stacked-column.html" />
+    <Content Include="HtmlSamples\stacked-charts\stacked-bar.html" />
+    <Content Include="HtmlSamples\stacked-charts\stacked-area.html" />
+    <Content Include="HtmlSamples\step-charts\waterfall.html" />
+    <Content Include="HtmlSamples\step-charts\step-line.html" />
+    <Content Include="HtmlSamples\step-charts\step-area.html" />
     <Content Include="HtmlSamples\themes\bootstrap4-default.html" />
     <Content Include="HtmlSamples\themes\bootstrap-default.html" />
     <Content Include="HtmlSamples\themes\bootstrap-superhero.html" />
@@ -758,6 +851,7 @@
     <Content Include="js\external\tether.min.js" />
     <Content Include="js\grid-modal-loading-inicator.js" />
     <Content Include="js\prismUtils.js" />
+    <Content Include="js\spreadsheet\combined.js" />
     <Content Include="js\typings\igniteui.d.ts" />
     <Content Include="js\typings\jquery.d.ts" />
     <Content Include="js\typings\jqueryui.d.ts" />

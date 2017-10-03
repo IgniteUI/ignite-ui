@@ -22,7 +22,7 @@
 		</SampleGroups>
 	</LocalizedContent>
 	<LocalizedContent Language="ja">
-		<Name>Zoombar</Name>
+		<Name>ズームバー</Name>
 		<SampleStrings>
 			<LocalizedSampleString Key="Zoombar_Custom_Button_Day" Value="日"/>
 			<LocalizedSampleString Key="Zoombar_Custom_Button_Week" Value="週"/>
