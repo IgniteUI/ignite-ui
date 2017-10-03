@@ -2047,9 +2047,12 @@
 				});
 			}
 			/* there is not found sorting expressions with the specified colKey*/
-			if (!this._removeExprByKey(colKey, expr) && !noCancel) {
-				return;
+			if(!noCancel) {
+				if (!this._removeExprByKey(colKey, expr)) {
+					return;
+				}
 			}
+			
 			if (!apiCall &&
 				!(this.grid.dataSource.settings.sorting.expressions.length === 0 &&
 				this.options.type === "local")) {
