@@ -30,17 +30,13 @@
 
 		/*  AMD. Register as an anonymous module.*/
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
 			"./infragistics.ui.pivot.shared",
-			"./infragistics.ui.grid.framework",
 			"./infragistics.ui.grid.multicolumnheaders"
 		], factory );
 	} else {
 
 		/*  Browser globals*/
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {
@@ -2967,10 +2963,10 @@
 		},
 		expandTupleMember: function (tupleLocation, tupleIndex, memberIndex, shouldUpdate) {
 			/* Expands a member from the data source and returns true if the expand succeeds. If the data source has a pending update, the method will return false. Note that igPivotGrid to will display the expanded result after the data source is updated.
-			type="string" The name of the parent axis - 'columnAxis' or 'rowAxis'.
-			type="number" The index of the containing tuple. This index should correspond to the position of the tuple in the original unsorted result of the data source.
-			type="number" The index of the member in the tuple. This index should correspond to the position of the member in the original unsorted result of the data source.
-			type="bool" optional="true" A flag indicating whether the data source should be updated after the expand.
+			paramType="string" The name of the parent axis - 'columnAxis' or 'rowAxis'.
+			paramType="number" The index of the containing tuple. This index should correspond to the position of the tuple in the original unsorted result of the data source.
+			paramType="number" The index of the member in the tuple. This index should correspond to the position of the member in the original unsorted result of the data source.
+			paramType="bool" optional="true" A flag indicating whether the data source should be updated after the expand.
 			returnType="bool"
 			*/
 			var dataSource = this._ds, hasColumns, hasRows, axisName;
@@ -3004,10 +3000,10 @@
 		},
 		collapseTupleMember: function (tupleLocation, tupleIndex, memberIndex, shouldUpdate) {
 			/* Collapses a member from the data source and returns true if the collapse succeeds. If the data source has a pending update, the method will return false. Note that igPivotGrid to will display the expanded result after the data source is updated.
-			type="string" The name of the parent axis - 'columnAxis' or 'rowAxis'.
-			type="number" The index of the containing tuple. This index should correspond to the position of the tuple in the original unsorted result of the data source.
-			type="number" The index of the member in the tuple. This index should correspond to the position of the member in the original unsorted result of the data source.
-			type="bool" optional="true" A flag indicating whether the data source should be updated after the expand.
+			paramType="string" The name of the parent axis - 'columnAxis' or 'rowAxis'.
+			paramType="number" The index of the containing tuple. This index should correspond to the position of the tuple in the original unsorted result of the data source.
+			paramType="number" The index of the member in the tuple. This index should correspond to the position of the member in the original unsorted result of the data source.
+			paramType="bool" optional="true" A flag indicating whether the data source should be updated after the expand.
 			returnType="bool"
 			*/
 			var dataSource = this._ds, hasColumns, hasRows, axisName;
@@ -3206,5 +3202,5 @@
 	$.extend(true, $.ui.igPivotGrid.prototype, $.ig.Pivot._pivotShared);
 	$.extend($.ui.igPivotGrid, { version: "<build_number>" });
 
-	return $.ui.igPivotGrid;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES

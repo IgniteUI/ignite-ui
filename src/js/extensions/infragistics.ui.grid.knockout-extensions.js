@@ -16,18 +16,14 @@
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 		define([
-			"jquery",
-			"jquery-ui",
-			"knockout",
-			"../modules/infragistics.util",
-			"../modules/infragistics.datasource",
-			"../modules/infragistics.ui.grid.framework"
+			"../modules/infragistics.ui.grid.framework",
+			"knockout"
 		], factory);
 	} else {
-		factory(jQuery);
+		factory(jQuery, ko);
 	}
 }
-(function ($) {
+(function ($, ko) {
 	ko.bindingHandlers.igGrid = {
 		init: function (element, valueAccessor) {
 			var grid = $(element), gridObj = grid.data("igGrid"), binding, options, key;

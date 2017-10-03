@@ -1,4 +1,8 @@
-﻿var today = new Date(),
+﻿var recurrence = new $.ig.scheduler.DateRecurrence();
+	recurrence.frequency($.ig.scheduler.DateRecurrenceFrequency.weekly);
+	recurrence.count(5);
+
+var today = new Date(),
     currentYear = today.getFullYear(),
     currentMonth = today.getMonth(),
     appointments = [{

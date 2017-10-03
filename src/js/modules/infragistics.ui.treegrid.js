@@ -21,9 +21,6 @@
 
 		// AMD. Register as an anonymous module.
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
 			"./infragistics.ui.grid.framework"
 		], factory );
 	} else {
@@ -762,7 +759,7 @@
 			var schema, i, j, rec, prop, cols = this._getDataColumns(this.options.columns),
 				k, c, ds = this.options.dataSource;
 			/* generate top level schema */
-			if (cols.length > 0 && !this.options.autoGenerateColumns) {
+			if (cols.length > 0) {
 				/* if autoGenerateColumns is true, fields for all columns in the data source must be specified */
 				schema = {};
 				schema.fields = [];
@@ -1913,5 +1910,5 @@
 		}
 	});
 	$.extend($.ui.igTreeGrid, { version: "<build_number>" });
-	return $.ui.igTreeGrid;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES

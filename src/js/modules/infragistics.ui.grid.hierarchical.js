@@ -22,10 +22,6 @@
 
 		// AMD. Register as an anonymous module.
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
-			"./infragistics.ui.grid.framework",
 			"./infragistics.ui.grid.featurechooser",
 			"./infragistics.ui.grid.filtering",
 			"./infragistics.ui.grid.groupby",
@@ -46,7 +42,7 @@
 	} else {
 
 		// Browser globals
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {
@@ -2704,6 +2700,7 @@
 			// and bind the child data to them
 			this._eventQueue = [];
 			this._animationQueue = [];
+			this._firstBind = true;
 			this.dataBind();
 			/* multicolumn headers could be set only for some of the column layouts */
 			this.rootWidget()._isMultiColumnGrid = this._checkIsMultiColumnHeader(this.options);
@@ -2784,6 +2781,10 @@
 				}
 				this._root = this.element;
 				this.element.igGrid(opts);
+				if (this.options.dataSourceUrl !== null && this._firstBind) {
+					this.options.dataSource = this.options.dataSourceUrl;
+					this._firstBind = false;
+				}
 			}
 			/* init loading indicator */
 			if (this.rootWidget().container().data("igLoading")) {
@@ -4756,5 +4757,5 @@
 		}
 	});
 	$.extend($.ui.igHierarchicalGrid, { version: "<build_number>" });
-	return $.ui.igHierarchicalGrid;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES

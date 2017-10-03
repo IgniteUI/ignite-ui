@@ -18,7 +18,7 @@
 	<script type="text/javascript" src="../../../../bower_components/jquery-tmpl/jquery.tmpl.js"></script>
 	<script type="text/javascript" src="../../../../bower_components/jquery-ui/jquery-ui.js"></script>
 
-
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-ja.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
@@ -1025,6 +1025,50 @@
 					//$("#gridBA").igGrid("destroy");
 				}
 			});
+			//bug #237280 - Sorting indicator is visible after reseting sorting and hiding is applied
+			test("Test sorting indicator presence after hiding and sorting reset", function () {
+				var grid = $("<table id='test237280'></table>").appendTo("body");
+				grid.igGrid({
+					autoGenerateColumns: true,
+					width: "600px",
+					height: "200px",
+					defaultColumnWidth: "100px",
+					features: [
+						{
+							name: "Sorting",
+							mode: "multi",
+							modalDialogAnimationDuration: 0
+						},
+						{ name: "Hiding" }
+					],
+					dataSource: [
+						{ "ProductID": 1, "ProductGroup": "9001", "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+						{ "ProductID": 2, "ProductGroup": "9001", "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+						{ "ProductID": 3, "ProductGroup": "8010", "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" }
+					]
+				});
+				stop();
+				//sort ProductID column
+				grid.igGridSorting("sortColumn", "ProductID", "descending");
+				//hide ProductID colmn
+				grid.igGridHiding("hideColumn", 'ProductID', function () {
+					//open the multiple sorting dialog
+					grid.igGridSorting("openMultipleSortingDialog");
+					//reset sorting
+					$("#test237280_sorting_modalDialog_reset_button").click();
+					$("#test237280_multiplesorting_modalDialog_footer_buttonok").click();
+					//show ProductID column
+					grid.igGridHiding("showColumn", 'ProductID', function () {
+						ok($("#test237280_ProductID").attr("title") != $.ig.GridSorting.locale.sortedColumnTooltip.replace("${direction}", $.ig.GridSorting.locale.descending), "Product ID column is sorted descending");
+						ok(!($("#test237280_ProductID").hasClass("ui-iggrid-colheaderdesc")), "Product ID header has sorting styles applied");
+						ok(!($("#test237280_ProductID").hasClass("ui-iggrid-sortableheaderactive")), "Product ID header has sorting styles applied");
+						grid.find("tr").children("td[aria-describedby=test237280_ProductID]").each(function () {
+							ok(!($(this).hasClass("ui-iggrid-coldesc")), "Sorted column's cells have sorting styles applied");
+						});
+						start();
+					});
+				});
+			});
 			//bug #237553 - When unsort a column using click + Shift key - it is triggered event columnSorted
 			test("Test sorting events life cycle after unsorting column", function () {
 				var grid = $("<table id='test237553'></table>").appendTo("body");
@@ -1684,6 +1728,140 @@
 				equal(exprs[0].fieldName, "EmployeeID", "Only EmployeeID should be sorted.");
 
 				$(grid).igGrid("destroy").remove();
+			});
+
+			//bug 243305
+			test("Test if feature chooser state for sorted column is correct after the column is sorted, unsorted, sorted again and then another column is sorted.", function () {
+				var grid = $("<table></table>").attr("id", "grid_234305").appendTo(document.body);
+				grid.igGrid({
+					autoGenerateColumns: false,
+					featureChooserIconDisplay: "none",
+					columns: [{
+
+						headerText: "Employee ID",
+						key: "EmployeeID",
+						dataType: "number",
+						width: "35px"
+
+					}, {
+
+						headerText: "Custom",
+						key: "Custom",
+						dataType: "bool",
+						headerText: "Custom",
+						width: "135px"
+
+					}, {
+
+						headerText: "Enum",
+						key: "Enum",
+						dataType: "string",
+						width: "135px"
+					}, {
+
+						headerText: "SomeDate",
+						key: "SomeDate",
+						dataType: "date",
+						format: "dd MMM yyyy",
+						width: "135px"
+
+					}, {
+
+						headerText: "Title",
+						key: "Title",
+						dataType: "bool",
+						width: "135px"
+					}],
+					dataSouce: [],
+					features: [{
+						name: 'Sorting'
+					},
+						{
+							name: "Filtering",
+							type: "local",
+							mode: "advanced",
+						},
+						{
+							name: 'Hiding'
+						}]
+				});
+				//sort via FC
+				var col1 = $("#grid_234305_Custom");
+				col1.click();
+				var col1FCSortAsc = $("#grid_234305_featurechooser_dd_li_Custom_SortingAscending");
+				col1FCSortAsc.mousedown();
+
+				//unsort via FC
+				col1.click();
+				col1FCSortAsc.mousedown();
+
+				//sort again
+				col1.click();
+				col1FCSortAsc.mousedown();
+
+				//sort another column via FC
+				var col2 = $("#grid_234305_Enum");
+				col2.click();
+				var col2CSortAsc = $("#grid_234305_featurechooser_dd_li_Enum_SortingAscending");
+				col2CSortAsc.mousedown();
+
+				//verify state
+				ok(col2CSortAsc.attr("data-fc-selected") === "true" && col2CSortAsc.hasClass("item-selected"), "Feature Chooser element for newly sorted column should be selected.");
+
+				//open FC for first column
+				col1.click();
+
+				//verify state
+				ok(col1FCSortAsc.attr("data-fc-selected") === "false" && !col1FCSortAsc.hasClass("item-selected"), "Feature Chooser element for previously sorted column should not be selected.");
+				setTimeout(function () {
+					//there is a timeout before the drop-down closes/opens so wait before destroying the grid.
+					grid.igGrid("destroy").remove();
+				}, 200);
+			});
+
+			//242941
+			test("Test if multi-sort icon is rendered in FeatureChooser.", function () {
+				var grid = $("<table></table>").attr("id", "grid_242941").appendTo(document.body);
+				grid.igGrid({
+					dataSource: [],
+					primaryKey: "OrderID",
+					columns: [
+							{ headerText: "Order ID", key: "OrderID", dataType: "number", hidden: false },
+							{ headerText: "Ship Country", key: "ShipCountry", dataType: "string" },
+							{ headerText: "Order Date", key: "OrderDate", dataType: "date", format: "yyyy/MM/dd" },
+							{ headerText: "Unit Price", key: "UnitPrice", dataType: "string" },
+							{ headerText: "Discount", key: "Discount", dataType: "string" },
+							{ headerText: "Ship Name", key: "ShipName", dataType: "string" },
+							{ headerText: "Ship City", key: "ShipCity", dataType: "string" },
+							{ headerText: "Customer City", key: "City", dataType: "string" }
+					],
+					width: '95%',
+					height: '430px',
+					autofitLastColumn: false,
+					autoGenerateColumns: false,
+					responseDataKey: "results",
+					dataSourceType: "json",
+					features: [
+						{
+							name: "Sorting",
+							mode : "multi"
+						},
+						{
+							name: "Hiding"
+						}
+					]
+				});
+				//open fc
+				$("#grid_242941_featureChooser_headerButton_OrderID").mousedown();
+				var fcSorting = $("#grid_242941_featurechooser_dd_li_OrderID_MultipleSorting");
+				equal(fcSorting.length, 1, "FeatureChooser should contain Multi-sorting icon.");
+				//change language
+				grid.igGrid("option", "language", "ja");
+				//verify language changes
+				$("#grid_242941_featureChooser_headerButton_OrderID").mousedown();
+				fcText = $("#grid_242941_featurechooser_dd_li_OrderID_MultipleSorting").find("span.ui-iggrid-featurechooserddlistitemtext").text();
+				equal(fcText, $.ig.locale.ja.GridSorting.featureChooserText, "Verify text is changed.");
+				grid.igGrid("destroy").remove();
 			});
 
 			function CheckSorting(columnKey, isAsc) {

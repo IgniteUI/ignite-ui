@@ -25,17 +25,13 @@
 
 		// AMD. Register as an anonymous module.
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
-			"./infragistics.ui.grid.framework",
 			"./infragistics.ui.grid.featurechooser",
 			"./infragistics.ui.tree"
 		], factory );
 	} else {
 
 		// Browser globals
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {
@@ -5807,6 +5803,9 @@
 			if (this._renderRecordsForVirtRowCountHandler) {
 				this.grid._renderRecordsForVirtRowCount = this._renderRecordsForVirtRowCountHandler;
 			}
+			if (this._renderNewRowHandler) {
+				this.grid.renderNewRow = this._renderNewRowHandler;
+			}
 		},
 		_overrideFunctions: function () {
 			if (!this._getDataViewHandler) {
@@ -5817,6 +5816,11 @@
 				this._renderRecordsForVirtRowCountHandler =
 					$.proxy(this.grid._renderRecordsForVirtRowCount, this.grid);
 				this.grid._renderRecordsForVirtRowCount = $.proxy(this._renderRecordsForVirtRowCount, this);
+			}
+
+			if (!this._renderNewRowHandler) {
+				this._renderNewRowHandler =  $.proxy(this.grid.renderNewRow, this.grid);
+				this.grid.renderNewRow = $.proxy(this._renderNewRow, this);
 			}
 		},
 		_renderRecordsForVirtRowCount: function (ds, rowNumber) {
@@ -6226,5 +6230,5 @@
 		}
 	});
 	$.extend($.ui.igGridGroupBy, { version: "<build_number>" });
-	return $.ui.igGridGroupBy;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES

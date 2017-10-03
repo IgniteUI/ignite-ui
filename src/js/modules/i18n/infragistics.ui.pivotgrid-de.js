@@ -10,28 +10,27 @@
 /*global define */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( [], factory );
+		define( ["jquery"], factory );
 	} else {
-		factory();
+		return factory(jQuery);
 	}
 }
-(function () {
- 	$ = $ || {};
-    $.ig = $.ig || {};
+(function ($) {
+	$.ig = $.ig || {};
 	$.ig.PivotGrid = $.ig.PivotGrid || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.de = $.ig.locale.de || {};
 
     $.ig.locale.de.PivotGrid = {
-                filtersHeader: "Filterfelder hier ablegen",
-                measuresHeader: "Datenfelder hierher ziehen",
-                rowsHeader: "Zeilenfelder hierher ziehen",
-                columnsHeader: "Spaltenfelder hierher ziehen",
-                disabledFiltersHeader: "Filterfelder",
-                disabledMeasuresHeader: "Datenelemente",
-                disabledRowsHeader: "Zeilenfelder",
-                disabledColumnsHeader: "Spaltenfelder",
-                noSuchAxis: "Keine solche Achse"
+		filtersHeader: "Filterfelder hier ablegen",
+		measuresHeader: "Datenfelder hierher ziehen",
+		rowsHeader: "Zeilenfelder hierher ziehen",
+		columnsHeader: "Spaltenfelder hierher ziehen",
+		disabledFiltersHeader: "Filterfelder",
+		disabledMeasuresHeader: "Datenelemente",
+		disabledRowsHeader: "Zeilenfelder",
+		disabledColumnsHeader: "Spaltenfelder",
+		noSuchAxis: "Keine solche Achse"
      }
  
     $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.de.PivotGrid;

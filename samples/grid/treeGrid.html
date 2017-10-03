@@ -5,8 +5,7 @@
 	<title>Infragistics jQuery Tree Client Grid - Basic examples </title>
 	<script type="text/javascript" src="http://code.jquery.com/jquery-1.10.1.min.js"></script>
     <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.9.2/jquery-ui.min.js"></script>
-	<script type="text/javascript" src="http://localhost/modernizr.custom.js"></script>
-	
+
 	<!--CSS Debug-->
     <link type="text/css" href="../../../modules/igniteui/src/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
 	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" /> 
@@ -21,6 +20,7 @@
 
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/i18n/infragistics.dataSource-en.js"></script>
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-en.js"></script>
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.editors-en.js"></script>
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.validator-en.js"></script>
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.tree-en.js"></script>
@@ -29,9 +29,12 @@
 	
 	<!--JS Debug-->
     <script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
+    <script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
     <script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
+    <script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
     <script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
     <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
     <script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnmoving.js"></script>
@@ -51,8 +54,8 @@
 	
     <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.treeview.js"></script>
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.updating.js"></script>
 	
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
 	
@@ -145,15 +148,18 @@
 			});
 		}
 		$(document).ready(function () {
+			$.ig.util.isTouch = true;
 			// render grid with self-referencing DataSource
 			$("#treegrid1").igTreeGrid({
 				width: "800px",
 				height: "600px",
 				//initialDataBindDepth: 2,
-				hierarchicalDataSource: false,
+				//hierarchicalDataSource: false,
 				initialExpandDepth: 1,
 				dataSource: flatDS, //categoriesWithProducts,
 				dataSourceType: "json",
+				foreignKey: "PID",
+				primaryKey: "ID",
 				responseDataKey: 'Records',
 				autoGenerateColumns: false,
 				columns: [
@@ -161,7 +167,6 @@
 					{ headerText: "Name", key: "Name", width: "130px", dataType: "string" }
 					//{ headerText: "Tel", key: "Tel", width: "130px", dataType: "number" }
 				],
-				dataSourceLayoutKey: null,
 				renderExpandColumn: false
 			});
 			// render grid with hierarchical data source
@@ -182,7 +187,7 @@
 				autoGenerateLayouts: false,
 				key: "ID",
 				foreignKey: "PID",
-				dataSourceLayoutKey: "Products",
+				childDataKey: "Products",
 				childrenAsDataSourceInstances: false,
 				hierarchicalDataSource: true,
 				expandAllLayouts: true,
