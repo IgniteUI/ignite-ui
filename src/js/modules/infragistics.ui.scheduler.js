@@ -1869,9 +1869,10 @@
 				fromDate,
 				fromHours = this._options.appointmentDialogDefaultFromTimeHours,
 				toDate,
-				toHours = this._options.appointmentDialogDefaultToTimeHours,
 				toMinutes = new Date(selectedDate.getTime() +
-					this._options.appointmentHalfHourTimeRange).getMinutes();
+					this._options.appointmentHalfHourTimeRange).getMinutes(),
+				toHours = new Date(selectedDate.getTime() +
+					this._options.appointmentHalfHourTimeRange).getHours();
 
 			if (selectedDateHours === 0) {
 				fromHours = this._options.appointmentDialogDefaultFromTimeHours;
