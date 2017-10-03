@@ -46,6 +46,8 @@ namespace IgniteUI.SamplesBrowser.Application.Model
         {
             Config config = new Config();
             ResourceStrings resources = new ResourceStrings(config);
+            FileSystemHelper fileSystem = new FileSystemHelper(config);
+            AppUrlHelper pathHelper = new AppUrlHelper(fileSystem, resources);
 
             if (filterContext == null)
             {
@@ -76,15 +78,15 @@ namespace IgniteUI.SamplesBrowser.Application.Model
 
             if (this.Status == 404)
             {
-                errorViewModel = new Error404ViewModel(resources);
+                errorViewModel = new Error404ViewModel(pathHelper, resources);
             }
-            else if (config.IsLocalInstall && CheckForSqlException(filterContext.Exception, resources))
+            else if (config.IsLocalInstall && CheckForSqlException(filterContext.Exception, pathHelper, resources))
             {
-                errorViewModel = new SqlErrorViewModel(resources);
+                errorViewModel = new SqlErrorViewModel(pathHelper, resources);
             }
             else
             {
-                errorViewModel = new Error500ViewModel(resources);
+                errorViewModel = new Error500ViewModel(pathHelper, resources);
             }
 
             filterContext.Result = new ViewResult
@@ -100,7 +102,7 @@ namespace IgniteUI.SamplesBrowser.Application.Model
             filterContext.HttpContext.Response.TrySkipIisCustomErrors = true;
         }
 
-        private bool CheckForSqlException(Exception exception, IResourceStrings resources)
+        private bool CheckForSqlException(Exception exception, IAppUrlHelper pathHelper, IResourceStrings resources)
         {
             if (exception == null)
                 return false;
@@ -122,7 +124,7 @@ namespace IgniteUI.SamplesBrowser.Application.Model
                 {
                     content = sr.ReadToEnd();
                 }
-                if (content.Contains(new SqlErrorViewModel(resources).Heading))
+                if (content.Contains(new SqlErrorViewModel(pathHelper, resources).Heading))
                 {
                     return true;
                 }
@@ -130,7 +132,7 @@ namespace IgniteUI.SamplesBrowser.Application.Model
 
             if (exception.InnerException != null)
             {
-                return CheckForSqlException(exception.InnerException, resources);
+                return CheckForSqlException(exception.InnerException, pathHelper, resources);
             }
 
             return false;

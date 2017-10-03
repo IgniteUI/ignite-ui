@@ -9,13 +9,15 @@ using System.Web.Mvc;
 
 namespace IgniteUI.SamplesBrowser.Controllers
 {
-    public class ErrorController : Controller
-    {
+	public class ErrorController : Controller
+	{
 		public ActionResult NotFound()
 		{
 			Config config = new Config();
 			ResourceStrings resources = new ResourceStrings(config);
-			Error404ViewModel errorViewModel = new Error404ViewModel(resources);
+			FileSystemHelper fileSystem = new FileSystemHelper(config);
+			AppUrlHelper pathHelper = new AppUrlHelper(fileSystem, resources);
+			Error404ViewModel errorViewModel = new Error404ViewModel(pathHelper, resources);
 			return new ViewResult
 			{
 				ViewName = "Error",
@@ -23,21 +25,21 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			};
 		}
 
-        public ActionResult HttpError404()
-        {
-            return View("NotFound");
-        }
-        public ActionResult HttpError500()
-        {
-            return View("ServerError");
-        }        
+		public ActionResult HttpError404()
+		{
+			return View("NotFound");
+		}
+		public ActionResult HttpError500()
+		{
+			return View("ServerError");
+		}        
 
-        // Shhh .. secret test method .. ooOOooOooOOOooohhhhhhhh
-        public ActionResult ThrowError()
-        {
-            throw new NotImplementedException("Pew ^ Pew");
-        }
+		// Shhh .. secret test method .. ooOOooOooOOOooohhhhhhhh
+		public ActionResult ThrowError()
+		{
+			throw new NotImplementedException("Pew ^ Pew");
+		}
 
 
-    }
+	}
 }
