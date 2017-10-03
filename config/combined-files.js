@@ -548,7 +548,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "/dist/RELEASE/js/en/infragistics.excel-bundled.js",
+            dest: "./dist/RELEASE/js/en/infragistics.excel-bundled.js",
             src: excelBundle("./dist/RELEASE/debug")
         },
         spreadsheet: {
@@ -712,7 +712,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "/dist/RELEASE/js/ja/infragistics.excel-bundled.js",
+            dest: "./dist/RELEASE/js/ja/infragistics.excel-bundled.js",
             src: excelBundle("./dist/RELEASE/debug")
         },
         spreadsheetja: {
@@ -879,7 +879,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "/dist/TRIAL/js/en/infragistics.excel-bundled.js",
+            dest: "./dist/TRIAL/js/en/infragistics.excel-bundled.js",
             src: excelBundle("./dist/RELEASE/debug")
         },
         spreadsheetTrialEn: {
@@ -1046,7 +1046,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "/dist/TRIAL/js/ja/infragistics.excel-bundled.js",
+            dest: "./dist/TRIAL/js/ja/infragistics.excel-bundled.js",
             src: excelBundle("./dist/RELEASE/debug")
         },
         spreadsheetTrialJa: {
