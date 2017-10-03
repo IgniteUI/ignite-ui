@@ -1,0 +1,833 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igShapeChart" version="17.2.20172.23">
+  <overview>
+    <en>
+      <description>
+      </description>
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+	<ja>
+      <description>
+      </description>
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_datasource.js</dependency>
+    <dependency>infragistics.dv_dataseriesadapter.js</dependency>
+    <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+    <dependency>infragistics.datachart_core.js</dependency>
+    <dependency>infragistics.datachart_categorycore.js</dependency>
+    <dependency>infragistics.dvcommonwidget.js</dependency>
+    <dependency>infragistics.ui.basechart.js</dependency>
+    <dependency>infragistics.datachart_category.js</dependency>
+    <dependency>infragistics.shapechart.js</dependency>
+  </dependencies>
+  <options>
+    <option name="bottomMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the bottom margin around the chart content.</en>
+		<ja>Gets or sets the bottom margin around the chart content.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="chartType" type="enumeration" defValue="null">
+      <choices>
+        <choice name="auto" type="string">
+          <description>
+            <en>Specifies automatic selection of chart type based on suggestion from internal Data Adapter.</en>
+			<ja>Specifies automatic selection of chart type based on suggestion from internal Data Adapter.</ja>
+          </description>
+        </choice>
+        <choice name="point" type="string">
+          <description>
+            <en>Specifies point chart with small markers at X/Y data.</en>
+			<ja>Specifies point chart with small markers at X/Y data.</ja>
+          </description>
+        </choice>
+        <choice name="line" type="string">
+          <description>
+            <en>Specifies line chart with small markers at X/Y data and connected with lines.</en>
+			<ja>Specifies line chart with small markers at X/Y data and connected with lines.</ja>
+          </description>
+        </choice>
+        <choice name="spline" type="string">
+          <description>
+            <en>Specifies spline chart with small markers at X/Y data and connected with splines.</en>
+			<ja>Specifies spline chart with small markers at X/Y data and connected with splines.</ja>
+          </description>
+        </choice>
+        <choice name="bubble" type="string">
+          <description>
+            <en>Specifies bubble chart with proportional markers at X/Y data.</en>
+			<ja>Specifies bubble chart with proportional markers at X/Y data.</ja>
+          </description>
+        </choice>
+        <choice name="highDensity" type="string">
+          <description>
+            <en>Specifies high density chart with colored bitmap pixels at X/Y data based on density of nearby points.</en>
+			<ja>Specifies high density chart with colored bitmap pixels at X/Y data based on density of nearby points.</ja>
+          </description>
+        </choice>
+        <choice name="area" type="string">
+          <description>
+            <en>Specifies area chart with colored surface based on a triangulation of X/Y data with numeric values assigned to each point.</en>
+			<ja>Specifies area chart with colored surface based on a triangulation of X/Y data with numeric values assigned to each point.</ja>
+          </description>
+        </choice>
+        <choice name="contour" type="string">
+          <description>
+            <en>Specifies area chart with colored lines based on a triangulation of X/Y data with numeric values assigned to each point.</en>
+			<ja>Specifies area chart with colored lines based on a triangulation of X/Y data with numeric values assigned to each point.</ja>
+          </description>
+        </choice>
+        <choice name="polygon" type="string">
+          <description>
+            <en>Specifies polygon chart with polygons defined by X/Y data.</en>
+			<ja>Specifies polygon chart with polygons defined by X/Y data.</ja>
+          </description>
+        </choice>
+        <choice name="polyline" type="string">
+          <description>
+            <en>Specifies polyline chart with polylines defined by X/Y data.</en>
+			<ja>Specifies polyline chart with polylines defined by X/Y data.</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the type of chart series to generate from the data.</en>
+		<ja>Gets or sets the type of chart series to generate from the data.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="createWrappedTooltip" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dataSource" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Gets sets a valid data source.<![CDATA[<br/>]]>				That can be instance of array or primitives, array of objects, instance of $.ig.DataSource, or any other data accepted by $.ig.DataSource.<![CDATA[<br/>]]>				Note: if it is set to string and "dataSourceType" option is not set, then $.ig.JSONPDataSource is used.</en>
+		<ja>Gets sets a valid data source.<![CDATA[<br/>]]>				That can be instance of array or primitives, array of objects, instance of $.ig.DataSource, or any other data accepted by $.ig.DataSource.<![CDATA[<br/>]]>				Note: if it is set to string and "dataSourceType" option is not set, then $.ig.JSONPDataSource is used.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dataSourceType" type="string" defValue="null" inherited="true">
+      <description>
+        <en>Gets sets data source type (such as "json", "xml", etc). Please refer to the documentation of $.ig.DataSource and its type property.</en>
+		<ja>Gets sets data source type (such as "json", "xml", etc). Please refer to the documentation of $.ig.DataSource and its type property.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dataSourceUrl" type="string" defValue="null" inherited="true">
+      <description>
+        <en>Gets sets url which is used for sending JSON on request for remote data.</en>
+		<ja>Gets sets url which is used for sending JSON on request for remote data.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="height" type="number" defValue="null" inherited="true">
+      <description>
+        <en>The height of the chart.</en>
+		<ja>The height of the chart.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="leftMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the left margin of the chart content.</en>
+		<ja>Gets or sets the left margin of the chart content.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="maxRecCount" type="number" defValue="0" inherited="true">
+      <description>
+        <en>Gets sets maximum number of displayed records in chart.</en>
+		<ja>Gets sets maximum number of displayed records in chart.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="responseDataKey" type="string" defValue="null" inherited="true">
+      <description>
+        <en>See $.ig.DataSource. This is basically the property in the responses where data records are held, if the response is wrapped.</en>
+		<ja>See $.ig.DataSource. This is basically the property in the responses where data records are held, if the response is wrapped.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
+      <description>
+        <en>See $.ig.DataSource. property in the response specifying the total number of records on the server.</en>
+		<ja>See $.ig.DataSource. property in the response specifying the total number of records on the server.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="rightMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the right margin of the chart content.</en>
+		<ja>Gets or sets the right margin of the chart content.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="subtitleBottomMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the bottom margin of chart subtitle.</en>
+		<ja>Gets or sets the bottom margin of chart subtitle.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="subtitleLeftMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the left margin of chart subtitle.</en>
+		<ja>Gets or sets the left margin of chart subtitle.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="subtitleRightMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the right margin of chart subtitle.</en>
+		<ja>Gets or sets the right margin of chart subtitle.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="subtitleTextColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets color of chart subtitle.</en>
+		<ja>Gets or sets color of chart subtitle.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="subtitleTextStyle" type="string" defValue="null">
+      <description>
+        <en>Gets or sets CSS font property for the chart subtitle.</en>
+		<ja>Gets or sets CSS font property for the chart subtitle.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="subtitleTopMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the top margin of chart subtitle.</en>
+		<ja>Gets or sets the top margin of chart subtitle.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="titleBottomMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the bottom margin of chart title.</en>
+		<ja>Gets or sets the bottom margin of chart title.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="titleLeftMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the left margin of chart title.</en>
+		<ja>Gets or sets the left margin of chart title.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="titleRightMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the right margin of chart title.</en>
+		<ja>Gets or sets the right margin of chart title.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="titleTextColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets color of chart title.</en>
+		<ja>Gets or sets color of chart title.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="titleTextStyle" type="string" defValue="null">
+      <description>
+        <en>Gets or sets CSS font property for the chart title.</en>
+		<ja>Gets or sets CSS font property for the chart title.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="titleTopMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the top margin of chart title.</en>
+		<ja>Gets or sets the top margin of chart title.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="tooltipTemplate" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the id of a template element to use for tooltips, or markup representing the tooltip template.</en>
+		<ja>Gets or sets the id of a template element to use for tooltips, or markup representing the tooltip template.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="tooltipTemplates" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="topMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the top margin of the chart content.</en>
+		<ja>Gets or sets the top margin of the chart content.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="transitionDuration" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the duration used for animating series plots when the data is changing.</en>
+		<ja>Gets or sets the duration used for animating series plots when the data is changing.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="transitionEasingFunction" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the easing function used for animating series plots when the data is changing.<![CDATA[<br/>]]>	This can be set to one of the known values "linear" or "cubic," or it can be set to an easing function which takes a single numeric parameter and returns a number.</en>
+		<ja>Gets or sets the easing function used for animating series plots when the data is changing.<![CDATA[<br/>]]>	This can be set to one of the known values "linear" or "cubic," or it can be set to an easing function which takes a single numeric parameter and returns a number.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="widget" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="width" type="number" defValue="null" inherited="true">
+      <description>
+        <en>The width of the chart.</en>
+		<ja>The width of the chart.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisExtent" type="number" defValue="">
+      <description>
+        <en>Gets or sets the distance between the X-axis and the bottom of the chart.</en>
+		<ja>Gets or sets the distance between the X-axis and the bottom of the chart.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisFormatLabel" type="object" defValue="null">
+      <description>
+        <en>Gets or sets function which takes an context object and returns a formatted label for the X-axis.</en>
+		<ja>Gets or sets function which takes an context object and returns a formatted label for the X-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelBottomMargin" type="number" defValue="5">
+      <description>
+        <en>Gets or sets the bottom margin of labels on the X-axis.</en>
+		<ja>Gets or sets the bottom margin of labels on the X-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelLeftMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the left margin of labels on the X-axis.</en>
+		<ja>Gets or sets the left margin of labels on the X-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelRightMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the right margin of labels on the X-axis.</en>
+		<ja>Gets or sets the right margin of labels on the X-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelTextColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets color of labels on the X-axis.</en>
+		<ja>Gets or sets color of labels on the X-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelTextStyle" type="string" defValue="null">
+      <description>
+        <en>Gets or sets CSS font property for labels on X-axis.</en>
+		<ja>Gets or sets CSS font property for labels on X-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelTopMargin" type="number" defValue="5">
+      <description>
+        <en>Gets or sets the top margin of labels on the X-axis.</en>
+		<ja>Gets or sets the top margin of labels on the X-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleBottomMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the bottom margin of a title on the X-axis.</en>
+		<ja>Gets or sets the bottom margin of a title on the X-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleLeftMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the left margin of a title on the X-axis.</en>
+		<ja>Gets or sets the left margin of a title on the X-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the margin around a title on the X-axis.</en>
+		<ja>Gets or sets the margin around a title on the X-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleRightMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the right margin of a title on the X-axis.</en>
+		<ja>Gets or sets the right margin of a title on the X-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleTextColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets color of title on the X-axis.</en>
+		<ja>Gets or sets color of title on the X-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleTextStyle" type="string" defValue="null">
+      <description>
+        <en>Gets or sets CSS font property for title on X-axis.</en>
+		<ja>Gets or sets CSS font property for title on X-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleTopMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the top margin of a title on the X-axis.</en>
+		<ja>Gets or sets the top margin of a title on the X-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisExtent" type="number" defValue="">
+      <description>
+        <en>Gets or sets the distance between the Y-axis and the left edge of the chart.</en>
+		<ja>Gets or sets the distance between the Y-axis and the left edge of the chart.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisFormatLabel" type="object" defValue="null">
+      <description>
+        <en>Gets or sets function which takes a context object and returns a formatted label for the Y-axis.</en>
+		<ja>Gets or sets function which takes a context object and returns a formatted label for the Y-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelBottomMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the bottom margin of labels on the Y-axis.</en>
+		<ja>Gets or sets the bottom margin of labels on the Y-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelLeftMargin" type="number" defValue="5">
+      <description>
+        <en>Gets or sets the left margin of labels on the Y-axis.</en>
+		<ja>Gets or sets the left margin of labels on the Y-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelRightMargin" type="number" defValue="5">
+      <description>
+        <en>Gets or sets the right margin of labels on the Y-axis.</en>
+		<ja>Gets or sets the right margin of labels on the Y-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelTextColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets color of labels on the Y-axis.</en>
+		<ja>Gets or sets color of labels on the Y-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelTextStyle" type="string" defValue="null">
+      <description>
+        <en>Gets or sets CSS font property for labels on Y-axis.</en>
+		<ja>Gets or sets CSS font property for labels on Y-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelTopMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the top margin of labels on the Y-axis.</en>
+		<ja>Gets or sets the top margin of labels on the Y-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisMaximumValue" type="number" defValue="">
+      <description>
+        <en>Gets or sets the data value corresponding to the maximum value of the Y-axis.</en>
+		<ja>Gets or sets the data value corresponding to the maximum value of the Y-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisMinimumValue" type="number" defValue="">
+      <description>
+        <en>Gets or sets the data value corresponding to the minimum value of the Y-axis.</en>
+		<ja>Gets or sets the data value corresponding to the minimum value of the Y-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleBottomMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the bottom margin of a title on the Y-axis.</en>
+		<ja>Gets or sets the bottom margin of a title on the Y-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleLeftMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the left margin of a title on the Y-axis.</en>
+		<ja>Gets or sets the left margin of a title on the Y-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the margin around a title on the Y-axis.</en>
+		<ja>Gets or sets the margin around a title on the Y-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleRightMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the right margin of a title on the Y-axis.</en>
+		<ja>Gets or sets the right margin of a title on the Y-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleTextColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets color of title on the Y-axis.</en>
+		<ja>Gets or sets color of title on the Y-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleTextStyle" type="string" defValue="null">
+      <description>
+        <en>Gets or sets CSS font property for title on Y-axis.</en>
+		<ja>Gets or sets CSS font property for title on Y-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleTopMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the top margin of a title on the Y-axis.</en>
+		<ja>Gets or sets the top margin of a title on the Y-axis.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="dataBinding" cancel="true" inherited="true">
+      <description>
+        <en>Event which is raised before data binding.<![CDATA[<br/>]]>				Return false in order to cancel data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</en>
+		<ja>Event which is raised before data binding.<![CDATA[<br/>]]>				Return false in order to cancel data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="dataBound" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised after data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.data to obtain reference to array actual data which is displayed by chart.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</en>
+		<ja>Event which is raised after data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.data to obtain reference to array actual data which is displayed by chart.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="hideTooltip" cancel="true" inherited="true">
+      <description>
+        <en>Event which is raised before tooltip is hidden.<![CDATA[<br/>]]>				Return false in order to cancel hiding and keep tooltip visible.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</en>
+		<ja>Event which is raised before tooltip is hidden.<![CDATA[<br/>]]>				Return false in order to cancel hiding and keep tooltip visible.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="updateTooltip" cancel="true" inherited="true">
+      <description>
+        <en>Event which is raised before tooltip is updated.<![CDATA[<br/>]]>				Return false in order to cancel updating and hide tooltip.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.<![CDATA[<br/>]]>				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</en>
+		<ja>Event which is raised before tooltip is updated.<![CDATA[<br/>]]>				Return false in order to cancel updating and hide tooltip.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.<![CDATA[<br/>]]>				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="chart" value="ui-category ui-corner-all ui-widget-content ui-shapechart-container">
+      <en>Get the class applied to main element: ui-category ui-corner-all ui-widget-content.</en>
+	  <ja>Get the class applied to main element: ui-category ui-corner-all ui-widget-content.</ja>
+    </class>
+    <class name="tooltip" value="ui-category-tooltip ui-widget-content ui-corner-all">
+      <en>Get the class applied to the tooltip element: ui-category-tooltip ui-widget-content ui-corner-all.</en>
+	  <ja>Get the class applied to the tooltip element: ui-category-tooltip ui-widget-content ui-corner-all.</ja>
+    </class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">
+      <en>Get the class applied to main element, shown when the chart is opened in a non HTML5 compatible browser.</en>
+	  <ja>Get the class applied to main element, shown when the chart is opened in a non HTML5 compatible browser.</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="addItem" inherited="true">
+      <description>
+        <en>Adds a new item to the data source and notifies the chart.</en>
+		<ja>Adds a new item to the data source and notifies the chart.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">
+        <en>				The item that we want to add to the data source.</en>
+		<ja>				The item that we want to add to the data source.</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+		<ja>				Returns a reference to this chart.</ja>
+      </returns>
+    </method>
+    <method name="chart" inherited="true">
+      <description>
+        <en>Get reference to chart object.</en>
+		<ja>Get reference to chart object.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">
+        <en>				Returns reference to chart.</en>
+		<ja>				Returns reference to chart.</ja>
+      </returns>
+    </method>
+    <method name="dataBind" inherited="true">
+      <description>
+        <en>Binds data to the chart.</en>
+		<ja>Binds data to the chart.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>
+        <en>
+        </en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="exportVisualData">
+      <description>
+        <en>
+        </en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="findIndexOfItem" inherited="true">
+      <description>
+        <en>Find index of item within actual data used by chart.</en>
+		<ja>Find index of item within actual data used by chart.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">
+        <en>				The reference to item.</en>
+		<ja>				The reference to item.</ja>
+      </param>
+      <returns returnType="number">
+        <en>				Returns -1 or index of item.</en>
+		<ja>				Returns -1 or index of item.</ja>
+      </returns>
+    </method>
+    <method name="flush" inherited="true">
+      <description>
+        <en>Forces any pending deferred work to render on the chart before continuing.</en>
+		<ja>Forces any pending deferred work to render on the chart before continuing.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getData" inherited="true">
+      <description>
+        <en>Get reference of actual data used by chart.</en>
+		<ja>Get reference of actual data used by chart.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">
+        <en>				Returns null or reference to data.</en>
+		<ja>				Returns null or reference to data.</ja>
+      </returns>
+    </method>
+    <method name="getDataItem" inherited="true">
+      <description>
+        <en>Get item within actual data used by chart. That is similar to this.getData()[ index ].</en>
+		<ja>Get item within actual data used by chart. That is similar to this.getData()[ index ].</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="object" optional="false">
+        <en>				Index of data item.</en>
+		<ja>				Index of data item.</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns null or reference to data item.</en>
+		<ja>				Returns null or reference to data item.</ja>
+      </returns>
+    </method>
+    <method name="id">
+      <description>
+        <en>
+        </en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="insertItem" inherited="true">
+      <description>
+        <en>Inserts a new item to the data source and notifies the chart.</en>
+		<ja>Inserts a new item to the data source and notifies the chart.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">
+        <en>				the new item that we want to insert in the data source.</en>
+		<ja>				the new item that we want to insert in the data source.</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the data source where the new item will be inserted.</en>
+		<ja>				The index in the data source where the new item will be inserted.</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+		<ja>				Returns a reference to this chart.</ja>
+      </returns>
+    </method>
+    <method name="notifyClearItems" inherited="true">
+      <description>
+        <en>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</en>
+		<ja>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">
+        <en>				The data source in which the change happened.</en>
+		<ja>				The data source in which the change happened.</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+		<ja>				Returns a reference to this chart.</ja>
+      </returns>
+    </method>
+    <method name="notifyInsertItem" inherited="true">
+      <description>
+        <en>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</en>
+		<ja>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">
+        <en>				The data source in which the change happened.</en>
+		<ja>				The data source in which the change happened.</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the items source where the new item has been inserted.</en>
+		<ja>				The index in the items source where the new item has been inserted.</ja>
+      </param>
+      <param name="newItem" type="object" optional="false">
+        <en>				the new item that has been set in the collection.</en>
+		<ja>				the new item that has been set in the collection.</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+		<ja>				Returns a reference to this chart.</ja>
+      </returns>
+    </method>
+    <method name="notifyRemoveItem" inherited="true">
+      <description>
+        <en>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</en>
+		<ja>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">
+        <en>				The data source in which the change happened.</en>
+		<ja>				The data source in which the change happened.</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the items source from where the old item has been removed.</en>
+		<ja>				The index in the items source from where the old item has been removed.</ja>
+      </param>
+      <param name="oldItem" type="object" optional="false">
+        <en>				the old item that has been removed from the collection.</en>
+		<ja>				the old item that has been removed from the collection.</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+		<ja>				Returns a reference to this chart.</ja>
+      </returns>
+    </method>
+    <method name="notifySetItem" inherited="true">
+      <description>
+        <en>Notifies the chart that an item has been set in an associated data source.</en>
+		<ja>Notifies the chart that an item has been set in an associated data source.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">
+        <en>				The data source in which the change happened.</en>
+		<ja>				The data source in which the change happened.</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the items source that has been changed.</en>
+		<ja>				The index in the items source that has been changed.</ja>
+      </param>
+      <param name="newItem" type="object" optional="false">
+        <en>				the new item that has been set in the collection.</en>
+		<ja>				the new item that has been set in the collection.</ja>
+      </param>
+      <param name="oldItem" type="object" optional="false">
+        <en>				the old item that has been overwritten in the collection.</en>
+		<ja>				the old item that has been overwritten in the collection.</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+		<ja>				Returns a reference to this chart.</ja>
+      </returns>
+    </method>
+    <method name="removeItem" inherited="true">
+      <description>
+        <en>Deletes an item from the data source and notifies the chart.</en>
+		<ja>Deletes an item from the data source and notifies the chart.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the data source from where the item will be been removed.</en>
+		<ja>				The index in the data source from where the item will be been removed.</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+		<ja>				Returns a reference to this chart.</ja>
+      </returns>
+    </method>
+    <method name="setItem" inherited="true">
+      <description>
+        <en>Updates an item in the data source and notifies the chart.</en>
+		<ja>Updates an item in the data source and notifies the chart.</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>				The index of the item in the data source that we want to change.</en>
+		<ja>				The index of the item in the data source that we want to change.</ja>
+      </param>
+      <param name="item" type="object" optional="false">
+        <en>				The new item object that will be set in the data source.</en>
+		<ja>				The new item object that will be set in the data source.</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+		<ja>				Returns a reference to this chart.</ja>
+      </returns>
+    </method>
+  </methods>
+</widget>

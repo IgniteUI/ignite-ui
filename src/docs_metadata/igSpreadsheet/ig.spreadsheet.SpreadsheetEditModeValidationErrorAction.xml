@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.spreadsheet.SpreadsheetEditModeValidationErrorAction" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Enumeration used to identify how the validation error event should be handled.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+	<ja>
+      <description>Enumeration used to identify how the validation error event should be handled.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_web.js</dependency>
+    <dependency>infragistics.xml.js</dependency>
+    <dependency>infragistics.dv_interactivity.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.documents.core_openxml.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+    <dependency>infragistics.excel_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.undo.js</dependency>
+  </dependencies>
+  <options>
+    <option name="acceptChange" type="ig.spreadsheet.SpreadsheetEditModeValidationErrorAction" isStatic="true" defValue="3">
+      <description>
+        <en>Exits edit mode keeping the new value.</en>
+		<ja>Exits edit mode keeping the new value.</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="revertChange" type="ig.spreadsheet.SpreadsheetEditModeValidationErrorAction" isStatic="true" defValue="2">
+      <description>
+        <en>Exits edit mode but reverts to the previous value similar to what happens when the end user chooses Cancel from the displayed dialog.</en>
+		<ja>Exits edit mode but reverts to the previous value similar to what happens when the end user chooses Cancel from the displayed dialog.</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="showPrompt" type="ig.spreadsheet.SpreadsheetEditModeValidationErrorAction" isStatic="true" defValue="0">
+      <description>
+        <en><![CDATA[Displays a dialog to the end user to determine the action to be taken. The options displayed will depend on the ErrorStyle of the <a href="ig.excel.DataValidationRule.html#methods:errorStyle">DataValidationRule.errorStyle</a>]]></en>
+		<ja><![CDATA[Displays a dialog to the end user to determine the action to be taken. The options displayed will depend on the ErrorStyle of the <a href="ig.excel.DataValidationRule.html#methods:errorStyle">DataValidationRule.errorStyle</a>]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="stayInEditMode" type="ig.spreadsheet.SpreadsheetEditModeValidationErrorAction" isStatic="true" defValue="1">
+      <description>
+        <en>Keeps the cell in edit mode with the invalid value.</en>
+		<ja>Keeps the cell in edit mode with the invalid value.</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

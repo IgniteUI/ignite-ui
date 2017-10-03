@@ -32,9 +32,10 @@
     <dependency>infragistics.ext_text.js</dependency>
     <dependency>infragistics.ext_web.js</dependency>
     <dependency>infragistics.xml.js</dependency>
+	<dependency>infragistics.dv_interactivity.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.documents.core_core.js</dependency>
     <dependency>infragistics.documents.core_openxml.js</dependency>
-    <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.excel_core.js</dependency>
     <dependency>infragistics.ext_ui.js</dependency>
@@ -440,6 +441,24 @@
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
+	<option name="enterEditMode" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="73">
+      <description>
+        <en>Starts in place editing of the activeCell starting with the current value</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="enterEditModeAndClearValue" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="74">
+      <description>
+        <en>Starts in place editing of the activeCell starting with an empty value</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
     <option name="enterEndMode" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="36">
       <description>
         <en>Changes the isInEndMode to true</en>
@@ -451,6 +470,42 @@
       <description>
         <en>The cell adjacent to the active cell in the direction indicated by the enterKeyNavigationDirection should be activated.</en>
         <ja>enterKeyNavigationDirection に指定された方向のアクティブ セルに隣接しているセルをアクティブ化する必要があります。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+	<option name="exitEditModeAndCreateArrayFormula" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="77">
+      <description>
+        <en>Ends edit mode of the activeCell and updates all the cells within the selection with an array formula from current edit value.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="exitEditModeAndDiscardChanges" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="78">
+      <description>
+        <en>Ends edit mode of the activeCell and discards any changes made while editing.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="exitEditModeAndUpdateActiveCell" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="75">
+      <description>
+        <en>Ends edit mode of the activeCell and updates the active cell's value based on the current edit value.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="exitEditModeAndUpdateSelectedCells" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="76">
+      <description>
+        <en>Ends edit mode of the activeCell and updates all the cells within the selection with the cell's value based on the current edit value.</en>
+        <ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
@@ -1074,6 +1129,15 @@
       <description>
         <en>Changes the bold state of the cell format of the current selection based on the bold state of the active cell.</en>
         <ja>アクティブ セルの太字状態に基づき現在の選択範囲のセル書式の太字状態を変更します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+	<option name="toggleCellEditMode" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="151">
+      <description>
+        <en>Used while in edit mode to change the cellEditMode and switch between the modes that control how the arrow keys are handled.</en>
+        <ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
