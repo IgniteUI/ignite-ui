@@ -19,8 +19,8 @@
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ru = $.ig.locale.ru || {};
 	
-	$.ig.Scheduler = $.ig.Scheduler || {};
-	$.ig.locale.ru.Scheduler = {
+	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
+	$.ig.locale.ru.SchedulerLocale = {
 		tag: "ru-RU", // DO NOT TRANSLATE
 		agenda: "Деловой календарь",
 		month: "Месяц",
@@ -59,6 +59,6 @@
 		dateRecurrenceFrequencyMonthly: "Monthly",
 		dateRecurrenceFrequencyYearly: "Yearly"
 	};
-	$.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.ru.Scheduler;
+	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.ru.SchedulerLocale;
 	return $.ig.locale.ru;
 }));// REMOVE_FROM_COMBINED_FILES
