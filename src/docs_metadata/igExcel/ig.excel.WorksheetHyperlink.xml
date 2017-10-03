@@ -35,6 +35,13 @@
   <dependencies>
     <dependency>jquery-1.4.4.js</dependency>
     <dependency>infragistics.util.js</dependency>
+	<dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
   </dependencies>
   <options />
   <methods>
@@ -410,10 +417,6 @@
           <en><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></en>
           <ja><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></ja>
         </exception>
-        <exception name="ig.ArgumentNullException">
-          <en>Occurs when the value assigned is null.</en>
-          <ja>割り当てられた値が null の場合に発生します。</ja>
-        </exception>
         <exception name="ig.ArgumentException">
           <en>Occurs when the value assigned is not a string, WorksheetCell, WorksheetRegion, or NamedReference instance.</en>
           <ja>割り当てられた値が文字列、WorksheetCell、WorksheetRegion、または NamedReference のインスタンスではない場合に発生します。</ja>
@@ -447,10 +450,6 @@
         <exception name="ig.InvalidOperationException">
           <en><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></en>
           <ja><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></ja>
-        </exception>
-        <exception name="ig.ArgumentNullException">
-          <en>Occurs when the value assigned is null.</en>
-          <ja>割り当てられた値が null の場合に発生します。</ja>
         </exception>
         <exception name="ig.ArgumentException">
           <en>Occurs when the value assigned is not a string, WorksheetCell, WorksheetRegion, or NamedReference instance.</en>
@@ -489,10 +488,6 @@
           <en><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></en>
           <ja><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></ja>
         </exception>
-        <exception name="ig.ArgumentNullException">
-          <en>Occurs when the value assigned is null.</en>
-          <ja>割り当てられた値が null の場合に発生します。</ja>
-        </exception>
         <exception name="ig.ArgumentException">
           <en>Occurs when the specified value is longer than 256 characters.</en>
           <ja>指定した値が 256 文字よりも長い場合に発生します。</ja>
@@ -517,10 +512,6 @@
         <exception name="ig.InvalidOperationException">
           <en><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></en>
           <ja><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></ja>
-        </exception>
-        <exception name="ig.ArgumentNullException">
-          <en>Occurs when the value assigned is null.</en>
-          <ja>割り当てられた値が null の場合に発生します。</ja>
         </exception>
         <exception name="ig.ArgumentException">
           <en>Occurs when the specified value is longer than 256 characters.</en>
@@ -549,10 +540,6 @@
           <en><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></en>
           <ja><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></ja>
         </exception>
-        <exception name="ig.ArgumentNullException">
-          <en>Occurs when the value assigned is null.</en>
-          <ja>割り当てられた値が null の場合に発生します。</ja>
-        </exception>
         <exception name="ig.ArgumentException">
           <en>Occurs when the value assigned is a cell which is not from the same workbook as the owning workbook of the hyperlink.</en>
           <ja>割り当てられた値がハイパーリンクの所有するワークブックと同じワークブックからのセルではない場合に発生します。</ja>
@@ -575,10 +562,6 @@
         <exception name="ig.InvalidOperationException">
           <en><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></en>
           <ja><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></ja>
-        </exception>
-        <exception name="ig.ArgumentNullException">
-          <en>Occurs when the value assigned is null.</en>
-          <ja>割り当てられた値が null の場合に発生します。</ja>
         </exception>
         <exception name="ig.ArgumentException">
           <en>Occurs when the value assigned is a cell which is not from the same workbook as the owning workbook of the hyperlink.</en>
@@ -607,10 +590,6 @@
           <en><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></en>
           <ja><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></ja>
         </exception>
-        <exception name="ig.ArgumentNullException">
-          <en>Occurs when the value assigned is null.</en>
-          <ja>割り当てられた値が null の場合に発生します。</ja>
-        </exception>
         <exception name="ig.ArgumentException">
           <en>Occurs when the value assigned is a named reference which is not from the same workbook as the owning workbook of the hyperlink.</en>
           <ja>割り当てられた値がハイパーリンクの所有するワークブックと同じワークブックからの名前付き参照ではない場合に発生します。</ja>
@@ -633,10 +612,6 @@
         <exception name="ig.InvalidOperationException">
           <en><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></en>
           <ja><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></ja>
-        </exception>
-        <exception name="ig.ArgumentNullException">
-          <en>Occurs when the value assigned is null.</en>
-          <ja>割り当てられた値が null の場合に発生します。</ja>
         </exception>
         <exception name="ig.ArgumentException">
           <en>Occurs when the value assigned is a named reference which is not from the same workbook as the owning workbook of the hyperlink.</en>
@@ -665,10 +640,6 @@
           <en><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></en>
           <ja><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></ja>
         </exception>
-        <exception name="ig.ArgumentNullException">
-          <en>Occurs when the value assigned is null.</en>
-          <ja>割り当てられた値が null の場合に発生します。</ja>
-        </exception>
         <exception name="ig.ArgumentException">
           <en>Occurs when the value assigned is a region which is not from the same workbook as the owning workbook of the hyperlink.</en>
           <ja>割り当てられた値がハイパーリンクの所有するワークブックと同じワークブックからの領域ではない場合に発生します。</ja>
@@ -691,10 +662,6 @@
         <exception name="ig.InvalidOperationException">
           <en><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></en>
           <ja><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></ja>
-        </exception>
-        <exception name="ig.ArgumentNullException">
-          <en>Occurs when the value assigned is null.</en>
-          <ja>割り当てられた値が null の場合に発生します。</ja>
         </exception>
         <exception name="ig.ArgumentException">
           <en>Occurs when the value assigned is a region which is not from the same workbook as the owning workbook of the hyperlink.</en>

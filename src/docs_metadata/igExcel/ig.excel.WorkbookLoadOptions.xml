@@ -31,6 +31,13 @@
   <dependencies>
     <dependency>jquery-1.4.4.js</dependency>
     <dependency>infragistics.util.js</dependency>
+	<dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
   </dependencies>
   <options />
   <methods>
@@ -40,6 +47,139 @@
         <ja><![CDATA[新しい <a href="ig.excel.WorkbookLoadOptions.html">WorkbookLoadOptions</a> インスタンスを作成します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+	<method name="autoResumeCalculations" overloadId="0">
+      <description>
+        <en><![CDATA[Returns a boolean indicating whether the Workbook will automatically call its <a href="ig.excel.Workbook.html#methods:resumeCalculations">Workbook.resumeCalculations</a> methods before the Load method returns.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[When the Load method starts the <a href="ig.excel.Workbook.html#methods:suspendCalculations">Workbook.suspendCalculations</a> is invoked so that no 
+    calculations occurs as the load is in progress. When the Load operation is complete and the Workbook 
+    is about to be returned from the Load method, it will call the <a href="ig.excel.Workbook.html#methods:resumeCalculations">Workbook.resumeCalculations</a> 
+    method to ensure that the loaded formulas have been added to the calculation network and the formulas 
+    can be calculated. However if one wanted to delay calling that method, perhaps to add additional formulas 
+    to the workbook being loaded, one can set this property to false and then the Workbook will not call 
+    ResumeCalculations. Instead it will be the responsibility of the caller to invoke this method.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="suspendCalculations" />
+        <seealso type="ig.excel.Workbook" method="resumeCalculations" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="autoResumeCalculations" overloadId="1">
+      <description>
+        <en><![CDATA[Sets a boolean indicating whether the Workbook will automatically call its <a href="ig.excel.Workbook.html#methods:resumeCalculations">Workbook.resumeCalculations</a> methods before the Load method returns.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[When the Load method starts the <a href="ig.excel.Workbook.html#methods:suspendCalculations">Workbook.suspendCalculations</a> is invoked so that no 
+    calculations occurs as the load is in progress. When the Load operation is complete and the Workbook 
+    is about to be returned from the Load method, it will call the <a href="ig.excel.Workbook.html#methods:resumeCalculations">Workbook.resumeCalculations</a> 
+    method to ensure that the loaded formulas have been added to the calculation network and the formulas 
+    can be calculated. However if one wanted to delay calling that method, perhaps to add additional formulas 
+    to the workbook being loaded, one can set this property to false and then the Workbook will not call 
+    ResumeCalculations. Instead it will be the responsibility of the caller to invoke this method.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="suspendCalculations" />
+        <seealso type="ig.excel.Workbook" method="resumeCalculations" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="culture" overloadId="0">
+      <description>
+        <en><![CDATA[Returns the value for the <a href="ig.excel.Workbook.html#methods:culture.0">Workbook.culture</a> property.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="culture" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="culture" overloadId="1">
+      <description>
+        <en><![CDATA[Sets the value for the <a href="ig.excel.Workbook.html#methods:culture.0">Workbook.culture</a> property.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="culture" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="isDuplicateFormulaParsingOptimized" overloadId="0">
+      <description>
+        <en>Returns a boolean indicating whether duplicate formulas parsed during the load will be optimized for faster loading of the workbook.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    By default when an exact duplicate of a formula string is encountered during the load, the previously parsed formula 
+    will be cloned rather than reparsing the string to create an entirely new formula.
+    </p>
+    <p class="note"><b>Note:</b> This property does not apply to the loading of the xls formats.</p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isDuplicateFormulaParsingOptimized" overloadId="1">
+      <description>
+        <en>Sets a boolean indicating whether duplicate formulas parsed during the load will be optimized for faster loading of the workbook.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    By default when an exact duplicate of a formula string is encountered during the load, the previously parsed formula 
+    will be cloned rather than reparsing the string to create an entirely new formula.
+    </p>
+    <p class="note"><b>Note:</b> This property does not apply to the loading of the xls formats.</p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
     </method>
   </methods>
 </class>

@@ -37,6 +37,13 @@
   <dependencies>
     <dependency>jquery-1.4.4.js</dependency>
     <dependency>infragistics.util.js</dependency>
+	<dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
   </dependencies>
   <options />
   <methods>
@@ -64,6 +71,27 @@
       <returns returnType="boolean">
         <en>True if a null value can be set on the cell; False otherwise.</en>
         <ja>null 値をセルに設定できる場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+	<method name="isEquivalentTo">
+      <description>
+        <en>Indicates if this rule is structurally equivalent to another.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="other" type="ig.excel.DataValidationRule" optional="false">
+        <en>The rule to compare against</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en>Returns true if the specified other has the same settings as this rule.</en>
+        <ja>
+          <br />
+        </ja>
       </returns>
     </method>
   </methods>

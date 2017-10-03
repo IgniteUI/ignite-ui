@@ -31,6 +31,13 @@
   <dependencies>
     <dependency>jquery-1.4.4.js</dependency>
     <dependency>infragistics.util.js</dependency>
+	<dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
   </dependencies>
   <options />
   <methods>
@@ -732,6 +739,27 @@
       <returns returnType="ig.excel.DataValidationRule">
         <en><![CDATA[A <a href="ig.excel.DataValidationRule.html">DataValidationRule</a>-derived instance or null if the cell has no rule applied.]]></en>
         <ja><![CDATA[<a href="ig.excel.DataValidationRule.html">DataValidationRule</a> から派生したインスタンスか、セルにルールが適用されていない場合は null。]]></ja>
+      </returns>
+    </method>
+	<method name="getAllReferences">
+      <description>
+        <en>Gets a collection of all the references which have the specified or an equivalent rule applied to them.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.DataValidationRule" optional="false">
+        <en>The rule to test.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetReferenceCollection">
+        <en><![CDATA[A collection of references in the <a href="ig.excel.DataValidationRuleCollection.html#methods:worksheet">DataValidationRuleCollection.worksheet</a> with a rule applied to it that is equivalent to the specified rule.]]></en>
+        <ja>
+          <br />
+        </ja>
       </returns>
     </method>
     <method name="item" overloadId="0">

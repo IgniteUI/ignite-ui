@@ -27,6 +27,13 @@
   <dependencies>
     <dependency>jquery-1.4.4.js</dependency>
     <dependency>infragistics.util.js</dependency>
+	<dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
   </dependencies>
   <options>
     <option name="maxExcel2007CellFormatCount" type="number" isStatic="true" defValue="64000">
@@ -645,6 +652,57 @@
         <ja>ワークブック文書に関連付けられたプロパティ。</ja>
       </returns>
     </method>
+	<method name="editingCulture" overloadId="0">
+      <description>
+        <en>Gets the editing culture affects certain language specific features such as formatting of dates.
+    or comparisons.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <b>Note:</b> The EditingCulture is not saved or loaded in workbook files, so this is only used at when accessing and 
+    manipulating objects owned or associated with the Workbook.
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="culture" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="editingCulture" overloadId="1">
+      <description>
+        <en>Sets the editing culture affects certain language specific features such as formatting of dates.
+    or comparisons.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <b>Note:</b> The EditingCulture is not saved or loaded in workbook files, so this is only used at when accessing and 
+    manipulating objects owned or associated with the Workbook.
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="culture" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
     <method name="getMaxColumnCount" isStatic="true">
       <description>
         <en>Returns the number of columns that are supported by the specified format.</en>
@@ -873,7 +931,7 @@
         <ja>再帰数式の計算中に繰り返しが許可されるかどうかを示す値。</ja>
       </returns>
     </method>
-    <method name="load" isStatic="true" overloadId="0">
+    <method name="load" isStatic="true" overloadId="1">
       <description>
         <en>Loads a workbook from a Uint8Array or base64 encoded string.</en>
         <ja>Uint8Array または Base 64 エンコーディング文字列からワークブックを読み込みます。</ja>
@@ -902,9 +960,8 @@
           <ja>ワークブック データの書式はサポートされていない書式です。</ja>
         </exception>
         <exception name="ig.NotSupportedException">
-          <en><![CDATA[The workbook being loaded is in an Excel 2007 format and the CLR 2.0 Excel assembly is being used. The overload taking an 
-    <a href="ig.documentsCore.IPackageFactory.html">IPackageFactory</a> must be used in this case so the Excel 2007 file package can be accessed.]]></en>
-          <ja><![CDATA[ワークブックは、Excel 2007 形式で読み込まれていて、CLR 2.0Excel アセンブリが使用されています。このケースでは、<a href="ig.documentsCore.IPackageFactory.html">IPackageFactory</a> を取得するオーバーロードを使用することにより Excel 2007 ファイル パッケージにアクセスできます。]]></ja>
+          <en>The workbook being loaded is in an Excel 2007 format and the CLR 2.0 Excel assembly is being used. The overload taking an IPackageFactory must be used in this case so the Excel 2007 file package can be accessed.</en>
+          <ja>ワークブックは、Excel 2007 形式で読み込まれていて、CLR 2.0 Excel アセンブリが使用されています。このケースでは、IPackageFactory を取得するオーバーロードを使用することにより Excel 2007 ファイル パッケージにアクセスできます。</ja>
         </exception>
         <exception name="ig.documentsCore.DocumentEncryptedException">
           <en>Occurs when the workbook is encrypted.</en>
@@ -939,7 +996,7 @@
         </description>
       </param>
     </method>
-    <method name="load" isStatic="true" overloadId="1">
+    <method name="load" isStatic="true" overloadId="2">
       <description>
         <en>Loads a workbook from a Uint8Array or base64 encoded string.</en>
         <ja>Uint8Array または Base 64 エンコーディング文字列からワークブックを読み込みます。</ja>
@@ -968,9 +1025,8 @@
           <ja>ワークブック データの書式はサポートされていない書式です。</ja>
         </exception>
         <exception name="ig.NotSupportedException">
-          <en><![CDATA[The workbook being loaded is in an Excel 2007 format and the CLR 2.0 Excel assembly is being used. The overload taking an 
-    <a href="ig.documentsCore.IPackageFactory.html">IPackageFactory</a> must be used in this case so the Excel 2007 file package can be accessed.]]></en>
-          <ja><![CDATA[ワークブックは、Excel 2007 形式で読み込まれていて、CLR 2.0Excel アセンブリが使用されています。このケースでは、<a href="ig.documentsCore.IPackageFactory.html">IPackageFactory</a> を取得するオーバーロードを使用することにより Excel 2007 ファイル パッケージにアクセスできます。]]></ja>
+          <en>The workbook being loaded is in an Excel 2007 format and the CLR 2.0 Excel assembly is being used. The overload taking an IPackageFactory must be used in this case so the Excel 2007 file package can be accessed.</en>
+          <ja>ワークブックは、Excel 2007 形式で読み込まれていて、CLR 2.0 Excel アセンブリが使用されています。このケースでは、IPackageFactory を取得するオーバーロードを使用することにより Excel 2007 ファイル パッケージにアクセスできます。</ja>
         </exception>
         <exception name="ig.documentsCore.DocumentEncryptedException">
           <en>Occurs when the workbook is encrypted.</en>
