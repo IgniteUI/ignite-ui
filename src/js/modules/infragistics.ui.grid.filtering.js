@@ -6445,19 +6445,21 @@
 			}
 		},
 		_closeDropDown: function (event) {
-			var colKey = this.grid.getColumnByTD($(event.currentTarget).closest("td")) &&
-				this.grid.getColumnByTD($(event.currentTarget).closest("td")).column.key,
+			var curTarget = $(event.currentTarget),
+				colByTD = this.grid.getColumnByTD(curTarget),
+				colKey = colByTD && colByTD.closest("td").column.key,
 				id = this.grid.element[ 0 ].id + "_dd_" + colKey,
 				buttonId = ($(event.target).closest("div").attr("id") ?
 					$(event.target).closest("div").attr("id") : id) + "_button",
-			$target = this.grid.container().find("#" + buttonId), dd;
+				closestUL = curTarget.closest("ul"),
+				$target = this.grid.container().find("#" + buttonId), dd;
 			if (this._openingTarget &&
 				event.target.id === this._openingTarget.attr("id") &&
 				this._openingAnimation === true) {
 				return;
 			}
-			dd = $(event.currentTarget).closest("ul").length !== 0 ?
-				$(event.currentTarget).closest("ul") :
+			dd = closestUL.length !== 0 ?
+				closestUL.closest("ul") :
 				this.grid._rootContainer().find("#" + id);
 			if (dd && !dd.is(":visible")) {
 				/* remove focus styles */
