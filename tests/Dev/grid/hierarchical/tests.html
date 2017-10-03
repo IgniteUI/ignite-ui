@@ -2927,6 +2927,60 @@
 				equal( data[0].Options.length, 1, "There should be 1 child data record stored in the data source.");
 			}, 400);
 			});
+				// bug 229068
+			test("Test calling dataBind when igHierarchicalGrid has initial data and dataSourceUrl", function () {
+				 var data = [
+				{ "CompanyID": 0, "CompanyName": "Company1", "CompanyIcon": "true", "Options": [] }
+				], 
+				data2 = [{ "CompanyID": 0, "CompanyName": "Company1", "CompanyIcon": "true", "Options": [] }, { "CompanyID": 1, "CompanyName": "Company2", "CompanyIcon": "true", "Options": [] }];
+				$.mockjax({
+					url: '/getRemoteData',
+					responseTime: 750,
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: JSON.stringify(data2)
+				});
+				$("<table id='hGrid_229068'></table>").appendTo(document.body).igHierarchicalGrid({
+					dataSource: data,
+					dataSourceUrl: "/getRemoteData",
+					primaryKey: "CompanyID",
+					height: "600px",
+					width: "800px",
+					autoGenerateColumns: false,
+					renderCheckboxes: true,
+					autoCommit: true,
+					defaultChildrenDataProperty: "Employees",
+					columns: [
+						{ headerText: "CompanyID", key: "CompanyID" },
+						{ headerText: "Company Name", key: "CompanyName" }
+					],
+					columnLayouts: [
+					{
+						autoCommit: true,
+						key: 'Options',
+						primaryKey: 'OptionID',
+						foreignKey: 'EmployeeID',
+						autoGenerateColumns: false,
+						autoGenerateLayouts: false,
+						columns: [
+						{ key: 'EmployeeID', dataType: 'number', headerText: 'Employee ID' },
+						{ key: 'OptionID', dataType: 'number', headerText: 'Option ID' },
+						{ key: 'Option', dataType: 'string', headerText: 'Option' }
+						]
+					}]
+				});
+
+				//verify there is 1 rec
+				equal($("#hGrid_229068").find("tbody > tr").length, 1, "There should be one record initially before dataBind is called.");
+				
+				$("#hGrid_229068").igHierarchicalGrid("dataBind");
+				stop();
+				setTimeout(function () {
+					start();
+					equal($("#hGrid_229068").find("tbody > tr").length, 2, "There should be 2 records after dataBind returned from the remote requets.");
+				}, 800);
+				
+			});
 
 			test("Test remotely bound child grid with some column definitions and autoGenerateColumns:true gets data transformation.", function () {
 				$.ajaxSetup({'cache':true});

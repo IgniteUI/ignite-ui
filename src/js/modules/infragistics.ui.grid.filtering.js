@@ -3771,7 +3771,8 @@
 						/* L.A. 08 May 2012 Fixing bug #106229 - Filtering dropdown item list does not close after you select item in IE7. */
 						/* L.A. 17 October 2012 Fixing bug #120937 - Filter dropdown is not hiding in IE 9 compatibility mode when the grid is inside tab */
 						/* Browser mode may be IE9, but rendering mode may be IE7 or IE8 */
-						if (document.documentMode === 5 || document.documentMode === 7 || $.ig.util.isIE7) {
+						/* D.K. 20 Sep 2017 Fixing bug #237407 - Filtering dropdowns do not close when opening in sequence */
+						if ($.ig.util.isIE) {
 							button.parent().bind({
 									focusout: $.proxy(this._closeDropDown, this)
 							});
@@ -6459,15 +6460,20 @@
 			}
 		},
 		_closeDropDown: function (event) {
-			var $target = $(event.currentTarget).find("span"), dd,
-				colKey = this.grid.getColumnByTD($(event.currentTarget).closest("td")).column.key,
-				id = this.grid.element[ 0 ].id + "_dd_" + colKey;
+			var curTarget = $(event.currentTarget),
+				colByTD = this.grid.getColumnByTD(curTarget.closest("td")),
+				colKey = colByTD && colByTD.column.key,
+				id = this.grid.element[ 0 ].id + "_dd_" + colKey,
+				closestUL = curTarget.closest("ul"),
+				$target = curTarget.find("span"), dd;
 			if (this._openingTarget &&
 				event.target.id === this._openingTarget.attr("id") &&
 				this._openingAnimation === true) {
 				return;
 			}
-			dd = this.grid._rootContainer().find("#" + id);
+			dd = closestUL.length !== 0 ?
+				closestUL.closest("ul") :
+				this.grid._rootContainer().find("#" + id);
 			if (dd && !dd.is(":visible")) {
 				/* remove focus styles */
 				$target.removeClass(this.css.filterButtonActive);

@@ -37,6 +37,7 @@
 		"<%= config.ossModulesDir %>/infragistics.ui.videoplayer.js",
 		"<%= config.ossModulesDir %>/infragistics.ui.zoombar.js",
 		"<%= config.ossModulesDir %>/infragistics.util.js",
+		"<%= config.modulesDir%>/infragistics.ui.scheduler.js",
 		"<%= config.mobileScripts%>"
 	]
 }

@@ -73,6 +73,7 @@
 		igScheduler is a schedule control.
 	*/
 	$.widget("ui.igScheduler", $.ui.igWidget, {
+		localeWidgetName: "SchedulerLocale",
 		options: {
 			/* type="array" Lists of all the views, rendered in the Scheduler.
 				```
