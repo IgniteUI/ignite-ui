@@ -30,17 +30,13 @@
 
 		/*  AMD. Register as an anonymous module.*/
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
 			"./infragistics.ui.pivot.shared",
-			"./infragistics.ui.grid.framework",
 			"./infragistics.ui.grid.multicolumnheaders"
 		], factory );
 	} else {
 
 		/*  Browser globals*/
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {
@@ -3206,5 +3202,5 @@
 	$.extend(true, $.ui.igPivotGrid.prototype, $.ig.Pivot._pivotShared);
 	$.extend($.ui.igPivotGrid, { version: "<build_number>" });
 
-	return $.ui.igPivotGrid;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES

@@ -56,10 +56,7 @@
 
 		// AMD. Register as an anonymous module.
 		define([
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
-			"./infragistics.util.jquery",
+			"./infragistics.ui.widget",
 			"./infragistics.datasource",
 			"./infragistics.ui.scroll",
 			"./infragistics.scheduler.core",
@@ -68,7 +65,7 @@
 	} else {
 
 		// Browser globals
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {
@@ -3333,5 +3330,5 @@
 	});
 
 	$.extend($.ui.igScheduler, { version: "<build_number>" });
-	return $.ui.igScheduler;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES

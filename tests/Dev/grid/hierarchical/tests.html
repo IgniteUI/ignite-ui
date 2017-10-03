@@ -2927,6 +2927,123 @@
 				equal( data[0].Options.length, 1, "There should be 1 child data record stored in the data source.");
 			}, 400);
 			});
+				// bug 229068
+			test("Test calling dataBind when igHierarchicalGrid has initial data and dataSourceUrl", function () {
+				 var data = [
+				{ "CompanyID": 0, "CompanyName": "Company1", "CompanyIcon": "true", "Options": [] }
+				], 
+				data2 = [{ "CompanyID": 0, "CompanyName": "Company1", "CompanyIcon": "true", "Options": [] }, { "CompanyID": 1, "CompanyName": "Company2", "CompanyIcon": "true", "Options": [] }];
+				$.mockjax({
+					url: '/getRemoteData',
+					responseTime: 750,
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: JSON.stringify(data2)
+				});
+				$("<table id='hGrid_229068'></table>").appendTo(document.body).igHierarchicalGrid({
+					dataSource: data,
+					dataSourceUrl: "/getRemoteData",
+					primaryKey: "CompanyID",
+					height: "600px",
+					width: "800px",
+					autoGenerateColumns: false,
+					renderCheckboxes: true,
+					autoCommit: true,
+					defaultChildrenDataProperty: "Employees",
+					columns: [
+						{ headerText: "CompanyID", key: "CompanyID" },
+						{ headerText: "Company Name", key: "CompanyName" }
+					],
+					columnLayouts: [
+					{
+						autoCommit: true,
+						key: 'Options',
+						primaryKey: 'OptionID',
+						foreignKey: 'EmployeeID',
+						autoGenerateColumns: false,
+						autoGenerateLayouts: false,
+						columns: [
+						{ key: 'EmployeeID', dataType: 'number', headerText: 'Employee ID' },
+						{ key: 'OptionID', dataType: 'number', headerText: 'Option ID' },
+						{ key: 'Option', dataType: 'string', headerText: 'Option' }
+						]
+					}]
+				});
+
+				//verify there is 1 rec
+				equal($("#hGrid_229068").find("tbody > tr").length, 1, "There should be one record initially before dataBind is called.");
+				
+				$("#hGrid_229068").igHierarchicalGrid("dataBind");
+				stop();
+				setTimeout(function () {
+					start();
+					equal($("#hGrid_229068").find("tbody > tr").length, 2, "There should be 2 records after dataBind returned from the remote requets.");
+				}, 800);
+				
+			});
+
+			test("Test remotely bound child grid with some column definitions and autoGenerateColumns:true gets data transformation.", function () {
+				$.ajaxSetup({'cache':true});
+				grid = $("<table></table>").attr("id", "grid_autoGenerate").appendTo(document.body),
+					ds = [
+						{ "ProductID": 1, "UnitsInStock": 0, "ProductDescription": "Laptop", "UnitPrice": "1000", "Seller": "Petko", childData: [] }],
+					childData = [{ "ID": 1, "Name": "Name", "Price":"100", "Date": "2017-09-19T13:02:46.827Z" }];
+				var url = "/GetData";
+				$.mockjax({
+					url: "/GetData?path=ProductID:1&layout=childData",
+					contentType: 'text/json',
+					dataType: "json",
+					responseText:JSON.stringify(childData)
+				});
+				grid.igHierarchicalGrid({
+					dataSource: ds,
+					autoGenerateColumns: true,
+					primaryKey: "ProductID",
+					responseDataType: "jsonp",
+					initialDataBindDepth: 0,
+					
+					columns: [
+							{ headerText: "ProductID", key: "ProductID", dataType: "number" },
+							{ headerText: "UnitsInStock", key: "UnitsInStock", dataType: "number" }
+					],
+					columnLayouts: [
+						{
+							key: "childData",
+							dataSource: url,
+							responseDataType: "jsonp",
+							childrenDataProperty: "childData",
+							autoGenerateColumns: true,
+							defaultColumnWidth: 200,
+							primaryKey: "ID",
+							columns: [
+								{ key: "ID", headerText: "ID", dataType: "number" },
+								{ key: "Name", headerText: "Product Name", dataType: "string" },
+								{ key: "Date", headerText: "Date", dataType: "date"}
+							]
+						}
+					]
+				});
+				var $tr = grid.find("tbody > tr[data-id='1']");
+				stop();
+				grid.igHierarchicalGrid("toggle", $tr, function () {
+					start();
+					//verify child grid schema and cols
+					var childGrid = $("#grid_autoGenerate_1_childData_child").data("igGrid");
+					var cols = childGrid.options.columns;
+					equal(cols.length, 4, "There should be 4 cols.");
+					var schema = childGrid.dataSource.schema();
+					equal(schema.fields().length, cols.length, "All columns should be in the schema.");
+
+					var data = childGrid._getDataView();
+					var dataObj = data[0];
+					//the defined column types should be applied to the schema.
+					for (var i = 0; i < cols.length; i++) {
+						var col = cols[i];
+						equal( $.type(dataObj[col.key]), col.dataType, "Verify data type is correct.");
+						$.ajaxSetup({'cache':false});
+					}
+				});
+			});
 
 			// bug 238872
 			test("Test calling hierarchical saveChanges shouldn't reverse the transaction log.", 2, function () {
@@ -2982,6 +3099,8 @@
 				grid.igHierarchicalGrid("destroy").remove();
 				$.ajaxSetup();
 			});
+
+
 		}
 
 		module("Basic HierarchicalGrid tests", {

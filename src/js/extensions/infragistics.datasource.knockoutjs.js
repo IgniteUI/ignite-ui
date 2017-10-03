@@ -18,17 +18,14 @@
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 		define( [
-            "jquery",
-            "jquery-ui",
-            "knockout",
-            "../modules/infragistics.util",
-            "../modules/infragistics.datasource"
+            "../modules/infragistics.datasource",
+            "knockout"
             ], factory );
 	} else {
-		factory(jQuery);
+		factory(jQuery, ko);
 	}
 }
-(function ($) {
+(function ($, ko) {
 
 	$.ig.KnockoutDataSource = $.ig.KnockoutDataSource || $.ig.DataSource.extend({
 		init: function (options) {
@@ -281,7 +278,7 @@
 		dataAt: function (path, keyspath) {
 			/* Searches the hierarchial data based on the path of ids and layouts. Returns the data for the child from the related layout.
 			```
-			var ds, data = [
+			var data = [
 				{
 					ID: 1,
 					Name: "Food",
@@ -305,18 +302,32 @@
 					]
 				}
 			];
+			var ds, Records = [];
 
-			$(function () {
+			var Item = function (ID, Name, Products) {
+				var self = this;
+				this.ID = ko.observable(ID);
+				this.Name = ko.observable(Name);
+				this.Products = ko.observable(Products);
+			}
+			function ItemsViewModel() {
+				var self = this;
+				self.Records = ko.observableArray([]);
+				for (var i = 0; i < data.length; i++) {
+					self.Records.push(new Item(data[i].ID, data[i].Name, data[i].Products));
+				}
+			}
+			$(function() {
+				var itemsVM = new ItemsViewModel();
+				ko.applyBindings(itemsVM);
 				ds = new $.ig.KnockoutDataSource({
-					dataSource: data,
-					type: 'json',
+					dataSource: itemsVM.Records(),
+					type:'json',
 				});
 				ds.dataBind();
-
-				//get the data based on the following path: ID:2 > Products > ID:2 > Brands
+				//get the data based on the following path:	ID:2 > Products > ID:2 > Brands
 				var dataAt = ds.dataAt("ID:2/ID:2", "Products/Brands");
 			});
-
 			```
 			paramType="string" path - a string that lists the expanded records' keys in the format "pk:value", separted via the specified pathSeparator, for example: "ID:0/ID:1"
 			paramType="string" keyspath - a string that lists the parent layouts hierarchy, for example: "Layout1/Layout2"
