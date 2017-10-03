@@ -10,7 +10,7 @@ function buildLocaleBundles () {
     for (i = 0; i < locales.length; i++) {
         newFiles["./dist/RELEASE/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/RELEASE/js/en/modules/i18n/*-" + locales[i] + ".js"; 
         newFiles["./dist/TRIAL/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/TRIAL/js/en/modules/i18n/*-" + locales[i] + ".js";
-        newFiles["./dist/RELEASE/debug/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/RELEASE/debug/js/en/modules/i18n/*-" + locales[i] + ".js"; 
+        newFiles["./dist/RELEASE/debug/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/RELEASE/debug/js/modules/i18n/*-" + locales[i] + ".js"; 
     }
     return newFiles;
 }
@@ -208,7 +208,6 @@ function allModuleTrialFiles (rootPath, trial) {
                 files[i],
                 `${rootPath}/licensing.js`
             ];
-            console.log(JSON.stringify( pairs[ files[i] ]));
         }
     }
 
