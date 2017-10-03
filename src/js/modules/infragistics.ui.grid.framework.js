@@ -4717,6 +4717,10 @@
 						/* initialize grid features and attach their event handlers */
 						this._dataOptions = dataOptions;
 						this.dataSource = dataSource;
+						/*Apply schema only after columns are generated in case autoGenerateColumns is true.*/
+						if (this.options.autoGenerateColumns) {
+							this.dataSource.settings.localSchemaTransform = false;
+						}
 						if (!this._initialized) {
 							// check if the element passed on the widget is of type table or div
 							if (this.element.is("div")) {
@@ -5006,7 +5010,7 @@
 			unbound column holding an input element creates a memory leak */
 			this._unboundColumns = null;
 			/* if (this.options.columns.length > 0) { */
-			if (cols.length > 0 && !this.options.autoGenerateColumns) {
+			if (cols.length > 0) {
 				// if autoGenerateColumns is true, fields for all columns in the data source must be specified
 				for (i = 0; i < cols.length; i++) {
 					if (cols[ i ].unbound === true || cols[ i ].unboundDS === true) {
@@ -5303,9 +5307,12 @@
 			this._trigger("_columnsgenerated", null, { owner: this, key: this.options.key });
 			/* we need to set the data source schema */
 			if (this.dataSource.schema() === null ||
-				this.dataSource.schema().fields().length === 0 ) {
+				this.dataSource.schema().fields().length === 0 ||
+				this.dataSource.settings.localSchemaTransform !== this.options.localSchemaTransform ) {
 				this.dataSource.settings.schema = this._generateDataSourceSchema();
 				this.dataSource._initSchema();
+				this.dataSource.settings.localSchemaTransform = this.options.localSchemaTransform;
+				this.dataSource._applySchema();
 			}
 			if (this.options.width === null) {
 				this._setContainerWidth(this.container());
@@ -8419,7 +8426,7 @@
 						$hscrlbar = this._getHScrollContainerInner();
 					}
 					/* M.H. 3 Jun 2016 Fix for bug 220182: Resizing is not working properly when fixing direction is right and grid width is set in %(rowVirtualization should be enabled) */
-					w = v ? this.element.width() || w : w;
+					w = v && !$.ig.util.isIE ? this.element.width() || w : w;
 					$hscrlbar.css("width", w);
 				}
 				this._updateHScrollbarVisibility();
