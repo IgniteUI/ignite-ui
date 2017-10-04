@@ -19,7 +19,7 @@
     <PageKeywords>Templating Engine</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Templating Engine</Name>
+    <Name>テンプレート エンジン</Name>
     <Description></Description>
     <ShortDescription>
       高いパフォーマンスのテンプレート エンジンをグリッドまたはツリー コントロールと使用するか、UI ウィジェット以外に使用できます。javascript に含まれているため、外部のリソースを参照する必要がありません。

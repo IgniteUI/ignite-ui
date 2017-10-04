@@ -76,7 +76,7 @@
     <PageKeywords>igPivotGrid</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Pivot Grid</Name>
+    <Name>ピボット グリッド</Name>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="Address" Value="住所"/>
       <LocalizedSampleString Key="ADOMDErrorMessage" Value="サーバーでエラーが発生しました。 &lt;br&gt;

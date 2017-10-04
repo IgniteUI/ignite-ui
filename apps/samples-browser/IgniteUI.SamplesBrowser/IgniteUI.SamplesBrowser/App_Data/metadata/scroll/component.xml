@@ -34,7 +34,7 @@
 	</LocalizedContent>
 	
 	<LocalizedContent Language="ja">
-		<Name>Scroll</Name>
+		<Name>スクロール</Name>
 		<Description>
       igScroll はデスクトップ、ハイブリッド、およびモバイル環境でカスタム スクロールバーを有効にできます。
       すべてのデバイスですべてのスクロール コンテナーの間に一貫性があるスクロール エクスペリエンスを作成できます。

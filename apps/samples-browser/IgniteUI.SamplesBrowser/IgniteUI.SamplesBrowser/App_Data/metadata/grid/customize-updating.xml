@@ -6,13 +6,13 @@
       This sample demonstrates how a custom editor provider could be nested within a custom Row Edit Dialog.
     </ShortDescription>
     <Description>
-      The custom editor provider in this sample is implemented in dialogTemplate which is rendered against currently edited record.
-      This custom provider contains an igUpload control which allows users to upload an image of their own in order to edit the Image column of igGrid.
-      The dialog used in this sample is a custom widget that replaces the default modal dialog. 
-      The custom one features no Done and Cancel buttons and relies only on Enter and ESC keys. It slides in when opened. 
-      The interaction with the grid is not blocked and the end user can change the row in edit mode while the dialog is opened.
-      In order to show the Row Edit Dialog you need to click or tap on a row to pop it up.
-    </Description>
+			The custom editor provider in this sample is implemented in dialogTemplate which is rendered against currently edited record.
+			This custom provider contains an igUpload control which allows users to upload an image of their own in order to edit the Image column of igGrid.
+			The dialog used in this sample is a custom widget that utilizes the igSplitter control and replaces the default modal dialog.
+			The custom modal dialog allows closing and applying the changes via either the on-screen Done and Cancel buttons or the keyboard Enter and ESC keys.
+			The interaction with the grid is not blocked, and the end user can change the row in edit mode while the dialog is opened.
+			In order to show the Row Edit Dialog you need to click or tap on a row to pop it up.
+		</Description>
     <HelpTopics>
       <HelpTopic Title="Row Edit Dialog Overview (igGrid)" TopicName="iggrid-updating-roweditdialog"/>
       <HelpTopic Title="Configuring the Row Edit Dialog (igGrid)" TopicName="iggrid-updating-roweditdialog-configuring"/>
@@ -26,8 +26,8 @@
     <Description>
       このサンプルのカスタム エディター プロバイダーは、編集中レコードのために描画される dialogTemplate で実装されます。
       このカスタム プロバイダーは igUpload コントロールを含みます。igGrid の画像列を編集するには、ユーザーが画像をアップロードできます。
-      このサンプルで使用されるダイアログはデフォルトのモーダル ダイアログを置き換えるカスタム ウィジェットです。
-      カスタム ダイアログには [完了] および [キャンセル] ボタンがないため、[Enter] および [Esc] キーを使用します。開いたときにスライド インします。
+      このダイアログ サンプルは、デフォルトのモーダル ダイアログを置き換える igSplitter コントロールを使用したカスタム ウィジェットです。
+      カスタム モーダル ダイアログは、[完了] や [キャンセル] ボタン、あるいはキーボードの [Enter] と [ESC] キーでダイアログを閉じて変更を適用します。
       グリッド操作がブロックされていないため、ダイアログが開いたときに編集モードの行を変更できます。
       行編集ダイアログを表示するには、行をクリックするか、タップします。
     </Description>

@@ -8,8 +8,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
 {
     public class Error404ViewModel : CustomErrorViewModelBase
     {
-        public Error404ViewModel(IResourceStrings resources)
-            : base(resources)
+        public Error404ViewModel(IAppUrlHelper appUrlHelper, IResourceStrings resources)
+            : base(appUrlHelper, resources)
         {
             this.Message = resources.Error404Message;
             this.Heading = resources.Error404Heading;

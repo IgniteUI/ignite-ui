@@ -62,7 +62,7 @@
     <PageKeywords>igTreeGrid</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Tree Grid</Name>
+    <Name>ツリー グリッド</Name>
     <SampleStrings>
       <LocalizedSampleString Key="employeeID" Value="従業員 ID"/>
       <LocalizedSampleString Key="first_name" Value="名前"/>

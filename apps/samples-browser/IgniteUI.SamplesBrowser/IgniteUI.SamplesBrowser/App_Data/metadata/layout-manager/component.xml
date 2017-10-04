@@ -32,7 +32,7 @@
     <PageKeywords>igLayoutManager</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Layout Manager</Name>
+    <Name>レイアウト マネージャー</Name>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="equal_items" Value="等しい項目" />
       <LocalizedSampleString Key="variable_items" Value="変更可能な幅/高さを持つ項目" />

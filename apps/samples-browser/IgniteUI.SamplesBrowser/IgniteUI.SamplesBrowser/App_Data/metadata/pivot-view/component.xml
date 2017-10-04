@@ -64,7 +64,7 @@
     <PageKeywords>igPivotView</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Pivot View</Name>
+    <Name>ピボット ビュー</Name>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="Address" Value="住所"/>
       <LocalizedSampleString Key="AllCustomers" Value="すべての顧客"/>

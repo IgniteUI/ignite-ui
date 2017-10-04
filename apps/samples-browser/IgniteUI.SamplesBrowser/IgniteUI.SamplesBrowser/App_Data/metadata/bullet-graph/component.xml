@@ -63,7 +63,7 @@
     <PageKeywords>igBulletGraph</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Bullet Graph</Name>
+    <Name>ブレット グラフ</Name>
     <Description></Description>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="April" Value="4 月"/> 

@@ -60,7 +60,7 @@
     <PageKeywords>igLinearGauge</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Linear Gauge</Name>
+    <Name>リニア ゲージ</Name>
     <Description></Description>
     <LocalizedSampleStrings>      
       <LocalizedSampleString Key="AbsoluteZero" Value="絶対零度"/>
