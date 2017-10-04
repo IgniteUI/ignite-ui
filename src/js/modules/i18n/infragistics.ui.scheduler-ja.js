@@ -19,8 +19,8 @@
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ja = $.ig.locale.ja || {};
 	
-	$.ig.Scheduler = $.ig.Scheduler || {};
-	$.ig.locale.ja.Scheduler = {
+	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
+	$.ig.locale.ja.SchedulerLocale = {
 		tag: "ja-JP", // DO NOT TRANSLATE
 		agenda: "予定一覧",
 		month: "月表示",
@@ -61,6 +61,6 @@
 		dateRecurrenceFrequencyMonthly: "毎月",
 		dateRecurrenceFrequencyYearly: "毎年"
 	};
-	$.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.ja.Scheduler;
+	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.ja.SchedulerLocale;
 	return $.ig.locale.ja;
 }));// REMOVE_FROM_COMBINED_FILES

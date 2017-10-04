@@ -107,6 +107,8 @@
 				});
 				args.element.igGridKnockoutBridge();
 				args.element.igGrid(opts);
+				args.element.attr("data-path", args.path);
+				args.element.attr("data-ids", args.id);
 				opts = args.element.data("igGrid").options;
 				args.element.attr("data-create", false);
 				ko.applyBindingsToNode(args.element[ 0 ], { igGrid: {} }, observableDs);

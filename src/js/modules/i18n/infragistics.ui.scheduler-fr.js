@@ -19,8 +19,8 @@
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.fr = $.ig.locale.fr || {};
 	
-	$.ig.Scheduler = $.ig.Scheduler || {};
-	$.ig.locale.fr.Scheduler = {
+	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
+	$.ig.locale.fr.SchedulerLocale = {
 		tag: "fr-FR", // DO NOT TRANSLATE
 		agenda: "Agenda",
 		month: "Mois",
@@ -61,6 +61,6 @@
 		dateRecurrenceFrequencyMonthly: "Monthly",
 		dateRecurrenceFrequencyYearly: "Yearly"
 	};
-	$.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.fr.Scheduler;
+	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.fr.SchedulerLocale;
 	return $.ig.locale.fr;
 }));// REMOVE_FROM_COMBINED_FILES

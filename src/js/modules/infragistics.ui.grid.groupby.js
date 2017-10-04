@@ -4328,12 +4328,14 @@
 			row = $(this.grid._renderRecord(rec, index));
 			dataRows.last().find("td." + this.css.nonGroupRowEmptyCell)
 				.removeClass(this.css.groupByLastEmptyCell);
-			$("<td></td>")
-				.addClass(this.css.nonGroupRowEmptyCell)
-				.addClass(this.css.groupByLastEmptyCell)
-				.attr("tabindex", this.grid.options.tabIndex)
-				.attr("data-skip", true)
-				.prependTo(row);
+			if (this.groupByColumns().length > 0) {
+				$("<td></td>")
+					.addClass(this.css.nonGroupRowEmptyCell)
+					.addClass(this.css.groupByLastEmptyCell)
+					.attr("tabindex", this.grid.options.tabIndex)
+					.attr("data-skip", true)
+					.prependTo(row);
+			}
 			/* M.H. 1 Dec 2016 Fix for bug 229411: When GroupBy and Virtualization is enabled and rows are added/deleted the scrollbar does not update */
 			if (this.grid.options.virtualization) {
 				this.grid._buildVirtualDomForContinuousVirtualization();

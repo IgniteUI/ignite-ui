@@ -19,8 +19,8 @@
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.bg = $.ig.locale.bg || {};
 	
-	$.ig.Scheduler = $.ig.Scheduler || {};
-	$.ig.locale.bg.Scheduler = {
+	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
+	$.ig.locale.bg.SchedulerLocale = {
 		tag: "bg-BG", // DO NOT TRANSLATE
 		agenda: "График",
 		month: "Месец",
@@ -61,6 +61,6 @@
 		dateRecurrenceFrequencyMonthly: "Месечно",
 		dateRecurrenceFrequencyYearly: "Годишно"
 	};
-	$.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.bg.Scheduler;
+	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.bg.SchedulerLocale;
 	return $.ig.locale.bg;
 }));// REMOVE_FROM_COMBINED_FILES

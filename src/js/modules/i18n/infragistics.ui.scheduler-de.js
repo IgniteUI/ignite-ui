@@ -19,8 +19,8 @@
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.de = $.ig.locale.de || {};
 	
-	$.ig.Scheduler = $.ig.Scheduler || {};
-	$.ig.locale.de.Scheduler = {
+	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
+	$.ig.locale.de.SchedulerLocale = {
 		tag: "de-DE", // DO NOT TRANSLATE
 		agenda: "Terminübersicht",
 		month: "Monat",
@@ -61,6 +61,6 @@
 		dateRecurrenceFrequencyMonthly: "Monthly",
 		dateRecurrenceFrequencyYearly: "Yearly"
 	}
-    $.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.de.Scheduler;
+    $.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.de.SchedulerLocale;
 	return $.ig.locale.de;
 }));// REMOVE_FROM_COMBINED_FILES
