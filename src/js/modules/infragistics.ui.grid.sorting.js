@@ -2044,10 +2044,8 @@
 				});
 			}
 			/* there is not found sorting expressions with the specified colKey*/
-			if(!noCancel) {
-				if (!this._removeExprByKey(colKey, expr)) {
-					return;
-				}
+			if(!noCancel || !this._removeExprByKey(colKey, expr)) {
+				return;
 			}
 			
 			if (!apiCall &&
