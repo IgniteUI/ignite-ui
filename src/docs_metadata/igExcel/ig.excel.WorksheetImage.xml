@@ -44,16 +44,12 @@
 	<method name="ig.excel.WorksheetImage" isConstructor="true" overloadId="2">
       <description>
         <en><![CDATA[Creates a new <a href="ig.excel.WorksheetImage.html">WorksheetImage</a> instance.]]></en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[新しい <a href="ig.excel.WorksheetImage.html">WorksheetImage</a> インスタンスを作成します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="image" type="string" optional="false">
         <en>A data url containing the base64 data for the image for this shape</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>この図形の画像の base64 データを含むデータ URL。</ja>
       </param>
     </method>
   </methods>

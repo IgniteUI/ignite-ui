@@ -444,18 +444,14 @@
 	<option name="enterEditMode" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="73">
       <description>
         <en>Starts in place editing of the activeCell starting with the current value</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>現在の値で始まる activeCell のインプレース編集を開始します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="enterEditModeAndClearValue" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="74">
       <description>
         <en>Starts in place editing of the activeCell starting with an empty value</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>空白の値で始まる activeCell のインプレース編集を開始します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
@@ -476,36 +472,28 @@
 	<option name="exitEditModeAndCreateArrayFormula" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="77">
       <description>
         <en>Ends edit mode of the activeCell and updates all the cells within the selection with an array formula from current edit value.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>activeCell の編集モードを終了し現在の編集の値からの配列数式で選択範囲のすべてのセルの値を更新します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="exitEditModeAndDiscardChanges" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="78">
       <description>
         <en>Ends edit mode of the activeCell and discards any changes made while editing.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>activeCell の編集モードを終了し、編集モード中に行われた変更を破棄します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="exitEditModeAndUpdateActiveCell" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="75">
       <description>
         <en>Ends edit mode of the activeCell and updates the active cell's value based on the current edit value.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>activeCell の編集モードを終了し現在の編集の値に基づいてアクティブ セルの値を更新します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="exitEditModeAndUpdateSelectedCells" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="76">
       <description>
         <en>Ends edit mode of the activeCell and updates all the cells within the selection with the cell's value based on the current edit value.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>activeCell の編集モードを終了し現在の編集の値に基づいて選択範囲のすべてのセルの値を更新します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
@@ -1135,9 +1123,7 @@
 	<option name="toggleCellEditMode" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="151">
       <description>
         <en>Used while in edit mode to change the cellEditMode and switch between the modes that control how the arrow keys are handled.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>cellEditMode を変更し、矢印キーの処理方法を制御するモードを切り替えるために、編集モード時に使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>

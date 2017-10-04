@@ -237,22 +237,16 @@
 	<method name="isEquivalentTo">
       <description>
         <en>Indicates if this rule is structurally equivalent to another.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>このルールがその他のルールと構造的に等しいかどうかを示します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="other" type="ig.excel.DataValidationRule" optional="false">
         <en>The rule to compare against</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>比較対象のルール。</ja>
       </param>
       <returns returnType="boolean">
         <en>Returns true if the specified other has the same settings as this rule.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>指定したその他のルールがこのルールと同じ設定を持つ場合、true を返します。</ja>
       </returns>
     </method>
     <method name="setConstraint" overloadId="0">

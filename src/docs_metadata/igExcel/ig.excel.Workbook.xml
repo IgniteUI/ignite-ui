@@ -656,18 +656,16 @@
       <description>
         <en>Gets the editing culture affects certain language specific features such as formatting of dates.
     or comparisons.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>日付の書式設定または比較などの言語固有の機能に影響する編集カルチャを取得します。</ja>
       </description>
       <remarks>
         <en><![CDATA[<p class="note">
     <b>Note:</b> The EditingCulture is not saved or loaded in workbook files, so this is only used at when accessing and 
     manipulating objects owned or associated with the Workbook.
     </p>]]></en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[<p class="note">
+    <b>注:</b> EditingCulture がワークブック ファイルに保存または読み込まれない場合、ワークブックに関連付けられているか所有されているオブジェクトへアクセスおよび操作する際にのみ使用されます。
+    </p>]]></ja>
       </remarks>
       <seealsos>
         <seealso type="ig.excel.Workbook" method="culture" overloadId="0" />
@@ -678,18 +676,16 @@
       <description>
         <en>Sets the editing culture affects certain language specific features such as formatting of dates.
     or comparisons.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>日付の書式設定または比較などの言語固有の機能に影響する編集カルチャを設定します。</ja>
       </description>
       <remarks>
         <en><![CDATA[<p class="note">
     <b>Note:</b> The EditingCulture is not saved or loaded in workbook files, so this is only used at when accessing and 
     manipulating objects owned or associated with the Workbook.
     </p>]]></en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[<p class="note">
+    <b>注:</b> EditingCulture がワークブック ファイルに保存または読み込まれない場合、ワークブックに関連付けられているか所有されているオブジェクトへアクセスおよび操作する際にのみ使用されます。
+    </p>]]></ja>
       </remarks>
       <seealsos>
         <seealso type="ig.excel.Workbook" method="culture" overloadId="0" />

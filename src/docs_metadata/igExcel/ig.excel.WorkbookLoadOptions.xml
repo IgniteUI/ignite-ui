@@ -51,9 +51,7 @@
 	<method name="autoResumeCalculations" overloadId="0">
       <description>
         <en><![CDATA[Returns a boolean indicating whether the Workbook will automatically call its <a href="ig.excel.Workbook.html#methods:resumeCalculations">Workbook.resumeCalculations</a> methods before the Load method returns.]]></en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[Load メソッドが戻る前に、ブックがその <a href="ig.excel.Workbook.html#methods:resumeCalculations">Workbook.resumeCalculations</a> メソッドを自動的に呼び出すかどうかを示すブール値を返します。]]></ja>
       </description>
       <remarks>
         <en><![CDATA[When the Load method starts the <a href="ig.excel.Workbook.html#methods:suspendCalculations">Workbook.suspendCalculations</a> is invoked so that no 
@@ -63,9 +61,7 @@
     can be calculated. However if one wanted to delay calling that method, perhaps to add additional formulas 
     to the workbook being loaded, one can set this property to false and then the Workbook will not call 
     ResumeCalculations. Instead it will be the responsibility of the caller to invoke this method.]]></en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[Load メソッドが開始されると、<a href="ig.excel.Workbook.html#methods:suspendCalculations">Workbook.suspendCalculations</a> が呼び出されるため、読み込み中に計算が実行されません。Load 処理が完了し、Workbook が Load メソッドから返される時に、<a href="ig.excel.Workbook.html#methods:resumeCalculations">Workbook.resumeCalculations</a> メソッドを呼び出し、読み込み済みの数式が計算ネットワークに追加され計算可能であることを確認します。しかし、このメソッドを一定の期間後に呼び出す場合、例えば読み込み中のブックに追加の数式を加える場合、このプロパティを False に設定すると、Workbook は ResumeCalculations を呼び出しません。代わりに、コーラーがこのメソッドを呼び出すことになります。]]></ja>
       </remarks>
       <seealsos>
         <seealso type="ig.excel.Workbook" method="suspendCalculations" />
@@ -76,9 +72,7 @@
     <method name="autoResumeCalculations" overloadId="1">
       <description>
         <en><![CDATA[Sets a boolean indicating whether the Workbook will automatically call its <a href="ig.excel.Workbook.html#methods:resumeCalculations">Workbook.resumeCalculations</a> methods before the Load method returns.]]></en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[Load メソッドが戻る前に、ブックがその <a href="ig.excel.Workbook.html#methods:resumeCalculations">Workbook.resumeCalculations</a> メソッドを自動的に呼び出すかどうかを示すブール値を設定します。]]></ja>
       </description>
       <remarks>
         <en><![CDATA[When the Load method starts the <a href="ig.excel.Workbook.html#methods:suspendCalculations">Workbook.suspendCalculations</a> is invoked so that no 
@@ -88,9 +82,7 @@
     can be calculated. However if one wanted to delay calling that method, perhaps to add additional formulas 
     to the workbook being loaded, one can set this property to false and then the Workbook will not call 
     ResumeCalculations. Instead it will be the responsibility of the caller to invoke this method.]]></en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[Load メソッドが開始されると、<a href="ig.excel.Workbook.html#methods:suspendCalculations">Workbook.suspendCalculations</a> が呼び出されるため、読み込み中に計算が実行されません。Load 処理が完了し、Workbook が Load メソッドから返される時に、<a href="ig.excel.Workbook.html#methods:resumeCalculations">Workbook.resumeCalculations</a> メソッドを呼び出し、読み込み済みの数式が計算ネットワークに追加され計算可能であることを確認します。しかし、このメソッドを一定の期間後に呼び出す場合、例えば読み込み中のブックに追加の数式を加える場合、このプロパティを False に設定すると、Workbook は ResumeCalculations を呼び出しません。代わりに、コーラーがこのメソッドを呼び出すことになります。]]></ja>
       </remarks>
       <seealsos>
         <seealso type="ig.excel.Workbook" method="suspendCalculations" />
@@ -108,9 +100,7 @@
     <method name="culture" overloadId="0">
       <description>
         <en><![CDATA[Returns the value for the <a href="ig.excel.Workbook.html#methods:culture.0">Workbook.culture</a> property.]]></en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[<a href="ig.excel.Workbook.html#methods:culture.0">Workbook.culture</a> プロパティの値を返します。]]></ja>
       </description>
       <seealsos>
         <seealso type="ig.excel.Workbook" method="culture" overloadId="0" />
@@ -120,9 +110,7 @@
     <method name="culture" overloadId="1">
       <description>
         <en><![CDATA[Sets the value for the <a href="ig.excel.Workbook.html#methods:culture.0">Workbook.culture</a> property.]]></en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[<a href="ig.excel.Workbook.html#methods:culture.0">Workbook.culture</a> プロパティの値を設定します。]]></ja>
       </description>
       <seealsos>
         <seealso type="ig.excel.Workbook" method="culture" overloadId="0" />
@@ -139,9 +127,7 @@
     <method name="isDuplicateFormulaParsingOptimized" overloadId="0">
       <description>
         <en>Returns a boolean indicating whether duplicate formulas parsed during the load will be optimized for faster loading of the workbook.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>読み込み中に解析された重複する数式が、ブック読み込みの高速化を図り最適化されるかどうかを示す、ブール値を返します。</ja>
       </description>
       <remarks>
         <en><![CDATA[<p class="body">
@@ -149,18 +135,15 @@
     will be cloned rather than reparsing the string to create an entirely new formula.
     </p>
     <p class="note"><b>Note:</b> This property does not apply to the loading of the xls formats.</p>]]></en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[<p class="body">デフォルトでは、読み込み時に数式文字列の正確なコピーが見つかると、再解析による新規の数式を作成せずに、最初に解析された数式がクローンされます。</p>
+    <p class="note"><b>注:</b> このプロパティは、xls 書式の読み込みには適用されません。</p>]]></ja>
       </remarks>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="isDuplicateFormulaParsingOptimized" overloadId="1">
       <description>
         <en>Sets a boolean indicating whether duplicate formulas parsed during the load will be optimized for faster loading of the workbook.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>読み込み中に解析された重複する数式が、ブック読み込みの高速化を図り最適化されるかどうかを示す、ブール値を設定します。</ja>
       </description>
       <remarks>
         <en><![CDATA[<p class="body">
@@ -168,9 +151,8 @@
     will be cloned rather than reparsing the string to create an entirely new formula.
     </p>
     <p class="note"><b>Note:</b> This property does not apply to the loading of the xls formats.</p>]]></en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[<p class="body">デフォルトでは、読み込み時に数式文字列の正確なコピーが見つかると、再解析による新規の数式を作成せずに、最初に解析された数式がクローンされます。</p>
+    <p class="note"><b>注:</b> このプロパティは、xls 書式の読み込みには適用されません。</p>]]></ja>
       </remarks>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="value" type="boolean" optional="false">

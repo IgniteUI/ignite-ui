@@ -93,16 +93,12 @@
 	<method name="unprotect">
       <description>
         <en>Removes the password from the range.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>範囲からパスワードを削除します。</ja>
       </description>
       <remarks>
         <en><![CDATA[<p class="note"><b>Note:</b> If the range is not currently protected (i.e. <a href="ig.excel.WorksheetProtectedRange.html#methods:isProtected">WorksheetProtectedRange.isProtected</a> returns 
     false) the method will not do anything.</p>]]></en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[<p class="note"><b>注:</b> 範囲が保護されない (つまり、<a href="ig.excel.WorksheetProtectedRange.html#methods:isProtected">WorksheetProtectedRange.isProtected</a> が False を返す) 場合、メソッドは何もしません。</p>]]></ja>
       </remarks>
       <seealsos>
         <seealso type="ig.excel.WorksheetProtectedRange" method="isProtected" />
