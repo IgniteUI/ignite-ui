@@ -580,7 +580,7 @@
 			});
 
 			var testId = 'CRUD Operations programatically';
-			test(testId, 79, function () {
+			test(testId, 131, function () {
                 var appId, app,
                     $sched = $("#scheduler");
                     today = new Date();
@@ -601,8 +601,12 @@
 			    equal(appointment.subject, app.subject(), "correct subject value");
 			    equal(appointment.description, app.description(), "correct description values");
 			    equal(appointment.location, app.location(), "correct location value");
-			    equal(appointment.start, app.start(), "correct start date");
-			    equal(appointment.end, app.end(), "correct end date");
+                equal(appointment.start.getFullYear(), app.start().getFullYear(), "correct start date year");
+                equal(appointment.start.getMonth(), app.start().getMonth(), "correct start date month");
+			    equal(appointment.start.getDate(), app.start().getDate(), "correct start date day");
+                equal(appointment.end.getFullYear(), app.end().getFullYear(), "correct end date year");
+                equal(appointment.end.getMonth(), app.end().getMonth(), "correct end date month");
+			    equal(appointment.end.getDate(), app.end().getDate(), "correct end date day");
 
 			    $sched.data().igScheduler.deleteAppointment(app);
 			    equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength, "Corresnponding number of rows in the data");
@@ -619,8 +623,12 @@
 			        equal(appointment.subject, app.subject(), "correct subject value");
 			        equal(appointment.description, app.description(), "correct description values");
 			        equal(appointment.location, app.location(), "correct location value");
-			        equal(appointment.start, app.start(), "correct start date");
-			        equal(appointment.end, app.end(), "correct end date");
+                    equal(appointment.start.getFullYear(), app.start().getFullYear(), "correct start date year");
+                    equal(appointment.start.getMonth(), app.start().getMonth(), "correct start date month");
+			        equal(appointment.start.getDate(), app.start().getDate(), "correct start date day");
+                    equal(appointment.end.getFullYear(), app.end().getFullYear(), "correct end date year");
+                    equal(appointment.end.getMonth(), app.end().getMonth(), "correct end date month");
+			        equal(appointment.end.getDate(), app.end().getDate(), "correct end date day");
 			        $sched.data().igScheduler.deleteAppointment(app);
 			        equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength, "Corresnponding number of rows in the data");
 			    }
@@ -639,15 +647,23 @@
 			        equal(appointment.subject, app.subject(), "correct subject value");
 			        equal(appointment.description, app.description(), "correct description values");
 			        equal(appointment.location, app.location(), "correct location value");
-			        equal(appointment.start, app.start(), "correct start date");
-			        equal(appointment.end, app.end(), "correct end date");
+                    equal(appointment.start.getFullYear(), app.start().getFullYear(), "correct start date year");
+                    equal(appointment.start.getMonth(), app.start().getMonth(), "correct start date month");
+			        equal(appointment.start.getDate(), app.start().getDate(), "correct start date day");
+                    equal(appointment.end.getFullYear(), app.end().getFullYear(), "correct end date year");
+                    equal(appointment.end.getMonth(), app.end().getMonth(), "correct end date month");
+			        equal(appointment.end.getDate(), app.end().getDate(), "correct end date day");
 			        appointment.subject = "Updated event number " + i;
 			        appointment.location = "Plovdiv";
 			        $sched.data().igScheduler.editAppointment(app, appointment);
 			        equal(appointment.subject, app.subject(), "correct subject value");
 			        equal(appointment.location, app.location(), "correct location value");
-			        equal(appointment.start, app.start(), "correct start date");
-			        equal(appointment.end, app.end(), "correct end date");
+                    equal(appointment.start.getFullYear(), app.start().getFullYear(), "correct start date year");
+                    equal(appointment.start.getMonth(), app.start().getMonth(), "correct start date month");
+			        equal(appointment.start.getDate(), app.start().getDate(), "correct start date day");
+                    equal(appointment.end.getFullYear(), app.end().getFullYear(), "correct end date year");
+                    equal(appointment.end.getMonth(), app.end().getMonth(), "correct end date month");
+			        equal(appointment.end.getDate(), app.end().getDate(), "correct end date day");
 			        $sched.data().igScheduler.deleteAppointment(app);
 			        equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength, "Corresnponding number of rows in the data");
                 }
@@ -854,7 +870,7 @@
 			    equal($sched.data().igScheduler._options.$navigator.hasClass("ui-igscheduler-navigator"), true, "ui-igscheduler-navigator class is applied");
 			    equal($sched.data().igScheduler._options.$previousButton.hasClass("ui-igscheduler-navigator-previous-button"), true, "ui-igscheduler-navigator-previous-button class is applied");
 			    equal($sched.data().igScheduler._options.$nextButton.hasClass("ui-igscheduler-navigator-next-button"), true, "ui-igscheduler-navigator-next-button class is applied");
-			    equal($sched.data().igScheduler._options.$dateRangeButton.attr("title"), $.ig.Scheduler.locale.dateRange, "correct label is set to dateRangeButton title attr");
+			    equal($sched.data().igScheduler._options.$dateRangeButton.attr("title"), $.ig.SchedulerLocale.locale.dateRange, "correct label is set to dateRangeButton title attr");
 			    equal($sched.data().igScheduler._options.$dateRangeButtonTextContainer.hasClass("date-range-button-text"), true, "date-range-button-text class is applied");
 			    equal($sched.data().igScheduler._options.$tabs.hasClass("ui-igscheduler-tabs-container"), true, "ui-igscheduler-tabs-container class is applied");
 			    equal($sched.data().igScheduler._options.$tabs.find("div").hasClass("ui-igscheduler-tabs"), true, "ui-igscheduler-tabs class is applied to tabs element");
@@ -889,8 +905,8 @@
 
 			    // test delete appointment dialog
 			    equal(deleteAppointmentDialog.data().dialog !== undefined, true, "dialog is initialized");
-			    equal(deleteAppointmentDialog.data().dialog.options.title, $.ig.Scheduler.locale.deleteAppointmentDialogTitle, "delete dialog title is correct");
-			    equal(deleteAppointmentDialog.data().dialog.options.closeText, $.ig.Scheduler.locale.dialogCloseButtonText, "delete dialog close button text is correct");
+			    equal(deleteAppointmentDialog.data().dialog.options.title, $.ig.SchedulerLocale.locale.deleteAppointmentDialogTitle, "delete dialog title is correct");
+			    equal(deleteAppointmentDialog.data().dialog.options.closeText, $.ig.SchedulerLocale.locale.dialogCloseButtonText, "delete dialog close button text is correct");
 			    equal(deleteAppointmentDialog.data().dialog.options.position.at, $sched.data().igScheduler._getDialogPosition().at, "dialog is positioned properly");
 			    equal(deleteAppointmentDialog.data().dialog.options.position.my, $sched.data().igScheduler._getDialogPosition().my, "dialog is positioned properly");
 			    equal(deleteAppointmentDialog.data().dialog.options.width, $sched.data().igScheduler._getDialogWidth(), "dialog width is correct");
@@ -898,18 +914,18 @@
                 // test the delete appointment dialog children
 			    equal(deleteAppointmentDialog.children().length, 2, "Appointment dialog has two div children");
 			    equal(deleteAppointmentDialog.children()[0].classList.contains(css.deleteAppointmentDialogConfirmation), true, "Confirmation div has correct class applied");
-			    equal(deleteAppointmentDialog.children()[0].innerText, $.ig.Scheduler.locale.deleteAppointmentDialogConfirmation, "Confirmation div has correct text content");
+			    equal(deleteAppointmentDialog.children()[0].innerText, $.ig.SchedulerLocale.locale.deleteAppointmentDialogConfirmation, "Confirmation div has correct text content");
 			    equal(deleteAppointmentDialog.children()[1].classList.contains(css.deleteAppointmentDialogActions), true, "Confirmation actions div has correct class applied");
 
                 // test the cancel button
 			    equal(deleteAppointmentDialogCancelButton.hasClass(css.deleteAppointmentDialogCancelButton), true, "Cancel button has correct class applied");
 			    equal(deleteAppointmentDialogCancelButton.data().igButton !== undefined, true, "Delete button has igButton initialized on it.");
-			    equal(deleteAppointmentDialogCancelButton.data().igButton.options.labelText, $.ig.Scheduler.locale.deleteAppointmentDialogCancelButtonLabel, "Cancel button has correct labexl text.");
+			    equal(deleteAppointmentDialogCancelButton.data().igButton.options.labelText, $.ig.SchedulerLocale.locale.deleteAppointmentDialogCancelButtonLabel, "Cancel button has correct labexl text.");
 
                 // test the delete button
 			    equal(deleteAppointmentDialogDeleteButton.hasClass(css.deleteAppointmentDialogDeleteButton), true, "Delete button has correct class applied");
 			    equal(deleteAppointmentDialogDeleteButton.data().igButton !== undefined, true, "Delete button has igButton initialized on it.");
-			    equal(deleteAppointmentDialogDeleteButton.data().igButton.options.labelText, $.ig.Scheduler.locale.deleteAppointmentDialogDeleteButtonLabel, "Delete button has correct labexl text.");
+			    equal(deleteAppointmentDialogDeleteButton.data().igButton.options.labelText, $.ig.SchedulerLocale.locale.deleteAppointmentDialogDeleteButtonLabel, "Delete button has correct labexl text.");
 			}
 
 			function testRenderingAppointmentDialog($sched) {
@@ -932,23 +948,23 @@
 			    equal(appointmentDialog.data().dialog.options.position.at, $sched.data().igScheduler._getDialogPosition().at, "dialog is positioned properly");
 			    equal(appointmentDialog.data().dialog.options.position.my, $sched.data().igScheduler._getDialogPosition().my, "dialog is positioned properly");
 			    equal(appointmentDialog.data().dialog.options.width, $sched.data().igScheduler._getDialogWidth(), "dialog width is proper");
-			    equal(appointmentDialog.data().dialog.options.closeText, $.ig.Scheduler.locale.dialogCloseButtonText, "Dialog close text is correct");
+			    equal(appointmentDialog.data().dialog.options.closeText, $.ig.SchedulerLocale.locale.dialogCloseButtonText, "Dialog close text is correct");
 			    ok(appointmentDialog.find("div.ui-igscheduler-side-by-side-group").length === 4, "Side groups are rendered");
 			    ok(appointmentDialog.find("div.ui-igscheduler-appointment-form-group").length === 12, "Form groups are rendered");
 			    ok(appointmentDialog.find("label").length === 9, "Labels are rendered");
 
 			    // 1. test the subject field
-			    equal(appointmentDialog.find("label")[0].innerText, $.ig.Scheduler.locale.appointmentDialogSubjectLabel, "Subject label text is correct");
+			    equal(appointmentDialog.find("label")[0].innerText, $.ig.SchedulerLocale.locale.appointmentDialogSubjectLabel, "Subject label text is correct");
 			    equal(appointmentDialogSubject.hasClass(css.appointmentDialogSubject), true, "appointmentDialogSubject has correct class applied");
 			    equal(appointmentDialogSubject.data().igTextEditor != undefined, true, "igTextEditor is initialized");
 
 			    // 2. Test the location field
-			    equal(appointmentDialog.find("label")[1].innerText, $.ig.Scheduler.locale.appointmentDialogLocationLabel, "Location label text is correct");
+			    equal(appointmentDialog.find("label")[1].innerText, $.ig.SchedulerLocale.locale.appointmentDialogLocationLabel, "Location label text is correct");
 			    equal(appointmentDialogLocation.hasClass(css.appointmentDialogLocation), true, "appointmentDialogLocation has correct class applied");
 			    equal(appointmentDialogLocation.data().igTextEditor != undefined, true, "igTextEditor is initialized");
 
 			    // 2. Test the From date fields
-			    equal(appointmentDialog.find("label")[2].innerText, $.ig.Scheduler.locale.appointmentDialogFromLabel, "From label text is correct");
+			    equal(appointmentDialog.find("label")[2].innerText, $.ig.SchedulerLocale.locale.appointmentDialogFromLabel, "From label text is correct");
 			    equal(appointmentDialogFromDate.hasClass(css.appointmentDialogFromDate), true, "appointmentDialogFromDate has correct class applied");
 			    equal(appointmentDialogFromTime.hasClass(css.appointmentDialogFromTime), true, "appointmentDialogFromTime has correct class applied");
 			    equal(appointmentDialogFromDate.data().igDatePicker != undefined, true, "igDatePicker is initialized");
@@ -961,7 +977,7 @@
 			    equal(appointmentDialogFromTime.data().igDateEditor.options.dateDisplayFormat, "time", "igDateEditor display format is time");
 
 			    // 3. Test the To date fields
-			    equal(appointmentDialog.find("label")[3].innerText, $.ig.Scheduler.locale.appointmentDialogToLabel, "From label text is correct");
+			    equal(appointmentDialog.find("label")[3].innerText, $.ig.SchedulerLocale.locale.appointmentDialogToLabel, "From label text is correct");
 			    equal(appointmentDialogToDate.hasClass(css.appointmentDialogToDate), true, "appointmentDialogToDate has correct class applied");
 			    equal(appointmentDialogToTime.hasClass(css.appointmentDialogToTime), true, "appointmentDialogToTime has correct class applied");
 			    equal(appointmentDialogToDate.data().igDatePicker != undefined, true, "igDatePicker is initialized");
@@ -973,7 +989,7 @@
 			    equal(appointmentDialogToTime.data().igDateEditor.options.dateDisplayFormat, "time", "igDateEditor display format is time");
 
 			    // 4. Test the Resource field
-			    equal(appointmentDialog.find("label")[4].innerText, $.ig.Scheduler.locale.appointmentDialogResourceLabel, "Resource label text is correct");
+			    equal(appointmentDialog.find("label")[4].innerText, $.ig.SchedulerLocale.locale.appointmentDialogResourceLabel, "Resource label text is correct");
 			    equal(appointmentDialogResourceCombo.hasClass(css.resourcesCombo), true, "appointmentDialogResourceCombo has correct class applied");
 			    equal(appointmentDialogResourceCombo.data().igCombo != undefined, true, "igCombo is initialized");
 			    equal(appointmentDialogResourceCombo.data().igCombo.options.textKey, "displayName", "igCombo text key is correct");
@@ -982,24 +998,24 @@
 			    equal(appointmentDialogResourceCombo.data().igCombo.options.dataSource.data().length, $sched.data().igScheduler.options.dataSource.resourceItemsSource().length, "igCombo data source length is correct");
 
 			    // 5. Test the Description field
-			    equal(appointmentDialog.find("label")[8].innerText, $.ig.Scheduler.locale.appointmentDialogDescriptionLabel, "Description label text is correct");
+			    equal(appointmentDialog.find("label")[8].innerText, $.ig.SchedulerLocale.locale.appointmentDialogDescriptionLabel, "Description label text is correct");
 			    equal(appointmentDialogDescription.hasClass(css.appointmentDialogDescription), true, "appointmentDialogResourceCombo has correct class applied");
 			    equal(appointmentDialogDescription.data().igTextEditor != undefined, true, "igCombo is initialized");
 
 			    // 6. Test the Create, Cancel, Submit button
 			    equal(appointmentDialogCreateButton.hasClass(css.appointmentDialogCreateButton), true, "appointmentDialogCreateButton has correct class applied");
 			    equal(appointmentDialogCreateButton.data().igButton != undefined, true, "igButton is initialized");
-			    equal(appointmentDialogCreateButton.data().igButton.options.labelText, $.ig.Scheduler.locale.appointmentDialogCreateButtonLabel, "Correct label text is applied to create button");
+			    equal(appointmentDialogCreateButton.data().igButton.options.labelText, $.ig.SchedulerLocale.locale.appointmentDialogCreateButtonLabel, "Correct label text is applied to create button");
 
 			    // 7. Test the Cancel button
 			    equal(appointmentDialogCancelButton.hasClass(css.appointmentDialogCancelButton), true, "appointmentDialogCancelButton has correct class applied");
 			    equal(appointmentDialogCancelButton.data().igButton != undefined, true, "igButton is initialized");
-			    equal(appointmentDialogCancelButton.data().igButton.options.labelText, $.ig.Scheduler.locale.appointmentDialogCancelButtonLabel, "Correct label text is applied to create button");
+			    equal(appointmentDialogCancelButton.data().igButton.options.labelText, $.ig.SchedulerLocale.locale.appointmentDialogCancelButtonLabel, "Correct label text is applied to create button");
 
 			    // 7. Test the Save button
 			    equal(appointmentDialogSaveButton.hasClass(css.appointmentDialogSaveButton), true, "appointmentDialogSaveButton has correct class applied");
 			    equal(appointmentDialogSaveButton.data().igButton != undefined, true, "igButton is initialized");
-			    equal(appointmentDialogSaveButton.data().igButton.options.labelText, $.ig.Scheduler.locale.appointmentDialogSaveButtonLabel, "Correct label text is applied to create button");
+			    equal(appointmentDialogSaveButton.data().igButton.options.labelText, $.ig.SchedulerLocale.locale.appointmentDialogSaveButtonLabel, "Correct label text is applied to create button");
 
 			    // 8. Test the Validator
 			    equal(appointmentDialog.data().igValidator !== undefined, true, "igValidator is initialized");
@@ -1020,11 +1036,11 @@
 			    // test create appointment popover
 			    equal(dayPopover.data().igPopover !== undefined, true, "igPopover is initialized");
 			    equal(dayPopover.data().igPopover.options.contentTemplate.hasClass(css.dayPopoverContent), true, "igPopover template is there");
-			    equal(dayPopover.data().igPopover.options.headerTemplate.title, $.ig.Scheduler.locale.dayPopoverTitle, "igPopover header teamplte title is correct");
+			    equal(dayPopover.data().igPopover.options.headerTemplate.title, $.ig.SchedulerLocale.locale.dayPopoverTitle, "igPopover header teamplte title is correct");
 
 			    equal(dayPopoverCreateButton.data().igButton !== undefined, true, "igButton is initialized");
 			    equal(dayPopoverCreateButton.hasClass(css.dayPopoverCreateButton), true, "dayPopoverCreateButton class is applied to igButton");
-			    equal(dayPopoverCreateButton.data().igButton.options.labelText === $.ig.Scheduler.locale.appointmentDialogCreateAppointmentButtonLabel, true, "igButton label text is correct");
+			    equal(dayPopoverCreateButton.data().igButton.options.labelText === $.ig.SchedulerLocale.locale.appointmentDialogCreateAppointmentButtonLabel, true, "igButton label text is correct");
 			}
 
 			function testRenderingEditAppointmentPopover($sched) {
@@ -1036,17 +1052,17 @@
 
 			    equal(appointmentPopover.data().igPopover !== undefined, true, "appointment popover is initialed");
 			    // equal(appointmentPopover.data().igPopover._visible, true, "appointment popover has shown");
-			    equal(appointmentPopover.data().igPopover.options.headerTemplate.title, $.ig.Scheduler.locale.appointmentPopoverTitle, "appointment popover has correct title");
+			    equal(appointmentPopover.data().igPopover.options.headerTemplate.title, $.ig.SchedulerLocale.locale.appointmentPopoverTitle, "appointment popover has correct title");
 			    equal(appointmentPopoverContent.find("div").length, 3, "appointment popover content has three div children");
 			    equal(appointmentPopoverContent.find("div")[0].classList.contains(css.appointmentPopoverSubject), true, "correct css class applied");
 			    equal(appointmentPopoverContent.find("div")[1].classList.contains(css.appointmentPopoverFromTo), true, "correct css class applied");
 			    equal(appointmentPopoverContent.find("div")[2].classList.contains(css.appointmentPopoverDeleteButton), true, "correct css class applied");
 			    equal(appointmentPopoverDeleteButton.data().igButton !== undefined, true, "Delete button is initialized");
 			    equal(appointmentPopoverDeleteButton.hasClass(css.appointmentPopoverDeleteButton), true, "Delete button has correct class applied");
-			    equal(appointmentPopoverDeleteButton.data().igButton.options.labelText, $.ig.Scheduler.locale.appointmentPopoverDeleteButtonLabel, "Delete button has correct label text");
+			    equal(appointmentPopoverDeleteButton.data().igButton.options.labelText, $.ig.SchedulerLocale.locale.appointmentPopoverDeleteButtonLabel, "Delete button has correct label text");
 			    equal(appointmentPopoverOpenButton.data().igButton !== undefined, true, "Open button is initialized");
 			    equal(appointmentPopoverOpenButton.hasClass(css.appointmentPopoverOpenButton), true, "Open button has correct class applied");
-			    equal(appointmentPopoverOpenButton.data().igButton.options.labelText, $.ig.Scheduler.locale.appointmentPopoverOpenButtonLabel, "Open button has correct label text");
+			    equal(appointmentPopoverOpenButton.data().igButton.options.labelText, $.ig.SchedulerLocale.locale.appointmentPopoverOpenButtonLabel, "Open button has correct label text");
 
 			}// JavaScript source code
 
@@ -1153,13 +1169,13 @@
 
 			    equal("After Party", appointment.subject, "correct subject value");
 			    equal("London", appointment.location, "correct location value");
-			    equal("lime", appointment.resourceId, "correct start date");
-			    equal(validDate.getFullYear(), appointment.start.getFullYear(), "correct start date");
-			    equal(validDate.getMonth(), appointment.start.getMonth(), "correct start date");
-			    equal(validDate.getDate(), appointment.start.getDate(), "correct start date");
-			    equal(appointmentDialogToDate.igDatePicker("value").getFullYear(), appointment.end.getFullYear(), "correct end date");
-			    equal(appointmentDialogToDate.igDatePicker("value").getMonth(), appointment.end.getMonth(), "correct start date");
-			    equal(appointmentDialogToDate.igDatePicker("value").getDate(), appointment.end.getDate(), "correct start date");
+			    equal("lime", appointment.resourceId, "correct resourceId value");
+			    equal(validDate.getFullYear(), appointment.start.getFullYear(), "correct start date year");
+			    equal(validDate.getMonth(), appointment.start.getMonth(), "correct start date month");
+			    equal(validDate.getDate(), appointment.start.getDate(), "correct start date day");
+			    equal(appointmentDialogToDate.igDatePicker("value").getFullYear(), appointment.end.getFullYear(), "correct end date year");
+			    equal(appointmentDialogToDate.igDatePicker("value").getMonth(), appointment.end.getMonth(), "correct start date month");
+			    equal(appointmentDialogToDate.igDatePicker("value").getDate(), appointment.end.getDate(), "correct start date day");
 			}
 
 			function clickOnAppointment($sched, appId) {
