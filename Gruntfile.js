@@ -474,7 +474,7 @@ module.exports = function (grunt) {
 			}
 			grunt.config("jshint.all", grunt.file.readJSON('config/' + control + '/jshint.json').config);
 			grunt.task.run("jshint:all");
-			grunt.task.run("open:jshint");
+			//grunt.task.run("open:jshint");
 		} else {
 			grunt.config("jshint.all", grunt.file.readJSON('config/all/jshint.json').config);
 			grunt.task.run("jshint:all");
@@ -488,7 +488,7 @@ module.exports = function (grunt) {
 			}
 			grunt.config("jscs.src", grunt.file.readJSON('config/' + control + '/jshint.json').config);
 			grunt.task.run("jscs");
-			grunt.task.run("open:jscs");
+			//grunt.task.run("open:jscs");
 		} else {
 			grunt.config("jscs.src", grunt.file.readJSON('config/all/jshint.json').config);
 			grunt.task.run("jscs");
