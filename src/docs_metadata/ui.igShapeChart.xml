@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <widget name="ui.igShapeChart" version="17.2.20172.23">
   <overview>
     <en>
@@ -52,7 +52,7 @@
     <option name="bottomMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the bottom margin around the chart content.</en>
-		<ja>Gets or sets the bottom margin around the chart content.</ja>
+		<ja>チャート コンテンツの周りの下マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -61,67 +61,67 @@
         <choice name="auto" type="string">
           <description>
             <en>Specifies automatic selection of chart type based on suggestion from internal Data Adapter.</en>
-			<ja>Specifies automatic selection of chart type based on suggestion from internal Data Adapter.</ja>
+			<ja>内部のデータ アダプターからの提案に基づいてチャート タイプの自動選択を指定します。</ja>
           </description>
         </choice>
         <choice name="point" type="string">
           <description>
             <en>Specifies point chart with small markers at X/Y data.</en>
-			<ja>Specifies point chart with small markers at X/Y data.</ja>
+			<ja>X/Y データに小さいマーカーを使用するポイント チャートを指定します。</ja>
           </description>
         </choice>
         <choice name="line" type="string">
           <description>
             <en>Specifies line chart with small markers at X/Y data and connected with lines.</en>
-			<ja>Specifies line chart with small markers at X/Y data and connected with lines.</ja>
+			<ja>X/Y データに小さいマーカーを使用し、線と接続される折れ線チャートを指定します。</ja>
           </description>
         </choice>
         <choice name="spline" type="string">
           <description>
             <en>Specifies spline chart with small markers at X/Y data and connected with splines.</en>
-			<ja>Specifies spline chart with small markers at X/Y data and connected with splines.</ja>
+			<ja>X/Y データに小さいマーカーを使用し、スプラインと接続されるスプライン チャートを指定します。</ja>
           </description>
         </choice>
         <choice name="bubble" type="string">
           <description>
             <en>Specifies bubble chart with proportional markers at X/Y data.</en>
-			<ja>Specifies bubble chart with proportional markers at X/Y data.</ja>
+			<ja>X/Y データに相対マーカーを使用するバブル チャートを指定します。</ja>
           </description>
         </choice>
         <choice name="highDensity" type="string">
           <description>
             <en>Specifies high density chart with colored bitmap pixels at X/Y data based on density of nearby points.</en>
-			<ja>Specifies high density chart with colored bitmap pixels at X/Y data based on density of nearby points.</ja>
+			<ja>隣接するポイントの密度に基づく X/Y データにある色付きのビットマップ ピクセルを持つ高密度チャートを指定します。</ja>
           </description>
         </choice>
         <choice name="area" type="string">
           <description>
             <en>Specifies area chart with colored surface based on a triangulation of X/Y data with numeric values assigned to each point.</en>
-			<ja>Specifies area chart with colored surface based on a triangulation of X/Y data with numeric values assigned to each point.</ja>
+			<ja>各ポイントに割り当てられた数値を使って、X/Y データの三角形分割に基づいて、色付きのサーフェスを持つエリア チャートを指定します。</ja>
           </description>
         </choice>
         <choice name="contour" type="string">
           <description>
             <en>Specifies area chart with colored lines based on a triangulation of X/Y data with numeric values assigned to each point.</en>
-			<ja>Specifies area chart with colored lines based on a triangulation of X/Y data with numeric values assigned to each point.</ja>
+			<ja>各ポイントに割り当てられた数値を使って、X/Y データの三角形分割に基づいて、色付きの線を持つエリア チャートを指定します。</ja>
           </description>
         </choice>
         <choice name="polygon" type="string">
           <description>
             <en>Specifies polygon chart with polygons defined by X/Y data.</en>
-			<ja>Specifies polygon chart with polygons defined by X/Y data.</ja>
+			<ja>X/Y データにより定義される多角形を持つ多角形チャートを指定します。</ja>
           </description>
         </choice>
         <choice name="polyline" type="string">
           <description>
             <en>Specifies polyline chart with polylines defined by X/Y data.</en>
-			<ja>Specifies polyline chart with polylines defined by X/Y data.</ja>
+			<ja>X/Y データにより定義されるポリラインを持つポリライン チャートを指定します。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Gets or sets the type of chart series to generate from the data.</en>
-		<ja>Gets or sets the type of chart series to generate from the data.</ja>
+		<ja>データから生成するチャート シリーズの型を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -131,154 +131,154 @@
     <option name="dataSource" type="object" defValue="null" inherited="true">
       <description>
         <en>Gets sets a valid data source.<![CDATA[<br/>]]>				That can be instance of array or primitives, array of objects, instance of $.ig.DataSource, or any other data accepted by $.ig.DataSource.<![CDATA[<br/>]]>				Note: if it is set to string and "dataSourceType" option is not set, then $.ig.JSONPDataSource is used.</en>
-		<ja>Gets sets a valid data source.<![CDATA[<br/>]]>				That can be instance of array or primitives, array of objects, instance of $.ig.DataSource, or any other data accepted by $.ig.DataSource.<![CDATA[<br/>]]>				Note: if it is set to string and "dataSourceType" option is not set, then $.ig.JSONPDataSource is used.</ja>
+		<ja>有効なデータ ソースを取得または設定します。<![CDATA[<br/>]]>				配列またはプリミティブのインスタンス、オブジェクトの配列、$.ig.DataSource のインスタンス、または $.ig.DataSource で有効なデータが可能です。<![CDATA[<br/>]]>				注: これが文字列に設定され、「dataSourceType」オプションが設定されていない場合、$.ig.JSONPDataSource が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="dataSourceType" type="string" defValue="null" inherited="true">
       <description>
         <en>Gets sets data source type (such as "json", "xml", etc). Please refer to the documentation of $.ig.DataSource and its type property.</en>
-		<ja>Gets sets data source type (such as "json", "xml", etc). Please refer to the documentation of $.ig.DataSource and its type property.</ja>
+		<ja>データ ソースのタイプ (「json」、「xml」など) を取得または設定します。$.ig.DataSource とその type プロパティのドキュメントを参照してください。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="dataSourceUrl" type="string" defValue="null" inherited="true">
       <description>
         <en>Gets sets url which is used for sending JSON on request for remote data.</en>
-		<ja>Gets sets url which is used for sending JSON on request for remote data.</ja>
+		<ja>リモート データの要求で JSON を送信するために使用される URL を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="height" type="number" defValue="null" inherited="true">
       <description>
         <en>The height of the chart.</en>
-		<ja>The height of the chart.</ja>
+		<ja>チャートの高さ。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="leftMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the left margin of the chart content.</en>
-		<ja>Gets or sets the left margin of the chart content.</ja>
+		<ja>チャート コンテンツの左マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="maxRecCount" type="number" defValue="0" inherited="true">
       <description>
         <en>Gets sets maximum number of displayed records in chart.</en>
-		<ja>Gets sets maximum number of displayed records in chart.</ja>
+		<ja>チャートに表示されるレコードの最大数を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="responseDataKey" type="string" defValue="null" inherited="true">
       <description>
         <en>See $.ig.DataSource. This is basically the property in the responses where data records are held, if the response is wrapped.</en>
-		<ja>See $.ig.DataSource. This is basically the property in the responses where data records are held, if the response is wrapped.</ja>
+		<ja>$.ig.DataSource を参照してください。応答がラップされる場合、これは基本的にデータ レコードが保持される応答内のプロパティです。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
       <description>
         <en>See $.ig.DataSource. property in the response specifying the total number of records on the server.</en>
-		<ja>See $.ig.DataSource. property in the response specifying the total number of records on the server.</ja>
+		<ja>$.ig.DataSource を参照してください。サーバー上のレコードの総数を指定する応答内のプロパティ。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="rightMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the right margin of the chart content.</en>
-		<ja>Gets or sets the right margin of the chart content.</ja>
+		<ja>チャート コンテンツの右マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="subtitleBottomMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the bottom margin of chart subtitle.</en>
-		<ja>Gets or sets the bottom margin of chart subtitle.</ja>
+		<ja>チャート サブタイトルの下マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="subtitleLeftMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the left margin of chart subtitle.</en>
-		<ja>Gets or sets the left margin of chart subtitle.</ja>
+		<ja>チャート サブタイトルの左マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="subtitleRightMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the right margin of chart subtitle.</en>
-		<ja>Gets or sets the right margin of chart subtitle.</ja>
+		<ja>チャート サブタイトルの右マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="subtitleTextColor" type="string" defValue="null">
       <description>
         <en>Gets or sets color of chart subtitle.</en>
-		<ja>Gets or sets color of chart subtitle.</ja>
+		<ja>チャート サブタイトルの色を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="subtitleTextStyle" type="string" defValue="null">
       <description>
         <en>Gets or sets CSS font property for the chart subtitle.</en>
-		<ja>Gets or sets CSS font property for the chart subtitle.</ja>
+		<ja>チャート サブタイトルの CSS フォント プロパティを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="subtitleTopMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the top margin of chart subtitle.</en>
-		<ja>Gets or sets the top margin of chart subtitle.</ja>
+		<ja>チャート サブタイトルの上マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="titleBottomMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the bottom margin of chart title.</en>
-		<ja>Gets or sets the bottom margin of chart title.</ja>
+		<ja>チャート タイトルの下マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="titleLeftMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the left margin of chart title.</en>
-		<ja>Gets or sets the left margin of chart title.</ja>
+		<ja>チャート タイトルの左マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="titleRightMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the right margin of chart title.</en>
-		<ja>Gets or sets the right margin of chart title.</ja>
+		<ja>チャート タイトルの右マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="titleTextColor" type="string" defValue="null">
       <description>
         <en>Gets or sets color of chart title.</en>
-		<ja>Gets or sets color of chart title.</ja>
+		<ja>チャート タイトルの色を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="titleTextStyle" type="string" defValue="null">
       <description>
         <en>Gets or sets CSS font property for the chart title.</en>
-		<ja>Gets or sets CSS font property for the chart title.</ja>
+		<ja>チャート タイトルの CSS フォント プロパティを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="titleTopMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the top margin of chart title.</en>
-		<ja>Gets or sets the top margin of chart title.</ja>
+		<ja>チャート タイトルの上マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="tooltipTemplate" type="string" defValue="null">
       <description>
         <en>Gets or sets the id of a template element to use for tooltips, or markup representing the tooltip template.</en>
-		<ja>Gets or sets the id of a template element to use for tooltips, or markup representing the tooltip template.</ja>
+		<ja>ツールチップに使用するテンプレート要素の ID、またはツールチップ テンプレートを表すマークアップを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -288,21 +288,21 @@
     <option name="topMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the top margin of the chart content.</en>
-		<ja>Gets or sets the top margin of the chart content.</ja>
+		<ja>チャート コンテンツの上マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="transitionDuration" type="number" defValue="0">
       <description>
         <en>Gets or sets the duration used for animating series plots when the data is changing.</en>
-		<ja>Gets or sets the duration used for animating series plots when the data is changing.</ja>
+		<ja>データが変更されているときにシリーズ プロットのアニメーションに使用される期間を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="transitionEasingFunction" type="object" defValue="null">
       <description>
         <en>Gets or sets the easing function used for animating series plots when the data is changing.<![CDATA[<br/>]]>	This can be set to one of the known values "linear" or "cubic," or it can be set to an easing function which takes a single numeric parameter and returns a number.</en>
-		<ja>Gets or sets the easing function used for animating series plots when the data is changing.<![CDATA[<br/>]]>	This can be set to one of the known values "linear" or "cubic," or it can be set to an easing function which takes a single numeric parameter and returns a number.</ja>
+		<ja>データが変更されているときにシリーズ プロットのアニメーションに使用されるイージング関数を取得または設定します。<![CDATA[<br/>]]>	既知の値 linear または cubic のいずれかに設定することができます。または、単一の数値パラメーターを取得し、数値を返すイージング関数に設定することもできます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -312,231 +312,231 @@
     <option name="width" type="number" defValue="null" inherited="true">
       <description>
         <en>The width of the chart.</en>
-		<ja>The width of the chart.</ja>
+		<ja>チャートの幅。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="xAxisExtent" type="number" defValue="">
       <description>
         <en>Gets or sets the distance between the X-axis and the bottom of the chart.</en>
-		<ja>Gets or sets the distance between the X-axis and the bottom of the chart.</ja>
+		<ja>X 軸およびチャートの下端の間の距離を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="xAxisFormatLabel" type="object" defValue="null">
       <description>
         <en>Gets or sets function which takes an context object and returns a formatted label for the X-axis.</en>
-		<ja>Gets or sets function which takes an context object and returns a formatted label for the X-axis.</ja>
+		<ja>コンテキスト オブジェクトを取得し、X 軸の書式付きラベルを返す関数を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="xAxisLabelBottomMargin" type="number" defValue="5">
       <description>
         <en>Gets or sets the bottom margin of labels on the X-axis.</en>
-		<ja>Gets or sets the bottom margin of labels on the X-axis.</ja>
+		<ja>X 軸のラベルの下マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="xAxisLabelLeftMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the left margin of labels on the X-axis.</en>
-		<ja>Gets or sets the left margin of labels on the X-axis.</ja>
+		<ja>X 軸のラベルの左マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="xAxisLabelRightMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the right margin of labels on the X-axis.</en>
-		<ja>Gets or sets the right margin of labels on the X-axis.</ja>
+		<ja>X 軸のラベルの右余白を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="xAxisLabelTextColor" type="string" defValue="null">
       <description>
         <en>Gets or sets color of labels on the X-axis.</en>
-		<ja>Gets or sets color of labels on the X-axis.</ja>
+		<ja>X 軸のラベルの色を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="xAxisLabelTextStyle" type="string" defValue="null">
       <description>
         <en>Gets or sets CSS font property for labels on X-axis.</en>
-		<ja>Gets or sets CSS font property for labels on X-axis.</ja>
+		<ja>X 軸のラベルに CSS フォント プロパティを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="xAxisLabelTopMargin" type="number" defValue="5">
       <description>
         <en>Gets or sets the top margin of labels on the X-axis.</en>
-		<ja>Gets or sets the top margin of labels on the X-axis.</ja>
+		<ja>X 軸のラベルの上余白を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="xAxisTitleBottomMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the bottom margin of a title on the X-axis.</en>
-		<ja>Gets or sets the bottom margin of a title on the X-axis.</ja>
+		<ja>X 軸のタイトルの下マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="xAxisTitleLeftMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the left margin of a title on the X-axis.</en>
-		<ja>Gets or sets the left margin of a title on the X-axis.</ja>
+		<ja>X 軸のタイトルの左マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="xAxisTitleMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the margin around a title on the X-axis.</en>
-		<ja>Gets or sets the margin around a title on the X-axis.</ja>
+		<ja>X 軸のタイトルの周りの余白を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="xAxisTitleRightMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the right margin of a title on the X-axis.</en>
-		<ja>Gets or sets the right margin of a title on the X-axis.</ja>
+		<ja>X 軸のタイトルの右余白を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="xAxisTitleTextColor" type="string" defValue="null">
       <description>
         <en>Gets or sets color of title on the X-axis.</en>
-		<ja>Gets or sets color of title on the X-axis.</ja>
+		<ja>X 軸のタイトルの色を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="xAxisTitleTextStyle" type="string" defValue="null">
       <description>
         <en>Gets or sets CSS font property for title on X-axis.</en>
-		<ja>Gets or sets CSS font property for title on X-axis.</ja>
+		<ja>X 軸のタイトルに CSS フォント プロパティを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="xAxisTitleTopMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the top margin of a title on the X-axis.</en>
-		<ja>Gets or sets the top margin of a title on the X-axis.</ja>
+		<ja>X 軸のタイトルの上余白を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisExtent" type="number" defValue="">
       <description>
         <en>Gets or sets the distance between the Y-axis and the left edge of the chart.</en>
-		<ja>Gets or sets the distance between the Y-axis and the left edge of the chart.</ja>
+		<ja>Y 軸およびチャートの左端の間の距離を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisFormatLabel" type="object" defValue="null">
       <description>
         <en>Gets or sets function which takes a context object and returns a formatted label for the Y-axis.</en>
-		<ja>Gets or sets function which takes a context object and returns a formatted label for the Y-axis.</ja>
+		<ja>コンテキスト オブジェクトを取得し、Y 軸の書式付きラベルを返す関数を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisLabelBottomMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the bottom margin of labels on the Y-axis.</en>
-		<ja>Gets or sets the bottom margin of labels on the Y-axis.</ja>
+		<ja>Y 軸のラベルの下マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisLabelLeftMargin" type="number" defValue="5">
       <description>
         <en>Gets or sets the left margin of labels on the Y-axis.</en>
-		<ja>Gets or sets the left margin of labels on the Y-axis.</ja>
+		<ja>Y 軸のラベルの左マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisLabelRightMargin" type="number" defValue="5">
       <description>
         <en>Gets or sets the right margin of labels on the Y-axis.</en>
-		<ja>Gets or sets the right margin of labels on the Y-axis.</ja>
+		<ja>Y 軸のラベルの右余白を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisLabelTextColor" type="string" defValue="null">
       <description>
         <en>Gets or sets color of labels on the Y-axis.</en>
-		<ja>Gets or sets color of labels on the Y-axis.</ja>
+		<ja>Y 軸のラベルの色を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisLabelTextStyle" type="string" defValue="null">
       <description>
         <en>Gets or sets CSS font property for labels on Y-axis.</en>
-		<ja>Gets or sets CSS font property for labels on Y-axis.</ja>
+		<ja>Y 軸のラベルに CSS フォント プロパティを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisLabelTopMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the top margin of labels on the Y-axis.</en>
-		<ja>Gets or sets the top margin of labels on the Y-axis.</ja>
+		<ja>Y 軸のラベルの上余白を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisMaximumValue" type="number" defValue="">
       <description>
         <en>Gets or sets the data value corresponding to the maximum value of the Y-axis.</en>
-		<ja>Gets or sets the data value corresponding to the maximum value of the Y-axis.</ja>
+		<ja>Y 軸の最大値と関連するデータ値を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisMinimumValue" type="number" defValue="">
       <description>
         <en>Gets or sets the data value corresponding to the minimum value of the Y-axis.</en>
-		<ja>Gets or sets the data value corresponding to the minimum value of the Y-axis.</ja>
+		<ja>Y 軸の最小値と関連するデータ値を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisTitleBottomMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the bottom margin of a title on the Y-axis.</en>
-		<ja>Gets or sets the bottom margin of a title on the Y-axis.</ja>
+		<ja>Y 軸のタイトルの下マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisTitleLeftMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the left margin of a title on the Y-axis.</en>
-		<ja>Gets or sets the left margin of a title on the Y-axis.</ja>
+		<ja>Y 軸のタイトルの左マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisTitleMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the margin around a title on the Y-axis.</en>
-		<ja>Gets or sets the margin around a title on the Y-axis.</ja>
+		<ja>Y 軸のタイトルの周りの余白を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisTitleRightMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the right margin of a title on the Y-axis.</en>
-		<ja>Gets or sets the right margin of a title on the Y-axis.</ja>
+		<ja>Y 軸のタイトルの右余白を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisTitleTextColor" type="string" defValue="null">
       <description>
         <en>Gets or sets color of title on the Y-axis.</en>
-		<ja>Gets or sets color of title on the Y-axis.</ja>
+		<ja>Y 軸のタイトルの色を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisTitleTextStyle" type="string" defValue="null">
       <description>
         <en>Gets or sets CSS font property for title on Y-axis.</en>
-		<ja>Gets or sets CSS font property for title on Y-axis.</ja>
+		<ja>Y 軸のタイトルに CSS フォント プロパティを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="yAxisTitleTopMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the top margin of a title on the Y-axis.</en>
-		<ja>Gets or sets the top margin of a title on the Y-axis.</ja>
+		<ja>Y 軸のタイトルの上余白を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -545,28 +545,28 @@
     <event name="dataBinding" cancel="true" inherited="true">
       <description>
         <en>Event which is raised before data binding.<![CDATA[<br/>]]>				Return false in order to cancel data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</en>
-		<ja>Event which is raised before data binding.<![CDATA[<br/>]]>				Return false in order to cancel data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</ja>
+		<ja>データ バインド前に発生するイベント。<![CDATA[<br/>]]>				データ バインディングをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				$.ig.DataSource のインスタンスへの参照を取得するために ui.dataSource を使用します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="dataBound" cancel="false" inherited="true">
       <description>
         <en>Event which is raised after data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.data to obtain reference to array actual data which is displayed by chart.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</en>
-		<ja>Event which is raised after data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.data to obtain reference to array actual data which is displayed by chart.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</ja>
+		<ja>データ バインド後に発生するイベント。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				チャートで表示される実際のデータの配列への参照を取得するために ui.data を使用します。<![CDATA[<br/>]]>				$.ig.DataSource のインスタンスへの参照を取得するために ui.dataSource を使用します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="hideTooltip" cancel="true" inherited="true">
       <description>
         <en>Event which is raised before tooltip is hidden.<![CDATA[<br/>]]>				Return false in order to cancel hiding and keep tooltip visible.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</en>
-		<ja>Event which is raised before tooltip is hidden.<![CDATA[<br/>]]>				Return false in order to cancel hiding and keep tooltip visible.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</ja>
+		<ja>ツールチップが非表示になる前に発生されるイベント。<![CDATA[<br/>]]>				ツールチップの非表示をキャンセルして表示するために false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				項目への参照を取得するために ui.item を使用します。<![CDATA[<br/>]]>				前回の updateTooltip イベントの更新またはツールチップから ui.element 値を表す jquery オブジェクトへの参照を取得するために ui.element を使用します。カスタム要素で置き換えられるメンバーの値。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="updateTooltip" cancel="true" inherited="true">
       <description>
         <en>Event which is raised before tooltip is updated.<![CDATA[<br/>]]>				Return false in order to cancel updating and hide tooltip.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.<![CDATA[<br/>]]>				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</en>
-		<ja>Event which is raised before tooltip is updated.<![CDATA[<br/>]]>				Return false in order to cancel updating and hide tooltip.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.<![CDATA[<br/>]]>				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</ja>
+		<ja>ツールチップが更新される前に発生されるイベント。<![CDATA[<br/>]]>				ツールチップの更新および非表示をキャンセルするために false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				ツールチップの html を取得するために ui.text を使用します。変更可能なメンバーの値。変更された値が null または空値の場合、現在のツールチップ コンテンツは古い値を保持します。<![CDATA[<br/>]]>				項目への参照を取得するために ui.item を使用します。変更可能またはカスタム項目で置き換えられるメンバーの値。<![CDATA[<br/>]]>				ウィジェットに関連するツールチップの左位置をピクセルで取得するために ui.x を使用します。変更可能なメンバーの値。<![CDATA[<br/>]]>				ウィジェットに関連するツールチップの上位置をピクセルで取得するために ui.y を使用します。変更可能なメンバーの値。<![CDATA[<br/>]]>				ツールチップを表す jquery オブジェクトへの参照を取得するための ui.element を使用します。カスタム要素で置き換えられるメンバーの値。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
@@ -574,48 +574,48 @@
   <classes>
     <class name="chart" value="ui-category ui-corner-all ui-widget-content ui-shapechart-container">
       <en>Get the class applied to main element: ui-category ui-corner-all ui-widget-content.</en>
-	  <ja>Get the class applied to main element: ui-category ui-corner-all ui-widget-content.</ja>
+	  <ja>メイン要素に適用されるクラスを取得します: ui-category ui-corner-all ui-widget-content。</ja>
     </class>
     <class name="tooltip" value="ui-category-tooltip ui-widget-content ui-corner-all">
       <en>Get the class applied to the tooltip element: ui-category-tooltip ui-widget-content ui-corner-all.</en>
-	  <ja>Get the class applied to the tooltip element: ui-category-tooltip ui-widget-content ui-corner-all.</ja>
+	  <ja>ツールチップ要素 (ui-category-tooltip ui-widget-content ui-corner-all) に適用されるクラスを取得します。</ja>
     </class>
     <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">
       <en>Get the class applied to main element, shown when the chart is opened in a non HTML5 compatible browser.</en>
-	  <ja>Get the class applied to main element, shown when the chart is opened in a non HTML5 compatible browser.</ja>
+	  <ja>チャートを HTML5 と互換性のないブラウザーで開いたときに表示されるメイン要素に適用されるクラスを取得します。</ja>
     </class>
   </classes>
   <methods>
     <method name="addItem" inherited="true">
       <description>
         <en>Adds a new item to the data source and notifies the chart.</en>
-		<ja>Adds a new item to the data source and notifies the chart.</ja>
+		<ja>新しい項目をデータ ソースに追加し、チャートに通知します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="item" type="object" optional="false">
         <en>				The item that we want to add to the data source.</en>
-		<ja>				The item that we want to add to the data source.</ja>
+		<ja>				データ ソースに追加する必要がある項目。</ja>
       </param>
       <returns returnType="object">
         <en>				Returns a reference to this chart.</en>
-		<ja>				Returns a reference to this chart.</ja>
+		<ja>				このチャートへの参照を返します。</ja>
       </returns>
     </method>
     <method name="chart" inherited="true">
       <description>
         <en>Get reference to chart object.</en>
-		<ja>Get reference to chart object.</ja>
+		<ja>チャート オブジェクトへの参照を取得します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <returns returnType="object">
         <en>				Returns reference to chart.</en>
-		<ja>				Returns reference to chart.</ja>
+		<ja>				チャートへの参照を返します。</ja>
       </returns>
     </method>
     <method name="dataBind" inherited="true">
       <description>
         <en>Binds data to the chart.</en>
-		<ja>Binds data to the chart.</ja>
+		<ja>データをチャートにバインドします。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
@@ -636,49 +636,49 @@
     <method name="findIndexOfItem" inherited="true">
       <description>
         <en>Find index of item within actual data used by chart.</en>
-		<ja>Find index of item within actual data used by chart.</ja>
+		<ja>チャートに使用される実際のデータ内の項目のインデックスを検索します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="item" type="object" optional="false">
         <en>				The reference to item.</en>
-		<ja>				The reference to item.</ja>
+		<ja>				項目への参照。</ja>
       </param>
       <returns returnType="number">
         <en>				Returns -1 or index of item.</en>
-		<ja>				Returns -1 or index of item.</ja>
+		<ja>				-1 または項目のインデックスを返します。</ja>
       </returns>
     </method>
     <method name="flush" inherited="true">
       <description>
         <en>Forces any pending deferred work to render on the chart before continuing.</en>
-		<ja>Forces any pending deferred work to render on the chart before continuing.</ja>
+		<ja>続行の前に保留中の作業をチャートで描画するように強制します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="getData" inherited="true">
       <description>
         <en>Get reference of actual data used by chart.</en>
-		<ja>Get reference of actual data used by chart.</ja>
+		<ja>チャートに使用される実際のデータへの参照を取得します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <returns returnType="array">
         <en>				Returns null or reference to data.</en>
-		<ja>				Returns null or reference to data.</ja>
+		<ja>				null またはデータへの参照を返します。</ja>
       </returns>
     </method>
     <method name="getDataItem" inherited="true">
       <description>
         <en>Get item within actual data used by chart. That is similar to this.getData()[ index ].</en>
-		<ja>Get item within actual data used by chart. That is similar to this.getData()[ index ].</ja>
+		<ja>チャートに使用される実際のデータの項目を取得します。this.getData()[ index ] に似ています。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="index" type="object" optional="false">
         <en>				Index of data item.</en>
-		<ja>				Index of data item.</ja>
+		<ja>				データ項目のインデックス。</ja>
       </param>
       <returns returnType="object">
         <en>				Returns null or reference to data item.</en>
-		<ja>				Returns null or reference to data item.</ja>
+		<ja>				null またはデータ項目への参照を返します。</ja>
       </returns>
     </method>
     <method name="id">
@@ -691,142 +691,142 @@
     <method name="insertItem" inherited="true">
       <description>
         <en>Inserts a new item to the data source and notifies the chart.</en>
-		<ja>Inserts a new item to the data source and notifies the chart.</ja>
+		<ja>新しい項目をデータ ソースに挿入し、チャートに通知します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="item" type="object" optional="false">
         <en>				the new item that we want to insert in the data source.</en>
-		<ja>				the new item that we want to insert in the data source.</ja>
+		<ja>				データ ソースに挿入する必要がある新規項目。</ja>
       </param>
       <param name="index" type="number" optional="false">
         <en>				The index in the data source where the new item will be inserted.</en>
-		<ja>				The index in the data source where the new item will be inserted.</ja>
+		<ja>				新しい項目が挿入されるデータ ソースのインデックス。</ja>
       </param>
       <returns returnType="object">
         <en>				Returns a reference to this chart.</en>
-		<ja>				Returns a reference to this chart.</ja>
+		<ja>				このチャートへの参照を返します。</ja>
       </returns>
     </method>
     <method name="notifyClearItems" inherited="true">
       <description>
         <en>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</en>
-		<ja>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</ja>
+		<ja>項目が関連付けられたデータ ソースからクリアされたことをチャートに通知します。<![CDATA[<br/>]]>				同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">
         <en>				The data source in which the change happened.</en>
-		<ja>				The data source in which the change happened.</ja>
+		<ja>				変更が発生したデータ ソース。</ja>
       </param>
       <returns returnType="object">
         <en>				Returns a reference to this chart.</en>
-		<ja>				Returns a reference to this chart.</ja>
+		<ja>				このチャートへの参照を返します。</ja>
       </returns>
     </method>
     <method name="notifyInsertItem" inherited="true">
       <description>
         <en>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</en>
-		<ja>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</ja>
+		<ja>項目がそのデータ ソースの指定されたインデックスに挿入されたことを対象の軸またはシリーズに通知します。<![CDATA[<br/>]]>				同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">
         <en>				The data source in which the change happened.</en>
-		<ja>				The data source in which the change happened.</ja>
+		<ja>				変更が発生したデータ ソース。</ja>
       </param>
       <param name="index" type="number" optional="false">
         <en>				The index in the items source where the new item has been inserted.</en>
-		<ja>				The index in the items source where the new item has been inserted.</ja>
+		<ja>				新しい項目が挿入された項目ソースのインデックス。</ja>
       </param>
       <param name="newItem" type="object" optional="false">
         <en>				the new item that has been set in the collection.</en>
-		<ja>				the new item that has been set in the collection.</ja>
+		<ja>				コレクションに設定された新しい項目。</ja>
       </param>
       <returns returnType="object">
         <en>				Returns a reference to this chart.</en>
-		<ja>				Returns a reference to this chart.</ja>
+		<ja>				このチャートへの参照を返します。</ja>
       </returns>
     </method>
     <method name="notifyRemoveItem" inherited="true">
       <description>
         <en>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</en>
-		<ja>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</ja>
+		<ja>項目がそのデータ ソースの指定されたインデックスから削除されたことを対象の軸またはシリーズに通知します。<![CDATA[<br/>]]>				同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">
         <en>				The data source in which the change happened.</en>
-		<ja>				The data source in which the change happened.</ja>
+		<ja>				変更が発生したデータ ソース。</ja>
       </param>
       <param name="index" type="number" optional="false">
         <en>				The index in the items source from where the old item has been removed.</en>
-		<ja>				The index in the items source from where the old item has been removed.</ja>
+		<ja>				古い項目の削除元となった項目ソースのインデックス。</ja>
       </param>
       <param name="oldItem" type="object" optional="false">
         <en>				the old item that has been removed from the collection.</en>
-		<ja>				the old item that has been removed from the collection.</ja>
+		<ja>				コレクションから削除された旧項目。</ja>
       </param>
       <returns returnType="object">
         <en>				Returns a reference to this chart.</en>
-		<ja>				Returns a reference to this chart.</ja>
+		<ja>				このチャートへの参照を返します。</ja>
       </returns>
     </method>
     <method name="notifySetItem" inherited="true">
       <description>
         <en>Notifies the chart that an item has been set in an associated data source.</en>
-		<ja>Notifies the chart that an item has been set in an associated data source.</ja>
+		<ja>項目が関連付けられたデータ ソースに設定されたことをチャートに通知します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">
         <en>				The data source in which the change happened.</en>
-		<ja>				The data source in which the change happened.</ja>
+		<ja>				変更が発生したデータ ソース。</ja>
       </param>
       <param name="index" type="number" optional="false">
         <en>				The index in the items source that has been changed.</en>
-		<ja>				The index in the items source that has been changed.</ja>
+		<ja>				変更された項目ソースのインデックス。</ja>
       </param>
       <param name="newItem" type="object" optional="false">
         <en>				the new item that has been set in the collection.</en>
-		<ja>				the new item that has been set in the collection.</ja>
+		<ja>				コレクションに設定された新しい項目。</ja>
       </param>
       <param name="oldItem" type="object" optional="false">
         <en>				the old item that has been overwritten in the collection.</en>
-		<ja>				the old item that has been overwritten in the collection.</ja>
+		<ja>				コレクションで上書きされた旧項目。</ja>
       </param>
       <returns returnType="object">
         <en>				Returns a reference to this chart.</en>
-		<ja>				Returns a reference to this chart.</ja>
+		<ja>				このチャートへの参照を返します。</ja>
       </returns>
     </method>
     <method name="removeItem" inherited="true">
       <description>
         <en>Deletes an item from the data source and notifies the chart.</en>
-		<ja>Deletes an item from the data source and notifies the chart.</ja>
+		<ja>項目をデータ ソースから削除し、チャートに通知します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="index" type="number" optional="false">
         <en>				The index in the data source from where the item will be been removed.</en>
-		<ja>				The index in the data source from where the item will be been removed.</ja>
+		<ja>				項目が削除されるデータ ソースのインデックス。</ja>
       </param>
       <returns returnType="object">
         <en>				Returns a reference to this chart.</en>
-		<ja>				Returns a reference to this chart.</ja>
+		<ja>				このチャートへの参照を返します。</ja>
       </returns>
     </method>
     <method name="setItem" inherited="true">
       <description>
         <en>Updates an item in the data source and notifies the chart.</en>
-		<ja>Updates an item in the data source and notifies the chart.</ja>
+		<ja>データ ソース内の項目を更新し、チャートに通知します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="index" type="number" optional="false">
         <en>				The index of the item in the data source that we want to change.</en>
-		<ja>				The index of the item in the data source that we want to change.</ja>
+		<ja>				変更する必要があるデータ ソース内の項目のインデックス。</ja>
       </param>
       <param name="item" type="object" optional="false">
         <en>				The new item object that will be set in the data source.</en>
-		<ja>				The new item object that will be set in the data source.</ja>
+		<ja>				データ ソース内で設定する新規項目オブジェクト。</ja>
       </param>
       <returns returnType="object">
         <en>				Returns a reference to this chart.</en>
-		<ja>				Returns a reference to this chart.</ja>
+		<ja>				このチャートへの参照を返します。</ja>
       </returns>
     </method>
   </methods>
