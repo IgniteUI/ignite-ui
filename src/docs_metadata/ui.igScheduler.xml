@@ -2162,9 +2162,7 @@
     </class>
 	<class name="recurrenceCheckbox" value="ui-igscheduler-recurrence-checkbox">
       <en>Class applied to the combo resources element.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>コンボのリソース要素に適用されるクラス。</ja>
     </class>
     <class name="resourcesCombo" value="ui-igscheduler-resources-combo">
       <en>Class applied to the combo resources element.</en>

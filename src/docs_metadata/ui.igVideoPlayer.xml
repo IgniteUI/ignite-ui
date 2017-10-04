@@ -1454,9 +1454,7 @@
         <option name="adMessage" type="bool" defValue="">
           <description>
             <en>Gets/Sets ad message text.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>広告メッセージ テキストを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1476,9 +1474,7 @@
         <option name="adMessageLong" type="bool" defValue="">
           <description>
             <en>Gets/Sets long ad message text.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>長い広告メッセージ テキストを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1498,9 +1494,7 @@
         <option name="adMessageNoDuration" type="bool" defValue="">
           <description>
             <en>Gets/Sets ad message text when no duration is specified.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>期間が指定されていない場合、メッセージ テキストを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1520,9 +1514,7 @@
         <option name="adNewWindowTip" type="bool" defValue="">
           <description>
             <en>Gets/Sets new ad window title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>新しい広告ウィンドウ タイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1542,9 +1534,7 @@
         <option name="buffering" type="bool" defValue="">
           <description>
             <en>Gets/Sets buffering label text.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>バッファー ラベル テキストを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1564,9 +1554,7 @@
         <option name="enterFullscreen" type="bool" defValue="">
           <description>
             <en>Gets/Sets enter fullscreen button title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>全画面表示ボタンのタイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1586,9 +1574,7 @@
         <option name="exitFullscreen" type="bool" defValue="">
           <description>
             <en>Gets/Sets exit fullscreen button title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>全画面表示ボタンのタイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1608,9 +1594,7 @@
         <option name="live" type="bool" defValue="">
           <description>
             <en>Gets/Sets live video title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ライブ ビデオ タイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1630,9 +1614,7 @@
         <option name="liveStream" type="bool" defValue="">
           <description>
             <en>Gets/Sets live stream video title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ライブ ストリーム ビデオ タイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1652,9 +1634,7 @@
         <option name="paused" type="bool" defValue="">
           <description>
             <en>Gets/Sets paused button title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>一時的ボタンのタイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1674,9 +1654,7 @@
         <option name="play" type="bool" defValue="">
           <description>
             <en>Gets/Sets play button title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>再生ボタンのタイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1696,9 +1674,7 @@
         <option name="playing" type="bool" defValue="">
           <description>
             <en>Gets/Sets playing button title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>再生ボタンのタイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1718,9 +1694,7 @@
         <option name="progressLabelLongFormat" type="bool" defValue="">
           <description>
             <en>Gets/Sets progress label long format.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>進行状況ラベルの長い形式を取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1740,9 +1714,7 @@
         <option name="progressLabelShortFormat" type="bool" defValue="">
           <description>
             <en>Gets/Sets progress label short format.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>進行状況ラベルの短い形式を取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1762,9 +1734,7 @@
         <option name="relatedVideos" type="bool" defValue="">
           <description>
             <en>Gets/Sets related videos text.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>関連するビデオ テキストを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1784,9 +1754,7 @@
         <option name="replayButton" type="bool" defValue="">
           <description>
             <en>Gets/Sets replay button text.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>再生ボタン テキストを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1806,9 +1774,7 @@
         <option name="replayTooltip" type="bool" defValue="">
           <description>
             <en>Gets/Sets replay button tooltip.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>再生ボタン ツールチップを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1828,9 +1794,7 @@
         <option name="skipTo" type="bool" defValue="">
           <description>
             <en>Gets/Sets skip to button title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>スキップ ボタンのタイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1850,9 +1814,7 @@
         <option name="volume" type="bool" defValue="">
           <description>
             <en>Gets/Sets volume button title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ボリューム ボタンのタイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1876,7 +1838,7 @@
       </choices>
       <description>
         <en>Gets/Sets the height of the control. By default null will stretch the control to fit data, if no other heights are defined.</en>
-        <ja />
+        <ja>コントロールの高さを取得または設定します。null の場合、他の高さが定義されていない場合 (デフォルト)、データがフィットするよう伸縮します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize
@@ -2302,7 +2264,7 @@
       </choices>
       <description>
         <en>Gets/Sets the width of the control. By default null will stretch the control to fit data, if no other widths are defined.</en>
-        <ja />
+        <ja>コントロールの幅を取得または設定します。null の場合、他の高さが定義されていない場合 (デフォルト)、データがフィットするよう伸縮します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize

@@ -223,9 +223,7 @@
 	<option name="language" type="string" defValue="en" inherited="true">
       <description>
         <en>Set/Get the locale language setting for the widget.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize
@@ -243,9 +241,7 @@
     <option name="locale" type="object" defValue="null" inherited="true">
       <description>
         <en>Set/Get the locale setting for the widget.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize
@@ -283,9 +279,7 @@
       </choices>
       <description>
         <en>Set/Get the regional setting for the widget.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize

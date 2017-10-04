@@ -804,9 +804,7 @@ $(".selector").igPieChart({
 	<option name="legendLabelMemberPath" type="string" defValue="null">
       <description>
         <en>Gets or sets the property name that contains the legend labels.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>凡例ラベルを含むプロパティ名を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>

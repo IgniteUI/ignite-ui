@@ -1428,7 +1428,7 @@
     <event name="pageSizeChanging" cancel="true">
       <description>
         <en>Event fired when the page size is about to be changed from the page size dropdown.<![CDATA[<br/>]]>			Return false in order to cancel page size changing.<![CDATA[<br/>]]>			Use ui.newPageSize to get new page size.</en>
-        <ja>ページ サイズ ドロップダウンからページ サイズが変更されようとしているときに発生するイベント。<![CDATA[<br/>]]>			ページ サイズの変更をキャンセルするには、false を返します。</ja>
+        <ja>ページ サイズ ドロップダウンからページ サイズが変更されようとしているときに発生するイベント。<![CDATA[<br/>]]>			ページ サイズの変更をキャンセルするには、false を返します。<![CDATA[<br/>]]>			ui.newPageSize を使用して、新しいページ サイズを取得します。</ja>
       </description>
       <arguments>
         <argument name="evt">

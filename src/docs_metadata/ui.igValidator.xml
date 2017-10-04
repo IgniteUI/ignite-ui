@@ -344,9 +344,7 @@
 	<option name="executeAllRules" type="bool" defValue="false">
       <description>
         <en>Gets/Sets if all rules for a field should be checked, so even if one fails the rest will continue executing.<![CDATA[<br/>]]>			Note: This will not force checks on an empty field for rules that don't normally execute without a value.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>フィールドのすべてのルールをチェックすべきかどうかを取得または設定します。<![CDATA[<br/>]]>			注: 値なしで通常実行しないルールの空フィールドのチェックは強制しません。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			//Initialize
@@ -866,9 +864,7 @@
               </eventType>
               <description>
                 <en>Get all messages. May be more than one if <![CDATA[<a href="ui.igvalidator#options:executeAllRules" target="_blank">executeAllRules</a>]]> is enabled.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>すべてのメッセージを取得します。<![CDATA[<a href="ui.igvalidator#options:executeAllRules" target="_blank">executeAllRules</a>]]> が有効な場合、1 つ以上が可能です。</ja>
               </description>
             </argument>
             <argument name="rule">
@@ -878,9 +874,7 @@
               </eventType>
               <description>
                 <en>Deprecated. Populated with the name of the rule that failed validation.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>非推奨。検証が失敗したルールの名前で生成されます。</ja>
               </description>
             </argument>
             <argument name="rules">
@@ -890,9 +884,7 @@
               </eventType>
               <description>
                 <en>Populated with the names of rule that failed validation.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>検証が失敗したルールの名前で生成されます。</ja>
               </description>
             </argument>
             <argument name="fieldOptions">
@@ -902,9 +894,7 @@
               </eventType>
               <description>
                 <en>Populated with options for the specific field in the collection or null.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>コレクションで指定したフィールドのオプションを含むか、null に設定されます。</ja>
               </description>
             </argument>
           </arguments>
@@ -2211,9 +2201,7 @@
               </eventType>
               <description>
                 <en>Get all messages, if any. May be more than one if <![CDATA[<a href="ui.igvalidator#options:executeAllRules" target="_blank">executeAllRules</a>]]> is enabled.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>メッセージがある場合、すべてのメッセージを取得します。<![CDATA[<a href="ui.igvalidator#options:executeAllRules" target="_blank">executeAllRules</a>]]> が有効な場合、1 つ以上が可能です。</ja>
               </description>
             </argument>
             <argument name="rule">
@@ -2223,9 +2211,7 @@
               </eventType>
               <description>
                 <en>Deprecated. Populated with the name of the rule that failed validation, if any.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>非推奨。検証が失敗したルールがある場合、その名前で生成されます。</ja>
               </description>
             </argument>
             <argument name="rules">
@@ -2235,9 +2221,7 @@
               </eventType>
               <description>
                 <en>Populated with the names of rule that failed validation, if any.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>検証が失敗したルールがある場合、名前で生成されます。</ja>
               </description>
             </argument>
             <argument name="fieldOptions">
@@ -2247,9 +2231,7 @@
               </eventType>
               <description>
                 <en>Populated with options for the specific field in the collection or null.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>コレクションで指定したフィールドのオプションを含むか、null に設定されます。</ja>
               </description>
             </argument>
           </arguments>

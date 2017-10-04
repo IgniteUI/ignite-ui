@@ -154,7 +154,7 @@
     <option name="closeButtonTitle" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Gets/Sets the title/tooltip for the close button in the dialog. Use option <![CDATA[<a href="ui.igdialog#options:locale.closeButtonTitle" target="_blank">locale.closeButtonTitle</a>]]>.</en>
-        <ja>ダイアログの閉じるボタンのタイトル / ツールチップを設定、取得します。$.ig.Dialog.locale.closeButtonTitle のオーバーライドです。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			ダイアログの閉じるボタンのタイトル/ツールチップを取得または設定します。 <![CDATA[<a href="ui.igdialog#options:locale.closeButtonTitle" target="_blank">locale.closeButtonTitle</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -353,9 +353,7 @@
         <option name="closeButtonTitle" type="string" defValue="">
           <description>
             <en>Gets/Sets the title/tooltip for the close button in the dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ダイアログの閉じるボタンのタイトル/ツールチップを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -375,9 +373,7 @@
         <option name="maximizeButtonTitle" type="string" defValue="">
           <description>
             <en>Gets/Sets the title/tooltip for the maximize button in the dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ダイアログの最大化ボタンのタイトル/ツールチップを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -397,9 +393,7 @@
         <option name="minimizeButtonTitle" type="string" defValue="">
           <description>
             <en>Gets/Sets the title/tooltip for the minimize button in the dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ダイアログの最小化ボタンのタイトル/ツールチップを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -419,9 +413,7 @@
         <option name="pinButtonTitle" type="string" defValue="">
           <description>
             <en>Gets/Sets the title/tooltip for the pin button in the dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ダイアログのピン固定ボタンのタイトル/ツールチップを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -441,9 +433,7 @@
         <option name="restoreButtonTitle" type="string" defValue="">
           <description>
             <en>Gets/Sets the title/tooltip for the restore button in the dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ダイアログの元に戻すボタンのタイトル/ツールチップを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -463,9 +453,7 @@
         <option name="unpinButtonTitle" type="string" defValue="">
           <description>
             <en>Gets/Sets the title/tooltip for the pin button in the dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ダイアログのピン固定ボタンのタイトル/ツールチップを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -520,7 +508,7 @@
     <option name="maximizeButtonTitle" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Gets/Sets the title/tooltip for the maximize button in the dialog. Use option <![CDATA[<a href="ui.igdialog#options:locale.minimizeButtonTitle" target="_blank">locale.minimizeButtonTitle</a>]]>.</en>
-        <ja>ダイアログの最大化ボタンのタイトル/ツールチップを設定、取得します。$.ig.Dialog.locale.maximizeButtonTitle のオーバーライドです。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			ダイアログの最大化ボタンのタイトル/ツールチップを取得または設定します。 <![CDATA[<a href="ui.igdialog#options:locale.minimizeButtonTitle" target="_blank">locale.minimizeButtonTitle</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -574,7 +562,7 @@
     <option name="minimizeButtonTitle" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Gets/Sets the title/tooltip for the minimize button in the dialog. Use option <![CDATA[<a href="ui.igdialog#options:locale.minimizeButtonTitle" target="_blank">locale.minimizeButtonTitle</a>]]>.</en>
-        <ja>ダイアログの最小化ボタンのタイトル/ツールチップを設定、取得します。$.ig.Dialog.locale.minimizeButtonTitle のオーバーライドです。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			ダイアログの最小化ボタンのタイトル/ツールチップを取得または設定します。 <![CDATA[<a href="ui.igdialog#options:locale.minimizeButtonTitle" target="_blank">locale.minimizeButtonTitle</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -646,7 +634,7 @@
     <option name="pinButtonTitle" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Gets/Sets the title/tooltip for the pin button in the dialog. Use option <![CDATA[<a href="ui.igdialog#options:locale.pinButtonTitle" target="_blank">locale.pinButtonTitle</a>]]>.</en>
-        <ja>ダイアログの固定ボタンのタイトル/ツールチップを設定、取得します。$.ig.Dialog.locale.pinButtonTitle のオーバーライドです。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			ダイアログのピン固定ボタンのタイトル/ツールチップを取得または設定します。 <![CDATA[<a href="ui.igdialog#options:locale.pinButtonTitle" target="_blank">locale.pinButtonTitle</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -736,7 +724,7 @@
     <option name="restoreButtonTitle" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Gets/Sets the title/tooltip for the restore button in the dialog.  Use option <![CDATA[<a href="ui.igdialog#options:locale.restoreButtonTitle" target="_blank">locale.restoreButtonTitle</a>]]>.</en>
-        <ja>ダイアログの復元ボタンのタイトル/ツールチップを設定、取得します。$.ig.Dialog.locale.restoreButtonTitle のオーバーライドです。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			ダイアログの元に戻すボタンのタイトル/ツールチップを取得または設定します。  <![CDATA[<a href="ui.igdialog#options:locale.restoreButtonTitle" target="_blank">locale.restoreButtonTitle</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -955,7 +943,7 @@
     <option name="unpinButtonTitle" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Gets/Sets the title/tooltip for the unpin button in the dialog. Use option <![CDATA[<a href="ui.igdialog#options:locale.unpinButtonTitle" target="_blank">locale.unpinButtonTitle</a>]]>.</en>
-        <ja>ダイアログの固定の解除ボタンのタイトル/ツールチップを設定、取得します。$.ig.Dialog.locale.unpinButtonTitle のオーバーライドです。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			ダイアログのピン固定解除ボタンのタイトル/ツールチップを取得または設定します。 <![CDATA[<a href="ui.igdialog#options:locale.unpinButtonTitle" target="_blank">locale.unpinButtonTitle</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize

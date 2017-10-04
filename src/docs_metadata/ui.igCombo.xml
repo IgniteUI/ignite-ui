@@ -271,7 +271,7 @@
     <option name="clearButtonTitle" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Gets/Sets title for html element which represent clear button.<![CDATA[<br/>]]>				Use option <![CDATA[<a href="ui.igcombo#options:locale.clearButtonTitle" target="_blank">locale.clearButtonTitle</a>]]>.</en>
-        <ja>クリア ボタンを表す HTML 要素のタイトルを取得または設定します ($.ig.Combo.locale.clearButtonTitle のオーバーライドです)。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				クリア ボタンを表す html 要素を取得または設定します。<![CDATA[<br/>]]>				<![CDATA[<a href="ui.igcombo#options:locale.clearButtonTitle" target="_blank">locale.clearButtonTitle</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
                 //Initialize
@@ -412,7 +412,7 @@
     <option name="dropDownButtonTitle" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Gets/Sets title for html element which represent the drop-down button.<![CDATA[<br/>]]>				Use option <![CDATA[<a href="ui.igcombo#options:locale.dropDownButtonTitle" target="_blank">locale.dropDownButtonTitle</a>]]>.</en>
-        <ja>ドロップダウン ボタンを表す HTML 要素のタイトルを取得または設定します。これは $ig.Combo.locale.dropDownButtonTitle のオーバーライドです。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				ドロップダウン ボタンを表す html 要素を取得または設定します。<![CDATA[<br/>]]>				<![CDATA[<a href="ui.igcombo#options:locale.dropDownButtonTitle" target="_blank">locale.dropDownButtonTitle</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
                 //Initialize
@@ -1112,9 +1112,7 @@
         <option name="clearButtonTitle" type="object" defValue="">
           <description>
             <en>Gets/Sets title for html element which represent the clear button.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>クリア ボタンを表す html 要素のタイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1134,9 +1132,7 @@
         <option name="dropDownButtonTitle" type="object" defValue="">
           <description>
             <en>Gets/Sets title for html element which represent the drop-down button.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ドロップダウン ボタンを表す html 要素を取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1156,9 +1152,7 @@
         <option name="noMatchFoundText" type="object" defValue="">
           <description>
             <en>Gets/Sets text of list item for condition when <![CDATA[<a href="ui.igcombo#options:filteringType" target="_blank">filteringType</a>]]> option is enabled and no match was found.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja><![CDATA[<a href="ui.igcombo#options:filteringType" target="_blank">filteringType</a>]]> オプションが有効で一致が見つからなかった場合に条件のリスト項目のテキストを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1178,9 +1172,7 @@
         <option name="placeHolder" type="object" defValue="">
           <description>
             <en>Gets/Sets value that is displayed when input field is empty.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>入力フィールドが空の場合に表示される値を取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1286,7 +1278,7 @@
         <option name="enabled" type="bool" defValue="false">
           <description>
             <en>Set enabled to true to turn multi selection on. Set to true by default when target element for the combo is a select with the multiple attribute set.</en>
-            <ja>true に設定して複数選択を有効にします。</ja>
+            <ja>true に設定して複数選択を有効にします。コンボのターゲット要素が複数の属性が設定ずみの select 要素の場合、デフォルトで true に設定されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
                     //Initialize
@@ -1352,7 +1344,7 @@
     <option name="noMatchFoundText" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Gets/Sets text of list item for condition when <![CDATA[<a href="ui.igcombo#options:filteringType" target="_blank">filteringType</a>]]> option is enabled and no match was found.<![CDATA[<br/>]]>				Use option <![CDATA[<a href="ui.igcombo#options:locale.noMatchFoundText" target="_blank">locale.noMatchFoundText</a>]]>.</en>
-        <ja><![CDATA[<a href="ui.igcombo#options:filteringType" target="_blank">filteringType</a>]]>オプションが有効であり、一致が見つからなかった場合に、条件のリスト項目のテキストを取得または設定します。$ig.Combo.locale.noMatchFoundText のオーバーライドです。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				<![CDATA[<a href="ui.igcombo#options:filteringType" target="_blank">filteringType</a>]]> オプションが有効で一致が見つからなかった場合に条件のリスト項目のテキストを取得または設定します。<![CDATA[<br/>]]>				<![CDATA[<a href="ui.igcombo#options:locale.noMatchFoundText" target="_blank">locale.noMatchFoundText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
                 //Initialize
@@ -1370,7 +1362,7 @@
     <option name="placeHolder" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Gets/Sets value that is displayed when input field is empty.<![CDATA[<br/>]]>				Use option <![CDATA[<a href="ui.igcombo#options:locale.placeHolder" target="_blank">locale.placeHolder</a>]]>.</en>
-        <ja>入力フィールドが空の場合に表示される値を取得または設定します。$.ig.Combo.locale.placeHolder のオーバーライドです。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				入力フィールドが空の場合に表示される値を取得または設定します。<![CDATA[<br/>]]>				<![CDATA[<a href="ui.igcombo#options:locale.placeHolder" target="_blank">locale.placeHolder</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
                 //Initialize
@@ -2553,9 +2545,7 @@
 	<method name="filterByExpressions">
       <description>
         <en>Creates expressions for filtering.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>フィルタリングの式を作成します。</ja>
       </description>
       <codeSamples><![CDATA[ 
                 //filter by expression
@@ -2569,21 +2559,15 @@
              ]]></codeSamples>
       <param name="expressions" type="array" optional="false">
         <en>Filter by array of objects, such as each object represents filtering expression.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>フィルター式表す各オブジェクトなど、オブジェクトの配列でフィルターします。</ja>
       </param>
       <param name="event" type="object" optional="true">
         <en>Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger <![CDATA[<a href="ui.igcombo#events:filtering" target="_blank">filtering</a>]]> and <![CDATA[<a href="ui.igcombo#events:filtered" target="_blank">filtered</a>]]> events.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>このアクションを発生させたブラウザー イベントを示します (API 以外)。このパラメーターが true に設定されている場合、メソッドを呼び出すと、<![CDATA[<a href="ui.igcombo#events:filtering" target="_blank">filtering</a>]]> および <![CDATA[<a href="ui.igcombo#events:filtered" target="_blank">filtered</a>]]> イベントがトリガーされます。</ja>
       </param>
       <returns returnType="object">
         <en>Returns reference to this igCombo.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>この igCombo への参照を返します。</ja>
       </returns>
     </method>
     <method name="filteredItems">

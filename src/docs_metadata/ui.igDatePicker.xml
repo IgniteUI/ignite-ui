@@ -437,9 +437,7 @@
 	<option name="language" type="string" defValue="en" inherited="true">
       <description>
         <en>Set/Get the locale language setting for the widget.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize
@@ -475,7 +473,7 @@
     <option name="locale" type="object" defValue="null" inherited="true">
       <description>
         <en>Set/Get the locale setting for the widget.</en>
-        <ja>コンポーネントのローカライズで使用される文字列を取得または設定します。ボタンのタイトル、エラー メッセージなどを含みます。オブジェクトの値がペアまたは key:value メンバーを含む必要があります。注:ロケールのサブオプションは igEditor のメイン オプションに表示されます。このケースではメインオプションの中の値は最優先でロケールに対応する値をオーバーライドします。</ja>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -603,7 +601,7 @@
       </choices>
       <description>
         <en>Set/Get the regional setting for the widget.</en>
-        <ja>エディターのカスタムの地域設定を取得または設定します。文字列の場合、$.ig.regional[stringValue] を仮定します。</ja>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -681,24 +679,21 @@
         <choice name="number" type="number">
           <description>
             <en>Value this value it is applied to all time periods - years, days, minutes, etc.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>この値はすべての時間間隔 (年、日、分など) に適用されます。</ja>
           </description>
         </choice>
         <choice name="object" type="object">
           <description>
             <en>A configuration object, which defines specific values for each time period. The option can accept the following format:.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>各時間間隔のために特定の値を定義する構成オブジェクト。このオプションは以下の形式が有効です。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Gets/Sets delta-value which is used to increment or decrement the editor date on spin actions.				When not editing (focused) the delta is applied on the day if available in the input mask or the lowest available period.<![CDATA[<br/>]]>				When in edit mode the time period, where the cursor is positioned, is incremented or decremented with the defined delta value.<![CDATA[<br/>]]>				Accepted values for deltas are positive integer numbers, and the fractional portion of floating point numbers is ignored.<![CDATA[<br/>]]>
 				spinDelta: {<![CDATA[<br/>]]>					year: 4,<![CDATA[<br/>]]>					month: 3,<![CDATA[<br/>]]>					day: 10,<![CDATA[<br/>]]>					hours: 12,<![CDATA[<br/>]]>					minutes: 15,<![CDATA[<br/>]]>					seconds: 10,<![CDATA[<br/>]]>					milliseconds: 100<![CDATA[<br/>]]>				}<![CDATA[<br/>]]>			Time periods that don't have values use 1 as default.</en>
-        <ja>スピン アクションでエディター日付を増減するために使用されるデルタ値を取得または設定します。<![CDATA[<br/>]]>				編集モードでないが、フォーカスを持つ場合、入力マスクで利用可能な場合に日にデルタが適用されます。利用可能でない場合、一番短い期間に適用されます。<![CDATA[<br/>]]>				編集モードで、カーソルが配置される時間期間が定義されたデルタ値によって増加または減少されます。<![CDATA[<br/>]]>				値を正の整数のみに設定できます。それ以外の場合、1 に設定されます。double または float の場合、数値の整数部分が使用されます。</ja>
+        <ja>スピン アクションでエディター日付を増減するために使用されるデルタ値を取得または設定します。<![CDATA[<br/>]]>				編集モードでないが、フォーカスを持つ場合、入力マスクで利用可能な場合に日にデルタが適用されます。利用可能でない場合、一番短い期間に適用されます。<![CDATA[<br/>]]>				編集モードで、カーソルが配置される時間期間が定義されたデルタ値によって増加または減少されます。<![CDATA[<br/>]]>				デルタに有効な値は正の整数で、浮動小数点数の分数が無視されます。<![CDATA[<br/>]]>
+				spinDelta: {<![CDATA[<br/>]]>					year: 4,<![CDATA[<br/>]]>					month: 3,<![CDATA[<br/>]]>					day: 10,<![CDATA[<br/>]]>					hours: 12,<![CDATA[<br/>]]>					minutes: 15,<![CDATA[<br/>]]>					seconds: 10,<![CDATA[<br/>]]>					milliseconds: 100<![CDATA[<br/>]]>				}<![CDATA[<br/>]]>			値がない時間間隔はデフォルトで 1 を使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize with number
@@ -728,9 +723,7 @@
 	<option name="suppressKeyboard" type="bool" defValue="false">
       <description>
         <en>Gets/Sets whether the onscreen keyboard (if available on device) should be shown when the dropdown button is clicked/tapped. This option prevents initial focus or removes it when the drop button is clicked/tapped.<![CDATA[<br/>]]>				Note: The option does not perform device detection so its behavior is always active if enabled.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>ドロップダウンがクリック/タップされたときにオンスクリーン キーボード (デバイスで利用可能な場合) を表示するかどうかを取得または設定します。このオプションは最初のフォーカスを回避するか、ドロップダウン ボタンがクリックまたはタップされたときにフォーカスを解除します。<![CDATA[<br/>]]>				注: このオプションはデバイスの検出を実行しないため、有効な場合に動作が常にアクティブになります。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1223,7 +1216,7 @@
     <event name="valueChanged" cancel="false" inherited="true">
       <description>
         <en>Event which is raised after the editor value is changed. It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the value entered from the user after internal formatting.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the value entered from the user before internal formatting.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</en>
-        <ja>エディター内の値が変更された後に発生するイベント。フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.newValue を使用して新しい値を取得します。<![CDATA[<br/>]]>				ui.originalValue を使用して、元の値を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</ja>
+        <ja>エディター内の値が変更された後に発生するイベント。フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				内部書式設定の後にユーザーが入力した値を取得するには ui.newValue を使用します。<![CDATA[<br/>]]>				内部書式設定の前にユーザーが入力した値を取得するには ui.originalValue を使用します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickervaluechanged", function (evt, ui) {

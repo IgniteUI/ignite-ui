@@ -788,13 +788,13 @@ var style = {
             <choice name="visible" type="string">
               <description>
                 <en>Display the element.</en>
-                <ja>.</ja>
+                <ja>要素を表示します。</ja>
               </description>
             </choice>
             <choice name="collapsed" type="string">
               <description>
                 <en>Do not display the element.</en>
-                <ja />
+                <ja>要素を表示しません。</ja>
               </description>
             </choice>
           </choices>

@@ -363,13 +363,13 @@ $(".selector").igSparkline("option", "firstMarkerSize", 1);        ]]></codeSamp
         <choice name="visible" type="string">
           <description>
             <en>Display the element.</en>
-            <ja>.</ja>
+            <ja>要素を表示します。</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>Do not display the element.</en>
-            <ja />
+            <ja>要素を表示しません。</ja>
           </description>
         </choice>
       </choices>
@@ -483,13 +483,13 @@ $(".selector").igSparkline("option", "highMarkerSize", 1);         ]]></codeSamp
         <choice name="visible" type="string">
           <description>
             <en>Display the element.</en>
-            <ja>.</ja>
+            <ja>要素を表示します。</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>Do not display the element.</en>
-            <ja />
+            <ja>要素を表示しません。</ja>
           </description>
         </choice>
       </choices>
@@ -548,13 +548,13 @@ $(".selector").igSparkline("option", "horizontalAxisLabel", "Label");        ]]>
         <choice name="visible" type="string">
           <description>
             <en>Display the element.</en>
-            <ja>.</ja>
+            <ja>要素を表示します。</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>Do not display the element.</en>
-            <ja />
+            <ja>要素を表示しません。</ja>
           </description>
         </choice>
       </choices>
@@ -630,13 +630,13 @@ $(".selector").igSparkline("option", "lastMarkerSize", 1);         ]]></codeSamp
         <choice name="visible" type="string">
           <description>
             <en>Display the element.</en>
-            <ja>.</ja>
+            <ja>要素を表示します。</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>Do not display the element.</en>
-            <ja />
+            <ja>要素を表示しません。</ja>
           </description>
         </choice>
       </choices>
@@ -712,13 +712,13 @@ $(".selector").igSparkline("option", "lowMarkerSize", 1);        ]]></codeSample
         <choice name="visible" type="string">
           <description>
             <en>Display the element.</en>
-            <ja>.</ja>
+            <ja>要素を表示します。</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>Do not display the element.</en>
-            <ja />
+            <ja>要素を表示しません。</ja>
           </description>
         </choice>
       </choices>
@@ -777,13 +777,13 @@ $(".selector").igSparkline("option", "markerSize", 1);         ]]></codeSamples>
         <choice name="visible" type="string">
           <description>
             <en>Display the element.</en>
-            <ja>.</ja>
+            <ja>要素を表示します。</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>Do not display the element.</en>
-            <ja />
+            <ja>要素を表示しません。</ja>
           </description>
         </choice>
       </choices>
@@ -877,13 +877,13 @@ $(".selector").igSparkline("option", "negativeMarkerSize", 1);        ]]></codeS
         <choice name="visible" type="string">
           <description>
             <en>Display the element.</en>
-            <ja>.</ja>
+            <ja>要素を表示します。</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>Do not display the element.</en>
-            <ja />
+            <ja>要素を表示しません。</ja>
           </description>
         </choice>
       </choices>
@@ -959,13 +959,13 @@ $(".selector").igSparkline("option", "normalRangeMinimum", 10);        ]]></code
         <choice name="visible" type="string">
           <description>
             <en>Display the element.</en>
-            <ja>.</ja>
+            <ja>要素を表示します。</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>Do not display the element.</en>
-            <ja />
+            <ja>要素を表示しません。</ja>
           </description>
         </choice>
       </choices>
@@ -1113,85 +1113,85 @@ $(".selector").igSparkline("option", "trendLineThickness", 1);         ]]></code
         <choice name="none" type="string">
           <description>
             <en>No trend line will be displayed.</en>
-            <ja>.</ja>
+            <ja>トレンド ラインは表示されません。</ja>
           </description>
         </choice>
         <choice name="linearFit" type="string">
           <description>
             <en>Linear fit.</en>
-            <ja>.</ja>
+            <ja>リニア フィット。</ja>
           </description>
         </choice>
         <choice name="quadraticFit" type="string">
           <description>
             <en>Quadratic polynomial fit.</en>
-            <ja>.</ja>
+            <ja>二次多項式フィット。</ja>
           </description>
         </choice>
         <choice name="cubicFit" type="string">
           <description>
             <en>Cubic polynomial fit.</en>
-            <ja>.</ja>
+            <ja>三次多項式フィット</ja>
           </description>
         </choice>
         <choice name="quarticFit" type="string">
           <description>
             <en>Quartic polynomial fit.</en>
-            <ja>.</ja>
+            <ja>四次多項式フィット。</ja>
           </description>
         </choice>
         <choice name="quinticFit" type="string">
           <description>
             <en>Quintic polynomial fit.</en>
-            <ja>.</ja>
+            <ja>五次多項式フィット。</ja>
           </description>
         </choice>
         <choice name="logarithmicFit" type="string">
           <description>
             <en>Logarithmic fit.</en>
-            <ja>.</ja>
+            <ja>対数フィット。</ja>
           </description>
         </choice>
         <choice name="exponentialFit" type="string">
           <description>
             <en>Exponential fit.</en>
-            <ja>.</ja>
+            <ja>指数フィット。</ja>
           </description>
         </choice>
         <choice name="powerLawFit" type="string">
           <description>
             <en>Powerlaw fit.</en>
-            <ja>.</ja>
+            <ja>ベキ法則フィット。</ja>
           </description>
         </choice>
         <choice name="simpleAverage" type="string">
           <description>
             <en>Simple moving average.</en>
-            <ja>.</ja>
+            <ja>シンプルな移動平均。</ja>
           </description>
         </choice>
         <choice name="exponentialAverage" type="string">
           <description>
             <en>Exponential moving average.</en>
-            <ja>.</ja>
+            <ja>指数移動平均。</ja>
           </description>
         </choice>
         <choice name="modifiedAverage" type="string">
           <description>
             <en>Modified moving average.</en>
-            <ja>.</ja>
+            <ja>変更済み移動平均。</ja>
           </description>
         </choice>
         <choice name="cumulativeAverage" type="string">
           <description>
             <en>Cumulative moving average.</en>
-            <ja>.</ja>
+            <ja>累積移動平均。</ja>
           </description>
         </choice>
         <choice name="weightedAverage" type="string">
           <description>
             <en>Weighted moving average.</en>
-            <ja />
+            <ja>ウェイト移動平均。</ja>
           </description>
         </choice>
       </choices>
@@ -1216,13 +1216,13 @@ $(".selector").igSparkline("option", "trendLineType", "linearFit");        ]]></
         <choice name="linearInterpolate" type="string">
           <description>
             <en>Plot the unknown value as the midpoint between surrounding known values using linear interpolation.</en>
-            <ja>.</ja>
+            <ja>線形補間を使用すると、不明な値を囲む定義した値の中にプロットします。</ja>
           </description>
         </choice>
         <choice name="dontPlot" type="string">
           <description>
             <en>Do not plot the unknown value on the chart.</en>
-            <ja />
+            <ja>チャートに不明な値をプロットしません。</ja>
           </description>
         </choice>
       </choices>
@@ -1298,13 +1298,13 @@ $(".selector").igSparkline("option", "verticalAxisLabel", "Label");      ]]></co
         <choice name="visible" type="string">
           <description>
             <en>Display the element.</en>
-            <ja>.</ja>
+            <ja>要素を表示します。</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>Do not display the element.</en>
-            <ja />
+            <ja>要素を表示しません。</ja>
           </description>
         </choice>
       </choices>

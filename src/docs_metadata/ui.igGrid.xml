@@ -1216,25 +1216,19 @@
         <choice name="array" type="array">
           <description>
             <en>dataSource as an array.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>配列としての dataSource。</ja>
           </description>
         </choice>
         <choice name="object" type="object">
           <description>
             <en>ddataSource as an object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>オブジェクトとしての dataSource。</ja>
           </description>
         </choice>
         <choice name="string" type="string">
           <description>
             <en>dataSource as a string.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>文字列としての dataSource。</ja>
           </description>
         </choice>
       </choices>

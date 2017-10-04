@@ -406,13 +406,13 @@ $(".selector").igFunnelChart("option", "innerLabelMemberPath", "value");     ]]>
         <choice name="visible" type="string">
           <description>
             <en>Display the element.</en>
-            <ja>.</ja>
+            <ja>要素を表示します。</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>Do not display the element.</en>
-            <ja />
+            <ja>要素を表示しません。</ja>
           </description>
         </choice>
       </choices>
@@ -564,9 +564,7 @@ $(".selector").igFunnelChart("option", "outerLabelMemberPath", "value");        
     <option name="outerLabelTextColor" type="string" defValue="null">
       <description>
         <en>Gets or sets the brush used for the outer labels.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>外部ラベルで使用するブラシを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 // Initialize
@@ -604,13 +602,13 @@ $(".selector").igFunnelChart("option", "outerLabelTextStyle", "16pt Verdona");
         <choice name="visible" type="string">
           <description>
             <en>Display the element.</en>
-            <ja>.</ja>
+            <ja>要素を表示します。</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>Do not display the element.</en>
-            <ja />
+            <ja>要素を表示しません。</ja>
           </description>
         </choice>
       </choices>
@@ -742,9 +740,7 @@ $(".selector").igFunnelChart("option", "selectedSliceStyle", { fill: "lightblue"
     <option name="textColor" type="string" defValue="null">
       <description>
         <en>Gets or sets the brush used for the inner labels.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>内部ラベルで使用するブラシを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 // Initialize

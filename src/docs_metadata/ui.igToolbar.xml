@@ -534,9 +534,7 @@
         <option name="collapseButtonTitle" type="object" defValue="">
           <description>
             <en>Gets/Sets collapse button title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>縮小ボタンのタイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
                 //Initialize
@@ -556,9 +554,7 @@
         <option name="expandButtonTitle" type="object" defValue="">
           <description>
             <en>Gets/Sets expand button title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>展開ボタンのタイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize

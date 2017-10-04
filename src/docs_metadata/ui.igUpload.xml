@@ -200,7 +200,7 @@
     <option name="errorMessageAJAXRequestFileSize" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when AJAX Request to get file size throws error.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageAJAXRequestFileSize" target="_blank">locale.errorMessageAJAXRequestFileSize</a>]]>.</en>
-        <ja>ファイルサイズを取得する AJAX リクエストでエラーがスローされたときのエラー メッセージを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			ファイルサイズを取得する AJAX リクエストでエラーがスローされたときのエラー メッセージを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.errorMessageAJAXRequestFileSize" target="_blank">locale.errorMessageAJAXRequestFileSize</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -218,7 +218,7 @@
     <option name="errorMessageCancelUpload" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when ajax call to send cancel upload command.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageCancelUpload" target="_blank">locale.errorMessageCancelUpload</a>]]>.</en>
-        <ja>アップロードをキャンセルするコマンドを送信する AJAX 呼び出しでのエラー メッセージを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			アップロードをキャンセルするコマンドを送信する AJAX 呼び出しでのエラー メッセージを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.errorMessageCancelUpload" target="_blank">locale.errorMessageCancelUpload</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -236,14 +236,14 @@
     <option name="errorMessageDropMultipleFilesWhenSingleModel" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when trying to drop more than 1 file and mode is single.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageDropMultipleFilesWhenSingleModel" target="_blank">locale.errorMessageDropMultipleFilesWhenSingleModel</a>]]>.</en>
-        <ja>複数のファイルのドロップ操作で、モードが single の場合に表示されるエラー メッセージを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			複数のファイルのドロップ操作で、モードが single の場合に表示されるエラー メッセージを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.errorMessageDropMultipleFilesWhenSingleModel" target="_blank">locale.errorMessageDropMultipleFilesWhenSingleModel</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="errorMessageGetFileStatus" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when ajax call to get file status throws error.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageGetFileStatus" target="_blank">locale.errorMessageGetFileStatus</a>]]>.</en>
-        <ja>ファイル状態を取得する AJAX 呼び出しでエラーが発生したときに表示されるエラー メッセージを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			ファイル状態を取得する AJAX 呼び出しでエラーが発生したときに表示されるエラー メッセージを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.errorMessageGetFileStatus" target="_blank">locale.errorMessageGetFileStatus</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -261,7 +261,7 @@
     <option name="errorMessageMaxFileSizeExceeded" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set message shown when max file size of the uploaded file exceeds the limit.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageMaxFileSizeExceeded" target="_blank">locale.errorMessageMaxFileSizeExceeded</a>]]>.</en>
-        <ja>アップロードするファイルの最大ファイル サイズが上限を超えたときに表示されるメッセージを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			アップロードするファイルの最大ファイル サイズが上限を超えたときに表示されるメッセージを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.errorMessageMaxFileSizeExceeded" target="_blank">locale.errorMessageMaxFileSizeExceeded</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -279,7 +279,7 @@
     <option name="errorMessageMaxSimultaneousFiles" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when maximum simultaneous files is less or equal to 0.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageMaxSimultaneousFiles" target="_blank">locale.errorMessageMaxSimultaneousFiles</a>]]>.</en>
-        <ja>同時ファイル アップロードの最大数を 0 以下に設定したときに表示されるエラー メッセージを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			同時ファイル アップロードの最大数を 0 以下に設定したときに表示されるエラー メッセージを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.errorMessageMaxSimultaneousFiles" target="_blank">locale.errorMessageMaxSimultaneousFiles</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -297,7 +297,7 @@
     <option name="errorMessageMaxUploadedFiles" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when maximum allowed files exceeded.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageMaxUploadedFiles" target="_blank">locale.errorMessageMaxUploadedFiles</a>]]>.</en>
-        <ja>ファイルの最大数を越えたときに表示されるエラー メッセージを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			ファイルの最大数を越えたときに表示されるエラー メッセージを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.errorMessageMaxUploadedFiles" target="_blank">locale.errorMessageMaxUploadedFiles</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -315,7 +315,7 @@
     <option name="errorMessageNoSuchFile" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when file is not found.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageNoSuchFile" target="_blank">locale.errorMessageNoSuchFile</a>]]>.</en>
-        <ja>ファイルが見つからないときに表示されるエラー メッセージを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			ファイルが見つからないときに表示されるエラー メッセージを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.errorMessageNoSuchFile" target="_blank">locale.errorMessageNoSuchFile</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -333,7 +333,7 @@
      <option name="errorMessageOther" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			 Get or set error message different from the other messages.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageOther" target="_blank">locale.errorMessageOther</a>]]>.</en>
-        <ja>他のメッセージと異なるエラー メッセージを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			 他のメッセージと異なるエラー メッセージを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.errorMessageOther" target="_blank">locale.errorMessageOther</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -351,7 +351,7 @@
 	<option name="errorMessageTryToRemoveNonExistingFile" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when trying to remove non existing file.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageTryToRemoveNonExistingFile" target="_blank">locale.errorMessageTryToRemoveNonExistingFile</a>]]>.</en>
-        <ja>存在しないファイルを削除しようとしたときに表示されるエラー メッセージを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			存在しないファイルを削除しようとしたときに表示されるエラー メッセージを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.errorMessageTryToRemoveNonExistingFile" target="_blank">locale.errorMessageTryToRemoveNonExistingFile</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -369,7 +369,7 @@
     <option name="errorMessageTryToStartNonExistingFile" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when trying to start non existing file.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageTryToStartNonExistingFile" target="_blank">locale.errorMessageTryToStartNonExistingFile</a>]]>.</en>
-        <ja>存在しないファイルを開始しようとしたときに表示されるエラー メッセージを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			存在しないファイルを開始しようとしたときに表示されるエラー メッセージを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.errorMessageTryToStartNonExistingFile" target="_blank">locale.errorMessageTryToStartNonExistingFile</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -387,7 +387,7 @@
     <option name="errorMessageValidatingFileExtension" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set error message when file extension validation failed.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.errorMessageValidatingFileExtension" target="_blank">locale.errorMessageValidatingFileExtension</a>]]>.</en>
-        <ja>ファイル拡張子の検証に失敗したときに表示されるエラー メッセージを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			ファイル拡張子の検証に失敗したときに表示されるエラー メッセージを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.errorMessageValidatingFileExtension" target="_blank">locale.errorMessageValidatingFileExtension</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -622,7 +622,7 @@
     <option name="labelAddButton" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set label for browse button in main container.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelAddButton" target="_blank">locale.labelAddButton</a>]]>.</en>
-        <ja>メイン コンテナーの参照ボタンのラベルを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			メイン コンテナーの参照ボタンのラベルを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.labelAddButton" target="_blank">locale.labelAddButton</a>]]>オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -640,7 +640,7 @@
     <option name="labelClearAllButton" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set label for summary Clear all button. It will be shown only in multiple upload mode.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelClearAllButton" target="_blank">locale.labelClearAllButton</a>]]>.</en>
-        <ja>サマリーのすべてをクリアするボタンのラベルを取得または設定します。複数アップロード モードのときのみ表示されます。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			サマリーのすべてをクリアするボタンのラベルを取得または設定します。複数アップロード モードのときのみ表示されます。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.labelClearAllButton" target="_blank">locale.labelClearAllButton</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -658,7 +658,7 @@
     <option name="labelHideDetails" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set label for show/hide details button when main container is shown.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelHideDetails" target="_blank">locale.labelHideDetails</a>]]>.</en>
-        <ja>メイン コンテナーが表示されるときの詳細の表示/非表示ボタンのラベルを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			メイン コンテナーが表示されるときの詳細の表示/非表示ボタンのラベルを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.labelHideDetails" target="_blank">locale.labelHideDetails</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -676,7 +676,7 @@
     <option name="labelProgressBarFileNameContinue" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set filename when it could not be shown the whole file name and should be shorten.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelProgressBarFileNameContinue" target="_blank">locale.labelProgressBarFileNameContinue</a>]]>.</en>
-        <ja>ファイル名全体を表示できないため短縮する必要があるときのファイル名を取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			ファイル名全体を表示できないため短縮する必要があるときのファイル名を取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.labelProgressBarFileNameContinue" target="_blank">locale.labelProgressBarFileNameContinue</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -694,7 +694,7 @@
     <option name="labelShowDetails" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set label for show/hide details button when main container is hidden.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelShowDetails" target="_blank">locale.labelShowDetails</a>]]>.</en>
-        <ja>メイン コンテナーが非表示のときの詳細の表示/非表示ボタンのラベルを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			メイン コンテナーが非表示のときの詳細の表示/非表示ボタンのラベルを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.labelShowDetails" target="_blank">locale.labelShowDetails</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -712,7 +712,7 @@
     <option name="labelSummaryProgressBarTemplate" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set template for showing uploading information in summary progress bar. It will be shown only in multiple upload mode. {0} uploaded filesize. {1} - total file size.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelSummaryProgressBarTemplate" target="_blank">locale.labelSummaryProgressBarTemplate</a>]]>.</en>
-        <ja>サマリー プログレス バーでアップロード情報を表示するテンプレートを取得または設定します。複数アップロード モードのときのみ表示されます。{0} はアップロード済みのファイル サイズです。{1} - は合計ファイル サイズです。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			サマリー プログレス バーでアップロード情報を表示するテンプレートを取得または設定します。複数アップロード モードのときのみ表示されます。{0} はアップロード済みのファイル サイズです。{1} - は合計ファイル サイズです。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.labelSummaryProgressBarTemplate" target="_blank">locale.labelSummaryProgressBarTemplate</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -730,7 +730,7 @@
     <option name="labelSummaryProgressButtonCancel" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set label for button cancelling all files. Shown only in multiple upload mode.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelSummaryProgressButtonCancel" target="_blank">locale.labelSummaryProgressButtonCancel</a>]]>.</en>
-        <ja>すべてのファイルをキャンセルするボタンのラベルを取得または設定します。複数アップロード モードでのみ表示されます。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			すべてのファイルをキャンセルするボタンのラベルを取得または設定します。複数アップロード モードでのみ表示されます。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.labelSummaryProgressButtonCancel" target="_blank">locale.labelSummaryProgressButtonCancel</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -748,7 +748,7 @@
     <option name="labelSummaryProgressButtonContinue" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set label for start upload batch files. Shown only in multiple upload mode and autostartupload is false.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelSummaryProgressButtonContinue" target="_blank">locale.labelSummaryProgressButtonContinue</a>]]>.</en>
-        <ja>複数ファイルのアップロードを開始するラベルを取得または設定します。複数アップロード モードでのみ表示され、autostartupload は False です。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			複数ファイルのアップロードを開始するラベルを取得または設定します。複数アップロード モードでのみ表示され、autostartupload は False です。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.labelSummaryProgressButtonContinue" target="_blank">locale.labelSummaryProgressButtonContinue</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -766,7 +766,7 @@
     <option name="labelSummaryProgressButtonDone" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set label when upload is finished. Shown only in multiple upload mode.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelSummaryProgressButtonDone" target="_blank">locale.labelSummaryProgressButtonDone</a>]]>.</en>
-        <ja>アップロードが完了するときのラベルを取得または設定します。複数アップロード モードでのみ表示されます。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			アップロードが完了するときのラベルを取得または設定します。複数アップロード モードでのみ表示されます。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.labelSummaryProgressButtonDone" target="_blank">locale.labelSummaryProgressButtonDone</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -784,7 +784,7 @@
     <option name="labelSummaryTemplate" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set template for showing summary template. {0} is count of uploaded files. {1} is total count of file to be uploaded.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelSummaryTemplate" target="_blank">locale.labelSummaryTemplate</a>]]>.</en>
-        <ja>サマリー テンプレートを表示するテンプレートを取得または設定します。{0} は、アップロード済みファイルの数です。{1} は、アップロードするファイルの合計数です。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			サマリー テンプレートを表示するテンプレートを取得または設定します。{0} は、アップロード済みファイルの数です。{1} は、アップロードするファイルの合計数です。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.labelSummaryTemplate" target="_blank">locale.labelSummaryTemplate</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -802,7 +802,7 @@
     <option name="labelUploadButton" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set label for the first shown browse button. When file is selected for the first time this button is hidden.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igupload#options:locale.labelUploadButton" target="_blank">locale.labelUploadButton</a>]]>.</en>
-        <ja>最初に表示される参照ボタンのラベルを取得または設定します。ファイルが初めて選択されると、このボタンは非表示になります。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			最初に表示される参照ボタンのラベルを取得または設定します。ファイルが初めて選択されると、このボタンは非表示になります。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igupload#options:locale.labelUploadButton" target="_blank">locale.labelUploadButton</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -830,9 +830,7 @@
         <option name="errorMessageAJAXRequestFileSize" type="string" defValue="">
           <description>
             <en>Get or set error message when AJAX Request to get file size throws error.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ファイルサイズを取得する AJAX リクエストでエラーがスローされたときのエラー メッセージを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -852,9 +850,7 @@
         <option name="errorMessageCancelUpload" type="string" defValue="">
           <description>
             <en>Get or set error message when ajax call to send cancel upload command.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>アップロードをキャンセルするコマンドを送信する AJAX 呼び出しでのエラー メッセージを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -874,9 +870,7 @@
         <option name="errorMessageDropMultipleFilesWhenSingleModel" type="string" defValue="">
           <description>
             <en>Get or set error message when trying to drop more than 1 file and mode is single.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>複数のファイルのドロップ操作で、モードが single の場合に表示されるエラー メッセージを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -896,9 +890,7 @@
         <option name="errorMessageFileSizeExceeded" type="string" defValue="">
           <description>
             <en>Get or set message shown when max file size of the uploaded file exceeds the limit.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>アップロードするファイルの最大ファイル サイズが上限を超えたときに表示されるメッセージを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -918,9 +910,7 @@
         <option name="errorMessageGetFileStatus" type="string" defValue="">
           <description>
             <en>Get or set error message when ajax call to get file status throws error.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ファイル状態を取得する AJAX 呼び出しでエラーが発生したときに表示されるエラー メッセージを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -940,9 +930,7 @@
         <option name="errorMessageMaxSimultaneousFiles" type="string" defValue="">
           <description>
             <en>Get or set error message when maximum simultaneous files is less or equal to 0.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>同時ファイル アップロードの最大数を 0 以下に設定したときに表示されるエラー メッセージを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -962,9 +950,7 @@
         <option name="errorMessageMaxUploadedFiles" type="string" defValue="">
           <description>
             <en>Get or set error message when maximum allowed files exceeded.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ファイルの最大数を越えたときに表示されるエラー メッセージを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -984,9 +970,7 @@
         <option name="errorMessageNoSuchFile" type="string" defValue="">
           <description>
             <en>Get or set error message when file is not found.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ファイルが見つからないときに表示されるエラー メッセージを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1006,9 +990,7 @@
         <option name="errorMessageOther" type="string" defValue="">
           <description>
             <en>Get or set error message different from the other messages.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>他のメッセージと異なるエラー メッセージを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1028,9 +1010,7 @@
         <option name="errorMessageTryToRemoveNonExistingFile" type="string" defValue="">
           <description>
             <en>Get or set error message when trying to remove non existing file.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>存在しないファイルを削除しようとしたときに表示されるエラー メッセージを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1050,9 +1030,7 @@
         <option name="errorMessageTryToStartNonExistingFile" type="string" defValue="">
           <description>
             <en>Get or set error message when trying to start non existing file.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>存在しないファイルを開始しようとしたときに表示されるエラー メッセージを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1072,9 +1050,7 @@
         <option name="errorMessageValidatingFileExtension" type="string" defValue="">
           <description>
             <en>Get or set error message when file extension validation failed.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ファイル拡張子の検証に失敗したときに表示されるエラー メッセージを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1094,9 +1070,7 @@
         <option name="labelAddButton" type="string" defValue="">
           <description>
             <en>Get or set label for browse button in main container.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>メイン コンテナーの参照ボタンのラベルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1116,9 +1090,7 @@
         <option name="labelClearAllButton" type="string" defValue="">
           <description>
             <en>Get or set label for summary Clear all button. It will be shown only in multiple upload mode.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>サマリーのすべてをクリアするボタンのラベルを取得または設定します。複数アップロード モードのときのみ表示されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1138,9 +1110,7 @@
         <option name="labelHideDetails" type="string" defValue="">
           <description>
             <en>Get or set label for show/hide details button when main container is shown.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>メイン コンテナーが表示されるときの詳細の表示/非表示ボタンのラベルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1160,9 +1130,7 @@
         <option name="labelProgressBarFileNameContinue" type="string" defValue="">
           <description>
             <en>Get or set filename when it could not be shown the whole file name and should be shorten.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ファイル名全体を表示できないため短縮する必要があるときのファイル名を取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1182,9 +1150,7 @@
         <option name="labelShowDetails" type="string" defValue="">
           <description>
             <en>Get or set label for show/hide details button when main container is hidden.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>メイン コンテナーが非表示のときの詳細の表示/非表示ボタンのラベルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1204,9 +1170,7 @@
         <option name="labelSummaryProgressBarTemplate" type="string" defValue="">
           <description>
             <en>Get or set template for showing uploading information in summary progress bar. It will be shown only in multiple upload mode. {0} uploaded filesize. {1} - total file size.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>サマリー プログレス バーでアップロード情報を表示するテンプレートを取得または設定します。複数アップロード モードのときのみ表示されます。{0} はアップロード済みのファイル サイズです。{1} - は合計ファイル サイズです。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1226,9 +1190,7 @@
         <option name="labelSummaryProgressButtonCancel" type="string" defValue="">
           <description>
             <en>Get or set label for button cancelling all files. Shown only in multiple upload mode.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>すべてのファイルをキャンセルするボタンのラベルを取得または設定します。複数アップロード モードでのみ表示されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1248,9 +1210,7 @@
         <option name="labelSummaryProgressButtonContinue" type="string" defValue="">
           <description>
             <en>Get or set label for start upload batch files. Shown only in multiple upload mode and autostartupload is false.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>複数ファイルのアップロードを開始するラベルを取得または設定します。複数アップロード モードでのみ表示され、autostartupload は False です。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1270,9 +1230,7 @@
         <option name="labelSummaryProgressButtonDone" type="string" defValue="">
           <description>
             <en>Get or set label when upload is finished. Shown only in multiple upload mode.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>アップロードが完了するときのラベルを取得または設定します。複数アップロード モードでのみ表示されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1292,9 +1250,7 @@
         <option name="labelSummaryTemplate" type="string" defValue="">
           <description>
             <en>Get or set template for showing summary template. {0} is count of uploaded files. {1} is total count of file to be uploaded.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>サマリー テンプレートを表示するテンプレートを取得または設定します。{0} は、アップロード済みファイルの数です。{1} は、アップロードするファイルの合計数です。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1314,9 +1270,7 @@
         <option name="labelUploadButton" type="string" defValue="">
           <description>
             <en>Get or set label for the first shown browse button. When file is selected for the first time this button is hidden.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>最初に表示される参照ボタンのラベルを取得または設定します。ファイルが初めて選択されると、このボタンは非表示になります。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1336,9 +1290,7 @@
         <option name="titleAddFileButton" type="string" defValue="">
           <description>
             <en>Get or set title for browse button in main container.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>メイン コンテナーの参照ボタンのタイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1358,9 +1310,7 @@
         <option name="titleCancelUploadButton" type="string" defValue="">
           <description>
             <en>Get or set title for the cancel upload button.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>アップロードの [キャンセル] ボタンのタイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1380,9 +1330,7 @@
         <option name="titleClearAllButton" type="string" defValue="">
           <description>
             <en>Get or set title for summary Clear all button. It will be shown only in multiple upload mode.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>サマリーのすべてをクリアするボタンのタイトルを取得または設定します。複数アップロード モードのときのみ表示されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1402,9 +1350,7 @@
         <option name="titleClearUploaded" type="string" defValue="">
           <description>
             <en>Get or set title for summary Clear all button. It will be shown only in multiple upload mode.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>サマリーのすべてをクリアするボタンのタイトルを取得または設定します。複数アップロード モードのときのみ表示されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1424,9 +1370,7 @@
         <option name="titleHideDetailsButton" type="string" defValue="">
           <description>
             <en>Get or set title for hide details button.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>[詳細の非表示] ボタンのタイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1446,9 +1390,7 @@
         <option name="titleShowDetailsButton" type="string" defValue="">
           <description>
             <en>Get or set title for show details button.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>[詳細の表示] ボタンのタイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1468,9 +1410,7 @@
         <option name="titleSingleUploadButtonContinue" type="string" defValue="">
           <description>
             <en>Get or set title for Continue button.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>[続行] ボタンのタイトルを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1490,9 +1430,7 @@
         <option name="titleSummaryProgressButtonCancel" type="string" defValue="">
           <description>
             <en>Get or set title for button cancelling all files. Shown only in multiple upload mode.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>すべてのファイルをキャンセルするボタンのタイトルを取得または設定します。複数アップロード モードでのみ表示されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1512,9 +1450,7 @@
         <option name="titleSummaryProgressButtonContinue" type="string" defValue="">
           <description>
             <en>Get or set title for start upload batch files. Shown only in multiple upload mode and autostartupload is false.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>複数ファイルのアップロードを開始するタイトルを取得または設定します。複数アップロード モードでのみ表示され、autostartupload は False です。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1534,9 +1470,7 @@
         <option name="titleSummaryProgressButtonDone" type="string" defValue="">
           <description>
             <en>Get or set title when upload is finished. Shown only in multiple upload mode.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>アップロードが完了するときのタイトルを取得または設定します。複数アップロード モードでのみ表示されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1556,9 +1490,7 @@
         <option name="titleUploadFileButtonInit" type="string" defValue="">
           <description>
             <en>Get or set title for the first shown browse button. When file is selected for the first time this button is hidden.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>最初に表示される参照ボタンのタイトルを取得または設定します。ファイルが初めて選択されると、このボタンは非表示になります。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize

@@ -389,7 +389,7 @@
             <option name="format" type="string" defValue="null">
               <description>
                 <en>Applies format for the summary value.<![CDATA[<br/>]]>                                This format option is null by default and is not taken into account, but if column format is specified, it will take that into consideration.<![CDATA[<br/>]]>                                If neither this option and a column format are specified, depending on the <![CDATA[<a href="ui.iggrid#options:autoFormat" target="_blank">autoFormat</a>]]> option, it will decide if it should take the regional settings.</en>
-                <ja>集計に適用される列に基づいて書式設定された結果の使用を有効/無効にします。<![CDATA[<br/>]]>								列に formatter が指定されていない場合、集計結果にも formatter が適用されません。</ja>
+                <ja>集計値の書式設定を適用します。<![CDATA[<br/>]]>                                Tこの format オプションはデフォルトで null 値で使用されません。列書式設定が指定される場合、それが使用されます。<![CDATA[<br/>]]>                                このオプションと列書式設定が指定されていない場合、<![CDATA[<a href="ui.iggrid#options:autoFormat" target="_blank">autoFormat</a>]]> オプションに基づいて地域設定を使用するかどうかを決定します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 								//Initialize
@@ -445,7 +445,7 @@
               </choices>
               <description>
                 <en>Specifies the summary name or function that will be applied. If the name is not found in $.ig.util.defaultSummaryMethods and if a function with the same name is defined inside the window, it will use it instead.</en>
-                <ja>適用される集計名または関数を指定します。</ja>
+                <ja>適用される集計名または関数を指定します。名前が $.ig.util.defaultSummaryMethods で見つからなく、同じ名前がある関数がウィンドウ内に定義される場合、それを使用します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 								//Initialize
@@ -1174,7 +1174,7 @@
         <option name="format" type="string" defValue="null">
           <description>
             <en>Applies format for the summary value.<![CDATA[<br/>]]>                        This format option is null by default and is not taken into account, but if column format is specified, it will take that into consideration.<![CDATA[<br/>]]>                        If neither this option and a column format are specified, depending on the <![CDATA[<a href="ui.iggrid#options:autoFormat" target="_blank">autoFormat</a>]]> option, it will decide if it should take the regional settings.</en>
-            <ja>集計に適用される列に基づいて書式設定された結果の使用を有効/無効にします。 <![CDATA[<br/>]]>						列に formatter が指定されていない場合、集計結果にも formatter が適用されません。</ja>
+            <ja>集計値の書式設定を適用します。<![CDATA[<br/>]]>                        この format オプションはデフォルトで null 値で使用されません。列書式設定が指定される場合、それが使用されます。<![CDATA[<br/>]]>                        このオプションと列書式設定が指定されていない場合、<![CDATA[<a href="ui.iggrid#options:autoFormat" target="_blank">autoFormat</a>]]> オプションに基づいて地域設定を使用するかどうかを決定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						//Initialize

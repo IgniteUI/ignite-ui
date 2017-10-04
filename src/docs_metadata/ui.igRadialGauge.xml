@@ -1542,13 +1542,13 @@ $(".selector").igRadialGauge("option", "pixelScalingRatio", 2);
         <choice name="counterclockwise" type="string">
           <description>
             <en>In a direction opposite the typical forward movement of the hands of a clock.</en>
-            <ja>.</ja>
+            <ja>時計の針が通常移動する方向と反対の方向。</ja>
           </description>
         </choice>
         <choice name="clockwise" type="string">
           <description>
             <en>In a direction corresponding to the typical forward movement of the hands of a clock.</en>
-            <ja />
+            <ja>時計の針が通常移動する方向と同じ方向。</ja>
           </description>
         </choice>
       </choices>

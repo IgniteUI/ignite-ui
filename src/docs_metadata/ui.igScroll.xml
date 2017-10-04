@@ -1265,9 +1265,7 @@
     </class>
 	<class name="horizontalScrollArrowHidden" value="igscroll-harrow-hidden">
       <en>Classes applied to the arrows of the custom horizontal scrollbar when it is hidden.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>カスタム水平スクロールバーの矢印が非表示のときに適用されるクラス。</ja>
     </class>
     <class name="horizontalScrollArrowLeft" value="igscroll-leftarrow">
       <en>Classes applied to the Arrow Left of the custom horizontal scrollbar.</en>
@@ -1279,9 +1277,7 @@
     </class>
     <class name="horizontalScrollArrowRightSingleScrollbar" value="igscroll-rightarrow-single">
       <en>Classes applied to the Arrow Right of the custom horizontal scrollbar when the vertical scrollbar is not visible.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>垂直スクロールバーが表示されていないときにカスタム水平スクロールバーの右矢印に適用されるクラス。</ja>
     </class>
     <class name="horizontalScrollContainer" value="igscroll-hcontainer">
       <en>Classes applied to the container of the custom horizontal scrollbar.</en>
@@ -1297,9 +1293,7 @@
     </class>
 	<class name="horizontalScrollThumbDragHidden" value="igscroll-hdrag-hidden">
       <en>Classes applied to the thumb drag of the custom horizontal scrollbar when it is hidden but previously was visible the thin.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>以前細い形式で表示され、現在は非表示のカスタム水平スクロールバーのつまみに適用されるクラス。</ja>
     </class>
     <class name="horizontalScrollThumbDragThin" value="igscroll-hdrag-thin">
       <en>Classes applied to the thumb drag of the custom horizontal scrollbar when it is in thin form.</en>
@@ -1311,9 +1305,7 @@
     </class>
 	<class name="horizontalScrollTrackSingleScrollbar" value="igscroll-htrack-single">
       <en>Classes applied to the track of the custom horizontal scrollbar when no vertical scrollbar is displayed.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>垂直スクロールバーが表示されているときにカスタム水平スクロールバーのトラックに適用されるクラス。</ja>
     </class>
     <class name="nativeHScrollInner" value="igscroll-hnative-inner">
       <en>Classes applied to the inner element of the native horizontal scrollbar.</en>
@@ -1325,9 +1317,7 @@
     </class>
 	<class name="nativeHScrollOuterSingle" value="igscroll-hnative-outer-single">
       <en>Classes applied to the outer element of the native horizontal scrollbar.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>ネイティブ水平スクロールバーの外部要素に適用されるクラス。</ja>
     </class>
     <class name="nativeScrollFiller" value="igscroll-filler">
       <en>Classes applied to the fill element that cover the area between the scrollbars.</en>
@@ -1343,9 +1333,7 @@
     </class>
 	<class name="nativeVScrollOuterSingle" value="igscroll-vnative-outer-single">
       <en>Classes applied to the outer element of the native vertical scrollbar.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>ネイティブ垂直スクロールバーの外部要素に適用されるクラス。</ja>
     </class>
     <class name="scrollableElem" value="igscroll-scrollable">
       <en>Classes applied to the element the igScroll is instantiated on.</en>
@@ -1381,15 +1369,11 @@
     </class>
     <class name="verticalScrollArrowDownSingleScrollbar" value="igscroll-downarrow-single">
       <en>Classes applied to the Arrow Down of the custom vertical scrollbar when the horizontal scrollbar is not visible.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>水平スクロールバーが表示されていないときにカスタム垂直スクロールバーの下矢印に適用されるクラス。</ja>
     </class>
     <class name="verticalScrollArrowHidden" value="igscroll-varrow-hidden">
       <en>Classes applied to the arrows of the custom vertical scrollbar when it is hidden.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>カスタム垂直スクロールバーの矢印が非表示のときに適用されるクラス。</ja>
     </class>
     <class name="verticalScrollArrowUp" value="igscroll-uparrow">
       <en>Classes applied to the Arrow Up of the custom vertical scrollbar.</en>
@@ -1409,9 +1393,7 @@
     </class>
 	<class name="verticalScrollThumbDragHidden" value="igscroll-vdrag-hidden">
       <en>Classes applied to the thumb drag of the custom vertical scrollbar when it is hidden but previously was visible the thin.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>カスタム垂直スクロールバーのつまみが非表示されますが、以前に狭いフォームで表示されるときに適用されるクラス。</ja>
     </class>
     <class name="verticalScrollThumbDragThin" value="igscroll-vdrag-thin">
       <en>Classes applied to the thumb drag of the custom vertical scrollbar when it is in thin form.</en>
@@ -1423,9 +1405,7 @@
     </class>
 	<class name="verticalScrollTrackSingleScrollbar" value="igscroll-vtrack-single">
       <en>Classes applied to the track of the custom vertical scrollbar when no horizontal scrollbar is displayed.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>水平スクロールバーが表示されているときにカスタム垂直スクロールバーのトラックに適用されるクラス。</ja>
     </class>
   </classes>
   <methods>
