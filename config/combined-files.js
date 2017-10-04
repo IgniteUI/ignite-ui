@@ -192,6 +192,92 @@ function dvBundle (rootPath, trial) {
     return files;
 }
 
+
+/**
+ * Returns source files for the Excel bundle
+ * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
+ * @param {bool} trial Add licensing file
+ */
+function excelBundle (rootPath, trial) {
+    var files = [
+        `${rootPath}/js/modules/infragistics.ext_core.js`,
+        `${rootPath}/js/modules/infragistics.ext_text.js`,
+        `${rootPath}/js/modules/infragistics.ext_collections.js`,
+        `${rootPath}/js/modules/infragistics.ext_collectionsextended.js`,
+        `${rootPath}/js/modules/infragistics.ext_io.js`,
+        `${rootPath}/js/modules/infragistics.ext_ui.js`,
+        `${rootPath}/js/modules/infragistics.ext_threading.js`,
+        `${rootPath}/js/modules/infragistics.ext_web.js`,
+        `${rootPath}/js/modules/infragistics.xml.js`,
+        `${rootPath}/js/modules/infragistics.dv_core.js`,
+        `${rootPath}/js/modules/infragistics.dv_jquerydom.js`,
+        `${rootPath}/js/modules/infragistics.dv_interactivity.js`,
+        `${rootPath}/js/modules/infragistics.documents.core_core.js`,
+        `${rootPath}/js/modules/infragistics.documents.core_openxml.js`,
+        `${rootPath}/js/modules/infragistics.excel_core.js`,
+        `${rootPath}/js/modules/infragistics.excel_functions.js`,
+        `${rootPath}/js/modules/infragistics.excel_serialization_biff8.js`,
+        `${rootPath}/js/modules/infragistics.excel_serialization_openxml.js`,
+        `${rootPath}/js/modules/infragistics.undo.js`
+    ];
+    
+    if (trial) {
+        files.push(`${rootPath}/js/modules/licensing.js`)
+    }
+
+    return files;
+}
+
+/**
+ * Returns source files for the Spreadsheet bundle
+ * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
+ * @param {bool} trial Add licensing file
+ */
+function spreadsheetBundle (rootPath, trial) {
+    var files = [
+        `${rootPath}/js/modules/infragistics.spreadsheet.js`,
+        `${rootPath}/js/modules/infragistics.ui.spreadsheet.js`
+    ];
+    
+    if (trial) {
+        files.push(`${rootPath}/js/modules/licensing.js`)
+    }
+
+    return files;
+}
+
+/**
+ * Returns source files for the Scheduler bundle
+ * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
+ * @param {bool} trial Add licensing file
+ */
+function schedulerBundle (rootPath, trial) {
+    var files = [
+        `${rootPath}/js/modules/infragistics.ext_core.js`,
+        `${rootPath}/js/modules/infragistics.ext_text.js`,
+        `${rootPath}/js/modules/infragistics.ext_collections.js`,
+        `${rootPath}/js/modules/infragistics.ext_collectionsextended.js`,
+        `${rootPath}/js/modules/infragistics.ext_io.js`,
+        `${rootPath}/js/modules/infragistics.ext_ui.js`,
+        `${rootPath}/js/modules/infragistics.ext_threading.js`,
+        `${rootPath}/js/modules/infragistics.ext_web.js`,
+        `${rootPath}/js/modules/infragistics.xml.js`,
+        `${rootPath}/js/modules/infragistics.dv_core.js`,
+        `${rootPath}/js/modules/infragistics.dv_jquerydom.js`,
+        `${rootPath}/js/modules/infragistics.dv_interactivity.js`,
+        `${rootPath}/js/modules/infragistics.dv_visualdata.js`,
+        `${rootPath}/js/modules/infragistics.scheduler.core.js`,
+        `${rootPath}/js/modules/infragistics.ui.scheduler.core.js`,
+        `${rootPath}/js/modules/infragistics.ui.scheduler.js`
+    ];
+    
+    if (trial) {
+        files.push(`${rootPath}/js/modules/licensing.js`)
+    }
+
+    return files;
+}
+
 /**
  * Returns source files for the DV bundle
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
@@ -444,6 +530,70 @@ module.exports = {
             dest: "./dist/RELEASE/js/en/infragistics.dv.js",
             src: dvBundle("./dist/RELEASE/debug")
         },
+        excel: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/RELEASE/js/en/infragistics.excel-bundled.js",
+            src: excelBundle("./dist/RELEASE/debug")
+        },
+        spreadsheet: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob",\n' +
+                        '           "./infragistics.excel-bundled"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/RELEASE/js/en/infragistics.spreadsheet-bundled.js",
+            src: spreadsheetBundle("./dist/RELEASE/debug")
+        },
+        scheduler: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/RELEASE/js/en/infragistics.scheduler-bundled.js",
+            src: schedulerBundle("./dist/RELEASE/debug")
+        },
 		controlsja: {
             files: buildLocaleMergePairs("ja", "./dist/RELEASE/"),
             options: {
@@ -511,7 +661,7 @@ module.exports = {
             dest: "./dist/RELEASE/js/ja/infragistics.lob.js",
             src: lobBundle("./dist/RELEASE/debug")
 		},
-		dvja: { 
+        dvja: { 
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
@@ -543,6 +693,70 @@ module.exports = {
             },
             dest: "./dist/RELEASE/js/ja/infragistics.dv.js",
             src: dvBundle("./dist/RELEASE/debug")
+        },
+        excelja: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/RELEASE/js/ja/infragistics.excel-bundled.js",
+            src: excelBundle("./dist/RELEASE/debug")
+        },
+        spreadsheetja: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob",\n' +
+                        '           "./infragistics.excel-bundled"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/RELEASE/js/ja/infragistics.spreadsheet-bundled.js",
+            src: spreadsheetBundle("./dist/RELEASE/debug")
+        },
+        schedulerja: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/RELEASE/js/ja/infragistics.scheduler-bundled.js",
+            src: schedulerBundle("./dist/RELEASE/debug")
         },
         controlsTrialLocale: {
             files: buildLocaleMergePairs("en", "./dist/TRIAL/"),
@@ -647,6 +861,70 @@ module.exports = {
             dest: "./dist/TRIAL/js/en/infragistics.dv.js",
             src: dvBundle("./dist/RELEASE/debug", true)
         },
+        excelTrialEn: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/TRIAL/js/en/infragistics.excel-bundled.js",
+            src: excelBundle("./dist/RELEASE/debug", true)
+        },
+        spreadsheetTrialEn: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob",\n' +
+                        '           "./infragistics.excel-bundled"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/TRIAL/js/en/infragistics.spreadsheet-bundled.js",
+            src: spreadsheetBundle("./dist/RELEASE/debug", true)
+        },
+        schedulerTrialEn: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/TRIAL/js/en/infragistics.scheduler-bundled.js",
+            src: schedulerBundle("./dist/RELEASE/debug", true)
+        },
         controlsTrialJaLocale: {
             files: buildLocaleMergePairs("ja", "./dist/TRIAL/"),
             options: {
@@ -750,5 +1028,69 @@ module.exports = {
             dest: "./dist/TRIAL/js/ja/infragistics.dv.js",
             src: dvBundle("./dist/RELEASE/debug", true)
         },
+        excelTrialJa: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/TRIAL/js/ja/infragistics.excel-bundled.js",
+            src: excelBundle("./dist/RELEASE/debug", true)
+        },
+        spreadsheetTrialJa: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob",\n' +
+                        '           "./infragistics.excel-bundled"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/TRIAL/js/ja/infragistics.spreadsheet-bundled.js",
+            src: spreadsheetBundle("./dist/RELEASE/debug", true)
+        },
+        schedulerTrialJa: {
+            options: {
+                // Replace all AMD define statements with a single one at the top
+                banner: '(function(factory){\n' +
+						'	if(typeof define==="function"&&define.amd){\n' +
+						'		define([\n' +
+						'			"jquery",\n' +
+						'			"jquery-ui",\n' +
+                        '			"./infragistics.core",\n' +
+                        '           "./infragistics.lob"\n' +
+						'		],factory)\n' +
+						'	}else{\n' +
+						'		factory(jQuery)\n' +
+						'	}\n' +
+						'})(function($){\n',
+                process: replaceAMDWraps,
+                footer: '});'
+            },
+            dest: "./dist/TRIAL/js/ja/infragistics.scheduler-bundled.js",
+            src: schedulerBundle("./dist/RELEASE/debug", true)
+        }
     }
 };
