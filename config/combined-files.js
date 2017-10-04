@@ -880,7 +880,7 @@ module.exports = {
                 footer: '});'
             },
             dest: "./dist/TRIAL/js/en/infragistics.excel-bundled.js",
-            src: excelBundle("./dist/RELEASE/debug")
+            src: excelBundle("./dist/RELEASE/debug", true)
         },
         spreadsheetTrialEn: {
             options: {
@@ -902,7 +902,7 @@ module.exports = {
                 footer: '});'
             },
             dest: "./dist/TRIAL/js/en/infragistics.spreadsheet-bundled.js",
-            src: spreadsheetBundle("./dist/RELEASE/debug")
+            src: spreadsheetBundle("./dist/RELEASE/debug", true)
         },
         schedulerTrialEn: {
             options: {
@@ -923,7 +923,7 @@ module.exports = {
                 footer: '});'
             },
             dest: "./dist/TRIAL/js/en/infragistics.scheduler-bundled.js",
-            src: schedulerBundle("./dist/RELEASE/debug")
+            src: schedulerBundle("./dist/RELEASE/debug", true)
         },
         controlsTrialJaLocale: {
             files: buildLocaleMergePairs("ja", "./dist/TRIAL/"),
@@ -1047,7 +1047,7 @@ module.exports = {
                 footer: '});'
             },
             dest: "./dist/TRIAL/js/ja/infragistics.excel-bundled.js",
-            src: excelBundle("./dist/RELEASE/debug")
+            src: excelBundle("./dist/RELEASE/debug", true)
         },
         spreadsheetTrialJa: {
             options: {
@@ -1069,7 +1069,7 @@ module.exports = {
                 footer: '});'
             },
             dest: "./dist/TRIAL/js/ja/infragistics.spreadsheet-bundled.js",
-            src: spreadsheetBundle("./dist/RELEASE/debug")
+            src: spreadsheetBundle("./dist/RELEASE/debug", true)
         },
         schedulerTrialJa: {
             options: {
@@ -1090,7 +1090,7 @@ module.exports = {
                 footer: '});'
             },
             dest: "./dist/TRIAL/js/ja/infragistics.scheduler-bundled.js",
-            src: schedulerBundle("./dist/RELEASE/debug")
+            src: schedulerBundle("./dist/RELEASE/debug", true)
         }
     }
 };
