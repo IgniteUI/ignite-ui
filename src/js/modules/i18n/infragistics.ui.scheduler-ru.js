@@ -51,13 +51,13 @@
 		appointmentDialogResourceLabel: "Ресурс",
 		invalidIntervalErrorMessage: "Введенная дата окончания наступает до даты начала.",
 		dialogCloseButtonText: "закрыть",
-		countNumericEditorLabel: "Count",
-		recurringEventLabel: "Recurring event",
-		frequencyComboLabel: "Frequency",
-		dateRecurrenceFrequencyDaily: "Daily",
-		dateRecurrenceFrequencyWeekly: "Weekly",
-		dateRecurrenceFrequencyMonthly: "Monthly",
-		dateRecurrenceFrequencyYearly: "Yearly"
+		countNumericEditorLabel: "Количество",
+		recurringEventLabel: "Повторяющееся событие",
+		frequencyComboLabel: "Частота",
+		dateRecurrenceFrequencyDaily: "Ежедневно",
+		dateRecurrenceFrequencyWeekly: "Еженедельно",
+		dateRecurrenceFrequencyMonthly: "Ежемесячно",
+		dateRecurrenceFrequencyYearly: "Ежегодно"
 	};
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.ru.SchedulerLocale;
 	return $.ig.locale.ru;
