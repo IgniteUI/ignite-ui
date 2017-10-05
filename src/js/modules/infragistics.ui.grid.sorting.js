@@ -1545,11 +1545,14 @@
 				if (self.grid.element.attr("id") !== id) {
 					return;
 				}
-				colKey = $target.closest("th").attr("id").replace(id + "_", "");
-				/* check if the column is sortable */
-				cs = self._getColumnSettingByKey(colKey);
-				if (cs && cs.allowSorting !== false) {
-					$target.addClass(self.css.sortableColumnHeaderHover);
+				colKey = $target.closest("th").attr("id");
+				if (colKey) {
+					colKey = colKey.replace(id + "_", "");
+					/* check if the column is sortable */
+					cs = self._getColumnSettingByKey(colKey);
+					if (cs && cs.allowSorting !== false) {
+						$target.addClass(self.css.sortableColumnHeaderHover);
+					}
 				}
 			};
 			this._mouseOutHandler = function (event) {
