@@ -13,7 +13,7 @@
     <!-- <file src="\..\..\..\BuildZone\Install Image\EN\ScriptCombiner\**\*.*" target="" /> -->
     <!-- <file src="\..\..\Builds\ScriptCombiner\EN\Web.*.config" target="" /> -->
     <!-- <file src="\..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_Data\metadata\**\*.*" target="App_Data\metadata" /> -->
-    <file src="**\*.*" target="" exclude="**\node_modules\**\*.*;App_Start\*.*;Controllers\**\*.*;Models\**\*.*;*.ps1;*.bat;*.cs;*.nuspec;*.json;*.sln;*.csproj;" />
+    <file src="**\*.*" target="" exclude="**\node_modules\**\*.*;App_Start\*.*;Controllers\**\*.*;Models\**\*.*;*.ps1;*.bat;*.cs;*.nuspec;*.json;*.sln;*.csproj;.nuget\*.*;obj\**\*.*;packages\**\*.*" />
     <file src="..\Build\EN\Web.*.config" target="" />
   </files>
 </package>
