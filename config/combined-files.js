@@ -8,8 +8,10 @@ function buildLocaleBundles () {
     newFiles = {}, i;
 
     for (i = 0; i < locales.length; i++) {
-        newFiles["./dist/RELEASE/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/RELEASE/js/en/modules/i18n/*-" + locales[i] + ".js"; 
-        newFiles["./dist/TRIAL/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/TRIAL/js/en/modules/i18n/*-" + locales[i] + ".js";
+        newFiles["./dist/RELEASE/en/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/RELEASE/en/js/modules/i18n/*-" + locales[i] + ".js";
+        newFiles["./dist/RELEASE/ja/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/RELEASE/ja/js/modules/i18n/*-" + locales[i] + ".js";
+        newFiles["./dist/TRIAL/en/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/TRIAL/en/js/modules/i18n/*-" + locales[i] + ".js";
+        newFiles["./dist/TRIAL/ja/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/TRIAL/ja/js/modules/i18n/*-" + locales[i] + ".js";
         newFiles["./dist/RELEASE/debug/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/RELEASE/debug/js/modules/i18n/*-" + locales[i] + ".js"; 
     }
     return newFiles;
@@ -310,9 +312,9 @@ function allModuleTrialFiles (rootPath, trial) {
  */
 function buildLocaleMergePairs (locale, rootPath) {
     var pairs = {}, i,
-        modulePath = rootPath + "js/" + locale + "/modules/",
+        modulePath = rootPath + locale + "/js/modules/",
         i18nPath = modulePath + "i18n/",
-        srcPath = rootPath + "js/" + locale + "/modules/i18n/",
+        srcPath = rootPath + locale + "/js/modules/i18n/",
         fileName = "",
         localeFiles = grunt.file.expand(srcPath + "*-" + locale + ".js");
 
@@ -406,7 +408,9 @@ module.exports = {
         source: {
             cwd: 'dist/',
             expand: true,
-            src: ['RELEASE/js/**/*.js', '!RELEASE/js/**/modules/i18n/**/*.js', '!RELEASE/js/debug/**/*.js', 'TRIAL/js/**/*.js'],
+            src: [
+                'RELEASE/en/js/**/*.js', 'RELEASE/ja/js/**/*.js', '!RELEASE/**/modules/i18n/**/*.js',
+                'TRIAL/en/js/**/*.js', 'TRIAL/ja/js/**/*.js', '!TRIAL/**/modules/i18n/**/*.js'],
             dest: 'dist/',
             options: {
                 preserveComments: /(?:^!|@(?:license|preserve|cc_on))/,
@@ -416,10 +420,10 @@ module.exports = {
             }
         },
         localeen: {
-            cwd: 'dist/RELEASE/js/en/modules/',
+            cwd: 'dist/RELEASE/en/js/modules/',
             expand: true,
             src: ['i18n/**/*.js'],
-            dest: 'dist/RELEASE/js/en/modules/',
+            dest: 'dist/RELEASE/en/js/modules/',
             options: {
                 preserveComments: /(?:^!|@(?:license|preserve|cc_on))/,
                 compress: false,
@@ -427,10 +431,10 @@ module.exports = {
             }
         },
         localeja: {
-            cwd: 'dist/RELEASE/js/ja/modules/',
+            cwd: 'dist/RELEASE/ja/js/modules/',
             expand: true,
             src: ['i18n/**/*.js'],
-            dest: 'dist/RELEASE/js/ja/modules/',
+            dest: 'dist/RELEASE/ja/js/modules/',
             options: {
                 preserveComments: /(?:^!|@(?:license|preserve|cc_on))/,
                 compress: false,
@@ -473,7 +477,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/RELEASE/js/en/infragistics.core.js",
+            dest: "./dist/RELEASE/en/js/infragistics.core.js",
             src: coreBundle("./dist/RELEASE/debug", "en")
         }, 
         lob: { 
@@ -506,7 +510,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/RELEASE/js/en/infragistics.lob.js",
+            dest: "./dist/RELEASE/en/js/infragistics.lob.js",
             src: lobBundle("./dist/RELEASE/debug")
 		},
 		dv: { 
@@ -539,7 +543,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/RELEASE/js/en/infragistics.dv.js",
+            dest: "./dist/RELEASE/en/js/infragistics.dv.js",
             src: dvBundle("./dist/RELEASE/debug")
         },
         excel: {
@@ -560,7 +564,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/RELEASE/js/en/infragistics.excel-bundled.js",
+            dest: "./dist/RELEASE/en/js/infragistics.excel-bundled.js",
             src: excelBundle("./dist/RELEASE/debug")
         },
         spreadsheet: {
@@ -582,7 +586,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/RELEASE/js/en/infragistics.spreadsheet-bundled.js",
+            dest: "./dist/RELEASE/en/js/infragistics.spreadsheet-bundled.js",
             src: spreadsheetBundle("./dist/RELEASE/debug")
         },
         scheduler: {
@@ -603,7 +607,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/RELEASE/js/en/infragistics.scheduler-bundled.js",
+            dest: "./dist/RELEASE/en/js/infragistics.scheduler-bundled.js",
             src: schedulerBundle("./dist/RELEASE/debug")
         },
 		controlsja: {
@@ -637,7 +641,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/RELEASE/js/ja/infragistics.core.js",
+            dest: "./dist/RELEASE/ja/js/infragistics.core.js",
             src: coreBundle("./dist/RELEASE/debug", "ja")
         }, 
         lobja: { 
@@ -670,7 +674,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/RELEASE/js/ja/infragistics.lob.js",
+            dest: "./dist/RELEASE/ja/js/infragistics.lob.js",
             src: lobBundle("./dist/RELEASE/debug")
 		},
         dvja: { 
@@ -703,7 +707,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/RELEASE/js/ja/infragistics.dv.js",
+            dest: "./dist/RELEASE/ja/js/infragistics.dv.js",
             src: dvBundle("./dist/RELEASE/debug")
         },
         excelja: {
@@ -724,7 +728,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/RELEASE/js/ja/infragistics.excel-bundled.js",
+            dest: "./dist/RELEASE/ja/js/infragistics.excel-bundled.js",
             src: excelBundle("./dist/RELEASE/debug")
         },
         spreadsheetja: {
@@ -746,7 +750,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/RELEASE/js/ja/infragistics.spreadsheet-bundled.js",
+            dest: "./dist/RELEASE/ja/js/infragistics.spreadsheet-bundled.js",
             src: spreadsheetBundle("./dist/RELEASE/debug")
         },
         schedulerja: {
@@ -767,7 +771,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/RELEASE/js/ja/infragistics.scheduler-bundled.js",
+            dest: "./dist/RELEASE/ja/js/infragistics.scheduler-bundled.js",
             src: schedulerBundle("./dist/RELEASE/debug")
         },
         controlsTrialLocale: {
@@ -778,7 +782,7 @@ module.exports = {
             }
         },
         controlsTrialEn: {
-            files: allModuleTrialFiles("./dist/TRIAL/js/en/modules")
+            files: allModuleTrialFiles("./dist/TRIAL/en/js/modules")
         },
 		coretrialen: { 
             options: {
@@ -804,7 +808,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/TRIAL/js/en/infragistics.core.js",
+            dest: "./dist/TRIAL/en/js/infragistics.core.js",
             src: coreBundle("./dist/RELEASE/debug", "en", true)
         }, 
         lobtrialen: { 
@@ -837,7 +841,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/TRIAL/js/en/infragistics.lob.js",
+            dest: "./dist/TRIAL/en/js/infragistics.lob.js",
             src: lobBundle("./dist/RELEASE/debug", true)
 		},
 		dvtrialen: { 
@@ -870,7 +874,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/TRIAL/js/en/infragistics.dv.js",
+            dest: "./dist/TRIAL/en/js/infragistics.dv.js",
             src: dvBundle("./dist/RELEASE/debug", true)
         },
         excelTrialEn: {
@@ -891,7 +895,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/TRIAL/js/en/infragistics.excel-bundled.js",
+            dest: "./dist/TRIAL/en/js/infragistics.excel-bundled.js",
             src: excelBundle("./dist/RELEASE/debug", true)
         },
         spreadsheetTrialEn: {
@@ -913,7 +917,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/TRIAL/js/en/infragistics.spreadsheet-bundled.js",
+            dest: "./dist/TRIAL/en/js/infragistics.spreadsheet-bundled.js",
             src: spreadsheetBundle("./dist/RELEASE/debug", true)
         },
         schedulerTrialEn: {
@@ -934,7 +938,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/TRIAL/js/en/infragistics.scheduler-bundled.js",
+            dest: "./dist/TRIAL/en/js/infragistics.scheduler-bundled.js",
             src: schedulerBundle("./dist/RELEASE/debug", true)
         },
         controlsTrialJaLocale: {
@@ -945,7 +949,7 @@ module.exports = {
             }
         },
         controlsTrialJa: {
-            files: allModuleTrialFiles("./dist/TRIAL/js/ja/modules")
+            files: allModuleTrialFiles("./dist/TRIAL/ja/js/modules")
         },
         coreTrialJa: { 
             options: {
@@ -971,7 +975,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/TRIAL/js/ja/infragistics.core.js",
+            dest: "./dist/TRIAL/ja/js/infragistics.core.js",
             src: coreBundle("./dist/RELEASE/debug", "ja", true)
         }, 
         lobTrialJa: { 
@@ -1004,7 +1008,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/TRIAL/js/ja/infragistics.lob.js",
+            dest: "./dist/TRIAL/ja/js/infragistics.lob.js",
             src: lobBundle("./dist/RELEASE/debug", true)
 		},
 		dvTrialJa: { 
@@ -1037,7 +1041,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/TRIAL/js/ja/infragistics.dv.js",
+            dest: "./dist/TRIAL/ja/js/infragistics.dv.js",
             src: dvBundle("./dist/RELEASE/debug", true)
         },
         excelTrialJa: {
@@ -1058,7 +1062,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/TRIAL/js/ja/infragistics.excel-bundled.js",
+            dest: "./dist/TRIAL/ja/js/infragistics.excel-bundled.js",
             src: excelBundle("./dist/RELEASE/debug", true)
         },
         spreadsheetTrialJa: {
@@ -1080,7 +1084,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/TRIAL/js/ja/infragistics.spreadsheet-bundled.js",
+            dest: "./dist/TRIAL/ja/js/infragistics.spreadsheet-bundled.js",
             src: spreadsheetBundle("./dist/RELEASE/debug", true)
         },
         schedulerTrialJa: {
@@ -1101,7 +1105,7 @@ module.exports = {
                 process: replaceAMDWraps,
                 footer: '});'
             },
-            dest: "./dist/TRIAL/js/ja/infragistics.scheduler-bundled.js",
+            dest: "./dist/TRIAL/ja/js/infragistics.scheduler-bundled.js",
             src: schedulerBundle("./dist/RELEASE/debug", true)
         }
     }
