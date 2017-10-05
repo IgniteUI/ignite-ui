@@ -330,6 +330,69 @@
 				}, 500);
 			});
 
+			// Bug Tests
+
+			// bug #242730
+			asyncTest("test if hierarhicalgrid can bind 3 levels down with ko", 1, function () {
+				var grid = $("<table></table>").attr("id", "hgrid_more_levels").appendTo($("div").first()),
+					model = function () {
+						this.observableHierarchy = ko.observableArray([{ reportGroup_id: 1, reportGroup: 'Report Group 1', sectors: ko.observableArray([{ sector_id: 1, sector: 'CORP', tickers: ko.observableArray([{ ticker_id: 1, ticker: 'APPL' }]) }]) }, { reportGroup_id: 2, reportGroup: 'Report Group 2', sectors: ko.observableArray([{ sector_id: 2, sector: 'CORP', tickers: ko.observableArray([{ ticker_id: 2, ticker: 'JPM' }]) }]) }]);
+					},
+					opts = {
+						primaryKey: 'reportGroup_id',
+						autoGenerateColumns: false,
+						features: [{ name: 'Updating', inherit: true }],
+						columns: [
+							{ key: 'reportGroup_id', headerText: 'Report Group ID', dataType: 'number', hidden: true },
+							{ key: 'reportGroup', headerText: 'Report Group', dataType: 'string', width: '275px' }
+						],
+						columnLayouts: [
+							{
+								autoGenerateColumns: false,
+								key: 'sectors',
+								primaryKey: 'sector_id',
+								columns: [
+									{ key: 'sector_id', headerText: 'Sector ID', dataType: 'number' },
+									{ key: 'sector', headerText: 'Sector', dataType: 'string', width: '275px' }
+								],
+								columnLayouts: [
+									{
+										autoGenerateColumns: false,
+										showHeader: true,
+										key: 'tickers',
+										primaryKey: 'ticker_id',
+										columns: [
+											{ key: 'ticker_id', headerText: 'Ticker ID', dataType: 'number' },
+											{ key: 'ticker', headerText: 'Ticker', dataType: 'string', width: '275px' }
+										]
+									}
+								]
+							}
+						]
+					}, attr;
+				ko.cleanNode(grid[0]);
+				attr = "igHierarchicalGrid: " + JSON.stringify(opts);
+				attr = attr.substring(0, attr.length - 1).replace(/\"/g, "'");
+				attr += ", 'dataSource': observableHierarchy }";
+				grid.attr("data-bind", attr);
+				ko.applyBindings(new model(), grid[0]);
+				grid.igHierarchicalGrid("toggle", grid.find("tr[data-id]:first"), function () {
+					var cg = grid.igHierarchicalGrid("allChildren").first();
+					try {
+						grid.igHierarchicalGrid("toggle", cg.find("tr[data-id]:first"), function () {
+							start();
+							ok(true, "No exception was thrown therefore the 3rd level is available.");
+							ko.cleanNode(grid[0]);
+							grid.remove();
+						});
+					} catch (ex) {
+						start();
+						ok(false, "An exception was thrown while expanding to level 3: " + ex);
+						ko.cleanNode(grid[0]);
+						grid.remove();
+					}
+				});
+			});
 		});
 	</script>
 </head>

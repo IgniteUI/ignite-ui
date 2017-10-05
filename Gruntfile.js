@@ -122,25 +122,61 @@ module.exports = function (grunt) {
 				expand: true,
 				cwd: './dist/RELEASE/debug/js/',
 				src: '**/*.js',
-				dest: './dist/RELEASE/js/en'
+				dest: './dist/RELEASE/js/en',
+				options: {
+					process: function (content, srcpath) {
+						if (srcpath.indexOf("infragistics.loader.js") >= 0){
+							// Set loader default locale:
+							content = content.replace(/_defaultLocale:\s*""/, "_defaultLocale: \"en\"");
+						}
+						return content;
+					}
+				}
 			},
 			jsja: {
 				expand: true,
 				cwd: './dist/RELEASE/debug/js/',
 				src: '**/*.js',
-				dest: './dist/RELEASE/js/ja'
+				dest: './dist/RELEASE/js/ja',
+				options: {
+					process: function (content, srcpath) {
+						if (srcpath.indexOf("infragistics.loader.js") >= 0){
+							// Set loader default locale:
+							content = content.replace(/_defaultLocale:\s*""/, "_defaultLocale: \"ja\"");
+						}
+						return content;
+					}
+				}
 			},
 			jstrialen: {
 				expand: true,
 				cwd: './dist/RELEASE/debug/js/',
 				src: '**/*.js',
-				dest: './dist/TRIAL/js/en'
+				dest: './dist/TRIAL/js/en',
+				options: {
+					process: function (content, srcpath) {
+						if (srcpath.indexOf("infragistics.loader.js") >= 0){
+							// Set loader default locale:
+							content = content.replace(/_defaultLocale:\s*""/, "_defaultLocale: \"en\"");
+						}
+						return content;
+					}
+				}
 			},
 			jstrialja: {
 				expand: true,
 				cwd: './dist/RELEASE/debug/js/',
 				src: '**/*.js',
-				dest: './dist/TRIAL/js/ja'
+				dest: './dist/TRIAL/js/ja',
+				options: {
+					process: function (content, srcpath) {
+						if (srcpath.indexOf("infragistics.loader.js") >= 0){
+							// Set loader default locale:
+							content = content.replace(/_defaultLocale:\s*""/, "_defaultLocale: \"ja\"");
+						}
+						return content;
+					}
+				}
 			}
 		},
 		cssmin: {
@@ -474,7 +510,7 @@ module.exports = function (grunt) {
 			}
 			grunt.config("jshint.all", grunt.file.readJSON('config/' + control + '/jshint.json').config);
 			grunt.task.run("jshint:all");
-			grunt.task.run("open:jshint");
+			//grunt.task.run("open:jshint");
 		} else {
 			grunt.config("jshint.all", grunt.file.readJSON('config/all/jshint.json').config);
 			grunt.task.run("jshint:all");
@@ -488,7 +524,7 @@ module.exports = function (grunt) {
 			}
 			grunt.config("jscs.src", grunt.file.readJSON('config/' + control + '/jshint.json').config);
 			grunt.task.run("jscs");
-			grunt.task.run("open:jscs");
+			//grunt.task.run("open:jscs");
 		} else {
 			grunt.config("jscs.src", grunt.file.readJSON('config/all/jshint.json').config);
 			grunt.task.run("jscs");
