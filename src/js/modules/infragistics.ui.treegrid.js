@@ -332,7 +332,7 @@
 				collapseTooltipText: undefined
 			},
 			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
-			restSettings: undefined
+			restSettings: {}
 		},
 		events: {
 			/* cancel="true" Fired when a row is about to be expanded.
