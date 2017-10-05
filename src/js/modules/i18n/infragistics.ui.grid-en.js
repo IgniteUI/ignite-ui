@@ -47,8 +47,8 @@
 			virtualizationNotSupportedWithAutoSizeCols: "Virtualization requires a different column width configuration than '*'. The column width should be set as a number in pixels.",
 			columnVirtualizationNotSupportedWithPercentageWidth: "Column virtualization requires a different grid width configuration. The column width should be set as a number in pixels.",
 			mixedWidthsNotSupported: "All columns are required to have their width set the same way. Set all column widths either as percentages or as number in pixels.",
-			multiRowLayoutColumnError: "The column with key: {key1} could not be added to the multi-row-layout because its place in the layout has already been taken by the column with key: {key2} .",
-			multiRowLayoutNotComplete: "The multi-row-layout is not complete. The column definition creates a layout that has empty spaces and cannot be rendered correctly.",
+			multiRowLayoutColumnError: "The column with key: {key1} could not be added to Multi-Row Layout because its place in the layout has already been taken by the column with key: {key2} .",
+			multiRowLayoutNotComplete: "The Multi-Row Layout is not complete. The column definition creates a layout that has empty spaces and cannot be rendered correctly.",
 			multiRowLayoutMixedWidths: "Mixed widths (percentage and pixels) are not supported in the Multi-Row Layout. Please define all column widths in either pixels or percentage. ",
 			multiRowLayoutHidingNotSupported: "The Multi-Row Layout does not support hidden columns. Please remove hidden columns from the column definitions.",
 			scrollableGridAreaNotVisible: "Fixed header and footer areas are larger than the available grid height. The scrollable area is not visible.Please set a larger grid height.",
@@ -137,7 +137,7 @@
 			// M.H. 17 Oct. 2011 Fix for bug #91007
 			featureChooserTextAdvancedFilter: "Advanced Filter",
 			virtualizationSimpleFilteringNotAllowed: "Column virtualization requires a different type of filtering. Set filtering mode to 'advanced' or disable advancedModeEditorsVisible",
-			multiRowLayoutSimpleFilteringNotAllowed: "Multi-row-layout requires a different type of filtering. Set filtering mode to 'advanced'",
+			multiRowLayoutSimpleFilteringNotAllowed: "Multi-Row Layout requires a different type of filtering. Set filtering mode to 'advanced'",
 			featureChooserNotReferenced: "A reference to Feature Chooser is missing. Include infragistics.ui.grid.featurechooser.js in your project, use a loader or one of the combined script files.",
 			conditionListLengthCannotBeZero: "The conditionList array in columnSettings is empty. A suitable array for the conditionList should be provided.",
 			conditionNotValidForColumnType: "The condition '{0}' is not valid for the current configuration. It should be replaced with a condition suitable for {1} column type.",
@@ -322,7 +322,7 @@
 			editingInProgress: "A row or cell is currently being edited. Another updating procedure cannot start before the current editing is finished.",
 			undefinedCellValue: 'Undefined cannot be set as a cell value.',
 			addChildTooltip: 'Add a child row',
-			multiRowGridNotSupportedWithCurrentEditMode: "When the grid has multi-row-layout enabled only dialog edit mode is supported.",
+			multiRowGridNotSupportedWithCurrentEditMode: "When the grid has Multi-Row Layout enabled only dialog edit mode is supported.",
 			virtualizationNotSupportedWithoutAutoCommit: " Enabling Updating and Virtualization while autoCommit is set to false is not supported. Please set the grid's autoCommit option to true."
 	};
 
