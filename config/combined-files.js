@@ -324,6 +324,12 @@ function buildLocaleMergePairs (locale, rootPath) {
                 i18nPath + fileName,
                 modulePath + "infragistics.ui.shared.js"
             ];
+        } else if (fileName === `infragistics.ui.grid-${locale}.js`)  {
+            // grid framework locale
+            pairs[modulePath + "infragistics.ui.grid.framework.js"] = [
+                i18nPath + fileName,
+                modulePath + "infragistics.ui.grid.framework.js"
+            ];
         } else {
             pairs[modulePath + fileName.replace("-" + locale, "")] = [
                 i18nPath + fileName,
@@ -371,6 +377,8 @@ function processLocaleFiles (config, locale) {
 function pairNameFromLocale (path, locale) {
     if (path.indexOf("/infragistics.shared") !== -1) {
         path = path.replace("infragistics.shared", "infragistics.ui.shared");
+    } else if (path.indexOf("/infragistics.ui.grid-") !== -1) {
+        path = path.replace("infragistics.ui.grid", "infragistics.ui.grid.framework")
     }
     return path.replace("i18n/", "").replace("-" + locale, ""); 
 }
