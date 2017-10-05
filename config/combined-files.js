@@ -137,9 +137,10 @@ function dvBundle (rootPath, trial) {
         `${rootPath}/js/modules/infragistics.dv_geometry.js`,
         `${rootPath}/js/modules/infragistics.dv_datasource.js`,
         `${rootPath}/js/modules/infragistics.dv_dataseriesadapter.js`,
-        `${rootPath}/js/modules/infragistics.dv_interactivity.js`,
         `${rootPath}/js/modules/infragistics.dv_geo.js`,
         `${rootPath}/js/modules/infragistics.dv_opd.js`,
+        `${rootPath}/js/modules/infragistics.dv_interactivity.js`,
+        `${rootPath}/js/modules/infragistics.dv_visualdata.js`,
         `${rootPath}/js/modules/infragistics.legend.js`,
         `${rootPath}/js/modules/infragistics.datachart_core.js`,
         `${rootPath}/js/modules/infragistics.datachart_extendedaxes.js`,
@@ -155,6 +156,8 @@ function dvBundle (rootPath, trial) {
         `${rootPath}/js/modules/infragistics.datachart_stacked.js`,
         `${rootPath}/js/modules/infragistics.datachart_shape.js`,
         `${rootPath}/js/modules/infragistics.datachart_annotation.js`,
+        `${rootPath}/js/modules/infragistics.datachart_interactivity.js`,
+        `${rootPath}/js/modules/infragistics.datachart_visualdata.js`,
         `${rootPath}/js/modules/infragistics.categorychart.js`,
         `${rootPath}/js/modules/infragistics.piechart.js`,
         `${rootPath}/js/modules/infragistics.doughnutchart.js`,
@@ -165,7 +168,8 @@ function dvBundle (rootPath, trial) {
         `${rootPath}/js/modules/infragistics.bulletgraph.js`,
         `${rootPath}/js/modules/infragistics.lineargauge.js`,
         `${rootPath}/js/modules/infragistics.sparkline.js`,
-        `${rootPath}/js/modules/infragistics.barcode.js`,
+        `${rootPath}/js/modules/infragistics.barcode_core.js`,
+        `${rootPath}/js/modules/infragistics.qrcodebarcode_core.js`,
         `${rootPath}/js/modules/infragistics.shapechart.js`,
         `${rootPath}/js/modules/infragistics.dvcommonwidget.js`,
         `${rootPath}/js/modules/infragistics.ui.basechart.js`,
@@ -180,7 +184,7 @@ function dvBundle (rootPath, trial) {
         `${rootPath}/js/modules/infragistics.ui.lineargauge.js`,
         `${rootPath}/js/modules/infragistics.ui.map.js`,
         `${rootPath}/js/modules/infragistics.ui.sparkline.js`,
-        `${rootPath}/js/modules/infragistics.ui.barcode.js`,
+        `${rootPath}/js/modules/infragistics.ui.qrcodebarcode.js`,
         `${rootPath}/js/modules/infragistics.ui.shapechart.js`,
         `${rootPath}/js/modules/infragistics.ui.zoombar.js`
     ];
@@ -320,6 +324,12 @@ function buildLocaleMergePairs (locale, rootPath) {
                 i18nPath + fileName,
                 modulePath + "infragistics.ui.shared.js"
             ];
+        } else if (fileName === `infragistics.ui.grid-${locale}.js`)  {
+            // grid framework locale
+            pairs[modulePath + "infragistics.ui.grid.framework.js"] = [
+                i18nPath + fileName,
+                modulePath + "infragistics.ui.grid.framework.js"
+            ];
         } else {
             pairs[modulePath + fileName.replace("-" + locale, "")] = [
                 i18nPath + fileName,
@@ -367,6 +377,8 @@ function processLocaleFiles (config, locale) {
 function pairNameFromLocale (path, locale) {
     if (path.indexOf("/infragistics.shared") !== -1) {
         path = path.replace("infragistics.shared", "infragistics.ui.shared");
+    } else if (path.indexOf("/infragistics.ui.grid-") !== -1) {
+        path = path.replace("infragistics.ui.grid", "infragistics.ui.grid.framework")
     }
     return path.replace("i18n/", "").replace("-" + locale, ""); 
 }
