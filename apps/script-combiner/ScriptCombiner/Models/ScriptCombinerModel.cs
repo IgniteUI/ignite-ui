@@ -274,7 +274,8 @@ namespace Infragistics.ScriptCombiner.Models
 			//
 			string loaderPath = this.IsMobile ? "infragistics.mobile.loader.js" : "infragistics.loader.js";
 			string js = this.IsMobile ? "mobile/js" : "js";
-			loaderPath = System.IO.Path.Combine(this._pathResources, "js", loaderPath);
+			loaderPath = this.FindFilePath(this._pathResources, loaderPath);
+			
 			string loader = FileUtils.GetFileContent(loaderPath);
 			this.Widgets = this.GetWidgets(loader, userValue);
 			this.InitGroups();
@@ -303,6 +304,21 @@ namespace Infragistics.ScriptCombiner.Models
 			// don't think I need this
 			//CurrentTrialCDNs = gen.GetCDNCode(this.CurrentTrialVersion.VersionNumber, IsMobile, LicenseType.Trial);
 			sampleCode.FullHtml = gen.GetCDNCode(this);
+		}
+
+		private string FindFilePath(string path, string fileName)
+		{
+			string fullPath = System.IO.Path.Combine(path, "js", fileName);
+			if (System.IO.File.Exists(fullPath))
+			{
+				return fullPath;
+			} else {
+				var files = System.IO.Directory.GetFiles(path, fileName, System.IO.SearchOption.AllDirectories);
+				if (files.Length == 0) {
+					return "";
+				}
+				return files[0];
+			}
 		}
 
 		/// <summary>
@@ -554,6 +570,11 @@ namespace Infragistics.ScriptCombiner.Models
 				{
 					name = item.Replace("$localePath$", path);
 					name = name.Replace("$locale$", this.Locale).Replace("$regional$", this.Locale);
+					if (!System.IO.File.Exists(name))
+					{
+						var fileName = item.Substring(item.LastIndexOf("/") + 1).Replace("$locale$", this.Locale).Replace("$regional$", this.Locale);
+						name = this.FindFilePath(this._pathResources, fileName);
+					}
 					js += FileUtils.GetFileContent(name);
 				}
 			// write js file
@@ -564,6 +585,11 @@ namespace Infragistics.ScriptCombiner.Models
                 foreach (string item in list)
                 {
                     name = item.Replace("$path$", path);
+					if (!System.IO.File.Exists(name))
+					{
+						var fileName = item.Substring(item.LastIndexOf("/") + 1);
+						name = this.FindFilePath(this._pathResources, fileName);
+					}
                     js += FileUtils.GetFileContent(name);
                 }
                 if (js.Length > 0)
@@ -587,6 +613,11 @@ namespace Infragistics.ScriptCombiner.Models
 			if (list != null) foreach (string item in list)
 				{
 					name = item.Replace("$path$", path);
+					if (!System.IO.File.Exists(name))
+					{
+						var fileName = item.Substring(item.LastIndexOf("/") + 1);
+						name = this.FindFilePath(this._pathResources, fileName);
+					}
 					css += FileUtils.GetFileContent(name);
 				}
 			// ensure "temp/css/structure" directory

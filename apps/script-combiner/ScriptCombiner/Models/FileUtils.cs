@@ -205,7 +205,13 @@ namespace Infragistics.ScriptCombiner.Models
 					string sourcePath = System.IO.Path.Combine(resPath, folder.Name);
 					if (!System.IO.Directory.Exists(sourcePath))
 					{
-						throw new Exception("Server should have directory \"" + sourcePath + "\"");
+						int startInd = folder.Name.LastIndexOf("/") == -1 ? 0 : folder.Name.LastIndexOf("/") + 1;
+						var folderName = folder.Name.Substring(startInd);
+						var dirs = System.IO.Directory.GetDirectories(pathResources, folderName, System.IO.SearchOption.AllDirectories);
+						if (dirs.Length == 0) {
+							throw new Exception("Server should have directory \"" + sourcePath + "\"");
+						}
+						sourcePath = dirs[0];
 					}
 					FileUtils.CopyFiles(sourcePath, path, folder.Name);
 				}
