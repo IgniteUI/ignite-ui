@@ -5,9 +5,9 @@
   "requires": true,
   "dependencies": {
     "@infragistics/ignite-ui-xplatform": {
-      "version": "17.2.286",
-      "resolved": "http://proget.infragistics.local:81/npm/IgniteUI/@infragistics/ignite-ui-xplatform/-/ignite-ui-xplatform-17.2.286.tgz",
-      "integrity": "sha1-CBtZEdSvToBmKGtVkWE9j4tWI74=",
+      "version": "17.2.10",
+      "resolved": "http://proget.infragistics.local:81/npm/IgniteUI/@infragistics/ignite-ui-xplatform/-/ignite-ui-xplatform-17.2.10.tgz",
+      "integrity": "sha1-c+o+Id+F17Yr8nBkgegFKezyGzQ=",
       "requires": {
         "jquery": "3.2.1",
         "jquery-ui": "1.12.1"
