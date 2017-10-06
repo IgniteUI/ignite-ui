@@ -48,8 +48,8 @@ module.exports = function (grunt) {
 				coverage: {
 					src: grunt.file.readJSON('config/all/instrument.json').config,
 					instrumentedFiles: "instrumentedFiles",
-					disposeCollector: true,
-					reportOnFail: true,
+					disposeCollector: false,
+					reportOnFail: false,
 					linesThresholdPct: 0,
 					statementsThresholdPct: 0,
 					functionsThresholdPct: 0,
