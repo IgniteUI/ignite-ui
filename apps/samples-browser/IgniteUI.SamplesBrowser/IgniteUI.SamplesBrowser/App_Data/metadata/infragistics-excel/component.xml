@@ -23,7 +23,7 @@
   </LocalizedContent>
   
   <LocalizedContent Language="ja">
-    <Name>ASP.NET MVC Excel Library</Name>
+    <Name>ASP.NET MVC Excel ライブラリ</Name>
     <Description>Microsoft® Excel® ワークブックをインポートまたはエクスポートします。XLS/XLSX/ExcelML ファイル形式をサポートします。Excel 依存がないため、jQuery アプリケーションをスタンドアロンで実行でき、Excel をローカルにインストールする必要はありません。</Description>
 <ShortDescription>Microsoft® Excel® ワークブックをインポートまたはエクスポートします。XLS/XLSX/ExcelML ファイル形式をサポートします。Excel 依存がないため、jQuery アプリケーションをスタンドアロンで実行でき、Excel をローカルにインストールする必要はありません。</ShortDescription>
     <PageKeywords></PageKeywords>

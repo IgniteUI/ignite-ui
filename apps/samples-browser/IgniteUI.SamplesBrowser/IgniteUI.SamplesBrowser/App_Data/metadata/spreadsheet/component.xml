@@ -46,7 +46,7 @@
 		<PageKeywords>igSpreadsheet</PageKeywords>
 	</LocalizedContent>
 	<LocalizedContent Language="ja">
-		<Name>Spreadsheet</Name>
+		<Name>スプレッドシート</Name>
 		<SampleStrings>
 			<LocalizedSampleString Key="File_APIs_not_supported" Value="File API はこのブラウザーで完全にはサポートされていません。"/>
 			<LocalizedSampleString Key="Acme,Inc." Value="アクミ会社"/>

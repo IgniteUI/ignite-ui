@@ -13,9 +13,11 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
         public string Message { get; protected set; }
         public string ImageUrl { get; protected set; }
 
-        protected CustomErrorViewModelBase(IResourceStrings resources)            
-        {
+        public readonly IAppUrlHelper Url;
 
+        protected CustomErrorViewModelBase(IAppUrlHelper appUrlHelper, IResourceStrings resources)            
+        {
+           Url = appUrlHelper;
         }
     }
 }

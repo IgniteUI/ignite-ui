@@ -28,7 +28,7 @@
     <PageKeywords>igSparkline</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Sparkline</Name>
+    <Name>スパークライン</Name>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="line" Value="折れ線チャート" />
       <LocalizedSampleString Key="area" Value="エリア チャート" />

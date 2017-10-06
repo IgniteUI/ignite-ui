@@ -8,8 +8,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
 {
     public class Error500ViewModel : CustomErrorViewModelBase
     {
-        public Error500ViewModel(IResourceStrings resources)
-            : base(resources)
+        public Error500ViewModel(IAppUrlHelper appUrlHelper, IResourceStrings resources)
+            : base(appUrlHelper, resources)
         {
             this.Message = resources.Error500Message;
             this.Heading = resources.Error500Heading;

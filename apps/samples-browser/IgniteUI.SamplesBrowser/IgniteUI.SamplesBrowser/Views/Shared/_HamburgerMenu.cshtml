@@ -87,10 +87,14 @@
 				</a>
 			</div>
 			<ul class="navSampleGroupsList navSamplesList igw-tabs" data-path="@item.PathID">
-				<li class="navSample navSampleTag tab-link">
-					<a href="@Model.Url.SamplesBrowserContent(item.OverviewUrl)">
-					<span class="igsb-sampleTitle">@Model.Resources.GetControlOverviewTitle(item.Name)</span></a>
-				</li>
+				@if (item.HasOverviewSample())
+				{
+					<li class="navSample navSampleTag tab-link">
+						<a href="@Model.Url.SamplesBrowserContent(item.OverviewUrl)">
+							<span class="igsb-sampleTitle">@Model.Resources.GetControlOverviewTitle(item.Name)</span>
+						</a>
+					</li>
+				}
 				@RenderTableOfContentsChildren(item)
 			</ul>
 		</li>

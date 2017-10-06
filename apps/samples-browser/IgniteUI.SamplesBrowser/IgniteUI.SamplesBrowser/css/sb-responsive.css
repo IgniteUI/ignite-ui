@@ -2882,7 +2882,8 @@ span.mobiletoggleswitch
 	{
 		width      : 100%;
 		padding    : 12px 15px 8px 15px;
-		margin     : 20px auto 20px;
+		margin     : 20px auto -15px;
+		z-index: 1; /* D.P. TEMP! negative bottom margin and a bit of z-index to overlap the top content */
 		box-sizing : border-box;
 		display    : block;
 		position   : relative;
@@ -2959,10 +2960,15 @@ span.mobiletoggleswitch
 		display : block !important;
     }
     
-	.hamburgerMenu + .igw-mainContainer .sample-page,
-	.igw-mainContainer.searchContainer .sample-page
+	.hamburgerMenu + .igw-mainContainer .sample-page
 	{
 		padding : 0 15px 20px 15px;
+    }
+
+	/* D.P. Add search results top padding due to diff layout */
+	.igw-mainContainer.searchContainer .sample-page
+	{
+		padding : 20px 15px 20px 15px;
     }
     
 	.igw-mainContainer

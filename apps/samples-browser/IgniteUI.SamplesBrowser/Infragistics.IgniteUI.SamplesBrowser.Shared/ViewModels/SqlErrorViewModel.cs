@@ -8,8 +8,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
 {
     public class SqlErrorViewModel : CustomErrorViewModelBase
     {
-        public SqlErrorViewModel(IResourceStrings resources)
-            : base(resources) 
+        public SqlErrorViewModel(IAppUrlHelper appUrlHelper, IResourceStrings resources)
+            : base(appUrlHelper, resources) 
         {
             this.Heading = resources.ErrorSqlHeading;
             this.Message = resources.ErrorSqlMessage;

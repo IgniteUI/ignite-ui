@@ -218,5 +218,20 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
                 }
             }
         }
+
+        public bool HasOverviewSample()
+        {
+            switch (this.PathID) {
+                case "business-charts":
+                case "polar-charts":
+                case "radial-charts":
+                case "range-charts":
+                case "spline-charts":
+                case "stacked-charts":
+                case "step-charts":
+                        return false;
+            }
+            return true;
+        }
     }
 }

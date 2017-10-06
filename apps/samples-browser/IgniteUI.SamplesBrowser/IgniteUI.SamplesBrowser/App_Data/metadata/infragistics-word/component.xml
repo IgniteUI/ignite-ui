@@ -20,7 +20,7 @@
   </LocalizedContent>
   
   <LocalizedContent Language="ja">
-    <Name>ASP.NET MVC Word Library</Name>
+    <Name>ASP.NET MVC Word ライブラリ</Name>
     <Description>コンパイル アセンブリで Microsoft® Word® 文書を作成します。DOC、DOCX、WordML ファイル形式がサポートされています。Word に依存しないため、アプリケーションをスタンドアロンで実行でき、Word をローカルにインストールする必要はありません。</Description>
 <ShortDescription>コンパイル アセンブリで Microsoft® Word® 文書を作成します。DOC、DOCX、WordML ファイル形式がサポートされています。Word に依存しないため、アプリケーションをスタンドアロンで実行でき、Word をローカルにインストールする必要はありません。</ShortDescription>
     <PageKeywords></PageKeywords>

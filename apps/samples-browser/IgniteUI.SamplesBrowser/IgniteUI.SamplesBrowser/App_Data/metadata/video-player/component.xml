@@ -39,7 +39,7 @@
     <PageKeywords>igVideoPlayer</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Video Player</Name>
+    <Name>ビデオ プレーヤー</Name>
     <Description></Description>
     <ShortDescription>
       さまざまな表示形式に対応する HTML 5 ビデオ タグでオンライン ストリーミング ビデオ再生の追加、また、最新ブラウザーおよびデバイスでの再生が可能です。jQuery ビデオ プレーヤーおよび ASP.NET MVC ビデオ プレーヤーでは、ビデオ コンテンツのオンライン ストリーミングを制御することができます。

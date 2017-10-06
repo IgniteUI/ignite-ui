@@ -37,7 +37,7 @@
     <PageKeywords>igFunnelChart</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Funnel Chart</Name>
+    <Name>ファンネル チャート</Name>
     <SampleStrings>
       <LocalizedSampleString Key="Normal_Funnel" Value="ファンネル チャート"/>
       <LocalizedSampleString Key="Inverted_Funnel" Value="反転のファンネル チャート"/>

@@ -121,7 +121,7 @@
     <PageKeywords>igCombo</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Combo Box</Name>
+    <Name>コンボ ボックス</Name>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="Favourite_Actors" Value="お気に入り映画俳優"/>
       <LocalizedSampleString Key="Selected_Actor" Value="選択した映画俳優" />
