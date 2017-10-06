@@ -87,7 +87,7 @@
 				```
 			*/
 			views: [ "monthView", "agendaView", "weekView", "dayView" ],
-			/* type="monthView|agendaView" Gets/Sets current view mode in the Scheduler. If this options is not defined, then the first defined view in the views property is taken.
+			/* type="monthView|agendaView|weekView|dayView" Gets/Sets current view mode in the Scheduler. If this options is not defined, then the first defined view in the views property is taken.
 				```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -1412,6 +1412,8 @@
 						.datepicker("option", "dateFormat", this._options.agendaFormat);
 					this._selectDate(this._options.$scheduler
 						.igSchedulerCore("option", "selectedDate"));
+					this._options.$dateRangeButton.removeClass(this.css.disabledDateRangeButton);
+					this._options.$dateRangeButton.addClass(this.css.dateRangeButton);
 					if (this._options.$agendaViewButton) {
 						this._options.$agendaViewButton.removeClass(this.css.selectedTab);
 					}
@@ -1432,6 +1434,8 @@
 						.datepicker("option", "dateFormat", this._options.agendaFormat);
 					this._selectDate(this._options.$scheduler
 						.igSchedulerCore("option", "selectedDate"));
+					this._options.$dateRangeButton.removeClass(this.css.disabledDateRangeButton);
+					this._options.$dateRangeButton.addClass(this.css.dateRangeButton);
 					if (this._options.$agendaViewButton) {
 						this._options.$agendaViewButton.removeClass(this.css.selectedTab);
 					}
@@ -1511,7 +1515,7 @@
 			}
 			this._options.$scheduler.igSchedulerCore("ensureMonthVisibleInMonthView", date);
 			this._options.$scheduler.igSchedulerCore("ensureDayVisibleInMonthView", date);
-			this._options.$scheduler.igSchedulerCore("ensureDayVisibleInAgendaView", date);
+			// this._options.$scheduler.igSchedulerCore("ensureDayVisibleInAgendaView", date);
 			this._options.$scheduler.igSchedulerCore("ensureDayVisibleInDayOrWeekView", date);
 
 			this._setOption("agendaViewMinimumDate", date);
@@ -1683,7 +1687,7 @@
 
 				setTimeout(function (self) {
 					self._options.$appointmentPopover.igPopover("show", $(element));
-				}, 0, this);
+				}, 100, this);
 			}
 		},
 		_onAppointmentSelected: function (event, args) {
