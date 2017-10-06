@@ -34,11 +34,11 @@
                     direction: "right",
                     showIcon: true,
                     mode:"popover", 
-                    messages: {
-                        info: "Information about the state of the input.",
-                        success: "Well done",
-                        warning: "Warning",
-                        error: "Error!"
+                    locale: {
+                        infoMsg: "Information about the state of the input.",
+                        successMsg: "Well done",
+                        warningMsg: "Warning",
+                        errorMsg: "Error!"
                     }
                 });
             });
@@ -92,11 +92,11 @@
                     direction: "right",
                     showIcon: true,
                     mode:"popover", 
-                    messages: {
-                        info: "Information about the state of the input.",
-                        success: "Well done",
-                        warning: "Warning",
-                        error: "Error!"
+                    locale: {
+                        infoMsg: "Information about the state of the input.",
+                        successMsg: "Well done",
+                        warningMsg: "Warning",
+                        errorMsg: "Error!"
                     }
                 });
             });
