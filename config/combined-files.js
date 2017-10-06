@@ -408,9 +408,7 @@ module.exports = {
         source: {
             cwd: 'dist/',
             expand: true,
-            src: [
-                'RELEASE/en/js/**/*.js', 'RELEASE/ja/js/**/*.js', '!RELEASE/**/modules/i18n/**/*.js',
-                'TRIAL/en/js/**/*.js', 'TRIAL/ja/js/**/*.js', '!TRIAL/**/modules/i18n/**/*.js'],
+            src: ['RELEASE/**/js/**/*.js', '!RELEASE/**/js/modules/i18n/**/*.js', '!RELEASE/debug/js/**/*.js', 'TRIAL/**/js/**/*.js'],
             dest: 'dist/',
             options: {
                 preserveComments: /(?:^!|@(?:license|preserve|cc_on))/,
