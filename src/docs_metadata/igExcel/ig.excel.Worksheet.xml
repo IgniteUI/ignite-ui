@@ -33,6 +33,13 @@
   <dependencies>
     <dependency>jquery-1.4.4.js</dependency>
     <dependency>infragistics.util.js</dependency>
+	<dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
   </dependencies>
   <options />
   <methods>
@@ -372,9 +379,9 @@
         <ja>セル領域を削除します。</ja>
       </description>
       <seealsos>
-        <seealso type="ig.excel.Worksheet" method="deleteCells" overloadId="2" />
+        <seealso type="ig.excel.Worksheet" method="deleteCells" overloadId="3" />
         <seealso type="ig.excel.Worksheet" method="insertCells" overloadId="0" />
-        <seealso type="ig.excel.Worksheet" method="insertCells" overloadId="2" />
+        <seealso type="ig.excel.Worksheet" method="insertCells" overloadId="3" />
       </seealsos>
       <exceptions>
         <exception name="ig.InvalidOperationException">
@@ -396,7 +403,7 @@
         <ja>True の場合、削除した領域の右から左へセルを移動し挿入します。そうでない場合はセルを領域の下から上へ移動します。</ja>
       </param>
     </method>
-    <method name="deleteCells" overloadId="2">
+    <method name="deleteCells" overloadId="3">
       <description>
         <en>Deletes a region of cells.</en>
         <ja>セル領域を削除します。</ja>
@@ -404,7 +411,7 @@
       <seealsos>
         <seealso type="ig.excel.Worksheet" method="deleteCells" overloadId="0" />
         <seealso type="ig.excel.Worksheet" method="insertCells" overloadId="0" />
-        <seealso type="ig.excel.Worksheet" method="insertCells" overloadId="2" />
+        <seealso type="ig.excel.Worksheet" method="insertCells" overloadId="3" />
       </seealsos>
       <exceptions>
         <exception name="ig.InvalidOperationException">
@@ -1424,9 +1431,9 @@
         <ja>セル領域を挿入します。</ja>
       </description>
       <seealsos>
-        <seealso type="ig.excel.Worksheet" method="insertCells" overloadId="2" />
+        <seealso type="ig.excel.Worksheet" method="insertCells" overloadId="3" />
         <seealso type="ig.excel.Worksheet" method="deleteCells" overloadId="0" />
-        <seealso type="ig.excel.Worksheet" method="deleteCells" overloadId="2" />
+        <seealso type="ig.excel.Worksheet" method="deleteCells" overloadId="3" />
       </seealsos>
       <exceptions>
         <exception name="ig.InvalidOperationException">
@@ -1448,7 +1455,7 @@
         <ja>True の場合、新しく挿入するセルの場所を確保するために既存のセルを右へ移動します。そうでない場合は既存のセルを領域の下へ移動します。</ja>
       </param>
     </method>
-    <method name="insertCells" overloadId="2">
+    <method name="insertCells" overloadId="3">
       <description>
         <en>Inserts a region of cells.</en>
         <ja>セル領域を挿入します。</ja>
@@ -1456,7 +1463,7 @@
       <seealsos>
         <seealso type="ig.excel.Worksheet" method="insertCells" overloadId="0" />
         <seealso type="ig.excel.Worksheet" method="deleteCells" overloadId="0" />
-        <seealso type="ig.excel.Worksheet" method="deleteCells" overloadId="2" />
+        <seealso type="ig.excel.Worksheet" method="deleteCells" overloadId="3" />
       </seealsos>
       <exceptions>
         <exception name="ig.InvalidOperationException">
@@ -1868,7 +1875,7 @@
       <seealsos>
         <seealso type="ig.excel.Worksheet" method="defaultColumnWidth" overloadId="0" />
         <seealso type="ig.excel.Worksheet" method="getDefaultColumnWidth" />
-        <seealso type="ig.excel.WorksheetColumn" method="setWidth" />
+        <seealso type="ig.excel.WorksheetColumn" method="setWidth" overloadId="0" />
       </seealsos>
       <exceptions>
         <exception name="ig.ArgumentException">

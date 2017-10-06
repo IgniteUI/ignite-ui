@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igSpreadsheet" version="17.1.20171.808">
+<widget name="ui.igSpreadsheet" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[
@@ -101,6 +101,8 @@
     <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
+    <dependency>infragistics.ui.combo.js</dependency>
     <dependency>infragistics.ext_core.js</dependency>
     <dependency>infragistics.ext_collections.js</dependency>
     <dependency>infragistics.ext_collectionsextended.js</dependency>
@@ -108,9 +110,10 @@
     <dependency>infragistics.ext_text.js</dependency>
     <dependency>infragistics.ext_web.js</dependency>
     <dependency>infragistics.xml.js</dependency>
+	<dependency>infragistics.dv_interactivity.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.documents.core_core.js</dependency>
     <dependency>infragistics.documents.core_openxml.js</dependency>
-    <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.excel_core.js</dependency>
     <dependency>infragistics.ext_ui.js</dependency>
@@ -118,7 +121,7 @@
     <dependency>infragistics.spreadsheet.js</dependency>
   </dependencies>
   <options>
-    <option name="activeCell" type="string" defValue="null">
+    <option name="activeCell" type="string" defValue="A1">
       <description>
         <en>Returns or sets the A1 format address of the current active cell within the selected worksheet.</en>
         <ja>選択されたワークシート内の現在アクティブ セルの A1 書式アドレスを返すか、設定します。</ja>
@@ -275,6 +278,25 @@
 		$(".selector").igSpreadsheet("option", "enterKeyNavigationDirection", "right");
 	 ]]></codeSamples>
     </option>
+	<option name="fixedDecimalPlaceCount" type="number" defValue="2">
+      <description>
+        <en>Returns or sets the number of decimal places by which a whole number typed in during edit mode should be adjusted when isFixedDecimalEnabled is true.</en>
+        <ja>isFixedDecimalEnabled が true のときに編集モードでタイプされる整数によって小数点以下の桁数のを返すか、設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igSpreadsheet({
+			isFixedDecimalEnabled : true,
+			fixedDecimalPlaceCount: 3
+		});
+	
+		//Get
+		var fixedDecimalPlaceCount = $(".selector").igSpreadsheet("option", "fixedDecimalPlaceCount");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "fixedDecimalPlaceCount", 3);
+	 ]]></codeSamples>
+    </option>
     <option name="height" type="enumeration" defValue="null">
       <choices>
         <choice name="string" type="string">
@@ -323,6 +345,24 @@
 		$(".selector").igSpreadsheet("option", "isEnterKeyNavigationEnabled", false);
 	 ]]></codeSamples>
     </option>
+	<option name="isFixedDecimalEnabled" type="bool" defValue="false">
+      <description>
+        <en>Returns or sets a boolean indicating whether a fixed decimal place is automatically added when a whole number is entered while in edit mode.</en>
+        <ja>編集モードで整数が入力されるときに固定小数位が自動的に追加されるかどうかを示すブール値を返すか、設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igSpreadsheet({
+			isFixedDecimalEnabled: true
+		});
+	
+		//Get
+		var isFixedDecimalEnabled = $(".selector").igSpreadsheet("option", "isFixedDecimalEnabled");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "isFixedDecimalEnabled", true);
+	 ]]></codeSamples>
+    </option>
     <option name="isFormulaBarVisible" type="bool" defValue="true">
       <description>
         <en>Returns or sets a boolean indicating if the formula bar is displayed within the Spreadsheet.</en>
@@ -359,7 +399,7 @@
 		$(".selector").igSpreadsheet("option", "isInEndMode", true);
 	 ]]></codeSamples>
     </option>
-    <option name="isScrollLocked" type="bool" defValue="null">
+    <option name="isScrollLocked" type="bool" defValue="false">
       <description>
         <en>Returns or sets a boolean indicating whether the scroll lock key is toggled.<![CDATA[<br/>]]>	This property is used when certain keys are pressed while the control has focus. For example <![CDATA[<br/>]]>	if an arrow key is pressed while the scroll lock is enabled the cell area will be scrolled rather than changing <![CDATA[<br/>]]>	the active cell. Note: This property is not maintained/changed by the control. It is just queried when <![CDATA[<br/>]]>	performing actions that consider whether the scroll lock is enabled.</en>
         <ja>Scroll Lock キーが切り替わったかどうかを示すブール値を取得または設定します。<![CDATA[<br/>]]>	このプロパティは、コントロールにフォーカスがある場合に特定のキーが押されたときに使用されます。<![CDATA[<br/>]]>	たとえば、スクロール ロックが有効な場合に矢印キーが押されたら、アクティブ セルを変更せずにセル領域がスクロールされます。<![CDATA[<br/>]]>	注: このプロパティはコントロールによって処理/変更されません。スクロール ロックが有効かどうかに影響される操作の実行でクエリされます。</ja>
@@ -395,6 +435,42 @@
 		$(".selector").igSpreadsheet("option", "isUndoEnabled", false);
 	 ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igSpreadsheet({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igSpreadsheet("option", "language");
+
+				// Set
+				$(".selector").igSpreadsheet("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igSpreadsheet({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igSpreadsheet("option", "locale");
+
+				// Set
+				$(".selector").igSpreadsheet("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
     <option name="nameBoxWidth" type="number" defValue="102">
       <description>
         <en>Returns or sets the width of the name box within the formula bar.</en>
@@ -412,6 +488,24 @@
 		//Set
 		$(".selector").igSpreadsheet("option", "nameBoxWidth", 150);
 	 ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igSpreadsheet({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igSpreadsheet("option", "regional");
+				// Set
+				$(".selector").igSpreadsheet("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="selectedWorksheets" type="object" defValue="null">
       <description>
@@ -618,7 +712,7 @@
       <codeSamples>
         <![CDATA[ 
 		//Delegate
-		$(document).delegate(".selector"), "igspreadsheetactionexecuted", function (evt, ui) {
+		$(document).delegate(".selector", "igspreadsheetactionexecuted", function (evt, ui) {
 			...
 		});
 	
@@ -684,7 +778,7 @@
       <codeSamples>
         <![CDATA[ 
 		//Delegate
-		$(document).delegate(".selector"), "igspreadsheetactionexecuting", function (evt, ui) {
+		$(document).delegate(".selector", "igspreadsheetactionexecuting", function (evt, ui) {
 			...
 		});
 	
@@ -760,7 +854,7 @@
       <codeSamples>
         <![CDATA[ 
 		//Delegate
-		$(document).delegate(".selector"), "igspreadsheetactivecellchanged", function (evt, ui) {
+		$(document).delegate(".selector", "igspreadsheetactivecellchanged", function (evt, ui) {
 			...
 		});
 	
@@ -856,7 +950,7 @@
       <codeSamples>
         <![CDATA[ 
 		//Delegate
-		$(document).delegate(".selector"), "igspreadsheetactivepanechanged", function (evt, ui) {
+		$(document).delegate(".selector", "igspreadsheetactivepanechanged", function (evt, ui) {
 			...
 		});
 	
@@ -952,7 +1046,7 @@
       <codeSamples>
         <![CDATA[ 
 		//Delegate
-		$(document).delegate(".selector"), "igspreadsheetactiveworksheetchanged", function (evt, ui) {
+		$(document).delegate(".selector", "igspreadsheetactiveworksheetchanged", function (evt, ui) {
 			...
 		});
 	
@@ -962,6 +1056,376 @@
 		});
 	 ]]>
       </codeSamples>
+    </event>
+	<event name="editModeEntered" cancel="false">
+      <description>
+        <en>Invoked when the Spreadsheet has started in-place editing of the activeCell.</en>
+        <ja>Spreadsheet が activeCell のインプレース編集を開始したときに呼び出されます。</ja>
+      </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the spreadsheet widget.</en>
+                <ja>スプレッドシート ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the cell for which the control has entered edit mode.</en>
+                <ja>コントロールが編集モードに入ったセルを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples><![CDATA[ 
+		//Delegate
+		$(document).delegate(".selector", "igspreadsheeteditmodeentered", function (evt, ui) {
+			...
+		});
+	
+		//Initialize
+		$(".selector").igSpreadsheet({
+			editModeEntered: function(evt, ui) {...}
+		});
+	 ]]></codeSamples>
+    </event>
+    <event name="editModeEntering" cancel="true">
+      <description>
+        <en>Invoked when the Spreadsheet is about to start in-place editing of the activeCell.</en>
+        <ja>Spreadsheet が activeCell のインプレース編集を開始しようとするときに呼び出されます。</ja>
+      </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the spreadsheet widget.</en>
+                <ja>スプレッドシート ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the cell for which the control is going into edit mode.</en>
+                <ja>コントロールが編集モードに入るセルを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples><![CDATA[ 
+		//Delegate
+		$(document).delegate(".selector", "igspreadsheeteditmodeentering", function (evt, ui) {
+			...
+		});
+	
+		//Initialize
+		$(".selector").igSpreadsheet({
+			editModeEntering: function(evt, ui) {...}
+		});
+	 ]]></codeSamples>
+    </event>
+    <event name="editModeExited" cancel="false">
+      <description>
+        <en>Invoked when the Spreadsheet has ended the in-place editing of the activeCell.</en>
+        <ja>Spreadsheet が activeCell のインプレース編集を終了したときに呼び出されます。</ja>
+      </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the spreadsheet widget.</en>
+                <ja>スプレッドシート ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the cell for which the control has exited edit mode.</en>
+                <ja>コントロールが編集モードから終了したセルを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples><![CDATA[ 
+		//Delegate
+		$(document).delegate(".selector", "igspreadsheeteditmodeexited", function (evt, ui) {
+			...
+		});
+	
+		//Initialize
+		$(".selector").igSpreadsheet({
+			editModeExited: function(evt, ui) {...}
+		});
+	 ]]></codeSamples>
+    </event>
+    <event name="editModeExiting" cancel="true">
+      <description>
+        <en>Invoked when the Spreadsheet is about to end the in-place editing of the activeCell.</en>
+        <ja>Spreadsheet が activeCell のインプレース編集を終了しようとするときに呼び出されます。</ja>
+      </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the spreadsheet widget.</en>
+                <ja>スプレッドシート ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="acceptChanges">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Get or set a boolean indicating whether the changes will be made to the cell's value when edit mode ends.</en>
+                <ja>編集モードが終了したときにセル値が変更されるかどうかを示すブール値を取得または設定します。</ja>
+              </description>
+            </argument>
+            <argument name="canCancel">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Get a boolean indicating if the edit mode is being forced to exit edit mode in which case it cannot be cancelled.</en>
+                <ja>キャンセルできない編集モードを終了することを強制されているかどうかを示すブール値を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the cell for which the control is exiting edit mode.</en>
+                <ja>コントロールが編集モードを終了するセルを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples><![CDATA[ 
+		//Delegate
+		$(document).delegate(".selector", "igspreadsheeteditmodeexiting", function (evt, ui) {
+			...
+		});
+	
+		//Initialize
+		$(".selector").igSpreadsheet({
+			editModeExiting: function(evt, ui) {...}
+		});
+	 ]]></codeSamples>
+    </event>
+    <event name="editModeValidationError" cancel="false">
+      <description>
+        <en>Invoked when the Spreadsheet is exiting edit mode and the new value for the activeCell is not valid based on the criteria of that cell's ig.excel.DataValidationRule.<![CDATA[<br/>]]>	The EditModeValidationError is raised while exiting edit mode if the new value for the activeCell is not valid based on the criteria of that cell's ig.excel.DataValidationRule. <![CDATA[<br/>]]>	Since the rule needs to evaluate the value of the cell and potentially other cell's in the Worksheet, the value is first applied to the cell(s) and then is validated. By default if the event is not handled and the <![CDATA[<br/>]]>	showErrorMessageForInvalidValue is true, a message box will be displayed to the end user to determine what action to take. One can handle this event and specify the action that should <![CDATA[<br/>]]>	be taken using the action.Note: The validation rule will not be evaluated if edit mode is being cancelled such as when the user presses Escape to cancel edit.Note: The action will default to AcceptChange if the ShowErrorMessageForInvalidValue of the validationRule is false; otherwise it will default to ShowPrompt.Note: Like Microsoft Excel, only the validation rule of the active cell is considered even if the update is affecting other cells in the selection.</en>
+        <ja>Spreadsheet が編集モードを終了し、activeCell の新しい値がセルの ig.excel.DataValidationRule の条件に基づいて有効ではない場合に発生されます。<![CDATA[<br/>]]>	編集モードを終了する際に activeCell の新しい値がセルの ig.excel.DataValidationRule の条件に基づいて有効ではない場合に EditModeValidationError が発生されます。 <![CDATA[<br/>]]>	ルールがセルの値およびワークシートのその他のセルの値を評価する必要があるため、値は最初にセルに適用され、その後に検証されます。デフォルトで、イベントが処理されずに showErrorMessageForInvalidValue が true の場合、実行するアクションを決定するためにメッセージ ボックスがエンドユーザーに表示されます。このイベントを処理し、アクションを使用して実行するアクションを指定できます。注: Escape または「編集のキャンセル」を押して編集モードをキャンセルすると検証ルールは評価されません。注: validationRule の ShowErrorMessageForInvalidValue が false の場合、アクションのデフォルト値は AcceptChange になります。それ以外の場合、デフォルト値は ShowPrompt になります。注: Microsoft Excel のように、更新が選択のその他のセルに影響する場合もアクティブなセルの検証ルールが評価されます。</ja>
+      </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the spreadsheet widget.</en>
+                <ja>スプレッドシート ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="action">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Get or set the <![CDATA[<a href="ig.spreadsheet.SpreadsheetEditModeValidationErrorAction" target="_blank">action</a>]]>  to take in response to the failed validation.</en>
+                <ja>失敗した検証に応答する <![CDATA[<a href="ig.spreadsheet.SpreadsheetEditModeValidationErrorAction" target="_blank">action</a>]]> を取得または設定します。</ja>
+              </description>
+            </argument>
+            <argument name="canStayInEditMode">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Get a boolean indicating whether the cell is allowed to stay in edit mode.</en>
+                <ja>セルが編集モードを保持することが許可されるかどうかを示すブール値を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the cell for which the control is in edit mode.</en>
+                <ja>コントロールが編集モードにあるセルを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="validationRule">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Get the <![CDATA[<a href="ig.excel.DataValidationRule" target="_blank">rule</a>]]> which failed validation.</en>
+                <ja>検証が失敗した <![CDATA[<a href="ig.excel.DataValidationRule" target="_blank">rule</a>]]> を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples><![CDATA[ 
+		//Delegate
+		$(document).delegate(".selector", "igspreadsheeteditmodevalidationerror", function (evt, ui) {
+			...
+		});
+	
+		//Initialize
+		$(".selector").igSpreadsheet({
+			editModeValidationError: function(evt, ui) {...}
+		});
+	 ]]></codeSamples>
     </event>
     <event name="editRangePasswordNeeded" cancel="true">
       <description>
@@ -1028,7 +1492,7 @@
       <codeSamples>
         <![CDATA[ 
 		//Delegate
-		$(document).delegate(".selector"), "igspreadsheeteditrangepasswordneeded", function (evt, ui) {
+		$(document).delegate(".selector", "igspreadsheeteditrangepasswordneeded", function (evt, ui) {
 			...
 		});
 	
@@ -1094,7 +1558,7 @@
       <codeSamples>
         <![CDATA[ 
 		//Delegate
-		$(document).delegate(".selector"), "igspreadsheethyperlinkexecuting", function (evt, ui) {
+		$(document).delegate(".selector", "igspreadsheethyperlinkexecuting", function (evt, ui) {
 			...
 		});
 	
@@ -1160,7 +1624,7 @@
       <codeSamples>
         <![CDATA[ 
 		//Delegate
-		$(document).delegate(".selector"), "igspreadsheetselectionchanged", function (evt, ui) {
+		$(document).delegate(".selector", "igspreadsheetselectionchanged", function (evt, ui) {
 			...
 		});
 	
@@ -1266,7 +1730,7 @@
       <codeSamples>
         <![CDATA[ 
 		//Delegate
-		$(document).delegate(".selector"), "igspreadsheetuserpromptdisplaying", function (evt, ui) {
+		$(document).delegate(".selector", "igspreadsheetuserpromptdisplaying", function (evt, ui) {
 			...
 		});
 	
@@ -1322,7 +1786,7 @@
       <codeSamples>
         <![CDATA[ 
 		//Delegate
-		$(document).delegate(".selector"), "igspreadsheetworkbookdirtied", function (evt, ui) {
+		$(document).delegate(".selector", "igspreadsheetworkbookdirtied", function (evt, ui) {
 			...
 		});
 	
@@ -1609,6 +2073,43 @@
     </class>
   </classes>
   <methods>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
     <method name="destroy">
       <description>
         <en>Destroys the widget.</en>
@@ -1670,6 +2171,30 @@
       <codeSamples><![CDATA[ 
 				var activeSelectionCellRangeFormat = $(".selector").igSpreadsheet("getActiveSelectionCellRangeFormat");
 			 ]]></codeSamples>
+    </method>
+	<method name="getCellEditMode">
+      <description>
+        <en>Returns an enumeration used to indicate the current edit mode state.</en>
+        <ja>現在の編集モード状態を示すために使用する列挙体を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var cellEditMode = $(".selector").igSpreadsheet("getCellEditMode");
+			 ]]></codeSamples>
+    </method>
+    <method name="getIsInEditMode">
+      <description>
+        <en>Returns a boolean indicating if the control is currently editing the value of the activeCell.</en>
+        <ja>コントロールが現在 activeCell の値を編集しているかどうかを示すブール値を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var isInEditMode = $(".selector").igSpreadsheet("getIsInEditMode");
+			 ]]></codeSamples>
+      <returns returnType="bool">
+        <en>.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
     </method>
     <method name="getIsRenamingWorksheet">
       <description>

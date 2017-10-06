@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igQRCodeBarcode" version="17.1.20171.808">
+<widget name="ui.igQRCodeBarcode" version="17.2.20172.23">
   <overview>
     <en>
       <description />
@@ -99,12 +99,18 @@
     </ja>
   </overview>
   <dependencies>
-    <dependency>jquery-1.8.3.js</dependency>
-    <dependency>jquery.ui.core.js</dependency>
-    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
-    <dependency>infragistics.dv.simple.core.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsextended.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.encoding.core.js</dependency>
+    <dependency>infragistics.barcode_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
     <dependency>infragistics.barcode_qrcodebarcode.js</dependency>
   </dependencies>
   <options>
@@ -300,7 +306,7 @@ var eciNumber = $(".selector").igQRCodeBarcode("option", "eciNumber");
 $(".selector").igQRCodeBarcode("option", "eciNumber", 10);
       ]]></codeSamples>
     </option>
-    <option name="encodingMode" type="enumeration" defValue="undefined">
+    <option name="encodingMode" type="enumeration" defValue="Undefined">
       <choices>
         <choice name="undefined" type="string">
           <description>
@@ -316,7 +322,7 @@ $(".selector").igQRCodeBarcode("option", "eciNumber", 10);
         </choice>
         <choice name="alphanumeric" type="string">
           <description>
-            <en>Alphanumerc mode encodes data from a set of 45 characters (digits 0-9, upper case letters A-Z, nine other characters: space, $ % * + _ . / : ). Normally two input characters are represented by 11 bits.</en>
+            <en>Alphanumeric mode encodes data from a set of 45 characters (digits 0-9, upper case letters A-Z, nine other characters: space, $ % * + _ . / : ). Normally two input characters are represented by 11 bits.</en>
             <ja>英数字モードでは、45 文字のセット (数字 0～9、大文字 A～Z、その他の 9 個の文字: スペース、$、%、*、+、_、.、/、:) からデータがエンコードされます。通常、2 個の入力文字は 11 ビットで表現されます。</ja>
           </description>
         </choice>
@@ -328,7 +334,7 @@ $(".selector").igQRCodeBarcode("option", "eciNumber", 10);
         </choice>
         <choice name="kanji" type="string">
           <description>
-            <en>The Kanji mode efficiently encodes Kanji characters in accordance with the Shift JIS system based on JIS X 0208. Each two-byte character value is compactedd to a 13-bit binary codeword.</en>
+            <en>The Kanji mode efficiently encodes Kanji characters in accordance with the Shift JIS system based on JIS X 0208. Each two-byte character value is compacted to a 13-bit binary codeword.</en>
             <ja>Kanji モードでは、JIS X 0208 に基づくシフト JIS 体型に従って、漢字文字を効率的にエンコードします。各 2 バイト文字は、13 ビットのバイナリ コードワードに圧縮されます。</ja>
           </description>
         </choice>
@@ -429,13 +435,13 @@ $(".selector").igQRCodeBarcode("option", "errorMessageText", "A custom error mes
         </choice>
         <choice name="industry" type="string">
           <description>
-            <en>Uses Fnc1 symbol in the second position of the character in Code 128 symbols and designates data formatted in accordance with a specific indystry application previously agreed with AIM Inc.</en>
+            <en>Uses Fnc1 symbol in the second position of the character in Code 128 symbols and designates data formatted in accordance with a specific industry application previously agreed with AIM Inc.</en>
             <ja>Fnc1 記号は、Code 128 記号内の文字の 2 番目の位置で使用し、データが AIM Inc. によって以前合意された特定の業界アプリケーションに従って書式設定されていることを示します。</ja>
           </description>
         </choice>
       </choices>
       <description>
-        <en>Gets or sets the FNC1 mode indicator which identifies symbols encoding messages formatted according to specific predefined industry or application specificatoins.</en>
+        <en>Gets or sets the FNC1 mode indicator which identifies symbols encoding messages formatted according to specific predefined industry or application specifications.</en>
         <ja>指定した定義済みの業界またはアプリケーション仕様に従ってフォーマットされた記号エンコーディング メッセージを識別する FNC1 モード インジケーターを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 

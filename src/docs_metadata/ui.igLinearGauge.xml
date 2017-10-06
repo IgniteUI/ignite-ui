@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igLinearGauge" version="17.1.20171.808">
+<widget name="ui.igLinearGauge" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[
@@ -1407,7 +1407,7 @@ var showToolTip = $(".selector").igLinearGauge("option", "showToolTip");
 $(".selector").igLinearGauge("option", "showToolTip", true);
       ]]></codeSamples>
     </option>
-    <option name="showToolTipTimeout" type="number" defValue="0">
+    <option name="showToolTipTimeout" type="number" defValue="500">
       <description>
         <en>Gets or sets the time in milliseconds that tooltip appearance is delayed with.</en>
         <ja>ツールチップの表示を遅延するミリ秒を取得または設定します。</ja>

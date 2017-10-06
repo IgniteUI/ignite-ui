@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igCheckboxEditor" version="17.1.20171.808">
+<widget name="ui.igCheckboxEditor" version="17.2.20172.23">
   <overview>
     <en>
       <description />
@@ -107,6 +107,7 @@
     <dependency>jquery.ui-1.9.0.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.scroll.js</dependency>
     <dependency>infragistics.ui.validator.js</dependency>
   </dependencies>
@@ -219,6 +220,42 @@
 			$(".selector").igCheckboxEditor("option", "inputName", "textField");
 			 ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igCheckboxEditor({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igCheckboxEditor("option", "language");
+
+				// Set
+				$(".selector").igCheckboxEditor("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igCheckboxEditor({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igCheckboxEditor("option", "locale");
+
+				// Set
+				$(".selector").igCheckboxEditor("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
     <option name="readOnly" type="bool" defValue="false">
       <description>
         <en>Gets/Sets the readonly attribute. Does not allow editing. Disables changing the checkbox state as an interaction, but it still can be changed programmatically. On submit the current value is sent into the request.</en>
@@ -236,6 +273,24 @@
 				//Set
 				$(".selector").igCheckboxEditor("option", "readOnly", true);
 				 ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igCheckboxEditor("option", "regional");
+				// Set
+				$(".selector").igCheckboxEditor("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="size" type="enumeration" defValue="normal">
       <choices>
@@ -681,6 +736,43 @@
     </class>
   </classes>
   <methods>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
     <method name="destroy" inherited="true">
       <description>
         <en>Destroys the widget.</en>

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igSplitter" version="17.1.20171.808">
+<widget name="ui.igSplitter" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[<p>The splitter is a widget based on jQuery UI that manages layout into two panels with split bar and provides the end user with a rich interaction functionality including the ability to expand/collapse panel, and resize panels via split bar.</p>]]></description>
@@ -120,6 +120,7 @@
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.splitter-en.js</dependency>
   </dependencies>
   <options>
