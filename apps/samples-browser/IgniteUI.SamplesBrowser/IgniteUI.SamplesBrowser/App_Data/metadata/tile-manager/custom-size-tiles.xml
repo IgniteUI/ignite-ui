@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Custom Size Tiles</Title>
+    <ShortDescription>This sample demonstrates instantiating the Tile Manager with specific width and height for each column.</ShortDescription>
+    <Description>The tile manager gives you an opportunity to set specific width/height for each column by px, percent or * (fills the remaining space).</Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>Custom Size Tiles</Title>
+    <ShortDescription>This sample demonstrates instantiating the Tile Manager with specific width and height for each column.</ShortDescription>
+    <Description>The tile manager gives you an opportunity to set specific width/height for each column by px, percent or * (fills the remaining space).</Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <IsOSS>True</IsOSS>
+  <IsResponsive>True</IsResponsive>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="columnWidth" LinkUrl="ui.igtilemanager#options:columnWidth" />
+    <ApiLink Text="columnHeight" LinkUrl="ui.igtilemanager#options:columnHeight" />
+  </ApiLinks>
+</Sample>

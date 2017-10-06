@@ -369,6 +369,7 @@
     </Content>
     <Content Include="App_Data\metadata\html-editor\highlight-code.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-import-data.xml" />
+    <Content Include="App_Data\metadata\layout-manager\grid-layout-custom-size.xml" />
     <Content Include="App_Data\metadata\loader\categorychart-systemjs.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -486,6 +487,7 @@
     <Content Include="App_Data\metadata\tile-manager\collapsible-splitter.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\tile-manager\custom-size-tiles.xml" />
     <Content Include="App_Data\metadata\tree-grid\angular.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -534,6 +536,7 @@
     <Content Include="css\sb-sample.css" />
     <Content Include="data-files-ja\credit-cards.js" />
     <Content Include="data-files-ja\js-controls.js" />
+    <Content Include="data-files-ja\philosophers.js" />
     <Content Include="data-files-ja\recipes.js" />
     <Content Include="data-files-ja\running-speed.js" />
     <Content Include="data-files-ja\scheduler-data.js" />
@@ -547,6 +550,7 @@
     <Content Include="data-files\last-month-run-km.js" />
     <Content Include="data-files\nw-customers-with-orders-big.js" />
     <Content Include="data-files\org-chart-available-positions.js" />
+    <Content Include="data-files\philosophers.js" />
     <Content Include="data-files\recipes.js" />
     <Content Include="data-files\running-speed.js" />
     <Content Include="data-files\scheduler-data.js" />
@@ -607,6 +611,7 @@
     <Content Include="HtmlSamples\hierarchical-grid\selection-rowselectors.html" />
     <Content Include="HtmlSamples\hierarchical-grid\typescript.html" />
     <Content Include="HtmlSamples\hierarchical-grid\unbound-column.html" />
+    <Content Include="HtmlSamples\layout-manager\grid-layout-custom-size.html" />
     <Content Include="HtmlSamples\scheduler\agenda-view.html" />
     <Content Include="HtmlSamples\html-editor\drag-and-drop-upload.html" />
     <Content Include="HtmlSamples\html-editor\highlight-code.html" />
@@ -666,6 +671,7 @@
     <Content Include="HtmlSamples\themes\ios.html" />
     <Content Include="HtmlSamples\themes\metro.html" />
     <Content Include="HtmlSamples\tile-manager\collapsible-splitter.html" />
+    <Content Include="HtmlSamples\tile-manager\custom-size-tiles.html" />
     <Content Include="HtmlSamples\tree-grid\angular.html" />
     <Content Include="HtmlSamples\tree-grid\balance-sheet.html" />
     <Content Include="HtmlSamples\tree-grid\export-to-excel.html" />
@@ -703,6 +709,10 @@
     <Content Include="images\samples\credit-cards\visa_logo_small.gif" />
     <Content Include="images\samples\grid\noimage.png" />
     <Content Include="images\samples\html-editor\ui-icons_222222_256x240.png" />
+    <Content Include="images\samples\layout-manager\anthony-de-kroon-377702.jpg" />
+    <Content Include="images\samples\layout-manager\cel-lisboa-73965.jpg" />
+    <Content Include="images\samples\layout-manager\koen-eijkelenboom-353679.jpg" />
+    <Content Include="images\samples\layout-manager\mikhail-vasilyev-253977.jpg" />
     <Content Include="images\samples\popover\facebook.jpg" />
     <Content Include="images\samples\popover\IGlogo.jpg" />
     <Content Include="images\samples\popover\twitter.jpg" />
@@ -721,6 +731,12 @@
     <Content Include="images\samples\tile-manager\collapsible-splitter\right-arrow-white.svg" />
     <Content Include="images\samples\tile-manager\Lamb_Chops.jpg" />
     <Content Include="images\samples\tile-manager\Penne_Arrabiata.jpg" />
+    <Content Include="images\samples\tile-manager\philosophers\Aristotle.jpg" />
+    <Content Include="images\samples\tile-manager\philosophers\Confucius.jpg" />
+    <Content Include="images\samples\tile-manager\philosophers\Machiavelli.jpg" />
+    <Content Include="images\samples\tile-manager\philosophers\Marx.jpg" />
+    <Content Include="images\samples\tile-manager\philosophers\Socrates.jpg" />
+    <Content Include="images\samples\tile-manager\philosophers\Voltaire.jpg" />
     <Content Include="images\samples\tile-manager\Strawberry_Sorbet.jpg" />
     <Content Include="images\samples\tile-manager\Tiramisu.jpg" />
     <Content Include="images\samples\tile-manager\Tomato_Soup.jpg" />
