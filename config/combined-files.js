@@ -33,7 +33,11 @@ function coreBundle (rootPath, locale, trial) {
         `${rootPath}/js/modules/infragistics.templating.js`,
         `${rootPath}/js/modules/infragistics.ui.widget.js`,
         `${rootPath}/js/modules/infragistics.ui.shared.js`,
-        `${rootPath}/js/modules/infragistics.ui.scroll.js`
+        `${rootPath}/js/modules/infragistics.ui.scroll.js`,
+        `${rootPath}/js/modules/infragistics.ext_core.js`,
+        `${rootPath}/js/modules/infragistics.ext_collections.js`,
+        `${rootPath}/js/modules/infragistics.ext_collectionsextended.js`,
+        `${rootPath}/js/modules/infragistics.ext_threading.js`
     ];
 
     if (trial) {
@@ -80,6 +84,7 @@ function lobBundle (rootPath, trial) {
         `${rootPath}/js/modules/infragistics.ui.layoutmanager.js`,
         `${rootPath}/js/modules/infragistics.ui.splitter.js`,
         `${rootPath}/js/modules/infragistics.ui.splitbutton.js`,
+        `${rootPath}/js/modules/infragistics.olap.js`,
         `${rootPath}/js/modules/infragistics.olapxmladatasource.js`,
         `${rootPath}/js/modules/infragistics.olapflatdatasource.js`,
         `${rootPath}/js/modules/infragistics.ui.pivot.shared.js`,
@@ -125,12 +130,8 @@ function lobBundle (rootPath, trial) {
  */
 function dvBundle (rootPath, trial) {
     var files = [
-        `${rootPath}/js/modules/infragistics.ext_core.js`,
-        `${rootPath}/js/modules/infragistics.ext_collections.js`,
-        `${rootPath}/js/modules/infragistics.ext_collectionsextended.js`,
         `${rootPath}/js/modules/infragistics.ext_text.js`,
         `${rootPath}/js/modules/infragistics.ext_io.js`,
-        `${rootPath}/js/modules/infragistics.ext_threading.js`,
         `${rootPath}/js/modules/infragistics.ext_ui.js`,
         `${rootPath}/js/modules/infragistics.ext_xml.js`,
         `${rootPath}/js/modules/infragistics.ext_web.js`,
