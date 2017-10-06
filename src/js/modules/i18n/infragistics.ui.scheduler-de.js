@@ -51,13 +51,13 @@
 		appointmentDialogResourceLabel: "Ressource",
 		invalidIntervalErrorMessage: "Das von Ihnen eingegebene Ende liegt vor dem Beginn.",
 		dialogCloseButtonText: "Schließen",
-		countNumericEditorLabel: "Count",
-		recurringEventLabel: "Recurring event",
-		frequencyComboLabel: "Frequency",
-		dateRecurrenceFrequencyDaily: "Daily",
-		dateRecurrenceFrequencyWeekly: "Weekly",
-		dateRecurrenceFrequencyMonthly: "Monthly",
-		dateRecurrenceFrequencyYearly: "Yearly"
+		countNumericEditorLabel: "Anzahl",
+		recurringEventLabel: "Ereignisserie",
+		frequencyComboLabel: "Häufigkeit",
+		dateRecurrenceFrequencyDaily: "Täglich",
+		dateRecurrenceFrequencyWeekly: "Wöchentlich",
+		dateRecurrenceFrequencyMonthly: "Monatlich",
+		dateRecurrenceFrequencyYearly: "Jährlich"
 	}
     $.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.de.SchedulerLocale;
 	return $.ig.locale.de;

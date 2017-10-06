@@ -50,9 +50,9 @@
 		multiRowLayoutColumnError: "Столбец с ключом {key1} не удалось добавить в макет с несколькими строками, поскольку его место в макете было занято столбцом с ключом {key2}.",
 		multiRowLayoutNotComplete: "Макет с несколькими строками не завершен. Определение столбца создает макет с пустыми местами, который невозможно корректно отобразить.",
 		multiRowLayoutMixedWidths: "Смешанные значения ширины (в процентах и пикселах) в макете с несколькими строками не поддерживаются. Определяйте ширину или в пикселах, или в процентах для всех столбцов.",
-		multiRowLayoutHidingNotSupported: "The multi-row layout does not support hidden columns. Please remove hidden columns from the column definitions.",
+		multiRowLayoutHidingNotSupported: "В многострочной компоновке не поддерживаются скрытые столбцы. Пожалуйста, удалите скрытые столбцы из определений столбцов.",
 		scrollableGridAreaNotVisible: "Области фиксированных верхнего и нижнего колонтитулов превышают доступную высоту сетки. Прокручиваемая область невидима. Установите большую высоту сетки.",
-		featureNotSupportedWithMRL: "{featureName} is not supported with multi-row layout. Please remove the feature from the features' list."
+		featureNotSupportedWithMRL: "В многострочной компоновке не поддерживается функция {featureName}. Пожалуйста, удалите эту функцию из списка функций."
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};

@@ -51,13 +51,13 @@
 		appointmentDialogResourceLabel: "Ressource",
 		invalidIntervalErrorMessage: "La date de fin entrée a lieu avant la date de début.",
 		dialogCloseButtonText: "Fermer",
-		countNumericEditorLabel: "Count",
-		recurringEventLabel: "Recurring event",
-		frequencyComboLabel: "Frequency",
-		dateRecurrenceFrequencyDaily: "Daily",
-		dateRecurrenceFrequencyWeekly: "Weekly",
-		dateRecurrenceFrequencyMonthly: "Monthly",
-		dateRecurrenceFrequencyYearly: "Yearly"
+		countNumericEditorLabel: "Décompte",
+		recurringEventLabel: "Événement périodique",
+		frequencyComboLabel: "Fréquence",
+		dateRecurrenceFrequencyDaily: "Tous les jours",
+		dateRecurrenceFrequencyWeekly: "Toutes les semaines",
+		dateRecurrenceFrequencyMonthly: "Tous les mois",
+		dateRecurrenceFrequencyYearly: "Tous les ans"
 	};
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.fr.SchedulerLocale;
 	return $.ig.locale.fr;
