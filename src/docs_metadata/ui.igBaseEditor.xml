@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igBaseEditor" version="17.1.20171.808">
+<widget name="ui.igBaseEditor" version="17.2.20172.23">
   <overview>
     <en>
       <description />
@@ -29,6 +29,7 @@
     <dependency>jquery.ui-1.9.0.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.scroll.js</dependency>
     <dependency>infragistics.ui.validator.js</dependency>
   </dependencies>
@@ -123,6 +124,42 @@
 			$(".selector").igBaseEditor("option", "inputName", "textField");
 			 ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igBaseEditor({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igBaseEditor("option", "language");
+
+				// Set
+				$(".selector").igBaseEditor("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igBaseEditor({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igBaseEditor("option", "locale");
+
+				// Set
+				$(".selector").igBaseEditor("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
     <option name="nullValue" type="enumeration" defValue="null">
       <choices>
       </choices>
@@ -157,6 +194,24 @@
 
 				//Set
 				$(".selector").igBaseEditor("option", "readOnly", true);
+			 ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igBaseEditor({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igBaseEditor("option", "regional");
+				// Set
+				$(".selector").igBaseEditor("option", "regional", "ja");
 			 ]]></codeSamples>
     </option>
     <option name="tabIndex" type="number" defValue="null">
@@ -475,8 +530,8 @@
     </event>
     <event name="valueChanged" cancel="false">
       <description>
-        <en>Event which is raised after the editor value is changed. It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the original value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</en>
-        <ja>エディター内の値が変更された後に発生するイベント。フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.newValue を使用して新しい値を取得します。<![CDATA[<br/>]]>				ui.originalValue を使用して、元の値を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</ja>
+        <en>Event which is raised after the editor value is changed. It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the value entered from the user after internal formatting.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the value entered from the user before internal formatting.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</en>
+        <ja>エディター内の値が変更された後に発生するイベント。フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				内部書式設定の後にユーザーが入力した値を取得するには ui.newValue を使用します。<![CDATA[<br/>]]>				内部書式設定の前にユーザーが入力した値を取得するには ui.originalValue を使用します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igbaseeditorvaluechanged", function (evt, ui) {
@@ -537,6 +592,43 @@
     </class>
   </classes>
   <methods>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
     <method name="destroy">
       <description>
         <en>Destroys the widget.</en>

@@ -25,6 +25,13 @@
   <dependencies>
     <dependency>jquery-1.4.4.js</dependency>
     <dependency>infragistics.util.js</dependency>
+	<dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
   </dependencies>
   <options />
   <methods>
@@ -44,7 +51,7 @@
       </remarks>
       <seealsos>
         <seealso type="ig.excel.WorksheetColumn" method="width" overloadId="0" />
-        <seealso type="ig.excel.WorksheetColumn" method="setWidth" />
+        <seealso type="ig.excel.WorksheetColumn" method="setWidth" overloadId="0" />
         <seealso type="ig.excel.Worksheet" method="getDefaultColumnWidth" />
       </seealsos>
       <exceptions>
@@ -74,7 +81,7 @@
         <ja>ワークシートの列の 0 から始まるインデックス。</ja>
       </returns>
     </method>
-    <method name="setWidth">
+    <method name="setWidth" overloadId="0">
       <description>
         <en>Sets the column width in the specified units.</en>
         <ja>指定された単位で列幅を設定します。</ja>
@@ -130,7 +137,7 @@
     The value assigned must be between -1 and 65535. Invalid values will be automatically adjusted to valid values.
     </p>
     <p class="body">
-    Setting or getting this property is equivalent to calling <a href="ig.excel.WorksheetColumn.html#methods:setWidth">WorksheetColumn.setWidth</a> or <a href="ig.excel.WorksheetColumn.html#methods:getWidth">WorksheetColumn.getWidth</a> using the 
+    Setting or getting this property is equivalent to calling <a href="ig.excel.WorksheetColumn.html#methods:setWidth.0">WorksheetColumn.setWidth</a> or <a href="ig.excel.WorksheetColumn.html#methods:getWidth">WorksheetColumn.getWidth</a> using the 
     <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> value of Character256th.
     </p>]]></en>
         <ja><![CDATA[<p class="body">
@@ -140,12 +147,12 @@
     指定される値は、-1 から 65535 の間でなければなりません。無効な値は自動的に有効値に調整されます。
     </p>
     <p class="body">
-    このプロパティを設定または取得することは、<a href="ig.excel.WorksheetColumn.html#methods:setWidth">WorksheetColumn.setWidth</a> または <a href="ig.excel.WorksheetColumn.html#methods:getWidth">WorksheetColumn.getWidth</a> を呼び出し、Character256th の <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> 値を使用すること同じ結果が得られます。
+    このプロパティを設定または取得することは、<a href="ig.excel.WorksheetColumn.html#methods:setWidth.0">WorksheetColumn.setWidth</a> または <a href="ig.excel.WorksheetColumn.html#methods:getWidth">WorksheetColumn.getWidth</a> を呼び出し、Character256th の <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> 値を使用すること同じ結果が得られます。
     </p>]]></ja>
       </remarks>
       <seealsos>
         <seealso type="ig.excel.WorksheetColumn" method="getWidth" />
-        <seealso type="ig.excel.WorksheetColumn" method="setWidth" />
+        <seealso type="ig.excel.WorksheetColumn" method="setWidth" overloadId="0" />
         <seealso type="ig.excel.Workbook" method="characterWidth256thsToPixels" />
         <seealso type="ig.excel.Workbook" method="pixelsToCharacterWidth256ths" />
       </seealsos>
@@ -175,7 +182,7 @@
     The value assigned must be between -1 and 65535. Invalid values will be automatically adjusted to valid values.
     </p>
     <p class="body">
-    Setting or getting this property is equivalent to calling <a href="ig.excel.WorksheetColumn.html#methods:setWidth">WorksheetColumn.setWidth</a> or <a href="ig.excel.WorksheetColumn.html#methods:getWidth">WorksheetColumn.getWidth</a> using the 
+    Setting or getting this property is equivalent to calling <a href="ig.excel.WorksheetColumn.html#methods:setWidth.0">WorksheetColumn.setWidth</a> or <a href="ig.excel.WorksheetColumn.html#methods:getWidth">WorksheetColumn.getWidth</a> using the 
     <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> value of Character256th.
     </p>]]></en>
         <ja><![CDATA[<p class="body">
@@ -185,12 +192,12 @@
     指定される値は、-1 から 65535 の間でなければなりません。無効な値は自動的に有効値に調整されます。
     </p>
     <p class="body">
-    このプロパティを設定または取得することは、<a href="ig.excel.WorksheetColumn.html#methods:setWidth">WorksheetColumn.setWidth</a> または <a href="ig.excel.WorksheetColumn.html#methods:getWidth">WorksheetColumn.getWidth</a> を呼び出し、Character256th の <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> 値を使用すること同じ結果が得られます。
+    このプロパティを設定または取得することは、<a href="ig.excel.WorksheetColumn.html#methods:setWidth.0">WorksheetColumn.setWidth</a> または <a href="ig.excel.WorksheetColumn.html#methods:getWidth">WorksheetColumn.getWidth</a> を呼び出し、Character256th の <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> 値を使用すること同じ結果が得られます。
     </p>]]></ja>
       </remarks>
       <seealsos>
         <seealso type="ig.excel.WorksheetColumn" method="getWidth" />
-        <seealso type="ig.excel.WorksheetColumn" method="setWidth" />
+        <seealso type="ig.excel.WorksheetColumn" method="setWidth" overloadId="0" />
         <seealso type="ig.excel.Workbook" method="characterWidth256thsToPixels" />
         <seealso type="ig.excel.Workbook" method="pixelsToCharacterWidth256ths" />
       </seealsos>

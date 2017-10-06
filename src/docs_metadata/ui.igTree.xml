@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTree" version="17.1.20171.808">
+<widget name="ui.igTree" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[
@@ -177,6 +177,7 @@
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.tree-en.js</dependency>
   </dependencies>
   <options>
@@ -250,6 +251,23 @@
 					});
 				 ]]></codeSamples>
         </option>
+		<option name="checkedKey" type="string" defValue="__checked__">
+          <description>
+            <en>Gets the name of the data source property the value of which would hold the node's<![CDATA[<br/>]]>								check state. The check state itself is represented by a string enumeration with the<![CDATA[<br/>]]>								checked|partially checked|unchecked states being respectively "on|partial|off".</en>
+            <ja>データ ソース プロパティの名前を取得します。このプロパティの値がノードのチェック状態を保存します。チェック状態は文字列列挙体によって表されます。checked|partially checked|unchecked 状態の値は "on|partial|off" です。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					$(".selector").igTree({
+						dataSource: data,
+						dataSourceType: "xml",
+						initialExpandDepth: 0,
+						pathSeparator: ".",
+						bindings: {
+							checkedKey: "Checked"
+						}
+					});
+					 ]]></codeSamples>
+        </option>
         <option name="childDataProperty" type="string" defValue="Nodes">
           <description>
             <en>Gets the name of the data source property that holds the child data of the current layer node.</en>
@@ -293,10 +311,10 @@
 					});
 				 ]]></codeSamples>
         </option>
-        <option name="expandedKey" type="string" defValue="Expanded">
+        <option name="expandedKey" type="string" defValue="__expanded__">
           <description>
-            <en>Gets the name of the data source property the value of which would indicate that the<![CDATA[<br/>]]>								node is expanded on initial load.</en>
-            <ja>ノードが初期ロードで展開されたことを示す値のデータ ソース プロパティの名前を取得します。</ja>
+            <en>Gets the name of the data source property the value of which would hold the node`s<![CDATA[<br/>]]>								expanded state. The expanded state is represented by a boolean.</en>
+            <ja>データ ソース プロパティの名前を取得します。このプロパティの値がノードの展開状態を保存します。展開状態はブール値によって表されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					$(".selector").igTree({
@@ -3684,6 +3702,16 @@
         <ja>ノードが更新することに基づく新しいデータ項目を指定します。</ja>
       </param>
     </method>
+	<method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="checkedNodes">
       <description>
         <en>Retrieves all the node objects for the nodes that have their checkboxes checked.</en>
@@ -3696,6 +3724,26 @@
         <en>				Returns an array of node objects for all the checked nodes.</en>
         <ja>				すべてのチェックされたノードのノード オブジェクトの配列を返します。</ja>
       </returns>
+    </method>
+	<method name="checkNode">
+      <description>
+        <en>Applies a checked state to a node.</en>
+        <ja>チェック状態をノードに適用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("checkNode", targetNode);
+			 ]]></codeSamples>
+      <param name="nodeObj" type="object" optional="false">
+        <en>				Specifies the node element to apply the state to.</en>
+        <ja>状態の適用対象のノード要素を指定します。</ja>
+      </param>
+      <param name="cascadeDir" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
     </method>
     <method name="checkState">
       <description>
@@ -3788,9 +3836,13 @@
       <codeSamples><![CDATA[ 
 				$(".selector").igTree("deselect", targetNode);
 			 ]]></codeSamples>
-      <param name="node" type="object" optional="false">
+      <param name="node" type="jquery" optional="false">
         <en>				Specifies the node element to be deselected.</en>
         <ja>				選択解除するノード要素を指定します。</ja>
+      </param>
+	  <param name="event" type="object" optional="true">
+        <en>				The original browser event that triggered the collapse.</en>
+        <ja>縮小をトリガーした元ののブラウザー イベント。</ja>
       </param>
     </method>
     <method name="destroy">
@@ -3810,9 +3862,13 @@
       <codeSamples><![CDATA[ 
 				$(".selector").igTree("expand", targetNode);
 			 ]]></codeSamples>
-      <param name="node" type="object" optional="false">
+      <param name="node" type="jquery" optional="false">
         <en>				Specifies the node element to expand.</en>
         <ja>				展開するノード要素を指定します。</ja>
+      </param>
+	  <param name="event" type="object" optional="true">
+        <en>				The original browser event that triggered the expand.</en>
+        <ja>展開をトリガーした元のブラウザー イベント。</ja>
       </param>
     </method>
     <method name="expandToNode">
@@ -4046,6 +4102,26 @@
         <ja>				すべての部分チェックされたノードのノード オブジェクトの配列を返します。</ja>
       </returns>
     </method>
+	<method name="partiallyCheckNode">
+      <description>
+        <en>Applies a partially checked state to a node.</en>
+        <ja>部分的なチェック状態をノードに適用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("partiallyCheckNode", targetNode);
+			 ]]></codeSamples>
+      <param name="nodeObj" type="object" optional="false">
+        <en>				Specifies the node element to apply the state to.</en>
+        <ja>状態の適用対象のノード要素を指定します。</ja>
+      </param>
+      <param name="cascadeDir" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
     <method name="removeAt">
       <description>
         <en>Removes the node with with the specified path and all of its children.</en>
@@ -4161,6 +4237,26 @@
         <en>				Returns an array of node objects for all the unchecked nodes.</en>
         <ja>				すべてのチェック解除されたノードのノード オブジェクトの配列を返します。</ja>
       </returns>
+    </method>
+	<method name="uncheckNode">
+      <description>
+        <en>Applies an unchecked state to a node.</en>
+        <ja>非チェック状態をノードに適用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("uncheckNode", targetNode);
+			 ]]></codeSamples>
+      <param name="nodeObj" type="object" optional="false">
+        <en>				Specifies the node element to apply the state to.</en>
+        <ja>状態の適用対象のノード要素を指定します。</ja>
+      </param>
+      <param name="cascadeDir" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
     </method>
   </methods>
 </widget>
