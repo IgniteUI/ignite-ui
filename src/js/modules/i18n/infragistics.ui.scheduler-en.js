@@ -18,7 +18,7 @@
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.en = $.ig.locale.en || {};
-	
+
 	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
 	$.ig.locale.en.SchedulerLocale = {
 		tag: "en-US", // DO NOT TRANSLATE
@@ -59,7 +59,12 @@
 		dateRecurrenceFrequencyDaily: "Daily",
 		dateRecurrenceFrequencyWeekly: "Weekly",
 		dateRecurrenceFrequencyMonthly: "Monthly",
-		dateRecurrenceFrequencyYearly: "Yearly"
+		dateRecurrenceFrequencyYearly: "Yearly",
+		editAppointmentDialogConfirmation: "Do you want to edit only this occurence or the whole series?",
+		editAppointmentDialogOccurenceButtonLabel: "Edit occurence",
+		editAppointmentDialogSeriesButtonLabel: "Edit series",
+		editAppointmentDialogTitle: "Edit Recurring item",
+		editSeriesButtonText: "Edit Recurring item"
 	};
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.en.SchedulerLocale;
 	return $.ig.locale.en;

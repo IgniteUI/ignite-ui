@@ -551,6 +551,14 @@
 			deleteAppointmentDialogCancelButton: "ui-igscheduler-delete-appointment-dialog-cancel-button",
 			/* Class applied to the delete appointment dialog delete button. Default value is 'ui-igscheduler-delete-appointment-dialog-delete-button'. */
 			deleteAppointmentDialogDeleteButton: "ui-igscheduler-delete-appointment-dialog-delete-button",
+			/* Class applied to the edit appointment confirmation dialog. Default value is 'ui-igscheduler-edit-appointment-dialog-confirmation'. */
+			editAppointmentDialogConfirmation: "ui-igscheduler-edit-appointment-dialog-confirmation",
+			/* Class applied to the edit appointment dialog actions. Default value is 'ui-igscheduler-edit-appointment-dialog-actions'. */
+			editAppointmentDialogActions: "ui-igscheduler-edit-appointment-dialog-actions",
+			/* Class applied to the edit appointment dialog edit occurence button. Default value is 'ui-igscheduler-edit-appointment-dialog-occurence-button'. */
+			editAppointmentDialogOccurenceButton: "ui-igscheduler-edit-appointment-dialog-occurence-button",
+			/* Class applied to the edit appointment dialog delete button. Default value is 'ui-igscheduler-edit-appointment-dialog-series-button'. */
+			editAppointmentDialogSeriesButton: "ui-igscheduler-delete-appointment-dialog-series-button",
 			/* Class applied to the combo resources element. */
 			resourcesCombo: "ui-igscheduler-resources-combo",
 			/* Class applied to the combo item resource color element. */
@@ -1117,9 +1125,13 @@
 				appointmentDialogMobilePosition: "top",
 				preventDayClickedEvent: false,
 				currentAppointment: null,
+				currentAppointmentRoot: null,
 				$deleteAppointmentDialog: undefined,
 				$deleteAppointmentDialogCancelButton: undefined,
-				$deleteAppointmentDialogDeleteButton: undefined
+				$deleteAppointmentDialogDeleteButton: undefined,
+				$editAppointmentDialog: undefined,
+				$editAppointmentDialogOccurenceButton: undefined,
+				$editAppointmentDialogSeriesButton: undefined
 			};
 			this._superApply(arguments);
 		},
@@ -2408,6 +2420,46 @@
 					closeText: this._getLocaleValue("dialogCloseButtonText")
 				});
 		},
+		_renderEditAppointmentDialog: function () {
+			var $editDialogContainer = $("<div></div>"),
+				$editDialogConfirmation = $("<div></div>")
+					.addClass(this.css.editAppointmentDialogConfirmation)
+					.text(this._getLocaleValue("editAppointmentDialogConfirmation"))
+					.attr("data-localeid", "editAppointmentDialogConfirmation"),
+				$editDialogActions = $("<div></div>")
+					.addClass(this.css.editAppointmentDialogActions);
+
+			$editDialogConfirmation.appendTo($editDialogContainer);
+			this._options.$editAppointmentDialogOccurenceButton = $("<input type='button' />")
+				.addClass(this.css.editAppointmentDialogOccurenceButton)
+				.appendTo($editDialogActions)
+				.igButton({
+					labelText: this._getLocaleValue("editAppointmentDialogOccurenceButtonLabel")
+				})
+				.on("igbuttonclick", $.proxy(this._onOccurenceEditAppointmentClicked, this));
+
+			this._options.$editAppointmentDialogSeriesButton = $("<input type='button' />")
+			.addClass(this.css.editAppointmentDialogSeriesButton)
+			.appendTo($editDialogActions)
+			.igButton({
+				labelText: this._getLocaleValue("editAppointmentDialogSeriesButtonLabel")
+			})
+			.on("igbuttonclick", $.proxy(this._onSeriesEditAppointmentClicked, this));
+
+			$editDialogContainer.append($editDialogActions);
+
+			this._options.$editAppointmentDialog = $editDialogContainer
+				.appendTo(this.element)
+				.dialog({
+					autoOpen: false,
+					title: this._getLocaleValue("editAppointmentDialogTitle"),
+					modal: true,
+					width: this._getDialogWidth(),
+					position: this._getDialogPosition(),
+					resizable: false,
+					closeText: this._getLocaleValue("editSeriesButtonText")
+				});
+		},
 		_initializeAppointmentDialogFieldsValidator: function (container) {
 			var self = this;
 
@@ -2499,6 +2551,15 @@
 			this._options.currentAppointment = null;
 			this._options.$deleteAppointmentDialog.dialog("close");
 		},
+		_onOccurenceEditAppointmentClicked: function() {
+			this._openAppointmentDialogForEditing();
+			this._options.$editAppointmentDialog.dialog("close");
+		},
+		_onSeriesEditAppointmentClicked: function() {
+			this._openAppointmentDialogForEditing();
+			this._options.currentAppointmentRoot = this._options.currentAppointment.recurrenceRoot();
+			this._options.$editAppointmentDialog.dialog("close");
+		},
 		_onAppointmentDialogResourcesComboItemsRendered: function (event, ui) {
 			var resources = ui.dataSource.data(),
 				$appointmentDialogResourceCombo = this._options.$appointmentDialogResourceCombo,
@@ -2517,6 +2578,9 @@
 		},
 		_updateAppointmentDialogTitleColor: function (color) {
 			this._updateDialogTitleColor(this._options.$appointmentDialog, color);
+		},
+		_updateEditAppointmentDialogTitleColor: function(color){
+			this._updateDialogTitleColor(this._options.$editAppointmentDialog, color);
 		},
 		_updateDialogTitleColor: function (dialogElement, color) {
 			var titlebar = dialogElement.dialog("widget")
@@ -2566,9 +2630,30 @@
 			this._options.$deleteAppointmentDialog.dialog("open");
 		},
 		_onOpenAppointmentClicked: function (event) {
+			var resourceColor = null;
+
+			// Clear appointment root
+			this._options.currentAppointmentRoot = null;
+
 			event.preventDefault();
 			this._options.$appointmentPopover.igPopover("hide");
-			this._openAppointmentDialogForEditing();
+
+			if (this._options.currentAppointment.recurrenceRoot() !== null) {
+				if (this._options.$editAppointmentDialog === undefined) {
+					this._renderEditAppointmentDialog();
+				}
+
+				this._options.$appointmentPopover.igPopover("hide");
+				if (this._options.currentAppointment.resourceId() !== null) {
+					resourceColor = this._getResourceColorById(
+						this._options.currentAppointment.resourceId());
+				}
+
+				this._updateEditAppointmentDialogTitleColor(resourceColor);
+				this._options.$editAppointmentDialog.dialog("open");
+			} else {
+				this._openAppointmentDialogForEditing();
+			}
 		},
 		_onCancelAppointmentClicked: function (event) {
 			event.preventDefault();
@@ -2710,8 +2795,10 @@
 			}
 
 			dataSource = this.options.dataSource;
-			igDataSource = dataSource.appointmentItemsSource();
 
+			dataSource.createAppointmentDataObjectCallback(dataSource.createAppointment.runOn(this));
+
+			igDataSource = dataSource.appointmentItemsSource();
 			return igDataSource.addRow(appointment.id, appointment, true);
 		},
 		deleteAppointment: function (appointment) {
@@ -2752,14 +2839,26 @@
 				return;
 			}
 
+			// When editing a serie, the whole root should be passed for update
+			// and later the whole root should be passed for endEdit()
+			this.options.dataSource.beginEdit(appointment);
+
+			if (this._options.currentAppointmentRoot !== null) {
+				appointment = appointment.recurrenceRoot();
+			}
+
 			appointment.id(updateAppoinment.id);
 			appointment.start(updateAppoinment.start);
 			appointment.end(updateAppoinment.end);
 			appointment.location(updateAppoinment.location);
 			appointment.subject(updateAppoinment.subject);
 			appointment.description(updateAppoinment.description);
-			appointment.recurrence(updateAppoinment.recurrence);
-			appointment.resourceId(updateAppoinment.resourceId);
+			if (appointment.recurrenceRoot() === null) {
+				appointment.recurrence(updateAppoinment.recurrence);
+				appointment.resourceId(updateAppoinment.resourceId);
+			}
+
+			this.options.dataSource.endEdit(appointment, false);
 		},
 		_onDayPopoverCreateButtonClicked: function () {
 			this._options.$dayPopover.igPopover("hide");
