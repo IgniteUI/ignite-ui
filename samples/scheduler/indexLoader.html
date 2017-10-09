@@ -8,16 +8,18 @@
     <script type="text/javascript" src="http://code.jquery.com/ui/1.11.1/jquery-ui.js"></script>
 
 	<script src="../../../modules/igniteui/src/js/infragistics.loader.js" type="text/javascript"></script>
+	<!-- <script src="../../../Samples/demos.dev/scheduler/data-files/scheduler-data.js" type="text/javascript"></script> -->
+
 </head>
 <body>
     <div id="scheduler"></div>
 	<script type="text/javascript">
 		$.ig.loader({
-			scriptPath: "../../../dist/js/debug",
-			cssPath: "../../../dist/css",
-			resources: "igScheduler,../../../Samples/demos.dev/scheduler/data-files/scheduler-data.js"
+			scriptPath: "../../../dist/RELEASE/debug/js",
+			cssPath: "../../../dist/RELEASE/css",
+			resources: "igScheduler, ../../../../Samples/demos.dev/scheduler/data-files/scheduler-data.js"
 		});
-		
+
 		$.ig.loader(function () {
 			var scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource(),
                 appointmentsDS = new $.ig.DataSource({

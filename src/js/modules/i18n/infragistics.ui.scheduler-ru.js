@@ -24,6 +24,8 @@
 		tag: "ru-RU", // DO NOT TRANSLATE
 		agenda: "Деловой календарь",
 		month: "Месяц",
+		week: "Week",
+		day: "Day",
 		next: "Следующий",
 		previous: "Предыдущий",
 		dateRange: "Диапазон дат",

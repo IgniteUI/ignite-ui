@@ -24,6 +24,8 @@
 		tag: "fr-FR", // DO NOT TRANSLATE
 		agenda: "Agenda",
 		month: "Mois",
+		week: "Week",
+		day: "Day",
 		next: "Suivant",
 		previous: "Précédent",
 		dateRange: "Plage de dates",
