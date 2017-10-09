@@ -6,28 +6,27 @@
 	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
 	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
 
+	<script src="../../js/modernizr.min.js"></script>
 	<script src="../../js/jquery.min.js"></script>
 	<script src="../../js/jquery-ui.min.js"></script>
 
 	<!-- Ignite UI Required Combined JavaScript Files -->
 	<script src="../../igniteui/js/infragistics.core.js"></script>
 	<script src="../../igniteui/js/infragistics.lob.js"></script>
+	<script src="../../igniteui/js/infragistics.excel-bundled.js"></script>
+	<script src="../../igniteui/js/infragistics.spreadsheet-bundled.js"></script>
 
-	<!-- Spreadsheet only resources - custom file generated using the script combiner. -->
-	<script src="../../js/spreadsheet/combined.js"></script>
-	<script src="../../igniteui/js/infragistics.loader.js" type="text/javascript"></script>
-
-	<style>
-		.ui-igspreadsheet .ui-menu-item {
-			white-space: nowrap;
-		}
-	</style>
+    <style>
+        .ui-igspreadsheet .ui-menu-item {
+            white-space: nowrap;
+        }
+    </style>
 
 </head>
 <body>
 	<div id="spreadsheet1"></div>
 	<script type="text/javascript">
-		$(function () {
+		$( function () {
 			if ($("#spreadsheet1").length !== 0) {
 				$("#spreadsheet1").igSpreadsheet({
 					height: "600",
