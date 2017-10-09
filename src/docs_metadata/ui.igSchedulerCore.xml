@@ -1225,6 +1225,7 @@
         <en>Returns/sets whether a DayView or WeekView displays activity for working and/or non-working hours.<![CDATA[<br/>]]>	workingHoursOnly  Identifies a mode that displays activity for working hours only in a DayView or WeekView.<![CDATA[<br/>]]>	workingHoursAndNonWorkingHours  Identifies a mode that displays activity for both working hours and non-working hours in a DayView or WeekView.</en>
         <ja>DayView または WeekView で稼働時間/非稼働時間にアクティビティを表示するかどうかを返すか、設定します。<![CDATA[<br/>]]>	workingHoursOnly  DayView または WeekView で稼働時間のみにアクティビティを表示するモードを識別します。<![CDATA[<br/>]]>	workingHoursAndNonWorkingHours  DayView または WeekView で稼働時間および非稼働時間の両方にアクティビティを表示するモードを識別します。</ja>
       </description>
+  </option>
   </options>
   <events>
     <event name="appointmentClicked" cancel="false">
