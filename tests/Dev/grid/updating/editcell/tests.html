@@ -954,7 +954,9 @@
 				var datePicker = grid.igGridUpdating("editorForKey", "DateCol");
 				datePicker.igDatePicker("showDropDown");
 				var calendar = datePicker.igDatePicker("getCalendar");
-				ok(calendar.zIndex()> $("#dialog").zIndex(), "Drop-down z-index should be bigger than the dialog's zindex.");
+				var calendarZIndex = parseInt(calendar.css("zIndex"), 10);
+				var dialogZIndex = parseInt($("#dialog").offsetParent().css("zIndex"), 10);
+				ok(calendarZIndex > dialogZIndex, "Drop-down z-index should be bigger than the dialog's zindex.");
 			});
 
 
