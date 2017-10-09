@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2013
-VisualStudioVersion = 12.0.40629.0
+# Visual Studio 15
+VisualStudioVersion = 15.0.26430.12
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{E875B0EE-F309-4EAD-BD0A-108C6C6610B4}"
 	ProjectSection(SolutionItems) = preProject
@@ -23,12 +23,6 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "lib", "lib", "{30D8D8CF-F30A-477E-9809-414F2AD20641}"
 	ProjectSection(SolutionItems) = preProject
 		lib\Infragistics.Olap.DataProvider.Adomd.Mvc.dll = lib\Infragistics.Olap.DataProvider.Adomd.Mvc.dll
-		lib\Infragistics.Web.Mvc.dll = lib\Infragistics.Web.Mvc.dll
-		lib\Infragistics.Web.Mvc.Documents.Core.dll = lib\Infragistics.Web.Mvc.Documents.Core.dll
-		lib\Infragistics.Web.Mvc.Documents.Excel.dll = lib\Infragistics.Web.Mvc.Documents.Excel.dll
-		lib\Infragistics.Web.Mvc.Documents.IO.dll = lib\Infragistics.Web.Mvc.Documents.IO.dll
-		lib\Infragistics.Web.Mvc.Documents.Reports.dll = lib\Infragistics.Web.Mvc.Documents.Reports.dll
-		lib\Infragistics.Web.Mvc.Documents.Word.dll = lib\Infragistics.Web.Mvc.Documents.Word.dll
 		lib\LinqToTwitter.dll = lib\LinqToTwitter.dll
 		lib\Owin.dll = lib\Owin.dll
 	EndProjectSection
