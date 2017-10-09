@@ -15,7 +15,9 @@ namespace Infragistics.ThemeExporter.Controllers
 		{
 			Config config = new Config();
 			ResourceStrings resources = new ResourceStrings(config);
-			Error404ViewModel model = new Error404ViewModel(resources);
+			FileSystem fileSystem = new FileSystem(config);
+			AppUrlHelper pathHelper = new AppUrlHelper(fileSystem, resources);
+			Error404ViewModel model = new Error404ViewModel(pathHelper, resources);
 			return View(model);
 		}
 
