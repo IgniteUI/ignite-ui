@@ -1515,6 +1515,7 @@
 			}
 			this._options.$scheduler.igSchedulerCore("ensureMonthVisibleInMonthView", date);
 			this._options.$scheduler.igSchedulerCore("ensureDayVisibleInMonthView", date);
+
 			// this._options.$scheduler.igSchedulerCore("ensureDayVisibleInAgendaView", date);
 			this._options.$scheduler.igSchedulerCore("ensureDayVisibleInDayOrWeekView", date);
 

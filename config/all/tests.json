@@ -3,7 +3,7 @@
 		"<%= config.devTestsDir %>/regional/test*.htm*",
 		"<%= config.devTestsDir %>/grid/**/*test*.htm*",
 		"<%= config.devTestsDir %>/knockout/grid/**/*test*.htm*",
-		"<%= config.devTestsDir %>/treegrid/**/*test*.htm*",
-		"<%= config.devTestsDir %>/scheduler/**/*test*.htm*"
+		"<%= config.devTestsDir %>/treegrid/**/*test*.htm*"
+		//"<%= config.devTestsDir %>/scheduler/**/*test*.htm*"
 	]
 }
