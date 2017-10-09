@@ -85,34 +85,6 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
-        /// Gets or sets a list of column widths.
-        /// </summary>
-        /// <value>
-        /// Each width is a string with width in px, percents or asterisk (*) which will fill the remaining width.
-        /// If more that one column has an asterisk value, the remaining width
-        /// will be equally distributed between the columns.
-        /// </value>
-        public List<string> ColumnsWidth
-        {
-            get { return GetIEnumerable<List<string>>("columnsWidth"); }
-            set { SetIEnumerable("columnsWidth", value); }
-        }
-
-        /// <summary>
-        /// Gets or sets a list of column heights.
-        /// </summary>
-        /// <value>
-        /// Each width is a string with height in px, percents or asterisk (*) which will fill the remaining height.
-        /// If more that one column has an asterisk value, the remaining height
-        /// will be equally distributed between the columns.
-        /// </value>
-        public List<string> ColumnsHeight
-        {
-            get { return GetIEnumerable<List<string>>("columnsHeight"); }
-            set { SetIEnumerable("columnsHeight", value); }
-        }
-
-        /// <summary>
         /// Gets or sets the margin top.
         /// </summary>
         /// <value>
@@ -167,5 +139,10 @@ namespace Infragistics.Web.Mvc
         }
 
         #endregion
+
+        internal void AddOption(string key, object value)
+        {
+            this.SetValue(key, value);
+        }
     }
 }
