@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igDoughnutChart" version="17.1.20171.808">
+<widget name="ui.igDoughnutChart" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[<p>The igDoughnutChart displays data similar to a pie chart and can display multiple sets of data around a common center. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.
@@ -626,32 +626,31 @@ $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", itemsSource:
           <choices>
             <choice name="none" type="string">
               <description>
-                <en>.</en>
+                <en>No labels will be displayed.</en>
                 <ja>ラベルは表示されません。</ja>
               </description>
             </choice>
             <choice name="center" type="string">
               <description>
-                <en>.</en>
+                <en>Labels will be displayed in the center.</en>
                 <ja>ラベルは中央に表示されます。</ja>
               </description>
             </choice>
             <choice name="insideEnd" type="string">
               <description>
-                <en>.</en>
+                <en>Labels will be displayed inside and by the edge of the container.</en>
                 <ja>ラベルはコンテナーの内側と端の近くに表示されます。</ja>
               </description>
             </choice>
             <choice name="outsideEnd" type="string">
               <description>
-                <en>.</en>
+                <en>Labels will be displayed outside the container.</en>
                 <ja>ラベルはコンテナーの外に表示されます。</ja>
               </description>
             </choice>
             <choice name="bestFit" type="string">
               <description>
-                <en>
-                </en>
+                <en>Labels will automatically decide their location.</en>
                 <ja>ラベルの場所は自動的に決まります。</ja>
               </description>
             </choice>
@@ -742,20 +741,19 @@ var style = {
           <choices>
             <choice name="straight" type="string">
               <description>
-                <en>.</en>
+                <en>A straight line is drawn between the slice and its label.</en>
                 <ja>スライスおよびそのラベルの間に直線が描画されます。</ja>
               </description>
             </choice>
             <choice name="arc" type="string">
               <description>
-                <en>.</en>
+                <en>A curved line is drawn between the slice and its label. The line follows makes a natural turn from the slice to the label.</en>
                 <ja>スライスおよびそのラベルの間に曲線が描画されます。線がスライスからラベルへ自然なターンで描画します。</ja>
               </description>
             </choice>
             <choice name="spline" type="string">
               <description>
-                <en>
-                </en>
+                <en>A curved line is drawn between the slice and its label. The line starts radially from the slice and then turns to the label.</en>
                 <ja>スライスおよびそのラベルの間に曲線が描画されます。線がスライスからラジアルに出て、ラベルに回転します。</ja>
               </description>
             </choice>
@@ -789,15 +787,14 @@ var style = {
           <choices>
             <choice name="visible" type="string">
               <description>
-                <en>.</en>
-                <ja>.</ja>
+                <en>Display the element.</en>
+                <ja>要素を表示します。</ja>
               </description>
             </choice>
             <choice name="collapsed" type="string">
               <description>
-                <en>
-                </en>
-                <ja />
+                <en>Do not display the element.</en>
+                <ja>要素を表示しません。</ja>
               </description>
             </choice>
           </choices>
@@ -931,14 +928,13 @@ var style = {
           <choices>
             <choice name="number" type="string">
               <description>
-                <en>.</en>
+                <en>Data value is compared directly to the value of OthersCategoryThreshold.</en>
                 <ja>データ値は OthersCategoryThreshold の値と直接比較されます。</ja>
               </description>
             </choice>
             <choice name="percent" type="string">
               <description>
-                <en>
-                </en>
+                <en>Data value is compared to OthersCategoryThreshold as a percentage of the total.</en>
                 <ja>データ値は合計のパーセンテージとして OthersCategoryThreshold と比較されます。</ja>
               </description>
             </choice>

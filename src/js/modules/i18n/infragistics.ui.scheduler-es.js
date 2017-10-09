@@ -53,13 +53,13 @@
 		appointmentDialogResourceLabel: "Recurso",
 		invalidIntervalErrorMessage: "La fecha de finalización introducida es anterior a la fecha de inicio.",
 		dialogCloseButtonText: "Cerrar",
-		countNumericEditorLabel: "Count",
-		recurringEventLabel: "Recurring event",
-		frequencyComboLabel: "Frequency",
-		dateRecurrenceFrequencyDaily: "Daily",
-		dateRecurrenceFrequencyWeekly: "Weekly",
-		dateRecurrenceFrequencyMonthly: "Monthly",
-		dateRecurrenceFrequencyYearly: "Yearly"
+		countNumericEditorLabel: "Recuento",
+		recurringEventLabel: "Evento periódico",
+		frequencyComboLabel: "Frecuencia",
+		dateRecurrenceFrequencyDaily: "Diariamente",
+		dateRecurrenceFrequencyWeekly: "Semanalmente",
+		dateRecurrenceFrequencyMonthly: "Mensualmente",
+		dateRecurrenceFrequencyYearly: "Anualmente"
 	}
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.es.SchedulerLocale;
 	return $.ig.locale.es;

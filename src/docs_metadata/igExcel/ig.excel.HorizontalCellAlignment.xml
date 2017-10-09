@@ -25,6 +25,13 @@
   <dependencies>
     <dependency>jquery-1.4.4.js</dependency>
     <dependency>infragistics.util.js</dependency>
+	<dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
   </dependencies>
   <options>
     <option name="center" type="ig.excel.HorizontalCellAlignment" isStatic="true" defValue="2">

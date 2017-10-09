@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igCategoryChart" version="17.1.20171.808">
+<widget name="ui.igCategoryChart" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[ 
@@ -524,15 +524,14 @@ $(".selector").igCategoryChart("option", "markerBrushes", [ "#ff0000", "#ffff00"
       <choices>
         <choice name="none" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Collision avoidance is disabled.</en>
+            <ja>接触回避機能が無効です。</ja>
           </description>
         </choice>
         <choice name="omit" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Items colliding with other items will be hidden from view.</en>
+            <ja>他の項目と接触する項目はビューから非表示になります。</ja>
           </description>
         </choice>
       </choices>
@@ -744,27 +743,26 @@ $(".selector").igCategoryChart("option", "subtitle", "This is a subtitle");
       <choices>
         <choice name="left" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Align the item to the left.</en>
+            <ja>項目を左揃えにします。</ja>
           </description>
         </choice>
         <choice name="center" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Center the item.</en>
+            <ja>項目を中央揃えにします。</ja>
           </description>
         </choice>
         <choice name="right" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Align the item to the right.</en>
+            <ja>項目を右揃えにします。</ja>
           </description>
         </choice>
         <choice name="stretch" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Stretch the item to the full width.</en>
+            <ja>項目を全幅に拡大します。</ja>
           </description>
         </choice>
       </choices>
@@ -933,27 +931,26 @@ $(".selector").igCategoryChart("option", "title", "This is a title");
       <choices>
         <choice name="left" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Align the item to the left.</en>
+            <ja>項目を左揃えにします。</ja>
           </description>
         </choice>
         <choice name="center" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Center the item.</en>
+            <ja>項目を中央揃えにします。</ja>
           </description>
         </choice>
         <choice name="right" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Align the item to the right.</en>
+            <ja>項目を右揃えにします。</ja>
           </description>
         </choice>
         <choice name="stretch" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Stretch the item to the full width.</en>
+            <ja>項目を全幅に拡大します。</ja>
           </description>
         </choice>
       </choices>
@@ -1115,6 +1112,9 @@ var template = $(".selector").igCategoryChart("option", "tooltipTemplate");
 $(".selector").igCategoryChart("option", "tooltipTemplate", chartTooltip);
 ]]></codeSamples>
     </option>
+	<option name="tooltipTemplates" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="topMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the top margin of the chart content.</en>
@@ -1209,123 +1209,122 @@ $(".selector").igCategoryChart("option", "transitionInEasingFunction", "cubic");
       <choices>
         <choice name="auto" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series transitions in an automatically chosen based on type of series and its orientation.</en>
+            <ja>シリーズ タイプと方向に基づいて自動的に選択されたシリーズ トランジション。</ja>
           </description>
         </choice>
         <choice name="fromZero" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series transitions in from the reference value of the value axis.</en>
+            <ja>シリーズが数値軸の参照値からトランジションします。</ja>
           </description>
         </choice>
         <choice name="sweepFromLeft" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series sweeps in from the left.</en>
+            <ja>シリーズは左側からスイープします。</ja>
           </description>
         </choice>
         <choice name="sweepFromRight" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series sweeps in from the right.</en>
+            <ja>シリーズは右側からスイープします。</ja>
           </description>
         </choice>
         <choice name="sweepFromTop" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series sweeps in from the top.</en>
+            <ja>シリーズは上側からスイープします。</ja>
           </description>
         </choice>
         <choice name="sweepFromBottom" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series sweeps in from the bottom.</en>
+            <ja>シリーズは下側からスイープします。</ja>
           </description>
         </choice>
         <choice name="sweepFromCenter" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series sweeps in from the center.</en>
+            <ja>シリーズは中央からスイープします。</ja>
           </description>
         </choice>
         <choice name="accordionFromLeft" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series accordions in from the left.</en>
+            <ja>シリーズは左側からアコーディオン表示します。</ja>
           </description>
         </choice>
         <choice name="accordionFromRight" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series accordions in from the right.</en>
+            <ja>シリーズは右側からアコーディオン表示します。</ja>
           </description>
         </choice>
         <choice name="accordionFromTop" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series accordions in from the top.</en>
+            <ja>シリーズは上側からアコーディオンします。</ja>
           </description>
         </choice>
         <choice name="accordionFromBottom" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series accordions in from the bottom.</en>
+            <ja>シリーズは下側からアコーディオン表示します。</ja>
           </description>
         </choice>
         <choice name="expand" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series expands from the value midpoints.</en>
+            <ja>シリーズは値の中点から展開します。</ja>
           </description>
         </choice>
         <choice name="sweepFromCategoryAxisMinimum" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series sweeps in from the category axis minimum.</en>
+            <ja>シリーズはカテゴリ軸の最小値からスイープします。</ja>
           </description>
         </choice>
         <choice name="sweepFromCategoryAxisMaximum" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series sweeps in from the category axis maximum.</en>
+            <ja>シリーズはカテゴリ軸の最大値からスイープ インします。</ja>
           </description>
         </choice>
         <choice name="sweepFromValueAxisMinimum" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series sweeps in from the value axis minimum.</en>
+            <ja>シリーズは値軸の最小値からスイープします。</ja>
           </description>
         </choice>
         <choice name="sweepFromValueAxisMaximum" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series sweeps in from the value axis maximum.</en>
+            <ja>シリーズが数値軸の最大値からスイープします。</ja>
           </description>
         </choice>
         <choice name="accordionFromCategoryAxisMinimum" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series accordions in from the category axis minimum.</en>
+            <ja>シリーズはカテゴリ軸の最小値からアコーディオン表示します。</ja>
           </description>
         </choice>
         <choice name="accordionFromCategoryAxisMaximum" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series accordions in from the category axis maximum.</en>
+            <ja>シリーズはカテゴリ軸の最大値からアコーディオン表示します。</ja>
           </description>
         </choice>
         <choice name="accordionFromValueAxisMinimum" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Series accordions in from the value axis minimum.</en>
+            <ja>シリーズは値軸の最小値からアコーディオン表示します。</ja>
           </description>
         </choice>
         <choice name="accordionFromValueAxisMaximum" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Series accordions in from the value axis maximum.</en>
+            <ja>シリーズは値軸の最大値からアコーディオンします。</ja>
           </description>
         </choice>
       </choices>
@@ -1350,33 +1349,32 @@ $(".selector").igCategoryChart("option", "transitionInMode", "sweepFromRight");
       <choices>
         <choice name="auto" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>A speed type is automatically selected.</en>
+            <ja>スピード タイプは自動的に選択されます。</ja>
           </description>
         </choice>
         <choice name="normal" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>All speeds are normal, data points will arrive at the same time.</en>
+            <ja>すべてのスピードは標準です。データ ポイントが同時に表示されます。</ja>
           </description>
         </choice>
         <choice name="valueScaled" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Data points will arrive later if their value is further from the start point.</en>
+            <ja>データ ポイントの値が開始ポイントから離れるほど、ポイントへの到着が遅くなります。</ja>
           </description>
         </choice>
         <choice name="indexScaled" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Data points will arrive later if their index is further from the axis origin.</en>
+            <ja>データ ポイントのインデックスが軸基点から離れるほど、ポイントへの到着は遅くなります。</ja>
           </description>
         </choice>
         <choice name="random" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Data points will arrive at random times.</en>
+            <ja>データ ポイントは時間的にランダムに表示されます。</ja>
           </description>
         </choice>
       </choices>
@@ -1437,87 +1435,86 @@ $(".selector").igCategoryChart("option", "trendLineThickness", 5);
       <choices>
         <choice name="none" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>No trend line will be displayed.</en>
+            <ja>トレンド ラインは表示されません。</ja>
           </description>
         </choice>
         <choice name="linearFit" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Linear fit.</en>
+            <ja>リニア フィット。</ja>
           </description>
         </choice>
         <choice name="quadraticFit" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Quadratic polynomial fit.</en>
+            <ja>二次多項式フィット。</ja>
           </description>
         </choice>
         <choice name="cubicFit" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Cubic polynomial fit.</en>
+            <ja>三次多項式フィット</ja>
           </description>
         </choice>
         <choice name="quarticFit" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Quartic polynomial fit.</en>
+            <ja>四次多項式フィット。</ja>
           </description>
         </choice>
         <choice name="quinticFit" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Quintic polynomial fit.</en>
+            <ja>五次多項式フィット。</ja>
           </description>
         </choice>
         <choice name="logarithmicFit" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Logarithmic fit.</en>
+            <ja>対数フィット。</ja>
           </description>
         </choice>
         <choice name="exponentialFit" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Exponential fit.</en>
+            <ja>指数フィット。</ja>
           </description>
         </choice>
         <choice name="powerLawFit" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Powerlaw fit.</en>
+            <ja>ベキ法則フィット。</ja>
           </description>
         </choice>
         <choice name="simpleAverage" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Simple moving average.</en>
+            <ja>シンプルな移動平均。</ja>
           </description>
         </choice>
         <choice name="exponentialAverage" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Exponential moving average.</en>
+            <ja>指数移動平均。</ja>
           </description>
         </choice>
         <choice name="modifiedAverage" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Modified moving average.</en>
+            <ja>変更済み移動平均。</ja>
           </description>
         </choice>
         <choice name="cumulativeAverage" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Cumulative moving average.</en>
+            <ja>累積移動平均。</ja>
           </description>
         </choice>
         <choice name="weightedAverage" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Weighted moving average.</en>
+            <ja>ウェイト移動平均。</ja>
           </description>
         </choice>
       </choices>
@@ -1542,15 +1539,14 @@ $(".selector").igCategoryChart("option", "trendLineType", "simpleAverage");
       <choices>
         <choice name="linearInterpolate" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Plot the unknown value as the midpoint between surrounding known values using linear interpolation.</en>
+            <ja>線形補間を使用すると、不明な値を囲む定義した値の中にプロットします。</ja>
           </description>
         </choice>
         <choice name="dontPlot" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Do not plot the unknown value on the chart.</en>
+            <ja>チャートに不明な値をプロットしません。</ja>
           </description>
         </choice>
       </choices>
@@ -1684,7 +1680,7 @@ var interval = $(".selector").igCategoryChart("option", "xAxisInterval");
 $(".selector").igCategoryChart("option", "xAxisInterval", 2);
 ]]></codeSamples>
     </option>
-    <option name="xAxisInverted" type="bool" defValue="null">
+    <option name="xAxisInverted" type="bool" defValue="false">
       <description>
         <en>Gets or sets whether the direction of the X-axis is inverted, placing the first data items on the right side instead of left side.</en>
         <ja>最初のデータ項目を左側の代わりに右側に配置して X 軸の方向が反転されるかどうかを取得または設定します。</ja>
@@ -1744,7 +1740,7 @@ var angle = $(".selector").igCategoryChart("option", "xAxisLabelAngle");
 $(".selector").igCategoryChart("option", "xAxisLabelAngle", 30);
 ]]></codeSamples>
     </option>
-    <option name="xAxisLabelBottomMargin" type="number" defValue="0">
+    <option name="xAxisLabelBottomMargin" type="number" defValue="5">
       <description>
         <en>Gets or sets the bottom margin of labels on the X-axis.</en>
         <ja>X 軸のラベルの下余白を取得または設定します。</ja>
@@ -1766,27 +1762,26 @@ $(".selector").igCategoryChart("option", "xAxisLabelBottomMargin", 10);
       <choices>
         <choice name="left" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Align the item to the left.</en>
+            <ja>項目を左揃えにします。</ja>
           </description>
         </choice>
         <choice name="center" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Center the item.</en>
+            <ja>項目を中央揃えにします。</ja>
           </description>
         </choice>
         <choice name="right" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Align the item to the right.</en>
+            <ja>項目を右揃えにします。</ja>
           </description>
         </choice>
         <choice name="stretch" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Stretch the item to the full width.</en>
+            <ja>項目を全幅に拡大します。</ja>
           </description>
         </choice>
       </choices>
@@ -1879,7 +1874,7 @@ var textStyle = $(".selector").igCategoryChart("option", "xAxisLabelTextStyle");
 $(".selector").igCategoryChart("option", "xAxisLabelTextStyle", "16pt Verdona");
 ]]></codeSamples>
     </option>
-    <option name="xAxisLabelTopMargin" type="number" defValue="0">
+    <option name="xAxisLabelTopMargin" type="number" defValue="5">
       <description>
         <en>Gets or sets the top margin of labels on the X-axis.</en>
         <ja>X 軸のラベルの上余白を取得または設定します。</ja>
@@ -1901,27 +1896,26 @@ $(".selector").igCategoryChart("option", "xAxisLabelTopMargin", 10);
       <choices>
         <choice name="top" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Align the item to the top.</en>
+            <ja>項目を上揃えにします。</ja>
           </description>
         </choice>
         <choice name="center" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Center the item.</en>
+            <ja>項目を中央揃えにします。</ja>
           </description>
         </choice>
         <choice name="bottom" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Align the item to the bottom.</en>
+            <ja>項目を下揃えにします。</ja>
           </description>
         </choice>
         <choice name="stretch" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Stretch the item to the full height.</en>
+            <ja>項目を全幅にストレッチします。</ja>
           </description>
         </choice>
       </choices>
@@ -1946,15 +1940,14 @@ $(".selector").igCategoryChart("option", "xAxisLabelVerticalAlignment", "center"
       <choices>
         <choice name="visible" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Display the element.</en>
+            <ja>要素を表示します。</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Do not display the element.</en>
+            <ja>要素を表示しません。</ja>
           </description>
         </choice>
       </choices>
@@ -2213,27 +2206,26 @@ $(".selector").igCategoryChart("option", "xAxisTitle", "This is an axis title");
       <choices>
         <choice name="left" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Align the item to the left.</en>
+            <ja>項目を左揃えにします。</ja>
           </description>
         </choice>
         <choice name="center" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Center the item.</en>
+            <ja>項目を中央揃えにします。</ja>
           </description>
         </choice>
         <choice name="right" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Align the item to the right.</en>
+            <ja>項目を右揃えにします。</ja>
           </description>
         </choice>
         <choice name="stretch" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Stretch the item to the full width.</en>
+            <ja>項目を全幅にストレッチします。</ja>
           </description>
         </choice>
       </choices>
@@ -2454,7 +2446,7 @@ var interval = $(".selector").igCategoryChart("option", "yAxisInterval");
 $(".selector").igCategoryChart("option", "yAxisInterval", 2);
 ]]></codeSamples>
     </option>
-    <option name="yAxisInverted" type="bool" defValue="null">
+    <option name="yAxisInverted" type="bool" defValue="false">
       <description>
         <en>Gets or sets whether the direction of the Y-axis is inverted, placing minimum numeric value at the top of the axis instead of bottom.</en>
         <ja>最小の数値を軸の上側に配置して Y 軸の方向が反転されるかどうかを取得または設定します。</ja>
@@ -2472,7 +2464,7 @@ var isInverted = $(".selector").igCategoryChart("option", "yAxisInverted");
 $(".selector").igCategoryChart("option", "yAxisInverted", true);
 ]]></codeSamples>
     </option>
-    <option name="yAxisIsLogarithmic" type="bool" defValue="null">
+    <option name="yAxisIsLogarithmic" type="bool" defValue="false">
       <description>
         <en>Gets or sets whether the Y-axis should use a logarithmic scale instead of a linear one.<![CDATA[<br/>]]>	Since log(-1) is imaginary and log(0) is undefined, it is recommended to enable this property only when the Y-axis minimum is greater than zero.</en>
         <ja>Y 軸がリニア スケールの代わりに対数目盛を使用するかどうかを取得または設定します。<![CDATA[<br/>]]>	log(-1) が仮想で、log(0) が undefined のため、Y 軸の最小値が 0 より大きい場合のみにこのプロパティを有効にします。</ja>
@@ -2548,27 +2540,26 @@ $(".selector").igCategoryChart("option", "yAxisLabelBottomMargin", 10);
       <choices>
         <choice name="left" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Align the item to the left.</en>
+            <ja>項目を左揃えにします。</ja>
           </description>
         </choice>
         <choice name="center" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Center the item.</en>
+            <ja>項目を中央揃えにします。</ja>
           </description>
         </choice>
         <choice name="right" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Align the item to the right.</en>
+            <ja>項目を右揃えにします。</ja>
           </description>
         </choice>
         <choice name="stretch" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Stretch the item to the full width.</en>
+            <ja>項目を全幅にストレッチします。</ja>
           </description>
         </choice>
       </choices>
@@ -2589,7 +2580,7 @@ var alignment = $(".selector").igCategoryChart("option", "yAxisLabelHorizontalAl
 $(".selector").igCategoryChart("option", "yAxisLabelHorizontalAlignment", "center");
 ]]></codeSamples>
     </option>
-    <option name="yAxisLabelLeftMargin" type="number" defValue="0">
+    <option name="yAxisLabelLeftMargin" type="number" defValue="5">
       <description>
         <en>Gets or sets the left margin of labels on the Y-axis.</en>
         <ja>Y 軸のラベルの左余白を取得または設定します。</ja>
@@ -2607,7 +2598,7 @@ var margin = $(".selector").igCategoryChart("option", "yAxisLabelLeftMargin");
 $(".selector").igCategoryChart("option", "yAxisLabelLeftMargin", 10);
 ]]></codeSamples>
     </option>
-    <option name="yAxisLabelRightMargin" type="number" defValue="0">
+    <option name="yAxisLabelRightMargin" type="number" defValue="5">
       <description>
         <en>Gets or sets the right margin of labels on the Y-axis.</en>
         <ja>Y 軸のラベルの右余白を取得または設定します。</ja>
@@ -2683,27 +2674,26 @@ $(".selector").igCategoryChart("option", "yAxisLabelTopMargin", 10);
       <choices>
         <choice name="top" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Align the item to the top.</en>
+            <ja>項目を上揃えにします。</ja>
           </description>
         </choice>
         <choice name="center" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Center the item.</en>
+            <ja>項目を中央揃えにします。</ja>
           </description>
         </choice>
         <choice name="bottom" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Align the item to the bottom.</en>
+            <ja>項目を下揃えにします。</ja>
           </description>
         </choice>
         <choice name="stretch" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Stretch the item to the full height.</en>
+            <ja>項目を全幅にストレッチします。</ja>
           </description>
         </choice>
       </choices>
@@ -2728,15 +2718,14 @@ $(".selector").igCategoryChart("option", "yAxisLabelVerticalAlignment", "center"
       <choices>
         <choice name="visible" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Display the element.</en>
+            <ja>要素を表示します。</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Do not display the element.</en>
+            <ja>要素を表示しません。</ja>
           </description>
         </choice>
       </choices>
@@ -3031,27 +3020,26 @@ $(".selector").igCategoryChart("option", "yAxisTitle", "This is an axis title");
       <choices>
         <choice name="top" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Align the item to the top.</en>
+            <ja>項目を上揃えにします。</ja>
           </description>
         </choice>
         <choice name="center" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Center the item.</en>
+            <ja>項目を中央揃えにします。</ja>
           </description>
         </choice>
         <choice name="bottom" type="string">
           <description>
-            <en>.</en>
-            <ja />
+            <en>Align the item to the bottom.</en>
+            <ja>項目を下揃えにします。</ja>
           </description>
         </choice>
         <choice name="stretch" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Stretch the item to the full height.</en>
+            <ja>項目を全幅にストレッチします。</ja>
           </description>
         </choice>
       </choices>

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igNotifier" version="17.1.20171.808">
+<widget name="ui.igNotifier" version="17.2.20172.23">
   <overview>
     <en>
       <description />
@@ -34,11 +34,11 @@
                     direction: "right",
                     showIcon: true,
                     mode:"popover", 
-                    messages: {
-                        info: "Information about the state of the input.",
-                        success: "Well done",
-                        warning: "Warning",
-                        error: "Error!"
+                    locale: {
+                        infoMsg: "Information about the state of the input.",
+                        successMsg: "Well done",
+                        warningMsg: "Warning",
+                        errorMsg: "Error!"
                     }
                 });
             });
@@ -92,11 +92,11 @@
                     direction: "right",
                     showIcon: true,
                     mode:"popover", 
-                    messages: {
-                        info: "Information about the state of the input.",
-                        success: "Well done",
-                        warning: "Warning",
-                        error: "Error!"
+                    locale: {
+                        infoMsg: "Information about the state of the input.",
+                        successMsg: "Well done",
+                        warningMsg: "Warning",
+                        errorMsg: "Error!"
                     }
                 });
             });
@@ -124,6 +124,7 @@
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.popover.js</dependency>
   </dependencies>
   <options>
@@ -476,95 +477,6 @@
       var maxWidth = $(".selector").igNotifier("option", "maxWidth");
       ]]></codeSamples>
     </option>
-    <option name="messages" type="object" defValue="{}">
-      <description>
-        <en>A set of default messages for each state.</en>
-        <ja>各状態のデフォルト メッセージのセット</ja>
-      </description>
-      <codeSamples><![CDATA[ 
-				//Initialize
-				$(".selector").igNotifier({
-					messages: {
-						success:"Well done!",
-						info: "Info about the input status.",
-						warning: "Warning",
-						error: "Error"
-					}
-				});
-
-				//Get
-				var messages = $(".selector").igNotifier("option", "messages");
-
-				//Set
-				$(".selector").igNotifier("option", "messages", {success: "Well done!"});
-				 ]]></codeSamples>
-      <children>
-        <option name="error" type="string" defValue="Error">
-          <codeSamples><![CDATA[ 
-				//Initialize
-				$(".selector").igNotifier({
-					messages: {
-						error: "Error"
-					}
-				});
-
-				//Get
-				var messages = $(".selector").igNotifier("option", "messages");
-
-				//Set
-				$(".selector").igNotifier("option", "messages", {error: "Something went wrong!"});
-				 ]]></codeSamples>
-        </option>
-        <option name="info" type="string" defValue="">
-          <codeSamples><![CDATA[ 
-				//Initialize
-				$(".selector").igNotifier({
-					messages: {
-						info: "Info"
-					}
-				});
-
-				//Get
-				var messages = $(".selector").igNotifier("option", "messages");
-
-				//Set
-				$(".selector").igNotifier("option", "messages", {info: "Info"});
-				 ]]></codeSamples>
-        </option>
-        <option name="success" type="string" defValue="Success">
-          <codeSamples><![CDATA[ 
-				//Initialize
-				$(".selector").igNotifier({
-					messages: {
-						success:"Well done!"
-					}
-				});
-
-				//Get
-				var messages = $(".selector").igNotifier("option", "messages");
-
-				//Set
-				$(".selector").igNotifier("option", "messages", {success: "Well done!"});
-				 ]]></codeSamples>
-        </option>
-        <option name="warning" type="string" defValue="Warning">
-          <codeSamples><![CDATA[ 
-				//Initialize
-				$(".selector").igNotifier({
-					messages: {
-						warning: "Warning"
-					}
-				});
-
-				//Get
-				var messages = $(".selector").igNotifier("option", "messages");
-
-				//Set
-				$(".selector").igNotifier("option", "messages", {warning: "Warning"});
-				 ]]></codeSamples>
-        </option>
-      </children>
-    </option>
     <option name="minWidth" type="enumeration" defValue="60" inherited="true">
       <choices>
         <type name="number">
@@ -913,15 +825,14 @@
                 <link>http://api.jquery.com/Types/#Object</link>
               </eventType>
               <description>
-                <en>Gets reference to the igPopover widget.</en>
-                <ja>igPopover ウィジェットへの参照を取得します。</ja>
+                <en>Gets reference to the igNotifier widget.</en>
+                <ja>igNotifier ウィジェットへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
         </argument>
       </arguments>
       <codeSamples><![CDATA[ 
-      ///EVENTS
       //Bind after initialization    
       $(document).delegate(".selector", "ignotifierhidden", function (evt, ui) {
           //return the triggered event
@@ -1013,8 +924,8 @@
                 <link>http://api.jquery.com/Types/#Object</link>
               </eventType>
               <description>
-                <en>Gets reference to the igPopover widget.</en>
-                <ja>igPopover ウィジェットへの参照を取得します。</ja>
+                <en>Gets reference to the igNotifier widget.</en>
+                <ja>igNotifier ウィジェットへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -1112,8 +1023,8 @@
                 <link>http://api.jquery.com/Types/#Object</link>
               </eventType>
               <description>
-                <en>Gets a reference to the igPopover widget.</en>
-                <ja>igPopover ウィジェットへの参照を取得します。</ja>
+                <en>Gets a reference to the igNotifier widget.</en>
+                <ja>igNotifier ウィジェットへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -1211,8 +1122,8 @@
                 <link>http://api.jquery.com/Types/#Object</link>
               </eventType>
               <description>
-                <en>Gets a reference to the igPopover widget.</en>
-                <ja>igPopover ウィジェットへの参照を取得します。</ja>
+                <en>Gets a reference to the igNotifier widget.</en>
+                <ja>igNotifier ウィジェットへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -1309,6 +1220,16 @@
     </class>
   </classes>
   <methods>
+	<method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="container" inherited="true">
       <description>
         <en>Returns the container for the popover contents.</en>

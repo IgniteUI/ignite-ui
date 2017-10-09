@@ -48,8 +48,8 @@ module.exports = function (grunt) {
 				coverage: {
 					src: grunt.file.readJSON('config/all/instrument.json').config,
 					instrumentedFiles: "instrumentedFiles",
-					disposeCollector: true,
-					reportOnFail: true,
+					disposeCollector: false,
+					reportOnFail: false,
 					linesThresholdPct: 0,
 					statementsThresholdPct: 0,
 					functionsThresholdPct: 0,
@@ -100,17 +100,29 @@ module.exports = function (grunt) {
 					}
 				},
 			},
-			css: {
+			cssEn: {
 				expand: true,
 				cwd: './modules/igniteui/src/',
 				src: 'css/**',
-				dest: './dist/RELEASE/'
+				dest: './dist/RELEASE/en'
 			},
-			cssTrial: {
+			cssJa: {
 				expand: true,
 				cwd: './modules/igniteui/src/',
 				src: 'css/**',
-				dest: './dist/TRIAL/'
+				dest: './dist/RELEASE/ja'
+			},
+			cssTrialEN: {
+				expand: true,
+				cwd: './modules/igniteui/src/',
+				src: 'css/**',
+				dest: './dist/TRIAL/en'
+			},
+			cssTrialJa: {
+				expand: true,
+				cwd: './modules/igniteui/src/',
+				src: 'css/**',
+				dest: './dist/TRIAL/ja'
 			},
 			cssDebug: {
 				expand: true,
@@ -122,7 +134,7 @@ module.exports = function (grunt) {
 				expand: true,
 				cwd: './dist/RELEASE/debug/js/',
 				src: '**/*.js',
-				dest: './dist/RELEASE/js/en',
+				dest: './dist/RELEASE/en/js',
 				options: {
 					process: function (content, srcpath) {
 						if (srcpath.indexOf("infragistics.loader.js") >= 0){
@@ -137,7 +149,7 @@ module.exports = function (grunt) {
 				expand: true,
 				cwd: './dist/RELEASE/debug/js/',
 				src: '**/*.js',
-				dest: './dist/RELEASE/js/ja',
+				dest: './dist/RELEASE/ja/js',
 				options: {
 					process: function (content, srcpath) {
 						if (srcpath.indexOf("infragistics.loader.js") >= 0){
@@ -152,7 +164,7 @@ module.exports = function (grunt) {
 				expand: true,
 				cwd: './dist/RELEASE/debug/js/',
 				src: '**/*.js',
-				dest: './dist/TRIAL/js/en',
+				dest: './dist/TRIAL/en/js',
 				options: {
 					process: function (content, srcpath) {
 						if (srcpath.indexOf("infragistics.loader.js") >= 0){
@@ -167,7 +179,7 @@ module.exports = function (grunt) {
 				expand: true,
 				cwd: './dist/RELEASE/debug/js/',
 				src: '**/*.js',
-				dest: './dist/TRIAL/js/ja',
+				dest: './dist/TRIAL/ja/js',
 				options: {
 					process: function (content, srcpath) {
 						if (srcpath.indexOf("infragistics.loader.js") >= 0){
@@ -193,8 +205,10 @@ module.exports = function (grunt) {
 					rebase: true
 				},
 				files: [{
-					'dist/RELEASE/css/structure/infragistics.css': ['dist/RELEASE/css/structure/modules/*.css'],
-					'dist/TRIAL/css/structure/infragistics.css': ['dist/TRIAL/css/structure/modules/*.css']
+					'dist/RELEASE/en/css/structure/infragistics.css': ['dist/RELEASE/en/css/structure/modules/*.css'],
+					'dist/RELEASE/ja/css/structure/infragistics.css': ['dist/RELEASE/ja/css/structure/modules/*.css'],
+					'dist/TRIAL/en/css/structure/infragistics.css': ['dist/TRIAL/en/css/structure/modules/*.css'],
+					'dist/TRIAL/ja/css/structure/infragistics.css': ['dist/TRIAL/ja/css/structure/modules/*.css']
 				}]
 			},
 			debug: {

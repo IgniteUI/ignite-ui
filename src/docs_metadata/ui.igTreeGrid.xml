@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTreeGrid" version="17.1.20171.808">
+<widget name="ui.igTreeGrid" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[
@@ -1291,7 +1291,27 @@
 				var columnVirtualization = $(".selector").igTreeGrid("option", "columnVirtualization");
 			 ]]></codeSamples>
     </option>
-    <option name="dataSource" type="object" defValue="null" inherited="true">
+    <option name="dataSource" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <choice name="array" type="array">
+          <description>
+            <en>dataSource as an array.</en>
+            <ja>配列としての dataSource。</ja>
+          </description>
+        </choice>
+        <choice name="object" type="object">
+          <description>
+            <en>ddataSource as an object.</en>
+            <ja>オブジェクトとしての dataSource。</ja>
+          </description>
+        </choice>
+        <choice name="string" type="string">
+          <description>
+            <en>dataSource as a string.</en>
+            <ja>文字列としての dataSource。</ja>
+          </description>
+        </choice>
+      </choices>
       <description>
         <en>Can be any valid data source accepted by <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>, or an instance of an $.ig.DataSource itself.</en>
         <ja>$.ig.DataSource が受け入れる有効なデータ ソースまたは $.ig.DataSource 自体のインスタンスが可能です。</ja>

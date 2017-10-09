@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igDateEditor" version="17.1.20171.808">
+<widget name="ui.igDateEditor" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[
@@ -109,6 +109,7 @@
     <dependency>jquery.ui-1.9.0.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.scroll.js</dependency>
     <dependency>infragistics.ui.validator.js</dependency>
   </dependencies>
@@ -382,6 +383,24 @@
 			$(".selector").igDateEditor("option", "inputName", "textField");
 			 ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igDateEditor({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igDateEditor("option", "language");
+
+				// Set
+				$(".selector").igDateEditor("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
     <option name="limitSpinToCurrentField" type="bool" defValue="false">
       <description>
         <en>Gets/Sets ability to modify only 1 date field on spin events.<![CDATA[<br/>]]>				Value false enables changes of other date fields when incremented or decremented date-field reaches its limits.<![CDATA[<br/>]]>				Value true modifies only value of one field.</en>
@@ -402,22 +421,20 @@
     </option>
     <option name="locale" type="object" defValue="null" inherited="true">
       <description>
-        <en>Gets/Sets the strings used for the localization of the component. This includes button titles, error messages etc. Value of the object should contain pairs or key:value members. Note: any sub-option of locale can appear within the main option of igEditor. In this case those values within main options will have highest priority and override corresponding value in locale.</en>
-        <ja>コンポーネントのローカライズで使用される文字列を取得または設定します。ボタンのタイトル、エラー メッセージなどを含みます。オブジェクトの値がペアまたは key:value メンバーを含む必要があります。注:ロケールのサブオプションは igEditor のメイン オプションに表示されます。このケースではメインオプションの中の値は最優先でロケールに対応する値をオーバーライドします。</ja>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igDateEditor({
-					locale: {
-							spinUpperTitle: 'SpinUp'
-					}
+					locale: {}
 				});
 
-				//Get
+				// Get
 				var locale = $(".selector").igDateEditor("option", "locale");
 
-				//Set
-				$(".selector").igDateEditor("option", "locale", {spinUpperTitle: 'SpinUp'});
+				// Set
+				$(".selector").igDateEditor("option", "locale", {});
 			 ]]></codeSamples>
     </option>
     <option name="maxValue" type="date" defValue="null">
@@ -528,20 +545,23 @@
 				$(".selector").igDateEditor("option", "readOnly", true);
 			 ]]></codeSamples>
     </option>
-    <option name="regional" type="object" defValue="null" inherited="true">
+    <option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
       <description>
-        <en>Gets custom regional settings for editor. If it is string, then $.ig.regional[stringValue] is assumed.</en>
-        <ja>エディターのカスタムの地域設定を取得または設定します。文字列の場合、$.ig.regional[stringValue] を仮定します。</ja>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igDateEditor({
-					regional: "en-US"
+					regional: "ja"
 				});
-
-				//Get
-				var region = $(".selector").igDateEditor("option", "regional");
-				 ]]></codeSamples>
+				// Get
+				var regional = $(".selector").igDateEditor("option", "regional");
+				// Set
+				$(".selector").igDateEditor("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="revertIfNotValid" type="bool" defValue="true" inherited="true">
       <description>
@@ -603,22 +623,50 @@
 					$(".selector").igDateEditor("option", "selectionOnFocus", "selectAll");
 					 ]]></codeSamples>
     </option>
-    <option name="spinDelta" type="number" defValue="1">
+    <option name="spinDelta" type="enumeration" defValue="1">
+	  <choices>
+        <choice name="number" type="number">
+          <description>
+            <en>Value this value it is applied to all time periods - years, days, minutes, etc.</en>
+            <ja>この値はすべての時間間隔 (年、日、分など) に適用されます。</ja>
+          </description>
+        </choice>
+        <choice name="object" type="object">
+          <description>
+            <en>A configuration object, which defines specific values for each time period. The option can accept the following format:.</en>
+            <ja>各時間間隔のために特定の値を定義する構成オブジェクト。このオプションは以下の形式が有効です。</ja>
+          </description>
+        </choice>
+      </choices>
       <description>
-        <en>Gets/Sets delta-value which is used to increment or decrement the editor date on spin actions.<![CDATA[<br/>]]>				When not editing (focused) the delta is applied on the day if available in the input mask or the lowest available period.<![CDATA[<br/>]]>				When in edit mode the time period, where the cursor is positioned, is incremented or decremented with the defined delta value.<![CDATA[<br/>]]>				The value can be only a positive integer number, otherwise it will be set as 1, or in the cases with double or float the the whole part will be taken.</en>
-        <ja>スピン アクションでエディター日付を増減するために使用されるデルタ値を取得または設定します。<![CDATA[<br/>]]>				編集モードでないが、フォーカスを持つ場合、入力マスクで利用可能な場合に日にデルタが適用されます。利用可能でない場合、一番短い期間に適用されます。<![CDATA[<br/>]]>				編集モードで、カーソルが配置される時間期間が定義されたデルタ値によって増加または減少されます。<![CDATA[<br/>]]>				値を正の整数のみに設定できます。それ以外の場合、1 に設定されます。double または float の場合、数値の整数部分が使用されます。</ja>
+        <en>Gets/Sets delta-value which is used to increment or decrement the editor date on spin actions.				When not editing (focused) the delta is applied on the day if available in the input mask or the lowest available period.<![CDATA[<br/>]]>				When in edit mode the time period, where the cursor is positioned, is incremented or decremented with the defined delta value.<![CDATA[<br/>]]>				Accepted values for deltas are positive integer numbers, and the fractional portion of floating point numbers is ignored.<![CDATA[<br/>]]>
+				spinDelta: {<![CDATA[<br/>]]>					year: 4,<![CDATA[<br/>]]>					month: 3,<![CDATA[<br/>]]>					day: 10,<![CDATA[<br/>]]>					hours: 12,<![CDATA[<br/>]]>					minutes: 15,<![CDATA[<br/>]]>					seconds: 10,<![CDATA[<br/>]]>					milliseconds: 100<![CDATA[<br/>]]>				}<![CDATA[<br/>]]>			Time periods that don't have values use 1 as default.</en>
+        <ja>スピン アクションでエディター日付を増減するために使用されるデルタ値を取得または設定します。<![CDATA[<br/>]]>				編集モードでないが、フォーカスを持つ場合、入力マスクで利用可能な場合に日にデルタが適用されます。利用可能でない場合、一番短い期間に適用されます。<![CDATA[<br/>]]>				編集モードで、カーソルが配置される時間期間が定義されたデルタ値によって増加または減少されます。<![CDATA[<br/>]]>				デルタに有効な値は正の整数で、浮動小数点数の分数が無視されます。<![CDATA[<br/>]]>
+				spinDelta: {<![CDATA[<br/>]]>					year: 4,<![CDATA[<br/>]]>					month: 3,<![CDATA[<br/>]]>					day: 10,<![CDATA[<br/>]]>					hours: 12,<![CDATA[<br/>]]>					minutes: 15,<![CDATA[<br/>]]>					seconds: 10,<![CDATA[<br/>]]>					milliseconds: 100<![CDATA[<br/>]]>				}<![CDATA[<br/>]]>			値がない時間間隔はデフォルトで 1 を使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-				//Initialize
+				//Initialize with number
 				$(".selector").igDateEditor({
 					spinDelta: 10
 				});
-
+				//Initialize with object
+				$(".selector").igDateEditor({
+					spinDelta: {
+						year: 4,
+						month: 3,
+						day: 10,
+						hours: 12,
+						minutes: 15,
+						seconds: 10,
+						milliseconds: 100
+					}
+				});
 				//Get
 				var spinDelta= $(".selector").igDateEditor("option", "spinDelta");
-
-				//Set
+				//Set with number
 				$(".selector").igDateEditor("option", "spinDelta", 10);
+				//Set with object
+				$(".selector").igDateEditor("option", "spinDelta", { minutes: 15 });
 			 ]]></codeSamples>
     </option>
     <option name="suppressNotifications" type="bool" defValue="false" inherited="true">
@@ -1026,8 +1074,8 @@
     </event>
     <event name="valueChanged" cancel="false" inherited="true">
       <description>
-        <en>Event which is raised after the editor value is changed. It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the original value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</en>
-        <ja>エディター内の値が変更された後に発生するイベント。フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.newValue を使用して新しい値を取得します。<![CDATA[<br/>]]>				ui.originalValue を使用して、元の値を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</ja>
+        <en>Event which is raised after the editor value is changed. It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the value entered from the user after internal formatting.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the value entered from the user before internal formatting.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</en>
+        <ja>エディター内の値が変更された後に発生するイベント。フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				内部書式設定の後にユーザーが入力した値を取得するには ui.newValue を使用します。<![CDATA[<br/>]]>				内部書式設定の前にユーザーが入力した値を取得するには ui.originalValue を使用します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdateeditorvaluechanged", function (evt, ui) {
@@ -1156,6 +1204,46 @@
     </class>
   </classes>
   <methods>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeRegional">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="clearButton" inherited="true">
       <description>
         <en>Returns a reference to the clear button UI element of the editor.</en>

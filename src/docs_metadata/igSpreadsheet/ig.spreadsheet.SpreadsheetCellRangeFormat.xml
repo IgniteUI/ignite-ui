@@ -32,9 +32,10 @@
     <dependency>infragistics.ext_text.js</dependency>
     <dependency>infragistics.ext_web.js</dependency>
     <dependency>infragistics.xml.js</dependency>
+	<dependency>infragistics.dv_interactivity.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.documents.core_core.js</dependency>
     <dependency>infragistics.documents.core_openxml.js</dependency>
-    <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.excel_core.js</dependency>
     <dependency>infragistics.ext_ui.js</dependency>
