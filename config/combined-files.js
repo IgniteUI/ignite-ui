@@ -353,11 +353,10 @@ function processLocaleFiles (config, locale) {
         var files = module.exports.concat[config].files;
         if (!files[filepath]) {
             //locale file
-            var test = replaceAMDWraps(src);
             var pairName = pairNameFromLocale(filepath, locale);
             if (files[pairName]) {
                 //save the bit of locale required and drop the file
-                files[pairName].locale = replaceAMDWraps(src);
+                files[pairName].locale = replaceAMDWraps(src, "", true);
                 return "";
             }
         } else if (files[filepath].locale) {
@@ -396,10 +395,21 @@ function appendAfterAMDWraps(src, appendText) {
 }
 
 
-function replaceAMDWraps(src) {
+/**
+ * Replace the AMD wrap with generic IIFE, suitable to be wrapped further in combined files.
+ * Also removes any lines marked with `//REMOVE_FROM_COMBINED_FILE` by default.
+ * Note: This function is used directly as a Grunt concat [`process`](https://github.com/gruntjs/grunt-contrib-concat#process) handler.
+ * @param {string} src Text to process
+ * @param {string} filepath
+ * @param {boolean} skipLineRemove Skip removing lines marked for removal in combined files
+ * @returns {string} The processed text
+ */
+function replaceAMDWraps(src, filepath, skipLineRemove) {
     src = src.replace(/\(function\s*\(factory\)\s*\{[\s\S]*?\(function\s*\((\$?)\)\s*\{/g, '(function ($1) {');
     src = src.replace(/\}\)\)\;\s*\/\/\s*REMOVE_FROM_COMBINED_FILE.*/g, '})($);');
-    src = src.replace(/.*\/\/\s*REMOVE_FROM_COMBINED_FILE.*/g, '');
+    if (!skipLineRemove) {
+        src = src.replace(/.*\/\/\s*REMOVE_FROM_COMBINED_FILE.*/g, '');
+    }
     return src;
 }
 
