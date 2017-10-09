@@ -86,32 +86,45 @@ namespace Infragistics.ScriptCombiner.Models
 			}
 			else
 			{
+
 				this.Themes.Add(this.Theme, new ThemeElement[] { new ThemeFolder("infragistics") });
 				this.Themes.Add("infragistics2012", new ThemeElement[] { new ThemeFolder("infragistics2012") });
-				this.Themes.Add("bootstrap3", new ThemeElement[] {
-					new ThemeFile("bootstrap3/infragistics.theme.css"),
-					new ThemeFile("bootstrap3/infragistics.theme.less"),
-					new ThemeFile("bootstrap3/variables.less"),
-					new ThemeFolder("bootstrap3/_shared-styles"),
-					new ThemeFolder("bootstrap3/images")
-				});
-				this.Themes.Add("bootstrap4", new ThemeElement[] { new ThemeFolder("bootstrap4") });
-				this.Themes.Add("flatly", new ThemeElement[] {
-					new ThemeFolder("bootstrap3/flatly"),
-					new ThemeFolder("bootstrap3/_shared-styles")
-				});
 				this.Themes.Add("ios", new ThemeElement[] { new ThemeFolder("ios") });
 				this.Themes.Add("metro", new ThemeElement[] { new ThemeFolder("metro") });
-				this.Themes.Add("superhero", new ThemeElement[] {
-					new ThemeFolder("bootstrap3/superhero"),
-					new ThemeFolder("bootstrap3/_shared-styles")
-				});
-				this.Themes.Add("yeti", new ThemeElement[] {
-					new ThemeFolder("bootstrap3/yeti"),
-					new ThemeFolder("bootstrap3/_shared-styles")
-				});
+
+				if (this.UserVersion == "17.2") {
+					//different structure in 17.2
+					this.Themes.Add("bootstrap3", new ThemeElement[] { new ThemeFolder("bootstrap3/default") });
+					this.Themes.Add("bootstrap4", new ThemeElement[] { new ThemeFolder("bootstrap4/default") });
+
+					this.Themes.Add("flatly", new ThemeElement[] { new ThemeFolder("bootstrap3/flatly") });
+					this.Themes.Add("superhero", new ThemeElement[] { new ThemeFolder("bootstrap3/superhero") });
+					this.Themes.Add("yeti", new ThemeElement[] { new ThemeFolder("bootstrap3/yeti") });
+				} else {
+					this.Themes.Add("bootstrap3", new ThemeElement[] {
+						new ThemeFile("bootstrap3/infragistics.theme.css"),
+						new ThemeFile("bootstrap3/infragistics.theme.less"),
+						new ThemeFile("bootstrap3/variables.less"),
+						new ThemeFolder("bootstrap3/_shared-styles"),
+						new ThemeFolder("bootstrap3/images")
+					});
+					this.Themes.Add("bootstrap4", new ThemeElement[] { new ThemeFolder("bootstrap4") });
+					this.Themes.Add("flatly", new ThemeElement[] {
+						new ThemeFolder("bootstrap3/flatly"),
+						new ThemeFolder("bootstrap3/_shared-styles")
+					});
+
+					this.Themes.Add("superhero", new ThemeElement[] {
+						new ThemeFolder("bootstrap3/superhero"),
+						new ThemeFolder("bootstrap3/_shared-styles")
+					});
+					this.Themes.Add("yeti", new ThemeElement[] {
+						new ThemeFolder("bootstrap3/yeti"),
+						new ThemeFolder("bootstrap3/_shared-styles")
+					});
+				}
+				this.Themes.Add("none", new ThemeElement[] { });
 			}
-			this.Themes.Add("none", new ThemeElement[] { });
 		}
 		#endregion
 
@@ -217,12 +230,12 @@ namespace Infragistics.ScriptCombiner.Models
 		{
 			string userValue = this.UserValue;
 			this.HttpContext = httpContext;
-			this.InitTheme();
 			this.Locale = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
 			this.AuthSerializedCdnCode = httpContext == null ? null : httpContext.Request.Form["AuthSerializedCdnCode"];
 			if (userValue == null)
 			{
 				this.InitUserVersion();
+				this.InitTheme();
 			}
 			else
 			{
@@ -232,18 +245,26 @@ namespace Infragistics.ScriptCombiner.Models
 				string[] props = userValue.Substring(userValue.LastIndexOf(',') + 1).Split(':');
 				if (props.Length > 4)
 				{
+					if (props[4].Length > 2)
+					{
+						this.UserVersion = props[4];
+					}
+					else if (string.IsNullOrEmpty(this.UserVersion))
+					{
+						this.UserVersion = Utils.GetDefaultVersion();
+					}
+					this.InitTheme();
+
 					if (props[0].Length > 1 && this.Themes.ContainsKey(props[0]))
 						this.Theme = props[0];
 						this.ThemeContent = this.Themes[props[0]];
 					if (this.Locales.ContainsKey(props[1]))
 						this.Locale = props[1];
 					this.IsTrial = props[2].Equals("t");
-					if (props[4].Length > 2)
-						this.UserVersion = props[4];
+
 				}
-				if (string.IsNullOrEmpty(this.UserVersion))
-					this.UserVersion = Utils.GetDefaultVersion();
 			}
+			
 			this.CurrentTrialVersion = new ProductVersion();
 			this.CurrentTrialVersion.VersionNumber = Utils.GetDefaultVersion();
 			this.CurrentTrialVersion.Description = string.Format(Content.Strings.TrialVersion, this.CurrentTrialVersion.VersionNumber);
@@ -425,7 +446,10 @@ namespace Infragistics.ScriptCombiner.Models
 					if (parent.Children == null)
 						parent.Children = new SortedList<string, Widget>();
 					// add child widget
-					parent.Children.Add(name, widget);
+					if (!parent.Children.ContainsKey(name))
+					{
+						parent.Children.Add(name, widget);
+					}
 
 					if (!allWidgets.ContainsKey(name)) {
 						allWidgets.Add(name, widget);

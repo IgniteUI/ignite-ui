@@ -104,7 +104,9 @@ namespace Infragistics.ScriptCombiner.Models
             var amdSignStart = "(function(factory){if(typeof define===\"function\"&&define.amd){define([";
             var amdSignEnd = "(function($){";
             var license = ";(function(factory){if(typeof define===\"function\"&&define.amd){define([\"jquery\"],factory)}else{factory(jQuery)}})(function($){$(document).ready(function(){var wm=$(\"#__ig_wm__\").length>0?$(\"#__ig_wm__\"):$(\"<div id='__ig_wm__'></div>\").appendTo(document.body);wm.css({position:\"fixed\",bottom:0,right:0,zIndex:1e3}).addClass(\"ui-igtrialwatermark\")})});";
-            // M.P. 228723 and 229249 The Trial file infragistics.datachart_verticalcategory.js has a new line before "wm.css({position:"fixed",bottom:0,right:0,zIndex:1e3}).addClass("ui-igtrialwatermark")})})(jQuery);"
+			//License string changed in 17.2.
+			var license2 = ";(function(factory){if(typeof define===\"function\"&&define.amd){define(\"watermark\",[\"jquery\"],factory)}else{factory(jQuery)}})(function($){$(document).ready(function(){var wm=$(\"#__ig_wm__\").length>0?$(\"#__ig_wm__\"):$(\"<div id='__ig_wm__'></div>\").appendTo(document.body);wm.css({position:\"fixed\",bottom:0,right:0,zIndex:1e3}).addClass(\"ui-igtrialwatermark\")})});";
+			// M.P. 228723 and 229249 The Trial file infragistics.datachart_verticalcategory.js has a new line before "wm.css({position:"fixed",bottom:0,right:0,zIndex:1e3}).addClass("ui-igtrialwatermark")})})(jQuery);"
             if (text.Contains(";\nwm.css"))
             {
                 text = text.Replace(";\nwm.css", ";wm.css");
@@ -126,7 +128,7 @@ namespace Infragistics.ScriptCombiner.Models
 					text = text.Substring(0, lastNewLine) + text.Substring(lastNewLine + 1);
 				}
 
-				var newEndIndex = text.IndexOf(license);
+				var newEndIndex = text.IndexOf(license) > 0 ? text.IndexOf(license) : text.IndexOf(license2);
 				var jqueryStr = "(jQuery)";
 				bool hasLicence = newEndIndex >= 0;
 
@@ -195,7 +197,15 @@ namespace Infragistics.ScriptCombiner.Models
 					string sourcePath = System.IO.Path.Combine(resPath, file.FileDest);
 					if (!System.IO.File.Exists(sourcePath))
 					{
-						throw new Exception("Server should have file \"" + sourcePath + "\"");
+						int startInd = file.FileDest.LastIndexOf("/") == -1 ? 0 : file.FileDest.LastIndexOf("/") + 1;
+						var folderName = file.FileDest.Substring(0, startInd - 1);
+						var fileName = file.FileDest.Substring(startInd);
+						var dirs = System.IO.Directory.GetDirectories(pathResources, folderName, System.IO.SearchOption.AllDirectories);
+						if (dirs.Length == 0)
+						{
+							throw new Exception("Server should have directory \"" + sourcePath + "\"");
+						}
+						sourcePath = System.IO.Path.Combine(dirs[0], fileName);
 					}
 					FileUtils.CopyFile(sourcePath, path, theme);
 				}
