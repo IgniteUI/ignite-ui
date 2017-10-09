@@ -2557,7 +2557,7 @@
 		},
 		_onSeriesEditAppointmentClicked: function() {
 			this._openAppointmentDialogForEditing();
-			this._options.currentAppointmentRoot = this._options.currentAppointment.recurrenceRoot();
+			this._options.currentAppointment = this._options.currentAppointment.recurrenceRoot();
 			this._options.$editAppointmentDialog.dialog("close");
 		},
 		_onAppointmentDialogResourcesComboItemsRendered: function (event, ui) {
@@ -2839,13 +2839,7 @@
 				return;
 			}
 
-			// When editing a serie, the whole root should be passed for update
-			// and later the whole root should be passed for endEdit()
 			this.options.dataSource.beginEdit(appointment);
-
-			if (this._options.currentAppointmentRoot !== null) {
-				appointment = appointment.recurrenceRoot();
-			}
 
 			appointment.id(updateAppoinment.id);
 			appointment.start(updateAppoinment.start);
