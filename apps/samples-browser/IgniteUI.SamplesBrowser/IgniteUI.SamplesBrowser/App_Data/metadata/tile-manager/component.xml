@@ -140,5 +140,6 @@ The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for t
     <Sample>leading-tile</Sample>
     <Sample>bind-json</Sample>
     <Sample>item-configurations</Sample>
+    <Sample>custom-size-tiles</Sample>
   </TOC>
 </Component>

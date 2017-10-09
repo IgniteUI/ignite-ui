@@ -74,6 +74,7 @@
     <Sample>column-layout-markup</Sample>
     <Sample>flow-layout</Sample>
     <Sample>grid-layout</Sample>
+    <Sample>grid-layout-custom-size</Sample>
     <Sample>vertical-layout</Sample>
     <Sample>aspnet-mvc-helper</Sample>
   </TOC>
