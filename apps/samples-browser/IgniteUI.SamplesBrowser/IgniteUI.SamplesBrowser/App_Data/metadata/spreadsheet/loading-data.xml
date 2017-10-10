@@ -2,7 +2,7 @@
 <Sample>
 	<LocalizedContent Language="en">
 		<Title>Import Data From Excel File</Title>
-		<Description>Using File API, the Excel file is read into Uint8Array object, which is then passed to the load method exposed by the Excel library. Once the workbook is obtained and igSpreadsheet control is initilized, the workbook is set to be displayed via the control's options.</Description>
+		<Description>Using File API, the Excel file is read into Uint8Array object, which is then passed to the load method exposed by the Excel library. Once the workbook is obtained and igSpreadsheet control is initilized, the workbook is set to be displayed via the control's options. Then you can edit the spreadsheet content and save it back to excel file.</Description>
 		<ShortDescription>This sample demonstrates how to load an Excel file and display it via igSpreadsheet control.</ShortDescription>
 		<HelpTopics>
 			<HelpTopic Title="igSpreadsheet Overview" TopicName="igspreadsheet-overview" />

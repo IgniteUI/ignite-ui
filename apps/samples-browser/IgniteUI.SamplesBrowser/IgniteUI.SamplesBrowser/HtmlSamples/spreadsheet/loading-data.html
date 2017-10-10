@@ -17,6 +17,9 @@
 	<script src="../../igniteui/js/infragistics.excel-bundled.js"></script>
 	<script src="../../igniteui/js/infragistics.spreadsheet-bundled.js"></script>
 
+	<!-- saving worksheet -->
+	<script src="https://www.igniteui.com/js/external/FileSaver.js"></script>
+
 	<style>
         .ui-igspreadsheet .ui-menu-item {
             white-space:nowrap;
@@ -42,7 +45,8 @@
 
         .spreadsheet-sample-btn
         {
-            position:relative;
+			position: relative;
+			float: left;
             max-width: 200px;
             padding: 8px;
             background: #fff;
@@ -52,7 +56,6 @@
             font-size: 12px;
             text-transform: uppercase;
             margin:15px 15px 15px 0;
-            cursor:pointer;
             border:1px solid #ccc;
             overflow:hidden;
         }
@@ -72,10 +75,35 @@
             z-index: 1;
         }
 
-        .spreadsheet-sample-btn label {
-            cursor: pointer;
-            position:relative;
-        }
+		.clear {
+			clear: both;
+		}
+
+		#saveWorkbookBtn {
+			padding: 7px;
+		}
+
+		.editing-controls-container {
+			position: relative;
+			min-width: 200px;
+			float: left;
+			margin: 15px;
+		}
+
+			.editing-controls-container #enableEditing {
+				margin-right: 6px;
+				border-radius: 3px;
+				position: absolute;
+				left: 0;
+				top: 10px;
+			}
+
+		.label-editing {
+			display:inline-block;
+			position: absolute;
+			left: 23px;
+			top: 15px;
+		}
 
 	</style>
 </head>
@@ -85,24 +113,46 @@
 		<ol>
 			<li>$$(Download_file) <a href="../../HtmlSamples/javascript-excel-library/report.xlsx" download>$$(Sample_file)</a></li>
 			<li>$$(Select_excel_file)</li>
+			<li>$$(Edit_excel_content)</li>
+			<li>$$(Download_excel_file)</li>
 		</ol>
         <div class="spreadsheet-sample-btn">
             <input type="file" id="input" accept="application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
-            <span>
-                $$(Choose_file)
-            </span>
+            <span> $$(Choose_file) </span>
         </div>
+		<div>
+			<input class="spreadsheet-sample-btn" id="saveWorkbookBtn" type="button" value="$$(Save_Workbook)" onclick="saveWorkbook()">
+		</div>
+		<div class="editing-controls-container">
+			<span for="enableEditing" class="show-row-text">
+				<div id="enableEditing"></div>
+				<span class="label-editing">$$(Enable_Editing)</span>
+			</span>
+		</div>
+		<div class="clear"></div>
 		
 		<div id="result"></div>
 		<div id="spreadsheet"></div>
 	</div>
 	<script>
-		$( function () {
+		$(function () {
+			var editingEnabled = true;
 			$("#spreadsheet").igSpreadsheet({
 				height: "600",
 				width: "100%",
-				isFormulaBarVisible: true
+				isFormulaBarVisible: true,
+				editModeEntering: function (e, args) {
+					return editingEnabled;
+				}
 			});
+
+			$("#enableEditing").igCheckboxEditor({
+				checked: true,
+				valueChanged: function (evt, ui) {
+					editingEnabled = ui.newState;
+				}
+			});
+
 			//Check for Browser's - File API support
 			if (window.FileReader) {
 				$("#input").on("change", function () {
@@ -146,6 +196,16 @@
 				$("#spreadsheet").igSpreadsheet("option", "workbook", workbook);
 			}
 		}
+
+		function saveWorkbook(workbook, name) {
+			$("#spreadsheet").igSpreadsheet("option", "workbook")
+				.save({ type: 'blob' }, function (data) {
+					saveAs(data, name);
+				}, function (error) {
+					alert('Error exporting: : ' + error);
+				});
+		}
+
 	</script>
 </body>
 </html>
