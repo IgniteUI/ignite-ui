@@ -142,9 +142,9 @@
 		var njsonp5 = new $.ig.JSONPDataSource({ dataSource: url, responseDataKey: "d.results" });
 		var njsonp6 = new $.ig.JSONPDataSource({ dataSource: url, responseDataKey: "d.results" });
 		var data = [
-					{ "ID": 1, "Name": "John Smith", "Age": 45 },
-					{ "ID": 2, "Name": "Mary Johnson", "Age": 32 },
-					{ "ID": 3, "Name": "Bob Ferguson", "Age": 27 }
+			{ "ID": 1, "Name": "John Smith", "Age": 45 },
+			{ "ID": 2, "Name": "Mary Johnson", "Age": 32 },
+			{ "ID": 3, "Name": "Bob Ferguson", "Age": 27 }
 		];
 
 		function renderingFiredFn() { renderingFired = true; }
@@ -904,14 +904,14 @@
 						];
 						$("#mappedGrid").igGrid({
 							columns: [
-							{ headerText: "", key: "ID", dataType: "number", width: "200px" },
-							{ headerText: "Name", key: "Name", dataType: "string", width: "200px" },
-							{ headerText: "Description", key: "Description", dataType: "string", width: "200px" },
-							{
-								headerText: "Category", key: "Category", dataType: "object", width: "200px", mapper: function (record) {
-									return record.Category.Name;
+								{ headerText: "", key: "ID", dataType: "number", width: "200px" },
+								{ headerText: "Name", key: "Name", dataType: "string", width: "200px" },
+								{ headerText: "Description", key: "Description", dataType: "string", width: "200px" },
+								{
+									headerText: "Category", key: "Category", dataType: "object", width: "200px", mapper: function (record) {
+										return record.Category.Name;
+									}
 								}
-							}
 							],
 							autoGenerateColumns: false,
 							dataSource: northwindProductsJSON
@@ -1276,11 +1276,11 @@
 							autoGenerateColumns: false,
 							defaultColumnWidth: '150px',
 							columns: [
-									{ headerText: "Product ID", key: "ID", dataType: "number" },
-									{ headerText: "Product Name", key: "ProductName" },
-									{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
-									{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
-									{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
+								{ headerText: "Product ID", key: "ID", dataType: "number" },
+								{ headerText: "Product Name", key: "ProductName" },
+								{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+								{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
+								{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
 							],
 
 							dataSource: njsonp,
@@ -1338,15 +1338,15 @@
 							autoGenerateColumns: false,
 							defaultColumnWidth: '150px',
 							columns: [
-									{ headerText: "Product ID", key: "ID", dataType: "number" },
-									{ headerText: "Product Name", key: "ProductName", dataType: "string" },
-									{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
-									{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
-									{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" },
-									{
-										headerText: "Date", key: "Date", dataType: "date", unbound: true, format: "date",
-										unboundValues: [new Date("4/24/2012"), new Date("8/24/2012"), new Date("6/24/2012"), new Date("7/24/2012"), new Date("9/24/2012"), new Date("10/24/2012"), new Date("11/24/2012")]
-									},
+								{ headerText: "Product ID", key: "ID", dataType: "number" },
+								{ headerText: "Product Name", key: "ProductName", dataType: "string" },
+								{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+								{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
+								{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" },
+								{
+									headerText: "Date", key: "Date", dataType: "date", unbound: true, format: "date",
+									unboundValues: [new Date("4/24/2012"), new Date("8/24/2012"), new Date("6/24/2012"), new Date("7/24/2012"), new Date("9/24/2012"), new Date("10/24/2012"), new Date("11/24/2012")]
+								},
 							],
 							features: [
 								{
@@ -1374,11 +1374,11 @@
 							autoGenerateColumns: false,
 							defaultColumnWidth: '150px',
 							columns: [
-									{ headerText: "Product ID", key: "ID", dataType: "number" },
-									{ headerText: "Product Name", key: "ProductName" },
-									{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
-									{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
-									{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
+								{ headerText: "Product ID", key: "ID", dataType: "number" },
+								{ headerText: "Product Name", key: "ProductName" },
+								{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+								{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
+								{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
 							],
 
 							dataSource: njsonp3,
@@ -1401,11 +1401,11 @@
 							autoGenerateColumns: false,
 							defaultColumnWidth: '150px',
 							columns: [
-									{ headerText: "Product ID", key: "ID", dataType: "number" },
-									{ headerText: "Product Name", key: "ProductName" },
-									{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
-									{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
-									{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
+								{ headerText: "Product ID", key: "ID", dataType: "number" },
+								{ headerText: "Product Name", key: "ProductName" },
+								{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+								{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
+								{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
 							],
 
 							dataSource: njsonp4,
@@ -1433,11 +1433,11 @@
 							autoGenerateColumns: false,
 							defaultColumnWidth: '150px',
 							columns: [
-									{ headerText: "Product ID", key: "ID", dataType: "number" },
-									{ headerText: "Product Name", key: "ProductName" },
-									{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
-									{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
-									{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
+								{ headerText: "Product ID", key: "ID", dataType: "number" },
+								{ headerText: "Product Name", key: "ProductName" },
+								{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+								{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
+								{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
 							],
 
 							dataSource: njsonp5,
@@ -1466,15 +1466,15 @@
 							autoGenerateColumns: false,
 							defaultColumnWidth: '150px',
 							columns: [
-									{ headerText: "Product ID", key: "ID", dataType: "number" },
-									{
-										headerText: "Product Name", key: "ProductName", formatter: function (val) {
-											return val;
-										}
-									},
-									{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
-									{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
-									{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
+								{ headerText: "Product ID", key: "ID", dataType: "number" },
+								{
+									headerText: "Product Name", key: "ProductName", formatter: function (val) {
+										return val;
+									}
+								},
+								{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+								{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
+								{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
 							],
 
 							dataSource: grid6TestData,
@@ -2620,11 +2620,11 @@
 				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
 
 				initMRLGrid(sourceData, [
-				{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 2, columnIndex: 0, width: "200px" },
-				{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, width: "300px", colSpan: 2 },
-				{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 0, columnIndex: 0, colSpan: 4 },
-				{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
-				{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 1, colSpan: 3, width: "300px" }
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 2, columnIndex: 0, width: "200px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, width: "300px", colSpan: 2 },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 0, columnIndex: 0, colSpan: 4 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 1, colSpan: 3, width: "300px" }
 				]);
 
 				expectedColGroups(["200px", "100px", "100px", "100px"]);
@@ -2652,7 +2652,7 @@
 
 			test(mrlTestId_5, function () {
 				initMRLGrid(sourceData, [
-				{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "200px" },
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "200px" },
 					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 3 },
 					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 2, columnIndex: 3 },
 					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 0, colSpan: 3 },
@@ -2686,13 +2686,13 @@
 				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
 
 				initMRLGrid(sourceData, [
-				{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
-				{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 3, width: 900 },
-				{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 2, columnIndex: 3 },
-				{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 0, colSpan: 3, width: 900 },
-				{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 2, columnIndex: 1, colSpan: 2 },
-				{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 1, columnIndex: 3 },
-				{ headerText: "Unbound", key: "Unbound", unbound: true, rowIndex: 2, columnIndex: 0 }
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 3, width: 900 },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 2, columnIndex: 3 },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 0, colSpan: 3, width: 900 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 2, columnIndex: 1, colSpan: 2 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 1, columnIndex: 3 },
+					{ headerText: "Unbound", key: "Unbound", unbound: true, rowIndex: 2, columnIndex: 0 }
 				]);
 
 				expectedColGroups(["300px", "300px", "300px", "300px"]);
@@ -3049,8 +3049,8 @@
 
 				//with cell with multi-column span
 				ok($($("#grid-mrl").igGrid("cellAt", 1, 0)).text() === $($("#grid-mrl").igGrid("cellAt", 2, 0)).text()
-				&& $($("#grid-mrl").igGrid("cellAt", 2, 0)).text() === $($("#grid-mrl").igGrid("cellAt", 3, 0)).text()
-				&& $($("#grid-mrl").igGrid("cellAt", 3, 0)).text() === $($("#grid-mrl").igGrid("cellAt", 4, 0)).text(), "The results at row index 0 and col index 1, 2, 3 and 4 should point to the same cell with colSpan=4");
+					&& $($("#grid-mrl").igGrid("cellAt", 2, 0)).text() === $($("#grid-mrl").igGrid("cellAt", 3, 0)).text()
+					&& $($("#grid-mrl").igGrid("cellAt", 3, 0)).text() === $($("#grid-mrl").igGrid("cellAt", 4, 0)).text(), "The results at row index 0 and col index 1, 2, 3 and 4 should point to the same cell with colSpan=4");
 
 				//with cell with multi-row span
 				ok($($("#grid-mrl").igGrid("cellAt", 4, 1)).text() === $($("#grid-mrl").igGrid("cellAt", 4, 2)).text(), "The results at colIndex 4 and row index 1 and 2  should point to the same cell with rowSpan=2");
@@ -3166,13 +3166,13 @@
 					start();
 				}, 200);
 			});
-			
+
 			//bug 240812
 			test("igGrid multi-row layout should throw an exception when column is set as hidden", function () {
 				var errorCount = 0;
 				try {
 					initMRLGrid(sourceData, [
-						{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, hidden:true },
+						{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, hidden: true },
 						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0 },
 						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 1, colSpan: 2 },
 						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1 },
@@ -3180,7 +3180,7 @@
 						{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 0, columnIndex: 3, rowSpan: 2 }
 					]);
 				} catch (e) {
-					errorCount ++;
+					errorCount++;
 					equal(e.message, $.ig.locale.en.Grid.multiRowLayoutHidingNotSupported, "Error message should be correct.");
 				}
 				equal(errorCount, 1, "Error should be thrown for unsupported scenario.");
@@ -3367,9 +3367,9 @@
 					{ headerText: "ID", key: "ProductID", dataType: "number" },
 					{
 						headerText: "Product Information", key: "ProductInfo", group: [
-						  { headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
-						  { headerText: "Product Description", key: "ProductDescription", dataType: "number" },
-						  { headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+							{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+							{ headerText: "Product Description", key: "ProductDescription", dataType: "number" },
+							{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
 						]
 					},
 					{ headerText: "Date Added", key: "DateAdded", dataType: "date" }
@@ -3687,13 +3687,13 @@
 			test("Change height runtime in grid with fixed virtualization where autoAdjustHeight=true", function () {
 				var options = {
 					dataSource: [{ id: 1, "Name": "John Smith", "Age": 45 }, { id: 2, "Name": "Mary Johnson", "Age": 32 }, { id: 3, "Name": "Bob Ferguson", "Age": 27 },
-								{ id: 4, "Name": "John Smith", "Age": 45 }, { id: 5, "Name": "Mary Johnson", "Age": 32 }, { id: 6, "Name": "Bob Ferguson", "Age": 27 }, { id: 7, "Name": "John Smith", "Age": 45 },
-								{ id: 8, "Name": "Mary Johnson", "Age": 32 }, { id: 9, "Name": "Bob Ferguson", "Age": 27 }],
+					{ id: 4, "Name": "John Smith", "Age": 45 }, { id: 5, "Name": "Mary Johnson", "Age": 32 }, { id: 6, "Name": "Bob Ferguson", "Age": 27 }, { id: 7, "Name": "John Smith", "Age": 45 },
+					{ id: 8, "Name": "Mary Johnson", "Age": 32 }, { id: 9, "Name": "Bob Ferguson", "Age": 27 }],
 					primaryKey: "id",
 					columns: [
 						{ key: "id", width: "50px" },
 						{ key: "Name", width: "200px" },
-					  { key: "Age", width: "200px" }
+						{ key: "Age", width: "200px" }
 					],
 					height: "200px",
 					width: "500px",
@@ -3720,13 +3720,13 @@
 			test("Change height runtime in grid with continuous virtualization where autoAdjustHeight=true", function () {
 				var options = {
 					dataSource: [{ id: 1, "Name": "John Smith", "Age": 45 }, { id: 2, "Name": "Mary Johnson", "Age": 32 }, { id: 3, "Name": "Bob Ferguson", "Age": 27 },
-								{ id: 4, "Name": "John Smith", "Age": 45 }, { id: 5, "Name": "Mary Johnson", "Age": 32 }, { id: 6, "Name": "Bob Ferguson", "Age": 27 }, { id: 7, "Name": "John Smith", "Age": 45 },
-								{ id: 8, "Name": "Mary Johnson", "Age": 32 }, { id: 9, "Name": "Bob Ferguson", "Age": 27 }],
+					{ id: 4, "Name": "John Smith", "Age": 45 }, { id: 5, "Name": "Mary Johnson", "Age": 32 }, { id: 6, "Name": "Bob Ferguson", "Age": 27 }, { id: 7, "Name": "John Smith", "Age": 45 },
+					{ id: 8, "Name": "Mary Johnson", "Age": 32 }, { id: 9, "Name": "Bob Ferguson", "Age": 27 }],
 					primaryKey: "id",
 					columns: [
 						{ key: "id", width: "50px" },
 						{ key: "Name", width: "200px" },
-					  { key: "Age", width: "200px" }
+						{ key: "Age", width: "200px" }
 					],
 					height: "200px",
 					width: "500px",
@@ -4463,27 +4463,31 @@
 			//bug 241003
 			test("Test hiding Multi-Column Header with igGrid.hideColumn API", function () {
 				var gridColumnHeaderTextsEqual = function (gridId, fixedHeaders, expectedHeaderTexts, message) {
-					var gridHeaderTexts = 
-					getGridHeaders(gridId, fixedHeaders)
-					.map(function (index, th) {
-						return $(th).find("span.ui-iggrid-headertext").text();
-					})
-					.get();
-		
+					var gridHeaderTexts =
+						getGridHeaders(gridId, fixedHeaders)
+							.map(function (index, th) {
+								return $(th).find("span.ui-iggrid-headertext").text();
+							})
+							.get();
+
 					deepEqual(gridHeaderTexts, expectedHeaderTexts, message);
 				}
 				var grid = $("<table id='grid_241003'></table>").appendTo($("#testbed"));
-				var columns = [{headerText: "North America", key: "NA", type: "string", group: [
+				var columns = [{
+					headerText: "North America", key: "NA", type: "string", group: [
 						{ headerText: "United States", key: "US", dataType: "string" },
 						{ headerText: "Canada", key: "CA", dataType: "string" },
 						{ headerText: "Mexico", key: "MX", dataType: "string" }
-					]},
-					{headerText: "Europe", key: "EU", type: "string", group: [
+					]
+				},
+				{
+					headerText: "Europe", key: "EU", type: "string", group: [
 						{ headerText: "UK", key: "UK", dataType: "string" },
 						{ headerText: "Germany", key: "GE", dataType: "string" },
 						{ headerText: "France", key: "FR", dataType: "string" },
 						{ headerText: "Spain", key: "SP", dataType: "string" }
-					]}
+					]
+				}
 				];
 				grid.igGrid({
 					width: "500px",
@@ -4491,7 +4495,7 @@
 					columns: columns,
 					dataSource: [],
 					defaultColumnWidth: "100px",
-					features: [{name: "MultiColumnHeaders"}]
+					features: [{ name: "MultiColumnHeaders" }]
 				});
 				stop();
 				$(grid).igGrid("hideColumn", "NA", function (columns, isHidden) {
@@ -4503,17 +4507,17 @@
 					equal(columns[1].key, "CA", "Checks the correct column is hidden");
 					equal(columns[2].key, "MX", "Checks the correct column is hidden");
 
-				gridColumnHeaderTextsEqual(
-					"grid_241003", 
-					true, 
-					[
-						"Europe", 
-						"UK", 
-						"Germany",
-						"France",
-						"Spain"
-					],
-					"Check headers.");
+					gridColumnHeaderTextsEqual(
+						"grid_241003",
+						true,
+						[
+							"Europe",
+							"UK",
+							"Germany",
+							"France",
+							"Spain"
+						],
+						"Check headers.");
 				});
 				stop();
 				$(grid).igGrid("showColumn", "NA", function (columns, isHidden) {
@@ -4526,20 +4530,20 @@
 					equal(columns[2].key, "MX", "Checks the correct column is hidden");
 
 					gridColumnHeaderTextsEqual(
-					"grid_241003", 
-					true, 
-					[
-						"North America",
-						"Europe",
-						"United States",
-						"Canada",
-						"Mexico",
-						"UK",
-						"Germany",
-						"France",
-						"Spain"
-					],
-					"Check headers.");
+						"grid_241003",
+						true,
+						[
+							"North America",
+							"Europe",
+							"United States",
+							"Canada",
+							"Mexico",
+							"UK",
+							"Germany",
+							"France",
+							"Spain"
+						],
+						"Check headers.");
 				});
 			});
 
@@ -4555,16 +4559,16 @@
 				$.mockjax({
 					url: 'remoteData',
 					dataType: 'json',
-					responseText:JSON.stringify(ds)
+					responseText: JSON.stringify(ds)
 				});
 				stop();
 				grid.igGrid({
 					dataSource: "remoteData",
 					autoGenerateColumns: true,
 					columns: [
-							{ headerText: "ProductID", key: "ProductID", dataType: "number" },
-							{ headerText: "UnitsInStock", key: "UnitsInStock", dataType: "number" }
-						],
+						{ headerText: "ProductID", key: "ProductID", dataType: "number" },
+						{ headerText: "UnitsInStock", key: "UnitsInStock", dataType: "number" }
+					],
 					dataRendered: function () {
 						start();
 						// additional autogenerated columns should also be added in the schema after remote data is retrieved.
@@ -4578,7 +4582,7 @@
 						//the defined column types should be applied to the schema.
 						for (var i = 0; i < cols.length; i++) {
 							var col = cols[i];
-							equal( $.type(dataObj[col.key]), col.dataType, "Verify data type is correct.");
+							equal($.type(dataObj[col.key]), col.dataType, "Verify data type is correct.");
 						}
 						grid.igGrid("destroy").remove();
 					}
@@ -4588,11 +4592,11 @@
 
 			function getGridHeaders(gridId, fixedHeaders, columnIndex) {
 				return getGridHeaderTable(gridId, fixedHeaders)
-				.children("thead")
-				.children("tr")
-				.not("[data-skip=true]")
-				.children("th:visible")
-				.not("[data-skip=true]");
+					.children("thead")
+					.children("tr")
+					.not("[data-skip=true]")
+					.children("th:visible")
+					.not("[data-skip=true]");
 			}
 			function getGridHeaderTable(gridId, fixedHeaders) {
 				var headerTableId = fixedHeaders ? gridId + "_headers" : gridId;
