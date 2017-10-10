@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igScheduler" version="17.2.20172.23">
+<widget name="ui.igScheduler" version="17.2.20172.36">
   <overview>
     <en>
       <description>
@@ -181,7 +181,7 @@
     <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
-    <dependency>infragistics.scheduler.core.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.scheduler.core.js</dependency>
     <dependency>infragistics.ui.shared.js</dependency>
     <dependency>infragistics.ui.popover.js</dependency>
@@ -255,6 +255,32 @@
                 $(".selector").igScheduler("option", "appointmentDialogSuppress", true);
                  ]]></codeSamples>
     </option>
+	<option name="dataSource" type="object" defValue="null">
+      <description>
+        <en>Gets/Sets dataSource of type $.ig.scheduler.ScheduleListDataSource.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScheduler({
+					dataSource : ds
+				});
+
+				//Get
+				var ds = $(".selector").igScheduler("option", "dataSource");
+
+				This code will return the appointments which are of type [$.ig.DataSource](ig.datasource)
+				var appointmentItemsSource = ds.appointmentItemsSource();
+
+				This code will return the resources which are array of objects
+				var appointmentItemsSource = ds.resourceItemsSource();
+
+				//Set
+				$(".selector").igScheduler("option", "dataSource", ds);
+				 ]]></codeSamples>
+    </option>
     <option name="height" type="enumeration" defValue="100%">
       <choices>
         <type name="string">
@@ -288,6 +314,42 @@
 				//Get
 				var height = $(".selector").igScheduler("option", "height");
 				 ]]></codeSamples>
+    </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igScheduler({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igScheduler("option", "language");
+
+				// Set
+				$(".selector").igScheduler("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igScheduler({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igScheduler("option", "locale");
+
+				// Set
+				$(".selector").igScheduler("option", "locale", {});
+			 ]]></codeSamples>
     </option>
     <option name="monthViewSettings" type="object" defValue="{}">
       <description>
@@ -535,6 +597,24 @@
                      ]]></codeSamples>
         </option>
       </children>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScheduler({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igScheduler("option", "regional");
+				// Set
+				$(".selector").igScheduler("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="selectedDate" type="bool" defValue="true">
       <description>
@@ -1541,6 +1621,170 @@
 				});
 			 ]]></codeSamples>
     </event>
+	<event name="dayChanged" cancel="false">
+      <description>
+        <en>Fired after day is changed when using previous and next buttons (fired only in Day View).</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the scheduler.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+            <argument name="newSelectedDate">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to newly selected date.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igschedulerdaychanged", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the selected date.
+					ui.newSelectedDate;
+				});
+
+				//Initialize
+				$(".selector").igScheduler({
+					dayChanged: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="dayChanging" cancel="true">
+      <description>
+        <en>Fired before changing the day begins, when using previous and next buttons (fired only in Day View).</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the scheduler.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+            <argument name="newSelectedDate">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to newly selected date.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+            <argument name="currentSelectedDate">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the currently selected date.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igschedulerdaychanging", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the new selected date.
+					ui.newSelectedDate;
+					//return reference to the currently selected date.
+					ui.currentSelectedDate;
+				});
+
+				//Initialize
+				$(".selector").igScheduler({
+					dayChanging: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
     <event name="daySelected" cancel="false">
       <description>
         <en>Fired when a day is selected from the datepicker calendar.</en>
@@ -2010,6 +2254,170 @@
 				});
 			 ]]></codeSamples>
     </event>
+	<event name="weekChanged" cancel="false">
+      <description>
+        <en>Fired after week is changed when using previous and next buttons (fired only in Week View).</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the scheduler.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+            <argument name="newSelectedDate">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to newly selected date.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igschedulerweekchanged", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the selected date.
+					ui.newSelectedDate;
+				});
+
+				//Initialize
+				$(".selector").igScheduler({
+					weekChanged: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="weekChanging" cancel="true">
+      <description>
+        <en>Fired before changing the week begins, when using previous and next buttons (fired only in Week View).</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the scheduler.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+            <argument name="newSelectedDate">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to newly selected date.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+            <argument name="currentSelectedDate">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the currently selected date.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igschedulerweekchanging", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the new selected date.
+					ui.newSelectedDate;
+					//return reference to the currently selected date.
+					ui.currentSelectedDate;
+				});
+
+				//Initialize
+				$(".selector").igScheduler({
+					weekChanging: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
   </events>
   <classes>
     <class name="agendaTabIcon" value="ui-icon ui-icon-note">
@@ -2120,6 +2528,12 @@
       <en>Class applied to the day popover create button. Default value is 'ui-igscheduler-day-popover-create-button'.</en>
       <ja>日ポップオーバーの [作成] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-day-popover-create-button' です。</ja>
     </class>
+	<class name="dayTabIcon" value="ui-icon ui-icon-day">
+      <en>Class applied to the day view tab icon. Default value is 'ui-icon ui-icon-day'.</en>
+      <ja>
+        <br />
+      </ja>
+    </class>
     <class name="deleteAppointmentDialogActions" value="ui-igscheduler-delete-appointment-dialog-actions">
       <en>Class applied to the delete appointment dialog actions. Default value is 'ui-igscheduler-delete-appointment-dialog-actions'.</en>
       <ja>予定の削除ダイアログの操作に適用されるクラス。デフォルト値は 'ui-igscheduler-delete-appointment-dialog-actions' です。</ja>
@@ -2204,8 +2618,44 @@
       <en>Class applied to the today button icon. Default value is 'ui-icon ui-icon-calendar-day'.</en>
       <ja>[今日] ボタン アイコンに適用されるクラス。デフォルト値は 'ui-icon ui-icon-calendar-day' です。</ja>
     </class>
+	<class name="weekTabIcon" value="ui-icon ui-icon-week">
+      <en>Class applied to the week view tab icon. Default value is 'ui-icon ui-icon-week'.</en>
+      <ja>
+        <br />
+      </ja>
+    </class>
   </classes>
   <methods>
+    <method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="createAppointment">
       <description>
         <en>Creates a new appointment and renders it to the scheduler.</en>

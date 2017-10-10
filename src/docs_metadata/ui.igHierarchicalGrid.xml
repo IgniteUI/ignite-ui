@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igHierarchicalGrid" version="17.2.20172.23">
+<widget name="ui.igHierarchicalGrid" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -249,6 +249,7 @@
     <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
     <dependency>infragistics.ui.shared.js</dependency>
     <dependency>infragistics.util.js</dependency>
@@ -541,9 +542,9 @@
 			 ]]>
       </codeSamples>
     </option>
-    <option name="collapseTooltip" type="string" defValue="">
+    <option name="collapseTooltip" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies the default tooltip applied to an expand column cell, that is currently expanded.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the default tooltip applied to an expand column cell, that is currently expanded. Use option <![CDATA[<a href="ui.ighierarchicalgrid#options:locale.collapseTooltip" target="_blank">locale.collapseTooltip</a>]]>.</en>
         <ja>現在展開されている、展開列のセルに適用されるデフォルトのツールチップを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -1621,9 +1622,9 @@
         }); 
         ]]></codeSamples>
     </option>
-    <option name="expandTooltip" type="string" defValue="">
+    <option name="expandTooltip" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies the default tooltip applied to an expand column cell, that is currently collapsed.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the default tooltip applied to an expand column cell, that is currently collapsed. Use option <![CDATA[<a href="ui.ighierarchicalgrid#options:locale.expandTooltip" target="_blank">locale.columnChooserCaptionText</a>]]>.</en>
         <ja>現在折り畳まれている、展開列のセルに適用されるデフォルトのツールチップを指定します。</ja>
       </description>
       <codeSamples><![CDATA[         
@@ -1843,6 +1844,80 @@
 			 ]]>
       </codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igHierarchicalGrid({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igHierarchicalGrid("option", "language");
+
+				// Set
+				$(".selector").igHierarchicalGrid("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="{}">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="collapseTooltip" type="string" defValue="">
+          <description>
+            <en>Specifies the default tooltip applied to an expand column cell, that is currently expanded.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igHierarchicalGrid({
+					locale: {
+						collapseTooltip: "Collapse"
+					}
+				});
+
+				//	Get
+				var text = $(".selector").igHierarchicalGrid("option", "locale").collapseTooltip;
+
+				//	Set
+				$(".selector").igHierarchicalGrid("option", "locale", { collapseTooltip: "Collapse" });
+				 ]]></codeSamples>
+        </option>
+        <option name="expandTooltip" type="string" defValue="">
+          <description>
+            <en>Specifies the default tooltip applied to an expand column cell, that is currently collapsed.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igHierarchicalGrid({
+					locale: {
+						expandTooltip: "Expand"
+					}
+				});
+
+				//	Get
+				var text = $(".selector").igHierarchicalGrid("option", "locale").expandTooltip;
+
+				//	Set
+				$(".selector").igHierarchicalGrid("option", "locale", { expandTooltip: "Expand" });
+				 ]]></codeSamples>
+        </option>
+      </children>
+    </option>
     <option name="localSchemaTransform" type="bool" defValue="true" inherited="true">
       <description>
         <en>If this option is set to false, the data to which the grid is bound will be used "as is" with no additional transformations based on <![CDATA[<a href="ui.ighierarchicalgrid#options:columns" target="_blank">columns</a>]]> defined. Otherwise only the subset of data properties used in the <![CDATA[<a href="ui.ighierarchicalgrid#options:columns" target="_blank">columns</a>]]> defined will be extracted in a new object and used.</en>
@@ -1939,6 +2014,24 @@
 				var key = $(".selector").igHierarchicalGrid("option", "primaryKey");
 			 ]]>
       </codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igHierarchicalGrid({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igHierarchicalGrid("option", "regional");
+				// Set
+				$(".selector").igHierarchicalGrid("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="renderCheckboxes" type="bool" defValue="false" inherited="true">
       <description>
@@ -5004,6 +5097,46 @@
         <en>.</en>
         <ja>				.</ja>
       </returns>
+    </method>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeRegional">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="collapse">
       <description>

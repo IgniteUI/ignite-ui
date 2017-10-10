@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridUpdating" version="17.2.20172.23">
+<widget name="ui.igGridUpdating" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -151,6 +151,7 @@
   <dependencies>
     <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui-1.9.0.js</dependency>
+	<dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.ui.grid.framework.js</dependency>
     <dependency>infragistics.ui.grid.shared.js</dependency>
     <dependency>infragistics.ui.editors.js</dependency>
@@ -162,9 +163,9 @@
     <dependency>infragistics.util.js</dependency>
   </dependencies>
   <options>
-    <option name="addRowLabel" type="string" defValue="null">
+    <option name="addRowLabel" type="string" defValue="null" removed="true">
       <description>
-        <en>Specifies the label for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowLabel is used.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the label for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowLabel is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.addRowLabel" target="_blank">locale.addRowLabel</a>]]>.</en>
         <ja>新規行追加ボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.addRowLabel が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -185,9 +186,9 @@
 				$("#grid").igGridUpdating("option", "addRowLabel", "Add a row here");
 			 ]]></codeSamples>
     </option>
-    <option name="addRowTooltip" type="string" defValue="null">
+    <option name="addRowTooltip" type="string" defValue="null" removed="true">
       <description>
-        <en>Specifies the title for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowTooltip is used.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the title for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowTooltip is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.addRowTooltip" target="_blank">locale.addRowTooltip</a>]]>.</en>
         <ja>新規行追加ボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.addRowTooltip が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -208,9 +209,9 @@
 				$("#grid").igGridUpdating("option", "addRowTooltip", "Add a row here");
 			 ]]></codeSamples>
     </option>
-    <option name="cancelLabel" type="string" defValue="null">
+    <option name="cancelLabel" type="string" defValue="null" removed="true">
       <description>
-        <en>Specifies the label for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelLabel is used.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the label for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelLabel is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.cancelLabel" target="_blank">locale.cancelLabel</a>]]>.</en>
         <ja>編集のキャンセルボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.cancelLabel が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -231,9 +232,9 @@
 				$("#grid").igGridUpdating("option", "cancelLabel", "Click to cancel");
 			 ]]></codeSamples>
     </option>
-    <option name="cancelTooltip" type="string" defValue="null">
+    <option name="cancelTooltip" type="string" defValue="null" removed="true">
       <description>
-        <en>Specifies the title for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelTooltip is used.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the title for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelTooltip is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.cancelTooltip" target="_blank">locale.cancelTooltip</a>]]>.</en>
         <ja>編集のキャンセルボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.cancelTooltip が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -638,9 +639,9 @@
         </option>
       </children>
     </option>
-    <option name="deleteRowLabel" type="string" defValue="null">
+    <option name="deleteRowLabel" type="string" defValue="null" removed="true">
       <description>
-        <en>Specifies the label for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowLabel is used.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the label for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowLabel is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.deleteRowLabel" target="_blank">locale.deleteRowLabel</a>]]>.</en>
         <ja>行の削除ボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.deleteRowLabel が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -661,9 +662,9 @@
 				$("#grid").igGridUpdating("option", "deleteRowLabel", "Delete this row");
 			 ]]></codeSamples>
     </option>
-    <option name="deleteRowTooltip" type="string" defValue="null">
+    <option name="deleteRowTooltip" type="string" defValue="null" removed="true">
       <description>
-        <en>Specifies the title for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowTooltip is used.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the title for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowTooltip is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.deleteRowTooltip" target="_blank">locale.deleteRowTooltip</a>]]>.</en>
         <ja>行の削除ボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.deleteRowTooltip が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -707,9 +708,9 @@
 				var dialogWidget = $(".selector").igGridUpdating("option", "dialogWidget");
 			 ]]></codeSamples>
     </option>
-    <option name="doneLabel" type="string" defValue="null">
+    <option name="doneLabel" type="string" defValue="null" removed="true">
       <description>
-        <en>Specifies the label for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneLabel is used.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the label for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneLabel is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.doneLabel" target="_blank">locale.doneLabel</a>]]>.</en>
         <ja>編集の完了ボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.doneLabel が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -730,9 +731,9 @@
 				$("#grid").igGridUpdating("option", "doneLabel", "Fine");
 			 ]]></codeSamples>
     </option>
-    <option name="doneTooltip" type="string" defValue="null">
+    <option name="doneTooltip" type="string" defValue="null" removed="true">
       <description>
-        <en>Specifies the title for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneTooltip is used.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the title for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneTooltip is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.doneTooltip" target="_blank">locale.doneTooltip</a>]]>.</en>
         <ja>編集の完了ボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.doneTooltip が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -922,6 +923,234 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+	<option name="locale" type="object" defValue="{}">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="addRowLabel" type="string" defValue="">
+          <description>
+            <en>Specifies the label for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowLabel is used.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									addRowLabel: "Add a row here"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").igGridUpdating("option", "locale").addRowLabel;
+
+					//Set
+					$("#grid").igGridUpdating("option", "locale", { "addRowLabel": "Add a row here" });
+				 ]]></codeSamples>
+        </option>
+        <option name="addRowTooltip" type="string" defValue="">
+          <description>
+            <en>Specifies the title for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowTooltip is used.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									addRowTooltip: "Add a row here"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").igGridUpdating("option", "locale").addRowTooltip;
+
+					//Set
+					$("#grid").igGridUpdating("option", "locale", { "addRowTooltip": "Add a row here" });
+				 ]]></codeSamples>
+        </option>
+        <option name="cancelLabel" type="string" defValue="">
+          <description>
+            <en>Specifies the label for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelLabel is used.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									cancelLabel: "Click to cancel"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").igGridUpdating("option", "locale").cancelLabel;
+
+					//Set
+					$("#grid").igGridUpdating("option", "locale", { "cancelLabel": "Click to cancel" });
+				 ]]></codeSamples>
+        </option>
+        <option name="cancelTooltip" type="string" defValue="">
+          <description>
+            <en>Specifies the title for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelTooltip is used.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									cancelTooltip: "Click to cancel"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").igGridUpdating("option", "locale").cancelTooltip;
+
+					//Set
+					$("#grid").igGridUpdating("option", "locale", { "cancelTooltip": "Click to cancel" });
+				 ]]></codeSamples>
+        </option>
+        <option name="deleteRowLabel" type="string" defValue="">
+          <description>
+            <en>Specifies the label for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowLabel is used.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									deleteRowLabel: "Delete this row"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").igGridUpdating("option", "locale").deleteRowLabel;
+
+					//Set
+					$("#grid").igGridUpdating("option", "locale", { "deleteRowLabel": "Delete this row" });
+				 ]]></codeSamples>
+        </option>
+        <option name="deleteRowTooltip" type="string" defValue="">
+          <description>
+            <en>Specifies the title for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowTooltip is used.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									deleteRowTooltip: "Delete this row"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").igGridUpdating("option", "locale").deleteRowTooltip;
+
+					//Set
+					$("#grid").igGridUpdating("option", "locale", { "deleteRowTooltip": "Delete this row" });
+				 ]]></codeSamples>
+        </option>
+        <option name="doneLabel" type="string" defValue="">
+          <description>
+            <en>Specifies the label for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneLabel is used.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									doneLabel: "Fine"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").igGridUpdating("option", "locale").doneLabel;
+
+					//Set
+					$("#grid").igGridUpdating("option", "locale", { "doneLabel": "Fine" });
+				 ]]></codeSamples>
+        </option>
+        <option name="doneTooltip" type="string" defValue="">
+          <description>
+            <en>Specifies the title for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneTooltip is used.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									doneTooltip: "Fine"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").igGridUpdating("option", "locale").doneTooltip;
+
+					//Set
+					$("#grid").igGridUpdating("option", "locale" { "doneTooltip": "Fine" });
+				 ]]></codeSamples>
+        </option>
+      </children>
+    </option>
     <option name="rowEditDialogOptions" type="object" defValue="{}">
       <description>
         <en>A list of options controlling the rendering behavior of the row edit dialog. If <![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]> is not 'dialog' these have no effect.</en>
@@ -1011,50 +1240,6 @@
 
 					//Set
 					$("#grid").igGridUpdating("option", "rowEditDialogOptions").animationDuration = 400;
-				 ]]></codeSamples>
-        </option>
-        <option name="captionLabel" type="string" defValue="null">
-          <description>
-            <en>Specifies the caption of the dialog. If not set, $.ig.GridUpdating.locale.rowEditDialogCaptionLabel is used.</en>
-            <ja>ダイアログのキャプションを指定します設定されていない場合は、$ig.GridUpdating.locale.rowEditDialogCaptionLabel が使用されます。</ja>
-          </description>
-          <codeSamples><![CDATA[ 
-					<script id="dialogTemplate" type="text/html">
-						<table>
-							<colgroup>
-								<col></col>
-								<col></col>
-							</colgroup>
-							<tbody data-render-tmpl>
-							</tbody>
-						</table>
-					</script>
-					<script id="editorsTemplate" type="text/html">
-						<tr>
-							<td><strong>${headerText}</strong></td>
-							<td><input data-editor-for-${key}="true"/></td>
-						</tr>
-					</script>
-					//Initialize
-
-					$("#grid").igGrid({
-						features: [
-							{
-								name: "Updating",
-								rowEditDialogOptions: {
-										captionLabel: "CaptionLabel",
-										dialogTemplateSelector: "#dialogTemplate",
-										editorsTemplateSelector: "#editorsTemplate"
-								}
-							}
-						]
-					});
-
-					//Get
-					var captionLabel = $("#grid").igGridUpdating("option", "rowEditDialogOptions").captionLabel;
-
-					//Set
-					$("#grid").igGridUpdating("option", "rowEditDialogOptions").captionLabel = "New Caption Label";
 				 ]]></codeSamples>
         </option>
         <option name="containment" type="enumeration" defValue="owner">
@@ -4029,6 +4214,26 @@
         <en>			Pairs of values in the format { column1Key: value1, column2Key: value2, ... } .</en>
         <ja>			書式設定の値のペア { column1Key: value1、column2Key: value2、...}。</ja>
       </param>
+    </method>
+	<method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeRegional">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="deleteRow">
       <description>

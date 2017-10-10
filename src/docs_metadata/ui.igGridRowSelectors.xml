@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridRowSelectors" version="17.2.20172.23">
+<widget name="ui.igGridRowSelectors" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -267,6 +267,118 @@
         <ja>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="locale" type="object" defValue="{}">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="deselectAllText" type="string" defValue="">
+          <description>
+            <en>Deselect all text for the select/deselect all overlay.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "RowSelectors",
+						locale: {
+							deselectAllText: "Deselect all ${totalRecordsCount} records"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridRowSelectors("option", "locale").deselectAllText;
+
+				//	Set
+				$(".selector").igGridRowSelectors("option", "locale", { deselectAllText: "Deselect all ${totalRecordsCount} records"});
+				 ]]></codeSamples>
+        </option>
+        <option name="deselectedRecordsText" type="string" defValue="">
+          <description>
+            <en>Deselected records text for the select/deselect all overlay.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "RowSelectors",
+						locale: {
+							deselectedRecordsText: "You have deselected ${unchecked} records."
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridRowSelectors("option", "locale").deselectedRecordsText;
+
+				//	Set
+				$(".selector").igGridRowSelectors("option", "locale", { deselectedRecordsText: "You have deselected ${unchecked} records." });
+				 ]]></codeSamples>
+        </option>
+        <option name="selectAllText" type="string" defValue="">
+          <description>
+            <en>Select all text for the select/deselect all overlay.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "RowSelectors",
+						locale: {
+							selectAllText: "Select all ${totalRecordsCount} records"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridRowSelectors("option", "locale").selectAllText;
+
+				//	Set
+				$(".selector").igGridRowSelectors("option", "locale", { selectAllText: "Select all ${totalRecordsCount} records."});
+				 ]]></codeSamples>
+        </option>
+        <option name="selectedRecordsText" type="string" defValue="">
+          <description>
+            <en>Selected records text for the select/deselect all overlay.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "RowSelectors",
+						locale: {
+							selectedRecordsText: "You have selected ${checked} records."
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridRowSelectors("option", "locale").selectedRecordsText;
+
+				//	Set
+				$(".selector").igGridRowSelectors("option", "locale", { selectedRecordsText: "You have selected ${checked} records." });
+				 ]]></codeSamples>
+        </option>
+      </children>
     </option>
     <option name="requireSelection" type="bool" defValue="true">
       <description>
@@ -908,6 +1020,16 @@
     </class>
   </classes>
   <methods>
+    <method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="destroy">
       <description>
         <en>

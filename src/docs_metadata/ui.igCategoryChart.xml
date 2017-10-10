@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igCategoryChart" version="17.2.20172.23">
+<widget name="ui.igCategoryChart" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[ 
@@ -140,6 +140,15 @@
       <description>
         <en>Gets or sets a value indicating whether grid and tick lines are aligned to device pixels.</en>
         <ja>グリッドと目盛線がデバイス ピクセルに調整されるかどうかを示す値を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="animateSeriesWhenAxisRangeChanges" type="bool" defValue="false">
+      <description>
+        <en>Gets or sets whether the series animations should be allowed when a range change has been detected on an axis.</en>
+        <ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -1169,7 +1178,7 @@ var easingFunc = $(".selector").igCategoryChart("option", "transitionEasingFunct
 $(".selector").igCategoryChart("option", "transitionEasingFunction", "cubic");
 ]]></codeSamples>
     </option>
-    <option name="transitionInDuration" type="number" defValue="0">
+    <option name="transitionInDuration" type="number" defValue="1000">
       <description>
         <en>Gets or sets the duration used for animating series plots when the chart is loading into view.</en>
         <ja>チャートがビューに読み込まれているときにシリーズ プロットのアニメーションに使用される期間を取得または設定します。</ja>
@@ -3293,6 +3302,24 @@ $(".selector").igCategoryChart({
     propertyChanged: function (evt, ui) {...}
 });
 ]]></codeSamples>
+    </event>
+	<event name="seriesAdded" cancel="false">
+      <description>
+        <en>Event raised when a series is initialized.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="seriesRemoved" cancel="false">
+      <description>
+        <en>Event raised when a series is removed from the CategoryChart.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="updateTooltip" cancel="true" inherited="true">
       <description>

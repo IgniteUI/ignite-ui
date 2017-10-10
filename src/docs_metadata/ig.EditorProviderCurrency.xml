@@ -28,6 +28,7 @@
     <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.shared.js</dependency>
     <dependency>infragistics.util.js</dependency>
   </dependencies>

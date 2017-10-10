@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridColumnMoving" version="17.2.20172.23">
+<widget name="ui.igGridColumnMoving" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[ 
@@ -159,6 +159,7 @@
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>jquery.ui.mouse.js</dependency>
     <dependency>jquery.ui.draggable.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.grid.framework.js</dependency>
     <dependency>infragistics.ui.tree.js</dependency>
     <dependency>infragistics.ui.shared.js</dependency>
@@ -343,9 +344,9 @@
 				var dragHelperOpacity = $(".selector").igGridColumnMoving("option", "dragHelperOpacity");
 			 ]]></codeSamples>
     </option>
-    <option name="dropDownMoveFirstText" type="string" defValue="">
+    <option name="dropDownMoveFirstText" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies caption for the move first dropdown button.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption for the move last dropdown button. Use option <![CDATA[<a href="ui.iggridcolumnmoving#options:locale.dropDownMoveFirstText" target="_blank">locale.dropDownMoveFirstText</a>]]>.</en>
         <ja>「最初へ移動」ドロップダウン ボタンのキャプションのテキストを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -363,9 +364,9 @@
 				var dropDownMoveFirstText = $(".selector").igGridColumnMoving("option", "dropDownMoveFirstText");
 			 ]]></codeSamples>
     </option>
-    <option name="dropDownMoveLastText" type="string" defValue="">
+    <option name="dropDownMoveLastText" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies caption for the move last dropdown button.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption for the move last dropdown button. Use option <![CDATA[<a href="ui.iggridcolumnmoving#options:locale.dropDownMoveLastText" target="_blank">locale.dropDownMoveLastText</a>]]>.</en>
         <ja>「最後へ移動」ドロップダウン ボタンのキャプションのテキストを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -383,9 +384,9 @@
 				var dropDownMoveLastText = $(".selector").igGridColumnMoving("option", "dropDownMoveLastText");
 			 ]]></codeSamples>
     </option>
-    <option name="dropDownMoveLeftText" type="string" defValue="">
+    <option name="dropDownMoveLeftText" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies caption for the move left dropdown button.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption for the move left dropdown button. Use option <![CDATA[<a href="ui.iggridcolumnmoving#options:locale.dropDownMoveLeftText" target="_blank">locale.dropDownMoveLeftText</a>]]>.</en>
         <ja>「左へ移動」ドロップダウン ボタンのキャプションのテキストを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -403,9 +404,9 @@
 				var dropDownMoveLeftText = $(".selector").igGridColumnMoving("option", "dropDownMoveLeftText");
 			 ]]></codeSamples>
     </option>
-    <option name="dropDownMoveRightText" type="string" defValue="">
+    <option name="dropDownMoveRightText" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies caption for the move right dropdown button.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption for the move right dropdown button. Use option <![CDATA[<a href="ui.iggridcolumnmoving#options:locale.dropDownMoveRightText" target="_blank">locale.dropDownMoveRightText</a>]]>.</en>
         <ja>「右へ移動」ドロップダウン ボタンのキャプションのテキストを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -423,9 +424,9 @@
 				var dropDownMoveRightText = $(".selector").igGridColumnMoving("option", "dropDownMoveRightText");
 			 ]]></codeSamples>
     </option>
-    <option name="featureChooserSubmenuText" type="string" defValue="">
+    <option name="featureChooserSubmenuText" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies caption text for the feature chooser submenu button.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Specifies caption text for the feature chooser submenu button. Use option <![CDATA[<a href="ui.iggridcolumnmoving#options:locale.featureChooserSubmenuText" target="_blank">locale.featureChooserSubmenuText</a>]]>.</en>
         <ja>機能セレクターのサブメニュー ボタンのキャプションのテキストを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -469,6 +470,386 @@
         <ja>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igGridColumnMoving({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igGridColumnMoving("option", "language");
+
+				// Set
+				$(".selector").igGridColumnMoving("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="{}">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="dropDownMoveFirstText" type="string" defValue="">
+          <description>
+            <en>Specifies caption for the move first dropdown button.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { dropDownMoveFirstText : "New Move First"}
+							}
+						]
+					});
+
+					//Get
+					var dropDownMoveFirstText = $(".selector").igGridColumnMoving("option", "locale").dropDownMoveFirstText;
+
+					//Set
+					$(".selector").igGridColumnMoving("option", "locale", { dropDownMoveFirstText : "New Move First" });
+				 ]]></codeSamples>
+        </option>
+        <option name="dropDownMoveLastText" type="string" defValue="">
+          <description>
+            <en>Specifies caption for the move last dropdown button.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { dropDownMoveLastText : "New Move Last"}
+							}
+						]
+					});
+
+					//Get
+					var dropDownMoveFirstText = $(".selector").igGridColumnMoving("option", "locale").dropDownMoveLastText;
+
+					//Set
+					$(".selector").igGridColumnMoving("option", "locale", { dropDownMoveLastText : "New Move Last" });
+				 ]]></codeSamples>
+        </option>
+        <option name="dropDownMoveLeftText" type="string" defValue="">
+          <description>
+            <en>Specifies caption for the move left dropdown button.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { dropDownMoveLeftText : "New Move Left"}
+							}
+						]
+					});
+
+					//Get
+					var dropDownMoveLeftText = $(".selector").igGridColumnMoving("option", "locale").dropDownMoveLeftText;
+
+					//Set
+					$(".selector").igGridColumnMoving("option", "locale", { dropDownMoveLeftText : "New Move Left" });
+				 ]]></codeSamples>
+        </option>
+        <option name="dropDownMoveRightText" type="string" defValue="">
+          <description>
+            <en>Specifies caption for the move right dropdown button.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { dropDownMoveRightText : "New Move Right"}
+							}
+						]
+					});
+
+					//Get
+					var dropDownMoveRightText = $(".selector").igGridColumnMoving("option", "locale").dropDownMoveRightText;
+
+					//Set
+					$(".selector").igGridColumnMoving("option", "locale", { dropDownMoveRightText : "New Move Right" });
+				 ]]></codeSamples>
+        </option>
+        <option name="featureChooserSubmenuText" type="string" defValue="">
+          <description>
+            <en>Specifies caption text for the feature chooser submenu button.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { featureChooserSubmenuText : "Move to"}
+							}
+						]
+					});
+
+					//Get
+					var featureChooserSubmenuText = $(".selector").igGridColumnMoving("option", "locale").featureChooserSubmenuText;
+
+					//Set
+					$(".selector").igGridColumnMoving("option", "locale", { featureChooserSubmenuText : "Move to" });
+				 ]]></codeSamples>
+        </option>
+        <option name="movingDialogButtonApplyText" type="string" defValue="">
+          <description>
+            <en>Specifies the apply button text.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingDialogButtonApplyText : "Apply"}
+							}
+						]
+					});
+
+					//Get
+					var movingDialogButtonApplyText = $(".selector").igGridColumnMoving("option", "locale").movingDialogButtonApplyText;
+
+					//Set
+					$(".selector").igGridColumnMoving("option", "locale", {movingDialogButtonApplyText : "Apply"});
+				 ]]></codeSamples>
+        </option>
+        <option name="movingDialogButtonCancelText" type="string" defValue="">
+          <description>
+            <en>Specifies the cancel button text.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingDialogButtonCancelText : "Cancel"}
+							}
+						]
+					});
+
+					//Get
+					var movingDialogButtonCancelText = $(".selector").igGridColumnMoving("option", "locale").movingDialogButtonCancelText;
+
+					//Set
+					$(".selector").igGridColumnMoving("option", "locale", {movingDialogButtonCancelText : "Cancel"});
+				 ]]></codeSamples>
+        </option>
+        <option name="movingDialogCaptionButtonAsc" type="string" defValue="">
+          <description>
+            <en>Specifies caption for each move up button in the column moving dialog.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingDialogCaptionButtonAsc : "Ascending"}
+							}
+						]
+					});
+
+					//Get
+					var movingDialogCaptionButtonAsc = $(".selector").igGridColumnMoving("option", "locale").movingDialogCaptionButtonAsc;
+
+					//Set
+					$(".selector").igGridColumnMoving("option", "locale", {movingDialogCaptionButtonAsc : "Ascending"});
+				 ]]></codeSamples>
+        </option>
+        <option name="movingDialogCaptionButtonDesc" type="string" defValue="">
+          <description>
+            <en>Specifies caption for each move down button in the column moving dialog.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingDialogCaptionButtonDesc : "Descending"}
+							}
+						]
+					});
+
+					//Get
+					var movingDialogCaptionButtonDesc = $(".selector").igGridColumnMoving("option", "locale").movingDialogCaptionButtonDesc;
+
+					//Set
+					$(".selector").igGridColumnMoving("option", "locale", {movingDialogCaptionButtonDesc : "Descending"});
+				 ]]></codeSamples>
+        </option>
+        <option name="movingDialogCaptionText" type="string" defValue="">
+          <description>
+            <en>Specifies caption text for the column moving dialog.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingDialogCaptionText : "My Moving Dialog"}
+							}
+						]
+					});
+
+					//Get
+					var movingDialogCaptionText = $(".selector").igGridColumnMoving("option", "locale").movingDialogCaptionText;
+
+					//Set
+					$(".selector").igGridColumnMoving("option", "locale", {movingDialogCaptionText : "My Moving Dialog"});
+				 ]]></codeSamples>
+        </option>
+        <option name="movingDialogCloseButtonTitle" type="string" defValue="">
+          <description>
+            <en>Specifies title for close dialog button.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingDialogCloseButtonTitle : "Close"}
+							}
+						]
+					});
+
+					//Get
+					var movingDialogDropTooltipText = $(".selector").igGridColumnMoving("option", "locale").movingDialogCloseButtonTitle;
+
+					//Set
+					$(".selector").igGridColumnMoving("option", "locale", {movingDialogCloseButtonTitle : "Close"});
+				 ]]></codeSamples>
+        </option>
+        <option name="movingDialogDisplayText" type="string" defValue="">
+          <description>
+            <en>Specifies caption text for the feature chooser entry.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingDialogDisplayText : "My Moving Dialog"}
+							}
+						]
+					});
+
+					//Get
+					var movingDialogDisplayText = $(".selector").igGridColumnMoving("option", "locale").movingDialogDisplayText;
+
+					//Set
+					$(".selector").igGridColumnMoving("option", "locale", {movingDialogDisplayText : "My Moving Dialog"});
+				 ]]></codeSamples>
+        </option>
+        <option name="movingDialogDropTooltipText" type="string" defValue="">
+          <description>
+            <en>Specifies text for drop tooltip in column moving dialog.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingDialogDropTooltipText : "Set your tooltip text"}
+							}
+						]
+					});
+
+					//Get
+					var movingDialogDropTooltipText = $(".selector").igGridColumnMoving("option", "locale").movingDialogDropTooltipText;
+
+					//Set
+					$(".selector").igGridColumnMoving("option", "locale", {movingDialogDropTooltipText : "Set your tooltip text"});
+				 ]]></codeSamples>
+        </option>
+        <option name="movingToolTipMove" type="string" defValue="">
+          <description>
+            <en>Specifies tooltip text for the move indicator.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingToolTipMove : "My tooltip"}
+							}
+						]
+					});
+
+					//Get
+					var movingToolTipMove = $(".selector").igGridColumnMoving("option", "locale").movingToolTipMove;
+
+					//Set
+					$(".selector").igGridColumnMoving("option", "locale", { movingToolTipMove : "My tooltip" });
+				 ]]></codeSamples>
+        </option>
+      </children>
     </option>
     <option name="mode" type="enumeration" defValue="immediate">
       <choices>
@@ -578,9 +959,9 @@
 				var movingDialogAnimationDuration = $(".selector").igGridColumnMoving("option", "movingDialogAnimationDuration");
 			 ]]></codeSamples>
     </option>
-    <option name="movingDialogCaptionButtonAsc" type="string" defValue="">
+    <option name="movingDialogCaptionButtonAsc" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies caption for each move up button in the column moving dialog.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption for each move up button in the column moving dialog. Use option <![CDATA[<a href="ui.iggridcolumnmoving#options:locale.movingDialogCaptionButtonAsc" target="_blank">locale.movingDialogCaptionButtonAsc</a>]]>.</en>
         <ja>列移動ダイアログの各 [上へ移動] ボタンのキャプションを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -598,9 +979,9 @@
 				var movingDialogCaptionButtonAsc = $(".selector").igGridColumnMoving("option", "movingDialogCaptionButtonAsc");
 			 ]]></codeSamples>
     </option>
-    <option name="movingDialogCaptionButtonDesc" type="string" defValue="">
+    <option name="movingDialogCaptionButtonDesc" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies caption for each move down button in the column moving dialog.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Specifies caption for each move down button in the column moving dialog. Use option <![CDATA[<a href="ui.iggridcolumnmoving#options:locale.movingDialogCaptionButtonDesc" target="_blank">locale.movingDialogCaptionButtonDesc</a>]]>.</en>
         <ja>列移動ダイアログの各 [下へ移動] ボタンのキャプションを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -618,9 +999,9 @@
 				var movingDialogCaptionButtonDesc = $(".selector").igGridColumnMoving("option", "movingDialogCaptionButtonDesc");
 			 ]]></codeSamples>
     </option>
-    <option name="movingDialogCaptionText" type="string" defValue="">
+    <option name="movingDialogCaptionText" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies caption text for the column moving dialog.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption text for the column moving dialog. Use option <![CDATA[<a href="ui.iggridcolumnmoving#options:locale.movingDialogCaptionText" target="_blank">locale.movingDialogCaptionText</a>]]>.</en>
         <ja>[列移動] ダイアログのキャプションのテキストを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -638,9 +1019,9 @@
 				var movingDialogCaptionText = $(".selector").igGridColumnMoving("option", "movingDialogCaptionText");
 			 ]]></codeSamples>
     </option>
-    <option name="movingDialogDisplayText" type="string" defValue="">
+    <option name="movingDialogDisplayText" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies caption text for the feature chooser entry.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption text for the feature chooser entry. Use option <![CDATA[<a href="ui.iggridcolumnmoving#options:locale.movingDialogDisplayText" target="_blank">locale.movingDialogDisplayText</a>]]>.</en>
         <ja>[機能セレクター] エントリのキャプションのテキストを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -658,9 +1039,9 @@
 				var movingDialogDisplayText = $(".selector").igGridColumnMoving("option", "movingDialogDisplayText");
 			 ]]></codeSamples>
     </option>
-    <option name="movingDialogDropTooltipMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;{text}&lt;/strong&gt;&lt;/p&gt;&lt;/div&gt;">
+    <option name="movingDialogDropTooltipText" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies markup for drop tooltip in column moving dialog.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies text for drop tooltip in column moving dialog. Use option <![CDATA[<a href="ui.iggridcolumnmoving#options:locale.movingDialogDropTooltipText" target="_blank">locale.movingDialogDropTooltipText</a>]]>.</en>
         <ja>列移動ダイアログでドロップ ツールチップのマークアップを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -758,9 +1139,9 @@
 				var movingScrollTolerance = $(".selector").igGridColumnMoving("option", "movingScrollTolerance");
 			 ]]></codeSamples>
     </option>
-    <option name="movingToolTipMove" type="string" defValue="">
+    <option name="movingToolTipMove" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies tooltip text for the move indicator.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption text for the feature chooser submenu button. Use option <![CDATA[<a href="ui.iggridcolumnmoving#options:locale.movingToolTipMove" target="_blank">locale.movingToolTipMove</a>]]>.</en>
         <ja>移動インジケーターのツールチップ テキストを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -776,6 +1157,24 @@
 
 				//Get
 				var movingToolTipMove = $(".selector").igGridColumnMoving("option", "movingToolTipMove");
+			 ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGridColumnMoving({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igGridColumnMoving("option", "regional");
+				// Set
+				$(".selector").igGridColumnMoving("option", "regional", "ja");
 			 ]]></codeSamples>
     </option>
     <option name="scrollDelta" type="number" defValue="2">
@@ -1125,7 +1524,7 @@
                 <ja>ドラッグされている元の th への参照を取得します。</ja>
               </description>
             </argument>
-            <argument name="header">
+            <argument name="helper">
               <eventType>
                 <name>jQuery</name>
                 <link>http://api.jquery.com/Types/#jQuery</link>
@@ -2830,6 +3229,36 @@
     </class>
   </classes>
   <methods>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="destroy">
       <description>
         <en>Restoring overwritten functions.</en>

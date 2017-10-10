@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igChartLegend" version="17.2.20172.23">
+<widget name="ui.igChartLegend" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -241,6 +241,7 @@
     <dependency>infragistics.legend.js</dependency>
     <dependency>infragistics.datachart_core.js</dependency>
     <dependency>infragistics.dvcommonwidget.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
   </dependencies>
   <options>
     <option name="height" type="enumeration" defValue="null">
@@ -262,6 +263,60 @@ var height = $(".selector").igChartLegend("option", "height");
 // Set
 $(".selector").igChartLegend("option", "height", "100px");
 	  ]]></codeSamples>
+    </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igChartLegend({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igChartLegend("option", "language");
+
+				// Set
+				$(".selector").igChartLegend("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igChartLegend({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igChartLegend("option", "locale");
+
+				// Set
+				$(".selector").igChartLegend("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
+    <option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igChartLegend({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igChartLegend("option", "regional");
+				// Set
+				$(".selector").igChartLegend("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="theme" type="string" defValue="c">
       <description>
@@ -490,6 +545,43 @@ $(".selector").igChartLegend({
     </class>
   </classes>
   <methods>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
     <method name="destroy">
       <description>
         <en>Destroys the widget.</en>

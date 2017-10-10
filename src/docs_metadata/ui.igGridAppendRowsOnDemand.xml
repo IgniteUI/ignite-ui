@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridAppendRowsOnDemand" version="17.2.20172.23">
+<widget name="ui.igGridAppendRowsOnDemand" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[ 
@@ -237,9 +237,9 @@
 				var defaultChunkIndex = $(".selector").igGridAppendRowsOnDemand("option", "defaultChunkIndex");
 			 ]]></codeSamples>
     </option>
-    <option name="loadMoreDataButtonText" type="string" defValue="">
+    <option name="loadMoreDataButtonText" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies caption text for the "load more data" button.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>            Specifies caption text for the "load more data" button. Use option <![CDATA[<a href="ui.iggridappendrowsondemand#options:locale.loadMoreDataButtonText" target="_blank">locale.loadMoreDataButtonText</a>]]>.</en>
         <ja>[その他のデータを読み込む] ボタンのキャプションのテキストを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -289,6 +289,43 @@
 				//Get
 				var loadTrigger = $(".selector").igGridAppendRowsOnDemand("option", "loadTrigger");
 			 ]]></codeSamples>
+    </option>
+	<option name="locale" type="object" defValue="{}">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="loadMoreDataButtonText" type="string" defValue="">
+          <description>
+            <en>Specifies caption text for the "load more data" button.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "AppendRowsOnDemand",
+                            locale: { loadMoreDataButtonText : "Load next chunk"}
+						}
+					]
+				});
+
+				//Get
+				var loadMoreDataButtonText = $(".selector").igGridAppendRowsOnDemand("option", "locale").loadMoreDataButtonText;
+
+                //Set
+                $(".selector").igGridAppendRowsOnDemand("option", "locale", {loadMoreDataButtonText : "Load next chunk"});
+			     ]]></codeSamples>
+        </option>
+      </children>
     </option>
     <option name="recordCountKey" type="string" defValue="null">
       <description>

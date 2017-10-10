@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridHiding" version="17.2.20172.23">
+<widget name="ui.igGridHiding" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -153,6 +153,7 @@
     <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.grid.framework.js</dependency>
     <dependency>infragistics.ui.shared.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
@@ -180,9 +181,9 @@
 				var duration = $(".selector").igGridHiding("option", "columnChooserAnimationDuration");
 			 ]]></codeSamples>
     </option>
-    <option name="columnChooserButtonApplyText" type="string" defValue="">
+    <option name="columnChooserButtonApplyText" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies text of button which apply changes in modal dialog.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies text of button which apply changes in modal dialog. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserButtonApplyText" target="_blank">locale.columnChooserButtonApplyText</a>]]>.</en>
         <ja>モーダル ダイアログで変更を適用するボタンのテキストを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -199,9 +200,9 @@
 				var text = $(".selector").igGridHiding("option", "columnChooserButtonApplyText");
 			 ]]></codeSamples>
     </option>
-    <option name="columnChooserButtonCancelText" type="string" defValue="">
+    <option name="columnChooserButtonCancelText" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies text of button which cancel changes in modal dialog.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies text of button which cancel changes in modal dialog. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserButtonCancelText" target="_blank">locale.columnChooserButtonCancelText</a>]]>.</en>
         <ja>モーダル ダイアログで変更をキャンセルするボタンのテキストを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -218,9 +219,9 @@
 				var text = $(".selector").igGridHiding("option", "columnChooserButtonCancelText");
 			 ]]></codeSamples>
     </option>
-    <option name="columnChooserCaptionText" type="string" defValue="">
+    <option name="columnChooserCaptionText" type="string" defValue="" removed="true">
       <description>
-        <en>The caption of the column chooser dialog.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			The caption of the column chooser dialog. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserCaptionText" target="_blank">locale.columnChooserCaptionText</a>]]>.</en>
         <ja>列チューザー ダイアログのキャプション。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -257,9 +258,9 @@
 				var columnChooserContainment = $(".selector").igGridHiding("option", "columnChooserContainment");
 			 ]]></codeSamples>
     </option>
-    <option name="columnChooserDisplayText" type="string" defValue="">
+    <option name="columnChooserDisplayText" type="string" defValue="" removed="true">
       <description>
-        <en>The text used in the drop down tools menu(Feature Chooser) to launch the column chooser dialog.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			The text used in the drop down tools menu(Feature Chooser) to launch the column chooser dialog. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserDisplayText" target="_blank">locale.columnChooserDisplayText</a>]]>.</en>
         <ja>列チューザー ダイアログを開始するために、ドロップ ダウンのツール メニュー (機能選択) で使用されるテキスト。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -315,9 +316,9 @@
 				var onClick = $(".selector").igGridHiding("option", "columnChooserHideOnClick");
 			 ]]></codeSamples>
     </option>
-    <option name="columnChooserHideText" type="string" defValue="">
+    <option name="columnChooserHideText" type="string" defValue="" removed="true">
       <description>
-        <en>The text used in the column chooser to hide column.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			The text used in the column chooser to hide column. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserHideText" target="_blank">locale.columnChooserHideText</a>]]>.</en>
         <ja>列を非表示にするために列選択で使用されるテキスト。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -334,9 +335,9 @@
 				var text = $(".selector").igGridHiding("option", "columnChooserHideText");
 			 ]]></codeSamples>
     </option>
-    <option name="columnChooserResetButtonLabel" type="string" defValue="">
+    <option name="columnChooserResetButtonLabel" type="string" defValue="" removed="true">
       <description>
-        <en>Text label for reset button.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Text label for reset button. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserResetButtonLabel" target="_blank">locale.columnChooserResetButtonLabel</a>]]>.</en>
         <ja>リセット ボタン用のテキストラベル。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -353,9 +354,9 @@
 				var text = $(".selector").igGridHiding("option", "columnChooserResetButtonLabel");
 			 ]]></codeSamples>
     </option>
-    <option name="columnChooserShowText" type="string" defValue="">
+    <option name="columnChooserShowText" type="string" defValue="" removed="true">
       <description>
-        <en>The text used in the column chooser to show column.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			The text used in the column chooser to show column. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserShowText" target="_blank">locale.columnChooserShowText</a>]]>.</en>
         <ja>列を表示するために列選択で使用されるテキスト</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -391,9 +392,9 @@
 				var columnChooserWidth = $(".selector").igGridHiding("option", "columnChooserWidth");
 			 ]]></codeSamples>
     </option>
-    <option name="columnHideText" type="string" defValue="">
+    <option name="columnHideText" type="string" defValue="" removed="true">
       <description>
-        <en>The text used in the drop down tools menu(Feature Chooser) to hide a column.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			The text used in the drop down tools menu(Feature Chooser) to hide a column. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.columnHideText" target="_blank">locale.columnHideText</a>]]>.</en>
         <ja>列を非表示にするために、ドロップ ダウンのツール メニュー (機能選択) で使用されるテキスト。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -572,9 +573,9 @@
 				var hiddenColumnIndicatorHeaderWidth = $(".selector").igGridHiding("option", "hiddenColumnIndicatorHeaderWidth");
 			 ]]></codeSamples>
     </option>
-    <option name="hiddenColumnIndicatorTooltipText" type="string" defValue="">
+    <option name="hiddenColumnIndicatorTooltipText" type="string" defValue="" removed="true">
       <description>
-        <en>The text displayed in the tooltip of the hidden column indicator.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			The text displayed in the tooltip of the hidden column indicator. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.hiddenColumnIndicatorTooltipText" target="_blank">locale.hiddenColumnIndicatorTooltipText</a>]]>.</en>
         <ja>非表示の列インジケーターのツールチップに表示されるテキスト。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -627,6 +628,331 @@
 						}
 					]
 				});
+			 ]]></codeSamples>
+    </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igGridHiding({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igGridHiding("option", "language");
+
+				// Set
+				$(".selector").igGridHiding("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+	<option name="locale" type="object" defValue="{}">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="columnChooserButtonApplyText" type="string" defValue="">
+          <description>
+            <en>Specifies the text of the button which applies changes in the modal dialog.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserButtonApplyText: "Apply"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridHiding("option", "locale").columnChooserButtonApplyText;
+
+				//	Set
+				$(".selector").igGridHiding("option", "locale", { columnChooserButtonApplyText: "Apply" });
+				 ]]></codeSamples>
+        </option>
+        <option name="columnChooserButtonCancelText" type="string" defValue="">
+          <description>
+            <en>Specifies the text of the button which cancels changes in the modal dialog.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserButtonCancelText: "Cancel"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridHiding("option", "locale").columnChooserButtonCancelText;
+
+				//	Set
+				$(".selector").igGridHiding("option", "locale", { columnChooserButtonCancelText: "Cancel" });
+				 ]]></codeSamples>
+        </option>
+        <option name="columnChooserCaptionLabel" type="string" defValue="">
+          <description>
+            <en>The caption of the column chooser dialog.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserCaptionLabel: "New Caption"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridHiding("option", "locale").columnChooserCaptionLabel;
+
+				//	Set
+				$(".selector").igGridHiding("option", "locale", { columnChooserCaptionLabel: "New Caption" });
+				 ]]></codeSamples>
+        </option>
+        <option name="columnChooserCloseButtonTooltip" type="string" defValue="">
+          <description>
+            <en>The close button tooltip of the column chooser dialog.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserCloseButtonTooltip: "Close"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridHiding("option", "locale").columnChooserCloseButtonTooltip;
+
+				//	Set
+				$(".selector").igGridHiding("option", "locale", { columnChooserCloseButtonTooltip: "Close" });
+				 ]]></codeSamples>
+        </option>
+        <option name="columnChooserDisplayText" type="string" defValue="">
+          <description>
+            <en>The text used in the drop down tools menu(Feature Chooser) to launch the column chooser dialog.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserDisplayText: "New Text"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridHiding("option", "locale").columnChooserDisplayText;
+
+				//	Set
+				$(".selector").igGridHiding("option", "locale", { columnChooserDisplayText: "New Text" });
+				 ]]></codeSamples>
+        </option>
+        <option name="columnChooserHideText" type="string" defValue="">
+          <description>
+            <en>The text used in the column chooser to hide column.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserHideText: "Hide Column"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridHiding("option", "locale").columnChooserHideText;
+
+				//	Set
+				$(".selector").igGridHiding("option", "locale", { columnChooserHideText: "Hide Column" });
+				 ]]></codeSamples>
+        </option>
+        <option name="columnChooserResetButtonLabel" type="string" defValue="">
+          <description>
+            <en>Text label for reset button.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserResetButtonLabel: "Reset"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridHiding("option", "locale").columnChooserResetButtonLabel;
+
+				//	Set
+				$(".selector").igGridHiding("option", "locale", { columnChooserResetButtonLabel: "Reset" });
+				 ]]></codeSamples>
+        </option>
+        <option name="columnChooserShowText" type="string" defValue="">
+          <description>
+            <en>The text used in the column chooser to show column.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnChooserShowText: "Show Column"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridHiding("option", "locale").columnChooserShowText;
+
+				//	Set
+				$(".selector").igGridHiding("option", "locale", { columnChooserShowText: "Show Column" });
+				 ]]></codeSamples>
+        </option>
+        <option name="columnHideText" type="string" defValue="">
+          <description>
+            <en>The text used in the drop down tools menu(Feature Chooser) to hide a column.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Hiding",
+						locale: {
+							columnHideText: "New Tooltip Text"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridHiding("option", "locale").columnHideText;
+
+				//	Set
+				$(".selector").igGridHiding("option", "locale", { columnHideText: "New Tooltip Text" });
+				 ]]></codeSamples>
+        </option>
+        <option name="hiddenColumnIndicatorTooltipText" type="string" defValue="">
+          <description>
+            <en>The text displayed in the tooltip of the hidden column indicator.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Hiding",
+						locale: {
+							hiddenColumnIndicatorTooltipText: "New Tooltip Text"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridHiding("option", "locale").hiddenColumnIndicatorTooltipText;
+
+				//	Set
+				$(".selector").igGridHiding("option", "locale", { hiddenColumnIndicatorTooltipText: "New Tooltip Text" });
+				 ]]></codeSamples>
+        </option>
+        <option name="hideColumnIconTooltip" type="string" defValue="">
+          <description>
+            <en>Specifies the hiding column icon tooltip.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Hiding",
+						locale: {
+							hideColumnIconTooltip: "Hide"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igGridHiding("option", "locale").hideColumnIconTooltip;
+
+				//	Set
+				$(".selector").igGridHiding("option", "locale", { hideColumnIconTooltip: "Hide" });
+				 ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGridHiding({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igGridHiding("option", "regional");
+				// Set
+				$(".selector").igGridHiding("option", "regional", "ja");
 			 ]]></codeSamples>
     </option>
   </options>
@@ -2224,6 +2550,36 @@
     </class>
   </classes>
   <methods>
+    <method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="destroy">
       <description>
         <en>Destroys the hiding widget.</en>
@@ -2253,10 +2609,6 @@
       <param name="column" type="object" optional="false">
         <en>			An identifier for the column. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.</en>
         <ja>			列の識別子。数が提供した場合、列インデックスとして使用され、文字列が提供した場合、列キーとして使用されます。</ja>
-      </param>
-      <param name="isMultiColumnHeader" type="bool" optional="true">
-        <en>			If it is true then the column is of type multicolumnheader. An identifier for the column should be of type string.</en>
-        <ja>			true お場合、列は multicolumnheader タイプです。列の識別子は文字列タイプです。</ja>
       </param>
       <param name="callback" type="function" optional="true">
         <en>			Specifies a custom function to be called when the column is hidden(optional).</en>
@@ -2358,10 +2710,6 @@
       <param name="column" type="object" optional="false">
         <en>			An identifier for the column. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.</en>
         <ja>			列の識別子。数が提供した場合、列インデックスとして使用され、文字列が提供した場合、列キーとして使用されます。</ja>
-      </param>
-      <param name="isMultiColumnHeader" type="bool" optional="true">
-        <en>			If it is true then the column is of type multicolumnheader. An identifier for the column should be of type string.</en>
-        <ja>			true の場合、列は multicolumnheader タイプです。列の識別子は文字列タイプです。</ja>
       </param>
       <param name="callback" type="function" optional="true">
         <en>			Specifies a custom function to be called when the column(s) is shown(optional).</en>

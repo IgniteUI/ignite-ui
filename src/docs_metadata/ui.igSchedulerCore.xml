@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igSchedulerCore" version="17.2.20172.23">
+<widget name="ui.igSchedulerCore" version="17.2.20172.36">
   <overview>
     <en>
       <description />
@@ -1011,6 +1011,15 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+	<option name="timeFormat" type="string" defValue="useSystem">
+      <description>
+        <en>Returns/sets the manner in which time values are formatted and displayed.<![CDATA[<br/>]]>	useSystem  The regional settings for the current locale determines the format.<![CDATA[<br/>]]>	twelveHour  The time is formatted with a 12-hour representation.<![CDATA[<br/>]]>	twentyFourHour  The time is formatted with a 24-hour representation.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
 	<option name="timeSlotDescriptorBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the background of a time slot descriptor in a DayView or WeekView.</en>
@@ -1913,6 +1922,15 @@
         <en>The specified day.</en>
         <ja>指定した日。</ja>
       </param>
+    </method>
+	<method name="getSelectedTimeSlotElement">
+      <description>
+        <en>Returns the element used for the selected timeslot<![CDATA[<br/>]]>               Note: this will always return an element in dayView or weekView even if there is no selected timeslot. In that case the element will be positioned out of view. That same elemnt is cached and reused for all selected timeslots.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="hitTest">
       <description>
