@@ -2801,18 +2801,51 @@
 			});
 			```
 			returnType="object" The transaction appointment object that was created. */
-			var dataSource, igDataSource;
+			var dataSource, igDataSource, instance;
 
-			if (!appointment.id) {
-				appointment.id = $.ig.util.createGuid();
-			}
+			// if (!appointment.id) {
+			// 	appointment.id = $.ig.util.createGuid();
+			// }
 
 			dataSource = this.options.dataSource;
 
-			dataSource.createAppointmentDataObjectCallback(dataSource.createAppointment.runOn(appointment));
+			var createAppointment = function () {
+				return (function (appointment) {
+					//  Create a new JSON object.
+					var a = {};
 
-			igDataSource = dataSource.appointmentItemsSource();
-			return igDataSource.addRow(appointment.id, appointment, true);
+					//  Assign the properties of the specified IG appointment
+					//  to the corresponding properties of this JSON object
+					a.id = appointment.id();
+					a.resourceId = appointment.resourceId;
+					a.recurrenceId = appointment.recurrenceId();
+					a.subject = appointment.subject;
+					a.start = appointment.start;
+					a.end = appointment.end;
+
+					return a;
+				});
+			};
+
+			dataSource.createAppointmentDataObjectCallback = createAppointment;
+			instance = dataSource.createAppointment();
+
+			Object.assign(instance, appointment);
+			// var f = function(appointment) { return (function() { return {}; }); };
+
+			// dataSource.createAppointmentDataObjectCallback = f;
+			// limbo = dataSource.createAppointment();
+
+			// Object.assign(limbo, appointment);
+			// debugger;
+			dataSource.endEdit(instance);
+
+			return instance;
+
+			// dataSource.createAppointmentDataObjectCallback(dataSource.createAppointment.runOn(this));
+
+			//igDataSource = dataSource.appointmentItemsSource();
+			//return igDataSource.addRow(appointment.id(), appointment, true);
 		},
 		deleteAppointment: function (appointment) {
 			/* Deletes appointment from the appointment collection
