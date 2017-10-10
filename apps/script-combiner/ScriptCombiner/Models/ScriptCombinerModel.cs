@@ -86,32 +86,45 @@ namespace Infragistics.ScriptCombiner.Models
 			}
 			else
 			{
+
 				this.Themes.Add(this.Theme, new ThemeElement[] { new ThemeFolder("infragistics") });
 				this.Themes.Add("infragistics2012", new ThemeElement[] { new ThemeFolder("infragistics2012") });
-				this.Themes.Add("bootstrap3", new ThemeElement[] {
-					new ThemeFile("bootstrap3/infragistics.theme.css"),
-					new ThemeFile("bootstrap3/infragistics.theme.less"),
-					new ThemeFile("bootstrap3/variables.less"),
-					new ThemeFolder("bootstrap3/_shared-styles"),
-					new ThemeFolder("bootstrap3/images")
-				});
-				this.Themes.Add("bootstrap4", new ThemeElement[] { new ThemeFolder("bootstrap4") });
-				this.Themes.Add("flatly", new ThemeElement[] {
-					new ThemeFolder("bootstrap3/flatly"),
-					new ThemeFolder("bootstrap3/_shared-styles")
-				});
 				this.Themes.Add("ios", new ThemeElement[] { new ThemeFolder("ios") });
 				this.Themes.Add("metro", new ThemeElement[] { new ThemeFolder("metro") });
-				this.Themes.Add("superhero", new ThemeElement[] {
-					new ThemeFolder("bootstrap3/superhero"),
-					new ThemeFolder("bootstrap3/_shared-styles")
-				});
-				this.Themes.Add("yeti", new ThemeElement[] {
-					new ThemeFolder("bootstrap3/yeti"),
-					new ThemeFolder("bootstrap3/_shared-styles")
-				});
+
+				if (this.UserVersion == "17.2") {
+					//different structure in 17.2
+					this.Themes.Add("bootstrap3", new ThemeElement[] { new ThemeFolder("bootstrap3/default") });
+					this.Themes.Add("bootstrap4", new ThemeElement[] { new ThemeFolder("bootstrap4/default") });
+
+					this.Themes.Add("flatly", new ThemeElement[] { new ThemeFolder("bootstrap3/flatly") });
+					this.Themes.Add("superhero", new ThemeElement[] { new ThemeFolder("bootstrap3/superhero") });
+					this.Themes.Add("yeti", new ThemeElement[] { new ThemeFolder("bootstrap3/yeti") });
+				} else {
+					this.Themes.Add("bootstrap3", new ThemeElement[] {
+						new ThemeFile("bootstrap3/infragistics.theme.css"),
+						new ThemeFile("bootstrap3/infragistics.theme.less"),
+						new ThemeFile("bootstrap3/variables.less"),
+						new ThemeFolder("bootstrap3/_shared-styles"),
+						new ThemeFolder("bootstrap3/images")
+					});
+					this.Themes.Add("bootstrap4", new ThemeElement[] { new ThemeFolder("bootstrap4") });
+					this.Themes.Add("flatly", new ThemeElement[] {
+						new ThemeFolder("bootstrap3/flatly"),
+						new ThemeFolder("bootstrap3/_shared-styles")
+					});
+
+					this.Themes.Add("superhero", new ThemeElement[] {
+						new ThemeFolder("bootstrap3/superhero"),
+						new ThemeFolder("bootstrap3/_shared-styles")
+					});
+					this.Themes.Add("yeti", new ThemeElement[] {
+						new ThemeFolder("bootstrap3/yeti"),
+						new ThemeFolder("bootstrap3/_shared-styles")
+					});
+				}
+				this.Themes.Add("none", new ThemeElement[] { });
 			}
-			this.Themes.Add("none", new ThemeElement[] { });
 		}
 		#endregion
 
@@ -217,12 +230,12 @@ namespace Infragistics.ScriptCombiner.Models
 		{
 			string userValue = this.UserValue;
 			this.HttpContext = httpContext;
-			this.InitTheme();
 			this.Locale = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
 			this.AuthSerializedCdnCode = httpContext == null ? null : httpContext.Request.Form["AuthSerializedCdnCode"];
 			if (userValue == null)
 			{
 				this.InitUserVersion();
+				this.InitTheme();
 			}
 			else
 			{
@@ -232,18 +245,26 @@ namespace Infragistics.ScriptCombiner.Models
 				string[] props = userValue.Substring(userValue.LastIndexOf(',') + 1).Split(':');
 				if (props.Length > 4)
 				{
+					if (props[4].Length > 2)
+					{
+						this.UserVersion = props[4];
+					}
+					else if (string.IsNullOrEmpty(this.UserVersion))
+					{
+						this.UserVersion = Utils.GetDefaultVersion();
+					}
+					this.InitTheme();
+
 					if (props[0].Length > 1 && this.Themes.ContainsKey(props[0]))
 						this.Theme = props[0];
 						this.ThemeContent = this.Themes[props[0]];
 					if (this.Locales.ContainsKey(props[1]))
 						this.Locale = props[1];
 					this.IsTrial = props[2].Equals("t");
-					if (props[4].Length > 2)
-						this.UserVersion = props[4];
+
 				}
-				if (string.IsNullOrEmpty(this.UserVersion))
-					this.UserVersion = Utils.GetDefaultVersion();
 			}
+			
 			this.CurrentTrialVersion = new ProductVersion();
 			this.CurrentTrialVersion.VersionNumber = Utils.GetDefaultVersion();
 			this.CurrentTrialVersion.Description = string.Format(Content.Strings.TrialVersion, this.CurrentTrialVersion.VersionNumber);
@@ -274,7 +295,8 @@ namespace Infragistics.ScriptCombiner.Models
 			//
 			string loaderPath = this.IsMobile ? "infragistics.mobile.loader.js" : "infragistics.loader.js";
 			string js = this.IsMobile ? "mobile/js" : "js";
-			loaderPath = System.IO.Path.Combine(this._pathResources, "js", loaderPath);
+			loaderPath = this.FindFilePath(this._pathResources, js, loaderPath);
+			
 			string loader = FileUtils.GetFileContent(loaderPath);
 			this.Widgets = this.GetWidgets(loader, userValue);
 			this.InitGroups();
@@ -303,6 +325,31 @@ namespace Infragistics.ScriptCombiner.Models
 			// don't think I need this
 			//CurrentTrialCDNs = gen.GetCDNCode(this.CurrentTrialVersion.VersionNumber, IsMobile, LicenseType.Trial);
 			sampleCode.FullHtml = gen.GetCDNCode(this);
+		}
+
+		private string FindFilePath(string mainPath, string subpath, string fileName)
+		{
+			string fullPath = System.IO.Path.Combine(mainPath, subpath, fileName);
+			if (System.IO.File.Exists(fullPath))
+			{
+				return fullPath;
+			} else {
+				string locale = this.Locale == "en" || this.Locale == "ja" ? this.Locale : "en";
+				fullPath = System.IO.Path.Combine(mainPath, locale, subpath, fileName);
+				if (System.IO.File.Exists(fullPath))
+				{
+					return fullPath;
+				}
+				else
+				{
+					var files = System.IO.Directory.GetFiles(mainPath, fileName, System.IO.SearchOption.AllDirectories);
+					if (files.Length == 0)
+					{
+						return "";
+					}
+					return files[0];
+				}
+			}
 		}
 
 		/// <summary>
@@ -409,7 +456,10 @@ namespace Infragistics.ScriptCombiner.Models
 					if (parent.Children == null)
 						parent.Children = new SortedList<string, Widget>();
 					// add child widget
-					parent.Children.Add(name, widget);
+					if (!parent.Children.ContainsKey(name))
+					{
+						parent.Children.Add(name, widget);
+					}
 
 					if (!allWidgets.ContainsKey(name)) {
 						allWidgets.Add(name, widget);
@@ -554,6 +604,12 @@ namespace Infragistics.ScriptCombiner.Models
 				{
 					name = item.Replace("$localePath$", path);
 					name = name.Replace("$locale$", this.Locale).Replace("$regional$", this.Locale);
+					if (!System.IO.File.Exists(name))
+					{
+						var fileName = item.Substring(item.LastIndexOf("/") + 1).Replace("$locale$", this.Locale).Replace("$regional$", this.Locale);
+						var subPath = item.Substring(0, item.LastIndexOf("/")).Replace("$localePath$", System.IO.Path.Combine("js", "modules", "i18n"));
+						name = this.FindFilePath(this._pathResources,subPath, fileName);
+					}
 					js += FileUtils.GetFileContent(name);
 				}
 			// write js file
@@ -564,6 +620,12 @@ namespace Infragistics.ScriptCombiner.Models
                 foreach (string item in list)
                 {
                     name = item.Replace("$path$", path);
+					if (!System.IO.File.Exists(name))
+					{
+						var fileName = item.Substring(item.LastIndexOf("/") + 1);
+						var subPath = item.Substring(0, item.LastIndexOf("/")).Replace("$path$", "js");
+						name = this.FindFilePath(this._pathResources, subPath, fileName);
+					}
                     js += FileUtils.GetFileContent(name);
                 }
                 if (js.Length > 0)
@@ -587,6 +649,12 @@ namespace Infragistics.ScriptCombiner.Models
 			if (list != null) foreach (string item in list)
 				{
 					name = item.Replace("$path$", path);
+					if (!System.IO.File.Exists(name))
+					{
+						var fileName = item.Substring(item.LastIndexOf("/") + 1);
+						var subPath = item.Substring(0, item.LastIndexOf("/")).Replace("$path$", "css");
+						name = this.FindFilePath(this._pathResources, subPath, fileName);
+					}
 					css += FileUtils.GetFileContent(name);
 				}
 			// ensure "temp/css/structure" directory
