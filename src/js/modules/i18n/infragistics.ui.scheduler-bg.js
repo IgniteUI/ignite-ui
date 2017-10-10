@@ -18,7 +18,7 @@
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.bg = $.ig.locale.bg || {};
-	
+
 	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
 	$.ig.locale.bg.SchedulerLocale = {
 		tag: "bg-BG", // DO NOT TRANSLATE
@@ -59,7 +59,12 @@
 		dateRecurrenceFrequencyDaily: "Ежедневно",
 		dateRecurrenceFrequencyWeekly: "Седмично",
 		dateRecurrenceFrequencyMonthly: "Месечно",
-		dateRecurrenceFrequencyYearly: "Годишно"
+		dateRecurrenceFrequencyYearly: "Годишно",
+		editAppointmentDialogConfirmation: "Редактиране на това събитие или цялата серия?",
+		editAppointmentDialogOccurenceButtonLabel: "Редактирай събитие",
+		editAppointmentDialogSeriesButtonLabel: "Редактирай серия",
+		editAppointmentDialogTitle: "Редактиране на повтарящо се събитие",
+		editSeriesButtonText: "Редактиране на серия"
 	};
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.bg.SchedulerLocale;
 	return $.ig.locale.bg;

@@ -147,11 +147,29 @@
             scheduleListDataSource.resourceItemsSource(resources);
             scheduleListDataSource.appointmentItemsSource(appointmentsDateSource);
 
+            // var morningShift = new $.ig.scheduler.WorkingHoursCollection();
+            // morningShift.add(6, 14);
+
+            // var daysOfWeekSettingsCollection = new $.ig.scheduler.ScheduleDaysOfWeekSettings();
+            // daysOfWeekSettingsCollection.monday = new $.ig.scheduler.ScheduleDayOfWeekSettings();
+            // daysOfWeekSettingsCollection.monday.isWorkday = true;
+            // daysOfWeekSettingsCollection.monday.workingHours = morningShift;
+
+            // daysOfWeekSettingsCollection.tuesday = new $.ig.scheduler.ScheduleDayOfWeekSettings();
+            // daysOfWeekSettingsCollection.tuesday.isWorkday = false;
+            // daysOfWeekSettingsCollection.tuesday.workingHours = morningShift;
+
+            // daysOfWeekSettingsCollection.thursday = new $.ig.scheduler.ScheduleDayOfWeekSettings();
+            // daysOfWeekSettingsCollection.thursday.isWorkday = true;
+            // daysOfWeekSettingsCollection.thursday.workingHours = morningShift;
+
             $("#scheduler").igScheduler({
                 // height: "100%",
                 //width: "100%",
                 //views: ["monthView", "agendaView"],
                 //viewMode: "agendaView",
+                //locale: "ja-JP",
+                //daysOfWeekSettings: daysOfWeekSettingsCollection,
                 selectedDate: today,
 				//language: 'en',
                 //regional: 'en',

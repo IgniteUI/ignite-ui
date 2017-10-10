@@ -102,6 +102,15 @@ var today = new Date(),
             "subject": "Interview",
             "location": "Guest room 1",
             "description": "Interview the candidate for Principal Program Agent"
+        }, {
+            "id": 12,
+            "start": new Date(currentYear, currentMonth, 11, 10, 45),
+            "end": new Date(currentYear, currentMonth, 12, 12, 45),
+            "subject": "Recurrence test",
+            "location": "Recurrence test",
+            "description": "Recurrence test",
+            "resourceId": 8,
+            "recurrence": "FREQ=DAILY;INTERVAL=1;COUNT=1;WKST=MO"
         }
     ],
     resources = [
