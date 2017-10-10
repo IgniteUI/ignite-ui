@@ -984,7 +984,13 @@
 				start();
 				$("#treegrid").igTreeGridUpdating("startEdit", 0);
 				//check if width is the same as the conatiner
-				equal($("#treegrid_container").find(".ui-iggrid-buttoncontainer").outerWidth() + $("#treegrid").data("igTreeGrid")._scrollbarWidth(), $("#treegrid_scroll").width(), "Button's container should have the same width as the grid's container");
+				var width = $("#treegrid_container").find(".ui-iggrid-buttoncontainer").outerWidth() + $("#treegrid").data("igTreeGrid")._scrollbarWidth();
+				var btnContainer = $("#treegrid_container").find(".ui-iggrid-buttoncontainer");
+				var boxSizing = btnContainer.css("box-sizing");
+				if(boxSizing === "border-box"){
+					width += 2* parseInt(btnContainer.css("border-width"));
+				}
+				equal(width, $("#treegrid_scroll").width(), "Button's container should have the same width as the grid's container");
 				$.ig.util.isTouch = false;
 			}, 200);
 		});
