@@ -7,210 +7,248 @@
 	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
 	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
 
+	<script src="../../js/modernizr.min.js"></script>
 	<script src="../../js/jquery.min.js"></script>
 	<script src="../../js/jquery-ui.min.js"></script>
 
 	<!-- Ignite UI Required Combined JavaScript Files -->
 	<script src="../../igniteui/js/infragistics.core.js"></script>
 	<script src="../../igniteui/js/infragistics.lob.js"></script>
-
-	<!-- Spreadsheet only resources - custom file generated using the script combiner. -->
-	<script src="../../js/spreadsheet/combined.js"></script>
+	<script src="../../igniteui/js/infragistics.excel-bundled.js"></script>
+	<script src="../../igniteui/js/infragistics.spreadsheet-bundled.js"></script>
 
 	<style>
-		.ui-igspreadsheet .ui-menu-item {
-			white-space: nowrap;
-		}
+
+         .ui-igspreadsheet .ui-menu-item {
+            white-space:nowrap;
+        }
 
 		.sampleContainer .ui-tabs .ui-tabs-panel {
-			background: #efefef;
-			border-radius: 0;
-			border-color: #ddd;
-			border-bottom: none;
+            background:#efefef;
+            border-radius:0;
+            border-color:#ddd;
+            border-bottom:none;
 		}
 
 
-		.sampleContainer .ui-tabs {
-			padding: 0;
-			border-radius: 0;
-			border: none;
-		}
+        .sampleContainer .ui-tabs {
+            padding: 0;
+            border-radius:0;
+            border:none;
+        }
 
-			.sampleContainer .ui-tabs .ui-tabs-nav {
-				padding: 0;
-				background: transparent;
-				border: none;
-			}
+        .sampleContainer .ui-tabs .ui-tabs-nav {
+            padding:0;
+            background:transparent;
+            border:none;
+        }
 
-		.clearfix:after {
-			content: "";
-			display: table;
-			clear: both;
-		}
+        .clearfix:after {
+          content: "";
+          display: table;
+          clear: both;
+        }
 
-		.sampleContainer .ui-tabs .ui-tabs-nav li.ui-state-default {
-			background: transparent;
-		}
+        .sampleContainer .ui-tabs .ui-tabs-nav li.ui-state-default {
+            background:transparent;
+        }
 
-		.sampleContainer .ui-tabs .ui-tabs-nav li.ui-state-default,
-		.sampleContainer .ui-tabs .ui-tabs-nav li.ui-state-active {
-			border: none;
-		}
+        .sampleContainer .ui-tabs .ui-tabs-nav li.ui-state-default,
+        .sampleContainer .ui-tabs .ui-tabs-nav li.ui-state-active {
+            border:none;
+        }
 
-			.sampleContainer .ui-tabs .ui-tabs-nav li.ui-state-default:hover {
-				background: #efefef;
-			}
+        .sampleContainer .ui-tabs .ui-tabs-nav li.ui-state-default:hover {
+            background:#efefef;
+        }
 
-		.sampleContainer .ui-tabs .ui-tabs-nav li.ui-state-active {
-			background: #efefef;
-			color: #333;
-			border: 1px solid #ddd;
-			border-bottom: none;
-		}
+        .sampleContainer .ui-tabs .ui-tabs-nav li.ui-state-active {
+            background:#efefef;
+            color:#333;
+            border: 1px solid #ddd;
+            border-bottom: none;
+        }
 
-			.sampleContainer .ui-tabs .ui-tabs-nav li.ui-state-active a {
-				color: #333;
-				font-weight: bold;
-			}
+        .sampleContainer .ui-tabs .ui-tabs-nav li.ui-state-active a {
+            color:#333;
+            font-weight:bold;
+        }
 
-			.sampleContainer .ui-tabs .ui-tabs-nav li.ui-state-active:hover {
-				background: #efefef;
-				color: #333;
-				border: 1px solid #ddd;
-				border-bottom: none;
-			}
+        .sampleContainer .ui-tabs .ui-tabs-nav li.ui-state-active:hover {
+            background:#efefef;
+            color:#333;
+            border: 1px solid #ddd;
+            border-bottom: none;
+        }
 
-		#freeze {
-			margin-right: 10px;
-		}
+        #freeze {
+            margin-right: 10px;
+        }
 
-		#zoomSlider {
-			max-width: 30%;
-			min-width: 100px;
-			float: left;
-			margin: 9px 9px 9px 0px;
-		}
+        #zoomSlider {
+            max-width: 30%;
+            min-width: 100px;
+            float: left;
+            margin: 9px 9px 9px 0px;
+        }
 
-		.spreadsheet-sample-btn,
-		#freeze,
-		#zoomSlider,
-		.f-left {
-			float: left;
-		}
+        .spreadsheet-sample-btn,
+        #freeze,
+        #zoomSlider,
+        .f-left {
+            float: left;
+        }
 
-		.spreadsheet-sample-btn {
-			max-width: 200px;
-			padding: 8px;
-			background: #fff;
-			color: #444;
-			text-align: center;
-			border-radius: 3px;
-			font-size: 12px;
-			text-transform: uppercase;
-			margin-right: 10px;
-			cursor: pointer;
-			border: 1px solid #ccc;
-		}
+        .spreadsheet-sample-btn
+        {
+            max-width: 200px;
+            padding: 8px;
+            background: #fff;
+            color:#444;
+            text-align: center;
+            border-radius: 3px;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-right: 10px;
+            cursor:pointer;
+            border:1px solid #ccc;
+        }
 
-			.spreadsheet-sample-btn:hover {
-				border-color: #09f;
-			}
+        .spreadsheet-sample-btn:hover {
+            border-color:#09f;
+        }
 
-		#bold {
-			font-weight: bold
-		}
+        #bold {
+            font-weight:bold
+        }
 
-		#italic {
-			font-style: italic;
-		}
+        #italic {
+            font-style:italic;
+        }
 
-		#underline {
-			text-decoration: underline;
-		}
+        #underline {
+            text-decoration:underline;
+        }
 
-		#delSheet:hover,
-		#delContent:hover {
-			color: #fff;
-			background: indianred;
-		}
+        #delSheet:hover,
+        #delContent:hover
+         {
+            color:#fff;
+            background:indianred;
+        }
 
-		#delSheet,
-		#delContent {
-			border-color: indianred;
-			color: indianred;
-		}
+        #delSheet,
+        #delContent {
+            border-color:indianred;
+            color:indianred;
+        }
 
-		.ui-widget.ui-widget-content.spreadsheet-sample {
-			border: none;
-			border-radius: 0;
-		}
+        .ui-widget.ui-widget-content.spreadsheet-sample {
+            border:none;
+            border-radius:0;
+        }
 
-		.show-row {
+        .show-row {
+            position:relative;
+            margin-bottom:10px;
+        }
+        .show-row:last-of-type {
+            margin-bottom:0;
+        } 
+        .spreadsheet-sample .show-row-checkbox {
+            position:absolute;
+            left:0;
+            top:0;
+        }
+        .show-row-text {
+            padding-left:23px;
+            display:inline-block;
+        }
+
+        .spreadsheet-icon {
+            background:url('../../images/samples/spreadsheet/sprite.png');
+            width:16px;
+            height:16px;
+            overflow:hidden;
+        }
+
+        .zoom-in-icon {
+            background-position: 0 0;
+        }
+         .zoom-out-icon {
+            background-position: 0 -16px;
+        }
+
+        .zoom-selection {
+            background-position: 0 -32px;
+        }
+
+        .zoom-reset {
+            background-position: 0 -224px;
+        }
+
+        .ribbon-bold {
+            background-position: 0 -304px;
+        }
+
+        .ribbon-italic {
+            background-position: 0 -320px;
+        }
+
+        .ribbon-underline {
+            background-position: 0 -208px;
+        }
+
+        .spreadsheet-sample a {
+            color:#666!important;
+        }
+
+        .spreadsheet-sample  .ui-slider {
+            background:#555;
+        }
+
+        .spreadsheet-sample .ui-slider-handle {
+            background:#fff;
+        }
+
+		.decimal-places-enabled {
 			position: relative;
-			margin-bottom: 10px;
+			min-width: 400px;
+			float: left;
+			margin: 10px;
 		}
 
-			.show-row:last-of-type {
-				margin-bottom: 0;
+			.decimal-places-enabled #decimalPlaces {
+				margin-right: 6px;
+				border-radius: 3px;
+				position: absolute;
+				left: 0;
+				top: 15px;
 			}
 
-		.spreadsheet-sample .show-row-checkbox {
+		.label-decimal {
+			display:inline-block;
 			position: absolute;
-			left: 0;
-			top: 0;
+			left: 23px;
+			top: 15px;
 		}
 
-		.show-row-text {
-			padding-left: 23px;
-			display: inline-block;
+		.ui-igeditor-input-container,
+		.ui-igedit-container {
+			border-radius: 3px;
+		}
+		.decimal-places-count-container {
+			position: relative;
+			float: left;
+			margin-top: 10px;
 		}
 
-		.spreadsheet-icon {
-			background: url('../../images/samples/spreadsheet/sprite.png');
-			width: 16px;
-			height: 16px;
-			overflow: hidden;
+		.ui-igedit-input {
+			/*font-size: 12px!important;
+			font-weight: bold;
+			text-align: center!important;*/
 		}
 
-		.zoom-in-icon {
-			background-position: 0 0;
-		}
-
-		.zoom-out-icon {
-			background-position: 0 -16px;
-		}
-
-		.zoom-selection {
-			background-position: 0 -32px;
-		}
-
-		.zoom-reset {
-			background-position: 0 -224px;
-		}
-
-		.ribbon-bold {
-			background-position: 0 -304px;
-		}
-
-		.ribbon-italic {
-			background-position: 0 -320px;
-		}
-
-		.ribbon-underline {
-			background-position: 0 -208px;
-		}
-
-		.spreadsheet-sample a {
-			color: #666 !important;
-		}
-
-		.spreadsheet-sample .ui-slider {
-			background: #555;
-		}
-
-		.spreadsheet-sample .ui-slider-handle {
-			background: #fff;
-		}
 	</style>
 	<meta charset="utf-8" />
 </head>
@@ -227,47 +265,47 @@
 
 		<div class="show clearfix" id="tabs-1">
 			<div class="show-row">
-				<span for="gridlines" class="show-row-text">
-					<div id="gridlines" class="show-row-checkbox"></div>
-					$$(Gridlines)
-				</span>
-			</div>
-			<div class="show-row">
-				<span for="headings" class="show-row-text">
-					<div id="headings" class="show-row-checkbox"></div>
-					$$(Headings)
-				</span>
-			</div>
-			<div class="show-row">
-				<span for="formulabar" class="show-row-text">
-					<div id="formulabar" class="show-row-checkbox"></div>
-					$$(Formula_bar)
-				</span>
-			</div>
-		</div>
+                <span for="gridlines" class="show-row-text">
+                    <div id="gridlines" class="show-row-checkbox"></div>
+                    $$(Gridlines)
+                </span>
+            </div>
+            <div class="show-row">
+                <span for="headings" class="show-row-text">
+                    <div id="headings" class="show-row-checkbox"></div>
+                    $$(Headings)
+                </span>
+            </div>
+            <div class="show-row">
+                <span for="formulabar" class="show-row-text">
+                    <div id="formulabar" class="show-row-checkbox"></div>
+                    $$(Formula_bar)
+                </span>
+            </div>
+        </div>
 
 		<div class="zoom clearfix" id="tabs-2">
 			<div class="zoom-slider f-left">
-				<div id="zoomOut" class="spreadsheet-sample-btn">
-					<div class="spreadsheet-icon zoom-in-icon"></div>
-				</div>
+                <div id="zoomOut" class="spreadsheet-sample-btn">
+                    <div class="spreadsheet-icon zoom-in-icon"></div>
+                </div>
 
-				<div id="zoomSlider"></div>
+                <div id="zoomSlider"></div>
 
-				<div id="zoomIn" class="spreadsheet-sample-btn">
-					<div class="spreadsheet-icon zoom-out-icon"></div>
-				</div>
-			</div>
+                <div id="zoomIn" class="spreadsheet-sample-btn">
+                    <div class="spreadsheet-icon zoom-out-icon"></div>
+                </div>
+            </div>
 
 			<div class="f-left">
-				<div id="zoom" class="spreadsheet-sample-btn">
-					<div class="spreadsheet-icon zoom-reset"></div>
-				</div>
+                <div id="zoom" class="spreadsheet-sample-btn">
+                    <div class="spreadsheet-icon zoom-reset"></div>
+                </div>
 
-				<div id="zoomSelection" class="spreadsheet-sample-btn">
-					<div class="spreadsheet-icon zoom-selection"></div>
-				</div>
-			</div>
+                <div id="zoomSelection" class="spreadsheet-sample-btn">
+                    <div class="spreadsheet-icon zoom-selection"></div>
+                </div>
+            </div>
 		</div>
 
 		<div class="sheet clearfix" id="tabs-3">
@@ -278,15 +316,26 @@
 		<div class="formatting clearfix" id="tabs-4">
 
 			<div id="bold" class="spreadsheet-sample-btn">
-				<div class="spreadsheet-icon ribbon-bold"></div>
-			</div>
+                <div class="spreadsheet-icon ribbon-bold"></div>
+            </div>
 
 			<div id="italic" class="spreadsheet-sample-btn">
-				<div class="spreadsheet-icon ribbon-italic"></div>
-			</div>
+                <div class="spreadsheet-icon ribbon-italic"></div>
+            </div>
 
 			<div id="underline" class="spreadsheet-sample-btn">
-				<div class="spreadsheet-icon ribbon-underline"></div>
+                <div class="spreadsheet-icon ribbon-underline"></div>
+            </div>
+
+			<div class="clearfix"></div>
+
+			<div class="decimal-places-count-container">
+				<div id="decimalPlacesCount"></div>
+			</div>
+
+			<div class="decimal-places-enabled">
+				<div id="decimalPlaces"></div>
+				<span class="label-decimal">$$(Enable_decimal_places)</span>
 			</div>
 
 		</div>
@@ -299,7 +348,7 @@
 	</div>
 	<div id="spreadsheet2"></div>
 	<script type="text/javascript">
-		$(function () {
+		$( function () {
 			if ($("#spreadsheet2").length !== 0) {
 				$("#tabs").tabs();
 				$("#spreadsheet2").igSpreadsheet({
@@ -396,7 +445,7 @@
 					textKey: "action",
 					valueKey: "action",
 					width: "150px",
-					enableClearButton: false,
+					enableClearButton : false,
 					autoSelectFirstMatch: false,
 					selectionChanged: function (evt, ui) {
 						if (ui.items[0].data.id == 1) {
@@ -439,6 +488,55 @@
 				});
 				$("#underline").click(function () {
 					$('#spreadsheet2').igSpreadsheet('executeAction', "toggleUnderline");
+				});
+
+				$("#decimalPlaces").igCheckboxEditor({
+					valueChanged: function (evt, ui) {
+						$("#spreadsheet2").igSpreadsheet("option", "isFixedDecimalEnabled", ui.newState);
+						$("#decimalPlacesCount").igNumericEditor("option", "disabled", !ui.newState);
+					}
+				}).igNotifier({
+					width: 200,
+					showOn: "mouseenter",
+					mode: "popover",
+					appendTo: ".decimal-places-enabled",
+					direction: "right",
+					position: "right",
+					notifyLevel: "info",
+					headerTemplate: {
+						closeButton: false
+					},
+					locale: {
+						infoMsg: "$$(isFixedDecimalEnabled_Message)"
+					},
+					closeOnBlur: true
+				});;
+
+				$("#decimalPlacesCount").igNumericEditor({
+					minValue: 1,
+					maxValue: 10,
+					disabled: true,
+					value: $("#spreadsheet2").igSpreadsheet("option", "fixedDecimalPlaceCount"),
+					width: 34,
+					height: 34,
+					valueChanged: function (evt, ui) {
+						$("#spreadsheet2").igSpreadsheet("option", "fixedDecimalPlaceCount", ui.newValue);
+					}
+				}).igNotifier({
+					width: 200,
+					showOn: "mouseenter",
+					mode: "popover",
+					appendTo: ".decimal-places-count-container",
+					direction: "right",
+					position: "right",
+					notifyLevel: "info",
+					headerTemplate: {
+						closeButton: false
+					},
+					locale: {
+						infoMsg: "$$(fixedDecimalCount_Message)"
+					},
+					closeOnBlur: true
 				});
 			}
 		});

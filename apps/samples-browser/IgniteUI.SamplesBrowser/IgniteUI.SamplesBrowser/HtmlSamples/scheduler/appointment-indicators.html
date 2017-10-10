@@ -1,43 +1,46 @@
 ﻿<!DOCTYPE html>
 <html>
 <head>
-    <title></title>
+	<title></title>
 
-    <script src="../../js/modernizr.min.js"></script>
-    <script src="../../js/jquery.min.js"></script>
-    <script src="../../js/jquery-ui.min.js"></script>
-    
-    <script src="../../igniteui/js/infragistics.loader.js"></script>
-    
-    <script src="../../data-files/scheduler-data.js"></script>
+	<!--<meta http-equiv="x-ua-compatible" content="IE=9">-->
+	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script src="../../js/modernizr.min.js"></script>
+	<script src="../../js/jquery.min.js"></script>
+	<script src="../../js/jquery-ui.min.js"></script>
+
+	<!-- Ignite UI Required Combined JavaScript Files -->
+	<script src="../../igniteui/js/infragistics.core.js"></script>
+	<script src="../../igniteui/js/infragistics.lob.js"></script>
+	<script src="../../igniteui/js/infragistics.scheduler-bundled.js"></script>
+	<script src="../../data-files/scheduler-data.js"></script>
 </head>
 <body>
     <div id="scheduler"></div>
     <script>
-        $.ig.loader({
-            scriptPath: "../../igniteui/js/",
-            cssPath: "../../igniteui/css/",
-            resources: "igScheduler",
-            ready: function () {
-                var scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource(),
-                    appointmentsDS = new $.ig.DataSource({
-                        primaryKey: "id",
-                        dataSource: appointments
-                    });
+		$( function () {
+			var scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource(),
+				appointmentsDS = new $.ig.DataSource({
+					primaryKey: "id",
+					dataSource: appointments
+				});
 
-                scheduleListDataSource.resourceItemsSource(resources);
-                scheduleListDataSource.appointmentItemsSource(appointmentsDS);
+                appointmentsDS.dataBind();
 
-                $("#scheduler").igScheduler({
-                    height: "650px",
-                    width: "760px",
-                    monthViewSettings: {
-                        isAgendaVisible: true
-                    },
-                    selectedDate: today,
-                    dataSource: scheduleListDataSource
-                });
-            }
+			scheduleListDataSource.resourceItemsSource(resources);
+			scheduleListDataSource.appointmentItemsSource(appointmentsDS);
+
+			$("#scheduler").igScheduler({
+				height: "650px",
+				width: "760px",
+				monthViewSettings: {
+					isAgendaVisible: true
+				},
+				selectedDate: today,
+				dataSource: scheduleListDataSource
+			});
         });
     </script>
 

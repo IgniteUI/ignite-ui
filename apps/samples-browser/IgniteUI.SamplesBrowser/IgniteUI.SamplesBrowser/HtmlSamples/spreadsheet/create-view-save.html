@@ -6,42 +6,64 @@
 	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
 	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
 
+	<script src="../../js/modernizr.min.js"></script>
 	<script src="../../js/jquery.min.js"></script>
 	<script src="../../js/jquery-ui.min.js"></script>
 
 	<!-- Ignite UI Required Combined JavaScript Files -->
 	<script src="../../igniteui/js/infragistics.core.js"></script>
 	<script src="../../igniteui/js/infragistics.lob.js"></script>
-
-	<!-- Spreadsheet only resources - custom file generated using the script combiner. -->
-	<script src="../../js/spreadsheet/combined.js"></script>
+	<script src="../../igniteui/js/infragistics.excel-bundled.js"></script>
+	<script src="../../igniteui/js/infragistics.spreadsheet-bundled.js"></script>
 
 	<!-- saving worksheet -->
 	<script src="https://www.igniteui.com/js/external/FileSaver.js"></script>
 
-	<style>
-		.ui-igspreadsheet .ui-menu-item {
-			white-space: nowrap;
+    <style>
+        .ui-igspreadsheet .ui-menu-item {
+            white-space:nowrap;
+        }
+        .spreadsheet-sample-btn
+        {
+            max-width: 200px;
+            padding: 8px;
+            background: #fff;
+            color:#444;
+            text-align: center;
+            border-radius: 3px;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin:0 15px 15px 0;
+            cursor:pointer;
+            border:1px solid #ccc;
+        }
+
+        .spreadsheet-sample-btn:hover {
+            border-color:#09f;
+        }
+
+		.editing-controls-container {
+			display: inline-block;
+			position: relative;
+			min-width: 200px;
+			margin: 18px 15px;
 		}
 
-		.spreadsheet-sample-btn {
-			max-width: 200px;
-			padding: 8px;
-			background: #fff;
-			color: #444;
-			text-align: center;
-			border-radius: 3px;
-			font-size: 12px;
-			text-transform: uppercase;
-			margin: 0 15px 15px 0;
-			cursor: pointer;
-			border: 1px solid #ccc;
-		}
-
-			.spreadsheet-sample-btn:hover {
-				border-color: #09f;
+			.editing-controls-container #enableEditing {
+				margin-right: 6px;
+				border-radius: 3px;
+				position: absolute;
+				left: 0;
+				top: 10px;
 			}
-	</style>
+
+		.label-editing {
+			display:inline-block;
+			position: absolute;
+			left: 23px;
+			top: 15px;
+		}
+    </style>
 
 </head>
 <body>
@@ -49,15 +71,33 @@
 	<div>
 		<input class="spreadsheet-sample-btn" id="createWorkbookBtn" type="button" value="$$(Generate_Workbook)" onclick="createWorkbook()">
 		<input class="spreadsheet-sample-btn" id="saveWorkbookBtn" type="button" value="$$(Save_Workbook)" onclick="saveWorkbook()">
+		<div class="editing-controls-container">
+			<span for="enableEditing" class="show-row-text">
+				<div id="enableEditing"></div>
+				<span class="label-editing">$$(Enable_Editing)</span>
+			</span>
+		</div>
+				
 		<div id="spreadsheet"></div>
 	</div>
 	<script>
 		$(function () {
+			var editingEnabled = true;
 			//Initializing igSpreadsheet
 			$("#spreadsheet").igSpreadsheet({
 				height: "600",
 				width: "100%",
-				isFormulaBarVisible: true
+				isFormulaBarVisible: true,
+				editModeEntering: function (e, args) {
+					return editingEnabled;
+				}
+			});
+
+			$("#enableEditing").igCheckboxEditor({
+				checked: true,
+				valueChanged: function (evt, ui) {
+					editingEnabled = ui.newState;
+				}
 			});
 		});
 

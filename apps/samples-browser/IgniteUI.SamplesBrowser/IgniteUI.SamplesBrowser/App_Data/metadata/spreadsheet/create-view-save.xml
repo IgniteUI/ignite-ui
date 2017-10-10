@@ -3,7 +3,7 @@
 	<LocalizedContent Language="en">
 		<Title>Generate View and Save Data</Title>
 		<Description>This sample shows how to generate an Excel table with custom data and formatting in the browser. Once the workbook is constructed, it is passed as an option to the igSpreadsheet control for visualization. When loaded, it can be saved locally via the exposed save method.</Description>
-		<ShortDescription>This sample demonstrates how to generate a worksheet using Infragistics Ignite UI JavaScript Excel library, display it via igSpreadsheet control and save the file.</ShortDescription>
+		<ShortDescription>This sample demonstrates how to generate a worksheet using Infragistics Ignite UI JavaScript Excel library, display it via igSpreadsheet control, edit it and save the changes into a file.</ShortDescription>
 		<HelpTopics>
 			<HelpTopic Title="igSpreadsheet Overview" TopicName="igspreadsheet-overview" />
 			<HelpTopic Title="igSpreadsheet Contex Menu" TopicName="igspreadsheet-context-menu" />
@@ -19,7 +19,7 @@
     </HelpTopics>
 	</LocalizedContent>
 	<ServerRuntime>File</ServerRuntime>
-	<Status></Status>
+	<Status>Updated</Status>
 	<IsOSS>False</IsOSS>
 	<OSSSampleUrl></OSSSampleUrl>
 	<Tags></Tags>

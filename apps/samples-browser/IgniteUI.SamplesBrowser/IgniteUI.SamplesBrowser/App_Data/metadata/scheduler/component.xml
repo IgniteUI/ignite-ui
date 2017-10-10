@@ -22,7 +22,6 @@
   <IconImage></IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <IsFeatureComponent>True</IsFeatureComponent>
-  <Status>New</Status>
   <TOC>
     <Sample>subject-indicators</Sample>
     <Sample>appointment-indicators</Sample>
