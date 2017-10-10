@@ -295,7 +295,7 @@ namespace Infragistics.ScriptCombiner.Models
 			//
 			string loaderPath = this.IsMobile ? "infragistics.mobile.loader.js" : "infragistics.loader.js";
 			string js = this.IsMobile ? "mobile/js" : "js";
-			loaderPath = this.FindFilePath(this._pathResources, loaderPath);
+			loaderPath = this.FindFilePath(this._pathResources, js, loaderPath);
 			
 			string loader = FileUtils.GetFileContent(loaderPath);
 			this.Widgets = this.GetWidgets(loader, userValue);
@@ -327,18 +327,28 @@ namespace Infragistics.ScriptCombiner.Models
 			sampleCode.FullHtml = gen.GetCDNCode(this);
 		}
 
-		private string FindFilePath(string path, string fileName)
+		private string FindFilePath(string mainPath, string subpath, string fileName)
 		{
-			string fullPath = System.IO.Path.Combine(path, "js", fileName);
+			string fullPath = System.IO.Path.Combine(mainPath, subpath, fileName);
 			if (System.IO.File.Exists(fullPath))
 			{
 				return fullPath;
 			} else {
-				var files = System.IO.Directory.GetFiles(path, fileName, System.IO.SearchOption.AllDirectories);
-				if (files.Length == 0) {
-					return "";
+				string locale = this.Locale == "en" || this.Locale == "ja" ? this.Locale : "en";
+				fullPath = System.IO.Path.Combine(mainPath, locale, subpath, fileName);
+				if (System.IO.File.Exists(fullPath))
+				{
+					return fullPath;
 				}
-				return files[0];
+				else
+				{
+					var files = System.IO.Directory.GetFiles(mainPath, fileName, System.IO.SearchOption.AllDirectories);
+					if (files.Length == 0)
+					{
+						return "";
+					}
+					return files[0];
+				}
 			}
 		}
 
@@ -597,7 +607,8 @@ namespace Infragistics.ScriptCombiner.Models
 					if (!System.IO.File.Exists(name))
 					{
 						var fileName = item.Substring(item.LastIndexOf("/") + 1).Replace("$locale$", this.Locale).Replace("$regional$", this.Locale);
-						name = this.FindFilePath(this._pathResources, fileName);
+						var subPath = item.Substring(0, item.LastIndexOf("/")).Replace("$localePath$", System.IO.Path.Combine("js", "modules", "i18n"));
+						name = this.FindFilePath(this._pathResources,subPath, fileName);
 					}
 					js += FileUtils.GetFileContent(name);
 				}
@@ -612,7 +623,8 @@ namespace Infragistics.ScriptCombiner.Models
 					if (!System.IO.File.Exists(name))
 					{
 						var fileName = item.Substring(item.LastIndexOf("/") + 1);
-						name = this.FindFilePath(this._pathResources, fileName);
+						var subPath = item.Substring(0, item.LastIndexOf("/")).Replace("$path$", "js");
+						name = this.FindFilePath(this._pathResources, subPath, fileName);
 					}
                     js += FileUtils.GetFileContent(name);
                 }
@@ -640,7 +652,8 @@ namespace Infragistics.ScriptCombiner.Models
 					if (!System.IO.File.Exists(name))
 					{
 						var fileName = item.Substring(item.LastIndexOf("/") + 1);
-						name = this.FindFilePath(this._pathResources, fileName);
+						var subPath = item.Substring(0, item.LastIndexOf("/")).Replace("$path$", "css");
+						name = this.FindFilePath(this._pathResources, subPath, fileName);
 					}
 					css += FileUtils.GetFileContent(name);
 				}
