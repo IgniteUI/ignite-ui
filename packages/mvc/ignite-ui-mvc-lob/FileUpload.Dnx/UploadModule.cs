@@ -173,14 +173,10 @@ namespace Infragistics.Web.Mvc.MiddleWare
 									message += string.Format("<serverMessage>{0}</serverMessage>", rp.ServerMessage);
 								}
 								byte[] byteData = GetBytes(String.Format("<root>{0}</root>", message));
-                                await context.Response.Body.WriteAsync(byteData, 0, byteData.Length);
-                                context.Response.StatusCode = 200;
-                                // IMPORTANT! It should be called End() method instead of Close() because in Close method the request is processed again(this is not true for very small files)
-                                //context.Response.Body.Flush();
-
-                                await _next(context);
-                                return;
-                            }
+								context.Response.StatusCode = 200;
+								await context.Response.Body.WriteAsync(byteData, 0, byteData.Length);
+								return;
+							}
                         }
                         #endregion
                     }
