@@ -1,8 +1,8 @@
 {
-  "name": "@infragistics/ignite-ui-theme-exporter",
+  "name": "@infragistics/ignite-ui-script-combiner",
   "version": "17.2.1",
   "repository": {
-    "url": "http://tfs3.infragistics.local:8080/tfs/Engineering/NetAdvantage/_git/ignite-ui-samples-browser"
+    "url": "http://tfs3.infragistics.local:8080/tfs/Engineering/NetAdvantage/_git/ignite-ui-script-combiner"
   },
   "dependencies": {
     "@infragistics/ignite-ui-full": "latest",
