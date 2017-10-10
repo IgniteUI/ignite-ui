@@ -416,6 +416,7 @@
     <Content Include="App_Data\metadata\range-charts\range-area.xml" />
     <Content Include="App_Data\metadata\spline-charts\spline-area.xml" />
     <Content Include="App_Data\metadata\spline-charts\spline.xml" />
+    <Content Include="App_Data\metadata\spreadsheet\aspnet-mvc.xml" />
     <Content Include="App_Data\metadata\stacked-charts\stacked-spline-area-100.xml" />
     <Content Include="App_Data\metadata\stacked-charts\stacked-spline-100.xml" />
     <Content Include="App_Data\metadata\stacked-charts\stacked-line-100.xml" />
@@ -741,6 +742,7 @@
     <Content Include="HtmlSamples\spreadsheet\basic-usage.html" />
     <Content Include="HtmlSamples\spreadsheet\create-view-save.html" />
     <Content Include="HtmlSamples\spreadsheet\loading-data.html" />
+    <Content Include="HtmlSamples\spreadsheet\view-configuration.html" />
     <Content Include="HtmlSamples\stacked-charts\stacked-spline-area-100.html" />
     <Content Include="HtmlSamples\stacked-charts\stacked-spline-100.html" />
     <Content Include="HtmlSamples\stacked-charts\stacked-line-100.html" />
@@ -1207,6 +1209,7 @@
     <Compile Include="Controllers\RadialMenuController.cs" />
     <Content Include="HtmlSamples\grid\collapsible-column-groups.html" />
     <Compile Include="Controllers\Search\SearchController.cs" />
+    <Compile Include="Controllers\SpreadsheetController.cs" />
     <Compile Include="Hubs\RealTimeData.cs" />
     <Compile Include="Models\GridPerformanceModel.cs" />
     <Compile Include="Models\OrgChartEmployee.cs" />
@@ -2280,6 +2283,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="package.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Spreadsheet\aspnet-mvc.cshtml" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

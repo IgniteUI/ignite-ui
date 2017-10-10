@@ -211,6 +211,44 @@
             background:#fff;
         }
 
+		.decimal-places-enabled {
+			position: relative;
+			min-width: 400px;
+			float: left;
+			margin: 10px;
+		}
+
+			.decimal-places-enabled #decimalPlaces {
+				margin-right: 6px;
+				border-radius: 3px;
+				position: absolute;
+				left: 0;
+				top: 15px;
+			}
+
+		.label-decimal {
+			display:inline-block;
+			position: absolute;
+			left: 23px;
+			top: 15px;
+		}
+
+		.ui-igeditor-input-container,
+		.ui-igedit-container {
+			border-radius: 3px;
+		}
+		.decimal-places-count-container {
+			position: relative;
+			float: left;
+			margin-top: 10px;
+		}
+
+		.ui-igedit-input {
+			/*font-size: 12px!important;
+			font-weight: bold;
+			text-align: center!important;*/
+		}
+
 	</style>
 	<meta charset="utf-8" />
 </head>
@@ -288,6 +326,17 @@
 			<div id="underline" class="spreadsheet-sample-btn">
                 <div class="spreadsheet-icon ribbon-underline"></div>
             </div>
+
+			<div class="clearfix"></div>
+
+			<div class="decimal-places-count-container">
+				<div id="decimalPlacesCount"></div>
+			</div>
+
+			<div class="decimal-places-enabled">
+				<div id="decimalPlaces"></div>
+				<span class="label-decimal">$$(Enable_decimal_places)</span>
+			</div>
 
 		</div>
 
@@ -439,6 +488,55 @@
 				});
 				$("#underline").click(function () {
 					$('#spreadsheet2').igSpreadsheet('executeAction', "toggleUnderline");
+				});
+
+				$("#decimalPlaces").igCheckboxEditor({
+					valueChanged: function (evt, ui) {
+						$("#spreadsheet2").igSpreadsheet("option", "isFixedDecimalEnabled", ui.newState);
+						$("#decimalPlacesCount").igNumericEditor("option", "disabled", !ui.newState);
+					}
+				}).igNotifier({
+					width: 200,
+					showOn: "mouseenter",
+					mode: "popover",
+					appendTo: ".decimal-places-enabled",
+					direction: "right",
+					position: "right",
+					notifyLevel: "info",
+					headerTemplate: {
+						closeButton: false
+					},
+					locale: {
+						infoMsg: "$$(isFixedDecimalEnabled_Message)"
+					},
+					closeOnBlur: true
+				});;
+
+				$("#decimalPlacesCount").igNumericEditor({
+					minValue: 1,
+					maxValue: 10,
+					disabled: true,
+					value: $("#spreadsheet2").igSpreadsheet("option", "fixedDecimalPlaceCount"),
+					width: 34,
+					height: 34,
+					valueChanged: function (evt, ui) {
+						$("#spreadsheet2").igSpreadsheet("option", "fixedDecimalPlaceCount", ui.newValue);
+					}
+				}).igNotifier({
+					width: 200,
+					showOn: "mouseenter",
+					mode: "popover",
+					appendTo: ".decimal-places-count-container",
+					direction: "right",
+					position: "right",
+					notifyLevel: "info",
+					headerTemplate: {
+						closeButton: false
+					},
+					locale: {
+						infoMsg: "$$(fixedDecimalCount_Message)"
+					},
+					closeOnBlur: true
 				});
 			}
 		});

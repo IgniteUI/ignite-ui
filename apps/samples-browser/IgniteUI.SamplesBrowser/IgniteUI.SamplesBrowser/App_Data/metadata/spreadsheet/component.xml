@@ -38,6 +38,12 @@
 			<LocalizedSampleString Key="freeze_first_column" Value="freeze first column"/>
 			<LocalizedSampleString Key="unfreeze_pane" Value="unfreeze pane"/>
 			<LocalizedSampleString Key="Choose_file" Value="Choose a file..."/>
+			<LocalizedSampleString Key="Edit_excel_content" Value="Edit excel content or disable editing"></LocalizedSampleString>
+			<LocalizedSampleString Key="Download_excel_file" Value="Download excel file"></LocalizedSampleString>
+			<LocalizedSampleString Key="Enable_Editing" Value="Enable excel editing"></LocalizedSampleString>
+			<LocalizedSampleString Key="Enable_decimal_places" Value="Enable decimal places formatting"></LocalizedSampleString>
+			<LocalizedSampleString Key="isFixedDecimalEnabled_Message" Value="Indicats whether a fixed decimal place is automatically added when a whole number is entered while in edit mode."></LocalizedSampleString>
+			<LocalizedSampleString Key="fixedDecimalCount_Message" Value="Number of decimal places by which a whole number typed in during edit mode should be adjusted."></LocalizedSampleString>
 		</SampleStrings>
 		<Description>
 		</Description>
@@ -67,22 +73,28 @@
 			<LocalizedSampleString Key="Corrupted_file" Value="Excel ファイルは破損しています。"/>
 			<LocalizedSampleString Key="Save_Workbook" Value="ワークブックを保存"/>
 			<LocalizedSampleString Key="Generate_Workbook" Value="ワークブックを生成"/>
-      <LocalizedSampleString Key="Show" Value="表示"/>
-      <LocalizedSampleString Key="Zoom_Level" Value="ズーム レベル"/>
-      <LocalizedSampleString Key="Sheet" Value="シート"/>
-      <LocalizedSampleString Key="Formatting" Value="書式設定"/>
-      <LocalizedSampleString Key="Delete" Value="削除"/>
-      <LocalizedSampleString Key="Gridlines" Value="グリッド線"/>
-      <LocalizedSampleString Key="Headings" Value="見出し"/>
-      <LocalizedSampleString Key="Formula_bar" Value="数式バー"/>
-      <LocalizedSampleString Key="Split" Value="分割"/>
-      <LocalizedSampleString Key="Delete_Sheet" Value="シートを削除"/>
-      <LocalizedSampleString Key="Delete_Content" Value="コンテンツを削除"/>
-      <LocalizedSampleString Key="freeze_pane" Value="ペインを固定"/>
-      <LocalizedSampleString Key="freeze_first_row" Value="最初の行を固定"/>
-      <LocalizedSampleString Key="freeze_first_column" Value="最初の列を固定"/>
-      <LocalizedSampleString Key="unfreeze_pane" Value="ペイン固定を解除"/>
-      <LocalizedSampleString Key="Choose_file" Value="ファイルを選択..."/>
+			<LocalizedSampleString Key="Show" Value="表示"/>
+			<LocalizedSampleString Key="Zoom_Level" Value="ズーム レベル"/>
+			<LocalizedSampleString Key="Sheet" Value="シート"/>
+			<LocalizedSampleString Key="Formatting" Value="書式設定"/>
+			<LocalizedSampleString Key="Delete" Value="削除"/>
+			<LocalizedSampleString Key="Gridlines" Value="グリッド線"/>
+			<LocalizedSampleString Key="Headings" Value="見出し"/>
+			<LocalizedSampleString Key="Formula_bar" Value="数式バー"/>
+			<LocalizedSampleString Key="Split" Value="分割"/>
+			<LocalizedSampleString Key="Delete_Sheet" Value="シートを削除"/>
+			<LocalizedSampleString Key="Delete_Content" Value="コンテンツを削除"/>
+			<LocalizedSampleString Key="freeze_pane" Value="ペインを固定"/>
+			<LocalizedSampleString Key="freeze_first_row" Value="最初の行を固定"/>
+			<LocalizedSampleString Key="freeze_first_column" Value="最初の列を固定"/>
+			<LocalizedSampleString Key="unfreeze_pane" Value="ペイン固定を解除"/>
+			<LocalizedSampleString Key="Choose_file" Value="ファイルを選択..."/>
+			<LocalizedSampleString Key="Edit_excel_content" Value="Edit excel content or disable editing"></LocalizedSampleString>
+			<LocalizedSampleString Key="Download_excel_file" Value="Download excel file"></LocalizedSampleString>
+			<LocalizedSampleString Key="Enable_Editing" Value="Enable excel editing"></LocalizedSampleString>
+			<LocalizedSampleString Key="Enable_decimal_places" Value="Enable decimal places formatting"></LocalizedSampleString>
+			<LocalizedSampleString Key="isFixedDecimalEnabled_Message" Value="Indicats whether a fixed decimal place is automatically added when a whole number is entered while in edit mode."></LocalizedSampleString>
+			<LocalizedSampleString Key="fixedDecimalCount_Message" Value="Number of decimal places by which a whole number typed in during edit mode should be adjusted."></LocalizedSampleString>
 		</SampleStrings>
 		<Description>
 		</Description>
@@ -95,10 +107,10 @@
 	<ForumNumber>982</ForumNumber>
 	<IconImage></IconImage>
 	<ClientRuntime>jQueryUI</ClientRuntime>
-	<Status>New</Status>
 	<TOC>
+		<Sample>aspnet-mvc</Sample>
 		<Sample>view-configuration</Sample>
 		<Sample>loading-data</Sample>
-		<Sample>create-view-save</Sample>	
+		<Sample>create-view-save</Sample>
 	</TOC>
 </Component>
