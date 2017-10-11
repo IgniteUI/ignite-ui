@@ -260,7 +260,7 @@ paket-files/
 /ThemeExporter/Temp
 
 # Ignore IgniteUI files and folders, but leave bootstrap.min.css files
-# /ThemeExporter/IgniteUI/
+/ThemeExporter/IgniteUI/
 
 !/ThemeExporter/IgniteUI/css/themes/bootstrap3/default/bootstrap.min.css
 !/ThemeExporter/IgniteUI/css/themes/bootstrap3/flatly/bootstrap.min.css
