@@ -217,16 +217,16 @@ function excelBundle (rootPath, trial) {
         `${rootPath}/js/modules/infragistics.ext_threading.js`,
         `${rootPath}/js/modules/infragistics.ext_web.js`,
         `${rootPath}/js/modules/infragistics.xml.js`,
-        `${rootPath}/js/modules/infragistics.dv_core.js`,
-        `${rootPath}/js/modules/infragistics.dv_jquerydom.js`,
-        `${rootPath}/js/modules/infragistics.dv_interactivity.js`,
         `${rootPath}/js/modules/infragistics.documents.core_core.js`,
         `${rootPath}/js/modules/infragistics.documents.core_openxml.js`,
         `${rootPath}/js/modules/infragistics.excel_core.js`,
         `${rootPath}/js/modules/infragistics.excel_functions.js`,
         `${rootPath}/js/modules/infragistics.excel_serialization_biff8.js`,
         `${rootPath}/js/modules/infragistics.excel_serialization_openxml.js`,
-        `${rootPath}/js/modules/infragistics.undo.js`
+        `${rootPath}/js/modules/infragistics.undo.js`,
+        `${rootPath}/js/modules/infragistics.dv_core.js`,
+        `${rootPath}/js/modules/infragistics.dv_jquerydom.js`,
+        `${rootPath}/js/modules/infragistics.dv_interactivity.js`
     ];
     
     if (trial) {
