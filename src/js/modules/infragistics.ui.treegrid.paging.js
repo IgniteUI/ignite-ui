@@ -564,6 +564,8 @@
 							html = html.substr(html.indexOf(">") + 1);
 							html = html.substr(0, html.lastIndexOf("</tr"));
 							$tr.html(html);
+							/*Empty non-data cells from the context row.*/
+							$tr.find("td:not([aria-describedby]),th:not([aria-describedby])").empty();
 							/* get that holds expand cell indicator and replace its class attribute */
 							$span = $tr.find("[data-expandcell-indicator],[data-shift-container]");
 							if ($span.length) {
