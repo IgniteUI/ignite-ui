@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Animations</Title>
+    <Description>This sample demonstrates the axis break feature that is displayed using the Time X-Axis.</Description>
+<ShortDescription>This sample demonstrates the axis break feature that is displayed using the Time X-Axis.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Using Time X-Axis" TopicName="igchart-time-x-axis" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title></Title>
+    <Description>。</Description>
+<ShortDescription></ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="" TopicName="igchart-time-x-axis" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+<Tags>Axis</Tags>
+  <ApiLinks>
+    <ApiLink Text="" LinkUrl="" />
+  </ApiLinks>
+</Sample>
+
