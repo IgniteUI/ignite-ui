@@ -144,6 +144,7 @@ function dvBundle (rootPath, trial) {
         `${rootPath}/js/modules/infragistics.dv_opd.js`,
         `${rootPath}/js/modules/infragistics.dv_interactivity.js`,
         `${rootPath}/js/modules/infragistics.dv_visualdata.js`,
+        `${rootPath}/js/modules/infragistics.encoding.core.js`,
         `${rootPath}/js/modules/infragistics.legend.js`,
         `${rootPath}/js/modules/infragistics.datachart_core.js`,
         `${rootPath}/js/modules/infragistics.datachart_extendedaxes.js`,
@@ -172,7 +173,7 @@ function dvBundle (rootPath, trial) {
         `${rootPath}/js/modules/infragistics.lineargauge.js`,
         `${rootPath}/js/modules/infragistics.sparkline.js`,
         `${rootPath}/js/modules/infragistics.barcode_core.js`,
-        `${rootPath}/js/modules/infragistics.qrcodebarcode_core.js`,
+        `${rootPath}/js/modules/infragistics.barcode_qrcodebarcode.js`,
         `${rootPath}/js/modules/infragistics.shapechart.js`,
         `${rootPath}/js/modules/infragistics.dvcommonwidget.js`,
         `${rootPath}/js/modules/infragistics.ui.basechart.js`,
@@ -207,25 +208,21 @@ function dvBundle (rootPath, trial) {
  */
 function excelBundle (rootPath, trial) {
     var files = [
-        `${rootPath}/js/modules/infragistics.ext_core.js`,
         `${rootPath}/js/modules/infragistics.ext_text.js`,
-        `${rootPath}/js/modules/infragistics.ext_collections.js`,
-        `${rootPath}/js/modules/infragistics.ext_collectionsextended.js`,
         `${rootPath}/js/modules/infragistics.ext_io.js`,
         `${rootPath}/js/modules/infragistics.ext_ui.js`,
-        `${rootPath}/js/modules/infragistics.ext_threading.js`,
         `${rootPath}/js/modules/infragistics.ext_web.js`,
         `${rootPath}/js/modules/infragistics.xml.js`,
-        `${rootPath}/js/modules/infragistics.dv_core.js`,
-        `${rootPath}/js/modules/infragistics.dv_jquerydom.js`,
-        `${rootPath}/js/modules/infragistics.dv_interactivity.js`,
         `${rootPath}/js/modules/infragistics.documents.core_core.js`,
         `${rootPath}/js/modules/infragistics.documents.core_openxml.js`,
         `${rootPath}/js/modules/infragistics.excel_core.js`,
         `${rootPath}/js/modules/infragistics.excel_functions.js`,
         `${rootPath}/js/modules/infragistics.excel_serialization_biff8.js`,
         `${rootPath}/js/modules/infragistics.excel_serialization_openxml.js`,
-        `${rootPath}/js/modules/infragistics.undo.js`
+        `${rootPath}/js/modules/infragistics.undo.js`,
+        `${rootPath}/js/modules/infragistics.dv_core.js`,
+        `${rootPath}/js/modules/infragistics.dv_jquerydom.js`,
+        `${rootPath}/js/modules/infragistics.dv_interactivity.js`
     ];
     
     if (trial) {
@@ -260,13 +257,9 @@ function spreadsheetBundle (rootPath, trial) {
  */
 function schedulerBundle (rootPath, trial) {
     var files = [
-        `${rootPath}/js/modules/infragistics.ext_core.js`,
         `${rootPath}/js/modules/infragistics.ext_text.js`,
-        `${rootPath}/js/modules/infragistics.ext_collections.js`,
-        `${rootPath}/js/modules/infragistics.ext_collectionsextended.js`,
         `${rootPath}/js/modules/infragistics.ext_io.js`,
         `${rootPath}/js/modules/infragistics.ext_ui.js`,
-        `${rootPath}/js/modules/infragistics.ext_threading.js`,
         `${rootPath}/js/modules/infragistics.ext_web.js`,
         `${rootPath}/js/modules/infragistics.xml.js`,
         `${rootPath}/js/modules/infragistics.dv_core.js`,
@@ -354,11 +347,10 @@ function processLocaleFiles (config, locale) {
         var files = module.exports.concat[config].files;
         if (!files[filepath]) {
             //locale file
-            var test = replaceAMDWraps(src);
             var pairName = pairNameFromLocale(filepath, locale);
             if (files[pairName]) {
                 //save the bit of locale required and drop the file
-                files[pairName].locale = replaceAMDWraps(src);
+                files[pairName].locale = replaceAMDWraps(src, "", true);
                 return "";
             }
         } else if (files[filepath].locale) {
@@ -397,10 +389,21 @@ function appendAfterAMDWraps(src, appendText) {
 }
 
 
-function replaceAMDWraps(src) {
+/**
+ * Replace the AMD wrap with generic IIFE, suitable to be wrapped further in combined files.
+ * Also removes any lines marked with `//REMOVE_FROM_COMBINED_FILE` by default.
+ * Note: This function is used directly as a Grunt concat [`process`](https://github.com/gruntjs/grunt-contrib-concat#process) handler.
+ * @param {string} src Text to process
+ * @param {string} filepath
+ * @param {boolean} skipLineRemove Skip removing lines marked for removal in combined files
+ * @returns {string} The processed text
+ */
+function replaceAMDWraps(src, filepath, skipLineRemove) {
     src = src.replace(/\(function\s*\(factory\)\s*\{[\s\S]*?\(function\s*\((\$?)\)\s*\{/g, '(function ($1) {');
     src = src.replace(/\}\)\)\;\s*\/\/\s*REMOVE_FROM_COMBINED_FILE.*/g, '})($);');
-    src = src.replace(/.*\/\/\s*REMOVE_FROM_COMBINED_FILE.*/g, '');
+    if (!skipLineRemove) {
+        src = src.replace(/.*\/\/\s*REMOVE_FROM_COMBINED_FILE.*/g, '');
+    }
     return src;
 }
 

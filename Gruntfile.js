@@ -406,7 +406,7 @@ module.exports = function (grunt) {
 			coverageTemp: [],
 			temp: ["instrumentedFiles"],
 			xplatbuild: [],
-			build: ["dist/**/*", "!dist/.git/**/*", "!dist/TRIAL", "!dist/RELEASE", "!dist/TRIAL/package.json", "!dist/RELEASE/package.json"]
+			build: ["dist/**/*", "!dist/.git/**/*", "!dist/TRIAL", "!dist/RELEASE", "!dist/TRIAL/package.json", "!dist/TRIAL/README.txt", "!dist/TRIAL/README.ja.txt", "!dist/RELEASE/package.json", "!dist/RELEASE/README.txt", "!dist/RELEASE/README.ja.txt"]
 		},
 		watch: {
 			scripts: {

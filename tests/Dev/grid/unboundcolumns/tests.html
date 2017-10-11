@@ -10,11 +10,11 @@
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
 
 	<script type="text/javascript" src="../../../../bower_components/jquery/dist/jquery.js"></script>
 	<script type="text/javascript" src="../../../../bower_components/jquery-tmpl/jquery.tmpl.js"></script>
-	<script type="text/javascript" src="../../../../bower_components/jquery-ui/jquery-ui.js"></script> 
+	<script type="text/javascript" src="../../../../bower_components/jquery-ui/jquery-ui.js"></script>
 	<script type="text/javascript" src="../../../../bower_components/qunit/qunit/qunit.js"></script>
 
 
@@ -22,7 +22,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
 
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
@@ -32,9 +32,9 @@
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.notifier.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>		
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
@@ -51,24 +51,21 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
 
 	<script type="text/javascript" src="../../../../bower_components/simulate/simulate.js"></script>
-	<script type="text/javascript" src="../../common/test-util.js"></script>
 
 	<script type="text/javascript">
 
-		function CalculateTotal( data, grid )
-		{
+		function CalculateTotal(data, grid) {
 			return data["ListPrice"] * data["ReorderPoint"];
 		}
 
-		$(document).ready( function ()
-		{
+		$(document).ready(function () {
 			var dateUnboundValues = [
-						new Date( '3/24/2013' ),
-						new Date( '4/24/2012' ),
-						new Date( '8/24/2012' ),
-						new Date( '6/24/2012' ),
-						new Date( '10/24/2012' ),
-						new Date( '11/24/2012' )
+				new Date('3/24/2013'),
+				new Date('4/24/2012'),
+				new Date('8/24/2012'),
+				new Date('6/24/2012'),
+				new Date('10/24/2012'),
+				new Date('11/24/2012')
 			];
 			var booleadnUnboundValues = [true, false, false, true];
 			var newBooleanValues = [false, true, true, false];
@@ -96,16 +93,16 @@
 					formula: "CalculateTotal",
 					template: "Total: ${Total}"
 				},
-					{
-						headerText: "Is Promotion",
-						key: "IsPromotion",
-						dataType: "bool",
-						width: "100px",
-						unbound: true,
-						unboundValues: booleadnUnboundValues,
-						format: "checkbox"
-					},
-					{
+				{
+					headerText: "Is Promotion",
+					key: "IsPromotion",
+					dataType: "bool",
+					width: "100px",
+					unbound: true,
+					unboundValues: booleadnUnboundValues,
+					format: "checkbox"
+				},
+				{
 					headerText: "Name without Color and Size",
 					key: "SimpleName",
 					dataType: "string",
@@ -115,7 +112,7 @@
 			];
 
 			var correctFormulaContext = true;
-			
+
 			var remoteDataSourceOptions = {
 				dataSource: "http://igniteui.com/api/products?callback=?",
 				responseDataKey: "d.results",
@@ -125,7 +122,7 @@
 				columns: [
 					{ headerText: "ID", key: "ID", width: "100px", dataType: "number", hidden: true },
 					{ headerText: "ProductName", key: "ProductName", width: "100px", dataType: "string" },
-					{ headerText: "SupplierName", key: "SupplierName", width: "100px", dataType: "string"},
+					{ headerText: "SupplierName", key: "SupplierName", width: "100px", dataType: "string" },
 					{ headerText: "Discontinued", key: "Discontinued", width: "100px", dataType: "bool" },
 					{
 						key: "UnboundTotal", headerText: "Total", width: "80px", unbound: true,
@@ -136,7 +133,7 @@
 						}
 					},
 					{ headerText: "UnitPrice", key: "UnitPrice", width: "100px", dataType: "number" },
-					{ headerText: "Unbound", key:"uc1", width: "100px", unbound: true, dataType: "number", unboundValues: [1,2,3]}
+					{ headerText: "Unbound", key: "uc1", width: "100px", unbound: true, dataType: "number", unboundValues: [1, 2, 3] }
 				],
 				features: [
 					{ name: "Sorting", type: "local" }
@@ -145,48 +142,45 @@
 
 			loadTestbeds();
 
-			function loadTestbeds()
-			{
+			function loadTestbeds() {
 
-				$( "#grid1" ).igGrid( {
+				$("#grid1").igGrid({
 					columns: columns,
 					height: 400,
 					dataSource: adventureWorks,
 					autoGenerateColumns: false,
 					renderCheckboxes: true,
-					tabIndex: 1,                   
+					tabIndex: 1,
 					localSchemaTransform: false,
-					dataBound: function ( evt, ui )
-					{
+					dataBound: function (evt, ui) {
 						var i, grid = ui.owner,
 							data = grid.dataSource.data();
-						for ( i = 0; i < data.length; i++ )
-						{
+						for (i = 0; i < data.length; i++) {
 							data[i]["SimpleName"] =
-								data[i]["Name"].replace( data[i]["Color"], '' )
-								.replace( ', ' + data[i]["Size"], '' )
-								.replace( ' - ', '' )                               
-								.trim();
+								data[i]["Name"].replace(data[i]["Color"], '')
+									.replace(', ' + data[i]["Size"], '')
+									.replace(' - ', '')
+									.trim();
 						}
 					}
-					//  primaryKey: "ProductID"                   
-				} );
+					//  primaryKey: "ProductID"
+				});
 
-				$( "#grid2" ).igGrid( {
+				$("#grid2").igGrid({
 					columns: columns,
 					dataSource: adventureWorksMin,
 					primaryKey: "ProductID",
 					autoGenerateColumns: false,
 					tabIndex: 1,
 					features: [
-						{                            
+						{
 							name: "Updating",
 							mode: "row"
 						}
 					]
-				} );
+				});
 
-				$( "#grid3" ).igGrid( {
+				$("#grid3").igGrid({
 					columns: columns,
 					dataSource: adventureWorks,
 					height: 400,
@@ -195,31 +189,23 @@
 					autoGenerateColumns: false,
 					tabIndex: 1,
 					localSchemaTransform: false,
-					virtualization : true,
+					virtualization: true,
 					virtualizationMode: "continuous",
 					avgRowHeight: 30,
-					dataBound: function ( evt, ui )
-					{
+					dataBound: function (evt, ui) {
 						var i, grid = ui.owner,
 							data = grid.dataSource.data();
-						for ( i = 0; i < data.length; i++ )
-						{
+						for (i = 0; i < data.length; i++) {
 							data[i]["SimpleName"] =
-								data[i]["Name"].replace( data[i]["Color"], '' )
-								.replace( ', ' + data[i]["Size"], '' )
-								.replace( ' - ', '' )
-								.trim();
+								data[i]["Name"].replace(data[i]["Color"], '')
+									.replace(', ' + data[i]["Size"], '')
+									.replace(' - ', '')
+									.trim();
 						}
 					}
-				} );
+				});
 
-				$("#grid4").igGrid($.extend(true, {
-					dataRendered: function () {
-						$.ig.TestUtil.setCondition("grid4DataRendered", true);
-					}
-				}, remoteDataSourceOptions));
-				delete remoteDataSourceOptions.columns[6].unboundValues;
-				$("#grid5").igGrid($.extend(true, {}, remoteDataSourceOptions));
+				// 4 and 5 are remotely bound and will be init in their respective tests
 
 				$('#grid6').igHierarchicalGrid({
 					columns: [
@@ -228,8 +214,9 @@
 						{ headerText: "Unbound Values", key: "unbound1", width: 200, unbound: true, unboundValues: ["yes", "nooo", "why?"] },
 						{ headerText: "Unbound Values(to set)", key: "unbound2", width: 200, unbound: true },
 						{ headerText: "hidden", key: "IsPromotion", width: 200, hidden: true },
-						{ headerText: "Is Promotion(unbound formula)", key: "unbound3", width: 200, unbound: true,
-							formula: function(data, grid) {
+						{
+							headerText: "Is Promotion(unbound formula)", key: "unbound3", width: 200, unbound: true,
+							formula: function (data, grid) {
 								if (data.IsPromotion == true) {
 									return "MUST GO";
 								}
@@ -277,158 +264,137 @@
 
 			module("Rendering unbound columns");
 
-			test( testId_11, function ()
-			{
-				var firstRow = $( "#grid1 tbody tr:first>td" );
+			test(testId_11, function () {
+				var firstRow = $("#grid1 tbody tr:first>td");
 				var cellsLength = firstRow.length;
-				var columnsCount = $( "#grid1" ).igGrid( "option", "columns" ).length;
-				equal( columns.length, columnsCount, "The number of the defined columns is not equal to the number of the rendered columns" );
-				equal( cellsLength, columnsCount, "The count of the columns is not equal to the number of the cells in the first row" );
-			} );
+				var columnsCount = $("#grid1").igGrid("option", "columns").length;
+				equal(columns.length, columnsCount, "The number of the defined columns is not equal to the number of the rendered columns");
+				equal(cellsLength, columnsCount, "The count of the columns is not equal to the number of the cells in the first row");
+			});
 			// date unbound column
-			test( testId_12, function ()
-			{
-				for ( var i = 0; i < dateUnboundValues.length ; i++ )
-				{
-					var cellValue = $( "#grid1" ).igGrid( "getCellValue", i, "UnboundDate" );
-					equal( dateUnboundValues[i], cellValue, "The unbound date value doesn't equal the one that has been set" );
+			test(testId_12, function () {
+				for (var i = 0; i < dateUnboundValues.length; i++) {
+					var cellValue = $("#grid1").igGrid("getCellValue", i, "UnboundDate");
+					equal(dateUnboundValues[i], cellValue, "The unbound date value doesn't equal the one that has been set");
 				}
-			} );
+			});
 			//boolean unbound column
-			test( testId_13, function ()
-			{
-				var boolCell = $( "#grid1 tbody tr:first>td" )[6];
-				var checks = $( boolCell ).find( '.ui-icon-check' );
-				equal( checks.length, 1, 'The Checkbox in the last cell of the 1st row is found' );
-				for ( var i = 0; i < booleadnUnboundValues.length ; i++ )
-				{
-					var cellValue = $( "#grid1" ).igGrid( "getCellValue", i, "IsPromotion" );
-					equal( booleadnUnboundValues[i], cellValue, "The unbound bool value doesn't equal the one that has been set" );
+			test(testId_13, function () {
+				var boolCell = $("#grid1 tbody tr:first>td")[6];
+				var checks = $(boolCell).find('.ui-icon-check');
+				equal(checks.length, 1, 'The Checkbox in the last cell of the 1st row is found');
+				for (var i = 0; i < booleadnUnboundValues.length; i++) {
+					var cellValue = $("#grid1").igGrid("getCellValue", i, "IsPromotion");
+					equal(booleadnUnboundValues[i], cellValue, "The unbound bool value doesn't equal the one that has been set");
 				}
-			} );
+			});
 
 			module("Options unbound columns");
 			//formula
-			test( testId_22, function ()
-			{
+			test(testId_22, function () {
 				// The formula values are checked randomly, not only for the first 20 rows, that's why I use i*15
-				for ( var i = 0; i < 20 ; i++ )
-				{
-					var priceValue = $( "#grid1" ).igGrid( "getCellValue", i * 15, "ListPrice" );
-					var reorderPoint = $( "#grid1" ).igGrid( "getCellValue", i * 15, "ReorderPoint" );
-					var total = $( "#grid1" ).igGrid( "getCellValue", i * 15, "Total" );
-					equal( priceValue * reorderPoint, total, "The unbound bool value calculated with formula doesn't equal the expected value in row " + i * 15 );
+				for (var i = 0; i < 20; i++) {
+					var priceValue = $("#grid1").igGrid("getCellValue", i * 15, "ListPrice");
+					var reorderPoint = $("#grid1").igGrid("getCellValue", i * 15, "ReorderPoint");
+					var total = $("#grid1").igGrid("getCellValue", i * 15, "Total");
+					equal(priceValue * reorderPoint, total, "The unbound bool value calculated with formula doesn't equal the expected value in row " + i * 15);
 				}
-			} );
+			});
 			//template
-			test( testId_23, function ()
-			{
-				for ( var i = 0; i < 20 ; i++ )
-				{                    
-					var total = $( "#grid1" ).igGrid( "getCellText", i * 15, "Total" );
-					var totalTemplate = $( "#grid1" ).igGrid( "columnByKey", "Total" ).template;                 
-					ok ( total.indexOf( "Total:" ) >= 0,  "The unbound column with template doesn't equal the expected value in row " + i * 15 );
+			test(testId_23, function () {
+				for (var i = 0; i < 20; i++) {
+					var total = $("#grid1").igGrid("getCellText", i * 15, "Total");
+					var totalTemplate = $("#grid1").igGrid("columnByKey", "Total").template;
+					ok(total.indexOf("Total:") >= 0, "The unbound column with template doesn't equal the expected value in row " + i * 15);
 				}
-			} );
+			});
 			//format
-			test( testId_24, function ()
-			{
-				for ( var i = 0; i < dateUnboundValues.length ; i++ )
-				{
-					var cellText = $( "#grid1" ).igGrid( "getCellText", i, "UnboundDate" );               
-					var columnFormat = $( "#grid1" ).igGrid( "columnByKey", "UnboundDate" ).format;
-					var formatedDate = moment( dateUnboundValues[i] ).format( columnFormat.toUpperCase() );
-					equal( cellText, formatedDate, "The unbound date value doesn't have the format that has been set" );
+			test(testId_24, function () {
+				for (var i = 0; i < dateUnboundValues.length; i++) {
+					var cellText = $("#grid1").igGrid("getCellText", i, "UnboundDate");
+					var columnFormat = $("#grid1").igGrid("columnByKey", "UnboundDate").format;
+					var formatedDate = moment(dateUnboundValues[i]).format(columnFormat.toUpperCase());
+					equal(cellText, formatedDate, "The unbound date value doesn't have the format that has been set");
 				}
-			} );
+			});
 
 			module("Methods unbound columns");
 			// setUnboundValues
-			test( testId_31, function ()
-			{
-				$( "#grid1" ).igGrid( "setUnboundValues", "IsPromotion", newBooleanValues );
-				var boolCell = $( "#grid1 tbody tr:first>td" )[6];
-				var checks = $( boolCell ).find( '.ui-igcheckbox-small-off' );
-				equal( checks.length, 1, 'The Checkbox in the last cell of the 1st row is found' );
-				for ( var i = 0; i < newBooleanValues.length ; i++ )
-				{
-					var cellValue = $( "#grid1" ).igGrid( "getCellValue", i, "IsPromotion" );
-					equal( newBooleanValues[i], cellValue, "The unbound bool value doesn't equal the new one that has been set" );
+			test(testId_31, function () {
+				$("#grid1").igGrid("setUnboundValues", "IsPromotion", newBooleanValues);
+				var boolCell = $("#grid1 tbody tr:first>td")[6];
+				var checks = $(boolCell).find('.ui-igcheckbox-small-off');
+				equal(checks.length, 1, 'The Checkbox in the last cell of the 1st row is found');
+				for (var i = 0; i < newBooleanValues.length; i++) {
+					var cellValue = $("#grid1").igGrid("getCellValue", i, "IsPromotion");
+					equal(newBooleanValues[i], cellValue, "The unbound bool value doesn't equal the new one that has been set");
 				}
-			} );
+			});
 			// setCellValue
-			test( testId_32, function ()
-			{
-				$( "#grid2" ).igGridUpdating( "setCellValue", 2, "Total", 100 );
-				var cellValue = $( "#grid2" ).igGrid( "getCellValue", 2, "Total" );
-				equal( cellValue, 100 , "The unbound value doesn't equal the new one that has been set" );
-			} );
+			test(testId_32, function () {
+				$("#grid2").igGridUpdating("setCellValue", 2, "Total", 100);
+				var cellValue = $("#grid2").igGrid("getCellValue", 2, "Total");
+				equal(cellValue, 100, "The unbound value doesn't equal the new one that has been set");
+			});
 			//getUnboundColumnByKey
-			test( testId_33, function ()
-			{
-				var totalColumn = $( "#grid1" ).igGrid( "getUnboundColumnByKey", "Total" );
-				equal( totalColumn.template, "Total: ${Total}", "The template of the unbound column is not the same" );
-				equal( totalColumn.unbound, true, "The unbound options is not true" );
-				equal( totalColumn.formula, "CalculateTotal", "The formula options is not same" );
-				var isPromotion = $( "#grid1" ).igGrid( "getUnboundColumnByKey", "IsPromotion" );
-				equal( isPromotion.format, "checkbox", "The format options is not same" );
-				for ( var i = 0; i < booleadnUnboundValues.length ; i++ )
-				{
-					equal( newBooleanValues[i], isPromotion.unboundValues[i], "The values get through getUnboundValues do not equal the ones set through setUnboundValues" );
+			test(testId_33, function () {
+				var totalColumn = $("#grid1").igGrid("getUnboundColumnByKey", "Total");
+				equal(totalColumn.template, "Total: ${Total}", "The template of the unbound column is not the same");
+				equal(totalColumn.unbound, true, "The unbound options is not true");
+				equal(totalColumn.formula, "CalculateTotal", "The formula options is not same");
+				var isPromotion = $("#grid1").igGrid("getUnboundColumnByKey", "IsPromotion");
+				equal(isPromotion.format, "checkbox", "The format options is not same");
+				for (var i = 0; i < booleadnUnboundValues.length; i++) {
+					equal(newBooleanValues[i], isPromotion.unboundValues[i], "The values get through getUnboundValues do not equal the ones set through setUnboundValues");
 				}
-			} );
+			});
 			//getUnboundValues
-			test( testId_34, function ()
-			{
-				var boolUnboundValues = $( "#grid1" ).igGrid( "getUnboundValues", "IsPromotion" );
-				for ( var i = 0; i < boolUnboundValues.length ; i++ )
-				{
-					equal( boolUnboundValues[i], newBooleanValues[i], "The values get through getUnboundValues do not equal the ones set through setUnboundValues" );
+			test(testId_34, function () {
+				var boolUnboundValues = $("#grid1").igGrid("getUnboundValues", "IsPromotion");
+				for (var i = 0; i < boolUnboundValues.length; i++) {
+					equal(boolUnboundValues[i], newBooleanValues[i], "The values get through getUnboundValues do not equal the ones set through setUnboundValues");
 				}
-				var allUnboundValues = $( "#grid1" ).igGrid( "getUnboundValues" );
-				equal( allUnboundValues["UnboundDate"].length, dateUnboundValues.length, "The length of the unboundValues array isn't expected" );
-				equal( allUnboundValues["SimpleName"].length, 0, "Unbound column with values set during dataBound event gets null when using getUnboundValues" );
-			} );
+				var allUnboundValues = $("#grid1").igGrid("getUnboundValues");
+				equal(allUnboundValues["UnboundDate"].length, dateUnboundValues.length, "The length of the unboundValues array isn't expected");
+				equal(allUnboundValues["SimpleName"].length, 0, "Unbound column with values set during dataBound event gets null when using getUnboundValues");
+			});
 
 			module("Events unbound columns");
 			//dataBound event
-			test( testId_41, function ()
-			{
+			test(testId_41, function () {
 				// in this scenario the values of the column "Name without Color and Size" are set during dataBound event
 				// we have to check if the values of Name column
-				for ( var i = 0; i < 4; i++ )
-				{
-					var row = $( "#grid1" ).igGrid( "rowAt", i );
-					var productNameCell = $( "#grid1" ).igGrid( "getCellText",  i , "Name");
-					var simpleNameCell = $( "#grid1" ).igGrid( "getCellText", i, "SimpleName" );
-					ok( productNameCell.indexOf(simpleNameCell) >= 0 , "Setting the unbound values through dataBound event do not succeeded" );
+				for (var i = 0; i < 4; i++) {
+					var row = $("#grid1").igGrid("rowAt", i);
+					var productNameCell = $("#grid1").igGrid("getCellText", i, "Name");
+					var simpleNameCell = $("#grid1").igGrid("getCellText", i, "SimpleName");
+					ok(productNameCell.indexOf(simpleNameCell) >= 0, "Setting the unbound values through dataBound event do not succeeded");
 				}
-			} );
+			});
 
 			module("Integration for unbound columns");
 			//virtualization
-			test( testId_51, function ()
-			{
-				var height = $( "#grid3" ).igGrid( "option", "avgRowHeight" );
-				var rows = $( "#grid3" ).igGrid( "allRows" );
-				$( "#grid3" ).igGrid( "virtualScrollTo", (rows.length )* height );
-				var lastRow = $( "#grid3" ).igGrid( "rowAt", $( "#grid3" ).igGrid( "allRows" ).length );
+			test(testId_51, function () {
+				var height = $("#grid3").igGrid("option", "avgRowHeight");
+				var rows = $("#grid3").igGrid("allRows");
+				$("#grid3").igGrid("virtualScrollTo", (rows.length) * height);
+				var lastRow = $("#grid3").igGrid("rowAt", $("#grid3").igGrid("allRows").length);
 				var lastRowID = lastRow.attributes["data-id"].value;
 
-				equal( $( "#grid3" ).igGrid( "getCellValue", 999, "ProductID" ), "999", "The virtualScrollTo hasn't moved to the last row" );
-			} );
+				equal($("#grid3").igGrid("getCellValue", 999, "ProductID"), "999", "The virtualScrollTo hasn't moved to the last row");
+			});
 
 			//bug:169743, 130586, 154987
-			test(testId_52, function () {
-				stop();
-				$.ig.TestUtil.waitForCondition("grid4DataRendered", true, function() {
-					$("#grid4").igGridSorting("sortColumn", "uc1");
-					setTimeout(function() {
-						var cellText = $("#grid4 tr:first td:last").html();
-						equal(cellText , "&nbsp;", "Cell should be empty");
-						start();
-					}, 300);
+			asyncTest(testId_52, function () {
+				var grid = $("#grid4");
+				grid.on("iggriddatarendered.test52", 1, function () {
+					start();
+					grid.off(".test52");
+					grid.igGridSorting("sortColumn", "uc1");
+					var cellText = $("#grid4 tr:first td:last").html();
+					equal(cellText, "&nbsp;", "Cell should be empty");
 				});
+				grid.igGrid($.extend(true, {}, remoteDataSourceOptions));
 			});
 
 			//bug: 169743, 130586, 154987, 170230
@@ -436,7 +402,7 @@
 				stop();
 				$("#grid4").igGrid("setUnboundValues", "uc1", [1, 2, 3, 4], true);
 				//$("#grid4").igGrid("dataBind");
-				$.ig.TestUtil.waitForCondition("grid4DataRendered", true, function() {
+				$.ig.TestUtil.waitForCondition("grid4DataRendered", true, function () {
 					$("#grid4").igGridSorting("sortColumn", "uc1", "descending");
 					setTimeout(function () {
 						equal($("#grid4 tr:first td:last").html(), "4", "Cell value should be '4'");
@@ -447,23 +413,29 @@
 			});
 
 			//bug: 170559
-			test(testId_54, function() {
+			test(testId_54, function () {
 				equal(correctFormulaContext, true, "The context formula of unbound column should keep the key of a column");
 			});
 
 			//bug: 172283
-			test(testId_55, function() {
-				$("#grid5").igGrid("setUnboundValues", "uc1", [1,2,3,4], true);
-				$("#grid5").igGridSorting("sortColumn", "uc1");
-				var unboundValues = $('#grid5 tbody tr td:nth-child(6)').filter(function() {return this.innerHTML != "&nbsp;"});
-				equal(unboundValues.length, 4, "Unbound values should be 4");
-				equal($('#grid5 tbody tr:first td:last')[0].innerHTML, "&nbsp;", "Last value should be &nbsp;");
-				equal($('#grid5 tbody tr:last td:last')[0].innerHTML, "4", "Last value should be 4");
+			asyncTest(testId_55, 3, function () {
+				var grid = $("#grid5");
+				grid.on("iggriddatarendered.test55", 1, function () {
+					start();
+					grid.off(".test55");
+					grid.igGrid("setUnboundValues", "uc1", [1, 2, 3, 4], true);
+					grid.igGridSorting("sortColumn", "uc1");
+					var unboundValues = $('#grid5 tbody tr td:nth-child(6)').filter(function () { return this.innerHTML != "&nbsp;" });
+					equal(unboundValues.length, 4, "Unbound values should be 4");
+					equal($('#grid5 tbody tr:first td:last')[0].innerHTML, "&nbsp;", "Last value should be &nbsp;");
+					equal($('#grid5 tbody tr:last td:last')[0].innerHTML, "4", "Last value should be 4");
+				});
+				delete remoteDataSourceOptions.columns[6].unboundValues;
+				grid.igGrid($.extend(true, {}, remoteDataSourceOptions));
 			});
-
 			//bug: 171264, 171267, 171309
-			test(testId_56, function() {
-				var getCellText = function(tr, td) {
+			test(testId_56, function () {
+				var getCellText = function (tr, td) {
 					return $("#grid6 tbody tr:eq(" + tr + ") td:not(.ui-iggrid-expandcolumn)")[td].innerHTML;
 				}
 				equal(getCellText(0, 2), "yes", "Unbound values should be set");
@@ -531,7 +503,7 @@
 			});
 		});
 
-	</script> 
+	</script>
 </head>
 <body>
 	<div style="float: right; width: 400px; overflow: auto;">
@@ -549,7 +521,7 @@
 
 	<table id="grid2"></table>
 
-		<div style="height: 20px">&nbsp;</div>
+	<div style="height: 20px">&nbsp;</div>
 
 
 	<table id="grid3"></table>

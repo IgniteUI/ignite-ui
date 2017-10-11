@@ -295,53 +295,40 @@
                 testDateSelected($sched, today);
 
                 dateRangeButton.click();
+				dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
+				for (var i = 0; i < dates.length; i++) {
+					dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
+					date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
+					$(dateEl).click();
+					// equal(avDaySel, i + 1, "daySelected event fired");
+					equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
+					equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
+					equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
+				}
 
-                stop();
-                setTimeout(function () {
-                    dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
-                    for (var i = 0; i < dates.length; i++) {
-                        dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
-                        date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
-                        $(dateEl).click();
-                        // equal(avDaySel, i + 1, "daySelected event fired");
-                        equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
-                    }
-                    start();
-                }, 500);
+				$("#ui-datepicker-div").find(".ui-datepicker-next").click();
+				dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
+				for (var i = 0; i < dates.length; i++) {
+					dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
+					date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
+					$(dateEl).click();
+					// equal(avDaySel, i + 1, "daySelected event fired");
+					equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
+					equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
+					equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
+				}
 
-                stop();
-                setTimeout(function () {
-                    $("#ui-datepicker-div").find(".ui-datepicker-next").click();
-                    dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
-                    for (var i = 0; i < dates.length; i++) {
-                        dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
-                        date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
-                        $(dateEl).click();
-                        // equal(avDaySel, i + 1, "daySelected event fired");
-                        equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
-                    }
-                    start();
-                }, 1000);
-
-                stop();
-                setTimeout(function () {
-                    $("#ui-datepicker-div").find(".ui-datepicker-previous").click().click();
-                    dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
-                    for (var i = 0; i < dates.length; i++) {
-                        dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
-                        date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
-                        $(dateEl).click();
-                        // equal(avDaySel, i + 1, "daySelected event fired");
-                        equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
-                    }
-                    start();
-                }, 1500);
+				$("#ui-datepicker-div").find(".ui-datepicker-previous").click().click();
+				dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
+				for (var i = 0; i < dates.length; i++) {
+					dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
+					date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
+					$(dateEl).click();
+					// equal(avDaySel, i + 1, "daySelected event fired");
+					equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
+					equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
+					equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
+				}
             });
             
             var testId = 'Init in week view';
@@ -356,52 +343,40 @@
 
                 dateRangeButton.click();
 
-                stop();
-                setTimeout(function () {
-                    dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
-                    for (var i = 0; i < dates.length; i++) {
-                        dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
-                        date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
-                        $(dateEl).click();
-                        // equal(avDaySel, i + 1, "daySelected event fired");
-                        equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
-                    }
-                    start();
-                }, 500);
+				dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
+				for (var i = 0; i < dates.length; i++) {
+					dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
+					date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
+					$(dateEl).click();
+					// equal(avDaySel, i + 1, "daySelected event fired");
+					equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
+					equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
+					equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
+				}
 
-                stop();
-                setTimeout(function () {
-                    $("#ui-datepicker-div").find(".ui-datepicker-next").click();
-                    dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
-                    for (var i = 0; i < dates.length; i++) {
-                        dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
-                        date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
-                        $(dateEl).click();
-                        // equal(avDaySel, i + 1, "daySelected event fired");
-                        equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
-                    }
-                    start();
-                }, 1000);
+				$("#ui-datepicker-div").find(".ui-datepicker-next").click();
+				dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
+				for (var i = 0; i < dates.length; i++) {
+					dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
+					date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
+					$(dateEl).click();
+					// equal(avDaySel, i + 1, "daySelected event fired");
+					equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
+					equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
+					equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
+				}
 
-                stop();
-                setTimeout(function () {
-                    $("#ui-datepicker-div").find(".ui-datepicker-previous").click().click();
-                    dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
-                    for (var i = 0; i < dates.length; i++) {
-                        dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
-                        date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
-                        $(dateEl).click();
-                        // equal(avDaySel, i + 1, "daySelected event fired");
-                        equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
-                    }
-                    start();
-                }, 1500);
+				$("#ui-datepicker-div").find(".ui-datepicker-previous").click().click();
+				dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
+				for (var i = 0; i < dates.length; i++) {
+					dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
+					date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
+					$(dateEl).click();
+					// equal(avDaySel, i + 1, "daySelected event fired");
+					equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
+					equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
+					equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
+				}
             });
 
             var testId = 'Init in day view';
@@ -416,52 +391,40 @@
 
                 dateRangeButton.click();
 
-                stop();
-                setTimeout(function () {
-                    dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
-                    for (var i = 0; i < dates.length; i++) {
-                        dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
-                        date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
-                        $(dateEl).click();
-                        // equal(avDaySel, i + 1, "daySelected event fired");
-                        equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
-                    }
-                    start();
-                }, 500);
+				dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
+				for (var i = 0; i < dates.length; i++) {
+					dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
+					date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
+					$(dateEl).click();
+					// equal(avDaySel, i + 1, "daySelected event fired");
+					equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
+					equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
+					equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
+				}
 
-                stop();
-                setTimeout(function () {
-                    $("#ui-datepicker-div").find(".ui-datepicker-next").click();
-                    dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
-                    for (var i = 0; i < dates.length; i++) {
-                        dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
-                        date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
-                        $(dateEl).click();
-                        // equal(avDaySel, i + 1, "daySelected event fired");
-                        equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
-                    }
-                    start();
-                }, 1000);
+				$("#ui-datepicker-div").find(".ui-datepicker-next").click();
+				dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
+				for (var i = 0; i < dates.length; i++) {
+					dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
+					date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
+					$(dateEl).click();
+					// equal(avDaySel, i + 1, "daySelected event fired");
+					equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
+					equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
+					equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
+				}
 
-                stop();
-                setTimeout(function () {
-                    $("#ui-datepicker-div").find(".ui-datepicker-previous").click().click();
-                    dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
-                    for (var i = 0; i < dates.length; i++) {
-                        dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
-                        date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
-                        $(dateEl).click();
-                        // equal(avDaySel, i + 1, "daySelected event fired");
-                        equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
-                        equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
-                    }
-                    start();
-                }, 1500);
+				$("#ui-datepicker-div").find(".ui-datepicker-previous").click().click();
+				dates = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)");
+				for (var i = 0; i < dates.length; i++) {
+					dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
+					date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
+					$(dateEl).click();
+					// equal(avDaySel, i + 1, "daySelected event fired");
+					equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
+					equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
+					equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
+				}
             });
 
             var testId = 'Switch months';
@@ -522,96 +485,74 @@
                 appointment.start = selDate;
                 appointment.end = new Date(selDate.getTime() + 1);
                 appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
+				clickOnAppointment($sched, appId);
+				options = $sched.data().igScheduler._options;
+				app = $sched.data().igScheduler.getAppointmentById(appId);
+				// actual test
+				equal(options.preventDayClickedEvent, true, "preventDayClickedEvent option is set to true");
+				equal(options.currentAppointment, app, "correct appointment is retrieved");
+				equal(options.$appointmentPopoverSubject.text(), app.subject(), "correct subjext text is retrieved");
+				equal(options.$appointmentPopoverFromTo.text(), $sched.data().igScheduler._formatDateToAMPM(app.start()) + " - " +
+					$sched.data().igScheduler._formatDateToAMPM(app.end()), "correct subjext text is retrieved");
+				
+				var selectedDate = $sched.igScheduler("option", "selectedDate");
+				// verify selectedDate
+				equal(selectedDate.getFullYear(), app.start().getFullYear(), "selected date year is correct");
+				equal(selectedDate.getMonth(), app.start().getMonth(), "selected date month is correct");
+				equal(selectedDate.getDate(), app.start().getDate(), "selected date day is correct");
 
-                stop();
-                setTimeout(function () {
-                    clickOnAppointment($sched, appId);
-                    options = $sched.data().igScheduler._options;
-                    app = $sched.data().igScheduler.getAppointmentById(appId);
-                    // actual test
-                    equal(options.preventDayClickedEvent, true, "preventDayClickedEvent option is set to true");
-                    equal(options.currentAppointment, app, "correct appointment is retrieved");
-                    equal(options.$appointmentPopoverSubject.text(), app.subject(), "correct subjext text is retrieved");
-                    equal(options.$appointmentPopoverFromTo.text(), $sched.data().igScheduler._formatDateToAMPM(app.start()) + " - " +
-                        $sched.data().igScheduler._formatDateToAMPM(app.end()), "correct subjext text is retrieved");
-                    
-                    var selectedDate = $sched.igScheduler("option", "selectedDate");
-                    // verify selectedDate
-                    equal(selectedDate.getFullYear(), app.start().getFullYear(), "selected date year is correct");
-                    equal(selectedDate.getMonth(), app.start().getMonth(), "selected date month is correct");
-                    equal(selectedDate.getDate(), app.start().getDate(), "selected date day is correct");
+				// verify date range button text and the selected day element has proper css applied
+				if ($sched.igScheduler("option", "viewMode") === "monthView") {
+					equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", app.start())).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected date element has the corrected css class applied");
+					equal($sched.find(".date-range-button-text").text(), monthNames[app.start().getMonth()] + " " + app.start().getFullYear(), "Correct label is displayed for the date range button " +
+						$sched.find(".date-range-button-text").text());
+				} else {
+					var dateNum = app.start().getDate() < 10 ? "0" + app.start().getDate() : app.start().getDate();
+					equal($sched.find(".date-range-button-text").text(), dateNum + " " + monthNames[app.start().getMonth()] + " " + app.start().getFullYear(), "Correct label is displayed for the date range button " +
+						$sched.find(".date-range-button-text").text());
+				}
 
-                    // verify date range button text and the selected day element has proper css applied
-                    if ($sched.igScheduler("option", "viewMode") === "monthView") {
-                        equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", app.start())).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected date element has the corrected css class applied");
-                        equal($sched.find(".date-range-button-text").text(), monthNames[app.start().getMonth()] + " " + app.start().getFullYear(), "Correct label is displayed for the date range button " +
-                            $sched.find(".date-range-button-text").text());
-                        if ($sched.find(".date-range-button-text").text() === "01 July 2017") {
-                            debugger;
-                        }
-                    } else {
-                        var dateNum = app.start().getDate() < 10 ? "0" + app.start().getDate() : app.start().getDate();
-                        equal($sched.find(".date-range-button-text").text(), dateNum + " " + monthNames[app.start().getMonth()] + " " + app.start().getFullYear(), "Correct label is displayed for the date range button " +
-                            $sched.find(".date-range-button-text").text());
-                        if ($sched.find(".date-range-button-text").text() === "01 July 2017") {
-                            debugger;
-                        }
-                    }
+				equal($sched.data().igScheduler._options.$calendar.datepicker("getDate").getFullYear(), app.start().getFullYear(), "selected date year is correct");
+				equal($sched.data().igScheduler._options.$calendar.datepicker("getDate").getMonth(), app.start().getMonth(), "selected date year is correct");
+				equal($sched.data().igScheduler._options.$calendar.datepicker("getDate").getDate(), app.start().getDate(), "selected date year is correct");
+				// test rendering appointment popover
+				var appointmentPopover = $sched.data().igScheduler._options.$appointmentPopover,
+					appointmentPopoverOpenButton = $sched.data().igScheduler._options.$appointmentPopoverOpenButton;
 
-                    equal($sched.data().igScheduler._options.$calendar.datepicker("getDate").getFullYear(), app.start().getFullYear(), "selected date year is correct");
-                    equal($sched.data().igScheduler._options.$calendar.datepicker("getDate").getMonth(), app.start().getMonth(), "selected date year is correct");
-                    equal($sched.data().igScheduler._options.$calendar.datepicker("getDate").getDate(), app.start().getDate(), "selected date year is correct");
+				// test the appointment popover
+				testRenderingEditAppointmentPopover($sched);
 
-                    start();
-                }, 100);
+				// click the Open Appointment button
+				appointmentPopoverOpenButton.click();
 
-                stop();
-                setTimeout(function () {
-                    // test rendering appointment popover
-                    var appointmentPopover = $sched.data().igScheduler._options.$appointmentPopover,
-                        appointmentPopoverOpenButton = $sched.data().igScheduler._options.$appointmentPopoverOpenButton;
+				// test the appointment dialog
+				testRenderingAppointmentDialog($sched);
 
-                    // test the appointment popover
-                    testRenderingEditAppointmentPopover($sched);
+				// cancel the appointment dialog
+				var appointmentDialogCancelButton = $sched.data().igScheduler._options.$appointmentDialogCancelButton;
+				appId = $sched.data().igScheduler._options.currentAppointment.id();
+				appointmentDialogCancelButton.click();
+				app = $sched.data().igScheduler.getAppointmentById(appId);
 
-                    // click the Open Appointment button
-                    appointmentPopoverOpenButton.click();
+				equal($sched.data().igScheduler._options.currentAppointment, app, "current appointment is null");
+				equal(appointment.subject, app.subject(), "correct subject value");
+				equal(appointment.location, app.location(), "correct location value");
 
-                    // test the appointment dialog
-                    testRenderingAppointmentDialog($sched);
+				// close the appointment dialog
+				clickOnAppointment($sched, appId);
+				var appointmentDialog = $sched.data().igScheduler._options.$appointmentDialog;
+				appointmentDialog.dialog("close");
 
-                    // cancel the appointment dialog
-                    var appointmentDialogCancelButton = $sched.data().igScheduler._options.$appointmentDialogCancelButton;
-                    appId = $sched.data().igScheduler._options.currentAppointment.id();
-                    appointmentDialogCancelButton.click();
-                    app = $sched.data().igScheduler.getAppointmentById(appId);
-
-                    equal($sched.data().igScheduler._options.currentAppointment, app, "current appointment is null");
-                    equal(appointment.subject, app.subject(), "correct subject value");
-                    equal(appointment.location, app.location(), "correct location value");
-
-                    // close the appointment dialog
-                    clickOnAppointment($sched, appId);
-                    var appointmentDialog = $sched.data().igScheduler._options.$appointmentDialog;
-                    appointmentDialog.dialog("close");
-
-                    equal($sched.data().igScheduler._options.currentAppointment, app, "current appointment is null");
-                    equal(appointment.subject, app.subject(), "correct subject value");
-                    equal(appointment.location, app.location(), "correct location value");
-                    start();
-                }, 1500);
-
-                stop();
-                setTimeout(function () {
-                    // edit the appointment dialog
-                    clickOnAppointment($sched, appId);
-                    testRenderingEditAppointmentPopover($sched);
-                    appointmentPopoverOpenButton = $sched.data().igScheduler._options.$appointmentPopoverOpenButton;
-                    // click the Open Appointment button
-                    appointmentPopoverOpenButton.click();
-                    editAppointmentDialogFields($sched);
-                    start();
-                }, 3000);
+				equal($sched.data().igScheduler._options.currentAppointment, app, "current appointment is null");
+				equal(appointment.subject, app.subject(), "correct subject value");
+				equal(appointment.location, app.location(), "correct location value");
+				// edit the appointment dialog
+				clickOnAppointment($sched, appId);
+				testRenderingEditAppointmentPopover($sched);
+				appointmentPopoverOpenButton = $sched.data().igScheduler._options.$appointmentPopoverOpenButton;
+				// click the Open Appointment button
+				appointmentPopoverOpenButton.click();
+				editAppointmentDialogFields($sched);
             });
 
             var testId = 'Setters';
@@ -889,22 +830,11 @@
                 $sched.data().igScheduler._options.preventDayClickedEvent = false;
                 $sched.data().igScheduler._onDayClicked(undefined, { clickedDate: $sched.igScheduler("option", "selectedDate") });
 
-                stop();
-                setTimeout(function () {
-                    testRenderingCreateAppointmentPopover($sched);
-                    var dayPopoverCreateButton = $sched.data().igScheduler._options.$dayPopoverCreateButton;
-                    $(dayPopoverCreateButton).click();
-                    start();
-                }, 1000);
-
-                stop();
-                setTimeout(function () {
-                    testRenderingAppointmentDialog($sched);
-                    fillOutNewAppointment($sched);
-                    start();
-                }, 3000);
-                
-                
+				testRenderingCreateAppointmentPopover($sched);
+				var dayPopoverCreateButton = $sched.data().igScheduler._options.$dayPopoverCreateButton;
+				$(dayPopoverCreateButton).click();
+				testRenderingAppointmentDialog($sched);
+				fillOutNewAppointment($sched);
             });
 
             var testId = 'Delete appointment';
@@ -923,52 +853,38 @@
                 appointment.end = new Date(selDate.getTime() + 1);
                 appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
 
-                stop();
-                setTimeout(function () {
-                    clickOnAppointment($sched, appId);
-                    start();
-                }, 100);
+				clickOnAppointment($sched, appId);
+				// test the appointment popover
+				testRenderingEditAppointmentPopover($sched);
 
-                stop();
-                setTimeout(function () {
-                    // test the appointment popover
-                    testRenderingEditAppointmentPopover($sched);
+				// click the Open Appointment button
+				appointmentPopoverDeleteButton = $sched.data().igScheduler._options.$appointmentPopoverDeleteButton;
+				appointmentPopoverDeleteButton.click();
 
-                    // click the Open Appointment button
-                    appointmentPopoverDeleteButton = $sched.data().igScheduler._options.$appointmentPopoverDeleteButton;
-                    appointmentPopoverDeleteButton.click();
+				// test rendering the confirmation delete dialog
+				testRenderingDeleteAppointmentConfirmationDialog($sched);
 
-                    // test rendering the confirmation delete dialog
-                    testRenderingDeleteAppointmentConfirmationDialog($sched);
+				// cancel deleting
+				deleteAppointmentDialogCancelButton = $sched.data().igScheduler._options.$deleteAppointmentDialogCancelButton;
+				deleteAppointmentDialogCancelButton.click();
+				equal($sched.data().igScheduler._options.currentAppointment, null, "Current appointment is null");
+				clickOnAppointment($sched, appId);
+				// test the appointment popover
+				testRenderingEditAppointmentPopover($sched);
 
-                    // cancel deleting
-                    deleteAppointmentDialogCancelButton = $sched.data().igScheduler._options.$deleteAppointmentDialogCancelButton;
-                    deleteAppointmentDialogCancelButton.click();
-                    equal($sched.data().igScheduler._options.currentAppointment, null, "Current appointment is null");
-                    clickOnAppointment($sched, appId);
-                    start();
-                }, 1000);
+				// click the Open Appointment button
+				appointmentPopoverDeleteButton = $sched.data().igScheduler._options.$appointmentPopoverDeleteButton;
+				appointmentPopoverDeleteButton.click();
 
-                stop();
-                setTimeout(function () {
-                    // test the appointment popover
-                    testRenderingEditAppointmentPopover($sched);
+				// test rendering the confirmation delete dialog
+				testRenderingDeleteAppointmentConfirmationDialog($sched);
 
-                    // click the Open Appointment button
-                    appointmentPopoverDeleteButton = $sched.data().igScheduler._options.$appointmentPopoverDeleteButton;
-                    appointmentPopoverDeleteButton.click();
-
-                    // test rendering the confirmation delete dialog
-                    testRenderingDeleteAppointmentConfirmationDialog($sched);
-
-                    // confirm deleting
-                    appointmentsLength = $sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length;
-                    deleteAppointmentDialogDeleteButton = $sched.data().igScheduler._options.$deleteAppointmentDialogDeleteButton;
-                    deleteAppointmentDialogDeleteButton.click();
-                    equal($sched.data().igScheduler._options.currentAppointment, null, "Current appointment is null");
-                    equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, appointmentsLength - 1, "Corresnponding number of rows in the data");
-                    start();
-                }, 2000);
+				// confirm deleting
+				appointmentsLength = $sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length;
+				deleteAppointmentDialogDeleteButton = $sched.data().igScheduler._options.$deleteAppointmentDialogDeleteButton;
+				deleteAppointmentDialogDeleteButton.click();
+				equal($sched.data().igScheduler._options.currentAppointment, null, "Current appointment is null");
+				equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, appointmentsLength - 1, "Corresnponding number of rows in the data");
             });
 
             var testId = "Destroy";
@@ -984,22 +900,13 @@
                 appointment.end = new Date($sched.igScheduler("option", "selectedDate").getTime() + 1);
                 appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
 
-                stop();
-                setTimeout(function () {
-                    clickOnAppointment($sched, appId);
-                    appointmentPopoverOpenButton = $sched.data().igScheduler._options.$appointmentPopoverOpenButton;
-                    appointmentPopoverOpenButton.click();
-                    start();
-                }, 200);
-
-                stop();
-                setTimeout(function () {
-                    $sched.igScheduler("destroy");
-                    equal($sched.html(), "<span id=\"initDom\"> This is the initial DOM of the scheduler element. Will be restored on destroy.</span>", "Scheduler is destroyed");
-                    equal($sched.data().igScheduler, undefined, "Scheduler widget is undefined");
-                    equal($._data("$sched[0]", "events"), undefined, "Scheduler widget is undefined");
-                    start();
-                }, 600);
+				clickOnAppointment($sched, appId);
+				appointmentPopoverOpenButton = $sched.data().igScheduler._options.$appointmentPopoverOpenButton;
+				appointmentPopoverOpenButton.click();
+				$sched.igScheduler("destroy");
+				equal($sched.html(), "<span id=\"initDom\"> This is the initial DOM of the scheduler element. Will be restored on destroy.</span>", "Scheduler is destroyed");
+				equal($sched.data().igScheduler, undefined, "Scheduler widget is undefined");
+				equal($._data("$sched[0]", "events"), undefined, "Scheduler widget is undefined");
             });
 
             function testDateSelected($sched, date) {
@@ -1025,16 +932,10 @@
                     equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", date)).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected date element has the corrected css class applied");
                     equal($sched.find(".date-range-button-text").text(), monthNames[date.getMonth()] + " " + date.getFullYear(), "Correct label is displayed for the date range button " +
                         $sched.find(".date-range-button-text").text());
-                    if ($sched.find(".date-range-button-text").text() === "01 July 2017") {
-                        debugger;
-                    }
                 } else {
                     var dateNum = date.getDate() < 10 ? "0" + date.getDate() : date.getDate();
                     equal($sched.find(".date-range-button-text").text(), dateNum + " " + monthNames[date.getMonth()] + " " + date.getFullYear(), "Correct label is displayed for the date range button " +
                         $sched.find(".date-range-button-text").text());
-                    if ($sched.find(".date-range-button-text").text() === "01 July 2017") {
-                        debugger;
-                    }
                 }
 
             }

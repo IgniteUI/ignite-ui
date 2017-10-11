@@ -134,16 +134,13 @@
 			ok($trs.first().find(">td").eq(1).text() === "ID: 0 -- (1)",
 				"Test content of first grouped row");
 		});
-		asyncTest("Test When expand/collapse grouped record window is scrolled", function () {
+		test("Test When expand/collapse grouped record window is scrolled", function () {
 			$("<div id='scroller' style='height: 3000px;'>&nbsp;</div>").appendTo(document.body);
 			$(window).scrollTop(1000);
 			$("#grid").find("[data-grouprow=true]").first().find(".ui-iggrid-expandbutton").mousedown();
-			setTimeout(function () {
-				ok($(window).scrollTop() === 1000, "Test window scroll top after first row is callapsed");
-				$("#scroller").remove();
-				$(window).scrollTop(0);
-				start();
-			}, 100);
+			ok($(window).scrollTop() === 1000, "Test window scroll top after first row is callapsed");
+			$("#scroller").remove();
+			$(window).scrollTop(0);
 		});
 		test("Set options", function () {
 			var $dlg, $gba, h;
@@ -375,11 +372,7 @@
 						removeButtonTooltip: "remove me"
 					}
 				}
-			],
-			rendered: function () {
-				//resume testing
-				start();
-			}
+			]
 		};
 
 		function runBasicGroupByTests() {
@@ -467,24 +460,18 @@
 					dx: 0,
 					dy: -50
 				});
-				if (!$.ig.util.isIE9) {
-					stop();
-					setTimeout(function () {
-						// now test that everything is fine (The color column should be dragged and dropped)
-						equal($("#grid1_groupbyarea").find("ul.ui-iggrid-grouparealist").find("li").length, 1, "The GroupBy area list must have one child List item");
-						// ui-iggrid-groupedcolumnlabel ui-state-default ui-draggable ui-droppable
-						equal($("#grid1_groupbyarea").find("ul.ui-iggrid-grouparealist").find('li').first().hasClass("ui-iggrid-groupedcolumnlabel"), true, "The GroupBy area list must have one child List item");
+				// now test that everything is fine (The color column should be dragged and dropped)
+				equal($("#grid1_groupbyarea").find("ul.ui-iggrid-grouparealist").find("li").length, 1, "The GroupBy area list must have one child List item");
+				// ui-iggrid-groupedcolumnlabel ui-state-default ui-draggable ui-droppable
+				equal($("#grid1_groupbyarea").find("ul.ui-iggrid-grouparealist").find('li').first().hasClass("ui-iggrid-groupedcolumnlabel"), true, "The GroupBy area list must have one child List item");
 
-						equal($("#grid1_groupbyarea").find("ul.ui-iggrid-grouparealist").find("li").attr('data-key'), 'Color', "The GroupBy area list must have a list item with attr data-key=Color");
+				equal($("#grid1_groupbyarea").find("ul.ui-iggrid-grouparealist").find("li").attr('data-key'), 'Color', "The GroupBy area list must have a list item with attr data-key=Color");
 
-						equal($("#grid1").data('igGridGroupBy').options.groupedColumns.length, 1, "After calling ungroupAll(), the grid shouldn't have any grouped columns");
-						// there shouldn't be any labels
-						equal($("#grid1_groupbyarea").find("ul.ui-iggrid-grouparealist").find("li").length, 1, "There shouldn't be any groupby labels after ungroupAll is called");
-						// there shouldn't be any groupby rows rendered in the grid
-						equal($("#grid1").find("[data-grouprow=true]").length, 10, "There should be exactly 10 group rows after the Color column is grouped by");
-						start();
-					}, 1000);
-				}
+				equal($("#grid1").data('igGridGroupBy').options.groupedColumns.length, 1, "After calling ungroupAll(), the grid shouldn't have any grouped columns");
+				// there shouldn't be any labels
+				equal($("#grid1_groupbyarea").find("ul.ui-iggrid-grouparealist").find("li").length, 1, "There shouldn't be any groupby labels after ungroupAll is called");
+				// there shouldn't be any groupby rows rendered in the grid
+				equal($("#grid1").find("[data-grouprow=true]").length, 10, "There should be exactly 10 group rows after the Color column is grouped by");
 			});
 			// content for the group row
 			test("testgroupedrowcontents", function () {
@@ -564,51 +551,8 @@
 				equal($("#grid1_groupbyarea").find("ul.ui-iggrid-grouparealist").find("li > .ui-iggrid-groupbyremovebutton").is(":visible"), true, "The remove button must be visible after the grouped column label is hovered, after the column has been grouped");
 			});
 
-			//Bug 186470 - T.B.
-			/*test("testhorizontalscrollbar", function () {
-				stop();
-				$('<table id="grid3"></table>')
-				.appendTo(document.body)
-				.igGrid({
-					dataSource: adventureWorks,
-					autoGenerateColumns: false,
-					virtualization: true,
-					virtualizationMode: "continuous",
-					width: 600,
-					height: 500,
-					defaultColumnWidth: 200,
-					columns: [
-						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
-						{ headerText: "Product Name", key: "Name", dataType: "string" },
-						{ headerText: "Color", key: "Color", dataType: "string" },
-						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
-						{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
-					],
-					features: [
-						{
-							name: "GroupBy",
-							type: "local"
-						}
-					],
-					rendered: function () {
-						start();
-					}
-				});
-				$("#grid3").igGridGroupBy("groupByColumn", "ProductID");
-				$("#grid3").igGridGroupBy("groupByColumn", "Name");
-				$("#grid3").igGridGroupBy("groupByColumn", "Color");
-				$("#grid3_horizontalScrollContainer").scrollLeft(600);
-				stop();
-				setTimeout(function () {
-
-					start();
-					equal($("#grid3_headers").width(), $("#grid3_horizontalScrollContainer").children().width());
-				}, 200);
-			});*/
-
 			//Bug 186482 - T.B.
 			test("testfilteringinputwidth", function () {
-				stop();
 				$('<table id="hierarchicalGrid"></table>')
 				.appendTo(document.body)
 				.igHierarchicalGrid({
@@ -636,9 +580,10 @@
 					$("#hierarchicalGrid").off("ighierarchicalgridrowexpanded");
 					$("#hierarchicalGrid").igGridGroupBy("groupByColumn", "Name");
 					var headerRowWidth = $("#hierarchicalGrid").find("tr[data-header-row] > th[role='columnheader']").outerWidth();
-					start();
 					equal($("#hierarchicalGrid").find(".ui-iggrid-filterrow > .ui-iggrid-filtercell").width(), headerRowWidth, "Fitering input width is correct");
+					start();
 				});
+				stop();
 				$("#hierarchicalGrid").find(".ui-iggrid-expandbutton").eq(0).trigger('mousedown');
 			});
 
@@ -684,14 +629,10 @@
 							}
 						]
 					});
-				stop();
-				setTimeout(function () {
-					start();
-					var dataRow = $("#grid_rs").find("tbody > tr:not(.ui-iggrid-groupedrow)").first();
-					equal($("#grid_rs").find("tr[data-header-row]").children().length, dataRow.children().length, "Header row and data row should have the same number of th/td elements");
-					equal(dataRow.find("td.ui-iggrid-nongrouprowemptycell").length, 1, "There should be an empty cell due to the grouped column.");
-					equal(dataRow.find("th.ui-iggrid-rowselector-class").length, 1, "There should a row selector cell due to the row selectors feature.");
-				}, 100);
+				var dataRow = $("#grid_rs").find("tbody > tr:not(.ui-iggrid-groupedrow)").first();
+				equal($("#grid_rs").find("tr[data-header-row]").children().length, dataRow.children().length, "Header row and data row should have the same number of th/td elements");
+				equal(dataRow.find("td.ui-iggrid-nongrouprowemptycell").length, 1, "There should be an empty cell due to the grouped column.");
+				equal(dataRow.find("th.ui-iggrid-rowselector-class").length, 1, "There should a row selector cell due to the row selectors feature.");
 			});
 		}
 
@@ -949,12 +890,7 @@
 					dx: 0,
 					dy: -50
 				});
-				// check if the event has fired
-				stop();
-				setTimeout(function () {
-					equal(fired, false, "The event shouldn't have fired since we cancelled the ing event");
-					start();
-				}, 500);
+				equal(fired, false, "The event shouldn't have fired since we cancelled the ing event");
 			});
 			// test the groupedColumnsChanged event and its arguments
 			test("testgroupedcolumnschanged", function () {
@@ -1021,7 +957,6 @@
 		module("Basic GroupBy Tests", {
 			setup: function () {
 				//pause testing until grid is rendered
-				stop();
 				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
 					dataSource: adventureWorks,
 					width: 600,
@@ -1041,11 +976,7 @@
 							type: "local",
 
 						}
-					],
-					rendered: function () {
-						//resume testing
-						start();
-					}
+					]
 				});
 			},
 			teardown: function () {
@@ -1056,8 +987,6 @@
 		runBasicGroupByTests();
 		//bug 183464
 		test("Test destroy and recreate the grid", function () {
-			//create
-			stop();
 			$('<table id="grid_destroy"></table>').appendTo(document.body).igGrid(optionsTests);
 			//destroy
 
@@ -1069,60 +998,49 @@
 				errorCount++;
 				ok(false, "An error was thrown on destroy:" + e.message);
 			}
-			stop();
 			//wait for destruction
 
 			try {
 				$("#grid_destroy").igGrid(optionsTests);
-				stop();
 			}
 			catch (e) {
 				errorCount++;
 				ok(false, "An error was thrown on create:" + e.message);
 			}
-			setTimeout(function () {
-				//check if widgets are initiated
-				start();
-				ok($("#grid_destroy").data("igGrid") != null, "The igGrid widget should be created.");
-				ok($("#grid_destroy").children().length > 0, "The grid should have content");
-				equal(errorCount, 0, "There should be no errors");
-			}, 100);
-
+			ok($("#grid_destroy").data("igGrid") != null, "The igGrid widget should be created.");
+			ok($("#grid_destroy").children().length > 0, "The grid should have content");
+			equal(errorCount, 0, "There should be no errors");
 		});
 
 		//Automating bug 218306 - V.K
 		test("testGroupbyHeadertext", function () {
-			stop();
 			$('<table id="grid154"></table>')
-           .appendTo(document.body)
-           .igGrid({
-           	autoGenerateColumns: true,
-           	dataSource: products,
-           	height: "400px",
-           	features: [{
-           		name: "GroupBy",
-           		type: "local",
-           		columnSettings: [{
-           			columnKey: "ProductGroup",
-           			isGroupBy: true,
-           			summaries: [
-							{
-								summaryFunction: "count",
-								text: "Total Count:"
-							}
-           			]
-           		}]
-           	}]
-           });
-			start();
+				.appendTo(document.body)
+				.igGrid({
+					autoGenerateColumns: true,
+					dataSource: products,
+					height: "400px",
+					features: [{
+						name: "GroupBy",
+						type: "local",
+						columnSettings: [{
+							columnKey: "ProductGroup",
+							isGroupBy: true,
+							summaries: [
+									{
+										summaryFunction: "count",
+										text: "Total Count:"
+									}
+							]
+						}]
+					}]
+				});
 			equal($($("#grid154").find("td[data-gbsummary=true]")[0]).text(), "ProductGroup: 8010 (4) ProductGroup Total Count: 4.00", "Grouped row header is correct");
 			$("#grid154").remove();
 		});
 
-		////Automating bug 223123 - V.K
-
+		////Automating bug 223123 - V.K.
 		test("Test Grouping by column of type object", function () {
-			stop();
 			$('<table id="gridGroupByObjectCol"></table>')
 				.appendTo(document.body)
 				.igGrid({
@@ -1152,14 +1070,9 @@
 						}
 					]
 				});
-			setTimeout(function () {
-				$($("#gridGroupByObjectCol").find("tr[data-grouprow=true]")[0]).trigger("mousemove");
-				setTimeout(function () {
-					notEqual($($('td:eq(1)', $("#gridGroupByObjectCol").find("tr[data-grouprow=true]")[1])[0]).attr("class"), "ui-state-hover", "Hovering a grouped row applies styling only to this row.");
-					start();
-					$("#gridGroupByObjectCol").remove();
-				}, 300);
-			}, 300);
+			$($("#gridGroupByObjectCol").find("tr[data-grouprow=true]")[0]).trigger("mousemove");
+			notEqual($($('td:eq(1)', $("#gridGroupByObjectCol").find("tr[data-grouprow=true]")[1])[0]).attr("class"), "ui-state-hover", "Hovering a grouped row applies styling only to this row.");
+			$("#gridGroupByObjectCol").remove();
 		});
 
 		test("Test Grouping is not supported with fixed virtualization and throws an error", function () {
@@ -1240,7 +1153,7 @@
 		});
 
 		// test pluggable modal dialog (16.2 feature)
-		asyncTest("Test if modal dialog widget is settable and working", 2, function () {
+		test("Test if modal dialog widget is settable and working", 2, function () {
 			var grid = $("<table id='mdp'></table>").appendTo("body"), button, dialog;
 			$.widget("ui.CustomDialog", $.ui.igGridModalDialog, {});
 			grid.igGrid({
@@ -1257,13 +1170,10 @@
 				dataSource: products
 			});
 			grid.igGridGroupBy("openGroupByDialog");
-			setTimeout(function () {
-				start();
-				dialog = $("#mdp_groupby_modalDialog");
-				notEqual(dialog.data("CustomDialog"), null, "The correct type of dialog is init.");
-				ok(dialog.is(":visible"), "The dialog opened.");
-				grid.igGrid("destroy").remove();
-			}, 500);
+			dialog = $("#mdp_groupby_modalDialog");
+			notEqual(dialog.data("CustomDialog"), null, "The correct type of dialog is init.");
+			ok(dialog.is(":visible"), "The dialog opened.");
+			grid.igGrid("destroy").remove();
 		});
 
 		test("Test Grouping is not supported with virtualization: true and throws an error", function () {
@@ -1336,7 +1246,7 @@
 		module("Options GroupBy Tests", {
 			setup: function () {
 				//pause testing until grid is rendered
-				stop();
+				//stop();
 				$('<table id="grid1"></table>').appendTo(document.body).igGrid(optionsTests);
 			},
 			teardown: function () {
@@ -1348,8 +1258,6 @@
 
 		module("Column Settings GroupBy Tests", {
 			setup: function () {
-				//pause testing until grid is rendered
-				stop();
 				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
 					dataSource: adventureWorks,
 					width: 600,
@@ -1372,11 +1280,7 @@
 								{ columnKey: "Color", isGroupBy: true }
 							]
 						}
-					],
-					rendered: function () {
-						//resume testing
-						start();
-					}
+					]
 				});
 			},
 			teardown: function () {
@@ -1388,8 +1292,6 @@
 
 		module("Programmatic GroupBy Tests", {
 			setup: function () {
-				//pause testing until grid is rendered
-				stop();
 				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
 					dataSource: adventureWorks,
 					autoGenerateColumns: false,
@@ -1424,11 +1326,7 @@
 								}
 							]
 						}
-					],
-					rendered: function () {
-						//resume testing
-						start();
-					}
+					]
 				});
 			},
 			teardown: function () {
@@ -1440,8 +1338,6 @@
 
 		module("GroupBy API Tests", {
 			setup: function () {
-				//pause testing until grid is rendered
-				stop();
 				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
 					dataSource: adventureWorks,
 					autoGenerateColumns: false,
@@ -1460,11 +1356,7 @@
 							name: "GroupBy",
 							type: "local"
 						}
-					],
-					rendered: function () {
-						//resume testing
-						//start();
-					}
+					]
 				});
 				$('<table id="grid2"></table>').appendTo(document.body).igGrid({
 					dataSource: adventureWorks,
@@ -1485,11 +1377,7 @@
 							name: "GroupBy",
 							type: "local"
 						}
-					],
-					rendered: function () {
-						//resume testing
-						start();
-					}
+					]
 				});
 			},
 			teardown: function () {
@@ -1503,7 +1391,6 @@
 		module("GroupBy Events Tests", {
 			setup: function () {
 				//pause testing until grid is rendered
-				stop();
 				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
 					dataSource: adventureWorks,
 					autoGenerateColumns: false,
@@ -1522,11 +1409,7 @@
 							name: "GroupBy",
 							type: "local"
 						}
-					],
-					rendered: function () {
-						//resume testing
-						start();
-					}
+					]
 				});
 			},
 			teardown: function () {
@@ -1539,7 +1422,6 @@
 		module("GroupBy Sorting tests", {
 			setup: function () {
 				//pause testing until grid is rendered
-				stop();
 				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
 					dataSource: adventureWorks,
 					autoGenerateColumns: false,
@@ -1562,11 +1444,7 @@
 							name: "Sorting",
 							type: "local"
 						}
-					],
-					rendered: function () {
-						//resume testing
-						start();
-					}
+					]
 				});
 			},
 			teardown: function () {
@@ -1641,25 +1519,21 @@
 				ok($modalDialog.is(":hidden"), "Modal dialog should be hidden html");
 
 				$('#grid1_link_selectcolumns').trigger('click');
-				stop();
-				setTimeout(function () {
-					var columnsProperlyRendered = true, $ul = $('#grid1_groupby_modalDialog_ungroupedcolumns ul');
+				var columnsProperlyRendered = true, $ul = $('#grid1_groupby_modalDialog_ungroupedcolumns ul');
 
-					ok($modalDialog.is(":visible"), "Modal dialog should be shown");
-					equal($('#grid1_groupby_modalDialog_groupedcolumns ul li').length, 0, 'Grouped columns should be 0 for root layout');
-					equal($('#grid1_groupby_modalDialog_ungroupedcolumns ul li').length, 5, 'Ungrouped columns should be 5 for root layout');
-					equal($('#grid1_groupby_modalDialog_layoutsDDField').text(), 'Root', 'Check whether root layout is properly set in layouts dropdown');
-					// test whether columns are properly ordered in ungrouped columns list
-					$.each(gridColumns, function (ind, val) {
-						if ($ul.find('li:eq(' + ind + ') span.ui-iggrid-dialog-text').text() !== val.headerText) {
-							columnsProperlyRendered = false;
-							return false;
-						}
-					});
+				ok($modalDialog.is(":visible"), "Modal dialog should be shown");
+				equal($('#grid1_groupby_modalDialog_groupedcolumns ul li').length, 0, 'Grouped columns should be 0 for root layout');
+				equal($('#grid1_groupby_modalDialog_ungroupedcolumns ul li').length, 5, 'Ungrouped columns should be 5 for root layout');
+				equal($('#grid1_groupby_modalDialog_layoutsDDField').text(), 'Root', 'Check whether root layout is properly set in layouts dropdown');
+				// test whether columns are properly ordered in ungrouped columns list
+				$.each(gridColumns, function (ind, val) {
+					if ($ul.find('li:eq(' + ind + ') span.ui-iggrid-dialog-text').text() !== val.headerText) {
+						columnsProperlyRendered = false;
+						return false;
+					}
+				});
 
-					ok(columnsProperlyRendered, "Columns should be properly rendered at init state for root layout")
-					start();
-				}, timeout);
+				ok(columnsProperlyRendered, "Columns should be properly rendered at init state for root layout");
 			});
 
 			test("Test modal dialog click to group by/ungroup columns and rendering", function () {
@@ -1668,264 +1542,94 @@
 					$li.trigger('click');
 				});
 
-				stop();
-				setTimeout(function () {
-					equal($('#grid1_groupbydialog_reset_button').length, 1, "Clear all button should be rendered");
-					start();
-					$.each(gridColumns, function (ind, val) {
-						var $li = $('#grid1_' + val.key + '_groupbydialog_grouped_li'),
-							$buttonUngroup = $('#grid1_' + val.key + '_groupbydialog_groupedcolumns_buttonungroup'),
-							$buttonAscDesc = $('#grid1_' + val.key + '_groupbydialog_groupedcolumns_buttonascdesc');
+				equal($('#grid1_groupbydialog_reset_button').length, 1, "Clear all button should be rendered");
+				$.each(gridColumns, function (ind, val) {
+					var $li = $('#grid1_' + val.key + '_groupbydialog_grouped_li'),
+						$buttonUngroup = $('#grid1_' + val.key + '_groupbydialog_groupedcolumns_buttonungroup'),
+						$buttonAscDesc = $('#grid1_' + val.key + '_groupbydialog_groupedcolumns_buttonascdesc');
 
-						equal($li.find('span.ui-icon-arrowthick-1-n').length, 1, "Default sorting should be asc");
-						$li.trigger('click');
-						equal($li.find('span.ui-icon-arrowthick-1-s').length, 1, "Default sorting should be desc");
-						equal($li.closest('div').attr('id'), 'grid1_groupby_modalDialog_groupedcolumns', 'Column should be in grouped columns list');
-						equal($buttonUngroup.length, 1, 'Button for ungroup column ' + val.key + ' should be rendered');
-						$buttonUngroup.trigger('click');
-					});
-				}, timeout);
+					equal($li.find('span.ui-icon-arrowthick-1-n').length, 1, "Default sorting should be asc");
+					$li.trigger('click');
+					equal($li.find('span.ui-icon-arrowthick-1-s').length, 1, "Default sorting should be desc");
+					equal($li.closest('div').attr('id'), 'grid1_groupby_modalDialog_groupedcolumns', 'Column should be in grouped columns list');
+					equal($buttonUngroup.length, 1, 'Button for ungroup column ' + val.key + ' should be rendered');
+					$buttonUngroup.trigger('click');
+				});
 			});
 
 			test("Test whether user ungroups columns they are rendered properly", function () {
-				stop();
-				setTimeout(function () {
-					start();
-					$.each(gridColumns, function (ind, val) {
-						var $li = $('#grid1_' + val.key + '_groupbydialog_grouped_li'),
-							$buttonUngroup = $('#grid1_' + val.key + '_groupbydialog_groupedcolumns_buttonungroup'),
-							$buttonAscDesc = $('#grid1_' + val.key + '_groupbydialog_groupedcolumns_buttonascdesc');
+				$.each(gridColumns, function (ind, val) {
+					var $li = $('#grid1_' + val.key + '_groupbydialog_grouped_li'),
+						$buttonUngroup = $('#grid1_' + val.key + '_groupbydialog_groupedcolumns_buttonungroup'),
+						$buttonAscDesc = $('#grid1_' + val.key + '_groupbydialog_groupedcolumns_buttonascdesc');
 
-						equal($li.closest('div').attr('id'), 'grid1_groupby_modalDialog_ungroupedcolumns', 'Column should be in ungrouped columns list');
-						equal($buttonUngroup.length, 0, 'Button to ungroup column for columnKey ' + val.key + ' should NOT be rendered');
-						equal($buttonAscDesc.length, 0, 'Button to sort asc/desc for columnKey ' + val.key + ' should NOT be rendered');
-					});
-					$('#grid1_CustomerID_groupbydialog_grouped_li').trigger('click');
-					$('#grid1_TerritoryID_groupbydialog_grouped_li').trigger('click');
-					$('#grid1_groupby_modalDialog_footer_buttonok').trigger('click');
-				}, timeout);
+					equal($li.closest('div').attr('id'), 'grid1_groupby_modalDialog_ungroupedcolumns', 'Column should be in ungrouped columns list');
+					equal($buttonUngroup.length, 0, 'Button to ungroup column for columnKey ' + val.key + ' should NOT be rendered');
+					equal($buttonAscDesc.length, 0, 'Button to sort asc/desc for columnKey ' + val.key + ' should NOT be rendered');
+				});
+				$('#grid1_CustomerID_groupbydialog_grouped_li').trigger('click');
+				$('#grid1_TerritoryID_groupbydialog_grouped_li').trigger('click');
+				$('#grid1_groupby_modalDialog_footer_buttonok').trigger('click');
 			});
 
 			test("Test whether groupby is properly applied and whether group columns are properly rendered", function () {
-				stop();
-				setTimeout(function () {
-					start();
-					equal($('#grid1_groupbyarea ul li').length, 2, "There should be 2 grouped columns");
-					$('#grid1_link_selectcolumns').trigger('click');
-				}, timeout);
+				equal($('#grid1_groupbyarea ul li').length, 2, "There should be 2 grouped columns");
+				$('#grid1_link_selectcolumns').trigger('click');
 			});
 
 			test("Test ungroup columns, group columns from child layouts", function () {
-				stop();
-				setTimeout(function () {
-					equal($('#grid1_groupby_modalDialog_groupedcolumns ul li').length, 2, 'Grouped columns should be 2');
-					equal($('#grid1_groupby_modalDialog_ungroupedcolumns ul li').length, 3, 'Ungrouped columns should be 3');
-					$('#grid1_CustomerID_groupbydialog_groupedcolumns_buttonungroup').trigger('click');
-					$('#grid1_TerritoryID_groupbydialog_groupedcolumns_buttonungroup').trigger('click');
-					$('#grid1_groupby_modalDialog_layoutsDDField').trigger('mousedown');
-					setTimeout(function () {
-						$('#grid1_groupby_modal_treeLayouts ul li[data-path=0_0] a:eq(0)').trigger('click');
-						start();
-					}, timeout);
-				}, timeout);
+				equal($('#grid1_groupby_modalDialog_groupedcolumns ul li').length, 2, 'Grouped columns should be 2');
+				equal($('#grid1_groupby_modalDialog_ungroupedcolumns ul li').length, 3, 'Ungrouped columns should be 3');
+				$('#grid1_CustomerID_groupbydialog_groupedcolumns_buttonungroup').trigger('click');
+				$('#grid1_TerritoryID_groupbydialog_groupedcolumns_buttonungroup').trigger('click');
+				$('#grid1_groupby_modalDialog_layoutsDDField').trigger('mousedown');
+				$('#grid1_groupby_modal_treeLayouts ul li[data-path=0_0] a:eq(0)').trigger('click');
 			});
 
 			test("Test whether dropdown of child layouts is removed and columns are properly rendered for the selected child layout", function () {
-				stop();
+				var columns = ['CustomerID', 'AddressID', 'AddressTypeID', 'ModifiedDate'],
+					$ul = $('#grid1_groupby_modalDialog_ungroupedcolumns ul');
 
-				setTimeout(function () {
-					var columns = ['CustomerID', 'AddressID', 'AddressTypeID', 'ModifiedDate'],
-						$ul = $('#grid1_groupby_modalDialog_ungroupedcolumns ul');
-
-					$.each(columns, function (ind, val) {
-						var $li = $('#grid1_' + val + '_groupbydialog_grouped_li');
-						equal($li.length, 1, "List items for column " + val + " should be defined");
-						$li.trigger('click');
-					});
-					$('#grid1_groupby_modalDialog_footer_buttonok').trigger('click');
-					start();
-				}, timeout);
+				$.each(columns, function (ind, val) {
+					var $li = $('#grid1_' + val + '_groupbydialog_grouped_li');
+					equal($li.length, 1, "List items for column " + val + " should be defined");
+					$li.trigger('click');
+				});
+				$('#grid1_groupby_modalDialog_footer_buttonok').trigger('click');
 			});
 
 			test("Test whether groupby is properly applied for child layout and click button clear all", function () {
-				stop();
+				var columns = ['CustomerID', 'AddressID', 'AddressTypeID', 'ModifiedDate'],
+					listItems = $('#grid1_groupbyarea ul li');
 
-				setTimeout(function () {
-					var columns = ['CustomerID', 'AddressID', 'AddressTypeID', 'ModifiedDate'],
-						listItems = $('#grid1_groupbyarea ul li');
-
-					$.each(listItems, function (ind, val) {
-						equal($(val).attr('data-key'), columns[ind], 'Check for column key ' + columns[ind] + ' whether it is properly groupedby');
-					});
-					$('#grid1_link_selectcolumns').trigger('click');
-					setTimeout(function () {
-						$('#grid1_groupbydialog_reset_button').trigger('click');
-						//$('#grid1_groupby_modalDialog_footer_buttonok').trigger('click');
-						$('#grid1_groupby_modalDialog_layoutsDDField').trigger('mousedown');
-						setTimeout(function () {
-							$('#grid1_groupby_modal_treeLayouts ul li[data-path=0_0] a:eq(0)').trigger('click');
-							start();
-						}, timeout);
-					}, timeout);
-				}, timeout);
+				$.each(listItems, function (ind, val) {
+					equal($(val).attr('data-key'), columns[ind], 'Check for column key ' + columns[ind] + ' whether it is properly groupedby');
+				});
+				$('#grid1_link_selectcolumns').trigger('click');
+				$('#grid1_groupbydialog_reset_button').trigger('click');
+				//$('#grid1_groupby_modalDialog_footer_buttonok').trigger('click');
+				$('#grid1_groupby_modalDialog_layoutsDDField').trigger('mousedown');
+				$('#grid1_groupby_modal_treeLayouts ul li[data-path=0_0] a:eq(0)').trigger('click');
 			});
 
 			test('Test whether clear all has properly removed all grouped columns in modal dialog and whether ungroup action is properly applied in igGrid', function () {
-				stop();
+				equal($('#grid1_groupby_modalDialog_ungroupedcolumns ul li').length, 4, 'Ungrouped columns should 4');
+				equal($('#grid1_groupby_modalDialog_groupedcolumns ul li').length, 0, 'Grouped columns should 0');
 
-				setTimeout(function () {
-					equal($('#grid1_groupby_modalDialog_ungroupedcolumns ul li').length, 4, 'Ungrouped columns should 4');
-					equal($('#grid1_groupby_modalDialog_groupedcolumns ul li').length, 0, 'Grouped columns should 0');
-
-					$('#grid1_groupby_modalDialog_footer_buttonok').trigger('click');
-					start();
-				}, timeout);
+				$('#grid1_groupby_modalDialog_footer_buttonok').trigger('click');
 			});
 
 			test('Test whether clear all has properly removed all grouped columns in modal dialog and whether ungroup action is properly applied in igGrid', function () {
-				stop();
+				equal($('#grid1_groupby_modalDialog_ungroupedcolumns ul li').length, 4, 'Ungrouped columns should 4');
+				equal($('#grid1_groupby_modalDialog_groupedcolumns ul li').length, 0, 'Grouped columns should 0');
 
-				setTimeout(function () {
-					equal($('#grid1_groupby_modalDialog_ungroupedcolumns ul li').length, 4, 'Ungrouped columns should 4');
-					equal($('#grid1_groupby_modalDialog_groupedcolumns ul li').length, 0, 'Grouped columns should 0');
-
-					$('#grid1_groupby_modalDialog_footer_buttonok').trigger('click');
-					start();
-				}, timeout);
+				$('#grid1_groupby_modalDialog_footer_buttonok').trigger('click');
 			});
 
 			test('Test whether clear all has properly removed all grouped columns in modal dialog', function () {
-				stop();
-
-				setTimeout(function () {
-					equal($('#grid1_groupbyarea ul li').length, 0, 'Grouped columns in grid group area should be 0');
-					start();
-				}, timeout);
+				equal($('#grid1_groupbyarea ul li').length, 0, 'Grouped columns in grid group area should be 0');
 			});
 
-
-			// test events
-			/*test('Test modal dialog events', function () {
-				var handlerOpening, handlerOpened, handlerClosing, handlerClosed, handlerContentsRendering,
-					handlerContentsRendered, handlerButtonApplyClick, handlerButtonResetClick,
-					handlerGroupColumn, handlerUngroupColumn, handlerSortGroupedColumn,
-					handlerOpeningCalled = false,
-					handlerOpenedCalled = false,
-					handlerClosingCalled = false,
-					handlerClosedCalled = false,
-					handlerContentsRenderingCalled = false,
-					handlerContentsRenderedCalled = false,
-					handlerButtonApplyClickCalled = false,
-					handlerButtonResetClickCalled = false,
-					handlerGroupColumnCalled = false,
-					handlerUngroupColumnCalled = false,
-					handlerSortGroupedColumnCalled = false;
-				handlerOpening = function (evt, ui) {
-					handlerOpeningCalled = true;
-				};
-				handlerOpened = function (evt, ui) {
-					handlerOpenedCalled = true;
-					ok($("#grid1_groupby_modalDialog").is(":visible") === true,
-						"When opened event is called - modal dialog container should be visible");
-				}
-				handlerClosing = function (evt, ui) {
-					handlerClosingCalled = true;
-				};
-				handlerClosed = function (evt, ui) {
-					ok($("#grid1_groupby_modalDialog").is(":visible") === false,
-						"When closed event is called - modal dialog container should be hidden");
-					handlerClosedCalled = true;
-				};
-				handlerContentsRendering = function (evt, ui) {
-					handlerContentsRenderingCalled = true;
-				};
-				handlerContentsRendered = function (evt, ui) {
-					handlerContentsRenderedCalled = true;
-				};
-				handlerButtonApplyClick = function (evt, ui) {
-					handlerButtonApplyClickCalled = true;
-				};
-				handlerButtonResetClick = function (evt, ui) {
-					handlerButtonResetClickCalled = true;
-				};
-				handlerGroupColumn = function (evt, ui) {
-					//start();
-					equal(ui.key, "CustomerID", "Test inside event GroupColumn whether columnKey is properly grouped");
-					//equal(ui.isAsc, false, "Test inside event SortingChanged whether isAscending is properly set");
-					handlerGroupColumnCalled = true;
-				};
-				handlerUngroupColumn = function (evt, ui) {
-					//start();
-					equal(ui.key, "CustomerID", "Test inside event ungroup column whether columnKey is properly ungrouped");
-					//equal(ui.isAsc, false, "Test inside event SortingChanged whether isAscending is properly set");
-					handlerUngroupColumnCalled = true;
-				};
-				handlerSortGroupedColumn = function (evt, ui) {
-					handlerSortGroupedColumnCalled = true;
-					equal(ui.key, "CustomerID", "Test inside event SortGroupedColumn whether grouped column is properly sorted");
-					equal(ui.isAsc, false, "Test inside event SortGroupedColumn whether sorting direction of grouped column is properly set");
-				};
-				$('#grid1').bind('iggridgroupbymodaldialogopening', handlerOpening);
-				$('#grid1').bind('iggridgroupbymodaldialogopened', handlerOpened);
-				$('#grid1').bind('iggridgroupbymodaldialogclosing', handlerClosing);
-				$('#grid1').bind('iggridgroupbymodaldialogclosed', handlerClosed);
-				$('#grid1').bind('iggridgroupbymodaldialogcontentsrendering', handlerContentsRendering);
-				$('#grid1').bind('iggridgroupbymodaldialogcontentsrendered', handlerContentsRendered);
-				$('#grid1').bind('iggridgroupbymodaldialogbuttonapplyclick', handlerButtonApplyClick);
-				$('#grid1').bind('iggridgroupbymodaldialogbuttonresetclick', handlerButtonResetClick);
-
-				$('#grid1').bind('iggridgroupbymodaldialoggroupcolumn', handlerGroupColumn);
-				$('#grid1').bind('iggridgroupbymodaldialogungroupcolumn', handlerUngroupColumn);
-				$('#grid1').bind('iggridgroupbymodaldialogsortgroupedcolumn', handlerSortGroupedColumn);
-
-				// count of stop() should be equal to count of start()
-				$('#grid1').igGridGroupBy('openGroupByDialog');
-				stop();
-				// groupby modal dialog should be visible after 200 ms - once it is visible and content is rendered - group by columns and click OK(closing and closed events should be fired)
-				setTimeout(function () {
-					// click to group by this column
-					$('#grid1_CustomerID_groupbydialog_grouped_li').trigger('click');
-					// click to change sorting
-					$('#grid1_CustomerID_groupbydialog_grouped_li').trigger('click');
-
-					// click to ungroup by this column
-					$('#grid1_CustomerID_groupbydialog_groupedcolumns_buttonungroup').trigger('click');
-
-					ok(handlerGroupColumnCalled, "Modal dialog event grouped column should be called");
-					ok(handlerSortGroupedColumnCalled, "Modal dialog event for changing sorting of grouped column should be called");
-					ok(handlerUngroupColumnCalled, "Modal dialog event for ungroup column should be called");
-
-					$('#grid1_CustomerID_groupbydialog_grouped_li').trigger('click');
-					$('#grid1_groupbydialog_reset_button').trigger('click');
-
-					ok(handlerButtonResetClickCalled, "Modal dialog button reset clicked event should be called");
-
-					$('#grid1_groupby_modalDialog_footer_buttonok').trigger('click');
-				}, 500);
-				// after 1000 ms all interactions with the dialog should be done and the dialog should be closed
-				setTimeout(function () {
-					start();
-					ok(handlerOpeningCalled, "Modal dialog event opening should be called");
-					ok(handlerOpenedCalled, "Modal dialog event opened should be called");
-					ok(handlerContentsRenderingCalled, "Modal dialog event contents rendering should be called");
-					ok(handlerContentsRenderedCalled, "Modal dialog event contents rendered should be called");
-					ok(handlerClosingCalled, "Modal dialog closing event should be called");
-					ok(handlerClosedCalled, "Modal dialog closed event should be called");
-					// we should unbind these events
-					$('#grid1').unbind('iggridgroupbymodaldialogopening', handlerOpening);
-					$('#grid1').unbind('iggridgroupbymodaldialogopened', handlerOpened);
-					$('#grid1').unbind('iggridgroupbymodaldialogclosing', handlerClosing);
-					$('#grid1').unbind('iggridgroupbymodaldialogclosed', handlerClosed);
-					$('#grid1').unbind('iggridgroupbymodaldialogcontentsrendering', handlerContentsRendering);
-					$('#grid1').unbind('iggridgroupbymodaldialogcontentsrendered', handlerContentsRendered);
-					$('#grid1').unbind('iggridgroupbymodaldialogbuttonapplyclick', handlerButtonApplyClick);
-					$('#grid1').unbind('iggridgroupbymodaldialogbuttonresetclick', handlerButtonResetClick);
-
-					$('#grid1').unbind('iggridgroupbymodaldialoggroupcolumn', handlerGroupColumn);
-					$('#grid1').unbind('iggridgroupbymodaldialogungroupcolumn', handlerUngroupColumn);
-					$('#grid1').unbind('iggridgroupbymodaldialogsortgroupcolumn', handlerSortGroupedColumn);
-				}, 1500);
-			});*/
 			module("Test GridGroupBy touch support for flat grid", {
 				setup: function () {
 					setupModuleTest();
@@ -1970,7 +1674,6 @@
 					for (i = 0 ; i < 100 ; i++) {
 						northwindProductsJSON.push({ "ID": i, "Name": "Bread " + i, "Description": "Whole grain bread" + i,"Rating": 4, "Price": "2.5", "Category": { "ID": i % 3, "Name": "Food " + i % 3, "Date": "\/Date(1159660800000)\/" } });
 					}
-					stop();
 					$('<table id="mappedGrid"></table>').appendTo(document.body).igGrid({
 						primaryKey: "ID",
 						width: '800px',
@@ -1995,11 +1698,7 @@
 								name: "Sorting",
 								type: "local"
 							}
-						],
-						rendered: function () {
-							//resume testing
-							start();
-						}
+						]
 					});
 
 
@@ -2028,16 +1727,12 @@
 				var expectedGroupSummary = ["Category: Food 0 (34)", "Category: Food 1 (33)", "Category: Food 2 (33)"];
 				var groupBy = $("#mappedGrid").data("igGridGroupBy");
 				$("#mappedGrid").igGridGroupBy("groupByColumn", "Category");
-				stop();
-				setTimeout(function () {
-					start();
-					var groupedRows = $("#mappedGrid").find("tr[data-grouprow='true']");
-					//check group rows
-					equal(groupedRows.length, 3, "There should be 3 groups");
-					$(groupedRows).each(function (index) {
-						equal($(this).text(), expectedGroupSummary[index], "The group summary is correct.");
-					});
-				}, 100);
+				var groupedRows = $("#mappedGrid").find("tr[data-grouprow='true']");
+				//check group rows
+				equal(groupedRows.length, 3, "There should be 3 groups");
+				$(groupedRows).each(function (index) {
+					equal($(this).text(), expectedGroupSummary[index], "The group summary is correct.");
+				});
 			});
 		}
 
@@ -2177,18 +1872,12 @@
 			];
 
 			LoadTestbedsCompareFunc(colSettings);
+			$("#compareFunc_Grid").igGridGroupBy("groupByColumn", "City");
+			var groupRowsCity = $("#compareFunc_Grid").find('tr[aria-describedby="compareFunc_Grid_City"]');
 
-			stop();
-			setTimeout(function () {
-				$("#compareFunc_Grid").igGridGroupBy("groupByColumn", "City");
-				start();
-				var groupRowsCity = $("#compareFunc_Grid").find('tr[aria-describedby="compareFunc_Grid_City"]');
-
-				//city should be sorted customly by Country
-				equal($(groupRowsCity[0]).text(), "City: London (4)", "First group should be from Country UK - London");
-				equal($(groupRowsCity[1]).text(), "City: Seattle (5)", "Next group should be from Country USA - Seattle ");
-			}, 100);
-
+			//city should be sorted customly by Country
+			equal($(groupRowsCity[0]).text(), "City: London (4)", "First group should be from Country UK - London");
+			equal($(groupRowsCity[1]).text(), "City: Seattle (5)", "Next group should be from Country USA - Seattle ");
 		});
 
 		function LoadTestbeds() {
@@ -2543,23 +2232,18 @@
 					groupSummaries: true
 				}]
 			});
-			stop();
-			setTimeout(function () {
-				$grid.igGridGroupBy("groupByColumn", "State");
-				summaryRow = $("#grid tr[aria-label='summaryrow']").eq(0);
+			$grid.igGridGroupBy("groupByColumn", "State");
+			summaryRow = $("#grid tr[aria-label='summaryrow']").eq(0);
 
-				equal(summaryRow.find("td:first").attr("title"), "Summary for State: Alabama", "The summary icon cell has proper title");
-				equal(summaryRow.find("td[aria-describedby='grid_SalesEmployee']").text(), "Count = 25", "Default summaries for a string column are correctly applied");
-				equal(summaryRow.find("td[aria-describedby='grid_State']").text(), "Count = 25", "Default summaries for a string column are correctly applied");
-				equal(summaryRow.find("td[aria-describedby='grid_City']").text(), "Count = 25", "Default summaries for a string column are correctly applied");
-				equal(summaryRow.find("td[aria-describedby='grid_ExisitingCustomer']").text(), "Count = 25", "Default summaries for a string column are correctly applied");
-				equal(summaryRow.find("td[aria-describedby='grid_InvoiceNumber']").text(), "Count = 25", "Default summaries for a string column are correctly applied");
-				equal(summaryRow.find("td[aria-describedby='grid_Price']").text(), "Count = 25Min = $13,802.00Max = $149,669.00Sum = $1,996,306.00Avg = $79,852.24", "Default summaries for number column are correctly applied");
-				equal(summaryRow.find("td[aria-describedby='grid_OrderDate']").text(), "Count = 25Min = 2/15/2015Max = 1/15/2017", "Summary for a 'date' dataType column is correctly calculated and is formatted");
-				$grid.remove();
-				start();
-			}, 500);
-
+			equal(summaryRow.find("td:first").attr("title"), "Summary for State: Alabama", "The summary icon cell has proper title");
+			equal(summaryRow.find("td[aria-describedby='grid_SalesEmployee']").text(), "Count = 25", "Default summaries for a string column are correctly applied");
+			equal(summaryRow.find("td[aria-describedby='grid_State']").text(), "Count = 25", "Default summaries for a string column are correctly applied");
+			equal(summaryRow.find("td[aria-describedby='grid_City']").text(), "Count = 25", "Default summaries for a string column are correctly applied");
+			equal(summaryRow.find("td[aria-describedby='grid_ExisitingCustomer']").text(), "Count = 25", "Default summaries for a string column are correctly applied");
+			equal(summaryRow.find("td[aria-describedby='grid_InvoiceNumber']").text(), "Count = 25", "Default summaries for a string column are correctly applied");
+			equal(summaryRow.find("td[aria-describedby='grid_Price']").text(), "Count = 25Min = $13,802.00Max = $149,669.00Sum = $1,996,306.00Avg = $79,852.24", "Default summaries for number column are correctly applied");
+			equal(summaryRow.find("td[aria-describedby='grid_OrderDate']").text(), "Count = 25Min = 2/15/2015Max = 1/15/2017", "Summary for a 'date' dataType column is correctly calculated and is formatted");
+			$grid.remove();
 		});
 
 		test("Test when groupSummaries is empty array and no other summaries are set", function () {
@@ -3522,19 +3206,17 @@
 				var ind = $(summaryRows[i]).find("td[aria-describedBy='grid_Price']").index();
 				equal(ind, 6, "Cell index should be the same as column Index + empty cell.");
 			}
-
-			$grid.igGridColumnMoving("moveColumn", "City", "Price", true, true);
 			stop();
-			setTimeout(function () {
-				start();
+			$grid.igGridColumnMoving("moveColumn", "City", "Price", true, true, function () {
 				//verify related summary cell is in the correct index
+				start();
 				var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
 				for (var i = 0; i < summaryRows.length; i++) {
 					var ind = $(summaryRows[i]).find("td[aria-describedBy='grid_Price']").index();
 					equal(ind, 5, "Moved cell index should changed for summary row.");
 				}
 				$grid.remove();
-			}, 400);
+			});
 		});
 		
 		test("Group Summaries And Column moving + dataBind", function () {
@@ -3580,24 +3262,21 @@
 			equal(summaryRowTDs.eq(6).text(), "Count = 3Min = 15506Max = 130286Sum = 245361Avg = 81787", "GroupSummaries for the Price column should be correct");
 			equal(summaryRowTDs.eq(7).text(), "Count = 3Min = 7/31/2015Max = 5/16/2016", "GroupSummaries for the OrderDate column should be correct");
 			
-			$grid.igGridColumnMoving("moveColumn", "City", "Price", true, true);
 			stop();
-			setTimeout(function () {
+			$grid.igGridColumnMoving("moveColumn", "City", "Price", true, true, function () {
+				start();
 				$grid.igGrid("dataBind");
-				setTimeout(function () {
-					start();
-					//Test summaries after moving and binding
-					summaryRowTDs = $grid.find("tbody > tr.ui-iggrid-summaryrow").eq(0).find("td");
-					equal(summaryRowTDs.eq(1).text(), "Count = 3", "GroupSummaries for the SalesEmployee column should be correct");
-					equal(summaryRowTDs.eq(2).text(), "Count = 3", "GroupSummaries for the InvoiceNumber column should be correct");
-					equal(summaryRowTDs.eq(3).text(), "Count = 3", "GroupSummaries for the State column should be correct");
-					equal(summaryRowTDs.eq(4).text(), "Count = 3", "GroupSummaries for the ExisitingCustomer column should be correct");
-					equal(summaryRowTDs.eq(5).text(), "Count = 3Min = 15506Max = 130286Sum = 245361Avg = 81787", "GroupSummaries for the Price column should be correct");
-					equal(summaryRowTDs.eq(6).text(), "Count = 3", "GroupSummaries for the City column should be correct");
-					equal(summaryRowTDs.eq(7).text(), "Count = 3Min = 7/31/2015Max = 5/16/2016", "GroupSummaries for the OrderDate column should be correct");
-					$grid.remove();
-				}, 500);
-			}, 400);
+				//Test summaries after moving and binding
+				summaryRowTDs = $grid.find("tbody > tr.ui-iggrid-summaryrow").eq(0).find("td");
+				equal(summaryRowTDs.eq(1).text(), "Count = 3", "GroupSummaries for the SalesEmployee column should be correct");
+				equal(summaryRowTDs.eq(2).text(), "Count = 3", "GroupSummaries for the InvoiceNumber column should be correct");
+				equal(summaryRowTDs.eq(3).text(), "Count = 3", "GroupSummaries for the State column should be correct");
+				equal(summaryRowTDs.eq(4).text(), "Count = 3", "GroupSummaries for the ExisitingCustomer column should be correct");
+				equal(summaryRowTDs.eq(5).text(), "Count = 3Min = 15506Max = 130286Sum = 245361Avg = 81787", "GroupSummaries for the Price column should be correct");
+				equal(summaryRowTDs.eq(6).text(), "Count = 3", "GroupSummaries for the City column should be correct");
+				equal(summaryRowTDs.eq(7).text(), "Count = 3Min = 7/31/2015Max = 5/16/2016", "GroupSummaries for the OrderDate column should be correct");
+				$grid.remove();
+			});
 		});
 
 		test("Group Summaries And Hiding", function () {
@@ -3634,31 +3313,28 @@
 				]
 			});
 
-			$grid.igGridHiding("hideColumn", "OrderDate");
 			stop();
-			setTimeout(function () {
+			$grid.igGridHiding("hideColumn", "OrderDate", function () {
+				start();
 				var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
 				for (var i = 0; i < summaryRows.length; i++) {
 					var tdCount = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)").length;
 					equal(tdCount, 6, "There should be 6 tds in the summary row.");
 					equal($(summaryRows[i]).find("td[aria-describedBy='grid_OrderDate']").length, 0, "Summary cell for hidden column should not be in the summary row.");
 				}
+			});
 
-				//unhide
-				$grid.igGridHiding("showColumn", "OrderDate");
-
-				setTimeout(function () {
-					start();
-					summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
-					for (var i = 0; i < summaryRows.length; i++) {
-						var tdCount = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)").length;
-						equal(tdCount, 7, "There should be 7 tds in the summary row.");
-						equal($(summaryRows[i]).find("td[aria-describedBy='grid_OrderDate']").length, 1, "Summary cell for shown column should be in the summary row.");
-					}
-					$grid.remove();
-				}, 300);
-
-			}, 300);
+			stop();
+			$grid.igGridHiding("showColumn", "OrderDate", function () {
+				start();
+				summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+				for (var i = 0; i < summaryRows.length; i++) {
+					var tdCount = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)").length;
+					equal(tdCount, 7, "There should be 7 tds in the summary row.");
+					equal($(summaryRows[i]).find("td[aria-describedBy='grid_OrderDate']").length, 1, "Summary cell for shown column should be in the summary row.");
+				}
+				$grid.remove();
+			});
 		});
 
 		test("Group Summaries And Resizing", function () {
@@ -4509,7 +4185,6 @@
   { "ID": 2, "Name": "Mary Johnson", "Age": 32, "active": true },
   { "ID": 3, "Name": "Bob Ferguson", "Age": 27, "active": false }
 			], errorMessage;
-			stop();
 			createGrid({
 				autoGenerateColumns: true,
 				autoCommit: false,
@@ -4531,10 +4206,7 @@
 						]
 					},
 					{ name: "Updating" }
-				],
-				rendered: function () {
-					start();
-				}
+				]
 			});
 
 			$("#grid").igGridUpdating("addRow", { "ID": 4, "Name": "Bob Ferguson1", "Age": 27, "active": false });
@@ -4607,7 +4279,6 @@
 			  { "ID": 2, "Name": "Mary Johnson", "Age": 32, "active": true },
 			  { "ID": 3, "Name": "Bob Ferguson", "Age": 27, "active": false }
 			], errorMessage;
-			stop();
 			createGrid({
 				autoGenerateColumns: true,
 				autoCommit: false,
@@ -4625,16 +4296,13 @@
 					{
 						name: "GroupBy"
 					}
-				],
-				rendered: function() {
-					start();
-				}
+				]
 			});
 			$("#grid").igGridGroupBy("groupByColumn", "ID");
 
 			//check if groupBy label in the group area contains html.
 			var textSpan = $("#grid_groupbyarea").find("li[data-key='ID'] > span:eq(1)");
-			equal(textSpan.text(),"ID & ¥ © Stuff", "The text should display special characters.");
+			equal(textSpan.text(),"ID & ï¿½ ï¿½ Stuff", "The text should display special characters.");
 		});
 
 		//bug 237417 
@@ -4694,7 +4362,6 @@
 
 		//bug 242363
 		test("Test renderNewRow API in grid with grouped columns.", function () {
-			stop();
 			createGrid({
 				autoGenerateColumns: true,
 				autoCommit: false,
@@ -4716,10 +4383,7 @@
 							isGroupBy: true
 						}]
 					}
-				],
-				rendered: function() {
-					start();
-				}
+				]
 			});
 
 			$("#grid").igGrid("renderNewRow",{ID: 100,Name: "Name", PatientName: "John Doe", active: true });
