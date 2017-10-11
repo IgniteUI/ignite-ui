@@ -2027,10 +2027,10 @@
 					.addClass(this.css.appointmentDialogFormGroup),
 				fromDateOptions, fromTimeOptions;
 
-			this._options.$appointmentDialogFromDate = $("<input type='date' />")
+			this._options.$appointmentDialogFromDate = $("<input type='date' autocomplete='off' />")
 				.addClass(this.css.appointmentDialogFromDate);
 
-			this._options.$appointmentDialogFromTime = $("<input type='date' />")
+			this._options.$appointmentDialogFromTime = $("<input type='date' autocomplete='off' />")
 				.addClass(this.css.appointmentDialogFromTime);
 
 			$fromDateContainer.append(this._options.$appointmentDialogFromDate);
@@ -2074,10 +2074,10 @@
 				$toTimeContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				toDateOptions, toTimeOptions;
 
-			this._options.$appointmentDialogToDate = $("<input type='text' />")
+			this._options.$appointmentDialogToDate = $("<input type='text' autocomplete='off' />")
 				.addClass(this.css.appointmentDialogToDate);
 
-			this._options.$appointmentDialogToTime = $("<input type='date' />")
+			this._options.$appointmentDialogToTime = $("<input type='date' autocomplete='off' />")
 				.addClass(this.css.appointmentDialogToTime);
 
 			$toDateContainer.append(this._options.$appointmentDialogToDate);
