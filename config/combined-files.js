@@ -208,13 +208,9 @@ function dvBundle (rootPath, trial) {
  */
 function excelBundle (rootPath, trial) {
     var files = [
-        `${rootPath}/js/modules/infragistics.ext_core.js`,
         `${rootPath}/js/modules/infragistics.ext_text.js`,
-        `${rootPath}/js/modules/infragistics.ext_collections.js`,
-        `${rootPath}/js/modules/infragistics.ext_collectionsextended.js`,
         `${rootPath}/js/modules/infragistics.ext_io.js`,
         `${rootPath}/js/modules/infragistics.ext_ui.js`,
-        `${rootPath}/js/modules/infragistics.ext_threading.js`,
         `${rootPath}/js/modules/infragistics.ext_web.js`,
         `${rootPath}/js/modules/infragistics.xml.js`,
         `${rootPath}/js/modules/infragistics.documents.core_core.js`,
@@ -261,13 +257,9 @@ function spreadsheetBundle (rootPath, trial) {
  */
 function schedulerBundle (rootPath, trial) {
     var files = [
-        `${rootPath}/js/modules/infragistics.ext_core.js`,
         `${rootPath}/js/modules/infragistics.ext_text.js`,
-        `${rootPath}/js/modules/infragistics.ext_collections.js`,
-        `${rootPath}/js/modules/infragistics.ext_collectionsextended.js`,
         `${rootPath}/js/modules/infragistics.ext_io.js`,
         `${rootPath}/js/modules/infragistics.ext_ui.js`,
-        `${rootPath}/js/modules/infragistics.ext_threading.js`,
         `${rootPath}/js/modules/infragistics.ext_web.js`,
         `${rootPath}/js/modules/infragistics.xml.js`,
         `${rootPath}/js/modules/infragistics.dv_core.js`,
