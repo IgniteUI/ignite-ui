@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Infragistics.Web.Mvc.Framework;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -94,7 +95,7 @@ namespace Infragistics.Web.Mvc
 #if MOBILE
     internal class ValidatorOptionsBase : MobileModelWidgetBase
 #else
-    public class ValidatorOptionsBase : ModelWidgetBase
+    public class ValidatorOptionsBase : LocalizationBaseModel
 #endif
 	{
 		#region Public Properties

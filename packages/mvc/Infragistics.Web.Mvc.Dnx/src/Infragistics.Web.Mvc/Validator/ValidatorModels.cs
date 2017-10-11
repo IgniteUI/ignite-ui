@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Infragistics.Web.Mvc.Framework;
 
 #if MOBILE
 namespace Infragistics.Web.Mvc.Mobile
@@ -149,9 +150,9 @@ namespace Infragistics.Web.Mvc
 #if MOBILE
 	internal class ValidatorOptionsBase : MobileModelWidgetBase
 #else
-    public class ValidatorOptionsBase : ModelWidgetBase
+    public class ValidatorOptionsBase : LocalizationBaseModel
 #endif
-    {
+	{
         #region Constructors
         /// <summary>
         /// Default constructor

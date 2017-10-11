@@ -22,7 +22,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TreeGridRowSelectorsWrapper RowSelectorNumberingMode(TreeGridRowSelectorNumberingMode rowSelectorNumberingMode)
 		{
-			this.s.RowSelectorNumberingMode = rowSelectorNumberingMode;
+			this.f.RowSelectorNumberingMode = rowSelectorNumberingMode;
 			return this;
 		}
 		/// <summary>
@@ -32,7 +32,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TreeGridRowSelectorsWrapper CheckBoxMode(TreeGridCheckBoxMode checkBoxMode)
 		{
-			this.s.CheckBoxMode = checkBoxMode;
+			this.f.CheckBoxMode = checkBoxMode;
 			return this;
 		}
 

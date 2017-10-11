@@ -1,4 +1,5 @@
 ﻿#region usings
+using Infragistics.Web.Mvc.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,12 +12,8 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// wrapper around the grid Multi Column Headers object
     /// </summary>
-    public class GridMultiColumnHeadersWrapper
-    {
-        #region Members
-        private GridMultiColumnHeaders m = new GridMultiColumnHeaders();
-        #endregion //Members
-
+    public class GridMultiColumnHeadersWrapper : LocalizationFeatureWrapper<GridMultiColumnHeaders, GridMultiColumnHeadersWrapper>
+	{
         #region Chained Methods
         /// <summary>
         /// 
@@ -25,7 +22,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridMultiColumnHeadersWrapper Inherit(bool? inherit)
         {
-            m.Inherit = inherit;
+            this.f.Inherit = inherit;
             return this;
         }
 
@@ -36,7 +33,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridMultiColumnHeadersWrapper ClientEvents(Dictionary<string, string> clientEvents)
         {
-            m.ClientEvents = clientEvents;
+			this.f.ClientEvents = clientEvents;
             return this;
         }
 
@@ -48,7 +45,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridMultiColumnHeadersWrapper AddClientEvent(string eventName, string eventHandler)
         {
-            m.AddClientEvent(eventName, eventHandler);
+			this.f.AddClientEvent(eventName, eventHandler);
             return this;
         }
         #endregion // Chained Methods
@@ -61,7 +58,7 @@ namespace Infragistics.Web.Mvc
         {
             get
             {
-                return this.m;
+                return this.f;
             }
         }
         #endregion // Reference to MultiColumnHeaders

@@ -1,4 +1,5 @@
 ﻿#region usings
+using Infragistics.Web.Mvc.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,12 +12,8 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// wrapper around the grid ColumnFixing object
     /// </summary>
-    public class GridColumnFixingWrapper
-    {
-        #region Members
-        private GridColumnFixing s = new GridColumnFixing();
-        #endregion //Members
-
+    public class GridColumnFixingWrapper : LocalizationFeatureWrapper<GridColumnFixing, GridColumnFixingWrapper>
+	{
         #region Chained Methods
         /// <summary>
 		/// <see cref="GridColumnFixing.ColumnSettings"/>
@@ -27,7 +24,7 @@ namespace Infragistics.Web.Mvc
         {
             var b = new ColumnFixingSettingBuilder<ColumnFixingSetting>();
             builder(b);
-            this.s.ColumnSettings = b.Settings;
+            this.f.ColumnSettings = b.Settings;
             return this;
         }
         /// <summary>
@@ -37,7 +34,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridColumnFixingWrapper HeaderFixButtonText(string headerFixButtonText)
         {
-            s.HeaderFixButtonText = headerFixButtonText;
+			this.f.HeaderFixButtonText = headerFixButtonText;
             return this;
         }
         /// <summary>
@@ -47,7 +44,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridColumnFixingWrapper HeaderUnfixButtonText(string headerUnfixButtonText)
         {
-            s.HeaderUnfixButtonText = headerUnfixButtonText;
+			this.f.HeaderUnfixButtonText = headerUnfixButtonText;
             return this;
         }
         /// <summary>
@@ -57,7 +54,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridColumnFixingWrapper ShowFixButtons(bool? showFixButtons)
         {
-            s.ShowFixButtons = showFixButtons;
+			this.f.ShowFixButtons = showFixButtons;
             return this;
         }
         /// <summary>
@@ -67,7 +64,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridColumnFixingWrapper SyncRowHeights(bool? syncRowHeights)
         {
-            s.SyncRowHeights = syncRowHeights;
+			this.f.SyncRowHeights = syncRowHeights;
             return this;
         }
         /// <summary>
@@ -77,7 +74,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridColumnFixingWrapper ScrollDelta(int? scrollDelta)
         {
-            s.ScrollDelta = scrollDelta;
+			this.f.ScrollDelta = scrollDelta;
             return this;
         }
         /// <summary>
@@ -87,7 +84,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridColumnFixingWrapper FixingDirection(ColumnFixingDirection? fixingDirection)
         {
-            s.FixingDirection = fixingDirection;
+			this.f.FixingDirection = fixingDirection;
             return this;
         }
         /// <summary>
@@ -97,7 +94,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridColumnFixingWrapper ClientEvents(Dictionary<string, string> clientEvents)
         {
-            s.ClientEvents = clientEvents;
+			this.f.ClientEvents = clientEvents;
             return this;
         }
         /// <summary>
@@ -108,7 +105,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridColumnFixingWrapper AddClientEvent(string eventName, string eventHandler)
         {
-            s.AddClientEvent(eventName, eventHandler);
+			this.f.AddClientEvent(eventName, eventHandler);
             return this;
         }
         /// <summary>
@@ -118,7 +115,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridColumnFixingWrapper FeatureChooserTextFixedColumn(string featureChooserTextFixedColumn)
         {
-            s.FeatureChooserTextFixedColumn = featureChooserTextFixedColumn;
+			this.f.FeatureChooserTextFixedColumn = featureChooserTextFixedColumn;
             return this;
         }
         /// <summary>
@@ -128,7 +125,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridColumnFixingWrapper FeatureChooserTextUnfixedColumn(string featureChooserTextUnfixedColumn)
         {
-            s.FeatureChooserTextUnfixedColumn = featureChooserTextUnfixedColumn;
+			this.f.FeatureChooserTextUnfixedColumn = featureChooserTextUnfixedColumn;
             return this;
         }
         /// <summary>
@@ -138,7 +135,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridColumnFixingWrapper MinimalVisibleAreaWidth(string minimalVisibleAreaWidth)
         {
-            s.MinimalVisibleAreaWidth = minimalVisibleAreaWidth;
+			this.f.MinimalVisibleAreaWidth = minimalVisibleAreaWidth;
             return this;
         }
         /// <summary>
@@ -148,7 +145,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridColumnFixingWrapper FixNondataColumns(bool? fixNondataColumns)
         {
-            s.FixNondataColumns = fixNondataColumns;
+			this.f.FixNondataColumns = fixNondataColumns;
             return this;
         }
 		#endregion // Chained Methods
@@ -161,7 +158,7 @@ namespace Infragistics.Web.Mvc
         {
             get
             {
-                return this.s;
+                return this.f;
             }
         }
         #endregion // Reference to GridColumnFixing
@@ -173,7 +170,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridColumnFixingWrapper Inherit(bool? inherit)
         {
-            s.Inherit = inherit;
+			this.f.Inherit = inherit;
             return this;
         }
 

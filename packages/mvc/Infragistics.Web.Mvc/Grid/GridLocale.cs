@@ -23,8 +23,8 @@ namespace Infragistics.Web.Mvc.Grid
         /// </summary>
         public string CollapseTooltip
         {
-            get { return GetString("CollapseTooltip"); }
-            set { SetString("CollapseTooltip", value); }
+            get { return GetString("collapseTooltip"); }
+            set { SetString("collapseTooltip", value); }
         }
     }
 }

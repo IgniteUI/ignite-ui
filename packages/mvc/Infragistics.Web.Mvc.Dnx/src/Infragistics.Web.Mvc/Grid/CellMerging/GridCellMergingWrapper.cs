@@ -1,4 +1,5 @@
 ﻿#region usings
+using Infragistics.Web.Mvc.Framework;
 using System;
 using System.Collections.Generic;
 #endregion //usings
@@ -9,10 +10,10 @@ namespace Infragistics.Web.Mvc
 	/// <summary>
 	/// wrapper around the grid row selectors object
 	/// </summary>
-	public class GridCellMergingWrapper
+	public class GridCellMergingWrapper : LocalizationFeatureWrapper<GridCellMerging, GridCellMergingWrapper>
 	{
 		#region Members
-		private GridCellMerging m = new GridCellMerging();
+		//private GridCellMerging m = new GridCellMerging();
 		#endregion //Members
 
 		#region Chained Methods
@@ -23,7 +24,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridCellMergingWrapper MergeType(CellMergingMergeType? mergeType)
 		{
-			m.MergeType = mergeType;
+			this.f.MergeType = mergeType;
 			return this;
 		}
 
@@ -34,7 +35,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridCellMergingWrapper MergeOn(CellMergingMergeOn? mergeOn)
 		{
-			m.MergeOn = mergeOn;
+			this.f.MergeOn = mergeOn;
 			return this;
 		}
 
@@ -45,7 +46,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridCellMergingWrapper MergeStrategy(CellMergingMergeStrategy? mergeStrategy)
 		{
-			m.MergeStrategy = mergeStrategy;
+			this.f.MergeStrategy = mergeStrategy;
 			return this;
 		}
 
@@ -56,7 +57,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridCellMergingWrapper MergeStrategyFunction(string func)
 		{
-			m.MergeStrategyFunction = func;
+			this.f.MergeStrategyFunction = func;
 			return this;
 		}
 
@@ -69,7 +70,7 @@ namespace Infragistics.Web.Mvc
 		{
 			var b = new CellMergingColumnSettingBuilder<CellMergingColumnSetting>();
 			builder(b);
-			m.ColumnSettings = b.Settings;
+			this.f.ColumnSettings = b.Settings;
 			return this;
 		}
 
@@ -80,7 +81,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridCellMergingWrapper ClientEvents(Dictionary<string, string> clientEvents)
 		{
-			m.ClientEvents = clientEvents;
+			this.f.ClientEvents = clientEvents;
 			return this;
 		}
 
@@ -92,7 +93,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridCellMergingWrapper AddClientEvent(string eventName, string eventHandler)
 		{
-			m.AddClientEvent(eventName, eventHandler);
+			this.f.AddClientEvent(eventName, eventHandler);
 			return this;
 		}
 		#endregion // Chained Methods
@@ -105,7 +106,7 @@ namespace Infragistics.Web.Mvc
 		{
 			get
 			{
-				return this.m;
+				return this.f;
 			}
 		}
 		#endregion // Reference to GridCellMerging
@@ -117,7 +118,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridCellMergingWrapper Inherit(bool? inherit)
 		{
-			m.Inherit = inherit;
+			this.f.Inherit = inherit;
 			return this;
 		}
 
