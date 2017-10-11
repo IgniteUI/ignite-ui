@@ -241,9 +241,9 @@
     <dependency>infragistics.ui.grid.updating.js</dependency>
   </dependencies>
   <options>
-    <option name="addChildButtonLabel" type="string" defValue="null">
+    <option name="addChildButtonLabel" type="string" defValue="null" removed="true">
       <description>
-        <en>Specifies the label of the add child button in touch environment.</en>
+        <en>This option has been deprecated as of the 2017.2 Volume release.<![CDATA[<br/>]]>				Specifies the label of the add child button in touch environment. Use option <![CDATA[<a href="ui.igtreegridupdating#options:locale.addChildButtonLabel" target="_blank">locale.addChildButtonLabel</a>]]>.</en>
         <ja>タッチ環境で子の追加ボタンのラベルを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -264,9 +264,9 @@
 				$(".selector").igTreeGridUpdating("option",	"addChildButtonLabel",	"add child");
 			 ]]></codeSamples>
     </option>
-    <option name="addChildTooltip" type="string" defValue="null">
+    <option name="addChildTooltip" type="string" defValue="null" removed="true">
       <description>
-        <en>Specifies the add child tooltip text.</en>
+        <en>This option has been deprecated as of the 2017.2 Volume release.<![CDATA[<br/>]]>				Specifies the add child tooltip text. Use option <![CDATA[<a href="ui.igtreegridupdating#options:locale.enableAddChild" target="_blank">locale.enableAddChild</a>]]>.</en>
         <ja>子を追加のツールチップ テキストを指定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -287,9 +287,9 @@
 				$(".selector").igTreeGridUpdating("option",	"addChildTooltip",	"Add	a	row	here");
 			 ]]></codeSamples>
     </option>
-    <option name="addRowLabel" type="string" defValue="null" inherited="true">
+    <option name="addRowLabel" type="string" defValue="null" inherited="true" removed="true">
       <description>
-        <en>Specifies the label for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowLabel is used.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the label for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowLabel is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.addRowLabel" target="_blank">locale.addRowLabel</a>]]>.</en>
         <ja>新規行追加ボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.addRowLabel が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -310,9 +310,9 @@
 				$("#grid").igTreeGridUpdating("option", "addRowLabel", "Add a row here");
 			 ]]></codeSamples>
     </option>
-    <option name="addRowTooltip" type="string" defValue="null" inherited="true">
+    <option name="addRowTooltip" type="string" defValue="null" inherited="true" removed="true">
       <description>
-        <en>Specifies the title for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowTooltip is used.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the title for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowTooltip is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.addRowTooltip" target="_blank">locale.addRowTooltip</a>]]>.</en>
         <ja>新規行追加ボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.addRowTooltip が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -333,9 +333,9 @@
 				$("#grid").igTreeGridUpdating("option", "addRowTooltip", "Add a row here");
 			 ]]></codeSamples>
     </option>
-    <option name="cancelLabel" type="string" defValue="null" inherited="true">
+    <option name="cancelLabel" type="string" defValue="null" inherited="true" removed="true">
       <description>
-        <en>Specifies the label for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelLabel is used.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the label for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelLabel is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.cancelLabel" target="_blank">locale.cancelLabel</a>]]>.</en>
         <ja>編集のキャンセル ボタンのラベルを指定します (<![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> オプションが有効な場合のみ適用可能)。設定されていない場合は、$ig.GridUpdating.locale.cancelLabel が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -356,9 +356,9 @@
 				$("#grid").igTreeGridUpdating("option", "cancelLabel", "Click to cancel");
 			 ]]></codeSamples>
     </option>
-    <option name="cancelTooltip" type="string" defValue="null" inherited="true">
+    <option name="cancelTooltip" type="string" defValue="null" inherited="true" removed="true">
       <description>
-        <en>Specifies the title for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelTooltip is used.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the title for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelTooltip is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.cancelTooltip" target="_blank">locale.cancelTooltip</a>]]>.</en>
         <ja>編集のキャンセルボタンのタイトルを指定します(<![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> オプションが有効な場合のみ適用可能)。設定されていない場合は、$ig.GridUpdating.locale.cancelTooltip が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -763,9 +763,9 @@
         </option>
       </children>
     </option>
-    <option name="deleteRowLabel" type="string" defValue="null" inherited="true">
+    <option name="deleteRowLabel" type="string" defValue="null" inherited="true" removed="true">
       <description>
-        <en>Specifies the label for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowLabel is used.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the label for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowLabel is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.deleteRowLabel" target="_blank">locale.deleteRowLabel</a>]]>.</en>
         <ja>行の削除ボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.deleteRowLabel が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -786,9 +786,9 @@
 				$("#grid").igTreeGridUpdating("option", "deleteRowLabel", "Delete this row");
 			 ]]></codeSamples>
     </option>
-    <option name="deleteRowTooltip" type="string" defValue="null" inherited="true">
+    <option name="deleteRowTooltip" type="string" defValue="null" inherited="true" removed="true">
       <description>
-        <en>Specifies the title for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowTooltip is used.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the title for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowTooltip is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.deleteRowTooltip" target="_blank">locale.deleteRowTooltip</a>]]>.</en>
         <ja>行の削除ボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.deleteRowTooltip が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -832,9 +832,9 @@
 				var dialogWidget = $(".selector").igTreeGridUpdating("option", "dialogWidget");
 			 ]]></codeSamples>
     </option>
-    <option name="doneLabel" type="string" defValue="null" inherited="true">
+    <option name="doneLabel" type="string" defValue="null" inherited="true" removed="true">
       <description>
-        <en>Specifies the label for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneLabel is used.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the label for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneLabel is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.doneLabel" target="_blank">locale.doneLabel</a>]]>.</en>
         <ja>編集の完了ボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.doneLabel が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -855,9 +855,9 @@
 				$("#grid").igTreeGridUpdating("option", "doneLabel", "Fine");
 			 ]]></codeSamples>
     </option>
-    <option name="doneTooltip" type="string" defValue="null" inherited="true">
+    <option name="doneTooltip" type="string" defValue="null" inherited="true" removed="true">
       <description>
-        <en>Specifies the title for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneTooltip is used.</en>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the title for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneTooltip is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.doneTooltip" target="_blank">locale.doneTooltip</a>]]>.</en>
         <ja>編集の完了ボタンのタイトルを指定します (<![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> オプションが有効な場合のみ適用可能)。設定されていない場合は、$ig.GridUpdating.locale.doneTooltip が使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -1071,6 +1071,288 @@
       <codeSamples><![CDATA[	
 						
 						]]></codeSamples>
+    </option>
+	<option name="locale" type="object" defValue="{}">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="addChildButtonLabel" type="string" defValue="">
+          <description>
+            <en>Specifies the label of the add child button in touch environment.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features:	[
+							{
+								name:	"Updating",
+								locale: {
+									addChildButtonLabel: "add child"
+								}
+							}
+						]
+					});
+
+					//Get
+					var	childButtonLabel = $(".selector").igTreeGridUpdating("option", "locale").addChildButtonLabel;
+
+					//Set
+					$(".selector").igTreeGridUpdating("option", "locale", { "addChildButtonLabel": "add child" });
+				 ]]></codeSamples>
+        </option>
+        <option name="addChildTooltip" type="string" defValue="">
+          <description>
+            <en>Specifies the add child tooltip text.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features:	[
+							{
+								name:	"Updating",
+								locale: {
+									addChildTooltip: "add child"
+								}
+							}
+						]
+					});
+
+					//Get
+					var	childTooltip = $(".selector").igTreeGridUpdating("option", "locale").addChildTooltip;
+
+					//Set
+					$(".selector").igTreeGridUpdating("option", "locale", { "addChildTooltip": "Add a row here" });
+				 ]]></codeSamples>
+        </option>
+        <option name="addRowLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the label for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowLabel is used.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igTreeGrid({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									addRowLabel: "Add a row here"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").igTreeGridUpdating("option", "locale").addRowLabel;
+
+					//Set
+					$("#grid").igTreeGridUpdating("option", "locale", { "addRowLabel": "Add a row here" });
+				 ]]></codeSamples>
+        </option>
+        <option name="addRowTooltip" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the title for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowTooltip is used.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igTreeGrid({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									addRowTooltip: "Add a row here"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").igTreeGridUpdating("option", "locale").addRowTooltip;
+
+					//Set
+					$("#grid").igTreeGridUpdating("option", "locale", { "addRowTooltip": "Add a row here" });
+				 ]]></codeSamples>
+        </option>
+        <option name="cancelLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the label for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelLabel is used.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igTreeGrid({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									cancelLabel: "Click to cancel"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").igTreeGridUpdating("option", "locale").cancelLabel;
+
+					//Set
+					$("#grid").igTreeGridUpdating("option", "locale", { "cancelLabel": "Click to cancel" });
+				 ]]></codeSamples>
+        </option>
+        <option name="cancelTooltip" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the title for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelTooltip is used.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igTreeGrid({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									cancelTooltip: "Click to cancel"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").igTreeGridUpdating("option", "locale").cancelTooltip;
+
+					//Set
+					$("#grid").igTreeGridUpdating("option", "locale", { "cancelTooltip": "Click to cancel" });
+				 ]]></codeSamples>
+        </option>
+        <option name="deleteRowLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the label for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowLabel is used.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igTreeGrid({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									deleteRowLabel: "Delete this row"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").igTreeGridUpdating("option", "locale").deleteRowLabel;
+
+					//Set
+					$("#grid").igTreeGridUpdating("option", "locale", { "deleteRowLabel": "Delete this row" });
+				 ]]></codeSamples>
+        </option>
+        <option name="deleteRowTooltip" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the title for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowTooltip is used.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igTreeGrid({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									deleteRowTooltip: "Delete this row"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").igTreeGridUpdating("option", "locale").deleteRowTooltip;
+
+					//Set
+					$("#grid").igTreeGridUpdating("option", "locale", { "deleteRowTooltip": "Delete this row" });
+				 ]]></codeSamples>
+        </option>
+        <option name="doneLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the label for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneLabel is used.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igTreeGrid({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									doneLabel: "Fine"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").igTreeGridUpdating("option", "locale").doneLabel;
+
+					//Set
+					$("#grid").igTreeGridUpdating("option", "locale", { "doneLabel": "Fine" });
+				 ]]></codeSamples>
+        </option>
+        <option name="doneTooltip" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the title for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneTooltip is used.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igTreeGrid({
+						features: [
+							{
+								name: "Updating",
+								locale: {
+									doneTooltip: "Fine"
+								}
+							}
+						]
+					});
+
+					//Get
+					var label = $("#grid").igTreeGridUpdating("option", "locale").doneTooltip;
+
+					//Set
+					$("#grid").igTreeGridUpdating("option", "locale" { "doneTooltip": "Fine" });
+				 ]]></codeSamples>
+        </option>
+      </children>
     </option>
     <option name="rowEditDialogOptions" type="object" defValue="{}" inherited="true">
       <description>
@@ -4200,6 +4482,26 @@
         <en>			Pairs of values in the format { column1Key: value1, column2Key: value2, ... } .</en>
         <ja>			書式設定の値のペア { column1Key: value1、column2Key: value2、...}。</ja>
       </param>
+    </method>
+	<method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="deleteRow" inherited="true">
       <description>

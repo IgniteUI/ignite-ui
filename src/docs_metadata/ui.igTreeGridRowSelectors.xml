@@ -386,6 +386,118 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+	<option name="locale" type="object" defValue="{}" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="deselectAllText" type="string" defValue="">
+          <description>
+            <en>Deselect all text for the select/deselect all overlay.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "RowSelectors",
+						locale: {
+							deselectAllText: "Deselect all ${totalRecordsCount} records"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridRowSelectors("option", "locale").deselectAllText;
+
+				//	Set
+				$(".selector").igTreeGridRowSelectors("option", "locale", { deselectAllText: "Deselect all ${totalRecordsCount} records"});
+				 ]]></codeSamples>
+        </option>
+        <option name="deselectedRecordsText" type="string" defValue="">
+          <description>
+            <en>Deselected records text for the select/deselect all overlay.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "RowSelectors",
+						locale: {
+							deselectedRecordsText: "You have deselected ${unchecked} records."
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridRowSelectors("option", "locale").deselectedRecordsText;
+
+				//	Set
+				$(".selector").igTreeGridRowSelectors("option", "locale", { deselectedRecordsText: "You have deselected ${unchecked} records." });
+				 ]]></codeSamples>
+        </option>
+        <option name="selectAllText" type="string" defValue="">
+          <description>
+            <en>Select all text for the select/deselect all overlay.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "RowSelectors",
+						locale: {
+							selectAllText: "Select all ${totalRecordsCount} records"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridRowSelectors("option", "locale").selectAllText;
+
+				//	Set
+				$(".selector").igTreeGridRowSelectors("option", "locale", { selectAllText: "Select all ${totalRecordsCount} records."});
+				 ]]></codeSamples>
+        </option>
+        <option name="selectedRecordsText" type="string" defValue="">
+          <description>
+            <en>Selected records text for the select/deselect all overlay.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "RowSelectors",
+						locale: {
+							selectedRecordsText: "You have selected ${checked} records."
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridRowSelectors("option", "locale").selectedRecordsText;
+
+				//	Set
+				$(".selector").igTreeGridRowSelectors("option", "locale", { selectedRecordsText: "You have selected ${checked} records." });
+				 ]]></codeSamples>
+        </option>
+      </children>
+    </option>
     <option name="requireSelection" type="bool" defValue="true" inherited="true">
       <description>
         <en>Determines whether the selection feature is required for the row selectors. If set to "false"<![CDATA[<br/>]]>			the widget will not check for Selection availability. If set to "true" an exception will be thrown if Selection is<![CDATA[<br/>]]>			not available.</en>
@@ -1107,6 +1219,16 @@
         <en>				The new check state of the checkbox - true for checked or false for unchecked.</en>
         <ja>				チェックボックスの新しいチェック状態 - チェック済みは true で、チェックなしは false です。</ja>
       </param>
+    </method>
+	<method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="checkedRows">
       <description>

@@ -291,7 +291,7 @@
       <choices>
         <choice name="string" type="string">
           <description>
-            <en>The column height can be set in pixels (px) or percentage (%).</en>
+            <en>The column height can be set in pixels (px), percentage (%) or asterisk (*) which will distribute all the height between all the columns equally.</en>
             <ja>列高さをピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
           </description>
         </choice>
@@ -299,6 +299,14 @@
           <description>
             <en>The column height can be set as a number representing value in pixels.</en>
             <ja>列高さをピクセル単位を表す数字に設定できます。</ja>
+          </description>
+        </choice>
+		<choice name="array" type="array">
+          <description>
+            <en>The column height can be set as an array, specifying height for each column. If more than one column has an asterisk value, the remaining height will be equally distributed between these columns.</en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
         <choice name="null" type="object">
@@ -327,7 +335,7 @@
       <choices>
         <choice name="string" type="string">
           <description>
-            <en>The column width can be set in pixels (px) or percentage (%).</en>
+            <en>The column width can be set in pixels (px), percentage (%) or asterisk (*) which will distribute all the width between all the columns equally.</en>
             <ja>列幅をピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
           </description>
         </choice>
@@ -335,6 +343,14 @@
           <description>
             <en>The column width can be set as a number representing value in pixels.</en>
             <ja>列幅をピクセル単位を表す数字に設定できます。</ja>
+          </description>
+        </choice>
+		<choice name="array" type="array">
+          <description>
+            <en>The column width can be set as an array, specifying width for each column. If more than one column has an asterisk value, the remaining width will be equally distributed between these columns.</en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
         <choice name="null" type="object">
@@ -489,6 +505,42 @@
                                 { colSpan: 3, rowSpan: 1, colIndex: 0, rowIndex: 3 }];
                 $('.selector').igTileManager("option", "items", items);
              ]]></codeSamples>
+    </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igTileManager({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igTileManager("option", "language");
+
+				// Set
+				$(".selector").igTileManager("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igTileManager({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igTileManager("option", "locale");
+
+				// Set
+				$(".selector").igTileManager("option", "locale", {});
+			 ]]></codeSamples>
     </option>
     <option name="marginLeft" type="number" defValue="0">
       <description>
@@ -659,6 +711,24 @@
                 //Set
                 $(".selector").igTileManager("option", "rearrangeItems", false);
              ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTileManager({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igTileManager("option", "regional");
+				// Set
+				$(".selector").igTileManager("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="requestType" type="string" defValue="GET">
       <description>
@@ -1402,6 +1472,43 @@
     </class>
   </classes>
   <methods>
+    <method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
     <method name="dataBind">
       <description>
         <en>Causes the TileManager to data bind to the data source (local or remote) , and re-render all of the data as well.</en>

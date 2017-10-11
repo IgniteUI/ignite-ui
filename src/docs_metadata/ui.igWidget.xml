@@ -94,6 +94,9 @@
       <description>
         <en>
         </en>
+		<ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
@@ -101,6 +104,9 @@
       <description>
         <en>
         </en>
+		<ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
@@ -108,17 +114,26 @@
       <description>
         <en>
         </en>
+		<ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="$container" type="object" optional="false">
         <en>
         </en>
+		<ja>
+          <br />
+        </ja>
       </param>
     </method>
     <method name="destroy">
       <description>
         <en>
         </en>
+		<ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>

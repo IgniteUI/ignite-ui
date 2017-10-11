@@ -1441,6 +1441,45 @@
 				$(".selector").igVideoPlayer("option", "fullscreen", true);
 			 ]]></codeSamples>
     </option>
+	<option name="height" type="enumeration" defValue="null">
+      <choices>
+      </choices>
+      <description>
+        <en>Gets/Sets the height of the control. By default null will stretch the control to fit data, if no other heights are defined.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						width: 600,
+						height: 400
+					});
+					//Get
+					var height = $(".selector").igVideoPlayer("option", "height");
+					//Set
+					$(".selector").igVideoPlayer("option", "height", 450);
+				 ]]></codeSamples>
+    </option>
+    <option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igVideoPlayer({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igVideoPlayer("option", "language");
+
+				// Set
+				$(".selector").igVideoPlayer("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
 	<option name="locale" type="object" defValue="{}">
       <description>
         <en>
@@ -1833,25 +1872,6 @@
         </option>
       </children>
     </option>
-    <option name="height" type="enumeration" defValue="null">
-      <choices>
-      </choices>
-      <description>
-        <en>Gets/Sets the height of the control. By default null will stretch the control to fit data, if no other heights are defined.</en>
-        <ja>コントロールの高さを取得または設定します。null の場合、他の高さが定義されていない場合 (デフォルト)、データがフィットするよう伸縮します。</ja>
-      </description>
-      <codeSamples><![CDATA[ 
-					//Initialize
-					$(".selector").igVideoPlayer({
-						width: 600,
-						height: 400
-					});
-					//Get
-					var height = $(".selector").igVideoPlayer("option", "height");
-					//Set
-					$(".selector").igVideoPlayer("option", "height", 450);
-				 ]]></codeSamples>
-    </option>
     <option name="loop" type="bool" defValue="false">
       <description>
         <en>Gets/Sets whether the video to start again after it has ended.</en>
@@ -1940,6 +1960,24 @@
 
 				//Set
 				$(".selector").igVideoPlayer("option", "progressLabelFormat", "Time=${currentTime} / Total=${duration}");
+			 ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igVideoPlayer({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igVideoPlayer("option", "regional");
+				// Set
+				$(".selector").igVideoPlayer("option", "regional", "ja");
 			 ]]></codeSamples>
     </option>
     <option name="relatedVideos" type="array" elementType="object" defValue="[]">
@@ -2792,7 +2830,27 @@
     </class>
   </classes>
   <methods>
-  <method name="changeLocale">
+    <method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale">
       <description>
         <en>
         </en>
