@@ -217,8 +217,8 @@
         </option>
         <option name="regional" type="string" defValue="null">
           <description>
-            <en>Regional code. Can be two or five characters long ("en", "en-GB"). Defaults to "en".</en>
-            <ja>領域コード。2 文字長または 5 文字長にすることができます ('en'、'en-GB')。デフォルトは 'en' です。</ja>
+            <en>A list of regional codes separated with ',' that will be loaded by the loader. Example: "en,fr,de". Each regional code can be two or five characters long ("en", "en-GB"). Defaults to "en".</en>
+            <ja>ローダーで読み込まれる ',' 区切りの地域コードのリスト。例: "en,fr,de"。各地域コードは 2 文字または 5 文字 ("en"、"en-GB") です。デフォルトは "en" です。</ja>
           </description>
           <codeSamples><![CDATA[ 
             // Initialize
@@ -298,7 +298,8 @@
     </method>
     <method name="log">
       <description>
-        <en />
+        <en>
+		</en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 

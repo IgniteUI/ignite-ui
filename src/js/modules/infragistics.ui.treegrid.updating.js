@@ -22,16 +22,13 @@
 
 		// AMD. Register as an anonymous module.
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
 			"./infragistics.ui.treegrid",
 			"./infragistics.ui.grid.updating"
 		], factory );
 	} else {
 
 		// Browser globals
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {
@@ -63,50 +60,74 @@
 			```
 			*/
 			enableAddChild: true,
-			/* type="string" Specifies the add child tooltip text.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features:	[
-						{
-							name:	"Updating",
-							addChildTooltip: "add child"
-						}
-					]
-				});
-
-				//Get
-				var	childTooltip	=	$(".selector").%%WidgetName%%("option",	"addChildTooltip");
-
-				//Set
-				$(".selector").%%WidgetName%%("option",	"addChildTooltip",	"Add	a	row	here");
-			```
+			/* @Removed@ type="string"
+				This option has been deprecated as of the 2017.2 Volume release.
+				Specifies the add child tooltip text. Use option [locale.enableAddChild](ui.igtreegridupdating#options:locale.enableAddChild).
 			*/
 			addChildTooltip: null,
-			/* type="string" Specifies the label of the add child button in touch environment.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features:	[
-						{
-							name:	"Updating",
-							addChildButtonLabel: "add child"
-						}
-					]
-				});
-
-				//Get
-				var	childButtonLabel	=	$(".selector").%%WidgetName%%("option",	"addChildButtonLabel");
-
-				//Set
-				$(".selector").%%WidgetName%%("option",	"addChildButtonLabel",	"add child");
-			```
+			/* @Removed@ type="string"
+				This option has been deprecated as of the 2017.2 Volume release.
+				Specifies the label of the add child button in touch environment. Use option [locale.addChildButtonLabel](ui.igtreegridupdating#options:locale.addChildButtonLabel).
 			*/
-			addChildButtonLabel: null
+			addChildButtonLabel: null,
+			locale: {
+				/* type="string" Specifies the add child tooltip text.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features:	[
+							{
+								name:	"Updating",
+								locale: {
+									addChildTooltip: "add child"
+								}
+							}
+						]
+					});
+
+					//Get
+					var	childTooltip = $(".selector").%%WidgetName%%("option", "locale").addChildTooltip;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", { "addChildTooltip": "Add a row here" });
+				```
+				*/
+				addChildTooltip: undefined,
+				/* type="string" Specifies the label of the add child button in touch environment.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features:	[
+							{
+								name:	"Updating",
+								locale: {
+									addChildButtonLabel: "add child"
+								}
+							}
+						]
+					});
+
+					//Get
+					var	childButtonLabel = $(".selector").%%WidgetName%%("option", "locale").addChildButtonLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", { "addChildButtonLabel": "add child" });
+				```
+				*/
+				addChildButtonLabel: undefined
+			}
 		},
 		css: {
 			/* Classes applied to the container of Done and Cancel editing buttons. Default value is "ui-iggrid-addrowicon ui-icon ui-icon-circle-plus" */
 			addChildIcon: "ui-iggrid-addrowicon ui-icon ui-icon-circle-plus"
+		},
+		changeLocale:function() {
+			this._superApply(arguments);
+			var gridId = this.grid.id();
+			if (this._renderTouchUI && this.options.enableAddChild) {
+				this._super($("#" + gridId + "_updating_add_child_touch"));
+			}
+			this._changeLocaleForElement($("#" + gridId + "_updating_add_child_hover"));
 		},
 		_startAddChildFor: function (rowId, raiseEvents) {
 			var self = this, row = this.grid.rowById(rowId);
@@ -162,8 +183,7 @@
 				ubodySelector = "#" + this.grid.id() + ">tbody",
 				fbodySelector = "#" + this.grid.id() + "_fixed>tbody",
 				pe = window.navigator.msPointerEnabled || window.navigator.pointerEnabled,
-				addChildTitle = this.options.addChildTooltip ?
-					this.options.addChildTooltip : $.ig.GridUpdating.locale.addChildTooltip;
+				addChildTitle = this._getLocaleValue("addChildTooltip");
 			if ($(addChildSelector).length) {
 				return;
 			}
@@ -174,7 +194,9 @@
 			addChildButton.attr({
 				id: addChildSelector.substring(1),
 				unselectable: "on",
-				title: addChildTitle
+				title: addChildTitle,
+				"data-localeid": "addChildTooltip",
+				"data-localeattr": "title"
 			});
 			addChildButton.hide();
 			$("<span></span>")
@@ -360,8 +382,9 @@
 					.attr({
 						unselectable: "on",
 						tabIndex: this._getNextTabIndex() + 1,
-						title: this.options.addChildTooltip !== null ?
-							this.options.addChildTooltip : $.ig.GridUpdating.locale.addChildTooltip
+						title: this._getLocaleValue("addChildTooltip"),
+						"data-localeid": "addChildTooltip",
+						"data-localeattr": "title"
 					});
 				addChildButton.prependTo(buttonContainer);
 				/* P.Zh. 1 Mar 2016 Fix for bug #214751: [Mobile] When adding a child row "Done" and
@@ -380,10 +403,11 @@
 					.appendTo(addChildButton);
 				$("<span />")
 					.css("display", "inline-block")
-					.attr("unselectable", "on")
-					.html(this.options.addChildButtonLabel !== null ?
-						this.options.addChildButtonLabel
-						: $.ig.GridUpdating.locale.addChildTooltip)
+					.attr({
+						"unselectable": "on",
+						"data-localeid": "addChildButtonLabel"
+					})
+					.html(this._getLocaleValue("addChildButtonLabel"))
 					.appendTo(addChildButton);
 				this.grid.container().on({
 					"mouseenter.donecancel": this._buttonHandlers.mouseEnter,
@@ -531,7 +555,7 @@
 				i = settings ? settings.length : 0,
 				defVals = {}, key, val, rec = this.grid.findRecordByKey(parentId);
 			if (rec === null) {
-				throw new Error($.ig.Grid.locale.recordNotFound.replace("{id}", parentId));
+				throw new Error(this._getLocaleValue("recordNotFound").replace("{id}", parentId));
 			}
 			while (i-- > 0) {
 				key = settings[ i ].columnKey;
@@ -552,7 +576,7 @@
 			*/
 			var rec = this.grid.findRecordByKey(parentId);
 			if (rec === null) {
-				throw new Error($.ig.Grid.locale.recordNotFound.replace("{id}", parentId));
+				throw new Error(this._getLocaleValue("recordNotFound").replace("{id}", parentId));
 			}
 			this._startAddChildFor(parentId, raiseEvents);
 		},
@@ -639,6 +663,8 @@
 				index = this.grid.dataSource.getChildrenByKey(parentId) ?
 					this.grid.dataSource.getChildrenByKey(parentId).length :
 					0;
+				/* PZh: Fixing bug 240924 - Adding several child rows and calling commit changes the order of the newly added rows. */
+				index += this._pendingChildrenCount(parentId);
 				t = this.grid.dataSource
 					.insertRow(key, addObj, index, this.grid.options.autoCommit, parentId);
 				row = this._updateUIForTransaction(t);
@@ -653,6 +679,20 @@
 			} else {
 				this._super(evt, addObj, defVals, suppress, parentId);
 			}
+		},
+		_pendingChildrenCount: function (parentId) {
+			var t = this.grid.pendingTransactions(), count = 0;
+			for (var i = 0; i < t.length; i++) {
+				if (t[ i ].type === "insertnode" && t[ i ].parentRowId === parentId) {
+					count++;
+					for (var j = 0; j < t.length; j++) {
+						if (t[ j ].rowId === t[ i ].rowId && t[ j ].type === "deleterow") {
+							count--;
+						}
+					}
+				}
+			}
+			return count;
 		},
 		_startEditForCell: function (evt, suppress, rowId, columnKey, element, focus, isAdding, value) {
 			this.hideAddChildButton();
@@ -733,7 +773,7 @@
 		},
 		_setOption: function (key, value) {
 			var button;
-			$.Widget.prototype._setOption.apply(this, arguments);
+			this._super(key, value);
 			switch (key) {
 				case "enableAddChild":
 					if (value === true) {
@@ -761,7 +801,7 @@
 		*/
 			this._detachEvents();
 			this._removeAddChildButton();
-			$.ui.igGridUpdating.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGridUpdating.prototype.widgetName);
 		},
 		_injectGrid: function (grid, isRebind) {
@@ -774,5 +814,5 @@
 		/* //Override base functions */
 	});
 	$.extend($.ui.igTreeGridUpdating, { version: "<build_number>" });
-	return $.ui.igTreeGridUpdating;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES

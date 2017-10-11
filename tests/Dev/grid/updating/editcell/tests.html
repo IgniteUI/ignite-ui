@@ -919,6 +919,45 @@
 				}, 400);
 			});
 
+			//bug 242189
+			test("Test if z-index is properly calculated for calendar for editor when grid is inside dialog.", function () {
+				$('<div id="dialog"><table id="grid_242189"></table></div>').appendTo(document.body);
+				var grid = $("#grid_242189");
+				$("#grid_242189").igGrid({
+					autoGenerateColumns: false,
+					height: "400px",
+					autoCommit: true,
+					renderCheckboxes: true,
+					columns: [
+						{ headerText: "ID", key: "ID", dataType: "number" },
+						{ headerText: "Units", key: "Units", dataType: "number" },
+						{ headerText: "Date", key: "DateCol", width: "180px", dataType: "date" },
+					],
+					dataSource: data,
+					width: 600,
+					primaryKey: "ID",
+					features: [
+						{
+							name: "Updating",
+							editMode: "row",
+							columnSettings: [
+							{
+								columnKey: "DateCol",
+								editorType: "datepicker"
+							}
+							]
+						}
+					]
+				});
+				$("#dialog").dialog();
+				grid.igGridUpdating("startEdit", 1, "DateCol");
+				var datePicker = grid.igGridUpdating("editorForKey", "DateCol");
+				datePicker.igDatePicker("showDropDown");
+				var calendar = datePicker.igDatePicker("getCalendar");
+				ok($.ig.getZIndex(calendar) > $.ig.getZIndex($("#dialog")), "Drop-down z-index should be bigger than the dialog's zindex.");
+			});
+
+
 			function clickElement(element, ctrl, shift) {
 				var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup");
 				if (!(element instanceof jQuery)) {

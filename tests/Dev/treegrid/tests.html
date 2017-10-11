@@ -9,7 +9,7 @@
 	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
 	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
-	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
 	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
 	<link type="text/css" href="../../../bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
 	
@@ -17,6 +17,7 @@
 	<script type="text/javascript" src="../../../bower_components/jquery-tmpl/jquery.tmpl.js"></script>
 	<script type="text/javascript" src="../../../bower_components/jquery-ui/jquery-ui.js"></script>
 	<script type="text/javascript" src="../../../bower_components/qunit/qunit/qunit.js"></script>
+	<script type="text/javascript" src="../../../bower_components/jquery-mockjax/src/jquery.mockjax.js"></script>
 	
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/i18n/infragistics.dataSource-en.js"></script>
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
@@ -257,8 +258,10 @@
 			test(testId_23, function () {
 				stop();
 				createTreeGrid({
-					expandTooltipText: "OPEN IT FROM HERE",
-					collapseTooltipText: "CLOSE IT FROM HERE"
+					locale: {
+						expandTooltip: "OPEN IT FROM HERE",
+						collapseTooltip: "CLOSE IT FROM HERE"
+					}	
 				}, false);
 
 				//initially all rows are expanded
@@ -881,6 +884,67 @@
 				stop();
 			});
 
+			test("Test remotely bound treegrid with some column definitions and autoGenerateColumns:true gets data transformation.", function () {
+
+				var cols = [
+					{ headerText: "Employee ID", key: "employeeID", width: "200px", dataType: "number" },
+					{ headerText: "First Name", key: "firstName", width: "220px", dataType: "string" },
+					{ headerText: "Last Name", key: "lastName", width: "220px", dataType: "string" },
+					{ headerText: "Date", key: "Date", width: "220px", dataType: "date" }
+				];
+
+				var flatDS = [
+					{ "employeeID": 0, "PID": -1, "firstName": "Andrew", "lastName": "Fuller", "reportsTo": "-", "Date": new Date().toISOString() },
+					{ "employeeID": 1, "PID": -1, "firstName": "Jonathan", "lastName": "Smith", "reportsTo": "-", "Date": new Date().toISOString() },
+					{ "employeeID": 2, "PID": -1, "firstName": "Nancy", "lastName": "Davolio", "reportsTo": "-", "Date": new Date().toISOString() },
+					{ "employeeID": 3, "PID": -1, "firstName": "Steven", "lastName": "Buchanan", "reportsTo": "-", "Date": new Date().toISOString() },
+					// child of ID 0
+					{ "employeeID": 4, "PID": 0, "firstName": "Janet", "lastName": "Leverling", "reportsTo": "0", "Date": new Date().toISOString() },
+					{ "employeeID": 5, "PID": 0, "firstName": "Laura", "lastName": "Callahan", "reportsTo": "0", "Date": new Date().toISOString() },
+					{ "employeeID": 6, "PID": 0, "firstName": "Margaret", "lastName": "Peacock", "reportsTo": "0", "Date": new Date().toISOString() },
+					{ "employeeID": 7, "PID": 0, "firstName": "Michael", "lastName": "Suyama", "reportsTo": "0" , "Date": new Date().toISOString()}];
+				$.mockjax({
+					url: 'remoteData',
+					dataType: 'json',
+					responseText:JSON.stringify(flatDS)
+				});
+				stop();
+				createTreeGrid({dataSource:"remoteData", columns: cols, autoGenerateColumns: true, initialExpandDepth: 0, dataRendered: rendered }, false);
+				function rendered() {
+					var treegrid = $("#treegrid").data("igTreeGrid");
+					var cols = treegrid.options.columns;
+					var schema = treegrid.dataSource.schema();
+					var data = treegrid.dataSource.data();
+
+					equal(cols.length, 6, "There should be 6 cols in total.");
+
+					equal(schema.fields().length, cols.length + 2, "Schema should contain generated columns, __ig_options.expanded prop and childDataKey.");
+
+					//verify if everything is available in the schema
+					for (var i = 0; i < schema.fields().length; i++) {
+						var field = schema.fields()[i];
+						var col = treegrid.columnByKey(field.name);
+						if (!col) {
+							if (treegrid.options.childDataKey === field.name) {
+								ok(true, "ChildDataKey is available in the schema.")
+							} else if (field.name === "__ig_options.expanded") {
+								ok(true, "Expanded option is available in the schema.")
+							} else {
+								ok(false, "The field: " + field.name + " should not be in the schema.");
+							}
+						} else {
+							ok(true, "Column: "+ col.key +" has generated field in the schema.")
+						}
+					}
+					//verify schema is applied to the data 
+					for (var i = 0; i < data.length; i++) {
+						var dataObj = data[i];
+						for (var j = 0; j < cols.length; j++) {
+							equal($.type(dataObj[cols[j].key]), cols[j].dataType, "Verify data type matches the column data types.");
+						}
+					}
+				}
+			});
 
 			test("igTreeGrid with column with mapper", function () {
 				stop();

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridCellMerging" version="17.1.20171.808">
+<widget name="ui.igGridCellMerging" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[
@@ -319,7 +319,7 @@
               </eventType>
               <description>
                 <en>Gets reference to igGridCellMerging.</en>
-                <ja>igGridCellMerging へを取得します。</ja>
+                <ja>igGridCellMerging への参照を取得します。</ja>
               </description>
             </argument>
             <argument name="grid">

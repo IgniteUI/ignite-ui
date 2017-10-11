@@ -46,6 +46,13 @@
   <dependencies>
     <dependency>jquery-1.4.4.js</dependency>
     <dependency>infragistics.util.js</dependency>
+	<dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
   </dependencies>
   <options />
   <methods>
@@ -102,6 +109,10 @@
         <en>The worksheet whose associated display options are to be retrieved.</en>
         <ja>関連する表示オプションのワークシートが取得されます。</ja>
       </param>
+	  <param name="createIfNull" type="boolean" optional="true">
+        <en>True to create the display options if it has not yet been allocated. The options will be initialized based on the current state of the Worksheet. Note the options should only have been null if there were no options for the Worksheet when the Workbook was loaded.</en>
+        <ja>割り当てられていない場合、True に設定し表示のオプションを作成します。オプションは、ワークシートの現在の状態に基づき初期化されます。このオプションは、ブック読み込み時にワークシートのオプションがない場合にのみ、null 値をとります。</ja>
+      </param>
       <returns returnType="ig.excel.CustomViewDisplayOptions">
         <en>Null if the worksheet does not belong to the workbook associated with this custom view; 
     otherwise, the display options associated with the worksheet.</en>
@@ -137,6 +148,10 @@
       <param name="worksheet" type="ig.excel.Worksheet" optional="false">
         <en>The worksheet whose associated hidden columns are to be retrieved.</en>
         <ja>関連する非表示列のワークシートが取得されます。</ja>
+      </param>
+	  <param name="createIfNull" type="boolean" optional="true">
+        <en><![CDATA[True to create the hidden column if it has not yet been allocated of the Worksheet. The options will be initialized based on the current state. Note the options should only have been null if there were no options for the Worksheet when the Workbook was loaded. Also this will not allocate the collection unless the <a href="ig.excel.CustomView.html#methods:saveHiddenRowsAndColumns">CustomView.saveHiddenRowsAndColumns</a> is true.]]></en>
+        <ja><![CDATA[ワークシートに割り当てられていない場合、True に設定し非表示の列を作成します。オプションは、現在の状態に基づき初期化されます。このオプションは、ブック読み込み時にワークシートのオプションがない場合にのみ、null 値をとります。 <a href="ig.excel.CustomView.html#methods:saveHiddenRowsAndColumns">CustomView.saveHiddenRowsAndColumns</a>  が True でない限り、コレクションを割り当てません。]]></ja>
       </param>
       <returns returnType="ig.excel.HiddenColumnCollection">
         <en><![CDATA[Null if <a href="ig.excel.CustomView.html#methods:saveHiddenRowsAndColumns">CustomView.saveHiddenRowsAndColumns</a> is False or if the worksheet does not belong to the workbook 
@@ -174,6 +189,10 @@
         <en>The worksheet whose associated hidden rows are to be retrieved.</en>
         <ja>関連する非表示行のワークシートが取得されます。</ja>
       </param>
+	  <param name="createIfNull" type="boolean" optional="true">
+        <en><![CDATA[True to create the hidden column if it has not yet been allocated. The options will be initialized based on the current state of the Worksheet. Note the options should only have been null if there were no options for the Worksheet when the Workbook was loaded. Also this will not allocate the collection unless the <a href="ig.excel.CustomView.html#methods:saveHiddenRowsAndColumns">CustomView.saveHiddenRowsAndColumns</a> is true.]]></en>
+        <ja><![CDATA[ワークシートに割り当てられていない場合、True に設定し非表示の列を作成します。オプションは、現在の状態に基づき初期化されます。このオプションは、ブック読み込み時にワークシートのオプションがない場合にのみ、null 値をとります。 <a href="ig.excel.CustomView.html#methods:saveHiddenRowsAndColumns">CustomView.saveHiddenRowsAndColumns</a>  が True でない限り、コレクションを割り当てません。]]></ja>
+      </param>
       <returns returnType="ig.excel.HiddenRowCollection">
         <en><![CDATA[Null if <a href="ig.excel.CustomView.html#methods:saveHiddenRowsAndColumns">CustomView.saveHiddenRowsAndColumns</a> is False or if the worksheet does not belong to the workbook 
     associated with this custom view; otherwise, the collection of hidden rows associated with the worksheet.]]></en>
@@ -209,6 +228,10 @@
       <param name="worksheet" type="ig.excel.Worksheet" optional="false">
         <en>The worksheet whose associated print options are to be retrieved.</en>
         <ja>関連する印刷オプションのワークシートが取得されます。</ja>
+      </param>
+	  <param name="createIfNull" type="boolean" optional="true">
+        <en><![CDATA[True to create the print options if it has not yet been allocated. The options will be initialized based on the current state of the Worksheet. Note the options should only have been null if there were no options for the Worksheet when the Workbook was loaded. Also this will not allocate the collection unless the <a href="ig.excel.CustomView.html#methods:savePrintOptions">CustomView.savePrintOptions</a> is true.]]></en>
+        <ja><![CDATA[割り当てられていない場合、True に設定し印刷のオプションを作成します。オプションは、ワークシートの現在の状態に基づき初期化されます。このオプションは、ブック読み込み時にワークシートのオプションがない場合にのみ、null 値をとります。<a href="ig.excel.CustomView.html#methods:savePrintOptions">CustomView.savePrintOptions</a> が True でない限り、コレクションを割り当てません。]]></ja>
       </param>
       <returns returnType="ig.excel.PrintOptions">
         <en><![CDATA[Null if <a href="ig.excel.CustomView.html#methods:savePrintOptions">CustomView.savePrintOptions</a> is False or if the worksheet does not belong to the workbook associated

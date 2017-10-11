@@ -22,16 +22,13 @@
 
 		// AMD. Register as an anonymous module.
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
 			"./infragistics.ui.treegrid",
 			"./infragistics.ui.grid.selection"
 		], factory );
 	} else {
 
 		// Browser globals
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {
@@ -60,7 +57,7 @@
 			$(".selector").%%WidgetName%%("destroy");
 		```
 		*/
-			$.ui.igGridSelection.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGridSelection.prototype.widgetName);
 		},
 		_keyDown: function (event) {
@@ -346,5 +343,5 @@
 		}
 	});
 	$.extend($.ui.igTreeGridSelection, { version: "<build_number>" });
-	return $.ui.igTreeGridSelection;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES

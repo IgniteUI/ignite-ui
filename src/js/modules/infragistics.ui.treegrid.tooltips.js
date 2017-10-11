@@ -22,16 +22,13 @@
 
 		// AMD. Register as an anonymous module.
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
             "./infragistics.ui.treegrid",
             "./infragistics.ui.grid.tooltips"
 		], factory );
 	} else {
 
 		// Browser globals
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {
@@ -67,10 +64,10 @@
 			$(".selector").%%WidgetName%%("destroy");
 		```
 		*/
-			$.ui.igGridTooltips.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGridTooltips.prototype.widgetName);
 		}
 	});
 	$.extend($.ui.igTreeGridTooltips, { version: "<build_number>" });
-	return $.ui.igTreeGridTooltips;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES

@@ -11,6 +11,7 @@
  *	jquery.ui.widget.js
  *	jquery.ui.mouse.js
  *	jquery.ui.draggable.js
+ *	infragistics.ui.widget.js
  *	infragistics.ui.grid.framework.js
  *	infragistics.ui.tree.js
  *	infragistics.ui.shared.js
@@ -25,23 +26,20 @@
 
 		// AMD. Register as an anonymous module.
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
-			"./infragistics.ui.grid.framework",
 			"./infragistics.ui.grid.featurechooser",
 			"./infragistics.ui.tree"
 		], factory );
 	} else {
 
 		// Browser globals
-		factory(jQuery);
+		return factory(jQuery);
 }
 }
 (function ($) {
 	"use strict";
-	$.widget("ui.igGridColumnMoving", {
-	    /* parentWidgetName="igGrid"*/
+	$.widget("ui.igGridColumnMoving", $.ui.igWidget, {
+		/* parentWidgetName="igGrid"*/
+		localeWidgetName: "ColumnMoving",
 		renderInFeatureChooser: true,
 		options: {
 			/* type="array" A list of column settings that specifies moving options on a per column basis.
@@ -340,91 +338,325 @@
 			```
 			*/
 			dragHelperOpacity: 1.0,
-			/* type="string" Specifies caption for each move down button in the column moving dialog
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "ColumnMoving",
-							movingDialogCaptionButtonDesc: "Descending"
-						}
-					]
-				});
-
-				//Get
-				var movingDialogCaptionButtonDesc = $(".selector").%%WidgetName%%("option", "movingDialogCaptionButtonDesc");
-			```
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Specifies caption for each move down button in the column moving dialog. Use option [locale.movingDialogCaptionButtonDesc](ui.iggridcolumnmoving#options:locale.movingDialogCaptionButtonDesc).
 			*/
-			movingDialogCaptionButtonDesc: $.ig.ColumnMoving.locale.movingDialogCaptionButtonDesc,
-			/* type="string" Specifies caption for each move up button in the column moving dialog
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "ColumnMoving",
-							movingDialogCaptionButtonAsc: "Ascending"
-						}
-					]
-				});
-
-				//Get
-				var movingDialogCaptionButtonAsc = $(".selector").%%WidgetName%%("option", "movingDialogCaptionButtonAsc");
-			```
+			movingDialogCaptionButtonDesc: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption for each move up button in the column moving dialog. Use option [locale.movingDialogCaptionButtonAsc](ui.iggridcolumnmoving#options:locale.movingDialogCaptionButtonAsc).
 			*/
-			movingDialogCaptionButtonAsc: $.ig.ColumnMoving.locale.movingDialogCaptionButtonAsc,
-			/* type="string" Specifies caption text for the column moving dialog
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "ColumnMoving",
-							movingDialogCaptionText: "My Moving Dialog"
-						}
-					]
-				});
-
-				//Get
-				var movingDialogCaptionText = $(".selector").%%WidgetName%%("option", "movingDialogCaptionText");
-			```
+			movingDialogCaptionButtonAsc: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption text for the column moving dialog. Use option [locale.movingDialogCaptionText](ui.iggridcolumnmoving#options:locale.movingDialogCaptionText).*/
+			movingDialogCaptionText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption text for the feature chooser entry. Use option [locale.movingDialogDisplayText](ui.iggridcolumnmoving#options:locale.movingDialogDisplayText).
 			*/
-			movingDialogCaptionText: $.ig.ColumnMoving.locale.movingDialogCaptionText,
-			/* type="string" Specifies caption text for the feature chooser entry
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "ColumnMoving",
-							movingDialogDisplayText: "My Dialog"
-						}
-					]
-				});
-
-				//Get
-				var movingDialogDisplayText = $(".selector").%%WidgetName%%("option", "movingDialogDisplayText");
-			```
+			movingDialogDisplayText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies text for drop tooltip in column moving dialog. Use option [locale.movingDialogDropTooltipText](ui.iggridcolumnmoving#options:locale.movingDialogDropTooltipText).*/
+			movingDialogDropTooltipText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption for the move left dropdown button. Use option [locale.dropDownMoveLeftText](ui.iggridcolumnmoving#options:locale.dropDownMoveLeftText).*/
+			dropDownMoveLeftText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption for the move right dropdown button. Use option [locale.dropDownMoveRightText](ui.iggridcolumnmoving#options:locale.dropDownMoveRightText).*/
+			dropDownMoveRightText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption for the move last dropdown button. Use option [locale.dropDownMoveFirstText](ui.iggridcolumnmoving#options:locale.dropDownMoveFirstText).*/
+			dropDownMoveFirstText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption for the move last dropdown button. Use option [locale.dropDownMoveLastText](ui.iggridcolumnmoving#options:locale.dropDownMoveLastText).*/
+			dropDownMoveLastText: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+			Specifies caption text for the feature chooser submenu button. Use option [locale.movingToolTipMove](ui.iggridcolumnmoving#options:locale.movingToolTipMove).*/
+			movingToolTipMove: undefined,
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
+				Specifies caption text for the feature chooser submenu button. Use option [locale.featureChooserSubmenuText](ui.iggridcolumnmoving#options:locale.featureChooserSubmenuText).
 			*/
-			movingDialogDisplayText: $.ig.ColumnMoving.locale.movingDialogDisplayText,
-			/* type="string" Specifies text for drop tooltip in column moving dialog
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "ColumnMoving",
-							movingDialogDropTooltipText: "Set your tooltip text"
-						}
-					]
-				});
+			featureChooserSubmenuText: undefined,
+			locale: {
+				/* type="string" Specifies the apply button text.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingDialogButtonApplyText : "Apply"}
+							}
+						]
+					});
 
-				//Get
-				var movingDialogDropTooltipText = $(".selector").%%WidgetName%%("option", "movingDialogDropTooltipText");
-			```
-			*/
-			movingDialogDropTooltipText: $.ig.ColumnMoving.locale.movingDialogDropTooltipText,
+					//Get
+					var movingDialogButtonApplyText = $(".selector").%%WidgetName%%("option", "locale").movingDialogButtonApplyText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {movingDialogButtonApplyText : "Apply"});
+				```
+				*/
+				movingDialogButtonApplyText: undefined,
+				/* type="string" Specifies the cancel button text.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingDialogButtonCancelText : "Cancel"}
+							}
+						]
+					});
+
+					//Get
+					var movingDialogButtonCancelText = $(".selector").%%WidgetName%%("option", "locale").movingDialogButtonCancelText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {movingDialogButtonCancelText : "Cancel"});
+				```
+				*/
+				movingDialogButtonCancelText: undefined,
+				/* type="string" Specifies caption for each move down button in the column moving dialog.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingDialogCaptionButtonDesc : "Descending"}
+							}
+						]
+					});
+
+					//Get
+					var movingDialogCaptionButtonDesc = $(".selector").%%WidgetName%%("option", "locale").movingDialogCaptionButtonDesc;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {movingDialogCaptionButtonDesc : "Descending"});
+				```
+				*/
+				movingDialogCaptionButtonDesc: undefined,
+				/* type="string" Specifies caption for each move up button in the column moving dialog.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingDialogCaptionButtonAsc : "Ascending"}
+							}
+						]
+					});
+
+					//Get
+					var movingDialogCaptionButtonAsc = $(".selector").%%WidgetName%%("option", "locale").movingDialogCaptionButtonAsc;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {movingDialogCaptionButtonAsc : "Ascending"});
+				```
+				*/
+				movingDialogCaptionButtonAsc: undefined,
+				/* type="string" Specifies caption text for the column moving dialog.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingDialogCaptionText : "My Moving Dialog"}
+							}
+						]
+					});
+
+					//Get
+					var movingDialogCaptionText = $(".selector").%%WidgetName%%("option", "locale").movingDialogCaptionText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {movingDialogCaptionText : "My Moving Dialog"});
+				```
+				*/
+				movingDialogCaptionText: undefined,
+				/* type="string" Specifies caption text for the feature chooser entry.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingDialogDisplayText : "My Moving Dialog"}
+							}
+						]
+					});
+
+					//Get
+					var movingDialogDisplayText = $(".selector").%%WidgetName%%("option", "locale").movingDialogDisplayText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {movingDialogDisplayText : "My Moving Dialog"});
+				```
+				*/
+				movingDialogDisplayText: undefined,
+				/* type="string" Specifies text for drop tooltip in column moving dialog.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingDialogDropTooltipText : "Set your tooltip text"}
+							}
+						]
+					});
+
+					//Get
+					var movingDialogDropTooltipText = $(".selector").%%WidgetName%%("option", "locale").movingDialogDropTooltipText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {movingDialogDropTooltipText : "Set your tooltip text"});
+				```
+				*/
+				movingDialogDropTooltipText: undefined,
+				/* type="string" Specifies title for close dialog button.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingDialogCloseButtonTitle : "Close"}
+							}
+						]
+					});
+
+					//Get
+					var movingDialogDropTooltipText = $(".selector").%%WidgetName%%("option", "locale").movingDialogCloseButtonTitle;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {movingDialogCloseButtonTitle : "Close"});
+				```
+				*/
+				movingDialogCloseButtonTitle: undefined,
+				/* type="string" Specifies caption for the move left dropdown button.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { dropDownMoveLeftText : "New Move Left"}
+							}
+						]
+					});
+
+					//Get
+					var dropDownMoveLeftText = $(".selector").%%WidgetName%%("option", "locale").dropDownMoveLeftText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", { dropDownMoveLeftText : "New Move Left" });
+				```
+				*/
+				dropDownMoveLeftText: undefined,
+				/* type="string" Specifies caption for the move right dropdown button.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { dropDownMoveRightText : "New Move Right"}
+							}
+						]
+					});
+
+					//Get
+					var dropDownMoveRightText = $(".selector").%%WidgetName%%("option", "locale").dropDownMoveRightText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", { dropDownMoveRightText : "New Move Right" });
+				```
+				*/
+				dropDownMoveRightText: undefined,
+				/* type="string" Specifies caption for the move first dropdown button.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { dropDownMoveFirstText : "New Move First"}
+							}
+						]
+					});
+
+					//Get
+					var dropDownMoveFirstText = $(".selector").%%WidgetName%%("option", "locale").dropDownMoveFirstText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", { dropDownMoveFirstText : "New Move First" });
+				```
+				*/
+				dropDownMoveFirstText: undefined,
+				/* type="string" Specifies caption for the move last dropdown button.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { dropDownMoveLastText : "New Move Last"}
+							}
+						]
+					});
+
+					//Get
+					var dropDownMoveFirstText = $(".selector").%%WidgetName%%("option", "locale").dropDownMoveLastText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", { dropDownMoveLastText : "New Move Last" });
+				```
+				*/
+				dropDownMoveLastText: undefined,
+				/* type="string" Specifies tooltip text for the move indicator.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { movingToolTipMove : "My tooltip"}
+							}
+						]
+					});
+
+					//Get
+					var movingToolTipMove = $(".selector").%%WidgetName%%("option", "locale").movingToolTipMove;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", { movingToolTipMove : "My tooltip" });
+				```
+				*/
+				movingToolTipMove: undefined,
+				/* type="string" Specifies caption text for the feature chooser submenu button.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "ColumnMoving",
+							locale: { featureChooserSubmenuText : "Move to"}
+							}
+						]
+					});
+
+					//Get
+					var featureChooserSubmenuText = $(".selector").%%WidgetName%%("option", "locale").featureChooserSubmenuText;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", { featureChooserSubmenuText : "Move to" });
+				```
+				*/
+				featureChooserSubmenuText: undefined
+			},
 			/* type="string" Specifies markup for drop tooltip in column moving dialog
 			```
 				//Initialize
@@ -442,107 +674,6 @@
 			```
 			*/
 			movingDialogDropTooltipMarkup: "<div><p><span></span><strong>{text}</strong></p></div>",
-			/* type="string" Specifies caption for the move left dropdown button
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "ColumnMoving",
-							dropDownMoveLeftText: "New Move Left"
-						}
-					]
-				});
-
-				//Get
-				var dropDownMoveLeftText = $(".selector").%%WidgetName%%("option", "dropDownMoveLeftText");
-			```
-			*/
-			dropDownMoveLeftText: $.ig.ColumnMoving.locale.dropDownMoveLeftText,
-			/* type="string" Specifies caption for the move right dropdown button
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "ColumnMoving",
-							dropDownMoveRightText: "New Move Right"
-						}
-					]
-				});
-
-				//Get
-				var dropDownMoveRightText = $(".selector").%%WidgetName%%("option", "dropDownMoveRightText");
-			```
-			*/
-			dropDownMoveRightText: $.ig.ColumnMoving.locale.dropDownMoveRightText,
-			/* type="string" Specifies caption for the move first dropdown button
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "ColumnMoving",
-							dropDownMoveFirstText: "New Move First"
-						}
-					]
-				});
-
-				//Get
-				var dropDownMoveFirstText = $(".selector").%%WidgetName%%("option", "dropDownMoveFirstText");
-			```
-			*/
-			dropDownMoveFirstText: $.ig.ColumnMoving.locale.dropDownMoveFirstText,
-			/* type="string" Specifies caption for the move last dropdown button
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "ColumnMoving",
-							dropDownMoveLastText: "New Move Last"
-						}
-					]
-				});
-
-				//Get
-				var dropDownMoveLastText = $(".selector").%%WidgetName%%("option", "dropDownMoveLastText");
-			```
-			*/
-			dropDownMoveLastText: $.ig.ColumnMoving.locale.dropDownMoveLastText,
-			/* type="string" Specifies tooltip text for the move indicator
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "ColumnMoving",
-							movingToolTipMove: "My tooltip"
-						}
-					]
-				});
-
-				//Get
-				var movingToolTipMove = $(".selector").%%WidgetName%%("option", "movingToolTipMove");
-			```*/
-			movingToolTipMove: $.ig.ColumnMoving.locale.movingToolTipMove,
-			/* type="string" Specifies caption text for the feature chooser submenu button
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "ColumnMoving",
-							featureChooserSubmenuText: "Move to"
-						}
-					]
-				});
-
-					//Get
-				var featureChooserSubmenuText = $(".selector").%%WidgetName%%("option", "featureChooserSubmenuText");
-			```
-			*/
-			featureChooserSubmenuText: $.ig.ColumnMoving.locale.featureChooserSubmenuText,
 			/* type="string" Controls containment behavior of column moving dialog.
 			```
 				//Initialize
@@ -659,7 +790,7 @@
 			eventArgument="args.columnIndex" argType="number" Gets the column index of the column being dragged.
 			eventArgument="args.owner" argType="$" Gets a reference to the widget.
 			eventArgument="args.header" argType="$" Gets a reference to the orginal th being dragged.
-			eventArgument="args.header" argType="$" Gets a reference to cloned DOM element that's actually being dragged.
+			eventArgument="args.helper" argType="$" Gets a reference to cloned DOM element that's actually being dragged.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columndragstart", function (evt, args) {
@@ -1314,22 +1445,26 @@
 			/* stores info about the dropdown buttons */
 			this._ddButtons = {
 				first: {
-					text: this.options.dropDownMoveFirstText,
+					text: this._getLocaleValue("dropDownMoveFirstText"),
+					optionName: "dropDownMoveFirstText",
 					func: $.proxy(this._moveFirst, this),
 					icon: this.css.featureChooserFirstIcon
 				},
 				left: {
-					text: this.options.dropDownMoveLeftText,
+					text: this._getLocaleValue("dropDownMoveLeftText"),
+					optionName: "dropDownMoveLeftText",
 					func: $.proxy(this._moveLeft, this),
 					icon: this.css.featureChooserLeftIcon
 				},
 				right: {
-					text: this.options.dropDownMoveRightText,
+					text: this._getLocaleValue("dropDownMoveRightText"),
+					optionName: "dropDownMoveRightText",
 					func: $.proxy(this._moveRight, this),
 					icon: this.css.featureChooserRightIcon
 				},
 				last: {
-					text: this.options.dropDownMoveLastText,
+					text: this._getLocaleValue("dropDownMoveLastText"),
+					optionName: "dropDownMoveLastText",
 					func: $.proxy(this._moveLast, this),
 					icon: this.css.featureChooserLastIcon
 				}
@@ -1352,12 +1487,59 @@
 				this.renderInFeatureChooser = false;
 			}
 		},
+		/* change locale */
+		_changeLocaleForMovingDialog: function () {
+			var md = this._movingDialog;
+			if (md) {
+				md[ this.options.dialogWidget ]("option", {
+					locale: {
+						modalDialogCaptionText: this._getLocaleValue("movingDialogCaptionText")
+					}
+				});
+				$("#" + this.grid.id() + "_moving_movingDialog_closeButton")
+					.igButton("option", "title", this._getLocaleValue("movingDialogCloseButtonTitle"));
+				$.ui.igWidget.prototype.changeLocale.call(this, $("#" + this.grid.id() + "_dialog_tree"));
+			}
+		},
+		_changeLocaleForFeatureChooser: function () {
+			var i, cols = this.grid.options.columns, id = this.grid.id(),
+				fc = this.grid.element.data("igGridFeatureChooser");
+			this.grid.container()
+				.find("th[data-moving-dd-indicator]")
+				.remove();
+			if (this.renderInFeatureChooser && fc) {
+				fc._removeFeature("ColumnMovingDropDown", true);
+				for (i = 0; i < cols.length; i++) {
+					this._renderFeatureChooser(cols[ i ].key,
+							$("#" + id + "_" + cols[ i ].key));
+				}
+			}
+		},
+		_changeLocaleForMovingDropdown: function () {
+			var $button = $("#" + this.grid.id() + "_moving_dd_button"),
+				$dropdown = this.grid.container()
+				.find("[data-moving-inddropdown='" + this.grid.id() + "']");
+			if ($dropdown.length) {
+				$.ui.igWidget.prototype.changeLocale.call(this, $dropdown);
+				if ($button.length) {
+					$button.igButton("option", "labelText", this._getLocaleValue("movingDialogCaptionText"));
+				}
+			}
+		},
+		changeLocale: function () {
+			this._changeLocaleForMovingDialog();
+			this._changeLocaleForFeatureChooser();
+			this._changeLocaleForMovingDropdown();
+		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* //change locale */
 		_setOption: function (key) {
 			// we don't support changing the mode type for moving as it involves heavy modifications to the dom
 			if (key === "mode" || key === "columnSettings" || key === "addMovingDropdown") {
-				throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", key));
+				throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
 			}
-			$.Widget.prototype._setOption.apply(this, arguments);
+			this._superApply(arguments);
 		},
 		/* public methods */
 		destroy: function () {
@@ -1370,7 +1552,7 @@
 			this._unregisterEvents();
 			this._removeMoving();
 			/* destroys the column moving widget */
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		moveColumn: function (column, target, after, inDom, callback) {
@@ -1814,9 +1996,14 @@
 			$button = $("<span></span>").addClass(this.css.dropDownButton);
 			th.attr("th-remove-focus", "");
 			$anchor = $("<a></a>")
-				.attr("href", "#")
-				.attr("title", this.options.movingToolTipMove)
-				.attr("id", this.grid.id() + "_moving_headerButton_" + col)
+				.attr({
+					"href": "#",
+					"data-moving-dd-indicator": true,
+					"data-localeid": "movingToolTipMove",
+					"data-localeattr": "title",
+					"title": this._getLocaleValue("movingToolTipMove"),
+					"id": this.grid.id() + "_moving_headerButton_" + col
+				})
 				.bind({
 					keydown: this._dropDownKeyHandler,
 					blur: function (e) {
@@ -1858,7 +2045,7 @@
 		},
 		_initializeTree: function (content) {
 			var self = this, markup = self.options.movingDialogDropTooltipMarkup
-				.replace("{text}", self.options.movingDialogDropTooltipText);
+				.replace("{text}", this._getLocaleValue("movingDialogDropTooltipText"));
 			return $("<ul id='" + this.grid.id() + "_dialog_tree'></ul>")
 				.appendTo(content)
 				.igTree({
@@ -1921,16 +2108,20 @@
 			wrapper = "<span class='" + this.css.movingDialogListItemArrowButton + "'>";
 			up = wrapper + "<span id='" + this.grid.id() +
 				"_moving_dialog_${key}_up' title='" +
-				this.options.movingDialogCaptionButtonAsc +
+				this._getLocaleValue("movingDialogCaptionButtonAsc") +
 				"' role='button' datakey='${key}' class='" +
 				this.css.movingDialogListItemArrowUp + "' style='" +
-				"margin-top:-10px;'></span></span>";
+				"margin-top:-10px;' " +
+				"data-localeattr='title' data-localeid='movingDialogCaptionButtonAsc'" +
+				"></span></span>";
 			down = wrapper + "<span id='" + this.grid.id() +
 				"_moving_dialog_${key}_down' title='" +
-				this.options.movingDialogCaptionButtonDesc +
+				this._getLocaleValue("movingDialogCaptionButtonDesc") +
 				"' role='button' datakey='${key}' class='" +
 				this.css.movingDialogListItemArrowDown +
-				"' style='margin-top:-10px;'></span></span>";
+				"' style='margin-top:-10px;' " +
+				"data-localeattr='title' data-localeid='movingDialogCaptionButtonDesc'" +
+				"></span></span>";
 			wrapper += "</span>";
 			tmpl += "{{if ${movable} }}";
 			tmpl += up + down + data;
@@ -1957,7 +2148,9 @@
 			movingDialog[ this.options.dialogWidget ]({
 				containment: containment,
 				renderFooterButtons: false,
-				modalDialogCaptionText: o.movingDialogCaptionText,
+				locale: {
+					modalDialogCaptionText: this._getLocaleValue("movingDialogCaptionText")
+				},
 				modalDialogWidth: o.movingDialogWidth,
 				modalDialogHeight: o.movingDialogHeight,
 				animationDuration: o.movingDialogAnimationDuration,
@@ -1970,7 +2163,11 @@
 			/* render close button */
 			$captionButtonContainer = movingDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
 			$closeButton = $("<button type='button'></button>")
-				.attr("id", this.grid.id() + "_moving_movingDialog_closeButton")
+				.attr({
+					"id": this.grid.id() + "_moving_movingDialog_closeButton",
+					"data-localeid": "movingDialogCloseButtonTitle",
+					"data-localeattr": "title"
+				})
 				.appendTo($captionButtonContainer);
 			$closeButton.igButton({
 				onlyIcons: true,
@@ -1980,12 +2177,12 @@
 				width: "20px",
 				height: "20px",
 				click: this._dialogCloseButtonHandler,
-				title: $.ig.ColumnMoving.locale.movingDialogCloseButtonTitle
+				"title": this._getLocaleValue("movingDialogCloseButtonTitle")
 			});
 		},
 		_renderDropDown: function (element) {
-			var self = this, dropDown, list;
-			dropDown = $("<div data-moving-inddropdown='" + this.grid.id() + "'></div>")
+			var self = this, dropDown, list, gridId = this.grid.id();
+			dropDown = $("<div data-moving-inddropdown='" + gridId + "'></div>")
 				.css("position", "absolute")
 				.css("display", "none")
 				.addClass(this.css.columnMovingDropDown)
@@ -2011,6 +2208,9 @@
 					)
 					.append(
 						$("<span></span>")
+							.attr({
+								"data-localeid": val.optionName
+							})
 							.addClass(self.css.columnMovingDropDownItemText)
 							.text(val.text)
 					)
@@ -2018,9 +2218,10 @@
 			});
 			/* moving dialog button */
 			$("<a></a>")
+				.attr("id", gridId + "_moving_dd_button")
 				.appendTo($("<li></li>").appendTo(list))
 				.igButton({
-					labelText: this.options.movingDialogCaptionText,
+					labelText: this._getLocaleValue("movingDialogCaptionText"),
 					mousedown: function (event) {
 						if (event.target) {
 							setTimeout(function () { $(event.target).removeClass("ui-state-active"); }, 0);
@@ -2049,7 +2250,7 @@
 			}
 			if (!isVisible) {
 				th = nth;
-				th.find("a[title='" + this.options.movingToolTipMove + "']").focus();
+				th.find("a[data-moving-dd-indicator]").focus();
 				isLast = th.parent().children().length - th.index() <= 2;
 				offset = $.ig.util.offset(th);
 				if (isLast) {
@@ -2103,31 +2304,31 @@
 			$ul = $("<ul class=\"" + this.css.featureChooserSubmenu + "\"></ul>").appendTo($submenu);
 			moveColumns = {
 				name: "ColumnMovingDialog",
-				text: this.options.movingDialogDisplayText,
+				text: this._getLocaleValue("movingDialogDisplayText"),
 				iconClass: this.css.featureChooserMovingDialogIcon,
 				method: this._openMovingDialogHandler
 			};
 			moveLeft = {
 				name: "Left",
-				text: this.options.dropDownMoveLeftText,
+				text: this._getLocaleValue("dropDownMoveLeftText"),
 				iconClass: this.css.featureChooserLeftIcon,
 				method: $.proxy(this._moveLeft, this)
 			};
 			moveRight = {
 				name: "Right",
-				text: this.options.dropDownMoveRightText,
+				text: this._getLocaleValue("dropDownMoveRightText"),
 				iconClass: this.css.featureChooserRightIcon,
 				method: $.proxy(this._moveRight, this)
 			};
 			moveFirst = {
 				name: "First",
-				text: this.options.dropDownMoveFirstText,
+				text: this._getLocaleValue("dropDownMoveFirstText"),
 				iconClass: this.css.featureChooserFirstIcon,
 				method: $.proxy(this._moveFirst, this)
 			};
 			moveLast = {
 				name: "Last",
-				text: this.options.dropDownMoveLastText,
+				text: this._getLocaleValue("dropDownMoveLastText"),
 				iconClass: this.css.featureChooserLastIcon,
 				method: $.proxy(this._moveLast, this)
 			};
@@ -2194,7 +2395,7 @@
 			fc._renderInFeatureChooser(key,
 				{
 					name: "ColumnMovingDropDown",
-					text: this.options.featureChooserSubmenuText,
+					text: this._getLocaleValue("featureChooserSubmenuText"),
 					iconClass: "ui-iggrid-featurechooser-li-iconcontainer ui-icon ui-iggrid-icon-move", //featureChooserIconClass: 'ui-icon ui-icon-calculator',
 					methodRenderSubmenu: $.proxy(this._renderSubmenuFC, this),
 					order: 1, // order in group
@@ -2474,7 +2675,7 @@
 			return true;
 		},
 		_isColumnGroupable: function (col) {
-			var gbColumnSetting = this._groupBy._findColumnSetting(this._getIdOfTh(col));
+			var gbColumnSetting = this._groupBy._getColumnSettingByKey(this._getIdOfTh(col));
 			return gbColumnSetting && gbColumnSetting.allowGrouping;
 		},
 		_getIdOfTh: function (th) {
@@ -2967,10 +3168,10 @@
 			if (this.grid.element.igGridFeatureChooser !== undefined) {
 				this.grid.element.igGridFeatureChooser();
 			} else {
-				throw new Error($.ig.ColumnMoving.locale.featureChooserNotReferenced);
+				throw new Error(this._getLocaleValue("featureChooserNotReferenced"));
 			}
 			if (this._checkForColumnVirtualization()) {
-				throw new Error($.ig.ColumnMoving.locale.columnVirtualizationEnabled);
+				throw new Error(this._getLocaleValue("columnVirtualizationEnabled"));
 			}
 			this._gridMoveColumn = this.grid.moveColumn;
 			this.grid.moveColumn = $.proxy(this._moveColumnOverwrite, this);
@@ -2980,5 +3181,5 @@
 		}
 	});
 	$.extend($.ui.igGridColumnMoving, { version: "<build_number>" });
-	return $.ui.igGridColumnMoving;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES

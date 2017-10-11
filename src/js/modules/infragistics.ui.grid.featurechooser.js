@@ -13,6 +13,7 @@
  *	jquery.ui.draggable.js
  *	jquery.ui.resizable.js
  *	infragistics.ui.popover.js
+ *	infragistics.ui.widget.js
  *	infragistics.ui.grid.framework.js
  *	infragistics.ui.grid.shared.js
  *	infragistics.ui.shared.js
@@ -25,9 +26,6 @@
 
 		// AMD. Register as an anonymous module.
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
 			"./infragistics.ui.grid.framework",
 			"./infragistics.ui.grid.shared",
 			"./infragistics.ui.popover"
@@ -35,7 +33,7 @@
 	} else {
 
 		// Browser globals
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {
@@ -175,7 +173,7 @@
 		modalDialog: "modalDialog"
 	};
 
-	$.widget("ui.igGridFeatureChooser", {
+	$.widget("ui.igGridFeatureChooser", $.ui.igWidget, {
 		/* igGridSummaries widget -  The widget is pluggable to the element where the grid is instantiated and the actual igGrid object doesn"t know about this
 		*/
 		/* the instance of the grid to which this feature is going to attach its functionality */
@@ -222,7 +220,6 @@
 			/*this.options.columnSettings = [  ]; */
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
-
 		_create: function () {
 			var i;
 			this.analyzedData = {};
@@ -283,9 +280,23 @@
 
 			return true;
 		},
+		/* change locale */
+		changeLocale: function () {
+			var self = this;
+			this.grid
+				.container()
+				.find("[data-fc-button]")
+				.each(function () {
+					self._changeLocaleForElement($(this));
+				});
+			this._renderFCForAllColumns();
+		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* //change locale */
 		_setOption: function () {
 			/* handle new settings and update options hash */
-			$.Widget.prototype._setOption.apply(this, arguments);
+			this._superApply(arguments);
 		},
 		_id: function (name, suffix) {
 			var res = this.gridId + "_" + name;
@@ -648,7 +659,9 @@
 				/* K.D. July 15, 2015 Bug #201576 Adding role and title to the feature chooser button. */
 				$button.wrap("<a id='" + buttonId + "' role='button' tabindex='" + self.grid.options.tabIndex +
 					"' data-fc-button='" + columnKey + "' href='#' title='" +
-					$.ig.Grid.locale.featureChooserTooltip + "'></a>");
+					this._getLocaleValue("featureChooserTooltip") + "' " +
+					"data-localeattr='title' data-localeid='featureChooserTooltip'" +
+					"></a>");
 				/* M.H. 22 March 2012 Fix for bug #105757 */
 				$button.parent()
 					.attr("th-remove-focus", "")
@@ -900,23 +913,22 @@
 				$dropDownList = $("#" + this._id("featurechooser_dd_list", columnKey)),
 				$item = $("#" + this._id("featurechooser_dd_li_" + columnKey, featureName));
 
-			if ($dropDown.length === 0) {
-				data = this.data[ columnKey ];
-				if (data) {
-					$.each(data, function (i, dataItem) {
-						if (dataItem.name === featureName) {
-							index = i;
-							return false;
-						}
-					});
-					if (index > -1) {
-						data.splice(index, 1);
-						if (data.length === 0) {
-							this._removeFC(columnKey);
-						}
+			data = this.data[ columnKey ];
+			if (data) {
+				$.each(data, function (i, dataItem) {
+					if (dataItem.name === featureName) {
+						index = i;
+						return false;
+					}
+				});
+				if (index > -1) {
+					data.splice(index, 1);
+					if (data.length === 0) {
+						this._removeFC(columnKey);
 					}
 				}
-			} else if ($item.length > 0) {
+			}
+			if ($dropDown.length !== 0 && $item.length > 0) {
 				$item.remove();
 				if ($dropDownList.find("li:not([ data-fc-separator ])").length === 0) {
 					this._removeFC(columnKey);
@@ -1453,10 +1465,10 @@
 			delete this._headerRenderedHandler;
 			delete this._gridDestroyedHandler;
 			delete this._virtualHorizontalScrollHandler;
-			$.Widget.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			return this;
 		}
 	});
 	$.extend($.ui.igGridFeatureChooser, { version: "<build_number>" });
-	return $.ui.igGridFeatureChooser;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES

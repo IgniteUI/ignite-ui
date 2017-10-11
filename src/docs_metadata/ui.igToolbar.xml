@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igToolbar" version="17.1.20171.808">
+<widget name="ui.igToolbar" version="17.2.20172.23">
   <overview>
     <en>
       <description />
@@ -335,6 +335,7 @@
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.ui.shared.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.popover.js</dependency>
     <dependency>infragistics.ui.toolbarbutton.js</dependency>
     <dependency>infragistics.ui.splitbutton.js</dependency>
@@ -519,6 +520,58 @@
                             }];
                 $(".selector").igToolbar("option", "items", items);
              ]]></codeSamples>
+    </option>
+	<option name="locale" type="object" defValue="{}">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="collapseButtonTitle" type="object" defValue="">
+          <description>
+            <en>Gets/Sets collapse button title.</en>
+            <ja>縮小ボタンのタイトルを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igToolbar({
+                    locale: {
+						collapseButtonTitle: "Collapse {0}"
+					}
+                });
+
+                // Get
+                var text = $(".selector").igToolbar("option", "locale").collapseButtonTitle;
+
+                // Set
+                $(".selector").igToolbar("option", "locale", {collapseButtonTitle: "Collapse {0}"});
+             ]]></codeSamples>
+        </option>
+        <option name="expandButtonTitle" type="object" defValue="">
+          <description>
+            <en>Gets/Sets expand button title.</en>
+            <ja>展開ボタンのタイトルを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+					$(".selector").igToolbar({
+					locale: {
+							expandButtonTitle: "Expand {0}"
+						}
+					});
+
+					// Get
+					var text = $(".selector").igToolbar("option", "locale").expandButtonTitle;
+
+					// Set
+					$(".selector").igToolbar("option", "locale", {expandButtonTitle: "Expand {0}"});
+				 ]]></codeSamples>
+        </option>
+      </children>
     </option>
     <option name="name" type="string" defValue="">
       <description>
@@ -890,6 +943,16 @@
         <en>The item to be added.</en>
         <ja>追加される項目。</ja>
       </param>
+    </method>
+	<method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="deactivateAll">
       <description>

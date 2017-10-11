@@ -23,16 +23,13 @@
 
 		// AMD. Register as an anonymous module.
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
             "./infragistics.ui.treegrid",
             "./infragistics.ui.grid.columnmoving"
 		], factory );
 	} else {
 
 		// Browser globals
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {
@@ -57,7 +54,7 @@
 			$(".selector").%%WidgetName%%("destroy");
 		```
 		*/
-			$.ui.igGridColumnMoving.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGridColumnMoving.prototype.widgetName);
 		},
 		_injectGrid: function (grid, isRebind) {
@@ -76,7 +73,6 @@
 				if (this.grid.element.data("igTreeGridSorting")) {
 					this.grid.element.data("igTreeGridSorting")._initDefaultSettings();
 				}
-				this.grid._fireInternalEvent("_dataRendered");
 			}
 			if (!this._gridReady()) {
 				setTimeout(function () {
@@ -125,6 +121,6 @@
 		}
 	});
 	$.extend($.ui.igTreeGridColumnMoving, { version: "<build_number>" });
-	return $.ui.igTreeGridColumnMoving;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES
 /*jshint -W098 */

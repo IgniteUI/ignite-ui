@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igFunnelChart" version="17.1.20171.808">
+<widget name="ui.igFunnelChart" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[
@@ -294,8 +294,8 @@ $(".selector").igFunnelChart("option", "dataSourceUrl", "http://www.example.com"
     </option>
     <option name="formatInnerLabel" type="object" defValue="null">
       <description>
-        <en>Gets or sets the formatter function for inner labels. Function should return string and it takes 3 parameters: 1st-value of item to format, 2nd-index of item within data, 3rd-reference to igFunnelChart.</en>
-        <ja>インナー ラベルのフォーマッタ関数を取得または設定します。関数は文字列を返す必要があるため、3 つのパラメーターを取ります。最初のパラメーターは書式設定する項目の値、2 番目のパラメーターはデータ内の項目のインデックス、3 番目のパラメーターは igFunnelChart への参照です。</ja>
+        <en>Gets or sets the formatter function for inner labels. Function should return string and it takes 3 parameters: 1st-value of item to format, 2nd-index of item within data, 3rd-reference to the funnel chart.</en>
+        <ja>インナー ラベルのフォーマッタ関数を取得または設定します。関数は文字列を返す必要があるため、3 つのパラメーターを取ります。最初のパラメーターは書式設定する項目の値、2 番目のパラメーターはデータ内の項目のインデックス、3 番目のパラメーターはファンネル チャートへの参照です。</ja>
       </description>
       <codeSamples><![CDATA[ 
 function formatFunction(val) {
@@ -315,8 +315,8 @@ $(".selector").igFunnelChart("option", "formatInnerLabel", formatFunction);     
     </option>
     <option name="formatOuterLabel" type="object" defValue="null">
       <description>
-        <en>Gets or sets the formatter function for outer labels. Function should return string and it takes 3 parameters: 1st-value of item to format, 2nd-index of item within data, 3rd-reference to igFunnelChart.</en>
-        <ja>アウター ラベルのフォーマッタ関数を取得または設定します。関数は文字列を返す必要があるため、3 つのパラメーターを取ります。最初のパラメーターは書式設定する項目の値、2 番目のパラメーターはデータ内の項目のインデックス、3 番目のパラメーターは igFunnelChart への参照です。</ja>
+        <en>Gets or sets the formatter function for outer labels. Function should return string and it takes 3 parameters: 1st-value of item to format, 2nd-index of item within data, 3rd-reference to the funnel chart.</en>
+        <ja>アウター ラベルのフォーマッタ関数を取得または設定します。関数は文字列を返す必要があるため、3 つのパラメーターを取ります。最初のパラメーターは書式設定する項目の値、2 番目のパラメーターはデータ内の項目のインデックス、3 番目のパラメーターはファンネル チャートへの参照です。</ja>
       </description>
       <codeSamples><![CDATA[ 
 function formatFunction(val) {
@@ -401,19 +401,18 @@ var path = $(".selector").igFunnelChart("option", "innerLabelMemberPath");
 // Set
 $(".selector").igFunnelChart("option", "innerLabelMemberPath", "value");     ]]></codeSamples>
     </option>
-    <option name="innerLabelVisibility" type="enumeration" defValue="null">
+    <option name="innerLabelVisibility" type="enumeration" defValue="visible">
       <choices>
         <choice name="visible" type="string">
           <description>
-            <en>.</en>
-            <ja>.</ja>
+            <en>Display the element.</en>
+            <ja>要素を表示します。</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Do not display the element.</en>
+            <ja>要素を表示しません。</ja>
           </description>
         </choice>
       </choices>
@@ -562,7 +561,11 @@ var path = $(".selector").igFunnelChart("option", "outerLabelMemberPath");
 // Set
 $(".selector").igFunnelChart("option", "outerLabelMemberPath", "value");         ]]></codeSamples>
     </option>
-    <option name="outerLabelTextColor" type="object" defValue="null">
+    <option name="outerLabelTextColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the brush used for the outer labels.</en>
+        <ja>外部ラベルで使用するブラシを取得または設定します。</ja>
+      </description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igFunnelChart({
@@ -594,19 +597,18 @@ var textStyle = $(".selector").igFunnelChart("option", "outerLabelTextStyle");
 $(".selector").igFunnelChart("option", "outerLabelTextStyle", "16pt Verdona");
 	  ]]></codeSamples>
     </option>
-    <option name="outerLabelVisibility" type="enumeration" defValue="null">
+    <option name="outerLabelVisibility" type="enumeration" defValue="collapsed">
       <choices>
         <choice name="visible" type="string">
           <description>
-            <en>.</en>
-            <ja>.</ja>
+            <en>Display the element.</en>
+            <ja>要素を表示します。</ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en>
-            </en>
-            <ja />
+            <en>Do not display the element.</en>
+            <ja>要素を表示しません。</ja>
           </description>
         </choice>
       </choices>
@@ -735,7 +737,11 @@ var style = $(".selector").igFunnelChart("option", "selectedSliceStyle");
 $(".selector").igFunnelChart("option", "selectedSliceStyle", { fill: "lightblue", stroke: "black" });            
      ]]></codeSamples>
     </option>
-    <option name="textColor" type="object" defValue="null">
+    <option name="textColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the brush used for the inner labels.</en>
+        <ja>内部ラベルで使用するブラシを取得または設定します。</ja>
+      </description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igFunnelChart({
@@ -1006,7 +1012,7 @@ $(".selector").igFunnelChart({
     <event name="sliceClicked" cancel="false">
       <description>
         <en>Event which is raised when a slice is clicked.<![CDATA[<br/>]]>	Function takes first argument null and second argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to igFunnelChart.<![CDATA[<br/>]]>	Use ui.index to obtain index of clicked slice.<![CDATA[<br/>]]>	Use ui.item to obtain reference to clicked slice item.<![CDATA[<br/>]]>	Use ui.selected to check if slice became selected.</en>
-        <ja>スライスがクリックされたときに発生されるイベント。<![CDATA[<br/>]]>	関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>	ui.owner を使用して igFunnelChart へを取得します。<![CDATA[<br/>]]>	クリックされたスライスを取得するための ui.index を使用します。<![CDATA[<br/>]]>	クリックされたスライス項目への参照を取得するために ui.item を使用します。<![CDATA[<br/>]]>	スライスが選択されたかどうかをチェックするために ui.selected を使用します。</ja>
+        <ja>スライスがクリックされたときに発生するイベント。<![CDATA[<br/>]]>	関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>	ui.owner を使用して igFunnelChart への参照を取得します。<![CDATA[<br/>]]>	クリックされたスライスを取得するために ui.index を使用します。<![CDATA[<br/>]]>	クリックされたスライス項目への参照を取得するために ui.item を使用します。<![CDATA[<br/>]]>	スライスが選択されたかどうかをチェックするために ui.selected を使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 //Delegate

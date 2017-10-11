@@ -685,6 +685,38 @@
 					}, 500);
 				}, 500);
 			});
+
+			// bug 241045
+			test("Test hover styles on vertical grid without PK.", 2, function () {
+				var grid = $("<table></table>").attr("id", "vgnopk").appendTo($("#test")),
+					row1, row2;
+				grid.igGrid({
+					width: "1500px",
+					height: "300px",
+					dataSource: adventureWorks.slice(0, 3),
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string"},
+						{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" }
+					],
+					features: [
+						{
+							name: "Responsive",
+							enableVerticalRendering: true,
+						}
+					],
+				});
+				row1 = $(grid.igGrid("rowAt", 1));
+				row2 = $(grid.igGrid("rowAt", 2));
+				row2.mousemove();
+				ok(row2.children().hasClass("ui-state-hover"), "The hovered row has hover style correctly.");
+				ok(!row1.children().hasClass("ui-state-hover"), "The non-hovered row has hover style incorrectly.");
+				grid.igGrid("destroy").remove();
+			});
 			
 			function isColumnVisible(grid, id) {
 				var gridCont = $("#" + grid).closest(".ui-widget");

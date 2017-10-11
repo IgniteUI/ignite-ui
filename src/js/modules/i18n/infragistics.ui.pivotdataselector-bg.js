@@ -7,22 +7,21 @@
 *
 */
 
-/*global define, jQuery */
+/*global define */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 		define( ["jquery"], factory );
 	} else {
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {
-    $.ig = $.ig || {};
+	$.ig = $.ig || {};
+	$.ig.PivotDataSelector = $.ig.PivotDataSelector || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.bg = $.ig.locale.bg || {};
 
-    if (!$.ig.PivotDataSelector) {
-        $.ig.PivotDataSelector = {};
-
-        $.extend($.ig.PivotDataSelector, {
-            locale: {
+    $.ig.locale.bg.PivotDataSelector = {
                 invalidBaseElement: " не се поддържа като основен елемент. Използвай DIV вместо това.",
                 catalog: "Каталог",
                 cube: "Куб",
@@ -35,7 +34,8 @@
                 deferUpdate: "Отложи актуализацията",
                 updateLayout: "Актуализирай оформлението",
                 selectAll: "Избери всичко"
-            }
-        });
-    }
+     }
+ 
+    $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale.bg.PivotDataSelector;
+	return $.ig.locale.bg.PivotDataSelector;
 }));// REMOVE_FROM_COMBINED_FILES

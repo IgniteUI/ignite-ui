@@ -789,8 +789,10 @@
 						textCancelButton = 'Cancel1',
 						headerCells, $footerRows;
 
-					$('#grid1').igGridSummaries('option', 'dialogButtonOKText', textOKButton);
-					$('#grid1').igGridSummaries('option', 'dialogButtonCancelText', textCancelButton);
+					$('#grid1').igGridSummaries('option', 'locale', {
+						'dialogButtonOKText': textOKButton,
+						'dialogButtonCancelText': textCancelButton
+					});
 
 					$.each(columns, function (ind, col) {
 						var columnKey = col.key,
@@ -1358,8 +1360,9 @@
 				module("igGridSummaries - Local Data Source - french locale", {
 					setup: function () {
 						stop();
-						$.ig.setRegionalDefault('fr');
+						$.ig.util.changeGlobalRegional('fr');
 						$("#grid4").igGrid({
+							regional: 'fr',
 							columns: [
 								{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
 								{ headerText: "Product Name", key: "Name", dataType: "string", width: "150px" },
@@ -1387,7 +1390,7 @@
 					},
 					teardown: function () {
 						$("#grid4").igGrid("destroy");
-						$.ig.setRegionalDefault('en-US');
+						$.ig.util.changeGlobalRegional('en-US');
 					}
 				});
 				var testId_6 = "Test column french locale formatting for igGrid.autoFormat = 'dateandnumber'";
@@ -1410,8 +1413,9 @@
 				module("igGridSummaries - Netherland locale", {
 					setup: function () {
 						stop();
-						$.ig.setRegionalDefault('nl');
+						$.ig.util.changeGlobalRegional('nl');
 						$("#grid4").igGrid({
+							regional: 'nl',
 							columns: [
 								{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
 								{ headerText: "Product Name", key: "Name", dataType: "string", width: "150px" },
@@ -1438,7 +1442,7 @@
 					},
 					teardown: function () {
 						$("#grid4").igGrid("destroy");
-						$.ig.setRegionalDefault('en-US');
+						$.ig.util.changeGlobalRegional('en-US');
 					}
 				});
 

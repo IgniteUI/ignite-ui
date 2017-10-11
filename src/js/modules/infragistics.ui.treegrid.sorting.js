@@ -22,16 +22,13 @@
 
 		// AMD. Register as an anonymous module.
 		define( [
-			"jquery",
-			"jquery-ui",
-			"./infragistics.util",
             "./infragistics.ui.treegrid",
             "./infragistics.ui.grid.sorting"
 		], factory );
 	} else {
 
 		// Browser globals
-		factory(jQuery);
+		return factory(jQuery);
 	}
 }
 (function ($) {
@@ -86,6 +83,9 @@
 			);
 			$.ui.igGridSorting.prototype._create.apply(this, arguments);
 		},
+		changeLocale:function() {
+			this._superApply(arguments);
+		},
 		isColumnSorted: function (columnKey) {
 			/* returns whether a column with the specified columnKey is sorted(taken from the data source sorting expressions)
 			```
@@ -111,7 +111,7 @@
 			$(".selector").igTreeGridSorting("destroy");
 		```
 		*/
-			$.ui.igGridSorting.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			this.element.removeData($.ui.igGridSorting.prototype.widgetName);
 		},
 		_injectGrid: function (gridInstance, isRebind) {
@@ -130,5 +130,5 @@
 		}
 	});
 	$.extend($.ui.igTreeGridSorting, { version: "<build_number>" });
-	return $.ui.igTreeGridSorting;// REMOVE_FROM_COMBINED_FILES
+	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES

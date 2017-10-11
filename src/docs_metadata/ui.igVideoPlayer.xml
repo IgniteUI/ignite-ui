@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igVideoPlayer" version="17.1.20171.808">
+<widget name="ui.igVideoPlayer" version="17.2.20172.23">
   <overview>
     <en>
       <description><![CDATA[
@@ -119,6 +119,7 @@
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.shared.js</dependency>
   </dependencies>
   <options>
@@ -1440,12 +1441,404 @@
 				$(".selector").igVideoPlayer("option", "fullscreen", true);
 			 ]]></codeSamples>
     </option>
+	<option name="locale" type="object" defValue="{}">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="adMessage" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets ad message text.</en>
+            <ja>広告メッセージ テキストを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							adMessage: 'Ad: Video will resume in $duration$ seconds.'
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").adMessage;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { buffering: 'Ad: Video will resume in $duration$ seconds.'});
+				 ]]></codeSamples>
+        </option>
+        <option name="adMessageLong" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets long ad message text.</en>
+            <ja>長い広告メッセージ テキストを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							adMessageLong: 'Ad: Video will resume in $duration$.'
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").adMessageLong;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { adMessageLong: 'Ad: Video will resume in $duration$.'});
+				 ]]></codeSamples>
+        </option>
+        <option name="adMessageNoDuration" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets ad message text when no duration is specified.</en>
+            <ja>期間が指定されていない場合、メッセージ テキストを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							adMessageNoDuration: 'Ad: Video will resume after the commercial.'
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").adMessageNoDuration;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { adMessageNoDuration: 'Ad: Video will resume after the commercial.'});
+				 ]]></codeSamples>
+        </option>
+        <option name="adNewWindowTip" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets new ad window title.</en>
+            <ja>新しい広告ウィンドウ タイトルを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							adNewWindowTip: 'Ad: Click to open ad content in a new window.'
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").adNewWindowTip;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { adNewWindowTip: 'Ad: Click to open ad content in a new window.'});
+				 ]]></codeSamples>
+        </option>
+        <option name="buffering" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets buffering label text.</en>
+            <ja>バッファー ラベル テキストを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							buffering: "Buffering"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").buffering;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { buffering: "Buffering"});
+				 ]]></codeSamples>
+        </option>
+        <option name="enterFullscreen" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets enter fullscreen button title.</en>
+            <ja>全画面表示ボタンのタイトルを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							enterFullscreen: "Go Fullscreen"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").enterFullscreen;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { enterFullscreen: "Go Fullscreen"});
+				 ]]></codeSamples>
+        </option>
+        <option name="exitFullscreen" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets exit fullscreen button title.</en>
+            <ja>全画面表示ボタンのタイトルを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							exitFullscreen: "Exit Fullscreen"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").exitFullscreen;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { exitFullscreen: "Exit Fullscreen"});
+				 ]]></codeSamples>
+        </option>
+        <option name="live" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets live video title.</en>
+            <ja>ライブ ビデオ タイトルを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							live: "Live"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").live;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { live: "Live" });
+				 ]]></codeSamples>
+        </option>
+        <option name="liveStream" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets live stream video title.</en>
+            <ja>ライブ ストリーム ビデオ タイトルを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							liveStream: "Live video"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").liveStream;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { liveStream: "Live video" });
+				 ]]></codeSamples>
+        </option>
+        <option name="paused" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets paused button title.</en>
+            <ja>一時的ボタンのタイトルを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							paused: "Paused"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").paused;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { paused: "Paused" });
+				 ]]></codeSamples>
+        </option>
+        <option name="play" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets play button title.</en>
+            <ja>再生ボタンのタイトルを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							play: "Play"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").play;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { play: "Playing" });
+				 ]]></codeSamples>
+        </option>
+        <option name="playing" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets playing button title.</en>
+            <ja>再生ボタンのタイトルを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							playing: "Playing"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").playing;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { playing: "Playing" });
+				 ]]></codeSamples>
+        </option>
+        <option name="progressLabelLongFormat" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets progress label long format.</en>
+            <ja>進行状況ラベルの長い形式を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							progressLabelLongFormat: "$currentTime$ / $duration$"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").progressLabelLongFormat;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { progressLabelLongFormat: "$currentTime$ / $duration$" });
+				 ]]></codeSamples>
+        </option>
+        <option name="progressLabelShortFormat" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets progress label short format.</en>
+            <ja>進行状況ラベルの短い形式を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							progressLabelShortFormat: "$currentTime$"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").progressLabelShortFormat;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { progressLabelShortFormat: "$currentTime$" });
+				 ]]></codeSamples>
+        </option>
+        <option name="relatedVideos" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets related videos text.</en>
+            <ja>関連するビデオ テキストを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							relatedVideos: 'RELATED VIDEOS'
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").relatedVideos;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { relatedVideos: 'RELATED VIDEOS'});
+				 ]]></codeSamples>
+        </option>
+        <option name="replayButton" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets replay button text.</en>
+            <ja>再生ボタン テキストを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							replayButton: 'Replay'
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").replayButton;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { replayButton: 'Replay'});
+				 ]]></codeSamples>
+        </option>
+        <option name="replayTooltip" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets replay button tooltip.</en>
+            <ja>再生ボタン ツールチップを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							replayTooltip: 'Replay'
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").replayTooltip;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { replayTooltip: 'Replay'});
+				 ]]></codeSamples>
+        </option>
+        <option name="skipTo" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets skip to button title.</en>
+            <ja>スキップ ボタンのタイトルを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							skipTo: "skip to"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").skipTo;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { skipTo: "skip to"});
+				 ]]></codeSamples>
+        </option>
+        <option name="volume" type="bool" defValue="">
+          <description>
+            <en>Gets/Sets volume button title.</en>
+            <ja>ボリューム ボタンのタイトルを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igVideoPlayer({
+						locale: {
+							volume: "Volume"
+						}
+					});
+
+					//Get
+					var text = $(".selector").igVideoPlayer("option", "locale").volume;
+
+					//Set
+					$(".selector").igVideoPlayer("option", "locale", { volume: "Volume" });
+				 ]]></codeSamples>
+        </option>
+      </children>
+    </option>
     <option name="height" type="enumeration" defValue="null">
       <choices>
       </choices>
       <description>
         <en>Gets/Sets the height of the control. By default null will stretch the control to fit data, if no other heights are defined.</en>
-        <ja />
+        <ja>コントロールの高さを取得または設定します。null の場合、他の高さが定義されていない場合 (デフォルト)、データがフィットするよう伸縮します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize
@@ -1871,7 +2264,7 @@
       </choices>
       <description>
         <en>Gets/Sets the width of the control. By default null will stretch the control to fit data, if no other widths are defined.</en>
-        <ja />
+        <ja>コントロールの幅を取得または設定します。null の場合、他の高さが定義されていない場合 (デフォルト)、データがフィットするよう伸縮します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -2399,6 +2792,16 @@
     </class>
   </classes>
   <methods>
+  <method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="currentTime">
       <description>
         <en>Gets/Sets the current time of the playing video.</en>
