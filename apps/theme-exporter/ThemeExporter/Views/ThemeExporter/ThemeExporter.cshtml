@@ -130,11 +130,18 @@
 	function setHrefs(theme) {
 		var anchors = $("#downloadPrecompiledButton").siblings().find("li a");
 
-		anchors[0].href = buildPathToFile(theme, 'theme.zip');
+		$.ajax({
+			url: "@Url.Action("PrepareStartersDownload", "ThemeExporter")",
+			type: "POST",
+			dataType: "json",
+			data: { themeName: theme }
+		}).done(function (data) {
+			anchors[0].href = '@Url.Content("~/Theme/Download?fileLocation=")' + data.fileLocation + "/full.zip&themeName=" + theme;
 
-		anchors[1].href = buildPathToFile(theme, 'LESS.zip');
+			anchors[1].href = '@Url.Content("~/Theme/Download?fileLocation=")' + data.fileLocation + "/LESS.zip&themeName=" + theme;
 
-		anchors[2].href = buildPathToFile(theme, 'infragistics.theme.css');
+			anchors[2].href = '@Url.Content("~/Theme/Download?fileLocation=")' + data.fileLocation + "/starter/infragistics.theme.css&themeName=" + theme;
+		});
 	}
 
 	function setHeaderAndCustomize(theme) {
