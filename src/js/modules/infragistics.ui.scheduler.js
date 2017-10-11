@@ -2661,7 +2661,7 @@
             this._options.currentAppointment = null;
             this._options.$deleteOccurrenceDialog.dialog("close");
         },
-	_onoccurrenceEditAppointmentClicked: function() {
+        _onoccurrenceEditAppointmentClicked: function () {
 			this._openAppointmentDialogForEditing();
 			this._options.$editAppointmentDialog.dialog("close");
 		},
@@ -2969,7 +2969,7 @@
 				appointment.resourceId(updateAppoinment.resourceId);
 			}
 
-			if (appointment.recurrenceRoot() == null && appointment.isRecurrenceRoot() == false) {
+			if (appointment.recurrenceRoot() === null && appointment.isRecurrenceRoot() === false) {
 				appointment.recurrence(updateAppoinment.recurrence);
 			}
 
