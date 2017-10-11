@@ -2969,7 +2969,7 @@
 				appointment.resourceId(updateAppoinment.resourceId);
 			}
 
-			if (appointment.recurrenceRoot() == null && appointment.isRecurrenceRoot() == false) {
+			if (appointment.recurrenceRoot() === null && appointment.isRecurrenceRoot() === false) {
 				appointment.recurrence(updateAppoinment.recurrence);
 			}
 
