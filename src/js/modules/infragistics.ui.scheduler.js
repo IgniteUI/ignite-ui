@@ -3454,7 +3454,17 @@
 			this._options.$deleteAppointmentDialogCancelButton.igButton("destroy");
 			this._options.$deleteAppointmentDialogDeleteButton.igButton("destroy");
 			this._options.$deleteAppointmentDialog.dialog("destroy");
-		},
+        },
+        _destroyDeleteOccurrenceDialog: function () {
+            if (this._options.$deleteOccurrenceDialog === undefined) {
+                return;
+            }
+
+            this._options.$deleteOccurrenceDialogDeleteButton.igButton("destroy");
+            this._options.$deleteOccurrenceDialogDeleteSeriesButton.igButton("destroy");
+            this._options.$deleteOccurrenceDialogCancelButton.igButton("destroy");
+            this._options.$deleteOccurrenceDialog.dialog("destroy");
+        },
 		_destroyAppointmentDialog: function () {
 			if (this._options.$appointmentDialog === undefined) {
 				return;
@@ -3515,7 +3525,8 @@
 			this._options.$calendar.datepicker("destroy");
 			this._destroyDayPopover();
 			this._destroyAppointmentPopover();
-			this._destroyDeleteAppointmentDialog();
+            this._destroyDeleteAppointmentDialog();
+            this._destroyDeleteOccurrenceDialog();
 			this._destroyAppointmentDialog();
 			this._options.$scheduler.igSchedulerCore("destroy");
 			this.element.empty();
