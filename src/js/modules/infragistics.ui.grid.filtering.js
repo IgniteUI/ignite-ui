@@ -2164,7 +2164,7 @@
 					$(".selector").%%WidgetName%%("option", "locale", {featureChooserTextAdvancedFilter : "Advanced Filter"});
 				```
 				*/
-				featureChooserTextAdvancedFilter: undefined,
+				featureChooserTextAdvancedFilter: undefined
 			},
 			/* type="string" Custom template for add condition area in the filter dialog. The default template is "<div><span>${label1}</span><div><select></select></div><span>${label2}</span></div>".
 			```
