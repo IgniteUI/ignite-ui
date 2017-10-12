@@ -30,4 +30,4 @@
 	  <file src="dist\$Config$\jp\js\" target="igniteui\js" />
 	  <file src="dist\$Config$\jp\css\" target="igniteui\css" />
     </files>
-</package>/
+</package>
