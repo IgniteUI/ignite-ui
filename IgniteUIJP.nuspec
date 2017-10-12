@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
     <metadata>
-        <id>IgniteUI.JP$Config$</id>
+        <id>IgniteUI.JP$NameSuffix$</id>
         <version>17.2.20172.$Revision$</version>
         <title>Ignite UI JP</title>
         <authors>Infragistics</authors>
