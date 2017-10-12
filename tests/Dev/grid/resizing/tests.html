@@ -1008,6 +1008,49 @@
 			});
 		});
 
+		//bug 243768
+
+		test("Test Auto-sizing of columns using * for width.", function () {
+			$('<table id="grid_243768"></table>').appendTo(document.body).igGrid({
+				dataSource: adventureWorks,
+				autoGenerateColumns: false,
+				fixedHeaders: false,
+				width: "100%",
+				height: "500px",
+				columns: [
+					{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
+					{ headerText: "Product Name", key: "Name", dataType: "string", width: "150px" },
+					{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "*" },
+					{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "150px" }
+				],
+				features: [
+					{
+						name: "Resizing"
+					},
+					{
+						name: "Filtering"
+					},
+					{
+						name: "Summaries"
+					}
+				]
+			});
+
+			var headerCell = $("#grid_243768_ProductNumber");
+			var clone = $("#grid_243768_ProductNumber").clone();
+			
+			$('<table class="ui-widget"><thead id="theadContainer"></thead></table>').appendTo(document.body);
+			
+			$("#theadContainer").append(clone);
+			$("#theadContainer").find(".ui-iggrid-headertext").removeClass("ui-iggrid-headertext").css("float","left");
+			$("#theadContainer").find(".ui-iggrid-indicatorcontainer").css("float", "right");
+
+			equal(headerCell.width(), clone.width(), "Header cell width should be auto-sized correctly. Actual: " + headerCell.width() + ". Expected: " + clone.width());
+
+			$("#grid_243768").igGrid("destroy").remove();
+			$("#theadContainer").remove();
+		})
+
 		//	Increasing code coverage
 		module("multi-column headers integration; deferredResizing: true", {
 			setup: function () {
