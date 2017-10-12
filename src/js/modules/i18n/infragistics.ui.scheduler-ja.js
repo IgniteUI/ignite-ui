@@ -24,8 +24,8 @@
 		tag: "ja-JP", // DO NOT TRANSLATE
 		agenda: "予定一覧",
 		month: "月表示",
-		week: "Week",
-		day: "Day",
+		week: "週表示",
+		day: "日表示",
 		next: "次へ",
 		previous: "前へ",
 		dateRange: "日付範囲",
@@ -49,12 +49,7 @@
 		deleteAppointmentDialogTitle: "予定の削除",
 		deleteAppointmentDialogConfirmation: "この予定を削除しますか？",
 		deleteAppointmentDialogDeleteButtonLabel: "削除",
-        deleteAppointmentDialogCancelButtonLabel: "キャンセル",
-        deleteOccurrenceDialogTitle: "Delete Recurring Item",
-        deleteOccurrenceDialogText: "Do you want to delete this occurrence or the entire series?",
-        deleteOccurrenceDialogDeleteButtonLabel: "Delete occurrence",
-        deleteOccurrenceDialogDeleteSeriesLabel: "Delete series",
-        deleteOccurrenceDialogCancelLabel: "Cancel",
+		deleteAppointmentDialogCancelButtonLabel: "キャンセル",
 		appointmentDialogResourceLabel: "リソース",
 		invalidIntervalErrorMessage: "終了日付が開始日付より前です。",
 		dialogCloseButtonText: "閉じる",
@@ -64,7 +59,12 @@
 		dateRecurrenceFrequencyDaily: "毎日",
 		dateRecurrenceFrequencyWeekly: "毎週",
 		dateRecurrenceFrequencyMonthly: "毎月",
-		dateRecurrenceFrequencyYearly: "毎年"
+		dateRecurrenceFrequencyYearly: "毎年",
+		editAppointmentDialogConfirmation: "これは定期的な予定です。どのアイテムを開きますか？",
+		editAppointmentDialogOccurrenceButtonLabel: "この回のみ",
+		editAppointmentDialogSeriesButtonLabel: "定期的な予定全体",
+		editAppointmentDialogTitle: "定期的な項目を編集",
+		editSeriesButtonText: "定期的な項目を編集"
 	};
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.ja.SchedulerLocale;
 	return $.ig.locale.ja;
