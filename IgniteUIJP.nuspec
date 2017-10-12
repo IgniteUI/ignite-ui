@@ -6,15 +6,15 @@
         <title>IgniteUI.JP$NameSuffix$</title>
         <authors>Infragistics</authors>
         <owners>Infragistics, Inc</owners>
-        <projectUrl>http://igniteui.com/</projectUrl>
+        <projectUrl>http://jp.igniteui.com/</projectUrl>
         <iconUrl>http://www.infragistics.com/favicon.ico</iconUrl>
         <requireLicenseAcceptance>false</requireLicenseAcceptance>
-        <licenseUrl>http://www.infragistics.com/legal/license/ultimate/</licenseUrl>
+        <licenseUrl>http://jp.infragistics.com/legal/license/ultimate/</licenseUrl>
         <description>
-          Responsive Web Design on Any Browser, Any Platform, and Any Device
+          応答の速い Web アプリケーションをあらゆるデバイスで
         </description>
-        <summary>The best HTML5 applications call for stellar Data Visualization and rocket-fast performance, and nobody else gives you the tools to deliver across every browser, platform and device better than Ignite UI (formerly NetAdvantage for jQuery). Prepare to launch modern UIs that deliver the flair for HTML5 without sacrificing resources, time, or money. With Ignite UI, your apps will boldly go where no app has gone before.</summary>
-        <releaseNotes>http://www.infragistics.com/community/blogs/engineering/archive/tags/Release+Notes/jQuery/17.2/default.aspx</releaseNotes>
+        <summary>最高の HTML5 アプリケーションは、優れたデータ ビジュアライゼーションと高パフォーマンスを必要とします。 Ignite UI はあらゆるブラウザー、プラットフォーム、デバイス間で統一した UI、パフォーマンスを実現します。最小限のコードで高機能なアプリケーションの作成が可能なため、開発工数の大幅な削減が可能となります。</summary>
+        <releaseNotes>http://jp.infragistics.com/community/blogs/engineering/archive/tags/Release+Notes/jQuery/17.2/default.aspx</releaseNotes>
         <references></references>
         <tags>Infragistics IgniteUI Ignite UI asp.net mvc controls components html 5 javascript jquery web applications mobile hybrid NetAdvantage jQuery client-side JavaScript HTML5 grid GroupBy rich HTML editor charts</tags>
         <copyright>Copyright Infragistics 2017</copyright>
