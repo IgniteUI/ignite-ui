@@ -458,8 +458,9 @@
 			*/
 			dataSource: null
 		},
-        css: {
-            // jscs:disable
+
+		// jscs:disable
+		css: {
 			/* Class applied to the main/top element. Default value is 'ui-igscheduler' */
 			scheduler: "ui-igscheduler",
 			/* Class applied to the top element when editor is rendered in container. Default value is 'ui-widget ui-corner-all ui-state-default' */
@@ -578,8 +579,9 @@
 			resourcesComboItemDisplayText: "ui-igscheduler-resources-combo-item-text",
 			/* Class applied to the combo resources element. */
             recurrenceCheckbox: "ui-igscheduler-recurrence-checkbox"
-            // jscs:enable
 		},
+
+		// jscs:enable
 		events: {
 			/* igWidget events go here */
 			/*  cancel="true" Fired before agenda view range is changed when using previous and next buttons (fired only in Agenda View)
