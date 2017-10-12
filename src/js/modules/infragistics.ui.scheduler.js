@@ -1160,7 +1160,8 @@
 
 			this._render();
 			this._storeResourcesColorsById();
-			this.options.dataSource.createAppointmentDataObjectCallback = $.proxy(this._createAppointmentCallback, this);
+			this.options.dataSource.createAppointmentDataObjectCallback =
+				$.proxy(this._createAppointmentCallback, this);
 		},
 		_render: function () {
 			this._triggerRendering();
@@ -2842,23 +2843,26 @@
 		_createAppointmentCallback: function () {
 			var self = this;
 			return function (appointment) {
-				var data = self._getAppointmentFromDialog();
+				if (self._options.$appointmentDialog !== undefined &&
+						self._options.$appointmentDialog.dialog("isOpen")) {
+					var data = self._getAppointmentFromDialog();
 
-				// XXX: More investigation needed
-				if (appointment.recurrenceRoot() === null) {
-					appointment.resourceId(data.resourceId);
+					// XXX: More investigation needed
+					if (appointment.recurrenceRoot() === null) {
+						appointment.resourceId(data.resourceId);
+					}
+
+					if (appointment.recurrenceRoot() === null && appointment.isRecurrenceRoot() === false) {
+						appointment.recurrence(data.recurrence);
+						appointment.recurrenceId(data.recurrenceId);
+					}
+
+					appointment.start(data.start);
+					appointment.end(data.end);
+					appointment.subject(data.subject);
+					appointment.location(data.location);
+					appointment.description(data.description);
 				}
-
-				if (appointment.recurrenceRoot() === null && appointment.isRecurrenceRoot() === false) {
-					appointment.recurrence(data.recurrence);
-					appointment.recurrenceId(data.recurrenceId);
-				}
-
-				appointment.start(data.start);
-				appointment.end(data.end);
-				appointment.subject(data.subject);
-				appointment.location(data.location);
-				appointment.description(data.description);
 
 				return appointment;
 			};
@@ -3472,6 +3476,15 @@
 			this._options.$appointmentDialogRecurrenceCountNumericEditor.igNumericEditor("destroy");
 			this._options.$appointmentDialog.igValidator("destroy");
 		},
+		_destroyEditAppointmentDialog: function () {
+			if (this._options.$editAppointmentDialog === undefined) {
+				return;
+			}
+
+			this._options.$editAppointmentDialogOccurrenceButton.igButton("destroy");
+			this._options.$editAppointmentDialogSeriesButton.igButton("destroy");
+			this._options.$editAppointmentDialog.dialog("destroy");
+		},
 		_storeResourcesColorsById: function () {
 			var resources = this.options.dataSource.getResources(),
 				resourcesEnumerator = resources.getEnumerator(),
@@ -3511,6 +3524,7 @@
 			this._destroyDayPopover();
 			this._destroyAppointmentPopover();
 			this._destroyDeleteAppointmentDialog();
+			this._destroyEditAppointmentDialog();
 			this._destroyAppointmentDialog();
 			this._options.$scheduler.igSchedulerCore("destroy");
 			this.element.empty();

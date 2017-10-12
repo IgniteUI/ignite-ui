@@ -105,12 +105,12 @@ var today = new Date(),
         }, {
             "id": "12",
             "start": new Date(currentYear, currentMonth, 11, 10, 45),
-            "end": new Date(currentYear, currentMonth, 12, 12, 45),
-            "subject": "Recurrence test",
-            "location": "Recurrence test",
-            "description": "Recurrence test",
+            "end": new Date(currentYear, currentMonth, 11, 12, 45),
+            "subject": "Fanta festival",
+            "location": "Guest room 1",
+            "description": "",
             "resourceId": 8,
-            "recurrence": "FREQ=DAILY;INTERVAL=1;COUNT=1;WKST=MO"
+            "recurrence": "FREQ=DAILY;INTERVAL=1;COUNT=2;WKST=MO"
         }
     ],
     resources = [
