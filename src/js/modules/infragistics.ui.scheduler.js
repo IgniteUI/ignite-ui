@@ -458,6 +458,8 @@
 			*/
 			dataSource: null
 		},
+
+		// jscs:disable
 		css: {
 			/* Class applied to the main/top element. Default value is 'ui-igscheduler' */
 			scheduler: "ui-igscheduler",
@@ -568,6 +570,8 @@
 			/* Class applied to the combo resources element. */
 			recurrenceCheckbox: "ui-igscheduler-recurrence-checkbox"
 		},
+
+		// jscs:enable
 		events: {
 			/* igWidget events go here */
 			/*  cancel="true" Fired before agenda view range is changed when using previous and next buttons (fired only in Agenda View)
@@ -2864,7 +2868,7 @@
 				appointment.resourceId(updateAppoinment.resourceId);
 			}
 
-			if (appointment.recurrenceRoot() == null && appointment.isRecurrenceRoot() == false) {
+			if (appointment.recurrenceRoot() === null && appointment.isRecurrenceRoot() === false) {
 				appointment.recurrence(updateAppoinment.recurrence);
 			}
 
