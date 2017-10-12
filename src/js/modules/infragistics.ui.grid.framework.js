@@ -10519,17 +10519,22 @@
 			/* M.H. 17 June 2015 Fix for bug 201194: When the grid has height the
 			autosizing of the columns does not take into account the header text. */
 			if (this.options.showHeader) {
-				$thead = (fixed ? this.fixedHeadersTable() : this.headersTable())
-							.find(">thead");
+				$thead = fixed ? this.fixedHeadersTable() : this.headersTable();
 				/* in case of fixedHeaders is false*/
 				$table.find(">thead").remove();
-				if ($thead.length) {
-					$("<thead>" + $thead.html() + "</thead>").appendTo($table);
+				$trs = $thead.find(">thead")
+						.find(">tr[data-header-row],>tr[data-mch-level]");
+				if ($trs.length) {
+					html = "";
+					$trs.each(function (ind, tr) {
+						html += tr.outerHTML;
+					});
+					$("<thead>" + html + "</thead>").appendTo($table);
 					$trs = $table.find(">thead>tr");
 					/* M.H. 6 Mar 2017 Fix for bug 233505: Auto-sizing of the columns doesn't take into account the header text size if there are hidden columns on Safari */
 					$trs.children("th,td").css("width", "");
 					if ($.ig.util.isSafari) {
-						$trs.each(function(ind, tr) {
+						$trs.each(function (ind, tr) {
 							tr.style.display = "";
 						});
 					}
