@@ -456,7 +456,10 @@
 				$(".selector").%%WidgetName%%("option", "dataSource", ds);
 				```
 			*/
-			dataSource: null
+			dataSource: null,
+			/* type="object"
+			*/
+			resources: null
 		},
         css: {
             // jscs:disable
@@ -1150,17 +1153,46 @@
 			};
 			this._superApply(arguments);
 		},
-		_create: function () {
-			var appointmentsDs = this.options.dataSource.appointmentItemsSource();
-			this._saveInitialState();
+		_initDataSource: function(ds) {
+			var schema, dataSource, scheduleListDataSource;
 
-			if (appointmentsDs !== null && appointmentsDs !== undefined) {
-				appointmentsDs.dataBind();
+			schema = new $.ig.DataSchema("array",
+				{
+					fields: [
+						{ name: "id", type: "string" },
+						{ name: "resourceId", type: "string" },
+						{ name: "subject", type: "string" },
+						{ name: "location", type: "string" },
+						{ name: "description", type: "string" },
+						{ name: "recurrence", type: "string" },
+						{ name: "start", type: "date" },
+						{ name: "end", type: "date" }
+					]
+				}
+			);
+
+			dataSource = new $.ig.DataSource({
+				primaryKey: "id",
+				dataSource: ds,
+				schema: schema
+			}).dataBind();
+
+			scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
+			scheduleListDataSource.appointmentItemsSource(dataSource);
+
+			if (this.options.resources !== null) {
+				scheduleListDataSource.resourceItemsSource(this.options.resources);
 			}
 
+			this.options.dataSource = scheduleListDataSource;
+			this.options.dataSource
+				.createAppointmentDataObjectCallback = $.proxy(this._createAppointmentCallback, this);
+		},
+		_create: function () {
+			this._initDataSource(this.options.dataSource);
+			this._saveInitialState();
 			this._render();
 			this._storeResourcesColorsById();
-			this.options.dataSource.createAppointmentDataObjectCallback = $.proxy(this._createAppointmentCallback, this);
 		},
 		_render: function () {
 			this._triggerRendering();
@@ -2912,7 +2944,8 @@
 			}
 
 			for (var i = 0; i < translatedAppointmentObjects.count(); i++) {
-				if (translatedAppointmentObjects.item(i).id() === id) {
+				if ((translatedAppointmentObjects.item(i).id() === id) ||
+					(translatedAppointmentObjects.item(i).recurrenceId() === id)) {
 					return translatedAppointmentObjects.item(i);
 				}
 			}
@@ -2998,7 +3031,7 @@
 				appointment.recurrence(updateAppoinment.recurrence);
 			}
 
-			this.options.dataSource.endEdit(appointment, false);
+			this.options.dataSource.endEdit(appointment);
 		},
 		_onDayPopoverCreateButtonClicked: function () {
 			this._options.$dayPopover.igPopover("hide");
@@ -3213,7 +3246,7 @@
 			this._trigger(this.events.appointmentDeleted, null, args);
 		},
 		_setOption: function (key, value) {
-			this._super(key, value);
+			// this._super(key, value);
 			switch (key) {
 				case "viewMode":
 					this._viewMode(value);
@@ -3241,7 +3274,6 @@
 					this.options.appointmentDialogSuppress = value;
 					break;
 				case "dataSource":
-					this._options.$scheduler.igSchedulerCore("option", "dataSource", value);
 					break;
 				default:
 					this._options.$scheduler.igSchedulerCore("option", key, value);
