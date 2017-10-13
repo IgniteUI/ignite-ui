@@ -1823,8 +1823,8 @@
 					resourceColor = this._getResourceColorById(appointment.resourceId());
 				}
 
-				if (appointment.recurrenceId() !== null) {
-					recurrenceRoot = appointment.recurrenceRoot();
+				if (appointment.isRecurrenceRoot()) {
+					recurrenceRoot = appointment;
 					recurrenceICalendarString = recurrenceRoot.recurrence();
 					recurrence =
 						$.ig.scheduler.DateRecurrence.fromICalendarString(recurrenceICalendarString);
@@ -1840,9 +1840,7 @@
 					this._options.$appointmentDialogRecurrenceOptions.show();
 				}
 
-				if (appointment.isRecurrenceRoot()) {
-					this._showRecurrenceGroupElements(false);
-				} else if (appointment.recurrenceRoot() !== null) {
+				if (appointment.recurrenceRoot() !== null) {
 					this._showResourceGroupElements(false);
 					this._showRecurrenceGroupElements(false);
 				}
@@ -2904,8 +2902,10 @@
 			var noCancel;
 			event.preventDefault();
 
-			if (!this._options.$appointmentDialog.igValidator("validate")) {
-				return;
+			if (this._options.currentAppointment.recurrenceRoot() === null) {
+				if (!this._options.$appointmentDialog.igValidator("validate")) {
+					return;
+				}
 			}
 
 			var appointmentNewData = this._getAppointmentFromDialog();
@@ -3002,9 +3002,6 @@
 			appointment.description(updateAppoinment.description);
 			if (appointment.recurrenceRoot() === null) {
 				appointment.resourceId(updateAppoinment.resourceId);
-			}
-
-			if (appointment.recurrenceRoot() === null && appointment.isRecurrenceRoot() === false) {
 				appointment.recurrence(updateAppoinment.recurrence);
 			}
 

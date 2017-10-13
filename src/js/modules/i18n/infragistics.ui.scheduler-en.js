@@ -65,7 +65,7 @@
 		dateRecurrenceFrequencyWeekly: "Weekly",
 		dateRecurrenceFrequencyMonthly: "Monthly",
 		dateRecurrenceFrequencyYearly: "Yearly",
-		editAppointmentDialogConfirmation: "Do you want to edit this occurrence or the entire series??",
+		editAppointmentDialogConfirmation: "Do you want to edit this occurrence or the entire series?",
 		editAppointmentDialogOccurrenceButtonLabel: "Edit occurrence",
 		editAppointmentDialogSeriesButtonLabel: "Edit series",
 		editAppointmentDialogTitle: "Edit Recurring item",
