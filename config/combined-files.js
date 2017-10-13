@@ -261,7 +261,6 @@ function schedulerBundle (rootPath, trial) {
         `${rootPath}/js/modules/infragistics.ext_io.js`,
         `${rootPath}/js/modules/infragistics.ext_ui.js`,
         `${rootPath}/js/modules/infragistics.ext_web.js`,
-        `${rootPath}/js/modules/infragistics.xml.js`,
         `${rootPath}/js/modules/infragistics.dv_core.js`,
         `${rootPath}/js/modules/infragistics.dv_jquerydom.js`,
         `${rootPath}/js/modules/infragistics.dv_interactivity.js`,
