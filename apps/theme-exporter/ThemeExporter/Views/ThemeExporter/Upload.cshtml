@@ -128,9 +128,11 @@
 			controlId: "uploadMain",
 			allowedExtensions: ["less"],
 			autostartupload: true,
-			labelUploadButton: "<div><img src='../images/upload-n.png'><strong>@Model.ButtonUploadLabelTop</strong></div><div>@Model.ButtonUploadLabelBottom</div>",
 			progressUrl: "@Url.Content("~/IGUploadStatusHandler.ashx")",
 			onError: appendDownloadButton,
+			locale: {
+				labelUploadButton: "<div><img src='../images/upload-n.png'><strong>@Model.ButtonUploadLabelTop</strong></div><div>@Model.ButtonUploadLabelBottom</div>"
+			},
 			//removing add button
 			fileUploading: function (evt, ui) {
 				$(evt.target).find("#igUpload1_bb").remove();
@@ -140,9 +142,11 @@
 			controlId: "uploadMain2",
 			allowedExtensions: ["less"],
 			autostartupload: true,
-			labelUploadButton: "<div><img src='../images/settings-n.png'><strong>@Model.ButtonUploadCustomizeLabelTop</strong></div><div>@Model.ButtonUploadCustomizeLabelBottom</div>",
 			progressUrl: "@Url.Content("~/IGUploadStatusHandler.ashx")",
 			onError: redirectToCustomize,
+			locale: {
+				labelUploadButton: "<div><img src='../images/settings-n.png'><strong>@Model.ButtonUploadCustomizeLabelTop</strong></div><div>@Model.ButtonUploadCustomizeLabelBottom</div>"
+			},
 			//removing add button
 			fileUploading: function (evt, ui) {
 				$(evt.target).find("#igUpload2_bb").remove();
