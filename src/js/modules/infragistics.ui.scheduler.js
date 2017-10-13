@@ -1195,8 +1195,6 @@
 			this._saveInitialState();
 			this._render();
 			this._storeResourcesColorsById();
-			this.options.dataSource.createAppointmentDataObjectCallback =
-				$.proxy(this._createAppointmentCallback, this);
 		},
 		_render: function () {
 			this._triggerRendering();
@@ -2970,7 +2968,7 @@
 
 			if (!appointment) {
 				return;
-            }
+			}
 
             result = dataSource.deleteAppointment(appointment);
 			return result;
@@ -3225,7 +3223,7 @@
 			this._trigger(this.events.appointmentDeleted, null, args);
 		},
 		_setOption: function (key, value) {
-			// this._super(key, value);
+			this._super(key, value);
 			switch (key) {
 				case "viewMode":
 					this._viewMode(value);
