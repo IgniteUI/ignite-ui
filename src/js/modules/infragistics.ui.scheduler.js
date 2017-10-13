@@ -2871,8 +2871,10 @@
 			var noCancel;
 			event.preventDefault();
 
-			if (!this._options.$appointmentDialog.igValidator("validate")) {
-				return;
+			if (this._options.currentAppointment.recurrenceRoot() === null) {
+				if (!this._options.$appointmentDialog.igValidator("validate")) {
+					return;
+				}
 			}
 
 			var appointmentNewData = this._getAppointmentFromDialog();
@@ -2968,9 +2970,6 @@
 			appointment.description(updateAppoinment.description);
 			if (appointment.recurrenceRoot() === null) {
 				appointment.resourceId(updateAppoinment.resourceId);
-			}
-
-			if (appointment.isRecurrenceRoot() === true) {
 				appointment.recurrence(updateAppoinment.recurrence);
 			}
 
