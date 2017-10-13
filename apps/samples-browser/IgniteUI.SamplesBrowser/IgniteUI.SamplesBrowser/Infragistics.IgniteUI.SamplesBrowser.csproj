@@ -35,6 +35,7 @@
     </UpgradeBackupLocation>
     <OldToolsVersion>4.0</OldToolsVersion>
     <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -68,8 +69,8 @@
       <HintPath>..\lib\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc, Version=4.17.2.112, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Mvc.4.17.2.112\lib\Infragistics.Web.Mvc.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc, Version=4.17.2.142, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Mvc.4.17.2.142\lib\Infragistics.Web.Mvc.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics4.Web.Mvc.Documents.Core.v17.2, Version=17.2.20172.17, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <HintPath>..\packages\Infragistics4.jQuery.Documents.Core.17.2.17\lib\net40\Infragistics4.Web.Mvc.Documents.Core.v17.2.dll</HintPath>
