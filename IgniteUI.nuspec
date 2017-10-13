@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
     <metadata>
-        <id>IgniteUI$Config$</id>
+        <id>IgniteUI$NameSuffix$</id>
         <version>17.2.20172.$Revision$</version>
-        <title>Ignite UI</title>
+        <title>IgniteUI$NameSuffix$</title>
         <authors>Infragistics</authors>
         <owners>Infragistics, Inc</owners>
         <projectUrl>http://igniteui.com/</projectUrl>
