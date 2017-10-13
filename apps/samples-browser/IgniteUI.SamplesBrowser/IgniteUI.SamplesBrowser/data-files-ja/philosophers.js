@@ -1,32 +1,32 @@
-var philosophers = [
+﻿var philosophers = [
     {
-        name: "Confucius",
+        name: "孔子",
         picture: "../../images/samples/tile-manager/philosophers/Confucius.jpg",
-        quote: "It does not matter how slowly you go as long as you do not stop."
+        quote: "立ち止りさえしなければ、どんなに進みが遅かろうと問題ではない。"
     },
     {
-        name: "Aristotle",
+        name: "アリストテレス",
         picture: "../../images/samples/tile-manager/philosophers/Aristotle.jpg",
-        quote: "It is during our darkest moments that we must focus to see the light."
+        quote: "漆黒の闇の中にいるなら、光を見いだすことに集中しなければならない。"
     },
     {
-        name: "Socrates",
+        name: "ソクラテス",
         picture: "../../images/samples/tile-manager/philosophers/Socrates.jpg",
-        quote: "True knowledge exists in knowing that you know nothing."
+        quote: "私が知っているのは、自分が何も知らないということだけだ。"
     },
     {
-        name: "Machiavelli",
+        name: "マキャヴェッリ",
         picture: "../../images/samples/tile-manager/philosophers/Machiavelli.jpg",
-        quote: "Men are driven by two principal impulses, either by love or by fear."
+        quote: "人々は2つの大きな衝動で動かされています。それは愛情かあるいは恐怖の衝動です。"
     },
     {
-        name: "Voltaire",
+        name: "ヴォルテール",
         picture: "../../images/samples/tile-manager/philosophers/Voltaire.jpg",
-        quote: "I disapprove of what you say, but will defend to the death your right to say it."
+        quote: "私はあなたの意見には反対だ、だがあなたがそれを主張する権利は命をかけて守る。"
     },
     {
-        name: "Karl Marx",
+        name: "カール・マルクス",
         picture: "../../images/samples/tile-manager/philosophers/Marx.jpg",
-        quote: "Follow your own path, no matter what people say."
+        quote: "他人にどう言われようと、自分の道を行く。"
     }
 ];
