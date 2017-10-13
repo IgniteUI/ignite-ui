@@ -149,7 +149,7 @@
 			dataType: "json",
 			data: { lessContent: less, themeName: "@Model.Theme" }
 		}).done(function (data) {
-			$('#downloadCompleteTheme')[0].href = '@Url.Content("~/Theme/Download?fileLocation=")' + data.fileLocation + "/full.zip&themeName=@Model.Theme";
+			$('#downloadCompleteTheme')[0].href = '@Url.Content("~/Theme/Download?fileLocation=")' + data.fileLocation + "/theme.zip&themeName=@Model.Theme";
 			$('#downloadCompleteThemeBottom')[0].href = '@Url.Content("~/Theme/Download?fileLocation=")' + data.fileLocation + "/theme.zip&themeName=@Model.Theme";
 
 			$('#downloadLess')[0].href = '@Url.Content("~/Theme/Download?fileLocation=")' + data.fileLocation + "/LESS.zip&themeName=@Model.Theme";

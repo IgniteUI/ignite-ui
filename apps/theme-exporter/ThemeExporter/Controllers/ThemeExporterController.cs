@@ -146,7 +146,7 @@ namespace Infragistics.ThemeExporter.Controllers
 			this._model = model;
 			string sessionId = System.Web.HttpContext.Current.Session.SessionID;
 			string variablesPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/variables.less"));
-			string igniteuiVarsPath = Url.Content("~/IgniteUI/css/themes/bootstrap3/" + precompiledTheme  + "/variables.less");
+			string igniteuiVarsPath = Url.Content("~/IgniteUI/css/themes/bootstrap3/" + (precompiledTheme == "" ? "default" : precompiledTheme) + "/variables.less");
 			string custimizedVariablesPath = Url.Content("~/Temp/Uploads/" + sessionId + "/custom/customizedVariables.less");
 			//if session not set go to home page so it would set the session
 			if (Session[sessionId] == null)
@@ -282,7 +282,8 @@ namespace Infragistics.ThemeExporter.Controllers
 				//do compilation
 
 				//read infragistics.theme.less
-				string themeFolder = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + themeName));
+				string sourceThemeName = themeName == "custom" ? "default" : themeName;
+				string themeFolder = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + sourceThemeName));
 				string theme = themeFolder + @"\infragistics.theme.less";
 				string igniteVariablesPath = themeFolder + @"\ignite-ui-variables.less";
 				string igniteMixinsPath = themeFolder + @"\mixins.less";
@@ -348,13 +349,14 @@ namespace Infragistics.ThemeExporter.Controllers
 
 		private void CopyAndZipOriginalThemeFiles(string sessionId, string themeName)
 		{
-			string sourcePath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + themeName));
-			string targetPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/starter/full"));
+			string sourceThemeName = themeName == "custom" ? "default" : themeName;
+			string sourcePath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + sourceThemeName));
+			string targetPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/starter/theme"));
 
-			string cssSourcePath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + themeName + "/infragistics.theme.css"));
+			string cssSourcePath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + sourceThemeName + "/infragistics.theme.css"));
 			string cssTargetPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/starter/infragistics.theme.css"));
 
-			string sourceLessPath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + themeName));
+			string sourceLessPath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + sourceThemeName));
 			string targetLessPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/starter/LESS"));
 
 			//Clear theme folder
@@ -380,19 +382,20 @@ namespace Infragistics.ThemeExporter.Controllers
 
 		private void CopyAndZipCustomThemeFiles(string sessionId, string themeName)
 		{
-			string sourcePath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + themeName));
-			string targetPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/full"));
+			string sourceThemeName = themeName == "custom" ? "default" : themeName;
+			string sourcePath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + sourceThemeName));
+			string targetPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/theme"));
 			string customPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom"));
 
-			string sourceLessPath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + themeName));
+			string sourceLessPath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + sourceThemeName));
 			string targetLessPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/LESS"));
 
 			/* ----------- Create Full folder -----------------*/
 			//Copy customized variables and full theme to full folder
 			ThemeExporterController.RecursiveCopy(sourcePath, targetPath);
 
-			string variablessLessFull = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/full/variables.less"));
-			string themeCssFull = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/full/infragistics.theme.css"));
+			string variablessLessFull = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/theme/variables.less"));
+			string themeCssFull = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/theme/infragistics.theme.css"));
 
 			if (System.IO.File.Exists(variablessLessFull))
 			{
@@ -443,8 +446,7 @@ namespace Infragistics.ThemeExporter.Controllers
 
 		private void CreateThemeZipFiles(string sessionId, string fullSource, string lessSource)
 		{
-			string zipCssFile = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/css.zip"));
-			string zipFullFile = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/full.zip"));
+			string zipFullFile = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/theme.zip"));
 			string zipLESSFile = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/LESS.zip"));
 
 			if (System.IO.File.Exists(zipFullFile))

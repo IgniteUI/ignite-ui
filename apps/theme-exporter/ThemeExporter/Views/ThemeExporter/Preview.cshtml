@@ -55,7 +55,7 @@
 	});
 
 	$("#downloadCompleteTheme").click(function () {
-	    var fileLocation = "@Model.CustomizedThemeDir/full.zip";
+	    var fileLocation = "@Model.CustomizedThemeDir/theme.zip";
 		location.href = '@Url.Content("~/Theme/Download?fileLocation=")' + fileLocation
 			+ "&themeName=@Model.Theme";
 	});
