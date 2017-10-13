@@ -2829,7 +2829,8 @@
 
 			instance = this.options.dataSource.createAppointment();
 
-			if (!this._options.$appointmentDialog.igValidator("validate")) {
+			if (this._options.$appointmentDialogRecurrenceCheckbox.igCheckboxEditor("option", "checked") &&
+				!this._options.$appointmentDialog.igValidator("validate")) {
 				return;
 			}
 
@@ -2872,7 +2873,8 @@
 			event.preventDefault();
 
 			if (this._options.currentAppointment.recurrenceRoot() === null) {
-				if (!this._options.$appointmentDialog.igValidator("validate")) {
+				if (this._options.$appointmentDialogRecurrenceCheckbox.igCheckboxEditor("option", "checked") &&
+					!this._options.$appointmentDialog.igValidator("validate")) {
 					return;
 				}
 			}
