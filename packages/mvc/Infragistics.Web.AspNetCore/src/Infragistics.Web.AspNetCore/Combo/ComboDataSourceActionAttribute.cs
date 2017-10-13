@@ -218,6 +218,7 @@ namespace Infragistics.Web.Mvc
                 if (count > 0 && count <= expressions.Count - 1)
                     builder.Append(" OR ");
                 string expr = this.CaseSensitive == true ? e.Expr : e.Expr.ToLower();
+                expr = System.Uri.UnescapeDataString(expr);
                 // if condition is Equals, DoesNotEqual, Contains, StartsWith, EndsWith, DoesNotContain, escape special characters such as " !
                 if (expr.Contains("\""))
                     expr = expr.Replace("\"", "");

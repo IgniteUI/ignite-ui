@@ -1196,6 +1196,12 @@
     <Compile Include="Splitter\SplitterWrapper.cs" />
     <Compile Include="LayoutManager\GridLayoutModel.cs" />
     <Compile Include="LayoutManager\GridLayoutWrapper.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetClientEvents.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetEnums.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetExtensions.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetModel.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetRenderer.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetWrapper.cs" />
     <Compile Include="TileManager\LayoutConfiguration.cs" />
     <Compile Include="LayoutManager\LayoutConfigurationItem.cs" />
     <Compile Include="LayoutManager\LayoutConfigurationItemBuilder.cs" />
@@ -1339,10 +1345,10 @@
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
   </PropertyGroup>
   <PropertyGroup>
-    <SignAssembly>false</SignAssembly>
+    <SignAssembly>true</SignAssembly>
   </PropertyGroup>
   <PropertyGroup>
-    <DelaySign>true</DelaySign>
+    <DelaySign>false</DelaySign>
   </PropertyGroup>
   <PropertyGroup>
     <AssemblyOriginatorKeyFile>../Utils/IGStrongName.key</AssemblyOriginatorKeyFile>

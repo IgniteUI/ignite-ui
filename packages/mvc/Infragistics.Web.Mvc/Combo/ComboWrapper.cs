@@ -320,6 +320,17 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
+        /// <see cref="ComboModel.DropDownWidth"/>
+        /// </summary>
+        /// <param name="width"></param>
+        /// <returns></returns>
+        public ComboWrapper DropDownWidth(string width)
+        {
+            this.Model.AddOption("dropDownWidth", width);
+            return this;
+        }
+
+        /// <summary>
         /// <see cref="ComboModel.DropDownButtonTitle"/>
         /// </summary>
         /// <param name="dropDownButtonTitle"></param>

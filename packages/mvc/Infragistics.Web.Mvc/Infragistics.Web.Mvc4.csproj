@@ -1206,6 +1206,12 @@
     <Compile Include="Splitter\SplitterPanelSettingsWrapper.cs" />
     <Compile Include="Splitter\SplitterRenderer.cs" />
     <Compile Include="Splitter\SplitterWrapper.cs" />
+	<Compile Include="Spreadsheet\SpreadsheetClientEvents.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetEnums.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetExtensions.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetModel.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetRenderer.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetWrapper.cs" />
     <Compile Include="LayoutManager\GridLayoutModel.cs" />
     <Compile Include="LayoutManager\GridLayoutWrapper.cs" />
     <Compile Include="TileManager\LayoutConfiguration.cs" />
@@ -1353,7 +1359,7 @@
     <SignAssembly>true</SignAssembly>
   </PropertyGroup>
   <PropertyGroup>
-    <DelaySign>true</DelaySign>
+    <DelaySign>false</DelaySign>
   </PropertyGroup>
   <PropertyGroup>
     <AssemblyOriginatorKeyFile>../Utils/IGStrongName.key</AssemblyOriginatorKeyFile>

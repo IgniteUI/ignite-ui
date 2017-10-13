@@ -120,8 +120,46 @@ namespace Infragistics.Web.Mvc
         /// </summary>
         public NumericEditorScientificFormat? ScientificFormat
         {
-            get { return GetStringEnum<NumericEditorScientificFormat>("scientificFormat"); }
-            set { SetStringEnum<NumericEditorScientificFormat>("scientificFormat", value); }
+            get 
+            {
+                string value = GetString("scientificFormat");
+                switch (value)
+                {
+                    case "E":
+                        return NumericEditorScientificFormat.E;
+                    case "E+":
+                        return NumericEditorScientificFormat.EPlus;
+                    case "e":
+                        return NumericEditorScientificFormat.e;
+                    case "e+":
+                        return NumericEditorScientificFormat.ePlus;
+                    default:
+                        return null;
+                }
+            }
+            set 
+            {
+                string strVal;
+                switch (value)
+                {
+                    case NumericEditorScientificFormat.E:
+                        strVal = "E";
+                        break;
+                    case NumericEditorScientificFormat.EPlus:
+                        strVal = "E+";
+                        break;
+                    case NumericEditorScientificFormat.e:
+                        strVal = "e";
+                        break;
+                    case NumericEditorScientificFormat.ePlus:
+                        strVal = "e+";
+                        break;
+                    default:
+                        strVal = null;
+                        break;
+                }
+                SetString("scientificFormat", strVal);
+            }
         }
 
         /// <summary>

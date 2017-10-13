@@ -82,24 +82,24 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
-        /// See the <see cref="Infragistics.Web.Mvc.GridLayoutModel.ColumnsWidth"/>
+        /// See the <see cref="Infragistics.Web.Mvc.GridLayoutModel.ColumnWidth"/>
         /// </summary>
         /// <param name="columnsWidth">A list of strings representing the columns widths.</param>
         /// <returns>self</returns>
-        public GridLayoutWrapper ColumnsWidth(List<string> columnsWidth)
+        public GridLayoutWrapper ColumnWidth(List<string> columnsWidth)
         {
-            this.Model.ColumnsWidth = columnsWidth;
+            this.Model.AddOption("columnWidth", columnsWidth);
             return this;
         }
 
         /// <summary>
-        /// See the <see cref="Infragistics.Web.Mvc.GridLayoutModel.ColumnsHeight"/>
+        /// See the <see cref="Infragistics.Web.Mvc.GridLayoutModel.ColumnHeight"/>
         /// </summary>
         /// <param name="columnsHeight">A list of strings representing the columns heights.</param>
         /// <returns>self</returns>
-        public GridLayoutWrapper ColumnsHeight(List<string> columnsHeight)
+        public GridLayoutWrapper ColumnHeight(List<string> columnsHeight)
         {
-            this.Model.ColumnsHeight = columnsHeight;
+            this.Model.AddOption("columnHeight", columnsHeight);
             return this;
         }
 

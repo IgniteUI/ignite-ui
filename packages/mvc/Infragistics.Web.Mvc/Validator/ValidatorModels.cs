@@ -206,7 +206,7 @@ namespace Infragistics.Web.Mvc
 
         /// <summary>
         /// Gets or sets option to validate if value is a date. This can help guide the valueRange validation. <br></br>
-        /// Note: Dependat on JavaScript Date parsing which will accept a wide range of values.
+        /// Note: Dependent on JavaScript Date parsing which will accept a wide range of values.
         /// </summary>
         public NumberValidatorRule Number
         {
@@ -234,7 +234,17 @@ namespace Infragistics.Web.Mvc
 			get { return GetString("messageTarget"); }
 			set { SetString("messageTarget", value); }
 		}
-        
+
+        /// <summary>
+        /// Gets/Sets if all rules for a field should be checked, so even if one fails the rest will continue executing.
+        /// Note: This will not force checks on an empty field for rules that don't normally execute without a value.
+        /// </summary>
+        public bool? ExecuteAllRules
+        {
+			get { return GetBool("executeAllRules"); }
+			set { SetBool("executeAllRules", value); }
+		}
+
 		/// <summary>
 		/// Sets option to triggers validation when control loses focus.
 		/// </summary>

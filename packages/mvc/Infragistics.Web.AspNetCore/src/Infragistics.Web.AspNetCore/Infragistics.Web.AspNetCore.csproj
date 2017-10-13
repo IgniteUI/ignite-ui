@@ -1,16 +1,16 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <Description>Infragistics.Web.Mvc Class Library</Description>
+    <Description>Infragistics.Web.AspNetCore Class Library</Description>
     <VersionPrefix>6.17.2.1</VersionPrefix>
     <Authors>Infragistics</Authors>
     <TargetFrameworks>netcoreapp1.0;netcoreapp1.1;netcoreapp2.0;net46</TargetFrameworks>
     <DelaySign>true</DelaySign>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <AssemblyName>Infragistics.Web.Mvc</AssemblyName>
+    <AssemblyName>Infragistics.Web.AspNetCore</AssemblyName>
     <SignAssembly>true</SignAssembly>
     <PublicSign Condition=" '$(OS)' != 'Windows_NT' ">true</PublicSign>
-    <PackageId>Infragistics.Web.Mvc</PackageId>
+    <PackageId>Infragistics.Web.AspNetCore</PackageId>
     <PackageTargetFallback Condition=" '$(TargetFramework)' == 'netcoreapp1.0' ">$(PackageTargetFallback);dotnet5.6;portable-net45+win8</PackageTargetFallback>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
   </PropertyGroup>

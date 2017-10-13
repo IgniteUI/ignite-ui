@@ -46,7 +46,7 @@ namespace Infragistics.Web.Mvc
                 }
 
                 string expr = isCaseSensitive == true ? e.Expr : e.Expr.ToLower();
-
+                expr = System.Uri.UnescapeDataString(expr);
                 // if condition is Equals, DoesNotEqual, Contains, StartsWith, EndsWith, DoesNotContain, escape special characters such as " !
                 if (expr.Contains("\""))
                 {

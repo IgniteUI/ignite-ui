@@ -373,6 +373,17 @@ namespace Infragistics.Web.Mvc
         }
 
 		/// <summary>
+		/// <see cref="ValidatorOptionsBase.ExecuteAllRules"/>
+		/// </summary>
+		/// <param name="executeAllRules"></param>
+		/// <returns></returns>
+		public TOut ExecuteAllRules(bool? executeAllRules)
+		{
+			this.Model.ExecuteAllRules = executeAllRules;
+			return this as TOut;
+		}
+
+		/// <summary>
         /// <see cref="ValidatorOptionsBase.OnBlur"/>
 		/// </summary>
 		/// <param name="onBlur"></param>
