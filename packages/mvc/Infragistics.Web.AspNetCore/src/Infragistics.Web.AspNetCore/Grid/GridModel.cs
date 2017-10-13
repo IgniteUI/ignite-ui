@@ -22,6 +22,7 @@ using System.Collections.ObjectModel;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 
 using Constants = Infragistics.Web.Mvc.TagHelpers.Grids.Grid.Constants.GridTagHelper;
+using Infragistics.Web.Mvc.Framework;
 #endregion //usings
 
 namespace Infragistics.Web.Mvc
@@ -33,7 +34,7 @@ namespace Infragistics.Web.Mvc
 #if DNX4
     [Serializable]
 #endif
-	public class GridModel : ModelWidgetBase, IGridModel
+	public class GridModel : LocalizationBaseModel, IGridModel
 	{
 		#region Constants
 		/// <summary>
@@ -123,8 +124,7 @@ namespace Infragistics.Web.Mvc
 			this.ColumnKeys = new List<string>();
 			this.Features = new List<GridFeature>();
 		}
-		public GridModel(IHtmlHelper helper) :
-			base(helper)
+		public GridModel(IHtmlHelper helper)
 		{
 			// initialize default values (just the necessary ones)
 			this.AutoGenerateColumns = true; // if no columns collection is specified, tries to auto-generate anyway 
@@ -166,6 +166,14 @@ namespace Infragistics.Web.Mvc
 
 		#region Public properties
 		/// <summary>
+		/// a list of configurable and localized labels. 
+		/// </summary>
+		public Infragistics.Web.Mvc.Grid.GridLocale Locale
+		{
+			get { return GetValue<Infragistics.Web.Mvc.Grid.GridLocale>("locale"); }
+			set { SetValue<Infragistics.Web.Mvc.Grid.GridLocale>("locale", value); }
+		}
+		/// <summary>
 		/// Sets the ID of the grid element that will contain all data rows when rendered 
 		/// <see cref="IGridModel.ID"/>
 		/// </summary>
@@ -197,9 +205,6 @@ namespace Infragistics.Web.Mvc
 			get { return GetString("avgRowHeight"); }
 			set { SetString("avgRowHeight", value); }
 		}
-
-
-
 		/// <summary>
 		/// if false, Height will be directly set on the grid scrolling container, instead of the topmost DIV container
 		/// <see cref="IGridModel.AvgRowHeight"/>

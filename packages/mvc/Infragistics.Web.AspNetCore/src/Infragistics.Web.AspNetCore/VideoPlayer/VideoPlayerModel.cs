@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
     /// <summary>
     /// Model containing the options for the VideoPlayer widget.
     /// </summary>
-    public class VideoPlayerModel : ModelWidgetBase
+    public class VideoPlayerModel : LocalizationBaseModel
     {
         #region Constructor
         /// <summary>

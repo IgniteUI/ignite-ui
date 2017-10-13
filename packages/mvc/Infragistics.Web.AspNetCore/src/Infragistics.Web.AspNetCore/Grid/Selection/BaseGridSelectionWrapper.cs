@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Infragistics.Web.Mvc.Framework;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -8,15 +9,10 @@ namespace Infragistics.Web.Mvc
 	/// <summary>
 	/// wrapper around the grid Selection object
 	/// </summary>
-	public abstract class BaseGridSelectionWrapper<T, TOut>
+	public abstract class BaseGridSelectionWrapper<T, TOut> : LocalizationFeatureWrapper<T, TOut>
 		where T : GridSelection, new()
 		where TOut : BaseGridSelectionWrapper<T, TOut>
 	{
-
-		#region Members
-		internal T s = new T();
-		#endregion //Members
-
 		#region Chained Methods
 		/// <summary>
 		/// <see cref="GridSelection.MultipleSelection"/>
@@ -25,7 +21,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut MultipleSelection(bool multipleSelection)
 		{
-			s.MultipleSelection = multipleSelection;
+			this.f.MultipleSelection = multipleSelection;
 			return this as TOut;
 		}
 
@@ -36,7 +32,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut MouseDragSelect(bool mouseDragSelect)
 		{
-			s.MouseDragSelect = mouseDragSelect;
+			this.f.MouseDragSelect = mouseDragSelect;
 			return this as TOut;
 		}
 
@@ -47,7 +43,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut Activation(bool activation)
 		{
-			s.Activation = activation;
+			this.f.Activation = activation;
 			return this as TOut;
 		}
 
@@ -58,7 +54,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut WrapAround(bool wrapAround)
 		{
-			s.WrapAround = wrapAround;
+			this.f.WrapAround = wrapAround;
 			return this as TOut;
 		}
 
@@ -69,7 +65,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut Mode(SelectionMode mode)
 		{
-			s.Mode = mode;
+			this.f.Mode = mode;
 			return this as TOut;
 		}
 
@@ -80,7 +76,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut MultipleCellSelectOnClick(bool multipleCellSelectOnClick)
 		{
-			s.MultipleCellSelectOnClick = multipleCellSelectOnClick;
+			this.f.MultipleCellSelectOnClick = multipleCellSelectOnClick;
 			return this as TOut;
 		}
 
@@ -91,7 +87,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut TouchDragSelect(bool touchDragSelect)
 		{
-			s.TouchDragSelect = touchDragSelect;
+			this.f.TouchDragSelect = touchDragSelect;
 			return this as TOut;
 		}
 
@@ -102,7 +98,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut SkipChildren(bool skipChildren)
 		{
-			s.SkipChildren = skipChildren;
+			this.f.SkipChildren = skipChildren;
 			return this as TOut;
 		}
 
@@ -113,7 +109,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut AllowMultipleRangeSelection(bool allowMultipleRangeSelection)
 		{
-			s.AllowMultipleRangeSelection = allowMultipleRangeSelection;
+			this.f.AllowMultipleRangeSelection = allowMultipleRangeSelection;
 			return this as TOut;
 		}
 
@@ -124,7 +120,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut Persist(bool persist)
 		{
-			s.Persist = persist;
+			this.f.Persist = persist;
 			return this as TOut;
 		}
 
@@ -135,7 +131,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ClientEvents(Dictionary<string, string> clientEvents)
 		{
-			s.ClientEvents = clientEvents;
+			this.f.ClientEvents = clientEvents;
 			return this as TOut;
 		}
 
@@ -147,7 +143,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut AddClientEvent(string eventName, string eventHandler)
 		{
-			s.AddClientEvent(eventName, eventHandler);
+			this.f.AddClientEvent(eventName, eventHandler);
 			return this as TOut;
 		}
 
@@ -174,7 +170,7 @@ namespace Infragistics.Web.Mvc
 		{
 			get
 			{
-				return this.s;
+				return this.f;
 			}
 		}
 		#endregion // Reference to GridSelection

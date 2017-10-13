@@ -2,7 +2,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-
+using Infragistics.Web.Mvc.Grid.Summaries;
+using Infragistics.Web.Mvc.Framework;
 #endregion //usings
 
 namespace Infragistics.Web.Mvc
@@ -11,12 +12,8 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// wrapper around the grid Summaries object
     /// </summary>
-    public class GridSummariesWrapper
-    {
-        #region Members
-        private GridSummaries s = new GridSummaries();
-        #endregion //Members
-
+    public class GridSummariesWrapper : LocalizationFeatureWrapper<GridSummaries, GridSummariesWrapper>
+	{
         #region Chained Methods
         /// <summary>
         /// Summaries column settings 
@@ -27,18 +24,31 @@ namespace Infragistics.Web.Mvc
         {
             var b = new ColumnSummariesSettingBuilder<ColumnSummariesSetting>();
             builder(b);
-            this.s.ColumnSettings = b.Settings;
+            this.f.ColumnSettings = b.Settings;
             return this;
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="inherit"></param>
-        /// <returns></returns>
-        public GridSummariesWrapper Inherit(bool? inherit)
+		/// <summary>
+		/// Summaries locale settings
+		/// </summary>
+		/// <param name="builder"></param>
+		/// <returns></returns>
+		public GridSummariesWrapper Locale(Action<SummariesLocaleBuilder<SummariesLocale>> builder)
+		{
+			var b = new SummariesLocaleBuilder<SummariesLocale>();
+			builder(b);
+			this.f.Locale = b.Locale;
+			return this;
+		}
+
+		/// <summary>
+		/// 
+		/// </summary>
+		/// <param name="inherit"></param>
+		/// <returns></returns>
+		public GridSummariesWrapper Inherit(bool? inherit)
         {
-            s.Inherit = inherit;
+			this.f.Inherit = inherit;
             return this;
         }
 
@@ -50,29 +60,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridSummariesWrapper Type(OpType Type)
         {
-            s.Type = Type;
-            return this;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="dialogButtonOKText"></param>
-        /// <returns></returns>
-        public GridSummariesWrapper DialogButtonOKText(string dialogButtonOKText)
-        {
-            s.DialogButtonOKText = dialogButtonOKText;
-            return this;
-        }
-        
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="dialogButtonCancelText"></param>
-        /// <returns></returns>
-        public GridSummariesWrapper DialogButtonCancelText(string dialogButtonCancelText)
-        {
-            s.DialogButtonCancelText = dialogButtonCancelText;
+			this.f.Type = Type;
             return this;
         }
 
@@ -83,18 +71,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridSummariesWrapper CalculateRenderMode(SummaryCalculateRenderMode calculateRenderMode)
         {
-            s.CalculateRenderMode = calculateRenderMode;
-            return this;
-        }
-        
-        /// <summary>
-        /// Text for summaries feature in the feature chooser
-        /// </summary>
-        /// <param name="featureChooserText"></param>
-        /// <returns></returns>
-        public GridSummariesWrapper FeatureChooserText(string featureChooserText)
-        {
-            s.FeatureChooserText = featureChooserText;
+			this.f.CalculateRenderMode = calculateRenderMode;
             return this;
         }
         
@@ -105,7 +82,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridSummariesWrapper CompactRenderingMode(SummaryCompactRenderingMode compactRenderingMode)
         {
-            s.CompactRenderingMode = compactRenderingMode;
+			this.f.CompactRenderingMode = compactRenderingMode;
             return this;
         }
 
@@ -116,7 +93,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridSummariesWrapper ShowSummariesButton(bool showSummariesButton)
         {
-            s.ShowSummariesButton = showSummariesButton;
+			this.f.ShowSummariesButton = showSummariesButton;
             return this;
         }
         
@@ -127,7 +104,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridSummariesWrapper SummariesResponseKey(string summariesResponseKey)
         {
-            s.SummariesResponseKey = summariesResponseKey;
+			this.f.SummariesResponseKey = summariesResponseKey;
             return this;
         }
         
@@ -138,7 +115,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridSummariesWrapper SummaryExprUrlKey(string summaryExprUrlKey)
         {
-            s.SummaryExprUrlKey = summaryExprUrlKey;
+			this.f.SummaryExprUrlKey = summaryExprUrlKey;
             return this;
         }
         
@@ -149,7 +126,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridSummariesWrapper Callee(string calleeProcessResponse)
         {
-            s.Callee = calleeProcessResponse;
+			this.f.Callee = calleeProcessResponse;
             return this;
         }
         
@@ -160,7 +137,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridSummariesWrapper DropDownHeight(string columnSummariesDialogHeight)
         {
-            s.DropDownHeight = columnSummariesDialogHeight;
+			this.f.DropDownHeight = columnSummariesDialogHeight;
             return this;
         }
         
@@ -171,7 +148,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridSummariesWrapper DropDownWidth(string columnSummariesDialogWidth)
         {
-            s.DropDownWidth = columnSummariesDialogWidth;
+			this.f.DropDownWidth = columnSummariesDialogWidth;
             return this;
         }
         
@@ -182,7 +159,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridSummariesWrapper ShowDropDownButton(bool showDropDownButton)
         {
-            s.ShowDropDownButton = showDropDownButton;
+			this.f.ShowDropDownButton = showDropDownButton;
             return this;
         }
 
@@ -193,7 +170,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridSummariesWrapper SummaryExecution(SummaryExecutionMode summaryExecution)
         {
-            s.SummaryExecution = summaryExecution;
+			this.f.SummaryExecution = summaryExecution;
             return this;
         }
         /// <summary>
@@ -203,29 +180,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridSummariesWrapper DropDownDialogAnimationDuration(int dropDownDialogAnimationDuration)
         {
-            s.DropDownDialogAnimationDuration = dropDownDialogAnimationDuration;
-            return this;
-        }
-
-        /// <summary>
-        /// Sets empty text for summaries
-        /// </summary>
-        /// <param name="emptyCellText"></param>
-        /// <returns></returns>
-        public GridSummariesWrapper EmptyCellText(string emptyCellText)
-        {
-            s.EmptyCellText = emptyCellText;
-            return this;
-        }
-
-        /// <summary>
-        /// Sets tooltip text for header cell button
-        /// </summary>
-        /// <param name="summariesHeaderButtonTooltip"></param>
-        /// <returns></returns>
-        public GridSummariesWrapper SummariesHeaderButtonTooltip(string summariesHeaderButtonTooltip)
-        {
-            s.SummariesHeaderButtonTooltip = summariesHeaderButtonTooltip;
+			this.f.DropDownDialogAnimationDuration = dropDownDialogAnimationDuration;
             return this;
         }
         
@@ -236,7 +191,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridSummariesWrapper ResultTemplate(string resultTemplate)
         {
-            s.ResultTemplate = resultTemplate;
+			this.f.ResultTemplate = resultTemplate;
             return this;
         }
         
@@ -247,7 +202,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridSummariesWrapper ClientEvents(Dictionary<string, string> clientEvents)
         {
-            s.ClientEvents = clientEvents;
+			this.f.ClientEvents = clientEvents;
             return this;
         }
         /// <summary>
@@ -258,7 +213,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridSummariesWrapper AddClientEvent(string eventName, string eventHandler)
         {
-            s.AddClientEvent(eventName, eventHandler);
+			this.f.AddClientEvent(eventName, eventHandler);
             return this;
         }
 		/// <summary>
@@ -268,7 +223,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridSummariesWrapper RenderSummaryCellFunc(string renderSummaryCellFunc)
 		{
-			s.RenderSummaryCellFunc = renderSummaryCellFunc;
+			this.f.RenderSummaryCellFunc = renderSummaryCellFunc;
 			return this;
 		}
         #endregion // Chained Methods
@@ -281,7 +236,7 @@ namespace Infragistics.Web.Mvc
         {
             get
             {
-                return this.s;
+                return this.f;
             }
         }
         #endregion // Reference to GridSummaries

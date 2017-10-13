@@ -1,8 +1,11 @@
 ﻿#region usings
+using Infragistics.Web.Mvc.Grid.AppendRowsOnDemand;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Infragistics.Web.Mvc.Framework;
+
 #endregion usings
 
 namespace Infragistics.Web.Mvc
@@ -11,12 +14,21 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// wrapper around the GridAppendRowsOnDemand class
     /// </summary>
-    public class GridAppendRowsOnDemandWrapper
+    public class GridAppendRowsOnDemandWrapper : LocalizationFeatureWrapper<GridAppendRowsOnDemand, GridAppendRowsOnDemandWrapper>
     {
-        #region Members
-        private GridAppendRowsOnDemand lod = new GridAppendRowsOnDemand();
-        #endregion //Members
         #region Chained methods
+        /// <summary>
+        /// AppendRowsOnDemand
+        /// </summary>
+        /// <param name="builder"></param>
+        /// <returns></returns>
+        public GridAppendRowsOnDemandWrapper Locale(Action<AppendRowsOnDemandLocaleBuilder<AppendRowsOnDemandLocale>> builder)
+        {
+            var b = new AppendRowsOnDemandLocaleBuilder<AppendRowsOnDemandLocale>();
+            builder(b);
+            this.f.Locale = b.Locale;
+            return this;
+        }
         /// <summary>
         /// <see cref="Infragistics.Web.Mvc.ModelWidgetBase.ClientEvents"/>
         /// </summary>
@@ -24,7 +36,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridAppendRowsOnDemandWrapper ClientEvents(Dictionary<string, string> clientEvents)
         {
-            lod.ClientEvents = clientEvents;
+           this.f.ClientEvents = clientEvents;
             return this;
         }
         /// <summary>
@@ -35,7 +47,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridAppendRowsOnDemandWrapper AddClientEvent(string eventName, string eventHandler)
         {
-            lod.AddClientEvent(eventName, eventHandler);
+           this.f.AddClientEvent(eventName, eventHandler);
             return this;
         }
         /// <summary>
@@ -45,7 +57,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridAppendRowsOnDemandWrapper ChunkSize(int chunkSize)
         {
-            lod.ChunkSize = chunkSize;
+           this.f.ChunkSize = chunkSize;
             return this;
         }
         /// <summary>
@@ -55,7 +67,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridAppendRowsOnDemandWrapper ChunkIndexUrlKey(string chunkIndexUrlKey)
         {
-            lod.ChunkIndexUrlKey = chunkIndexUrlKey;
+           this.f.ChunkIndexUrlKey = chunkIndexUrlKey;
             return this;
         }
         /// <summary>
@@ -65,7 +77,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridAppendRowsOnDemandWrapper ChunkSizeUrlKey(string chunkSizeUrlKey)
         {
-            lod.ChunkSizeUrlKey = chunkSizeUrlKey;
+           this.f.ChunkSizeUrlKey = chunkSizeUrlKey;
             return this;
         }
         /// <summary>
@@ -75,7 +87,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridAppendRowsOnDemandWrapper DefaultChunkIndex(int defaultChunkIndex)
         {
-            lod.DefaultChunkIndex = defaultChunkIndex;
+           this.f.DefaultChunkIndex = defaultChunkIndex;
             return this;
         }
         /// <summary>
@@ -85,7 +97,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridAppendRowsOnDemandWrapper CurrentChunkIndex(int currentChunkIndex)
         {
-            lod.CurrentChunkIndex = currentChunkIndex;
+           this.f.CurrentChunkIndex = currentChunkIndex;
             return this;
         }
         /// <summary>
@@ -95,7 +107,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridAppendRowsOnDemandWrapper LoadTrigger(LoadTrigger loadTrigger)
         {
-            lod.LoadTrigger = loadTrigger;
+           this.f.LoadTrigger = loadTrigger;
             return this;
         }
         /// <summary>
@@ -105,7 +117,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridAppendRowsOnDemandWrapper LoadMoreDataButtonText(string text)
         {
-            lod.LoadMoreDataButtonText = text;
+           this.f.LoadMoreDataButtonText = text;
             return this;
         }
         /// <summary>
@@ -115,7 +127,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridAppendRowsOnDemandWrapper RecordCountKey(string recordCountKey)
         {
-            lod.RecordCountKey = recordCountKey;
+           this.f.RecordCountKey = recordCountKey;
             return this;
         }
         /// <summary>
@@ -125,7 +137,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridAppendRowsOnDemandWrapper Type(OpType type)
         {
-            lod.Type = type;
+           this.f.Type = type;
             return this;
         }
         #endregion Chained methods
@@ -137,7 +149,7 @@ namespace Infragistics.Web.Mvc
         {
             get
             {
-                return this.lod;
+                return this.f;
             }
         }
         #endregion //Reference to the GridAppendRowsOnDemand object

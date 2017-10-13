@@ -65,6 +65,14 @@ namespace Infragistics.Web.Mvc
 		#endregion
 
 		#region Public Properties
+        /// <summary>
+        /// Defines locale specific options of igTreeGrid
+        /// </summary>
+        public Infragistics.Web.Mvc.TreeGrid.Filtering.TreeGridFilteringLocale Locale
+        {
+            get { return GetValue<Infragistics.Web.Mvc.TreeGrid.Filtering.TreeGridFilteringLocale>("locale"); }
+            set { SetValue<Infragistics.Web.Mvc.TreeGrid.Filtering.TreeGridFilteringLocale>("locale", value); }
+        }
 		/// <summary>
 		/// Record Count Key (JSON property)
 		/// </summary>
@@ -108,17 +116,6 @@ namespace Infragistics.Web.Mvc
 		{
 			get { return GetString("matchFiltering"); }
 			set { SetString("matchFiltering", value); }
-		}
-		/// <summary>
-		/// Template that is used when filtering is applied and paging is enabled and user goes to another page. It takes precedence over the pagerRecordsLabelTemplate(option from igTreeGridPaging). If it is set to null then it is taken option from igTreeGridPaging.
-		/// </summary>
-		/// <value>
-		/// The filter summary in pager template.
-		/// </value>
-		public string FilterSummaryInPagerTemplate
-		{
-			get { return GetString("filterSummaryInPagerTemplate"); }
-			set { SetString("filterSummaryInPagerTemplate", value); }
 		}
 		#endregion //Public Properties
 

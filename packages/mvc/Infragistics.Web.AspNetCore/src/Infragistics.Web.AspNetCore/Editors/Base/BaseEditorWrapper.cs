@@ -3,8 +3,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-
-
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
@@ -13,19 +12,12 @@ namespace Infragistics.Web.Mvc
     /// </summary>
     /// <typeparam name="T">The Model to use, derived from <see cref="BaseEditorModel"/>.</typeparam>
     /// <typeparam name="TOut">Chaining methods type, matching the derived wrapper type.</typeparam>
-    public abstract class BaseEditorWrapper<T, TOut>  
-            where T : BaseEditorModel, new()
+    public abstract class BaseEditorWrapper<T, TOut> : LocalizationBaseWrapper<T, TOut>
+			where T : BaseEditorModel, new()
             where TOut : BaseEditorWrapper<T, TOut>
     {
         #region Members
 		internal IHtmlHelper _helper;
-		#endregion
-
-		#region Properties
-		/// <summary>
-		/// A reference to the model for this wrapper.
-		/// </summary>
-        public T Model { get; set; }
 		#endregion
 
         #region Constructor

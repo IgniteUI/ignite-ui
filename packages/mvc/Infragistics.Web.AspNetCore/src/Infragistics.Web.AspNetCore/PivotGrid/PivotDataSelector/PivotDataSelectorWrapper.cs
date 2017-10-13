@@ -7,6 +7,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Html;
+using Infragistics.Web.Mvc.Framework;
 #endregion
 
 namespace Infragistics.Web.Mvc
@@ -14,18 +15,11 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// Wrapper for <see cref="PivotDataSelectorModel"/> model.
     /// </summary>
-    public class PivotDataSelectorWrapper
+    public class PivotDataSelectorWrapper : LocalizationBaseWrapper<PivotDataSelectorModel, PivotDataSelectorWrapper>
     {
         #region Members
         private IHtmlHelper _helper;
         #endregion // Members
-
-        #region Public properties
-        /// <summary>
-        /// A reference to the model for this wrapper.
-        /// </summary>
-        public PivotDataSelectorModel Model { get; set; }
-        #endregion
 
         #region Constructor
         /// <summary>

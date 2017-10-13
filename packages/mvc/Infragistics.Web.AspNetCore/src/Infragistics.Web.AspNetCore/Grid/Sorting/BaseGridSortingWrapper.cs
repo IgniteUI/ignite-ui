@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Infragistics.Web.Mvc.Grid.Sorting;
+using Infragistics.Web.Mvc.Framework;
+
 
 
 namespace Infragistics.Web.Mvc
@@ -8,15 +11,10 @@ namespace Infragistics.Web.Mvc
 	/// <summary>
 	/// wrapper around the grid Sorting object
 	/// </summary>
-	public abstract class BaseGridSortingWrapper<T, TOut>
+	public abstract class BaseGridSortingWrapper<T, TOut> : LocalizationFeatureWrapper<T, TOut>
 		where T : GridSorting, new()
 		where TOut : BaseGridSortingWrapper<T, TOut>
 	{
-
-		#region Members
-		internal T s = new T();
-		#endregion //Members
-
 		#region Public properties
 		/// <summary>
 		/// <see cref="GridSorting"/>
@@ -25,12 +23,24 @@ namespace Infragistics.Web.Mvc
 		{
 			get
 			{
-				return this.s;
+				return this.f;
 			}
 		}
 		#endregion
 
 		#region Chained Methods
+		/// <summary>
+		/// sorting locale settings 
+		/// </summary>
+		/// <param name="builder"></param>
+		/// <returns></returns>
+		public TOut Locale(Action<SortingLocaleBuilder<SortingLocale>> builder)
+		{
+			var b = new SortingLocaleBuilder<SortingLocale>();
+			builder(b);
+			this.f.Locale = b.Locale;
+			return this as TOut;
+		}
 		/// <summary>
 		/// sorting column settings 
 		/// </summary>
@@ -40,7 +50,7 @@ namespace Infragistics.Web.Mvc
 		{
 			var b = new ColumnSortingSettingBuilder<ColumnSortingSetting>();
 			builder(b);
-			this.s.ColumnSettings = b.Settings;
+			this.f.ColumnSettings = b.Settings;
 			return this as TOut;
 		}
 
@@ -51,7 +61,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut Inherit(bool? inherit)
 		{
-			s.Inherit = inherit;
+			this.f.Inherit = inherit;
 			return this as TOut;
 		}
 
@@ -63,7 +73,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut Type(OpType Type)
 		{
-			s.Type = Type;
+			this.f.Type = Type;
 			return this as TOut;
 		}
 
@@ -75,7 +85,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut CaseSensitive(bool caseSensitive)
 		{
-			s.CaseSensitive = caseSensitive;
+			this.f.CaseSensitive = caseSensitive;
 			return this as TOut;
 		}
 
@@ -86,7 +96,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ApplyColumnCss(bool applySortedColumnCss)
 		{
-			s.ApplySortedColumnCss = applySortedColumnCss;
+			this.f.ApplySortedColumnCss = applySortedColumnCss;
 			return this as TOut;
 		}
 
@@ -97,7 +107,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut SortUrlKey(string sortUrlKey)
 		{
-			s.SortUrlKey = sortUrlKey;
+			this.f.SortUrlKey = sortUrlKey;
 			return this as TOut;
 		}
 
@@ -108,7 +118,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut SortUrlAscValueKey(string sortUrlKeyAscValue)
 		{
-			s.SortUrlKeyAscValue = sortUrlKeyAscValue;
+			this.f.SortUrlKeyAscValue = sortUrlKeyAscValue;
 			return this as TOut;
 		}
 
@@ -119,7 +129,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut SortUrlKeyDescValue(string sortUrlKeyDescValue)
 		{
-			s.SortUrlKeyDescValue = sortUrlKeyDescValue;
+			this.f.SortUrlKeyDescValue = sortUrlKeyDescValue;
 			return this as TOut;
 		}
 
@@ -130,7 +140,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut Mode(SortingMode mode)
 		{
-			s.Mode = mode;
+			this.f.Mode = mode;
 			return this as TOut;
 		}
 
@@ -141,7 +151,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut FirstSortDirection(string firstSortDirection)
 		{
-			s.FirstSortDirection = firstSortDirection;
+			this.f.FirstSortDirection = firstSortDirection;
 			return this as TOut;
 		}
 		/// <summary>
@@ -151,7 +161,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut CustomSortFunction(string customSortFunction)
 		{
-			s.CustomSortFunction = customSortFunction;
+			this.f.CustomSortFunction = customSortFunction;
 			return this as TOut;
 		}
 		/// <summary>
@@ -161,29 +171,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut SortedColumnTooltip(string sortedColumnTooltip)
 		{
-			s.SortedColumnTooltip = sortedColumnTooltip;
-			return this as TOut;
-		}
-
-		/// <summary>
-		/// <see cref="GridSorting.UnsortedColumnTooltip"/>
-		/// </summary>
-		/// <param name="unsortedColumnTooltip"></param>
-		/// <returns></returns>
-		public TOut UnsortedColumnTooltip(string unsortedColumnTooltip)
-		{
-			s.UnsortedColumnTooltip = unsortedColumnTooltip;
-			return this as TOut;
-		}
-
-		/// <summary>
-		///
-		/// </summary>
-		/// <param name="modalDialogCaptionText"></param>
-		/// <returns></returns>
-		public TOut ModalDialogCaptionText(string modalDialogCaptionText)
-		{
-			s.ModalDialogCaptionText = modalDialogCaptionText;
+			this.f.SortedColumnTooltip = sortedColumnTooltip;
 			return this as TOut;
 		}
 
@@ -194,18 +182,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ModalDialogButtonApplyText(string modalDialogButtonApplyText)
 		{
-			s.ModalDialogButtonApplyText = modalDialogButtonApplyText;
-			return this as TOut;
-		}
-
-		/// <summary>
-		///
-		/// </summary>
-		/// <param name="modalDialogButtonCancelText"></param>
-		/// <returns></returns>
-		public TOut ModalDialogButtonCancelText(string modalDialogButtonCancelText)
-		{
-			s.ModalDialogButtonCancelText = modalDialogButtonCancelText;
+			this.f.ModalDialogButtonApplyText = modalDialogButtonApplyText;
 			return this as TOut;
 		}
 		/// <summary>
@@ -215,7 +192,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut SortingDialogContainment(string sortingDialogContainment)
 		{
-			s.SortingDialogContainment = sortingDialogContainment;
+			this.f.SortingDialogContainment = sortingDialogContainment;
 			return this as TOut;
 		}
 
@@ -227,65 +204,9 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ModalDialogSortOnClick(bool modalDialogSortOnClick)
 		{
-			s.ModalDialogSortOnClick = modalDialogSortOnClick;
+			this.f.ModalDialogSortOnClick = modalDialogSortOnClick;
 			return this as TOut;
 		}
-
-		/// <summary>
-		/// modal dialog sort by button text
-		/// </summary>
-		/// <param name="modalDialogSortByButtonText"></param>
-		/// <returns></returns>
-		public TOut ModalDialogSortByButtonText(string modalDialogSortByButtonText)
-		{
-			s.ModalDialogSortByButtonText = modalDialogSortByButtonText;
-			return this as TOut;
-		}
-
-		/// <summary>
-		/// modal dialog reset button label
-		/// </summary>
-		/// <param name="modalDialogResetButtonLabel"></param>
-		/// <returns></returns>
-		public TOut ModalDialogResetButtonLabel(string modalDialogResetButtonLabel)
-		{
-			s.ModalDialogResetButtonLabel = modalDialogResetButtonLabel;
-			return this as TOut;
-		}
-
-		/// <summary>
-		/// feature chooser text
-		/// </summary>
-		/// <param name="featureChooserText"></param>
-		/// <returns></returns>
-		public TOut FeatureChooserText(string featureChooserText)
-		{
-			s.FeatureChooserText = featureChooserText;
-			return this as TOut;
-		}
-
-		/// <summary>
-		/// modal dialog caption button desc
-		/// </summary>
-		/// <param name="modalDialogCaptionButtonDesc"></param>
-		/// <returns></returns>
-		public TOut ModalDialogCaptionButtonDesc(string modalDialogCaptionButtonDesc)
-		{
-			s.ModalDialogCaptionButtonDesc = modalDialogCaptionButtonDesc;
-			return this as TOut;
-		}
-
-		/// <summary>
-		/// modal dialog caption button asc
-		/// </summary>
-		/// <param name="modalDialogCaptionButtonAsc"></param>
-		/// <returns></returns>
-		public TOut ModalDialogCaptionButtonAsc(string modalDialogCaptionButtonAsc)
-		{
-			s.ModalDialogCaptionButtonAsc = modalDialogCaptionButtonAsc;
-			return this as TOut;
-		}
-
 		/// <summary>
 		/// modal dialog button unsort
 		/// </summary>
@@ -293,7 +214,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ModalDialogCaptionButtonUnsort(string modalDialogCaptionButtonUnsort)
 		{
-			s.ModalDialogCaptionButtonUnsort = modalDialogCaptionButtonUnsort;
+			this.f.ModalDialogCaptionButtonUnsort = modalDialogCaptionButtonUnsort;
 			return this as TOut;
 		}
 
@@ -304,7 +225,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ModalDialogWidth(string modalDialogWidth)
 		{
-			s.ModalDialogWidth = modalDialogWidth;
+			this.f.ModalDialogWidth = modalDialogWidth;
 			return this as TOut;
 		}
 
@@ -315,7 +236,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ModalDialogHeight(string modalDialogHeight)
 		{
-			s.ModalDialogHeight = modalDialogHeight;
+			this.f.ModalDialogHeight = modalDialogHeight;
 			return this as TOut;
 		}
 
@@ -326,7 +247,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ModalDialogAnimationDuration(int modalDialogAnimationDuration)
 		{
-			s.ModalDialogAnimationDuration = modalDialogAnimationDuration;
+			this.f.ModalDialogAnimationDuration = modalDialogAnimationDuration;
 			return this as TOut;
 		}
 		/// <summary>
@@ -336,7 +257,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut DialogWidget(string dialogWidget)
 		{
-			s.DialogWidget = dialogWidget;
+			this.f.DialogWidget = dialogWidget;
 			return this as TOut;
 		}
 		/// <summary>
@@ -346,7 +267,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut Persist(bool persist)
 		{
-			s.Persist = persist;
+			this.f.Persist = persist;
 			return this as TOut;
 		}
 		/// <summary>
@@ -356,7 +277,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ClientEvents(Dictionary<string, string> clientEvents)
 		{
-			s.ClientEvents = clientEvents;
+			this.f.ClientEvents = clientEvents;
 			return this as TOut;
 		}
 		/// <summary>
@@ -367,7 +288,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut AddClientEvent(string eventName, string eventHandler)
 		{
-			s.AddClientEvent(eventName, eventHandler);
+			this.f.AddClientEvent(eventName, eventHandler);
 			return this as TOut;
 		}
 		#endregion // Chained Methods

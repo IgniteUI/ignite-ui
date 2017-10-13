@@ -5,27 +5,17 @@ using System.Linq;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Html;
-
+using Infragistics.Web.Mvc.Framework;
 namespace Infragistics.Web.Mvc
 {
     /// <summary>
     /// Wrapper for <see cref="TreeModel" /> model
     /// </summary>
-    public class TreeWrapper
-    {
+    public class TreeWrapper : LocalizationBaseWrapper<TreeModel, TreeWrapper>
+	{
         #region Members
 
         IHtmlHelper _helper;
-
-        #endregion
-
-        #region Properties
-
-        /// <summary>
-        /// Gets or sets the igTree model.
-        /// </summary>
-        /// <value>The igTree model.</value>
-        public TreeModel Model { get; set; }
 
         #endregion
 

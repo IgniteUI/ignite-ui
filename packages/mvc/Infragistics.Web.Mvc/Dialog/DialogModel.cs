@@ -2,6 +2,7 @@
 using System;
 using System.Web.Mvc;
 using System.Collections.Generic;
+using Infragistics.Web.Mvc.Framework;
 #endregion
 
 namespace Infragistics.Web.Mvc
@@ -9,7 +10,7 @@ namespace Infragistics.Web.Mvc
 	/// <summary>
 	/// Class describing options available for the Dialog.
 	/// </summary>
-	public class DialogModel : ModelWidgetBase
+	public class DialogModel : LocalizationBaseModel
 	{
 		#region Constructor
 		/// <summary>

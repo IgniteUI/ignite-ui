@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Infragistics.Web.Mvc.Framework;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -8,14 +9,10 @@ namespace Infragistics.Web.Mvc
 	/// <summary>
 	/// wrapper around the grid RowSelectors object
 	/// </summary>
-	public abstract class BaseGridRowSelectorsWrapper<T, TOut>
+	public abstract class BaseGridRowSelectorsWrapper<T, TOut> : LocalizationFeatureWrapper<T, TOut>
 		where T : GridRowSelectors, new()
 		where TOut : BaseGridRowSelectorsWrapper<T, TOut>
 	{
-		#region Members
-		internal T s = new T();
-		#endregion //Members
-
 		#region Chained Methods
 		/// <summary>
 		/// <see cref="GridRowSelectors.EnableRowNumbering"/>
@@ -24,7 +21,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut EnableRowNumbering(bool? enableRowNumbering)
 		{
-			s.EnableRowNumbering = enableRowNumbering;
+			this.f.EnableRowNumbering = enableRowNumbering;
 			return this as TOut;
 		}
 
@@ -35,7 +32,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut EnableCheckBoxes(bool? enableCheckBoxes)
 		{
-			s.EnableCheckBoxes = enableCheckBoxes;
+			this.f.EnableCheckBoxes = enableCheckBoxes;
 			return this as TOut;
 		}
 
@@ -46,7 +43,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut RowNumberingSeed(int? rowNumberingSeed)
 		{
-			s.RowNumberingSeed = rowNumberingSeed;
+			this.f.RowNumberingSeed = rowNumberingSeed;
 			return this as TOut;
 		}
 
@@ -57,7 +54,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut RowSelectorsColumnWidth(string rowSelectorsColumnWidth)
 		{
-			s.RowSelectorsColumnWidth = rowSelectorsColumnWidth;
+			this.f.RowSelectorsColumnWidth = rowSelectorsColumnWidth;
 			return this as TOut;
 		}
 
@@ -68,7 +65,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut RequireSelection(bool? requireSelection)
 		{
-			s.RequireSelection = requireSelection;
+			this.f.RequireSelection = requireSelection;
 			return this as TOut;
 		}
 
@@ -79,7 +76,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ShowCheckBoxesOnFocus(bool? showCheckBoxesOnFocus)
 		{
-			s.ShowCheckBoxesOnFocus = showCheckBoxesOnFocus;
+			this.f.ShowCheckBoxesOnFocus = showCheckBoxesOnFocus;
 			return this as TOut;
 		}
 
@@ -90,7 +87,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ClientEvents(Dictionary<string, string> clientEvents)
 		{
-			s.ClientEvents = clientEvents;
+			this.f.ClientEvents = clientEvents;
 			return this as TOut;
 		}
 
@@ -102,7 +99,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut AddClientEvent(string eventName, string eventHandler)
 		{
-			s.AddClientEvent(eventName, eventHandler);
+			this.f.AddClientEvent(eventName, eventHandler);
 			return this as TOut;
 		}
 
@@ -113,7 +110,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut Inherit(bool? inherit)
 		{
-			s.Inherit = inherit;
+			this.f.Inherit = inherit;
 			return this as TOut;
 		}
 
@@ -124,7 +121,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public TOut EnableSelectAllForPaging(bool? enableSelectAllForPaging)
         {
-            s.EnableSelectAllForPaging = enableSelectAllForPaging;
+			this.f.EnableSelectAllForPaging = enableSelectAllForPaging;
             return this as TOut;
         }
 
@@ -135,7 +132,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public TOut SelectAllForPagingTemplate(string selectAllForPagingTemplate)
         {
-            s.SelectAllForPagingTemplate = selectAllForPagingTemplate;
+			this.f.SelectAllForPagingTemplate = selectAllForPagingTemplate;
             return this as TOut;
         }
 
@@ -146,7 +143,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public TOut DeselectAllForPagingTemplate(string deselectAllForPagingTemplate)
         {
-            s.DeselectAllForPagingTemplate = deselectAllForPagingTemplate;
+			this.f.DeselectAllForPagingTemplate = deselectAllForPagingTemplate;
             return this as TOut;
         }
         #endregion // Chained Methods
@@ -159,7 +156,7 @@ namespace Infragistics.Web.Mvc
 		{
 			get
 			{
-				return this.s;
+				return this.f;
 			}
 		}
 		#endregion // Reference to GridRowSelectors

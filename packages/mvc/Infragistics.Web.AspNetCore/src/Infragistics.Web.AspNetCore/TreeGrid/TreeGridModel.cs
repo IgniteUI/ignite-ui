@@ -139,10 +139,18 @@ namespace Infragistics.Web.Mvc
             get { return GetString("childDataKey"); }
             set { SetString("childDataKey", value); }
         }
-        /// <summary>
-        /// Specifies the indentation (in pixels or percent) for a tree grid row. Nested indentation is achieved by calculating the level times the indentation value. Ex: '10px' or '5%'. Default is 30.
-        /// </summary>
-        public string Indentation
+		/// <summary>
+		/// Defines locale specific options of igTreeGrid
+		/// </summary>
+		public Infragistics.Web.Mvc.TreeGrid.TreeGridLocale Locale
+		{
+			get { return GetValue<Infragistics.Web.Mvc.TreeGrid.TreeGridLocale>("locale"); }
+			set { SetValue<Infragistics.Web.Mvc.TreeGrid.TreeGridLocale>("locale", value); }
+		}
+		/// <summary>
+		/// Specifies the indentation (in pixels or percent) for a tree grid row. Nested indentation is achieved by calculating the level times the indentation value. Ex: '10px' or '5%'. Default is 30.
+		/// </summary>
+		public string Indentation
         {
             get { return GetString("indentation"); }
             set { SetString("indentation", value); }
@@ -208,24 +216,6 @@ namespace Infragistics.Web.Mvc
         {
             get { return GetString("renderExpansionCellFunction"); }
             set { SetString("renderExpansionCellFunction", value); }
-        }
-
-        /// <summary>
-        /// expand icon tooltip text
-        /// </summary>
-        public string ExpandTooltipText
-        {
-            get { return GetString("expandTooltipText"); }
-            set { SetString("expandTooltipText", value); }
-        }
-
-        /// <summary>
-        /// expand icon tooltip text
-        /// </summary>
-        public string CollapseTooltipText
-        {
-            get { return GetString("collapseTooltipText"); }
-            set { SetString("collapseTooltipText", value); }
         }
 
         /// <summary>

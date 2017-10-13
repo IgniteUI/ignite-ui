@@ -3,14 +3,14 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
     /// <summary>
     /// Class describing base options available for the igEditors.
     /// </summary>
-    public abstract class BaseEditorModel : ModelWidgetBase
+    public abstract class BaseEditorModel : LocalizationBaseModel
     {
         internal BaseEditorModel() { }
 

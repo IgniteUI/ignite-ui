@@ -64,6 +64,14 @@ namespace Infragistics.Web.Mvc
 
         #region Public Properties
         /// <summary>
+        /// a list of configurable and localized labels. 
+        /// </summary>
+        public Infragistics.Web.Mvc.Grid.Sorting.SortingLocale Locale
+        {
+            get { return GetValue<Infragistics.Web.Mvc.Grid.Sorting.SortingLocale>("locale"); }
+            set { SetValue<Infragistics.Web.Mvc.Grid.Sorting.SortingLocale>("locale", value); }
+        }
+        /// <summary>
         /// operation type - Local or Remote
         /// </summary>
         public OpType? Type 
@@ -151,25 +159,6 @@ namespace Infragistics.Web.Mvc
             get { return GetString("sortedColumnTooltip"); }
             set { SetString("sortedColumnTooltip", value); }
         }
-
-        /// <summary>
-        /// custom unsorted tooltip 
-        /// </summary>
-        public string UnsortedColumnTooltip 
-        {
-            get { return GetString("unsortedColumnTooltip"); }
-            set { SetString("unsortedColumnTooltip", value); }
-        }
-
-        /// <summary>
-        /// Specifies caption text for column chooser dialog
-        /// </summary>
-        public string ModalDialogCaptionText
-        {
-            get { return GetString("modalDialogCaptionText"); }
-            set { SetString("modalDialogCaptionText", value); }
-        }
-
         /// <summary>
         /// Specifies text of button which apply changes in modal dialog
         /// </summary>
@@ -177,15 +166,6 @@ namespace Infragistics.Web.Mvc
         {
             get { return GetString("modalDialogButtonApplyText"); }
             set { SetString("modalDialogButtonApplyText", value); }
-        }
-
-        /// <summary>
-        /// Specifies text of button which cancel changes in modal dialog
-        /// </summary>
-        public string ModalDialogButtonCancelText
-        {
-            get { return GetString("modalDialogButtonCancelText"); }
-            set { SetString("modalDialogButtonCancelText", value); }
         }
         /// <summary>
         /// Controls containment behavior of multiple sorting dialog.
@@ -212,52 +192,6 @@ namespace Infragistics.Web.Mvc
             get { return GetBool("modalDialogSortOnClick"); }
             set { SetBool("modalDialogSortOnClick", value); }
         }
-
-        /// <summary>
-        /// Specifies sortby button text for each unsorted column in multiple sorting dialog
-        /// </summary>
-        public string ModalDialogSortByButtonText
-        {
-            get { return GetString("modalDialogSortByButtonText"); }
-            set { SetString("modalDialogSortByButtonText", value); }
-        }
-
-        /// <summary>
-        /// Specifies sortby button label for each unsorted column in multiple sorting dialog
-        /// </summary>
-        public string ModalDialogResetButtonLabel
-        {
-            get { return GetString("modalDialogResetButtonLabel"); }
-            set { SetString("modalDialogResetButtonLabel", value); }
-        }
-
-        /// <summary>
-        /// Specifies caption for each descending sorted column in multiple sorting dialog
-        /// </summary>
-        public string ModalDialogCaptionButtonDesc
-        {
-            get { return GetString("modalDialogCaptionButtonDesc"); }
-            set { SetString("modalDialogCaptionButtonDesc", value); }
-        }
-
-        /// <summary>
-        /// Specifies text in feature chooser
-        /// </summary>
-        public string FeatureChooserText
-        {
-            get { return GetString("featureChooserText"); }
-            set { SetString("featureChooserText", value); }
-        }
-
-        /// <summary>
-        /// Specifies caption for each ascending sorted column in multiple sorting dialog
-        /// </summary>
-        public string ModalDialogCaptionButtonAsc
-        {
-            get { return GetString("modalDialogCaptionButtonAsc"); }
-            set { SetString("modalDialogCaptionButtonAsc", value); }
-        }
-
         /// <summary>
         /// Specifies caption for unsort button in multiple sorting dialog
         /// </summary>

@@ -5,6 +5,7 @@ using System.Linq;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Html;
+using Infragistics.Web.Mvc.Grid;
 
 namespace Infragistics.Web.Mvc
 {
@@ -31,16 +32,27 @@ namespace Infragistics.Web.Mvc
         }
 
 
-        #endregion
+		#endregion
 
-        #region Setters (Chaining)
-
-        /// <summary>
-        /// a list of grid features (Paging, Sorting, Filtering, etc.)
-        /// </summary>
-        /// <param name="builder"></param>
-        /// <returns></returns>
-        public GridWrapper<T> Features(Action<GridFeatureBuilder<T>> builder)
+		#region Setters (Chaining)
+		/// <summary>
+		/// locale settings 
+		/// </summary>
+		/// <param name="builder"></param>
+		/// <returns></returns>
+		public GridWrapper<T> Locale(Action<GridLocaleBuilder<GridLocale>> builder)
+		{
+			var b = new GridLocaleBuilder<GridLocale>();
+			builder(b);
+			this.Model.Locale = b.Locale;
+			return this;
+		}
+		/// <summary>
+		/// a list of grid features (Paging, Sorting, Filtering, etc.)
+		/// </summary>
+		/// <param name="builder"></param>
+		/// <returns></returns>
+		public GridWrapper<T> Features(Action<GridFeatureBuilder<T>> builder)
 		{
 			var b = new GridFeatureBuilder<T>();
 			builder(b);

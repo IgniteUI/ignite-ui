@@ -1,21 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
 	/// <summary>
 	/// wrapper around the grid Filtering object
 	/// </summary>
-	public abstract class BaseGridFilteringWrapper<T, TOut>
+	public abstract class BaseGridFilteringWrapper<T, TOut> : LocalizationFeatureWrapper<T, TOut>
 	where T : GridFiltering, new()
 	where TOut : BaseGridFilteringWrapper<T, TOut>
 	{
-		//#region Members
-		internal T f = new T();
-		//#endregion // Members
-
 		#region Public properties
 		/// <summary>
 		/// a reference to the model where all configurations are set as properties
@@ -44,15 +40,15 @@ namespace Infragistics.Web.Mvc
 		}
 
 		/// <summary>
-		/// <see cref="GridFiltering.Labels"/>
+		/// <see cref="GridFiltering.FilteringLocale"/>
 		/// </summary>
 		/// <param name="builder"></param>
 		/// <returns></returns>
-		public TOut Labels(Action<Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLabelsBuilder<Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLabels>> builder)
+		public TOut Locale(Action<Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLocaleBuilder<Infragistics.Web.Mvc.Grid.Filtering.FilteringLocale>> builder)
 		{
-			var b = new Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLabelsBuilder<Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLabels>();
+			var b = new Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLocaleBuilder<Infragistics.Web.Mvc.Grid.Filtering.FilteringLocale>();
 			builder(b);
-			this.f.Labels = b.Labels;
+			this.f.Locale = b.Locale;
 			return this as TOut;
 		}
 
@@ -274,17 +270,6 @@ namespace Infragistics.Web.Mvc
 		}
 
 		/// <summary>
-		/// <see cref="GridFiltering.TooltipTemplate"/>
-		/// </summary>
-		/// <param name="tooltipTemplate"></param>
-		/// <returns></returns>
-		public TOut TooltipTemplate(string tooltipTemplate)
-		{
-			f.TooltipTemplate = tooltipTemplate;
-			return this as TOut;
-		}
-
-		/// <summary>
 		/// <see cref="GridFiltering.ShowEmptyConditions"/>
 		/// </summary>
 		/// <param name="showEmptyConditions"></param>
@@ -303,17 +288,6 @@ namespace Infragistics.Web.Mvc
 		public TOut ShowNullConditions(bool showNullConditions)
 		{
 			f.ShowNullConditions = showNullConditions;
-			return this as TOut;
-		}
-
-		/// <summary>
-		/// feature chooser text when mode is simple
-		/// </summary>
-		/// <param name="featureChooserText"></param>
-		/// <returns></returns>
-		public TOut FeatureChooserText(string featureChooserText)
-		{
-			f.FeatureChooserText = featureChooserText;
 			return this as TOut;
 		}
 
@@ -408,16 +382,6 @@ namespace Infragistics.Web.Mvc
 			return this as TOut;
 		}
 		/// <summary>
-		/// <see cref="GridFiltering.FilterSummaryTemplate"/>
-		/// </summary>
-		/// <param name="filterSummaryTemplate"></param>
-		/// <returns></returns>
-		public TOut FilterSummaryTemplate(string filterSummaryTemplate)
-		{
-			f.FilterSummaryTemplate = filterSummaryTemplate;
-			return this as TOut;
-		}
-		/// <summary>
 		/// <see cref="GridFiltering.RenderFC"/>
 		/// </summary>
 		/// <param name="renderFC"></param>
@@ -445,28 +409,6 @@ namespace Infragistics.Web.Mvc
 		public TOut FilterLogicUrlKey(string filterLogicUrlKey)
 		{
 			f.FilterLogicUrlKey = filterLogicUrlKey;
-			return this as TOut;
-		}
-
-		/// <summary>
-		/// feature chooser text hide when mode is simple
-		/// </summary>
-		/// <param name="featureChooserTextHide"></param>
-		/// <returns></returns>
-		public TOut FeatureChooserTextHide(string featureChooserTextHide)
-		{
-			f.FeatureChooserTextHide = featureChooserTextHide;
-			return this as TOut;
-		}
-
-		/// <summary>
-		/// feature chooser text when mode is advanced
-		/// </summary>
-		/// <param name="featureChooserTextAdvancedFilter"></param>
-		/// <returns></returns>
-		public TOut FeatureChooserTextAdvancedFilter(string featureChooserTextAdvancedFilter)
-		{
-			f.FeatureChooserTextAdvancedFilter = featureChooserTextAdvancedFilter;
 			return this as TOut;
 		}
 

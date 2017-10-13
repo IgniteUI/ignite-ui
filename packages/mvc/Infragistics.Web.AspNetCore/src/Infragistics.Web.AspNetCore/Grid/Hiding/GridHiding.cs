@@ -45,6 +45,14 @@ namespace Infragistics.Web.Mvc
 
 		#region Public Properties
 		/// <summary>
+		/// a list of configurable and localized labels. 
+		/// </summary>
+		public Infragistics.Web.Mvc.Grid.Hiding.HidingLocale Locale
+		{
+			get { return GetValue<Infragistics.Web.Mvc.Grid.Hiding.HidingLocale>("locale"); }
+			set { SetValue<Infragistics.Web.Mvc.Grid.Hiding.HidingLocale>("locale", value); }
+		}
+		/// <summary>
 		/// The width in pixels of the hidden column indicator in the header.
 		/// </summary>
 		public int? HiddenColumnIndicatorHeaderWidth
@@ -90,93 +98,12 @@ namespace Infragistics.Web.Mvc
 		}
 
 		/// <summary>
-		/// The caption of the column chooser dialog.
-		/// </summary>
-		public string ColumnChooserCaptionText
-		{
-			get { return GetString("columnChooserCaptionText"); }
-			set { SetString("columnChooserCaptionText", value); }
-		}
-
-		/// <summary>
-		/// The text used in the drop down tools menu to launch the column chooser dialog.
-		/// </summary>
-		public string ColumnChooserDisplayText
-		{
-			get { return GetString("columnChooserDisplayText"); }
-			set { SetString("columnChooserDisplayText", value); }
-		}
-
-		/// <summary>
-		/// The text displayed in the tooltip of the hidden column indicator.
-		/// </summary>
-		public string HiddenColumnIndicatorTooltipText
-		{
-			get { return GetString("hiddenColumnIndicatorTooltipText"); }
-			set { SetString("hiddenColumnIndicatorTooltipText", value); }
-		}
-
-		/// <summary>
-		/// The text displayed in the dropdown for hiding/showing columns.
-		/// </summary>
-		public string ColumnHideText
-		{
-			get { return GetString("columnHideText"); }
-			set { SetString("columnHideText", value); }
-		}
-
-		/// <summary>
-		/// The text used in the column chooser to show column
-		/// </summary>
-		public string ColumnChooserShowText
-		{
-			get { return GetString("columnChooserShowText"); }
-			set { SetString("columnChooserShowText", value); }
-		}
-
-		/// <summary>
-		/// The text used in the column chooser to hide column
-		/// </summary>
-		public string ColumnChooserHideText
-		{
-			get { return GetString("columnChooserHideText"); }
-			set { SetString("columnChooserHideText", value); }
-		}
-
-		/// <summary>
 		/// Specifies on click show/hide directly to be shown/hidden columns. If columnChooserHideOnClick is false then Apply and Cancel Buttons are shown on the bottom of modal dialog. Columns are Shown/Hidden after the Apply button is clicked
 		/// </summary>
 		public bool? ColumnChooserHideOnClick
 		{
 			get { return GetBool("columnChooserHideOnClick"); }
 			set { SetBool("columnChooserHideOnClick", value); }
-		}
-
-		/// <summary>
-		/// Text label for reset button
-		/// </summary>
-		public string ColumnChooserResetButtonLabel
-		{
-			get { return GetString("columnChooserResetButtonLabel"); }
-			set { SetString("columnChooserResetButtonLabel", value); }
-		}
-
-		/// <summary>
-		/// Specifies text of button which apply changes in modal dialog
-		/// </summary>
-		public string ColumnChooserButtonApplyText
-		{
-			get { return GetString("columnChooserButtonApplyText"); }
-			set { SetString("columnChooserButtonApplyText", value); }
-		}
-
-		/// <summary>
-		/// Specifies text of button which cancel changes in modal dialog
-		/// </summary>
-		public string ColumnChooserButtonCancelText
-		{
-			get { return GetString("columnChooserButtonCancelText"); }
-			set { SetString("columnChooserButtonCancelText", value); }
 		}
 
 		/// <summary>

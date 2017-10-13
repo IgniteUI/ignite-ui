@@ -7,6 +7,7 @@ using System.IO;
 using Microsoft.Extensions.WebEncoders;
 using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Razor.TagHelpers;
+using Infragistics.Web.Mvc.Framework;
 
 #endregion
 
@@ -15,7 +16,7 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// Class describing options available for the Dialog.
     /// </summary>
-    public class DialogModel : ModelWidgetBase
+    public class DialogModel : LocalizationBaseModel
     {
         #region Constructor
         /// <summary>

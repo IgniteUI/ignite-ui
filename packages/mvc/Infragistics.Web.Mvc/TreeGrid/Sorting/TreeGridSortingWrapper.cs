@@ -21,7 +21,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TreeGridSortingWrapper FromLevel(int fromLevel)
 		{
-			this.s.FromLevel = fromLevel;
+			this.f.FromLevel = fromLevel;
 			return this;
 		}
 		/// <summary>
@@ -31,7 +31,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TreeGridSortingWrapper ToLevel(int toLevel)
 		{
-			this.s.ToLevel = toLevel;
+			this.f.ToLevel = toLevel;
 			return this;
 		}
 		#endregion //Chained methods

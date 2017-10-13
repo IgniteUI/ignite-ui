@@ -3,27 +3,18 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
     /// <summary>
     /// Wrapper for <see cref="SplitterModel" /> model
     /// </summary>
-    public class SplitterWrapper
+    public class SplitterWrapper : LocalizationBaseWrapper<SplitterModel, SplitterWrapper>
     {
         #region Members
 
         HtmlHelper _helper;
-
-        #endregion
-
-        #region Properties
-
-        /// <summary>
-        /// Gets or sets the igSplitter model.
-        /// </summary>
-        /// <value>The igSplitter model.</value>
-        public SplitterModel Model { get; set; }
 
         #endregion
 

@@ -13,6 +13,7 @@ using System.IO;
 using System.Reflection;
 using System.Runtime.Serialization.Json;
 using System.Web.Script.Serialization;
+using Infragistics.Web.Mvc.Framework;
 #endregion
 
 namespace Infragistics.Web.Mvc
@@ -20,7 +21,7 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// Class describing options available for the Combo.
     /// </summary>
-    public class ComboModel : ModelWidgetBase
+    public class ComboModel : LocalizationBaseModel
     {
         #region Constants
         private const string INDEX_KEY = "indexKey";

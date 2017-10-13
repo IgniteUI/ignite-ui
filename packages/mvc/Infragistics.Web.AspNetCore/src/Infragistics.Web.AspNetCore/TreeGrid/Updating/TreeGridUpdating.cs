@@ -4,23 +4,15 @@ namespace Infragistics.Web.Mvc
 {
     public class TreeGridUpdating : GridUpdating
     {
-        #region Public Properties
-        /// <summary>
-        /// Specifies the add child tooltip text.
-        /// </summary>
-        public string AddChildTooltip
-        {
-            get { return GetString("addChildTooltip"); }
-            set { SetString("addChildTooltip", value); }
-        }
-        /// <summary>
-        /// Specifies the label of the add child button in touch environment.
-        /// </summary>
-        public string AddChildButtonLabel
-        {
-            get { return GetString("addChildButtonLabel"); }
-            set { SetString("addChildButtonLabel", value); }
-        }
+		#region Public Properties
+		/// <summary>
+		/// Defines locale specific options of igTreeGrid
+		/// </summary>
+		public Infragistics.Web.Mvc.TreeGrid.Updating.TreeGridUpdatingLocale Locale
+		{
+			get { return GetValue<Infragistics.Web.Mvc.TreeGrid.Updating.TreeGridUpdatingLocale>("locale"); }
+			set { SetValue<Infragistics.Web.Mvc.TreeGrid.Updating.TreeGridUpdatingLocale>("locale", value); }
+		}
         /// <summary>
         /// Specifies whether to enable or disable adding children to rows.
         /// </summary>

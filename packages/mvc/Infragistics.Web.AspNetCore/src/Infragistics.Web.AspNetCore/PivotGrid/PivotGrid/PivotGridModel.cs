@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 
 using Constants = Infragistics.Web.Mvc.TagHelpers.PivotGrid.Constants.PivotGridTagHelper;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Infragistics.Web.Mvc.Framework;
 
 #endregion
 
@@ -18,7 +19,7 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// Class describing options available for the PivotGrid.
     /// </summary>
-    public class PivotGridModel : ModelWidgetBase
+    public class PivotGridModel : LocalizationBaseModel
     {
         #region Constructor
         /// <summary>

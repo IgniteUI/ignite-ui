@@ -2,7 +2,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-
+using Infragistics.Web.Mvc.Grid.GroupBy;
+using Infragistics.Web.Mvc.Framework;
 #endregion // usings
 
 namespace Infragistics.Web.Mvc
@@ -11,12 +12,8 @@ namespace Infragistics.Web.Mvc
 	/// <summary>
 	/// wrapper around the GridGroupBy class
 	/// </summary>
-	public class GridGroupByWrapper
+	public class GridGroupByWrapper : LocalizationFeatureWrapper<GridGroupBy, GridGroupByWrapper>
 	{
-		#region Members
-		private GridGroupBy groupBy = new GridGroupBy();
-		#endregion //Members
-
 		#region Reference to the GridGroupBy object
 		/// <summary>
 		/// <see cref="GridGroupBy"/>
@@ -25,12 +22,26 @@ namespace Infragistics.Web.Mvc
 		{
 			get
 			{
-				return this.groupBy;
+				return this.f;
 			}
 		}
 		#endregion //Reference to the GridPaging object
 
 		#region Chained Methods
+		#region Locale
+		/// <summary>
+		/// Summaries locale settings
+		/// </summary>
+		/// <param name="builder"></param>
+		/// <returns></returns>
+		public GridGroupByWrapper Locale(Action<GroupByLocaleBuilder<GroupByLocale>> builder)
+		{
+			var b = new GroupByLocaleBuilder<GroupByLocale>();
+			builder(b);
+			this.f.Locale = b.Locale;
+			return this;
+		}
+		#endregion
 		#region ColumnSettings
 		/// <summary>
 		/// sorting column settings 
@@ -41,7 +52,7 @@ namespace Infragistics.Web.Mvc
 		{
 			var b = new GroupByColumnSettingBuilder<GroupByColumnSetting>();
 			builder(b);
-			this.groupBy.ColumnSettings = b.Settings;
+			this.f.ColumnSettings = b.Settings;
 			return this;
 		}
 		#endregion ColumnSettings
@@ -54,7 +65,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper InitialExpand(bool? initialExpand)
 		{
-			groupBy.InitialExpand = initialExpand;
+			this.f.InitialExpand = initialExpand;
 			return this;
 		}
 		#endregion // InitialExpand
@@ -67,7 +78,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper Inherit(bool? inherit)
 		{
-			groupBy.Inherit = inherit;
+			this.f.Inherit = inherit;
 			return this;
 		}
 		#endregion //Inherit
@@ -75,26 +86,26 @@ namespace Infragistics.Web.Mvc
 		#region Type
 		/// <summary>
 		/// operation Type 
-		/// <see cref="GridGroupBy.Type"/>
+		/// <see cref="Gridthis.f.Type"/>
 		/// </summary>
 		/// <param name="Type"></param>
 		/// <returns></returns>
 		public GridGroupByWrapper Type(OpType Type)
 		{
-			groupBy.Type = Type;
+			this.f.Type = Type;
 			return this;
 		}
 		#endregion // Type
 
 		#region PagingMode
 		/// <summary>
-		/// <see cref="GridGroupBy.PagingMode"/>
+		/// <see cref="Gridthis.f.PagingMode"/>
 		/// </summary>
 		/// <param name="pagingMode"></param>
 		/// <returns></returns>
 		public GridGroupByWrapper PagingMode(GroupByPagingMode pagingMode)
 		{
-			groupBy.PagingMode = pagingMode;
+			this.f.PagingMode = pagingMode;
 			return this;
 		}
 		#endregion // PagingMode
@@ -107,7 +118,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper GroupedRowTextTemplate(string groupedRowTextTEmplate)
 		{
-			groupBy.GroupedRowTextTemplate = groupedRowTextTEmplate;
+			this.f.GroupedRowTextTemplate = groupedRowTextTEmplate;
 			return this;
 		}
 		#endregion // Template
@@ -120,7 +131,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper EmptyGroupByAreaContent(string emptyGroupByAreaContent)
 		{
-			groupBy.EmptyGroupByAreaContent = emptyGroupByAreaContent;
+			this.f.EmptyGroupByAreaContent = emptyGroupByAreaContent;
 			return this;
 		}
 		#endregion // EmptyGroupByAreaContent
@@ -133,7 +144,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper ResultResponseKey(string resultResponseKey)
 		{
-			groupBy.ResultResponseKey = resultResponseKey;
+			this.f.ResultResponseKey = resultResponseKey;
 			return this;
 		}
 		#endregion // ResultResponseKey
@@ -146,7 +157,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper ExpansionIndicatorVisibility(bool? expansionIndicatorVisibility)
 		{
-			groupBy.ExpansionIndicatorVisibility = expansionIndicatorVisibility;
+			this.f.ExpansionIndicatorVisibility = expansionIndicatorVisibility;
 			return this;
 		}
 		#endregion // ExpansionIndicatorVisibility
@@ -159,7 +170,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper GroupByAreaVisibility(GroupAreaVisibility? groupByAreaVisibility)
 		{
-			groupBy.GroupByAreaVisibility = groupByAreaVisibility;
+			this.f.GroupByAreaVisibility = groupByAreaVisibility;
 			return this;
 		}
 		#endregion // GroupByAreaVisibility
@@ -172,49 +183,10 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper GroupByLabelWidth(string groupByLabelWidth)
 		{
-			groupBy.GroupByLabelWidth = groupByLabelWidth;
+			this.f.GroupByLabelWidth = groupByLabelWidth;
 			return this;
 		}
 		#endregion // GroupByLabelWidth
-
-		#region ExpandTooltip
-		/// <summary>
-		/// expand tooltip for groups expansion indicator
-		/// </summary>
-		/// <param name="tooltip"></param>
-		/// <returns></returns>
-		public GridGroupByWrapper ExpandTooltip(string tooltip)
-		{
-			groupBy.ExpandTooltip = tooltip;
-			return this;
-		}
-		#endregion // ExpandTooltip
-
-		#region CollapseTooltip
-		/// <summary>
-		/// collapse tooltip for groups expansion indicator
-		/// </summary>
-		/// <param name="tooltip"></param>
-		/// <returns></returns>
-		public GridGroupByWrapper CollapseTooltip(string tooltip)
-		{
-			groupBy.CollapseTooltip = tooltip;
-			return this;
-		}
-		#endregion // CollapseTooltip 
-
-		#region RemoveButtonTooltip
-		/// <summary>
-		/// remove button tooltip for grouped column labels
-		/// </summary>
-		/// <param name="tooltip"></param>
-		/// <returns></returns>
-		public GridGroupByWrapper RemoveButtonTooltip(string tooltip)
-		{
-			groupBy.RemoveButtonTooltip = tooltip;
-			return this;
-		}
-		#endregion //RemoveButtonTooltip
 
 		#region GroupByUrlKey
 		/// <summary>
@@ -224,7 +196,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper GroupByUrlKey(string urlKey)
 		{
-			groupBy.GroupByUrlKey = urlKey;
+			this.f.GroupByUrlKey = urlKey;
 			return this;
 		}
 		#endregion //GroupByUrlKey
@@ -237,7 +209,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper GroupByUrlKeyAscValue(string ascValue)
 		{
-			groupBy.GroupByUrlKeyAscValue = ascValue;
+			this.f.GroupByUrlKeyAscValue = ascValue;
 			return this;
 		}
 		#endregion //GroupByUrlKeyAscValue
@@ -250,7 +222,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper GroupByUrlKeyDescValue(string descValue)
 		{
-			groupBy.GroupByUrlKeyDescValue = descValue;
+			this.f.GroupByUrlKeyDescValue = descValue;
 			return this;
 		}
 		#endregion //GroupByUrlKeyDescValue
@@ -263,7 +235,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper LabelDragHelperOpacity(double? labelDragHelperOpacity)
 		{
-			groupBy.LabelDragHelperOpacity = labelDragHelperOpacity;
+			this.f.LabelDragHelperOpacity = labelDragHelperOpacity;
 			return this;
 		}
 		#endregion // LabelDragHelperOpacity
@@ -276,7 +248,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper Indentation(int? indentation)
 		{
-			groupBy.Indentation = indentation;
+			this.f.Indentation = indentation;
 			return this;
 		}
 		#endregion // Indentation
@@ -289,7 +261,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper DefaultSortingDirection(string defaultSortingDirection)
 		{
-			groupBy.DefaultSortingDirection = defaultSortingDirection;
+			this.f.DefaultSortingDirection = defaultSortingDirection;
 			return this;
 		}
 		#endregion
@@ -302,7 +274,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper SummarySettings(GroupBySummarySettings settings)
 		{
-			groupBy.SummarySettings = settings;
+			this.f.SummarySettings = settings;
 			return this;
 		}
 		#endregion // SummarySettings
@@ -316,7 +288,7 @@ namespace Infragistics.Web.Mvc
 		public GridGroupByWrapper GroupSummaries(bool enable)
 		{
             var gs = new GroupByGroupSummaries(enable);
-			groupBy.GroupSummaries = gs;
+			this.f.GroupSummaries = gs;
 			return this;
 		}
 
@@ -331,7 +303,7 @@ namespace Infragistics.Web.Mvc
 			builder(b);
 
             var gs = new GroupByGroupSummaries(b.GroupSummaries);
-			groupBy.GroupSummaries = gs;
+			this.f.GroupSummaries = gs;
 			return this;
 		}
 		#endregion // GroupSummaries
@@ -344,7 +316,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper GroupSummariesPosition(GroupSummariesPositionMode? groupSummariesPosition)
 		{
-			groupBy.GroupSummariesPosition = groupSummariesPosition;
+			this.f.GroupSummariesPosition = groupSummariesPosition;
 			return this;
 		}
 		#endregion // GroupByAreaVisibility
@@ -357,7 +329,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper FeatureChooserText(string featureChooserText)
 		{
-			groupBy.FeatureChooserText = featureChooserText;
+			this.f.FeatureChooserText = featureChooserText;
 			return this;
 		}
 		#endregion
@@ -371,7 +343,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper FeatureChooserTextHide(string featureChooserTextHide)
 		{
-			groupBy.FeatureChooserTextHide = featureChooserTextHide;
+			this.f.FeatureChooserTextHide = featureChooserTextHide;
 			return this;
 		}
 		#endregion
@@ -384,124 +356,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper ModalDialogGroupByOnClick(bool? modalDialogGroupByOnClick)
 		{
-			groupBy.ModalDialogGroupByOnClick = modalDialogGroupByOnClick;
-			return this;
-		}
-		#endregion
-
-		#region ModalDialogGroupByButtonText
-		/// <summary>
-		/// modal dialog group by button text
-		/// </summary>
-		/// <param name="modalDialogGroupByButtonText"></param>
-		/// <returns></returns>
-		public GridGroupByWrapper ModalDialogGroupByButtonText(string modalDialogGroupByButtonText)
-		{
-			groupBy.ModalDialogGroupByButtonText = modalDialogGroupByButtonText;
-			return this;
-		}
-		#endregion
-
-		#region ModalDialogCaptionButtonDesc
-		/// <summary>
-		/// modal dialog caption button desc
-		/// </summary>
-		/// <param name="modalDialogCaptionButtonDesc"></param>
-		/// <returns></returns>
-		public GridGroupByWrapper ModalDialogCaptionButtonDesc(string modalDialogCaptionButtonDesc)
-		{
-			groupBy.ModalDialogCaptionButtonDesc = modalDialogCaptionButtonDesc;
-			return this;
-		}
-		#endregion
-
-		#region ModalDialogCaptionButtonAsc
-		/// <summary>
-		/// modal dialog caption button asc
-		/// </summary>
-		/// <param name="modalDialogCaptionButtonAsc"></param>
-		/// <returns></returns>
-		public GridGroupByWrapper ModalDialogCaptionButtonAsc(string modalDialogCaptionButtonAsc)
-		{
-			groupBy.ModalDialogCaptionButtonAsc = modalDialogCaptionButtonAsc;
-			return this;
-		}
-		#endregion
-
-		#region ModalDialogCaptionButtonUngroup
-		/// <summary>
-		/// modal dialog caption dialog button ungroup
-		/// </summary>
-		/// <param name="modalDialogCaptionButtonUngroup"></param>
-		/// <returns></returns>
-		public GridGroupByWrapper ModalDialogCaptionButtonUngroup(string modalDialogCaptionButtonUngroup)
-		{
-			groupBy.ModalDialogCaptionButtonUngroup = modalDialogCaptionButtonUngroup;
-			return this;
-		}
-		#endregion
-
-		#region ModalDialogCaptionText
-		/// <summary>
-		/// modal dialog caption text
-		/// </summary>
-		/// <param name="modalDialogCaptionText"></param>
-		/// <returns></returns>
-		public GridGroupByWrapper ModalDialogCaptionText(string modalDialogCaptionText)
-		{
-			groupBy.ModalDialogCaptionText = modalDialogCaptionText;
-			return this;
-		}
-		#endregion
-
-		#region ModalDialogDropDownLabel
-		/// <summary>
-		/// modal dialog dropdown label
-		/// </summary>
-		/// <param name="modalDialogDropDownLabel"></param>
-		/// <returns></returns>
-		public GridGroupByWrapper ModalDialogDropDownLabel(string modalDialogDropDownLabel)
-		{
-			groupBy.ModalDialogDropDownLabel = modalDialogDropDownLabel;
-			return this;
-		}
-		#endregion
-
-		#region ModalDialogRootLevelHierarchicalGrid
-		/// <summary>
-		/// modal dialog text for root level of hierarchical layout grid
-		/// </summary>
-		/// <param name="modalDialogRootLevelHierarchicalGrid"></param>
-		/// <returns></returns>
-		public GridGroupByWrapper ModalDialogRootLevelHierarchicalGrid(string modalDialogRootLevelHierarchicalGrid)
-		{
-			groupBy.ModalDialogRootLevelHierarchicalGrid = modalDialogRootLevelHierarchicalGrid;
-			return this;
-		}
-		#endregion
-
-		#region ModalDialogDropDownButtonCaption
-		/// <summary>
-		/// modal dialog drop down button caption
-		/// </summary>
-		/// <param name="modalDialogDropDownButtonCaption"></param>
-		/// <returns></returns>
-		public GridGroupByWrapper ModalDialogDropDownButtonCaption(string modalDialogDropDownButtonCaption)
-		{
-			groupBy.ModalDialogDropDownButtonCaption = modalDialogDropDownButtonCaption;
-			return this;
-		}
-		#endregion
-
-		#region ModalDialogClearAllButtonLabel
-		/// <summary>
-		/// modal dialog clear all button caption
-		/// </summary>
-		/// <param name="modalDialogClearAllButtonLabel"></param>
-		/// <returns></returns>
-		public GridGroupByWrapper ModalDialogClearAllButtonLabel(string modalDialogClearAllButtonLabel)
-		{
-			groupBy.ModalDialogClearAllButtonLabel = modalDialogClearAllButtonLabel;
+			this.f.ModalDialogGroupByOnClick = modalDialogGroupByOnClick;
 			return this;
 		}
 		#endregion
@@ -513,22 +368,9 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper ModalDialogAnimationDuration(int modalDialogAnimationDuration)
 		{
-			groupBy.ModalDialogAnimationDuration = modalDialogAnimationDuration;
+			this.f.ModalDialogAnimationDuration = modalDialogAnimationDuration;
 			return this;
 		}
-
-		#region EmptyGroupByAreaContentSelectColumnsCaption
-		/// <summary>
-		/// drop down groupby area label of link for showing modal dialog
-		/// </summary>
-		/// <param name="emptyGroupByAreaContentSelectColumnsCaption"></param>
-		/// <returns></returns>
-		public GridGroupByWrapper EmptyGroupByAreaContentSelectColumnsCaption(string emptyGroupByAreaContentSelectColumnsCaption)
-		{
-			groupBy.EmptyGroupByAreaContentSelectColumnsCaption = emptyGroupByAreaContentSelectColumnsCaption;
-			return this;
-		}
-		#endregion
 
 		#region EmptyGroupByAreaContentSelectColumns
 		/// <summary>
@@ -538,7 +380,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper EmptyGroupByAreaContentSelectColumns(string emptyGroupByAreaContentSelectColumns)
 		{
-			groupBy.EmptyGroupByAreaContentSelectColumns = emptyGroupByAreaContentSelectColumns;
+			this.f.EmptyGroupByAreaContentSelectColumns = emptyGroupByAreaContentSelectColumns;
 			return this;
 		}
 		#endregion
@@ -551,7 +393,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper ModalDialogDropDownWidth(string modalDialogDropDownWidth)
 		{
-			groupBy.ModalDialogDropDownWidth = modalDialogDropDownWidth;
+			this.f.ModalDialogDropDownWidth = modalDialogDropDownWidth;
 			return this;
 		}
 		#endregion
@@ -564,7 +406,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper ModalDialogDropDownAreaWidth(string modalDialogDropDownAreaWidth)
 		{
-			groupBy.ModalDialogDropDownAreaWidth = modalDialogDropDownAreaWidth;
+			this.f.ModalDialogDropDownAreaWidth = modalDialogDropDownAreaWidth;
 			return this;
 		}
 		#endregion
@@ -577,7 +419,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper ModalDialogWidth(string modalDialogWidth)
 		{
-			groupBy.ModalDialogWidth = modalDialogWidth;
+			this.f.ModalDialogWidth = modalDialogWidth;
 			return this;
 		}
 		#endregion
@@ -590,32 +432,10 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper ModalDialogHeight(string modalDialogHeight)
 		{
-			groupBy.ModalDialogHeight = modalDialogHeight;
+			this.f.ModalDialogHeight = modalDialogHeight;
 			return this;
 		}
 		#endregion
-
-		/// <summary>
-		/// modal dialog button apply text
-		/// </summary>
-		/// <param name="modalDialogButtonApplyText"></param>
-		/// <returns></returns>
-		public GridGroupByWrapper ModalDialogButtonApplyText(string modalDialogButtonApplyText)
-		{
-			groupBy.ModalDialogButtonApplyText = modalDialogButtonApplyText;
-			return this;
-		}
-
-		/// <summary>
-		/// modal dialog button cancel text
-		/// </summary>
-		/// <param name="modalDialogButtonCancelText"></param>
-		/// <returns></returns>
-		public GridGroupByWrapper ModalDialogButtonCancelText(string modalDialogButtonCancelText)
-		{
-			groupBy.ModalDialogButtonCancelText = modalDialogButtonCancelText;
-			return this;
-		}
 
 		/// <summary>
 		/// Format grouped column using the formatter set in igGrid.columns[i].formatter or igGrid format
@@ -624,7 +444,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper UseGridColumnFormatter(bool? useGridColumnFormatter)
 		{
-			groupBy.UseGridColumnFormatter = useGridColumnFormatter;
+			this.f.UseGridColumnFormatter = useGridColumnFormatter;
 			return this;
 		}
 		/// <summary>
@@ -634,7 +454,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper Persist(bool? persist)
 		{
-			groupBy.Persist = persist;
+			this.f.Persist = persist;
 			return this;
 		}
 		/// <summary>
@@ -644,17 +464,17 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper GroupByDialogContainment(string groupByDialogContainment)
 		{
-			groupBy.GroupByDialogContainment = groupByDialogContainment;
+			this.f.GroupByDialogContainment = groupByDialogContainment;
 			return this;
 		}
 		/// <summary>
-		/// <see cref="GridGroupBy.DialogWidget"/>
+		/// <see cref="Gridthis.f.DialogWidget"/>
 		/// </summary>
 		/// <param name="dialogWidget"></param>
 		/// <returns></returns>
 		public GridGroupByWrapper DialogWidget(string dialogWidget)
 		{
-			groupBy.DialogWidget = dialogWidget;
+			this.f.DialogWidget = dialogWidget;
 			return this;
 		}
 		/// <summary>
@@ -664,7 +484,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridGroupByWrapper ClientEvents(Dictionary<string, string> clientEvents)
 		{
-			groupBy.ClientEvents = clientEvents;
+			this.f.ClientEvents = clientEvents;
 			return this;
 		}
 		/// <summary>
@@ -675,7 +495,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns>self</returns>
 		public GridGroupByWrapper AddClientEvent(string eventName, string eventHandler)
 		{
-			groupBy.AddClientEvent(eventName, eventHandler);
+			this.f.AddClientEvent(eventName, eventHandler);
 			return this;
 		}
 		#endregion

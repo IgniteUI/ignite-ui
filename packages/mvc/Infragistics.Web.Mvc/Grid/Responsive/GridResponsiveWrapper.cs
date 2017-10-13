@@ -1,4 +1,5 @@
 ﻿#region usings
+using Infragistics.Web.Mvc.Framework;
 using System;
 using System.Collections.Generic;
 #endregion //usings
@@ -9,12 +10,8 @@ namespace Infragistics.Web.Mvc
 	/// <summary>
 	/// Wrapper around the grid responsive object
 	/// </summary>
-	public class GridResponsiveWrapper
+    public class GridResponsiveWrapper : LocalizationFeatureWrapper<GridResponsive, GridResponsiveWrapper>
 	{
-		#region Members
-		private GridResponsive r = new GridResponsive();
-		#endregion //Members
-
 		#region Chained Methods
 		/// <summary>
 		/// <see cref="Infragistics.Web.Mvc.GridResponsive.ColumnSettings"/>
@@ -25,7 +22,7 @@ namespace Infragistics.Web.Mvc
 		{
 			var b = new ResponsiveColumnSettingBuilder<ResponsiveColumnSetting>();
 			builder(b);
-			this.r.ColumnSettings = b.Settings;
+			this.f.ColumnSettings = b.Settings;
 			return this;
 		}
 
@@ -36,7 +33,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridResponsiveWrapper ReactOnContainerWidthChanges(bool? react)
 		{
-			r.ReactOnContainerWidthChanges = react;
+            this.f.ReactOnContainerWidthChanges = react;
 			return this;
 		}
 
@@ -47,7 +44,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridResponsiveWrapper ForceResponsiveGridWidth(bool? responsiveGridWidth)
 		{
-			r.ForceResponsiveGridWidth = responsiveGridWidth;
+            this.f.ForceResponsiveGridWidth = responsiveGridWidth;
 			return this;
 		}
 
@@ -58,7 +55,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridResponsiveWrapper ResponsiveSensitivity(int? sensitivity)
 		{
-			r.ResponsiveSensitivity = sensitivity;
+            this.f.ResponsiveSensitivity = sensitivity;
 			return this;
 		}
 
@@ -71,7 +68,7 @@ namespace Infragistics.Web.Mvc
 		{
 			var b = new ResponsiveSettingWrapper();
 			config(b);
-			this.r.ResponsiveModes = b.ResponsiveSetting;
+			this.f.ResponsiveModes = b.ResponsiveSetting;
 			return this;
 		}
 
@@ -82,7 +79,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridResponsiveWrapper EnableVerticalRendering(bool? enable)
 		{
-			r.EnableVerticalRendering = enable;
+            this.f.EnableVerticalRendering = enable;
 			return this;
 		}
 
@@ -93,7 +90,7 @@ namespace Infragistics.Web.Mvc
 		{
 			var t = new ResponsiveSettingWrapper();
 			template(t);
-			this.r.SingleColumnTemplate = t.ResponsiveSetting;
+			this.f.SingleColumnTemplate = t.ResponsiveSetting;
 			return this;
 		}
 
@@ -104,7 +101,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridResponsiveWrapper WindowWidthToRenderVertically(string width)
 		{
-			r.WindowWidthToRenderVertically = width;
+            this.f.WindowWidthToRenderVertically = width;
 			return this;
 		}
 
@@ -115,7 +112,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridResponsiveWrapper PropertiesColumnWidth(string width)
 		{
-			r.PropertiesColumnWidth = width;
+            this.f.PropertiesColumnWidth = width;
 			return this;
 		}
 
@@ -126,7 +123,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridResponsiveWrapper ValuesColumnWidth(string width)
 		{
-			r.ValuesColumnWidth = width;
+            this.f.ValuesColumnWidth = width;
 			return this;
 		}
 
@@ -139,7 +136,7 @@ namespace Infragistics.Web.Mvc
 		{
 			var b = new ColumnWidthsWrapper();
 			config(b);
-			this.r.AllowedColumnWidthPerType = b.ColumnWidths;
+            this.f.AllowedColumnWidthPerType = b.ColumnWidths;
 			return this;
 		}
 
@@ -150,7 +147,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridResponsiveWrapper ClientEvents(Dictionary<string, string> clientEvents)
 		{
-			r.ClientEvents = clientEvents;
+            this.f.ClientEvents = clientEvents;
 			return this;
 		}
 
@@ -162,7 +159,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridResponsiveWrapper AddClientEvent(string eventName, string eventHandler)
 		{
-			r.AddClientEvent(eventName, eventHandler);
+            this.f.AddClientEvent(eventName, eventHandler);
 			return this;
 		}
 		#endregion //Chained Methods
@@ -175,7 +172,7 @@ namespace Infragistics.Web.Mvc
 		{
 			get
 			{
-				return this.r;
+				return this.f;
 			}
 		}
 		#endregion Reference to GridResponsive
@@ -187,7 +184,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridResponsiveWrapper Inherit(bool? inherit)
 		{
-			r.Inherit = inherit;
+            this.f.Inherit = inherit;
 			return this;
 		}
 	}

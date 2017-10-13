@@ -1,4 +1,5 @@
 ﻿#region usings
+using Infragistics.Web.Mvc.TreeGrid.Filtering;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +15,18 @@ namespace Infragistics.Web.Mvc
 	public class TreeGridFilteringWrapper : BaseGridFilteringWrapper<TreeGridFiltering, TreeGridFilteringWrapper>
 	{
 		#region Chained methods
-
+        /// <summary>
+        /// locale settings 
+        /// </summary>
+        /// <param name="builder"></param>
+        /// <returns></returns>
+        public TreeGridFilteringWrapper Locale(Action<TreeGridFilteringLocaleBuilder<TreeGridFilteringLocale>> builder)
+        {
+            var b = new TreeGridFilteringLocaleBuilder<TreeGridFilteringLocale>();
+            builder(b);
+            this.f.Locale = b.Locale;
+            return this;
+        }
 		/// <summary>
 		/// specifies from which data bound level to be applied filtering - 0 is the first level
 		/// </summary>
@@ -53,16 +65,6 @@ namespace Infragistics.Web.Mvc
 		public TreeGridFilteringWrapper MatchFiltering(string matchFiltering)
 		{
 			this.f.MatchFiltering = matchFiltering;
-			return this;
-		}
-		/// <summary>
-		/// Template that is used when filtering is applied and paging is enabled and user goes to another page. It takes precedence over the pagerRecordsLabelTemplate(option from igTreeGridPaging). If it is set to null then it is taken option from igTreeGridPaging.
-		/// </summary>
-		/// <param name="filterSummaryInPagerTemplate">The filter summary in pager template.</param>
-		/// <returns></returns>
-		public TreeGridFilteringWrapper FilterSummaryInPagerTemplate(string filterSummaryInPagerTemplate)
-		{
-			this.f.FilterSummaryInPagerTemplate = filterSummaryInPagerTemplate;
 			return this;
 		}
 		#endregion //Chained methods

@@ -45,6 +45,14 @@ namespace Infragistics.Web.Mvc
 
 		#region Public Properties
 		/// <summary>
+		/// a list of configurable and localized options. 
+		/// </summary>
+		public Infragistics.Web.Mvc.Grid.ColumnMoving.ColumnMovingLocale Locale
+		{
+			get { return GetValue<Infragistics.Web.Mvc.Grid.ColumnMoving.ColumnMovingLocale>("locale"); }
+			set { SetValue<Infragistics.Web.Mvc.Grid.ColumnMoving.ColumnMovingLocale>("locale", value); }
+		}
+		/// <summary>
 		/// Specify the drag-and-drop mode for the feature
 		/// </summary>
 		public MovingMode? Mode

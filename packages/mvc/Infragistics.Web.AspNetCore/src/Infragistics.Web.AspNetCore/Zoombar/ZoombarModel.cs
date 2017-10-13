@@ -4,19 +4,20 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Infragistics.Web.Mvc.Framework;
 
 #endregion //usings
 
 namespace Infragistics.Web.Mvc
 {
-    #region ZoombarModel
-    /// <summary>
-    /// Model containing the options for the igZoombar widget
-    /// </summary>
+	#region ZoombarModel
+	/// <summary>
+	/// Model containing the options for the igZoombar widget
+	/// </summary>
 #if DNX4
     [Serializable]
 #endif
-    public class ZoombarModel : ModelWidgetBase
+	public class ZoombarModel : LocalizationBaseModel
     {
         #region Contructors
         /// <summary>

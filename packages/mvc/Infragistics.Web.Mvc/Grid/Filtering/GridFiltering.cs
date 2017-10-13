@@ -63,6 +63,14 @@ namespace Infragistics.Web.Mvc
 
         #region Public Properties
         /// <summary>
+        /// a list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns. 
+        /// </summary>
+        public Infragistics.Web.Mvc.Grid.Filtering.FilteringLocale Locale
+        {
+            get { return GetValue<Infragistics.Web.Mvc.Grid.Filtering.FilteringLocale>("locale"); }
+            set { SetValue<Infragistics.Web.Mvc.Grid.Filtering.FilteringLocale>("locale", value); }
+        }
+        /// <summary>
         /// a list of column settings that define custom filtering options per column 
         /// </summary>
         public List<ColumnFilteringSetting> ColumnSettings 
@@ -70,15 +78,6 @@ namespace Infragistics.Web.Mvc
             get { return GetIEnumerable<List<ColumnFilteringSetting>>("columnSettings"); }
             set { SetIEnumerable("columnSettings", value); }
         }
-        /// <summary>
-        /// A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns.
-        /// </summary>
-        public Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLabels Labels
-        {
-            get { return GetValue<Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLabels>("labels"); }
-            set { SetValue<Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLabels>("labels", value); }
-        }
-
         /// <summary>
         /// url key for the filter feature to encode in the request
         /// </summary>
@@ -227,15 +226,6 @@ namespace Infragistics.Web.Mvc
             set { SetString("filterButtonLocation", value == null ? null : value.ToString().ToLower()); }
         }
         /// <summary>
-        /// tooltip template for the filter cell - saying which filter is currently applied 
-        /// </summary>
-        public string TooltipTemplate 
-        {
-            get { return GetString("tooltipTemplate"); }
-            set { SetString("tooltipTemplate", value); }
-        }
-
-        /// <summary>
         /// shows or hides empty/notEmpty conditions in the filter dropdowns / advanced dialog dropdowns 
         /// </summary>
         public bool? ShowEmptyConditions
@@ -250,30 +240,6 @@ namespace Infragistics.Web.Mvc
         {
             get { return GetBool("showNullConditions"); }
             set { SetBool("showNullConditions", value); }
-        }
-        /// <summary>
-        /// Feature chooser text when filter is shown and filter mode is simple
-        /// </summary>
-        public string FeatureChooserText
-        {
-            get { return GetString("featureChooserText"); }
-            set { SetString("featureChooserText", value); }
-        }
-        /// <summary>
-        /// Feature chooser text when filter is hidden and filter mode is simple
-        /// </summary>
-        public string FeatureChooserTextHide
-        {
-            get { return GetString("featureChooserTextHide"); }
-            set { SetString("featureChooserTextHide", value); }
-        }
-        /// <summary>
-        /// Feature chooser text when filter mode is advanced
-        /// </summary>
-        public string FeatureChooserTextAdvancedFilter
-        {
-            get { return GetString("featureChooserTextAdvancedFilter"); }
-            set { SetString("featureChooserTextAdvancedFilter", value); }
         }
         /// <summary>
         /// used for Advanced Filtering - this is the dialog that appears when a custom filter is configured
@@ -371,14 +337,6 @@ namespace Infragistics.Web.Mvc
             
             get { return GetBool("filterSummaryAlwaysVisible"); }
             set { SetBool("filterSummaryAlwaysVisible", value); }
-        }
-        /// <summary>
-        /// Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'
-        /// </summary>
-        public string FilterSummaryTemplate
-        {
-            get { return GetString("filterSummaryTemplate"); }
-            set { SetString("filterSummaryTemplate", value); }
         }
         /// <summary>
         /// Render in feature chooser. Feature chooser is dialog which lists all the enabled features (like Sorting, Filtering, Hiding etc.) of igGrid.

@@ -5,27 +5,18 @@ using System.Linq;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Html;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
     /// <summary>
     /// Wrapper for <see cref="SplitterModel" /> model
     /// </summary>
-    public class SplitterWrapper
-    {
+    public class SplitterWrapper : LocalizationBaseWrapper<SplitterModel, SplitterWrapper>
+	{
         #region Members
 
         IHtmlHelper _helper;
-
-        #endregion
-
-        #region Properties
-
-        /// <summary>
-        /// Gets or sets the igSplitter model.
-        /// </summary>
-        /// <value>The igSplitter model.</value>
-        public SplitterModel Model { get; set; }
 
         #endregion
 

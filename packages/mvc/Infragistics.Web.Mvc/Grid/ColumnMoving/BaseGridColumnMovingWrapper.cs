@@ -1,22 +1,32 @@
-﻿using System;
+﻿using Infragistics.Web.Mvc.Grid.ColumnMoving;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
 	/// <summary>
 	/// wrapper around the grid ColumnMoving object
 	/// </summary>
-	public abstract class BaseGridColumnMovingWrapper<T, TOut>
+	public abstract class BaseGridColumnMovingWrapper<T, TOut> : LocalizationFeatureWrapper<T, TOut>
 		where T : GridColumnMoving, new()
 		where TOut : BaseGridColumnMovingWrapper<T, TOut>
 	{
-		#region Members
-		internal T s = new T();
-		#endregion //Members
-
 		#region Chained Methods
+        /// <summary>
+        /// Column moving locale settings 
+        /// </summary>
+        /// <param name="builder"></param>
+        /// <returns></returns>
+        public TOut Locale(Action<ColumnMovingLocaleBuilder<ColumnMovingLocale>> builder)
+        {
+            var b = new ColumnMovingLocaleBuilder<ColumnMovingLocale>();
+            builder(b);
+            this.f.Locale = b.Locale;
+            return this as TOut;
+        }
 		/// <summary>
 		/// <see cref="GridColumnMoving.ColumnSettings"/>
 		/// </summary>
@@ -26,7 +36,7 @@ namespace Infragistics.Web.Mvc
 		{
 			var b = new ColumnMovingSettingBuilder<ColumnMovingSetting>();
 			builder(b);
-			this.s.ColumnSettings = b.Settings;
+			this.f.ColumnSettings = b.Settings;
 			return this as TOut;
 		}
 
@@ -37,7 +47,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut Mode(MovingMode? mode)
 		{
-			s.Mode = mode;
+			this.f.Mode = mode;
 			return this as TOut;
 		}
 
@@ -48,7 +58,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut MoveType(MovingType? type)
 		{
-			s.MoveType = type;
+            this.f.MoveType = type;
 			return this as TOut;
 		}
 
@@ -59,7 +69,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut AddMovingDropdown(bool? addDropdown)
 		{
-			s.AddMovingDropdown = addDropdown;
+            this.f.AddMovingDropdown = addDropdown;
 			return this as TOut;
 		}
 
@@ -70,7 +80,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut MovingDialogWidth(string dialogWidth)
 		{
-			s.MovingDialogWidth = dialogWidth;
+            this.f.MovingDialogWidth = dialogWidth;
 			return this as TOut;
 		}
 
@@ -81,7 +91,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut MovingDialogHeight(string dialogHeight)
 		{
-			s.MovingDialogHeight = dialogHeight;
+            this.f.MovingDialogHeight = dialogHeight;
 			return this as TOut;
 		}
 
@@ -92,7 +102,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut MovingDialogAnimationDuration(int? animationDuration)
 		{
-			s.MovingDialogAnimationDuration = animationDuration;
+            this.f.MovingDialogAnimationDuration = animationDuration;
 			return this as TOut;
 		}
 
@@ -103,7 +113,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut MovingAcceptanceTolerance(int? tolerance)
 		{
-			s.MovingAcceptanceTolerance = tolerance;
+            this.f.MovingAcceptanceTolerance = tolerance;
 			return this as TOut;
 		}
 
@@ -114,7 +124,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut MovingScrollTolerance(int? tolerance)
 		{
-			s.MovingScrollTolerance = tolerance;
+            this.f.MovingScrollTolerance = tolerance;
 			return this as TOut;
 		}
 
@@ -125,7 +135,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ScrollSpeedMultiplier(double? multiplier)
 		{
-			s.ScrollSpeedMultiplier = multiplier;
+            this.f.ScrollSpeedMultiplier = multiplier;
 			return this as TOut;
 		}
 
@@ -136,7 +146,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ScrollDelta(int? delta)
 		{
-			s.ScrollDelta = delta;
+            this.f.ScrollDelta = delta;
 			return this as TOut;
 		}
 
@@ -147,7 +157,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut HideHeaderContentsDuringDrag(bool? hide)
 		{
-			s.HideHeaderContentsDuringDrag = hide;
+            this.f.HideHeaderContentsDuringDrag = hide;
 			return this as TOut;
 		}
 
@@ -158,62 +168,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut DragHelperOpacity(double? opacity)
 		{
-			s.DragHelperOpacity = opacity;
-			return this as TOut;
-		}
-
-		/// <summary>
-		/// <see cref="GridColumnMoving.MovingDialogCaptionButtonDesc"/>
-		/// </summary>
-		/// <param name="buttonDesc"></param>
-		/// <returns></returns>
-		public TOut MovingDialogCaptionButtonDesc(string buttonDesc)
-		{
-			s.MovingDialogCaptionButtonDesc = buttonDesc;
-			return this as TOut;
-		}
-
-		/// <summary>
-		/// <see cref="GridColumnMoving.MovingDialogCaptionButtonAsc"/>
-		/// </summary>
-		/// <param name="buttonAsc"></param>
-		/// <returns></returns>
-		public TOut MovingDialogCaptionButtonAsc(string buttonAsc)
-		{
-			s.MovingDialogCaptionButtonAsc = buttonAsc;
-			return this as TOut;
-		}
-
-		/// <summary>
-		/// <see cref="GridColumnMoving.MovingDialogCaptionText"/>
-		/// </summary>
-		/// <param name="captionText"></param>
-		/// <returns></returns>
-		public TOut MovingDialogCaptionText(string captionText)
-		{
-			s.MovingDialogCaptionText = captionText;
-			return this as TOut;
-		}
-
-		/// <summary>
-		/// <see cref="GridColumnMoving.MovingDialogDisplayText"/>
-		/// </summary>
-		/// <param name="displayText"></param>
-		/// <returns></returns>
-		public TOut MovingDialogDisplayText(string displayText)
-		{
-			s.MovingDialogDisplayText = displayText;
-			return this as TOut;
-		}
-
-		/// <summary>
-		/// <see cref="GridColumnMoving.MovingDialogDropTooltipText"/>
-		/// </summary>
-		/// <param name="dropTooltipText"></param>
-		/// <returns></returns>
-		public TOut MovingDialogDropTooltipText(string dropTooltipText)
-		{
-			s.MovingDialogDropTooltipText = dropTooltipText;
+            this.f.DragHelperOpacity = opacity;
 			return this as TOut;
 		}
 
@@ -224,53 +179,10 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut MovingDialogDropTooltipMarkup(string dropTooltipMarkup)
 		{
-			s.MovingDialogDropTooltipMarkup = dropTooltipMarkup;
+            this.f.MovingDialogDropTooltipMarkup = dropTooltipMarkup;
 			return this as TOut;
 		}
 
-		/// <summary>
-		/// <see cref="GridColumnMoving.DropDownMoveLeftText"/>
-		/// </summary>
-		/// <param name="moveLeftText"></param>
-		/// <returns></returns>
-		public TOut DropDownMoveLeftText(string moveLeftText)
-		{
-			s.DropDownMoveLeftText = moveLeftText;
-			return this as TOut;
-		}
-
-		/// <summary>
-		/// <see cref="GridColumnMoving.DropDownMoveRightText"/>
-		/// </summary>
-		/// <param name="moveRightText"></param>
-		/// <returns></returns>
-		public TOut DropDownMoveRightText(string moveRightText)
-		{
-			s.DropDownMoveRightText = moveRightText;
-			return this as TOut;
-		}
-
-		/// <summary>
-		/// <see cref="GridColumnMoving.DropDownMoveFirstText"/>
-		/// </summary>
-		/// <param name="moveFirstText"></param>
-		/// <returns></returns>
-		public TOut DropDownMoveFirstText(string moveFirstText)
-		{
-			s.DropDownMoveFirstText = moveFirstText;
-			return this as TOut;
-		}
-
-		/// <summary>
-		/// <see cref="GridColumnMoving.DropDownMoveLastText"/>
-		/// </summary>
-		/// <param name="moveLastText"></param>
-		/// <returns></returns>
-		public TOut DropDownMoveLastText(string moveLastText)
-		{
-			s.DropDownMoveLastText = moveLastText;
-			return this as TOut;
-		}
 		/// <summary>
 		/// Controls containment behavior of column moving dialog.
 		/// </summary>
@@ -278,20 +190,10 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ColumnMovingDialogContainment(string columnMovingDialogContainment)
 		{
-			s.ColumnMovingDialogContainment = columnMovingDialogContainment;
+            this.f.ColumnMovingDialogContainment = columnMovingDialogContainment;
 			return this as TOut;
 		}
 
-		/// <summary>
-		/// Specifies caption text for the feature chooser submenu button
-		/// </summary>
-		/// <param name="featureChooserSubmenuText"></param>
-		/// <returns></returns>
-		public TOut FeatureChooserSubmenuText(string featureChooserSubmenuText)
-		{
-			s.FeatureChooserSubmenuText = featureChooserSubmenuText;
-			return this as TOut;
-		}
 		/// <summary>
 		/// <see cref="Infragistics.Web.Mvc.ModelWidgetBase.ClientEvents"/>
 		/// </summary>
@@ -299,7 +201,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ClientEvents(Dictionary<string, string> clientEvents)
 		{
-			s.ClientEvents = clientEvents;
+            this.f.ClientEvents = clientEvents;
 			return this as TOut;
 		}
 
@@ -311,7 +213,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut AddClientEvent(string eventName, string eventHandler)
 		{
-			s.AddClientEvent(eventName, eventHandler);
+            this.f.AddClientEvent(eventName, eventHandler);
 			return this as TOut;
 		}
 
@@ -322,7 +224,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut DialogWidget(string dialogWidget)
 		{
-			s.DialogWidget = dialogWidget;
+            this.f.DialogWidget = dialogWidget;
 			return this as TOut;
 		}
 
@@ -333,7 +235,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut Inherit(bool? inherit)
 		{
-			s.Inherit = inherit;
+            this.f.Inherit = inherit;
 			return this as TOut;
 		}
 		#endregion // Chained Methods
@@ -346,7 +248,7 @@ namespace Infragistics.Web.Mvc
 		{
 			get
 			{
-				return this.s;
+				return this.f;
 			}
 		}
 		#endregion // Reference to GridColumnMoving

@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Html;
+using Infragistics.Web.Mvc.Framework;
 #endregion
 
 namespace Infragistics.Web.Mvc
@@ -11,17 +12,10 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// Wrapper for <see cref="ComboModel"/> model.
     /// </summary>
-    public class ComboWrapper
-    {
+    public class ComboWrapper : LocalizationBaseWrapper<ComboModel, ComboWrapper>
+	{
         #region Members
         private IHtmlHelper _helper;
-        #endregion
-
-        #region Properties
-        /// <summary>
-        /// A reference to the model for this wrapper.
-        /// </summary>
-        public ComboModel Model { get; set; }
         #endregion
 
         #region Constructor

@@ -27,7 +27,7 @@ namespace Infragistics.Web.Mvc
         /// <returns>Html String</returns>
         public HtmlString Render()
         {
-            return new HtmlString(new NotifierRenderer(this.h, this.m).Render());
+            return new HtmlString(new NotifierRenderer(this.h, this.Model).Render());
         }
         #endregion Public Methods
     }
@@ -44,7 +44,7 @@ namespace Infragistics.Web.Mvc
         /// <param name="model"></param>
         public NotifierOptionsWrapper(NotifierModel model) : base(null) 
         {
-            this.m = model;
+            this.Model = model;
         }
         #endregion Constructors
     }
@@ -69,7 +69,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public TOut State(NotifierState state)
         {
-            this.m.State = state;
+            this.Model.State = state;
             return this as TOut;
         }
 
@@ -80,7 +80,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public TOut NotifyLevel(NotifierState notifyLevel)
         {
-            this.m.NotifyLevel = notifyLevel;
+            this.Model.NotifyLevel = notifyLevel;
             return this as TOut;
         }
 
@@ -91,7 +91,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public TOut AppendTo(string appendTo)
         {
-            this.m.AppendTo = appendTo;
+            this.Model.AppendTo = appendTo;
             return this as TOut;
         }
         /// <summary>
@@ -101,7 +101,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public TOut Mode(NotifierMode mode)
         {
-            this.m.Mode = mode;
+            this.Model.Mode = mode;
             return this as TOut;
         }
 
@@ -112,7 +112,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public TOut AllowCSSOnTarget(bool allowCSSOnTarget)
         {
-            this.m.AllowCSSOnTarget = allowCSSOnTarget;
+            this.Model.AllowCSSOnTarget = allowCSSOnTarget;
             return this as TOut;
         }
 
@@ -126,7 +126,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public TOut Messages(string success, string info, string warning, string error)
         {
-            this.m.Messages = new NotifierMessages(success, info, warning, error);
+            this.Model.Messages = new NotifierMessages(success, info, warning, error);
             return this as TOut;
         }
 
@@ -137,7 +137,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public TOut Messages(NotifierMessages messages)
         {
-            this.m.Messages = messages;
+            this.Model.Messages = messages;
             return this as TOut;
         }
 
@@ -148,7 +148,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public TOut ShowIcon(bool showIcon)
         {
-            this.m.ShowIcon = showIcon;
+            this.Model.ShowIcon = showIcon;
             return this as TOut;
         }
 
@@ -159,7 +159,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public TOut AnimationSlideDistance(int animationSlideDistance)
         {
-            this.m.AnimationSlideDistance = animationSlideDistance;
+            this.Model.AnimationSlideDistance = animationSlideDistance;
             return this as TOut;
         }
 

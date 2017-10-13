@@ -2,6 +2,7 @@
 using System.Web.Mvc;
 using System;
 using System.Collections.Generic;
+using Infragistics.Web.Mvc.Framework;
 #endregion
 
 #if MOBILE
@@ -124,19 +125,12 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// Internal implementation of the wrapper for <see cref="ValidatorModel"/> model.
     /// </summary>
-    public class ValidatorWrapperBase<T, TOut>
+    public class ValidatorWrapperBase<T, TOut> : LocalizationBaseWrapper<T, TOut>
         where T : ValidatorOptionsBase, new()
         where TOut : ValidatorWrapperBase<T, TOut>
     {
         #region Members
         internal HtmlHelper _helper;
-        #endregion
-
-        #region Properties
-        /// <summary>
-        /// A reference to the model for this wrapper.
-        /// </summary>
-        public T Model { get; set; }
         #endregion
 
         #region Constructor

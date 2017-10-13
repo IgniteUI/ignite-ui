@@ -5,6 +5,7 @@ using System.Linq;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Html;
+using Infragistics.Web.Mvc.TreeGrid;
 
 namespace Infragistics.Web.Mvc
 {
@@ -34,17 +35,28 @@ namespace Infragistics.Web.Mvc
         public TreeGridWrapper()
         {
         }
-        #endregion // Constructor
+		#endregion // Constructor
 
 
-            #region Setters (Chaining)
-
-            /// <summary>
-            /// a list of grid features (Paging, Sorting, Filtering, etc.)
-            /// </summary>
-            /// <param name="builder"></param>
-            /// <returns></returns>
-        public TreeGridWrapper<T> Features(Action<TreeGridFeatureBuilder<T>> builder)
+		#region Setters (Chaining)
+		/// <summary>
+		/// locale settings 
+		/// </summary>
+		/// <param name="builder"></param>
+		/// <returns></returns>
+		public TreeGridWrapper<T> Locale(Action<TreeGridLocaleBuilder<TreeGridLocale>> builder)
+		{
+			var b = new TreeGridLocaleBuilder<TreeGridLocale>();
+			builder(b);
+			this.Model.Locale = b.Locale;
+			return this;
+		}
+		/// <summary>
+		/// a list of grid features (Paging, Sorting, Filtering, etc.)
+		/// </summary>
+		/// <param name="builder"></param>
+		/// <returns></returns>
+		public TreeGridWrapper<T> Features(Action<TreeGridFeatureBuilder<T>> builder)
 		{
 			var b = new TreeGridFeatureBuilder<T>();
 			builder(b);

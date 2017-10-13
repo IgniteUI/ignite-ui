@@ -5,6 +5,7 @@ using System.Linq;
 using System.Data.Linq;
 using System.Text;
 using System.Web.Mvc;
+using Infragistics.Web.Mvc.TreeGrid;
 #endregion //usings
 
 namespace Infragistics.Web.Mvc
@@ -49,14 +50,9 @@ namespace Infragistics.Web.Mvc
 		string RenderExpansionCellFunction { get; set; }
 
 		/// <summary>
-		/// collapse tooltip text
+		/// TreeGrid locale options
 		/// </summary>
-		string CollapseTooltipText { get; set; }
-
-		/// <summary>
-		/// expand tooltip text
-		/// </summary>
-		string ExpandTooltipText { get; set; }
+		TreeGridLocale Locale { get; set; }
 
 		/// <summary>
 		/// Specifies to the tree grid if data is loaded on demand from a remote server. Default is false.

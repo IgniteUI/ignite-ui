@@ -42,6 +42,14 @@ namespace Infragistics.Web.Mvc
 		#endregion
 
 		#region Public Properties
+		/// <summary>
+		/// a list of configurable and localized labels. 
+		/// </summary>
+		public Infragistics.Web.Mvc.Grid.Updating.UpdatingLocale Locale
+		{
+			get { return GetValue<Infragistics.Web.Mvc.Grid.Updating.UpdatingLocale>("locale"); }
+			set { SetValue<Infragistics.Web.Mvc.Grid.Updating.UpdatingLocale>("locale", value); }
+		}
 
 		/// <summary>
 		/// the edit mode of grid
@@ -136,79 +144,6 @@ namespace Infragistics.Web.Mvc
 			get { return this.GetBool("enableDataDirtyException"); }
 			set { this.SetBool("enableDataDirtyException", value); }
 		}
-
-		/// <summary>
-		/// Text for the Done button
-		/// </summary>
-		public string DoneLabel
-		{
-			get { return this.GetString("doneLabel"); }
-			set { this.SetString("doneLabel", value); }
-		}
-
-		/// <summary>
-		/// Tooltip for the Done button
-		/// </summary>
-		public string DoneTooltip
-		{
-			get { return this.GetString("doneTooltip"); }
-			set { this.SetString("doneTooltip", value); }
-		}
-
-		/// <summary>
-		/// Text for the Cancel button
-		/// </summary>
-		public string CancelLabel
-		{
-			get { return this.GetString("cancelLabel"); }
-			set { this.SetString("cancelLabel", value); }
-		}
-
-		/// <summary>
-		/// Tooltip for the Cancel button
-		/// </summary>
-		public string CancelTooltip
-		{
-			get { return this.GetString("cancelTooltip"); }
-			set { this.SetString("cancelTooltip", value); }
-		}
-
-		/// <summary>
-		/// Text for the add-new-row button
-		/// </summary>
-		public string AddRowLabel
-		{
-			get { return this.GetString("addRowLabel"); }
-			set { this.SetString("addRowLabel", value); }
-		}
-
-		/// <summary>
-		/// Tooltip for the add-new-row button
-		/// </summary>
-		public string AddRowTooltip
-		{
-			get { return this.GetString("addRowTooltip"); }
-			set { this.SetString("addRowTooltip", value); }
-		}
-
-		/// <summary>
-		/// Text for the delete-row button
-		/// </summary>
-		public string DeleteRowLabel
-		{
-			get { return this.GetString("deleteRowLabel"); }
-			set { this.SetString("deleteRowLabel", value); }
-		}
-
-		/// <summary>
-		/// Tooltip for the delete-row button
-		/// </summary>
-		public string DeleteRowTooltip
-		{
-			get { return this.GetString("deleteRowTooltip"); }
-			set { this.SetString("deleteRowTooltip", value); }
-		}
-
         /// <summary>
         /// list of column settings 
         /// </summary>

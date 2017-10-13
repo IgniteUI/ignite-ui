@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Razor.TagHelpers;
-
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
     /// <summary>
     /// Model containing the options for the Upload widget.
     /// </summary>
-    public class UploadModel : ModelWidgetBase
+    public class UploadModel : LocalizationBaseModel
     {
         #region Constructor
         protected UploadModel(IHtmlHelper htmlHelper)

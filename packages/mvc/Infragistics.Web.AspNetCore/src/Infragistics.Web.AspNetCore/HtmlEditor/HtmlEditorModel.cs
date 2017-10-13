@@ -5,13 +5,14 @@ using System.Linq;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Razor.TagHelpers;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
     /// <summary>
     /// Model containing the options for the HtmlEditor widget.
     /// </summary>
-    public class HtmlEditorModel : ModelWidgetBase
+    public class HtmlEditorModel : LocalizationBaseModel
     {
         #region Constructor
         /// <summary>

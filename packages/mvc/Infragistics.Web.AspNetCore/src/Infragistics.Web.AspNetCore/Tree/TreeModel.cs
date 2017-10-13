@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using Newtonsoft.Json;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Infragistics.Web.Mvc.Framework;
 
 using Constants = Infragistics.Web.Mvc.TagHelpers.Tree.Constants.TreeTagHelper;
 
@@ -16,7 +17,7 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// Model containing the options for the igTree widget
     /// </summary>
-    public class TreeModel : ModelWidgetBase
+    public class TreeModel : LocalizationBaseModel
     {
         #region Contructors
 

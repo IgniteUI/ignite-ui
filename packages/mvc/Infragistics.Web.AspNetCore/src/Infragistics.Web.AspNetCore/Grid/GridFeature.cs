@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
 using System.Text;
+using Infragistics.Web.Mvc.Framework;
 
 #endregion // usings
 
@@ -16,8 +17,8 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// base class for all grid features
     /// </summary>
-    public abstract class GridFeature : ModelWidgetBase
-    {
+    public abstract class GridFeature : LocalizationBaseModel
+	{
         #region Abstract Method definitions
         /// <summary>
         /// name of the feature, need to be set by every feature

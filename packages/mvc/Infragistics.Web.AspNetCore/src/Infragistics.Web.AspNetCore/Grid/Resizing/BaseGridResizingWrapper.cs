@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Infragistics.Web.Mvc.Framework;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -8,14 +9,10 @@ namespace Infragistics.Web.Mvc
 	/// <summary>
 	/// wrapper around the grid Resizing object
 	/// </summary>
-	public abstract class BaseGridResizingWrapper<T, TOut>
+	public abstract class BaseGridResizingWrapper<T, TOut> : LocalizationFeatureWrapper<T, TOut>
 		where T : GridResizing, new()
 		where TOut : BaseGridResizingWrapper<T, TOut>
 	{
-		#region Members
-		private T s = new T();
-		#endregion //Members
-
 		#region Chained Methods
 		/// <summary>
 		/// resizing column settings 
@@ -26,7 +23,7 @@ namespace Infragistics.Web.Mvc
 		{
 			var b = new ColumnResizingSettingBuilder();
 			builder(b);
-			this.s.ColumnSettings = b.Settings;
+			this.f.ColumnSettings = b.Settings;
 			return this as TOut;
 		}
 
@@ -37,7 +34,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut AllowDoubleClickToResize(bool? allow)
 		{
-			s.AllowDoubleClickToResize = allow;
+			this.f.AllowDoubleClickToResize = allow;
 			return this as TOut;
 		}
 
@@ -48,7 +45,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut DeferredResizing(bool? deferredResizing)
 		{
-			s.DeferredResizing = deferredResizing;
+			this.f.DeferredResizing = deferredResizing;
 			return this as TOut;
 		}
 
@@ -59,7 +56,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut HandleTreshold(int? handleTreshold)
 		{
-			s.HandleTreshold = handleTreshold;
+			this.f.HandleTreshold = handleTreshold;
 			return this as TOut;
 		}
 
@@ -70,7 +67,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut Inherit(bool? inherit)
 		{
-			s.Inherit = inherit;
+			this.f.Inherit = inherit;
 			return this as TOut;
 		}
 		/// <summary>
@@ -80,7 +77,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut ClientEvents(Dictionary<string, string> clientEvents)
 		{
-			s.ClientEvents = clientEvents;
+			this.f.ClientEvents = clientEvents;
 			return this as TOut;
 		}
 		/// <summary>
@@ -91,7 +88,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut AddClientEvent(string eventName, string eventHandler)
 		{
-			s.AddClientEvent(eventName, eventHandler);
+			this.f.AddClientEvent(eventName, eventHandler);
 			return this as TOut;
 		}
 		#endregion // Chained Methods
@@ -104,7 +101,7 @@ namespace Infragistics.Web.Mvc
 		{
 			get
 			{
-				return this.s;
+				return this.f;
 			}
 		}
 		#endregion // Reference to GridResizing

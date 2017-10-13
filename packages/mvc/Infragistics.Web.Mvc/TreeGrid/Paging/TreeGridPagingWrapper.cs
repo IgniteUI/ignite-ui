@@ -22,7 +22,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TreeGridPagingWrapper Mode(TreeGridPagingMode mode)
 		{
-			this.p.Mode = mode;
+			this.f.Mode = mode;
 			return this;
 		}
 		/// <summary>
@@ -32,7 +32,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TreeGridPagingWrapper ContextRowMode(TreeGridPagingContextRowMode contextRowMode)
 		{
-			this.p.ContextRowMode = contextRowMode;
+			this.f.ContextRowMode = contextRowMode;
 			return this;
 		}
 		/// <summary>
@@ -42,7 +42,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TreeGridPagingWrapper ContextRowLoadingText(string contextRowLoadingText)
 		{
-			this.p.ContextRowLoadingText = contextRowLoadingText;
+			this.f.ContextRowLoadingText = contextRowLoadingText;
 			return this;
 		}
 		/// <summary>
@@ -52,7 +52,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TreeGridPagingWrapper ContextRowRootText(string contextRowRootText)
 		{
-			this.p.ContextRowRootText = contextRowRootText;
+			this.f.ContextRowRootText = contextRowRootText;
 			return this;
 		}
 		/// <summary>
@@ -62,7 +62,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TreeGridPagingWrapper BreadcrumbKey(string breadcrumbKey)
 		{
-			this.p.BreadcrumbKey = breadcrumbKey;
+			this.f.BreadcrumbKey = breadcrumbKey;
 			return this;
 		}
 		/// <summary>
@@ -72,7 +72,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TreeGridPagingWrapper BreadcrumbDelimiter(string breadcrumbDelimiter)
 		{
-			this.p.BreadcrumbDelimiter = breadcrumbDelimiter;
+			this.f.BreadcrumbDelimiter = breadcrumbDelimiter;
 			return this;
 		}
 		/// <summary>
@@ -82,7 +82,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TreeGridPagingWrapper RenderContextRowFunc(string renderContextRowFunc)
 		{
-			this.p.RenderContextRowFunc = renderContextRowFunc;
+			this.f.RenderContextRowFunc = renderContextRowFunc;
 			return this;
 		}
 		#endregion //Chained methods

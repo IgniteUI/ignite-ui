@@ -1,4 +1,5 @@
 ﻿#region usings
+using Infragistics.Web.Mvc.TreeGrid.Filtering;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +15,18 @@ namespace Infragistics.Web.Mvc
 	public class TreeGridFilteringWrapper : BaseGridFilteringWrapper<TreeGridFiltering, TreeGridFilteringWrapper>
 	{
 		#region Chained methods
-
+		/// <summary>
+		/// locale settings 
+		/// </summary>
+		/// <param name="builder"></param>
+		/// <returns></returns>
+		public TreeGridFilteringWrapper Locale(Action<TreeGridFilteringLocaleBuilder<TreeGridFilteringLocale>> builder)
+		{
+			var b = new TreeGridFilteringLocaleBuilder<TreeGridFilteringLocale>();
+			builder(b);
+			this.f.Locale = b.Locale;
+			return this;
+		}
 		/// <summary>
 		/// specifies from which data bound level to be applied filtering - 0 is the first level
 		/// </summary>
