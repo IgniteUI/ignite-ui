@@ -1322,7 +1322,7 @@
 			coreOptions.height = "100%";
 			coreOptions.monthViewScrollMode = "paged";
 			coreOptions.monthViewNameVisibility = "collapsed";
-			coreOptions.cultureName = this._options.locale;
+			coreOptions.cultureName = this.options.locale;
 
 			// Agenda View Settings
 			coreOptions.agendaViewMinimumDate = selDate;
