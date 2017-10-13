@@ -513,8 +513,8 @@
 			appointmentPopoverFromTo: "ui-igscheduler-appointment-popover-from-to",
 			/* Class applied to the appointment popover actions - open and delete. Default value is 'ui-igscheduler-appointment-actions'. */
 			appointmentPopoverActions: "ui-igscheduler-appointment-actions",
-			/* Class applied to the appointment popover delete button. Default value is 'ui-igscheduler-appointment-popover-delete-button'. */
-			appointmentPopoverDeleteButton: "ui-igscheduler-appointment-popover-delete-button",
+			/* Class applied to the appointment popover delete button. Default value is 'ui-igscheduler-appointment-popover-delete-button ui-igdanger-btn'. */
+            appointmentPopoverDeleteButton: "ui-igscheduler-appointment-popover-delete-button ui-igdanger-btn",
 			/* Class applied to the appointment popover open button. Default value is 'ui-igscheduler-appointment-popover-open-button'. */
 			appointmentPopoverOpenButton: "ui-igscheduler-appointment-popover-open-button",
 			/* Class applied to the appointment dialog form. Default value is 'ui-igscheduler-appointment-dialog-form'. */
@@ -551,16 +551,16 @@
 			deleteAppointmentDialogActions: "ui-igscheduler-delete-appointment-dialog-actions",
 			/* Class applied to the delete appointment dialog cancel button. Default value is 'ui-igscheduler-delete-appointment-dialog-cancel-button'. */
 			deleteAppointmentDialogCancelButton: "ui-igscheduler-delete-appointment-dialog-cancel-button",
-			/* Class applied to the delete appointment dialog delete button. Default value is 'ui-igscheduler-delete-appointment-dialog-delete-button'. */
-            deleteAppointmentDialogDeleteButton: "ui-igscheduler-delete-appointment-dialog-delete-button",
+			/* Class applied to the delete appointment dialog delete button. Default value is 'ui-igscheduler-delete-appointment-dialog-delete-button ui-igdanger-btn'. */
+            deleteAppointmentDialogDeleteButton: "ui-igscheduler-delete-appointment-dialog-delete-button ui-igdanger-btn",
             /* Class applied to the delete occurrence dialog text. Default value is 'ui-igscheduler-delete-occurence-text'. */
             deleteOccurrenceDialogText: "ui-igscheduler-delete-occurrence-dialog-text",
             /* Class applied to the delete occurrence dialog actions. Default value is 'ui-igscheduler-delete-occurrence-dialog-actions'. */
             deleteOccurrenceDialogActions: "ui-igscheduler-delete-occurrence-dialog-actions",
-            /* Class applied to the delete occurrence dialog delete button. Default value is 'ui-igscheduler-delete-occurrence-dialog-delete-button'. */
-            deleteOccurrenceDialogDeleteButton: "ui-igscheduler-delete-occurrence-dialog-delete-button",
-            /* Class applied to the delete occurrence dialog delete series button. Default value is 'ui-igscheduler-delete-occurrence-dialog-delete-series-button'. */
-            deleteOccurrenceDialogDeleteSeriesButton: "ui-igscheduler-delete-occurrence-dialog-delete-series-button",
+            /* Class applied to the delete occurrence dialog delete button. Default value is 'ui-igscheduler-delete-occurrence-dialog-delete-button ui-igdanger-btn'. */
+            deleteOccurrenceDialogDeleteButton: "ui-igscheduler-delete-occurrence-dialog-delete-button ui-igdanger-btn",
+            /* Class applied to the delete occurrence dialog delete series button. Default value is 'ui-igscheduler-delete-occurrence-dialog-delete-series-button ui-igdanger-btn'. */
+            deleteOccurrenceDialogDeleteSeriesButton: "ui-igscheduler-delete-occurrence-dialog-delete-series-button ui-igdanger-btn",
             /* Class applied to the delete occurrence dialog cancel button. Default value is 'ui-igscheduler-delete-occurrence-dialog-cancel-button'. */
             deleteOccurrenceDialogCancelButton: "ui-igscheduler-delete-occurrence-dialog-cancel-button",
 			/* Class applied to the edit appointment confirmation dialog. Default value is 'ui-igscheduler-edit-appointment-dialog-confirmation'. */
@@ -1322,7 +1322,7 @@
 			coreOptions.height = "100%";
 			coreOptions.monthViewScrollMode = "paged";
 			coreOptions.monthViewNameVisibility = "collapsed";
-			coreOptions.cultureName = this._options.locale;
+			coreOptions.cultureName = this.options.locale;
 
 			// Agenda View Settings
 			coreOptions.agendaViewMinimumDate = selDate;
@@ -1792,8 +1792,8 @@
 					resourceColor = this._getResourceColorById(appointment.resourceId());
 				}
 
-				if (appointment.recurrenceId() !== null) {
-					recurrenceRoot = appointment.recurrenceRoot();
+				if (appointment.isRecurrenceRoot()) {
+					recurrenceRoot = appointment;
 					recurrenceICalendarString = recurrenceRoot.recurrence();
 					recurrence =
 						$.ig.scheduler.DateRecurrence.fromICalendarString(recurrenceICalendarString);
@@ -1809,9 +1809,7 @@
 					this._options.$appointmentDialogRecurrenceOptions.show();
 				}
 
-				if (appointment.isRecurrenceRoot()) {
-					this._showRecurrenceGroupElements(false);
-				} else if (appointment.recurrenceRoot() !== null) {
+				if (appointment.recurrenceRoot() !== null) {
 					this._showResourceGroupElements(false);
 					this._showRecurrenceGroupElements(false);
 				}
@@ -2831,7 +2829,8 @@
 
 			instance = this.options.dataSource.createAppointment();
 
-			if (!this._options.$appointmentDialog.igValidator("validate")) {
+			if (this._options.$appointmentDialogRecurrenceCheckbox.igCheckboxEditor("option", "checked") &&
+				!this._options.$appointmentDialog.igValidator("validate")) {
 				return;
 			}
 
@@ -2873,8 +2872,11 @@
 			var noCancel;
 			event.preventDefault();
 
-			if (!this._options.$appointmentDialog.igValidator("validate")) {
-				return;
+			if (this._options.currentAppointment.recurrenceRoot() === null) {
+				if (this._options.$appointmentDialogRecurrenceCheckbox.igCheckboxEditor("option", "checked") &&
+					!this._options.$appointmentDialog.igValidator("validate")) {
+					return;
+				}
 			}
 
 			var appointmentNewData = this._getAppointmentFromDialog();
@@ -2970,9 +2972,6 @@
 			appointment.description(updateAppoinment.description);
 			if (appointment.recurrenceRoot() === null) {
 				appointment.resourceId(updateAppoinment.resourceId);
-			}
-
-			if (appointment.recurrenceRoot() === null && appointment.isRecurrenceRoot() === false) {
 				appointment.recurrence(updateAppoinment.recurrence);
 			}
 
