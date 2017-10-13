@@ -1792,8 +1792,8 @@
 					resourceColor = this._getResourceColorById(appointment.resourceId());
 				}
 
-				if (appointment.recurrenceId() !== null) {
-					recurrenceRoot = appointment.recurrenceRoot();
+				if (appointment.isRecurrenceRoot()) {
+					recurrenceRoot = appointment;
 					recurrenceICalendarString = recurrenceRoot.recurrence();
 					recurrence =
 						$.ig.scheduler.DateRecurrence.fromICalendarString(recurrenceICalendarString);
@@ -1809,9 +1809,7 @@
 					this._options.$appointmentDialogRecurrenceOptions.show();
 				}
 
-				if (appointment.isRecurrenceRoot()) {
-					this._showRecurrenceGroupElements(false);
-				} else if (appointment.recurrenceRoot() !== null) {
+				if (appointment.recurrenceRoot() !== null) {
 					this._showResourceGroupElements(false);
 					this._showRecurrenceGroupElements(false);
 				}
@@ -2972,7 +2970,7 @@
 				appointment.resourceId(updateAppoinment.resourceId);
 			}
 
-			if (appointment.recurrenceRoot() === null && appointment.isRecurrenceRoot() === false) {
+			if (appointment.isRecurrenceRoot() === true) {
 				appointment.recurrence(updateAppoinment.recurrence);
 			}
 
