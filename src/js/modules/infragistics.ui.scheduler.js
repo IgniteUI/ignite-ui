@@ -1772,7 +1772,7 @@
 				self._options.$dayPopover.igPopover("show", $(element));
 			}, 100, this);
 		},
-        _openAppointmentDialogForCreating: function (event) {            
+        _openAppointmentDialogForCreating: function (event) {
 			var noCancel;
 
 			if (this._options.$appointmentDialog === undefined) {
@@ -2984,7 +2984,7 @@
 			```
 			paramType="$.ig.scheduler.Appointment" appointment
 			returnType="$.ig.scheduler.AppointmentOperationResult" */
-            var dataSource = this.options.dataSource, result;
+            var dataSource = this.options.dataSource;
 
 			if (!appointment) {
 				return;
@@ -3217,7 +3217,7 @@
 				owner: this,
 				appointment: appointment
 			};
-            
+
 			return this._trigger(this.events.appointmentDeleting, event, args);
 		},
 		_triggerAppointmentDeleted: function (appointmentId, event) {
