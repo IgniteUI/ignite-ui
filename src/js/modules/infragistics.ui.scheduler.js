@@ -1173,11 +1173,8 @@
 				}
 			);
 
-			dataSource = new $.ig.DataSource({
-				primaryKey: "id",
-				dataSource: ds,
-				schema: schema
-			}).dataBind();
+			ds = schema.transform(ds);
+			dataSource = new $.ig.DataSource({ dataSource: ds }).dataBind();
 
 			scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
 			scheduleListDataSource.appointmentItemsSource(dataSource);
@@ -2855,10 +2852,12 @@
 		},
 
 		_onCreateAppointmentClicked: function (event) {
-			var noCancel, appointment, result, instance;
-			event.preventDefault();
+			var noCancel, instance,
+				dataSource = this.options.dataSource;
 
-			instance = this.options.dataSource.createAppointment();
+				event.preventDefault();
+
+			instance = dataSource.createAppointment();
 
 			if (!this._options.$appointmentDialog.igValidator("validate")) {
 				return;
@@ -2866,7 +2865,7 @@
 
 			noCancel = this._triggerAppointmentCreating(instance);
 			if (noCancel) {
-				this.options.dataSource.endEdit(instance);
+				instance = dataSource.endEdit(instance);
 				this._options.$appointmentDialog.dialog("close");
 				this._triggerAppointmentCreated(instance);
 			}
@@ -2878,25 +2877,29 @@
 						self._options.$appointmentDialog.dialog("isOpen")) {
 					var data = self._getAppointmentFromDialog();
 
-					// XXX: More investigation needed
-					if (appointment.recurrenceRoot() === null) {
-						appointment.resourceId(data.resourceId);
-					}
-
-					if (appointment.recurrenceRoot() === null && appointment.isRecurrenceRoot() === false) {
-						appointment.recurrence(data.recurrence);
-						appointment.recurrenceId(data.recurrenceId);
-					}
-
-					appointment.start(data.start);
-					appointment.end(data.end);
-					appointment.subject(data.subject);
-					appointment.location(data.location);
-					appointment.description(data.description);
+					self._setAppointmentData(appointment, data);
 				}
 
 				return appointment;
 			};
+		},
+		_setAppointmentData: function (appointment, appointmentData) {
+
+			if (appointment.recurrenceRoot() === null) {
+					appointment.resourceId(appointmentData.resourceId);
+					appointment.recurrence(appointmentData.recurrence);
+			}
+
+			if (appointment.recurrenceRoot() === null && appointment.isRecurrenceRoot() === false) {
+				appointment.recurrence(appointmentData.recurrence);
+				appointment.recurrenceId(appointmentData.recurrenceId);
+			}
+
+			appointment.start(appointmentData.start);
+			appointment.end(appointmentData.end);
+			appointment.subject(appointmentData.subject);
+			appointment.location(appointmentData.location);
+			appointment.description(appointmentData.description);
 		},
 		_onEditAppointmentClicked: function (event) {
 			var noCancel;
@@ -2920,6 +2923,21 @@
 				this._options.currentAppointment = null;
 				this._options.$appointmentDialog.dialog("close");
 			}
+		},
+		createAppointment: function (appointment) {
+			/* Creates an appointment and adds it to the appointment collection
+			```
+			$(".selector").%%WidgetName%%("createAppointment", appointment);
+			```
+			paramType="object" appointment
+			returnType="$.ig.scheduler.Appointment" */
+			var dataSource = this.options.dataSource,
+				newAppointment;
+
+			newAppointment = dataSource.createAppointment();
+			this._setAppointmentData(newAppointment, appointment);
+
+			return dataSource.endEdit(newAppointment);
 		},
 		getAppointmentById: function (id) {
 			/* Gets reference to appointment by id
@@ -2949,8 +2967,7 @@
 			}
 
 			for (var i = 0; i < translatedAppointmentObjects.count(); i++) {
-				if ((translatedAppointmentObjects.item(i).id() === id) ||
-					(translatedAppointmentObjects.item(i).recurrenceId() === id)) {
+				if (translatedAppointmentObjects.item(i).id() === id) {
 					return translatedAppointmentObjects.item(i);
 				}
 			}
@@ -2970,8 +2987,7 @@
 				return;
 			}
 
-            result = dataSource.deleteAppointment(appointment);
-			return result;
+            return dataSource.deleteAppointment(appointment);
 		},
 		editAppointment: function (appointment, updateAppoinment) {
 			/* Deletes appointment from the appointment collection
@@ -2993,19 +3009,9 @@
 			}
 
 			this.options.dataSource.beginEdit(appointment);
+			this._setAppointmentData(appointment, updateAppoinment);
 
-			appointment.id(updateAppoinment.id);
-			appointment.start(updateAppoinment.start);
-			appointment.end(updateAppoinment.end);
-			appointment.location(updateAppoinment.location);
-			appointment.subject(updateAppoinment.subject);
-			appointment.description(updateAppoinment.description);
-			if (appointment.recurrenceRoot() === null) {
-				appointment.resourceId(updateAppoinment.resourceId);
-				appointment.recurrence(updateAppoinment.recurrence);
-			}
-
-			this.options.dataSource.endEdit(appointment);
+			return this.options.dataSource.endEdit(appointment);
 		},
 		_onDayPopoverCreateButtonClicked: function () {
 			this._options.$dayPopover.igPopover("hide");
