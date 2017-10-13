@@ -475,7 +475,7 @@
     <option name="collapseTooltipText" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the collapse indicator tooltip text.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igtreegrid#options:locale.collapseTooltipText" target="_blank">locale.collapseTooltipText</a>]]>.</en>
-        <ja>縮小インジケーター ツールチップ テキストを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			縮小インジケーター ツールチップ テキストを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igtreegrid#options:locale.collapseTooltipText" target="_blank">locale.collapseTooltipText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1563,7 +1563,7 @@
     <option name="expandTooltipText" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the expansion indicator tooltip text.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igtreegrid#options:locale.expandTooltipText" target="_blank">locale.expandTooltipText</a>]]>.</en>
-        <ja>展開インジケーター ツールチップ テキストを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			展開インジケーター ツールチップ テキストを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igtreegrid#options:locale.expandTooltipText" target="_blank">locale.expandTooltipText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1826,9 +1826,7 @@
         <option name="collapseTooltipText" type="string" defValue="">
           <description>
             <en>Specifies the collapse indicator tooltip text.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>縮小インジケーター ツールチップ テキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1845,9 +1843,7 @@
         <option name="expandTooltipText" type="string" defValue="">
           <description>
             <en>Specifies the expansion indicator tooltip text.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>展開インジケーター ツールチップ テキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -4745,9 +4741,7 @@
     </class>
 	<class name="gridScrollbarsWrapper" value="iggrid-scrollbars-wrapper">
       <en>Class applied to the element, that wraps the igScroll scrollbars on touch environment.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>タッチが有効な環境で igScroll スクロールバーをラップする要素に適用されるクラス。</ja>
     </class>
     <class name="gridScrollDivClass" value="ui-iggrid-scrolldiv ui-widget-content">
       <en>Classes applied to the scrolling div container when width and height are defined and scrollbars is 'true'.</en>
@@ -4783,11 +4777,11 @@
     </class>
     <class name="mrlGridHeaderTableClass" value="ui-iggrid-headertable-mrl">
       <en>When Multi-Row-Layout is enabled, this class is applied to the table that holds the Multi-Row-Layout header.</en>
-      <ja />
+      <ja>複数行レイアウトが有効な場合、このクラスは、複数行レイアウト ヘッダーを持つテーブルに適用されます。</ja>
     </class>
     <class name="mrlGridTableClass" value="ui-iggrid-table-mrl ui-widget-content">
       <en>Class applied to the grid TABLE when Multi-Row-Layout is used.</en>
-      <ja />
+      <ja>複数行レイアウトが使用される場合にグリッドの TABLE 要素に適用されるクラス。</ja>
     </class>
     <class name="recordAltClass" value="ui-ig-altrecord ui-iggrid-altrecord">
       <en>Classes applied on alternate records.</en>

@@ -498,7 +498,7 @@
     <option name="featureChooserSortAsc" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the text shown in the feature chooser item for sorting in ascending order (displayed only on touch environment).<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.featureChooserSortAsc" target="_blank">locale.featureChooserSortAsc</a>]]>.</en>
-        <ja>昇順で並べ替えるために機能セレクター項目でテキストを指定します (タッチ環境のみで表示されます)。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			昇順で並べ替えるために機能セレクター項目でテキストを指定します (タッチ環境のみで表示されます)。<![CDATA[<a href="ui.iggridsorting#options:locale.featureChooserSortAsc" target="_blank">locale.featureChooserSortAsc</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -518,7 +518,7 @@
     <option name="featureChooserSortDesc" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the text shown in the feature chooser item for sorting in descending order (displayed only on touch environment).<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.featureChooserSortDesc" target="_blank">locale.featureChooserSortDesc</a>]]>.</en>
-        <ja>降順で並べ替えるために機能セレクター項目でテキストを指定します (タッチ環境のみで表示されます)。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			降順で並べ替えるために機能セレクター項目でテキストを指定します (タッチ環境のみで表示されます)。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.featureChooserSortDesc" target="_blank">locale.featureChooserSortDesc</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -538,7 +538,7 @@
     <option name="featureChooserText" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the text of the feature chooser sorting button.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.featureChooserText" target="_blank">locale.featureChooserText</a>]]>.</en>
-        <ja>機能セレクターのテキストを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			機能セレクターのテキストを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.featureChooserText" target="_blank">locale.featureChooserText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -644,9 +644,7 @@
         <option name="ascending" type="string" defValue="">
           <description>
             <en>Ascending text used for header title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ヘッダー タイトルに使用される昇順テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -669,9 +667,7 @@
         <option name="descending" type="string" defValue="">
           <description>
             <en>Descending text used for header title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ヘッダー タイトルに使用される降順テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -694,9 +690,7 @@
         <option name="featureChooserSortAsc" type="string" defValue="">
           <description>
             <en>Specifies the text shown in the feature chooser item for sorting in ascending order (displayed only on touch environment).</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>昇順で並べ替えるために機能セレクター項目でテキストを指定します (タッチ環境のみで表示されます)。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -719,9 +713,7 @@
         <option name="featureChooserSortDesc" type="string" defValue="">
           <description>
             <en>Specifies the text shown in the feature chooser item for sorting in descending order (displayed only on touch environment).</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>降順で並べ替えるために機能セレクター項目でテキストを指定します (タッチ環境のみで表示されます)。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -744,9 +736,7 @@
         <option name="featureChooserText" type="string" defValue="">
           <description>
             <en>Specifies the text of the feature chooser sorting button.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>機能セレクターの並べ替えボタンのテキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -769,9 +759,7 @@
         <option name="modalDialogButtonApplyText" type="string" defValue="">
           <description>
             <en>Specifies text of button which applies changes in modal dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>モーダル ダイアログで変更を適用するボタンのテキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -794,9 +782,7 @@
         <option name="modalDialogButtonCancelText" type="string" defValue="">
           <description>
             <en>Specifies text of button which cancels the changes in the advanced sorting modal dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>詳細並べ替えのモーダル ダイアログで変更をキャンセルするボタンのテキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -819,9 +805,7 @@
         <option name="modalDialogCaptionButtonAsc" type="string" defValue="">
           <description>
             <en>Specifies caption for each ascending sorted column in multiple sorting dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>複数の並べ替えダイアログで昇順に並べ替えられた各列のキャプションを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -844,9 +828,7 @@
         <option name="modalDialogCaptionButtonDesc" type="string" defValue="">
           <description>
             <en>Specifies caption for each descending sorted column in multiple sorting dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>[複数並べ替え] ダイアログの降順に並べ替えられた項目ごとにキャプションを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -869,9 +851,7 @@
         <option name="modalDialogCaptionButtonUnsort" type="string" defValue="">
           <description>
             <en>Specifies caption for unsort button in multiple sorting dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>[複数並べ替え] ダイアログの [並べ替えなし]ボタンのキャプションを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -894,9 +874,7 @@
         <option name="modalDialogCaptionText" type="string" defValue="">
           <description>
             <en>Specifies caption text for multiple sorting dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>[複数並べ替え] ダイアログのキャプションのテキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -919,9 +897,7 @@
         <option name="modalDialogResetButton" type="string" defValue="">
           <description>
             <en>Specifies reset button text in the modal dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>モーダル ダイアログで [リセット] ボタンのテキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -944,9 +920,7 @@
         <option name="modalDialogSortByButtonText" type="string" defValue="">
           <description>
             <en>Specifies sortby button text for each unsorted column in multiple sorting dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>複数の並べ替えダイアログで並べ替えが解除された列ごとに並べ替えボタンのテキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -969,9 +943,7 @@
         <option name="sortedColumnTooltipFormat" type="string" defValue="">
           <description>
             <en>Custom sorted column tooltip in <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> format.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>並べ替えられた列の <![CDATA[<a href="http://jp.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> 形式のカスタム ツールチップ。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -994,9 +966,7 @@
         <option name="unsortedColumnTooltip" type="string" defValue="">
           <description>
             <en>Unsorted column tooltip.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>並べ替えていない列のツールチップ。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1044,7 +1014,7 @@
     <option name="modalDialogButtonApplyText" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies text of button which apply changes in modal dialog.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogButtonApplyText" target="_blank">locale.modalDialogButtonApplyText</a>]]>.</en>
-        <ja>モーダル ダイアログで変更を適用するボタンのテキストを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			モーダル ダイアログで変更を適用するボタンのテキストを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogButtonApplyText" target="_blank">locale.modalDialogButtonApplyText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -1067,7 +1037,7 @@
     <option name="modalDialogButtonCancelText" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies text of button which cancels the changes in the advanced sorting modal dialog.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogButtonCancelText" target="_blank">locale.modalDialogButtonCancelText</a>]]>.</en>
-        <ja>モーダル ダイアログで変更をキャンセルするボタンのテキストを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			モーダル ダイアログで変更をキャンセルするボタンのテキストを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogButtonCancelText" target="_blank">locale.modalDialogButtonCancelText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1090,7 +1060,7 @@
     <option name="modalDialogCaptionButtonAsc" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption for each ascending sorted column in multiple sorting dialog.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogCaptionButtonAsc" target="_blank">locale.modalDialogCaptionButtonAsc</a>]]>.</en>
-        <ja>複数の並べ替えダイアログで昇順に並べ替えられた各列のキャプションを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			複数の並べ替えダイアログで昇順に並べ替えられた各列のキャプションを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogCaptionButtonAsc" target="_blank">locale.modalDialogCaptionButtonAsc</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -1113,7 +1083,7 @@
     <option name="modalDialogCaptionButtonDesc" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption for each descending sorted column in multiple sorting dialog.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogCaptionButtonDesc" target="_blank">locale.modalDialogCaptionButtonDesc</a>]]>.</en>
-        <ja>[複数並べ替え] ダイアログの降順に並べ替えられた項目ごとにキャプションを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			[複数並べ替え] ダイアログの降順に並べ替えられた項目ごとにキャプションを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogCaptionButtonDesc" target="_blank">locale.modalDialogCaptionButtonDesc</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -1136,7 +1106,7 @@
     <option name="modalDialogCaptionButtonUnsort" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption for unsort button in multiple sorting dialog.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogCaptionButtonUnsort" target="_blank">locale.modalDialogCaptionButtonUnsort</a>]]>.</en>
-        <ja>[複数並べ替え] ダイアログの [並べ替えなし]ボタンのキャプションを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			[複数並べ替え] ダイアログの [並べ替えなし]ボタンのキャプションを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogCaptionButtonUnsort" target="_blank">locale.modalDialogCaptionButtonUnsort</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -1159,7 +1129,7 @@
     <option name="modalDialogCaptionText" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption text for multiple sorting dialog.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogCaptionText" target="_blank">locale.modalDialogCaptionText</a>]]>.</en>
-        <ja>[複数並べ替え] ダイアログのキャプションのテキストを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			[複数並べ替え] ダイアログのキャプションのテキストを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogCaptionText" target="_blank">locale.modalDialogCaptionText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -1217,7 +1187,7 @@
     <option name="modalDialogResetButtonLabel" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies reset button text in multiple sorting dialog.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogResetButton" target="_blank">locale.modalDialogResetButton</a>]]>.</en>
-        <ja>複数の並べ替えダイアログで並べ替えが解除された列ごとに並べ替えボタンのラベルを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			複数の並べ替えダイアログで並べ替えが解除された列ごとに並べ替えボタンのラベルを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogResetButton" target="_blank">locale.modalDialogResetButton</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -1240,7 +1210,7 @@
     <option name="modalDialogSortByButtonText" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies sortby button text for each unsorted column in multiple sorting dialog.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogSortByButtonText" target="_blank">locale.modalDialogSortByButtonText</a>]]>.</en>
-        <ja>複数の並べ替えダイアログで並べ替えが解除された列ごとに並べ替えボタンのテキストを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			複数の並べ替えダイアログで並べ替えが解除された列ごとに並べ替えボタンのテキストを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogSortByButtonText" target="_blank">locale.modalDialogSortByButtonText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -1527,7 +1497,7 @@
     <option name="unsortedColumnTooltip" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Custom unsorted column tooltip in <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> format.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.unsortedColumnTooltip" target="_blank">locale.unsortedColumnTooltip</a>]]>.</en>
-        <ja>並べ替えされていない列の <![CDATA[<a href="http://jp.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> 形式のカスタム ツールチップ。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			並べ替えされていない列の <![CDATA[<a href="http://jp.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> 形式のカスタム ツールチップ。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.unsortedColumnTooltip" target="_blank">locale.unsortedColumnTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -3129,16 +3099,14 @@
     <method name="sortMultiple">
       <description>
         <en>Sorts the data in grid columns and updates the UI. It accepts optional argument - array of sorting expressions. If passed then sorts the data and sets sorting expressions of the data source. If not passed uses current sorting expressions of the data source.</en>
-        <ja>グリッド列を並べ替え、UI を更新します。</ja>
+        <ja>グリッド列を並べ替え、UI を更新します。並べ替え式の配列であるオプションの引数を受け付けます。渡された場合、データを並べ替え、データ ソースの並べ替え式を設定します。渡されない場合、データ ソースの現在並べ替え式を使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").igGridSorting("sortMultiple");
 			 ]]></codeSamples>
 	  <param name="exprs" type="array" optional="true">
         <en>			array of sorting expressions. If not set then the method uses expressions defined in sorting settings of the data source.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>並べ替え式の配列。設定されない場合、メソッドはデータ ソースの並べ替え設定に定義される式を使用します</ja>
       </param>
     </method>
     <method name="unsortColumn">

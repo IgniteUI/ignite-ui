@@ -146,9 +146,7 @@
 	<option name="animateSeriesWhenAxisRangeChanges" type="bool" defValue="false">
       <description>
         <en>Gets or sets whether the series animations should be allowed when a range change has been detected on an axis.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>軸上で範囲の変化を検出したときにシリーズ アニメーションを受け入れるかどうかを取得するか設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -3306,18 +3304,14 @@ $(".selector").igCategoryChart({
 	<event name="seriesAdded" cancel="false">
       <description>
         <en>Event raised when a series is initialized.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>シリーズが初期化されるときに発生するイベント。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="seriesRemoved" cancel="false">
       <description>
         <en>Event raised when a series is removed from the CategoryChart.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>CategoryChart からシリーズが削除されたときに発生するイベント。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>

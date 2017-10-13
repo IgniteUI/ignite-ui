@@ -687,7 +687,7 @@
     <option name="dialogButtonCancelText" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Text of the button Cancel in the summaries dropdown<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsummaries#options:locale.dialogButtonCancelText" target="_blank">locale.dialogButtonCancelText</a>]]>.</en>
-        <ja>集計ドロップダウンの [キャンセル] ボタンのテキスト。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			集計ドロップダウンの [キャンセル] ボタンのテキスト。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsummaries#options:locale.dialogButtonCancelText" target="_blank">locale.dialogButtonCancelText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -708,7 +708,7 @@
     <option name="dialogButtonOKText" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Text of the button OK in the summaries dropdown<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsummaries#options:locale.dialogButtonOKText" target="_blank">locale.dialogButtonOKText</a>]]>.</en>
-        <ja>集計ドロップダウンの [OK] ボタンのテキスト。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			集計ドロップダウンの [OK] ボタンのテキスト。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsummaries#options:locale.dialogButtonOKText" target="_blank">locale.dialogButtonOKText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -800,7 +800,7 @@
     <option name="emptyCellText" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Empty text template to be shown for empty cells<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsummaries#options:locale.emptyCellText" target="_blank">locale.emptyCellText</a>]]>.</en>
-        <ja>空のセルに表示される空のテキスト テンプレート。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			空のセルに表示される空のテキスト テンプレート。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsummaries#options:locale.emptyCellText" target="_blank">locale.emptyCellText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -823,7 +823,7 @@
     <option name="featureChooserText" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set text that is shown in the feature chooser dropdown when summaries are hidden<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsummaries#options:locale.featureChooserText" target="_blank">locale.featureChooserText</a>]]>.</en>
-        <ja>集計が非表示される場合、機能セレクターのドロップダウンで表示されるテキストを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			集計が非表示される場合、機能セレクターのドロップダウンで表示されるテキストを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsummaries#options:locale.featureChooserText" target="_blank">locale.featureChooserText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -846,7 +846,7 @@
     <option name="featureChooserTextHide" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Get or set text that is shown in the feauture chooser dropdown when summaries are shown<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsummaries#options:locale.featureChooserTextHide" target="_blank">locale.featureChooserTextHide</a>]]>.</en>
-        <ja>集計が表示される場合、機能セレクターのドロップダウンで表示されるテキストを取得または設定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			集計が表示される場合、機能セレクターのドロップダウンで表示されるテキストを取得または設定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsummaries#options:locale.featureChooserTextHide" target="_blank">locale.featureChooserTextHide</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -903,9 +903,7 @@
         <option name="dialogButtonCancelText" type="string" defValue="">
           <description>
             <en>Text of the button Cancel in the summaries dropdown.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>集計ドロップダウンの [キャンセル] ボタンのテキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -928,9 +926,7 @@
         <option name="dialogButtonOKText" type="string" defValue="">
           <description>
             <en>Text of the button OK in the summaries dropdown.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>集計ドロップダウンの [OK] ボタンのテキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -955,9 +951,7 @@
         <option name="emptyCellText" type="string" defValue="">
           <description>
             <en>Empty text template to be shown for empty cells.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>空のセルに表示される空のテキスト テンプレート。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -982,9 +976,7 @@
         <option name="featureChooserText" type="string" defValue="">
           <description>
             <en>Get or set text that is shown in the feature chooser dropdown when summaries are hidden.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>集計が非表示される場合、機能セレクターのドロップダウンで表示されるテキストを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1009,9 +1001,7 @@
         <option name="featureChooserTextHide" type="string" defValue="">
           <description>
             <en>Get or set text that is shown in the feauture chooser dropdown when summaries are shown.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>集計が表示される場合、機能セレクターのドロップダウンで表示されるテキストを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1035,9 +1025,7 @@
         <option name="summariesHeaderButtonTooltip" type="string" defValue="">
           <description>
             <en>Tooltip text for header cell button.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ヘッダー セル ボタンのツールチップ テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1184,7 +1172,7 @@
     <option name="summariesHeaderButtonTooltip" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Tooltip text for header cell button<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsummaries#options:locale.summariesHeaderButtonTooltip" target="_blank">locale.summariesHeaderButtonTooltip</a>]]>.</en>
-        <ja>ヘッダー セル ボタンのツールチップ テキスト。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			ヘッダー セル ボタンのツールチップ テキスト。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsummaries#options:locale.summariesHeaderButtonTooltip" target="_blank">locale.summariesHeaderButtonTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize

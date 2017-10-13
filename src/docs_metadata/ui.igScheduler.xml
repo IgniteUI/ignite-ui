@@ -258,9 +258,7 @@
 	<option name="dataSource" type="object" defValue="null">
       <description>
         <en>Gets/Sets dataSource of type $.ig.scheduler.ScheduleListDataSource.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>$.ig.scheduler.ScheduleListDataSource 型の dataSource を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1624,9 +1622,7 @@
 	<event name="dayChanged" cancel="false">
       <description>
         <en>Fired after day is changed when using previous and next buttons (fired only in Day View).</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>[前へ] および [次へ] ボタンによって日が変更された後に発生されます。日ビューのみで発生されます。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -1636,9 +1632,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -1661,9 +1655,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>スケジューラへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="newSelectedDate">
@@ -1673,9 +1665,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to newly selected date.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>新しく選択した日付への参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -1699,9 +1689,7 @@
     <event name="dayChanging" cancel="true">
       <description>
         <en>Fired before changing the day begins, when using previous and next buttons (fired only in Day View).</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>[前へ] および [次へ] ボタンによって日が変更される前に発生されます。日ビューのみで発生されます。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -1711,9 +1699,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -1736,9 +1722,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>スケジューラへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="newSelectedDate">
@@ -1748,9 +1732,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to newly selected date.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>新しく選択した日付への参照を取得します。</ja>
               </description>
             </argument>
             <argument name="currentSelectedDate">
@@ -1760,9 +1742,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the currently selected date.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>現在選択している日付への参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -2257,9 +2237,7 @@
 	<event name="weekChanged" cancel="false">
       <description>
         <en>Fired after week is changed when using previous and next buttons (fired only in Week View).</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>[前へ] および [次へ] ボタンによって週が変更された後に発生されます。週ビューのみで発生されます。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -2269,9 +2247,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -2294,9 +2270,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>スケジューラへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="newSelectedDate">
@@ -2306,9 +2280,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to newly selected date.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>新しく選択した日付への参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -2332,9 +2304,7 @@
     <event name="weekChanging" cancel="true">
       <description>
         <en>Fired before changing the week begins, when using previous and next buttons (fired only in Week View).</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>[前へ] および [次へ] ボタンによって週が変更される前に発生されます。週ビューのみで発生されます。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -2344,9 +2314,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -2369,9 +2337,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>スケジューラへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="newSelectedDate">
@@ -2381,9 +2347,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to newly selected date.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>新しく選択した日付への参照を取得します。</ja>
               </description>
             </argument>
             <argument name="currentSelectedDate">
@@ -2393,9 +2357,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the currently selected date.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>現在選択している日付への参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -2530,9 +2492,7 @@
     </class>
 	<class name="dayTabIcon" value="ui-icon ui-icon-day">
       <en>Class applied to the day view tab icon. Default value is 'ui-icon ui-icon-day'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>日ビューのタブ アイコンに適用されるクラス。デフォルト値は 'ui-icon ui-icon-day' です。</ja>
     </class>
     <class name="deleteAppointmentDialogActions" value="ui-igscheduler-delete-appointment-dialog-actions">
       <en>Class applied to the delete appointment dialog actions. Default value is 'ui-igscheduler-delete-appointment-dialog-actions'.</en>
@@ -2620,9 +2580,7 @@
     </class>
 	<class name="weekTabIcon" value="ui-icon ui-icon-week">
       <en>Class applied to the week view tab icon. Default value is 'ui-icon ui-icon-week'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>週ビューのタブ アイコンに適用されるクラス。デフォルト値は 'ui-icon ui-icon-week' です。</ja>
     </class>
   </classes>
   <methods>

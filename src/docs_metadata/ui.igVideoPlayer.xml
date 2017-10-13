@@ -1446,9 +1446,7 @@
       </choices>
       <description>
         <en>Gets/Sets the height of the control. By default null will stretch the control to fit data, if no other heights are defined.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>コントロールの高さを取得または設定します。null の場合、他の高さが定義されていない場合 (デフォルト)、データがフィットするよう伸縮します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize

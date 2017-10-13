@@ -166,7 +166,7 @@
     <option name="addRowLabel" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the label for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowLabel is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.addRowLabel" target="_blank">locale.addRowLabel</a>]]>.</en>
-        <ja>新規行追加ボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.addRowLabel が使用されます。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			新規行追加ボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.addRowLabel が使用されます。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridupdating#options:locale.addRowLabel" target="_blank">locale.addRowLabel</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -189,7 +189,7 @@
     <option name="addRowTooltip" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the title for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowTooltip is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.addRowTooltip" target="_blank">locale.addRowTooltip</a>]]>.</en>
-        <ja>新規行追加ボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.addRowTooltip が使用されます。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			新規行追加ボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.addRowTooltip が使用されます。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridupdating#options:locale.addRowTooltip" target="_blank">locale.addRowTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -212,7 +212,7 @@
     <option name="cancelLabel" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the label for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelLabel is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.cancelLabel" target="_blank">locale.cancelLabel</a>]]>.</en>
-        <ja>編集のキャンセルボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.cancelLabel が使用されます。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			編集のキャンセル ボタンのラベルを指定します。<![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> オプションが有効な場合のみに適用可能です。設定されていない場合、$.ig.GridUpdating.locale.cancelLabel が使用されます。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridupdating#options:locale.cancelLabel" target="_blank">locale.cancelLabel</a>]]> オプションを使用します。.</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -235,7 +235,7 @@
     <option name="cancelTooltip" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the title for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelTooltip is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.cancelTooltip" target="_blank">locale.cancelTooltip</a>]]>.</en>
-        <ja>編集のキャンセルボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.cancelTooltip が使用されます。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			編集のキャンセル ボタンのタイトルを指定します。<![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> オプションが有効な場合のみに適用可能です。設定されていない場合は、$ig.GridUpdating.locale.cancelTooltip が使用されます。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridupdating#options:locale.cancelTooltip" target="_blank">locale.cancelTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -642,7 +642,7 @@
     <option name="deleteRowLabel" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the label for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowLabel is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.deleteRowLabel" target="_blank">locale.deleteRowLabel</a>]]>.</en>
-        <ja>行の削除ボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.deleteRowLabel が使用されます。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			行の削除ボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.deleteRowLabel が使用されます。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridupdating#options:locale.deleteRowLabel" target="_blank">locale.deleteRowLabel</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -665,7 +665,7 @@
     <option name="deleteRowTooltip" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the title for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowTooltip is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.deleteRowTooltip" target="_blank">locale.deleteRowTooltip</a>]]>.</en>
-        <ja>行の削除ボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.deleteRowTooltip が使用されます。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			行の削除ボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.deleteRowTooltip が使用されます。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridupdating#options:locale.deleteRowTooltip" target="_blank">locale.deleteRowTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -711,7 +711,7 @@
     <option name="doneLabel" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the label for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneLabel is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.doneLabel" target="_blank">locale.doneLabel</a>]]>.</en>
-        <ja>編集の完了ボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.doneLabel が使用されます。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			編集の [OK] ボタンのラベルを指定します。<![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> オプションが有効な場合のみに適用可能です。設定されていない場合は、$ig.GridUpdating.locale.doneLabel が使用されます。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridupdating#options:locale.doneLabel" target="_blank">locale.doneLabel</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -734,7 +734,7 @@
     <option name="doneTooltip" type="string" defValue="null" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the title for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneTooltip is used.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridupdating#options:locale.doneTooltip" target="_blank">locale.doneTooltip</a>]]>.</en>
-        <ja>編集の完了ボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.doneTooltip が使用されます。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			編集の [OK] ボタンのタイトルを指定します。<![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> オプションが有効な場合のみに適用可能です。設定されていない場合は、$ig.GridUpdating.locale.doneTooltip が使用されます。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridupdating#options:locale.doneTooltip" target="_blank">locale.doneTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -936,9 +936,7 @@
         <option name="addRowLabel" type="string" defValue="">
           <description>
             <en>Specifies the label for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowLabel is used.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>行追加のために編集モードを開始するボタンのラベルを指定します。設定されていない場合、$.ig.GridUpdating.locale.addRowLabel が使用されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -963,9 +961,7 @@
         <option name="addRowTooltip" type="string" defValue="">
           <description>
             <en>Specifies the title for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowTooltip is used.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>行追加のために編集モードを開始するボタンのタイトルを指定します。設定されていない場合、$.ig.GridUpdating.locale.addRowTooltip が使用されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -990,9 +986,7 @@
         <option name="cancelLabel" type="string" defValue="">
           <description>
             <en>Specifies the label for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelLabel is used.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>編集のキャンセル ボタンのラベルを指定します。<![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> オプションが有効な場合のみに適用可能です。設定されていない場合、$.ig.GridUpdating.locale.cancelLabel が使用されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1017,9 +1011,7 @@
         <option name="cancelTooltip" type="string" defValue="">
           <description>
             <en>Specifies the title for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelTooltip is used.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>編集のキャンセル ボタンのタイトルを指定します。<![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> オプションが有効な場合のみに適用可能です。設定されていない場合、$.ig.GridUpdating.locale.cancelTooltip が使用されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1044,9 +1036,7 @@
         <option name="deleteRowLabel" type="string" defValue="">
           <description>
             <en>Specifies the label for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowLabel is used.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>削除ボタンのラベルを指定します。設定されていない場合、$.ig.GridUpdating.locale.deleteRowLabel が使用されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1071,9 +1061,7 @@
         <option name="deleteRowTooltip" type="string" defValue="">
           <description>
             <en>Specifies the title for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowTooltip is used.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>削除ボタンのタイトルを指定します。 設定されていない場合、$.ig.GridUpdating.locale.deleteRowTooltip が使用されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1098,9 +1086,7 @@
         <option name="doneLabel" type="string" defValue="">
           <description>
             <en>Specifies the label for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneLabel is used.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>編集の [OK] ボタンのラベルを指定します。<![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> オプションが有効な場合のみに適用可能です。設定されていない場合、$.ig.GridUpdating.locale.doneLabel が使用されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1125,9 +1111,7 @@
         <option name="doneTooltip" type="string" defValue="">
           <description>
             <en>Specifies the title for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneTooltip is used.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>編集の [OK] ボタンのタイトルを指定します。<![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> オプションが有効な場合のみに適用可能です。設定されていない場合、$.ig.GridUpdating.locale.doneTooltip が使用されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize

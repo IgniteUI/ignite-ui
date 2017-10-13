@@ -175,7 +175,7 @@
     <option name="collapseTooltip" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the collapse indicator tooltip for grouped rows. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.collapseTooltip" target="_blank">locale.collapseTooltip</a>]]>.</en>
-        <ja>グループ化された行に、折り畳みインジケーター ツールチップを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			グループ化された行に、折り畳みインジケーター ツールチップを指定します。<![CDATA[<a href="ui.iggridgroupby#options:locale.collapseTooltip" target="_blank">locale.collapseTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -773,7 +773,7 @@
     <option name="emptyGroupByAreaContentSelectColumnsCaption" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release. <![CDATA[<br/>]]>			Specifies caption for the hyperlink which opens the GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.emptyGroupByAreaContentSelectColumnsCaption" target="_blank">locale.emptyGroupByAreaContentSelectColumnsCaption</a>]]>.</en>
-        <ja>グループ化ダイアログを開くボタンのキャプションを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			グループ化ダイアログを開くボタンのキャプションを指定します。<![CDATA[<a href="ui.iggridgroupby#options:locale.emptyGroupByAreaContentSelectColumnsCaption" target="_blank">locale.emptyGroupByAreaContentSelectColumnsCaption</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -794,7 +794,7 @@
     <option name="expandTooltip" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the expand indicator tooltip for grouped rows. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.expandTooltip" target="_blank">locale.expandTooltip</a>]]>.</en>
-        <ja>グループ化された行に対する拡張インジケーター ツールチップを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			グループ化された行に対する拡張インジケーター ツールチップを指定します。<![CDATA[<a href="ui.iggridgroupby#options:locale.expandTooltip" target="_blank">locale.expandTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1362,9 +1362,7 @@
         <option name="collapseTooltip" type="string" defValue="">
           <description>
             <en>Specifies the collapse groups button tooltip.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>[グループ化された行を縮小する] ボタンのツールチップを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1387,9 +1385,7 @@
         <option name="emptyGroupByAreaContent" type="string" defValue="">
           <description>
             <en>Specifies the group by area text.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>グループ領域のテキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1412,9 +1408,7 @@
         <option name="emptyGroupByAreaContentSelectColumns" type="string" defValue="">
           <description>
             <en>Specifies the text for the hyperlink which opens the GroupBy Dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>グループ化ダイアログを開くハイパーリンクのテキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1437,9 +1431,7 @@
         <option name="emptyGroupByAreaContentSelectColumnsCaption" type="string" defValue="">
           <description>
             <en>Specifies the caption for the hyperlink which opens the GroupBy Dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>グループ化ダイアログを開くハイパーリンクのキャプションを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1462,9 +1454,7 @@
         <option name="expandTooltip" type="string" defValue="">
           <description>
             <en>Specifies the expand groups button tooltip.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>[グループ化された行を展開する] ボタンのツールチップを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1484,12 +1474,10 @@
 				$(".selector").igGridGroupBy("option", "locale", { expandTooltip: "Expand" });
 				 ]]></codeSamples>
         </option>
-        <option name="modalDialogButtonApplyText" type="string" defValue="" removed="true">
-		  <description>
-			<en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies text of button which cancel changes in the GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogButtonApplyText" target="_blank">locale.modalDialogButtonApplyText</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+		<option name="modalDialogButtonApplyText" type="string" defValue="">
+          <description>
+            <en>Specifies text of button which apply changes in modal dialog.</en>
+            <ja>モーダル ダイアログで変更を適用するボタンのテキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1509,12 +1497,10 @@
 				$(".selector").igGridGroupBy("option", "locale", { modalDialogButtonApplyText: "Apply" });
 				 ]]></codeSamples>
         </option>
-        <option name="modalDialogButtonCancelText" type="string" defValue="" removed="true">
-		  <description>
-			<en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies text of button which cancel changes in the GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogButtonCancelText" target="_blank">locale.modalDialogButtonCancelText</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+        <option name="modalDialogButtonCancelText" type="string" defValue="">
+          <description>
+            <en>Specifies text of button which cancel changes in modal dialog.</en>
+            <ja>モーダル ダイアログで変更をキャンセルするボタンのテキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1534,12 +1520,10 @@
 				$(".selector").igGridGroupBy("option", "locale", { modalDialogButtonCancelText: "Cancel" });
 				 ]]></codeSamples>
         </option>
-        <option name="modalDialogCaptionButtonAsc" type="string" defValue="" removed="true">
-		  <description>
-			<en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption for each ascending sorted column in GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogCaptionButtonAsc" target="_blank">locale.modalDialogCaptionButtonAsc</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+        <option name="modalDialogCaptionButtonAsc" type="string" defValue="">
+          <description>
+            <en>Specifies caption for each descending sorted column in GroupBy Dialog.</en>
+            <ja>グループ化ダイアログで降順に並べ替えられた各列のキャプションを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1559,12 +1543,10 @@
 				$(".selector").igGridGroupBy("option", "locale", { modalDialogCaptionButtonAsc: "Ascending" });
 				 ]]></codeSamples>
         </option>
-        <option name="modalDialogCaptionButtonDesc" type="string" defValue="" removed="true">
+        <option name="modalDialogCaptionButtonDesc" type="string" defValue="">
           <description>
-            <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption for each descending sorted column in GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogCaptionButtonDesc" target="_blank">locale.modalDialogCaptionButtonDesc</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <en>Specifies caption for each descending sorted column in GroupBy Dialog.</en>
+            <ja>グループ化ダイアログで降順に並べ替えられた各列のキャプションを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1584,12 +1566,10 @@
 				$(".selector").igGridGroupBy("option", "locale", { modalDialogCaptionButtonDesc: "Descending" });
 				 ]]></codeSamples>
         </option>
-        <option name="modalDialogCaptionButtonUngroup" type="string" defValue="" removed="true">
+        <option name="modalDialogCaptionButtonUngroup" type="string" defValue="">
           <description>
-            <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption button ungroup in GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogCaptionButtonUngroup" target="_blank">locale.modalDialogCaptionButtonUngroup</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <en>Specifies caption for ungroup button in GroupBy Dialog.</en>
+            <ja>グループ化ダイアログで [グループ化解除] ボタンのキャプションを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1609,12 +1589,10 @@
 				$(".selector").igGridGroupBy("option", "locale", { modalDialogCaptionButtonUngroup: "Ascending" });
 				 ]]></codeSamples>
         </option>
-        <option name="modalDialogCaptionText" type="string" defValue="" removed="true">
-		  <description>
-            <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption text for the GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogCaptionText" target="_blank">locale.modalDialogCaptionText</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+        <option name="modalDialogCaptionText" type="string" defValue="">
+          <description>
+            <en>Specifies caption text for the GroupBy Dialog.</en>
+            <ja>グループ化ダイアログでキャプション テキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1634,12 +1612,10 @@
 				$(".selector").igGridGroupBy("option", "locale", { modalDialogCaptionText: "Dialog Caption" });
 				 ]]></codeSamples>
         </option>
-        <option name="modalDialogClearAllButtonLabel" type="string" defValue="" removed="true">
-		  <description>
-            <en>This option has been removed as of 2017.2 Volume release. <![CDATA[<br/>]]>			Specifies label for "Clear all" button in the GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogClearAllButtonLabel" target="_blank">locale.modalDialogClearAllButtonLabel</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+        <option name="modalDialogClearAllButtonLabel" type="string" defValue="">
+          <description>
+            <en>Specifies label for "Clear all" button in the GroupBy Dialog.</en>
+            <ja>グループ化ダイアログで [すべてクリア] ボタンのラベルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1659,12 +1635,10 @@
 				$(".selector").igGridGroupBy("option", "locale", { modalDialogClearAllButtonLabel: "Clear All" });
 				 ]]></codeSamples>
         </option>
-        <option name="modalDialogDropDownButtonCaption" type="string" defValue="" removed="true">
+        <option name="modalDialogDropDownButtonCaption" type="string" defValue="">
           <description>
-            <en>This option has been removed as of 2017.2 Volume release. <![CDATA[<br/>]]>			Specifies caption of layouts dropdown button in the GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogDropDownButtonCaption" target="_blank">locale.modalDialogDropDownButtonCaption</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <en>Specifies caption of layouts dropdown button in the GroupBy Dialog.</en>
+            <ja>グループ化ダイアログでレイアウト ドロップダウン ボタンのキャプションを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1684,12 +1658,10 @@
 				$(".selector").igGridGroupBy("option", "locale", { modalDialogDropDownButtonCaption: "Clear All" });
 				 ]]></codeSamples>
         </option>
-        <option name="modalDialogDropDownLabel" type="string" defValue="" removed="true">
-		  <description>
-            <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies label for layouts dropdown in the GroupBy Dialog.  Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogDropDownLabel" target="_blank">locale.modalDialogDropDownLabel</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+        <option name="modalDialogDropDownLabel" type="string" defValue="">
+          <description>
+            <en>Specifies label for layouts dropdown in the GroupBy Dialog.</en>
+            <ja>グループ化ダイアログでレイアウト ドロップダウンのラベルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1709,12 +1681,10 @@
 				$(".selector").igGridGroupBy("option", "locale", { modalDialogDropDownLabel: "Layouts" });
 				 ]]></codeSamples>
         </option>
-        <option name="modalDialogGroupByButtonText" type="string" defValue="" removed="true">
-		  <description>
-            <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the text of GroupBy button in the GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogGroupByButtonText" target="_blank">locale.modalDialogGroupByButtonText</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+        <option name="modalDialogGroupByButtonText" type="string" defValue="">
+          <description>
+            <en>Specifies text for group button in GroupBy Dialog.</en>
+            <ja>グループ化ダイアログで [グループ化] ボタンのテキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1734,12 +1704,10 @@
 				$(".selector").igGridGroupBy("option", "locale", { modalDialogGroupByButtonText: "Ascending" });
 				 ]]></codeSamples>
         </option>
-        <option name="modalDialogRootLevelHierarchicalGrid" type="string" defValue="" removed="true">
+        <option name="modalDialogRootLevelHierarchicalGrid" type="string" defValue="">
           <description>
-            <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption of layouts dropdown button in the GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogRootLevelHierarchicalGrid" target="_blank">locale.modalDialogRootLevelHierarchicalGrid</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <en>Specifies name of the root layout which is shown for the layouts in the modal dialog tree.</en>
+            <ja>モーダル ダイアログ ツリーのレイアウトで表示されるルート レイアウトの名前を指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1759,30 +1727,10 @@
 				$(".selector").igGridGroupBy("option", "locale", { modalDialogRootLevelHierarchicalGrid: "Clear All" });
 				 ]]></codeSamples>
         </option>
-		<option name="regional" type="enumeration" defValue="en-US" inherited="true">
-		  <choices>
-		  </choices>
-		  <description>
-            <en>Set/Get the regional setting for the widget.</en>
-            <ja>ウィジェットの領域設定を取得または設定します。</ja>
-          </description>
-          <codeSamples><![CDATA[ 
-				//Initialize
-				$(".selector").igGridGroupBy({
-					regional: "ja"
-				});
-				// Get
-				var regional = $(".selector").igGridGroupBy("option", "regional");
-				// Set
-				$(".selector").igGridGroupBy("option", "regional", "ja");
-			 ]]></codeSamples>
-        </option>
-        <option name="removeButtonTooltip" type="string" defValue="" removed="true">
+        <option name="removeButtonTooltip" type="string" defValue="">
           <description>
-            <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the tooltip for the remove button. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.removeButtonTooltip" target="_blank">locale.removeButtonTooltip</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <en>Specifies the remove group button tooltip.</en>
+            <ja>[グループ化解除] ボタンのツールチップを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1805,9 +1753,7 @@
         <option name="summaryIconTitle" type="string" defValue="">
           <description>
             <en>Specifies the summary icon title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>集計アイコンのタイトルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1830,9 +1776,7 @@
         <option name="summaryRowTitle" type="string" defValue="">
           <description>
             <en>Specifies the summary row title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>集計行のタイトルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1853,8 +1797,8 @@
 				 ]]></codeSamples>
         </option>
       </children>
-    </option>
-    <option name="modalDialogAnimationDuration" type="number" defValue="200">
+	</option>
+	<option name="modalDialogAnimationDuration" type="number" defValue="200">
       <description>
         <en>Specifies time in milliseconds for animation duration to show/hide modal dialog.</en>
         <ja>モーダル ダイアログを表示または非表示にするアニメーション時間をミリ秒で指定します。</ja>
@@ -1877,10 +1821,10 @@
 				$(".selector").igGridGroupBy("option", "modalDialogAnimationDuration", 200);
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogButtonApplyText" type="string" defValue="">
+    <option name="modalDialogButtonApplyText" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies text of button which apply changes in modal dialog.</en>
-        <ja>モーダル ダイアログで変更を適用するボタンのテキストを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies text of button which cancel changes in the GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogButtonApplyText" target="_blank">locale.modalDialogButtonApplyText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			モーダル ダイアログで変更を適用するボタンのテキストを指定します。<![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogButtonApplyText" target="_blank">locale.modalDialogButtonApplyText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1900,10 +1844,10 @@
 				$(".selector").igGridGroupBy("option", "modalDialogButtonApplyText", "Apply");
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogButtonCancelText" type="string" defValue="">
+    <option name="modalDialogButtonCancelText" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies text of button which cancel changes in the GroupBy Dialog.</en>
-        <ja>モーダル ダイアログで変更をキャンセルするボタンのテキストを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies text of button which cancel changes in the GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogButtonCancelText" target="_blank">locale.modalDialogButtonCancelText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			モーダル ダイアログで変更をキャンセルするボタンのテキストを指定します。<![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogButtonCancelText" target="_blank">locale.modalDialogButtonCancelText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1923,10 +1867,10 @@
 				$(".selector").igGridGroupBy("option", "modalDialogButtonCancelText", "Cancel");
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogCaptionButtonAsc" type="string" defValue="">
+    <option name="modalDialogCaptionButtonAsc" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies caption for each ascending sorted column in GroupBy Dialog.</en>
-        <ja>グループ化ダイアログで昇順に並べ替えられた各列のキャプションを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption for each ascending sorted column in GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogCaptionButtonAsc" target="_blank">locale.modalDialogCaptionButtonAsc</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			グループ化ダイアログで昇順に並べ替えられた各列のキャプションを指定します。<![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogCaptionButtonAsc" target="_blank">locale.modalDialogCaptionButtonAsc</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1946,10 +1890,10 @@
 				$(".selector").igGridGroupBy("option", "modalDialogCaptionButtonAsc", "Acsending");
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogCaptionButtonDesc" type="string" defValue="">
+    <option name="modalDialogCaptionButtonDesc" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies caption for each descending sorted column in GroupBy Dialog.</en>
-        <ja>グループ化ダイアログで降順に並べ替えられた各列のキャプションを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption for each descending sorted column in GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogCaptionButtonDesc" target="_blank">locale.modalDialogCaptionButtonDesc</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			グループ化ダイアログで降順に並べ替えられた各列のキャプションを指定します。 <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogCaptionButtonDesc" target="_blank">locale.modalDialogCaptionButtonDesc</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1969,10 +1913,10 @@
 				$(".selector").igGridGroupBy("option", "modalDialogCaptionButtonDesc", "Descending");
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogCaptionButtonUngroup" type="string" defValue="">
+    <option name="modalDialogCaptionButtonUngroup" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies caption button ungroup in GroupBy Dialog.</en>
-        <ja>グループ化ダイアログでキャプション ボタン グループ化解除を指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption button ungroup in GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogCaptionButtonUngroup" target="_blank">locale.modalDialogCaptionButtonUngroup</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			グループ化ダイアログでキャプション ボタン グループ化解除を指定します。<![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogCaptionButtonUngroup" target="_blank">locale.modalDialogCaptionButtonUngroup</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1992,10 +1936,10 @@
 				$(".selector").igGridGroupBy("option", "modalDialogCaptionButtonUngroup", "Ungroup");
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogCaptionText" type="string" defValue="">
+    <option name="modalDialogCaptionText" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies caption text for the GroupBy Dialog.</en>
-        <ja>グループ化ダイアログでキャプション テキストを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption text for the GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogCaptionText" target="_blank">locale.modalDialogCaptionText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			グループ化ダイアログでキャプション テキストを指定します。<![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogCaptionText" target="_blank">locale.modalDialogCaptionText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -2015,10 +1959,10 @@
 				$(".selector").igGridGroupBy("option", "modalDialogCaptionText", "Modal Dialog");
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogClearAllButtonLabel" type="string" defValue="">
+    <option name="modalDialogClearAllButtonLabel" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies label for "Clear all" button in the GroupBy Dialog.</en>
-        <ja>グループ化ダイアログですべてをクリア ボタンのラベルを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release. <![CDATA[<br/>]]>			Specifies label for "Clear all" button in the GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogClearAllButtonLabel" target="_blank">locale.modalDialogClearAllButtonLabel</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			グループ化ダイアログですべてをクリア ボタンのラベルを指定します。<![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogClearAllButtonLabel" target="_blank">locale.modalDialogClearAllButtonLabel</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -2061,10 +2005,10 @@
 				$(".selector").igGridGroupBy("option", "modalDialogDropDownAreaWidth", 300);
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogDropDownButtonCaption" type="string" defValue="">
+    <option name="modalDialogDropDownButtonCaption" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies caption of layouts dropdown button in the GroupBy Dialog.</en>
-        <ja>グループ化ダイアログでレイアウト ドロップダウン ボタンのキャプションを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release. <![CDATA[<br/>]]>			Specifies caption of layouts dropdown button in the GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogDropDownButtonCaption" target="_blank">locale.modalDialogDropDownButtonCaption</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			グループ化ダイアログでレイアウト ドロップダウン ボタンのキャプションを指定します。<![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogDropDownButtonCaption" target="_blank">locale.modalDialogDropDownButtonCaption</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -2084,10 +2028,10 @@
 				$(".selector").igGridGroupBy("option", "modalDialogDropDownButtonCaption", "Layouts");
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogDropDownLabel" type="string" defValue="">
+    <option name="modalDialogDropDownLabel" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies label for layouts dropdown in the GroupBy Dialog.</en>
-        <ja>グループ化ダイアログでレイアウト ドロップダウンのラベルを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies label for layouts dropdown in the GroupBy Dialog.  Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogDropDownLabel" target="_blank">locale.modalDialogDropDownLabel</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			グループ化ダイアログでレイアウト ドロップダウンのラベルを指定します。<![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogDropDownLabel" target="_blank">locale.modalDialogDropDownLabel</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -2130,10 +2074,10 @@
 				$(".selector").igGridGroupBy("option", "modalDialogDropDownWidth", 300);
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogGroupByButtonText" type="string" defValue="">
+    <option name="modalDialogGroupByButtonText" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies the text of GroupBy button in the GroupBy Dialog.</en>
-        <ja>グループ化ダイアログでグループ化ボタンのテキストを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the text of GroupBy button in the GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogGroupByButtonText" target="_blank">locale.modalDialogGroupByButtonText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			グループ化ダイアログでグループ化ボタンのテキストを指定します。<![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogGroupByButtonText" target="_blank">locale.modalDialogGroupByButtonText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -2211,10 +2155,10 @@
 				$(".selector").igGridGroupBy("option", "modalDialogHeight", 500);
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogRootLevelHierarchicalGrid" type="string" defValue="">
+    <option name="modalDialogRootLevelHierarchicalGrid" type="string" defValue="" removed="true">
       <description>
-        <en>Specifies name of the root layout which is shown layouts tree dialog.</en>
-        <ja>レイアウト ツリー ダイアログに表示されるルート レイアウトの名前を指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption of layouts dropdown button in the GroupBy Dialog. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogRootLevelHierarchicalGrid" target="_blank">locale.modalDialogRootLevelHierarchicalGrid</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			レイアウト ツリー ダイアログに表示されるルート レイアウトの名前を指定します。<![CDATA[<a href="ui.iggridgroupby#options:locale.modalDialogRootLevelHierarchicalGrid" target="_blank">locale.modalDialogRootLevelHierarchicalGrid</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -2327,10 +2271,28 @@
 				$(".selector").igGridGroupBy("option", "persist", false);
 			 ]]></codeSamples>
     </option>
-    <option name="removeButtonTooltip" type="string" defValue="">
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
       <description>
-        <en>Specifies the tooltip for the remove button.</en>
-        <ja>削除ボタンのツールチップを指定します。</ja>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGridGroupBy({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igGridGroupBy("option", "regional");
+				// Set
+				$(".selector").igGridGroupBy("option", "regional", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="removeButtonTooltip" type="string" defValue="" removed="true">
+      <description>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the tooltip for the remove button. Use option <![CDATA[<a href="ui.iggridgroupby#options:locale.removeButtonTooltip" target="_blank">locale.removeButtonTooltip</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			削除ボタンのツールチップを指定します。<![CDATA[<a href="ui.iggridgroupby#options:locale.removeButtonTooltip" target="_blank">locale.removeButtonTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -4453,7 +4415,7 @@
     <method name="collapse">
       <description>
         <en>Expand group row with specified id.</en>
-        <ja />
+        <ja>指定した id を持つグループ行を縮小します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				var groupRows = $(".selector").find("tr[data-grouprow]");
@@ -4463,7 +4425,7 @@
 			 ]]></codeSamples>
       <param name="rowId" type="string" optional="false">
         <en>			data-id attribute of the group row in the DOM.</en>
-        <ja />
+        <ja>DOM のグループ行の data-id 属性。</ja>
       </param>
     </method>
     <method name="destroy">
@@ -4478,7 +4440,7 @@
     <method name="expand">
       <description>
         <en>Expand group row with specified id.</en>
-        <ja />
+        <ja>指定した id を持つグループ行を展開します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				var groupRows = $(".selector").find("tr[data-grouprow]");
@@ -4488,7 +4450,7 @@
 			 ]]></codeSamples>
       <param name="rowId" type="string" optional="false">
         <en>			data-id attribute of the group row in the DOM.</en>
-        <ja />
+        <ja>DOM のグループ行の data-id 属性。</ja>
       </param>
     </method>
     <method name="getGroupedData">

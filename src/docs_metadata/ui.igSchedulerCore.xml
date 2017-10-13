@@ -1014,9 +1014,7 @@
 	<option name="timeFormat" type="string" defValue="useSystem">
       <description>
         <en>Returns/sets the manner in which time values are formatted and displayed.<![CDATA[<br/>]]>	useSystem  The regional settings for the current locale determines the format.<![CDATA[<br/>]]>	twelveHour  The time is formatted with a 12-hour representation.<![CDATA[<br/>]]>	twentyFourHour  The time is formatted with a 24-hour representation.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>時間値が書式設定され、表示される方法を返すか、設定します。<![CDATA[<br/>]]>	useSystem  現在のロケールの領域設定は書式設定を決定します。<![CDATA[<br/>]]>	twelveHour  時間は 12 時形式で書式設定されます。<![CDATA[<br/>]]>	twentyFourHour  時間は 24 時形式で書式設定されます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -1926,9 +1924,7 @@
 	<method name="getSelectedTimeSlotElement">
       <description>
         <en>Returns the element used for the selected timeslot<![CDATA[<br/>]]>               Note: this will always return an element in dayView or weekView even if there is no selected timeslot. In that case the element will be positioned out of view. That same elemnt is cached and reused for all selected timeslots.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>選択された時間帯に使用される要素を返します。<![CDATA[<br/>]]>               注: これは、選択された時間帯がなくても常に dayView または weekView の要素を返します。その場合、要素はビュー以外に配置されます。同じ要素がキャッシュされ、すべての選択された時間帯で再利用されます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>

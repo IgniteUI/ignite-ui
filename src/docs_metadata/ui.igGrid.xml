@@ -3963,9 +3963,7 @@
     </class>
 	<class name="gridScrollbarsWrapper" value="iggrid-scrollbars-wrapper">
       <en>Class applied to the element, that wraps the igScroll scrollbars on touch environment.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>タッチが有効な環境で igScroll スクロールバーをラップする要素に適用されるクラス。</ja>
     </class>
     <class name="gridScrollDivClass" value="ui-iggrid-scrolldiv ui-widget-content">
       <en>Classes applied to the scrolling div container when width and height are defined and scrollbars is 'true'.</en>
@@ -4001,11 +3999,11 @@
     </class>
     <class name="mrlGridHeaderTableClass" value="ui-iggrid-headertable-mrl">
       <en>When Multi-Row-Layout is enabled, this class is applied to the table that holds the Multi-Row-Layout header.</en>
-      <ja />
+      <ja>複数行レイアウトが有効な場合、このクラスは、複数行レイアウト ヘッダーを持つテーブルに適用されます。</ja>
     </class>
     <class name="mrlGridTableClass" value="ui-iggrid-table-mrl ui-widget-content">
       <en>Class applied to the grid TABLE when Multi-Row-Layout is used.</en>
-      <ja />
+      <ja>複数行レイアウトが使用される場合にグリッドの TABLE 要素に適用されるクラス。</ja>
     </class>
     <class name="recordAltClass" value="ui-ig-altrecord ui-iggrid-altrecord">
       <en>Classes applied on alternate records.</en>

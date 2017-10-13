@@ -351,7 +351,7 @@
     <option name="featureChooserTextFixedColumn" type="string" defValue="" inherited="true" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>                Text of the feature chooser button for unfixing a currently fixed column. Use option <![CDATA[<a href="ui.iggridcolumnfixing#options:locale.featureChooserTextFixedColumn" target="_blank">locale.featureChooserTextFixedColumn</a>]]>.</en>
-        <ja>固定列の機能セレクター テキスト。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>                固定列の機能セレクター テキスト。<![CDATA[<a href="ui.iggridcolumnfixing#options:locale.featureChooserTextFixedColumn" target="_blank">locale.featureChooserTextFixedColumn</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -371,7 +371,7 @@
     <option name="featureChooserTextUnfixedColumn" type="string" defValue="" inherited="true" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>                Text of the feature chooser button for unfixing a currently fixed column. Use option <![CDATA[<a href="ui.iggridcolumnfixing#options:locale.featureChooserTextUnfixedColumn" target="_blank">locale.featureChooserTextUnfixedColumn</a>]]>.</en>
-        <ja>固定されていない列の機能セレクター テキスト。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>                固定されていない列の機能セレクター テキスト。<![CDATA[<a href="ui.iggridcolumnfixing#options:locale.featureChooserTextUnfixedColumn" target="_blank">locale.featureChooserTextUnfixedColumn</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -444,7 +444,7 @@
     <option name="headerFixButtonText" type="string" defValue="" inherited="true" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>            Specifies the tooltip text on the column fixing header icon when column is not fixed. Use option <![CDATA[<a href="ui.iggridcolumnfixing#options:locale.headerFixButtonText" target="_blank">locale.headerFixButtonText</a>]]>.</en>
-        <ja>列が固定されていないときに列固定ヘッダー アイコンに表示する代替テキストを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>            列が固定されていないときに列固定ヘッダー アイコンに表示する代替テキストを指定します。<![CDATA[<a href="ui.iggridcolumnfixing#options:locale.headerFixButtonText" target="_blank">locale.headerFixButtonText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -464,7 +464,7 @@
 	<option name="headerUnfixButtonText" type="string" defValue="" inherited="true" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>                Specifies the tooltip text on the column fixing header icon when column is fixed. Use option <![CDATA[<a href="ui.iggridcolumnfixing#options:locale.headerUnfixButtonText" target="_blank">locale.headerUnfixButtonText</a>]]>.</en>
-        <ja>列が固定されているときに列固定ヘッダー アイコンに表示する代替テキストを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>                列が固定されているときに列固定ヘッダー アイコンに表示する代替テキストを指定します。<![CDATA[<a href="ui.iggridcolumnfixing#options:locale.headerUnfixButtonText" target="_blank">locale.headerUnfixButtonText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -494,9 +494,7 @@
         <option name="featureChooserTextFixedColumn" type="string" defValue="">
           <description>
             <en>Text of the feature chooser button for fixing a currently unfixed column.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>固定されていない列を固定するための機能セレクター ボタンのテキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
                     //Initialize
@@ -520,9 +518,7 @@
         <option name="featureChooserTextUnfixedColumn" type="string" defValue="">
           <description>
             <en>Text of the feature chooser button for unfixing a currently fixed column.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>固定されている列を固定解除するための機能セレクター ボタンのテキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
                     //Initialize
@@ -545,18 +541,14 @@
         <option name="headerFixButtonText" type="string" defValue="">
           <description>
             <en>Specifies the tooltip text on the column fixing header icon when column is not fixed.<![CDATA[<br/>]]>                ```<![CDATA[<br/>]]>				//Initialize<![CDATA[<br/>]]>				$(".selector").igTreeGrid({<![CDATA[<br/>]]>					features: [<![CDATA[<br/>]]>						{<![CDATA[<br/>]]>							name : "ColumnFixing",<![CDATA[<br/>]]>                            locale: { headerFixButtonText : "Click to fix this column"}<![CDATA[<br/>]]>						}<![CDATA[<br/>]]>					]<![CDATA[<br/>]]>				});<![CDATA[<br/>]]><![CDATA[<br/>]]>                //Get<![CDATA[<br/>]]>				var headerFixButtonText = $(".selector").igTreeGridColumnFixing("option", "locale").headerFixButtonText;<![CDATA[<br/>]]><![CDATA[<br/>]]>                //Set<![CDATA[<br/>]]>                $(".selector").igTreeGridColumnFixing("option", "locale", { headerFixButtonText : "Click to fix this column"});.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列が固定されていないときに列固定ヘッダー アイコンのツールチップ テキストを指定します。<![CDATA[<br/>]]>                ```<![CDATA[<br/>]]>				//Initialize<![CDATA[<br/>]]>				$(".selector").igTreeGrid({<![CDATA[<br/>]]>					features: [<![CDATA[<br/>]]>						{<![CDATA[<br/>]]>							name : "ColumnFixing",<![CDATA[<br/>]]>                            locale: { headerFixButtonText : "Click to fix this column"}<![CDATA[<br/>]]>						}<![CDATA[<br/>]]>					]<![CDATA[<br/>]]>				});<![CDATA[<br/>]]><![CDATA[<br/>]]>                //Get<![CDATA[<br/>]]>				var headerFixButtonText = $(".selector").igTreeGridColumnFixing("option", "locale").headerFixButtonText;<![CDATA[<br/>]]><![CDATA[<br/>]]>                //Set<![CDATA[<br/>]]>                $(".selector").igTreeGridColumnFixing("option", "locale", { headerFixButtonText : "Click to fix this column"});</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="headerUnfixButtonText" type="string" defValue="">
           <description>
             <en>Specifies the tooltip text on the column fixing header icon when column is not fixed.<![CDATA[<br/>]]>                ```<![CDATA[<br/>]]>                //Initialize<![CDATA[<br/>]]>                $(".selector").igTreeGrid({<![CDATA[<br/>]]>                    features: [<![CDATA[<br/>]]>                        {<![CDATA[<br/>]]>                            name : "ColumnFixing",<![CDATA[<br/>]]>                            locale: { headerUnfixButtonText : "Click to unfix this column"}<![CDATA[<br/>]]>                        }<![CDATA[<br/>]]>                    ]<![CDATA[<br/>]]>                });<![CDATA[<br/>]]><![CDATA[<br/>]]>                //Get<![CDATA[<br/>]]>                var headerUnfixButtonText = $(".selector").igTreeGridColumnFixing("option", "locale").headerUnfixButtonText;<![CDATA[<br/>]]><![CDATA[<br/>]]>                //Set<![CDATA[<br/>]]>                $(".selector").igTreeGridColumnFixing("option", "locale", { headerUnfixButtonText : "Click to unfix this column"});.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列が固定されていないときに列固定ヘッダー アイコンのツールチップ テキストを指定します。<![CDATA[<br/>]]>                ```<![CDATA[<br/>]]>                //Initialize<![CDATA[<br/>]]>                $(".selector").igTreeGrid({<![CDATA[<br/>]]>                    features: [<![CDATA[<br/>]]>                        {<![CDATA[<br/>]]>                            name : "ColumnFixing",<![CDATA[<br/>]]>                            locale: { headerUnfixButtonText : "Click to unfix this column"}<![CDATA[<br/>]]>                        }<![CDATA[<br/>]]>                    ]<![CDATA[<br/>]]>                });<![CDATA[<br/>]]><![CDATA[<br/>]]>                //Get<![CDATA[<br/>]]>                var headerUnfixButtonText = $(".selector").igTreeGridColumnFixing("option", "locale").headerUnfixButtonText;<![CDATA[<br/>]]><![CDATA[<br/>]]>                //Set<![CDATA[<br/>]]>                $(".selector").igTreeGridColumnFixing("option", "locale", { headerUnfixButtonText : "Click to unfix this column"});</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>

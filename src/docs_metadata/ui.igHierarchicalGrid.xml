@@ -545,7 +545,7 @@
     <option name="collapseTooltip" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the default tooltip applied to an expand column cell, that is currently expanded. Use option <![CDATA[<a href="ui.ighierarchicalgrid#options:locale.collapseTooltip" target="_blank">locale.collapseTooltip</a>]]>.</en>
-        <ja>現在展開されている、展開列のセルに適用されるデフォルトのツールチップを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			現在展開されている、展開列のセルに適用されるデフォルトのツールチップを指定します。<![CDATA[<a href="ui.ighierarchicalgrid#options:locale.collapseTooltip" target="_blank">locale.collapseTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
         //Initialize
@@ -1625,7 +1625,7 @@
     <option name="expandTooltip" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the default tooltip applied to an expand column cell, that is currently collapsed. Use option <![CDATA[<a href="ui.ighierarchicalgrid#options:locale.expandTooltip" target="_blank">locale.columnChooserCaptionText</a>]]>.</en>
-        <ja>現在折り畳まれている、展開列のセルに適用されるデフォルトのツールチップを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			現在折り畳まれている、展開列のセルに適用されるデフォルトのツールチップを指定します。<![CDATA[<a href="ui.ighierarchicalgrid#options:locale.expandTooltip" target="_blank">locale.columnChooserCaptionText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[         
         //Initialize
@@ -1875,9 +1875,7 @@
         <option name="collapseTooltip" type="string" defValue="">
           <description>
             <en>Specifies the default tooltip applied to an expand column cell, that is currently expanded.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>現在展開されている、展開列のセルに適用されるデフォルトのツールチップを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -1897,9 +1895,7 @@
         <option name="expandTooltip" type="string" defValue="">
           <description>
             <en>Specifies the default tooltip applied to an expand column cell, that is currently collapsed.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>現在折り畳まれている、展開列のセルに適用されるデフォルトのツールチップを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize

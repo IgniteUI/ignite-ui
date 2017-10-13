@@ -214,9 +214,7 @@
   <option name="columnSettings" type="array" elementType="object" defValue="[]">
       <description>
         <en>A list of column settings that specifies hiding options on a per column basis.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>非表示オプションを列ごとに指定する列設定のリスト。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -237,9 +235,7 @@
         <option name="columnIndex" type="number" defValue="-1">
           <description>
             <en>Column index. This is a required property in every column setting if columnKey is not set.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列インデックス。これは、columnKey が設定されていない場合に各列設定で必要なプロパティです。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						//Initialize
@@ -258,9 +254,7 @@
         <option name="columnKey" type="string" defValue="null">
           <description>
             <en>Column key. This is a required property in every column setting if columnIndex is not set.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列キー。これは、columnIndex が設定されていない場合に各列設定で必要なプロパティです。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						//Initialize
@@ -281,33 +275,25 @@
             <choice name="sorting" type="string">
               <description>
                 <en>The column will only be merged when sorted.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>列は並べ替えたときのみ結合されます。</ja>
               </description>
             </choice>
             <choice name="always" type="string">
               <description>
                 <en>The column will always be merged.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>列は常に結合されます。</ja>
               </description>
             </choice>
             <choice name="never" type="string">
               <description>
                 <en>No merging will be applied.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>結合を適用しません。</ja>
               </description>
             </choice>
           </choices>
           <description>
             <en>Defines when merging should be applied.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>結合がいつ適用されるかを定義します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 							//Initialize
@@ -328,33 +314,25 @@
             <choice name="duplicate" type="string">
               <description>
                 <en>Duplicate values in the column will be merged together.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>列の重複する値が結合されます。</ja>
               </description>
             </choice>
             <choice name="null" type="string">
               <description>
                 <en>Merging will be applied for each subsequent null value after a non-null value.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>結合は null 以外の値の後の null 値に適用されます。</ja>
               </description>
             </choice>
             <type name="function">
               <description>
                 <en>type="function|string" Merging will be applied based on the provided function (either by reference or by name in which case it should be available as property of window). The function takes arguments 'prevRecord' (the previous record in the chain), 'curRecord' (the current record in the chain) and 'columnKey' which is the key of the column the merging is currently being executed for.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>type="function|string" 結合は提供された関数に基づいて適用されます。関数を参照または名前に基づいて提供できます。名前の場合、window のプロパティとして利用可能でなければなりません。関数は 'prevRecord' (チェーンの以前のレコード)、'curRecord' (チェーンの現在のレコード)、および 'columnKey' (結合が実行している列のキー) の引数を取得します。</ja>
               </description>
             </type>
           </choices>
           <description>
             <en>Defines the rules merging is based on.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>結合に基づくルールを定義します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 							//Initialize
@@ -418,33 +396,25 @@
         <choice name="sorting" type="string">
           <description>
             <en>Only sorted columns will have merging applied.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>並べ替えた列のみ結合を適用します。</ja>
           </description>
         </choice>
         <choice name="always" type="string">
           <description>
             <en>Merging will be applied to all columns always.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>常にすべての列に結合を適用します。</ja>
           </description>
         </choice>
         <choice name="never" type="string">
           <description>
             <en>No merging will be applied.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>結合を適用しません。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Defines when merging should be applied.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>結合がいつ適用されるかを定義します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize
@@ -467,33 +437,25 @@
         <choice name="duplicate" type="string">
           <description>
             <en>Duplicate values in the column will be merged together.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列の重複する値が結合されます。</ja>
           </description>
         </choice>
         <choice name="null" type="string">
           <description>
             <en>Merging will be applied for each subsequent null value after a non-null value.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>結合は null 以外の値の後の null 値に適用されます。</ja>
           </description>
         </choice>
         <type name="function">
           <description>
             <en>type="function|string" Merging will be applied based on the provided function (either by reference or by name in which case it should be available as property of window). The function takes arguments 'prevRecord' (the previous record in the chain), 'curRecord' (the current record in the chain) and 'columnKey' which is the key of the column the merging is currently being executed for.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>type="function|string" 結合は提供された関数に基づいて適用されます。関数を参照または名前に基づいて提供できます。名前の場合、window のプロパティとして利用可能でなければなりません。関数は 'prevRecord' (チェーンの以前のレコード)、'curRecord' (チェーンの現在のレコード)、および 'columnKey' (結合が実行している列のキー) の引数を取得します。</ja>
           </description>
         </type>
       </choices>
       <description>
         <en>Defines the rules merging is based on.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>結合に基づくルールを定義します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize
@@ -516,25 +478,19 @@
         <choice name="visual" type="string">
           <description>
             <en>the grid cells will be merged only visually.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>グリッド セルは視覚的にのみ結合されます。</ja>
           </description>
         </choice>
         <choice name="physical" type="string">
           <description>
             <en>the grid cell will be merged physically throughout rowspan.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>グリッド セルは rowspan で物理的に結合されます。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Defines the type of merging.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>結合のタイプを定義します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -620,9 +576,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the igGrid the igGridCellMerging are initialized for.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>igGridCellMerging が初期化される igGrid への参照を取得します。</ja>
               </description>
             </argument>
             <argument name="row">
@@ -632,7 +586,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the row the merged group starts in if available in the DOM.</en>
-                <ja>結合されたグループが開始する行への参照を取得します。</ja>
+                <ja>DOM で利用可能な場合、結合されたグループが開始する行への参照を取得します。</ja>
               </description>
             </argument>
             <argument name="rowIndex">
@@ -653,9 +607,7 @@
               </eventType>
               <description>
                 <en>Gets the PK of the row the merged group starts in if available.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>利用可能な場合、結合されたグループが開始する行のプライマリ キーを取得します。</ja>
               </description>
             </argument>
             <argument name="columnKey">
@@ -665,9 +617,7 @@
               </eventType>
               <description>
                 <en>Gets the column key the merge is being executed for.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>結合が実行されている列キーを取得します。</ja>
               </description>
             </argument>
             <argument name="firstRecord">
@@ -677,9 +627,7 @@
               </eventType>
               <description>
                 <en>Gets the first record in the merging chain that the merge is executed for.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>結合が実行されている結合チェーンの最初のレコードを取得します。</ja>
               </description>
             </argument>
             <argument name="record">
@@ -689,9 +637,7 @@
               </eventType>
               <description>
                 <en>Gets the last record in the merging chain that the merge is executed for.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>結合が実行されている結合チェーンの最後のレコードを取得します。</ja>
               </description>
             </argument>
             <argument name="count">
@@ -799,9 +745,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the igGrid the igGridCellMerging are initialized for.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>igGridCellMerging が初期化される igGrid への参照を取得します。</ja>
               </description>
             </argument>
             <argument name="row">
@@ -811,7 +755,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the row the merged group starts in if available in the DOM.</en>
-                <ja>結合されたグループが開始する行への参照を取得します。</ja>
+                <ja>DOM に利用可能な場合、結合されたグループが開始する行への参照を取得します。</ja>
               </description>
             </argument>
             <argument name="rowIndex">
@@ -832,9 +776,7 @@
               </eventType>
               <description>
                 <en>Gets the PK of the row the merged group starts in if available.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>利用可能な場合、結合されたグループが開始する行のプライマリ キーを取得します。</ja>
               </description>
             </argument>
             <argument name="columnKey">
@@ -844,9 +786,7 @@
               </eventType>
               <description>
                 <en>Gets the column key the merge is being executed for.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>結合が実行されている列キーを取得します。</ja>
               </description>
             </argument>
             <argument name="firstRecord">
@@ -856,9 +796,7 @@
               </eventType>
               <description>
                 <en>Gets the first record in the merging chain that the merge is executed for.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>結合が実行されている結合チェーンの最初のレコードを取得します。</ja>
               </description>
             </argument>
             <argument name="record">
@@ -868,9 +806,7 @@
               </eventType>
               <description>
                 <en>Gets the next record in the merging chain that the merge is executed for.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>結合が実行されている結合チェーンの次のレコードを取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -926,21 +862,19 @@
   <classes>
     <class name="mergedCell" value="ui-iggrid-mergedcell">
       <en>Classes applied to every cell of a visually merged group.</en>
-      <ja>結合されたグループの各セルに適用されるクラス。</ja>
+      <ja>視覚的に結合されたグループの各セルに適用されるクラス。</ja>
     </class>
     <class name="mergedCellsBottom" value="ui-iggrid-mergedcellsbottom">
       <en>Classes applied to the bottom cell of a visually merged group.</en>
-      <ja>結合されたグループの下のセルに適用されるクラス。</ja>
+      <ja>視覚的に結合されたグループの一番下のセルに適用されるクラス。</ja>
     </class>
     <class name="mergedCellsTop" value="ui-iggrid-mergedcellstop">
       <en>Classes applied to the top cell of a visually merged group.</en>
-      <ja>結合されたグループの上のセルに適用されるクラス。</ja>
+      <ja>視覚的に結合されたグループの一番上のセルに適用されるクラス。</ja>
     </class>
 	<class name="physicallyMergedCell" value="ui-iggrid-physicalmergedcell">
       <en>Classes applied to every cell of a physically merged group.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>物理的に結合されたグループの各セルに適用されるクラス。</ja>
     </class>
   </classes>
   <methods>
@@ -984,7 +918,7 @@
     <method name="destroy">
       <description>
         <en>Removes all igGridCellMerging UI changes and destroys the widget.</en>
-        <ja />
+        <ja>すべての igGridCellMerging UI 変更を削除し、ウィジェットを破棄します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").igGridCellMerging("destroy");
@@ -993,76 +927,56 @@
     <method name="isMerged">
       <description>
         <en>Returns the merge state of a column.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>列の結合状態を返します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				var isMerged = $(".selector").igGridCellMerging("isMerged", "ProductNumber");
 			 ]]></codeSamples>
       <param name="column" type="object" optional="false">
         <en>			The column index or column key to get the state for.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>状態を取得するための列インデックスまたは列キー。</ja>
       </param>
       <returns returnType="bool">
         <en>			Returns 'true' if the column is merged and 'false' otherwise.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>列が結合済みの場合、'true' を返します。そうでない場合は 'false'。</ja>
       </returns>
     </method>
     <method name="mergeColumn">
       <description>
         <en>Merges the specified column unless it is already merged.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>結合されていない場合、指定した列を結合します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").igGridCellMerging("mergeColumn", "ProductNumber", false);
 			 ]]></codeSamples>
       <param name="column" type="object" optional="false">
         <en>			The column index or column key to merge.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>結合する列インデックスまたは列キー。</ja>
       </param>
       <param name="raiseEvents" type="bool" optional="false">
         <en>			Specifies if the operation should raise merging-related events.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>操作が結合に関連するイベントを発生するかどうかを指定します。</ja>
       </param>
       <returns returnType="jquery">
         <en>			Returns the widget element.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>ウィジェット要素を返します。</ja>
       </returns>
     </method>
     <method name="unmergeColumn">
       <description>
         <en>Restores the column to its unmerged state. Does nothing if the column is not merged.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>列を結合していない状態に戻します。列が結合されていない場合は何もしません。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").igGridCellMerging("unmergeColumn", "ProductNumber");
 			 ]]></codeSamples>
       <param name="column" type="object" optional="false">
         <en>			The column index or column key to unmerge.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>結合解除する列インデックスまたは列キー。</ja>
       </param>
       <returns returnType="jquery">
         <en>			Returns the widget element.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>ウィジェット要素を返します。</ja>
       </returns>
     </method>
   </methods>

@@ -260,7 +260,7 @@
     <option name="columnChooserButtonApplyText" type="string" defValue="" inherited="true" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies text of button which apply changes in modal dialog. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserButtonApplyText" target="_blank">locale.columnChooserButtonApplyText</a>]]>.</en>
-        <ja>モーダル ダイアログで変更を適用するボタンのテキストを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			モーダル ダイアログで変更を適用するボタンのテキストを指定します。<![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserButtonApplyText" target="_blank">locale.columnChooserButtonApplyText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -279,7 +279,7 @@
     <option name="columnChooserButtonCancelText" type="string" defValue="" inherited="true" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies text of button which cancel changes in modal dialog. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserButtonCancelText" target="_blank">locale.columnChooserButtonCancelText</a>]]>.</en>
-        <ja>モーダル ダイアログで変更をキャンセルするボタンのテキストを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			モーダル ダイアログで変更をキャンセルするボタンのテキストを指定します。<![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserButtonCancelText" target="_blank">locale.columnChooserButtonCancelText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -298,7 +298,7 @@
     <option name="columnChooserCaptionText" type="string" defValue="" inherited="true" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			The caption of the column chooser dialog. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserCaptionText" target="_blank">locale.columnChooserCaptionText</a>]]>.</en>
-        <ja>列チューザー ダイアログのキャプション。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			列チューザー ダイアログのキャプション。<![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserCaptionText" target="_blank">locale.columnChooserCaptionText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -337,7 +337,7 @@
     <option name="columnChooserDisplayText" type="string" defValue="" inherited="true" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			The text used in the drop down tools menu(Feature Chooser) to launch the column chooser dialog. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserDisplayText" target="_blank">locale.columnChooserDisplayText</a>]]>.</en>
-        <ja>列チューザー ダイアログを開始するために、ドロップ ダウンのツール メニュー (機能選択) で使用されるテキスト。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			列チューザー ダイアログを開始するために、ドロップ ダウンのツール メニュー (機能選択) で使用されるテキスト。<![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserDisplayText" target="_blank">locale.columnChooserDisplayText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -395,7 +395,7 @@
     <option name="columnChooserHideText" type="string" defValue="" inherited="true" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			The text used in the column chooser to hide column. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserHideText" target="_blank">locale.columnChooserHideText</a>]]>.</en>
-        <ja>列を非表示にするために列選択で使用されるテキスト。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			列を非表示にするために列選択で使用されるテキスト。<![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserHideText" target="_blank">locale.columnChooserHideText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -414,7 +414,7 @@
     <option name="columnChooserResetButtonLabel" type="string" defValue="" inherited="true" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Text label for reset button. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserResetButtonLabel" target="_blank">locale.columnChooserResetButtonLabel</a>]]>.</en>
-        <ja>リセット ボタン用のテキストラベル。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			リセット ボタン用のテキストラベル。<![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserResetButtonLabel" target="_blank">locale.columnChooserResetButtonLabel</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -433,7 +433,7 @@
     <option name="columnChooserShowText" type="string" defValue="" inherited="true" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			The text used in the column chooser to show column. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserShowText" target="_blank">locale.columnChooserShowText</a>]]>.</en>
-        <ja>列を表示するために列選択で使用されるテキスト</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			列を表示するために列選択で使用されるテキスト。<![CDATA[<a href="ui.iggridhiding#options:locale.columnChooserShowText" target="_blank">locale.columnChooserShowText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -471,7 +471,7 @@
     <option name="columnHideText" type="string" defValue="" inherited="true" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			The text used in the drop down tools menu(Feature Chooser) to hide a column. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.columnHideText" target="_blank">locale.columnHideText</a>]]>.</en>
-        <ja>列を非表示にするために、ドロップ ダウンのツール メニュー (機能選択) で使用されるテキスト。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			列を非表示にするために、ドロップ ダウンのツール メニュー (機能選択) で使用されるテキスト。<![CDATA[<a href="ui.iggridhiding#options:locale.columnHideText" target="_blank">locale.columnHideText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -652,7 +652,7 @@
     <option name="hiddenColumnIndicatorTooltipText" type="string" defValue="" inherited="true" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			The text displayed in the tooltip of the hidden column indicator. Use option <![CDATA[<a href="ui.iggridhiding#options:locale.hiddenColumnIndicatorTooltipText" target="_blank">locale.hiddenColumnIndicatorTooltipText</a>]]>.</en>
-        <ja>非表示の列インジケーターのツールチップに表示されるテキスト。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			非表示の列インジケーターのツールチップに表示されるテキスト。<![CDATA[<a href="ui.iggridhiding#options:locale.hiddenColumnIndicatorTooltipText" target="_blank">locale.hiddenColumnIndicatorTooltipText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -719,9 +719,7 @@
         <option name="columnChooserButtonApplyText" type="string" defValue="">
           <description>
             <en>Specifies the text of the button which applies changes in the modal dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>モーダル ダイアログで変更を適用するボタンのテキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -744,9 +742,7 @@
         <option name="columnChooserButtonCancelText" type="string" defValue="">
           <description>
             <en>Specifies the text of the button which cancels changes in the modal dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>モーダル ダイアログで変更を取り消すボタンのテキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -769,9 +765,7 @@
         <option name="columnChooserCaptionLabel" type="string" defValue="">
           <description>
             <en>The caption of the column chooser dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列チューザー ダイアログのキャプション。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -794,9 +788,7 @@
         <option name="columnChooserCloseButtonTooltip" type="string" defValue="">
           <description>
             <en>The close button tooltip of the column chooser dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列チューザー ダイアログの [閉じる] ボタンのツールチップ。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -819,9 +811,7 @@
         <option name="columnChooserDisplayText" type="string" defValue="">
           <description>
             <en>The text used in the drop down tools menu(Feature Chooser) to launch the column chooser dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列チューザー ダイアログを開始するために、ドロップ ダウンのツール メニュー (機能選択) で使用されるテキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -844,9 +834,7 @@
         <option name="columnChooserHideText" type="string" defValue="">
           <description>
             <en>The text used in the column chooser to hide column.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列を非表示にするために列選択で使用されるテキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -869,9 +857,7 @@
         <option name="columnChooserResetButtonLabel" type="string" defValue="">
           <description>
             <en>Text label for reset button.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>リセット ボタン用のテキストラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -894,9 +880,7 @@
         <option name="columnChooserShowText" type="string" defValue="">
           <description>
             <en>The text used in the column chooser to show column.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列を表示するために列選択で使用されるテキスト</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -919,9 +903,7 @@
         <option name="columnHideText" type="string" defValue="">
           <description>
             <en>The text used in the drop down tools menu(Feature Chooser) to hide a column.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列を非表示にするために、ドロップ ダウンのツール メニュー (機能選択) で使用されるテキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -944,9 +926,7 @@
         <option name="hiddenColumnIndicatorTooltipText" type="string" defValue="">
           <description>
             <en>The text displayed in the tooltip of the hidden column indicator.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>非表示の列インジケーターのツールチップに表示されるテキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -969,9 +949,7 @@
         <option name="hideColumnIconTooltip" type="string" defValue="">
           <description>
             <en>Specifies the hiding column icon tooltip.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>非表示列アイコンのツールチップを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize

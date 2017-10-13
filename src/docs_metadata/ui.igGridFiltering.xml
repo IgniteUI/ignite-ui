@@ -701,7 +701,7 @@
     <option name="featureChooserText" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Feature chooser text when filter is shown and filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is simple. Use option <![CDATA[<a href="ui.iggridfiltering#options:locale.featureChooserText" target="_blank">locale.featureChooserText</a>]]>.</en>
-        <ja>フィルターが表示され、<![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> が簡易の場合の機能セレクター テキスト。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			フィルタが表示され、フィルター <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> が簡易な場合の機能セレクター テキスト。<![CDATA[<a href="ui.iggridfiltering#options:locale.featureChooserText" target="_blank">locale.featureChooserText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			// Initialize
@@ -724,7 +724,7 @@
     <option name="featureChooserTextAdvancedFilter" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Feature chooser text when filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is advanced. Use option <![CDATA[<a href="ui.iggridfiltering#options:locale.featureChooserTextAdvancedFilter" target="_blank">locale.featureChooserTextAdvancedFilter</a>]]>.</en>
-        <ja>フィルター <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> が詳細である場合、フィルターの内容が表示されます。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			フィルター <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> が詳細である場合、フィルターの内容が表示されます。<![CDATA[<a href="ui.iggridfiltering#options:locale.featureChooserTextAdvancedFilter" target="_blank">locale.featureChooserTextAdvancedFilter</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			// Initialize
@@ -747,7 +747,7 @@
     <option name="featureChooserTextHide" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Feature chooser text when filter is hidden and filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is simple. Use option <![CDATA[<a href="ui.iggridfiltering#options:locale.featureChooserTextHide" target="_blank">locale.featureChooserTextHide</a>]]>.</en>
-        <ja>フィルターが非表示で、<![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> がシンプルである場合、フィルターの内容は表示されません。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			フィルターが非表示で、<![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> がシンプルである場合、フィルターの内容は表示されません。<![CDATA[<a href="ui.iggridfiltering#options:locale.featureChooserTextHide" target="_blank">locale.featureChooserTextHide</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			// Initialize
@@ -1423,7 +1423,7 @@
     <option name="filterSummaryTemplate" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'. Use option <![CDATA[<a href="ui.iggridfiltering#options:locale.filterSummaryTemplate" target="_blank">locale.filterSummaryTemplate</a>]]>.</en>
-        <ja>フッターの左下隅に表示されるサマリー テンプレート。「${matches} の一致レコード」の形式を持っています。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				フッターの左下隅に表示されるサマリー テンプレート。「${matches} の一致レコード」の形式を持っています。<![CDATA[<a href="ui.iggridfiltering#options:locale.filterSummaryTemplate" target="_blank">locale.filterSummaryTemplate</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			// Initialize
@@ -1466,7 +1466,7 @@
     <option name="labels" type="string" defValue="{}" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns. Use option <![CDATA[<a href="ui.iggridfiltering#options:locale" target="_blank">locale</a>]]>.</en>
-        <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する設定可能なローカライズ済みのラベルのリスト。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する設定可能なローカライズ済みのラベルのリスト。<![CDATA[<a href="ui.iggridfiltering#options:locale" target="_blank">locale</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			// Initialize
@@ -1493,9 +1493,7 @@
         <option name="advancedButtonLabel" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1513,9 +1511,7 @@
         <option name="after" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1533,9 +1529,7 @@
         <option name="before" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1553,9 +1547,7 @@
         <option name="clear" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1573,9 +1565,7 @@
         <option name="contains" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1593,9 +1583,7 @@
         <option name="doesNotContain" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1613,9 +1601,7 @@
         <option name="doesNotEqual" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
              //Initialize
@@ -1633,9 +1619,7 @@
         <option name="empty" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1654,9 +1638,7 @@
         <option name="endsWith" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1674,9 +1656,7 @@
         <option name="equals" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1694,9 +1674,7 @@
         <option name="falseLabel" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1714,9 +1692,7 @@
         <option name="filterDialogAddLabel" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1734,9 +1710,7 @@
         <option name="filterDialogAllLabel" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1754,9 +1728,7 @@
         <option name="filterDialogAnyLabel" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1774,9 +1746,7 @@
         <option name="filterDialogCancelLabel" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1794,9 +1764,7 @@
         <option name="filterDialogCaptionLabel" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1814,9 +1782,7 @@
         <option name="filterDialogClearAllLabel" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1834,9 +1800,7 @@
         <option name="filterDialogConditionLabel1" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1854,9 +1818,7 @@
         <option name="filterDialogConditionLabel2" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1874,9 +1836,7 @@
         <option name="filterDialogErrorLabel" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1894,9 +1854,7 @@
         <option name="filterDialogOkLabel" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1914,9 +1872,7 @@
         <option name="filterSummaryTitleLabel" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1934,9 +1890,7 @@
         <option name="greaterThan" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1954,9 +1908,7 @@
         <option name="greaterThanOrEqualTo" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1974,9 +1926,7 @@
         <option name="lastMonth" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -1994,9 +1944,7 @@
         <option name="lastYear" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2014,9 +1962,7 @@
         <option name="lessThan" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2034,9 +1980,7 @@
         <option name="lessThanOrEqualTo" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2054,9 +1998,7 @@
         <option name="nextMonth" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2074,9 +2016,7 @@
         <option name="nextYear" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2094,9 +2034,7 @@
         <option name="noFilter" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2114,9 +2052,7 @@
         <option name="notEmpty" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2134,9 +2070,7 @@
         <option name="notNull" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igGrid({
@@ -2153,9 +2087,7 @@
         <option name="notOn" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2173,9 +2105,7 @@
         <option name="nullLabel" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2193,9 +2123,7 @@
         <option name="on" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2213,9 +2141,7 @@
         <option name="startsWith" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2233,9 +2159,7 @@
         <option name="thisMonth" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2253,9 +2177,7 @@
         <option name="thisYear" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2273,9 +2195,7 @@
         <option name="today" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2293,9 +2213,7 @@
         <option name="true" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2313,9 +2231,7 @@
         <option name="trueLabel" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2333,9 +2249,7 @@
         <option name="yesterday" type="string" defValue="" removed="true">
 		  <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -2383,9 +2297,7 @@
         <option name="advancedButtonLabel" type="string" defValue="">
           <description>
             <en>'Advance Button' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [詳細] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2408,9 +2320,7 @@
         <option name="afterLabel" type="string" defValue="">
           <description>
             <en>'After' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～の後] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2433,9 +2343,7 @@
         <option name="afterNullText" type="string" defValue="">
           <description>
             <en>After null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [～の後] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2458,9 +2366,7 @@
         <option name="beforeLabel" type="string" defValue="">
           <description>
             <en>'Before' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～の前] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2483,9 +2389,7 @@
         <option name="beforeNullText" type="string" defValue="">
           <description>
             <en>Before null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [～の前] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2508,9 +2412,7 @@
         <option name="clearLabel" type="string" defValue="">
           <description>
             <en>'Clear' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [クリア] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2533,9 +2435,7 @@
         <option name="containsLabel" type="string" defValue="">
           <description>
             <en>'Contains' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～を含む] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2558,9 +2458,7 @@
         <option name="containsNullText" type="string" defValue="">
           <description>
             <en>Contains null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [～を含む] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2583,9 +2481,7 @@
         <option name="doesNotContainLabel" type="string" defValue="">
           <description>
             <en>'Does not contain' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～を含まない] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2608,9 +2504,7 @@
         <option name="doesNotContainNullText" type="string" defValue="">
           <description>
             <en>Does not contain null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [～を含まない] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2633,9 +2527,7 @@
         <option name="doesNotEqualLabel" type="string" defValue="">
           <description>
             <en>'Does not Equal' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～に等しくない] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2658,9 +2550,7 @@
         <option name="doesNotEqualNullText" type="string" defValue="">
           <description>
             <en>Does not equal null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [～に等しくない] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2683,9 +2573,7 @@
         <option name="emptyNullText" type="string" defValue="">
           <description>
             <en>Empty null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [空] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2708,9 +2596,7 @@
         <option name="endsWithLabel" type="string" defValue="">
           <description>
             <en>'Starts with' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～で始まる] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2733,9 +2619,7 @@
         <option name="endsWithNullText" type="string" defValue="">
           <description>
             <en>EndsWith null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [～で終わる] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2758,9 +2642,7 @@
         <option name="equalsLabel" type="string" defValue="">
           <description>
             <en>'Equals' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～に等しい] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2783,9 +2665,7 @@
         <option name="equalsNullText" type="string" defValue="">
           <description>
             <en>Equals null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [～に等しい] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2808,9 +2688,7 @@
         <option name="falseLabel" type="string" defValue="">
           <description>
             <en>'False' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [False] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2833,9 +2711,7 @@
         <option name="featureChooserText" type="string" defValue="">
           <description>
             <en>Feature chooser text when filter is shown and filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is simple.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルタが表示され、フィルター <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> が simple の場合の機能セレクター テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2858,9 +2734,7 @@
         <option name="featureChooserTextAdvancedFilter" type="string" defValue="">
           <description>
             <en>Feature chooser text when filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is advanced.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> が詳細である場合、フィルターの内容が表示されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2883,9 +2757,7 @@
         <option name="featureChooserTextHide" type="string" defValue="">
           <description>
             <en>Feature chooser text when filter is hidden and filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is simple.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルターが非表示で、<![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> がシンプルである場合、フィルターの内容は表示されません。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2908,9 +2780,7 @@
         <option name="filterDialogAddLabel" type="string" defValue="">
           <description>
             <en>Specifies the Add button label for the filtering dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルタリング ダイアログの [追加] ボタンのラベルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2933,9 +2803,7 @@
         <option name="filterDialogAllLabel" type="string" defValue="">
           <description>
             <en>Specifies the All label for the filtering dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルタリング ダイアログの [すべて] ボタンのラベルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2958,9 +2826,7 @@
         <option name="filterDialogAnyLabel" type="string" defValue="">
           <description>
             <en>Specifies the Any label for the filtering dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルタリング ダイアログの [いずれか] ボタンのラベルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -2983,9 +2849,7 @@
         <option name="filterDialogCancelLabel" type="string" defValue="">
           <description>
             <en>Specifies the dialog's Cancel button label.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ダイアログの [キャンセル] ボタンのラベルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3008,9 +2872,7 @@
         <option name="filterDialogCaptionLabel" type="string" defValue="">
           <description>
             <en>Specifies the filter dialog caption label.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ダイアログ キャプションのラベルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3033,9 +2895,7 @@
         <option name="filterDialogClearAllLabel" type="string" defValue="">
           <description>
             <en>Specifies clear all label in the filter dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ダイアログの [すべてクリア] ラベルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3058,9 +2918,7 @@
         <option name="filterDialogCloseLabel" type="string" defValue="">
           <description>
             <en>Specifies the Close label for the filtering dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルタリング ダイアログの [閉じる] ラベルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3083,9 +2941,7 @@
         <option name="filterDialogConditionDropDownLabel" type="string" defValue="">
           <description>
             <en>Specifies the filter condition drop-down label.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター条件のドロップダウン ラベルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3108,9 +2964,7 @@
         <option name="filterDialogConditionLabel1" type="string" defValue="">
           <description>
             <en>Specifies the filter condition label.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター条件のラベルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3133,9 +2987,7 @@
         <option name="filterDialogConditionLabel2" type="string" defValue="">
           <description>
             <en>Specifies the filter condition label.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター条件のラベルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3158,9 +3010,7 @@
         <option name="filterDialogErrorLabel" type="string" defValue="">
           <description>
             <en>Specifies the Error label for the filtering dialog.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルタリング ダイアログの [エラー] ラベルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3183,9 +3033,7 @@
         <option name="filterDialogOkLabel" type="string" defValue="">
           <description>
             <en>Specifies the dialog's Ok button label.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ダイアログの [OK] ボタンのラベルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3208,9 +3056,7 @@
         <option name="filterSummaryTemplate" type="string" defValue="">
           <description>
             <en>Specifies the summary template for the matching records.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>一致するレコードのサマリー テンプレートを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3233,9 +3079,7 @@
         <option name="filterSummaryTitleLabel" type="string" defValue="">
           <description>
             <en>Specifies the Filtering summary title.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルタリング サマリー タイトルを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3258,9 +3102,7 @@
         <option name="greaterThanLabel" type="string" defValue="">
           <description>
             <en>'Greater Than' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～より大きい] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3283,9 +3125,7 @@
         <option name="greaterThanNullText" type="string" defValue="">
           <description>
             <en>Greater than null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [～より大きい] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3308,9 +3148,7 @@
         <option name="greaterThanOrEqualToLabel" type="string" defValue="">
           <description>
             <en>'Greater Than or Equal' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [以上] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3333,9 +3171,7 @@
         <option name="greaterThanOrEqualToNullText" type="string" defValue="">
           <description>
             <en>Greater than or equal to null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [以上] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3358,9 +3194,7 @@
         <option name="lastMonthLabel" type="string" defValue="">
           <description>
             <en>'Last Month' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [先月] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3383,9 +3217,7 @@
         <option name="lastYearLabel" type="string" defValue="">
           <description>
             <en>'Last Year' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [昨年] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3408,9 +3240,7 @@
         <option name="lessThanLabel" type="string" defValue="">
           <description>
             <en>'Less Than' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～より小さい] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3433,9 +3263,7 @@
         <option name="lessThanNullText" type="string" defValue="">
           <description>
             <en>Less than null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [～より小さい] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3458,9 +3286,7 @@
         <option name="lessThanOrEqualToLabel" type="string" defValue="">
           <description>
             <en>'Less Than or Equal' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [以下] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3483,9 +3309,7 @@
         <option name="lessThanOrEqualToNullText" type="string" defValue="">
           <description>
             <en>Less than or equal to null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [以下] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3508,9 +3332,7 @@
         <option name="nextMonthLabel" type="string" defValue="">
           <description>
             <en>'Next Month' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [翌月] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3533,9 +3355,7 @@
         <option name="nextYearLabel" type="string" defValue="">
           <description>
             <en>'Next Year' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [来年] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3558,9 +3378,7 @@
         <option name="noFilterLabel" type="string" defValue="">
           <description>
             <en>'No Filter' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [なし] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3583,9 +3401,7 @@
         <option name="notEmptyNullText" type="string" defValue="">
           <description>
             <en>Not empty null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [空以外] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3608,9 +3424,7 @@
         <option name="notNullNullText" type="string" defValue="">
           <description>
             <en>Not empty null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [空以外] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3633,9 +3447,7 @@
         <option name="notOnLabel" type="string" defValue="">
           <description>
             <en>'Not On' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [指定日以外] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3658,9 +3470,7 @@
         <option name="notOnNullText" type="string" defValue="">
           <description>
             <en>Not on null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [指定日以外] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3683,9 +3493,7 @@
         <option name="nullNullText" type="string" defValue="">
           <description>
             <en>Not empty null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [空以外] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3708,9 +3516,7 @@
         <option name="onLabel" type="string" defValue="">
           <description>
             <en>'On' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [指定日] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3733,9 +3539,7 @@
         <option name="onNullText" type="string" defValue="">
           <description>
             <en>On null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [指定日] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3758,9 +3562,7 @@
         <option name="startsWithLabel" type="string" defValue="">
           <description>
             <en>'Starts with' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～で始まる] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3783,9 +3585,7 @@
         <option name="startsWithNullText" type="string" defValue="">
           <description>
             <en>StartsWith null text that will be used for the filter editors.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター エディターで使用する [～で始まる] の null テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3808,9 +3608,7 @@
         <option name="thisMonthLabel" type="string" defValue="">
           <description>
             <en>'This Month' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [今月] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3833,9 +3631,7 @@
         <option name="thisYearLabel" type="string" defValue="">
           <description>
             <en>'This Year' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [今年] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3858,9 +3654,7 @@
         <option name="todayLabel" type="string" defValue="">
           <description>
             <en>'Today' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [今日] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3883,9 +3677,7 @@
         <option name="tooltipTemplate" type="string" defValue="">
           <description>
             <en>Custom tooltip template for the filter button, when a filter is applied.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルターが適用されるときのフィルター ボタンのカスタム ツールチップ テンプレート。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3908,9 +3700,7 @@
         <option name="trueLabel" type="string" defValue="">
           <description>
             <en>'True' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [True] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3933,9 +3723,7 @@
         <option name="yesterdayLabel" type="string" defValue="">
           <description>
             <en>'Yesterday' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [昨日] ボタンのラベル。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -3995,7 +3783,7 @@
     <option name="nullTexts" type="string" defValue="{}" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				List of configurable and localized null texts that will be used for the filter editors. Use option <![CDATA[<a href="ui.iggridfiltering#options:locale" target="_blank">locale</a>]]>.</en>
-        <ja>フィルター エディターで使用する設定可能なローカライズ済みの null テキストのリスト。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				フィルター エディターで使用する設定可能なローカライズ済みの null テキストのリスト。<![CDATA[<a href="ui.iggridfiltering#options:locale" target="_blank">locale</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			// Initialize
@@ -4032,108 +3820,84 @@
         <option name="after" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="contains" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="empty" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="equals" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="greaterThan" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="greaterThanOrEqualTo" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="lastYear" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="nextMonth" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
 		<option name="null" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
 		  <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="on" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="startsWith" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="thisMonth" type="string" defValue="" removed="true">
           <description>
             <en>This option has been removed as of 2017.2 Volume release.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
@@ -4275,7 +4039,7 @@
     <option name="tooltipTemplate" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Custom tooltip template for the filter button, when a filter is applied. Use option <![CDATA[<a href="ui.iggridfiltering#options:locale.tooltipTemplate" target="_blank">locale.tooltipTemplate</a>]]>.</en>
-        <ja>フィルターが適用されるときのフィルター ボタンのカスタム ツールチップ テンプレート。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			フィルターが適用されるときのフィルター ボタンのカスタム ツールチップ テンプレート。<![CDATA[<a href="ui.iggridfiltering#options:locale.tooltipTemplate" target="_blank">locale.tooltipTemplate</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			// Initialize

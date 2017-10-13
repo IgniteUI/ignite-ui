@@ -2232,7 +2232,7 @@
       </param>
       <returns returnType="enumeration">
         <en>Can return 'number|object'. 				Returns index of active item in list or -1, if parameter is undefined. Otherwise, it returns reference to this igCombo.</en>
-        <ja>'number|object' を返します。 				Returns index of active item in list or -1, if parameter is undefined. Otherwise, it returns reference to this igCombo.</ja>
+        <ja>'number|object' を返します。 				リスト内のアクティブな項目のインデックスを返し、パラメーターが未定義の場合は -1 を返します。それ以外の場合は、この igCombo への参照を返します。</ja>
       </returns>
     </method>
 	<method name="changeGlobalLanguage" inherited="true">
@@ -2878,7 +2878,7 @@
       </param>
       <returns returnType="enumeration">
         <en>Can return 'number|object'. 				If parameter is undefined, then scrollTop is returned. Otherwise, it returns reference to this igCombo.</en>
-        <ja>'number|object' を返します。 				If parameter is undefined, then scrollTop is returned. Otherwise, it returns reference to this igCombo.</ja>
+        <ja>'number|object' を返します。 				パラメーターが未定義の場合、scrollTop を返します。それ以外の場合は、この igCombo への参照を返します。</ja>
       </returns>
     </method>
     <method name="openDropDown">
@@ -3043,7 +3043,7 @@
       </param>
       <returns returnType="enumeration">
         <en>Can return 'string|object'. 				If parameter is undefined, then current text in field is returned. Otherwise, it returns reference to this igCombo.</en>
-        <ja>'string|object' を返します。 				If parameter is undefined, then current text in field is returned. Otherwise, it returns reference to this igCombo.</ja>
+        <ja>'string|object' を返します。 				パラメーターが未定義の場合、フィールドの現在のテキストが戻されます。それ以外の場合は、この igCombo への参照を返します。</ja>
       </returns>
     </method>
     <method name="textInput">

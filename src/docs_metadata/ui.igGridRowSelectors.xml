@@ -281,9 +281,7 @@
         <option name="deselectAllText" type="string" defValue="">
           <description>
             <en>Deselect all text for the select/deselect all overlay.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>すべて選択/すべて選択解除オーバーレイのすべて選択解除テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -306,9 +304,7 @@
         <option name="deselectedRecordsText" type="string" defValue="">
           <description>
             <en>Deselected records text for the select/deselect all overlay.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>すべて選択/すべて選択解除オーバーレイの選択解除されたレコード。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -331,9 +327,7 @@
         <option name="selectAllText" type="string" defValue="">
           <description>
             <en>Select all text for the select/deselect all overlay.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>すべて選択/すべて選択解除オーバーレイのすべて選択テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
@@ -356,9 +350,7 @@
         <option name="selectedRecordsText" type="string" defValue="">
           <description>
             <en>Selected records text for the select/deselect all overlay.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>すべて選択/すべて選択解除オーバーレイの選択されたレコード。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize

@@ -292,7 +292,7 @@
         <choice name="string" type="string">
           <description>
             <en>The column height can be set in pixels (px), percentage (%) or asterisk (*) which will distribute all the height between all the columns equally.</en>
-            <ja>列高さをピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
+            <ja>列の高さを数値、ピクセル (px)、パーセンテージ (%)、またはすべての列の間に高さを分割する * によって設定できます。</ja>
           </description>
         </choice>
         <choice name="number" type="number">
@@ -304,9 +304,7 @@
 		<choice name="array" type="array">
           <description>
             <en>The column height can be set as an array, specifying height for each column. If more than one column has an asterisk value, the remaining height will be equally distributed between these columns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列の高さは各列の高さを指定する配列として設定できます。1 つ以上の列が * 値を持つ場合、残りの高さは列で均等に分割されます。</ja>
           </description>
         </choice>
         <choice name="null" type="object">
@@ -336,7 +334,7 @@
         <choice name="string" type="string">
           <description>
             <en>The column width can be set in pixels (px), percentage (%) or asterisk (*) which will distribute all the width between all the columns equally.</en>
-            <ja>列幅をピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
+            <ja>列幅を数値、ピクセル (px)、パーセンテージ (%)、またはすべての列の間に幅を分割する * によって設定できます。</ja>
           </description>
         </choice>
         <choice name="number" type="number">
@@ -348,9 +346,7 @@
 		<choice name="array" type="array">
           <description>
             <en>The column width can be set as an array, specifying width for each column. If more than one column has an asterisk value, the remaining width will be equally distributed between these columns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列幅は各列幅を指定する配列として設定できます。1 つ以上の列が * 値を持つ場合、残りの幅は列で均等に分割されます。</ja>
           </description>
         </choice>
         <choice name="null" type="object">

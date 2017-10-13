@@ -240,7 +240,7 @@
     <option name="loadMoreDataButtonText" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>            Specifies caption text for the "load more data" button. Use option <![CDATA[<a href="ui.iggridappendrowsondemand#options:locale.loadMoreDataButtonText" target="_blank">locale.loadMoreDataButtonText</a>]]>.</en>
-        <ja>[その他のデータを読み込む] ボタンのキャプションのテキストを指定します。</ja>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>            [その他のデータを読み込む] ボタンのキャプションのテキストを指定します。<![CDATA[<a href="ui.iggridappendrowsondemand#options:locale.loadMoreDataButtonText" target="_blank">locale.loadMoreDataButtonText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -303,9 +303,7 @@
         <option name="loadMoreDataButtonText" type="string" defValue="">
           <description>
             <en>Specifies caption text for the "load more data" button.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>[その他のデータを読み込む] ボタンのキャプションのテキストを指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				//Initialize
