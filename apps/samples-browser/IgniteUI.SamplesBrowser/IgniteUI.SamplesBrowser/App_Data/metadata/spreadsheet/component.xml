@@ -107,6 +107,7 @@
 	<ForumNumber>982</ForumNumber>
 	<IconImage></IconImage>
 	<ClientRuntime>jQueryUI</ClientRuntime>
+	<Status>New</Status>
 	<TOC>
 		<Sample>aspnet-mvc</Sample>
 		<Sample>view-configuration</Sample>
