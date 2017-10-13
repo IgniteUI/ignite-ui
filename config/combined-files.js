@@ -255,7 +255,6 @@ function spreadsheetBundle (rootPath, trial) {
 function schedulerBundle (rootPath, trial) {
     var files = [
         `${rootPath}/js/modules/infragistics.ext_ui.js`,
-        `${rootPath}/js/modules/infragistics.xml.js`,
         `${rootPath}/js/modules/infragistics.dv_core.js`,
         `${rootPath}/js/modules/infragistics.dv_jquerydom.js`,
         `${rootPath}/js/modules/infragistics.dv_interactivity.js`,
