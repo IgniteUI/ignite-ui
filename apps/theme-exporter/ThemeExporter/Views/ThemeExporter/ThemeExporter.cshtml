@@ -136,7 +136,7 @@
 			dataType: "json",
 			data: { themeName: theme }
 		}).done(function (data) {
-			anchors[0].href = '@Url.Content("~/Theme/Download?fileLocation=")' + data.fileLocation + "/full.zip&themeName=" + theme;
+			anchors[0].href = '@Url.Content("~/Theme/Download?fileLocation=")' + data.fileLocation + "/theme.zip&themeName=" + theme;
 
 			anchors[1].href = '@Url.Content("~/Theme/Download?fileLocation=")' + data.fileLocation + "/LESS.zip&themeName=" + theme;
 

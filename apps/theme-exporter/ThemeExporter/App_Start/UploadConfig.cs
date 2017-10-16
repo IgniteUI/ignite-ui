@@ -12,7 +12,7 @@ using ThemeExporter.Models;
 using dotless.Core.configuration;
 using dotless.Core.Input;
 using Infragistics.ThemeExporter.Controllers;
-
+using System.Text.RegularExpressions;
 
 namespace ThemeExporter
 {
@@ -35,6 +35,7 @@ namespace ThemeExporter
 			string filePath = String.Format("{0}{1}", e.FolderPath, e.TemporaryFileName);
 			string newPath = String.Format("{0}{1}\\bootstrap\\variables.less", e.FolderPath, session);
 			string sessionDirectory = String.Format("{0}/{1}", e.FolderPath, session);
+			string lessFolder = String.Format("{0}/finish/LESS", sessionDirectory);
 			string variablessLess = String.Format("{0}/finish/LESS/variables.less", sessionDirectory);
 
 			if (File.Exists(filePath))
@@ -63,29 +64,42 @@ namespace ThemeExporter
 
 					DirectoryInfo di = new DirectoryInfo(e.FolderPath);
 					DirectoryInfo serverMain = di.Parent.Parent;
-					DirectoryInfo themeFolder = serverMain.GetDirectories(@"IgniteUI\css\themes\bootstrap", SearchOption.AllDirectories)[0];
+					DirectoryInfo themeFolder = serverMain.GetDirectories(@"IgniteUI\css\themes\bootstrap3\default", SearchOption.AllDirectories)[0];
+					DirectoryInfo modulesFolder = themeFolder.GetDirectories("modules", SearchOption.TopDirectoryOnly)[0];
 					DirectoryInfo images = themeFolder.GetDirectories("images", SearchOption.TopDirectoryOnly)[0];
 
-					DirectoryInfo lessFolder = themeFolder.GetDirectories("LESS", SearchOption.TopDirectoryOnly)[0];
-					FileInfo infragLess = lessFolder.GetFiles("infragistics.theme.less", SearchOption.TopDirectoryOnly)[0];
-					FileInfo frameworkLessPath = lessFolder.GetFiles("framework.less", SearchOption.TopDirectoryOnly)[0];
-					FileInfo igniteuiLessPath = lessFolder.GetFiles("infragistics.igniteui.theme.less", SearchOption.TopDirectoryOnly)[0];
-					
-					//infragLess.CopyTo(String.Format("{0}/{1}/infragistics.theme.less", e.FolderPath, session));
+					FileInfo infragLess = themeFolder.GetFiles("infragistics.theme.less", SearchOption.TopDirectoryOnly)[0];
+					FileInfo frameworkLessPath = themeFolder.GetFiles("framework.less", SearchOption.TopDirectoryOnly)[0];
+					FileInfo igniteVariablesLessPath = themeFolder.GetFiles("ignite-ui-variables.less", SearchOption.TopDirectoryOnly)[0];
+					FileInfo igniteMixinsLessPath = themeFolder.GetFiles("mixins.less", SearchOption.TopDirectoryOnly)[0];
+					FileInfo iconsStylesCssPath = themeFolder.GetFiles("icons-styles.css", SearchOption.TopDirectoryOnly)[0];
+					FileInfo igniteuiModulesLessPath = modulesFolder.GetFiles("modules.less", SearchOption.TopDirectoryOnly)[0];
+
+					//Move uploaded variables temp file into the bootstrap folder
 					File.Move(filePath, newPath);
 
-					//string infragLessContent = File.ReadAllText(String.Format("{0}/{1}/infragistics.theme.less", e.FolderPath, session));
-					string infragLessContent = File.ReadAllText(infragLess.FullName);
-					infragLessContent = infragLessContent.Replace("@import \"variables.less\";", String.Format("@import \"{0}\";", newPath));
-					infragLessContent = infragLessContent.Replace("@import \"infragistics.igniteui.theme.less\";", String.Format("@import \"{0}\";", igniteuiLessPath.FullName));
+					/* ---------------------- Combine Less Files --------------------- */
+					string infragLessContent = System.IO.File.ReadAllText(infragLess.FullName);
+					infragLessContent = infragLessContent.Replace("@import \"variables.less\";", System.IO.File.ReadAllText(newPath));
+					infragLessContent = infragLessContent.Replace("@import \"framework.less\";", System.IO.File.ReadAllText(frameworkLessPath.FullName));
+					infragLessContent = infragLessContent.Replace("@import \"ignite-ui-variables\";", System.IO.File.ReadAllText(igniteVariablesLessPath.FullName));
+					infragLessContent = infragLessContent.Replace("@import \"mixins.less\";", System.IO.File.ReadAllText(igniteMixinsLessPath.FullName));
 
-					//read infragistics.jqueryui.theme.less
-					FileInfo jqueryTheme = lessFolder.GetFiles("infragistics.jqueryui.theme.less", SearchOption.TopDirectoryOnly)[0];
-					string jqueryThemeContent = System.IO.File.ReadAllText(jqueryTheme.FullName);
-					jqueryThemeContent = jqueryThemeContent.Replace("@import \"framework.less\";", String.Format("@import \"{0}\";", frameworkLessPath.FullName));
-					infragLessContent = infragLessContent.Replace("@import \"infragistics.jqueryui.theme.less\";", jqueryThemeContent);
+					//Remove icon-styles temporary because it is css type. We will add it manually later
+					infragLessContent = infragLessContent.Replace("@import (css)\"icons-styles.css\";", "");
 
-					//Directory.SetCurrentDirectory(String.Format("{0}/{1}/", e.FolderPath, session));
+					//Compile module since it is separated in multiple less files for each control
+					string modulesContent = System.IO.File.ReadAllText(igniteuiModulesLessPath.FullName);
+					string importPattern = "\".*?\"";
+					Regex r = new Regex(importPattern);
+					MatchCollection m = r.Matches(modulesContent);
+					for (int i = 0; i < m.Count; i++)
+					{
+						string modulePath = modulesFolder.FullName + "\\" + m[i].Value.Replace("\"", "").Replace("/", "\\");
+						string moduleContent = System.IO.File.ReadAllText(modulePath);
+						modulesContent = modulesContent.Replace("@import " + m[i].Value + ";", moduleContent);
+					}
+					infragLessContent = infragLessContent.Replace("@import \"modules/modules.less\";", modulesContent);
 
 					var config = new DotlessConfiguration()
 					{
@@ -97,6 +111,11 @@ namespace ThemeExporter
 					};
 					string compiledCss = Less.Parse(infragLessContent, config);
 
+					//Add icon styles content that we removed the @import for it.
+					string iconStylesContent = System.IO.File.ReadAllText(iconsStylesCssPath.FullName);
+					compiledCss = iconStylesContent + compiledCss;
+					/* ---------------------- End Combine Less Files --------------------- */
+
 					if (!Directory.Exists((String.Format("{0}/finish", sessionDirectory))))
 					{
 						Directory.CreateDirectory((String.Format("{0}/finish", sessionDirectory)));
@@ -107,34 +126,53 @@ namespace ThemeExporter
 					compiledCssFile.Write(info, 0, info.Length);
 					compiledCssFile.Close();
 
-					//copy images
-					ThemeExporterController.RecursiveCopy(images.FullName, String.Format("{0}/finish/images", sessionDirectory));
+					/* ---------------------- Create final full Folder --------------------- */
+					ThemeExporterController.RecursiveCopy(themeFolder.FullName, String.Format("{0}/finish/theme", sessionDirectory));
+					/* ---------------------- End Create final full Folder --------------------- */
 
-					//copy less folder
-					ThemeExporterController.RecursiveCopy(lessFolder.FullName, String.Format("{0}/finish/LESS", sessionDirectory));
+					/* ---------------------- Create final LESS Folder --------------------- */
+					if (!Directory.Exists(lessFolder))
+					{
+						Directory.CreateDirectory(lessFolder);
+					}
+
+					string[] lessFiles =
+						{
+							@"\framework.less",
+							@"\ignite-ui-variables.less",
+							@"\infragistics.theme.less",
+							@"\mixins.less",
+							@"\variables.less"
+						};
+
+					for (int index = 0; index < lessFiles.Length; index++)
+					{
+						System.IO.File.Copy(themeFolder.FullName + lessFiles[index], lessFolder + lessFiles[index], true);
+					}
+					ThemeExporterController.RecursiveCopy(modulesFolder.FullName, String.Format("{0}/finish/LESS/modules", sessionDirectory));
 
 					if (System.IO.File.Exists(variablessLess))
 					{
 						System.IO.File.SetAttributes(variablessLess, FileAttributes.Normal);
 					}
-
 					System.IO.File.Copy(newPath, variablessLess, true);
+					/* ---------------------- End Create final LESS Folder --------------------- */
 
 					//zip whole theme and less folder
-					string zipFile = String.Format("{0}/bootstrap/theme.zip", sessionDirectory);
-					string zipLESSFile = String.Format("{0}/bootstrap/LESS.zip", sessionDirectory);
+					string zipFullFile = String.Format("{0}/theme.zip", sessionDirectory);
+					string zipLESSFile = String.Format("{0}/LESS.zip", sessionDirectory);
 
-					if (System.IO.File.Exists(zipFile))
+					if (System.IO.File.Exists(zipFullFile))
 					{
-						System.IO.File.Delete(zipFile);
+						System.IO.File.Delete(zipFullFile);
 					}
-					System.IO.Compression.ZipFile.CreateFromDirectory(String.Format("{0}/finish", sessionDirectory), zipFile);
+					System.IO.Compression.ZipFile.CreateFromDirectory(String.Format("{0}/finish/theme", sessionDirectory), zipFullFile);
 
 					if (System.IO.File.Exists(zipLESSFile))
 					{
 						System.IO.File.Delete(zipLESSFile);
 					}
-					System.IO.Compression.ZipFile.CreateFromDirectory(lessFolder.FullName, zipLESSFile);
+					System.IO.Compression.ZipFile.CreateFromDirectory(lessFolder, zipLESSFile);
 
 					//get directory of the new compiled css theme
 					e.ServerMessage = string.Format("~/Temp/Uploads/{0}/", session);
@@ -204,3 +242,4 @@ namespace ThemeExporter
 		}
 	}
 }
+ 
