@@ -341,9 +341,10 @@
       <SampleGroup ID="2">Polar Charts</SampleGroup>
       <SampleGroup ID="3">Radial Charts</SampleGroup>
       <SampleGroup ID="4">Range Charts</SampleGroup>
-      <SampleGroup ID="5">Spline Charts</SampleGroup>
-      <SampleGroup ID="6">Stacked Charts</SampleGroup>
-      <SampleGroup ID="7">Step Charts</SampleGroup>
+      <SampleGroup ID="5">Shape Charts</SampleGroup>
+      <SampleGroup ID="6">Spline Charts</SampleGroup>
+      <SampleGroup ID="7">Stacked Charts</SampleGroup>
+      <SampleGroup ID="8">Step Charts</SampleGroup>
     </SampleGroups>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -687,9 +688,10 @@
       <SampleGroup ID="2">極座標チャート</SampleGroup>
       <SampleGroup ID="3">ラジアル チャート</SampleGroup>
       <SampleGroup ID="4">範囲チャート</SampleGroup>
-      <SampleGroup ID="5">スプライン チャート</SampleGroup>
-      <SampleGroup ID="6">積層型チャート</SampleGroup>
-      <SampleGroup ID="7">ステップ チャート</SampleGroup>
+      <SampleGroup ID="5">Shape Charts</SampleGroup>
+      <SampleGroup ID="6">スプライン チャート</SampleGroup>
+      <SampleGroup ID="7">積層型チャート</SampleGroup>
+      <SampleGroup ID="8">ステップ チャート</SampleGroup>
     </SampleGroups>
   </LocalizedContent>
   <ClientApiUrl>ui.igDataChart</ClientApiUrl>
