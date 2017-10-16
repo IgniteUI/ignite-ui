@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">shape-chart/BindingBreakEvenData</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Title>Binding Break Even Data</Title>
+    <Description>This is a basic example showing the shape chart binding to break-even data.</Description>
+    <ShortDescription>This is a basic example showing the shape chart binding to break-even data.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>???</Title>
+    <Description>????</Description>
+    <ShortDescription>????</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>

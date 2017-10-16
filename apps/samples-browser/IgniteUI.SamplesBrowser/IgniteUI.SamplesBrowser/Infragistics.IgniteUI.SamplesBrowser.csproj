@@ -64,7 +64,7 @@
     <Reference Include="EntityFramework, Version=4.4.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.5.0.0\lib\net40\EntityFramework.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=4.17.2.119, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+     <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=4.17.2.119, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc4.17.2.38\lib\net40\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics.Web.Mvc, Version=4.17.2.142, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
@@ -413,6 +413,11 @@
     <Content Include="App_Data\metadata\radial-charts\radial-area.xml" />
     <Content Include="App_Data\metadata\range-charts\range-column.xml" />
     <Content Include="App_Data\metadata\range-charts\range-area.xml" />
+    <Content Include="App_Data\metadata\shape-charts\binding-break-even-data.xml" />
+    <Content Include="App_Data\metadata\shape-charts\binding-shapefile-multi.xml" />
+    <Content Include="App_Data\metadata\shape-charts\binding-shapefile-single.xml" />
+    <Content Include="App_Data\metadata\shape-charts\component.xml" />
+    <Content Include="App_Data\metadata\shape-charts\using-legend.xml" />
     <Content Include="App_Data\metadata\spline-charts\spline-area.xml" />
     <Content Include="App_Data\metadata\spline-charts\spline.xml" />
     <Content Include="App_Data\metadata\spreadsheet\aspnet-mvc.xml" />
@@ -733,6 +738,10 @@
     <Content Include="HtmlSamples\scroll\configuration-options.html" />
     <Content Include="HtmlSamples\scroll\scrolling-multiple-containers.html" />
     <Content Include="HtmlSamples\scroll\basic-usage.html" />
+    <Content Include="HtmlSamples\shape-chart\BindingBreakEvenData.html" />
+    <Content Include="HtmlSamples\shape-chart\BindingMultipleShapeFiles.html" />
+    <Content Include="HtmlSamples\shape-chart\BindingSingleShapeFile.html" />
+    <Content Include="HtmlSamples\shape-chart\UsingLegend.html" />
     <Content Include="HtmlSamples\sparkline\typescript.html" />
     <Content Include="HtmlSamples\spline-charts\spline-area.html" />
     <Content Include="HtmlSamples\spline-charts\spline.html" />
