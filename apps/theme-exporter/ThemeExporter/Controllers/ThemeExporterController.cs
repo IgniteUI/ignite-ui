@@ -18,6 +18,18 @@ namespace Infragistics.ThemeExporter.Controllers
 	{
 		#region Members
 		private ThemeExporterModel _model;
+		private string[] lessFiles =
+		{
+			@"\framework.less",
+			@"\ignite-ui-variables.less",
+			@"\infragistics.theme.less",
+			@"\mixins.less",
+			@"\variables.less"
+		};
+		private string[] lessFolders =
+		{
+			@"\modules"
+		};
 		#endregion
 
 		public ActionResult ThemeExporter(string theme = "default")
@@ -131,7 +143,7 @@ namespace Infragistics.ThemeExporter.Controllers
 				}
 				else
 				{
-					model.CustomizedThemeDir = "~/igniteui/css/themes/" + (theme == "default" ? "bootstrap3" : "bootstrap3/" + theme);
+					model.CustomizedThemeDir = "~/igniteui/css/themes/" +  "bootstrap3/" + theme;
 				}
 			}
 			return PartialView(model);
@@ -145,7 +157,7 @@ namespace Infragistics.ThemeExporter.Controllers
 			this._model = model;
 			string sessionId = System.Web.HttpContext.Current.Session.SessionID;
 			string variablesPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/variables.less"));
-			string igniteuiVarsPath = Url.Content("~/IgniteUI/css/themes/bootstrap/LESS/variables-igniteui.less");
+			string igniteuiVarsPath = Url.Content("~/IgniteUI/css/themes/bootstrap3/" + precompiledTheme  + "/variables.less");
 			string custimizedVariablesPath = Url.Content("~/Temp/Uploads/" + sessionId + "/custom/customizedVariables.less");
 			//if session not set go to home page so it would set the session
 			if (Session[sessionId] == null)
@@ -165,8 +177,7 @@ namespace Infragistics.ThemeExporter.Controllers
 				{
 					if(fromPrecompiled)
 					{
-						precompiledTheme = precompiledTheme == "default" ? "bootstrap" : precompiledTheme;
-						string variablesFromPrecompiled = Url.Content(String.Format("~/IgniteUI/css/themes/{0}/LESS/variables.less", precompiledTheme));
+						string variablesFromPrecompiled = Url.Content(String.Format("~/IgniteUI/css/themes/bootstrap3/{0}/variables.less", precompiledTheme));
 						string customDir = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom"));
 						if (!Directory.Exists(customDir))
 						{
@@ -203,11 +214,19 @@ namespace Infragistics.ThemeExporter.Controllers
 		}
 
 		[ActionName("CreateLess"), AcceptVerbs("POST")]
-		public ActionResult CreateLess(string lessContent)
+		public ActionResult CreateLess(string lessContent, string themeName)
 		{
 			string sessionId = System.Web.HttpContext.Current.Session.SessionID;
-			CompileCustomTheme(lessContent, sessionId);
-			CopyAndZipThemeFiles(sessionId);
+			CompileCustomTheme(lessContent, sessionId, themeName);
+			CopyAndZipCustomThemeFiles(sessionId, themeName);
+			return Json(new { fileLocation = String.Format("~/Temp/Uploads/{0}", sessionId) });
+		}
+
+		[ActionName("PrepareStartersDownload"), AcceptVerbs("POST")]
+		public ActionResult PrepareStartersDownload(string themeName)
+		{
+			string sessionId = System.Web.HttpContext.Current.Session.SessionID;
+			CopyAndZipOriginalThemeFiles(sessionId, themeName);
 			return Json(new { fileLocation = String.Format("~/Temp/Uploads/{0}", sessionId) });
 		}
 
@@ -223,12 +242,12 @@ namespace Infragistics.ThemeExporter.Controllers
 			{
 				return RedirectToAction("ThemeExporter");
 			}
-			if (!CompileCustomTheme(lessContent, sessionId))
+			if (!CompileCustomTheme(lessContent, sessionId, themeName))
 			{
 				return Error();
 			}
 
-			CopyAndZipThemeFiles(sessionId);
+			CopyAndZipCustomThemeFiles(sessionId, themeName);
 
 			model.CustomizedThemeDir = "~/Temp/Uploads/" + sessionId;
 			model.Theme = themeName;
@@ -251,7 +270,7 @@ namespace Infragistics.ThemeExporter.Controllers
 			return View(model);
 		}
 
-		private bool CompileCustomTheme(string lessContent, string sessionId)
+		private bool CompileCustomTheme(string lessContent, string sessionId, string themeName)
 		{
 			string customDir = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom"));
 			if (!Directory.Exists(customDir))
@@ -274,22 +293,38 @@ namespace Infragistics.ThemeExporter.Controllers
 				//do compilation
 
 				//read infragistics.theme.less
-				string themeFolder = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap/LESS"));
+				string themeFolder = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + themeName));
 				string theme = themeFolder + @"\infragistics.theme.less";
+				string igniteVariablesPath = themeFolder + @"\ignite-ui-variables.less";
+				string igniteMixinsPath = themeFolder + @"\mixins.less";
 				string frameworkLessPath = themeFolder + @"\framework.less";
-				string igniteuiLessPath = themeFolder + @"\infragistics.igniteui.theme.less";
+				string igniteuiModulesPath = themeFolder + @"\modules\modules.less";
+				string iconStylesPath = themeFolder + @"\icons-styles.css";
+
 
 				string infragLessContent = System.IO.File.ReadAllText(theme);
-				infragLessContent = infragLessContent.Replace("@import \"variables.less\";", String.Format("@import \"{0}\";", variablesPath));
-				infragLessContent = infragLessContent.Replace("@import \"infragistics.igniteui.theme.less\";", String.Format("@import \"{0}\";", igniteuiLessPath));
+				infragLessContent = infragLessContent.Replace("@import \"variables.less\";", System.IO.File.ReadAllText(variablesPath));
+				infragLessContent = infragLessContent.Replace("@import \"ignite-ui-variables\";", System.IO.File.ReadAllText(igniteVariablesPath));
+				infragLessContent = infragLessContent.Replace("@import \"mixins.less\";", System.IO.File.ReadAllText(igniteMixinsPath));
+				infragLessContent = infragLessContent.Replace("@import \"framework.less\";", System.IO.File.ReadAllText(frameworkLessPath));
 
-				//read infragistics.jqueryui.theme.less
-				string jqueryTheme = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap/LESS/infragistics.jqueryui.theme.less"));
-				string jqueryThemeContent = System.IO.File.ReadAllText(jqueryTheme);
-				jqueryThemeContent = jqueryThemeContent.Replace("@import \"framework.less\";", String.Format("@import \"{0}\";", frameworkLessPath));
-				infragLessContent = infragLessContent.Replace("@import \"infragistics.jqueryui.theme.less\";", jqueryThemeContent);
+				//Remove icon-styles temporary because it is css type. We will add it manually later
+				infragLessContent = infragLessContent.Replace("@import (css)\"icons-styles.css\";", "");
 
-				//infragLessContent = String.Format("@import \"{0}\"; \r\n{1}", variablesPath, infragLessContent);
+				//Compile module since it is separated in multiple less files for each control
+				string modulesContent = System.IO.File.ReadAllText(igniteuiModulesPath);
+				string importPattern = "\".*?\"";
+				Regex r = new Regex(importPattern);
+				MatchCollection m = r.Matches(modulesContent);
+				for (int i = 0; i < m.Count; i++)
+				{
+					string modulePath = themeFolder + @"\modules\" + m[i].Value.Replace("\"", "").Replace("/", "\\");
+					string moduleContent = System.IO.File.ReadAllText(modulePath);
+					modulesContent = modulesContent.Replace("@import " + m[i].Value + ";",  moduleContent);
+				}
+				infragLessContent = infragLessContent.Replace("@import \"modules/modules.less\";", modulesContent);
+
+				//Parse the less content to css. If it is empty it didn't parse correctly.
 				var config = new DotlessConfiguration()
 				{
 					MinifyOutput = true,
@@ -303,6 +338,10 @@ namespace Infragistics.ThemeExporter.Controllers
 				{
 					return false;
 				}
+
+				//Add icon styles content that we removed the @import for it.
+				string iconStylesContent = System.IO.File.ReadAllText(iconStylesPath);
+				compiledCss = iconStylesContent + compiledCss;
 
 				//create compiled css file
 				using (FileStream compiledCssFile = System.IO.File.Create(String.Format("{0}/infragistics.theme.css", customDir)))
@@ -318,45 +357,118 @@ namespace Infragistics.ThemeExporter.Controllers
 			return true;
 		}
 
-		private void CopyAndZipThemeFiles(string sessionId)
+		private void CopyAndZipOriginalThemeFiles(string sessionId, string themeName)
 		{
-			string sourcePath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap/images"));
-			string targetPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/images"));
-			string customPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom"));
+			string sourcePath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + themeName));
+			string targetPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/starter/full"));
 
-			string zipFile = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/theme.zip"));
-			string zipLESSFile = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/LESS.zip"));
+			string cssSourcePath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + themeName + "/infragistics.theme.css"));
+			string cssTargetPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/starter/infragistics.theme.css"));
 
-			string sourceLessPath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap/LESS"));
-			string targetLessPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/LESS"));
+			string sourceLessPath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + themeName));
+			string targetLessPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/starter/LESS"));
 
-			//copy images folder
+			//Clear theme folder
+			string previewPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/starter"));
+			if (Directory.Exists(previewPath))
+			{
+				System.IO.File.SetAttributes(previewPath, FileAttributes.Normal);
+				Directory.Delete(previewPath, true);
+			}
+
+			//Copy full theme folder
 			ThemeExporterController.RecursiveCopy(sourcePath, targetPath);
 
-			//copy LESS folder
-			ThemeExporterController.RecursiveCopy(sourceLessPath, targetLessPath);
+			// Copy combined css file
+			System.IO.File.Copy(cssSourcePath, cssTargetPath, true);
 
-			string variablessLess = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/LESS/variables.less"));
+			// Copy LESS files and folders
+			CreateAndCopyLessFiles(sourceLessPath, targetLessPath);
 
-			if (System.IO.File.Exists(variablessLess))
+			//Create zips to be ready for download
+			CreateThemeZipFiles(sessionId, targetPath, targetLessPath);
+		}
+
+		private void CopyAndZipCustomThemeFiles(string sessionId, string themeName)
+		{
+			string sourcePath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + themeName));
+			string targetPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/full"));
+			string customPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom"));
+
+			string sourceLessPath = Server.MapPath(Url.Content("~/IgniteUI/css/themes/bootstrap3/" + themeName));
+			string targetLessPath = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/LESS"));
+
+			/* ----------- Create Full folder -----------------*/
+			//Copy customized variables and full theme to full folder
+			ThemeExporterController.RecursiveCopy(sourcePath, targetPath);
+
+			string variablessLessFull = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/full/variables.less"));
+			string themeCssFull = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/full/infragistics.theme.css"));
+
+			if (System.IO.File.Exists(variablessLessFull))
 			{
-				System.IO.File.SetAttributes(variablessLess, FileAttributes.Normal);
+				System.IO.File.SetAttributes(variablessLessFull, FileAttributes.Normal);
 			}
-
 			System.IO.File.Copy(Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/customizedVariables.less")),
-				variablessLess, true);
+				variablessLessFull, true);
 
-			if (System.IO.File.Exists(zipFile))
+			if (System.IO.File.Exists(themeCssFull))
 			{
-				System.IO.File.Delete(zipFile);
+				System.IO.File.SetAttributes(themeCssFull, FileAttributes.Normal);
 			}
-			System.IO.Compression.ZipFile.CreateFromDirectory(customPath, zipFile);
+			System.IO.File.Copy(Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/infragistics.theme.css")),
+				themeCssFull, true);
+
+			//Copy LESS files and folders and apply new variables file
+			CreateAndCopyLessFiles(sourceLessPath, targetLessPath);
+			string variablesLess = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/LESS/variables.less"));
+
+			if (System.IO.File.Exists(variablesLess))
+			{
+				System.IO.File.SetAttributes(variablesLess, FileAttributes.Normal);
+			}
+			System.IO.File.Copy(Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom/customizedVariables.less")),
+				variablesLess, true);
+
+			//Create zips to be ready for download
+			CreateThemeZipFiles(sessionId, targetPath, targetLessPath);
+		}
+
+		private void CreateAndCopyLessFiles(string sourcePath, string targetPath)
+		{
+			if (!Directory.Exists(targetPath))
+			{
+				Directory.CreateDirectory(targetPath);
+			}
+
+			for (int index = 0; index < lessFiles.Length; index++)
+			{
+				System.IO.File.Copy(sourcePath + lessFiles[index], targetPath + lessFiles[index], true);
+			}
+
+			for (int index = 0; index < lessFolders.Length; index++)
+			{
+				ThemeExporterController.RecursiveCopy(sourcePath + lessFolders[index], targetPath + lessFolders[index]);
+			}
+		}
+
+		private void CreateThemeZipFiles(string sessionId, string fullSource, string lessSource)
+		{
+			string zipCssFile = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/css.zip"));
+			string zipFullFile = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/full.zip"));
+			string zipLESSFile = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/LESS.zip"));
+
+			if (System.IO.File.Exists(zipFullFile))
+			{
+				System.IO.File.Delete(zipFullFile);
+			}
+			System.IO.Compression.ZipFile.CreateFromDirectory(fullSource, zipFullFile);
 
 			if (System.IO.File.Exists(zipLESSFile))
 			{
 				System.IO.File.Delete(zipLESSFile);
 			}
-			System.IO.Compression.ZipFile.CreateFromDirectory(targetLessPath, zipLESSFile);
+			System.IO.Compression.ZipFile.CreateFromDirectory(lessSource, zipLESSFile);
 		}
 
 		public static void RecursiveCopy(string sourcePath, string targetPath)

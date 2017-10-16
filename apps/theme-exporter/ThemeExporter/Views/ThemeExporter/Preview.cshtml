@@ -55,13 +55,13 @@
 	});
 
 	$("#downloadCompleteTheme").click(function () {
-		var fileLocation = "@Model.CustomizedThemeDir/theme.zip";
+	    var fileLocation = "@Model.CustomizedThemeDir/full.zip";
 		location.href = '@Url.Content("~/Theme/Download?fileLocation=")' + fileLocation
 			+ "&themeName=@Model.Theme";
 	});
 
 	$("#downloadLess").click(function () {
-		var fileLocation = "@Model.CustomizedThemeDir/LESS.zip";
+	    var fileLocation = "@Model.CustomizedThemeDir/LESS.zip";
 		location.href = '@Url.Content("~/Theme/Download?fileLocation=")' + fileLocation
 			+ "&themeName=@Model.Theme";
 	});
