@@ -1130,8 +1130,8 @@
                         measureGroups = dataSource.measureGroups().slice();
                     /*  Add the (All) measure group.*/
                     measureGroups.splice(0, 0, {
-							_caption: this._getLocaleValue("measureGroupAll"),
-							_name: this._getLocaleValue("measureGroupAll") });
+							_caption: $this._getLocaleValue("measureGroupAll"),
+							_name: $this._getLocaleValue("measureGroupAll") });
                     $this._fillCombo(".ui-igpivotdataselector-measuregroup",
 								measureGroups,
 								measureGroup);
