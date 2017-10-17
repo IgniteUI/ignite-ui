@@ -2945,26 +2945,18 @@
 			dataSource.endEdit(newAppointment);
 			return newAppointment;
 		},
-		getAppointmentById: function (id) {
-			/* Gets reference to appointment by id
+		getAppointmentsInRange: function (start, end) {
+			/* Gets reference to a collection of all appointments for the given time range
 			```
-			$(".selector").%%WidgetName%%("getAppointmentById", 1);
+			$(".selector").%%WidgetName%%("getAppointmentsInRange", startDate, endDate);
 			```
 			returnType="$.ig.scheduler.Appointment" The matched appointment or null if not found. */
-			var appointment,
-				dataSource = this.options.dataSource,
-				appoinments = dataSource.appointmentItemsSource(),
+			var dataSource = this.options.dataSource,
 				appointmentsResult,
 				range,
 				translatedAppointmentObjects;
 
-			appointment = appoinments.findRecordByKey(id);
-
-			if (appointment === null) {
-				return null;
-			}
-
-			range = new $.ig.scheduler.DateTimeRange(appointment.start, appointment.end);
+			range = new $.ig.scheduler.DateTimeRange(start, end);
 			appointmentsResult = dataSource.getAppointmentsInRange(range);
 			translatedAppointmentObjects = appointmentsResult.appointments();
 
@@ -2972,13 +2964,7 @@
 				return null;
 			}
 
-			for (var i = 0; i < translatedAppointmentObjects.count(); i++) {
-				if (translatedAppointmentObjects.item(i).id() === id) {
-					return translatedAppointmentObjects.item(i);
-				}
-			}
-
-			return null;
+			return translatedAppointmentObjects;
 		},
 		deleteAppointment: function (appointment) {
 			/* Deletes appointment from the appointment collection
