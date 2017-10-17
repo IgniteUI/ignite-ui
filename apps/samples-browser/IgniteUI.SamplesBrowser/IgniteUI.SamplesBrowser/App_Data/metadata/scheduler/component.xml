@@ -2,13 +2,13 @@
 <Component>
   <LocalizedContent Language="en">
     <Name>Schedule</Name>
-    <LocalizedSampleStrings>
-    </LocalizedSampleStrings>
+
     <Description></Description>
     <ShortDescription></ShortDescription>
     <PageKeywords>Scheduler</PageKeywords>
     <SampleStrings>
       <LocalizedSampleString Key="locale" Value="en" />
+      <LocalizedSampleString Key="regional" Value="en-GB" />
     </SampleStrings>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -16,6 +16,7 @@
     <SampleStrings>
       <!-- Do not translate the string bellow  -->
       <LocalizedSampleString Key="locale" Value="ja" />
+      <LocalizedSampleString Key="regional" Value="ja-JP" />
     </SampleStrings>
     <Description></Description>
     <ShortDescription></ShortDescription>
