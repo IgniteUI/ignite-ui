@@ -6227,15 +6227,18 @@
 		},
 		_deactivateButton: function (event) {
 			var target = $(event.target).find("span"), self = this,
-			id = $(event.target).attr("id"),
-			dd = this.grid._rootContainer()
-			.find("#" + id.substring(0, id.lastIndexOf("_button"))).find("ul");
-			dd.data("focussed", false);
-			setTimeout(function () {
-				self._checkCloseDropDown({ target: dd, currentTarget: dd });
-			}, 10);
-			target.removeClass(this.css.filterButtonAdvancedActive);
-			target.removeClass(this.css.filterButtonActive);
+			id = $(event.target).attr("id"), dd;
+			if (this.options.mode === "advanced") {
+				target.removeClass(this.css.filterButtonAdvancedActive);
+			} else {
+				dd = this.grid._rootContainer()
+				.find("#" + id.substring(0, id.lastIndexOf("_button"))).find("ul");
+				dd.data("focussed", false);
+				setTimeout(function () {
+					self._checkCloseDropDown({ target: dd, currentTarget: dd });
+				}, 0);
+				target.removeClass(this.css.filterButtonActive);
+			}
 		},
 		_toggleDropDown: function (event, close, dontFocus) {
 			var $target = $(event.currentTarget),
