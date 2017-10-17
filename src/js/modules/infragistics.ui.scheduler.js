@@ -1155,8 +1155,8 @@
 			};
 			this._superApply(arguments);
 		},
-		_initDataSource: function(ds) {
-			var schema, dataSource, scheduleListDataSource;
+		_initDataSource: function (ds) {
+			var schema, dataSource, scheduleListDataSource, instance;
 
 			schema = new $.ig.DataSchema("array",
 				{
@@ -2852,36 +2852,38 @@
 		},
 
 		_onCreateAppointmentClicked: function (event) {
-			var noCancel, instance,
+			var noCancel, appointmentData,
 				dataSource = this.options.dataSource;
 
 				event.preventDefault();
-
-			instance = dataSource.createAppointment();
 
 			if (this._options.$appointmentDialogRecurrenceCheckbox.igCheckboxEditor("option", "checked") &&
 				!this._options.$appointmentDialog.igValidator("validate")) {
 				return;
 			}
+			appointmentData = this._getAppointmentFromDialog();
 
-			noCancel = this._triggerAppointmentCreating(instance, event);
+			noCancel = this._triggerAppointmentCreating(appointmentData, event);
 			if (noCancel) {
-				instance = dataSource.endEdit(instance);
+				appointmentData = this.createAppointment(appointmentData);
 				this._options.$appointmentDialog.dialog("close");
-				this._triggerAppointmentCreated(instance, event);
+				this._triggerAppointmentCreated(appointmentData.dataObject(), event);
 			}
 		},
 		_createAppointmentCallback: function () {
 			var self = this;
 			return function (appointment) {
-				if (self._options.$appointmentDialog !== undefined &&
-						self._options.$appointmentDialog.dialog("isOpen")) {
-					var data = self._getAppointmentFromDialog();
-
-					self._setAppointmentData(appointment, data);
-				}
-
-				return appointment;
+				return {
+					id: appointment.id(),
+					description: appointment.description(),
+					location: appointment.location(),
+					subject: appointment.subject(),
+					start: appointment.start(),
+					end: appointment.end(),
+					resourceId: appointment.resourceId(),
+					recurrence: appointment.recurrence(),
+					recurrenceId: appointment.recurrenceId()
+				};
 			};
 		},
 		_setAppointmentData: function (appointment, appointmentData) {
@@ -2940,7 +2942,8 @@
 			newAppointment = dataSource.createAppointment();
 			this._setAppointmentData(newAppointment, appointment);
 
-			return dataSource.endEdit(newAppointment);
+			dataSource.endEdit(newAppointment);
+			return newAppointment;
 		},
 		getAppointmentById: function (id) {
 			/* Gets reference to appointment by id
@@ -2984,13 +2987,12 @@
 			```
 			paramType="$.ig.scheduler.Appointment" appointment
 			returnType="$.ig.scheduler.AppointmentOperationResult" */
-            var dataSource = this.options.dataSource;
-
 			if (!appointment) {
 				return;
 			}
 
-            return dataSource.deleteAppointment(appointment);
+			this.options.dataSource.deleteAppointment(appointment);
+			return appointment;
 		},
 		editAppointment: function (appointment, updateAppoinment) {
 			/* Deletes appointment from the appointment collection
@@ -3014,7 +3016,8 @@
 			this.options.dataSource.beginEdit(appointment);
 			this._setAppointmentData(appointment, updateAppoinment);
 
-			return this.options.dataSource.endEdit(appointment);
+			this.options.dataSource.endEdit(appointment);
+			return appointment;
 		},
 		_onDayPopoverCreateButtonClicked: function (event) {
 			this._options.$dayPopover.igPopover("hide");
