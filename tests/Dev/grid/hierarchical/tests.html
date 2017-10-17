@@ -44,7 +44,11 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
 
+	<!-- Includes functions - clickElement, clickElementReal, emulateKeyDown, emulateMouseDrag, activationState, selectionState -->
+	<script type="text/javascript" src="../selection/simulation.js"></script>
+	
 	<script type="text/javascript" src="../../common/data/adventureWorksCustomerSales.js"></script>
 	<script type="text/javascript" src="../../common/data/hierarchicalProducts.js"></script>
 	
@@ -3100,7 +3104,77 @@
 				$.ajaxSetup();
 			});
 
+			// bug 244010
+			test("Test row selection wraps around after expanding row childs", function () {
+				var grid = $("<table></table>").attr("id", "hg_sel").appendTo(document.body);
+				grid.igHierarchicalGrid({
+					width: "1000px",
+					height: "500px",
+					primaryKey: "txnId",
+					dataSource: testData,
+					autoCommit: true,
+					autoGenerateColumns: false,
+					autoGenerateLayouts: false,
+					columns: [
+						{ headerText: 'ID', key: 'txnId', dataType: 'string', width: '100px'/*, hidden: true*/ },
+						{ headerText: 'Description', key: 'statementNarrative', dataType: 'string', width: '400px' },
+						{ headerText: 'Amount', key: 'amount', dataType: 'number', format: "currency", width: '100px', columnCssClass: "numericAlignment" },
+						{ headerText: 'Curr', key: 'currency', dataType: 'string', width: '90px' },
+						{ headerText: 'Transaction Date', key: 'transactionDate', dataType: 'date', width: '150px' },
+						{ headerText: 'Category', key: 'categoryAlias', dataType: 'string', width: '90px' }
+					],
+					features: [
+						{ name: "Selection" },
+						{ 
+							name: "Paging",
+							pageSize: 5,
+							showPageSizeDropDown: false
+						}
+					],
+					columnLayouts: [
+						{
+							key: "notes",
+							autoCommit: true,
+							autoGenerateColumns: false,
+							autofitLastColumn: false,
+							primaryKey: "noteid",
+							width: "100%",
+							height: "300px",
+							columns: [
+								{ key: "noteid", headerText: "ID", dataType: "number", width: "100px" },
+								{ key: "txnId", headerText: "blah", dataType: "number", width: "100px" }, 
+								{ key: "timestamp", headerText: "When", dataType: "string", width: "20%" },
+								{ key: "user", headerText: "By", dataType: "string", width: "20%" },
+								{ key: "text", headerText: "Message", dataType: "string" }
+							]
+						}
+					]
+				});
+				stop();
+				var parentGrid = $("#hg_sel").igHierarchicalGrid("rootWidget"),
+					row1 = parentGrid.rowAt(0),
+					row3 = parentGrid.rowAt(2),
+					row4 = parentGrid.rowAt(3),
+					row5 = parentGrid.rowAt(4);
 
+				$("#hg_sel").igHierarchicalGrid("expand", row1, function (evt, ui) {
+					$("#hg_sel").igHierarchicalGrid("collapse", row1, function (evt, ui) {
+						clickElement(row1)
+						emulateKeyDown("up", false, false, row1);
+						ok(activationState(row5), "The 5th row is succesfully selected");
+						
+						clickElement(row3);
+						emulateKeyDown("down", false, false, row1);
+						ok(activationState(row4), "The 4th row is succesfully selected");
+						
+						emulateKeyDown("down", false, false, row1);
+						ok(activationState(row5), "The 5th row is succesfully selected");
+						
+						grid.igHierarchicalGrid("destroy").remove();
+						start();
+					});
+				});
+			});
 		}
 
 		module("Basic HierarchicalGrid tests", {

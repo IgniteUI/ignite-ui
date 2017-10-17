@@ -3556,7 +3556,9 @@
 			} else if (elem.is("tr")) {
 				rowIndex = elem.index() +
 				/* add virtualization start */
-				(this._startRowIndex || 0);
+				(this._startRowIndex || 0) -
+				/*S.K Bug 244010 - If there are rows that are not in the datasource inbetween substract them. Only igHierarchicalGrid child rows for now. */
+				elem.prevAll("[data-container='true']").length;
 				recordIndex = parseInt(rowIndex / this._recordVerticalSize(), 10);
 				if (this.options.primaryKey) {
 					rowId = this.dataSource.getCellValue(
