@@ -1305,7 +1305,7 @@
 				}
 			};
 
-			$.datepicker.setDefaults($.datepicker.regional[ this._options.dateShortLocale ]);
+			$.datepicker.setDefaults($.datepicker.regional[ this.options.locale ]);
 			this._options.$calendar = $("<input />")
 				.appendTo(this._options.$dateRangeButton)
 				.datepicker(pickerOptions);
