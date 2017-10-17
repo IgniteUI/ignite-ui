@@ -179,6 +179,15 @@
                     //showPreviousMonthDays: true, //monthViewLeadingDayVisibility: "collapsed",
                     //showNextMonthDays: true //monthViewTrai
                 },
+                weekViewSettings: {
+                    timeSlotInterval: "fiveMinutes",
+                    weekViewDisplayMode: "workingDaysOnly",
+                    workingHoursDisplayMode: "workingHoursOnly"
+                },
+                dayViewSettings: {
+                    timeSlotInterval: "tenMinutes",
+                    dayViewNumberOfDays: "3",
+                },
                 views: [ "monthView", "agendaView", "weekView", "dayView" ],
                 viewChanging: function () {
                     //return false;
@@ -198,31 +207,32 @@
                     //console.log("appointment dialog closed, is appointment new :" + ui.isAppointmentNew);
                 },
                 appointmentCreating: function (evt, ui) {
-                    //console.log("appointment creating");
-                    //console.log(ui.appointment);
-                    //return false;
+                    console.log("appointment creating");
+                    console.log("New appointment:", ui.appointment);
+                    ui.appointment.subject = "Changed from event!!!";
+                    // return false;
                 },
                 appointmentCreated: function (evt, ui) {
-                    //console.log("appointment created");
-                    //console.log(ui.appointment);
+                    console.log("appointment created");
+                    console.log("New appointment:", ui.appointment);
                 },
                 appointmentDeleting: function (evt, ui) {
-                    //console.log("appointment deleting");
-                    //console.log(ui.appointment);
-                    //return false;
+                    console.log("appointment deleting");
+                    console.log(ui.appointment);
+                    // return false;
                 },
                 appointmentDeleted: function (evt, ui) {
-                    //console.log("appointment deleted");
-                    //console.log(ui.appointmentId);
+                    console.log("appointment deleted");
+                    console.log(ui.appointmentId);
                 },
                 appointmentEditing: function (evt, ui) {
-                    //console.log("appointment editing");
-                    //console.log(ui.appointment);
-                    //console.log(ui.newAppointment);
+                    console.log("appointment editing");
+                    console.log("Old appointment data:", ui.appointment);
+                    console.log("New appointment data:", ui.newAppointment);
                 },
                 appointmentEdited: function (evt, ui) {
-                    //console.log("appointment edited");
-                    //console.log(ui.appointment);
+                    console.log("appointment edited");
+                    console.log("Appointment data:", ui.appointment);
                 }
             });
         });
