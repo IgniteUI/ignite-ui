@@ -11,6 +11,7 @@
 	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
 	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
 	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
 	<link type="text/css" href="../../../bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
 	
 	<script type="text/javascript" src="../../../bower_components/jquery/dist/jquery.js"></script>
@@ -32,6 +33,7 @@
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
@@ -1059,6 +1061,32 @@
 				var row = $("#treegrid > tbody").find("tr:first");
 				equal( row.attr("aria-expanded"), "true", "The row shouls have correct aria-expanded attr.");
 				equal( row.attr("aria-level"), "0", "The row shouls have correct aria-level attr.");
+			});
+			
+			//Test for bug 244154
+			test("Test igScroll is being initialized on igTreeGrid", function () {
+				var table = $("<table></table>").attr("id", "treegridS").appendTo($("#container")), $grid;
+				$grid = table.igTreeGrid({
+					dataSource: hierarchicalDS,
+					autoGenerateColumns: false,
+					primaryKey: "id",
+					columns: [
+						{ headerText: "ID", key: "id", width: "120px", dataType: "number" },
+						{ headerText: "Tasks", key: "tasks", width: "250px", dataType: "string" },
+						{ headerText: "Start", key: "start", width: "130px", dataType: "string" },
+						{ headerText: "Finish", key: "finish", width: "130px", dataType: "string" },
+						{ headerText: "Duration", key: "duration", width: "100px", dataType: "string" },
+						{ headerText: "Progress", key: "progress", width: "130px", dataType: "string" }
+					],
+					childDataKey: "products",
+					autoCommit: true,
+					height: '400px',
+					width: '700px'
+				});
+				
+				//verify that igScroll is initialized
+				notEqual(typeof $("#treegridS_scroll").data("igScroll"), "undefined", "The igScroll widget should be initialized on the igTreeGrid's scroll container");
+				table.remove();
 			});
 		});
 	</script>
