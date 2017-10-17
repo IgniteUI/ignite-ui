@@ -2589,7 +2589,6 @@
 			}
 		},
 		_setOption: function (key, value) {
-			this._super(key, value);
 			var opts = this.options, vt = $.type(value);
 			/* users may get the columnSettings, do some changes and pass the array
 			back to the grid - we would want for the change to be accepted*/
@@ -2602,6 +2601,7 @@
 				this._dialogInvalid = true;
 				this._destroyAllEditors();
 			}
+			this._super(key, value);
 			switch (key) {
 				case "rowEditDialogOptions":
 					this._dialogInvalid = true;
