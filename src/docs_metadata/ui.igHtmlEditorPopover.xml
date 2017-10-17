@@ -48,6 +48,60 @@
     <option name="item" type="object" defValue="null">
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igHtmlEditorPopover({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igHtmlEditorPopover("option", "language");
+
+				// Set
+				$(".selector").igHtmlEditorPopover("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igHtmlEditorPopover({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igHtmlEditorPopover("option", "locale");
+
+				// Set
+				$(".selector").igHtmlEditorPopover("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
+    <option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igHtmlEditorPopover({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igHtmlEditorPopover("option", "regional");
+				// Set
+				$(".selector").igHtmlEditorPopover("option", "regional", "ja");
+			 ]]></codeSamples>
+    </option>
     <option name="target" type="object" defValue="null">
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -99,6 +153,53 @@
     </class>
   </classes>
   <methods>
+    <method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="destroy" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="hide">
       <description>
         <en>

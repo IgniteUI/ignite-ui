@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igBulletGraph" version="17.2.20172.23">
+<widget name="ui.igBulletGraph" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -160,6 +160,7 @@
     <dependency>infragistics.dv_geometry.js</dependency>
     <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.bulletgraph.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
   </dependencies>
   <options>
     <option name="backingBrush" type="string" defValue="null">
@@ -427,6 +428,42 @@ var labelsPreTerminal = $(".selector").igBulletGraph("option", "labelsPreTermina
 // Set
 $(".selector").igBulletGraph("option", "labelsPreTerminal", 5000);
       ]]></codeSamples>
+    </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igBulletGraph({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igBulletGraph("option", "language");
+
+				// Set
+				$(".selector").igBulletGraph("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igBulletGraph({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igBulletGraph("option", "locale");
+
+				// Set
+				$(".selector").igBulletGraph("option", "locale", {});
+			 ]]></codeSamples>
     </option>
     <option name="maximumValue" type="number" defValue="100">
       <description>
@@ -963,6 +1000,24 @@ var rangeToolTipTemplate = $(".selector").igBulletGraph("option", "rangeToolTipT
 // Set
 $(".selector").igBulletGraph("option", "rangeToolTipTemplate", "myRangeToolTipTemplateScript");
       ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igBulletGraph({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igBulletGraph("option", "regional");
+				// Set
+				$(".selector").igBulletGraph("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="scaleBackgroundBrush" type="string" defValue="null">
       <description>
@@ -1667,6 +1722,43 @@ $(".selector").igBulletGraph({
       <param name="value" type="object" optional="false">
         <en>				The range object to be added.</en>
         <ja>				追加する範囲オブジェクト。</ja>
+      </param>
+    </method>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
       </param>
     </method>
     <method name="destroy">

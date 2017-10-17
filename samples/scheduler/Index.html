@@ -179,6 +179,15 @@
                     //showPreviousMonthDays: true, //monthViewLeadingDayVisibility: "collapsed",
                     //showNextMonthDays: true //monthViewTrai
                 },
+                weekViewSettings: {
+                    timeSlotInterval: "fiveMinutes",
+                    weekViewDisplayMode: "workingDaysOnly",
+                    workingHoursDisplayMode: "workingHoursOnly"
+                },
+                dayViewSettings: {
+                    timeSlotInterval: "tenMinutes",
+                    dayViewNumberOfDays: "3",
+                },
                 views: [ "monthView", "agendaView", "weekView", "dayView" ],
                 viewChanging: function () {
                     //return false;

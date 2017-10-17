@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igPopover" version="17.2.20172.23">
+<widget name="ui.igPopover" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[ 
@@ -294,7 +294,18 @@
         <en>Controls the priority in which the control searches for space to show relative to the target element.<![CDATA[<br/>]]>				This property has effect only if the <![CDATA[<a href="ui.igpopover#options:direction" target="_blank">direction</a>]]> property value is "auto" or unset.</en>
         <ja>ターゲット要素に相対するコントロールが表示スペースを検索する優先度を制御します。<![CDATA[<br/>]]>				このプロパティは、<![CDATA[<a href="ui.igpopover#options:direction" target="_blank">direction</a>]]> プロパティ値が "auto" または設定されていない場合のみに使用されます。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igPopover({
+						directionPriority:[ "top", "bottom", "left", "right" ]
+					});
+
+					//Get
+					var position = $(".selector").igPopover("option", "directionPriority");
+
+					//Set
+					$(".selector").igPopover("option", "directionPriority",[ "left", "top", "bottom", "right" ]);
+				 ]]></codeSamples>
     </option>
     <option name="headerTemplate" type="object" defValue="{}">
       <description>
@@ -378,6 +389,42 @@
 		// Get
 		var height = $(".selector").igPopover("option", "height");
 	  ]]></codeSamples>
+    </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igPopover({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igPopover("option", "language");
+
+				// Set
+				$(".selector").igPopover("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igPopover({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igPopover("option", "locale");
+
+				// Set
+				$(".selector").igPopover("option", "locale", {});
+			 ]]></codeSamples>
     </option>
     <option name="maxHeight" type="enumeration" defValue="200">
       <choices>
@@ -1006,13 +1053,50 @@
     </class>
   </classes>
   <methods>
+    <method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
     <method name="container">
       <description>
         <en>Returns the container for the popover contents.</en>
         <ja>ポップオーバー コンテンツのコンテナーを返します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-				$( ".selector" ).igPopover( "destroy" );
+				$( ".selector" ).igPopover( "container" );
 				 ]]></codeSamples>
       <returns returnType="object">
         <en>.</en>
@@ -1025,8 +1109,8 @@
         <ja>ポップオーバー ウィジェットを破棄します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-		$( "#imgPopover" ).igPopover( "destroy" );
-	  ]]></codeSamples>
+				$( ".selector" ).igPopover( "destroy" );
+			 ]]></codeSamples>
     </method>
     <method name="getContent">
       <description>
@@ -1034,8 +1118,8 @@
         <ja>ポップオーバー コンテナーの設定されているコンテンツを取得します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-		var currentContent = $( "#imgPopover" ).igPopover( "getContent" );
-	  ]]></codeSamples>
+				var currentContent = $( ".selector" ).igPopover( "getContent" );
+			 ]]></codeSamples>
       <returns returnType="string">
         <en>				The popover content.</en>
         <ja>ポップオーバー コンテンツ。</ja>
@@ -1047,8 +1131,8 @@
         <ja>ポップオーバーの現在の座標を取得します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-        var coordinates =  $( "#imgPopover" ).igPopover( "getCoordinates" );
-      ]]></codeSamples>
+				var coordinates =  $( ".selector" ).igPopover( "getCoordinates" );
+			 ]]></codeSamples>
       <returns returnType="object">
         <en>				The popover coordinates in pixels.</en>
         <ja>ポップオーバーの座標 (ピクセル)。</ja>
@@ -1060,8 +1144,8 @@
         <ja>指定されたターゲットにポップオーバーを非表示します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-		    $( "#imgPopover" ).igPopover( "hide" );
-	  ]]></codeSamples>
+				$(".selector").igPopover( "hide" );
+			 ]]></codeSamples>
     </method>
     <method name="id">
       <description>
@@ -1069,8 +1153,9 @@
         <ja>ポップオーバーにアタッチされた要素の ID を返します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-		 var popoverID = $( "#imgPopover" ).igPopover( "id" );
-	  ]]></codeSamples>
+				var popoverID = $( ".selector" ).igPopover( "id" );
+
+			 ]]></codeSamples>
       <returns returnType="string">
         <en>.</en>
         <ja />
@@ -1082,8 +1167,8 @@
         <ja>ポップオーバー コンテナーのコンテンツを設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-		    $( "#imgPopover" ).igPopover( "setContent" , "New Content To be Set");
-	  ]]></codeSamples>
+				$( ".selector" ).igPopover("setContent", "New Content To be Set");
+			 ]]></codeSamples>
       <param name="newCnt" type="string" optional="false">
         <en>				The popover content to set.</en>
         <ja>設定するポップオーバー コンテンツ。</ja>
@@ -1095,9 +1180,9 @@
         <ja>ポップオーバーを特定の座標に設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-      var position = {top: 300, left: 450};
-      $( "#imgPopover" ).igPopover( "setCoordinates" , position);
-      ]]></codeSamples>
+				var position = {top: 300, left: 450};
+				$( ".selector" ).igPopover( "setCoordinates" , position);
+			 ]]></codeSamples>
       <param name="pos" type="object" optional="false">
         <en>				The popover coordinates in pixels.</en>
         <ja>ポップオーバーの座標 (ピクセル)。</ja>
@@ -1108,13 +1193,13 @@
         <en>Shows the popover for the specified target.</en>
         <ja>指定されたターゲットにポップオーバーを表示します。</ja>
       </description>
-      <codeSamples><![CDATA[  
-		// show the popover for the target it has been initialized before
-	     $( "#imgPopover" ).igPopover( "show" );
-		 
-		 // show the popover for a new target and with s new content to be displayed
-		 $( "#imgPopover" ).igPopover( "show", $( "#popover_target" ), "Content to be displayed in the popover");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//show the popover for the target it has been initialized before
+				$(".selector").igPopover( "show" );
+
+				//show the popover for a new target and with s new content to be displayed
+				$(".selector").igPopover("show", $( "#popover_target" ),"Content to be displayed in the popover");
+			 ]]></codeSamples>
       <param name="trg" type="domelement" optional="true">
         <en>				The element to show popover for.</en>
         <ja>ポップオーバーで表示する要素。</ja>
@@ -1130,8 +1215,8 @@
         <ja>ポップオーバーの現在のターゲットを取得します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-      var target =  $( "#imgPopover" ).igPopover( "target" );
-      ]]></codeSamples>
+				var target =  $( ".selector" ).igPopover( "target" );
+			 ]]></codeSamples>
       <returns returnType="object">
         <en>				The current target.</en>
         <ja>現在のターゲット。</ja>

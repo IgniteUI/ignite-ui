@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTreeGridMultiColumnHeaders" version="17.2.20172.23">
+<widget name="ui.igTreeGridMultiColumnHeaders" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -643,6 +643,16 @@
     </class>
   </classes>
   <methods>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="collapseGroup" inherited="true">
       <description>
         <en>Collapses an expanded group. If the group is collapsed, the method does nothing.<![CDATA[<br/>]]>            Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</en>
