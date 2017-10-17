@@ -21,11 +21,11 @@
   
   <Target Name="SetNuspecProperties" BeforeTargets="GenerateNuspec">	
 	<PropertyGroup Condition="'$(configuration)' == 'Trial'">
-		<NuspecProperties>version=$(VersionPrefix);description=$(Description);authors=$(Authors);config=.Trial;configPath=trial</NuspecProperties>
+		<NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);config=.Trial;configPath=trial</NuspecProperties>
 	</PropertyGroup>
 	 
 	 <PropertyGroup Condition="'$(configuration)' == 'Release'">
-		<NuspecProperties>version=$(VersionPrefix);description=$(Description);authors=$(Authors);config=;configPath=release</NuspecProperties>
+		<NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);config=;configPath=release</NuspecProperties>
 	</PropertyGroup>
 	
     <Message Importance="high" Text="NuspecProperties: $(NuspecProperties)" />
