@@ -3,12 +3,19 @@
 <head>
 	<title>Generate and Save Data</title>
 
-	<!--<meta http-equiv="x-ua-compatible" content="IE=9">-->
+	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
 	<script src="../../js/modernizr.min.js"></script>
 	<script src="../../js/jquery.min.js"></script>
 	<script src="../../js/jquery-ui.min.js"></script>
 
-	<script src="../../igniteui/js/infragistics.loader.js"  type="text/javascript"></script>
+	<!-- Ignite UI Required Combined JavaScript Files -->
+	<script src="../../igniteui/js/infragistics.core.js"></script>
+	<script src="../../igniteui/js/infragistics.lob.js"></script>
+	<script src="../../igniteui/js/infragistics.excel-bundled.js"></script>
+	<script src="../../igniteui/js/infragistics.spreadsheet-bundled.js"></script>
+
 	<!-- saving worksheet -->
 	<script src="https://www.igniteui.com/js/external/FileSaver.js"></script>
 
@@ -34,6 +41,28 @@
         .spreadsheet-sample-btn:hover {
             border-color:#09f;
         }
+
+		.editing-controls-container {
+			display: inline-block;
+			position: relative;
+			min-width: 200px;
+			margin: 18px 15px;
+		}
+
+			.editing-controls-container #enableEditing {
+				margin-right: 6px;
+				border-radius: 3px;
+				position: absolute;
+				left: 0;
+				top: 10px;
+			}
+
+		.label-editing {
+			display:inline-block;
+			position: absolute;
+			left: 23px;
+			top: 15px;
+		}
     </style>
 
 </head>
@@ -42,21 +71,34 @@
 	<div>
 		<input class="spreadsheet-sample-btn" id="createWorkbookBtn" type="button" value="$$(Generate_Workbook)" onclick="createWorkbook()">
 		<input class="spreadsheet-sample-btn" id="saveWorkbookBtn" type="button" value="$$(Save_Workbook)" onclick="saveWorkbook()">
+		<div class="editing-controls-container">
+			<span for="enableEditing" class="show-row-text">
+				<div id="enableEditing"></div>
+				<span class="label-editing">$$(Enable_Editing)</span>
+			</span>
+		</div>
+				
 		<div id="spreadsheet"></div>
 	</div>
 	<script>
-		$.ig.loader({
-			scriptPath: "../../igniteui/js/",
-			cssPath: "../../igniteui/css/",
-			resources: "igSpreadsheet, igExcel.LoadSaveXlsx, igExcel.LoadSaveXls, igExcel.Functions",
-			ready: function () {
-				//Initializing igSpreadsheet
-				$("#spreadsheet").igSpreadsheet({
-					height: "600",
-					width: "100%",
-					isFormulaBarVisible: true
-				});
-			}
+		$(function () {
+			var editingEnabled = true;
+			//Initializing igSpreadsheet
+			$("#spreadsheet").igSpreadsheet({
+				height: "600",
+				width: "100%",
+				isFormulaBarVisible: true,
+				editModeEntering: function (e, args) {
+					return editingEnabled;
+				}
+			});
+
+			$("#enableEditing").igCheckboxEditor({
+				checked: true,
+				valueChanged: function (evt, ui) {
+					editingEnabled = ui.newState;
+				}
+			});
 		});
 
 		//display the workbook via igSpreadsheet

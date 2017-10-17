@@ -60,7 +60,7 @@
     <PageKeywords>igTree</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Tree</Name>
+    <Name>ツリー</Name>
     <SampleStrings>
       <LocalizedSampleString Key="KO_Getting_Data" Value="データをサーバーから取得しています..."/>
       <LocalizedSampleString Key="Getting_Data_Error" Value="製品カテゴリを取得するエラーが発生しました。"/>

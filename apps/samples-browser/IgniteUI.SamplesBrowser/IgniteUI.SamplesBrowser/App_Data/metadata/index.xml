@@ -13,41 +13,64 @@
         <Component>hierarchical-grid</Component>
         <Component>tree-grid</Component>
 				<Component>spreadsheet</Component>
-      </ControlGroup>
-      <ControlGroup ID="2" Class="olap-pivot" LinkUrl="olap-pivot" Status="None">
         <Component>pivot-data-selector</Component>
         <Component>pivot-grid</Component>
         <Component>pivot-view</Component>
+        <Component>tree</Component>
       </ControlGroup>
-      <ControlGroup ID="3" Class="data-visualization" LinkUrl="data-visualization" Status="None">
-        <Component>category-chart</Component>
-        <Component>data-chart</Component>
-        <Component>pie-chart</Component>
-        <Component>doughnut-chart</Component>
-        <Component>funnel-chart</Component>
+      <ControlGroup ID="2" Class="data-visualization" LinkUrl="data-visualization" Status="None">
+        <Component>business-charts</Component>
+        <Component>polar-charts</Component>
+        <Component>radial-charts</Component>
+        <Component>range-charts</Component>
+        <Component>spline-charts</Component>
+        <Component>stacked-charts</Component>
+        <Component>step-charts</Component>
+        <Component>shape-charts</Component>
+      </ControlGroup>
+      <ControlGroup ID="3" Class="gauges" LinkUrl="gauges" Status="None">
         <Component>radial-gauge</Component>
-        <Component>sparkline</Component>
         <Component>bullet-graph</Component>
         <Component>linear-gauge</Component>
+      </ControlGroup>
+      <ControlGroup ID="4" Class="data-visualizations" LinkUrl="data-visualizations" Status="None">
         <Component>map</Component>
+        <Component>zoombar</Component>
+      </ControlGroup>
+      <ControlGroup ID="5" Class="barcodes" LinkUrl="barcodes" Status="None">
         <Component>barcode</Component>
-				<Component>zoombar</Component>
       </ControlGroup>
-      <ControlGroup ID="4" Class="layout" LinkUrl="layout" Status="None">
-        <Component>layout-manager</Component>
-        <Component>splitter</Component>
-        <Component>tile-manager</Component>
-				<Component>scroll</Component>
-      </ControlGroup>
-      <ControlGroup ID="5" Class="editors" LinkUrl="editors-group" Status="None">
+      <ControlGroup ID="6" Class="editors" LinkUrl="editors-group" Status="None">
         <Component>combo</Component>
         <Component>editors</Component>
-				<Component>rating</Component>
+        <Component>rating</Component>
         <Component>html-editor</Component>
         <Component>notifier</Component>
         <Component>validator</Component>
       </ControlGroup>
-      <ControlGroup ID="6" Class="frameworks" LinkUrl="frameworks" Status="None">
+      <ControlGroup ID="7" Class="interactions" LinkUrl="interactions" Status="None">
+        <Component>dialog-window</Component>
+        <Component>file-upload</Component>
+        <Component>popover</Component>
+        <Component>split-button</Component>
+        <Component>video-player</Component>
+        <Component>scroll</Component>
+      </ControlGroup>
+      <ControlGroup ID="8" Class="menus" LinkUrl="menus" Status="None">
+        <Component>radial-menu</Component>
+      </ControlGroup>
+      <ControlGroup ID="9" Class="layouts" LinkUrl="layouts" Status="None">
+        <Component>layout-manager</Component>
+        <Component>splitter</Component>
+        <Component>tile-manager</Component>
+      </ControlGroup>
+      <ControlGroup ID="10" Class="themes" LinkUrl="themes-overview" Status="None">
+        <Component>themes</Component>
+      </ControlGroup>
+      <ControlGroup ID="11" Class="scheduling" LinkUrl="scheduler-overview" Status="New">
+        <Component>scheduler</Component>
+      </ControlGroup>
+      <ControlGroup ID="12" Class="frameworks" LinkUrl="frameworks" Status="None">
         <Component>loader</Component>
         <Component>data-source</Component>
         <Component>infragistics-documents</Component>
@@ -56,34 +79,22 @@
         <Component>infragistics-word</Component>
         <Component>templating-engine</Component>
       </ControlGroup>
-      <ControlGroup ID="7" Class="interactions" LinkUrl="interactions" Status="None">
-        <Component>tree</Component>
-        <Component>dialog-window</Component>
-        <Component>file-upload</Component>
-        <Component>popover</Component>
-				<Component>split-button</Component>
-        <Component>video-player</Component>
-        <Component>radial-menu</Component>
-      </ControlGroup>
-      <ControlGroup ID="8" Class="scheduling" LinkUrl="scheduler-voerview" Status="New">
-        <Component>scheduler</Component>
-      </ControlGroup>
-      <ControlGroup ID="9" Class="themes" LinkUrl="themes-overview" Status="None">
-        <Component>themes</Component>
-      </ControlGroup>
     </TocGroup>
   </TOC>
   <LocalizedContent Language="en">
     <ControlGroups>
-      <ControlGroup ID="1">Grids</ControlGroup>
-      <ControlGroup ID="2">OLAP Pivot</ControlGroup>
-      <ControlGroup ID="3">Data Visualization</ControlGroup>
-      <ControlGroup ID="4">Layout</ControlGroup>
-      <ControlGroup ID="5">Editors</ControlGroup>
-      <ControlGroup ID="6">Frameworks</ControlGroup>
+      <ControlGroup ID="1">Grids &amp; Lists</ControlGroup>
+      <ControlGroup ID="2">Charts</ControlGroup>
+      <ControlGroup ID="3">Gauges</ControlGroup>
+      <ControlGroup ID="4">Data Visualizations</ControlGroup>
+      <ControlGroup ID="5">Barcodes</ControlGroup>
+      <ControlGroup ID="6">Data Entry &amp; Display</ControlGroup>
       <ControlGroup ID="7">Interactions</ControlGroup>
-      <ControlGroup ID="8">Scheduling</ControlGroup>
-      <ControlGroup ID="9">Theming</ControlGroup>
+      <ControlGroup ID="8">Menus</ControlGroup>
+      <ControlGroup ID="9">Layouts</ControlGroup>
+      <ControlGroup ID="10">Styling &amp; Theming</ControlGroup>
+      <ControlGroup ID="11">Scheduling</ControlGroup>
+      <ControlGroup ID="12">Frameworks</ControlGroup>
     </ControlGroups>
     <TocGroups>
       <TocGroup ID="1">jQuery Controls</TocGroup>
@@ -129,15 +140,18 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <ControlGroups>
-      <ControlGroup ID="1">グリッド</ControlGroup>
-      <ControlGroup ID="2">OLAP ピボット</ControlGroup>
-      <ControlGroup ID="3">データ ビジュアライゼーション</ControlGroup>
-      <ControlGroup ID="4">レイアウト</ControlGroup>
-      <ControlGroup ID="5">エディター</ControlGroup>
-      <ControlGroup ID="6">フレームワーク</ControlGroup>
+      <ControlGroup ID="1">グリッドとリスト</ControlGroup>
+      <ControlGroup ID="2">チャート</ControlGroup>
+      <ControlGroup ID="3">ゲージ</ControlGroup>
+      <ControlGroup ID="4">データ ビジュアライゼーション</ControlGroup>
+      <ControlGroup ID="5">バーコード</ControlGroup>
+      <ControlGroup ID="6">データ入力と表示</ControlGroup>
       <ControlGroup ID="7">操作</ControlGroup>
-      <ControlGroup ID="8">スケジュール</ControlGroup>
-      <ControlGroup ID="9">テーマ</ControlGroup>
+      <ControlGroup ID="8">メニュー</ControlGroup>
+      <ControlGroup ID="9">レイアウト</ControlGroup>
+      <ControlGroup ID="10">スタイルとテーマ</ControlGroup>
+      <ControlGroup ID="11">スケジュール</ControlGroup>
+      <ControlGroup ID="12">フレームワーク</ControlGroup>
     </ControlGroups>
     <TocGroups>
       <TocGroup ID="1">jQuery コントロール</TocGroup>

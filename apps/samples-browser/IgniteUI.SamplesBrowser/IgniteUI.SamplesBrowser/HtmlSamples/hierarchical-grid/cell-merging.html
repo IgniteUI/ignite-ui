@@ -75,7 +75,7 @@
                     {
                         name: "CellMerging",
                         inherit: true,
-                        initialState: "merged"
+                        mergeOn: "always"
                     },
                     {
                         name: "Sorting",
@@ -90,7 +90,6 @@
                     {
                         key: "Orders",
                         autoCommit: true,
-                        responseDataKey: "results",
                         autoGenerateColumns: false,
                         autofitLastColumn: false,
                         primaryKey: "OrderID",

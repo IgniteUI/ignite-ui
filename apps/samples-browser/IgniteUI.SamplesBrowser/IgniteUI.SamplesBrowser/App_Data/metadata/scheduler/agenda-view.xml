@@ -2,13 +2,17 @@
 <Sample>
   <RedirectToSample CopyTargetTitleAndDescription="none">scheduler/agenda-view</RedirectToSample>
   <LocalizedContent Language="en">
-    <Title>Agenda view</Title>
+    <Title>Agenda View</Title>
     <ShortDescription>
       Тhe igScheduler can be configured in agenda view mode only.
     </ShortDescription>
     <Description>
       The days displayed in the agend view start from the selected day and the amount can be controlled.
     </Description>
+    <HelpTopics>
+      <HelpTopic Title="Schedule Help Overview" TopicName="igscheduler-overview" />
+      <HelpTopic Title="Configuring Views" TopicName="igscheduler-configure-views" />
+    </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>予定一覧ビュー</Title>
@@ -18,6 +22,10 @@
     <Description>
       予定一覧ビューで表示される日は選択した日から開始し、日数を設定できます。
     </Description>
+    <HelpTopics>
+      <HelpTopic Title="スケジュール ヘルプ概要" TopicName="igscheduler-overview" />
+      <HelpTopic Title="ビューの構成" TopicName="igscheduler-configure-views" />
+    </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
 </Sample>

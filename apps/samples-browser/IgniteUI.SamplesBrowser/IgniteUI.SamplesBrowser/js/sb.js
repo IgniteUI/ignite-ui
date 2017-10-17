@@ -2,7 +2,7 @@
     lastSelected, initSelected, intervalID, isManual = false, prevControlIconName = null,
     featureTimer, currStyleScripts = [], prevStyleScripts = [], index, isIE, isIE9, isIE8, isIE7, prevTitle = "", prevControlTitle = "",
     windowLoaded = false, hasSampleLoaded = true, windowScrollLeft = 0, windowScrollTop = 0,
-    lastUrl, codeViewerPopupVisible, historyChangeFunc, History, a, ie9Bug, startUrl, closeHamMenu = null, hamMinWidth,
+    lastUrl, codeViewerPopupVisible, historyChangeFunc, History, a, ie9Bug, startUrl, hamMinWidth,
     // list of samples with full postback
     fullPostbacks = [],
     // check if it is IE9 or lower and reduce max number of history-changes
@@ -23,30 +23,6 @@ function ReloadStyleSheets() {
 	}
 	catch (ex) { }
 }
-
-// Syncs the height of the Hamburger menu and contentLayer to the height of the mainContainer
-/* VS 12/04/2013 removed */
-/*
-function SyncWithMainContainer() {
-    var mainContainer = $('#mainContainer');
-    var contentLayer = $('#contentLayer');
-    var hamburgerMenu = $('.hamburgerMenu');
-
-    if (mainContainer) {
-        var hamburgerMenuHeight = hamburgerMenu ? hamburgerMenu.height() : null;
-        var contentLayerHeight = contentLayer ? contentLayer.height() : null;
-        var mainContainerHeight = mainContainer.height();
-        if (hamburgerMenuHeight != mainContainerHeight) {
-            hamburgerMenu ? hamburgerMenu.height(mainContainerHeight) : "";
-            clearInterval(intervalID);
-        }
-        if (contentLayerHeight != mainContainerHeight) {
-            contentLayer ? contentLayer.height(mainContainerHeight) : "";
-            clearInterval(intervalID);
-        }
-    }
-}
-*/
 
 /* BEGIN Application Samples page */
 function CreateAppQRCode(qrZoneID, qrImageID, href) {
@@ -364,7 +340,7 @@ function loadSampleAjax(url) {
 	sbSearch.hideSearchResults();
 	// scroll to top
 	sbCommon.scrollToTop();
-	window.history.pushState({"html":url,"pageTitle":null},"", url);
+	window.history.pushState({ "html": url, "pageTitle": null }, "", url);
 	var lastUrlClean = GetCleanURL(lastUrl);
 	var windowLocClean = GetCleanURL(window.location.href);
 				
@@ -395,8 +371,6 @@ function loadControlSamples(href, li) {
 }
 
 
-
-
 /**
  * Samples browser common
  */
@@ -413,18 +387,23 @@ window.sbSideNav = {
 	initialized: false,
 	atBottom: false,
 	mobileMinWidth: 960,
+	bodyWidth: null,
 	css: {
 		selectedSample: "js-listItemSelected current",
 		controlLinkExpanded: "js-expanded",
 		groupExpanded: "js-current",
 		listVisible: "show",
-		bottom: "bottom"
+		bottom: "bottom",
+		menuOpen: "igw-menu-open"
 	},
 	/* selectors */
-	controlGroupLink: ".toggle",
-	controlLink: "a.link-level-2",
+	sel: {
+		controlGroupLink: ".toggle",
+		controlLink: "a.link-level-2",
+		controlLinkLI: ".navControlTitle",
+		scrollContainer: ".igscroll-container",
+	},
 	
-	scrollContainer: ".igscroll-container",
 	/* elements */
 	selectedSample: null,
 	menuContainer: null,
@@ -445,6 +424,12 @@ window.sbSideNav = {
 			this.selectedSample = this.getSampleLink().addClass(this.css.selectedSample);
 
 			this.navContainer.height(this.getAvailableHeight());
+			
+			this.bodyWidth = $("body").width();
+			if (this.bodyWidth < this.mobileMinWidth) {
+				//apply igw-menu-open class when the body width is lower than 960px so that the menu can be rendered initially
+				this.setMenuOpened();
+			}
 
 			if (this.navContainer.igScroll) {
 				// TODO: Temp adjustment to hide scroll arrows on IE/Edge (opacity+:before)
@@ -490,11 +475,13 @@ window.sbSideNav = {
 					self.setSelectedSample(a.parent());
 				}
 				loadSampleAjax(this.href);
+				//close menu
+				self.setMenuClosed();
 			}
 		});
 
 		/* Simple Acordeon menu */
-		this.navContainer.on("click", this.controlGroupLink, function (e) {
+		this.navContainer.on("click", this.sel.controlGroupLink, function (e) {
 			e.preventDefault();
 			var $this = $(this).parent(),
 				$current = self.navContainer.find('.sub-ul.show').prev(".navControlHeader");
@@ -506,7 +493,7 @@ window.sbSideNav = {
 		});
 
 		// Open/Close the navSampleGroups menu of controlTitle (Control expand/collapse)
-		this.navContainer.on("click", ".navControlTitle", function (e) {
+		this.navContainer.on("click", this.sel.controlLinkLI, function (e) {
 			e.preventDefault();
 			var lastExpanded = self.navContainer.find('.navSampleGroupsList.show').prev(),
 				current = $(this);
@@ -515,6 +502,17 @@ window.sbSideNav = {
 				self.openCloseMenuItem(lastExpanded, ".navSampleGroupsList", self.css.controlLinkExpanded);
 			}
 			self.openCloseMenuItem($(this), ".navSampleGroupsList", self.css.controlLinkExpanded);
+		});
+
+		/** Hamburger */
+		//Open the hamburger menu
+		$("#hamburger_click").click(function () {
+			self.setMenuOpened();
+		});
+
+		//close the hamburger menu
+		$("#contentLayer").on("click", function () {
+			self.setMenuClosed();
 		});
 	},
 	refreshScroll: function () {
@@ -558,7 +556,7 @@ window.sbSideNav = {
 	openCloseMenuItem: function (item, childMenuSelector, toggleClass) {
 		if (item && item.length) {
 			var next = item.nextAll(childMenuSelector),
-				cssTarget = item.is(".navControlTitle") ? item.find(this.controlLink) : item;
+				cssTarget = item.is(this.sel.controlLinkLI) ? item.find(this.sel.controlLink) : item;
 
 			// open if closed
 			if (next.css("display") !== "block") {
@@ -595,7 +593,7 @@ window.sbSideNav = {
 
 			//Collapse previous, only close if different
 			if (control.length && !control.is(targetControl)) {
-				this.openCloseMenuItem(control.prev(".navControlTitle"), ".navSampleGroupsList", this.css.controlLinkExpanded);
+				this.openCloseMenuItem(control.prev(this.sel.controlLinkLI), ".navSampleGroupsList", this.css.controlLinkExpanded);
 				control = targetControl;
 			}
 			if (controlGroup.length && !controlGroup.is(targetGroup)) {
@@ -609,11 +607,11 @@ window.sbSideNav = {
 		}
 		if (!control.is(":visible")) {
 			self = this;
-			this.openCloseMenuItem(this.selectedSample.closest(".navControl").children(".navControlTitle"), ".navSampleGroupsList", this.css.controlLinkExpanded);
+			this.openCloseMenuItem(this.selectedSample.closest(".navControl").children(this.sel.controlLinkLI), ".navSampleGroupsList", this.css.controlLinkExpanded);
 
 			// scroll to selected node after the container is open:
 			controlGroup.promise().then(function () {
-				self.navContainer.find(self.scrollContainer)
+				self.navContainer.find(self.sel.scrollContainer)
 				.stop().animate({
 					scrollTop:
 						self.selectedSample.offset().top - self.navContainer.offset().top // actual position of node in list
@@ -645,7 +643,7 @@ window.sbSideNav = {
 	 */
 	syncSidebarHeight: function () {
 		var $window = $(window), newHeight;
-		if (!this.initialized || $window.width() <= this.mobileMinWidth) {
+		if (!this.initialized) {
 			return;
 		}
 		if (this.atBottom) {
@@ -684,7 +682,35 @@ window.sbSideNav = {
 			this.menuContainer.removeClass(this.css.bottom);
 		}
 
-    }
+	},
+	/**
+	 * Returns true if the menu is open on mobile
+	 * @returns {boolean}
+	 */
+	isMenuOpen: function () {
+		var body = $('body');
+		return body.width() < this.mobileMinWidth && body.hasClass(this.css.menuOpen);
+	},
+	/** Set menu open class on body so the side menu opens on mobile */
+	setMenuOpened: function () {
+		var body = $('body');
+
+		body.toggleClass(this.css.menuOpen);
+	
+		//Ensure top scroll when opening
+		sbCommon.scrollToTop();
+
+		// Clip the content on the right if there is not enough space
+		//body.css("overflow-x", "hidden");
+	},
+	/** Remove menu open class on body so the side menu closes on mobile */
+	setMenuClosed: function () {
+		var body = $('body');
+		body.removeClass(this.css.menuOpen);
+
+		// Remove scroll prevention
+		//body.css("overflow-x", "auto");
+	}
 }
 
 /**
@@ -835,6 +861,12 @@ window.sbSearch = {
 			if (statusText === "success") {
 				sbSearch.$searchResults.html(data);
 				sbSearch.showSearchResults();
+
+				if (sbSideNav.isMenuOpen()) {
+					//close menu
+					sbSideNav.setMenuClosed();
+					sbSearch.$searchField[0].blur();
+				}
 			} else if (statusText == "nocontent") {
 				sbSearch.hideSearchResults();
 				sbSearch.showNoResults();
@@ -871,7 +903,7 @@ window.sbSearch = {
 			this.$clearBtn.removeClass("searchClearIconValue");
 		}
 	},
-	showSearchResults: function() {
+	showSearchResults: function () {
 		sbCommon.scrollToTop();
 		this.$searchContainer.show({ effect: "fade", easing: "easeInOutCubic" });
 		this.$mainContainer.hide({ effect: "fade", easing: "easeInOutCubic" });
@@ -912,306 +944,71 @@ $(function () {
 		window.location = MyAppUrlSettings ? MyAppUrlSettings.hostname : window.location.origin;
 	});
 
-	$('#gettingStartedBtn').click(function () {
-		window.location = MyAppUrlSettings ? MyAppUrlSettings.hostname + "getting-started" : window.location;
-	});
-
-	/* Start Hamburger Menu */
-
-	window.onload = setInitialSettings = function (docReady) {
-		if (isIE && (!docReady || docReady != true)) return;
-
-		// Reload the codeViewer css in the end to override styles of theme.css
-		var sampleCSS = $("head link[rel=stylesheet][href*='sb-sample.css']");
-		if (sampleCSS) {
-			var head = $("head");
-			sampleCSS.remove();
-			sampleCSS.appendTo(head);
-		}
-
-		var body = $('body');
-		var sbContainer = $("#sampleBrowserContainer");
-		var mainContainer = $('#mainContainer');
-		var hamburgerMenu = $('.hamburgerMenu');
-		var tempContainer = $(".tempContainer");
-		var contentLayer = $("#contentLayer");
-		var sbHeader = $('.sbHeader');
-		var sbFooter = $('.footerArea');
-
-		var bodyWidth = body ? body.width() : 0;
-		var containerMinWidth = tempContainer ? tempContainer.css("min-width") : 0;
-		var containerMaxWidth = sbContainer ? sbContainer.css("max-width") : 0;
-		var containerMaxWidthFloat = parseFloat(containerMaxWidth);
-
-		sbHeader ? sbHeader.width("auto") : "";
-		sbFooter ? sbFooter.width("auto") : "";
-		/* VS 12/04/2013 removed */
-		/*
-				if (bodyWidth >= containerMaxWidthFloat && mainContainer && hamburgerMenu) {
-					hamburgerMenu.css('display', 'block').css('position', 'relative').css('top', 0).css('left', 0);
-					intervalID = setInterval(SyncWithMainContainer, 100);
-				}
-		*/
-		// Fix bug for safari where contents of main container are not positioned correctly
-		//hamburgerMenu ? hamburgerMenu.css('position', 'absolute') : "";
-		//SetSBContainerWidth(containerMinWidth, containerMaxWidth);
-		//hamburgerMenu ? hamburgerMenu.css('position', 'relative') : "";
-		if (bodyWidth < 960) {
-			//apply igw-menu-open class when the body width is lower than 960px so that the menu can be rendered initially
-			body.addClass("igw-menu-open");
-		}
-
-		sbSideNav.expandSampleGroup();
-		/* VS 12/04/2013 removed */
-		/*
-				intervalID = setInterval(SyncWithMainContainer, 100);
-		*/
-		sbSearch.init();
-		sbSideNav.syncSidebarHeight();
-	};
-
-	var onceResized, windowResizeFn = function () {
-		onceResized = true;
-		try {
-			SetMobileFeatures();
-
-			var body = $('body');
-			var sbContainer = $("#sampleBrowserContainer");
-			var mainContainer = $("#mainContainer");
-			var tempContainer = $(".tempContainer");
-			var hamburgerMenu = $('.hamburgerMenu');
-			var sbHeader = $('.sbHeader');
-			var sbFooter = $('.footerArea');
-			var sampleContainer = $("#sampleContainer");
-
-			var bodyWidth = body ? body.width() : 0;
-			var containerMinWidth = tempContainer ? tempContainer.css("min-width") : 0;
-			var containerMaxWidth = sbContainer ? sbContainer.css("max-width") : 0;
-			if (containerMaxWidth.indexOf("%") !== -1 && bodyWidth < 960) {
-				//apply igw-menu-open class when the body width is lower than 960px
-				body.addClass('igw-menu-open');
-			} else {
-				body.removeClass('igw-menu-open');
-			}
-
-			// Fix bug for safari where contents of main container are not positioned correctly
-			//hamburgerMenu ? hamburgerMenu.css('position', 'absolute') : "";
-			//SetSBContainerWidth(containerMinWidth, containerMaxWidth);
-			//hamburgerMenu ? hamburgerMenu.css('position', 'relative') : "";
-
-			if (isIE9) {
-				var sbHeaderWidth = bodyWidth >= containerMaxWidthFloat ? containerMaxWidthFloat : bodyWidth;
-				sbHeader ? sbHeader.width(sbHeaderWidth) : "";
-				sbFooter ? sbFooter.width(bodyWidth) : "";
-			}
-
-			//sampleContainer ? sampleContainer.width("auto") : "";
-
-			if (hamburgerMenu && hamburgerMenu.css('display') != 'none') {
-
-				body ? body.css('overflow-x', 'hidden') : "";
-				//SetSampleContainerWidth();
-
-				// Re-adjust the width of hamburger menu to fit for smaller screens too
-				var navWidth = Math.min(containerMaxWidthFloat - parseFloat(containerMinWidth), bodyWidth * .85);
-				var hamburgerMenuWidth = hamburgerMenu ? hamburgerMenu.width() : 0;
-				if (hamburgerMenuWidth != navWidth)
-					//hamburgerMenu.width(navWidth);
-
-				var contentLayer = $('#contentLayer');
-				if (!contentLayer) return;
-
-				if (bodyWidth >= containerMaxWidthFloat) {
-					//contentLayer.css('display', 'none');
-					var mainContainerHeight = mainContainer ? mainContainer.height() : 0;
-					//hamburgerMenu.height(mainContainerHeight);
-					//contentLayer.height(mainContainerHeight);
-
-					sbHeader ? sbHeader.width("auto") : "";
-					sbFooter ? sbFooter.width("auto") : "";
-				}
-				else {
-					var sbHeaderWidth = bodyWidth >= containerMaxWidthFloat ? containerMaxWidthFloat : bodyWidth;
-					sbHeader ? sbHeader.width(sbHeaderWidth) : "";
-					sbFooter ? sbFooter.width(bodyWidth) : "";
-
-					var mainContainerWidth = tempContainer ? tempContainer.css('width') : containerMinWidth;
-					var overlayWidth = bodyWidth < containerMaxWidthFloat ? bodyWidth - navWidth : mainContainerWidth;
-					var mainContainerOffset = mainContainer.offset();
-					var contentLayerLeft = mainContainerOffset ? mainContainerOffset.left : 0;
-					var contentLayerTop = mainContainerOffset ? mainContainerOffset.top : 0;
-					//contentLayer.css('display', 'block').width(overlayWidth).css("left", contentLayerLeft).css("top", contentLayerTop);
-				}
-			}
-		}
-		catch (ex) { }
+	$(window).resize(function () {
+		SetMobileFeatures();
 		sbSideNav.updatePosition();
 		sbSideNav.syncSidebarHeight();
-		sbSearch.init();
-	};
-	$(window).resize(windowResizeFn);
-
-
-
-	//Open the hamburger menu
-	$("#hamburger_click").click(function () {
-		var body = $('body');
-
-		body.toggleClass('igw-menu-open');
-
-		// Clip the content on the right if there is not enough space
-		//body.css("overflow-x", "hidden");
 	});
 
-	//close the hamburger menu
-	$("#contentLayer").click(contentLayerClick = function () {
-		try {
-			var body = $('body');
-			var sbContainer = $("#sampleBrowserContainer");
-			var contentLayer = $('#contentLayer');
-			var mainContainer = $("#mainContainer");
-			var tempContainer = $(".tempContainer");
-			var hamburgerMenu = $('.hamburgerMenu');
-			var sbHeader = $('.sbHeader');
-			var sbFooter = $('.footerArea');
+	// initialize search
+	sbSearch.init();
 
-			var containerMinWidth = tempContainer ? tempContainer.css("min-width") : 0;
-			var containerMaxWidth = sbContainer ? sbContainer.css("max-width") : 0;
-			var containerMaxWidthFloat = parseFloat(containerMaxWidth);
-			var containerMinWidthFloat = parseFloat(containerMinWidth);
+	// TODO: These two should be [re]moved, also defined in sb-sample.js:
+	initLoad = true;
+	lastUrl = window.location.href;
 
-			//enable all scrolling on mobile devices when menu is closed
-			contentLayer ? contentLayer.unbind('touchmove') : "";
-
-			if (hamburgerMenu && sbContainer && mainContainer && body) {
-				// Compute the original margin
-				var contentWidth = mainContainer ? mainContainer.width() : 0;
-				var bodyWidth = body.width();
-				var marginSize = Math.max(0, (bodyWidth - contentWidth) / 2);
-
-				var mainContainerOffset = mainContainer.offset();
-				var mainContainerLeft = mainContainerOffset.left;
-				var mainContainerTop = mainContainerOffset.top;
-				var hamburgerCurrLeft = hamburgerMenu.offset().left;
-				var hamburgerLeft = (bodyWidth - parseFloat(contentWidth)) / 2;
-				hamburgerLeft = hamburgerLeft < 0 ? 0 : hamburgerLeft;
-
-				var hamburgerMenuWidth = hamburgerMenu.width();
-				//mainContainer.css('float', 'none').css('margin-left', hamburgerMenuWidth);
-				//hamburgerMenu.css('z-index', '-1').css("position", "absolute").css("left", hamburgerCurrLeft).css('top', mainContainerTop);
-				var currHamburgerMenuWidth = hamburgerMenu.width();
-				var newHamburgerMenuWidth = hamburgerMenuWidth > currHamburgerMenuWidth ? hamburgerMenuWidth + (hamburgerMenuWidth - currHamburgerMenuWidth) : currHamburgerMenuWidth;
-				//hamburgerMenu.css('min-width', newHamburgerMenuWidth);
-
-				var containerNewWidth = bodyWidth >= containerMinWidthFloat ? containerMinWidthFloat : bodyWidth;
-				//mainContainer.width(containerNewWidth);
-				//$("#sampleContainer").width("auto");
-
-				//sbContainer.width(containerNewWidth);
-
-				var containerNewMargin = bodyWidth >= containerMaxWidthFloat ? hamburgerMenuWidth / 2 : hamburgerLeft;
-
-				//mainContainer.animate({ "margin-left": [containerNewMargin, 'easeOutExpo'] },
-                //                 { duration: 400, queue: false });
-				/*hamburgerMenu.animate({ "left": [hamburgerLeft, 'easeOutExpo'] },
-                                      {
-                                      	duration: 400, queue: false,
-                                      	complete: function () {*/
-                                      		body.removeClass('igw-menu-open');
-											//hamburgerMenu.css('display', 'none').css('z-index', '0').css('min-width', hamburgerMenuWidth);
-                                      		//SetSBContainerWidth(containerMinWidth, containerMaxWidth);
-                                      		//mainContainer.width("auto").css('margin', '0 auto');
-                                      		//contentLayer ? contentLayer.css('display', 'none').css('left', 'auto').css('top', 'auto') : "";
-                                      		body.css("overflow-x", "auto");
-                                      		sbHeader ? sbHeader.width("auto") : "";
-                                      		sbFooter ? sbFooter.width("auto") : "";
-                                      		closeHamMenu = true;
-                                     /* 	}
-                                      });*/
+	// TODO: Is all of this still needed?
+	try {
+		a = navigator.userAgent.toLowerCase();
+		if (a.indexOf("firefox") > 0)
+			_firefox = true;
+		index = a.indexOf("msie ");
+		if (index > 0) {
+			isIE = true;
+			index = parseFloat(a.substr(index + 5));
+			if (index >= 10) {
+				index = parseFloat(document.documentMode);
 			}
+			isIE9 = index < 10;
+			isIE8 = index < 9;
+			isIE7 = index <= 7;
 		}
-		catch (ex) { }
+	}
+	catch (exc) { }
+
+	SetMobileFeatures();
+
+	// Intialize Code Viewer
+	prettyPrint();
+	$(".jq-ui-tabs").tabs({
+
 	});
-
-	// initialize search events only when menu is visible
-	setTimeout(function () {
-		sbSearch.init();
-	}, 100);
-
-	$(document).ready(function () {
-		initLoad = true;
-		lastUrl = window.location.href;
-
-		var hamburgerMenu = $(".hamburgerMenu");
-		hamMinWidth = hamburgerMenu ? parseFloat(hamburgerMenu.css('min-width')) : 0;
-
-		try {
-			a = navigator.userAgent.toLowerCase();
-			if (a.indexOf("firefox") > 0)
-				_firefox = true;
-			index = a.indexOf("msie ");
-			if (index > 0) {
-				isIE = true;
-				index = parseFloat(a.substr(index + 5));
-				if (index >= 10) {
-					index = parseFloat(document.documentMode);
-				}
-				isIE9 = index < 10;
-				isIE8 = index < 9;
-				isIE7 = index <= 7;
-			}
-
-			if (isIE)
-				setInitialSettings(true);
-
-			// Reload css for IE10
-			//if (index > 0 && index == 10)
-			//    ReloadStyleSheets();
-
-			SetMobileFeatures();
-		}
-		catch (exc) { }
-
-		// Store the js files on initial page load
-		//StoreInitScripts(document.scripts);
-
-		/* Code for Dynamic loading using history.js */
-		History = window.History;
-		if (History && !History.enabled) {
-			// History.js is disabled for this browser.
-			// This is because we can optionally choose to support HTML4 browsers or not.
-			return false;
-		}
-
-		// instantiate tabs in responsive design
-		prettyPrint();
-
-		$(".jq-ui-tabs").tabs({
-
-		});
-
-		// add hover effects to non-tab navigation (similar to tab)
-		//$("li.no-tab").hover(function () {
-		//	$(this).addClass("ui-state-hover");
-		//}, function () {
-		//	$(this).removeClass("ui-state-hover");
-		//});
-
-		// To fix issue with Mobile IE 10 and viewport width detection
-		if (navigator.userAgent.match(/IEMobile\/10\.0/)) {
-			var msViewportStyle = document.createElement("style");
-			msViewportStyle.appendChild(
-                document.createTextNode(
-                    "@-ms-viewport{width:auto!important;zoom:1;user-zoom:fixed;}"
-                )
-            );
-			document.getElementsByTagName("head")[0].
-                appendChild(msViewportStyle);
-		}
-		sbSideNav.init($("#controlsMenu"), $("#menuSamplesContainer"));
-	});
-
 	initSelectBehavior();
+
+	// Intialize side menu
+	sbSideNav.init($("#controlsMenu"), $("#menuSamplesContainer"));
+	// Expand to current sample
+	sbSideNav.expandSampleGroup();
+
+	// TODO: relevant still?
+	// To fix issue with Mobile IE 10 and viewport width detection
+	if (navigator.userAgent.match(/IEMobile\/10\.0/)) {
+		var msViewportStyle = document.createElement("style");
+		msViewportStyle.appendChild(
+            document.createTextNode(
+                "@-ms-viewport{width:auto!important;zoom:1;user-zoom:fixed;}"
+            )
+        );
+		document.getElementsByTagName("head")[0].
+            appendChild(msViewportStyle);
+	}
+
+	// add hover effects to non-tab navigation (similar to tab)
+	//$("li.no-tab").hover(function () {
+	//	$(this).addClass("ui-state-hover");
+	//}, function () {
+	//	$(this).removeClass("ui-state-hover");
+	//});
 
 	//$(".dd-more").click(function() {
 	//	var path = $(this).parent().attr("data-path");

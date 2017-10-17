@@ -54,7 +54,7 @@
     <PageKeywords>igPivotDataSelector</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Pivot Data Selector</Name>
+    <Name>ピボット データ セレクター</Name>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="Address" Value="住所"/>
       <LocalizedSampleString Key="AllCustomers" Value="すべての顧客"/>

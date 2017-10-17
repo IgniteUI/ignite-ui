@@ -32,7 +32,7 @@
     <PageKeywords>igLayoutManager</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Layout Manager</Name>
+    <Name>レイアウト マネージャー</Name>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="equal_items" Value="等しい項目" />
       <LocalizedSampleString Key="variable_items" Value="変更可能な幅/高さを持つ項目" />
@@ -74,6 +74,7 @@
     <Sample>column-layout-markup</Sample>
     <Sample>flow-layout</Sample>
     <Sample>grid-layout</Sample>
+    <Sample>grid-layout-custom-size</Sample>
     <Sample>vertical-layout</Sample>
     <Sample>aspnet-mvc-helper</Sample>
   </TOC>

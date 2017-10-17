@@ -32,13 +32,12 @@
         .AutoGenerateColumns(false)
         .Columns(column =>
         {
-            column.For(x => x.ID).HeaderText("ID").DataType("number").Width("25%");
+            column.For(x => x.ID).HeaderText("ID").DataType("number").Width("20%");
             column.For(x => x.FirstName).HeaderText("$$(Northwind_Employees_FirstName)").DataType("string").Width("10%");
             column.For(x => x.LastName).HeaderText("$$(Northwind_Employees_LastName)").DataType("string").Width("10%");
             column.For(x => x.Email).HeaderText("$$(Northwind_Employees_Email)").DataType("string").Width("25%");
             column.For(x => x.Title).HeaderText("$$(Northwind_Employees_Title)").DataType("string").Width("20%");
-            column.For(x => x.HireDate).HeaderText("$$(Employees_HireDate)").DataType("date").Width("10%");
-
+            column.For(x => x.HireDate).HeaderText("$$(Employees_HireDate)").DataType("date").Width("15%");
         })
         .PrimaryKey("ID")
         .ChildDataKey("Employees")

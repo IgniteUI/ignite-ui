@@ -12,7 +12,7 @@
     </SampleStrings>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Schedule</Name>
+    <Name>スケジュール</Name>
     <SampleStrings>
       <!-- Do not translate the string bellow  -->
       <LocalizedSampleString Key="locale" Value="ja" />
@@ -28,7 +28,6 @@
   <IconImage></IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <IsFeatureComponent>True</IsFeatureComponent>
-  <Status>New</Status>
   <TOC>
     <Sample>subject-indicators</Sample>
     <Sample>appointment-indicators</Sample>

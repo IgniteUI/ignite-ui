@@ -336,9 +336,18 @@
       Let your data tell the story, with the broadest range of interactive, high-performance HTML5 data charts that include support for a full range of business, scientific and financial charting scenarios, as well as animation, trend line and Touch support capabilities "right out of the box."
     </ShortDescription>
     <PageKeywords>igDataChart</PageKeywords>
+    <SampleGroups>
+      <SampleGroup ID="1">Business Charts</SampleGroup>
+      <SampleGroup ID="2">Polar Charts</SampleGroup>
+      <SampleGroup ID="3">Radial Charts</SampleGroup>
+      <SampleGroup ID="4">Range Charts</SampleGroup>
+      <SampleGroup ID="5">Spline Charts</SampleGroup>
+      <SampleGroup ID="6">Stacked Charts</SampleGroup>
+      <SampleGroup ID="7">Step Charts</SampleGroup>
+    </SampleGroups>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Data Chart</Name>
+    <Name>データ チャート</Name>
     <SampleStrings>
       <LocalizedSampleString Key="Chart_lbl_AxisStokeLines" Value="軸のストローク線" />
       <LocalizedSampleString Key="Chart_lbl_AxisMajorLines" Value="軸の主線" />
@@ -673,6 +682,15 @@
       HTML5 データ チャート タイプが複数提供されるチャートは、さまざまなデータを視覚的に表示します。ビジネス、科学、ファイナンシャル チャートなどのシナリオをサポートし、アニメーションやトレンドライン機能に対応しています。
     </ShortDescription>
     <PageKeywords>igDataChart</PageKeywords>
+    <SampleGroups>
+      <SampleGroup ID="1">業務用チャート</SampleGroup>
+      <SampleGroup ID="2">極座標チャート</SampleGroup>
+      <SampleGroup ID="3">ラジアル チャート</SampleGroup>
+      <SampleGroup ID="4">範囲チャート</SampleGroup>
+      <SampleGroup ID="5">スプライン チャート</SampleGroup>
+      <SampleGroup ID="6">積層型チャート</SampleGroup>
+      <SampleGroup ID="7">ステップ チャート</SampleGroup>
+    </SampleGroups>
   </LocalizedContent>
   <ClientApiUrl>ui.igDataChart</ClientApiUrl>
   <HelpPageName>igdatachart-landing-page</HelpPageName>
