@@ -257,6 +257,60 @@
                 var inputName = $(".selector").igHtmlEditor("option", "inputName");
              ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igHtmlEditor({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igHtmlEditor("option", "language");
+
+				// Set
+				$(".selector").igHtmlEditor("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igHtmlEditor({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igHtmlEditor("option", "locale");
+
+				// Set
+				$(".selector").igHtmlEditor("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
+    <option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igHtmlEditor({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igHtmlEditor("option", "regional");
+				// Set
+				$(".selector").igHtmlEditor("option", "regional", "ja");
+			 ]]></codeSamples>
+    </option>
     <option name="showCopyPasteToolbar" type="bool" defValue="true">
       <description>
         <en>Shows/hides the "Copy Paste" toolbar.</en>
@@ -706,7 +760,27 @@
     </class>
   </classes>
   <methods>
-	<method name="changeLocale">
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale">
       <description>
         <en>
         </en>

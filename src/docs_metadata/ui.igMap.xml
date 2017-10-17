@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igMap" version="17.2.20172.23">
+<widget name="ui.igMap" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -235,6 +235,7 @@
     <dependency>infragistics.dv_geo.js</dependency>
     <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.geographicmap_core.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
   </dependencies>
   <options>
     <option name="autoMarginHeight" type="number" defValue="0">
@@ -857,6 +858,42 @@ $(".selector").igMap({
 });
       ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igMap({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igMap("option", "language");
+
+				// Set
+				$(".selector").igMap("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igMap({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igMap("option", "locale");
+
+				// Set
+				$(".selector").igMap("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
     <option name="overviewPlusDetailPaneBackgroundImageUri" type="string" defValue="null">
       <description>
         <en>The background image uri use in the overview detail pane.</en>
@@ -1072,6 +1109,24 @@ $(".selector").igMap({
     }
 });
       ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMap({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igMap("option", "regional");
+				// Set
+				$(".selector").igMap("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="responseDataKey" type="string" defValue="null">
       <description>
@@ -4100,6 +4155,43 @@ $(".selector").igMap("addItem", {"Latitude": 42.2, "Longitude": 22.5 }, "series1
       <param name="targetName" type="string" optional="false">
         <en>				The name of the series bound to the data source.</en>
         <ja>				データ ソースにバインドされたシリーズの名前。</ja>
+      </param>
+    </method>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
       </param>
     </method>
     <method name="clearTileZoomCache">

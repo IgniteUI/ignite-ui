@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igToolbar" version="17.2.20172.23">
+<widget name="ui.igToolbar" version="17.2.20172.36">
   <overview>
     <en>
       <description />
@@ -521,6 +521,24 @@
                 $(".selector").igToolbar("option", "items", items);
              ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igToolbar({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igToolbar("option", "language");
+
+				// Set
+				$(".selector").igToolbar("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
 	<option name="locale" type="object" defValue="{}">
       <description>
         <en>
@@ -590,6 +608,24 @@
                 // Set
                 $(".selector").igToolbar("option", "name", "textToolbar");
              ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igToolbar({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igToolbar("option", "regional");
+				// Set
+				$(".selector").igToolbar("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="width" type="object" defValue="null">
       <description>
@@ -943,6 +979,26 @@
         <en>The item to be added.</en>
         <ja>追加される項目。</ja>
       </param>
+    </method>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
 	<method name="changeLocale">
       <description>

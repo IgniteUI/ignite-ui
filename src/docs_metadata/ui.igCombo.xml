@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igCombo" version="17.2.20172.23">
+<widget name="ui.igCombo" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -409,7 +409,7 @@
                 var dropDownAttachedToBody = $(".selector").igCombo("option", "dropDownAttachedToBody");
              ]]></codeSamples>
     </option>
-    <option name="dropDownButtonTitle" type="string" defValue="null" removed="true">
+    <option name="dropDownButtonTitle" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Gets/Sets title for html element which represent the drop-down button.<![CDATA[<br/>]]>				Use option <![CDATA[<a href="ui.igcombo#options:locale.dropDownButtonTitle" target="_blank">locale.dropDownButtonTitle</a>]]>.</en>
         <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				ドロップダウン ボタンを表す html 要素を取得または設定します。<![CDATA[<br/>]]>				<![CDATA[<a href="ui.igcombo#options:locale.dropDownButtonTitle" target="_blank">locale.dropDownButtonTitle</a>]]> オプションを使用します。</ja>
@@ -1029,6 +1029,24 @@
                 var template = $(".selector").igCombo("option", "itemTemplate");
              ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igCombo({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igCombo("option", "language");
+
+				// Set
+				$(".selector").igCombo("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
     <option name="loadOnDemandSettings" type="object" defValue="{}">
       <description>
         <en>Gets/Sets container of variables which define load on demand functionality.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				That option has effect only when data is loaded remotely using <![CDATA[<a href="ui.igcombo#options:dataSourceUrl" target="_blank">dataSourceUrl</a>]]>.<![CDATA[<br/>]]>				Selection is supported only for already loaded items.</en>
@@ -1394,6 +1412,24 @@
                 //Set
                 $(".selector").igCombo("option", "preventSubmitOnEnter", false);
              ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igCombo({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igCombo("option", "regional");
+				// Set
+				$(".selector").igCombo("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="requestType" type="string" defValue="GET">
       <description>
@@ -2195,9 +2231,29 @@
         <ja>				リストの新しいアクティブなインデックス。アクティブな項目をクリアするには、-1 を使用します。</ja>
       </param>
       <returns returnType="enumeration">
-        <en>Can return 'number|object'.</en>
-        <ja>'number|object' を返します。</ja>
+        <en>Can return 'number|object'. 				Returns index of active item in list or -1, if parameter is undefined. Otherwise, it returns reference to this igCombo.</en>
+        <ja>'number|object' を返します。 				リスト内のアクティブな項目のインデックスを返し、パラメーターが未定義の場合は -1 を返します。それ以外の場合は、この igCombo への参照を返します。</ja>
       </returns>
+    </method>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
 	<method name="changeLocale">
       <description>
@@ -2821,8 +2877,8 @@
         <ja>				リストの scrollTop の新しい値。注: リストが閉じて新しい値が提供された場合、openDropDown() は自動的に呼び出されます。</ja>
       </param>
       <returns returnType="enumeration">
-        <en>Can return 'number|object'.</en>
-        <ja>'number|object' を返します。</ja>
+        <en>Can return 'number|object'. 				If parameter is undefined, then scrollTop is returned. Otherwise, it returns reference to this igCombo.</en>
+        <ja>'number|object' を返します。 				パラメーターが未定義の場合、scrollTop を返します。それ以外の場合は、この igCombo への参照を返します。</ja>
       </returns>
     </method>
     <method name="openDropDown">
@@ -2986,8 +3042,8 @@
         <ja>				コンボの入力フィールドの新しいテキスト値。</ja>
       </param>
       <returns returnType="enumeration">
-        <en>Can return 'string|object'.</en>
-        <ja>'string|object' を返します。</ja>
+        <en>Can return 'string|object'. 				If parameter is undefined, then current text in field is returned. Otherwise, it returns reference to this igCombo.</en>
+        <ja>'string|object' を返します。 				パラメーターが未定義の場合、フィールドの現在のテキストが戻されます。それ以外の場合は、この igCombo への参照を返します。</ja>
       </returns>
     </method>
     <method name="textInput">

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igValidator" version="17.2.20172.23">
+<widget name="ui.igValidator" version="17.2.20172.36">
   <overview>
     <en>
       <description />
@@ -420,6 +420,24 @@
         </option>
       </children>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igValidator({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igValidator("option", "language");
+
+				// Set
+				$(".selector").igValidator("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
     <option name="lengthRange" type="enumeration" defValue="null">
       <choices>
         <choice name="array" type="array">
@@ -457,6 +475,24 @@
 			//Set
 			$(".selector").igValidator("option", "lengthRange", [2, 6]);
 		 ]]></codeSamples>
+    </option>
+	<option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igValidator({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igValidator("option", "locale");
+
+				// Set
+				$(".selector").igValidator("option", "locale", {});
+			 ]]></codeSamples>
     </option>
     <option name="messageTarget" type="domelement" defValue="null">
       <description>
@@ -656,6 +692,24 @@
 			$(".selector").igValidator("option", "pattern", "^\\d*\\.{0,1}\\d+$");
 		 ]]></codeSamples>
     </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igValidator({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igValidator("option", "regional");
+				// Set
+				$(".selector").igValidator("option", "regional", "ja");
+			 ]]></codeSamples>
+    </option>
     <option name="required" type="enumeration" defValue="false">
       <choices>
         <choice name="boolean" type="bool">
@@ -798,10 +852,8 @@
             <link>http://api.jquery.com/Types/#Event</link>
           </eventType>
           <description>
-            <en>jQuery イベント オブジェクト。</en>
-            <ja>
-              <br />
-            </ja>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -1716,33 +1768,13 @@
                 <ja>igValidator ウィジェットへの参照を取得します。</ja>
               </description>
             </argument>
-            <argument name="value">
-              <eventType>
-                <name>Object</name>
-                <link>http://api.jquery.com/Types/#Object</link>
-              </eventType>
-              <description>
-                <en>Gets the current value in target.</en>
-                <ja>ターゲット内の現在の値を取得します。 </ja>
-              </description>
-            </argument>
-            <argument name="valid">
-              <eventType>
-                <name>Bool</name>
-                <link>http://api.jquery.com/Types/#Boolean</link>
-              </eventType>
-              <description>
-                <en>Determine the outcome of the validation.</en>
-                <ja>検証の結果を決定します。</ja>
-              </description>
-            </argument>
             <argument name="message">
               <eventType>
                 <name>String</name>
                 <link>http://api.jquery.com/Types/#String</link>
               </eventType>
               <description>
-                <en>Get the formatted message text, if any.</en>
+                <en>Gets the text of message.</en>
                 <ja>メッセージのテキストを取得します。</ja>
               </description>
             </argument>
@@ -1828,33 +1860,13 @@
                 <ja>igValidator ウィジェットへの参照を取得します。</ja>
               </description>
             </argument>
-            <argument name="value">
-              <eventType>
-                <name>Object</name>
-                <link>http://api.jquery.com/Types/#Object</link>
-              </eventType>
-              <description>
-                <en>Gets the current value in target.</en>
-                <ja>ターゲット内の現在の値を取得します。 </ja>
-              </description>
-            </argument>
-            <argument name="valid">
-              <eventType>
-                <name>Bool</name>
-                <link>http://api.jquery.com/Types/#Boolean</link>
-              </eventType>
-              <description>
-                <en>Determine the outcome of the validation.</en>
-                <ja>検証の結果を決定します。</ja>
-              </description>
-            </argument>
             <argument name="message">
               <eventType>
                 <name>String</name>
                 <link>http://api.jquery.com/Types/#String</link>
               </eventType>
               <description>
-                <en>Get the formatted message text, if any.</en>
+                <en>Gets the text of message.</en>
                 <ja>メッセージのテキストを取得します。</ja>
               </description>
             </argument>
@@ -1940,33 +1952,13 @@
                 <ja>igValidator ウィジェットへの参照を取得します。</ja>
               </description>
             </argument>
-            <argument name="value">
-              <eventType>
-                <name>Object</name>
-                <link>http://api.jquery.com/Types/#Object</link>
-              </eventType>
-              <description>
-                <en>Gets the current value in target.</en>
-                <ja>ターゲット内の現在の値を取得します。 </ja>
-              </description>
-            </argument>
-            <argument name="valid">
-              <eventType>
-                <name>Bool</name>
-                <link>http://api.jquery.com/Types/#Boolean</link>
-              </eventType>
-              <description>
-                <en>Determine the outcome of the validation.</en>
-                <ja>検証の結果を決定します。</ja>
-              </description>
-            </argument>
             <argument name="message">
               <eventType>
                 <name>String</name>
                 <link>http://api.jquery.com/Types/#String</link>
               </eventType>
               <description>
-                <en>Get the formatted message text, if any.</en>
+                <en>Gets the text of message.</en>
                 <ja>メッセージのテキストを取得します。</ja>
               </description>
             </argument>
@@ -2052,33 +2044,13 @@
                 <ja>igValidator ウィジェットへの参照を取得します。</ja>
               </description>
             </argument>
-            <argument name="value">
-              <eventType>
-                <name>Object</name>
-                <link>http://api.jquery.com/Types/#Object</link>
-              </eventType>
-              <description>
-                <en>Gets the current value in target.</en>
-                <ja>ターゲット内の現在の値を取得します。 </ja>
-              </description>
-            </argument>
-            <argument name="valid">
-              <eventType>
-                <name>Bool</name>
-                <link>http://api.jquery.com/Types/#Boolean</link>
-              </eventType>
-              <description>
-                <en>Determine the outcome of the validation.</en>
-                <ja>検証の結果を決定します。</ja>
-              </description>
-            </argument>
             <argument name="message">
               <eventType>
                 <name>String</name>
                 <link>http://api.jquery.com/Types/#String</link>
               </eventType>
               <description>
-                <en>Get the formatted message text, if any.</en>
+                <en>Gets the text of message.</en>
                 <ja>メッセージのテキストを取得します。</ja>
               </description>
             </argument>
@@ -2368,6 +2340,43 @@
       <param name="field" type="object" optional="false">
         <en>			An object with the field selector and options.</en>
         <ja>フィールド セレクターおよびオプションをもつオブジェクト。</ja>
+      </param>
+    </method>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
       </param>
     </method>
     <method name="destroy">
