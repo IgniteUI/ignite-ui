@@ -1047,29 +1047,22 @@
 
 			//#165339
 			// test cellClick event
-			test(testId_15, function () {
-				var cellClickTimeout = setTimeout(function () {
-					ok(false, "The cell should be clicked but it wasn't! ");
-					start();
-				}, 1000);
-				$('#northwindGrid3').bind('iggridcellclick', function (evt, ui) {
-					clearTimeout(cellClickTimeout);
+			test(testId_15, 6, function () {
+				$('#northwindGrid3').on('iggridcellclick', function (evt, ui) {
 					equal(ui.rowKey, 1);
 					equal(ui.rowIndex, 0);
 					equal(ui.colIndex, 0);
 					equal(ui.colKey, "ID");
 					ok(true, "The cell is clicked correctly");
 					ok(typeof (ui.rowKey) === "number", "The parameter should be of type number.");
-					start();
 				});
-				stop();
 				$("#northwindGrid3 tbody tr:nth-child(1) td:nth-child(1)").trigger('click');
 			});
 
 			// test dataBinding event
 			test(testId_16, function () {
 				var dataBinding = false;
-				$('#northwindGrid3').bind('iggriddatabinding', function () { dataBinding = true; });
+				$('#northwindGrid3').on('iggriddatabinding', function () { dataBinding = true; });
 				$('#northwindGrid3').igGrid('dataBind');
 				equal(dataBinding, true, "DataBinding event should be fired when we call dataBind() on the igGrid object");
 			});
@@ -1118,16 +1111,12 @@
 				// by row index and column index
 				actualCellText = $("#northwindGrid1").igGrid("getCellText", 2, 1);
 				equal(actualCellText, "Aniseed Syrup", "the getCellText API doesn't return the correct value");
-				stop();
-				setTimeout(function () {
-					// by primary key and column key
-					actualCellText = $("#northwindGrid3").igGrid("getCellText", 3, "ProductName");
-					equal(actualCellText, "Aniseed Syrup", "the getCellText API doesn't return the correct value");
-					// by primary key and column index
-					actualCellText = $("#northwindGrid3").igGrid("getCellText", 3, 1);
-					equal(actualCellText, "Aniseed Syrup", "the getCellText API doesn't return the correct value");
-					start();
-				}, 1000);
+				// by primary key and column key
+				actualCellText = $("#northwindGrid3").igGrid("getCellText", 3, "ProductName");
+				equal(actualCellText, "Aniseed Syrup", "the getCellText API doesn't return the correct value");
+				// by primary key and column index
+				actualCellText = $("#northwindGrid3").igGrid("getCellText", 3, 1);
+				equal(actualCellText, "Aniseed Syrup", "the getCellText API doesn't return the correct value");
 			});
 
 			test(testId_31, function () {
@@ -1152,21 +1141,14 @@
 			});
 
 			// test cellRightClick event
-			test(testId_33, function () {
-				var timeout = setTimeout(function () {
-					ok(false, "The cell right click event should fire but it didn't! ");
-					start();
-				}, 1000);
-				$('#northwindGrid3').bind('iggridcellrightclick', function (evt, ui) {
-					clearTimeout(timeout);
+			test(testId_33, 5, function () {
+				$('#northwindGrid3').on('iggridcellrightclick', function (evt, ui) {
 					equal(ui.rowKey, 1);
 					equal(ui.rowIndex, 0);
 					equal(ui.colIndex, 0);
 					equal(ui.colKey, "ID");
 					ok(true, "The cell right click is fired correctly");
-					start();
 				});
-				stop();
 				$("#northwindGrid3 tbody tr:nth-child(1) td:nth-child(1)").trigger('contextmenu');
 			});
 
@@ -1830,52 +1812,11 @@
 				$("#tableCommit").remove();
 			});
 
-			//Test: hasFixedColumns, hasFixedDataSkippedColumns, headersTable
-			//test("hasFixedColumns", function () {
-			//	$("#TestGrid3").igGridColumnFixing("fixColumn", "ProductName", false);
-			//
-			//	var hasFixedColumns = $("#TestGrid3").igGrid("hasFixedColumns");
-			//	ok(hasFixedColumns, "The grid should have fixed columns");
-			//	var hasFixedDataSkippedColumns = $("#TestGrid3").igGrid("hasFixedDataSkippedColumns");
-			//	ok(hasFixedDataSkippedColumns, "The grid should have RowSelectors");
-			//	var headers = $("#TestGrid3").igGrid("headersTable");
-			//	equal(headers[0].id, "TestGrid3_headers", "The headersTable id should be 'TestGrid3_headers'");
-			//	equal(headers[0].children[1].children[0].children[0].id, "TestGrid3_UnitPrice", "The first header id should be 'TestGrid3_UnitPrice'");
-			//	equal(headers[0].children[1].children[0].children[1].id, "TestGrid3_Discontinued", "The second header id should be 'TestGrid3_Discontinued'");
-			//});
-
-			//Test: hideColumn, id
-			//test("hideColumn", function () {
-			//	var id = $("#TestGrid2").igGrid("id");
-			//	equal(id, "TestGrid2", "The grid table id should be 'TestGrid2'");
-
-			//	$("#TestGrid2").igGrid("hideColumn", "ID");
-			//	stop();
-			//	setTimeout(function () {
-			//		equal($("#TestGrid2").data("igGrid").options.columns[0].hidden, true, "The ProductID column should be hidden");
-			//		equal($("#TestGrid2 colgroup > col").length, 5, "The columns should be 5");
-			//		start();
-			//	}, 1000);
-			//});
-
 			//Test: isFixedColumn
 			test("isFixedColumn", function () {
 				var isFixedColumn = $("#TestGrid").igGrid("isFixedColumn", "ProductName");
 				ok(isFixedColumn, "The ProductName column should be fixed");
 			});
-
-			//Test: moveColumn
-			//test("moveColumn", function () {
-			//	$("#TestGrid4").igGrid("moveColumn", "ProductName", "ID", false, true);
-			//	equal($("#TestGrid4").igGrid("option", "columns")[0].key, "ProductName", "The first column should be ProductName");
-			//	equal($("#TestGrid4").igGrid("option", "columns")[1].key, "ID", "The second column should be ID");
-			//	stop();
-			//	setTimeout(function () {
-			//		equal($("#TestGrid4_headers thead > tr > th:eq(0)")[0].id, "TestGrid4_ProductName", "Test column with id TestGrid4_ProductName is on proper place");
-			//		equal($("#TestGrid4_headers thead > tr > th:eq(1)")[0].id, "Test column with id TestGrid4_ID is on proper place");
-			//		start();
-			//	}, 1000);
-			//});
 
 			//Test: renderMultiColumnHeader
 			test("renderMultiColumnHeader", function () {
@@ -2060,7 +2001,7 @@
 			});
 			// bug 190451:Cannot bind grid to FunctionDataSource
 			test("test binding to FunctionDataSource", function () {
-				var errorCount = 0, myDataSource = function () {
+				var myDataSource = function () {
 					arrayOfArraysData = [
 						["AED", "Emirati Dirham", "Jun  1 1998 12:00AM"],
 						["AFA", "Afghani", "Jun  1 1998 12:00AM"],
@@ -2089,20 +2030,14 @@
 				});
 
 				ds.dataBind();
-				stop();
 				try {
 					$("#TestGrid7").igGrid({
 						dataSource: ds
 					});
-
+					ok(true, "Databinding was successful.")
 				} catch (e) {
-					errorCount++;
 					ok(false, "An error was thrown during databinding:" + e.message);
 				}
-				setTimeout(function () {
-					start();
-					equal(errorCount, 0, "There should be no errors on the page");
-				}, 100);
 			});
 			// bug 160364:getCellValue with non-existing column should throw an error
 			test("test for bug #160364", 1, function () {
@@ -3141,20 +3076,16 @@
 
 				//test cellClick and cellRightClick
 				$(document).delegate("#grid-mrl", "iggridcellclick", function (evt, ui) {
-
 					equal(ui.rowKey, 1, "rowKey is correct");
 					equal(ui.rowIndex, 1, "rowIndex is correct");
 					equal(ui.colKey, "Unbound", "colKey is correct");
 				});
 
 				$(document).delegate("#grid-mrl", "iggridcellrightclick", function (evt, ui) {
-
 					equal(ui.rowKey, 1, "rowKey is correct");
 					equal(ui.rowIndex, 1, "rowIndex is correct");
 					equal(ui.colKey, "Unbound", "colKey is correct");
 				});
-
-				stop();
 
 				$($("#grid-mrl").igGrid("cellAt", 4, 1)).click();
 
@@ -3163,10 +3094,6 @@
 					type: 'click',
 					which: 3
 				});
-
-				setTimeout(function () {
-					start();
-				}, 200);
 			});
 
 			//bug 240812
@@ -3704,19 +3631,12 @@
 					virtualizationMode: "fixed"
 				};
 
-				stop();
 				$("#grid-bug-automation").igGrid(options);
-				setTimeout(function () {
-					$("#grid-bug-automation").igGrid('option', 'height', "400px");
+				$("#grid-bug-automation").igGrid('option', 'height', "400px");
 
-					//check if display container height is updated
-					start();
-					var displayContainer = $("#grid-bug-automation_displayContainer");
-					var scrollContainer = $("#grid-bug-automation_scrollContainer");
-					ok(displayContainer.height() === scrollContainer.height() && scrollContainer.height() === 400, "Height of display container should be 400px");
-				}, 100);
-
-
+				var displayContainer = $("#grid-bug-automation_displayContainer");
+				var scrollContainer = $("#grid-bug-automation_scrollContainer");
+				ok(displayContainer.height() === scrollContainer.height() && scrollContainer.height() === 400, "Height of display container should be 400px");
 			});
 
 			test("Change height runtime in grid with continuous virtualization where autoAdjustHeight=true", function () {
@@ -3737,17 +3657,11 @@
 					virtualizationMode: "continuous"
 				};
 
-				stop();
 				$("#grid-bug-automation").igGrid(options);
-				setTimeout(function () {
-					$("#grid-bug-automation").igGrid('option', 'height', "400px");
-
-					//check if display container height is updated
-					start();
-					var displayContainer = $("#grid-bug-automation_displayContainer");
-					var scrollContainer = $("#grid-bug-automation_scrollContainer");
-					ok(displayContainer.height() === scrollContainer.height() && scrollContainer.height() === 400, "Height of display container should be 400px");
-				}, 100);
+				$("#grid-bug-automation").igGrid('option', 'height', "400px");
+				var displayContainer = $("#grid-bug-automation_displayContainer");
+				var scrollContainer = $("#grid-bug-automation_scrollContainer");
+				ok(displayContainer.height() === scrollContainer.height() && scrollContainer.height() === 400, "Height of display container should be 400px");
 			});
 
 			//T.B. bug 212105("Option autofitLastColumn:false is not working properly when rowVirtualization is enabled and total width of the columns is less than grid width")
@@ -4051,8 +3965,6 @@
 
 			//bug 228175
 			test("Test if grid API methods work when cells have additional values in the aria-describedBy attribute.", function () {
-				//cellAt, cellById, getCellText
-				stop();
 				grid = $("<table></table>").attr("id", "grid-bug-228175").appendTo($("#testbed"));
 
 				$("#grid-bug-228175").igGrid({
@@ -4076,24 +3988,20 @@
 					}
 				});
 
-				setTimeout(function () {
-					start();
-					var grid = $("#grid-bug-228175").data("igGrid");
-					var cell = grid.cellById(1, "UnitPrice");
-					equal(cell.length, 1, "A single cell should be returned.");
-					equal(cell.attr("aria-describedBy"), "grid-bug-228175_UnitPrice customDesc", "Check if aria-describedBy is correct");
+				var grid = $("#grid-bug-228175").data("igGrid");
+				var cell = grid.cellById(1, "UnitPrice");
+				equal(cell.length, 1, "A single cell should be returned.");
+				equal(cell.attr("aria-describedBy"), "grid-bug-228175_UnitPrice customDesc", "Check if aria-describedBy is correct");
 
-					cell = $(grid.cellAt(3, 0));
-					equal(cell.length, 1, "A single cell should be returned.");
-					equal(cell.attr("aria-describedBy"), "grid-bug-228175_UnitPrice customDesc", "Check if aria-describedBy is correct");
+				cell = $(grid.cellAt(3, 0));
+				equal(cell.length, 1, "A single cell should be returned.");
+				equal(cell.attr("aria-describedBy"), "grid-bug-228175_UnitPrice customDesc", "Check if aria-describedBy is correct");
 
-					var celltext = grid.getCellText(1, "UnitPrice");
-					equal(celltext, cell.text());
-				}, 300);
+				var celltext = grid.getCellText(1, "UnitPrice");
+				equal(celltext, cell.text());
 			});
 
-			test("Test if cellClick event returns correct args if the clicked cell has additional values in the aria-describedBy attribute.", function () {
-				stop();
+			test("Test if cellClick event returns correct args if the clicked cell has additional values in the aria-describedBy attribute.", 1, function () {
 				grid = $("<table></table>").attr("id", "grid-bug-228175-2").appendTo($("#testbed"));
 
 				$("#grid-bug-228175-2").igGrid({
@@ -4117,22 +4025,13 @@
 					}
 				});
 
-				setTimeout(function () {
-					var evtTriggered = false, colKey;
-					$(document).delegate("#grid-bug-228175-2", "iggridcellclick", function (evt, ui) {
-						evtTriggered = true;
-						colKey = ui.colKey;
-					});
-					var row = $("#grid-bug-228175-2").find("tbody > tr:first");
-					var td = row.find("td:last");
-					td.trigger("click");
-
-					setTimeout(function () {
-						start();
-						ok(evtTriggered, "Event should trigger.");
-						equal(colKey, "UnitPrice", "ColKey should be correct.");
-					}, 200);
-				}, 300);
+				var evtTriggered = false, colKey;
+				$(document).delegate("#grid-bug-228175-2", "iggridcellclick", function (evt, ui) {
+					equal(ui.colKey, "UnitPrice", "ColKey should be correct.");
+				});
+				var row = $("#grid-bug-228175-2").find("tbody > tr:first");
+				var td = row.find("td:last");
+				td.trigger("click");
 			});
 
 			//bug 230855
