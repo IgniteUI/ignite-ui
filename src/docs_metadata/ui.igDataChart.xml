@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igDataChart" version="17.2.20172.23">
+<widget name="ui.igDataChart" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -222,6 +222,7 @@
     <dependency>infragistics.datachart_scatter.js</dependency>
     <dependency>infragistics.datachart_stacked.js</dependency>
     <dependency>infragistics.datachart_annotation.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
   </dependencies>
   <options>
     <option name="animateSeriesWhenAxisRangeChanges" type="bool" defValue="false">
@@ -3112,6 +3113,24 @@ $(".selector").igDataChart("option", "isSurfaceInteractionDisabled", true);
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igDataChart({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igDataChart("option", "language");
+
+				// Set
+				$(".selector").igDataChart("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
     <option name="leftMargin" type="number" defValue="0">
       <description>
         <en>Sets or gets the left margin to use around the chart content in the canvas.</en>
@@ -3287,6 +3306,24 @@ legend.width;
           ]]></codeSamples>
         </option>
       </children>
+    </option>
+	<option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igDataChart({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igDataChart("option", "locale");
+
+				// Set
+				$(".selector").igDataChart("option", "locale", {});
+			 ]]></codeSamples>
     </option>
     <option name="markerBrushes" type="object" defValue="null">
       <description>
@@ -3584,6 +3621,24 @@ $(".selector").igDataChart({
     }
 });
       ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDataChart({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igDataChart("option", "regional");
+				// Set
+				$(".selector").igDataChart("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="responseDataKey" type="string" defValue="null">
       <description>
@@ -11200,6 +11255,43 @@ $(".selector").igDataChart({
       <param name="targetName" type="string" optional="false">
         <en>				The name of the series or axis bound to the data source. This is required only when the data is bound to series or axis. If the data is bound to dataSource of igDataChart, the second parameter should not be set.</en>
         <ja>				データ ソースにバインドされたシリーズまたは軸の名前。 データシリーズまたは軸にバインドされる場合のみ返します。データを igDataChart の dataSource にバインドする場合、2 つ目パラメーターは設定しないでください。</ja>
+      </param>
+    </method>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
       </param>
     </method>
     <method name="clearTileZoomCache">

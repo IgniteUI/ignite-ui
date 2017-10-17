@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igDoughnutChart" version="17.2.20172.23">
+<widget name="ui.igDoughnutChart" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[<p>The igDoughnutChart displays data similar to a pie chart and can display multiple sets of data around a common center. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.
@@ -305,7 +305,7 @@ $(".selector").igDoughnutChart("option", "dataSourceUrl", "http://myhost/data");
         $("#chart").igDoughnutChart("option", "innerExtent", 10);
       ]]></codeSamples>
     </option>
-    <option name="isSurfaceInteractionDisabled" type="object" defValue="false">
+    <option name="isSurfaceInteractionDisabled" type="bool" defValue="false">
       <description>
         <en>Gets or sets whether all surface interactions with the plot area should be disabled.</en>
         <ja>プロット領域でのすべての画面操作を無効にするかどうかを取得または設定します。</ja>
@@ -511,7 +511,7 @@ $(".selector").igDoughnutChart("option", "responseTotalRecCountKey", "total");
         $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", formatLegendLabel: function(context) {return context.itemLabel.toLowerCase(); } }]);
           ]]></codeSamples>
         </option>
-        <option name="isSurfaceInteractionDisabled" type="object" defValue="null">
+        <option name="isSurfaceInteractionDisabled" type="bool" defValue="false">
           <description>
             <en>Gets or sets whether all surface interactions with the plot area should be disabled.</en>
             <ja>プロット領域でのすべての画面操作を無効にするかどうかを取得または設定します。</ja>

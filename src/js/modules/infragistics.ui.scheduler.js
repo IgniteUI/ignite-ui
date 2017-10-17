@@ -1156,7 +1156,7 @@
 			this._superApply(arguments);
 		},
 		_initDataSource: function (ds) {
-			var schema, dataSource, scheduleListDataSource, instance;
+			var schema, dataSource, scheduleListDataSource;
 
 			schema = new $.ig.DataSchema("array",
 				{
@@ -1467,6 +1467,7 @@
 				case "weekView":
 					this._options.$scheduler.igSchedulerCore("option", "viewMode", "weekView");
 					this.options.viewMode = "weekView";
+					this._setDayWeekViewSettings(this.options.weekViewSettings);
 					this._options.$calendar
 						.datepicker("option", "dateFormat", this._options.agendaFormat);
 					this._selectDate(this._options.$scheduler
@@ -1489,6 +1490,7 @@
 				case "dayView":
 					this._options.$scheduler.igSchedulerCore("option", "viewMode", "dayView");
 					this.options.viewMode = "dayView";
+					this._setDayWeekViewSettings(this.options.dayViewSettings);
 					this._options.$calendar
 						.datepicker("option", "dateFormat", this._options.agendaFormat);
 					this._selectDate(this._options.$scheduler
@@ -2852,10 +2854,8 @@
 		},
 
 		_onCreateAppointmentClicked: function (event) {
-			var noCancel, appointmentData,
-				dataSource = this.options.dataSource;
-
-				event.preventDefault();
+			var noCancel, appointmentData;
+			event.preventDefault();
 
 			if (this._options.$appointmentDialogRecurrenceCheckbox.igCheckboxEditor("option", "checked") &&
 				!this._options.$appointmentDialog.igValidator("validate")) {
@@ -2871,7 +2871,6 @@
 			}
 		},
 		_createAppointmentCallback: function () {
-			var self = this;
 			return function (appointment) {
 				return {
 					id: appointment.id(),
@@ -3246,6 +3245,12 @@
 				case "monthViewSettings":
 					this._setMonthViewSettings(value);
 					break;
+				case "weekViewSettings":
+					this._setDayWeekViewSettings(value);
+					break;
+				case "dayViewSettings":
+					this._setDayWeekViewSettings(value);
+					break;
 
 				// H.A. 12 July 2017 fix bug #238123: Setting width on the igScheduler affects only the body element
 				case "width":
@@ -3397,6 +3402,30 @@
 							"monthViewTrailingDayVisibility",
 							newValue ? "visible" : "collapsed");
 						break;
+				}
+			}
+		},
+		_setDayWeekViewSettings: function (settings) {
+			var newValue, name;
+
+			for (name in settings) {
+				newValue = settings[ name ];
+				switch (name) {
+					case "dayViewNumberOfDays":
+						this._options.$scheduler.igSchedulerCore("option",
+							"dayViewNumberOfDays", newValue);
+						break;
+					case "weekViewDisplayMode":
+						this._options.$scheduler.igSchedulerCore("option",
+							"weekViewDisplayMode", newValue);
+						break;
+					case "timeSlotInterval":
+						this._options.$scheduler.igSchedulerCore("option",
+							"timeSlotInterval", newValue);
+						break;
+					case "workingHoursDisplayMode":
+						this._options.$scheduler.igSchedulerCore("option",
+						"workingHoursDisplayMode", newValue);
 				}
 			}
 		},

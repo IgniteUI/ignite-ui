@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igUpload" version="17.2.20172.23">
+<widget name="ui.igUpload" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -817,6 +817,24 @@
 				$(".selector").igUpload("option", "labelUploadButton", "Choose File");
 			 ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igUpload({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igUpload("option", "language");
+
+				// Set
+				$(".selector").igUpload("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
 	<option name="locale" type="object" defValue="{}">
       <description>
         <en>
@@ -1601,6 +1619,24 @@
 
 				//Set
 				$(".selector").igUpload("option", "progressUrl", "IGUploadStatusHandler.ashx");
+			 ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igUpload({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igUpload("option", "regional");
+				// Set
+				$(".selector").igUpload("option", "regional", "ja");
 			 ]]></codeSamples>
     </option>
     <option name="showFileExtensionIcon" type="bool" defValue="true">
@@ -2808,6 +2844,26 @@
         <en>			id of the form which should be cancelled.</en>
         <ja>				キャンセルする必要があるフォームの ID。</ja>
       </param>
+    </method>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
 	<method name="changeLocale">
       <description>

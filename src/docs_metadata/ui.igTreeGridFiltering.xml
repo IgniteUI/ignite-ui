@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTreeGridFiltering" version="17.2.20172.23">
+<widget name="ui.igTreeGridFiltering" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -782,10 +782,10 @@
 					var displayMode = $(".selector").igTreeGridFiltering("option", "displayMode");
 				 ]]></codeSamples>
     </option>
-    <option name="featureChooserText" type="string" defValue="" inherited="true">
+    <option name="featureChooserText" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Feature chooser text when filter is shown and filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is simple.</en>
-        <ja>フィルターが表示され、<![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> が simple である場合、フィルターの内容が表示されます。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Feature chooser text when filter is shown and filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is simple. Use option <![CDATA[<a href="ui.iggridfiltering#options:locale.featureChooserText" target="_blank">locale.featureChooserText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			フィルターが表示され、<![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> が simple である場合、フィルターの内容が表示されます。<![CDATA[<a href="ui.iggridfiltering#options:locale.featureChooserText" target="_blank">locale.featureChooserText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			// Initialize
@@ -805,10 +805,10 @@
 			$(".selector").igTreeGridFiltering("option", "featureChooserText", "Hide Filter");
 			 ]]></codeSamples>
     </option>
-    <option name="featureChooserTextAdvancedFilter" type="string" defValue="" inherited="true">
+    <option name="featureChooserTextAdvancedFilter" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Feature chooser text when filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is advanced.</en>
-        <ja>フィルター モードが詳細である場合、フィルターの内容が表示されます。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Feature chooser text when filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is advanced. Use option <![CDATA[<a href="ui.iggridfiltering#options:locale.featureChooserTextAdvancedFilter" target="_blank">locale.featureChooserTextAdvancedFilter</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			フィルター モードが詳細である場合、フィルターの内容が表示されます。<![CDATA[<a href="ui.iggridfiltering#options:locale.featureChooserTextAdvancedFilter" target="_blank">locale.featureChooserTextAdvancedFilter</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			// Initialize
@@ -828,10 +828,10 @@
 			$(".selector").igTreeGridFiltering("option", "featureChooserTextAdvancedFilter", "Advanced Filter");
 			 ]]></codeSamples>
     </option>
-    <option name="featureChooserTextHide" type="string" defValue="" inherited="true">
+    <option name="featureChooserTextHide" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Feature chooser text when filter is hidden and filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is simple.</en>
-        <ja>フィルターが非表示で、<![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> が simple である場合の機能セレクターのテキスト。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Feature chooser text when filter is hidden and filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is simple. Use option <![CDATA[<a href="ui.iggridfiltering#options:locale.featureChooserTextHide" target="_blank">locale.featureChooserTextHide</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			フィルターが非表示で、<![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> が simple である場合の機能セレクターのテキスト。<![CDATA[<a href="ui.iggridfiltering#options:locale.featureChooserTextHide" target="_blank">locale.featureChooserTextHide</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			// Initialize
@@ -1504,10 +1504,10 @@
 			$(".selector").igTreeGridFiltering("option", "filterSummaryAlwaysVisible", false);
 			 ]]></codeSamples>
     </option>
-    <option name="filterSummaryInPagerTemplate" type="string" defValue="">
+    <option name="filterSummaryInPagerTemplate" type="string" defValue="null" removed="true">
       <description>
-        <en>Template that is used when filtering is applied and paging is enabled and user goes to another page. It takes precedence over the pagerRecordsLabelTemplate(option from igTreeGridPaging). If it is set to null then it is taken option from igTreeGridPaging.<![CDATA[<br/>]]>				Supported options:<![CDATA[<br/>]]>				${currentPageMatches} (filtering)<![CDATA[<br/>]]>				${totalMatches} (filtering)<![CDATA[<br/>]]>				${startRecord} (paging)<![CDATA[<br/>]]>				${endRecord} (paging)<![CDATA[<br/>]]>				${recordCount} (paging).</en>
-        <ja>フィルタリングが適用され、ページングが有効な場合、ユーザーがその他のページに移動するときに使用されるテンプレート。igTreeGridPaging の pagerRecordsLabelTemplate より優先されます。null に設定される場合、igTreeGridPaging オプションを使用します。<![CDATA[<br/>]]>				サポートされるオプション:<![CDATA[<br/>]]>				$currentPageMatches (フィルター)<![CDATA[<br/>]]>				$totalMatches (フィルター)<![CDATA[<br/>]]>				$startRecord (ページング)<![CDATA[<br/>]]>				$endRecord (ページング)<![CDATA[<br/>]]>				$recordCount (ページング)。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Template that is used when filtering is applied and paging is enabled and user goes to another page. It takes precedence over the pagerRecordsLabelTemplate(option from igTreeGridPaging). If it is set to null then it is taken option from igTreeGridPaging.<![CDATA[<br/>]]>				Supported options:<![CDATA[<br/>]]>				${currentPageMatches} (filtering)<![CDATA[<br/>]]>				${totalMatches} (filtering)<![CDATA[<br/>]]>				${startRecord} (paging)<![CDATA[<br/>]]>				${endRecord} (paging)<![CDATA[<br/>]]>				${recordCount} (paging)<![CDATA[<br/>]]>				Use option <![CDATA[<a href="ui.igtreegrid#options:locale.collapseTooltipText" target="_blank">locale.collapseTooltipText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				フィルタリングが適用され、ページングが有効な場合、ユーザーがその他のページに移動するときに使用されるテンプレート。igTreeGridPaging の pagerRecordsLabelTemplate より優先されます。null に設定される場合、igTreeGridPaging オプションを使用します。<![CDATA[<br/>]]>				サポートされるオプション:<![CDATA[<br/>]]>				$currentPageMatches (フィルター)<![CDATA[<br/>]]>				$totalMatches (フィルター)<![CDATA[<br/>]]>				$startRecord (ページング)<![CDATA[<br/>]]>				$endRecord (ページング)<![CDATA[<br/>]]>				$recordCount (ページング)。<![CDATA[<br/>]]>				<![CDATA[<a href="ui.igtreegrid#options:locale.collapseTooltipText" target="_blank">locale.collapseTooltipText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[
         //Initialize
@@ -1524,10 +1524,10 @@
         var filterPagerSummary = $(".selector").igTreeGridFiltering("option", "filterSummaryInPagerTemplate");
       ]]></codeSamples>
     </option>
-    <option name="filterSummaryTemplate" type="string" defValue="" inherited="true">
+    <option name="filterSummaryTemplate" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'.</en>
-        <ja>フッターの左下隅に表示されるサマリー テンプレート。「${matches} の一致レコード」の形式を持っています。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'. Use option <![CDATA[<a href="ui.iggridfiltering#options:locale.filterSummaryTemplate" target="_blank">locale.filterSummaryTemplate</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				フッターの左下隅に表示されるサマリー テンプレート。「${matches} の一致レコード」の形式を持っています。<![CDATA[<a href="ui.iggridfiltering#options:locale.filterSummaryTemplate" target="_blank">locale.filterSummaryTemplate</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			// Initialize
@@ -1586,10 +1586,10 @@
 			var inherit = $(".selector").igTreeGridFiltering("option", "inherit");
 			 ]]></codeSamples>
     </option>
-    <option name="labels" type="object" defValue="{}" inherited="true">
+    <option name="labels" type="string" defValue="{}" inherited="true" removed="true">
       <description>
-        <en>A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns.</en>
-        <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する設定可能なローカライズ済みのラベルのリスト。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns. Use option <![CDATA[<a href="ui.iggridfiltering#options:locale" target="_blank">locale</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する設定可能なローカライズ済みのラベルのリスト。<![CDATA[<a href="ui.iggridfiltering#options:locale" target="_blank">locale</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			// Initialize
@@ -1613,7 +1613,11 @@
 			var filteringLabels = $(".selector").igTreeGridFiltering("option", "labels");
 			 ]]></codeSamples>
       <children>
-        <option name="advancedButtonLabel" type="string" defValue="">
+        <option name="advancedButtonLabel" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1626,7 +1630,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="after" type="string" defValue="">
+        <option name="after" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1639,7 +1647,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="before" type="string" defValue="">
+        <option name="before" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1652,7 +1664,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="clear" type="string" defValue="">
+        <option name="clear" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1665,7 +1681,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="contains" type="string" defValue="">
+        <option name="contains" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1678,7 +1698,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="doesNotContain" type="string" defValue="">
+        <option name="doesNotContain" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1691,7 +1715,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="doesNotEqual" type="string" defValue="">
+        <option name="doesNotEqual" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1704,7 +1732,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="empty" type="string" defValue="">
+        <option name="empty" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1717,7 +1749,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="endsWith" type="string" defValue="">
+        <option name="endsWith" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1731,6 +1767,10 @@
         }); ]]></codeSamples>
         </option>
         <option name="equals" type="string" defValue="">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1743,20 +1783,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="false" type="string" defValue="">
-          <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    labels: {
-                        false: "false"
-                    }
-                }
-            ]
-        }); ]]></codeSamples>
-        </option>
-        <option name="falseLabel" type="string" defValue="">
+        <option name="falseLabel" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1769,7 +1800,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="filterDialogAddLabel" type="string" defValue="">
+        <option name="filterDialogAddLabel" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1782,7 +1817,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="filterDialogAllLabel" type="string" defValue="">
+        <option name="filterDialogAllLabel" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1795,7 +1834,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="filterDialogAnyLabel" type="string" defValue="">
+        <option name="filterDialogAnyLabel" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1808,7 +1851,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="filterDialogCancelLabel" type="string" defValue="">
+        <option name="filterDialogCancelLabel" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1821,7 +1868,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="filterDialogCaptionLabel" type="string" defValue="">
+        <option name="filterDialogCaptionLabel" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1834,7 +1885,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="filterDialogClearAllLabel" type="string" defValue="">
+        <option name="filterDialogClearAllLabel" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1847,7 +1902,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="filterDialogConditionLabel1" type="string" defValue="">
+        <option name="filterDialogConditionLabel1" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1860,7 +1919,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="filterDialogConditionLabel2" type="string" defValue="">
+        <option name="filterDialogConditionLabel2" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1873,7 +1936,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="filterDialogErrorLabel" type="string" defValue="">
+        <option name="filterDialogErrorLabel" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1886,7 +1953,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="filterDialogOkLabel" type="string" defValue="">
+        <option name="filterDialogOkLabel" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1899,7 +1970,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="filterSummaryTitleLabel" type="string" defValue="">
+        <option name="filterSummaryTitleLabel" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1912,7 +1987,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="greaterThan" type="string" defValue="">
+        <option name="greaterThan" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1925,7 +2004,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="greaterThanOrEqualTo" type="string" defValue="">
+        <option name="greaterThanOrEqualTo" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1938,7 +2021,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="lastMonth" type="string" defValue="">
+        <option name="lastMonth" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1951,7 +2038,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="lastYear" type="string" defValue="">
+        <option name="lastYear" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1964,7 +2055,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="lessThan" type="string" defValue="">
+        <option name="lessThan" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1977,7 +2072,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="lessThanOrEqualTo" type="string" defValue="">
+        <option name="lessThanOrEqualTo" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -1990,7 +2089,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="nextMonth" type="string" defValue="">
+        <option name="nextMonth" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -2003,7 +2106,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="nextYear" type="string" defValue="">
+        <option name="nextYear" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -2016,7 +2123,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="noFilter" type="string" defValue="">
+        <option name="noFilter" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -2029,7 +2140,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="notEmpty" type="string" defValue="">
+        <option name="notEmpty" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -2042,7 +2157,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="notNull" type="string" defValue="">
+        <option name="notNull" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -2055,7 +2174,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="notOn" type="string" defValue="">
+        <option name="notOn" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -2068,7 +2191,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="nullLabel" type="string" defValue="">
+        <option name="nullLabel" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -2081,7 +2208,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="on" type="string" defValue="">
+        <option name="on" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -2094,7 +2225,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="startsWith" type="string" defValue="">
+        <option name="startsWith" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -2107,7 +2242,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="thisMonth" type="string" defValue="">
+        <option name="thisMonth" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -2120,7 +2259,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="thisYear" type="string" defValue="">
+        <option name="thisYear" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -2133,7 +2276,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="today" type="string" defValue="">
+        <option name="today" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -2146,7 +2293,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="true" type="string" defValue="">
+        <option name="true" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -2159,7 +2310,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="trueLabel" type="string" defValue="">
+        <option name="trueLabel" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -2172,7 +2327,11 @@
             ]
         }); ]]></codeSamples>
         </option>
-        <option name="yesterday" type="string" defValue="">
+        <option name="yesterday" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features: [
@@ -2184,6 +2343,1489 @@
                 }
             ]
         }); ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+	<option name="locale" type="object" defValue="{}">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="advancedButtonLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Advance Button' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [詳細] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { advancedButtonLabel : "Advance Button"}
+							}
+						]
+					});
+
+					//Get
+					var advancedButtonLabel = $(".selector").igTreeGridFiltering("option", "locale").advancedButtonLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {advancedButtonLabel : "Advance Button"});
+				 ]]></codeSamples>
+        </option>
+        <option name="afterLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'After' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～の後] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { afterLabel : "After"}
+							}
+						]
+					});
+
+					//Get
+					var afterLabel = $(".selector").igTreeGridFiltering("option", "locale").afterLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {afterLabel : "After"});
+				 ]]></codeSamples>
+        </option>
+        <option name="afterNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>After null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [～の後] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { afterNullText : "After"}
+							}
+						]
+					});
+
+					//Get
+					var afterNullText = $(".selector").igTreeGridFiltering("option", "locale").afterNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {afterNullText : "After"});
+				 ]]></codeSamples>
+        </option>
+        <option name="beforeLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Before' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～の前] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { beforeLabel : "Before"}
+							}
+						]
+					});
+
+					//Get
+					var beforeLabel = $(".selector").igTreeGridFiltering("option", "locale").beforeLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {beforeLabel : "Before"});
+				 ]]></codeSamples>
+        </option>
+        <option name="beforeNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Before null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [～の前] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { beforeNullText : "Before"}
+							}
+						]
+					});
+
+					//Get
+					var beforeNullText = $(".selector").igTreeGridFiltering("option", "locale").beforeNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {beforeNullText : "Before"});
+				 ]]></codeSamples>
+        </option>
+        <option name="clearLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Clear' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [クリア] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { clearLabel : "Clear"}
+							}
+						]
+					});
+
+					//Get
+					var clearLabel = $(".selector").igTreeGridFiltering("option", "locale").clearLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {clearLabel : "Clear"});
+				 ]]></codeSamples>
+        </option>
+        <option name="containsLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Contains' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～を含む] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { containsLabel : "Contains"}
+							}
+						]
+					});
+
+					//Get
+					var containsLabel = $(".selector").igTreeGridFiltering("option", "locale").containsLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {containsLabel : "Contains"});
+				 ]]></codeSamples>
+        </option>
+        <option name="containsNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Contains null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [～を含む] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { containsNullText : "Contains"}
+							}
+						]
+					});
+
+					//Get
+					var endsWithNullText = $(".selector").igTreeGridFiltering("option", "locale").containsNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {containsNullText : "Contains"});
+				 ]]></codeSamples>
+        </option>
+        <option name="doesNotContainLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Does not contain' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～を含まない] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { doesNotContainLabel : "Does not contain"}
+							}
+						]
+					});
+
+					//Get
+					var doesNotContainLabel = $(".selector").igTreeGridFiltering("option", "locale").doesNotContainLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {doesNotContainLabel : "Does not contain"});
+				 ]]></codeSamples>
+        </option>
+        <option name="doesNotContainNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Does not contain null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [～を含まない] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { doesNotContainNullText : "Doesn't contain"}
+							}
+						]
+					});
+
+					//Get
+					var doesNotContainNullText = $(".selector").igTreeGridFiltering("option", "locale").doesNotContainNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {doesNotContainNullText : "Doesn't contain"});
+				 ]]></codeSamples>
+        </option>
+        <option name="doesNotEqualLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Does not Equal' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～に等しくない] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { doesNotEqualLabel : "Does not Equal"}
+							}
+						]
+					});
+
+					//Get
+					var doesNotEqualLabel = $(".selector").igTreeGridFiltering("option", "locale").doesNotEqualLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {doesNotEqualLabel : "Does not Equal"});
+				 ]]></codeSamples>
+        </option>
+        <option name="doesNotEqualNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Does not equal null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [～に等しくない] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { doesNotEqualNullText : "Equals"}
+							}
+						]
+					});
+
+					//Get
+					var doesNotEqualNullText = $(".selector").igTreeGridFiltering("option", "locale").doesNotEqualNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {doesNotEqualNullText : "Equals"});
+				 ]]></codeSamples>
+        </option>
+        <option name="emptyNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Empty null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [空] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { beforeNullText : "Before"}
+							}
+						]
+					});
+
+					//Get
+					var beforeNullText = $(".selector").igTreeGridFiltering("option", "locale").beforeNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {beforeNullText : "Before"});
+				 ]]></codeSamples>
+        </option>
+        <option name="endsWithLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Starts with' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～で始まる] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { endsWithLabel : "Starts With"}
+							}
+						]
+					});
+
+					//Get
+					var endsWithLabel = $(".selector").igTreeGridFiltering("option", "locale").endsWithLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {endsWithLabel : "Ends With"});
+				 ]]></codeSamples>
+        </option>
+        <option name="endsWithNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>EndsWith null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [～で終わる] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { endsWithNullText : "Ends With"}
+							}
+						]
+					});
+
+					//Get
+					var endsWithNullText = $(".selector").igTreeGridFiltering("option", "locale").endsWithNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {endsWithNullText : "Ends With"});
+				 ]]></codeSamples>
+        </option>
+        <option name="equalsLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Equals' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～に等しい] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { equalsLabel : "Equals"}
+							}
+						]
+					});
+
+					//Get
+					var equalsLabel = $(".selector").igTreeGridFiltering("option", "locale").equalsLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {equalsLabel : "Equals"});
+				 ]]></codeSamples>
+        </option>
+        <option name="equalsNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Equals null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [～に等しい] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { equalsNullText : "Equals"}
+							}
+						]
+					});
+
+					//Get
+					var equalsNullText = $(".selector").igTreeGridFiltering("option", "locale").equalsNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {equalsNullText : "Equals"});
+				 ]]></codeSamples>
+        </option>
+        <option name="falseLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'False' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [False] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { falseLabel : "False"}
+							}
+						]
+					});
+
+					//Get
+					var falseLabel = $(".selector").igTreeGridFiltering("option", "locale").falseLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {falseLabel : "False"});
+				 ]]></codeSamples>
+        </option>
+        <option name="featureChooserText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Feature chooser text when filter is shown and filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is simple.</en>
+            <ja>フィルタが表示され、フィルター <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> が簡易な場合の機能セレクター テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { featureChooserText : "Hide Filter"}
+							}
+						]
+					});
+
+					//Get
+					var featureChooserText = $(".selector").igTreeGridFiltering("option", "locale").featureChooserText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {featureChooserText : "Hide Filter"});
+				 ]]></codeSamples>
+        </option>
+        <option name="featureChooserTextAdvancedFilter" type="string" defValue="" inherited="true">
+          <description>
+            <en>Feature chooser text when filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is advanced.</en>
+            <ja>フィルター <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> が詳細である場合、フィルターの内容が表示されます。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { featureChooserTextAdvancedFilter : "Advanced Filter"}
+							}
+						]
+					});
+
+					//Get
+					var featureChooserTextAdvancedFilter = $(".selector").igTreeGridFiltering("option", "locale").featureChooserTextAdvancedFilter;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {featureChooserTextAdvancedFilter : "Advanced Filter"});
+				 ]]></codeSamples>
+        </option>
+        <option name="featureChooserTextHide" type="string" defValue="" inherited="true">
+          <description>
+            <en>Feature chooser text when filter is hidden and filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is simple.</en>
+            <ja>フィルターが非表示で、<![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> がシンプルである場合、フィルターの内容は表示されません。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { featureChooserTextHide : "Hide Filter"}
+							}
+						]
+					});
+
+					//Get
+					var featureChooserTextHide = $(".selector").igTreeGridFiltering("option", "locale").featureChooserTextHide;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {featureChooserTextHide : "Hide Filter"});
+				 ]]></codeSamples>
+        </option>
+        <option name="filterDialogAddLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the Add button label for the filtering dialog.</en>
+            <ja>フィルタリング ダイアログの [追加] ボタンのラベルを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogAddLabel : "Add"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogAddLabel = $(".selector").igTreeGridFiltering("option", "locale").filterDialogAddLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {filterDialogAddLabel : "Add"});
+				 ]]></codeSamples>
+        </option>
+        <option name="filterDialogAllLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the All label for the filtering dialog.</en>
+            <ja>フィルタリング ダイアログの [すべて] ボタンのラベルを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogAllLabel : "All"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogAllLabel = $(".selector").igTreeGridFiltering("option", "locale").filterDialogAllLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {filterDialogAllLabel : "All"});
+				 ]]></codeSamples>
+        </option>
+        <option name="filterDialogAnyLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the Any label for the filtering dialog.</en>
+            <ja>フィルタリング ダイアログの [いずれか] ボタンのラベルを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogAnyLabel : "Any"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogAnyLabel = $(".selector").igTreeGridFiltering("option", "locale").filterDialogAnyLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {filterDialogAnyLabel : "Any"});
+				 ]]></codeSamples>
+        </option>
+        <option name="filterDialogCancelLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the dialog's Cancel button label.</en>
+            <ja>ダイアログの [キャンセル] ボタンのラベルを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogCancelLabel : "Search"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogCancelLabel = $(".selector").igTreeGridFiltering("option", "locale").filterDialogCancelLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {filterDialogCancelLabel : "Search"});
+				 ]]></codeSamples>
+        </option>
+        <option name="filterDialogCaptionLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the filter dialog caption label.</en>
+            <ja>フィルター ダイアログ キャプションのラベルを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogCaptionLabel : "Label"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogCaptionLabel = $(".selector").igTreeGridFiltering("option", "locale").filterDialogCaptionLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {filterDialogCaptionLabel : "Label"});
+				 ]]></codeSamples>
+        </option>
+        <option name="filterDialogClearAllLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies clear all label in the filter dialog.</en>
+            <ja>フィルター ダイアログの [すべてクリア] ラベルを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogClearAllLabel : "Clear ALL"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogClearAllLabel = $(".selector").igTreeGridFiltering("option", "locale").filterDialogClearAllLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {filterDialogClearAllLabel : "Clear ALL"});
+				 ]]></codeSamples>
+        </option>
+        <option name="filterDialogCloseLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the Close label for the filtering dialog.</en>
+            <ja>フィルタリング ダイアログの [閉じる] ラベルを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogCloseLabel : "Close"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogCloseLabel = $(".selector").igTreeGridFiltering("option", "locale").filterDialogCloseLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {filterDialogCloseLabel : "Close"});
+				 ]]></codeSamples>
+        </option>
+        <option name="filterDialogConditionDropDownLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the filter condition drop-down label.</en>
+            <ja>フィルター条件のドロップダウン ラベルを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogConditionDropDownLabel : "Filtering condition"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogConditionDropDownLabel = $(".selector").igTreeGridFiltering("option", "locale").filterDialogConditionDropDownLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {filterDialogConditionDropDownLabel : "Filtering condition"});
+				 ]]></codeSamples>
+        </option>
+        <option name="filterDialogConditionLabel1" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the filter condition label.</en>
+            <ja>フィルター条件のラベルを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogConditionLabel1 : "Show records matching"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogConditionLabel1 = $(".selector").igTreeGridFiltering("option", "locale").filterDialogConditionLabel1;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {filterDialogConditionLabel1 : "Show records matching"});
+				 ]]></codeSamples>
+        </option>
+        <option name="filterDialogConditionLabel2" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the filter condition label.</en>
+            <ja>フィルター条件のラベルを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogConditionLabel2 : " of the following criteria"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogConditionLabel2 = $(".selector").igTreeGridFiltering("option", "locale").filterDialogConditionLabel2;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {filterDialogConditionLabel2 : " of the following criteria"});
+				 ]]></codeSamples>
+        </option>
+        <option name="filterDialogErrorLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the Error label for the filtering dialog.</en>
+            <ja>フィルタリング ダイアログの [エラー] ラベルを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogErrorLabel : "You reached the maximum number of filters supported."}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogErrorLabel = $(".selector").igTreeGridFiltering("option", "locale").filterDialogErrorLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {filterDialogErrorLabel : "You reached the maximum number of filters supported."});
+				 ]]></codeSamples>
+        </option>
+        <option name="filterDialogOkLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the dialog's Ok button label.</en>
+            <ja>ダイアログの [OK] ボタンのラベルを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterDialogOkLabel : "Search"}
+							}
+						]
+					});
+
+					//Get
+					var filterDialogOkLabel = $(".selector").igTreeGridFiltering("option", "locale").filterDialogOkLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {filterDialogOkLabel : "Search"});
+				 ]]></codeSamples>
+        </option>
+        <option name="filterSummaryInPagerTemplate" type="string" defValue="">
+          <description>
+            <en>Template that is used when filtering is applied and paging is enabled and user goes to another page. It takes precedence over the pagerRecordsLabelTemplate(option from igTreeGridPaging). If it is set to null then it is taken option from igTreeGridPaging.<![CDATA[<br/>]]>					Supported options:<![CDATA[<br/>]]>					${currentPageMatches} (filtering)<![CDATA[<br/>]]>					${totalMatches} (filtering)<![CDATA[<br/>]]>					${startRecord} (paging)<![CDATA[<br/>]]>					${endRecord} (paging)<![CDATA[<br/>]]>					${recordCount} (paging).</en>
+            <ja>フィルタリングが適用され、ページングが有効な場合、ユーザーがその他のページに移動するときに使用されるテンプレート。igTreeGridPaging の pagerRecordsLabelTemplate より優先されます。null に設定される場合、igTreeGridPaging オプションを使用します。<![CDATA[<br/>]]>					サポートされるオプション:<![CDATA[<br/>]]>					${currentPageMatches} (フィルタリング)<![CDATA[<br/>]]>					${totalMatches} (フィルタリング)<![CDATA[<br/>]]>					${startRecord} (ページング)<![CDATA[<br/>]]>					${endRecord} (ページング)<![CDATA[<br/>]]>					${recordCount} (ページング)</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: {
+									filterSummaryInPagerTemplate : "${startRecord} - ${endRecord} of ${recordCount} records"
+								}
+							}
+						]
+					});
+
+					//Get
+					var filterPagerSummary = $(".selector").igTreeGridFiltering("option", "locale").filterSummaryInPagerTemplate;
+					 ]]></codeSamples>
+        </option>
+        <option name="filterSummaryTemplate" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the summary template for the matching records.</en>
+            <ja>一致するレコードのサマリー テンプレートを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterSummaryTemplate : "${matches} matching records"}
+							}
+						]
+					});
+
+					//Get
+					var filterSummaryTemplate = $(".selector").igTreeGridFiltering("option", "locale").filterSummaryTemplate;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {filterSummaryTemplate : "${matches} matching records"});
+				 ]]></codeSamples>
+        </option>
+        <option name="filterSummaryTitleLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Specifies the Filtering summary title.</en>
+            <ja>フィルタリング サマリー タイトルを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { filterSummaryTitleLabel : "Search results"}
+							}
+						]
+					});
+
+					//Get
+					var filterSummaryTitleLabel = $(".selector").igTreeGridFiltering("option", "locale").filterSummaryTitleLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {filterSummaryTitleLabel : "Search results"});
+				 ]]></codeSamples>
+        </option>
+        <option name="greaterThanLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Greater Than' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～より大きい] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { greaterThanLabel : "Greater Than"}
+							}
+						]
+					});
+
+					//Get
+					var greaterThanLabel = $(".selector").igTreeGridFiltering("option", "locale").greaterThanLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {greaterThanLabel : "Greater Than"});
+				 ]]></codeSamples>
+        </option>
+        <option name="greaterThanNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Greater than null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [～より大きい] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { greaterThanNullText : "Greater than"}
+							}
+						]
+					});
+
+					//Get
+					var greaterThanNullText = $(".selector").igTreeGridFiltering("option", "locale").greaterThanNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {greaterThanNullText : "Greater than"});
+				 ]]></codeSamples>
+        </option>
+        <option name="greaterThanOrEqualToLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Greater Than or Equal' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [以上] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { greaterThanOrEqualToLabel : "Greater Than or Equal"}
+							}
+						]
+					});
+
+					//Get
+					var greaterThanOrEqualToLabel = $(".selector").igTreeGridFiltering("option", "locale").greaterThanOrEqualToLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {greaterThanOrEqualToLabel : "Greater Than or Equal"});
+				 ]]></codeSamples>
+        </option>
+        <option name="greaterThanOrEqualToNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Greater than or equal to null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [以上] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { greaterThanOrEqualToNullText : "Greater Than or Equals to"}
+							}
+						]
+					});
+
+					//Get
+					var greaterThanOrEqualToNullText = $(".selector").igTreeGridFiltering("option", "locale").greaterThanOrEqualToNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {greaterThanOrEqualToNullText : "Greater Than or Equals to"});
+				 ]]></codeSamples>
+        </option>
+        <option name="lastMonthLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Last Month' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [先月] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { lastMonthLabel : "Last Month"}
+							}
+						]
+					});
+
+					//Get
+					var lastMonthLabel = $(".selector").igTreeGridFiltering("option", "locale").lastMonthLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {lastMonthLabel : "Last Month"});
+				 ]]></codeSamples>
+        </option>
+        <option name="lastYearLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Last Year' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [昨年] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { lastYearLabel : "Last Year"}
+							}
+						]
+					});
+
+					//Get
+					var lastYearLabel = $(".selector").igTreeGridFiltering("option", "locale").lastYearLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {lastYearLabel : "Last Year"});
+				 ]]></codeSamples>
+        </option>
+        <option name="lessThanLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Less Than' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～より小さい] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { lessThanLabel : "Less Than"}
+							}
+						]
+					});
+
+					//Get
+					var lessThanLabel = $(".selector").igTreeGridFiltering("option", "locale").lessThanLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {lessThanLabel : "Less Than"});
+				 ]]></codeSamples>
+        </option>
+        <option name="lessThanNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Less than null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [～より小さい] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { lessThanNullText : "Equals"}
+							}
+						]
+					});
+
+					//Get
+					var lessThanNullText = $(".selector").igTreeGridFiltering("option", "locale").lessThanNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {lessThanNullText : "Equals"});
+				 ]]></codeSamples>
+        </option>
+        <option name="lessThanOrEqualToLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Less Than or Equal' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [以下] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { lessThanOrEqualToLabel : "Less Than or Equal"}
+							}
+						]
+					});
+
+					//Get
+					var lessThanOrEqualToLabel = $(".selector").igTreeGridFiltering("option", "locale").lessThanOrEqualToLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {lessThanOrEqualToLabel : "Less Than or Equal"});
+				 ]]></codeSamples>
+        </option>
+        <option name="lessThanOrEqualToNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Less than or equal to null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [以下] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { lessThanOrEqualToNullText : "Less Than or Equals to"}
+							}
+						]
+					});
+
+					//Get
+					var lessThanOrEqualToNullText = $(".selector").igTreeGridFiltering("option", "locale").lessThanOrEqualToNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {lessThanOrEqualToNullText : "Less Than or Equals to"});
+				 ]]></codeSamples>
+        </option>
+        <option name="nextMonthLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Next Month' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [翌月] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { nextMonthLabel : "Next Month"}
+							}
+						]
+					});
+
+					//Get
+					var nextMonthLabel = $(".selector").igTreeGridFiltering("option", "locale").nextMonthLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {nextMonthLabel : "Next Month"});
+				 ]]></codeSamples>
+        </option>
+        <option name="nextYearLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Next Year' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [来年] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { nextYearLabel : "Next Year"}
+							}
+						]
+					});
+
+					//Get
+					var nextYearLabel = $(".selector").igTreeGridFiltering("option", "locale").nextYearLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {nextYearLabel : "Next Year"});
+				 ]]></codeSamples>
+        </option>
+        <option name="noFilterLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'No Filter' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [なし] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { noFilterLabel : "No Filter"}
+							}
+						]
+					});
+
+					//Get
+					var noFilterLabel = $(".selector").igTreeGridFiltering("option", "locale").noFilterLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {noFilterLabel : "No Filter"});
+				 ]]></codeSamples>
+        </option>
+        <option name="notEmptyNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Not empty null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [空以外] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { notEmptyNullText : "Empty"}
+							}
+						]
+					});
+
+					//Get
+					var notEmptyNullText = $(".selector").igTreeGridFiltering("option", "locale").notEmptyNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {notEmptyNullText : "Empty"});
+				 ]]></codeSamples>
+        </option>
+        <option name="notNullNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Not empty null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [null 以外] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { notNullNullText : "Not Null"}
+							}
+						]
+					});
+
+					//Get
+					var notNullNullText = $(".selector").igTreeGridFiltering("option", "locale").notNullNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {notNullNullText : "Not Null"});
+				 ]]></codeSamples>
+        </option>
+        <option name="notOnLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Not On' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [指定日以外] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { notOnLabel : "Not On"}
+							}
+						]
+					});
+
+					//Get
+					var notOnLabel = $(".selector").igTreeGridFiltering("option", "locale").notOnLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {notOnLabel : "Not On"});
+				 ]]></codeSamples>
+        </option>
+        <option name="notOnNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Not on null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [指定日以外] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { notOnNullText : "Not On"}
+							}
+						]
+					});
+
+					//Get
+					var notOnNullText = $(".selector").igTreeGridFiltering("option", "locale").notOnNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {notOnNullText : "Not On"});
+				 ]]></codeSamples>
+        </option>
+        <option name="nullNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Not empty null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [null 以外] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { nullNullText : "Null"}
+							}
+						]
+					});
+
+					//Get
+					var nullNullText = $(".selector").igTreeGridFiltering("option", "locale").nullNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {nullNullText : "Null"});
+				 ]]></codeSamples>
+        </option>
+        <option name="onLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'On' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [指定日] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { onLabel : "On"}
+							}
+						]
+					});
+
+					//Get
+					var onLabel = $(".selector").igTreeGridFiltering("option", "locale").onLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {onLabel : "On"});
+				 ]]></codeSamples>
+        </option>
+        <option name="onNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>On null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [指定日] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { onNullText : "On"}
+							}
+						]
+					});
+
+					//Get
+					var onNullText = $(".selector").igTreeGridFiltering("option", "locale").onNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {onNullText : "On"});
+				 ]]></codeSamples>
+        </option>
+        <option name="startsWithLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Starts with' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [～で始まる] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { startsWithLabel : "Starts With"}
+							}
+						]
+					});
+
+					//Get
+					var startsWithLabel = $(".selector").igTreeGridFiltering("option", "locale").startsWithLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {startsWithLabel : "Starts With"});
+				 ]]></codeSamples>
+        </option>
+        <option name="startsWithNullText" type="string" defValue="" inherited="true">
+          <description>
+            <en>StartsWith null text that will be used for the filter editors.</en>
+            <ja>フィルター エディターで使用する [～で始まる] の null テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { startsWithNullText : "Starts With"}
+							}
+						]
+					});
+
+					//Get
+					var startsWithNullText = $(".selector").igTreeGridFiltering("option", "locale").startsWithNullText;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {startsWithNullText : "Starts With"});
+				 ]]></codeSamples>
+        </option>
+        <option name="thisMonthLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'This Month' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [今月] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { thisMonthLabel : "This Month"}
+							}
+						]
+					});
+
+					//Get
+					var thisMonthLabel = $(".selector").igTreeGridFiltering("option", "locale").thisMonthLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {thisMonthLabel : "This Month"});
+				 ]]></codeSamples>
+        </option>
+        <option name="thisYearLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'This Year' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [今年] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { thisYearLabel : "Next Month"}
+							}
+						]
+					});
+
+					//Get
+					var thisYearLabel = $(".selector").igTreeGridFiltering("option", "locale").thisYearLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {thisYearLabel : "Next Month"});
+				 ]]></codeSamples>
+        </option>
+        <option name="todayLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Today' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [今日] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { todayLabel : "Today"}
+							}
+						]
+					});
+
+					//Get
+					var todayLabel = $(".selector").igTreeGridFiltering("option", "locale").todayLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {todayLabel : "Today"});
+				 ]]></codeSamples>
+        </option>
+        <option name="tooltipTemplate" type="string" defValue="" inherited="true">
+          <description>
+            <en>Custom tooltip template for the filter button, when a filter is applied.</en>
+            <ja>フィルターが適用されるときのフィルター ボタンのカスタム ツールチップ テンプレート。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { tooltipTemplate : "${condition} filter applied"}
+							}
+						]
+					});
+
+					//Get
+					var tooltipTemplate = $(".selector").igTreeGridFiltering("option", "locale").tooltipTemplate;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {tooltipTemplate : "${condition} filter applied"});
+				 ]]></codeSamples>
+        </option>
+        <option name="trueLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'True' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [True] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { trueLabel : "True"}
+							}
+						]
+					});
+
+					//Get
+					var trueLabel = $(".selector").igTreeGridFiltering("option", "locale").trueLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {trueLabel : "True"});
+				 ]]></codeSamples>
+        </option>
+        <option name="yesterdayLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>'Yesterday' label that is used for the predefined filtering conditions in the filter dropdowns.</en>
+            <ja>フィルター ドロップダウン内の定義済みのフィルタリング条件で使用する [昨日] ボタンのラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features: [
+							{
+								name : "Filtering",
+								locale: { yesterdayLabel : "Yesterday"}
+							}
+						]
+					});
+
+					//Get
+					var yesterdayLabel = $(".selector").igTreeGridFiltering("option", "locale").yesterdayLabel;
+
+					//Set
+					$(".selector").igTreeGridFiltering("option", "locale", {yesterdayLabel : "Yesterday"});
+				 ]]></codeSamples>
         </option>
       </children>
     </option>
@@ -2242,10 +3884,10 @@
 			$(".selector").igTreeGridFiltering("option", "mode", "advanced");
 			 ]]></codeSamples>
     </option>
-    <option name="nullTexts" type="object" defValue="{}" inherited="true">
+    <option name="nullTexts" type="string" defValue="{}" inherited="true" removed="true">
       <description>
-        <en>List of configurable and localized null texts that will be used for the filter editors.</en>
-        <ja>フィルター エディターで使用する設定可能なローカライズ済みの null テキストのリスト。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				List of configurable and localized null texts that will be used for the filter editors. Use option <![CDATA[<a href="ui.iggridfiltering#options:locale" target="_blank">locale</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				フィルター エディターで使用する設定可能なローカライズ済みの null テキストのリスト。<![CDATA[<a href="ui.iggridfiltering#options:locale" target="_blank">locale</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			// Initialize
@@ -2279,76 +3921,172 @@
 			});
 			 ]]></codeSamples>
       <children>
-        <option name="after" type="string" defValue="">
+        <option name="after" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="before" type="string" defValue="">
+        <option name="before" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="contains" type="string" defValue="">
+        <option name="contains" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="doesNotContain" type="string" defValue="">
+        <option name="doesNotContain" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="doesNotEqual" type="string" defValue="">
+        <option name="doesNotEqual" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="empty" type="string" defValue="">
+        <option name="empty" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="endsWith" type="string" defValue="">
+        <option name="endsWith" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="equals" type="string" defValue="">
+        <option name="equals" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="greaterThan" type="string" defValue="">
+        <option name="greaterThan" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="greaterThanOrEqualTo" type="string" defValue="">
+        <option name="greaterThanOrEqualTo" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="lastMonth" type="string" defValue="">
+        <option name="lastMonth" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="lastYear" type="string" defValue="">
+        <option name="lastYear" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="lessThan" type="string" defValue="">
+        <option name="lessThan" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="lessThanOrEqualTo" type="string" defValue="">
+        <option name="lessThanOrEqualTo" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="nextMonth" type="string" defValue="">
+        <option name="nextMonth" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="nextYear" type="string" defValue="">
+        <option name="nextYear" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="notEmpty" type="string" defValue="">
+        <option name="notEmpty" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="notNull" type="string" defValue="">
+        <option name="notNull" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="notOn" type="string" defValue="">
+        <option name="notOn" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="null" type="string" defValue="">
+        <option name="null" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="on" type="string" defValue="">
+        <option name="on" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="startsWith" type="string" defValue="">
+        <option name="startsWith" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="thisMonth" type="string" defValue="">
+        <option name="thisMonth" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="thisYear" type="string" defValue="">
+        <option name="thisYear" type="string" defValue="" removed="true">
+		  <description>
+            <en>This option has been removed as of 2017.2 Volume release.</en>
+            <ja>このオプションは 2017.2 バージョン以降サポートされません。</ja>
+          </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
       </children>
@@ -2508,10 +4246,10 @@
 					var toLevel = $(".selector").igTreeGridFiltering("option", "toLevel");
 				 ]]></codeSamples>
     </option>
-    <option name="tooltipTemplate" type="string" defValue="" inherited="true">
+    <option name="tooltipTemplate" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Custom tooltip template for the filter button, when a filter is applied.</en>
-        <ja>フィルターが適用されるときのフィルター ボタンのカスタム ツールチップ テンプレート。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Custom tooltip template for the filter button, when a filter is applied. Use option <![CDATA[<a href="ui.iggridfiltering#options:locale.tooltipTemplate" target="_blank">locale.tooltipTemplate</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			フィルターが適用されるときのフィルター ボタンのカスタム ツールチップ テンプレート。<![CDATA[<a href="ui.iggridfiltering#options:locale.tooltipTemplate" target="_blank">locale.tooltipTemplate</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			// Initialize

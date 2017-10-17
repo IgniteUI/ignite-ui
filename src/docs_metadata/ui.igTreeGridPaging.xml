@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTreeGridPaging" version="17.2.20172.23">
+<widget name="ui.igTreeGridPaging" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -276,10 +276,10 @@
 				$(".selector").igTreeGridPaging("option", "breadcrumbKey", "firstName");
 			 ]]></codeSamples>
     </option>
-    <option name="contextRowLoadingText" type="string" defValue="">
+    <option name="contextRowLoadingText" type="string" defValue="null" removed="true">
       <description>
-        <en>Sets/gets the text message shown while loading content of the context row(while processing breadcrumb/immediate parent row). It is set via $.html(). If set to null loading message is not shown.</en>
-        <ja>ブレッドクラム/親行の処理でコンテキスト行のコンテンツを読み込んでいるときに表示されるテキスト メッセージを取得または設定します。$.html() によって設定されます。null に設定される場合、読み込みメッセージは表示されません。</ja>
+        <en>This option has been deprecated as of the 2017.2 Volume release.<![CDATA[<br/>]]>				Sets/gets the text message shown while loading content of the context row(while processing breadcrumb/immediate parent row). It is set via $.html(). If set to null loading message is not shown.<![CDATA[<br/>]]>				Use option <![CDATA[<a href="ui.igtreegridpaging#options:locale.contextRowLoadingText" target="_blank">locale.contextRowLoadingText</a>]]>.</en>
+        <ja>このオプションは 2017.2 ボリューム リリースより非推奨となります。<![CDATA[<br/>]]>				ブレッドクラム/親行の処理でコンテキスト行のコンテンツを読み込んでいるときに表示されるテキスト メッセージを取得または設定します。$.html() によって設定されます。null に設定される場合、読み込みメッセージは表示されません。<![CDATA[<br/>]]>				<![CDATA[<a href="ui.igtreegridpaging#options:locale.contextRowLoadingText" target="_blank">locale.contextRowLoadingText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -341,10 +341,10 @@
 				$(".selector").igTreeGridPaging("option", "contextRowMode", "parent");
 			 ]]></codeSamples>
     </option>
-    <option name="contextRowRootText" type="string" defValue="">
+    <option name="contextRowRootText" type="string" defValue="null" removed="true">
       <description>
-        <en>Sets/gets the content of the context row when the first record in the page is root(hasn't ancestors) record. It is set via $.html().</en>
-        <ja>ページの最初のレコードがルート レコード (先祖がない) の場合、コンテキスト行のコンテンツを取得または設定します。$.html() によって設定されます。</ja>
+        <en>This option has been deprecated as of the 2017.2 Volume release.<![CDATA[<br/>]]>				Sets/gets the content of the context row when the first record in the page is root(hasn't ancestors) record. It is set via $.html()<![CDATA[<br/>]]>				Use option <![CDATA[<a href="ui.igtreegridpaging#options:locale.contextRowRootText" target="_blank">locale.contextRowRootText</a>]]>.</en>
+        <ja>このオプションは 2017.2 ボリューム リリースより非推奨となります。<![CDATA[<br/>]]>				ページの最初のレコードがルート レコード (先祖がない) の場合、コンテキスト行のコンテンツを取得または設定します。$.html() によって設定されます。<![CDATA[<br/>]]>				<![CDATA[<a href="ui.igtreegridpaging#options:locale.contextRowRootText" target="_blank">locale.contextRowRootText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -365,10 +365,10 @@
 				$(".selector").igTreeGridPaging("option", "contextRowRootText", "First page");
 			 ]]></codeSamples>
     </option>
-    <option name="currentPageDropDownLeadingLabel" type="string" defValue="" inherited="true">
+    <option name="currentPageDropDownLeadingLabel" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Leading label text for the drop down from where the page index can be switched.</en>
-        <ja>ページ インデックスを切り替えることができる、ドロップダウンの先頭ラベル。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Leading label text for the drop down from where the page index can be switched. Use option <![CDATA[<a href="ui.iggridpaging#options:locale.currentPageDropDownLeadingLabel" target="_blank">locale.currentPageDropDownLeadingLabel</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				ページ インデックスを切り替えることができる、ドロップダウンの先頭ラベル。<![CDATA[<a href="ui.iggridpaging#options:locale.currentPageDropDownLeadingLabel" target="_blank">locale.currentPageDropDownLeadingLabel</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -388,10 +388,10 @@
 				$(".selector").igTreeGridPaging("option", "currentPageDropDownLeadingLabel", "Current Page");
 			 ]]></codeSamples>
     </option>
-    <option name="currentPageDropDownTooltip" type="string" defValue="" inherited="true">
+    <option name="currentPageDropDownTooltip" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Tooltip text for the page index drop down.</en>
-        <ja>ページ インデックス ドロップダウン用のカスタムのローカライズ済みツールチップ。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Tooltip text for the page index drop down. Use option <![CDATA[<a href="ui.iggridpaging#options:locale.currentPageDropDownTooltip" target="_blank">locale.currentPageDropDownTooltip</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				ページ インデックス ドロップダウン用のカスタムのローカライズ済みツールチップ。<![CDATA[<a href="ui.iggridpaging#options:locale.currentPageDropDownTooltip" target="_blank">locale.currentPageDropDownTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -411,10 +411,10 @@
 				$(".selector").igTreeGridPaging("option", "currentPageDropDownTooltip", "Choose Page");
 			 ]]></codeSamples>
     </option>
-    <option name="currentPageDropDownTrailingLabel" type="string" defValue="" inherited="true">
+    <option name="currentPageDropDownTrailingLabel" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Trailing label text for the drop down from where the page index can be switched.</en>
-        <ja>ページ インデックスを切り替えることができる、ドロップダウンのローカライズ済み後続ラベル。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Trailing label text for the drop down from where the page index can be switched. Use option <![CDATA[<a href="ui.iggridpaging#options:locale.currentPageDropDownTrailingLabel" target="_blank">locale.currentPageDropDownTrailingLabel</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				ページ インデックスを切り替えることができる、ドロップダウンのローカライズ済み後続ラベル。<![CDATA[<a href="ui.iggridpaging#options:locale.currentPageDropDownTrailingLabel" target="_blank">locale.currentPageDropDownTrailingLabel</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -500,10 +500,10 @@
 				var delayOnPageChanged = $(".selector").igTreeGridPaging("option", "delayOnPageChanged");
 			 ]]></codeSamples>
     </option>
-    <option name="firstPageLabelText" type="string" defValue="" inherited="true">
+    <option name="firstPageLabelText" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Text for the first page label.</en>
-        <ja>最初のページ ラベルのローカライズ済みテキスト。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Text for the first page label. Use option <![CDATA[<a href="ui.iggridpaging#options:locale.firstPageLabelText" target="_blank">locale.firstPageLabelText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				最初のページ ラベルのローカライズ済みテキスト。<![CDATA[<a href="ui.iggridpaging#options:locale.firstPageLabelText" target="_blank">locale.firstPageLabelText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -523,10 +523,10 @@
 				$(".selector").igTreeGridPaging("option", "firstPageLabelText", "First");
 			 ]]></codeSamples>
     </option>
-    <option name="firstPageTooltip" type="string" defValue="" inherited="true">
+    <option name="firstPageTooltip" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Tooltip text for the first page button.</en>
-        <ja>最初のページ ボタン用のカスタムのローカライズ済みツールチップ。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Tooltip text for the first page button. Use option <![CDATA[<a href="ui.iggridpaging#options:locale.firstPageTooltip" target="_blank">locale.firstPageTooltip</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				最初のページ ボタン用のカスタムのローカライズ済みツールチップ。<![CDATA[<a href="ui.iggridpaging#options:locale.firstPageTooltip" target="_blank">locale.firstPageTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -566,10 +566,10 @@
 				var inherit = $(".selector").igTreeGridPaging("option", "inherit");
 			 ]]></codeSamples>
     </option>
-    <option name="lastPageLabelText" type="string" defValue="" inherited="true">
+    <option name="lastPageLabelText" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Text for the last page label.</en>
-        <ja>最後のページ ラベルのローカライズ済みテキスト。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Text for the last page label. Use option <![CDATA[<a href="ui.iggridpaging#options:locale.lastPageLabelText" target="_blank">locale.lastPageLabelText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				最後のページ ラベルのローカライズ済みテキスト。<![CDATA[<a href="ui.iggridpaging#options:locale.lastPageLabelText" target="_blank">locale.lastPageLabelText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -589,10 +589,10 @@
 				$(".selector").igTreeGridPaging("option", "lastPageLabelText", "Last");
 			 ]]></codeSamples>
     </option>
-    <option name="lastPageTooltip" type="string" defValue="" inherited="true">
+    <option name="lastPageTooltip" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Tooltip text for the last page button.</en>
-        <ja>最後のページ ボタン用のカスタムのローカライズ済みツールチップ。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Tooltip text for the last page button. Use option <![CDATA[<a href="ui.iggridpaging#options:locale.lastPageTooltip" target="_blank">locale.lastPageTooltip</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				最後のページ ボタン用のカスタムのローカライズ済みツールチップ。<![CDATA[<a href="ui.iggridpaging#options:locale.lastPageTooltip" target="_blank">locale.lastPageTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -611,6 +611,461 @@
 				//Set
 				$(".selector").igTreeGridPaging("option", "lastPageTooltip", "Go to last page");
 			 ]]></codeSamples>
+    </option>
+	<option name="locale" type="object" defValue="{}">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="contextRowLoadingText" type="string" defValue="">
+          <description>
+            <en>Sets/gets the text message shown while loading content of the context row(while processing breadcrumb/immediate parent row). It is set via $.html(). If set to null loading message is not shown.</en>
+            <ja>ブレッドクラム/親行の処理でコンテキスト行のコンテンツを読み込んでいるときに表示されるテキスト メッセージを取得または設定します。$.html() によって設定されます。null に設定される場合、読み込みメッセージは表示されません。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features : [
+							{
+								name : "Paging",
+								contextRowMode: "breadcrumb",
+								locale: {
+									contextRowLoadingText:"Loading context row"
+								}
+							}
+						]
+					});
+
+					//Get
+					var loadingText = $(".selector").igTreeGridPaging("option", "locale").contextRowLoadingText;
+
+					//Set
+					$(".selector").igTreeGridPaging("option", "locale", { "contextRowLoadingText": "Loading context row"} );
+				 ]]></codeSamples>
+        </option>
+        <option name="contextRowRootText" type="string" defValue="">
+          <description>
+            <en>Sets/gets the content of the context row when the first record in the page is root(hasn't ancestors) record. It is set via $.html().</en>
+            <ja>ページの最初のレコードがルート レコード (先祖がない) の場合、コンテキスト行のコンテンツを取得または設定します。$.html() によって設定されます。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						features : [
+							{
+								name : "Paging",
+								contextRowMode: 'breadcrumb',
+								locale: {
+									contextRowRootText: "First page"
+								}
+							}
+						]
+					});
+
+					//Get
+					var rootText = $(".selector").igTreeGridPaging("option", "locale").contextRowRootText;
+
+					//Set
+					$(".selector").igTreeGridPaging("option", "locale", { "contextRowRootText": "First page" });
+				 ]]></codeSamples>
+        </option>
+        <option name="currentPageDropDownLeadingLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Leading label text for the drop down from where the page index can be switched.</en>
+            <ja>ページ インデックスを切り替えることができる、ドロップダウンの先頭ラベル テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							currentPageDropDownLeadingLabel: "Current Page"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").currentPageDropDownLeadingLabel;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { currentPageDropDownLeadingLabel: "Current Page" });
+				 ]]></codeSamples>
+        </option>
+        <option name="currentPageDropDownTooltip" type="string" defValue="" inherited="true">
+          <description>
+            <en>Tooltip text for the page index drop down.</en>
+            <ja>ページ インデックス ドロップダウンのツールチップ テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							currentPageDropDownTooltip: "Choose Page"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").currentPageDropDownTooltip;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { currentPageDropDownTooltip: "Choose Page" });
+				 ]]></codeSamples>
+        </option>
+        <option name="currentPageDropDownTrailingLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Trailing label text for the drop down from where the page index can be switched.</en>
+            <ja>ページ インデックスを切り替えることができる、ドロップダウンの後続ラベル テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							currentPageDropDownTrailingLabel: "Pages"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").currentPageDropDownTrailingLabel;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { currentPageDropDownTrailingLabel: "Pages" });
+				 ]]></codeSamples>
+        </option>
+        <option name="firstPageLabelText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Text for the first page label.</en>
+            <ja>最初のページ ラベルのテキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							firstPageLabelText: "First "
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").firstPageLabelText;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { firstPageLabelText: "First " });
+				 ]]></codeSamples>
+        </option>
+        <option name="firstPageTooltip" type="string" defValue="" inherited="true">
+          <description>
+            <en>Tooltip text for the first page button.</en>
+            <ja>最初のページ ボタンのツールチップ テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							firstPageTooltip: "Go to first page"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").firstPageTooltip;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { firstPageTooltip: "Go to first page" });
+				 ]]></codeSamples>
+        </option>
+        <option name="lastPageLabelText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Text for the last page label.</en>
+            <ja>最後のページ ラベルのテキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							lastPageLabelText: "Last "
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").lastPageLabelText;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { lastPageLabelText: "Last " });
+				 ]]></codeSamples>
+        </option>
+        <option name="lastPageTooltip" type="string" defValue="" inherited="true">
+          <description>
+            <en>Tooltip text for the last page button.</en>
+            <ja>最後のページ ボタンのツールチップ テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							lastPageTooltip: "Go to last page"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").lastPageTooltip;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { lastPageTooltip: "Go to last page" });
+				 ]]></codeSamples>
+        </option>
+        <option name="nextPageLabelText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Text for the next page label.</en>
+            <ja>次のページ ラベルのテキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							nextPageLabelText: "Next "
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").nextPageLabelText;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { nextPageLabelText: "Next " });
+				 ]]></codeSamples>
+        </option>
+        <option name="nextPageTooltip" type="string" defValue="" inherited="true">
+          <description>
+            <en>Tooltip text for the next page button.</en>
+            <ja>次のページ ボタンのツールチップ テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							pageTooltipFormat: "Go to next page"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").pageTooltipFormat;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { pageTooltipFormat: "Go to next page" });
+				 ]]></codeSamples>
+        </option>
+        <option name="pagerRecordsLabelTemplate" type="string" defValue="" inherited="true">
+          <description>
+            <en>Custom pager records label template - in <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> style and syntax.</en>
+            <ja><![CDATA[<a href="http://jp.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> のスタイルおよび構文でのカスタム ページャー レコード ラベル テンプレート。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							pagerRecordsLabelTemplate: "From ${startRecord} to ${endRecord} of ${recordCount}"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").pagerRecordsLabelTemplate;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { pagerRecordsLabelTemplate: "From ${startRecord} to ${endRecord} of ${recordCount}" });
+				 ]]></codeSamples>
+        </option>
+        <option name="pagerRecordsLabelTooltip" type="string" defValue="" inherited="true">
+          <description>
+            <en>Tooltip text for the pager records label.</en>
+            <ja>ページャー レコード ラベル用のツールチップ テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							pagerRecordsLabelTooltip: "Current records"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").pagerRecordsLabelTooltip;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { pagerRecordsLabelTooltip: "Current records" });
+				 ]]></codeSamples>
+        </option>
+        <option name="pageSizeDropDownLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Text rendered in front of the page size dropdown, when <![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> is set to true.</en>
+            <ja><![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> が true に設定される場合、ページ サイズ ドロップダウンの前に描画されるテキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							pageSizeDropDownLabel: "Show "
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").pageSizeDropDownLabel;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { pageSizeDropDownLabel: "Show " });
+				 ]]></codeSamples>
+        </option>
+        <option name="pageSizeDropDownTooltip" type="string" defValue="" inherited="true">
+          <description>
+            <en>Tooltip text for the page size drop down.</en>
+            <ja>ページ サイズ ドロップダウンのツールチップ テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							pageSizeDropDownTooltip: "Choose page size"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").pageSizeDropDownTooltip;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { pageSizeDropDownTooltip: "Choose page size" });
+				 ]]></codeSamples>
+        </option>
+        <option name="pageSizeDropDownTrailingLabel" type="string" defValue="" inherited="true">
+          <description>
+            <en>Trailing text for the page size dropdown, when <![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> is set to true.</en>
+            <ja><![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> が true に設定される場合、ページ サイズ ドロップダウンの後に描画されるテキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							pageSizeDropDownTrailingLabel: "Show "
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").pageSizeDropDownTrailingLabel;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { pageSizeDropDownTrailingLabel: "Show " });
+				 ]]></codeSamples>
+        </option>
+        <option name="pageTooltipFormat" type="string" defValue="" inherited="true">
+          <description>
+            <en>Tooltip text templates of buttons that navigate to a particular page. The format string follows the <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> style and syntax.<![CDATA[<br/>]]>				See also the <![CDATA[<a href="ui.iggridpaging#options:pageCountLimit" target="_blank">pageCountLimit</a>]]> option.</en>
+            <ja>特定のページに移動するボタンのツールチップ テキストのテンプレート。書式文字列は以下の <![CDATA[<a href="http://jp.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> スタイルおよび構文が必要です。<![CDATA[<br/>]]>				<![CDATA[<a href="ui.iggridpaging#options:pageCountLimit" target="_blank">pageCountLimit</a>]]> オプションも参照してください。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							pageTooltipFormat: "Page ${index}"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").pageTooltipFormat;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { pageTooltipFormat: "Page ${index}" });
+				 ]]></codeSamples>
+        </option>
+        <option name="prevPageLabelText" type="string" defValue="" inherited="true">
+          <description>
+            <en>Text for the previous page label.</en>
+            <ja>前のページ ラベルのテキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							prevPageLabelText: "Previous "
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").prevPageLabelText;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { prevPageLabelText: "Previous " });
+				 ]]></codeSamples>
+        </option>
+        <option name="prevPageTooltip" type="string" defValue="" inherited="true">
+          <description>
+            <en>Tooltip text for the previous page button.</en>
+            <ja>前のページ ボタンのツールチップ テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						locale: {
+							prevPageTooltip: "Go to previous page"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridPaging("option", "locale").prevPageTooltip;
+
+				//	Set
+				$(".selector").igTreeGridPaging("option", "locale", { prevPageTooltip: "Go to previous page" });
+				 ]]></codeSamples>
+        </option>
+      </children>
     </option>
     <option name="mode" type="enumeration" defValue="rootLevelOnly">
       <choices>
@@ -645,10 +1100,10 @@
 				var mode = $(".selector").igTreeGridPaging("option", "mode");
 			 ]]></codeSamples>
     </option>
-    <option name="nextPageLabelText" type="string" defValue="" inherited="true">
+    <option name="nextPageLabelText" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Text for the next page label.</en>
-        <ja>次のページ ラベルのローカライズ済みテキスト。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Text for the next page label. Use option <![CDATA[<a href="ui.iggridpaging#options:locale.nextPageLabelText" target="_blank">locale.nextPageLabelText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				次のページ ラベルのローカライズ済みテキスト。<![CDATA[<a href="ui.iggridpaging#options:locale.nextPageLabelText" target="_blank">locale.nextPageLabelText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -668,10 +1123,10 @@
 				$(".selector").igTreeGridPaging("option", "nextPageLabelText", "Next");
 			 ]]></codeSamples>
     </option>
-    <option name="nextPageTooltip" type="string" defValue="" inherited="true">
+    <option name="nextPageTooltip" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Tooltip text for the next page button.</en>
-        <ja>次のページ ボタン用のカスタムのローカライズ済みツールチップ。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Tooltip text for the next page button. Use option <![CDATA[<a href="ui.iggridpaging#options:locale.nextPageTooltip" target="_blank">locale.nextPageTooltip</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				次のページ ボタン用のカスタムのローカライズ済みツールチップ。<![CDATA[<a href="ui.iggridpaging#options:locale.nextPageTooltip" target="_blank">locale.nextPageTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -737,10 +1192,10 @@
 				$(".selector").igTreeGridPaging("option", "pageIndexUrlKey", "page");
 			 ]]></codeSamples>
     </option>
-    <option name="pagerRecordsLabelTemplate" type="string" defValue="" inherited="true">
+    <option name="pagerRecordsLabelTemplate" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Custom pager records label template - in <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> style and syntax.</en>
-        <ja>jQuery テンプレート化のスタイルおよび構文でのカスタム ページャー レコード ラベル テンプレート。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Custom pager records label template - in <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> style and syntax.<![CDATA[<br/>]]>				Use option <![CDATA[<a href="ui.iggridpaging#options:locale.pagerRecordsLabelTemplate" target="_blank">locale.pagerRecordsLabelTemplate</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				<![CDATA[<a href="http://jp.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> のスタイルおよび構文でのカスタム ページャー レコード ラベル テンプレート。<![CDATA[<br/>]]>				<![CDATA[<a href="ui.iggridpaging#options:locale.pagerRecordsLabelTemplate" target="_blank">locale.pagerRecordsLabelTemplate</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -760,10 +1215,10 @@
 				$(".selector").igTreeGridPaging("option", "pagerRecordsLabelTemplate", "From ${startRecord} to ${endRecord} of ${recordCount}");
 			 ]]></codeSamples>
     </option>
-    <option name="pagerRecordsLabelTooltip" type="string" defValue="" inherited="true">
+    <option name="pagerRecordsLabelTooltip" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Tooltip text for the pager records label.</en>
-        <ja>ページャー レコード ラベルのローカライズされたカスタム ツールチップ。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Tooltip text for the pager records label. Use option <![CDATA[<a href="ui.iggridpaging#options:locale.pagerRecordsLabelTooltip" target="_blank">locale.pagerRecordsLabelTooltip</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				ページャー レコード ラベルのローカライズされたカスタム ツールチップ。<![CDATA[<a href="ui.iggridpaging#options:locale.pagerRecordsLabelTooltip" target="_blank">locale.pagerRecordsLabelTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -806,10 +1261,10 @@
 				$(".selector").igTreeGridPaging("option", "pageSize", 10);
 			 ]]></codeSamples>
     </option>
-    <option name="pageSizeDropDownLabel" type="string" defValue="" inherited="true">
+    <option name="pageSizeDropDownLabel" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Text rendered in front of the page size dropdown, when <![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> is set to true.</en>
-        <ja>ページ サイズ ドロップダウンの前に描画されるラベル。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Text rendered in front of the page size dropdown, when <![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> is set to true.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridpaging#options:locale.pageSizeDropDownLabel" target="_blank">locale.pageSizeDropDownLabel</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> が true に設定される場合、ページ サイズ ドロップダウンの前に描画されるテキスト。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridpaging#options:locale.pageSizeDropDownLabel" target="_blank">locale.pageSizeDropDownLabel</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -864,10 +1319,10 @@
 				$(".selector").igTreeGridPaging("option", "pageSizeDropDownLocation", "inpager");
 			 ]]></codeSamples>
     </option>
-    <option name="pageSizeDropDownTooltip" type="string" defValue="" inherited="true">
+    <option name="pageSizeDropDownTooltip" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Tooltip text for the page size drop down.</en>
-        <ja>ページ サイズ ドロップダウン用のカスタムのローカライズ済みツールチップ。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Tooltip text for the page size drop down. Use option <![CDATA[<a href="ui.iggridpaging#options:locale.pageSizeDropDownTooltip" target="_blank">locale.pageSizeDropDownTooltip</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				ページ サイズ ドロップダウン用のカスタムのローカライズ済みツールチップ。<![CDATA[<a href="ui.iggridpaging#options:locale.pageSizeDropDownTooltip" target="_blank">locale.pageSizeDropDownTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -887,10 +1342,10 @@
 				$(".selector").igTreeGridPaging("option", "pageSizeDropDownTooltip", "Choose page size");
 			 ]]></codeSamples>
     </option>
-    <option name="pageSizeDropDownTrailingLabel" type="string" defValue="" inherited="true">
+    <option name="pageSizeDropDownTrailingLabel" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Trailing text for the page size dropdown, when <![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> is set to true.</en>
-        <ja>ページ サイズ ドロップダウン用の後続ラベル。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Trailing text for the page size dropdown, when <![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> is set to true.<![CDATA[<br/>]]>				Use option <![CDATA[<a href="ui.iggridpaging#options:locale.pageSizeDropDownTrailingLabel" target="_blank">locale.pageSizeDropDownTrailingLabel</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				<![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> が true に設定される場合、ページ サイズ ドロップダウンの後に描画されるテキスト。<![CDATA[<br/>]]>				<![CDATA[<a href="ui.iggridpaging#options:locale.pageSizeDropDownTrailingLabel" target="_blank">locale.pageSizeDropDownTrailingLabel</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -954,10 +1409,10 @@
 				$(".selector").igTreeGridPaging("option", "pageSizeUrlKey", "psize");
 			 ]]></codeSamples>
     </option>
-    <option name="pageTooltipFormat" type="string" defValue="" inherited="true">
+    <option name="pageTooltipFormat" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Tooltip text templates of buttons that navigate to a particular page. The format string follows the <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> style and syntax. See also the <![CDATA[<a href="ui.iggridpaging#options:pageCountLimit" target="_blank">pageCountLimit</a>]]> option.</en>
-        <ja>特定のページに移動するボタンのツールチップのカスタム ローカライズされた書式文字列。書式文字列は以下の jQuery テンプレート スタイルおよび構文が必要です。pageCountLimit オプションも参照してください。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Tooltip text templates of buttons that navigate to a particular page. The format string follows the <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> style and syntax. See also the <![CDATA[<a href="ui.iggridpaging#options:pageCountLimit" target="_blank">pageCountLimit</a>]]> option.<![CDATA[<br/>]]>				Use option <![CDATA[<a href="ui.iggridpaging#options:locale.pageTooltipFormat" target="_blank">locale.pageTooltipFormat</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				特定のページに移動するボタンのツールチップのカスタム ローカライズされた書式文字列。書式文字列は以下の <![CDATA[<a href="http://jp.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> スタイルおよび構文が必要です。<![CDATA[<a href="ui.iggridpaging#options:pageCountLimit" target="_blank">pageCountLimit</a>]]> オプションも参照してください。<![CDATA[<br/>]]>				<![CDATA[<a href="ui.iggridpaging#options:locale.pageTooltipFormat" target="_blank">locale.pageTooltipFormat</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1000,10 +1455,10 @@
 				$(".selector").igTreeGridPaging("option", "persist", true);
 			 ]]></codeSamples>
     </option>
-    <option name="prevPageLabelText" type="string" defValue="" inherited="true">
+    <option name="prevPageLabelText" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Text for the previous page label.</en>
-        <ja>前のページ ラベルのローカライズ済みテキスト。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Text for the previous page label. Use option <![CDATA[<a href="ui.iggridpaging#options:locale.prevPageLabelText" target="_blank">locale.prevPageLabelText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				前のページ ラベルのローカライズ済みテキスト。<![CDATA[<a href="ui.iggridpaging#options:locale.prevPageLabelText" target="_blank">locale.prevPageLabelText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1023,10 +1478,10 @@
 				$(".selector").igTreeGridPaging("option", "prevPageLabelText", "Previous");
 			 ]]></codeSamples>
     </option>
-    <option name="prevPageTooltip" type="string" defValue="" inherited="true">
+    <option name="prevPageTooltip" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Tooltip text for the previous page button.</en>
-        <ja>前のページ ボタン用のカスタムのローカライズ済みツールチップ。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>				Tooltip text for the previous page button. Use option <![CDATA[<a href="ui.iggridpaging#options:locale.prevPageTooltip" target="_blank">locale.prevPageTooltip</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>				前のページ ボタン用のカスタムのローカライズ済みツールチップ。<![CDATA[<a href="ui.iggridpaging#options:locale.prevPageTooltip" target="_blank">locale.prevPageTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -2179,6 +2634,16 @@
     </class>
   </classes>
   <methods>
+    <method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="destroy">
       <description>
         <en>Destroys the igTreeGridPaging feature by removing all elements in the pager area, unbinding events, and resetting data to discard data filtering on paging.</en>

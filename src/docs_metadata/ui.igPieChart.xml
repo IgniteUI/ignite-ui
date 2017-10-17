@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igPieChart" version="17.2.20172.23">
+<widget name="ui.igPieChart" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -173,6 +173,7 @@
     <dependency>infragistics.datachart_scatter.js</dependency>
     <dependency>infragistics.datachart_stacked.js</dependency>
     <dependency>infragistics.datachart_annotation.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
   </dependencies>
   <options>
     <option name="allowSliceExplosion" type="bool" defValue="true">
@@ -551,6 +552,24 @@ var opValue = $(".selector").igPieChart("option", "labelsPosition");
 $(".selector").igPieChart("option", "labelsPosition", "bestFit");
 	    ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igPieChart({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igPieChart("option", "language");
+
+				// Set
+				$(".selector").igPieChart("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
     <option name="leaderLineMargin" type="number" defValue="6.0">
       <description>
         <en>Gets or sets the margin between a label and the end of its leader line.</en>
@@ -808,6 +827,24 @@ $(".selector").igPieChart({
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+	<option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igPieChart({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igPieChart("option", "locale");
+
+				// Set
+				$(".selector").igPieChart("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
     <option name="othersCategoryStyle" type="object" defValue="null">
       <description>
         <en>Gets or sets a style object that can be used to override the style settings on the others category slice.</en>
@@ -937,6 +974,24 @@ var opValue = $(".selector").igPieChart("option", "radiusFactor");
 //Set
 $(".selector").igPieChart("option", "radiusFactor", 0.75);
 	    ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igPieChart({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igPieChart("option", "regional");
+				// Set
+				$(".selector").igPieChart("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="responseDataKey" type="string" defValue="null">
       <description>
@@ -1532,6 +1587,43 @@ $(".selector").igPieChart({
       <param name="item" type="object" optional="false">
         <en>				the new item that will be added to the data source.</en>
         <ja>				データ ソースに追加される新しい項目。</ja>
+      </param>
+    </method>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
       </param>
     </method>
     <method name="destroy">
