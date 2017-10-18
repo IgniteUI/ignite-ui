@@ -2126,6 +2126,40 @@
 			}
 		});
 		runAppendRowOnDemandBugAutomationTests();
+		
+		// Bug 243718
+		test("Bug Test #243718: test grid without heigh using AppendRowsOnDeman not throwing error.", 1, function () {
+			var table = $("<table></table>").attr("id", "grid_243718").appendTo(document.body), $grid;
+			stop();
+			$grid = table.igGrid({
+				//height: 500,
+				width: "700px",
+				dataSource: "http://www.igniteui.com/api/products?callback=?",
+				autoGenerateColumns: false,
+				responseDataKey: "d.results.Results",
+				responseTotalRecCountKey: "d.results.Count",
+				columns: [
+					{ headerText: "Product ID", key: "ID", dataType: "number" },
+					{ headerText: "Product Name", key: "ProductName", dataType: "string" },
+					{ headerText: "QuantityPerUnit", key: "QuantityPerUnit", dataType: "string" },
+					{ headerText: "UnitsInStock", key: "UnitsInStock", dataType: "number" }
+				],
+				features: [
+					{
+						name: 'AppendRowsOnDemand',
+						chunkSize: 5,
+						loadTrigger: 'button'
+					}
+				]
+			});
+			
+			setTimeout(function () {
+				ok(true, "Grid initialized successfully without errors");
+				start();
+				$grid.igGrid("destroy").remove();
+			}, 300);
+		});
+		
 	</script>
 </head>
 <body>
