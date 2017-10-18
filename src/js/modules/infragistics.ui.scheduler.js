@@ -1359,7 +1359,7 @@
 			coreOptions.height = "100%";
 			coreOptions.monthViewScrollMode = "paged";
 			coreOptions.monthViewNameVisibility = "collapsed";
-			coreOptions.cultureName = this.options.locale;
+            coreOptions.cultureName = this._getLocaleValue("tag");
 
 			// Agenda View Settings
 			coreOptions.agendaViewMinimumDate = selDate;
@@ -3280,8 +3280,6 @@
 			}
 		},
 		changeLocale: function () {
-			this._options.locale = this._getLocaleValue("tag");
-
 			this._super(this.todayButton());
 			this._super(this._options.$navigator);
 			this._super(this._options.$tabs);
