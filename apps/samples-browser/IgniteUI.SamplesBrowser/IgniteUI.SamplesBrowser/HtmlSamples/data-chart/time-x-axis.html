@@ -3,42 +3,16 @@
 <head>
     <title></title>
 
-    <link type="text/css" href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
-    <link type="text/css" href="../../igniteui/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
-    <link type="text/css" href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
-    <link type="text/css" href="../../igniteui/css/structure/modules/infragistics.ui.html5.css" rel="stylesheet" />
-	
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
     <script src="../../js/modernizr.min.js"></script>
     <script src="../../js/jquery.min.js"></script>
     <script src="../../js/jquery-ui.min.js"></script>
 
-    <script type="text/javascript" src="../../igniteui/en/js/i18n/infragistics-en.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.util.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.util.jquery.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.ui.shared.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.datasource.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.templating.js"></script>
-
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.ext_core.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.ext_collections.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.ext_ui.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.dv_core.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.dv_geometry.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.dv_interactivity.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.datachart_core.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.datachart_extendedaxes.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.datachart_categorycore.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.datachart_category.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.datachart_rangecategory.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.datachart_financial.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.datachart_extendedfinancial.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.dv_jquerydom.js"></script>
-
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.datachart_interactivity.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.dvcommonwidget.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.ui.chart.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.ui.basechart.js"></script>
-    <script type="text/javascript" src="../../igniteui/en/js/modules/infragistics.ui.chartlegend.js"></script>
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
 	
     <style type="text/css">
         .buttonset {
@@ -93,7 +67,7 @@
 						    start: new Date("2009-12-26T00:00:00"),
 						    end: new Date("2009-12-27T23:59:59.99"),
 						    interval: 7 * 24 * 60 * 60 * 1000
-						}],
+						}],				
 					},
 					{
 						name: "yAxis",
@@ -145,7 +119,7 @@
 					}
 				],
 				horizontalZoomable: true,
-				verticalZoomable: false,
+				verticalZoomable: true,
 				windowResponse: "immediate",
 				refreshCompleted: function (e, ui) {
 				    if ($("#chartOverview")[0] !== undefined && $("#chartOverview")[0] !== null) {

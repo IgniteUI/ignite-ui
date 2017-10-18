@@ -717,5 +717,6 @@
     <Sample>composite-chart</Sample>
     <Sample>transition-animation</Sample>
     <Sample>export-image</Sample>
+	<Sample>time_x_axis"</Sample>
   </TOC>
 </Component>
