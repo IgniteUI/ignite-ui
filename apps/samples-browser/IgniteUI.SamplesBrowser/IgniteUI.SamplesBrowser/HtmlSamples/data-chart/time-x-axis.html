@@ -63,11 +63,41 @@
 						dateTimeMemberPath: "Date",
 						labelVisibility: "visible",
 
-						breaks: [{
-						    start: new Date("2009-12-26T00:00:00"),
-						    end: new Date("2009-12-27T23:59:59.99"),
-						    interval: 7 * 24 * 60 * 60 * 1000
-						}],
+					
+				
+                intervals: [	
+				{
+					intervalType: "Seconds",
+					interval: 36,
+					Range: 1000
+                },				
+				{
+					intervalType: "Minutes",
+					interval: 5,
+					Range: 60 * 1000 
+                },
+				{
+					intervalType: "Hours",
+					interval: 1,
+					Range: 60 * 60 * 1000 
+				},
+                {
+                    intervalType: "Days",
+                    interval: 12,
+                    Range: 24 * 60 * 60 * 1000  
+                },
+                {
+                    intervalType: "Months",
+                    interval: 12,
+                    Range: 365.24 * 24 * 60 * 60 * 1000  
+                },
+                {
+                    intervalType: "Years",
+                    interval: 1,
+                    Range: 5 * 365 * 24 * 60 * 60 * 1000 
+                }],
+				
+				
 					},
 					{
 						name: "yAxis",
@@ -119,7 +149,7 @@
 					}
 				],
 				horizontalZoomable: true,
-				verticalZoomable: false,
+				verticalZoomable: true,
 				windowResponse: "immediate",
 				refreshCompleted: function (e, ui) {
 				    if ($("#chartOverview")[0] !== undefined && $("#chartOverview")[0] !== null) {
