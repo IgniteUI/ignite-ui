@@ -1097,7 +1097,6 @@
 				$nextButton: undefined,
 				$calendar: undefined,
 				$tabs: undefined,
-				locale: this._getLocaleValue("tag"),
 				monthFormat: $.ig.regional.defaults.dateTitleMonthPattern,
 				agendaFormat: $.ig.regional.defaults.dateTitleFullPattern,
 				timeFormat: $.ig.regional.defaults.timePattern,
