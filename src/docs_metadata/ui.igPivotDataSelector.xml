@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igPivotDataSelector" version="17.2.20172.23">
+<widget name="ui.igPivotDataSelector" version="17.2.20172.36">
   <overview>
     <en>
       <description>
@@ -211,6 +211,7 @@
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>jquery.ui.mouse.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>jquery.ui.draggable.js</dependency>
     <dependency>jquery.ui.droppable.js</dependency>
     <dependency>infragistics.util.js</dependency>
@@ -911,6 +912,60 @@
         $(".selector").igPivotDataSelector("option", "height", "600px");
       ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igPivotDataSelector({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igPivotDataSelector("option", "language");
+
+				// Set
+				$(".selector").igPivotDataSelector("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igPivotDataSelector({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igPivotDataSelector("option", "locale");
+
+				// Set
+				$(".selector").igPivotDataSelector("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
+    <option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igPivotDataSelector({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igPivotDataSelector("option", "regional");
+				// Set
+				$(".selector").igPivotDataSelector("option", "regional", "ja");
+			 ]]></codeSamples>
+    </option>
     <option name="width" type="enumeration" defValue="250">
       <choices>
         <choice name="string" type="string">
@@ -1415,6 +1470,36 @@
     </class>
   </classes>
   <methods>
+  　　<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="destroy">
       <description>
         <en>Destroy is part of the jQuery UI widget API and does the following:<![CDATA[<br/>]]>                1. Remove custom CSS classes that were added.<![CDATA[<br/>]]>                2. Unwrap any wrapping elements such as scrolling divs and other containers.<![CDATA[<br/>]]>                3. Unbind all events that were bound.</en>

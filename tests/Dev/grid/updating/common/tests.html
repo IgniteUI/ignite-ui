@@ -1434,6 +1434,27 @@
 				}, 250);
 			});
 
+			//bug 244289
+			test("Test if editors are destroyed between edit mode changes.", 2, function () {
+				var grid = $("<table></table>").attr("id", "gridco").appendTo(document.body);
+				grid.igGrid({
+					dataSource: [{ "ID": 1, "Name": "John Smith", "Assigned": true, "ViewBudget": true }],
+					primaryKey: "ID",
+					columns: [
+						{ headerText: "ID", key: "ID", dataType: "number", readOnly: true },
+						{ headerText: "Name", key: "Name", dataType: "string" },
+						{ headerText: "Assigned", key: "Assigned", dataType: "bool" },
+						{ headerText: "View Budget", key: "ViewBudget", dataType: "bool" },
+					],
+					features: [{ name: "Updating" }]
+				});
+				grid.igGridUpdating("startEdit", 1);
+				grid.igGridUpdating("option", "editMode", "cell");
+				ok(!grid.igGridUpdating("isEditing"), "Edit mode correctly ended when changing edit modes");
+				strictEqual(grid.igGridUpdating("editorForKey", "Name"), null, "After changing edit modes the editor should be destroyed");
+				grid.igGrid("destroy").remove();
+			});
+
 			function emulateTab(ctrl, shift, element) {
 				var keyDown = jQuery.Event("keydown"), keyUp = jQuery.Event("keyup");
 				element = $(element);

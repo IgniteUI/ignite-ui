@@ -420,6 +420,42 @@
 				var hoverStyleAnimationDuration = $(".selector").igZoombar("option", "hoverStyleAnimationDuration");
 			 ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igZoombar({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igZoombar("option", "language");
+
+				// Set
+				$(".selector").igZoombar("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igZoombar({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igZoombar("option", "locale");
+
+				// Set
+				$(".selector").igZoombar("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
     <option name="provider" type="object" defValue="">
       <description>
         <en>Specifies a provider class which interfaces the widget that is being zoomed.<![CDATA[<br/>]]>				object Provider class to use. The provider should implement all methods in the $.ig.ZoombarProviderDefault class and is suggested to be extended from it.</en>
@@ -453,6 +489,24 @@ $(".selector").igZoombar({
 	provider: customZoombarProvider,
 });
 ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igZoombar({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igZoombar("option", "regional");
+				// Set
+				$(".selector").igZoombar("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="tabIndex" type="number" defValue="0">
       <description>
@@ -1512,6 +1566,43 @@ $(".selector").igZoombar({
     </class>
   </classes>
   <methods>
+    <method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
     <method name="clone">
       <description>
         <en>Returns the element the clone widget is initialized on.</en>

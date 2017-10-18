@@ -184,6 +184,7 @@
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>filesaver.js</dependency>
+	<dependency>intl.js</dependency>
     <dependency>infragistics.ui.grid.framework.js</dependency>
     <dependency>infragistics.ui.grid.columnfixing.js</dependency>
     <dependency>infragistics.ui.grid.filtering.js</dependency>
@@ -191,7 +192,9 @@
     <dependency>infragistics.ui.grid.paging.js</dependency>
     <dependency>infragistics.ui.grid.sorting.js</dependency>
     <dependency>infragistics.ui.grid.summaries.js</dependency>
-    <dependency>infragistics.excel.js</dependency>
+    <dependency>infragistics.excel_core.js</dependency>
+    <dependency>infragistics.excel_functions.js</dependency>
+    <dependency>infragistics.excel_openxml.js</dependency>
   </dependencies>
   <options>
     <option name="callbacks" type="object" defValue="{}">

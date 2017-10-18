@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igSplitter" version="17.2.20172.23">
+<widget name="ui.igSplitter" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[<p>The splitter is a widget based on jQuery UI that manages layout into two panels with split bar and provides the end user with a rich interaction functionality including the ability to expand/collapse panel, and resize panels via split bar.</p>]]></description>
@@ -175,6 +175,42 @@
                     $('.selector').igSplitter("option", "height", "400px");
                  ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igSplitter({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igSplitter("option", "language");
+
+				// Set
+				$(".selector").igSplitter("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igSplitter({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igSplitter("option", "locale");
+
+				// Set
+				$(".selector").igSplitter("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
     <option name="orientation" type="enumeration" defValue="vertical">
       <choices>
         <choice name="vertical" type="string">
@@ -337,6 +373,24 @@
                          ]]></codeSamples>
         </option>
       </children>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igSplitter({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igSplitter("option", "regional");
+				// Set
+				$(".selector").igSplitter("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="resizeOtherSplitters" type="bool" defValue="true">
       <description>
@@ -653,6 +707,43 @@
     </class>
   </classes>
   <methods>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
     <method name="collapseAt">
       <description>
         <en>Collapse the specified panel.</en>

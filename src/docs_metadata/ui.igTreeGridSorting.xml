@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTreeGridSorting" version="17.2.20172.23">
+<widget name="ui.igTreeGridSorting" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -560,10 +560,10 @@
 				var widgetName = $(".selector").igTreeGridSorting("option", "dialogWidget");
 			 ]]></codeSamples>
     </option>
-    <option name="featureChooserSortAsc" type="string" defValue="" inherited="true">
+    <option name="featureChooserSortAsc" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Specifies the text shown in the feature chooser item for sorting in ascending order (displayed only on touch environment).</en>
-        <ja>昇順で並べ替えるために機能セレクター項目でテキストを指定します (タッチ環境のみで表示されます)。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the text shown in the feature chooser item for sorting in ascending order (displayed only on touch environment).<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.featureChooserSortAsc" target="_blank">locale.featureChooserSortAsc</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			昇順で並べ替えるために機能セレクター項目でテキストを指定します (タッチ環境のみで表示されます)。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.featureChooserSortAsc" target="_blank">locale.featureChooserSortAsc</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -580,10 +580,10 @@
 				var featureChooserSortAsc = $(".selector").igTreeGridSorting("option", "featureChooserSortAsc");
 			 ]]></codeSamples>
     </option>
-    <option name="featureChooserSortDesc" type="string" defValue="" inherited="true">
+    <option name="featureChooserSortDesc" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Specifies the text shown in the feature chooser item for sorting in descending order (displayed only on touch environment).</en>
-        <ja>降順で並べ替えるために機能セレクター項目でテキストを指定します (タッチ環境のみで表示されます)。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the text shown in the feature chooser item for sorting in descending order (displayed only on touch environment).<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.featureChooserSortDesc" target="_blank">locale.featureChooserSortDesc</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			降順で並べ替えるために機能セレクター項目でテキストを指定します (タッチ環境のみで表示されます)。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.featureChooserSortDesc" target="_blank">locale.featureChooserSortDesc</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -600,10 +600,10 @@
 				var featureChooserSortDesc = $(".selector").igTreeGridSorting("option", "featureChooserSortDesc");
 			 ]]></codeSamples>
     </option>
-    <option name="featureChooserText" type="string" defValue="" inherited="true">
+    <option name="featureChooserText" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Specifies the text of the feature chooser sorting button.</en>
-        <ja>機能セレクターのテキストを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the text of the feature chooser sorting button.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.featureChooserText" target="_blank">locale.featureChooserText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			機能セレクターのテキストを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.featureChooserText" target="_blank">locale.featureChooserText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -698,6 +698,363 @@
 				var inherit = $(".selector").igTreeGridSorting("option", "inherit");
 			 ]]></codeSamples>
     </option>
+	<option name="locale" type="object" defValue="{}" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="ascending" type="string" defValue="">
+          <description>
+            <en>Ascending text used for header title.</en>
+            <ja>ヘッダー タイトルに使用される昇順テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						locale: {
+							ascending: "Ascending"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridSorting("option", "locale").ascending;
+
+				//	Set
+				$(".selector").igTreeGridSorting("option", "locale", { ascending: "Ascending" });
+				 ]]></codeSamples>
+        </option>
+        <option name="descending" type="string" defValue="">
+          <description>
+            <en>Descending text used for header title.</en>
+            <ja>ヘッダー タイトルに使用される降順テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						locale: {
+							ascending: "Ascending"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridSorting("option", "locale").ascending;
+
+				//	Set
+				$(".selector").igTreeGridSorting("option", "locale", { ascending: "Ascending" });
+				 ]]></codeSamples>
+        </option>
+        <option name="featureChooserSortAsc" type="string" defValue="">
+          <description>
+            <en>Specifies the text shown in the feature chooser item for sorting in ascending order (displayed only on touch environment).</en>
+            <ja>昇順で並べ替えるために機能セレクター項目でテキストを指定します (タッチ環境のみで表示されます)。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						locale: {
+							featureChooserSortAsc: "Sort A to Z"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridSorting("option", "locale").featureChooserSortAsc;
+
+				//	Set
+				$(".selector").igTreeGridSorting("option", "locale", { featureChooserSortAsc: "Sort A to Z" });
+				 ]]></codeSamples>
+        </option>
+        <option name="featureChooserSortDesc" type="string" defValue="">
+          <description>
+            <en>Specifies the text shown in the feature chooser item for sorting in descending order (displayed only on touch environment).</en>
+            <ja>降順で並べ替えるために機能セレクター項目でテキストを指定します (タッチ環境のみで表示されます)。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						locale: {
+							featureChooserSortDesc: "Sort Z to A"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridSorting("option", "locale").featureChooserSortDesc;
+
+				//	Set
+				$(".selector").igTreeGridSorting("option", "locale", { featureChooserSortDesc: "Sort Z to A" });
+				 ]]></codeSamples>
+        </option>
+        <option name="featureChooserText" type="string" defValue="">
+          <description>
+            <en>Specifies the text of the feature chooser sorting button.</en>
+            <ja>機能セレクターの並べ替えボタンのテキストを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						locale: {
+							featureChooserText: "Sorting"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridSorting("option", "locale").featureChooserText;
+
+				//	Set
+				$(".selector").igTreeGridSorting("option", "locale", { featureChooserText: "Sorting" });
+				 ]]></codeSamples>
+        </option>
+        <option name="modalDialogButtonApplyText" type="string" defValue="">
+          <description>
+            <en>Specifies text of button which applies changes in modal dialog.</en>
+            <ja>モーダル ダイアログで変更を適用するボタンのテキストを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						locale: {
+							modalDialogButtonApplyText: "Apply"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridSorting("option", "locale").modalDialogButtonApplyText;
+
+				//	Set
+				$(".selector").igTreeGridSorting("option", "locale", { modalDialogButtonApplyText: "Apply" });
+				 ]]></codeSamples>
+        </option>
+        <option name="modalDialogButtonCancelText" type="string" defValue="">
+          <description>
+            <en>Specifies text of button which cancels the changes in the advanced sorting modal dialog.</en>
+            <ja>詳細並べ替えのモーダル ダイアログで変更をキャンセルするボタンのテキストを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						locale: {
+							modalDialogButtonCancelText: "Cancel"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridSorting("option", "locale").modalDialogButtonCancelText;
+
+				//	Set
+				$(".selector").igTreeGridSorting("option", "locale", { modalDialogButtonCancelText: "Cancel" });
+				 ]]></codeSamples>
+        </option>
+        <option name="modalDialogCaptionButtonAsc" type="string" defValue="">
+          <description>
+            <en>Specifies caption for each ascending sorted column in multiple sorting dialog.</en>
+            <ja>複数の並べ替えダイアログで昇順に並べ替えられた各列のキャプションを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						locale: {
+							modalDialogCaptionButtonAsc: "Ascending"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridSorting("option", "locale").modalDialogCaptionButtonAsc;
+
+				//	Set
+				$(".selector").igTreeGridSorting("option", "locale", { modalDialogCaptionButtonAsc: "Ascending" });
+				 ]]></codeSamples>
+        </option>
+        <option name="modalDialogCaptionButtonDesc" type="string" defValue="">
+          <description>
+            <en>Specifies caption for each descending sorted column in multiple sorting dialog.</en>
+            <ja>[複数並べ替え] ダイアログの降順に並べ替えられた項目ごとにキャプションを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						locale: {
+							modalDialogCaptionButtonDesc: "Descending"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridSorting("option", "locale").modalDialogCaptionButtonDesc;
+
+				//	Set
+				$(".selector").igTreeGridSorting("option", "locale", { modalDialogCaptionButtonDesc: "Descending" });
+				 ]]></codeSamples>
+        </option>
+        <option name="modalDialogCaptionButtonUnsort" type="string" defValue="">
+          <description>
+            <en>Specifies caption for unsort button in multiple sorting dialog.</en>
+            <ja>[複数並べ替え] ダイアログの [並べ替えなし]ボタンのキャプションを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						locale: {
+							modalDialogCaptionButtonUnsort: "Unsort"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridSorting("option", "locale").modalDialogCaptionButtonUnsort;
+
+				//	Set
+				$(".selector").igTreeGridSorting("option", "locale", { modalDialogCaptionButtonUnsort: "Unsort" });
+				 ]]></codeSamples>
+        </option>
+        <option name="modalDialogCaptionText" type="string" defValue="">
+          <description>
+            <en>Specifies caption text for multiple sorting dialog.</en>
+            <ja>[複数並べ替え] ダイアログのキャプションのテキストを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						locale: {
+							modalDialogCaptionText: "Multiple Sorting"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridSorting("option", "locale").modalDialogCaptionText;
+
+				//	Set
+				$(".selector").igTreeGridSorting("option", "locale", { modalDialogCaptionText: "Multiple Sorting" });
+				 ]]></codeSamples>
+        </option>
+        <option name="modalDialogResetButton" type="string" defValue="">
+          <description>
+            <en>Specifies reset button text in the modal dialog.</en>
+            <ja>モーダル ダイアログで [リセット] ボタンのテキストを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						locale: {
+							modalDialogResetButton: "Reset"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridSorting("option", "locale").modalDialogResetButton;
+
+				//	Set
+				$(".selector").igTreeGridSorting("option", "locale", { modalDialogResetButton: "Reset" });
+				 ]]></codeSamples>
+        </option>
+        <option name="modalDialogSortByButtonText" type="string" defValue="">
+          <description>
+            <en>Specifies sortby button text for each unsorted column in multiple sorting dialog.</en>
+            <ja>複数の並べ替えダイアログで並べ替えが解除された列ごとに並べ替えボタンのテキストを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						locale: {
+							modalDialogSortByButtonText: "Sort By"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridSorting("option", "locale").modalDialogSortByButtonText;
+
+				//	Set
+				$(".selector").igTreeGridSorting("option", "locale", { modalDialogSortByButtonText: "Sort By" });
+				 ]]></codeSamples>
+        </option>
+        <option name="sortedColumnTooltipFormat" type="string" defValue="">
+          <description>
+            <en>Custom sorted column tooltip in <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> format.</en>
+            <ja>並べ替えられた列の <![CDATA[<a href="http://jp.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> 形式のカスタム ツールチップ。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						locale: {
+							sortedColumnTooltipFormat: "Sorted ${direction}"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridSorting("option", "locale").sortedColumnTooltipFormat;
+
+				//	Set
+				$(".selector").igTreeGridSorting("option", "locale", { sortedColumnTooltipFormat: "Sorted ${direction}" });
+				 ]]></codeSamples>
+        </option>
+        <option name="unsortedColumnTooltip" type="string" defValue="">
+          <description>
+            <en>Unsorted column tooltip.</en>
+            <ja>並べ替えていない列のツールチップ。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						locale: {
+							unsortedColumnTooltip: "Sort column"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridSorting("option", "locale").unsortedColumnTooltip;
+
+				//	Set
+				$(".selector").igTreeGridSorting("option", "locale", { unsortedColumnTooltip: "Sort column" });
+				 ]]></codeSamples>
+        </option>
+      </children>
+    </option>
     <option name="modalDialogAnimationDuration" type="number" defValue="200" inherited="true">
       <description>
         <en>Specifies time of milliseconds for animation duration to show/hide modal dialog.</en>
@@ -721,10 +1078,10 @@
 				$(".selector").igTreeGridSorting("option", "modalDialogAnimationDuration", 300);
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogButtonApplyText" type="string" defValue="" inherited="true">
+    <option name="modalDialogButtonApplyText" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Specifies text of button which apply changes in modal dialog.</en>
-        <ja>モーダル ダイアログで変更を適用するボタンのテキストを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies text of button which apply changes in modal dialog.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogButtonApplyText" target="_blank">locale.modalDialogButtonApplyText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			モーダル ダイアログで変更を適用するボタンのテキストを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogButtonApplyText" target="_blank">locale.modalDialogButtonApplyText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -744,10 +1101,10 @@
 				$(".selector").igTreeGridSorting("option", "modalDialogButtonApplyText", "Apply");
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogButtonCancelText" type="string" defValue="" inherited="true">
+    <option name="modalDialogButtonCancelText" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Specifies text of button which cancels the changes in the advanced sorting modal dialog.</en>
-        <ja>モーダル ダイアログで変更をキャンセルするボタンのテキストを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies text of button which cancels the changes in the advanced sorting modal dialog.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogButtonCancelText" target="_blank">locale.modalDialogButtonCancelText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			モーダル ダイアログで変更をキャンセルするボタンのテキストを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogButtonCancelText" target="_blank">locale.modalDialogButtonCancelText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -767,10 +1124,10 @@
 				$(".selector").igTreeGridSorting("option", "modalDialogButtonCancelText", "Cancel");
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogCaptionButtonAsc" type="string" defValue="" inherited="true">
+    <option name="modalDialogCaptionButtonAsc" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Specifies caption for each ascending sorted column in multiple sorting dialog.</en>
-        <ja>複数の並べ替えダイアログで昇順に並べ替えられた各列のキャプションを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption for each ascending sorted column in multiple sorting dialog.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogCaptionButtonAsc" target="_blank">locale.modalDialogCaptionButtonAsc</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			複数の並べ替えダイアログで昇順に並べ替えられた各列のキャプションを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogCaptionButtonAsc" target="_blank">locale.modalDialogCaptionButtonAsc</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -790,10 +1147,10 @@
 				$(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonAsc", "Ascending");
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogCaptionButtonDesc" type="string" defValue="" inherited="true">
+    <option name="modalDialogCaptionButtonDesc" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Specifies caption for each descending sorted column in multiple sorting dialog.</en>
-        <ja>[複数並べ替え] ダイアログの降順に並べ替えられた項目ごとにキャプションを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption for each descending sorted column in multiple sorting dialog.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogCaptionButtonDesc" target="_blank">locale.modalDialogCaptionButtonDesc</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			[複数並べ替え] ダイアログの降順に並べ替えられた項目ごとにキャプションを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogCaptionButtonDesc" target="_blank">locale.modalDialogCaptionButtonDesc</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -813,10 +1170,10 @@
 				$(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonDesc", "Descending");
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogCaptionButtonUnsort" type="string" defValue="" inherited="true">
+    <option name="modalDialogCaptionButtonUnsort" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Specifies caption for unsort button in multiple sorting dialog.</en>
-        <ja>[複数並べ替え] ダイアログの [並べ替えなし]ボタンのキャプションを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption for unsort button in multiple sorting dialog.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogCaptionButtonUnsort" target="_blank">locale.modalDialogCaptionButtonUnsort</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			[複数並べ替え] ダイアログの [並べ替えなし]ボタンのキャプションを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogCaptionButtonUnsort" target="_blank">locale.modalDialogCaptionButtonUnsort</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -836,10 +1193,10 @@
 				$(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonUnsort", "Unsort");
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogCaptionText" type="string" defValue="" inherited="true">
+    <option name="modalDialogCaptionText" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Specifies caption text for multiple sorting dialog.</en>
-        <ja>[複数並べ替え] ダイアログのキャプションのテキストを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies caption text for multiple sorting dialog.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogCaptionText" target="_blank">locale.modalDialogCaptionText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			[複数並べ替え] ダイアログのキャプションのテキストを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogCaptionText" target="_blank">locale.modalDialogCaptionText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -894,10 +1251,10 @@
 				$(".selector").igTreeGridSorting("option", "modalDialogHeight", 300);
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogResetButtonLabel" type="string" defValue="" inherited="true">
+    <option name="modalDialogResetButtonLabel" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Specifies sortby button label for each unsorted column in multiple sorting dialog.</en>
-        <ja>複数の並べ替えダイアログで並べ替えが解除された列ごとに並べ替えボタンのラベルを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies reset button text in multiple sorting dialog.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogResetButton" target="_blank">locale.modalDialogResetButton</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			複数の並べ替えダイアログで並べ替えが解除された列ごとに並べ替えボタンのラベルを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogResetButton" target="_blank">locale.modalDialogResetButton</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -917,10 +1274,10 @@
 				$(".selector").igTreeGridSorting("option", "modalDialogResetButtonLabel", "Reset");
 			 ]]></codeSamples>
     </option>
-    <option name="modalDialogSortByButtonText" type="string" defValue="" inherited="true">
+    <option name="modalDialogSortByButtonText" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Specifies sortby button text for each unsorted column in multiple sorting dialog.</en>
-        <ja>複数の並べ替えダイアログで並べ替えが解除された列ごとに並べ替えボタンのテキストを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies sortby button text for each unsorted column in multiple sorting dialog.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogSortByButtonText" target="_blank">locale.modalDialogSortByButtonText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			複数の並べ替えダイアログで並べ替えが解除された列ごとに並べ替えボタンのテキストを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.modalDialogSortByButtonText" target="_blank">locale.modalDialogSortByButtonText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -1226,10 +1583,10 @@
 				$(".selector").igTreeGridSorting("option", "type", "remote");
 			 ]]></codeSamples>
     </option>
-    <option name="unsortedColumnTooltip" type="string" defValue="" inherited="true">
+    <option name="unsortedColumnTooltip" type="string" defValue="" inherited="true" removed="true">
       <description>
-        <en>Custom unsorted column tooltip in <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> format.</en>
-        <ja>並べ替えされていない列の <![CDATA[<a href="http://jp.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> 形式のカスタム ツールチップ。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Custom unsorted column tooltip in <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> format.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.iggridsorting#options:locale.unsortedColumnTooltip" target="_blank">locale.unsortedColumnTooltip</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			並べ替えされていない列の <![CDATA[<a href="http://jp.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> 形式のカスタム ツールチップ。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridsorting#options:locale.unsortedColumnTooltip" target="_blank">locale.unsortedColumnTooltip</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -1541,8 +1898,8 @@
                 <link>http://api.jquery.com/Types/#Array</link>
               </eventType>
               <description>
-                <en>Gets the array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier.</en>
-                <ja>並べ替える列の配列を取得します。配列はオブジェクトおよび並べ替えの順序を含みます。順序は Asc または Desc です。オブジェクトは columnIdentifier です。</ja>
+                <en>Gets the array of columns which should be sorted - array of objects of sort order - Asc/Desc and column key.</en>
+                <ja>並べ替える列の配列を取得します。配列はオブジェクトおよび並べ替えの順序を含みます。順序は Asc または Desc です。オブジェクトは列キーです。</ja>
               </description>
             </argument>
           </arguments>
@@ -1561,7 +1918,7 @@
 					// Get a reference to the modal dialog element. This is a jQuery object.
 					ui.modalDialogElement;
 
-					// Get array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier
+					// Get array of columns which should be sorted - array of objects of sort order - Asc/Desc and column key
 					ui.columnsToSort;
 				});
 
@@ -2722,6 +3079,16 @@
     </class>
   </classes>
   <methods>
+    <method name="changeLocale">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="clearSorting" inherited="true">
       <description>
         <en>Removes current sorting(for all sorted columns) and updates the UI.</en>
@@ -2818,12 +3185,16 @@
     </method>
     <method name="sortMultiple" inherited="true">
       <description>
-        <en>Sorts the data in grid columns and updates the UI.\.</en>
-        <ja>グリッド列を並べ替え、UI を更新します。</ja>
+        <en>Sorts the data in grid columns and updates the UI. It accepts optional argument - array of sorting expressions. If passed then sorts the data and sets sorting expressions of the data source. If not passed uses current sorting expressions of the data source.</en>
+        <ja>グリッド列のデータを並べ替え、UI を更新します。並べ替え式の配列であるオプションの引数を受け付けます。渡された場合、データを並べ替え、データ ソースの並べ替え式を設定します。渡されない場合、データ ソースの現在並べ替え式を使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").igTreeGridSorting("sortMultiple");
 			 ]]></codeSamples>
+      <param name="exprs" type="array" optional="true">
+        <en>			array of sorting expressions. If not set then the method uses expressions defined in sorting settings of the data source.</en>
+        <ja>並べ替え式の配列。設定されない場合、メソッドはデータ ソースの並べ替え設定に定義される式を使用します。</ja>
+      </param>
     </method>
     <method name="unsortColumn" inherited="true">
       <description>

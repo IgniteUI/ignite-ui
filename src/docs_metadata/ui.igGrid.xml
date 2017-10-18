@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGrid" version="17.2.20172.23">
+<widget name="ui.igGrid" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -173,6 +173,7 @@
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.shared.js</dependency>
     <dependency>infragistics.templating.js</dependency>
     <dependency>infragistics.util.js</dependency>
@@ -1525,6 +1526,42 @@
 				var jsonpRequest = $(".selector").igGrid("option", "jsonpRequest");
 			 ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igGrid({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igGrid("option", "language");
+
+				// Set
+				$(".selector").igGrid("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igGrid({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igGrid("option", "locale");
+
+				// Set
+				$(".selector").igGrid("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
     <option name="localSchemaTransform" type="bool" defValue="true">
       <description>
         <en>If this option is set to false, the data to which the grid is bound will be used "as is" with no additional transformations based on <![CDATA[<a href="ui.iggrid#options:columns" target="_blank">columns</a>]]> defined. Otherwise only the subset of data properties used in the <![CDATA[<a href="ui.iggrid#options:columns" target="_blank">columns</a>]]> defined will be extracted in a new object and used.</en>
@@ -1569,6 +1606,24 @@
 
 				//Get
 				var key = $(".selector").igGrid("option", "primaryKey");
+			 ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igGrid("option", "regional");
+				// Set
+				$(".selector").igGrid("option", "regional", "ja");
 			 ]]></codeSamples>
     </option>
     <option name="renderCheckboxes" type="bool" defValue="false">
@@ -3906,6 +3961,10 @@
       <en>Class appplied to the hidden DIV container used for measurement of width of auto resizable columns.</en>
       <ja>自動サイズ変更可能な列の測定で使用される非表示 DIV コンテナーに適用されるクラス。</ja>
     </class>
+	<class name="gridScrollbarsWrapper" value="iggrid-scrollbars-wrapper">
+      <en>Class applied to the element, that wraps the igScroll scrollbars on touch environment.</en>
+      <ja>タッチが有効な環境で igScroll スクロールバーをラップする要素に適用されるクラス。</ja>
+    </class>
     <class name="gridScrollDivClass" value="ui-iggrid-scrolldiv ui-widget-content">
       <en>Classes applied to the scrolling div container when width and height are defined and scrollbars is 'true'.</en>
       <ja>幅と高さが定義されていてスクロールバーが True のときにスクロール div コンテナーに適用されるクラス。</ja>
@@ -3939,14 +3998,12 @@
       <ja>コミット前にグリッドの変更された行に適用されるクラス。</ja>
     </class>
     <class name="mrlGridHeaderTableClass" value="ui-iggrid-headertable-mrl">
-      <en>
-      </en>
-      <ja />
+      <en>When Multi-Row-Layout is enabled, this class is applied to the table that holds the Multi-Row-Layout header.</en>
+      <ja>複数行レイアウトが有効な場合、このクラスは、複数行レイアウト ヘッダーを持つテーブルに適用されます。</ja>
     </class>
     <class name="mrlGridTableClass" value="ui-iggrid-table-mrl ui-widget-content">
-      <en>
-      </en>
-      <ja />
+      <en>Class applied to the grid TABLE when Multi-Row-Layout is used.</en>
+      <ja>複数行レイアウトが使用される場合にグリッドの TABLE 要素に適用されるクラス。</ja>
     </class>
     <class name="recordAltClass" value="ui-ig-altrecord ui-iggrid-altrecord">
       <en>Classes applied on alternate records.</en>
@@ -4098,6 +4155,53 @@
         <en>				The cell for (rowId, columnKey).</en>
         <ja> (rowId, columnKey) のセル。</ja>
       </returns>
+    </method>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="changeRegional">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="children">
       <description>

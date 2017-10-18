@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igShapeChart" version="17.2.20172.23">
+<widget name="ui.igShapeChart" version="17.2.20172.36">
   <overview>
     <en>
       <description>
@@ -43,16 +43,32 @@
     <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.datachart_core.js</dependency>
     <dependency>infragistics.datachart_categorycore.js</dependency>
+	<dependency>infragistics.datachart_extendedaxes.js</dependency>
     <dependency>infragistics.dvcommonwidget.js</dependency>
     <dependency>infragistics.ui.basechart.js</dependency>
-    <dependency>infragistics.datachart_category.js</dependency>
+    <dependency>infragistics.datachart_scatter.js</dependency>
+    <dependency>infragistics.datachart_shape.js</dependency>
     <dependency>infragistics.shapechart.js</dependency>
   </dependencies>
   <options>
+    <option name="alignsGridLinesToPixels" type="bool" defValue="true">
+      <description>
+        <en>Gets or sets a value indicating whether grid and tick lines are aligned to device pixels.</en>
+        <ja>グリッドと目盛線がデバイス ピクセルに調整されるかどうかを示す値を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="bottomMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the bottom margin around the chart content.</en>
 		<ja>チャート コンテンツの周りの下マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="brushes" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the palette of brushes to use for coloring the chart series.<![CDATA[<br/>]]>	The value provided should be an array of CSS color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <ja>チャート シリーズの色設定に使用するブラシのパレットを取得または設定します。<![CDATA[<br/>]]>	提供された値は、CSS 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -126,6 +142,17 @@
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="createWrappedTooltip" type="object" defValue="null">
+      <description>
+        <en>Gets or sets a function for creating wrapped tooltip.</en>
+        <ja>ラップされたツールチップを作成するための関数を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="databaseSource" type="string" defValue="null">
+      <description>
+        <en>String The database source URI.</en>
+        <ja>文字列、データベース ソース URI</ja>
+      </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="dataSource" type="object" defValue="null" inherited="true">
@@ -149,10 +176,45 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+	<option name="excludedProperties" type="object" defValue="null">
+      <description>
+        <en>Gets or sets a set of property paths that should be excluded from consideration by the category chart.</en>
+        <ja>カテゴリ チャートから除外されるプロパティ パスのセットを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="height" type="number" defValue="null" inherited="true">
       <description>
         <en>The height of the chart.</en>
 		<ja>チャートの高さ。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="includedProperties" type="object" defValue="null">
+      <description>
+        <en>Gets or sets a set of property paths that should be included for consideration by the category chart, leaving the remainder excluded. If null, all properties will be considered.</en>
+        <ja>カテゴリ チャートに含まれる (その他のパスは除外) プロパティ パスのセットを取得または設定します。null の場合、すべてのプロパティが含まれます。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="isHorizontalZoomEnabled" type="bool" defValue="false">
+      <description>
+        <en>Gets or sets whether the chart can be horizontally zoomed through user interactions.</en>
+        <ja>チャートがユーザー操作により水平方向にズーム可能かどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="isVerticalZoomEnabled" type="bool" defValue="false">
+      <description>
+        <en>Gets or sets whether the chart can be vertically zoomed through user interactions.</en>
+        <ja>チャートがユーザー操作により垂直方向にズーム可能かどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="itemsSource" type="object" defValue="null">
+      <description>
+        <en>Gets or sets a collection of data items used to generate the chart.<![CDATA[<br/>]]>	The ItemsSource of this chart can be a list of objects containing one or more numeric properties.  <![CDATA[<br/>]]>	Additionally, if the objects in the list implement the IEnumerable interface, <![CDATA[<br/>]]>	the Chart will attempt to delve into the sub-collections when reading through the data source. <![CDATA[<br/>]]>	Databinding can be further configured by attributing the data item classes <![CDATA[<br/>]]>	with the DataSeriesMemberIntentAttribute.</en>
+        <ja>チャートを生成するために使用されるデータ項目のコレクションを取得または設定します。<![CDATA[<br/>]]>	このチャートの ItemsSource が数値プロパティを 1 つ以上含むオブジェクトのリストに設定できます。  <![CDATA[<br/>]]>	また、リストのオブジェクトが IEnumerable インターフェイスを実装する場合、チャートは、データソースを読み込むときにサブコレクションも使用します。 <![CDATA[<br/>]]>	データ項目クラスに DataSeriesMemberIntentAttribute 属性を追加すると、データ バインディングを構成できます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -163,10 +225,98 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+	<option name="legend" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the legend to connect this chart to.<![CDATA[<br/>]]>	When the legend property is set, the chart will use it to display information about its series.  Legends can be shared by multiple chart controls.</en>
+        <ja>このチャートに接続する凡例を取得または設定します。<![CDATA[<br/>]]>	legend プロパティが設定される場合、チャートは凡例を使用してシリーズについての情報を表示します。凡例は複数のチャート コントロールに共有できます。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="markerBrushes" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the palette of brushes used for rendering fill area of data point markers.<![CDATA[<br/>]]>	This property applies only to these chart types: point, line, spline, bubble, and polygon<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <ja>データ ポイント マーカーの塗りつぶし領域を描画するために使用されるブラシのパレットを取得または設定します。<![CDATA[<br/>]]>	このプロパティはポイント、折れ線、スプライン、バブル、およびポリゴンのチャート型のみに提供します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="markerCollision" type="enumeration" defValue="none">
+      <choices>
+        <choice name="none" type="string">
+          <description>
+            <en>Collision avoidance is disabled.</en>
+            <ja>接触回避機能が無効です。</ja>
+          </description>
+        </choice>
+        <choice name="omit" type="string">
+          <description>
+            <en>Items colliding with other items will be hidden from view.</en>
+            <ja>他の項目と接触する項目はビューから非表示になります。</ja>
+          </description>
+        </choice>
+        <choice name="fade" type="string">
+          <description>
+            <en>Items colliding with other items will be partially hidden from view by reducing their opacity.</en>
+            <ja>他の項目と衝突する項目は不透明度が低下してビューから部分的に非表示になります。</ja>
+          </description>
+        </choice>
+        <choice name="omitAndShift" type="string">
+          <description>
+            <en>Items colliding with other items will be either hidden from view or moved to new positions.</en>
+            <ja>他の項目と衝突する項目はビューから非表示になるか、新しい位置に移動します。</ja>
+          </description>
+        </choice>
+        <choice name="fadeAndShift" type="string">
+          <description>
+            <en>Items colliding with other items will be either partially hidden from view by reducing their opacity, or moved to new positions, or a combination of both.</en>
+            <ja>他の項目と衝突する項目は不透明度が低下してビューから部分的に非表示になるか、新しい位置に移動するか、その両方を組み合わせた挙動をします。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets collision avoidance between markers on series that support this behaviour.</en>
+        <ja>この動作をサポートするシリーズでマーカーの接触回避動作を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="markerMaxCount" type="number" defValue="400">
+      <description>
+        <en>Gets or sets the maximum number of markers displyed in the plot area of the chart.</en>
+        <ja>チャートのプロット エリアに表示されるマーカーの最大数を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="markerOutlines" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the palette of brushes used for rendering outlines of data point markers.<![CDATA[<br/>]]>	This property applies only to these chart types: point, line, spline, bubble, and polygon<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <ja>データ ポイント マーカーのアウトラインのを描画するために使用されるブラシのパレットを取得または設定します。<![CDATA[<br/>]]>	このプロパティはポイント、折れ線、スプライン、バブル、およびポリゴンのチャート型のみに提供します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="markerTypes" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the marker shapes used for indicating location of data points in this chart.<![CDATA[<br/>]]>	This property applies only to these chart types: point, line, spline, bubble, and polygon.</en>
+        <ja>このチャートでデータ ポイントの位置を示すマーカー図形を取得または設定します。<![CDATA[<br/>]]>	このプロパティはポイント、折れ線、スプライン、バブル、およびポリゴンのチャート型のみに適用できます。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="maxRecCount" type="number" defValue="0" inherited="true">
       <description>
         <en>Gets sets maximum number of displayed records in chart.</en>
 		<ja>チャートに表示されるレコードの最大数を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="outlines" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the palette of brushes to use for outlines on the chart series.<![CDATA[<br/>]]>	The value provided should be an array of CSS color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <ja>チャート シリーズのアウトラインに使用するブラシのパレットを取得または設定します。<![CDATA[<br/>]]>	提供された値は、CSS 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="resolution" type="number" defValue="1">
+      <description>
+        <en>Gets or sets the rendering resolution for all series in this chart.<![CDATA[<br/>]]>	Where n = Resolution, for every n horizontal pixels, combine all items into a single datapoint.  When Resolution = 0, all datapoints will be rendered as graphical objects.  Charts with a higher resolution will have faster performance.</en>
+        <ja>このチャートのすべてのシリーズの描画解像度を取得または設定します。<![CDATA[<br/>]]>	n = 解像度で、各 n 水平ピクセルのすべての項目を単一のデータポイントに結合します。解像度 = 0 の場合、すべてのデータポイントがグラフィッカル オブジェクトとして描画されます。チャートの解像度が高くなるとパフォーマンスが向上します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -188,6 +338,53 @@
       <description>
         <en>Gets or sets the right margin of the chart content.</en>
 		<ja>チャート コンテンツの右マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="shapeDataSource" type="string" defValue="null">
+      <description>
+        <en>The triangulated file source URI or an instance of $.ig.ShapeDataSource.</en>
+        <ja>三通貨換算されたファイル ソース URI または $.ig.ShapeDataSource のインスタンス。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="subtitle" type="string" defValue="null">
+      <description>
+        <en>Gets or sets text to display below the Title, above the plot area.</en>
+        <ja>タイトルの下でプロット エリアの上に表示するテキストを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="subtitleAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="left" type="string">
+          <description>
+            <en>Align the item to the left.</en>
+            <ja>項目を左揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>Center the item.</en>
+            <ja>項目を中央揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="right" type="string">
+          <description>
+            <en>Align the item to the right.</en>
+            <ja>項目を右揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+            <en>Stretch the item to the full width.</en>
+            <ja>項目を全幅にストレッチします。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets horizontal alignment which determines the subtitle position, relative to the left and right edges of the control.</en>
+        <ja>コントロールの左右端に相対するサブタイトルの配置を決定する水平配置を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -230,6 +427,53 @@
       <description>
         <en>Gets or sets the top margin of chart subtitle.</en>
 		<ja>チャート サブタイトルの上マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="thickness" type="number" defValue="1">
+      <description>
+        <en>Gets or sets the thickness for all series in this chart. Depending on the ChartType, this can be the main brush used, or just the outline.</en>
+        <ja>このチャートのすべてのシリーズの太さを取得または設定します。ChartType に基づいて、これは使用されるメイン ブラシ、またはアウトラインのみです。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="title" type="string" defValue="null">
+      <description>
+        <en>Gets or sets text to display above the plot area.</en>
+        <ja>プロット エリアの上に表示するテキストを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="titleAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="left" type="string">
+          <description>
+            <en>Align the item to the left.</en>
+            <ja>項目を左揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>Center the item.</en>
+            <ja>項目を中央揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="right" type="string">
+          <description>
+            <en>Align the item to the right.</en>
+            <ja>項目を右揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+            <en>Stretch the item to the full width.</en>
+            <ja>項目を全幅にストレッチします。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets horizontal alignment which determines the title position, relative to the left and right edges of the control.</en>
+        <ja>コントロールの左右端に相対するタイトルの配置を決定する水平配置を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -282,7 +526,11 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="tooltipTemplates" type="object" defValue="null">
+	<option name="tooltipTemplates" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the names of tooltip templates.</en>
+        <ja>ツールチップ テンプレートの名前を取得または設定します。</ja>
+      </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="topMargin" type="number" defValue="0">
@@ -306,13 +554,159 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+    <option name="trendLineBrushes" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the palette of brushes to used for coloring trend lines in this chart.<![CDATA[<br/>]]>	The value provided should be an array of CSS color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <ja>このチャートでトレンドラインの色に使用されるブラシのパレットを取得または設定します。<![CDATA[<br/>]]>	提供された値は、CSS 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="trendLineThickness" type="number" defValue="1.5">
+      <description>
+        <en>Gets or sets the thickness of the trend lines in this chart.<![CDATA[<br/>]]>	This property applies only to these chart types: point, line, spline, and bubble.</en>
+        <ja>このチャートのトレンドラインの太さを取得または設定します。<![CDATA[<br/>]]>	このプロパティはポイント、折れ線、スプライン、およびバブルのチャート型のみに適用できます。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="trendLineType" type="enumeration" defValue="none">
+      <choices>
+        <choice name="none" type="string">
+          <description>
+            <en>No trend line will be displayed.</en>
+            <ja>トレンド ラインは表示されません。</ja>
+          </description>
+        </choice>
+        <choice name="linearFit" type="string">
+          <description>
+            <en>Linear fit.</en>
+            <ja>リニア フィット。</ja>
+          </description>
+        </choice>
+        <choice name="quadraticFit" type="string">
+          <description>
+            <en>Quadratic polynomial fit.</en>
+            <ja>二次多項式フィット。</ja>
+          </description>
+        </choice>
+        <choice name="cubicFit" type="string">
+          <description>
+            <en>Cubic polynomial fit.</en>
+            <ja>三次多項式フィット</ja>
+          </description>
+        </choice>
+        <choice name="quarticFit" type="string">
+          <description>
+            <en>Quartic polynomial fit.</en>
+            <ja>四次多項式フィット。</ja>
+          </description>
+        </choice>
+        <choice name="quinticFit" type="string">
+          <description>
+            <en>Quintic polynomial fit.</en>
+            <ja>五次多項式フィット。</ja>
+          </description>
+        </choice>
+        <choice name="logarithmicFit" type="string">
+          <description>
+            <en>Logarithmic fit.</en>
+            <ja>対数フィット。</ja>
+          </description>
+        </choice>
+        <choice name="exponentialFit" type="string">
+          <description>
+            <en>Exponential fit.</en>
+            <ja>指数フィット。</ja>
+          </description>
+        </choice>
+        <choice name="powerLawFit" type="string">
+          <description>
+            <en>Powerlaw fit.</en>
+            <ja>ベキ法則フィット。</ja>
+          </description>
+        </choice>
+        <choice name="simpleAverage" type="string">
+          <description>
+            <en>Simple moving average.</en>
+            <ja>シンプルな移動平均。</ja>
+          </description>
+        </choice>
+        <choice name="exponentialAverage" type="string">
+          <description>
+            <en>Exponential moving average.</en>
+            <ja>指数移動平均。</ja>
+          </description>
+        </choice>
+        <choice name="modifiedAverage" type="string">
+          <description>
+            <en>Modified moving average.</en>
+            <ja>変更済み移動平均。</ja>
+          </description>
+        </choice>
+        <choice name="cumulativeAverage" type="string">
+          <description>
+            <en>Cumulative moving average.</en>
+            <ja>累積移動平均。</ja>
+          </description>
+        </choice>
+        <choice name="weightedAverage" type="string">
+          <description>
+            <en>Weighted moving average.</en>
+            <ja>ウェイト移動平均。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the formula used for calculating trend lines in this chart.	This property applies only to these chart types: point, line, spline, and bubble.</en>
+        <ja>このチャートでトレンドラインを計算するために使用される数式を取得または設定します。このプロパティはポイント、折れ線、スプライン、およびバブルのチャート型のみに適用できます。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="triangulationDataSource" type="string" defValue="null">
+      <description>
+        <en>The triangulated file source URI or an instance of $.ig.TriangulationDataSource.</en>
+        <ja>三通貨換算されたファイル ソース URI または $.ig.TriangulationDataSource のインスタンス。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="unknownValuePlotting" type="enumeration" defValue="null">
+      <choices>
+        <choice name="linearInterpolate" type="string">
+          <description>
+            <en>Plot the unknown value as the midpoint between surrounding known values using linear interpolation.</en>
+            <ja>線形補間を使用すると、不明な値を囲む定義した値の中にプロットします。</ja>
+          </description>
+        </choice>
+        <choice name="dontPlot" type="string">
+          <description>
+            <en>Do not plot the unknown value on the chart.</en>
+            <ja>チャートに不明な値をプロットしません。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the behavior that determines how unknown values will be plotted on the chart.	Null and Double.NaN are two examples of unknown values.</en>
+        <ja>不明な値がチャートにプロットされる方法を決定する動作を取得または設定します。Null および Double.NaN は不明な値の 2 つの例です。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="widget" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the widget of this control.</en>
+        <ja>このコントロールのウィジェットを取得または設定します。</ja>
+      </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="width" type="number" defValue="null" inherited="true">
       <description>
         <en>The width of the chart.</en>
 		<ja>チャートの幅。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="windowRect" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the rectangle representing the current scroll and zoom state of the chart.<![CDATA[<br/>]]>	WindowRect is expressed as a Rectangle with coordinates and sizes between 0 and 1.<![CDATA[<br/>]]>	The provided object should have numeric properties called left, top, width and height.</en>
+        <ja>チャートの現在スクロールおよびズーム状態を表す矩形を取得または設定します。<![CDATA[<br/>]]>	WindowRect は、 0 ~ 1 の間の座標およびサイズの Rectangle として表現されます。<![CDATA[<br/>]]>	提供されたオブジェクトは、left、top、width および height と呼ばれる数値プロパティを持っている必要があります。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -330,10 +724,78 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+	<option name="xAxisInterval" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the frequency of displayed labels along the X-axis.<![CDATA[<br/>]]>	Gets or sets the set value is a factor that determines which labels will be hidden. For example, an interval of 2 will display every other label.</en>
+        <ja>X 軸に表示されるラベルの間隔を取得または設定します。<![CDATA[<br/>]]>	設定値が非表示になるラベルを決定するかどうかを取得または設定します。たとえば、間隔が 2 の場合は 1 つおきのラベルを表示します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisInverted" type="bool" defValue="false">
+      <description>
+        <en>Gets or sets whether to invert the direction of the X-axis by placing the first data items on the right side of the chart.</en>
+        <ja>最初のデータ項目をチャートの右側に配置して X 軸の方向を反転するかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisIsLogarithmic" type="bool" defValue="false">
+      <description>
+        <en>Gets or sets whether the X-axis will use a logarithmic scale, instead of a linear one.<![CDATA[<br/>]]>	Since log(-1) is imaginary and log(0) is undefined, it is recommended to enable this property only when the X-axis minimum is greater than zero.</en>
+        <ja>X 軸がリニア スケールの代わりに対数目盛を使用するかどうかを取得または設定します。<![CDATA[<br/>]]>log(-1) が仮想で、log(0) が undefined のため、X 軸の最小値が 0 より大きい場合のみにこのプロパティを有効にします。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabel" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the format for labels along the X-axis.</en>
+        <ja>X 軸にラベルの書式設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelAngle" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the angle of rotation for labels along the X-axis.</en>
+        <ja>X 軸にラベルの回転の角度を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="xAxisLabelBottomMargin" type="number" defValue="5">
       <description>
         <en>Gets or sets the bottom margin of labels on the X-axis.</en>
 		<ja>X 軸のラベルの下マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="xAxisLabelHorizontalAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="left" type="string">
+          <description>
+            <en>Align the item to the left.</en>
+            <ja>項目を左揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>Center the item.</en>
+            <ja>項目を中央揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="right" type="string">
+          <description>
+            <en>Align the item to the right.</en>
+            <ja>項目を右揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+            <en>Stretch the item to the full width.</en>
+            <ja>項目を全幅にストレッチします。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets Horizontal alignment of X-axis labels.</en>
+        <ja>X 軸ラベルの水平方向の配置を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -369,6 +831,205 @@
       <description>
         <en>Gets or sets the top margin of labels on the X-axis.</en>
 		<ja>X 軸のラベルの上余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="xAxisLabelVerticalAlignment" type="enumeration" defValue="top">
+      <choices>
+        <choice name="top" type="string">
+          <description>
+            <en>Align the item to the top.</en>
+            <ja>項目を上揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>Center the item.</en>
+            <ja>項目を中央揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="bottom" type="string">
+          <description>
+            <en>Align the item to the bottom.</en>
+            <ja>項目を下揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+            <en>Stretch the item to the full height.</en>
+            <ja>項目を全幅にストレッチします。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets Vertical alignment of X-axis labels.</en>
+        <ja>X 軸ラベルの垂直方向の配置を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelVisibility" type="enumeration" defValue="null">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>Display the element.</en>
+            <ja>要素を表示します。</ja>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>Do not display the element.</en>
+            <ja>要素を表示しません。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets Visibility of X-axis labels.</en>
+        <ja>X 軸ラベルの表示状態を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLogarithmBase" type="number" defValue="10">
+      <description>
+        <en>Gets or sets the base value to use in the log function when mapping the position of data items along the X-axis.<![CDATA[<br/>]]>	This property is effective only when y-axis is logarithmic.</en>
+        <ja>X 軸にデータ項目の位置をマップするときに log 関数で使用する基本値を取得または設定します。<![CDATA[<br/>]]>このプロパティは Y 軸が対数の場合のみ効果があります。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisMajorStroke" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to major gridlines along the X-axis.</en>
+        <ja>X 軸の主グリッド線に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisMajorStrokeThickness" type="number" defValue="1">
+      <description>
+        <en>Gets or sets the thickness to apply to major gridlines along the X-axis.</en>
+        <ja>X 軸の主グリッド線に適用する太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisMaximumValue" type="number" defValue="">
+      <description>
+        <en>Gets or sets the data value corresponding to the maximum value of the X-axis.</en>
+        <ja>X 軸の最大値と関連するデータ値を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisMinimumValue" type="number" defValue="">
+      <description>
+        <en>Gets or sets the data value corresponding to the minimum value of the X-axis.</en>
+        <ja>X 軸の最小値と関連するデータ値を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisMinorInterval" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the frequency of displayed minor lines along the X-axis.<![CDATA[<br/>]]>	Gets or sets the set value is a factor that determines how the minor lines will be displayed.</en>
+        <ja>X 軸に表示される副線の間隔を取得または設定します。<![CDATA[<br/>]]>	設定値によって副線の表示方法が決定されるかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisMinorStroke" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to minor gridlines along the X-axis.</en>
+        <ja>X 軸の副グリッド線に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisMinorStrokeThickness" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the thickness to apply to minor gridlines along the X-axis.</en>
+        <ja>X 軸の副グリッド線に適用する太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisStrip" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to stripes along the X-axis.</en>
+        <ja>X 軸のストライプ線に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisStroke" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to the X-axis line.</en>
+        <ja>X 軸線に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisStrokeThickness" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the thickness to apply to the X-axis line.</en>
+        <ja>X 軸線に適用する太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTickLength" type="number" defValue="5">
+      <description>
+        <en>Gets or sets the length of tickmarks along the X-axis.</en>
+        <ja>X 軸に沿った目盛の長さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTickStroke" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to tickmarks along the X-axis.</en>
+        <ja>X 軸の目盛に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTickStrokeThickness" type="number" defValue="2">
+      <description>
+        <en>Gets or sets the thickness to apply to tickmarks along the X-axis.</en>
+        <ja>X 軸の目盛に適用する太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitle" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the Text to display below the X-axis.</en>
+        <ja>X 軸の下に表示するテキストを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="left" type="string">
+          <description>
+            <en>Align the item to the left.</en>
+            <ja>項目を左揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>Center the item.</en>
+            <ja>項目を中央揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="right" type="string">
+          <description>
+            <en>Align the item to the right.</en>
+            <ja>項目を右揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+            <en>Stretch the item to the full width.</en>
+            <ja>項目を全幅にストレッチします。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets Horizontal alignment of the X-axis title.</en>
+        <ja>X 軸タイトルの水平方向の配置を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleAngle" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the angle of rotation for the X-axis title.</en>
+        <ja>X 軸タイトルの回転の角度を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -435,10 +1096,78 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+	<option name="yAxisInterval" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the distance between each label and grid line along the Y-axis.</en>
+        <ja>Y 軸に各ラベルおよびグリッド線の間の距離を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisInverted" type="bool" defValue="false">
+      <description>
+        <en>Gets or sets whether to invert the direction of the Y-axis by placing the minimum numeric value at the top of the chart.</en>
+        <ja>最小の数値をチャートの上側に配置して Y 軸の方向を反転するかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisIsLogarithmic" type="bool" defValue="false">
+      <description>
+        <en>Gets or sets whether the Y-axis should use a logarithmic scale instead of a linear one.<![CDATA[<br/>]]>	Since log(-1) is imaginary and log(0) is undefined, it is recommended to enable this property only when the Y-axis minimum is greater than zero.</en>
+        <ja>Y 軸がリニア スケールの代わりに対数目盛を使用するかどうかを取得または設定します。<![CDATA[<br/>]]>	log(-1) が仮想で、log(0) が undefined のため、Y 軸の最小値が 0 より大きい場合のみにこのプロパティを有効にします。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabel" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the format for labels along the Y-axis.</en>
+        <ja>Y 軸にラベルの書式設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelAngle" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the angle of rotation for labels along the Y-axis.</en>
+        <ja>Y 軸にラベルの回転の角度を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="yAxisLabelBottomMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the bottom margin of labels on the Y-axis.</en>
 		<ja>Y 軸のラベルの下マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="yAxisLabelHorizontalAlignment" type="enumeration" defValue="right">
+      <choices>
+        <choice name="left" type="string">
+          <description>
+            <en>Align the item to the left.</en>
+            <ja>項目を左揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>Center the item.</en>
+            <ja>項目を中央揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="right" type="string">
+          <description>
+            <en>Align the item to the right.</en>
+            <ja>項目を右揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+            <en>Stretch the item to the full width.</en>
+            <ja>項目を全幅にストレッチします。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets Horizontal alignment of Y-axis labels.</en>
+        <ja>Y 軸ラベルの水平方向の配置を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -477,6 +1206,81 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+	<option name="yAxisLabelVerticalAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="top" type="string">
+          <description>
+            <en>Align the item to the top.</en>
+            <ja>項目を上揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>Center the item.</en>
+            <ja>項目を中央揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="bottom" type="string">
+          <description>
+            <en>Align the item to the bottom.</en>
+            <ja>項目を下揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+            <en>Stretch the item to the full height.</en>
+            <ja>項目を全幅にストレッチします。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets Vertical alignment of Y-axis labels.</en>
+        <ja>Y 軸ラベルの垂直方向の配置を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelVisibility" type="enumeration" defValue="null">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>Display the element.</en>
+            <ja>要素を表示します。</ja>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>Do not display the element.</en>
+            <ja>要素を表示しません。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets Visibility of Y-axis labels.</en>
+        <ja>Y 軸ラベルの表示状態を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLogarithmBase" type="number" defValue="10">
+      <description>
+        <en>Gets or sets the base value to use in the log function when mapping the position of data items along the Y-axis.<![CDATA[<br/>]]>	This property is effective only when YAxisIsLogarithmic is true.</en>
+        <ja>Y 軸にデータ項目の位置をマップするときに log 関数で使用する基本値を取得または設定します。<![CDATA[<br/>]]>	このプロパティは YAxisIsLogarithmic が True の場合のみ効果があります。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisMajorStroke" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to major gridlines along the Y-axis.</en>
+        <ja>Y 軸の主グリッド線に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisMajorStrokeThickness" type="number" defValue="1">
+      <description>
+        <en>Gets or sets the thickness to apply to major gridlines along the Y-axis.</en>
+        <ja>Y 軸の主グリッド線に適用する太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="yAxisMaximumValue" type="number" defValue="">
       <description>
         <en>Gets or sets the data value corresponding to the maximum value of the Y-axis.</en>
@@ -488,6 +1292,116 @@
       <description>
         <en>Gets or sets the data value corresponding to the minimum value of the Y-axis.</en>
 		<ja>Y 軸の最小値と関連するデータ値を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="yAxisMinorInterval" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the frequency of displayed minor lines along the Y-axis.</en>
+        <ja>Y 軸に表示される副線の間隔を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisMinorStroke" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to minor gridlines along the Y-axis.</en>
+        <ja>Y 軸の副グリッド線に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisMinorStrokeThickness" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the thickness to apply to minor gridlines along the Y-axis.</en>
+        <ja>Y 軸の副グリッド線に適用する太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisStrip" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to stripes along the Y-axis.</en>
+        <ja>Y 軸のストライプ線に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisStroke" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to the Y-axis line.</en>
+        <ja>Y 軸線に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisStrokeThickness" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the thickness to apply to the Y-axis line.</en>
+        <ja>Y 軸線に適用する太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTickLength" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the length of tickmarks along the Y-axis.</en>
+        <ja>Y 軸に沿った目盛の長さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTickStroke" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to tickmarks along the Y-axis.</en>
+        <ja>Y 軸の目盛に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTickStrokeThickness" type="number" defValue="2">
+      <description>
+        <en>Gets or sets the thickness to apply to tickmarks along the Y-axis.</en>
+        <ja>Y 軸の目盛に適用する太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitle" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the Text to display to the left of the Y-axis.</en>
+        <ja>Y 軸の左に表示するテキストを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="top" type="string">
+          <description>
+            <en>Align the item to the top.</en>
+            <ja>項目を上揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>Center the item.</en>
+            <ja>項目を中央揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="bottom" type="string">
+          <description>
+            <en>Align the item to the bottom.</en>
+            <ja>項目を下揃えにします。</ja>
+          </description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+            <en>Stretch the item to the full height.</en>
+            <ja>項目を全幅にストレッチします。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets Vertical alignment of the Y-axis title.</en>
+        <ja>Y 軸タイトルの垂直方向の配置を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleAngle" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the angle of rotation for the Y-axis title.</en>
+        <ja>Y 軸タイトルの回転の角度を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -560,6 +1474,27 @@
       <description>
         <en>Event which is raised before tooltip is hidden.<![CDATA[<br/>]]>				Return false in order to cancel hiding and keep tooltip visible.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</en>
 		<ja>ツールチップが非表示になる前に発生されるイベント。<![CDATA[<br/>]]>				ツールチップの非表示をキャンセルして表示するために false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				項目への参照を取得するために ui.item を使用します。<![CDATA[<br/>]]>				前回の updateTooltip イベントの更新またはツールチップから ui.element 値を表す jquery オブジェクトへの参照を取得するために ui.element を使用します。カスタム要素で置き換えられるメンバーの値。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+	<event name="propertyChanged" cancel="false">
+      <description>
+        <en>Event raised when a property value is changed on this chart.</en>
+        <ja>プロパティ値がこのチャートで変更される時に発生されるイベント。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="seriesAdded" cancel="false">
+      <description>
+        <en>Event raised when a series is initialized and added to this chart.</en>
+        <ja>シリーズが初期化し、このチャートに追加されたときに発生するイベント。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="seriesRemoved" cancel="false">
+      <description>
+        <en>Event raised when a series is removed from this chart.</en>
+        <ja>このチャートからシリーズが削除されたときに発生するイベント。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>

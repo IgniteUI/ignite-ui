@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTreeGrid" version="17.2.20172.23">
+<widget name="ui.igTreeGrid" version="17.2.20172.36">
   <overview>
     <en>
       <description><![CDATA[
@@ -472,10 +472,10 @@
 				$(".selector").igTreeGrid("option", "childDataKey", "Sales Data");
 			 ]]></codeSamples>
     </option>
-    <option name="collapseTooltipText" type="string" defValue="">
+    <option name="collapseTooltipText" type="string" defValue="null" removed="true">
       <description>
-        <en>Specifies the collapse indicator tooltip text.</en>
-        <ja>縮小インジケーター ツールチップ テキストを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the collapse indicator tooltip text.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igtreegrid#options:locale.collapseTooltipText" target="_blank">locale.collapseTooltipText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			縮小インジケーター ツールチップ テキストを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igtreegrid#options:locale.collapseTooltipText" target="_blank">locale.collapseTooltipText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1560,10 +1560,10 @@
 				$(".selector").igTreeGrid("option", "enableUTCDates", true);
 			 ]]></codeSamples>
     </option>
-    <option name="expandTooltipText" type="string" defValue="">
+    <option name="expandTooltipText" type="string" defValue="null" removed="true">
       <description>
-        <en>Specifies the expansion indicator tooltip text.</en>
-        <ja>展開インジケーター ツールチップ テキストを指定します。</ja>
+        <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies the expansion indicator tooltip text.<![CDATA[<br/>]]>			Use option <![CDATA[<a href="ui.igtreegrid#options:locale.expandTooltipText" target="_blank">locale.expandTooltipText</a>]]>.</en>
+        <ja>このオプションは 2017.2 バージョン以降サポートされません。<![CDATA[<br/>]]>			展開インジケーター ツールチップ テキストを指定します。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.igtreegrid#options:locale.expandTooltipText" target="_blank">locale.expandTooltipText</a>]]> オプションを使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1700,7 +1700,9 @@
 				var foreignKey = $(".selector").igTreeGrid("option", "foreignKey");
 			 ]]></codeSamples>
     </option>
-    <option name="foreignKeyRootValue" type="number" defValue="-1">
+    <option name="foreignKeyRootValue" type="enumeration" defValue="-1">
+      <choices>
+      </choices>
       <description>
         <en>Specifies the foreign key value in the data source to treat as the root level once the grid is data bound. Defaults to -1 (which includes the entire data source).</en>
         <ja>グリッドがデータ バインドされた後、ルート レベルとして使用するデータ ソースの外部キー値を指定します。デフォルト値は -1 (データ ソースをすべて含む) です。</ja>
@@ -1810,6 +1812,52 @@
 				//Get
 				var jsonpRequest = $(".selector").igTreeGrid("option", "jsonpRequest");
 			 ]]></codeSamples>
+    </option>
+	<option name="locale" type="object" defValue="{}">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="collapseTooltipText" type="string" defValue="">
+          <description>
+            <en>Specifies the collapse indicator tooltip text.</en>
+            <ja>縮小インジケーター ツールチップ テキストを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						locale: {
+							collapseTooltip : "Click here to collapse the row"
+						}
+					});
+
+					//Get
+					var collapseTooltip = $(".selector").igTreeGrid("option", "locale").collapseTooltipText;
+				 ]]></codeSamples>
+        </option>
+        <option name="expandTooltipText" type="string" defValue="">
+          <description>
+            <en>Specifies the expansion indicator tooltip text.</en>
+            <ja>展開インジケーター ツールチップ テキストを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						locale: {
+							expandTooltipText : "Click here to expand the row"
+						}
+					});
+
+					//Get
+					var collapseTooltip = $(".selector").igTreeGrid("option", "locale").expandTooltipText;
+				 ]]></codeSamples>
+        </option>
+      </children>
     </option>
     <option name="localSchemaTransform" type="bool" defValue="true" inherited="true">
       <description>
@@ -4691,6 +4739,10 @@
       <en>Class appplied to the hidden DIV container used for measurement of width of auto resizable columns.</en>
       <ja>自動サイズ変更可能な列の測定で使用される非表示 DIV コンテナーに適用されるクラス。</ja>
     </class>
+	<class name="gridScrollbarsWrapper" value="iggrid-scrollbars-wrapper">
+      <en>Class applied to the element, that wraps the igScroll scrollbars on touch environment.</en>
+      <ja>タッチが有効な環境で igScroll スクロールバーをラップする要素に適用されるクラス。</ja>
+    </class>
     <class name="gridScrollDivClass" value="ui-iggrid-scrolldiv ui-widget-content">
       <en>Classes applied to the scrolling div container when width and height are defined and scrollbars is 'true'.</en>
       <ja>幅と高さが定義されていてスクロールバーが True のときにスクロール div コンテナーに適用されるクラス。</ja>
@@ -4724,14 +4776,12 @@
       <ja>コミット前にグリッドの変更された行に適用されるクラス。</ja>
     </class>
     <class name="mrlGridHeaderTableClass" value="ui-iggrid-headertable-mrl">
-      <en>
-      </en>
-      <ja />
+      <en>When Multi-Row-Layout is enabled, this class is applied to the table that holds the Multi-Row-Layout header.</en>
+      <ja>複数行レイアウトが有効な場合、このクラスは、複数行レイアウト ヘッダーを持つテーブルに適用されます。</ja>
     </class>
     <class name="mrlGridTableClass" value="ui-iggrid-table-mrl ui-widget-content">
-      <en>
-      </en>
-      <ja />
+      <en>Class applied to the grid TABLE when Multi-Row-Layout is used.</en>
+      <ja>複数行レイアウトが使用される場合にグリッドの TABLE 要素に適用されるクラス。</ja>
     </class>
     <class name="recordAltClass" value="ui-ig-altrecord ui-iggrid-altrecord">
       <en>Classes applied on alternate records.</en>
@@ -4887,6 +4937,16 @@
         <en>				The cell for (rowId, columnKey).</en>
         <ja>				(rowId, columnKey) のセル。</ja>
       </returns>
+    </method>
+	<method name="changeRegional" inherited="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="children" inherited="true">
       <description>

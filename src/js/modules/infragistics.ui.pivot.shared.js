@@ -417,7 +417,7 @@
 
 			metadataElementMarkup = "<li ";
 			if (this._isInstance(item, "MeasureList") && item.caption() === null) {
-				item.caption(this._getLocaleValue("measureList"));
+				item.caption($.ig.util.getLocaleValue("PivotShared", "measureList"));
 			} else {
 				metadataElementMarkup += "data-name='" + item.uniqueName() + "' ";
 			}
@@ -995,7 +995,7 @@
 				if (!options.disableMeasuresDropArea && closestDropArea !== "measures" &&
 						customValidation("measures")) {
 					$("<li><span class='ui-icon ui-icon-pivot-measures'></span>" +
-							this._getLocaleValue("addToMeasures") + "</li>")
+							$.ig.util.getLocaleValue("PivotShared", "addToMeasures") + "</li>")
 						.appendTo(menu).click(function () {
 						if ($this._isInstance(metadataItem, "Kpi")) {
 							item = $this._addingKpiMetadataItems($this._ds,
@@ -1024,7 +1024,7 @@
 				if (!options.disableColumnsDropArea && closestDropArea !== "columns" &&
 						customValidation("columns")) {
 					$("<li><span class='ui-icon ui-icon-pivot-clumns'></span>" +
-							this._getLocaleValue("addToColumns") + "</li>")
+							$.ig.util.getLocaleValue("PivotShared", "addToColumns") + "</li>")
 						.appendTo(menu).click(function () {
 						addMeasureList("columns", $this._ds.columnAxis().length);
 					});
@@ -1032,7 +1032,7 @@
 				if (!options.disableRowsDropArea && closestDropArea !== "rows" &&
 						customValidation("rows")) {
 					$("<li><span class='ui-icon ui-icon-pivot-rows'></span>" +
-						this._getLocaleValue("addToRows") + "</li>")
+						$.ig.util.getLocaleValue("PivotShared", "addToRows") + "</li>")
 						.appendTo(menu).click(function () {
 						addMeasureList("rows", $this._ds.rowAxis().length);
 					});
@@ -1058,7 +1058,7 @@
 				if (!options.disableFiltersDropArea && closestDropArea !== "filters" &&
 					customValidation("filters")) {
 					$("<li><span class='ui-icon ui-icon-pivot-filters'></span>" +
-						this._getLocaleValue("addToFilters") + "</li>")
+						$.ig.util.getLocaleValue("PivotShared", "addToFilters") + "</li>")
 						.appendTo(menu).click(function () {
 						addHierarchy("addFilterItem");
 					});
@@ -1066,7 +1066,7 @@
 				if (!options.disableColumnsDropArea && closestDropArea !== "columns" &&
 					customValidation("columns")) {
 					$("<li><span class='ui-icon ui-icon-pivot-columns'></span>" +
-						this._getLocaleValue("addToColumns") + "</li>")
+						$.ig.util.getLocaleValue("PivotShared", "addToColumns") + "</li>")
 						.appendTo(menu).click(function () {
 						addHierarchy("addColumnItem");
 					});
@@ -1074,7 +1074,7 @@
 				if (!options.disableRowsDropArea && closestDropArea !== "rows" &&
 						customValidation("rows")) {
 					$("<li><span class='ui-icon ui-icon-pivot-rows'></span>" +
-							this._getLocaleValue("addToRows") + "</li>")
+							$.ig.util.getLocaleValue("PivotShared", "addToRows") + "</li>")
 						.appendTo(menu).click(function () {
 							addHierarchy("addRowItem");
 					});
@@ -1148,7 +1148,7 @@
 				/* OK button.*/
 				$("<button></button>")
 					.attr("data-role", "ok")
-					.text(this._getLocaleValue("ok"))
+					.text($.ig.util.getLocaleValue("PivotShared", "ok"))
 					.appendTo(buttonContainer).igButton().igButton("disable") /* Disable the OK button.*/
 					.click(function (event1) {
 						$this._onFilterOk(event1, dropDownElement, hierarchyFilterView, hierarchy);
@@ -1156,7 +1156,7 @@
 				/* Cancel button.*/
 				$("<button></button>")
 					.attr("data-role", "cancel")
-					.text(this._getLocaleValue("cancel"))
+					.text($.ig.util.getLocaleValue("PivotShared", "cancel"))
 					.appendTo(buttonContainer).igButton()
 					.click(removeFilterDropDown);
 				$(document)

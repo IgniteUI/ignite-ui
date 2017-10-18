@@ -1470,6 +1470,7 @@
 				case "weekView":
 					this._options.$scheduler.igSchedulerCore("option", "viewMode", "weekView");
 					this.options.viewMode = "weekView";
+					this._setDayWeekViewSettings(this.options.weekViewSettings);
 					this._options.$calendar
 						.datepicker("option", "dateFormat", this._options.agendaFormat);
 					this._selectDate(this._options.$scheduler
@@ -1492,6 +1493,7 @@
 				case "dayView":
 					this._options.$scheduler.igSchedulerCore("option", "viewMode", "dayView");
 					this.options.viewMode = "dayView";
+					this._setDayWeekViewSettings(this.options.dayViewSettings);
 					this._options.$calendar
 						.datepicker("option", "dateFormat", this._options.agendaFormat);
 					this._selectDate(this._options.$scheduler
@@ -2855,36 +2857,35 @@
 		},
 
 		_onCreateAppointmentClicked: function (event) {
-			var noCancel, instance,
-				dataSource = this.options.dataSource;
-
-				event.preventDefault();
-
-			instance = dataSource.createAppointment();
+			var noCancel, appointmentData;
+			event.preventDefault();
 
 			if (this._options.$appointmentDialogRecurrenceCheckbox.igCheckboxEditor("option", "checked") &&
 				!this._options.$appointmentDialog.igValidator("validate")) {
 				return;
 			}
+			appointmentData = this._getAppointmentFromDialog();
 
-			noCancel = this._triggerAppointmentCreating(instance, event);
+			noCancel = this._triggerAppointmentCreating(appointmentData, event);
 			if (noCancel) {
-				instance = dataSource.endEdit(instance);
+				appointmentData = this.createAppointment(appointmentData);
 				this._options.$appointmentDialog.dialog("close");
-				this._triggerAppointmentCreated(instance, event);
+				this._triggerAppointmentCreated(appointmentData.dataObject(), event);
 			}
 		},
 		_createAppointmentCallback: function () {
-			var self = this;
 			return function (appointment) {
-				if (self._options.$appointmentDialog !== undefined &&
-						self._options.$appointmentDialog.dialog("isOpen")) {
-					var data = self._getAppointmentFromDialog();
-
-					self._setAppointmentData(appointment, data);
-				}
-
-				return appointment;
+				return {
+					id: appointment.id(),
+					description: appointment.description(),
+					location: appointment.location(),
+					subject: appointment.subject(),
+					start: appointment.start(),
+					end: appointment.end(),
+					resourceId: appointment.resourceId(),
+					recurrence: appointment.recurrence(),
+					recurrenceId: appointment.recurrenceId()
+				};
 			};
 		},
 		_setAppointmentData: function (appointment, appointmentData) {
@@ -2943,7 +2944,8 @@
 			newAppointment = dataSource.createAppointment();
 			this._setAppointmentData(newAppointment, appointment);
 
-			return dataSource.endEdit(newAppointment);
+			dataSource.endEdit(newAppointment);
+			return newAppointment;
 		},
 		getAppointmentById: function (id) {
 			/* Gets reference to appointment by id
@@ -2987,13 +2989,12 @@
 			```
 			paramType="$.ig.scheduler.Appointment" appointment
 			returnType="$.ig.scheduler.AppointmentOperationResult" */
-            var dataSource = this.options.dataSource;
-
 			if (!appointment) {
 				return;
 			}
 
-            return dataSource.deleteAppointment(appointment);
+			this.options.dataSource.deleteAppointment(appointment);
+			return appointment;
 		},
 		editAppointment: function (appointment, updateAppoinment) {
 			/* Deletes appointment from the appointment collection
@@ -3017,7 +3018,8 @@
 			this.options.dataSource.beginEdit(appointment);
 			this._setAppointmentData(appointment, updateAppoinment);
 
-			return this.options.dataSource.endEdit(appointment);
+			this.options.dataSource.endEdit(appointment);
+			return appointment;
 		},
 		_onDayPopoverCreateButtonClicked: function (event) {
 			this._options.$dayPopover.igPopover("hide");
@@ -3246,6 +3248,12 @@
 				case "monthViewSettings":
 					this._setMonthViewSettings(value);
 					break;
+				case "weekViewSettings":
+					this._setDayWeekViewSettings(value);
+					break;
+				case "dayViewSettings":
+					this._setDayWeekViewSettings(value);
+					break;
 
 				// H.A. 12 July 2017 fix bug #238123: Setting width on the igScheduler affects only the body element
 				case "width":
@@ -3397,6 +3405,30 @@
 							"monthViewTrailingDayVisibility",
 							newValue ? "visible" : "collapsed");
 						break;
+				}
+			}
+		},
+		_setDayWeekViewSettings: function (settings) {
+			var newValue, name;
+
+			for (name in settings) {
+				newValue = settings[ name ];
+				switch (name) {
+					case "dayViewNumberOfDays":
+						this._options.$scheduler.igSchedulerCore("option",
+							"dayViewNumberOfDays", newValue);
+						break;
+					case "weekViewDisplayMode":
+						this._options.$scheduler.igSchedulerCore("option",
+							"weekViewDisplayMode", newValue);
+						break;
+					case "timeSlotInterval":
+						this._options.$scheduler.igSchedulerCore("option",
+							"timeSlotInterval", newValue);
+						break;
+					case "workingHoursDisplayMode":
+						this._options.$scheduler.igSchedulerCore("option",
+						"workingHoursDisplayMode", newValue);
 				}
 			}
 		},

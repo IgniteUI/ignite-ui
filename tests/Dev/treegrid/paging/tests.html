@@ -45,6 +45,8 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.filtering.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.sorting.js"></script>
@@ -52,6 +54,8 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.updating.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.tooltips.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.columnfixing.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.selection.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.rowselectors.js"></script>
 	
 	<script type="text/javascript" src="../common.js"></script>
 	<script type="text/javascript">
@@ -703,6 +707,41 @@
 				}, 500);
 				stop();
 			});
+
+			//bug 243595
+
+			test("Test paging context row mode parent with row selectors.", function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Paging",
+							mode: "allLevels",
+							pageSize: 5,
+							contextRowMode: 'parent'
+						},
+						{ name: "Selection" },
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true
+						}
+					],
+					width: 600
+				});
+
+				
+				//change page
+				$("#treegrid").igTreeGridPaging("pageIndex", 1);
+				
+				stop();
+				setTimeout(function () {
+					start();
+					var contextRow = $("#treegrid").find("tr[data-treegrid-contextrow]");
+					equal(contextRow.find("th").html(), "", "Row selecor cell should be empty.");
+				}, 300);
+
+			})
+
 			/* //igTreeGrid Paging test with filtering and sorting */
 
 		});
