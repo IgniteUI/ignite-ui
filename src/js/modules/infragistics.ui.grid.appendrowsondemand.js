@@ -358,10 +358,11 @@
 		},
 		_onIgScrollRendered: function () {
 			var loadMoreButton = $(".ui-iggrid-loadmorebutton", this.grid.scrollContainer());
-
-			/* Link the button so in cases when the igScroll uses the transformation it will be position correctly when scrolled */
-			this.grid.scrollContainer().igScroll("option", "syncedElemsV", [ loadMoreButton ]);
-			this._igScrollUpdateHeightWithButton();
+			if (loadMoreButton.length > 0) {
+				/* Link the button so in cases when the igScroll uses the transformation it will be position correctly when scrolled */
+				this.grid.scrollContainer().igScroll("option", "syncedElemsV", [ loadMoreButton ]);
+				this._igScrollUpdateHeightWithButton();
+			}
 		},
 		_igScrollUpdateHeightWithButton: function () {
 			var loadMoreButton = $(".ui-iggrid-loadmorebutton", this.grid.scrollContainer()),
@@ -369,6 +370,11 @@
 
 			this.grid.scrollContainer().igScroll("option", "scrollHeight", scrollHeight);
 			this.grid.scrollContainer().igScroll("refresh");
+
+			if (!$.ig.util.isSafari && $.ig.util.getScrollWidth() === 0 &&
+					this.grid.scrollContainer().data("igScroll")._vBarContainer) {
+				this.grid.scrollContainer().data("igScroll")._vBarContainer.css("z-index", 2);
+			}
 		},
 		_checkNotSupportedScenarios: function () {
 			/* Throw an exception for unsupported integration scenarios */
