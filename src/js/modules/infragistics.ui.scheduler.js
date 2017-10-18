@@ -1166,7 +1166,7 @@
 						{ name: "subject", type: "string" },
 						{ name: "location", type: "string" },
 						{ name: "description", type: "string" },
-						{ name: "recurrence", type: "string" },
+						{ name: "recurrence", type: "object" },
 						{ name: "start", type: "date" },
 						{ name: "end", type: "date" }
 					]
@@ -1174,6 +1174,15 @@
 			);
 
 			ds = schema.transform(ds);
+
+			ds = ds.map(function(record) {
+				if (record.recurrence instanceof Object) {
+					record.recurrence = record.recurrence.toICalendarString();
+				}
+
+				return record;
+			});
+
 			dataSource = new $.ig.DataSource({ dataSource: ds }).dataBind();
 
 			scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
