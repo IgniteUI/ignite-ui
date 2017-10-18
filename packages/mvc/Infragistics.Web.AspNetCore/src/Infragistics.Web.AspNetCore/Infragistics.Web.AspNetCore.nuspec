@@ -147,9 +147,9 @@
     </dependencies>
   </metadata>
   <files>
-    <file src="bin\release\net46\**\Infragistics.Web.AspNetCore.*" target="lib\net46" /> 
-    <file src="bin\release\netcoreapp1.0\**\Infragistics.Web.AspNetCore.*" target="lib\netcoreapp1.0" /> 
-    <file src="bin\release\netcoreapp1.1\**\Infragistics.Web.AspNetCore.*" target="lib\netcoreapp1.1" /> 
-	<file src="bin\release\netcoreapp2.0\**\Infragistics.Web.AspNetCore.*" target="lib\netcoreapp2.0" /> 
+    <file src="bin\release\net46\**\Infragistics.Web.AspNetCore.*" target="lib\net46" exclude="**\*.pdb;**\*.json" /> 
+    <file src="bin\release\netcoreapp1.0\**\Infragistics.Web.AspNetCore.*" target="lib\netcoreapp1.0"  exclude="**\*.pdb;**\*.json"/> 
+    <file src="bin\release\netcoreapp1.1\**\Infragistics.Web.AspNetCore.*" target="lib\netcoreapp1.1"  exclude="**\*.pdb;**\*.json"/> 
+	<file src="bin\release\netcoreapp2.0\**\Infragistics.Web.AspNetCore.*" target="lib\netcoreapp2.0"  exclude="**\*.pdb;**\*.json"/> 
   </files>
 </package>
