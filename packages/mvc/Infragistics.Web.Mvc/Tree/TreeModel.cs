@@ -8,13 +8,14 @@ using System.Collections;
 using System.Web.Mvc;
 using System.Text;
 using System.Data.Linq;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
 	/// <summary>
 	/// Model containing the options for the igTree widget
 	/// </summary>
-	public class TreeModel : ModelWidgetBase
+	public class TreeModel : LocalizationBaseModel
 	{
 		#region Contructors
 
@@ -613,12 +614,9 @@ namespace Infragistics.Web.Mvc
 			foreach (object record in queryable)
 			{
 				Dictionary<string, object> d = new Dictionary<string, object>();
-				if (t == null)
-				{
-					// I.G. Jun 23rd, 2017 Bug #238881 Data binding does not work when using model of type interface.
-					// Passing the current type as it can change
-					t = queryable.ElementType;
-				}
+				// N.A. 9/25/2017 #238881: Get type for each node (instead of getting the type of the first node), cause nodes from the same level can have different types (if all node types implement a common interface).
+				// The previos fix was reverted cause it causes the load on demand feature to stop working (bug #240937).
+				t = record.GetType();
 				// for each column on the root level, add the property value which corresponds to it 
 				foreach (string key in keys)
 				{

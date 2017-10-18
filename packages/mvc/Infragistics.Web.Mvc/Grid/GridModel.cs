@@ -16,6 +16,7 @@ using System.Web.Script.Serialization;
 using System.ComponentModel.DataAnnotations;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
+using Infragistics.Web.Mvc.Framework;
 #endregion //usings
 
 namespace Infragistics.Web.Mvc
@@ -25,7 +26,7 @@ namespace Infragistics.Web.Mvc
 	/// model class describing all options of the grid, including data binding logic, etc. 
 	/// </summary>
 	[Serializable]
-	public class GridModel : ModelWidgetBase, IGridModel
+    public class GridModel : LocalizationBaseModel, IGridModel
 	{
 		#region Constants
 		/// <summary>
@@ -96,6 +97,14 @@ namespace Infragistics.Web.Mvc
 		#endregion
 
 		#region Public properties
+        /// <summary>
+        /// a list of configurable and localized labels. 
+        /// </summary>
+        public Infragistics.Web.Mvc.Grid.GridLocale Locale
+        {
+            get { return GetValue<Infragistics.Web.Mvc.Grid.GridLocale>("locale"); }
+            set { SetValue<Infragistics.Web.Mvc.Grid.GridLocale>("locale", value); }
+        }
 		/// <summary>
 		/// Sets the ID of the grid element that will contain all data rows when rendered 
 		/// <see cref="IGridModel.ID"/>
@@ -2826,9 +2835,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public List<Transaction<T>> LoadTransactions<T>(string postdata) where T : class
 		{
-			DataContractJsonSerializer serializer = new DataContractJsonSerializer(typeof(List<Transaction<T>>));
-			UTF8Encoding encoding = new UTF8Encoding();
-			List<Transaction<T>> transactions = (List<Transaction<T>>)serializer.ReadObject(new MemoryStream(encoding.GetBytes(postdata)));
+			List<Transaction<T>> transactions = JsonConvert.DeserializeObject<List<Transaction<T>>>(postdata);
 			return transactions;
 		}
 

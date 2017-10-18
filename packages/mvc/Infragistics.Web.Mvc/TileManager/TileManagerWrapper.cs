@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
     /// <summary>
     /// Wrapper for the <see cref="TileManagerModel"/> widget
     /// </summary>
-    public class TileManagerWrapper
+    public class TileManagerWrapper : LocalizationBaseWrapper<TileManagerModel,TileManagerWrapper>
     {
         #region Members
 
@@ -28,18 +29,6 @@ namespace Infragistics.Web.Mvc
             _helper = helper;
             this.Model = new TileManagerModel();
         }
-
-        #endregion
-
-        #region Properties
-
-        /// <summary>
-        /// Gets or sets the model.
-        /// </summary>
-        /// <value>
-        /// The model.
-        /// </value>
-        private TileManagerModel Model { get; set; }
 
         #endregion
 
@@ -108,6 +97,28 @@ namespace Infragistics.Web.Mvc
         public TileManagerWrapper ColumnHeight(int? columnHeight)
         {
             this.Model.ColumnHeight = columnHeight;
+            return this;
+        }
+
+        /// <summary>
+        /// See the <see cref="Infragistics.Web.Mvc.TileManagerModel.ColumnWidth"/>
+        /// </summary>
+        /// <param name="columnsWidth">A list of strings representing the columns widths.</param>
+        /// <returns>self</returns>
+        public TileManagerWrapper ColumnWidth(List<string> columnsWidth)
+        {
+            this.Model.AddOption("columnWidth", columnsWidth);
+            return this;
+        }
+
+        /// <summary>
+        /// See the <see cref="Infragistics.Web.Mvc.TileManagerModel.ColumnHeight"/>
+        /// </summary>
+        /// <param name="columnsHeight">A list of strings representing the columns heights.</param>
+        /// <returns>self</returns>
+        public TileManagerWrapper ColumnHeight(List<string> columnsHeight)
+        {
+            this.Model.AddOption("columnHeight", columnsHeight);
             return this;
         }
 

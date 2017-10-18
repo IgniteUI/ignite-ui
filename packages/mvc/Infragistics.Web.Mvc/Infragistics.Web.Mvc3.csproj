@@ -100,457 +100,457 @@
     <Reference Include="System.EnterpriseServices" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\Enums.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\FileUpload\Enums.cs">
       <Link>FileUploadModule\Enums.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\FileUploadingEventArgs.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\FileUpload\FileUploadingEventArgs.cs">
       <Link>FileUploadModule\FileUploadingEventArgs.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\FileWriter.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\FileUpload\FileWriter.cs">
       <Link>FileUploadModule\FileWriter.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\RequestProcessor.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\FileUpload\RequestProcessor.cs">
       <Link>FileUploadModule\RequestProcessor.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\SafeDictionary.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\FileUpload\SafeDictionary.cs">
       <Link>FileUploadModule\SafeDictionary.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadBaseEventArgs.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\FileUpload\UploadBaseEventArgs.cs">
       <Link>FileUploadModule\UploadBaseEventArgs.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadCancellableBaseEventArgs.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\FileUpload\UploadCancellableBaseEventArgs.cs">
       <Link>FileUploadModule\UploadCancellableBaseEventArgs.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadFinishedEventArgs.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\FileUpload\UploadFinishedEventArgs.cs">
       <Link>FileUploadModule\UploadFinishedEventArgs.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadFinishingEventArgs.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\FileUpload\UploadFinishingEventArgs.cs">
       <Link>FileUploadModule\UploadFinishingEventArgs.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadInfo.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\FileUpload\UploadInfo.cs">
       <Link>FileUploadModule\UploadInfo.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadModule.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\FileUpload\UploadModule.cs">
       <Link>FileUploadModule\UploadModule.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadProgressManager.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\FileUpload\UploadProgressManager.cs">
       <Link>FileUploadModule\UploadProgressManager.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadSettings.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\FileUpload\UploadSettings.cs">
       <Link>FileUploadModule\UploadSettings.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadStartingEventArgs.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\FileUpload\UploadStartingEventArgs.cs">
       <Link>FileUploadModule\UploadStartingEventArgs.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadStatusHandler.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\FileUpload\UploadStatusHandler.cs">
       <Link>FileUploadModule\UploadStatusHandler.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Cube.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Base\DataProvider\Core\Data\Cube.cs">
       <Link>Olap\Base\DataProvider\Core\Data\Cube.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Database.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Base\DataProvider\Core\Data\Database.cs">
       <Link>Olap\Base\DataProvider\Core\Data\Database.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Dimension.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Base\DataProvider\Core\Data\Dimension.cs">
       <Link>Olap\Base\DataProvider\Core\Data\Dimension.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Enums.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Base\DataProvider\Core\Data\Enums.cs">
       <Link>Olap\Base\DataProvider\Core\Data\Enums.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Hierarchy.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Base\DataProvider\Core\Data\Hierarchy.cs">
       <Link>Olap\Base\DataProvider\Core\Data\Hierarchy.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\ICoreOlapElement.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Base\DataProvider\Core\Data\ICoreOlapElement.cs">
       <Link>Olap\Base\DataProvider\Core\Data\ICoreOlapElement.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Kpi.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Base\DataProvider\Core\Data\Kpi.cs">
       <Link>Olap\Base\DataProvider\Core\Data\Kpi.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Level.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Base\DataProvider\Core\Data\Level.cs">
       <Link>Olap\Base\DataProvider\Core\Data\Level.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Measure.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Base\DataProvider\Core\Data\Measure.cs">
       <Link>Olap\Base\DataProvider\Core\Data\Measure.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\MeasureGroup.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Base\DataProvider\Core\Data\MeasureGroup.cs">
       <Link>Olap\Base\DataProvider\Core\Data\MeasureGroup.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\MeasureGroupDimension.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Base\DataProvider\Core\Data\MeasureGroupDimension.cs">
       <Link>Olap\Base\DataProvider\Core\Data\MeasureGroupDimension.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Member.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Base\DataProvider\Core\Data\Member.cs">
       <Link>Olap\Base\DataProvider\Core\Data\Member.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Result.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Base\DataProvider\Core\Data\Result.cs">
       <Link>Olap\Base\DataProvider\Core\Data\Result.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\IConnection.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Base\DataProvider\Core\IConnection.cs">
       <Link>Olap\Base\DataProvider\Core\IConnection.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\IDataProvider.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Base\DataProvider\Core\IDataProvider.cs">
       <Link>Olap\Base\DataProvider\Core\IDataProvider.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\Framework\KeyValueItem.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Base\Framework\KeyValueItem.cs">
       <Link>Olap\Base\KeyValueItem.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\DataProvider.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\DataProvider.cs">
       <Link>Olap\Base\DataProvider\Core\DataProvider.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Catalog.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Catalog.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Catalog.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Column.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Column.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Column.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\ProviderType.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\ProviderType.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\ProviderType.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Table.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Table.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Table.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\DbSchema.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\DbSchema\DbSchema.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\DbSchema.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Catalog.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Catalog.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Catalog.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Column.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Column.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Column.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\ProviderType.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\ProviderType.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\ProviderType.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Table.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Table.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Table.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Cube.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Cube.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Cube.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Dimension.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Dimension.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Dimension.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Hierarchy.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Hierarchy.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Hierarchy.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Kpi.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Kpi.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Kpi.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Level.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Level.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Level.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Measure.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Measure.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Measure.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\MeasureGroup.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\MeasureGroup.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\MeasureGroup.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\MeasureGroupDimension.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\MeasureGroupDimension.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\MeasureGroupDimension.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Member.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Member.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Member.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\OlapSchema.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\OlapSchema.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\OlapSchema.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Cube.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Cube.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Cube.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Dimension.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Dimension.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Dimension.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Hierarchy.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Hierarchy.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Hierarchy.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Kpi.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Kpi.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Kpi.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Level.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Level.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Level.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Measure.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Measure.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Measure.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\MeasureGroup.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\MeasureGroup.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\MeasureGroup.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\MeasureGroupDimension.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\MeasureGroupDimension.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\MeasureGroupDimension.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Member.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Member.cs">
       <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Member.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\IXmlaConnection.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\IXmlaConnection.cs">
       <Link>Olap\Base\DataProvider\Core\IXmlaConnection.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\ArraySerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\ArraySerializer.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\ArraySerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\AxisXmlTypeSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\AxisXmlTypeSerializer.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\AxisXmlTypeSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\CubeXmlTypeSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\CubeXmlTypeSerializer.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\CubeXmlTypeSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\DatabaseXmlTypeSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\DatabaseXmlTypeSerializer.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\DatabaseXmlTypeSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\DimensionXmlTypeSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\DimensionXmlTypeSerializer.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\DimensionXmlTypeSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\ErrorXmlTypeSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\ErrorXmlTypeSerializer.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\ErrorXmlTypeSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\HierarchyXmlTypeSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\HierarchyXmlTypeSerializer.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\HierarchyXmlTypeSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\IXmlTypeSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\IXmlTypeSerializer.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\IXmlTypeSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\KpiXmlTypeSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\KpiXmlTypeSerializer.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\KpiXmlTypeSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\LevelXmlTypeSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\LevelXmlTypeSerializer.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\LevelXmlTypeSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\MeasureGroupDimensionXmlTypeSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\MeasureGroupDimensionXmlTypeSerializer.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\MeasureGroupDimensionXmlTypeSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\MeasureGroupXmlTypeSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\MeasureGroupXmlTypeSerializer.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\MeasureGroupXmlTypeSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\MeasureXmlTypeSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\MeasureXmlTypeSerializer.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\MeasureXmlTypeSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\MemberXmlTypeSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\MemberXmlTypeSerializer.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\MemberXmlTypeSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\ResultXmlTypeSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\ResultXmlTypeSerializer.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\ResultXmlTypeSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\SerializerUtils.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\SerializerUtils.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\SerializerUtils.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\XmlaConstants.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\XmlaConstants.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\XmlaConstants.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\XmlaSoapFaultXmlTypeSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\Core\Serializer\XmlaSoapFaultXmlTypeSerializer.cs">
       <Link>Olap\Xmla\DataProvider\Core\Serializer\XmlaSoapFaultXmlTypeSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\DiscoverResponseResult.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\DiscoverResponseResult.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\DiscoverResponseResult.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\Enums.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\Enums.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\Enums.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\Error.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\Error.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\Error.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\EventArgs.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\EventArgs.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\EventArgs.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\ExecuteResponseResult.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\ExecuteResponseResult.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\ExecuteResponseResult.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\FaultDetail.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\FaultDetail.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\FaultDetail.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\IXmlaMethodResult.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\IXmlaMethodResult.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\IXmlaMethodResult.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\IXmlaSoapMethod.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\IXmlaSoapMethod.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\IXmlaSoapMethod.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaNamespace.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\XmlaNamespace.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\XmlaNamespace.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaNetworkCredential.cs">
-      <Link>XmlaNetworkCredential.cs</Link>
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\XmlaNetworkCredential.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\XmlaNetworkCredential.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaCompression.cs">
-        <Link>Olap\Xmla\DataProvider\WebClient\XmlaCompression.cs</Link>
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\XmlaCompression.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\XmlaCompression.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaPropertiesCollection.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\XmlaPropertiesCollection.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\XmlaPropertiesCollection.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaProperty.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\XmlaProperty.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\XmlaProperty.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapFault.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\XmlaSoapFault.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapFault.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapMessageBuilder.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\XmlaSoapMessageBuilder.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapMessageBuilder.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapMethod.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\XmlaSoapMethod.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapMethod.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapMethodDiscover.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\XmlaSoapMethodDiscover.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapMethodDiscover.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapMethodExecute.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\XmlaSoapMethodExecute.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapMethodExecute.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapMethodResult.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\XmlaSoapMethodResult.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapMethodResult.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapWebClient.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\WebClent\XmlaSoapWebClient.cs">
       <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapWebClient.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IAxisFilterElement.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IAxisFilterElement.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IAxisFilterElement.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxAxis.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxAxis.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxAxis.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxAxisProvider.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxAxisProvider.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxAxisProvider.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxCollectionElement.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxCollectionElement.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxCollectionElement.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxElement.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxElement.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxElement.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxExpression.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxExpression.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxExpression.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxExtendedFilterInfo.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxExtendedFilterInfo.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxExtendedFilterInfo.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxFilterInfo.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxFilterInfo.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxFilterInfo.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxItemElement.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxItemElement.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxItemElement.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxQuery.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxQuery.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxQuery.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxSet.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxSet.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxSet.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxAxis.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxAxis.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxAxis.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxAxisFilterElement.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxAxisFilterElement.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxAxisFilterElement.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxCalculatedMembersCache.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxCalculatedMembersCache.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxCalculatedMembersCache.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxChildrenCollectionElement.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxChildrenCollectionElement.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxChildrenCollectionElement.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxConstantElement.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxConstantElement.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxConstantElement.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElement.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElement.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElement.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElementCollectionElement.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElementCollectionElement.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElementCollectionElement.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElementType.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElementType.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElementType.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxLevelMembersElement.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxLevelMembersElement.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxLevelMembersElement.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxQueryBuilder.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxQueryBuilder.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxQueryBuilder.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSet.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSet.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSet.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSettings.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSettings.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSettings.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSingleElement.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSingleElement.cs">
       <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSingleElement.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\IRemoteXmlaRequestSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\IRemoteXmlaRequestSerializer.cs">
       <Link>Olap\Xmla\DataSource\Remote\IRemoteXmlaRequestSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\IRemoteXmlaResponseSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\IRemoteXmlaResponseSerializer.cs">
       <Link>Olap\Xmla\DataSource\Remote\IRemoteXmlaResponseSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonRemoteXmlaRequestSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonRemoteXmlaRequestSerializer.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonRemoteXmlaRequestSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonRemoteXmlaResponseSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonRemoteXmlaResponseSerializer.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonRemoteXmlaResponseSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\ArrayJsonSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\ArrayJsonSerializer.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\ArrayJsonSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\AxisJsonTypeSeriazlier.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\AxisJsonTypeSeriazlier.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\AxisJsonTypeSeriazlier.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\AxisMemberJsonTypeSeriazlier.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\AxisMemberJsonTypeSeriazlier.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\AxisMemberJsonTypeSeriazlier.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\CatalogJsonTypeSeriazlier.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\CatalogJsonTypeSeriazlier.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\CatalogJsonTypeSeriazlier.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\CellJsonTypeSeriazlier.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\CellJsonTypeSeriazlier.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\CellJsonTypeSeriazlier.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\CubeJsonTypeSeriazlier.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\CubeJsonTypeSeriazlier.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\CubeJsonTypeSeriazlier.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\DimensionJsonTypeSeriazlier.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\DimensionJsonTypeSeriazlier.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\DimensionJsonTypeSeriazlier.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\HierarchyJsonTypeSeriazlier.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\HierarchyJsonTypeSeriazlier.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\HierarchyJsonTypeSeriazlier.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\IJsonTypeSerializer.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\IJsonTypeSerializer.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\IJsonTypeSerializer.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\JsonSerializerUtils.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\JsonSerializerUtils.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\JsonSerializerUtils.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\JsonTypeSeriazlierBase.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\JsonTypeSeriazlierBase.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\JsonTypeSeriazlierBase.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\KpiJsonTypeSeriazlier.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\KpiJsonTypeSeriazlier.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\KpiJsonTypeSeriazlier.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\LevelJsonTypeSeriazlier.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\LevelJsonTypeSeriazlier.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\LevelJsonTypeSeriazlier.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureGroupDimensionJsonTypeSeriazlier.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureGroupDimensionJsonTypeSeriazlier.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureGroupDimensionJsonTypeSeriazlier.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureGroupJsonTypeSeriazlier.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureGroupJsonTypeSeriazlier.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureGroupJsonTypeSeriazlier.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureJsonTypeSeriazlier.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureJsonTypeSeriazlier.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureJsonTypeSeriazlier.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\MemberJsonTypeSeriazlier.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\MemberJsonTypeSeriazlier.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\MemberJsonTypeSeriazlier.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\RemoteXmlaRequestJsonTypeSeriazlier.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\RemoteXmlaRequestJsonTypeSeriazlier.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\RemoteXmlaRequestJsonTypeSeriazlier.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\ResultJsonTypeSeriazlier.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\ResultJsonTypeSeriazlier.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\ResultJsonTypeSeriazlier.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\TupleJsonTypeSeriazlier.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\JsonSerializers\TupleJsonTypeSeriazlier.cs">
       <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\TupleJsonTypeSeriazlier.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\RemoteXmlaDataProvder.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\RemoteXmlaDataProvder.cs">
       <Link>Olap\Xmla\DataSource\Remote\RemoteXmlaDataProvder.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\RemoteXmlaRequest.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\RemoteXmlaRequest.cs">
       <Link>Olap\Xmla\DataSource\Remote\RemoteXmlaRequest.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\RemoteXmlaRequestType.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\Remote\RemoteXmlaRequestType.cs">
       <Link>Olap\Xmla\DataSource\Remote\RemoteXmlaRequestType.cs</Link>
     </Compile>
-    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\XmlaConnection.cs">
+    <Compile Include="..\ignite-ui-mvc-lob\Olap\Xmla\DataSource\XmlaConnection.cs">
       <Link>Olap\Xmla\DataSource\XmlaConnection.cs</Link>
     </Compile>
     <Compile Include="AssemblyVersion.cs" />
@@ -1088,6 +1088,12 @@
     <Compile Include="Splitter\SplitterPanelSettingsWrapper.cs" />
     <Compile Include="Splitter\SplitterRenderer.cs" />
     <Compile Include="Splitter\SplitterWrapper.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetClientEvents.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetEnums.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetExtensions.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetModel.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetRenderer.cs" />
+    <Compile Include="Spreadsheet\SpreadsheetWrapper.cs" />	
     <Compile Include="TileManager\LayoutConfiguration.cs" />
     <Compile Include="TileManager\LayoutConfigurationWrapper.cs" />
     <Compile Include="TileManager\TileManagerClientEvents.cs" />

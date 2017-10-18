@@ -1,8 +1,10 @@
 ﻿#region usings
+using Infragistics.Web.Mvc.Grid.Hiding;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Infragistics.Web.Mvc.Framework;
 #endregion //usings
 
 namespace Infragistics.Web.Mvc
@@ -11,13 +13,21 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// wrapper around the grid hiding object
     /// </summary>
-    public class GridHidingWrapper
+    public class GridHidingWrapper : LocalizationFeatureWrapper<GridHiding, GridHidingWrapper>
     {
-        #region Members
-        private GridHiding s = new GridHiding();
-        #endregion //Members
-
         #region Chained Methods
+        /// <summary>
+        /// locale settings 
+        /// </summary>
+        /// <param name="builder"></param>
+        /// <returns></returns>
+        public GridHidingWrapper Locale(Action<HidingLocaleBuilder<HidingLocale>> builder)
+        {
+            var b = new HidingLocaleBuilder<HidingLocale>();
+            builder(b);
+            this.f.Locale = b.Locale;
+            return this;
+        }
         /// <summary>
         /// hiding column settings 
         /// </summary>
@@ -27,7 +37,7 @@ namespace Infragistics.Web.Mvc
         {
             var b = new ColumnHidingSettingBuilder();
             builder(b);
-            this.s.ColumnSettings = b.Settings;
+            this.f.ColumnSettings = b.Settings;
             return this;
         }
 
@@ -38,7 +48,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridHidingWrapper HiddenColumnIndicatorHeaderWidth(int? width)
         {
-            s.HiddenColumnIndicatorHeaderWidth = width;
+            this.f.HiddenColumnIndicatorHeaderWidth = width;
             return this;
         }
 
@@ -49,7 +59,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridHidingWrapper ColumnChooserWidth(string width)
         {
-            s.ColumnChooserWidth = width;
+            this.f.ColumnChooserWidth = width;
             return this;
         }
 
@@ -60,7 +70,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridHidingWrapper ColumnChooserHeight(string height)
         {
-            s.ColumnChooserHeight = height;
+            this.f.ColumnChooserHeight = height;
             return this;
         }
 
@@ -71,7 +81,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridHidingWrapper DropDownAnimationDuration(int? duration)
         {
-            s.DropDownAnimationDuration = duration;
+            this.f.DropDownAnimationDuration = duration;
             return this;
         }
 
@@ -82,39 +92,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridHidingWrapper ColumnChooserAnimationDuration(int? columnChooserAnimationDuration)
         {
-            s.ColumnChooserAnimationDuration = columnChooserAnimationDuration;
-            return this;
-        }
-        /// <summary>
-        /// <see cref="GridHiding.ColumnChooserCaptionText"/>
-        /// </summary>
-        /// <param name="text"></param>
-        /// <returns></returns>
-        public GridHidingWrapper ColumnChooserCaptionText(string text)
-        {
-            s.ColumnChooserCaptionText = text;
-            return this;
-        }
-
-        /// <summary>
-        /// <see cref="GridHiding.ColumnChooserDisplayText"/>
-        /// </summary>
-        /// <param name="text"></param>
-        /// <returns></returns>
-        public GridHidingWrapper ColumnChooserDisplayText(string text)
-        {
-            s.ColumnChooserDisplayText = text;
-            return this;
-        }
-
-        /// <summary>
-        /// <see cref="GridHiding.HiddenColumnIndicatorTooltipText"/>
-        /// </summary>
-        /// <param name="text"></param>
-        /// <returns></returns>
-        public GridHidingWrapper HiddenColumnIndicatorTooltipText(string text)
-        {
-            s.HiddenColumnIndicatorTooltipText = text;
+            this.f.ColumnChooserAnimationDuration = columnChooserAnimationDuration;
             return this;
         }
 
@@ -125,20 +103,9 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridHidingWrapper ColumnChooserContainment(string columnChooserContainment)
 		{
-			s.ColumnChooserContainment = columnChooserContainment;
+            this.f.ColumnChooserContainment = columnChooserContainment;
 			return this;
 		}
-
-        /// <summary>
-        /// <see cref="GridHiding.ColumnHideText"/>
-        /// </summary>
-        /// <param name="text"></param>
-        /// <returns></returns>
-        public GridHidingWrapper ColumnHideText(string text)
-        {
-            s.ColumnHideText = text;
-            return this;
-        }
 
         /// <summary>
         /// <see cref="GridInheritableFeature.Inherit"/>
@@ -147,29 +114,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridHidingWrapper Inherit(bool? inherit)
         {
-            s.Inherit = inherit;
-            return this;
-        }
-
-        /// <summary>
-        /// column chooser show text
-        /// </summary>
-        /// <param name="columnChooserShowText"></param>
-        /// <returns></returns>
-        public GridHidingWrapper ColumnChooserShowText(string columnChooserShowText)
-        {
-            s.ColumnChooserShowText = columnChooserShowText;
-            return this;
-        }
-
-        /// <summary>
-        /// column chooser hide text
-        /// </summary>
-        /// <param name="columnChooserHideText"></param>
-        /// <returns></returns>
-        public GridHidingWrapper ColumnChooserHideText(string columnChooserHideText)
-        {
-            s.ColumnChooserHideText = columnChooserHideText;
+            this.f.Inherit = inherit;
             return this;
         }
 
@@ -180,42 +125,10 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridHidingWrapper ColumnChooserHideOnClick(bool columnChooserHideOnClick)
         {
-            s.ColumnChooserHideOnClick = columnChooserHideOnClick;
+            this.f.ColumnChooserHideOnClick = columnChooserHideOnClick;
             return this;
         }
 
-        /// <summary>
-        /// column chooser label reset button
-        /// </summary>
-        /// <param name="columnChooserResetButtonLabel"></param>
-        /// <returns></returns>
-        public GridHidingWrapper ColumnChooserResetButtonLabel(string columnChooserResetButtonLabel)
-        {
-            s.ColumnChooserResetButtonLabel = columnChooserResetButtonLabel;
-            return this;
-        }
-
-        /// <summary>
-        /// column chooser button apply label
-        /// </summary>
-        /// <param name="columnChooserButtonApplyText"></param>
-        /// <returns></returns>
-        public GridHidingWrapper ColumnChooserButtonApplyText(string columnChooserButtonApplyText)
-        {
-            s.ColumnChooserButtonApplyText = columnChooserButtonApplyText;
-            return this;
-        }
-
-        /// <summary>
-        /// column chooser button cancel label
-        /// </summary>
-        /// <param name="columnChooserButtonCancelText"></param>
-        /// <returns></returns>
-        public GridHidingWrapper columnChooserButtonCancelText(string columnChooserButtonCancelText)
-        {
-            s.ColumnChooserButtonCancelText = columnChooserButtonCancelText;
-            return this;
-        }
 		/// <summary>
 		/// <see cref="GridHiding.DialogWidget"/>
 		/// </summary>
@@ -223,7 +136,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridHidingWrapper DialogWidget(string dialogWidget)
 		{
-			s.DialogWidget = dialogWidget;
+            this.f.DialogWidget = dialogWidget;
 			return this;
 		}
 		/// <summary>
@@ -233,7 +146,7 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public GridHidingWrapper ClientEvents(Dictionary<string, string> clientEvents)
         {
-            s.ClientEvents = clientEvents;
+            this.f.ClientEvents = clientEvents;
             return this;
         }
         /// <summary>
@@ -244,7 +157,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public GridHidingWrapper AddClientEvent(string eventName, string eventHandler)
         {
-            s.AddClientEvent(eventName, eventHandler);
+            this.f.AddClientEvent(eventName, eventHandler);
             return this;
         }
         #endregion // Chained Methods
@@ -257,7 +170,7 @@ namespace Infragistics.Web.Mvc
         {
             get
             {
-                return this.s;
+                return this.f;
             }
         }
         #endregion // Reference to GridHiding

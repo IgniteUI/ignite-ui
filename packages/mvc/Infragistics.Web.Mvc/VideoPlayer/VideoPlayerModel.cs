@@ -2,13 +2,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
 	/// <summary>
 	/// Model containing the options for the VideoPlayer widget.
 	/// </summary>
-    public class VideoPlayerModel : ModelWidgetBase
+    public class VideoPlayerModel : LocalizationBaseModel
 	{
 		#region Constructor
 		/// <summary>

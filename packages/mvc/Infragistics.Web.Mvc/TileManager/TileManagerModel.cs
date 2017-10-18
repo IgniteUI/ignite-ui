@@ -4,13 +4,14 @@ using System.Linq;
 using System.Web;
 using System.Collections;
 using System.Web.Script.Serialization;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
     /// <summary>
     /// Model describing the igTileManager widget
     /// </summary>
-    public class TileManagerModel : ModelWidgetBase
+    public class TileManagerModel : LocalizationBaseModel
     {
         #region Constructors
 
@@ -573,6 +574,11 @@ namespace Infragistics.Web.Mvc
         public LargeJsonResult DataView { get; set; }
 
         #endregion
+
+        internal void AddOption(string key, object value)
+        {
+            this.SetValue(key, value);
+        }
 
         #region Public Methods
 

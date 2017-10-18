@@ -58,6 +58,14 @@ namespace Infragistics.Web.Mvc
 
         #region Public Properties
         /// <summary>
+        /// a list of configurable and localized locale options. 
+        /// </summary>
+        public Infragistics.Web.Mvc.Grid.AppendRowsOnDemand.AppendRowsOnDemandLocale Locale
+        {
+            get { return GetValue<Infragistics.Web.Mvc.Grid.AppendRowsOnDemand.AppendRowsOnDemandLocale>("locale"); }
+            set { SetValue<Infragistics.Web.Mvc.Grid.AppendRowsOnDemand.AppendRowsOnDemandLocale>("locale", value); }
+        }
+        /// <summary>
         /// operation type - Local or Remote
         /// </summary>
         public OpType? Type

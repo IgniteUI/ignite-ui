@@ -139,5 +139,10 @@ namespace Infragistics.Web.Mvc
         }
 
         #endregion
+
+        internal void AddOption(string key, object value)
+        {
+            this.SetValue(key, value);
+        }
     }
 }

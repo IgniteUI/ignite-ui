@@ -8,13 +8,14 @@ using System.Collections;
 using System.Web.Mvc;
 using System.Text;
 using System.Data.Linq;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
     /// <summary>
     /// Model containing the options for the igTree widget
     /// </summary>
-    public class SplitterModel : ModelWidgetBase
+    public class SplitterModel : LocalizationBaseModel
     {
         #region Contructors
 

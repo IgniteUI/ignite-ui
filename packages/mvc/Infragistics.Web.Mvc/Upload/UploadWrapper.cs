@@ -3,24 +3,18 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Infragistics.Web.Mvc.Framework;
 
 namespace Infragistics.Web.Mvc
 {
 	/// <summary>
 	/// Wrapper for <see cref="UploadModel"/> model.
 	/// </summary>
-	public class UploadWrapper
+    public class UploadWrapper : LocalizationBaseWrapper<UploadModel, UploadWrapper>
 	{
 		#region Members
 		private HtmlHelper _helper;
 		#endregion // Members
-
-		#region Public properties
-		/// <summary>
-		/// A reference to the model for this wrapper.
-		/// </summary>
-		public UploadModel Model { get; set; }
-		#endregion
 
 		#region Constructor
 		/// <summary>

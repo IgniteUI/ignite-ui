@@ -8,7 +8,14 @@ using System.Security;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
+#if MVC4
+[assembly: AssemblyTitle("Infragistics.Web.Mvc4")]
+#elif MVC5
+[assembly: AssemblyTitle("Infragistics.Web.Mvc5")]
+#else
 [assembly: AssemblyTitle("Infragistics.Web.Mvc")]
+#endif
+
 #if FREE
 [assembly: AssemblyDescription("Infragistics.Web.Mvc Free")]
 #else

@@ -6,6 +6,7 @@ using System.Web.Routing;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using Infragistics.Web.Mvc.Framework;
 #endregion
 
 namespace Infragistics.Web.Mvc
@@ -13,7 +14,7 @@ namespace Infragistics.Web.Mvc
 	/// <summary>
 	/// Class describing options available for the Rating.
 	/// </summary>
-	public class RatingModel : ModelWidgetBase
+	public class RatingModel : LocalizationBaseModel
 	{
 		#region Constructor
 		/// <summary>

@@ -47,9 +47,9 @@ namespace Infragistics.Web.Mvc
 				}
 
 				string expr = isCaseSensitive == true ? e.Expr : e.Expr.ToLower();
-
-				// if condition is Equals, DoesNotEqual, Contains, StartsWith, EndsWith, DoesNotContain, escape special characters such as " !
-				if (expr.Contains("\""))
+                expr = System.Uri.UnescapeDataString(expr);
+                // if condition is Equals, DoesNotEqual, Contains, StartsWith, EndsWith, DoesNotContain, escape special characters such as " !
+                if (expr.Contains("\""))
 				{
 					// M.H. 26 May 2014 Fix for bug #172103: Filtering  doesn't work correctly if the filter contains "SPACE" after double quotes (")
 					expr = expr.Replace("\"", "\"\"");

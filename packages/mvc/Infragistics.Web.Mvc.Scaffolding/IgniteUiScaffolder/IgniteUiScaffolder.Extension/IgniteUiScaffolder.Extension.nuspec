@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>Infragistics.jQuery.Extension.Scaffolder</id>
+    <title>Ignite UI Scaffolder Extension</title>
+    <version>17.2.1</version>
+    <authors>Infragistics</authors>
+    <owners>Infragistics, Inc.</owners>    
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Ignite UI Extension Scaffolder</description>
+  </metadata>
+  <files>
+    <file src="bin\$configuration$\*.vsix" target="lib" /> 
+  </files>
+</package>
