@@ -62,6 +62,7 @@
     <widget name="igRadialGauge" api="ui.igRadialGauge.xml" />
     <widget name="igRating (Mobile)" api="mobile.igRating.xml" />
     <widget name="igRating" api="ui.igRating.xml" />
+    <widget name="igShapeChart" api="ui.igShapeChart.xml" />
     <widget name="igSparkline" api="ui.igSparkline.xml" />
     <widget name="igSplitButton" api="ui.igSplitButton.xml" />
     <widget name="igTileManager" api="ui.igTileManager.xml" />
