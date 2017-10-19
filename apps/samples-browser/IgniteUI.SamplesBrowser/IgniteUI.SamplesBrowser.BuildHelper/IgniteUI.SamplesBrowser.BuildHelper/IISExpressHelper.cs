@@ -72,8 +72,8 @@ namespace IgniteUI.SamplesBrowser.BuildHelper
             //if (!string.IsNullOrEmpty(AppPool))
             //    arguments.AppendFormat("/{0}:{1} ", APP_POOL, AppPool);
 
-            arguments.AppendFormat("/\"{0}:{1}\" ", PATH, Path);
-            arguments.AppendFormat("/\"{0}:{1}\" ", PORT, Port);
+            arguments.AppendFormat("/{0}:\"{1}\" ", PATH, Path);
+            arguments.AppendFormat("/{0}:{1} ", PORT, Port);
 
             process = Process.Start(new ProcessStartInfo()
             {
