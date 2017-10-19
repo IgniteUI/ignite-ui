@@ -1,4 +1,4 @@
-<!DOCTYPE html PUBLIC "//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+﻿<!DOCTYPE html PUBLIC "//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<link type="text/css" href="../../../../bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
@@ -4302,7 +4302,7 @@
 
 			//check if groupBy label in the group area contains html.
 			var textSpan = $("#grid_groupbyarea").find("li[data-key='ID'] > span:eq(1)");
-			equal(textSpan.text(),"ID & � � Stuff", "The text should display special characters.");
+			equal(textSpan.text(),"ID & ¥ © Stuff", "The text should display special characters.");
 		});
 
 		//bug 237417 
