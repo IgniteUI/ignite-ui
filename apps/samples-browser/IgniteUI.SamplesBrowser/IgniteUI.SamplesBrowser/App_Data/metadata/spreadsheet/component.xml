@@ -42,7 +42,7 @@
 			<LocalizedSampleString Key="Download_excel_file" Value="Download excel file"></LocalizedSampleString>
 			<LocalizedSampleString Key="Enable_Editing" Value="Enable excel editing"></LocalizedSampleString>
 			<LocalizedSampleString Key="Enable_decimal_places" Value="Enable decimal places formatting"></LocalizedSampleString>
-			<LocalizedSampleString Key="isFixedDecimalEnabled_Message" Value="Indicats whether a fixed decimal place is automatically added when a whole number is entered while in edit mode."></LocalizedSampleString>
+			<LocalizedSampleString Key="isFixedDecimalEnabled_Message" Value="Indicates whether a fixed decimal place is automatically added when a whole number is entered while in edit mode."></LocalizedSampleString>
 			<LocalizedSampleString Key="fixedDecimalCount_Message" Value="Number of decimal places by which a whole number typed in during edit mode should be adjusted."></LocalizedSampleString>
 		</SampleStrings>
 		<Description>
@@ -89,12 +89,12 @@
 			<LocalizedSampleString Key="freeze_first_column" Value="最初の列を固定"/>
 			<LocalizedSampleString Key="unfreeze_pane" Value="ペイン固定を解除"/>
 			<LocalizedSampleString Key="Choose_file" Value="ファイルを選択..."/>
-			<LocalizedSampleString Key="Edit_excel_content" Value="Edit excel content or disable editing"></LocalizedSampleString>
-			<LocalizedSampleString Key="Download_excel_file" Value="Download excel file"></LocalizedSampleString>
-			<LocalizedSampleString Key="Enable_Editing" Value="Enable excel editing"></LocalizedSampleString>
-			<LocalizedSampleString Key="Enable_decimal_places" Value="Enable decimal places formatting"></LocalizedSampleString>
-			<LocalizedSampleString Key="isFixedDecimalEnabled_Message" Value="Indicats whether a fixed decimal place is automatically added when a whole number is entered while in edit mode."></LocalizedSampleString>
-			<LocalizedSampleString Key="fixedDecimalCount_Message" Value="Number of decimal places by which a whole number typed in during edit mode should be adjusted."></LocalizedSampleString>
+			<LocalizedSampleString Key="Edit_excel_content" Value="Excel コンテンツを編集または編集の無効化"></LocalizedSampleString>
+			<LocalizedSampleString Key="Download_excel_file" Value="Excel ファイルをダウンロード"></LocalizedSampleString>
+			<LocalizedSampleString Key="Enable_Editing" Value="Excel の編集を有効にする"></LocalizedSampleString>
+			<LocalizedSampleString Key="Enable_decimal_places" Value="小数位の書式設定を有効にする"></LocalizedSampleString>
+			<LocalizedSampleString Key="isFixedDecimalEnabled_Message" Value="編集モードで整数が入力されたときに固定小数位が自動的に追加されるかどうかを示します。"></LocalizedSampleString>
+			<LocalizedSampleString Key="fixedDecimalCount_Message" Value="編集モードで入力された整数に使用される小数位。"></LocalizedSampleString>
 		</SampleStrings>
 		<Description>
 		</Description>

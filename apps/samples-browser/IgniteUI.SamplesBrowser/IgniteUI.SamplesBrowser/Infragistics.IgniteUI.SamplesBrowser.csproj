@@ -27,7 +27,7 @@
     <SccProvider>SAK</SccProvider>
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
     <RestorePackages>true</RestorePackages>
-    <TypeScriptToolsVersion>1.7</TypeScriptToolsVersion>
+    <TypeScriptToolsVersion>2.1</TypeScriptToolsVersion>
     <MvcProjectUpgradeChecked>true</MvcProjectUpgradeChecked>
     <FileUpgradeFlags>
     </FileUpgradeFlags>
@@ -35,6 +35,7 @@
     </UpgradeBackupLocation>
     <OldToolsVersion>4.0</OldToolsVersion>
     <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -63,28 +64,27 @@
     <Reference Include="EntityFramework, Version=4.4.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.5.0.0\lib\net40\EntityFramework.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=4.16.1.1, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\lib\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
+    <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=4.17.2.119, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc4.17.2.40\lib\net40\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc, Version=4.17.2.112, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Mvc.4.17.2.112\lib\Infragistics.Web.Mvc.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc, Version=4.17.2.150, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Mvc.4.17.2.150\lib\Infragistics.Web.Mvc.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics4.Web.Mvc.Documents.Core.v17.2, Version=17.2.20172.17, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics4.jQuery.Documents.Core.17.2.17\lib\net40\Infragistics4.Web.Mvc.Documents.Core.v17.2.dll</HintPath>
+    <Reference Include="Infragistics4.Web.Mvc.Documents.Core.v17.2, Version=17.2.20172.22, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics4.jQuery.Documents.Core.17.2.22\lib\net40\Infragistics4.Web.Mvc.Documents.Core.v17.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics4.Web.Mvc.Documents.Excel.v17.2, Version=17.2.20172.17, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics4.jQuery.Documents.Excel.17.2.17\lib\net40\Infragistics4.Web.Mvc.Documents.Excel.v17.2.dll</HintPath>
+    <Reference Include="Infragistics4.Web.Mvc.Documents.Excel.v17.2, Version=17.2.20172.22, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics4.jQuery.Documents.Excel.17.2.22\lib\net40\Infragistics4.Web.Mvc.Documents.Excel.v17.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics4.Web.Mvc.Documents.IO.v17.2, Version=17.2.20172.17, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics4.jQuery.Documents.IO.17.2.17\lib\net40\Infragistics4.Web.Mvc.Documents.IO.v17.2.dll</HintPath>
+    <Reference Include="Infragistics4.Web.Mvc.Documents.IO.v17.2, Version=17.2.20172.22, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics4.jQuery.Documents.IO.17.2.22\lib\net40\Infragistics4.Web.Mvc.Documents.IO.v17.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics4.Web.Mvc.Documents.Reports.v17.2, Version=17.2.20172.17, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics4.jQuery.Documents.Reports.17.2.17\lib\net40\Infragistics4.Web.Mvc.Documents.Reports.v17.2.dll</HintPath>
+    <Reference Include="Infragistics4.Web.Mvc.Documents.Reports.v17.2, Version=17.2.20172.22, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics4.jQuery.Documents.Reports.17.2.22\lib\net40\Infragistics4.Web.Mvc.Documents.Reports.v17.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics4.Web.Mvc.Documents.Word.v17.2, Version=17.2.20172.17, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics4.jQuery.Documents.Word.17.2.17\lib\net40\Infragistics4.Web.Mvc.Documents.Word.v17.2.dll</HintPath>
+    <Reference Include="Infragistics4.Web.Mvc.Documents.Word.v17.2, Version=17.2.20172.22, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics4.jQuery.Documents.Word.17.2.22\lib\net40\Infragistics4.Web.Mvc.Documents.Word.v17.2.dll</HintPath>
     </Reference>
     <Reference Include="Ionic.Zip, Version=1.9.1.8, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
       <HintPath>..\packages\Unofficial.Ionic.Zip.1.9.1.8\lib\Ionic.Zip.dll</HintPath>
@@ -414,10 +414,12 @@
     <Content Include="App_Data\metadata\radial-charts\radial-area.xml" />
     <Content Include="App_Data\metadata\range-charts\range-column.xml" />
     <Content Include="App_Data\metadata\range-charts\range-area.xml" />
-    <Content Include="App_Data\metadata\shape-charts\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\shape-charts\polyline.xml" />
+    <Content Include="App_Data\metadata\shape-charts\binding-break-even-data.xml" />
+    <Content Include="App_Data\metadata\shape-charts\binding-shapefile-multi.xml" />
+    <Content Include="App_Data\metadata\shape-charts\binding-shapefile-single.xml" />
+    <Content Include="App_Data\metadata\shape-charts\component.xml" />
+    <Content Include="App_Data\metadata\shape-charts\using-legend.xml" />
+	<Content Include="App_Data\metadata\shape-charts\polyline.xml" />
     <Content Include="App_Data\metadata\shape-charts\polygon.xml" />
     <Content Include="App_Data\metadata\spline-charts\spline-area.xml" />
     <Content Include="App_Data\metadata\spline-charts\spline.xml" />
@@ -740,6 +742,10 @@
     <Content Include="HtmlSamples\scroll\configuration-options.html" />
     <Content Include="HtmlSamples\scroll\scrolling-multiple-containers.html" />
     <Content Include="HtmlSamples\scroll\basic-usage.html" />
+    <Content Include="HtmlSamples\shape-chart\BindingBreakEvenData.html" />
+    <Content Include="HtmlSamples\shape-chart\BindingMultipleShapeFiles.html" />
+    <Content Include="HtmlSamples\shape-chart\BindingSingleShapeFile.html" />
+    <Content Include="HtmlSamples\shape-chart\UsingLegend.html" />
     <Content Include="HtmlSamples\shape-charts\polyline.html" />
     <Content Include="HtmlSamples\shape-charts\polygon.html" />
     <Content Include="HtmlSamples\sparkline\typescript.html" />

@@ -21,6 +21,8 @@
     <div id="scheduler"></div>
     <script>
 		$( function () {
+            locale: "$$(locale)",
+            regional: "$$(locale)",
             var scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource(),
                 appointmentsDS = new $.ig.DataSource({
                     primaryKey: "id",
@@ -35,6 +37,8 @@
             $("#scheduler").igScheduler({
                 height: "650px",
                 width: "100%",
+                    locale: "$$(locale)",
+                    regional: "$$(locale)",
                 selectedDate: today,
                 dataSource: scheduleListDataSource
             });

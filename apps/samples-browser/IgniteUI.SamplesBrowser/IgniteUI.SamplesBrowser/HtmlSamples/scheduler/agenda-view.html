@@ -22,6 +22,7 @@
     <script>
         $( function () {
         	var appointmentsDateSource = new $.ig.DataSource({
+            locale: "$$(locale)",
         		primaryKey: "id",
         		dataSource: appointments
         	});
@@ -37,6 +38,7 @@
 				agendaViewSettings: {
 					dateRangeInterval: 10
 				},
+                    locale: "$$(locale)",
 				views: ["agendaView"],
 				selectedDate: today,
 				dataSource: scheduleListDataSource
