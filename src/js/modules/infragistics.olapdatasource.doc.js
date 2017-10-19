@@ -101,7 +101,9 @@
                 /* type="array" optional="true" a string array with the names of intrinsic non-context sensitive member properties applied on COLUMNS axis. By defult CHILDREN_CARDINALITY and PARENT_UNIQUE_NAME properties are always added to DIMENSION PROPERTIES
                 */
                 dimensionPropertiesOnColumns: []
-            }
+            },
+			/* type="bool" Specifies if the data is to be served by a XMLA remote provider.*/
+			isRemote: false
         },
         initialize: function () {
             /* Initializes the data source and returns a promise that will be resolved once the data source is initialized.

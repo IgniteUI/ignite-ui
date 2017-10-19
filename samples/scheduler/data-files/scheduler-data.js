@@ -111,6 +111,16 @@ var today = new Date(),
             "description": "",
             "resourceId": 8,
             "recurrence": "FREQ=DAILY;INTERVAL=1;COUNT=2;WKST=MO"
+        },
+        {
+            "id": 14,
+            "start": "10/18/2017",
+            "end": "10/18/2017",
+            "subject": "Festival 2",
+            "location": "Guest room 1",
+            "description": "",
+            "resourceId": 7,
+            "recurrence": recurrence
         }
     ],
     resources = [

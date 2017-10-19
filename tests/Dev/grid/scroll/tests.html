@@ -62,6 +62,31 @@
 	<script type="text/javascript">
 		module('igGrid igScroll Integration bug automation');
 		
+		//Test for bug 244154
+		test("Test igScroll is being initialized on igGrid", function () {
+			var table = $("<table></table>").attr("id", "grid").appendTo($("#gridsContainer")), $grid;
+			$grid = table.igGrid({
+				autoGenerateColumns: false,
+				localSchemaTransform: true,
+                columns: [
+					{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "200px" },
+                    { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" },
+                    { headerText: "List Price", key: "ListPrice", dataType: "number", width: "200px" },
+                    { headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "200px" }
+                ],
+                dataSource: adventureWorks,
+				scrollbars: true,
+				primaryKey: "ProductID",
+				autoCommit: true,
+				height: '500px'
+			});
+			
+			//verify that igScroll is initialized
+			notEqual(typeof $("#grid_scroll").data("igScroll"), "undefined", "The igScroll widget should be initialized on the igGrid's scroll container");
+			table.remove();
+		});
+		
 		// Bug 227164
 		test("igScroll Bug Test #227164: test if vertical scrollbar is updated when summaries are hidden", function () {
 			var table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer")), getScrollWidthFunc, vScrollbarHeight, $grid;
