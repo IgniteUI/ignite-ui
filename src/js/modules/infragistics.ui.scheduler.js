@@ -2958,6 +2958,8 @@
 			```
 			$(".selector").%%WidgetName%%("getAppointmentsInRange", startDate, endDate);
 			```
+			paramType="date" Start from date.
+			paramType="date" Start to date.
 			returnType="$.ig.scheduler.Appointment" The matched appointment or null if not found. */
 			var dataSource = this.options.dataSource,
 				appointmentsResult,
@@ -2972,7 +2974,7 @@
 				return null;
 			}
 
-			return translatedAppointmentObjects;
+			return translatedAppointmentObjects.toArray();
 		},
 		deleteAppointment: function (appointment) {
 			/* Deletes appointment from the appointment collection
