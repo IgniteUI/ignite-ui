@@ -7,9 +7,9 @@
     <ShortDescription>This is a basic example showing the shape chart binding to a single shapefile.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>???</Title>
-    <Description>????</Description>
-    <ShortDescription>????</ShortDescription>
+    <Title>シェープファイルをバインド</Title>
+    <Description>このサンプルは、単一のシェープファイルにバインドされた図形チャートを表示します。</Description>
+    <ShortDescription>このサンプルは、単一のシェープファイルにバインドされた図形チャートを表示します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
