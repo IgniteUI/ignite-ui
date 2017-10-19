@@ -20,6 +20,7 @@ using System.Security;
 [assembly: AssemblyDescription("Infragistics.Web.Mvc Free")]
 #else
 [assembly: AssemblyDescription("Infragistics.Web.Mvc")]
+//[assembly: SecurityRules(SecurityRuleSet.Level2)]
 #endif
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Infragistics, Inc.")]
@@ -29,7 +30,8 @@ using System.Security;
 [assembly: AssemblyCulture("")]
 
 #if !MVC5
-[assembly: AllowPartiallyTrustedCallers()]
+//[assembly: AllowPartiallyTrustedCallers()]
+//[assembly: SecurityRules(SecurityRuleSet.Level2)]
 #endif
 
 // Setting ComVisible to false makes the types in this assembly not visible 

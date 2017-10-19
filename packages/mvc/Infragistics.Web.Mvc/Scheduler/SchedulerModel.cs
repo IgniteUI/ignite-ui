@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
 using System.Web.Script.Serialization;
+using Infragistics.Web.Mvc.Scheduler;
 #endregion
 
 namespace Infragistics.Web.Mvc
@@ -15,6 +16,10 @@ namespace Infragistics.Web.Mvc
     /// </summary>
     public class SchedulerModel : ModelWidgetBase
     {
+        //#region Members
+        ////private HtmlHelper _helper;
+        //#endregion
+
         #region Properties: IDictionary
         /// <summary>
         /// Sets custom attributes for the main html element used by the control
@@ -36,7 +41,7 @@ namespace Infragistics.Web.Mvc
         }
         #endregion
 
-        #region Properties: AgendaViewSettings, MonthViewSettings
+        #region Properties: AgendaViewSettings, MonthViewSettings, WeekViewSettings
 
         /// <summary>
         /// Gets and sets the AgendaView settings.
@@ -54,6 +59,15 @@ namespace Infragistics.Web.Mvc
         {
             get { return GetModel<SchedulerMonthViewSettings>("monthViewSettings"); }
             set { SetModel("monthViewSettings", value); }
+        }
+
+        /// <summary>
+        /// Gets and sets the WeekView settings.
+        /// </summary>
+        public SchedulerWeekViewSettings WeekViewSettings
+        {
+            get { return GetModel<SchedulerWeekViewSettings>("weekViewSettings");  }
+            set { SetModel("weekViewSettings", value); }
         }
         #endregion
 
@@ -115,6 +129,14 @@ namespace Infragistics.Web.Mvc
             set { SetBool("enableTodayButton", value); }
         }
         #endregion
+
+        //#region Helper
+        //internal HtmlHelper Helper
+        //{
+        //    get { return this._helper; }
+        //    set { this._helper = value; }
+        //}
+        //#endregion
 
         #region Properties: enum
 

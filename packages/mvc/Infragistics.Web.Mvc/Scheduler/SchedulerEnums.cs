@@ -77,7 +77,78 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// Enables AgendaView in the Scheduler.
         /// </summary>
-        AgendaView
+        AgendaView,
+        /// <summary>
+        /// Enables WeekView in the Scheduler.
+        /// </summary>
+        WeekView
+    }
+    #endregion
+
+    #region enum SchedulerWorkingHoursDisplayMode
+    /// <summary>
+    /// Working days and hours. You can configure this view to display only working hours or all 24 hours.
+    /// </summary>
+    public enum SchedulerWorkingHoursDisplayMode
+    {
+        /// <summary>
+        /// Specify only working hours to be displayed.
+        /// </summary>
+        WorkingHoursOnly,
+        /// <summary>
+        /// Specify all 24 hours to be displayed.
+        /// </summary>
+        WorkingHoursAndNonWorkingHours
+    }
+    #endregion
+
+    #region enum SchedulerTimeSlotInterval
+    /// <summary>
+    /// Time slot duration. Configure the time slots' duration.
+    /// </summary>
+    public enum SchedulerTimeSlotInterval
+    {
+        /// <summary>
+        /// Set five minutes time slot duration per hour.
+        /// </summary>
+        FiveMuntes,
+        /// <summary>
+        /// Set six minutes time slot duration per hour.
+        /// </summary>
+        SixMinutes,
+        /// <summary>
+        /// Set ten minutes time slot duration per hour.
+        /// </summary>
+        TenMinutes,
+        /// <summary>
+        /// Set fifteen minutes time slot duration per hour.
+        /// </summary>
+        FifteenMinutes,
+        /// <summary>
+        /// Set thirty minutes time slot duration per hour.
+        /// </summary>
+        ThirtyMinutes,
+        /// <summary>
+        /// Set sixty minutes time slot duration per hour.
+        /// </summary>
+        SixtyMinutes
+    }
+    #endregion
+
+    #region enum SchedulerWeekViewDisplayMode
+    /// <summary>
+    /// Display mode. The week view can be configured to show all 7 week days or only the days configured as working days.
+    /// </summary>
+    public enum SchedulerWeekViewDisplayMode
+    {
+        /// <summary>
+        /// specifies all days to be listed into view.
+        /// </summary>
+        WorkingDaysOnly,
+        /// <summary>
+        /// specifies only configured working days to be listed into view.
+        /// </summary>
+        All7Days
     }
     #endregion
 }

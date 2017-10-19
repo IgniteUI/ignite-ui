@@ -5,6 +5,7 @@ using System.Text;
 using System.Web.Routing;
 using System.Collections;
 using System.Collections.Generic;
+using Infragistics.Web.Mvc.Scheduler;
 #endregion
 
 namespace Infragistics.Web.Mvc
@@ -146,7 +147,7 @@ namespace Infragistics.Web.Mvc
         {
             var s = new SchedulerAgendaViewSettingsBuilder();
             builder(s);
-            this.Model.AgendaViewSettings = s.Settings;
+            this.Model.AgendaViewSettings = s;
             return this;
         }
 
@@ -159,7 +160,20 @@ namespace Infragistics.Web.Mvc
         {
             var s = new SchedulerMonthViewSettingsBuilder();
             builder(s);
-            this.Model.MonthViewSettings = s.Settings;
+            this.Model.MonthViewSettings = s;
+            return this;
+        }
+
+        /// <summary>
+        /// <see cref="SchedulerModel.WeekViewSettings"/>
+        /// </summary>
+        /// <param name="builder"></param>
+        /// <returns></returns>
+        public SchedulerWrapper WeekViewSettings(Action<SchedulerWeekViewSettingsBuilder> builder)
+        {
+            var s = new SchedulerWeekViewSettingsBuilder();
+            builder(s);
+            this.Model.WeekViewSettings = s;
             return this;
         }
 
@@ -196,7 +210,7 @@ namespace Infragistics.Web.Mvc
             return this;
         }
 
-        public SchedulerWrapper 
+        //public SchedulerWrapper 
 
         #region Render
         /// <summary>
