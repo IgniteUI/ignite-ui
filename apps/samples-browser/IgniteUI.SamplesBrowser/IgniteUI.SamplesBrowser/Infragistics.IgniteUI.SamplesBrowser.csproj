@@ -27,7 +27,7 @@
     <SccProvider>SAK</SccProvider>
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
     <RestorePackages>true</RestorePackages>
-    <TypeScriptToolsVersion>2.1</TypeScriptToolsVersion>
+    <TypeScriptToolsVersion>1.8</TypeScriptToolsVersion>
     <MvcProjectUpgradeChecked>true</MvcProjectUpgradeChecked>
     <FileUpgradeFlags>
     </FileUpgradeFlags>
@@ -71,20 +71,25 @@
     <Reference Include="Infragistics.Web.Mvc, Version=4.17.2.150, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <HintPath>..\packages\Infragistics.Web.Mvc.4.17.2.150\lib\Infragistics.Web.Mvc.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics4.Web.Mvc.Documents.Core.v17.2, Version=17.2.20172.22, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics4.jQuery.Documents.Core.17.2.22\lib\net40\Infragistics4.Web.Mvc.Documents.Core.v17.2.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Core, Version=17.2.20172.53, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Core.17.2.53\lib\net40\Infragistics.Web.Mvc.Documents.Core.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Infragistics4.Web.Mvc.Documents.Excel.v17.2, Version=17.2.20172.22, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics4.jQuery.Documents.Excel.17.2.22\lib\net40\Infragistics4.Web.Mvc.Documents.Excel.v17.2.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Excel, Version=17.2.20172.53, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Excel.17.2.53\lib\net40\Infragistics.Web.Mvc.Documents.Excel.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Infragistics4.Web.Mvc.Documents.IO.v17.2, Version=17.2.20172.22, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics4.jQuery.Documents.IO.17.2.22\lib\net40\Infragistics4.Web.Mvc.Documents.IO.v17.2.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc.Documents.IO, Version=17.2.20172.53, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.IO.17.2.53\lib\net40\Infragistics.Web.Mvc.Documents.IO.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Infragistics4.Web.Mvc.Documents.Reports.v17.2, Version=17.2.20172.22, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics4.jQuery.Documents.Reports.17.2.22\lib\net40\Infragistics4.Web.Mvc.Documents.Reports.v17.2.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Reports, Version=17.2.20172.53, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Reports.17.2.53\lib\net40\Infragistics.Web.Mvc.Documents.Reports.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Infragistics4.Web.Mvc.Documents.Word.v17.2, Version=17.2.20172.22, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics4.jQuery.Documents.Word.17.2.22\lib\net40\Infragistics4.Web.Mvc.Documents.Word.v17.2.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Word, Version=17.2.20172.53, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Word.17.2.53\lib\net40\Infragistics.Web.Mvc.Documents.Word.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="Ionic.Zip, Version=1.9.1.8, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
       <HintPath>..\packages\Unofficial.Ionic.Zip.1.9.1.8\lib\Ionic.Zip.dll</HintPath>
