@@ -2958,8 +2958,8 @@
 			```
 			$(".selector").%%WidgetName%%("getAppointmentsInRange", startDate, endDate);
 			```
-			paramType="date" Start from date.
-			paramType="date" Start to date.
+			paramType="date" Start date.
+			paramType="date" End date.
 			returnType="$.ig.scheduler.Appointment" The matched appointment or null if not found. */
 			var dataSource = this.options.dataSource,
 				appointmentsResult,
