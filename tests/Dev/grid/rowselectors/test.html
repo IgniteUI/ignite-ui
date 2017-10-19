@@ -1198,6 +1198,25 @@
 				}, 200);
 			});
 
+			//bug 243849
+			test("Test if there is paging in a grid without records, the header checkbox is unchecked", 1, function () {
+				var grid = $("<table></table>").attr("id", "gridpnr").appendTo(".mainContainer");
+				grid.igGrid({
+					autoGenerateColumns: false,
+					width: "500px",
+					columns: [
+						{ key: "p", headerText: "Column", dataType: "string" }
+					],
+					dataSource: [],
+					features: [
+						{ name: "Selection", multipleSelection: true },
+						{ name: "RowSelectors", enableCheckBoxes: true },
+						{ name: "Paging" }
+					]
+				});
+				ok(grid.igGrid("headersTable").find("span[name='hchk']").children().hasClass("ui-igcheckbox-normal-off"), "The headercheckbox is incorrectly checked.");
+				grid.igGrid("destroy").remove();
+			});
 
 			function checkClass(cont, classToCheck) {
 				ok(cont.hasClass(classToCheck), 'The control with id: ' + cont[0].id + ' does not contain the class: ' + classToCheck);
