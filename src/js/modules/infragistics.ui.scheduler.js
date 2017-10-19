@@ -1079,6 +1079,41 @@
 			appointmentEdited: "appointmentEdited"
 		},
 		_createWidget: function () {
+			this._superApply(arguments);
+		},
+		_initDataSource: function(ds) {
+			var schema, dataSource, scheduleListDataSource;
+
+			schema = new $.ig.DataSchema("array",
+				{
+					fields: [
+						{ name: "id", type: "string" },
+						{ name: "resourceId", type: "string" },
+						{ name: "subject", type: "string" },
+						{ name: "location", type: "string" },
+						{ name: "description", type: "string" },
+						{ name: "recurrence", type: "string" },
+						{ name: "start", type: "date" },
+						{ name: "end", type: "date" }
+					]
+				}
+			);
+
+			ds = schema.transform(ds);
+			dataSource = new $.ig.DataSource({ dataSource: ds }).dataBind();
+
+			scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
+			scheduleListDataSource.appointmentItemsSource(dataSource);
+
+			if (this.options.resources !== null) {
+				scheduleListDataSource.resourceItemsSource(this.options.resources);
+			}
+
+			this.options.dataSource = scheduleListDataSource;
+			this.options.dataSource
+				.createAppointmentDataObjectCallback = $.proxy(this._createAppointmentCallback, this);
+		},
+		_create: function () {
 			this._options = {
 				resoucesById: {},
 				resourcesComboItemTemplate: "<span class='" + this.css.resourcesComboItemColor +
@@ -1097,9 +1132,9 @@
 				$nextButton: undefined,
 				$calendar: undefined,
 				$tabs: undefined,
-				monthFormat: $.ig.regional.defaults.dateTitleMonthPattern,
-				agendaFormat: $.ig.regional.defaults.dateTitleFullPattern,
-				timeFormat: $.ig.regional.defaults.timePattern,
+				monthFormat: this._getRegionalValue("dateTitleMonthPattern"),
+				agendaFormat: this._getRegionalValue("dateTitleFullPattern"),
+				timeFormat: this._getRegionalValue("timePattern"),
 				$dateRangeButtonTextContainer: undefined,
 				$appointmentDialog: undefined,
 				$appointmentDialogSubject: undefined,
@@ -1152,52 +1187,12 @@
 				$editAppointmentDialogOccurrenceButton: undefined,
 				$editAppointmentDialogSeriesButton: undefined
 			};
-			this._superApply(arguments);
-		},
-		_initDataSource: function (ds) {
-			var schema, dataSource, scheduleListDataSource;
 
-			schema = new $.ig.DataSchema("array",
-				{
-					fields: [
-						{ name: "id", type: "string" },
-						{ name: "resourceId", type: "string" },
-						{ name: "subject", type: "string" },
-						{ name: "location", type: "string" },
-						{ name: "description", type: "string" },
-						{ name: "recurrence", type: "object" },
-						{ name: "start", type: "date" },
-						{ name: "end", type: "date" }
-					]
-				}
-			);
-
-			ds = schema.transform(ds);
-
-			ds = ds.map(function(record) {
-				if (record.recurrence instanceof Object) {
-					record.recurrence = record.recurrence.toICalendarString();
-				}
-
-				return record;
-			});
-
-			dataSource = new $.ig.DataSource({ dataSource: ds }).dataBind();
-
-			scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
-			scheduleListDataSource.appointmentItemsSource(dataSource);
-
-			if (this.options.resources !== null) {
-				scheduleListDataSource.resourceItemsSource(this.options.resources);
-			}
-
-			this.options.dataSource = scheduleListDataSource;
-			this.options.dataSource
-				.createAppointmentDataObjectCallback = $.proxy(this._createAppointmentCallback, this);
-		},
-		_create: function () {
 			this._initDataSource(this.options.dataSource);
 			this._saveInitialState();
+
+			// Set the datepicker defaults
+			$.datepicker.setDefaults($.datepicker.regional[ this.options.language ]);
 			this._render();
 			this._storeResourcesColorsById();
 		},
@@ -1313,7 +1308,6 @@
 				}
 			};
 
-			$.datepicker.setDefaults($.datepicker.regional[ this._options.dateShortLocale ]);
 			this._options.$calendar = $("<input />")
 				.appendTo(this._options.$dateRangeButton)
 				.datepicker(pickerOptions);
