@@ -1062,8 +1062,12 @@
 			// test dataBinding event
 			test(testId_16, function () {
 				var dataBinding = false;
-				$('#northwindGrid3').on('iggriddatabinding', function () { dataBinding = true; });
-				$('#northwindGrid3').igGrid('dataBind');
+				stop();
+				$("#northwindGrid3").on({
+					"iggriddatabinding.test16": function () { dataBinding = true; },
+					"iggriddatabound.test16": function () { start(); $("#northwindGrid3").off(".test16"); }
+				});
+				$("#northwindGrid3").igGrid("dataBind");
 				equal(dataBinding, true, "DataBinding event should be fired when we call dataBind() on the igGrid object");
 			});
 
@@ -3692,7 +3696,6 @@
 					virtualizationMode: 'continuous',
 					avgRowHeight: 75,
 				};
-				stop();
 				$("#grid-bug-automation").igGrid(options);
 				var idColWidth = $("#grid-bug-automation_headers colgroup").find("col").eq(0).width(), companyColWidth = $("#grid-bug-automation_headers colgroup").find("col").eq(1).width(),
 					contactColWidth = $("#grid-bug-automation_headers colgroup").find("col").eq(2).width();
@@ -3702,7 +3705,6 @@
 				equal($("#grid-bug-automation_headers colgroup").find("col").eq(2).width(), parseInt($("#grid-bug-automation").igGrid("option", "columns")[2].width), "Contact Name column should have 100px width");
 				equal(colWidthSum, $("#grid-bug-automation").width(), "Sum of columns widths should equal to grid width");
 				equal($("#grid-bug-automation_displayContainer").width(), $("#grid-bug-automation_container").width() - $("#grid-bug-automation_scrollContainer").width(), "");
-				start();
 			});
 			//T.B. bug 214909("Horizontal scrollbar changes width when a column is fixed and commit API is called")
 			test("Horizontal scrollbar changes width when commit API is called", function () {
@@ -3729,13 +3731,11 @@
 						}
 					]
 				};
-				stop();
 				$("#grid-bug-automation").igGrid(options);
 				$("#grid-bug-automation").igGrid("commit");
 				equal($("#grid-bug-automation_hscroller").css("overflow"), "scroll", "Horizontal scrollbar should have overflow:scroll");
 				equal($("#grid-bug-automation_hscroller").find("div").width(), $("#grid-bug-automation").width() - 17, "Horizontal scrollbar width should be a substraction between grid table width and vertical scrollbar width");
 				equal($("#grid-bug-automation_headers").parent().offset().left, $("#grid-bug-automation_scroll").offset().left, "");
-				start();
 			});
 
 			var employees = [
@@ -3893,11 +3893,9 @@
 
 				};
 
-				stop();
 				$("#grid-bug-automation").igGrid(options);
 				var hasVScrollbar = $("#grid-bug-automation").igGrid('hasVerticalScrollbar');
 				equal(hasVScrollbar, false, 'The "hasVerticalScrollbar" method should return false"');
-				start();
 			});
 
 			//Bug 220507
