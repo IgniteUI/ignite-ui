@@ -122,6 +122,10 @@
   <ClientRuntime>jQueryUI</ClientRuntime>
   <IsFeatureComponent>True</IsFeatureComponent>
   <TOC>
+    <Sample>shape-chart-types</Sample>
+    <Sample>axis-labels</Sample>
+    <Sample>axis-intervals</Sample>
+    <Sample>axis-titles</Sample>    
     <Sample>using-legend</Sample>
     <Sample>binding-break-even-data</Sample>
     <Sample>binding-shapefile-single</Sample>

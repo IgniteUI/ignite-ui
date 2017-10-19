@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">shape-chart/ShapeChartTypes</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Title>Shape Chart Types</Title>
+    <Description>This example showcases the different igShapeChart chartTypes.</Description>
+    <ShortDescription>This example showcases the different igShapeChart chartTypes.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>???</Title>
+    <Description>????</Description>
+    <ShortDescription>????</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>
