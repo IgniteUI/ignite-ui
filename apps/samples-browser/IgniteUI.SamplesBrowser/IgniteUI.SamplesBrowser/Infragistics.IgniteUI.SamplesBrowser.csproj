@@ -424,6 +424,8 @@
     <Content Include="App_Data\metadata\shape-charts\binding-shapefile-single.xml" />
     <Content Include="App_Data\metadata\shape-charts\component.xml" />
     <Content Include="App_Data\metadata\shape-charts\using-legend.xml" />
+	<Content Include="App_Data\metadata\shape-charts\polyline.xml" />
+    <Content Include="App_Data\metadata\shape-charts\polygon.xml" />
     <Content Include="App_Data\metadata\spline-charts\spline-area.xml" />
     <Content Include="App_Data\metadata\spline-charts\spline.xml" />
     <Content Include="App_Data\metadata\spreadsheet\aspnet-mvc.xml" />
@@ -625,6 +627,7 @@
     <Content Include="data-files\philosophers.js" />
     <Content Include="data-files\recipes.js" />
     <Content Include="data-files\running-speed.js" />
+    <Content Include="data-files\surface-3d-scatter.js" />
     <Content Include="data-files\scheduler-data.js" />
     <Content Include="data-files\stockData.js" />
     <Content Include="data-files\top-10-mountain-tops.js" />
@@ -748,6 +751,8 @@
     <Content Include="HtmlSamples\shape-chart\BindingMultipleShapeFiles.html" />
     <Content Include="HtmlSamples\shape-chart\BindingSingleShapeFile.html" />
     <Content Include="HtmlSamples\shape-chart\UsingLegend.html" />
+    <Content Include="HtmlSamples\shape-charts\polyline.html" />
+    <Content Include="HtmlSamples\shape-charts\polygon.html" />
     <Content Include="HtmlSamples\sparkline\typescript.html" />
     <Content Include="HtmlSamples\spline-charts\spline-area.html" />
     <Content Include="HtmlSamples\spline-charts\spline.html" />

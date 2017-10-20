@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Component>
   <LocalizedContent Language="en">
     <Name>Shape Chart</Name>
@@ -125,6 +125,8 @@
     <Sample>using-legend</Sample>
     <Sample>binding-break-even-data</Sample>
     <Sample>binding-shapefile-single</Sample>
-    <Sample>binding-shapefile-multi</Sample>    
+    <Sample>binding-shapefile-multi</Sample>
+    <Sample>polygon</Sample>
+    <Sample>polyline</Sample>
   </TOC>
 </Component>
