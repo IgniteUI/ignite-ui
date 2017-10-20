@@ -18,13 +18,13 @@
         <script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
         <script src="https://code.jquery.com/ui/1.10.3/jquery-ui.min.js"></script>
 
-        <link href="local/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />    
-        <link href="local/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
-        <link href="local/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
-	      <link href="local/css/structure/modules/infragistics.ui.shapechart.css" rel="stylesheet" />    
+        <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />    
+        <link href="css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+        <link href="css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+	      <link href="css/structure/modules/infragistics.ui.shapechart.css" rel="stylesheet" />    
   
-        <script src="local/js/infragistics.core.js"></script>
-        <script src="local/js/infragistics.dv.js"></script>   
+        <script src="js/infragistics.core.js"></script>
+        <script src="js/infragistics.dv.js"></script>   
   
       </head>
 
@@ -93,13 +93,13 @@
         <script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
         <script src="https://code.jquery.com/ui/1.10.3/jquery-ui.min.js"></script>
 
-        <link href="local/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />    
-        <link href="local/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
-        <link href="local/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
-	      <link href="local/css/structure/modules/infragistics.ui.shapechart.css" rel="stylesheet" />    
+        <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />    
+        <link href="css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+        <link href="css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+	      <link href="css/structure/modules/infragistics.ui.shapechart.css" rel="stylesheet" />    
   
-        <script src="local/js/infragistics.core.js"></script>
-        <script src="local/js/infragistics.dv.js"></script>   
+        <script src="js/infragistics.core.js"></script>
+        <script src="js/infragistics.dv.js"></script>   
   
       </head>
 
