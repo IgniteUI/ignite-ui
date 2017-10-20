@@ -1079,6 +1079,41 @@
 			appointmentEdited: "appointmentEdited"
 		},
 		_createWidget: function () {
+			this._superApply(arguments);
+		},
+		_initDataSource: function(ds) {
+			var schema, dataSource, scheduleListDataSource;
+
+			schema = new $.ig.DataSchema("array",
+				{
+					fields: [
+						{ name: "id", type: "string" },
+						{ name: "resourceId", type: "string" },
+						{ name: "subject", type: "string" },
+						{ name: "location", type: "string" },
+						{ name: "description", type: "string" },
+						{ name: "recurrence", type: "string" },
+						{ name: "start", type: "date" },
+						{ name: "end", type: "date" }
+					]
+				}
+			);
+
+			ds = schema.transform(ds);
+			dataSource = new $.ig.DataSource({ dataSource: ds }).dataBind();
+
+			scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
+			scheduleListDataSource.appointmentItemsSource(dataSource);
+
+			if (this.options.resources !== null) {
+				scheduleListDataSource.resourceItemsSource(this.options.resources);
+			}
+
+			this.options.dataSource = scheduleListDataSource;
+			this.options.dataSource
+				.createAppointmentDataObjectCallback = $.proxy(this._createAppointmentCallback, this);
+		},
+		_create: function () {
 			this._options = {
 				resoucesById: {},
 				resourcesComboItemTemplate: "<span class='" + this.css.resourcesComboItemColor +
@@ -1097,10 +1132,9 @@
 				$nextButton: undefined,
 				$calendar: undefined,
 				$tabs: undefined,
-				locale: this._getLocaleValue("tag"),
-				monthFormat: $.ig.regional.defaults.dateTitleMonthPattern,
-				agendaFormat: $.ig.regional.defaults.dateTitleFullPattern,
-				timeFormat: $.ig.regional.defaults.timePattern,
+				monthFormat: this._getRegionalValue("dateTitleMonthPattern"),
+				agendaFormat: this._getRegionalValue("dateTitleFullPattern"),
+				timeFormat: this._getRegionalValue("timePattern"),
 				$dateRangeButtonTextContainer: undefined,
 				$appointmentDialog: undefined,
 				$appointmentDialogSubject: undefined,
@@ -1153,52 +1187,12 @@
 				$editAppointmentDialogOccurrenceButton: undefined,
 				$editAppointmentDialogSeriesButton: undefined
 			};
-			this._superApply(arguments);
-		},
-		_initDataSource: function (ds) {
-			var schema, dataSource, scheduleListDataSource;
 
-			schema = new $.ig.DataSchema("array",
-				{
-					fields: [
-						{ name: "id", type: "string" },
-						{ name: "resourceId", type: "string" },
-						{ name: "subject", type: "string" },
-						{ name: "location", type: "string" },
-						{ name: "description", type: "string" },
-						{ name: "recurrence", type: "object" },
-						{ name: "start", type: "date" },
-						{ name: "end", type: "date" }
-					]
-				}
-			);
-
-			ds = schema.transform(ds);
-
-			ds = ds.map(function(record) {
-				if (record.recurrence instanceof Object) {
-					record.recurrence = record.recurrence.toICalendarString();
-				}
-
-				return record;
-			});
-
-			dataSource = new $.ig.DataSource({ dataSource: ds }).dataBind();
-
-			scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
-			scheduleListDataSource.appointmentItemsSource(dataSource);
-
-			if (this.options.resources !== null) {
-				scheduleListDataSource.resourceItemsSource(this.options.resources);
-			}
-
-			this.options.dataSource = scheduleListDataSource;
-			this.options.dataSource
-				.createAppointmentDataObjectCallback = $.proxy(this._createAppointmentCallback, this);
-		},
-		_create: function () {
 			this._initDataSource(this.options.dataSource);
 			this._saveInitialState();
+
+			// Set the datepicker defaults
+			$.datepicker.setDefaults($.datepicker.regional[ this.options.language ]);
 			this._render();
 			this._storeResourcesColorsById();
 		},
@@ -1314,7 +1308,6 @@
 				}
 			};
 
-			$.datepicker.setDefaults($.datepicker.regional[ this._options.dateShortLocale ]);
 			this._options.$calendar = $("<input />")
 				.appendTo(this._options.$dateRangeButton)
 				.datepicker(pickerOptions);
@@ -1359,7 +1352,7 @@
 			coreOptions.height = "100%";
 			coreOptions.monthViewScrollMode = "paged";
 			coreOptions.monthViewNameVisibility = "collapsed";
-			coreOptions.cultureName = this.options.locale;
+            coreOptions.cultureName = this._getLocaleValue("tag");
 
 			// Agenda View Settings
 			coreOptions.agendaViewMinimumDate = selDate;
@@ -2953,26 +2946,20 @@
 			dataSource.endEdit(newAppointment);
 			return newAppointment;
 		},
-		getAppointmentById: function (id) {
-			/* Gets reference to appointment by id
+		getAppointmentsInRange: function (start, end) {
+			/* Gets reference to a collection of all appointments for the given time range
 			```
-			$(".selector").%%WidgetName%%("getAppointmentById", 1);
+			$(".selector").%%WidgetName%%("getAppointmentsInRange", startDate, endDate);
 			```
+			paramType="date" Start date.
+			paramType="date" End date.
 			returnType="$.ig.scheduler.Appointment" The matched appointment or null if not found. */
-			var appointment,
-				dataSource = this.options.dataSource,
-				appoinments = dataSource.appointmentItemsSource(),
+			var dataSource = this.options.dataSource,
 				appointmentsResult,
 				range,
 				translatedAppointmentObjects;
 
-			appointment = appoinments.findRecordByKey(id);
-
-			if (appointment === null) {
-				return null;
-			}
-
-			range = new $.ig.scheduler.DateTimeRange(appointment.start, appointment.end);
+			range = new $.ig.scheduler.DateTimeRange(start, end);
 			appointmentsResult = dataSource.getAppointmentsInRange(range);
 			translatedAppointmentObjects = appointmentsResult.appointments();
 
@@ -2980,13 +2967,7 @@
 				return null;
 			}
 
-			for (var i = 0; i < translatedAppointmentObjects.count(); i++) {
-				if (translatedAppointmentObjects.item(i).id() === id) {
-					return translatedAppointmentObjects.item(i);
-				}
-			}
-
-			return null;
+			return translatedAppointmentObjects.toArray();
 		},
 		deleteAppointment: function (appointment) {
 			/* Deletes appointment from the appointment collection
@@ -3280,8 +3261,6 @@
 			}
 		},
 		changeLocale: function () {
-			this._options.locale = this._getLocaleValue("tag");
-
 			this._super(this.todayButton());
 			this._super(this._options.$navigator);
 			this._super(this._options.$tabs);
