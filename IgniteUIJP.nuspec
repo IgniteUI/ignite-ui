@@ -27,7 +27,7 @@
         </dependencies>
     </metadata>
     <files>
-	  <file src="dist\$Config$\ja\js\" target="igniteui\js" />
-	  <file src="dist\$Config$\ja\css\" target="igniteui\css" />
+	  <file src="dist\$Config$\ja\js\" target="content\Scripts\Infragistics\js" />
+	  <file src="dist\$Config$\ja\css\" target="content\Content\Infragistics\css" />
     </files>
 </package>
