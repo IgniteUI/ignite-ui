@@ -130,10 +130,16 @@
     </style>
 </head>
 <body>
+    <input type="button" value="get appointments" onclick="getAppointments()" />
     <div id="scheduler"></div>
     <span id="message"></span>
 	<script type="text/javascript" src="data-files/scheduler-data.js"></script>
     <script type="text/javascript">
+        function getAppointments() {
+            var appointments = $("#scheduler").igScheduler("getAppointmentsInRange", new Date("01/10/17"), new Date("31/10/17"));
+            console.log(appointments);
+        };
+
         $(function () {
 
             // var morningShift = new $.ig.scheduler.WorkingHoursCollection();

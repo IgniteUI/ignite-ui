@@ -2849,10 +2849,6 @@
 					/*width:  scW + 'px', */
 					left: 0
 				});
-				/* M.H. 11 Apr 2016 Fix for bug 216610: It is not possible to scroll using the swipe action on iPad when there are fixed columns */
-				if ($.ig.util.isTouchDevice() && this.element.igScroll !== undefined) {
-					$hScrollerContainer.width(scW);
-				}
 				/* M.H. 21 Feb 2013 Fix for bug #133521: When you fix and unfix a column the width of the columns changes and scrolling the grid to the right misaligns it. */
 				grid._hscrollbarinner().css({
 					width: (grid._hasVerticalScrollbar && grid.options.fixedHeaders && fdirLeft ?
