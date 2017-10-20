@@ -39,6 +39,15 @@ namespace Infragistics.Web.Mvc
             get { return GetValue<object>("dataSource"); }
             set { SetValue<object>("dataSource", value); }
         }
+
+        /// <summary>
+        /// Gets and sets the resources of the Scheduler.
+        /// </summary>
+        public object Resources
+        {
+            get { return GetValue<object>("resources"); }
+            set { SetValue<object>("resources", value); }
+        }
         #endregion
 
         #region Properties: AgendaViewSettings, MonthViewSettings, WeekViewSettings
@@ -68,6 +77,15 @@ namespace Infragistics.Web.Mvc
         {
             get { return GetModel<SchedulerWeekViewSettings>("weekViewSettings");  }
             set { SetModel("weekViewSettings", value); }
+        }
+
+        /// <summary>
+        /// Gets and sets the ViewMode settings.
+        /// </summary>
+        public List<SchedulerViewMode> Views
+        {
+            get { return GetIEnumerable<List<SchedulerViewMode>>("views"); }
+            set { SetIEnumerable("views", value); }
         }
         #endregion
 
@@ -127,26 +145,6 @@ namespace Infragistics.Web.Mvc
         {
             get { return GetBool("enableTodayButton"); }
             set { SetBool("enableTodayButton", value); }
-        }
-        #endregion
-
-        //#region Helper
-        //internal HtmlHelper Helper
-        //{
-        //    get { return this._helper; }
-        //    set { this._helper = value; }
-        //}
-        //#endregion
-
-        #region Properties: enum
-
-        /// <summary>
-        /// Get and sets the current view mode in the Scheduler.
-        /// </summary>
-        public SchedulerViewMode? ViewMode
-        {
-            get { return GetStringEnum<SchedulerViewMode>("viewMode"); }
-            set { SetStringEnum<SchedulerViewMode>("viewMode", value); }
         }
         #endregion
     }

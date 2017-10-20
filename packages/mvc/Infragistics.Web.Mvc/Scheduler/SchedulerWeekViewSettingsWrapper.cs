@@ -11,7 +11,7 @@ namespace Infragistics.Web.Mvc.Scheduler
     public class SchedulerWeekViewSettingsWrapper
     {
         #region Members
-        private SchedulerWeekViewSettings settings = new SchedulerWeekViewSettings();
+        private SchedulerWeekViewSettings model;
         #endregion
 
         #region Constructor
@@ -32,18 +32,18 @@ namespace Infragistics.Web.Mvc.Scheduler
 
         #region Propertis
         /// <summary>
-        /// Reference for the model of the wrapper.
+        /// Reference for the model of settings.
         /// </summary>
-        public SchedulerWeekViewSettings Model { get; set; }
-        #endregion
-
-        #region Settings
-        /// <summary>
-        /// Getter for the SchedulerWeekViewSettings model.
-        /// </summary>
-        public SchedulerWeekViewSettings Settings
+        public SchedulerWeekViewSettings Model
         {
-            get { return settings; }
+            get
+            {
+                return this.model;
+            }
+            set
+            {
+                this.model = value;
+            }
         }
         #endregion
 
@@ -62,22 +62,22 @@ namespace Infragistics.Web.Mvc.Scheduler
         /// <summary>
         /// <see cref="SchedulerWeekViewSettings.WeekViewDisplayMode"/>
         /// </summary>
-        /// <param name="weekView">><see cref="SchedulerWeekViewDisplayMode"/></param>
+        /// <param name="weekViewDisplayMode">><see cref="SchedulerWeekViewDisplayMode"/></param>
         /// <returns></returns>
-        public SchedulerWeekViewSettingsWrapper WeekViewDisplayModel(SchedulerWeekViewDisplayMode? weekView)
+        public SchedulerWeekViewSettingsWrapper WeekViewDisplayModel(SchedulerWeekViewDisplayMode? weekViewDisplayMode)
         {
-            this.Model.WeekViewDisplayMode = weekView;
+            this.Model.WeekViewDisplayMode = weekViewDisplayMode;
             return this;
         }
 
         /// <summary>
         /// <see cref="SchedulerWeekViewSettings.WorkingHoursDisplayMode"/>
         /// </summary>
-        /// <param name="workingHours">><see cref="SchedulerWorkingHoursDisplayMode"/></param>
+        /// <param name="workingHoursDisplayMode">><see cref="SchedulerWorkingHoursDisplayMode"/></param>
         /// <returns></returns>
-        public SchedulerWeekViewSettingsWrapper TimeSlotInterval(SchedulerWorkingHoursDisplayMode? workingHours)
+        public SchedulerWeekViewSettingsWrapper WorkingHoursDisplayMode(SchedulerWorkingHoursDisplayMode? workingHoursDisplayMode)
         {
-            this.Model.WorkingHoursDisplayMode = workingHours;
+            this.Model.WorkingHoursDisplayMode = workingHoursDisplayMode;
             return this;
         }
         #endregion

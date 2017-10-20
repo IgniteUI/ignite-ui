@@ -27,7 +27,7 @@ namespace Infragistics.Web.Mvc.Scheduler
         public SchedulerWeekViewDisplayMode? WeekViewDisplayMode
         {
             get { return GetStringEnum<SchedulerWeekViewDisplayMode>("weekViewDisplayMode"); }
-            set { SetStringEnum<SchedulerWeekViewDisplayMode>("weekViewDisplayMode", value); }
+            set { SetCamelizedStringEnum<SchedulerWeekViewDisplayMode>("weekViewDisplayMode", value); }
         }
 
         /// <summary>
@@ -39,7 +39,7 @@ namespace Infragistics.Web.Mvc.Scheduler
         public SchedulerTimeSlotInterval? TimeSlotInterval
         {
             get { return GetStringEnum<SchedulerTimeSlotInterval>("timeSlotInterval"); }
-            set { SetStringEnum<SchedulerTimeSlotInterval>("timeSlotInterval", value); }
+            set { SetCamelizedStringEnum<SchedulerTimeSlotInterval>("timeSlotInterval", value); }
         }
 
         /// <summary>
@@ -51,7 +51,7 @@ namespace Infragistics.Web.Mvc.Scheduler
         public SchedulerWorkingHoursDisplayMode? WorkingHoursDisplayMode
         {
             get { return GetStringEnum<SchedulerWorkingHoursDisplayMode>("workingHoursDisplayMode"); }
-            set { SetStringEnum<SchedulerWorkingHoursDisplayMode>("workingHoursDisplayMode", value); }
+            set { SetCamelizedStringEnum<SchedulerWorkingHoursDisplayMode>("workingHoursDisplayMode", value); }
         }
         #endregion
     }

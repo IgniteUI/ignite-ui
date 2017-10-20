@@ -11,7 +11,7 @@ namespace Infragistics.Web.Mvc
     public class SchedulerAgendaViewSettingsWrapper
     {
         #region Members
-        private SchedulerAgendaViewSettings settings = new SchedulerAgendaViewSettings();
+        private SchedulerAgendaViewSettings model;
         #endregion
 
         #region Constructor
@@ -32,22 +32,27 @@ namespace Infragistics.Web.Mvc
 
         #region Properties
         /// <summary>
-        /// Reference for the model of the wrapper.
+        /// Reference for the model of settings.
         /// </summary>
-        public SchedulerAgendaViewSettings Model { get; set; }
-        #endregion
-
-        #region Settings
-        /// <summary>
-        /// Getter for the SchedulerAgendaViewSettings model.
-        /// </summary>
-        public SchedulerAgendaViewSettings Settings
+        public SchedulerAgendaViewSettings Model
         {
-            get { return settings; }
+            get
+            {
+                return this.model;
+            }
+            set
+            {
+                this.model = value;
+            }
         }
         #endregion
 
-        #region Setters
+        #region Setters     
+        /// <summary>
+        /// <see cref="SchedulerAgendaViewSettings.DateRangeInterval"/>
+        /// </summary>
+        /// <param name="dateRangeInterval">The date range interval.</param>
+        /// <returns></returns>
         public SchedulerAgendaViewSettingsWrapper DateRangeInterval(int? dateRangeInterval)
         {
             this.Model.DateRangeInterval = dateRangeInterval;

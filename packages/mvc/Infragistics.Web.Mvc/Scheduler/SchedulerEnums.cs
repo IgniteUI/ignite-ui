@@ -151,4 +151,61 @@ namespace Infragistics.Web.Mvc
         All7Days
     }
     #endregion
+
+    /// <summary>
+    /// Color scheme. It is used to highlight the activities associated with this resource.
+    /// </summary>
+    #region enum SchedulerResourceColorScheme
+    public enum SchedulerResourceColorScheme
+    {
+        /// <summary>
+        /// Represents #7446B9 color.
+        /// </summary>
+        Grape,
+        /// <summary>
+        /// Represents #DC3F76 color.
+        /// </summary>
+        Funchsia,
+        /// <summary>
+        /// Represents #F96232 color.
+        /// </summary>
+        Pumpkin,
+        /// <summary>
+        /// Represents #439C47 color.
+        /// </summary>
+        Leafy,
+        /// <summary>
+        /// Represents #2BBAEA color.
+        /// </summary>
+        Skye,
+        /// <summary>
+        /// Represents #795548 color.
+        /// </summary>
+        Chocolate,
+        /// <summary>
+        /// Represents #9FB328 color.
+        /// </summary>
+        Lime,
+        /// <summary>
+        /// Represents #FF9800 color.
+        /// </summary>
+        Sunflower,
+        /// <summary>
+        /// Represents #2E9CA6 color.
+        /// </summary>
+        Teal,
+        /// <summary>
+        /// Represents #9FB328 color.
+        /// </summary>
+        Indigo,
+        /// <summary>
+        /// Represents #EB473F color.
+        /// </summary>
+        Strawberry,
+        /// <summary>
+        /// Represents #747682 color.
+        /// </summary>
+        Stone
+    }
+    #endregion
 }

@@ -6,7 +6,7 @@
     public class SchedulerMonthViewSettingsWrapper
     {
         #region Members
-        private SchedulerMonthViewSettings settings = new SchedulerMonthViewSettings();
+        private SchedulerMonthViewSettings model;
         #endregion
 
         #region Constructor
@@ -27,18 +27,18 @@
 
         #region Properties
         /// <summary>
-        /// Reference for the model of the wrapper.
+        /// Reference for the model of settings
         /// </summary>
-        public SchedulerMonthViewSettings Model { get; set; }
-        #endregion
-
-        #region Settings
-        /// <summary>
-        /// Getter for the SchedulerMonthViewSettings model.
-        /// </summary>
-        public SchedulerMonthViewSettings Settings
+        public SchedulerMonthViewSettings Model
         {
-            get { return settings; }
+            get
+            {
+                return this.model;
+            }
+            set
+            {
+                this.model = value;
+            }
         }
         #endregion
 

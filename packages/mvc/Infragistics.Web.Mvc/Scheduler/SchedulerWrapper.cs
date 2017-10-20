@@ -51,6 +51,17 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
+        /// <see cref="SchedulerModel.Resources"/>
+        /// </summary>
+        /// <param name="resources"></param>
+        /// <returns></returns>
+        public SchedulerWrapper Resources(object resources)
+        {
+            this.Model.Resources = resources;
+            return this;
+        }
+
+        /// <summary>
         /// <see cref="SchedulerModel.HtmlAttributes"/>
         /// </summary>
         /// <param name="htmlAttributes"></param>
@@ -141,39 +152,48 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// <see cref="SchedulerModel.AgendaViewSettings"/>
         /// </summary>
-        /// <param name="builder"></param>
+        /// <param name="AgendaViewActionWrapper"></param>
         /// <returns></returns>
-        public SchedulerWrapper AgendaViewSettings(Action<SchedulerAgendaViewSettingsBuilder> builder)
+        public SchedulerWrapper AgendaViewSettings(Action<SchedulerAgendaViewSettingsWrapper> AgendaViewActionWrapper)
         {
-            var s = new SchedulerAgendaViewSettingsBuilder();
-            builder(s);
-            this.Model.AgendaViewSettings = s;
+            SchedulerAgendaViewSettingsWrapper agendaViewSettingsWrapper = new SchedulerAgendaViewSettingsWrapper(this.Model.AgendaViewSettings);
+            AgendaViewActionWrapper(agendaViewSettingsWrapper);
             return this;
         }
 
         /// <summary>
         /// <see cref="SchedulerModel.MonthViewSettings"/>
         /// </summary>
-        /// <param name="builder"></param>
+        /// <param name="monthViewActionWrapper"></param>
         /// <returns></returns>
-        public SchedulerWrapper MonthViewSettings(Action<SchedulerMonthViewSettingsBuilder> builder)
+        public SchedulerWrapper MonthViewSettings(Action<SchedulerMonthViewSettingsWrapper> monthViewActionWrapper)
         {
-            var s = new SchedulerMonthViewSettingsBuilder();
-            builder(s);
-            this.Model.MonthViewSettings = s;
+            SchedulerMonthViewSettingsWrapper monthVewSettingsWrapper = new SchedulerMonthViewSettingsWrapper(this.Model.MonthViewSettings);
+            monthViewActionWrapper(monthVewSettingsWrapper);
             return this;
         }
 
         /// <summary>
         /// <see cref="SchedulerModel.WeekViewSettings"/>
         /// </summary>
-        /// <param name="builder"></param>
+        /// <param name="weekViewActionWrapper"></param>
         /// <returns></returns>
-        public SchedulerWrapper WeekViewSettings(Action<SchedulerWeekViewSettingsBuilder> builder)
+        public SchedulerWrapper WeekViewSettings(Action<SchedulerWeekViewSettingsWrapper> weekViewActionWrapper)
         {
-            var s = new SchedulerWeekViewSettingsBuilder();
-            builder(s);
-            this.Model.WeekViewSettings = s;
+            SchedulerWeekViewSettingsWrapper weekViewSettingsWrapper = new SchedulerWeekViewSettingsWrapper(this.Model.WeekViewSettings);
+            weekViewActionWrapper(weekViewSettingsWrapper);
+            return this;
+        }
+
+        /// <summary>
+        /// <see cref="SchedulerModel.Views"/>
+        /// </summary>
+        /// <param name="viewModeActionWrapper"></param>
+        /// <returns></returns>
+        public SchedulerWrapper Views(Action<SchedulerViewModeSettingsWrapper> viewModeActionWrapper)
+        {
+            SchedulerViewModeSettingsWrapper viewModeWrapper = new SchedulerViewModeSettingsWrapper(this.Model.Views);
+            viewModeActionWrapper(viewModeWrapper);
             return this;
         }
 
@@ -200,15 +220,17 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
-        /// <see cref="SchedulerModel.ViewMode"/>
+        /// <see cref="SchedulerModel.Views"/>
         /// </summary>
-        /// <param name="mode"></param>
+        /// <param name="list"></param>
         /// <returns></returns>
-        public SchedulerWrapper ViewMode(SchedulerViewMode? mode)
-        {
-            this.Model.ViewMode = mode;
-            return this;
-        }
+        //public SchedulerWrapper Views(Action<List<SchedulerViewMode>> list)
+        //{
+        //    var newList = new List<SchedulerViewMode>();
+        //    list(newList);
+        //    this.Model.Views = newList;
+        //    return this;
+        //}
 
         //public SchedulerWrapper 
 
