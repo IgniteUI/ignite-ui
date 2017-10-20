@@ -4,6 +4,8 @@
     <Description>Infragistics.Web.AspNetCore Class Library</Description>
     <VersionPrefix>6.17.2.1</VersionPrefix>
     <Authors>Infragistics</Authors>
+    <lang></lang>
+	<ConfigName></ConfigName>
     <TargetFrameworks>netcoreapp1.0;netcoreapp1.1;netcoreapp2.0;net46</TargetFrameworks>
     <DelaySign>true</DelaySign>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
@@ -20,8 +22,17 @@
   </PropertyGroup>
   
   <Target Name="SetNuspecProperties" BeforeTargets="GenerateNuspec">	
-	<PropertyGroup>
+	<PropertyGroup Condition="'$(lang)' == '' AND '$(ConfigName)' == ''">
         <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors)</NuspecProperties>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(lang)' != '' AND '$(ConfigName)' != ''">
+        <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);lang=$(lang);ConfigName=$(ConfigName)</NuspecProperties>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(lang)' == '' AND '$(ConfigName)' != ''">
+        <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);ConfigName=$(ConfigName)</NuspecProperties>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(lang)' != '' AND '$(ConfigName)' == ''">
+        <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);lang=$(lang)</NuspecProperties>
 	</PropertyGroup>
     <Message Importance="high" Text="NuspecProperties: $(NuspecProperties)" />
   </Target>
