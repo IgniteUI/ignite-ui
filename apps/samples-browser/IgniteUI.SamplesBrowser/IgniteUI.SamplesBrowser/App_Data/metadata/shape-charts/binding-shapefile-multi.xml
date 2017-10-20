@@ -7,9 +7,9 @@
     <ShortDescription>This is a basic example showing the shape chart binding to multiple shapefiles.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>???</Title>
-    <Description>????</Description>
-    <ShortDescription>????</ShortDescription>
+    <Title>複数のシェープファイルをバインド</Title>
+    <Description>このサンプルは、複数のシェープファイルにバインドされた図形チャートを表示します。</Description>
+    <ShortDescription>このサンプルは、複数のシェープファイルにバインドされた図形チャートを表示します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

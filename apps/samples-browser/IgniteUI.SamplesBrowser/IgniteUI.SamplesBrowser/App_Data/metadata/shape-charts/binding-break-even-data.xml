@@ -7,9 +7,9 @@
     <ShortDescription>This is a basic example showing the shape chart binding to break-even data.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>???</Title>
-    <Description>????</Description>
-    <ShortDescription>????</ShortDescription>
+    <Title>損益分岐点データのバインド</Title>
+    <Description>このサンプルは、損益分岐点データにバインドされた図形チャートを表示します。</Description>
+    <ShortDescription>このサンプルは、損益分岐点データにバインドされた図形チャートを表示します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

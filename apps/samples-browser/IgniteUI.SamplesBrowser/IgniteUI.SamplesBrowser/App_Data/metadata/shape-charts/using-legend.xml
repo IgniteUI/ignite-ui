@@ -7,9 +7,9 @@
     <ShortDescription>This is a basic example showing the shape chart using a legend.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>???</Title>
-    <Description>????</Description>
-    <ShortDescription>????</ShortDescription>
+    <Title>凡例の使用</Title>
+    <Description>このサンプルは、凡例を使用する図形チャートを表示します。</Description>
+    <ShortDescription>このサンプルは、凡例を使用する図形チャートを表示します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
