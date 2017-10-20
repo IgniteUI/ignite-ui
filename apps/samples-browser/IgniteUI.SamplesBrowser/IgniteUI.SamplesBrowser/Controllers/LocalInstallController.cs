@@ -73,13 +73,13 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			GettingStartedViewModel model = ViewModelFactory.CreateGettingStartedViewModel(this.PathHelper, this.TableOfContentsRepository, this.HelpContentRepository,
 				this.ControlRepository, this.SampleRepository, filePath, MemoryCache.Default);
 
-            string sample =  ViewRenderer.RenderView("~/Views/Shared/GettingStarted.cshtml", model,
+			string sample = ViewRenderer.RenderView("~/Views/Shared/GettingStarted.cshtml", model,
 													 ControllerContext);
 
 			string gettingStartedMobile = sample.Replace("href=\"~/", rootHref).Replace(rootHref, "href=\"./").Replace(rootSrc, "src=\"./").Replace("src=\"./../igniteui/", "src=\"./igniteui/");
 			string gettingStartedMobileFileName = Path.Combine(outDir, "getting-started-mobile.html");
 			List<string> iframeSrcs = new List<string>();
-            foreach(Sample s in model.GettingStartedContent.Samples)
+			foreach (Sample s in model.GettingStartedContent.Samples)
 			{
 				this.CreateMobileSamplePage(outDir, s.Control.PathID, s.PathID);
 				iframeSrcs.Add(s.Control.PathID + "/" + s.PathID);
@@ -97,7 +97,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			string samplePageIframe = this.GetFileContent(path);
 
 			// adjust location of js files which hold data
-            samplePageIframe = samplePageIframe.Replace("/data-files/", "/js-data/mobile/").Replace("href=\"../../", "href=\"./../").Replace("src=\"../../", "src=\"./../");;
+			samplePageIframe = samplePageIframe.Replace("/data-files/", "/js-data/mobile/").Replace("href=\"../../", "href=\"./../").Replace("src=\"../../", "src=\"./../");
 
 			string dirPath = Path.Combine(outDir, controlPathID);
 			if (!Directory.Exists(dirPath))
@@ -109,16 +109,17 @@ namespace IgniteUI.SamplesBrowser.Controllers
 		#region GenerateLocalInstallFiles
 		[HttpPost]
 		public ActionResult GenerateLocalInstallFiles()
-        {
-            // M.P.: Temporarily bypassing Local Install Files due to OutOfMemoryException
-            try
-            {
-                string filePath = this.GenerateZip();
-                return File(filePath, "application/zip", System.IO.Path.GetFileName(filePath));
-            } catch (Exception e)
-            {
-                return new HttpStatusCodeResult(500, e.StackTrace);
-            }
+		{
+			// M.P.: Temporarily bypassing Local Install Files due to OutOfMemoryException
+			try
+			{
+				string filePath = this.GenerateZip();
+				return File(filePath, "application/zip", System.IO.Path.GetFileName(filePath));
+			}
+			catch (Exception e)
+			{
+				return new HttpStatusCodeResult(500, e.StackTrace);
+			}
 		}
 		#endregion
 
@@ -146,20 +147,28 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			//this.DirectoryCopy(this.FileSystem.IgniteUIDirectory, Path.Combine(outDir, "igniteui"), true);
 			this.DirectoryCopy(this.FileSystem.ImagesDirectory, Path.Combine(outDir, "images"), true);
 			this.DirectoryCopy(this.FileSystem.DataDirectory, Path.Combine(outDir, "js-data"), true, true);
+			this.DirectoryCopy(this.FileSystem.ResourcesDir, Path.Combine(outDir, "Resources"), true);
+
 
 			IndexViewModel model = ViewModelFactory.CreateIndexViewModel(this.PathHelper, this.TableOfContentsRepository,
 			   this.ApplicationSamplesRepository, this.ControlRepository, this.SampleRepository, MemoryCache.Default);
-            // M.P. There is no marketing content hosted in the samples browser anymore
-            //string index = this.IndexLocalInstall(model).Replace(rootHref, "href=\"./").Replace(rootSrc, "src=\"./");
-            //string indexFileName = Path.Combine(outDir, "index.html");
-            //parser.ChangeNavLinks(index, indexFileName);
+			// M.P. There is no marketing content hosted in the samples browser anymore
+			//string index = this.IndexLocalInstall(model).Replace(rootHref, "href=\"./").Replace(rootSrc, "src=\"./");
+			//string indexFileName = Path.Combine(outDir, "index.html");
+			//parser.ChangeNavLinks(index, indexFileName);
 
-            // M.P. There is no application samples content hosted in the samples browser anymore
-            //string showcase = this.ShowcaseLocalInstall().Replace(rootHref, "href=\"./").Replace(rootSrc, "src=\"./");
-            //string showcaseFileName = Path.Combine(outDir, "application-samples.html");
-            //parser.ChangeNavLinks(showcase, showcaseFileName);
+			// M.P. There is no application samples content hosted in the samples browser anymore
+			//string showcase = this.ShowcaseLocalInstall().Replace(rootHref, "href=\"./").Replace(rootSrc, "src=\"./");
+			//string showcaseFileName = Path.Combine(outDir, "application-samples.html");
+			//parser.ChangeNavLinks(showcase, showcaseFileName);
 
-            string gettingStarted = this.GettingStartedLocalInstall("getting-started").Replace("href=\"~/", rootHref).Replace(rootHref, "href=\"./").Replace(rootSrc, "src=\"./").Replace("src=\"./../igniteui/","src=\"./igniteui/");
+			string path = System.Configuration.ConfigurationSettings.AppSettings["NavigationAssetsPath"];
+			string gettingStarted = this.GettingStartedLocalInstall("getting-started")
+				.Replace("href=\"~/", rootHref).Replace(rootHref, "href=\"./")
+				.Replace(rootSrc, "src=\"./")
+				.Replace("src=\"./../igniteui/", "src=\"./igniteui/")
+				.Replace(path, "/Resources")
+				.Replace(".//www.infragistics.com", "http://www.infragistics.com"); ;
 			string gettingStartedFileName = Path.Combine(outDir, "getting-started.html");
 			parser.ChangeNavLinks(gettingStarted, gettingStartedFileName);
 
@@ -208,15 +217,15 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			zip.Save(zipFileName);
 			return zipFileName;
 		}
-		  private void AddToZip(string dir, int rootLength, Ionic.Zip.ZipFile zip)
+		private void AddToZip(string dir, int rootLength, Ionic.Zip.ZipFile zip)
 		{
 			string[] files = System.IO.Directory.GetFiles(dir);
 			int len = files.Length;
-				while (len-- > 0)
-				{
-					string file = files[len], path = file;
-					path = path.Substring(0, path.LastIndexOf(Path.DirectorySeparatorChar));
-					zip.AddFile(file, path.Length > rootLength ? path.Substring(rootLength) : string.Empty);
+			while (len-- > 0)
+			{
+				string file = files[len], path = file;
+				path = path.Substring(0, path.LastIndexOf(Path.DirectorySeparatorChar));
+				zip.AddFile(file, path.Length > rootLength ? path.Substring(rootLength) : string.Empty);
 			}
 			string[] dirs = System.IO.Directory.GetDirectories(dir);
 			len = dirs.Length;
@@ -234,20 +243,22 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			{
 				foreach (Control control in controlGrp.Controls)
 				{
-					if (!string.IsNullOrEmpty(control.OverviewUrl))
+					//check if overvirw file exists
+					bool hasOverviewFile = System.IO.File.Exists(System.Web.HttpContext.Current.Server.MapPath("~\\" + control.OverviewUrl));
+					if (hasOverviewFile)
 						this.CreateSamplePage(outDir, control.PathID, "overview");
 
 
-					//foreach (string samplePath in control.SamplePathIDs)
-					//	this.CreateSamplePage(outDir, control.PathID, samplePath);
-                    //
-                    //
+					foreach (string samplePath in control.SamplePathIDs)
+						this.CreateSamplePage(outDir, control.PathID, samplePath);
+
+
 					//foreach (SampleGroup sampleGrp in control.SampleGroups)
 					//{
-                    //    foreach (string samplePath in sampleGrp.SamplePathIDs)
-                    //    {
-                    //        this.CreateSamplePage(outDir, control.PathID, samplePath);
-                    //    }
+					//	foreach (string samplePath in sampleGrp.SamplePathIDs)
+					//	{
+					//		this.CreateSamplePage(outDir, control.PathID, samplePath);
+					//	}
 					//}
 
 				}
@@ -262,7 +273,11 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			string samplePage = sampleData["samplePage"];
 			if (!string.IsNullOrEmpty(samplePage))
 			{
-				samplePage = samplePage.Replace("href=\"~/", rootHref).Replace(rootHref, "href=\"./../").Replace(rootSrc, "src=\"./../");
+				string path = System.Configuration.ConfigurationSettings.AppSettings["NavigationAssetsPath"];
+				samplePage = samplePage.Replace("href=\"~/", rootHref).Replace(rootHref, "href=\"./../")
+					.Replace(rootSrc, "src=\"./../")
+					.Replace(path, "/Resources")
+					.Replace("./..//www.infragistics.com", "http://www.infragistics.com");
 				string dirPath = Path.Combine(outDir, controlPathID);
 				if (!Directory.Exists(dirPath))
 					Directory.CreateDirectory(dirPath);
@@ -306,7 +321,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 													 ControllerContext);
 				return sampleData;
 			}
-            sampleData["samplePage"] =  ViewRenderer.RenderView("~/Views/Shared/Sample.cshtml", model,
+			sampleData["samplePage"] = ViewRenderer.RenderView("~/Views/Shared/Sample.cshtml", model,
 													 ControllerContext);
 			if (sample.Control.IsJQueryMobile && samplePath == "overview")
 				sampleData["redirectSourcePath"] = model.Sample.RedirectSourcePath;
@@ -318,7 +333,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			string website = Config.ZipInstallSampleBrowserUrl;
 			if (!website.EndsWith("/"))
 				website += "/";
-            return website + url.TrimStart(new char[] {'~', '/'});
+			return website + url.TrimStart(new char[] { '~', '/' });
 		}
 		#endregion
 
@@ -397,7 +412,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 				reader.Close();
 				return text;
 			}
-			catch(System.IO.IOException)
+			catch (System.IO.IOException)
 			{
 			}
 			return "";
