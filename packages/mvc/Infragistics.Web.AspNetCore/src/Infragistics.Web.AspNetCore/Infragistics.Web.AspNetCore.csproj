@@ -20,13 +20,7 @@
   </PropertyGroup>
   
   <Target Name="SetNuspecProperties" BeforeTargets="GenerateNuspec">	
-	<PropertyGroup Condition="'$(configuration)' == 'Trial'">
-		<NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);config=.Trial;configPath=trial</NuspecProperties>
-	</PropertyGroup>
-	 
-	 <PropertyGroup Condition="'$(configuration)' == 'Release'">
-		<NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);configPath=release</NuspecProperties>
-	</PropertyGroup>
+	<NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors)</NuspecProperties>
 	
     <Message Importance="high" Text="NuspecProperties: $(NuspecProperties)" />
   </Target>
