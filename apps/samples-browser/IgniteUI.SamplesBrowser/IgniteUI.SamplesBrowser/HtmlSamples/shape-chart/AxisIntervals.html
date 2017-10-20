@@ -1,0 +1,254 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+    <title>17.2</title>
+
+</head>
+
+<body>
+
+    <style>
+        .chartSlider {
+            margin: 10px 0px 10px 0px;
+        }
+
+        .optionsPane {
+            position: right;
+            width: 310px;
+            margin: 6px 3px 6px 6px;
+            display: inline-block;
+            padding-top: 18px;
+            vertical-align: top;
+        }
+
+        .optionContainer {
+            position: relative;
+            width: 310px;
+            margin: 2px;
+            padding: 2px;
+            display: inline-block;
+            border: 1px solid black;
+            border-radius: 4px;
+        }
+    </style>
+
+
+    <div id="shapeChart"></div>
+
+    <div class="optionsPane">
+        <div class="optionsPane">
+            <div class="optionsContainer">
+                <label>Show X Axis Major Grid Lines?</label>
+                <input id="xAxisMajorLinesCheckbox" type="checkbox" checked="true" />
+                <br>
+                <label>X Axis Major Grid Line Thickness</label>
+                <div id="xAxisMajorLineSlider" class="chartSlider"></div>
+                <label id="xAxisMajorThicknessValue">1</label>
+
+                <br>
+
+                <label>Show X Axis Minor Grid Lines?</label>
+                <input id="xAxisMinorLinesCheckbox" type="checkbox" checked="true" />
+
+                <br>
+
+                <label>X Axis Minor Grid Line Thickness</label>
+                <div id="xAxisMinorLineThicknessSlider" class="chartSlider"></div>
+                <label id="xAxisMinorThicknessValue">1</label>
+
+                <br>
+
+                <label>X Axis Minor Grid Line Interval</label>
+                <div id="xAxisMinorLineIntervalSlider" class="chartSlider"></div>
+                <label id="xAxisMinorIntervalValue">5</label>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="optionsPane">
+        <div class="optionsPane">
+            <div class="optionsContainer">
+
+                <label>Show Y Axis Major Grid Lines?</label>
+                <input id="yAxisMajorLinesCheckbox" type="checkbox" checked="true" />
+
+                <br>
+
+                <label>Y Axis Major Grid Line Thickness</label>
+                <div id="yAxisMajorLineSlider" class="chartSlider"></div>
+                <label id="yAxisMajorThicknessValue">1</label>
+
+                <br>
+
+                <label>Show Y Axis Minor Grid Lines?</label>
+                <input id="yAxisMinorLinesCheckbox" type="checkbox" checked="true" />
+
+                <br>
+
+                <label>Y Axis Minor Grid Line Thickness</label>
+                <div id="yAxisMinorLineThicknessSlider" class="chartSlider"></div>
+                <label id="yAxisMinorThicknessValue">1</label>
+
+                <br>
+
+                <label>Y Axis Minor Grid Line Interval</label>
+                <div id="yAxisMinorLineIntervalSlider" class="chartSlider"></div>
+                <label id="yAxisMinorIntervalValue">5</label>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+
+        var data = [
+            { "X": 30, "Y": 30 },
+            { "X": 30, "Y": 70 },
+            { "X": 70, "Y": 70 },
+            { "X": 70, "Y": 30 }];
+
+
+        $(function () {
+
+            $("#shapeChart").igShapeChart({
+                dataSource: data,
+                width: "600px",
+                height: "400px",
+                xAxisMinimumValue: 0,
+                yAxisMinimumValue: 0,
+                xAxisMaximumValue: 100,
+                yAxisMaximumValue: 100,
+                xAxisMajorStroke: "Green",
+                xAxisMinorStroke: "Red",
+                xAxisMinorInterval: 5,
+                yAxisMajorStroke: "Green",
+                yAxisMinorStroke: "Red",
+                yAxisMinorInterval: 5
+            });
+        });
+
+
+        $("#xAxisMajorLinesCheckbox").click(function (e) {
+            var isChecked = $("#xAxisMajorLinesCheckbox").is(":checked");
+            if (isChecked) {
+                $("#shapeChart").igShapeChart("option", "xAxisMajorStroke", "Green");
+            }
+            else {
+                $("#shapeChart").igShapeChart("option", "xAxisMajorStroke", "Transparent");
+            }
+        });
+
+        $("#xAxisMinorLinesCheckbox").click(function (e) {
+            var isChecked = $("#xAxisMinorLinesCheckbox").is(":checked");
+            if (isChecked) {
+                $("#shapeChart").igShapeChart("option", "xAxisMinorStroke", "Red");
+            }
+            else {
+                $("#shapeChart").igShapeChart("option", "xAxisMinorStroke", "Transparent");
+            }
+        });
+
+        $("#yAxisMajorLinesCheckbox").click(function (e) {
+            var isChecked = $("#yAxisMajorLinesCheckbox").is(":checked");
+            if (isChecked) {
+                $("#shapeChart").igShapeChart("option", "yAxisMajorStroke", "Green");
+            }
+            else {
+                $("#shapeChart").igShapeChart("option", "yAxisMajorStroke", "Transparent");
+            }
+        });
+
+        $("#yAxisMinorLinesCheckbox").click(function (e) {
+            var isChecked = $("#yAxisMinorLinesCheckbox").is(":checked");
+            if (isChecked) {
+                $("#shapeChart").igShapeChart("option", "yAxisMinorStroke", "Red");
+            }
+            else {
+                $("#shapeChart").igShapeChart("option", "yAxisMinorStroke", "Transparent");
+            }
+        });
+
+        $("#xAxisMajorLineSlider").slider(
+            {
+                min: 1,
+                max: 5,
+                value: 1,
+                slide: function (e, ui) {
+                    $("#shapeChart").igShapeChart("option", "xAxisMajorStrokeThickness", ui.value);
+                    $("#xAxisMajorThicknessValue").text(ui.value);
+                }
+            });
+
+        $("#yAxisMajorLineSlider").slider(
+            {
+                min: 1,
+                max: 5,
+                value: 1,
+                slide: function (e, ui) {
+                    $("#shapeChart").igShapeChart("option", "yAxisMajorStrokeThickness", ui.value);
+                    $("#yAxisMajorThicknessValue").text(ui.value);
+                }
+            });
+
+        $("#xAxisMinorLineThicknessSlider").slider(
+            {
+                min: 1,
+                max: 5,
+                value: 1,
+                slide: function (e, ui) {
+                    $("#shapeChart").igShapeChart("option", "xAxisMinorStrokeThickness", ui.value);
+                    $("#xAxisMinorThicknessValue").text(ui.value);
+                }
+            });
+
+        $("#yAxisMinorLineThicknessSlider").slider(
+            {
+                min: 1,
+                max: 5,
+                value: 1,
+                slide: function (e, ui) {
+                    $("#shapeChart").igShapeChart("option", "yAxisMinorStrokeThickness", ui.value);
+                    $("#yAxisMinorThicknessValue").text(ui.value);
+                }
+            });
+
+        $("#xAxisMinorLineIntervalSlider").slider(
+            {
+                min: 1,
+                max: 10,
+                value: 5,
+                slide: function (e, ui) {
+                    $("#shapeChart").igShapeChart("option", "xAxisMinorInterval", ui.value);
+                    $("#xAxisMinorIntervalValue").text(ui.value);
+                }
+            });
+
+        $("#yAxisMinorLineIntervalSlider").slider(
+            {
+                min: 1,
+                max: 10,
+                width: "100px",
+                value: 5,
+                slide: function (e, ui) {
+                    $("#shapeChart").igShapeChart("option", "yAxisMinorInterval", ui.value);
+                    $("#yAxisMinorIntervalValue").text(ui.value);
+                }
+            });
+    </script>
+</body>
+</html>
