@@ -33,7 +33,7 @@
             $("#polygonChart").igDataChart({
                 width: "98%",
                 height: "550px",
-                title: "Home Floor Plan",
+                title: "$$(FloorPlanTitle)",
                 dataSource: roomData,
                 axes: [{
                     name: "xAxis",
@@ -47,7 +47,6 @@
                     type: "scatterPolygon",
                     xAxis: "xAxis",
                     yAxis: "yAxis",
-                    title: "polygon series",
                     shapeMemberPath: "Points",
                     outline: "white",
                     markerTemplate: {
