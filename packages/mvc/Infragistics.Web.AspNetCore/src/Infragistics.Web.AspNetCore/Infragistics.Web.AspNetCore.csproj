@@ -20,8 +20,9 @@
   </PropertyGroup>
   
   <Target Name="SetNuspecProperties" BeforeTargets="GenerateNuspec">	
-	<NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors)</NuspecProperties>
-	
+	<PropertyGroup>
+        <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors)</NuspecProperties>
+	</PropertyGroup>
     <Message Importance="high" Text="NuspecProperties: $(NuspecProperties)" />
   </Target>
 
