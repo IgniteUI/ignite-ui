@@ -13229,6 +13229,8 @@
 				this._superApply(arguments);
 			}
 			this.container().remove();
+			/* D.K. 23 Oct 2017 Fix for bug 244615: Using columns setter removes the grid caption */
+			this._captionContainer = null;
 			/* M.H. 15 June 2015 Fix for bug 201113: When the grid has defined height,
 			calling renderMultiColumnHeader API removes the root level header and grid
 			container styles when renderMultiColumnHeader is called this._container should
