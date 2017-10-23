@@ -20,6 +20,7 @@ using System.Security;
 [assembly: AssemblyDescription("Infragistics.Web.Mvc Free")]
 #else
 [assembly: AssemblyDescription("Infragistics.Web.Mvc")]
+//[assembly: SecurityRules(SecurityRuleSet.Level2)]
 #endif
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Infragistics, Inc.")]
