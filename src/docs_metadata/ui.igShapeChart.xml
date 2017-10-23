@@ -185,6 +185,8 @@
     <dependency>infragistics.ui.chart.js</dependency>   
     <dependency>infragistics.shapechart.js</dependency>   
     <dependency>infragistics.ui.shapechart.js</dependency>   
+    <dependency>infragistics.legend.js</dependency>   
+    <dependency>infragistics.ui.chartlegend.js</dependency>   
   </dependencies>
   <options>
     <option name="alignsGridLinesToPixels" type="bool" defValue="true">
