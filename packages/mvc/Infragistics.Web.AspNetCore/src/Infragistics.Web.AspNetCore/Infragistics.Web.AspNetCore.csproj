@@ -4,6 +4,8 @@
     <Description>Infragistics.Web.AspNetCore Class Library</Description>
     <VersionPrefix>6.17.2.1</VersionPrefix>
     <Authors>Infragistics</Authors>
+    <lang></lang>
+	<ConfigName></ConfigName>
     <TargetFrameworks>netcoreapp1.0;netcoreapp1.1;netcoreapp2.0;net46</TargetFrameworks>
     <DelaySign>true</DelaySign>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
@@ -12,8 +14,28 @@
     <PublicSign Condition=" '$(OS)' != 'Windows_NT' ">true</PublicSign>
     <PackageId>Infragistics.Web.AspNetCore</PackageId>
     <PackageTargetFallback Condition=" '$(TargetFramework)' == 'netcoreapp1.0' ">$(PackageTargetFallback);dotnet5.6;portable-net45+win8</PackageTargetFallback>
-    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
   </PropertyGroup>
+
+  <PropertyGroup>
+	<NuspecFile>Infragistics.Web.AspNetCore.nuspec</NuspecFile>
+  </PropertyGroup>
+  
+  <Target Name="SetNuspecProperties" BeforeTargets="GenerateNuspec">	
+	<PropertyGroup Condition="'$(lang)' == '' AND '$(ConfigName)' == ''">
+        <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors)</NuspecProperties>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(lang)' != '' AND '$(ConfigName)' != ''">
+        <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);lang=$(lang);ConfigName=$(ConfigName)</NuspecProperties>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(lang)' == '' AND '$(ConfigName)' != ''">
+        <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);ConfigName=$(ConfigName)</NuspecProperties>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(lang)' != '' AND '$(ConfigName)' == ''">
+        <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);lang=$(lang)</NuspecProperties>
+	</PropertyGroup>
+    <Message Importance="high" Text="NuspecProperties: $(NuspecProperties)" />
+  </Target>
 
   <ItemGroup>
     <Compile Include="..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\Enums.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\FileUploadingEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\FileWriter.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\RequestProcessor.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\SafeDictionary.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadBaseEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadCancellableBaseEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadFinishedEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadFinishingEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadInfo.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadModule.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadProgressManager.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadSettings.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadStartingEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadStatusHandler.cs" Exclude="bin\**;obj\**;**\*.xproj;packages\**" />
