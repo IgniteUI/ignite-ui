@@ -81,7 +81,7 @@
       <LocalizedSampleString Key="YAxisTitleAngle" Value="Y Axis Title Angle"/>
       <LocalizedSampleString Key="YAxisTitleFontSize" Value="Y Axis Title Font Size"/>
       <LocalizedSampleString Key="YAxisTitleMargin" Value="Y Axis Title Margin"/>
-      <LocalizedSampleString Key="XAxisTitle" Value="Y AXIS TITLE"/>
+      <LocalizedSampleString Key="YAxisTitle" Value="Y AXIS TITLE"/>
       <LocalizedSampleString Key="PriceTitle" Value="Price ($)"/>
       <LocalizedSampleString Key="NumberOfUnitsTitle" Value="Number of Units"/>
       <LocalizedSampleString Key="Point" Value="Point"/>
