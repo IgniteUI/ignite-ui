@@ -7,9 +7,9 @@
     <ShortDescription>This example showcases the different igShapeChart chartTypes.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>???</Title>
-    <Description>????</Description>
-    <ShortDescription>????</ShortDescription>
+    <Title>図形チャートのタイプ</Title>
+    <Description>このサンプルは様々な igShapeChart の chartType を表示します。</Description>
+    <ShortDescription>このサンプルは様々な igShapeChart の chartType を表示します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
