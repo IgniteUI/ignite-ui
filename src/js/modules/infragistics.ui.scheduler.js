@@ -2667,7 +2667,7 @@
         _onConfirmDeletingAppointmentClicked: function (event) {
 			var appointmentId = this._options.currentAppointment.id(),
 				noCancel = this._triggerAppointmentDeleting(
-					this._options.currentAppointment.dataObject(), event);
+					this._options.currentAppointment, event);
 
 			if (noCancel) {
 				this.deleteAppointment(this._options.currentAppointment);
@@ -2679,7 +2679,7 @@
         _onConfirmDeletingOccurrenceClicked: function (event) {
             var occurrenceId = this._options.currentAppointment.id(),
                 noCancel = this._triggerAppointmentDeleting(
-                    this._options.currentAppointment.dataObject(), event);
+                    this._options.currentAppointment, event);
 
             if (noCancel) {
                 this.deleteAppointment(this._options.currentAppointment);
@@ -2692,7 +2692,7 @@
             var series = this._options.currentAppointment.recurrenceRoot(),
                 seriesId = series.id(),
                 noCancel = this._triggerAppointmentDeleting(
-                    series.dataObject(), event);
+                    series, event);
 
             if (noCancel) {
                 this.deleteAppointment(series);
@@ -2882,7 +2882,7 @@
 			if (noCancel) {
 				appointmentData = this.createAppointment(appointmentData);
 				this._options.$appointmentDialog.dialog("close");
-				this._triggerAppointmentCreated(appointmentData.dataObject(), event);
+				this._triggerAppointmentCreated(appointmentData, event);
 			}
 		},
 		_createAppointmentCallback: function () {
@@ -2944,11 +2944,11 @@
             appointmentNewData.id = this._options.currentAppointment.id();
 
 			noCancel = this._triggerAppointmentEditing(
-				this._options.currentAppointment.dataObject(),
+				this._options.currentAppointment,
 				appointmentNewData, event);
 			if (noCancel) {
 				this.editAppointment(this._options.currentAppointment, appointmentNewData);
-                this._triggerAppointmentEdited(this._options.currentAppointment.dataObject(),
+                this._triggerAppointmentEdited(this._options.currentAppointment,
                     event);
 				this._options.currentAppointment = null;
 				this._options.$appointmentDialog.dialog("close");
@@ -3279,6 +3279,8 @@
 					this.options.appointmentDialogSuppress = value;
 					break;
 				case "dataSource":
+					this._initDataSource(value);
+					this._options.$scheduler.igSchedulerCore("option", key, this.options.dataSource);
 					break;
 				default:
 					this._options.$scheduler.igSchedulerCore("option", key, value);
