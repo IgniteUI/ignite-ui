@@ -1714,10 +1714,17 @@
 				this._options.$appointmentPopover.igPopover("hide");
 			}
 
-			setTimeout(function (self, clickedDate) {
-				var selectedDayElement =
-					self._options.$scheduler.igSchedulerCore("getElementForDay", clickedDate);
-				self._options.$dayPopover.igPopover("show", $(selectedDayElement));
+            setTimeout(function (self, clickedDate) {
+                try {
+                    var selectedDayElement =
+                        self._options.$scheduler.igSchedulerCore("getElementForDay", clickedDate);
+                    self._options.$dayPopover.igPopover("show", $(selectedDayElement));
+                } catch (e) {
+                    // Sometimes the div which overlays the selected day and to which
+                    // the popover is attached to is not displayed on time.
+                    // Should be fixed in future versions.
+                    console.log(e);
+                }
 			}, 100, this, args.clickedDate);
 		},
 		_onAppointmentClicked: function (event, args) {
@@ -1749,8 +1756,15 @@
 					.igSchedulerCore("getElementForActivity", args.appointment,
 					args.viewMode, args.clickedInDate);
 
-				setTimeout(function (self) {
-					self._options.$appointmentPopover.igPopover("show", $(element));
+                setTimeout(function (self) {
+                    try {
+                        self._options.$appointmentPopover.igPopover("show", $(element));
+                    } catch (e) {
+                        // Sometimes the div which overlays the selected appointment and to which
+                        // the popover is attached to is not displayed on time.
+                        // Should be fixed in future versions.
+                        console.log(e);
+                    }
 				}, 100, this);
 			}
 		},
@@ -2007,7 +2021,6 @@
 							noCancel = self._triggerAppointmentDialogClosing(isAppointmentNew, event);
 						if (noCancel) {
 							self._options.$appointmentDialog.igValidator("hide");
-
 							self._options.$appointmentDialogRecurrenceOptions.hide();
 						} else {
 							return false;
@@ -2859,10 +2872,10 @@
 			var noCancel, appointmentData;
 			event.preventDefault();
 
-			if (this._options.$appointmentDialogRecurrenceCheckbox.igCheckboxEditor("option", "checked") &&
-				!this._options.$appointmentDialog.igValidator("validate")) {
+			if (!this._options.$appointmentDialog.igValidator("validate")) {
 				return;
-			}
+            }
+
 			appointmentData = this._getAppointmentFromDialog();
 
 			noCancel = this._triggerAppointmentCreating(appointmentData, event);
@@ -2906,15 +2919,26 @@
 			appointment.description(appointmentData.description);
 		},
 		_onEditAppointmentClicked: function (event) {
-			var noCancel;
-			event.preventDefault();
+            var noCancel,
+                appointmentDialog = this._options.$appointmentDialog;
 
-			if (this._options.currentAppointment.recurrenceRoot() === null) {
-				if (this._options.$appointmentDialogRecurrenceCheckbox.igCheckboxEditor("option", "checked") &&
-					!this._options.$appointmentDialog.igValidator("validate")) {
-					return;
-				}
-			}
+            event.preventDefault();
+
+            if (!this._options.currentAppointment.isRecurrenceRoot()) {
+                // This is ocurrence.
+                // We should not validate its reccurrence options.
+
+                if (!(appointmentDialog.igValidator("validate", 0) && // subject
+                    appointmentDialog.igValidator("validate", 1) && // from date
+                    appointmentDialog.igValidator("validate", 2) && // from time
+                    appointmentDialog.igValidator("validate", 3) && // to date
+                    appointmentDialog.igValidator("validate", 4))) { // to time
+                    return;
+                }
+            } else if (!this._options.$appointmentDialog.igValidator("validate")) {
+                // Series/appointment. Should validate everything.
+                return;
+            }
 
 			var appointmentNewData = this._getAppointmentFromDialog();
             appointmentNewData.id = this._options.currentAppointment.id();
