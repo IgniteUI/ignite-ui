@@ -2321,6 +2321,12 @@
   <ItemGroup>
     <Content Include="Views\Spreadsheet\aspnet-mvc.cshtml" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\assets\modern\fonts\icon2\icon2.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\assets\modern\fonts\icon2\icon2.woff" />
+  </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>

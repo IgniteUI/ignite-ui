@@ -64,7 +64,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 		{
 			GettingStartedViewModel model = ViewModelFactory.CreateGettingStartedViewModel(this.PathHelper, this.TableOfContentsRepository, this.HelpContentRepository,
 				this.ControlRepository, this.SampleRepository, filePath, MemoryCache.Default);
-
+			model.IsLocalInstall = true;
 			return ViewRenderer.RenderView("~/Views/Shared/GettingStarted.cshtml", model,
 													 ControllerContext);
 		}
@@ -243,9 +243,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			{
 				foreach (Control control in controlGrp.Controls)
 				{
-					//check if overvirw file exists
-					bool hasOverviewFile = System.IO.File.Exists(System.Web.HttpContext.Current.Server.MapPath("~\\" + control.OverviewUrl));
-					if (hasOverviewFile)
+					if (control.HasOverviewSample())
 						this.CreateSamplePage(outDir, control.PathID, "overview");
 
 
@@ -299,7 +297,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 				return sampleData;
 
 			SampleViewModel model = ViewModelFactory.CreateSampleViewModel(this.PathHelper, this.TableOfContentsRepository, this.ControlRepository, this.SampleRepository, sample, this.SampleSourceCodeRepository, MemoryCache.Default, new SourceCodeParsingOptions { IsLocalInstall = true }, this.ApplicationSamplesRepository);
-
+			model.IsLocalInstall = true;
 			if (sample.ServerRuntime == XmlSchema.Values.ServerRuntime.Hosted)
 			{
 				model.RuntimeEnvLimitationMsg = Resources.ServerRuntimeMessageHosted;

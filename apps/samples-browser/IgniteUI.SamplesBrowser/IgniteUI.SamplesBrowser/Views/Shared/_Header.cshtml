@@ -14,7 +14,7 @@
 <script src="@path/assets/modern/scripts/plugins.nav.js" type="text/javascript"></script>
 <script src="@path/assets/modern/scripts/navigation.js" type="text/javascript"></script>
 
-@if (!Model.Url.Config.IsLocalInstall)
+@if (!Model.Url.Config.IsLocalInstall && !Model.IsLocalInstall)
 {
 <script>
 	$(function () {
