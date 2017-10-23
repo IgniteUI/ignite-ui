@@ -23,7 +23,7 @@
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>
   <IsOSS>True</IsOSS>
-  <OSSSampleUrl>/tree/master/demos/popover/basic-popover</OSSSampleUrl>
+  <OSSSampleUrl>/tree/master/demos/popover/basic-popover.html</OSSSampleUrl>
   <MinSampleSize>PhoneLandscape</MinSampleSize>
   <Tags>Getting Started</Tags>
   <ApiLinks>
