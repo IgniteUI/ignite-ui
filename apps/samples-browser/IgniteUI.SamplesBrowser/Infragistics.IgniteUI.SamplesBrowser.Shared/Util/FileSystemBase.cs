@@ -28,6 +28,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string ControllersDirectory { get { return MapPath("~/Controllers"); } }
         public string ModelsDirectory { get { return MapPath("~/Models"); } }
         public string JsDirectory { get { return MapPath("~/js"); } }
+		public string ResourcesDir { get { return MapPath("~/Resources"); } }
         public string CssDirectory { get { return MapPath("~/css"); } }
         public string ImagesDirectory { get { return MapPath("~/images"); } }
         public string IgniteUIDirectory { get { return MapPath("~/igniteui"); } }

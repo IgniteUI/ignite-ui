@@ -2,7 +2,7 @@
 	string path = System.Configuration.ConfigurationSettings.AppSettings["NavigationAssetsPath"];
 }
 
-@if (!Model.Url.Config.IsLocalInstall)
+@if (!Model.Url.Config.IsLocalInstall && !Model.IsLocalInstall)
 {
 <script>
 	$(function () {
