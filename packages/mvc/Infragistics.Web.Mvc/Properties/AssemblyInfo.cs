@@ -30,8 +30,7 @@ using System.Security;
 [assembly: AssemblyCulture("")]
 
 #if !MVC5
-//[assembly: AllowPartiallyTrustedCallers()]
-//[assembly: SecurityRules(SecurityRuleSet.Level2)]
+[assembly: AllowPartiallyTrustedCallers()]
 #endif
 
 // Setting ComVisible to false makes the types in this assembly not visible 
