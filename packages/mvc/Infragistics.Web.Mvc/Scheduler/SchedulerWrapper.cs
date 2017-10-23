@@ -186,6 +186,18 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
+        /// Days the view settings.
+        /// </summary>
+        /// <param name="dayViewActionWrapper">The day view action wrapper.</param>
+        /// <returns></returns>
+        public SchedulerWrapper DayViewSettings(Action<SchedulerDayViewSettingsWrapper> dayViewActionWrapper)
+        {
+            SchedulerDayViewSettingsWrapper dayViewSettingsWrapper = new SchedulerDayViewSettingsWrapper(this.Model.DayViewSettings);
+            dayViewActionWrapper(dayViewSettingsWrapper);
+            return this;
+        }
+
+        /// <summary>
         /// <see cref="SchedulerModel.Views"/>
         /// </summary>
         /// <param name="viewModeActionWrapper"></param>
@@ -218,21 +230,6 @@ namespace Infragistics.Web.Mvc
             this.Model.EnableTodayButton = enable;
             return this;
         }
-
-        /// <summary>
-        /// <see cref="SchedulerModel.Views"/>
-        /// </summary>
-        /// <param name="list"></param>
-        /// <returns></returns>
-        //public SchedulerWrapper Views(Action<List<SchedulerViewMode>> list)
-        //{
-        //    var newList = new List<SchedulerViewMode>();
-        //    list(newList);
-        //    this.Model.Views = newList;
-        //    return this;
-        //}
-
-        //public SchedulerWrapper 
 
         #region Render
         /// <summary>

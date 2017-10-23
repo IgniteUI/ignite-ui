@@ -26,14 +26,14 @@ namespace Infragistics.Web.Mvc.Scheduler
         /// <remarks>
         /// <p class="body">Default value is 1</p>
         /// </remarks>
-        public string DayViewNumberOfDays
+        public int? DayViewNumberOfDays
         {
-            get { return GetString("dayViewNumberOfDays"); }
-            set { SetString("dayViewNumberOfDays", value); }
+            get { return GetInt("dayViewNumberOfDays"); }
+            set { SetInt("dayViewNumberOfDays", value); }
         }
 
         /// <summary>
-        /// Gets and sets the time slot per hour, for every day into week view.
+        /// Gets and sets the time slot per hour, for every day.
         /// </summary>
         /// <remarks>
         /// <p class="body">Default value is <see cref="SchedulerTimeSlotInterval.ThirtyMinutes"/></p>

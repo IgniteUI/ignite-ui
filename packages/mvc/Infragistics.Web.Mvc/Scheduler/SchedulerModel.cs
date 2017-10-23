@@ -50,7 +50,7 @@ namespace Infragistics.Web.Mvc
         }
         #endregion
 
-        #region Properties: AgendaViewSettings, MonthViewSettings, WeekViewSettings
+        #region Properties: AgendaViewSettings, MonthViewSettings, WeekViewSettings, DayViewSettings, Views
 
         /// <summary>
         /// Gets and sets the AgendaView settings.
@@ -77,6 +77,15 @@ namespace Infragistics.Web.Mvc
         {
             get { return GetModel<SchedulerWeekViewSettings>("weekViewSettings");  }
             set { SetModel("weekViewSettings", value); }
+        }
+
+        /// <summary>
+        /// Gets or sets the dayView settings.
+        /// </summary>
+        public SchedulerDayViewSettings DayViewSettings
+        {
+            get { return GetModel<SchedulerDayViewSettings>("dayViewSettings"); }
+            set { SetModel("dayViewSettings", value); }
         }
 
         /// <summary>

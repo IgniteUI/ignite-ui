@@ -37,14 +37,8 @@ namespace Infragistics.Web.Mvc
     public partial class InfragisticsSuite<TModel>
     {
         #region SchedulerExtention
-        //private MvcHtmlString SetupScheduler(SchedulerModel schedulerModel)
-        //{
-        //    schedulerModel.Helper = this.Helper;
-        //    schedulerModel.data
-        //}
-
         /// <summary>
-        /// 
+        /// Helper to configure a Scheduler widget.
         /// </summary>
         /// <returns></returns>
         public SchedulerWrapper Scheduler()
