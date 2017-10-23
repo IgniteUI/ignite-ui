@@ -148,8 +148,12 @@
   </metadata>
   <files>
     <file src="bin\release\net46\**\Infragistics.Web.AspNetCore.*" target="lib\net46" exclude="**\*.pdb;**\*.json" /> 
+    <file src="..\..\..\ignite-ui-mvc-api\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net46\ja" /> 
     <file src="bin\release\netcoreapp1.0\**\Infragistics.Web.AspNetCore.*" target="lib\netcoreapp1.0"  exclude="**\*.pdb;**\*.json"/> 
-    <file src="bin\release\netcoreapp1.1\**\Infragistics.Web.AspNetCore.*" target="lib\netcoreapp1.1"  exclude="**\*.pdb;**\*.json"/> 
+    <file src="..\..\..\ignite-ui-mvc-api\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\netcoreapp1.0\ja" /> 
+    <file src="bin\release\netcoreapp1.1\**\Infragistics.Web.AspNetCore.*" target="lib\netcoreapp1.1"  exclude="**\*.pdb;**\*.json"/>
+    <file src="..\..\..\ignite-ui-mvc-api\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\netcoreapp1.1\ja" /> 
 	<file src="bin\release\netcoreapp2.0\**\Infragistics.Web.AspNetCore.*" target="lib\netcoreapp2.0"  exclude="**\*.pdb;**\*.json"/> 
+    <file src="..\..\..\ignite-ui-mvc-api\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\netcoreapp2.0\ja" />
   </files>
 </package>
