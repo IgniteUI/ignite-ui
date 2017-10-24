@@ -860,7 +860,29 @@
 							features: [
 								{
 									name: "GroupBy",
-									groupSummaries: true
+									groupSummariesPosition: "top",
+									groupSummaries:  
+									[
+										{
+											summaryFunction: "Sum",
+											label: "Sum = ",
+											format: ".##"
+										}
+									],
+									columnSettings: [
+										{
+											columnKey: "State",
+											isGroupBy: true,
+											groupSummaries: [
+												{
+													summaryFunction: "Count",
+													label: "Custom label",
+													summaryTemplate: "{label} : {value}"
+												}
+											]
+										},
+
+									]
 								}
 							]
 						});
