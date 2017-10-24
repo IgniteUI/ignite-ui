@@ -7,9 +7,9 @@
     <ShortDescription>This is a basic example demonstrating how to configure axis labels in igShapeChart.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>???</Title>
-    <Description>????</Description>
-    <ShortDescription>????</ShortDescription>
+    <Title>軸ラベルの構成</Title>
+    <Description>このサンプルで igShapeChart で軸ラベルを構成する方法を紹介します。</Description>
+    <ShortDescription>このサンプルで igShapeChart で軸ラベルを構成する方法を紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
