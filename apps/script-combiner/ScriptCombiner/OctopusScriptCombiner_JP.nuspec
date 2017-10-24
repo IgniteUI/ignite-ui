@@ -10,9 +10,8 @@
     <description>This is a package that can be used with Octopus deployer</description>
   </metadata>
   <files>
-    <file src="\..\..\..\BuildZone\Install Image\JP\ScriptCombiner\**\*.*" target="" />
-    <file src="\..\..\Builds\ScriptCombiner\JP\Web.*.config" target="" />
-    <file src="\..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_Data\metadata\**\*.*" target="App_Data\metadata" />
+    <file src="**\*.*" target="" exclude="**\node_modules\**\*.*;App_Start\*.*;Controllers\**\*.*;Models\**\*.*;*.ps1;*.bat;*.cs;*.nuspec;*.json;*.sln;*.csproj;.nuget\*.*;obj\**\*.*;packages\**\*.*" />
+    <file src="..\Build\JP\Web.*.config" target="" />
   </files>
 </package>
 
