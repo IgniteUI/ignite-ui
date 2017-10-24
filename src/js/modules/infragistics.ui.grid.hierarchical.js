@@ -615,6 +615,11 @@
 						var cols = $(".selector").%%WidgetName%%("option", "columns");
 						var productIdDataType = cols[0].dataType;
 					```
+						string type="string" The data inside the column is of type string
+						number type="string" The data inside the column is of type number
+						bool type="string" The data inside the column is of type boolean
+						date type="string" The data inside the column is of type date
+						object type="string" The data inside the column is of type object
 					*/
 					dataType: "string",
 					/* type="string|number" Width of the column in pixels or percentage. Can also be set as '*', in which case the width auto-size based on the content of the column cells (including the header text).
