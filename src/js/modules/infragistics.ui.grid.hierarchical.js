@@ -1137,7 +1137,7 @@
 					rowSpan: 1
 				}
 			],
-			/* @Inherited@ type="object" Can be any valid data source accepted by [$.ig.DataSource](ig.datasource), or an instance of an $.ig.DataSource itself
+			/* @Inherited@ type="string|array|object" Can be any valid data source accepted by [$.ig.DataSource](ig.datasource), or an instance of an $.ig.DataSource itself
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -1155,6 +1155,9 @@
 				//Set
 				$(".selector").%%WidgetName%%("option", "dataSource", ds);
 			```
+				string type="string" DataSource as a string. For example a Url.
+				array type="array" DataSource as an array.
+				object type="object" DataSource as an object. For example a JSON object
 			*/
 			dataSource: null,
 			/* @Inherited@ type="string" Specifies a remote URL as a data source, from which data will be retrieved using the [$.ig.DataSource](ig.datasource).
