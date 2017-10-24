@@ -5,14 +5,13 @@
     <title>Infragistics Theme Exporter</title>
     <version>1.0.0</version>
     <authors>Infragistics</authors>
-    <owners>Infragistics, Inc.</owners>    
+    <owners>Infragistics, Inc.</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <description>This is a package that can be used with Octopus deployer</description>
   </metadata>
   <files>
-    <file src="\..\..\..\BuildZone\Install Image\JP\ThemeExporter\**\*.*" target="" />
-    <file src="\..\..\Builds\ThemeExporter\JP\Web.*.config" target="" />
-    <file src="\..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_Data\metadata\**\*.*" target="App_Data\metadata" />
+    <file src="**\*.*" target="" exclude="**\node_modules\**\*.*;App_Start\*.*;Controllers\**\*.*;Models\**\*.*;*.ps1;*.bat;*.cs;*.nuspec;*.json;*.sln;*.csproj;node_modules\**\*.*" />
+    <file src="..\Build\JP\Web.*.config" target="" />
   </files>
 </package>
 
