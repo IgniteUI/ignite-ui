@@ -94,6 +94,21 @@
 			"gridMeasurementContainerClass": "ui-iggrid-measurement-container"
 		},
 		options: {
+			/* type="object" Set/Get the locale setting for the widget.
+			```
+					//Initialize
+				$(".selector").%%WidgetName%%({
+					locale: { optionChangeNotSupported: "Changing {optionName} is not supported" }
+				});
+
+				// Get
+				var locale = $(".selector").%%WidgetName%%("option", "locale");
+
+				// Set
+				$(".selector").%%WidgetName%%("option", "locale", { optionChangeNotSupported: "Changing {optionName} is not supported" });
+			```
+			*/
+			locale: null,
 			/* type="string|number|null" Defines the grid width in pixels or percents. [Here you can find more info about setting igGrid width](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
 			```
 				// Initialize
