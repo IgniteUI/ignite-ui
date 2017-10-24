@@ -2221,6 +2221,12 @@
 			return dataView;
 		},
 		changeRegional: function () {
+			/* changes the the regional settings of widget element to the language specified in [options.regional](ui.iggrid#options:regional)
+			Note that this method is for rare scenarios, use [regional](ui.iggrid#options:regional) option setter
+			```
+				$(".selector").%%WidgetName%%("changeRegional");
+			```
+			*/
 			var dataRecords = this._getRenderedDataRecords();
 			if (!dataRecords.length) {
 				return;

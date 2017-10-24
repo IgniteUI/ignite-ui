@@ -122,6 +122,12 @@
 			addChildIcon: "ui-iggrid-addrowicon ui-icon ui-icon-circle-plus"
 		},
 		changeLocale:function() {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.igtreegridupdating#options:language)
+			Note that this method is for rare scenarios, see [language](ui.igtreegridupdating#options:language) or [locale](ui.igtreegridupdating#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			this._superApply(arguments);
 			var gridId = this.grid.id();
 			if (this._renderTouchUI && this.options.enableAddChild) {

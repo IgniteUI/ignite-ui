@@ -1137,6 +1137,12 @@
 			}
 		},
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.iggridhiding#options:language)
+			Note that this method is for rare scenarios, see [language](ui.iggridhiding#options:language) or [locale](ui.iggridhiding#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			var btnLabel = this._getLocaleValue("columnChooserDisplayText"),
 				$container = this.grid.container(), self = this;
 			this._changeLocaleForHidingDialog();

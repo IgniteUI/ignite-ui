@@ -3102,6 +3102,12 @@
 			});
 		},
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.iggridfiltering#options:language)
+			Note that this method is for rare scenarios, see [language](ui.iggridfiltering#options:language) or [locale](ui.iggridfiltering#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			var self = this,
 				$container = this.grid._rootContainer(),
 				$summaryContainer = $container.find("[data-filter-summary-template]"),
@@ -3132,6 +3138,12 @@
 			}
 		},
 		changeRegional: function() {
+			/* changes the the regional settings of widget element to the language specified in [options.regional](ui.iggridfiltering#options:regional)
+			Note that this method is for rare scenarios, use [regional](ui.iggridfiltering#options:regional) option setter
+			```
+				$(".selector").%%WidgetName%%("changeRegional");
+			```
+			*/
 			var regional = this.grid.options.regional, colKey, i;
 			if (this._editors && this._editors.length > 0) {
 				for ( i = 0; i < this._editors.length; i++) {
