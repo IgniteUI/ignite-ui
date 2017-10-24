@@ -80,11 +80,14 @@
       </relatedTopics>
     </en>
 	<ja>
-      <description>
-      </description>
+      <description> <![CDATA[
+<p>igShapeChart は軽量で高パフォーマンスなチャートです。このチャートは、シンプルで直感的な API を使用した数値データまたはシェープファイル データの表示を簡単に構成できます。データ (コレクションまたはコレクションのコレクション) をバインドするだけで後の作業はチャートがすべて行います。</p>
+<p>以下のコード スニペットは、igShapeChart コントロールを初期化する方法を示します。</p>
+<p>igShapeChart コントロールの必要なスクリプトおよびテーマを参照する方法については、「<a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI で JavaScript リソースを使用する</a>」および「<a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイル設定とテーマ</a>」を参照してください。</p>
+        ]]></description>
       <screenshot src="images/igShapeChart.png" />
       <codeSamples><![CDATA[ 
-            <!DOCTYPE html>
+      <!DOCTYPE html>
       <html>
       <head>
         <title>Ignite UI igShapeChart</title>
@@ -145,10 +148,13 @@
 
 </html> ]]></codeSamples>
       <relatedSamples>
-        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="損益分岐点データのバインド" src="http://jp.igniteui.com/shape-chart/binding-break-even-data" />
+        <link title="チャート タイプ" src="http://jp.igniteui.com/shape-chart/shape-chart-types" />
       </relatedSamples>
       <relatedTopics>
-        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igShapeChart の概要" src="https://jp.igniteui.com/help/shapechart-overview">
+        <link title="igShapeChart を使用した作業の開始" src="https://jp.igniteui.com/help/shapechart-getting-started-with-shapechart" />        
+        <link title="igShapeChart で損益分岐点データのバインド" src="https://jp.igniteui.com/help/shapechart-binding-break-even-data" />        
       </relatedTopics>
     </ja>
   </overview>
