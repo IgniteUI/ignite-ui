@@ -2517,27 +2517,19 @@
     </class>
 	<class name="editAppointmentDialogActions" value="ui-igscheduler-edit-appointment-dialog-actions">
       <en>Class applied to the edit appointment dialog actions. Default value is 'ui-igscheduler-edit-appointment-dialog-actions'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定の編集ダイアログの操作に適用されるクラス。デフォルト値は 'ui-igscheduler-edit-appointment-dialog-actions' です。</ja>
     </class>
     <class name="editAppointmentDialogConfirmation" value="ui-igscheduler-edit-appointment-dialog-confirmation">
       <en>Class applied to the edit appointment confirmation dialog. Default value is 'ui-igscheduler-edit-appointment-dialog-confirmation'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定の編集確認ダイアログに適用されるクラス。デフォルト値は 'ui-igscheduler-edit-appointment-dialog-confirmation' です。</ja>
     </class>
     <class name="editAppointmentDialogOccurrenceButton" value="ui-igscheduler-edit-appointment-dialog-occurrence-button">
       <en>Class applied to the edit appointment dialog edit occurrence button. Default value is 'ui-igscheduler-edit-appointment-dialog-occurrence-button'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定の編集ダイアログの [今回のみ] の編集ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-edit-appointment-dialog-occurrence-button' です。</ja>
     </class>
     <class name="editAppointmentDialogSeriesButton" value="ui-igscheduler-delete-appointment-dialog-series-button">
       <en>Class applied to the edit appointment dialog delete button. Default value is 'ui-igscheduler-edit-appointment-dialog-series-button'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定の編集ダイアログの [削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-edit-appointment-dialog-series-button' です。</ja>
     </class>
     <class name="header" value="ui-igscheduler-header">
       <en>Class applied to the header element, which contains date and view navigations. Default value is 'ui-igscheduler-header'.</en>
