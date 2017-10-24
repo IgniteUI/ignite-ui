@@ -22,8 +22,15 @@ var year = new Date().getFullYear(),
 	buildVersion = config.currentBuildNumberPrefix + "100";
 
 module.exports = function (grunt) {
+
+	// Manually build XPlat files list:
+	var xplat = grunt.file.expand({ cwd: './node_modules/@infragistics/ignite-ui-xplatform/' }, 'js/modules/**/*.js');
+	var ossFiles = grunt.file.expand({ cwd: './modules/igniteui/src/' }, 'js/modules/**/*.js')
+	xplat = xplat.filter((n) => !ossFiles.includes(n));
+	
 	grunt.initConfig({
 		config: config,
+		xplatModules: xplat,
 		pkg: grunt.file.readJSON("package.json"),
 		jshint: {
 			all: grunt.file.readJSON('config/all/jshint.json').config,
@@ -65,18 +72,23 @@ module.exports = function (grunt) {
 				expand: true,
 				cwd: './node_modules/@infragistics/ignite-ui-xplatform/',
 				src: [
-					'js/modules/**/*.js', // Must also include /encoding and dv /i18n folders
+					"<%= xplatModules %>", // Must also include /encoding and dv /i18n folders
 					'js/extensions/infragistics.ui.datachart.knockout-extensions.js',
 					//exclude:
-					'!js/modules/*.util.*.js',
-					'!js/modules/infragistcs.datasource.js',
-					'!js/modules/infragistcs.templating.js' ],
+					// '!js/modules/*.util.*.js',
+					// '!js/modules/infragistcs.datasource.js',
+					// '!js/modules/infragistcs.templating.js'
+				 ],
 				dest: './dist/RELEASE/debug/',
 				options: {
 					process: function (content, srcpath) {
 						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
 					}
 				},
+				// ,filter: function(filepath) {
+				// 	console.log(filepath);
+				// 	return true;
+				// },
 			},
 			js: {
 				expand: true,
@@ -608,14 +620,25 @@ module.exports = function (grunt) {
 	    	grunt.task.run("hint", "jscs", "test");
 		}
 	});
+
+	// Save a task with all initial copy targets:
+	grunt.registerTask("copyFiles", Object.keys(grunt.config.getRaw("copy")).map(x => `copy:${x}`) );
+
 	grunt.task.registerTask("build", "Combine output files and prepare output", function(version) {
 		if (version) {
 			buildVersion = version;
 		}
+
 		grunt.task.run("clean:build");
-		grunt.task.run("copy");
+		grunt.task.run("copyFiles");
 		grunt.task.run("concat");
-	    grunt.task.run("uglify");
+		grunt.task.run("uglify");
 		grunt.task.run("cssmin");
+
+		//copy xplat debug files:
+		var copyOpts = Object.assign({}, grunt.config.getRaw("copy.dvJs"));
+		copyOpts.cwd = './node_modules/@infragistics/ignite-ui-xplatform/Debug/';
+		grunt.config.set("copy.dvJsDebug", copyOpts);
+		grunt.task.run("copy:dvJsDebug");
 	});
 };
