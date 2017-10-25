@@ -9,11 +9,11 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title></Title>
-    <Description>。</Description>
-<ShortDescription></ShortDescription>
+    <Title>時間 X 軸</Title>
+    <Description>このサンプルは、時間 X 軸の軸ブレーク機能を紹介します。</Description>
+<ShortDescription>このサンプルは、時間 X 軸の軸ブレーク機能を紹介します。</ShortDescription>
     <HelpTopics>
-      <HelpTopic Title="" TopicName="igchart-time-x-axis" />
+      <HelpTopic Title="時間 X 軸の使用" TopicName="igchart-time-x-axis" />
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>

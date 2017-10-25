@@ -469,7 +469,7 @@ window.sbSideNav = {
 		this.navContainer.on("click", "li.navSample a", function (e) {
 			var a = $(this);
 			// AJAX nav:
-			if (!isIE9) {
+			if (!isIE9 && !this.href.startsWith("file:///")) {
 				e.preventDefault();
 				if (!a.parent().is(self.selectedSample)) {
 					self.setSelectedSample(a.parent());

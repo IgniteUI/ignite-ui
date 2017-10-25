@@ -42,6 +42,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
         public string PageDescription { get; set; }
         public string PageKeywords { get; protected set; }
         public bool ShowGettingStartedSection { get; protected set; }
+		public bool IsLocalInstall { get; set; }
         public bool ShowDownloadButton 
         {
             get

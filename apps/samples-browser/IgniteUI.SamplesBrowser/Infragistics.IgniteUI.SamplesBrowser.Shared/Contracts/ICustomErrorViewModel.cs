@@ -7,5 +7,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         string Heading { get; }
         string Message { get; }
         string ImageUrl { get; }
+		bool IsLocalInstall { get; }
     }
 }

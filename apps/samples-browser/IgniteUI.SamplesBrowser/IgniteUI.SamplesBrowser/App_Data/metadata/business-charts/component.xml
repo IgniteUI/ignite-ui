@@ -511,8 +511,8 @@
       <LocalizedSampleString Key="Chart_sel_scatter" Value="散布図" />
       <LocalizedSampleString Key="Chart_sel_scatterLine" Value="散布図 - 折れ線" />
       <LocalizedSampleString Key="Chart_sel_bubble" Value="バブル" />
-      <LocalizedSampleString Key="Chart_sel_scatterArea" Value="Scatter Area" />
-      <LocalizedSampleString Key="Chart_sel_scatterContour" Value="Scatter Contour" />
+      <LocalizedSampleString Key="Chart_sel_scatterArea" Value="散布エリア" />
+      <LocalizedSampleString Key="Chart_sel_scatterContour" Value="散布等高線" />
       <LocalizedSampleString Key="Chart_lbl_priceSeries" Value="価格シリーズ" />
       <LocalizedSampleString Key="Chart_lbl_volumeSeries" Value="ボリューム シリーズ" />
       <LocalizedSampleString Key="Chart_sel_point" Value="ポイント" />
@@ -535,7 +535,7 @@
       <LocalizedSampleString Key="Stacked_100_Spline_Area" Value="積層型 100 スプライン エリア" />
       <LocalizedSampleString Key="Chart_Title" Value="国別エネルギー消費量" />
       <LocalizedSampleString Key="Chart_Subtitle" Value="2 年間の結果" />
-      <LocalizedSampleString Key="Chart_title_scatter" Value="3D Scatter Data" />
+      <LocalizedSampleString Key="Chart_title_scatter" Value="3D 散布図データ" />
       <LocalizedSampleString Key="Chart_title_us_fao" Value="年の米国農業生産" />
       <LocalizedSampleString Key="Chart_title_countries_pop" Value="国別人口" />
       <LocalizedSampleString Key="Chart_title_energy_production" Value="国別エネルギー生産量" />
@@ -545,7 +545,7 @@
       <LocalizedSampleString Key="Chart_title_msft_stock" Value="Microsoft 株 (MSFT)" />
       <LocalizedSampleString Key="Chart_title_financial_indicators" Value="財務チャート" />
       <LocalizedSampleString Key="Chart_title_financial_series" Value="Microsoft (MSFT) vs. Adobe (ADBE)" />
-      <LocalizedSampleString Key="Chart_subtitle_scatter" Value="Scatter data for X, Y and Z axis" />
+      <LocalizedSampleString Key="Chart_subtitle_scatter" Value="X、Y、および Z 軸の散布データ" />
       <LocalizedSampleString Key="Chart_subtitle_us_fao" Value="1961 年 - 2007 年のデータ" />
       <LocalizedSampleString Key="Chart_subtitle_countries_pop" Value="2015 年推計人口トップ 5" />
       <LocalizedSampleString Key="Chart_subtitle_countries_pop_95_05" Value="1995 年および 2005 年推計人口トップ 5" />

@@ -1211,6 +1211,13 @@
     <TypeScriptCompile Include="TypeScriptSamples\data-source\json-binding.ts">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </TypeScriptCompile>
+    <Content Include="Resources\assets\modern\css\animate-custom.css" />
+    <Content Include="Resources\assets\modern\css\fontello.css" />
+    <Content Include="Resources\assets\modern\css\layout.css" />
+    <Content Include="Resources\assets\modern\scripts\navigation.js" />
+    <Content Include="Resources\assets\modern\scripts\plugins.nav.js" />
+    <Content Include="Resources\css\footer.css" />
+    <Content Include="Resources\css\navigation.css" />
     <Content Include="Scripts\jquery.signalR-1.1.4.js" />
     <Content Include="Scripts\jquery.signalR-1.1.4.min.js" />
     <Content Include="Views\Barcode\mvc-initialization.cshtml" />
@@ -2317,6 +2324,12 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Views\Spreadsheet\aspnet-mvc.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\assets\modern\fonts\icon2\icon2.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\assets\modern\fonts\icon2\icon2.woff" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
