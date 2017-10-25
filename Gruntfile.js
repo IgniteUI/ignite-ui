@@ -93,7 +93,7 @@ module.exports = function (grunt) {
 			js: {
 				expand: true,
 				cwd: './Source/ClientUI/',
-				src: 'js/**/*.js',
+				src: ['js/**/*.js', "!js/modules/licensing.js"],
 				dest: './dist/RELEASE/debug/',
 				options: {
 					process: function (content, srcpath) {
