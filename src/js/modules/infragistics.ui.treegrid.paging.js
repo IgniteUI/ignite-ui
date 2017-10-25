@@ -316,6 +316,12 @@
 		},
 		/* change locale */
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.igtreegridpaging#options:language)
+			Note that this method is for rare scenarios, see [language](ui.igtreegridpaging#options:language) or [locale](ui.igtreegridpaging#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			this._super(this.grid.container().find("[data-treegrid-contextrow-content]"));
 			this._renderContextRow(this.options.contextRowMode);
 		},

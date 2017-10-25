@@ -84,6 +84,12 @@
 			$.ui.igGridSorting.prototype._create.apply(this, arguments);
 		},
 		changeLocale:function() {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.igtreegridsorting#options:language)
+			Note that this method is for rare scenarios, see [language](ui.igtreegridsorting#options:language) or [locale](ui.igtreegridsorting#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			this._superApply(arguments);
 		},
 		isColumnSorted: function (columnKey) {

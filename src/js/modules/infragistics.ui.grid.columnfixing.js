@@ -808,6 +808,12 @@
 		},
 		/* change locale */
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.iggridcolumnfixing#options:language)
+			Note that this method is for rare scenarios, see [language](ui.iggridcolumnfixing#options:language) or [locale](ui.iggridcolumnfixing#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			var fc = this.grid.element.data("igGridFeatureChooser"),
 				$container = this.grid.container(), self = this;
 			if (fc && this.renderInFeatureChooser) {

@@ -492,6 +492,12 @@
         },
         /* change locale */
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.igpivotdataselector#options:language)
+			Note that this method is for rare scenarios, see [language](ui.igpivotdataselector#options:language) or [locale](ui.igpivotdataselector#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			this._super();
 			var $combo = this.element.find("[data-combo-catalog]");
 

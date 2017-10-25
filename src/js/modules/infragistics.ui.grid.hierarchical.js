@@ -2623,6 +2623,12 @@
 			}
 		},
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.ighierarchicalgrid#options:language)
+			Note that this method is for rare scenarios, see [language](ui.ighierarchicalgrid#options:language) or [locale](ui.ighierarchicalgrid#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			var self = this, rootWidget = this.rootWidget();
 			if (rootWidget) {
 				rootWidget.container()
@@ -2635,6 +2641,12 @@
 		/* //change locale */
 		/* change regional */
 		changeRegional: function () {
+			/* changes the the regional settings of widget element to the language specified in [options.regional](ui.ighierarchicalgrid#options:regional)
+			Note that this method is for rare scenarios, use [regional](ui.ighierarchicalgrid#options:regional) option setter
+			```
+				$(".selector").%%WidgetName%%("changeRegional");
+			```
+			*/
 			var rootWidget = this.rootWidget(), regional = this.options.regional;
 			if (rootWidget) {
 				rootWidget._setOption("regional", regional);
