@@ -45,7 +45,7 @@ function coreBundle (rootPath, locale, trial) {
     ];
 
     if (trial) {
-        files.push(`${rootPath}/js/modules/licensing.js`)
+        files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
 
     return files;
@@ -121,7 +121,7 @@ function lobBundle (rootPath, trial) {
     ];
 
     if (trial) {
-        files.push(`${rootPath}/js/modules/licensing.js`)
+        files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
 
     return files;
@@ -194,7 +194,7 @@ function dvBundle (rootPath, trial) {
     ];
     
     if (trial) {
-        files.push(`${rootPath}/js/modules/licensing.js`)
+        files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
 
     return files;
@@ -223,7 +223,7 @@ function excelBundle (rootPath, trial) {
     ];
     
     if (trial) {
-        files.push(`${rootPath}/js/modules/licensing.js`)
+        files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
 
     return files;
@@ -241,7 +241,7 @@ function spreadsheetBundle (rootPath, trial) {
     ];
     
     if (trial) {
-        files.push(`${rootPath}/js/modules/licensing.js`)
+        files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
 
     return files;
@@ -265,7 +265,7 @@ function schedulerBundle (rootPath, trial) {
     ];
     
     if (trial) {
-        files.push(`${rootPath}/js/modules/licensing.js`)
+        files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
 
     return files;
@@ -285,7 +285,7 @@ function allModuleTrialFiles (rootPath, trial) {
         if (files[i].indexOf("licensing") === -1) {
             pairs[ files[i] ] = [ 
                 files[i],
-                `${rootPath}/licensing.js`
+                `./Source/ClientUI/js/modules/licensing.js`
             ];
         }
     }
