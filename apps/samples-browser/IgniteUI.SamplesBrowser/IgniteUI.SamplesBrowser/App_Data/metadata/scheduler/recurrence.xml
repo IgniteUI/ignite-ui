@@ -4,7 +4,7 @@
   <LocalizedContent Language="en">
     <Title>Configuring recurrence activity</Title>
     <ShortDescription>
-      Тhe igScheduler can be configured to use recurrence activities
+      igScheduler can be configured to use recurrence activities
     </ShortDescription>
     <Description>
       Recurrence is used when you need to have repetitions of an activity following a specific recurrence pattern (for example each day at a specific hour or each month at a specific date).
@@ -17,7 +17,7 @@
   <LocalizedContent Language="ja">
     <Title>Configuring recurrence activity</Title>
     <ShortDescription>
-      Тhe igScheduler can be configured to use recurrence activities
+      igScheduler can be configured to use recurrence activities
     </ShortDescription>
     <Description>
       Recurrence is used when you need to have repetitions of an activity following a specific recurrence pattern (for example each day at a specific hour or each month at a specific date).
