@@ -115,31 +115,39 @@ module.exports = function (grunt) {
 			cssEn: {
 				expand: true,
 				cwd: './modules/igniteui/src/',
-				src: 'css/**',
+				src: ['css/**', "!css/structure/images/trial*.png"],
 				dest: './dist/RELEASE/en'
 			},
 			cssJa: {
 				expand: true,
 				cwd: './modules/igniteui/src/',
-				src: 'css/**',
+				src: ['css/**', "!css/structure/images/trial*.png"],
 				dest: './dist/RELEASE/ja'
 			},
 			cssTrialEN: {
 				expand: true,
 				cwd: './modules/igniteui/src/',
-				src: 'css/**',
+				src: ['css/**', "!css/structure/images/trial_JP.png"],
 				dest: './dist/TRIAL/en'
 			},
 			cssTrialJa: {
-				expand: true,
-				cwd: './modules/igniteui/src/',
-				src: 'css/**',
-				dest: './dist/TRIAL/ja'
+				files: [
+					{
+						expand: true,
+						cwd: './modules/igniteui/src/',
+						src: ['css/**', "!css/structure/images/trial*.png"],
+						dest: './dist/TRIAL/ja'
+					},
+					{
+						src: './modules/igniteui/src/css/structure/images/trial_JP.png',
+						dest: './dist/TRIAL/ja/css/structure/images/trial.png'
+					}
+				]
 			},
 			cssDebug: {
 				expand: true,
 				cwd: './modules/igniteui/src/',
-				src: 'css/**',
+				src: ['css/**', "!css/structure/images/trial*.png"],
 				dest: './dist/RELEASE/debug'
 			},
 			jsen: {
