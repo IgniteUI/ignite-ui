@@ -1,6 +1,6 @@
 ﻿var recurrence = new $.ig.scheduler.DateRecurrence();
-recurrence.frequency($.ig.scheduler.DateRecurrenceFrequency.weekly);
-recurrence.count(5);
+recurrence.frequency($.ig.scheduler.DateRecurrenceFrequency.daily);
+recurrence.count(3);
 
 var today = new Date(),
     currentYear = today.getFullYear(),
@@ -149,4 +149,50 @@ var today = new Date(),
         	id: 11,
         	displayName: "Roderic Considine"
         }
-    ];
+    ],
+    recurrenceAppointments = [{
+        "resourceId": 1,
+        "id": 10,
+        "start": new Date(currentYear, currentMonth, 4, 8),
+        "end": new Date(currentYear, currentMonth, 4, 8, 30),
+        "subject": "Distributions sync",
+        "description": "Sync with distributions team"
+    },
+    {
+        "resourceId": 2,
+        "id": 2,
+        "start": new Date(currentYear, currentMonth, 8, 11),
+        "end": new Date(currentYear, currentMonth, 8, 12),
+        "subject": "Company meeting",
+        "location": "Zero hub hall",
+        "description": "A company meeting"
+    },
+    {
+        "resourceId": 3,
+        "id": 7,
+        "start": new Date(currentYear, currentMonth, 29, 11, 45),
+        "end": new Date(currentYear, currentMonth, 29, 14, 45),
+        "subject": "UX training",
+        "location": "Training hall Dragon",
+        "description": "Monthly user expirience training"
+    },
+    {
+        "id": 4,
+        "start": new Date(currentYear, currentMonth, 12, 10, 45),
+        "end": new Date(currentYear, currentMonth, 14, 12, 45),
+        "subject": "Mountain trip",
+        "location": "Pirin",
+        "description": "",
+        "resourceId": 8,
+        "recurrence": "FREQ=DAILY;INTERVAL=1;COUNT=2;WKST=MO"
+    },
+    {
+        "id": 5,
+        "start": new Date(currentYear, currentMonth, 19, 11),
+        "end": new Date(currentYear, currentMonth, 19, 11),
+        "subject": "Salsa and Bachata Festival",
+        "location": "Plovdiv",
+        "description": "",
+        "resourceId": 7,
+        "recurrence": recurrence
+    }];

@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">scheduler/agenda-view</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Title>Day and Week View Settings</Title>
+    <ShortDescription>
+      Тhe igScheduler can be configured in Day view and Week view modes.
+    </ShortDescription>
+    <Description>
+      When it comes to Week View, the days could be displayed in different states, as for the day view, now it is possible to specify settings like time slot intervals and displayed number of days.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Schedule Help Overview" TopicName="igscheduler-overview" />
+      <HelpTopic Title="Configuring Views" TopicName="igscheduler-configure-views" />
+      <HelpTopic Title="Configure recurrence activity" TopicName="igscheduler-configure-recurrence" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>予定一覧ビュー</Title>
+    <ShortDescription>
+      Тhe igScheduler can be configured in Day view and Week view modes.
+    </ShortDescription>
+    <Description>
+      When it comes to Week View, the days could be displayed in different states, as for the day view, now it is possible to specify settings like time slot intervals and displayed number of days.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="スケジュール ヘルプ概要" TopicName="igscheduler-overview" />
+      <HelpTopic Title="ビューの構成" TopicName="igscheduler-configure-views" />
+      <HelpTopic Title="Configure recurrence activity" TopicName="igscheduler-configure-recurrence" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+</Sample>

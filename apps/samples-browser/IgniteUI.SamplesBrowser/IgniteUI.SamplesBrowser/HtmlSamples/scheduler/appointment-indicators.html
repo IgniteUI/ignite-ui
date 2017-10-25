@@ -21,29 +21,16 @@
     <div id="scheduler"></div>
     <script>
 		$( function () {
-            locale: "$$(locale)",
-            regional: "$$(locale)",
-			var scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource(),
-				appointmentsDS = new $.ig.DataSource({
-					primaryKey: "id",
-					dataSource: appointments
-				});
-
-                appointmentsDS.dataBind();
-
-			scheduleListDataSource.resourceItemsSource(resources);
-			scheduleListDataSource.appointmentItemsSource(appointmentsDS);
-
 			$("#scheduler").igScheduler({
 				height: "650px",
-				width: "760px",
-                    locale: "$$(locale)",
-                    regional: "$$(locale)",
+                width: "760px",
+                views: ["monthView", "agendaView"],
 				monthViewSettings: {
 					isAgendaVisible: true
 				},
 				selectedDate: today,
-				dataSource: scheduleListDataSource
+                dataSource: appointments,
+                resources: resources
 			});
         });
     </script>
