@@ -341,6 +341,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\data-chart\json-binding.xml" />
+    <Content Include="App_Data\metadata\data-chart\time-x-axis.xml" />
     <Content Include="App_Data\metadata\editors\date-picker-overview.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -656,6 +657,7 @@
     <Content Include="HtmlSamples\combo\grouping.html" />
     <Content Include="HtmlSamples\combo\keyboard-navigation.html" />
     <Content Include="HtmlSamples\data-chart\export-image.html" />
+    <Content Include="HtmlSamples\data-chart\time-x-axis.html" />
     <Content Include="HtmlSamples\editors\date-picker-overview.html" />
     <Content Include="HtmlSamples\editors\date-editor.html" />
     <Content Include="HtmlSamples\doughnut-chart\typescript.html" />
