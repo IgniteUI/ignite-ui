@@ -121,6 +121,9 @@
                 			case "deleterow":
                 				grid.igTreeGridUpdating('deleteRow', transaction.rowId, false);
                 				break;
+                			case "insertnode":
+                				grid.igTreeGridUpdating('addChild', transaction.row, transaction.parentRowId, false);
+                				break;
                 		}
 
                 	});
