@@ -54,7 +54,7 @@
     </SampleGroups>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>図形チャート</Name>
+    <Name>シェープ チャート</Name>
     <SampleStrings>
       <LocalizedSampleString Key="XAxisShowMajorGridLines" Value="X 軸の主グリッド線の表示"/>
       <LocalizedSampleString Key="XAxisMajorGridlineThickness" Value="X 軸の主グリッド線の太さ"/>
