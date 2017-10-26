@@ -23,7 +23,6 @@
     <PageKeywords>Scheduler</PageKeywords>
   </LocalizedContent>
   <ClientApiUrl>ui.igScheduler</ClientApiUrl>
-  <HelpPageName>igscheduler</HelpPageName>
   <ForumNumber>983</ForumNumber>
   <IconImage></IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
@@ -31,6 +30,7 @@
   <TOC>
     <Sample>subject-indicators</Sample>
     <Sample>appointment-indicators</Sample>
-    <Sample>agenda-view</Sample>
+    <Sample>week-and-day-view</Sample>
+    <Sample>recurrence</Sample>
   </TOC>
 </Component>

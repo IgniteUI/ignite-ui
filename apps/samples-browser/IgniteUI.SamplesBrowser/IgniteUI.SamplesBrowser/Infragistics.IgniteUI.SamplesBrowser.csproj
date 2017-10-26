@@ -419,6 +419,9 @@
     <Content Include="App_Data\metadata\radial-charts\radial-area.xml" />
     <Content Include="App_Data\metadata\range-charts\range-column.xml" />
     <Content Include="App_Data\metadata\range-charts\range-area.xml" />
+    <Content Include="App_Data\metadata\scheduler\recurrence.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\shape-charts\axis-intervals.xml" />
     <Content Include="App_Data\metadata\shape-charts\axis-labels.xml" />
     <Content Include="App_Data\metadata\shape-charts\axis-titles.xml" />
@@ -457,7 +460,7 @@
     <Content Include="App_Data\metadata\range-charts\component.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\scheduler\agenda-view.xml">
+    <Content Include="App_Data\metadata\scheduler\week-and-day-view.xml">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\scheduler\appointment-indicators.xml">
@@ -707,7 +710,8 @@
     <Content Include="HtmlSamples\radial-charts\radial-area.html" />
     <Content Include="HtmlSamples\range-charts\range-column.html" />
     <Content Include="HtmlSamples\range-charts\range-area.html" />
-    <Content Include="HtmlSamples\scheduler\agenda-view.html" />
+    <Content Include="HtmlSamples\scheduler\recurrence.html" />
+    <Content Include="HtmlSamples\scheduler\week-and-day-view.html" />
     <Content Include="HtmlSamples\html-editor\drag-and-drop-upload.html" />
     <Content Include="HtmlSamples\html-editor\highlight-code.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-formatting.html" />

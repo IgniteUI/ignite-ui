@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
-  <RedirectToSample CopyTargetTitleAndDescription="none">scheduler/agenda-view</RedirectToSample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">scheduler/recurrence</RedirectToSample>
   <LocalizedContent Language="en">
-    <Title>Agenda View</Title>
+    <Title>Configuring recurrence activity</Title>
     <ShortDescription>
-      Тhe igScheduler can be configured in agenda view mode only.
+      igScheduler can be configured to use recurrence activities
     </ShortDescription>
     <Description>
-      The days displayed in the agend view start from the selected day and the amount can be controlled.
+      Recurrence is used when you need to have repetitions of an activity following a specific recurrence pattern (for example each day at a specific hour or each month at a specific date).
     </Description>
     <HelpTopics>
       <HelpTopic Title="Schedule Help Overview" TopicName="igscheduler-overview" />
@@ -15,12 +15,12 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>予定一覧ビュー</Title>
+    <Title>Configuring recurrence activity</Title>
     <ShortDescription>
-      igScheduler が予定一覧ビュー モードでのみ構成できます。
+      igScheduler can be configured to use recurrence activities
     </ShortDescription>
     <Description>
-      予定一覧ビューで表示される日は選択した日から開始し、日数を設定できます。
+      Recurrence is used when you need to have repetitions of an activity following a specific recurrence pattern (for example each day at a specific hour or each month at a specific date).
     </Description>
     <HelpTopics>
       <HelpTopic Title="スケジュール ヘルプ概要" TopicName="igscheduler-overview" />
