@@ -16,17 +16,17 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>予定一覧ビュー</Title>
+    <Title>日ビュー設定および週ビュー設定</Title>
     <ShortDescription>
-      igScheduler can be configured in Day view and Week view modes.
+      igScheduler を日ビューまたは週ビューのモードに設定できます。
     </ShortDescription>
     <Description>
-      When using Week View, the days could be displayed in different states, as for the Day View, it is possible to specify settings like time slot intervals and displayed number of days.
+      週ビューで日ごとの状態を構成できます。日ビューの場合、時間帯の間隔または表示する日数などの設定を指定できます。
     </Description>
     <HelpTopics>
       <HelpTopic Title="スケジュール ヘルプ概要" TopicName="igscheduler-overview" />
       <HelpTopic Title="ビューの構成" TopicName="igscheduler-configure-views" />
-      <HelpTopic Title="Configure recurrence activity" TopicName="igscheduler-configure-recurrence" />
+      <HelpTopic Title="定期的なアクティビティの構成" TopicName="igscheduler-configure-recurrence" />
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>

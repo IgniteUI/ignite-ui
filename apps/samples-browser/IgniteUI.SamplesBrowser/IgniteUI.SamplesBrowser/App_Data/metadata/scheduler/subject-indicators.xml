@@ -25,7 +25,7 @@
     <HelpTopics>
       <HelpTopic Title="スケジュール ヘルプ概要" TopicName="igscheduler-overview" />
       <HelpTopic Title="igScheduler の構成" TopicName="igscheduler-configuring" />
-      <HelpTopic Title="Configure recurrence activity" TopicName="igscheduler-configure-recurrence" />
+      <HelpTopic Title="定期的なアクティビティの構成" TopicName="igscheduler-configure-recurrence" />
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
