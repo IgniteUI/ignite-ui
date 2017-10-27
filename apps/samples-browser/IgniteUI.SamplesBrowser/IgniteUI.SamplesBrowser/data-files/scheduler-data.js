@@ -194,5 +194,5 @@ var today = new Date(),
         "location": "Plovdiv",
         "description": "",
         "resourceId": 7,
-        "recurrence": recurrence
+        "recurrence": recurrence.toICalendarString()
     }];
