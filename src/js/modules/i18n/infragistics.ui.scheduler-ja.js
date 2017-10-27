@@ -58,7 +58,7 @@
 		appointmentDialogResourceLabel: "リソース",
 		invalidIntervalErrorMessage: "終了日付が開始日付より前です。",
 		dialogCloseButtonText: "閉じる",
-		countNumericEditorLabel: "カウント",
+		countNumericEditorLabel: "回数",
 		recurringEventLabel: "定期的なイベント",
 		frequencyComboLabel: "頻度",
 		dateRecurrenceFrequencyDaily: "毎日",
