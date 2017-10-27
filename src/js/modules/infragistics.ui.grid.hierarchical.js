@@ -615,6 +615,11 @@
 						var cols = $(".selector").%%WidgetName%%("option", "columns");
 						var productIdDataType = cols[0].dataType;
 					```
+						string type="string" The data inside the column is of type string
+						number type="string" The data inside the column is of type number
+						bool type="string" The data inside the column is of type boolean
+						date type="string" The data inside the column is of type date
+						object type="string" The data inside the column is of type object
 					*/
 					dataType: "string",
 					/* type="string|number" Width of the column in pixels or percentage. Can also be set as '*', in which case the width auto-size based on the content of the column cells (including the header text).
@@ -1137,7 +1142,7 @@
 					rowSpan: 1
 				}
 			],
-			/* @Inherited@ type="object" Can be any valid data source accepted by [$.ig.DataSource](ig.datasource), or an instance of an $.ig.DataSource itself
+			/* @Inherited@ type="string|array|object" Can be any valid data source accepted by [$.ig.DataSource](ig.datasource), or an instance of an $.ig.DataSource itself
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -1155,6 +1160,9 @@
 				//Set
 				$(".selector").%%WidgetName%%("option", "dataSource", ds);
 			```
+				string type="string" DataSource as a string. For example a Url.
+				array type="array" DataSource as an array.
+				object type="object" DataSource as an object. For example a JSON object
 			*/
 			dataSource: null,
 			/* @Inherited@ type="string" Specifies a remote URL as a data source, from which data will be retrieved using the [$.ig.DataSource](ig.datasource).
@@ -2615,6 +2623,12 @@
 			}
 		},
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.ighierarchicalgrid#options:language)
+			Note that this method is for rare scenarios, see [language](ui.ighierarchicalgrid#options:language) or [locale](ui.ighierarchicalgrid#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			var self = this, rootWidget = this.rootWidget();
 			if (rootWidget) {
 				rootWidget.container()
@@ -2627,6 +2641,12 @@
 		/* //change locale */
 		/* change regional */
 		changeRegional: function () {
+			/* changes the the regional settings of widget element to the language specified in [options.regional](ui.ighierarchicalgrid#options:regional)
+			Note that this method is for rare scenarios, use [regional](ui.ighierarchicalgrid#options:regional) option setter
+			```
+				$(".selector").%%WidgetName%%("changeRegional");
+			```
+			*/
 			var rootWidget = this.rootWidget(), regional = this.options.regional;
 			if (rootWidget) {
 				rootWidget._setOption("regional", regional);

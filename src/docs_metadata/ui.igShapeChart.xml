@@ -1,28 +1,160 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igShapeChart" version="17.2.20172.36">
+<widget name="ui.igShapeChart" version="17.2.20172.70">
   <overview>
     <en>
-      <description>
-      </description>
-      <screenshot src="" />
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description> <![CDATA[
+<p>The igShapeChart is a lightweight, highly performant chart. This chart can be easily configured to display numeric or shapefile data using an extremely simple and intuitive API. All you need to do is bind your data (a collection or a collection of collections) and the chart takes care of everything else.</p>
+<p>The following code snippet demonstrates how to initialize the igShapeChart control.</p>
+<p>For details on how to reference the required scripts and themes for the igShapeChart control read, <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.</p>
+        ]]></description>
+      <screenshot src="images/igShapeChart.png" />
+      <codeSamples><![CDATA[ 
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>Ignite UI igShapeChart</title>
+
+        <script src="https://igniteui.com/js/modernizr.min.js"></script>
+        <script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
+        <script src="https://code.jquery.com/ui/1.10.3/jquery-ui.min.js"></script>
+
+        <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />    
+        <link href="css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+        <link href="css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+	      <link href="css/structure/modules/infragistics.ui.shapechart.css" rel="stylesheet" />    
+  
+        <script src="js/infragistics.core.js"></script>
+        <script src="js/infragistics.dv.js"></script>   
+  
+      </head>
+
+      <body>
+
+      <style>
+          div 
+        {
+            display: inline-block;
+            vertical-align: top
+        }
+      </style>
+
+
+      <div id="shapeChart"></div>
+      <div id="legend"></div>
+
+      <script>
+        
+            var data = [
+            {
+                "Units": 100, "Revenue": 1800, "VariableCost": 600, "FixedCost": 1000,
+            }];
+             
+         $(function () {             
+            $("#shapeChart").igShapeChart({                
+                dataSource: data,
+				        thickness: 3,
+                width: "500px",
+                height: "500px",
+                yAxisTitle: "Price ($)",
+                xAxisTitle: "Number of Units",                
+                brushes: ["#7F2AFA", "#FF3100", "#02B602", "#7222E7", "#C62600", "#808080", "#282828", "#029802", "#078FE4"],
+                legend: $("#legend")
+            });
+
+            $("#legend").igChartLegend({});
+        });
+
+      </script>
+
+      </body>
+
+</html> ]]></codeSamples>
       <relatedSamples>
-        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="Binding Break Even Data" src="http://www.igniteui.com/shape-chart/binding-break-even-data" />
+        <link title="Chart Types" src="http://www.igniteui.com/shape-chart/shape-chart-types" />
       </relatedSamples>
       <relatedTopics>
-        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igShapeChart Overview" src="https://www.igniteui.com/help/shapechart-overview">
+        <link title="Getting Started with igShapeChart" src="https://www.igniteui.com/help/shapechart-getting-started-with-shapechart" />        
+        <link title="Binding Break Even Data in igShapeChart" src="https://www.igniteui.com/help/shapechart-binding-break-even-data" />        
       </relatedTopics>
     </en>
 	<ja>
-      <description>
-      </description>
-      <screenshot src="" />
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description> <![CDATA[
+<p>igShapeChart は軽量で高パフォーマンスなチャートです。このチャートは、シンプルで直感的な API を使用した数値データまたはシェープファイル データの表示を簡単に構成できます。データ (コレクションまたはコレクションのコレクション) をバインドするだけで後の作業はチャートがすべて行います。</p>
+<p>以下のコード スニペットは、igShapeChart コントロールを初期化する方法を示します。</p>
+<p>igShapeChart コントロールの必要なスクリプトおよびテーマを参照する方法については、「<a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI で JavaScript リソースを使用する</a>」および「<a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイル設定とテーマ</a>」を参照してください。</p>
+        ]]></description>
+      <screenshot src="images/igShapeChart.png" />
+      <codeSamples><![CDATA[ 
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>Ignite UI igShapeChart</title>
+
+        <script src="https://igniteui.com/js/modernizr.min.js"></script>
+        <script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
+        <script src="https://code.jquery.com/ui/1.10.3/jquery-ui.min.js"></script>
+
+        <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />    
+        <link href="css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+        <link href="css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+	      <link href="css/structure/modules/infragistics.ui.shapechart.css" rel="stylesheet" />    
+  
+        <script src="js/infragistics.core.js"></script>
+        <script src="js/infragistics.dv.js"></script>   
+  
+      </head>
+
+      <body>
+
+      <style>
+          div 
+        {
+            display: inline-block;
+            vertical-align: top
+        }
+      </style>
+
+
+      <div id="shapeChart"></div>
+      <div id="legend"></div>
+
+      <script>
+        
+            var data = [
+            {
+                "Units": 100, "Revenue": 1800, "VariableCost": 600, "FixedCost": 1000,
+            }];
+             
+         $(function () {             
+            $("#shapeChart").igShapeChart({                
+                dataSource: data,
+				        thickness: 3,
+                width: "500px",
+                height: "500px",
+                yAxisTitle: "Price ($)",
+                xAxisTitle: "Number of Units",                
+                brushes: ["#7F2AFA", "#FF3100", "#02B602", "#7222E7", "#C62600", "#808080", "#282828", "#029802", "#078FE4"],
+                legend: $("#legend")
+            });
+
+            $("#legend").igChartLegend({});
+        });
+
+      </script>
+
+      </body>
+
+</html> ]]></codeSamples>
       <relatedSamples>
-        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="損益分岐点データのバインド" src="http://jp.igniteui.com/shape-chart/binding-break-even-data" />
+        <link title="チャート タイプ" src="http://jp.igniteui.com/shape-chart/shape-chart-types" />
       </relatedSamples>
       <relatedTopics>
-        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igShapeChart の概要" src="https://jp.igniteui.com/help/shapechart-overview">
+        <link title="igShapeChart を使用した作業の開始" src="https://jp.igniteui.com/help/shapechart-getting-started-with-shapechart" />        
+        <link title="igShapeChart で損益分岐点データのバインド" src="https://jp.igniteui.com/help/shapechart-binding-break-even-data" />        
       </relatedTopics>
     </ja>
   </overview>
@@ -31,24 +163,36 @@
     <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
-    <dependency>infragistics.datasource.js</dependency>
-    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.util.jquerydeferred.js</dependency>
+    <dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ext_core.js</dependency>
     <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_web.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
     <dependency>infragistics.ext_ui.js</dependency>
-    <dependency>infragistics.dv_core.js</dependency>
-    <dependency>infragistics.dv_datasource.js</dependency>
-    <dependency>infragistics.dv_dataseriesadapter.js</dependency>
-    <dependency>infragistics.dv_geometry.js</dependency>
-    <dependency>infragistics.dv_jquerydom.js</dependency>
-    <dependency>infragistics.datachart_core.js</dependency>
-    <dependency>infragistics.datachart_categorycore.js</dependency>
-	<dependency>infragistics.datachart_extendedaxes.js</dependency>
-    <dependency>infragistics.dvcommonwidget.js</dependency>
-    <dependency>infragistics.ui.basechart.js</dependency>
-    <dependency>infragistics.datachart_scatter.js</dependency>
-    <dependency>infragistics.datachart_shape.js</dependency>
-    <dependency>infragistics.shapechart.js</dependency>
+    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.dvcommonwidget.js</dependency>   
+    <dependency>infragistics.dv_core.js</dependency>   
+    <dependency>infragistics.dv_jquerydom.js</dependency>   
+    <dependency>infragistics.dv_datasource.js</dependency>   
+    <dependency>infragistics.dv_dataseriesadapter.js</dependency>   
+    <dependency>infragistics.dv_geometry.js</dependency>   
+    <dependency>infragistics.dv_interactivity.js</dependency>   
+    <dependency>infragistics.dv_geo.js</dependency>   
+    <dependency>infragistics.datachart_core.js</dependency>   
+    <dependency>infragistics.datachart_interactivity.js</dependency>   
+    <dependency>infragistics.datachart_extendedaxes.js</dependency>   
+    <dependency>infragistics.datachart_scatter.js</dependency>   
+    <dependency>infragistics.datachart_visualdata.js</dependency>   
+    <dependency>infragistics.datachart_shape.js</dependency>   
+    <dependency>infragistics.ui.basechart.js</dependency>   
+    <dependency>infragistics.ui.chart.js</dependency>   
+    <dependency>infragistics.shapechart.js</dependency>   
+    <dependency>infragistics.ui.shapechart.js</dependency>   
+    <dependency>infragistics.legend.js</dependency>   
+    <dependency>infragistics.ui.chartlegend.js</dependency>   
   </dependencies>
   <options>
     <option name="alignsGridLinesToPixels" type="bool" defValue="true">
@@ -1558,6 +1702,9 @@
       <description>
         <en>
         </en>
+		<ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
@@ -1565,6 +1712,9 @@
       <description>
         <en>
         </en>
+		<ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
@@ -1620,6 +1770,9 @@
       <description>
         <en>
         </en>
+		<ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>

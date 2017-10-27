@@ -3181,11 +3181,12 @@
 				});
 			});
 
-			test("igGrid Columns Setter Test 2: Apply different set of columns", function () {
-				var table = $("#grid-columns-setter");
+			test("igGrid Columns Setter Test 2: Apply different set of columns and caption", function () {
+				var table = $("#grid-columns-setter"), cont;
 				var newCols = $.extend(true, [], ColumnsDefinition3);
-				table.igGrid(getCScommonOpts(ColumnsDefinition2));
+				table.igGrid($.extend(true, { caption: "Test caption" }, getCScommonOpts(ColumnsDefinition2)));
 				table.igGrid("option", "columns", newCols);
+				cont = table.igGrid("container");
 				$.each(table.igGrid("container").find("thead tr[data-header-row] th"), function (index) {
 					equal($(this).text(), newCols[index].headerText,
 						"Columns header texts are correct"
@@ -3195,6 +3196,8 @@
 					equal($(this).attr("aria-describedby"), table.attr("id") + "_" + newCols[index].key,
 						"The cells are aligned with their header cells");
 				});
+				ok(cont.find("#grid-columns-setter_caption").length !== 0, "Caption container is retained");
+				equal(cont.find("#grid-columns-setter_caption").text(), "Test caption", "Caption containment is correct");
 			});
 
 			test("igGrid Columns Setter Test 3: Apply columns with smaller/bigger width so that horizontal scrollbar is removed/applied", function () {
