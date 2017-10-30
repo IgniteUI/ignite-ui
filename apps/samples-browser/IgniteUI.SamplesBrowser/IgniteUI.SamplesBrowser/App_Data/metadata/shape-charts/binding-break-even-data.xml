@@ -8,8 +8,8 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>損益分岐点データのバインド</Title>
-    <Description>このサンプルは、損益分岐点データにバインドされた図形チャートを表示します。</Description>
-    <ShortDescription>このサンプルは、損益分岐点データにバインドされた図形チャートを表示します。</ShortDescription>
+    <Description>このサンプルは、損益分岐点データにバインドされたシェープ チャートを表示します。</Description>
+    <ShortDescription>このサンプルは、損益分岐点データにバインドされたシェープ チャートを表示します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

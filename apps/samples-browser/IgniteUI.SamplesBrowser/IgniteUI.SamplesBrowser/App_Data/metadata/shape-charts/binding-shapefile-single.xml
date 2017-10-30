@@ -8,8 +8,8 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>シェープファイルをバインド</Title>
-    <Description>このサンプルは、単一のシェープファイルにバインドされた図形チャートを表示します。</Description>
-    <ShortDescription>このサンプルは、単一のシェープファイルにバインドされた図形チャートを表示します。</ShortDescription>
+    <Description>このサンプルは、単一のシェープファイルにバインドされたシェープ チャートを表示します。</Description>
+    <ShortDescription>このサンプルは、単一のシェープファイルにバインドされたシェープ チャートを表示します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
