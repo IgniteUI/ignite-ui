@@ -650,8 +650,11 @@
     <Content Include="HtmlSamples\category-chart\axis-tickmarks.html" />
     <Content Include="HtmlSamples\category-chart\axis-titles.html" />
     <Content Include="HtmlSamples\category-chart\chart-types.html" />
+    <Content Include="HtmlSamples\category-chart\column.html" />
     <Content Include="HtmlSamples\category-chart\databinding.html" />
+    <Content Include="HtmlSamples\category-chart\line.html" />
     <Content Include="HtmlSamples\category-chart\marker-types.html" />
+    <Content Include="HtmlSamples\category-chart\point.html" />
     <Content Include="HtmlSamples\category-chart\titles.html" />
     <Content Include="HtmlSamples\category-chart\tooltips.html" />
     <Content Include="HtmlSamples\combo\grouping.html" />
