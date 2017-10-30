@@ -3,7 +3,7 @@
   <RedirectToSample CopyTargetTitleAndDescription="none">shape-chart/BindingMultipleShapeFiles</RedirectToSample>
   <LocalizedContent Language="en">
     <Title>Binding Multiple Shapefiles</Title>
-    <Description>This is a basic example showing the shape chart binding to multiple shapefiles.</Description>
+    <Description></Description>
     <ShortDescription>This is a basic example showing the shape chart binding to multiple shapefiles.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">

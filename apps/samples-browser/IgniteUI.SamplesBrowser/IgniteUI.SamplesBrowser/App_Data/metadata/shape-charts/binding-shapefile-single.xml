@@ -3,7 +3,7 @@
   <RedirectToSample CopyTargetTitleAndDescription="none">shape-chart/BindingSingleShapefile</RedirectToSample>
   <LocalizedContent Language="en">
     <Title>Binding a Shapefile</Title>
-    <Description>This is a basic example showing the shape chart binding to a single shapefile.</Description>
+    <Description></Description>
     <ShortDescription>This is a basic example showing the shape chart binding to a single shapefile.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
