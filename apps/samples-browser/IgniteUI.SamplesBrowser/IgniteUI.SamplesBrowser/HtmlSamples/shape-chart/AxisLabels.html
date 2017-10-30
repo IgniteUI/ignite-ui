@@ -52,27 +52,20 @@
     <div class="optionsPane">
         <div class="optionsPane">
             <div class="optionsContainer">
-
                 <label>$$(XAxisShowLabels)</label>
-                <input id="xAxisShowLabelsCheckbox" type="checkbox" checked="true" />
-
-                <br>
+                <input id="xAxisShowLabelsCheckbox" type="checkbox" checked="true" /><br/><br />
 
                 <label>$$(XAxisLabelAngle)</label>
-                <div id="xAxisLabelAngleSlider" class="chartSlider"></div>
                 <label id="xAxisLabelAngleValue">0</label>
-
-                <br>
-
+                <div id="xAxisLabelAngleSlider" class="chartSlider"></div>
+                
                 <label>$$(XAxisLabelFontSize)</label>
-                <div id="xAxisLabelFontSizeSlider" class="chartSlider"></div>
                 <label id="xAxisLabelFontSizeValue">12</label>
-
-                <br>
-
+                <div id="xAxisLabelFontSizeSlider" class="chartSlider"></div>
+                
                 <label>$$(XAxisLabelExtent)</label>
-                <div id="xAxisLabelMarginSlider" class="chartSlider"></div>
                 <label id="xAxisLabelMarginValue">2</label>
+                <div id="xAxisLabelMarginSlider" class="chartSlider"></div>
             </div>
         </div>
     </div>
@@ -81,27 +74,20 @@
     <div class="optionsPane">
         <div class="optionsPane">
             <div class="optionsContainer">
-
                 <label>$$(YAxisShowLabels)</label>
-                <input id="yAxisShowLabelsCheckbox" type="checkbox" checked="true" />
-
-                <br>
-
+                <input id="yAxisShowLabelsCheckbox" type="checkbox" checked="true" /><br /><br />
+                
                 <label>$$(YAxisLabelAngle)</label>
-                <div id="yAxisLabelAngleSlider" class="chartSlider"></div>
                 <label id="yAxisLabelAngleValue">0</label>
-
-                <br>
-
+                <div id="yAxisLabelAngleSlider" class="chartSlider"></div>
+                
                 <label>$$(YAxisLabelFontSize)</label>
-                <div id="yAxisLabelFontSizeSlider" class="chartSlider"></div>
                 <label id="yAxisLabelFontSizeValue">12</label>
-
-                <br>
-
+                <div id="yAxisLabelFontSizeSlider" class="chartSlider"></div>
+                
                 <label>$$(YAxisLabelExtent)</label>
-                <div id="yAxisLabelMarginSlider" class="chartSlider"></div>
                 <label id="yAxisLabelMarginValue">2</label>
+                <div id="yAxisLabelMarginSlider" class="chartSlider"></div>
             </div>
         </div>
     </div>
@@ -125,6 +111,8 @@
                 yAxisMinimumValue: 0,
                 xAxisMaximumValue: 100,
                 yAxisMaximumValue: 100,
+                isHorizontalZoomEnabled: true,
+                isVerticalZoomEnabled: true,
             });
         });
 
