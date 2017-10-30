@@ -115,8 +115,7 @@ function StoreTags(source, tagName) {
 
 function loadSampleRequiredResources(newResources) {
 	try {
-		var startScript = $("#scriptMarker");
-		var next = startScript.next();
+		var startScript = $("#scriptMarker"), next;
 		var i, result = "", isBetweenMarkers = false,
 			scriptSrc, scriptSrcNoOrigin, re, useLoader = false;
 		for(i = 0; i < newResources.length; i++) {
@@ -150,10 +149,10 @@ function loadSampleRequiredResources(newResources) {
 			if (!useLoader) {
 				//new page does not use loader. Remove it as well.
 				$("script[src*='infragistics.loader.js']").remove();
-				
 			}
 		}
 
+		next = startScript.next();
 		while(next.attr("id") !== "endScriptMarker") {
 			if(next[0].tagName === "SCRIPT" && next.attr("src") === undefined
 				|| next[0].tagName === "STYLE"
@@ -187,6 +186,10 @@ function loadSampleRequiredResources(newResources) {
 				//	'src': "../js/jquery-ui.min.js"})
 				//);
 			//}
+
+			//workaround for bug #245082
+			$.ui.igWidget = null;
+			$.ui.igGrid = null;
 			next.before(result);
 		}
 	}
