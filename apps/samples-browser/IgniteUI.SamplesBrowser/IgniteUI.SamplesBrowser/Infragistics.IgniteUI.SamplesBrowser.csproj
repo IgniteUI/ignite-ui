@@ -642,9 +642,6 @@
     <Content Include="HtmlSamples\bullet-graph\typescript.html" />
     <Content Include="HtmlSamples\business-charts\bar.html" />
     <Content Include="HtmlSamples\business-charts\bubble.html" />
-    <Content Include="HtmlSamples\business-charts\column.html" />
-    <Content Include="HtmlSamples\business-charts\line.html" />
-    <Content Include="HtmlSamples\business-charts\point.html" />
     <Content Include="HtmlSamples\category-chart\axis-intervals.html" />
     <Content Include="HtmlSamples\category-chart\axis-labels.html" />
     <Content Include="HtmlSamples\category-chart\axis-tickmarks.html" />
