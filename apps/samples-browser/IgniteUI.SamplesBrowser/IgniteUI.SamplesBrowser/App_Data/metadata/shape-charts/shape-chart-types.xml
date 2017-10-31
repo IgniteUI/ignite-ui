@@ -3,7 +3,7 @@
   <RedirectToSample CopyTargetTitleAndDescription="none">shape-chart/ShapeChartTypes</RedirectToSample>
   <LocalizedContent Language="en">
     <Title>Shape Chart Types</Title>
-    <Description>This example showcases the different igShapeChart chartTypes.</Description>
+    <Description></Description>
     <ShortDescription>This example showcases the different igShapeChart chartTypes.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">

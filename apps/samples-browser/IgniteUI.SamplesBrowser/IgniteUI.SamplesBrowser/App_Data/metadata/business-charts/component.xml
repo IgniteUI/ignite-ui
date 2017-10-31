@@ -104,18 +104,18 @@
       <LocalizedSampleString Key="Radial_Pie" Value="Radial Pie" />
       <LocalizedSampleString Key="Chart_sel_rangeArea" Value="Range Area" />
       <LocalizedSampleString Key="Chart_sel_rangeColumn" Value="Range Column" />
-      <LocalizedSampleString Key="Chart_sel_scatter" Value="Scatter" />
-      <LocalizedSampleString Key="Chart_sel_scatterLine" Value="Scatter Line" />
-      <LocalizedSampleString Key="Chart_sel_bubble" Value="Bubble Chart" />
-      <LocalizedSampleString Key="Chart_sel_scatterArea" Value="Scatter Area" />
-      <LocalizedSampleString Key="Chart_sel_scatterContour" Value="Scatter Contour" />
+      <LocalizedSampleString Key="Chart_sel_scatter" Value="Scatter Point Chart" />
+      <LocalizedSampleString Key="Chart_sel_scatterLine" Value="Scatter Line Chart" />
+      <LocalizedSampleString Key="Chart_sel_bubble" Value="Scatter Bubble Chart" />
+      <LocalizedSampleString Key="Chart_sel_scatterArea" Value="Scatter Area Chart" />
+      <LocalizedSampleString Key="Chart_sel_scatterContour" Value="Scatter Contour Chart" />
       <LocalizedSampleString Key="Chart_lbl_priceSeries" Value="Price Series" />
       <LocalizedSampleString Key="Chart_lbl_volumeSeries" Value="Volume Series" />
       <LocalizedSampleString Key="Chart_sel_point" Value="Point" />
       <LocalizedSampleString Key="Radial_Area" Value="Radial Area" />
       <LocalizedSampleString Key="Polar_Spline" Value="Polar Spline" />
       <LocalizedSampleString Key="Polar_Spline_Area" Value="Polar Spline Area" />
-      <LocalizedSampleString Key="Chart_sel_scatterSpline" Value="Scatter Spline" />
+      <LocalizedSampleString Key="Chart_sel_scatterSpline" Value="Scatter Spline Chart" />
       <LocalizedSampleString Key="SaudiArabia" Value="Saudi Arabia" />
       <LocalizedSampleString Key="Stacked_Bar" Value="Stacked Bar" />
       <LocalizedSampleString Key="Stacked_100_Bar" Value="Stacked 100 Bar" />
@@ -141,7 +141,7 @@
       <LocalizedSampleString Key="Chart_title_msft_stock" Value="Microsoft Stock (MSFT)" />
       <LocalizedSampleString Key="Chart_title_financial_indicators" Value="Financial Chart" />
       <LocalizedSampleString Key="Chart_title_financial_series" Value="Microsoft (MSFT) vs. Adobe (ADBE)" />
-      <LocalizedSampleString Key="Chart_subtitle_scatter" Value="Scatter data for X, Y and Z axis" />
+      <LocalizedSampleString Key="Chart_subtitle_scatter" Value="Scatter X/Y Points with Values" />
       <LocalizedSampleString Key="Chart_subtitle_us_fao" Value="Data from 1961-2007" />
       <LocalizedSampleString Key="Chart_subtitle_countries_pop" Value="Five largest projected populations for 2015" />
       <LocalizedSampleString Key="Chart_subtitle_countries_pop_95_05" Value="Five largest projected populations for 1995 and 2005" />

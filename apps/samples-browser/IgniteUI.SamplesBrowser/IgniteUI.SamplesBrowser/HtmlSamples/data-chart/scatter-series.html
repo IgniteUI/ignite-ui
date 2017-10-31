@@ -41,28 +41,22 @@
     </div>
 
     <div>
-        <div class="chart">
-            <h4>$$(Chart_sel_scatter)</h4>
+        <div class="chart">            
             <div id="chartScatter"></div>
         </div>
-        <div class="chart">
-            <h4>$$(Chart_sel_scatterLine)</h4>
+        <div class="chart">            
             <div id="chartScatterLine"></div>
         </div>
-        <div class="chart">
-            <h4>$$(Chart_sel_scatterSpline)</h4>
+        <div class="chart">            
             <div id="chartScatterSpline"></div>
         </div>
-        <div class="chart">
-            <h4>$$(Chart_sel_bubble)</h4>
+        <div class="chart">            
             <div id="chartBubble"></div>
         </div>
-        <div class="chart">
-            <h4>$$(Chart_sel_scatterArea)</h4>
+        <div class="chart">            
             <div id="chartScatterArea"></div>
         </div>
-        <div class="chart">
-            <h4>$$(Chart_sel_scatterContour)</h4>
+        <div class="chart">            
             <div id="chartScatterContour"></div>
         </div>
     </div>
@@ -70,13 +64,13 @@
     <script type="text/javascript">
 
         $(function () {
-            function createScatterChart(selector, seriesType, dataSource) {
+            function createScatterChart(selector, dataSource) {
                 $(selector).igDataChart({
                     width: "320px",
                     height: "320px",
                     dataSource: dataSource,
-                    title: "$$(Chart_title_us_fao)",
-                    subtitle: "$$(Chart_subtitle_us_fao)",
+                    title: "$$(Chart_sel_scatter)",
+                    subtitle: "$$(Chart_title_us_fao)",
                     axes: [{
                         name: "xAxis",
                         type: "numericX",
@@ -95,12 +89,14 @@
                     }],
                     series: [{
                         name: "scatter",
-                        type: seriesType,
+                        type: "scatter",
                         xAxis: "xAxis",
                         yAxis: "yAxis",
                         xMemberPath: "Year",
                         yMemberPath: "Value",
-                        markerType: "circle"
+                        markerType: "circle",
+                        showTooltip: true,
+                        title: "$$(Chart_sel_scatter)"
                     }],
                     horizontalZoomable: true,
                     verticalZoomable: true,
@@ -108,13 +104,95 @@
                 });
             }
 
+
+            function createScatterLineChart(selector, dataSource) {
+                $(selector).igDataChart({
+                    width: "320px",
+                    height: "320px",
+                    dataSource: dataSource,
+                    title: "$$(Chart_sel_scatterLine)",
+                    subtitle: "$$(Chart_title_us_fao)",
+                    axes: [{
+                        name: "xAxis",
+                        type: "numericX",
+                        interval: 10,
+                        title: "$$(XAxis_title_us_fao)",
+                    }, {
+                        name: "yAxis",
+                        type: "numericY",
+                        title: "$$(YAxis_title_us_fao)",
+                        maximumValue: 200000,
+                        formatLabel: function (val) {
+                            var bVal = (val / 1000),
+                            rounded = Math.round(bVal * 100) / 100;
+                            return "$" + rounded;
+                        }
+                    }],
+                    series: [{
+                        name: "scatterLine",
+                        type: "scatterLine",
+                        xAxis: "xAxis",
+                        yAxis: "yAxis",
+                        xMemberPath: "Year",
+                        yMemberPath: "Value",
+                        markerType: "circle",
+                        showTooltip: true,
+                        title: "$$(Chart_sel_scatterLine)"
+                    }],
+                    horizontalZoomable: true,
+                    verticalZoomable: true,
+                    windowResponse: "immediate"
+                });
+            }
+
+            function createScatterSplineChart(selector, dataSource) {
+                $(selector).igDataChart({
+                    width: "320px",
+                    height: "320px",
+                    dataSource: dataSource,
+                    title: "$$(Chart_sel_scatterSpline)",
+                    subtitle: "$$(Chart_title_us_fao)",
+                    axes: [{
+                        name: "xAxis",
+                        type: "numericX",
+                        interval: 10,
+                        title: "$$(XAxis_title_us_fao)",
+                    }, {
+                        name: "yAxis",
+                        type: "numericY",
+                        title: "$$(YAxis_title_us_fao)",
+                        maximumValue: 200000,
+                        formatLabel: function (val) {
+                            var bVal = (val / 1000),
+                            rounded = Math.round(bVal * 100) / 100;
+                            return "$" + rounded;
+                        }
+                    }],
+                    series: [{
+                        name: "scatterSpline",
+                        type: "scatterSpline",
+                        xAxis: "xAxis",
+                        yAxis: "yAxis",
+                        xMemberPath: "Year",
+                        yMemberPath: "Value",
+                        markerType: "circle",
+                        title: "$$(Chart_sel_scatterSpline)",
+                        showTooltip: true
+                    }],
+                    horizontalZoomable: true,
+                    verticalZoomable: true,
+                    windowResponse: "immediate"
+                });
+            }
+
+
             function createBubbleChart(selector, dataSource) {
                 $(selector).igDataChart({
                     width: "320px",
                     height: "320px",
                     dataSource: dataSource,
-                    title: "$$(Chart_title_us_fao)",
-                    subtitle: "$$(Chart_subtitle_us_fao)",
+                    title: "$$(Chart_sel_bubble)",
+                    subtitle: "$$(Chart_title_us_fao)",
                     axes: [{
                         name: "xAxis",
                         type: "numericX",
@@ -142,6 +220,8 @@
                         fillMemberPath: "Population",
                         labelMemberPath: "Population",
                         markerType: "circle",
+                        showTooltip: true,
+                        title: "$$(Chart_sel_bubble)",
                         radiusScale: {
                             minimumValue: 2,
                             maximumValue: 12,
@@ -165,7 +245,7 @@
                     width: "320px",
                     height: "320px",
                     dataSource: dataSource,
-                    title: "$$(Chart_title_scatter)",
+                    title: "$$(Chart_sel_scatterArea)",
                     subtitle: "$$(Chart_subtitle_scatter)",
                     axes: [{
                         name: "xAxis",
@@ -182,8 +262,10 @@
                         xAxis: "xAxis",
                         yAxis: "yAxis",
                         xMemberPath: "X",
-                        yMemberPath: "Y",
+                        yMemberPath: "Y",                        
                         colorMemberPath: "Z",
+                        showTooltip: true,
+                        title: "$$(Chart_sel_scatterArea)",
                         colorScale: {
                             palette: ["red", "orange", "yellow"],
                             interpolationMode: "interpolateRGB",
@@ -199,7 +281,7 @@
                     width: "320px",
                     height: "320px",
                     dataSource: dataSource,
-                    title: "$$(Chart_title_scatter)",
+                    title: "$$(Chart_sel_scatterContour)",
                     subtitle: "$$(Chart_subtitle_scatter)",
                     axes: [{
                         name: "xAxis",
@@ -218,6 +300,8 @@
                         xMemberPath: "X",
                         yMemberPath: "Y",
                         valueMemberPath: "Z",
+                        showTooltip: true,
+                        title: "$$(Chart_sel_scatterContour)",
                         fillScale: {
                             type: "value",
                             brushes: ["red", "orange", "yellow"],
@@ -230,10 +314,10 @@
             }
 
             var dataSource = agriculturalData;
-            createScatterChart("#chartScatter", "scatter", dataSource);
-            createScatterChart("#chartScatterLine", "scatterLine", dataSource);
+            createScatterChart("#chartScatter", dataSource);
+            createScatterLineChart("#chartScatterLine", dataSource);
             createBubbleChart("#chartBubble", dataSource);
-            createScatterChart("#chartScatterSpline", "scatterSpline", dataSource);
+            createScatterSplineChart("#chartScatterSpline", dataSource);
             createScatterAreaChart("#chartScatterArea", scatterData);
             createScatterContourChart("#chartScatterContour", scatterData);
         });

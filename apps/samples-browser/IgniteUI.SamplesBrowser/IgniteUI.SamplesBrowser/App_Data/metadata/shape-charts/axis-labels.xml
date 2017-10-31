@@ -3,7 +3,7 @@
   <RedirectToSample CopyTargetTitleAndDescription="none">shape-chart/AxisLabels</RedirectToSample>
   <LocalizedContent Language="en">
     <Title>Configuring Axis Labels</Title>
-    <Description>This is a basic example demonstrating how to configure axis labels in igShapeChart.</Description>
+    <Description></Description>
     <ShortDescription>This is a basic example demonstrating how to configure axis labels in igShapeChart.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">

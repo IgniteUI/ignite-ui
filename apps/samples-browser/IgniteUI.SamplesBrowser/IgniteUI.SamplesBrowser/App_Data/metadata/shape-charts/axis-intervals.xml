@@ -3,7 +3,7 @@
   <RedirectToSample CopyTargetTitleAndDescription="none">shape-chart/AxisIntervals</RedirectToSample>
   <LocalizedContent Language="en">
     <Title>Configuring Axis Intervals</Title>
-    <Description>This is a basic example demonstrating how to configure axis intervals in igShapeChart.</Description>
+    <Description></Description>
     <ShortDescription>This is a basic example demonstrating how to configure axis intervals in igShapeChart.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">

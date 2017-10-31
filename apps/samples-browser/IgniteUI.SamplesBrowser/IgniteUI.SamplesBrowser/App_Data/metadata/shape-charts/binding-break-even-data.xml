@@ -3,7 +3,7 @@
   <RedirectToSample CopyTargetTitleAndDescription="none">shape-chart/BindingBreakEvenData</RedirectToSample>
   <LocalizedContent Language="en">
     <Title>Binding Break Even Data</Title>
-    <Description>This is a basic example showing the shape chart binding to break-even data.</Description>
+    <Description></Description>
     <ShortDescription>This is a basic example showing the shape chart binding to break-even data.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">

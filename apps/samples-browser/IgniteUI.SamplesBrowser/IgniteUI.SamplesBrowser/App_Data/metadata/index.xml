@@ -22,8 +22,7 @@
         <Component>business-charts</Component>
         <Component>polar-charts</Component>
         <Component>radial-charts</Component>
-        <Component>range-charts</Component>
-        <Component>shape-charts</Component>
+        <Component>range-charts</Component>        
         <Component>spline-charts</Component>
         <Component>stacked-charts</Component>
         <Component>step-charts</Component>
