@@ -675,7 +675,7 @@ window.sbSideNav = {
 			scrollPos = totalHeight + scrollTop,
 			footerTop = $footer.offset().top;
 
-		if (scrollPos > footerTop) {
+		if (scrollPos > footerTop && footerTop > totalHeight) {
 			// at footer position:
 			this.atBottom = true;
 			this.menuContainer.addClass(this.css.bottom);
