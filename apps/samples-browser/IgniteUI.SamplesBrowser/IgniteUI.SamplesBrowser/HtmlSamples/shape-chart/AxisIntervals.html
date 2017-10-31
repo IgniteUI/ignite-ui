@@ -53,28 +53,26 @@
         <div class="optionsPane">
             <div class="optionsContainer">
                 <label>$$(XAxisShowMajorGridLines)</label>
-                <input id="xAxisMajorLinesCheckbox" type="checkbox" checked="true" />
-                <br>
-                <label>$$(XAxisMajorGridlineThickness)</label>
-                <div id="xAxisMajorLineSlider" class="chartSlider"></div>
-                <label id="xAxisMajorThicknessValue">1</label>
-
-                <br>
+                <input id="xAxisMajorLinesCheckbox" type="checkbox" checked="true" /><br/>
 
                 <label>$$(XAxisShowMinorGridLines)</label>
-                <input id="xAxisMinorLinesCheckbox" type="checkbox" checked="true" />
+                <input id="xAxisMinorLinesCheckbox" type="checkbox" checked="true" /><br /><br />
 
-                <br>
-
+                <label>$$(XAxisMajorGridlineThickness)</label>
+                <label id="xAxisMajorThicknessValue">2</label>
+                <div id="xAxisMajorLineSlider" class="chartSlider"></div>
+                
                 <label>$$(XAxisMinorGridlineThickness)</label>
+                <label id="xAxisMinorThicknessValue">0.5</label>
                 <div id="xAxisMinorLineThicknessSlider" class="chartSlider"></div>
-                <label id="xAxisMinorThicknessValue">1</label>
 
-                <br>
+                <label>$$(XAxisMajorGridlineInterval)</label>
+                <label id="xAxisMajorIntervalValue">10</label>
+                <div id="xAxisMajorLineIntervalSlider" class="chartSlider"></div>
 
                 <label>$$(XAxisMinorGridlineInterval)</label>
-                <div id="xAxisMinorLineIntervalSlider" class="chartSlider"></div>
                 <label id="xAxisMinorIntervalValue">5</label>
+                <div id="xAxisMinorLineIntervalSlider" class="chartSlider"></div>
             </div>
         </div>
     </div>
@@ -83,36 +81,30 @@
     <div class="optionsPane">
         <div class="optionsPane">
             <div class="optionsContainer">
-
                 <label>$$(YAxisShowMajorGridLines)</label>
-                <input id="yAxisMajorLinesCheckbox" type="checkbox" checked="true" />
-
-                <br>
-
-                <label>$$(YAxisMajorGridlineThickness)</label>
-                <div id="yAxisMajorLineSlider" class="chartSlider"></div>
-                <label id="yAxisMajorThicknessValue">1</label>
-
-                <br>
+                <input id="yAxisMajorLinesCheckbox" type="checkbox" checked="true" /><br />
 
                 <label>$$(YAxisShowMinorGridLines)</label>
-                <input id="yAxisMinorLinesCheckbox" type="checkbox" checked="true" />
+                <input id="yAxisMinorLinesCheckbox" type="checkbox" checked="true" /><br /><br />
 
-                <br>
-
+                <label>$$(YAxisMajorGridlineThickness)</label>
+                <label id="yAxisMajorThicknessValue">2</label>
+                <div id="yAxisMajorLineSlider" class="chartSlider"></div>
+                
                 <label>$$(YAxisMinorGridlineThickness)</label>
+                <label id="yAxisMinorThicknessValue">0.5</label>
                 <div id="yAxisMinorLineThicknessSlider" class="chartSlider"></div>
-                <label id="yAxisMinorThicknessValue">1</label>
-
-                <br>
-
+                
+                <label>$$(YAxisMajorGridlineInterval)</label>
+                <label id="yAxisMajorIntervalValue">10</label>
+                <div id="yAxisMajorLineIntervalSlider" class="chartSlider"></div>
+               
                 <label>$$(YAxisMinorGridlineInterval)</label>
-                <div id="yAxisMinorLineIntervalSlider" class="chartSlider"></div>
                 <label id="yAxisMinorIntervalValue">5</label>
+                <div id="yAxisMinorLineIntervalSlider" class="chartSlider"></div>
             </div>
         </div>
     </div>
-
 
     <script>
 
@@ -133,12 +125,20 @@
                 yAxisMinimumValue: 0,
                 xAxisMaximumValue: 100,
                 yAxisMaximumValue: 100,
+                xAxisInterval: 10,
                 xAxisMajorStroke: "Green",
+                xAxisMajorStrokeThickness: 2,
                 xAxisMinorStroke: "Red",
+                xAxisMinorStrokeThickness: 0.5,
                 xAxisMinorInterval: 5,
+                yAxisInterval: 10,
                 yAxisMajorStroke: "Green",
+                yAxisMajorStrokeThickness: 2,
                 yAxisMinorStroke: "Red",
-                yAxisMinorInterval: 5
+                yAxisMinorStrokeThickness: 0.5,
+                yAxisMinorInterval: 5,
+                isHorizontalZoomEnabled: true,
+                isVerticalZoomEnabled: true,
             });
         });
 
@@ -185,9 +185,9 @@
 
         $("#xAxisMajorLineSlider").slider(
             {
-                min: 1,
+                min: 0.5,
                 max: 5,
-                value: 1,
+                value: 2,
                 slide: function (e, ui) {
                     $("#shapeChart").igShapeChart("option", "xAxisMajorStrokeThickness", ui.value);
                     $("#xAxisMajorThicknessValue").text(ui.value);
@@ -196,9 +196,9 @@
 
         $("#yAxisMajorLineSlider").slider(
             {
-                min: 1,
+                min: 0.5,
                 max: 5,
-                value: 1,
+                value: 2,
                 slide: function (e, ui) {
                     $("#shapeChart").igShapeChart("option", "yAxisMajorStrokeThickness", ui.value);
                     $("#yAxisMajorThicknessValue").text(ui.value);
@@ -207,9 +207,9 @@
 
         $("#xAxisMinorLineThicknessSlider").slider(
             {
-                min: 1,
+                min: 0.5,
                 max: 5,
-                value: 1,
+                value: 0.5,
                 slide: function (e, ui) {
                     $("#shapeChart").igShapeChart("option", "xAxisMinorStrokeThickness", ui.value);
                     $("#xAxisMinorThicknessValue").text(ui.value);
@@ -218,12 +218,35 @@
 
         $("#yAxisMinorLineThicknessSlider").slider(
             {
-                min: 1,
+                min: 0.5,
                 max: 5,
-                value: 1,
+                value: 0.5,
                 slide: function (e, ui) {
                     $("#shapeChart").igShapeChart("option", "yAxisMinorStrokeThickness", ui.value);
                     $("#yAxisMinorThicknessValue").text(ui.value);
+                }
+            });
+
+        $("#xAxisMajorLineIntervalSlider").slider(
+            {
+                min: 10,
+                max: 30,
+                value: 10,
+                slide: function (e, ui) {
+                    $("#shapeChart").igShapeChart("option", "xAxisInterval", ui.value);
+                    $("#xAxisMajorIntervalValue").text(ui.value);
+                }
+            });
+
+        $("#yAxisMajorLineIntervalSlider").slider(
+            {
+                min: 10,
+                max: 30,
+                width: "100px",
+                value: 10,
+                slide: function (e, ui) {
+                    $("#shapeChart").igShapeChart("option", "yAxisInterval", ui.value);
+                    $("#yAxisMajorIntervalValue").text(ui.value);
                 }
             });
 

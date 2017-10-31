@@ -53,45 +53,35 @@
     <div class="optionsPane">
         <div class="optionsPane">
             <div class="optionsContainer">
-
                 <label>$$(XAxisTitleAngle)</label>
-                <div id="xAxisTitleAngleSlider" class="chartSlider"></div>
                 <label id="xAxisTitleAngleValue">0</label>
-
-                <br>
+                <div id="xAxisTitleAngleSlider" class="chartSlider"></div>
 
                 <label>$$(XAxisTitleFontSize)</label>
-                <div id="xAxisTitleFontSizeSlider" class="chartSlider"></div>
                 <label id="xAxisTitleFontSizeValue">12</label>
-
-                <br>
+                <div id="xAxisTitleFontSizeSlider" class="chartSlider"></div>
 
                 <label>$$(XAxisTitleMargin)</label>
-                <div id="xAxisTitleMarginSlider" class="chartSlider"></div>
                 <label id="xAxisTitleMarginValue">2</label>
+                <div id="xAxisTitleMarginSlider" class="chartSlider"></div>
             </div>
         </div>
     </div>
-
 
     <div class="optionsPane">
         <div class="optionsPane">
             <div class="optionsContainer">
                 <label>$$(YAxisTitleAngle)</label>
-                <div id="yAxisTitleAngleSlider" class="chartSlider"></div>
                 <label id="yAxisTitleAngleValue">270</label>
-
-                <br>
-
+                <div id="yAxisTitleAngleSlider" class="chartSlider"></div>
+                
                 <label>$$(YAxisTitleFontSize)</label>
-                <div id="yAxisTitleFontSizeSlider" class="chartSlider"></div>
                 <label id="yAxisTitleFontSizeValue">12</label>
-
-                <br>
-
+                <div id="yAxisTitleFontSizeSlider" class="chartSlider"></div>
+                
                 <label>$$(YAxisTitleMargin)</label>
-                <div id="yAxisTitleMarginSlider" class="chartSlider"></div>
                 <label id="yAxisTitleMarginValue">2</label>
+                <div id="yAxisTitleMarginSlider" class="chartSlider"></div>
             </div>
         </div>
     </div>
@@ -115,7 +105,9 @@
                 xAxisMaximumValue: 100,
                 yAxisMaximumValue: 100,
                 xAxisTitle: "$$(XAxisTitle)",
-                yAxisTitle: "$$(YAxisTitle)"
+                yAxisTitle: "$$(YAxisTitle)",
+                isHorizontalZoomEnabled: true,
+                isVerticalZoomEnabled: true,
             });
         });
 

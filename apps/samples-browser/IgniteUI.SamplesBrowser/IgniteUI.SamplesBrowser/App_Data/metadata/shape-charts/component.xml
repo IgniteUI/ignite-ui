@@ -8,11 +8,13 @@
       <LocalizedSampleString Key="XAxisShowMinorGridLines" Value="Show X Axis Minor Grid Lines?"/>
       <LocalizedSampleString Key="XAxisMinorGridlineThickness" Value="X Axis Minor Grid Line Thickness"/>
       <LocalizedSampleString Key="XAxisMinorGridlineInterval" Value="X Axis Minor Grid Line Interval"/>
+      <LocalizedSampleString Key="XAxisMajorGridlineInterval" Value="X Axis Major Grid Line Interval"/>
       <LocalizedSampleString Key="YAxisShowMajorGridLines" Value="Show Y Axis Major Grid Lines?"/>
       <LocalizedSampleString Key="YAxisMajorGridlineThickness" Value="Y Axis Major Grid Line Thickness"/>
       <LocalizedSampleString Key="YAxisShowMinorGridLines" Value="Show Y Axis Minor Grid Lines?"/>
       <LocalizedSampleString Key="YAxisMinorGridlineThickness" Value="Y Axis Minor Grid Line Thickness"/>
       <LocalizedSampleString Key="YAxisMinorGridlineInterval" Value="Y Axis Minor Grid Line Interval"/>
+      <LocalizedSampleString Key="YAxisMajorGridlineInterval" Value="Y Axis Major Grid Line Interval"/>
       <LocalizedSampleString Key="XAxisShowLabels" Value="Show X Axis Labels"/>
       <LocalizedSampleString Key="XAxisLabelAngle" Value="X Axis Label Angle"/>
       <LocalizedSampleString Key="XAxisLabelFontSize" Value="X Axis Label Font Size"/>
@@ -61,11 +63,13 @@
       <LocalizedSampleString Key="XAxisShowMinorGridLines" Value="X 軸の副グリッド線の表示"/>
       <LocalizedSampleString Key="XAxisMinorGridlineThickness" Value="X 軸の副グリッド線の太さ"/>
       <LocalizedSampleString Key="XAxisMinorGridlineInterval" Value="X 軸の副グリッド線の間隔"/>
+      <LocalizedSampleString Key="XAxisMajorGridlineInterval" Value="X Axis Major Grid Line Interval"/>
       <LocalizedSampleString Key="YAxisShowMajorGridLines" Value="Y 軸の主グリッド線の表示"/>
       <LocalizedSampleString Key="YAxisMajorGridlineThickness" Value="Y 軸の主グリッド線の太さ"/>
       <LocalizedSampleString Key="YAxisShowMinorGridLines" Value="Y 軸の副グリッド線の表示"/>
       <LocalizedSampleString Key="YAxisMinorGridlineThickness" Value="Y 軸の副グリッド線の太さ"/>
       <LocalizedSampleString Key="YAxisMinorGridlineInterval" Value="Y 軸の副グリッド線の間隔"/>
+      <LocalizedSampleString Key="YAxisMajorGridlineInterval" Value="Y Axis Major Grid Line Interval"/>
       <LocalizedSampleString Key="XAxisShowLabels" Value="X 軸ラベルを表示"/>
       <LocalizedSampleString Key="XAxisLabelAngle" Value="X 軸ラベルの角度"/>
       <LocalizedSampleString Key="XAxisLabelFontSize" Value="X 軸ラベル フォント サイズ"/>
