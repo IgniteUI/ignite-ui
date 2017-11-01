@@ -117,20 +117,23 @@ function loadSampleRequiredResources(newResources) {
 	try {
 		var startScript = $("#scriptMarker"), next;
 		var i, result = "", isBetweenMarkers = false,
-			scriptSrc, scriptSrcNoOrigin, re;
+			scriptSrc, scriptSrcNoOrigin, re, resource;
 		for(i = 0; i < newResources.length; i++) {
 			if ($(newResources[i]).attr("id") === "endScriptMarker") {
 				break;
 			}
 			if (isBetweenMarkers) {
-				result += jQuery("<p>").append($(newResources[i]).clone()).html();
+				resource = $(newResources[i]).clone();
+				if (resource[0].tagName !== "SCRIPT" || !resource[0].src) {
+					result += jQuery("<p>").append(resource).html();
+				} else if (!isLoaded(resource)) {
+					scriptsHash[resource[0].src]= 1;
+					result += jQuery("<p>").append(resource).html();
+				}
 			} else if ($(newResources[i]).attr("id") === "scriptMarker") {
 				isBetweenMarkers = true;
 			}
 		}
-
-
-
 		next = startScript.next();
 		while(next.attr("id") !== "endScriptMarker") {
 			if(next[0].tagName === "SCRIPT" && next.attr("src") === undefined
@@ -157,6 +160,10 @@ function loadSampleRequiredResources(newResources) {
 		}
 	}
 	catch (ex) { }
+}
+function isLoaded(resource) {
+	var src = resource[0].src;
+	return scriptsHash.hasOwnProperty(src);
 }
 
 function RemoveHeadTags(newResources) {
