@@ -117,7 +117,7 @@ function loadSampleRequiredResources(newResources) {
 	try {
 		var startScript = $("#scriptMarker"), next;
 		var i, result = "", isBetweenMarkers = false,
-			scriptSrc, scriptSrcNoOrigin, re, useLoader = false;
+			scriptSrc, scriptSrcNoOrigin, re;
 		for(i = 0; i < newResources.length; i++) {
 			if ($(newResources[i]).attr("id") === "endScriptMarker") {
 				break;
@@ -129,35 +129,14 @@ function loadSampleRequiredResources(newResources) {
 			}
 		}
 
-		if (result.indexOf("infragistics.loader.js") !== -1) {
-			useLoader = true;
-		}
 
-		if ($.ig && $.ig.loader !== undefined) {
-			//a loader was used previously. We need to remove any styles and scripts left off from the previous loader.
-			var resourceLogArray = $.ig.loader().log().split("<br/>");
-			resourceLogArray = jQuery.map( resourceLogArray, function( item ) {
-				var startIndex = item.indexOf(":");
-				return item.substring(startIndex + 1).trim();
-			});
-			
-			for (var k = 0; k < resourceLogArray.length; k++) {
-				var url = resourceLogArray[ k ];
-				$("script[src='" + url + "']").remove();
-				$("link[href='" + url + "']").not("#themeCssUrl").remove();
-			}
-			if (!useLoader) {
-				//new page does not use loader. Remove it as well.
-				$("script[src*='infragistics.loader.js']").remove();
-			}
-		}
 
 		next = startScript.next();
 		while(next.attr("id") !== "endScriptMarker") {
 			if(next[0].tagName === "SCRIPT" && next.attr("src") === undefined
 				|| next[0].tagName === "STYLE"
 				|| next[0].tagName === "LINK"
-				|| useLoader) {
+				) {
 				//remove all script and style tags without src
 				next = next.next();
 				next.prev().remove();
@@ -174,22 +153,6 @@ function loadSampleRequiredResources(newResources) {
 		}
 		//add what's left
 		if (result !== "") {
-			//all.js is loaded on all pages. This is no longer needed.
-			//if (useLoader) {
-				//when the loader is used reload jquery and jquery-ui
-				//next.before($('<script>', { 
-				//	'type': "text/javascript",
-				//	'src': "../js/jquery.min.js"})
-				//);
-				//next.before($('<script>', { 
-				//	'type': "text/javascript",
-				//	'src': "../js/jquery-ui.min.js"})
-				//);
-			//}
-
-			//workaround for bug #245082
-			$.ui.igWidget = null;
-			$.ui.igGrid = null;
 			next.before(result);
 		}
 	}
