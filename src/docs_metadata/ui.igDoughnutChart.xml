@@ -155,6 +155,7 @@
     <dependency>infragistics.doughnutchart.js</dependency>
     <dependency>infragistics.ui.basechart.js</dependency>
     <dependency>infragistics.ui.doughnutchart.js</dependency>
+    <dependency>infragistics.ui.widget.js</dependency>
   </dependencies>
   <options>
     <option name="allowSliceExplosion" type="bool" defValue="true">

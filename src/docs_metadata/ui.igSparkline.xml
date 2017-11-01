@@ -190,6 +190,7 @@
 	<dependency>infragistics.dv_interactivity.js</dependency>
     <dependency>infragistics.ext_ui.js</dependency>
     <dependency>infragistics.ui.basechart.js</dependency>
+    <dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.sparkline.js</dependency>
   </dependencies>
   <options>

@@ -161,6 +161,7 @@
     <dependency>infragistics.dvcommonwidget.js</dependency>
     <dependency>infragistics.funnelchart.js</dependency>
     <dependency>infragistics.ui.basechart.js</dependency>
+    <dependency>infragistics.ui.widget.js</dependency>
   </dependencies>
   <options>
     <option name="allowSliceSelection" type="bool" defValue="false">
