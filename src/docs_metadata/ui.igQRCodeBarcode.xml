@@ -108,10 +108,12 @@
     <dependency>infragistics.ext_collectionsextended.js</dependency>
     <dependency>infragistics.ext_text.js</dependency>
     <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.encoding.core.js</dependency>
     <dependency>infragistics.barcode_core.js</dependency>
     <dependency>infragistics.ext_ui.js</dependency>
     <dependency>infragistics.barcode_qrcodebarcode.js</dependency>
+    <dependency>infragistics.ui.widget.js</dependency>
   </dependencies>
   <options>
     <option name="applicationIndicator" type="string" defValue="">

@@ -2414,6 +2414,12 @@ $(".selector").igDataChart("option", "axes",
                 <ja>数値半径軸として軸を指定します。ポーラおよびラジアル シリーズの表示に便利です。</ja>
               </description>
             </choice>
+            <choice name="time" type="string">
+              <description>
+                <en>Specify the axis as time X axis. Useful for displaying date based data with time breaks.</en>
+                <ja>Specify the axis as time X axis. Useful for displaying date based data with time breaks.</ja>
+              </description>
+            </choice>
           </choices>
           <description>
             <en>Type of the axis.</en>
@@ -8741,6 +8747,24 @@ $(".selector").igDataChart("option", "series",
                 <ja>一般的な価格インジケーター シリーズとしてシリーズを指定します。</ja>
               </description>
             </choice>
+            <choice name="point" type="string">
+              <description>
+                <en>Specify the series as Point series.</en>
+                <ja>Specify the series as Point series.</ja>
+              </description>
+            </choice>
+            <choice name="polarSplineArea" type="string">
+              <description>
+                <en>Specify the series as Polar Spline Area series.</en>
+                <ja>Specify the series as Polar Spline Area series.</ja>
+              </description>
+            </choice>
+            <choice name="polarSpline" type="string">
+              <description>
+                <en>Specify the series as Polar Spline series.</en>
+                <ja>Specify the series as Polar Spline series.</ja>
+              </description>
+            </choice>
             <choice name="polarArea" type="string">
               <description>
                 <en>Specify the series as Polar Area series.</en>
@@ -8777,6 +8801,12 @@ $(".selector").igDataChart("option", "series",
                 <ja>ラジアル パイ シリーズとしてシリーズを指定します。</ja>
               </description>
             </choice>
+            <choice name="radialArea" type="string">
+              <description>
+                <en>Specify the series as Radial Area series.</en>
+                <ja>Specify the series as Radial Area series.</ja>
+              </description>
+            </choice>
             <choice name="scatter" type="string">
               <description>
                 <en>Specify the series as Scatter series.</en>
@@ -8787,6 +8817,36 @@ $(".selector").igDataChart("option", "series",
               <description>
                 <en>Specify the series as Scatter Line series.</en>
                 <ja>散布図 - 折れ線シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="scatterSpline" type="string">
+              <description>
+                <en>Specify the series as Scatter Spline series.</en>
+                <ja>Specify the series as Scatter Spline series.</ja>
+              </description>
+            </choice>
+            <choice name="scatterArea" type="string">
+              <description>
+                <en>Specify the series as Scatter Area series.</en>
+                <ja>Specify the series as Scatter Area series.</ja>
+              </description>
+            </choice>
+            <choice name="scatterContour" type="string">
+              <description>
+                <en>Specify the series as Scatter Contour series.</en>
+                <ja>Specify the series as Scatter Contour series.</ja>
+              </description>
+            </choice>
+            <choice name="scatterPolygon" type="string">
+              <description>
+                <en>Specify the series as Scatter Polygon series.</en>
+                <ja>Specify the series as Scatter Polygon series.</ja>
+              </description>
+            </choice>
+            <choice name="scatterPolyline" type="string">
+              <description>
+                <en>Specify the series as Scatter Polyline series.</en>
+                <ja>Specify the series as Scatter Polyline series.</ja>
               </description>
             </choice>
             <choice name="bubble" type="string">
@@ -8817,6 +8877,300 @@ $(".selector").igDataChart("option", "series",
               <description>
                 <en>Specify the series as Average Directional Index Indicator series.</en>
                 <ja>平均指向指数インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="bollingerBandWidthIndicator" type="string">
+              <description>
+                <en>Specify the series as Bollinger Band Width Indicator series.</en>
+                <ja>Specify the series as Bollinger Band Width Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="chaikinOscillatorIndicator" type="string">
+              <description>
+                <en>Specify the series as Chaikin Oscillator Indicator series.</en>
+                <ja>Specify the series as Chaikin Oscillator Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="chaikinVolatilityIndicator" type="string">
+              <description>
+                <en>Specify the series as Chaikin Volitility Indicator series.</en>
+                <ja>Specify the series as Chaikin Volitility Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="commodityChannelIndexIndicator" type="string">
+              <description>
+                <en>Specify the series as Commodity Channel Index Indicator series.</en>
+                <ja>Specify the series as Commodity Channel Index Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="detrendedPriceOscillatorIndicator" type="string">
+              <description>
+                <en>Specify the series as Detrended Price Oscillator Indicator series.</en>
+                <ja>Specify the series as Detrended Price Oscillator Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="easeOfMovementIndicator" type="string">
+              <description>
+                <en>Specify the series as Ease Of Movement Indicator series.</en>
+                <ja>Specify the series as Ease Of Movement Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="fastStochasticOscillatorIndicator" type="string">
+              <description>
+                <en>Specify the series as Fast Stochastic Oscillator Indicator series.</en>
+                <ja>Specify the series as Fast Stochastic Oscillator Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="forceIndexIndicator" type="string">
+              <description>
+                <en>Specify the series as Force Index Indicator series.</en>
+                <ja>Specify the series as Force Index Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="fullStochasticOscillatorIndicator" type="string">
+              <description>
+                <en>Specify the series as Full Stochastic Oscillator Indicator series.</en>
+                <ja>Specify the series as Full Stochastic Oscillator Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="marketFacilitationIndexIndicator" type="string">
+              <description>
+                <en>Specify the series as Market Facilitation Index Indicator series.</en>
+                <ja>Specify the series as Market Facilitation Index Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="massIndexIndicator" type="string">
+              <description>
+                <en>Specify the series as Mass Index Indicator series.</en>
+                <ja>Specify the series as Mass Index Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="medianPriceIndicator" type="string">
+              <description>
+                <en>Specify the series as Median Price Indicator series.</en>
+                <ja>Specify the series as Median Price Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="moneyFlowIndexIndicator" type="string">
+              <description>
+                <en>Specify the series as Money Flow Index Indicator series.</en>
+                <ja>Specify the series as Money Flow Index Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="movingAverageConvergenceDivergenceIndicator" type="string">
+              <description>
+                <en>Specify the series as Moving Average Convergence Divergence Indicator series.</en>
+                <ja>Specify the series as Moving Average Convergence Divergence Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="negativeVolumeIndexIndicator" type="string">
+              <description>
+                <en>Specify the series as Negative Volume Index Indicator series.</en>
+                <ja>Specify the series as Negative Volume Index Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="onBalanceVolumeIndicator" type="string">
+              <description>
+                <en>Specify the series as On Balance Volume Indicator series.</en>
+                <ja>Specify the series as On Balance Volume Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="percentagePriceOscillatorIndicator" type="string">
+              <description>
+                <en>Specify the series as Percentage Price Oscillator Indicator series.</en>
+                <ja>Specify the series as Percentage Price Oscillator Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="percentageVolumeOscillatorIndicator" type="string">
+              <description>
+                <en>Specify the series as Percentage Volume Oscillator Indicator series.</en>
+                <ja>Specify the series as Percentage Volume Oscillator Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="positiveVolumeIndexIndicator" type="string">
+              <description>
+                <en>Specify the series as Positive Volume Index Indicator series.</en>
+                <ja>Specify the series as Positive Volume Index Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="priceVolumeTrendIndictor" type="string">
+              <description>
+                <en>Specify the series as Price Volume Trend Indictor series.</en>
+                <ja>Specify the series as Price Volume Trend Indictor series.</ja>
+              </description>
+            </choice>
+            <choice name="rateOfChangeAndMomentumIndicator" type="string">
+              <description>
+                <en>Specify the series as Rate Of Change And Momentum Indicator series.</en>
+                <ja>Specify the series as Rate Of Change And Momentum Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="relativeStrengthIndexIndicator" type="string">
+              <description>
+                <en>Specify the series as Relative Strength Index Indicator series.</en>
+                <ja>Specify the series as Relative Strength Index Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="slowStochasticOscillatorIndicator" type="string">
+              <description>
+                <en>Specify the series as Slow Stochastic Oscillator Indicator series.</en>
+                <ja>Specify the series as Slow Stochastic Oscillator Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="standardDeviationIndicator" type="string">
+              <description>
+                <en>Specify the series as Standard Deviation Indicator series.</en>
+                <ja>Specify the series as Standard Deviation Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="stochRSIIndicator" type="string">
+              <description>
+                <en>Specify the series as Stoch RSI Indicator series.</en>
+                <ja>Specify the series as Stoch RSI Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="trixIndicator" type="string">
+              <description>
+                <en>Specify the series as Trix Indicator series.</en>
+                <ja>Specify the series as Trix Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="ultimateOscillatorIndicator" type="string">
+              <description>
+                <en>Specify the series as Ultimate Oscillator Indicator series.</en>
+                <ja>Specify the series as Ultimate Oscillator Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="weightedCloseIndicator" type="string">
+              <description>
+                <en>Specify the series as Weighted Close Indicator series.</en>
+                <ja>Specify the series as Weighted Close Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="williamsPercentRIndicator" type="string">
+              <description>
+                <en>Specify the series as Williams Percent R Indicator series.</en>
+                <ja>Specify the series as Williams Percent R Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="bollingerBandsOverlay" type="string">
+              <description>
+                <en>Specify the series as Bollinger Bands Overlay series.</en>
+                <ja>Specify the series as Bollinger Bands Overlay series.</ja>
+              </description>
+            </choice>
+            <choice name="priceChannelOverlay" type="string">
+              <description>
+                <en>Specify the series as Price Channel Overlay series.</en>
+                <ja>Specify the series as Price Channel Overlay series.</ja>
+              </description>
+            </choice>
+            <choice name="customIndicator" type="string">
+              <description>
+                <en>Specify the series as Custom Indicator series.</en>
+                <ja>Specify the series as Custom Indicator series.</ja>
+              </description>
+            </choice>
+            <choice name="stackedBar" type="string">
+              <description>
+                <en>Specify the series as Stacked Bar series.</en>
+                <ja>Specify the series as Stacked Bar series.</ja>
+              </description>
+            </choice>
+            <choice name="stacked100Bar" type="string">
+              <description>
+                <en>Specify the series as Stacked 100 Bar series.</en>
+                <ja>Specify the series as Stacked 100 Bar series.</ja>
+              </description>
+            </choice>
+            <choice name="stackedArea" type="string">
+              <description>
+                <en>Specify the series as Stacked Area series.</en>
+                <ja>Specify the series as Stacked Area series.</ja>
+              </description>
+            </choice>
+            <choice name="stacked100Area" type="string">
+              <description>
+                <en>Specify the series as Stacked 100 Area series.</en>
+                <ja>Specify the series as Stacked 100 Area series.</ja>
+              </description>
+            </choice>
+            <choice name="stackedColumn" type="string">
+              <description>
+                <en>Specify the series as Stacked Column series.</en>
+                <ja>Specify the series as Stacked Column series.</ja>
+              </description>
+            </choice>
+            <choice name="stacked100Column" type="string">
+              <description>
+                <en>Specify the series as Stacked 100 Column series.</en>
+                <ja>Specify the series as Stacked 100 Column series.</ja>
+              </description>
+            </choice>
+            <choice name="stackedLine" type="string">
+              <description>
+                <en>Specify the series as Stacked Line series.</en>
+                <ja>Specify the series as Stacked Line series.</ja>
+              </description>
+            </choice>
+            <choice name="stacked100Line" type="string">
+              <description>
+                <en>Specify the series as Stacked 100 Line series.</en>
+                <ja>Specify the series as Stacked 100 Line series.</ja>
+              </description>
+            </choice>
+            <choice name="stackedSpline" type="string">
+              <description>
+                <en>Specify the series as Stacked Spline series.</en>
+                <ja>Specify the series as Stacked Spline series.</ja>
+              </description>
+            </choice>
+            <choice name="stacked100Spline" type="string">
+              <description>
+                <en>Specify the series as Stacked 100 Spline series.</en>
+                <ja>Specify the series as Stacked 100 Spline series.</ja>
+              </description>
+            </choice>
+            <choice name="stackedSplineArea" type="string">
+              <description>
+                <en>Specify the series as Stacked Spline Area series.</en>
+                <ja>Specify the series as Stacked Spline Area series.</ja>
+              </description>
+            </choice>
+            <choice name="stacked100SplineArea" type="string">
+              <description>
+                <en>Specify the series as Stacked 100 Spline Area series.</en>
+                <ja>Specify the series as Stacked 100 Spline Area series.</ja>
+              </description>
+            </choice>
+            <choice name="crosshairLayer" type="string">
+              <description>
+                <en>Specify the series as a crosshair layer.</en>
+                <ja>Specify the series as a crosshair layer.</ja>
+              </description>
+            </choice>
+            <choice name="categoryHighlightLayer" type="string">
+              <description>
+                <en>Specify the series as a category highlight layer.</en>
+                <ja>Specify the series as a category highlight layer.</ja>
+              </description>
+            </choice>
+            <choice name="categoryItemHighlightLayer" type="string">
+              <description>
+                <en>Specify the series as a category item highlight layer.</en>
+                <ja>Specify the series as a category item highlight layer.</ja>
+              </description>
+            </choice>
+            <choice name="itemToolTipLayer" type="string">
+              <description>
+                <en>Specify the series as an item tooltip layer.</en>
+                <ja>Specify the series as an item tooltip layer.</ja>
+              </description>
+            </choice>
+            <choice name="categoryToolTipLayer" type="string">
+              <description>
+                <en>Specify the series as a category tooltip layer.</en>
+                <ja>Specify the series as a category tooltip layer.</ja>
               </description>
             </choice>
           </choices>
