@@ -9403,9 +9403,6 @@
 							}
 						}
 					}
-					/* used by ColumnFixing(when there are initially fixed columns) -
-					this event is triggered when grid DOM is rendered BEFORE rendering <TR>s */
-					this._trigger("_gridContainersRendered", null, { owner: this, tbody: tbody });
 					if (this.options.virtualization && this.options.virtualizationMode === "continuous") {
 						this.element.bind("iggridvirtualrecordsrender.setFocusElement", function () {
 							if (_aNull(self._focusDataRowIndex)) {
@@ -9488,6 +9485,7 @@
 					});
 					this._initialHiddenCells = undefined;
 					this._initialHiddenColumns = undefined;
+					this._visibleColumnsArray = undefined;
 					/* M.H. 15 Oct 2013 Fix for bug #154942: When Summaries are enabled
 					and there is initially hidden column the grid does not have the
 					correct height and the headers are misaligned in Firefox. */
@@ -9502,6 +9500,11 @@
 						isToRefreshUI = true;
 					}
 				}
+
+				/* used by ColumnFixing(when there are initially fixed columns) -
+				this event is triggered when grid DOM is rendered BEFORE rendering <TR>s */
+				this._trigger("_gridContainersRendered", null, { owner: this, tbody: tbody });
+
 				/* M.H. 27 April 2012 Fix for bug #108522 - it should be called datarendered after SetHidden columns is called */
 				this._registerAdditionalEvents();
 				this._updateVirtualScrollContainer();
