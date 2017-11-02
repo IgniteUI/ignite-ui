@@ -11,13 +11,13 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>図形シリーズ</Title>
+    <Title>シェープ シリーズ</Title>
     <Description>このサンプルでは、世界の国を持つデータベースおよびシェープ ファイルをマップ コントロールに地理シェイプ系列でバインドする方法を示します。</Description>
 <ShortDescription>このサンプルでは、世界の国を持つデータベースおよびシェープ ファイルをマップ コントロールに地理シェイプ系列でバインドする方法を示します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="概要" TopicName="overview-igmap" />
       <HelpTopic Title="マップ種類の作成" TopicName="igmap-creating-different-kinds-maps" />
-      <HelpTopic Title="図形シリーズ" TopicName="igmap-configuring-geographic-shapes" />
+      <HelpTopic Title="シェープ シリーズ" TopicName="igmap-configuring-geographic-shapes" />
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>Hosted</ServerRuntime>
