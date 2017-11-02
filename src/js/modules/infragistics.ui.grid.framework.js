@@ -8043,10 +8043,11 @@
 			return lastCells;
 		},
 		_increaseLastHeaderCellVScrollbarPadding: function (table, paddingIncrement) {
-			var lastCells, currIncrement, paddingValue, selector = "", i = 0, updateNonPaddedInd = true;
+			var lastCells, currIncrement, paddingValue, selector = "", i = 0, updateNonPaddedInd = false;
 			/* M.H. 8 Apr 2015 Fix for bug 186558: When the grid has width, the indicators
 			of a last column of a group receive indentation incorrectly */
 			if (this._isMultiColumnGrid) {
+				updateNonPaddedInd = true;
 				lastCells = this._getLastCellsInMCH(table);
 			} else if (this._isMultiRowGrid()) {
 				for (i = 0; i < this._rlm.length; i++) {
@@ -8055,7 +8056,7 @@
 				selector = selector.slice(0, selector.lastIndexOf(", "));
 				lastCells = table.find(selector);
 			} else {
-				updateNonPaddedInd = false;
+				updateNonPaddedInd = true;
 				lastCells = table
 					.children("thead")
 					.children("tr")

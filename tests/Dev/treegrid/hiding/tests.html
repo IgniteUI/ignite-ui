@@ -45,6 +45,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
@@ -54,6 +55,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.hiding.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.tooltips.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.resizing.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.selection.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.multicolumnheaders.js"></script>
 
@@ -61,7 +63,7 @@
 	<script>
 		$(document).ready(function () {
 			var treegrid = $("#treegrid"),
-				testId_1, testId_2, testId_3, testId_4, testId_5, testId_6, testId_7, testId_8, testId_9;
+				testId_1, testId_2, testId_3, testId_4, testId_5, testId_6, testId_7, testId_8, testId_9, testId_10;
 
 			/*  igTreeGriHiding Common  */
 			module("igTreeGridHiding common", {
@@ -450,7 +452,33 @@
 
 
 			});
-
+			testId_10 = "Bug: 243593 - Test last hidden column icon visibility after resizing";
+			test(testId_10, function () {
+				var lastCellsPadding, hidingIndicatorWidth;
+				stop();
+				createTreeGrid({
+					height: '400px',
+					features: [
+						{
+							name: "Hiding",
+							columnSettings: [
+							{
+								columnKey: "progress",
+								hidden: true
+							}
+							]
+						},
+						{
+							name: "Resizing"
+						}
+					],
+					width: "800px"
+				}, true);
+				$("#treegrid").igTreeGridResizing("resize", "duration", 50);
+				lastCellsPadding = parseInt($("#treegrid tbody tr:first td:last").css("padding-right"), 10);
+				hidingIndicatorWidth = $("#treegrid_container span[data-hiddencolumn-indicator='true']").width();
+				ok(parseInt($("span[data-hiddencolumn-indicator]").css("margin-right") ) === -(lastCellsPadding + hidingIndicatorWidth), "hidden icon of the last column is not visible");
+			});
 			///*  igTreeGriHiding featurechooser  */
 			module("igTreeGridHiding with featurechooser", {
 				setup: function () {
