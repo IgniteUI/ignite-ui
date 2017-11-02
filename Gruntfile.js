@@ -127,7 +127,7 @@ module.exports = function (grunt) {
 			cssTrialEN: {
 				expand: true,
 				cwd: './modules/igniteui/src/',
-				src: ['css/**', "!css/structure/images/trial_JP.png", "!css/structure/modules/licensing.css"],
+				src: ['css/**', "!css/structure/images/trial_JP.png"],
 				dest: './dist/TRIAL/en'
 			},
 			cssTrialJa: {
@@ -135,7 +135,7 @@ module.exports = function (grunt) {
 					{
 						expand: true,
 						cwd: './modules/igniteui/src/',
-						src: ['css/**', "!css/structure/images/trial*.png", "!css/structure/modules/licensing.css"],
+						src: ['css/**', "!css/structure/images/trial*.png"],
 						dest: './dist/TRIAL/ja'
 					},
 					{
@@ -231,12 +231,10 @@ module.exports = function (grunt) {
 					'dist/RELEASE/en/css/structure/infragistics.css': ['dist/RELEASE/en/css/structure/modules/*.css'],
 					'dist/RELEASE/ja/css/structure/infragistics.css': ['dist/RELEASE/ja/css/structure/modules/*.css'],
 					'dist/TRIAL/en/css/structure/infragistics.css': [
-						'dist/TRIAL/en/css/structure/modules/*.css',
-						'./modules/igniteui/src/css/structure/modules/licensing.css'
+						'dist/TRIAL/en/css/structure/modules/*.css'
 					],
 					'dist/TRIAL/ja/css/structure/infragistics.css': [
-						'dist/TRIAL/ja/css/structure/modules/*.css',
-						'./modules/igniteui/src/css/structure/modules/licensing.css'
+						'dist/TRIAL/ja/css/structure/modules/*.css'
 					]
 				}]
 			},
