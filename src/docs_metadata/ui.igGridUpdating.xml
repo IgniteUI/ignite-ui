@@ -4201,23 +4201,25 @@
     </method>
 	<method name="changeLocale">
       <description>
-        <en>
-        </en>
+        <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.iggridupdating#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.iggridupdating#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.iggridupdating#options:locale" target="_blank">locale</a>]]> option setter.</en>
         <ja>
           <br />
         </ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridUpdating("changeLocale");
+			 ]]></codeSamples>
     </method>
     <method name="changeRegional">
       <description>
-        <en>
-        </en>
+        <en>Changes the the regional settings of widget element to the language specified in <![CDATA[<a href="ui.iggridupdating#options:regional" target="_blank">options.regional</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, use <![CDATA[<a href="ui.iggridupdating#options:regional" target="_blank">regional</a>]]> option setter.</en>
         <ja>
           <br />
         </ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridUpdating("changeRegional");
+			 ]]></codeSamples>
     </method>
     <method name="deleteRow">
       <description>

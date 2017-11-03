@@ -518,8 +518,8 @@
         </option>
         <option name="headerUnfixButtonText" type="string" defValue="">
           <description>
-            <en>列が固定されていないときに列固定ヘッダー アイコンのツールチップ テキストを指定します。<![CDATA[<br/>]]>                ```<![CDATA[<br/>]]>                //Initialize<![CDATA[<br/>]]>                $(".selector").igGrid({<![CDATA[<br/>]]>                    features: [<![CDATA[<br/>]]>                        {<![CDATA[<br/>]]>                            name : "ColumnFixing",<![CDATA[<br/>]]>                            locale: { headerUnfixButtonText : "Click to unfix this column"}<![CDATA[<br/>]]>                        }<![CDATA[<br/>]]>                    ]<![CDATA[<br/>]]>                });<![CDATA[<br/>]]><![CDATA[<br/>]]>                //Get<![CDATA[<br/>]]>                var headerUnfixButtonText = $(".selector").igGridColumnFixing("option", "locale").headerUnfixButtonText;<![CDATA[<br/>]]><![CDATA[<br/>]]>                //Set<![CDATA[<br/>]]>                $(".selector").igGridColumnFixing("option", "locale", { headerUnfixButtonText : "Click to unfix this column"});.</en>
-            <ja>Specifies the tooltip text on the column fixing header icon when column is not fixed.<![CDATA[<br/>]]>                ```<![CDATA[<br/>]]>                //Initialize<![CDATA[<br/>]]>                $(".selector").igGrid({<![CDATA[<br/>]]>                    features: [<![CDATA[<br/>]]>                        {<![CDATA[<br/>]]>                            name : "ColumnFixing",<![CDATA[<br/>]]>                            locale: { headerUnfixButtonText : "Click to unfix this column"}<![CDATA[<br/>]]>                        }<![CDATA[<br/>]]>                    ]<![CDATA[<br/>]]>                });<![CDATA[<br/>]]><![CDATA[<br/>]]>                //Get<![CDATA[<br/>]]>                var headerUnfixButtonText = $(".selector").igGridColumnFixing("option", "locale").headerUnfixButtonText;<![CDATA[<br/>]]><![CDATA[<br/>]]>                //Set<![CDATA[<br/>]]>                $(".selector").igGridColumnFixing("option", "locale", { headerUnfixButtonText : "Click to unfix this column"});</ja>
+            <en>Specifies the tooltip text on the column fixing header icon when column is not fixed.<![CDATA[<br/>]]>                ```<![CDATA[<br/>]]>                //Initialize<![CDATA[<br/>]]>                $(".selector").igGrid({<![CDATA[<br/>]]>                    features: [<![CDATA[<br/>]]>                        {<![CDATA[<br/>]]>                            name : "ColumnFixing",<![CDATA[<br/>]]>                            locale: { headerUnfixButtonText : "Click to unfix this column"}<![CDATA[<br/>]]>                        }<![CDATA[<br/>]]>                    ]<![CDATA[<br/>]]>                });<![CDATA[<br/>]]><![CDATA[<br/>]]>                //Get<![CDATA[<br/>]]>                var headerUnfixButtonText = $(".selector").igGridColumnFixing("option", "locale").headerUnfixButtonText;<![CDATA[<br/>]]><![CDATA[<br/>]]>                //Set<![CDATA[<br/>]]>                $(".selector").igGridColumnFixing("option", "locale", { headerUnfixButtonText : "Click to unfix this column"});</en>
+			<ja>列が固定されていないときに列固定ヘッダー アイコンのツールチップ テキストを指定します。<![CDATA[<br/>]]>                ```<![CDATA[<br/>]]>                //Initialize<![CDATA[<br/>]]>                $(".selector").igGrid({<![CDATA[<br/>]]>                    features: [<![CDATA[<br/>]]>                        {<![CDATA[<br/>]]>                            name : "ColumnFixing",<![CDATA[<br/>]]>                            locale: { headerUnfixButtonText : "Click to unfix this column"}<![CDATA[<br/>]]>                        }<![CDATA[<br/>]]>                    ]<![CDATA[<br/>]]>                });<![CDATA[<br/>]]><![CDATA[<br/>]]>                //Get<![CDATA[<br/>]]>                var headerUnfixButtonText = $(".selector").igGridColumnFixing("option", "locale").headerUnfixButtonText;<![CDATA[<br/>]]><![CDATA[<br/>]]>                //Set<![CDATA[<br/>]]>                $(".selector").igGridColumnFixing("option", "locale", { headerUnfixButtonText : "Click to unfix this column"});.</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
@@ -1256,13 +1256,14 @@
     </method>
     <method name="changeLocale">
       <description>
-        <en>
-        </en>
+        <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.iggridcolumnfixing#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.iggridcolumnfixing#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.iggridcolumnfixing#options:locale" target="_blank">locale</a>]]> option setter.</en>
         <ja>
           <br />
         </ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridColumnFixing("changeLocale");
+			 ]]></codeSamples>
     </method>
     <method name="checkAndSyncHeights">
       <description>

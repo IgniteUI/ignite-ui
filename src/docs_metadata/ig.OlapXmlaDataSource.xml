@@ -159,6 +159,13 @@
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
+		<option name="isRemote" type="bool" defValue="false">
+          <description>
+            <en>Specifies if the data is to be served by a XMLA remote provider.</en>
+            <ja>Specifies if the data is to be served by a XMLA remote provider.</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
         <option name="mdxSettings" type="object" defValue="{}">
           <description>
             <en>Optional="true" a javascript object containing information about how the request to the xmla server should be processed.</en>

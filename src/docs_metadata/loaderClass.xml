@@ -269,8 +269,8 @@
   <methods>
     <method name="load">
       <description>
-        <en>Puts resources in the queue to be loaded. Optionally a call back function can be provided.</en>
-        <ja>読み込むリソースをキュー内に置きます。オプションでコールバック関数を提供できます。</ja>
+        <en>Puts resources in the queue to be loaded. Optionally a call back function can be provided.<![CDATA[<br/>]]>		returns="object" type="$.ig.loaderClass" Returns this instance of the loader class implementation.</en>
+        <ja>読み込むリソースをキュー内に置きます。オプションでコールバック関数を提供できます。<![CDATA[<br/>]]>		returns="object" type="$.ig.loaderClass" Returns this instance of the loader class implementation.</ja>
       </description>
       <codeSamples><![CDATA[ 
             // Initialize
@@ -291,8 +291,8 @@
         <en>		Call back function to be called when all resources are loaded and ready to be used.</en>
         <ja>		すべてのリソースが読み込まれ使用する準備が整った時に呼び出すコールバック関数。</ja>
       </param>
-      <param name="preinit" type="object" optional="true">
-        <en>		Returns this instance of the loader class implementation.</en>
+      <param name="preinit" type="function" optional="true">
+        <en>		Call back function to be called when all resources are loaded but before the "ready" notification is sent.</en>
         <ja>		ローダー クラス実装のこのインスタンスを返します。</ja>
       </param>
     </method>
@@ -308,14 +308,14 @@
     </method>
     <method name="preinit">
       <description>
-        <en>Sets callback function to be called once all resources are loaded but before the notification about their readiness.</en>
-        <ja>すべてのリソースが読み込まれたら、ただし準備ができたことを通知する前に、呼び出されるコールバック関数を設定します。</ja>
+        <en>Sets callback function to be called once all resources are loaded but before the notification about their readiness.<![CDATA[<br/>]]>		returns="object" type="$.ig.loaderClass" Returns this instance of the loader class implementation.</en>
+        <ja>すべてのリソースが読み込まれたら、ただし準備ができたことを通知する前に、呼び出されるコールバック関数を設定します。<![CDATA[<br/>]]>		returns="object" type="$.ig.loaderClass" Returns this instance of the loader class implementation.</ja>
       </description>
       <codeSamples><![CDATA[ 
       $.ig.loader().preinit(function() { onPreInit(); });
       ]]></codeSamples>
-      <param name="callback" type="object" optional="false">
-        <en>		Returns this instance of the loader class implementation.</en>
+      <param name="callback" type="function" optional="false">
+        <en>		Call back function to be called when all resources are loaded but before "ready" notification is invoked.</en>
         <ja>		ローダー クラス実装のこのインスタンスを返します。</ja>
       </param>
     </method>
