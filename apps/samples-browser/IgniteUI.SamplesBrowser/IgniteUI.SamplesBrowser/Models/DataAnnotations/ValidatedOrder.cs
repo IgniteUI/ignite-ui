@@ -10,10 +10,10 @@ namespace IgniteUI.SamplesBrowser.Models.DataAnnotations
     public class ValidatedOrder
     {
         [Required(ErrorMessage = "$$(order_ship_select)")]       
-        public DateTime OrderShipDate { get; set; }
+        public DateTime? OrderShipDate { get; set; }
 
 		[Required(ErrorMessage = "$$(order_due_date)")]
-        public DateTime OrderDueDate { get; set; }
+        public DateTime? OrderDueDate { get; set; }
 
         [Required(ErrorMessage = "$$(customer_required)")]
         [StringLength(50, MinimumLength = 3, ErrorMessage = "$$(name_length)")]
