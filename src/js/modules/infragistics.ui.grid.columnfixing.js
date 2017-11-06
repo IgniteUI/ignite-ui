@@ -3143,21 +3143,15 @@
 					}
 				}
 			}
-			if (countHidden === columnKeys.length && countHidden > 0) {
-				this._trigger(this.events.columnFixingRefused, null, {
-					"columnIdentifier": columnKeys,
-					owner: this.grid
-				});
-				return;
+			/*If there are initially fixed columns, that are also initially hidden an error should be thrown.*/
+			if (countHidden > 0) {
+				throw new Error(
+					$.ig.util.stringFormat(this._getLocaleValue("initialFixingNotApplied"),
+					columnKeys[ 0 ], this._getLocaleValue("alreadyHiddenError")));
 			}
 			/* M.H. 4 Mar 2013 Fix for bug #134230: ColumnSettings do not work with columnIndex. */
 			for (j = 0; j < columnKeys.length; j++) {
 				res = this.fixColumn(columnKeys[ j ]);
-				if (!res.result) {
-					throw new Error(
-						$.ig.util.stringFormat(this._getLocaleValue("initialFixingNotApplied"),
-							columnKeys[ j ], res.error));
-				}
 			}
 			if (this.options.fixNondataColumns) {
 				this.fixDataSkippedColumns();

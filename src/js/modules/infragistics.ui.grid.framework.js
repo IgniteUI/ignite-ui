@@ -9500,11 +9500,11 @@
 						isToRefreshUI = true;
 					}
 				}
-
-				/* used by ColumnFixing(when there are initially fixed columns) -
-				this event is triggered when grid DOM is rendered BEFORE rendering <TR>s */
-				this._trigger("_gridContainersRendered", null, { owner: this, tbody: tbody });
-
+				if (!this._initialized) {
+					/* used by ColumnFixing(when there are initially fixed columns) -
+					this event is triggered when grid DOM is rendered BEFORE rendering <TR>s */
+					this._trigger("_gridContainersRendered", null, { owner: this, tbody: tbody });
+				}
 				/* M.H. 27 April 2012 Fix for bug #108522 - it should be called datarendered after SetHidden columns is called */
 				this._registerAdditionalEvents();
 				this._updateVirtualScrollContainer();
