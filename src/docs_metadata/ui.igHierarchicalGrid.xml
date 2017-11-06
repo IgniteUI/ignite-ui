@@ -734,41 +734,31 @@
 			<choice name="string" type="string">
               <description>
                 <en>The data inside the column is of type string.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>列内のデータが string 型です。</ja>
               </description>
             </choice>
             <choice name="number" type="string">
               <description>
                 <en>The data inside the column is of type number.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>列内のデータが number 型です。</ja>
               </description>
             </choice>
             <choice name="boolean" type="string">
               <description>
                 <en>The data inside the column is of type boolean.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>列内のデータが boolean 型です。</ja>
               </description>
             </choice>
             <choice name="date" type="string">
               <description>
                 <en>The data inside the column is of type date.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>列内のデータが date 型です。</ja>
               </description>
             </choice>
             <choice name="object" type="string">
               <description>
                 <en>The data inside the column is of type object.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>列内のデータが object 型です。</ja>
               </description>
             </choice>
           </choices>
@@ -1479,25 +1469,19 @@
         <choice name="string" type="string">
           <description>
             <en>DataSource as a string. For example a Url.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>文字列としての DataSource。Url など。</ja>
           </description>
         </choice>
         <choice name="array" type="array">
           <description>
             <en>DataSource as an array.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>配列としての DataSource。</ja>
           </description>
         </choice>
         <choice name="object" type="object">
           <description>
             <en>DataSource as an object. For example a JSON object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>オブジェクトとしての DataSource。JSON オブジェクトなど。</ja>
           </description>
         </choice>
       </choices>
@@ -5183,9 +5167,7 @@
     <method name="changeLocale">
       <description>
         <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.ighierarchicalgrid#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.ighierarchicalgrid#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.ighierarchicalgrid#options:locale" target="_blank">locale</a>]]> option setter.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>ウィジェット要素のすべてのロケールを <![CDATA[<a href="ui.ighierarchicalgrid#options:language" target="_blank">options.language</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.ighierarchicalgrid#options:language" target="_blank">language</a>]]> または <![CDATA[<a href="ui.ighierarchicalgrid#options:locale" target="_blank">locale</a>]]> オプションのセッターを参照してください。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").igHierarchicalGrid("changeLocale");
@@ -5194,9 +5176,7 @@
     <method name="changeRegional">
       <description>
         <en>Changes the the regional settings of widget element to the language specified in <![CDATA[<a href="ui.ighierarchicalgrid#options:regional" target="_blank">options.regional</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, use <![CDATA[<a href="ui.ighierarchicalgrid#options:regional" target="_blank">regional</a>]]> option setter.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>ウィジェット要素の地域設定を <![CDATA[<a href="ui.ighierarchicalgrid#options:regional" target="_blank">options.regional</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.ighierarchicalgrid#options:regional" target="_blank">regional</a>]]> オプションのセッターを使用してください。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").igHierarchicalGrid("changeRegional");

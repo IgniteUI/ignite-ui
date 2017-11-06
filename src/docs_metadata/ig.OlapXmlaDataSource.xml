@@ -162,7 +162,7 @@
 		<option name="isRemote" type="bool" defValue="false">
           <description>
             <en>Specifies if the data is to be served by a XMLA remote provider.</en>
-            <ja>Specifies if the data is to be served by a XMLA remote provider.</ja>
+            <ja>データが XMLA リモート プロバイダーから適用されるかどうかを指定します。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>

@@ -561,9 +561,7 @@
       </choices>
       <description>
         <en>Set/Get the regional setting for the widget.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
