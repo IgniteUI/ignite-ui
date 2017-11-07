@@ -9,7 +9,7 @@
     </ShortDescription>
     <Description>
       <![CDATA[
-      By default, simple Filtering mode is inline, which means that all filters are rendered for every column header, below the respective column header cell. From the drop down menu, located above the igGrid, users may also select "Search By Text" option. In this scenario, the search is performed for every column in the underlying data source according to the specific word or phrase entered in the search input.  In addition to Filtering feature, local Paging feature is also enabled in this sample.
+      By default, simple Filtering mode is inline, which means that all filters are rendered for every column header, below the respective column header cell. From the drop down menu, located above the igGrid, users may also select "Search By Text" option which implies Filter by Text feature. In this scenario, the search is spanned across the entire grid, according to the specific word or phrase entered in the search input.  In addition to Filtering feature, local Paging feature is also enabled in this sample.
       ]]>
     </Description>
   </LocalizedContent>
@@ -22,7 +22,7 @@
     </ShortDescription>
     <Description>
       <![CDATA[
-      By default, simple Filtering mode is  inline, which means that all filters are rendered for very column header, below the respective column header cell. From the drop down menu, located above the igGrid, users may also select "Search By Text" option. In this scenario, the search is performed in the underlying data source according to the specific word or phrase entered in the search input.  In addition to Filtering feature, local Paging feature is also enabled in this sample.
+      By default, simple Filtering mode is inline, which means that all filters are rendered for every column header, below the respective column header cell. From the drop down menu, located above the igGrid, users may also select "Search By Text" option which implies Filter by Text feature. In this scenario, the search is spanned across the entire grid, according to the specific word or phrase entered in the search input.  In addition to Filtering feature, local Paging feature is also enabled in this sample.
       ]]>
     </Description>
   </LocalizedContent>
