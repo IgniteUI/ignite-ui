@@ -1,6 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
-  <RedirectToSample CopyTargetTitleAndDescription="none">shape-charts/polygon</RedirectToSample>
   <LocalizedContent Language="en">
     <Title>Polygon</Title>
     <Description></Description>

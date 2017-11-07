@@ -26,7 +26,7 @@
         <Component>spline-charts</Component>
         <Component>stacked-charts</Component>
         <Component>step-charts</Component>
-        <Component>shape-charts</Component>
+        <Component>shapechart</Component>
       </ControlGroup>
       <ControlGroup ID="3" Class="gauges" LinkUrl="gauges" Status="None">
         <Component>radial-gauge</Component>

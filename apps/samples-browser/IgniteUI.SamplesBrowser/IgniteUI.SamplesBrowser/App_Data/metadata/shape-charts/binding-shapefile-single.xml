@@ -1,14 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<Sample>
-  <RedirectToSample CopyTargetTitleAndDescription="none">shape-chart/BindingSingleShapefile</RedirectToSample>
+<Sample>  
   <LocalizedContent Language="en">
     <Title>Binding a Shapefile</Title>
-    <Description>This is a basic example showing the shape chart binding to a single shapefile.</Description>
+    <Description></Description>
     <ShortDescription>This is a basic example showing the shape chart binding to a single shapefile.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>シェープファイルをバインド</Title>
-    <Description>このサンプルは、単一のシェープファイルにバインドされたシェープ チャートを表示します。</Description>
+    <Description></Description>
     <ShortDescription>このサンプルは、単一のシェープファイルにバインドされたシェープ チャートを表示します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>

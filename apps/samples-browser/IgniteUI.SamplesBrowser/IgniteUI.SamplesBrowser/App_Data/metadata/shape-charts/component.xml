@@ -120,11 +120,8 @@
     <Sample>axis-labels</Sample>
     <Sample>axis-intervals</Sample>
     <Sample>axis-titles</Sample>    
-    <Sample>using-legend</Sample>
-    <Sample>binding-break-even-data</Sample>
+    <Sample>using-legend</Sample>    
     <Sample>binding-shapefile-single</Sample>
     <Sample>binding-shapefile-multi</Sample>
-    <Sample>polygon</Sample>
-    <Sample>polyline</Sample>
   </TOC>
 </Component>

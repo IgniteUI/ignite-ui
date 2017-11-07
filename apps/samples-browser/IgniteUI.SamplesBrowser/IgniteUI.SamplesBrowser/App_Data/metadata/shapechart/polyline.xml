@@ -1,6 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<Sample>
-  <RedirectToSample CopyTargetTitleAndDescription="none">shape-charts/polyline</RedirectToSample>
+<Sample> 
   <LocalizedContent Language="en">
     <Title>Polyline</Title>
     <Description></Description>
