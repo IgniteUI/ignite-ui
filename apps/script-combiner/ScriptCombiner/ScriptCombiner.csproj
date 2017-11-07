@@ -33,6 +33,7 @@
     </UpgradeBackupLocation>
     <OldToolsVersion>4.0</OldToolsVersion>
     <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -381,7 +382,7 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="App_Data\metadata\" />
+    <Folder Include="App_Data\" />
     <Folder Include="Resources\Release\13.2\css\structure\images\" />
     <Folder Include="Resources\Release\13.2\css\structure\modules\" />
     <Folder Include="Resources\Release\13.2\css\themes\infragistics\images\" />

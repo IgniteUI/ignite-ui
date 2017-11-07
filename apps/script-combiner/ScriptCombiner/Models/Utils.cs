@@ -49,7 +49,7 @@ namespace Infragistics.ScriptCombiner.Models
 		{
 			string path = System.Configuration.ConfigurationManager.AppSettings["resources_path"];
 			if (string.IsNullOrEmpty(path))
-				path = System.IO.Path.Combine(System.Web.HttpContext.Current.Server.MapPath(""), "Resources");
+				path = System.IO.Path.Combine(HttpRuntime.AppDomainAppPath, "Resources");
 			return path;
 		}
 		#endregion
@@ -60,7 +60,7 @@ namespace Infragistics.ScriptCombiner.Models
 		{
 			string path = System.Configuration.ConfigurationManager.AppSettings["output_cache_path"];
 			if (string.IsNullOrEmpty(path))
-				path = System.IO.Path.Combine(System.Web.HttpContext.Current.Server.MapPath(""), "Cache");
+				path = System.IO.Path.Combine(HttpRuntime.AppDomainAppPath, "Cache");
 			return path;
 		}
 		#endregion
@@ -71,7 +71,7 @@ namespace Infragistics.ScriptCombiner.Models
 		{
 			string path = System.Configuration.ConfigurationManager.AppSettings["temp_path"];
 			if (string.IsNullOrEmpty(path))
-				path = System.IO.Path.Combine(System.Web.HttpContext.Current.Server.MapPath(""), "Temp");
+				path = System.IO.Path.Combine(HttpRuntime.AppDomainAppPath, "Temp");
 			return path;
 		}
 		#endregion

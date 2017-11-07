@@ -257,3 +257,6 @@ paket-files/
 /ScriptCombiner/Views/Shared
 /ScriptCombiner/igniteui
 /ScriptCombiner/Resources
+
+# Script Combiner Cache
+/ScriptCombiner/Cache
