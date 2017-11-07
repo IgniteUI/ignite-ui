@@ -951,7 +951,7 @@
     <option name="filterDialogAddConditionDropDownTemplate" type="string" defValue="null" inherited="true">
       <description>
         <en>Custom template for options in dropdown in add condition area in the filter dialog. The default template is "&amp;lt;option value='${value}'&amp;gt;${text}&amp;lt;/option&amp;gt;".</en>
-        <ja>フィルター ダイアログの追加条件領域のドロップダウンのオプションのカスタム テンプレート。<![CDATA[<br/>]]>				デフォルトのテンプレートは "&lt;option value='${value}'&gt;${text}&lt;/option&gt;"。</ja>
+        <ja>フィルター ダイアログの追加条件領域のドロップダウンのオプションのカスタム テンプレート。<![CDATA[<br/>]]>				デフォルトのテンプレートは "&amp;lt;option value='${value}'&amp;gt;${text}&amp;lt;/option&amp;gt;"。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			// Initialize
