@@ -1011,6 +1011,26 @@
 				var movingDialogDisplayText = $(".selector").igGridColumnMoving("option", "movingDialogDisplayText");
 			 ]]></codeSamples>
     </option>
+	<option name="movingDialogDropTooltipMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;{text}&lt;/strong&gt;&lt;/p&gt;&lt;/div&gt;">
+      <description>
+        <en>Specifies markup for drop tooltip in column moving dialog.</en>
+        <ja>列移動ダイアログでドロップ ツールチップのマークアップを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogDropTooltipMarkup: "<div style='color:red'><p><span></span><strong>{text}</strong></p></div>"
+						}
+					]
+				});
+
+				//Get
+				var movingDialogDropTooltipMarkup = $(".selector").igGridColumnMoving("option", "movingDialogDropTooltipMarkup");
+			 ]]></codeSamples>
+    </option>
     <option name="movingDialogDropTooltipText" type="string" defValue="" removed="true">
       <description>
         <en>This option has been removed as of 2017.2 Volume release.<![CDATA[<br/>]]>			Specifies text for drop tooltip in column moving dialog. Use option <![CDATA[<a href="ui.iggridcolumnmoving#options:locale.movingDialogDropTooltipText" target="_blank">locale.movingDialogDropTooltipText</a>]]>.</en>
@@ -1029,26 +1049,6 @@
 
 				//Get
 				var movingDialogDropTooltipMarkup = $(".selector").igGridColumnMoving("option", "movingDialogDropTooltipMarkup");
-			 ]]></codeSamples>
-    </option>
-    <option name="movingDialogDropTooltipText" type="string" defValue="">
-      <description>
-        <en>Specifies text for drop tooltip in column moving dialog.</en>
-        <ja>列移動ダイアログでドロップ ツールチップのテキストを指定します。</ja>
-      </description>
-      <codeSamples><![CDATA[ 
-				//Initialize
-				$(".selector").igGrid({
-					features : [
-						{
-							name : "ColumnMoving",
-							movingDialogDropTooltipText: "Set your tooltip text"
-						}
-					]
-				});
-
-				//Get
-				var movingDialogDropTooltipText = $(".selector").igGridColumnMoving("option", "movingDialogDropTooltipText");
 			 ]]></codeSamples>
     </option>
     <option name="movingDialogHeight" type="number" defValue="">
@@ -3223,13 +3223,12 @@
     </method>
     <method name="changeLocale">
       <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.iggridcolumnmoving#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.iggridcolumnmoving#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.iggridcolumnmoving#options:locale" target="_blank">locale</a>]]> option setter.</en>
+        <ja>ウィジェット要素のすべてのロケールを <![CDATA[<a href="ui.iggridcolumnmoving#options:language" target="_blank">options.language</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.iggridcolumnmoving#options:language" target="_blank">language</a>]]> または <![CDATA[<a href="ui.iggridcolumnmoving#options:locale" target="_blank">locale</a>]]> オプションのセッターを参照してください。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridColumnMoving("changeLocale");
+			 ]]></codeSamples>
     </method>
     <method name="destroy">
       <description>

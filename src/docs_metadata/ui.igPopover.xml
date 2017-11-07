@@ -556,6 +556,24 @@
 		$(".selector").igPopover("option", "position", "start");
 	  ]]></codeSamples>
     </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igPopover({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igPopover("option", "regional");
+				// Set
+				$(".selector").igPopover("option", "regional", "ja");
+			 ]]></codeSamples>
+    </option>
     <option name="selectors" type="string" defValue="null">
       <description>
         <en>Selectors indicating which items should show popovers. The predefined value is [title]. Customize if you're using something other then the title attribute for the popover content, or if you need a different selector for event delegation. When changing this option, you likely need to also change the contentTemplate option.</en>

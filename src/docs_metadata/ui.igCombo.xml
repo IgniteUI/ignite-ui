@@ -2382,11 +2382,11 @@
                 var data = $(".selector").igCombo("dataForElement", $element);
              ]]></codeSamples>
       <param name="$element" type="object" optional="false">
-        <en>JQuery element of item in the drop down list.</en>
+        <en>				jQuery element of item in the drop down list.</en>
         <ja>				ドロップ ダウン リスト項目の jQuery 要素。</ja>
       </param>
       <returns returnType="object">
-        <en>The null or object - the associated data of the element.</en>
+        <en>				The null or object - the associated data of the element.</en>
         <ja>				null または オブジェクト - 要素の関連データ。</ja>
       </returns>
     </method>
@@ -2399,11 +2399,11 @@
                 var data = $(".selector").igCombo("dataForValue", value);
              ]]></codeSamples>
       <param name="value" type="object" optional="false">
-        <en>Value matching the valueKey property of item to be tested if it is selected.</en>
+        <en>				Value matching the valueKey property of item to be tested if it is selected.</en>
         <ja>				選択された場合にテストされる項目の valueKey プロパティに一致する値。</ja>
       </param>
       <returns returnType="object">
-        <en>The null or object - the associated data of the element.</en>
+        <en>				The null or object - the associated data of the element.</en>
         <ja>				null または オブジェクト - 要素の関連データ。</ja>
       </returns>
     </method>
@@ -2423,7 +2423,7 @@
                 $(".selector").igCombo("deselect", $itemLi, { focusCombo: true, keepInputText: true }, true);
              ]]></codeSamples>
       <param name="$items" type="object" optional="false">
-        <en>JQuery object with item or items to be deselected.</en>
+        <en>				jQuery object with item or items to be deselected.</en>
         <ja>				選択解除する項目を持つ jQuery オブジェクト。</ja>
       </param>
       <param name="options" type="object" optional="true">
@@ -2539,8 +2539,7 @@
                 $(".selector").igCombo("destroy");
              ]]></codeSamples>
       <returns returnType="object">
-        <en>
-        </en>
+        <en>.</en>
         <ja>				この igCombo への参照を返します。</ja>
       </returns>
     </method>
@@ -2721,11 +2720,11 @@
                 var isSelected = $(".selector").igCombo("isSelected", $item);
              ]]></codeSamples>
       <param name="$item" type="object" optional="false">
-        <en>JQuery object with item to verify whether it is selected.</en>
+        <en>				jQuery object with item to verify whether it is selected.</en>
         <ja>				選択されるかどうかを確認する項目を持つ jQuery オブジェクト。</ja>
       </param>
       <returns returnType="bool">
-        <en>Returns boolean representing whether the item is selected.</en>
+        <en>				Returns boolean representing whether the item is selected.</en>
         <ja>				項目が選択されるかどうかを表すブール値を返します。</ja>
       </returns>
     </method>
@@ -2780,7 +2779,7 @@
                 var $firstItemLi = items[0].element;
              ]]></codeSamples>
       <param name="$element" type="object" optional="false">
-        <en>JQuery object with drop down list item element or elements.</en>
+        <en>				jQuery object with drop down list item element or elements.</en>
         <ja>				ドロップダウン リスト項目要素を持つ jQuery オブジェクト。</ja>
       </param>
       <returns returnType="object">
