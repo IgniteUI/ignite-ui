@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Animations</Title>
+    <Title>Time X-Axis with Axis Breaks</Title>
     <Description>This sample demonstrates the axis break feature that is displayed using the Time X-Axis.</Description>
 <ShortDescription>This sample demonstrates the axis break feature that is displayed using the Time X-Axis.</ShortDescription>
     <HelpTopics>
