@@ -338,6 +338,8 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\data-chart\json-binding.xml" />
+    <Content Include="App_Data\metadata\data-chart\polygon.xml" />
+    <Content Include="App_Data\metadata\data-chart\polyline.xml" />
     <Content Include="App_Data\metadata\data-chart\time-x-axis.xml" />
     <Content Include="App_Data\metadata\editors\date-picker-overview.xml">
       <SubType>Designer</SubType>
@@ -654,6 +656,8 @@
     <Content Include="HtmlSamples\combo\grouping.html" />
     <Content Include="HtmlSamples\combo\keyboard-navigation.html" />
     <Content Include="HtmlSamples\data-chart\export-image.html" />
+    <Content Include="HtmlSamples\data-chart\polygon.html" />
+    <Content Include="HtmlSamples\data-chart\polyline.html" />
     <Content Include="HtmlSamples\data-chart\time-x-axis.html" />
     <Content Include="HtmlSamples\editors\date-picker-overview.html" />
     <Content Include="HtmlSamples\editors\date-editor.html" />
