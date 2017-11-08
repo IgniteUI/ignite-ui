@@ -20,16 +20,28 @@
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.fr = $.ig.locale.fr || {};
 	$.ig.TreeGridHiding = $.ig.TreeGridHiding || {};
+	$.ig.locale.fr.TreeGridHiding = $.extend({}, $.ig.locale.fr.GridHiding);
+
 	$.ig.TreeGridResizing = $.ig.TreeGridResizing || {};
+	$.ig.locale.fr.TreeGridResizing = $.extend({}, $.ig.locale.fr.GridResizing);
+
 	$.ig.TreeGridSelection = $.ig.TreeGridSelection || {};
-	$.ig.TreeGridSummaries = $.ig.TreeGridSummaries || {};
-	$.ig.TreeColumnMoving = $.ig.TreeColumnMoving || {};
-	$.ig.TreeColumnFixing = $.ig.TreeColumnFixing || {};
-	$.ig.TreeGridAppendRowsOnDemand = $.ig.TreeGridAppendRowsOnDemand || {};
-	$.ig.TreeigGridResponsive = $.ig.TreeigGridResponsive || {};
-	$.ig.TreeigGridMultiColumnHeaders = $.ig.TreeigGridMultiColumnHeaders || {};
-	$.ig.TreeGridGroupBy = $.ig.TreeGridGroupBy || {};
+	$.ig.locale.fr.TreeGridSelection = $.extend({}, $.ig.locale.fr.GridSelection);
+
+	$.ig.TreeGridColumnMoving = $.ig.TreeGridColumnMoving || {};
+	$.ig.locale.fr.TreeGridColumnMoving = $.extend({}, $.ig.locale.fr.ColumnMoving);
+
+	$.ig.TreeGridColumnFixing = $.ig.TreeGridColumnFixing || {};
+	$.ig.locale.fr.TreeGridColumnFixing = $.extend({}, $.ig.locale.fr.ColumnFixing);
+
+	$.ig.TreeGridMultiColumnHeaders = $.ig.TreeGridMultiColumnHeaders || {};
+	$.ig.locale.fr.TreeGridMultiColumnHeaders = $.extend({}, $.ig.locale.fr.igGridMultiColumnHeaders);
+
 	$.ig.TreeGridSorting = $.ig.TreeGridSorting || {};
+	$.ig.locale.fr.TreeGridSorting = $.extend({}, $.ig.locale.fr.GridSorting);
+
+	$.ig.TreeGridTooltips = $.ig.TreeGridTooltips || {};
+	$.ig.locale.fr.TreeGridTooltips = $.extend({}, $.ig.locale.fr.GridTooltips);
 
 	$.ig.TreeGrid = $.ig.TreeGrid || {};
 	$.ig.locale.fr.TreeGrid = $.extend({}, $.ig.locale.fr.Grid, {
@@ -37,7 +49,6 @@
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
-
 	$.ig.locale.fr.TreeGridPaging = $.extend({}, $.ig.locale.fr.GridPaging, {
 		contextRowLoadingText: "Chargement…",
 		contextRowRootText: "Racine",
@@ -45,13 +56,11 @@
 	});
 
 	$.ig.TreeGridFiltering = $.ig.TreeGridFiltering || {};
-
 	$.ig.locale.fr.TreeGridFiltering = $.extend({}, $.ig.locale.fr.GridFiltering, {
 		filterSummaryInPagerTemplate: "${currentPageMatches} de ${totalMatches} archives correspondantes"
 	});
 
 	$.ig.TreeGridRowSelectors = $.ig.TreeGridRowSelectors || {};
-
 	$.ig.locale.fr.TreeGridRowSelectors = $.extend({}, $.ig.locale.fr.GridRowSelectors, {
 		multipleSelectionWithTriStateCheckboxesNotSupported: "La sélection multiple requiert un paramètre checkBoxMode différent. checkBoxMode doit être réglé sur biState afin d’activer la sélection multiple."
 	});
@@ -62,29 +71,18 @@
 	});
 
 	$.ig.TreeGrid.locale = $.ig.TreeGrid.locale || $.ig.locale.fr.TreeGrid;
-	
-	$.ig.TreeGridGroupBy.locale = $.ig.TreeGridGroupBy.locale || $.ig.locale.fr.TreeGridGroupBy;
 	$.ig.TreeGridHiding.locale = $.ig.TreeGridHiding.locale || $.ig.locale.fr.TreeGridHiding;
+	$.ig.TreeGridPaging.locale = $.ig.TreeGridPaging.locale || $.ig.locale.fr.TreeGridPaging;
 	$.ig.TreeGridResizing.locale = $.ig.TreeGridResizing.locale || $.ig.locale.fr.TreeGridResizing;
 	$.ig.TreeGridSelection.locale = $.ig.TreeGridSelection.locale || $.ig.locale.fr.TreeGridSelection;
+	$.ig.TreeGridRowSelectors.locale = $.ig.TreeGridRowSelectors.locale || $.ig.locale.fr.TreeGridRowSelectors;
 	$.ig.TreeGridSorting.locale = $.ig.TreeGridSorting.locale || $.ig.locale.fr.TreeGridSorting;
-	$.ig.TreeGridSummaries.locale = $.ig.TreeGridSummaries.locale || $.ig.locale.fr.TreeGridSummaries;
-	$.ig.TreeColumnMoving.locale = $.ig.TreeColumnMoving.locale || $.ig.locale.fr.TreeColumnMoving;
-	$.ig.TreeColumnFixing.locale = $.ig.TreeColumnFixing.locale || $.ig.locale.fr.TreeColumnFixing;
-	$.ig.TreeGridAppendRowsOnDemand.locale = $.ig.TreeGridAppendRowsOnDemand.locale || $.ig.locale.fr.TreeGridAppendRowsOnDemand;
-	$.ig.TreeigGridResponsive.locale = $.ig.TreeigGridResponsive.locale || $.ig.locale.fr.TreeigGridResponsive;
-	$.ig.TreeigGridMultiColumnHeaders.locale = $.ig.TreeigGridMultiColumnHeaders.locale || $.ig.locale.fr.TreeigGridMultiColumnHeaders;
+	$.ig.TreeGridColumnMoving.locale = $.ig.TreeGridColumnMoving.locale || $.ig.locale.fr.TreeGridColumnMoving;
+	$.ig.TreeGridColumnFixing.locale = $.ig.TreeGridColumnFixing.locale || $.ig.locale.fr.TreeGridColumnFixing;
+	$.ig.TreeGridMultiColumnHeaders.locale = $.ig.TreeGridMultiColumnHeaders.locale || $.ig.locale.fr.TreeGridMultiColumnHeaders;
+	$.ig.TreeGridFiltering.locale = $.ig.TreeGridFiltering.locale || $.ig.locale.fr.TreeGridFiltering;
+	$.ig.TreeGridTooltips.locale = $.ig.TreeGridTooltips.locale || $.ig.locale.fr.TreeGridTooltips;
+	$.ig.TreeGridUpdating.locale = $.ig.TreeGridUpdating.locale || $.ig.locale.fr.TreeGridUpdating;
 
-	$.ig.locale.fr.TreeGridGroupBy = $.extend({}, $.ig.locale.fr.GridGroupBy);
-	$.ig.locale.fr.TreeGridHiding = $.extend({}, $.ig.locale.fr.GridHiding);
-	$.ig.locale.fr.TreeGridResizing = $.extend({}, $.ig.locale.fr.GridResizing);
-	$.ig.locale.fr.TreeGridSelection = $.extend({}, $.ig.locale.fr.GridSelection);
-	$.ig.locale.fr.TreeGridSorting = $.extend({}, $.ig.locale.fr.GridSorting);
-	$.ig.locale.fr.TreeGridSummaries = $.extend({}, $.ig.locale.fr.GridSummaries);
-	$.ig.locale.fr.TreeColumnMoving = $.extend({}, $.ig.locale.fr.ColumnMoving);
-	$.ig.locale.fr.TreeColumnFixing = $.extend({}, $.ig.locale.fr.ColumnFixing);
-	$.ig.locale.fr.TreeGridAppendRowsOnDemand = $.extend({}, $.ig.locale.fr.GridAppendRowsOnDemand);
-	$.ig.locale.fr.TreeigGridResponsive = $.extend({}, $.ig.locale.fr.igGridResponsive);
-	$.ig.locale.fr.TreeigGridMultiColumnHeaders = $.extend({}, $.ig.locale.fr.igGridMultiColumnHeaders);
 	return $.ig.locale.fr;
 }));// REMOVE_FROM_COMBINED_FILES
