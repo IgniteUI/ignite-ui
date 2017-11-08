@@ -312,7 +312,7 @@
 				// Initialize
 				$(".selector").%%WidgetName%%({
 					autoGenerateColumns: false,
-			columns: [
+					columns: [
 						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
 						{ headerText: "Product Name", key: "Name", dataType: "string" },
 						{ headerText: "ProductNumber", key: "ProductNumber", dataType: "string" },
@@ -2898,6 +2898,9 @@
 		},
 		isGroupHeader: function (colKey) {
 			/* returns whether the header identified by colKey is multicolumn header(has children)
+			```
+			 var isGroupHeader = $(".selector").%%WidgetName%%("isGroupHeader", "Name")
+			```
 				paramType="string" value of the column key
 				returnType="boolean"
 			*/
