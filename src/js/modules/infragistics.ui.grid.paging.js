@@ -976,7 +976,6 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.currentPageSize" argType="number" Gets the current page size.
 			eventArgument="ui.newPageSize" argType="number" Gets the new page size.
-			
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%pagesizechanging", function (evt, ui) {
