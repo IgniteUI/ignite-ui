@@ -1052,7 +1052,7 @@
 						features: [
 							{
 								name : "Filtering",
-								locale: { lessThanNullText : "Equals"}
+								locale: { lessThanNullText : "Less Than Null"}
 							}
 						]
 					});
@@ -1061,7 +1061,7 @@
 					var lessThanNullText = $(".selector").%%WidgetName%%("option", "locale").lessThanNullText;
 
 					//Set
-					$(".selector").%%WidgetName%%("option", "locale", {lessThanNullText : "Equals"});
+					$(".selector").%%WidgetName%%("option", "locale", {lessThanNullText : "Less Than Null"});
 				```
 				*/
 				lessThanNullText: undefined,
@@ -1652,7 +1652,7 @@
 						features: [
 							{
 								name : "Filtering",
-								locale: { thisYearLabel : "Next Month"}
+								locale: { thisYearLabel : "This Year"}
 							}
 						]
 					});
@@ -1661,7 +1661,7 @@
 					var thisYearLabel = $(".selector").%%WidgetName%%("option", "locale").thisYearLabel;
 
 					//Set
-					$(".selector").%%WidgetName%%("option", "locale", {thisYearLabel : "Next Month"});
+					$(".selector").%%WidgetName%%("option", "locale", {thisYearLabel : "This Year"});
 				```
 				*/
 				thisYearLabel: undefined,
