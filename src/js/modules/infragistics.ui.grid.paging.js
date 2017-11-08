@@ -975,8 +975,8 @@
 			eventArgument="ui.owner" argType="object" Gets reference to GridPaging.
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.currentPageSize" argType="number" Gets the current page size.
-
-			Use ui.newPageSize to get new page size.
+			eventArgument="ui.newPageSize" argType="number" Gets the new page size.
+			
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%pagesizechanging", function (evt, ui) {
@@ -1010,7 +1010,7 @@
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.owner" argType="object" Gets reference to GridPaging.
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
-			eventArgument="ui.currentPageSize" argType="number" Gets the current page size.
+			eventArgument="ui.pageSize" argType="number" Gets the current page size.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%pagesizechanged", function (evt, ui) {
