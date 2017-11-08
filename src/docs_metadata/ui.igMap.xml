@@ -2250,7 +2250,10 @@ $(".selector").igMap("option", "series", [{
 //Initialization
 $("#map").igMap({
     series: [{
-        radiusScale: 0.8
+        radiusScale: {
+            minimumValue: 5,
+            maximumValue: 25
+        }
     }]
 });
 
@@ -2260,7 +2263,10 @@ series[0].radiusScale;
 
 //Set
 $(".selector").igMap("option", "series", [{
-    radiusScale: 0.8
+    radiusScale: {
+        minimumValue: 5,
+        maximumValue: 25
+    }
 }]);
 
           ]]></codeSamples>
