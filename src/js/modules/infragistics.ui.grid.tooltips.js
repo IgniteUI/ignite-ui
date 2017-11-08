@@ -37,7 +37,7 @@
 	$.widget("ui.igGridTooltips", {
 		/* parentWidgetName="igGrid"*/
 		options: {
-			/* type="always|never|overflow" determines the tooltip visibility option
+			/* type="always|never|overflow" Determines the tooltip visibility option
 			```
 				//Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -60,7 +60,7 @@
 			overflow type="string" tooltips show only when the underlying data overflows its container
 			*/
 			visibility: "overflow",
-			/* type="tooltip|popover" controls the tooltip's style
+			/* type="tooltip|popover" Controls the tooltip's style
 			```
 				//Initialize
 				$(".selector").%%ParentWidgetName%%({
