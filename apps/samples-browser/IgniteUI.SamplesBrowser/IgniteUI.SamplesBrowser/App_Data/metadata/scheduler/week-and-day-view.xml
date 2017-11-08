@@ -16,12 +16,12 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>日ビュー設定および週ビュー設定</Title>
+    <Title>日表示および週表示の設定</Title>
     <ShortDescription>
-      igScheduler を日ビューまたは週ビューのモードに設定できます。
+      igScheduler を日表示または週表示のモードに設定できます。
     </ShortDescription>
     <Description>
-      週ビューで日ごとの状態を構成できます。日ビューの場合、時間帯の間隔または表示する日数などの設定を指定できます。
+      週表示で日ごとの状態を構成できます。日表示の場合、時間帯の間隔または表示する日数などの設定を指定できます。
     </Description>
     <HelpTopics>
       <HelpTopic Title="スケジュール ヘルプ概要" TopicName="igscheduler-overview" />
