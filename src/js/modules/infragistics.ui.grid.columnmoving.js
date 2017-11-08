@@ -49,7 +49,7 @@
 					features : [
 						{
 							name : "ColumnMoving",
-			columnSettings: [
+							columnSettings: [
 								{ columnKey: "ProductID", allowMoving: true }
 							]
 						}
@@ -383,7 +383,7 @@
 						features: [
 							{
 								name : "ColumnMoving",
-							locale: { movingDialogButtonApplyText : "Apply"}
+								locale: { movingDialogButtonApplyText : "Apply"}
 							}
 						]
 					});
@@ -403,7 +403,7 @@
 						features: [
 							{
 								name : "ColumnMoving",
-							locale: { movingDialogButtonCancelText : "Cancel"}
+								locale: { movingDialogButtonCancelText : "Cancel"}
 							}
 						]
 					});
@@ -423,7 +423,7 @@
 						features: [
 							{
 								name : "ColumnMoving",
-							locale: { movingDialogCaptionButtonDesc : "Descending"}
+								locale: { movingDialogCaptionButtonDesc : "Descending"}
 							}
 						]
 					});
@@ -443,7 +443,7 @@
 						features: [
 							{
 								name : "ColumnMoving",
-							locale: { movingDialogCaptionButtonAsc : "Ascending"}
+								locale: { movingDialogCaptionButtonAsc : "Ascending"}
 							}
 						]
 					});
@@ -463,7 +463,7 @@
 						features: [
 							{
 								name : "ColumnMoving",
-							locale: { movingDialogCaptionText : "My Moving Dialog"}
+								locale: { movingDialogCaptionText : "My Moving Dialog"}
 							}
 						]
 					});
@@ -483,7 +483,7 @@
 						features: [
 							{
 								name : "ColumnMoving",
-							locale: { movingDialogDisplayText : "My Moving Dialog"}
+								locale: { movingDialogDisplayText : "My Moving Dialog"}
 							}
 						]
 					});
@@ -503,7 +503,7 @@
 						features: [
 							{
 								name : "ColumnMoving",
-							locale: { movingDialogDropTooltipText : "Set your tooltip text"}
+								locale: { movingDialogDropTooltipText : "Set your tooltip text"}
 							}
 						]
 					});
@@ -523,7 +523,7 @@
 						features: [
 							{
 								name : "ColumnMoving",
-							locale: { movingDialogCloseButtonTitle : "Close"}
+								locale: { movingDialogCloseButtonTitle : "Close"}
 							}
 						]
 					});
@@ -543,7 +543,7 @@
 						features: [
 							{
 								name : "ColumnMoving",
-							locale: { dropDownMoveLeftText : "New Move Left"}
+								locale: { dropDownMoveLeftText : "New Move Left"}
 							}
 						]
 					});
@@ -563,7 +563,7 @@
 						features: [
 							{
 								name : "ColumnMoving",
-							locale: { dropDownMoveRightText : "New Move Right"}
+								locale: { dropDownMoveRightText : "New Move Right"}
 							}
 						]
 					});
@@ -583,7 +583,7 @@
 						features: [
 							{
 								name : "ColumnMoving",
-							locale: { dropDownMoveFirstText : "New Move First"}
+								locale: { dropDownMoveFirstText : "New Move First"}
 							}
 						]
 					});
@@ -603,7 +603,7 @@
 						features: [
 							{
 								name : "ColumnMoving",
-							locale: { dropDownMoveLastText : "New Move Last"}
+								locale: { dropDownMoveLastText : "New Move Last"}
 							}
 						]
 					});
@@ -623,7 +623,7 @@
 						features: [
 							{
 								name : "ColumnMoving",
-							locale: { movingToolTipMove : "My tooltip"}
+								locale: { movingToolTipMove : "My tooltip"}
 							}
 						]
 					});
@@ -643,7 +643,7 @@
 						features: [
 							{
 								name : "ColumnMoving",
-							locale: { featureChooserSubmenuText : "Move to"}
+								locale: { featureChooserSubmenuText : "Move to"}
 							}
 						]
 					});
@@ -702,7 +702,7 @@
 					features : [
 						{
 							name : "ColumnMoving",
-						dialogWidget: "CustomDialog"
+							dialogWidget: "CustomDialog"
 						}
 					]
 				});
