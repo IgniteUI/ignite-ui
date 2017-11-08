@@ -582,6 +582,12 @@
 			this._isFunctionsOverriden = false;
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		_unfixColumnInternal: function (colKey, target, after) {
 			var noCancel, res = { error: true }, grid = this.grid,
 				isGroupHeader = this.isGroupHeader(colKey);

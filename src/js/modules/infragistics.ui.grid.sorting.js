@@ -1602,6 +1602,12 @@
 				blur: this._blurHandler
 			});
 		},
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		/* change locale */
 		_changeLocaleForModalDialog: function () {
 			var $button, $modalDialog = this._getModalDialog();

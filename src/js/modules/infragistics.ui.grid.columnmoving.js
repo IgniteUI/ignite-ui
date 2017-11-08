@@ -1487,6 +1487,12 @@
 				this.renderInFeatureChooser = false;
 			}
 		},
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		/* change locale */
 		_changeLocaleForMovingDialog: function () {
 			var md = this._movingDialog;
