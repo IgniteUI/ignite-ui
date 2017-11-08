@@ -94,7 +94,9 @@ export class AppComponent {
             closeOnBlur: true,
             showIcon: false,
             mode: "popover",
-            contentTemplate: "$$(startsWith_filtering)"
+            locale: {
+                successMsg: "$$(startsWith_filtering)"
+            }
         };
 
         this.notifierOptionsFilterContains = {
@@ -104,7 +106,9 @@ export class AppComponent {
             showIcon: false,
             closeOnBlur: true,
             mode: "popover",
-            contentTemplate: "$$(contains_filtering)"
+            locale: {
+                successMsg: "$$(contains_filtering)"
+            }
         };
 
         this.notifierOptionsCaseSensitive = {
@@ -114,7 +118,9 @@ export class AppComponent {
             showIcon: false,
             closeOnBlur: true,
             mode: "popover",
-            contentTemplate: "$$(casesensitive)"
+            locale: {
+                successMsg: "$$(casesensitive)"
+            }
         };
     }
 }
