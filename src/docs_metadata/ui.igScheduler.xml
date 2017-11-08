@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igScheduler" version="17.2.20172.36">
+<widget name="ui.igScheduler" version="17.2.20172.70">
   <overview>
     <en>
       <description>
@@ -182,6 +182,7 @@
     <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
 	<dependency>infragistics.ui.widget.js</dependency>
+	<dependency>infragistics.scheduler.core.js</dependency>
     <dependency>infragistics.ui.scheduler.core.js</dependency>
     <dependency>infragistics.ui.shared.js</dependency>
     <dependency>infragistics.ui.popover.js</dependency>
@@ -277,6 +278,21 @@
 
 				//Set
 				$(".selector").igScheduler("option", "dataSource", ds);
+				 ]]></codeSamples>
+    </option>
+	<option name="enableTodayButton" type="bool" defValue="true">
+      <description>
+        <en>Enables/Disables today button.</en>
+        <ja>[今日] ボタンを有効/無効にします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScheduler({
+					enableTodayButton: false
+				});
+
+				//Get
+				var isEnabled = $(".selector").igScheduler("option", "enableTodayButton");
 				 ]]></codeSamples>
     </option>
     <option name="height" type="enumeration" defValue="100%">
@@ -614,19 +630,25 @@
 				$(".selector").igScheduler("option", "regional", "ja");
 			 ]]></codeSamples>
     </option>
-    <option name="selectedDate" type="bool" defValue="true">
+	<option name="resources" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="selectedDate" type="date" defValue="new newDate()">
       <description>
-        <en>Enables/Disables today button.</en>
-        <ja>[今日] ボタンを有効/無効にします。</ja>
+        <en>Gets/Sets selected date in the Scheduler.</en>
+        <ja>スケジューラで選択された日付を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igScheduler({
-					enableTodayButton: false
+					selectedDate: new Date(2017, 3, 5)
 				});
 
 				//Get
-				var isEnabled = $(".selector").igScheduler("option", "enableTodayButton");
+				var date = $(".selector").igScheduler("option", "selectedDate");
+
+				//Set
+				$(".selector").igScheduler("option", "selectedDate", new Date(2017, 3, 5));
 				 ]]></codeSamples>
     </option>
     <option name="viewMode" type="enumeration" defValue="null">
@@ -2450,9 +2472,9 @@
       <en>Class applied to the appointment popover content. Default value is 'ui-igscheduler-appointment-popover-content'.</en>
       <ja>予定ポップオーバーのコンテンツに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-popover-content' です。</ja>
     </class>
-    <class name="appointmentPopoverDeleteButton" value="ui-igscheduler-appointment-popover-delete-button">
-      <en>Class applied to the appointment popover delete button. Default value is 'ui-igscheduler-appointment-popover-delete-button'.</en>
-      <ja>予定ポップオーバーの [削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-popover-delete-button' です。</ja>
+    <class name="appointmentPopoverDeleteButton" value="ui-igscheduler-appointment-popover-delete-button ui-igdanger-btn">
+      <en>Class applied to the appointment popover delete button. Default value is 'ui-igscheduler-appointment-popover-delete-button ui-igdanger-btn'.</en>
+      <ja>予定ポップオーバーの [削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-popover-delete-button ui-igdanger-btn' です。</ja>
     </class>
     <class name="appointmentPopoverFromTo" value="ui-igscheduler-appointment-popover-from-to">
       <en>Class applied to the appointment popover start and end time. Default value is 'ui-igscheduler-appointment-popover-from-to'.</en>
@@ -2506,13 +2528,49 @@
       <en>Class applied to the delete appointment confirmation dialog. Default value is 'ui-igscheduler-delete-appointment-dialog-confirmation'.</en>
       <ja>予定の削除確認ダイアログに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-appointment-dialog-confirmation' です。</ja>
     </class>
-    <class name="deleteAppointmentDialogDeleteButton" value="ui-igscheduler-delete-appointment-dialog-delete-button">
-      <en>Class applied to the delete appointment dialog delete button. Default value is 'ui-igscheduler-delete-appointment-dialog-delete-button'.</en>
-      <ja>予定の削除ダイアログの [削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-appointment-dialog-delete-button' です。</ja>
+    <class name="deleteAppointmentDialogDeleteButton" value="ui-igscheduler-delete-appointment-dialog-delete-button ui-igdanger-btn">
+      <en>Class applied to the delete appointment dialog delete button. Default value is 'ui-igscheduler-delete-appointment-dialog-delete-button ui-igdanger-btn'.</en>
+      <ja>予定の削除ダイアログの [削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-appointment-dialog-delete-button ui-igdanger-btn' です。</ja>
+    </class>
+	<class name="deleteOccurrenceDialogActions" value="ui-igscheduler-delete-occurrence-dialog-actions">
+      <en>Class applied to the delete occurrence dialog actions. Default value is 'ui-igscheduler-delete-occurrence-dialog-actions'.</en>
+      <ja>インスタンスの削除ダイアログの操作に適用されるクラス。デフォルト値は 'ui-igscheduler-delete-occurrence-dialog-actions' です。</ja>
+    </class>
+    <class name="deleteOccurrenceDialogCancelButton" value="ui-igscheduler-delete-occurrence-dialog-cancel-button">
+      <en>Class applied to the delete occurrence dialog cancel button. Default value is 'ui-igscheduler-delete-occurrence-dialog-cancel-button'.</en>
+      <ja>インスタンスの削除ダイアログの [キャンセル] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-occurrence-dialog-cancel-button' です。</ja>
+    </class>
+    <class name="deleteOccurrenceDialogDeleteButton" value="ui-igscheduler-delete-occurrence-dialog-delete-button ui-igdanger-btn">
+      <en>Class applied to the delete occurrence dialog delete button. Default value is 'ui-igscheduler-delete-occurrence-dialog-delete-button ui-igdanger-btn'.</en>
+      <ja>インスタンスの削除ダイアログの [削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-occurrence-dialog-delete-button ui-igdanger-btn' です。</ja>
+    </class>
+    <class name="deleteOccurrenceDialogDeleteSeriesButton" value="ui-igscheduler-delete-occurrence-dialog-delete-series-button ui-igdanger-btn">
+      <en>Class applied to the delete occurrence dialog delete series button. Default value is 'ui-igscheduler-delete-occurrence-dialog-delete-series-button ui-igdanger-btn'.</en>
+      <ja>予定の削除ダイアログの [シリーズを削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-occurrence-dialog-delete-series-button ui-igdanger-btn' です。</ja>
+    </class>
+    <class name="deleteOccurrenceDialogText" value="ui-igscheduler-delete-occurrence-dialog-text">
+      <en>Class applied to the delete occurrence dialog text. Default value is 'ui-igscheduler-delete-occurence-text'.</en>
+      <ja>インスタンスの削除ダイアログのテキストに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-occurence-text' です。</ja>
     </class>
     <class name="disabledDateRangeButton" value="ui-igscheduler-navigator-disabled-date-range-button">
       <en>Class applied to the date display element in MonthView. Default value is 'ui-igscheduler-navigator-disabled-date-range-button'.</en>
       <ja>MonthView の日付表示要素に適用されるクラス。デフォルト値は 'ui-igscheduler-navigator-disabled-date-range-button' です。</ja>
+    </class>
+	<class name="editAppointmentDialogActions" value="ui-igscheduler-edit-appointment-dialog-actions">
+      <en>Class applied to the edit appointment dialog actions. Default value is 'ui-igscheduler-edit-appointment-dialog-actions'.</en>
+      <ja>予定の編集ダイアログの操作に適用されるクラス。デフォルト値は 'ui-igscheduler-edit-appointment-dialog-actions' です。</ja>
+    </class>
+    <class name="editAppointmentDialogConfirmation" value="ui-igscheduler-edit-appointment-dialog-confirmation">
+      <en>Class applied to the edit appointment confirmation dialog. Default value is 'ui-igscheduler-edit-appointment-dialog-confirmation'.</en>
+      <ja>予定の編集確認ダイアログに適用されるクラス。デフォルト値は 'ui-igscheduler-edit-appointment-dialog-confirmation' です。</ja>
+    </class>
+    <class name="editAppointmentDialogOccurrenceButton" value="ui-igscheduler-edit-appointment-dialog-occurrence-button">
+      <en>Class applied to the edit appointment dialog edit occurrence button. Default value is 'ui-igscheduler-edit-appointment-dialog-occurrence-button'.</en>
+      <ja>予定の編集ダイアログの [今回のみ] の編集ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-edit-appointment-dialog-occurrence-button' です。</ja>
+    </class>
+    <class name="editAppointmentDialogSeriesButton" value="ui-igscheduler-delete-appointment-dialog-series-button">
+      <en>Class applied to the edit appointment dialog delete button. Default value is 'ui-igscheduler-edit-appointment-dialog-series-button'.</en>
+      <ja>予定の編集ダイアログの [削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-edit-appointment-dialog-series-button' です。</ja>
     </class>
     <class name="header" value="ui-igscheduler-header">
       <en>Class applied to the header element, which contains date and view navigations. Default value is 'ui-igscheduler-header'.</en>
@@ -2606,43 +2664,23 @@
     </method>
     <method name="changeLocale">
       <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.igscheduler#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.igscheduler#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.igscheduler#options:locale" target="_blank">locale</a>]]> option setter.</en>
+        <ja>ウィジェット要素のすべてのロケールを <![CDATA[<a href="ui.igscheduler#options:language" target="_blank">options.language</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.igscheduler#options:language" target="_blank">language</a>]]> または <![CDATA[<a href="ui.igscheduler#options:locale" target="_blank">locale</a>]]> オプションのセッターを参照してください。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="createAppointment">
       <description>
-        <en>Creates a new appointment and renders it to the scheduler.</en>
-        <ja>新しい予定を作成してスケジュールに描画します。</ja>
+        <en>Creates an appointment and adds it to the appointment collection.</en>
+        <ja>予定を作成して appointment コレクションに追加します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-			$(".selector").igScheduler("createAppointment", {
-				// if not set a GUID is for the id is autogenerated
-				id: 1,
-				subject: "Some subject",
-				location: "Somewhere",
-				start: new Date(2017, 04, 05, 12, 30),
-				end: new Date(2017, 04, 05, 12, 30),
-				// if not set the stone is considered for default
-				resourceId: 4,
-				description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit."
-			});
+			$(".selector").igScheduler("createAppointment", appointment);
 			 ]]></codeSamples>
       <param name="appointment" type="object" optional="false">
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>			appointment.</en>
+        <ja>予定。</ja>
       </param>
-      <returns returnType="object">
-        <en>			The transaction appointment object that was created.</en>
-        <ja>作成されたトランザクション予定オブジェクト。</ja>
-      </returns>
     </method>
     <method name="dateRangeButton">
       <description>
@@ -2707,22 +2745,21 @@
         </ja>
       </param>
     </method>
-    <method name="getAppointmentById">
+    <method name="getAppointmentsInRange">
       <description>
-        <en>Gets reference to appointment by id.</en>
-        <ja>ID によって予定への参照を取得します。</ja>
+        <en>Gets reference to a collection of all appointments for the given time range.</en>
+        <ja>指定した時間範囲ですべての予定のコレクションへの参照を取得します。</ja>
       </description>
-      <codeSamples>
-        <![CDATA[ 
-			$(".selector").igScheduler("getAppointmentById", 1);
-			 ]]>
-      </codeSamples>
-      <param name="id" type="object" optional="false">
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+      <codeSamples><![CDATA[ 
+			$(".selector").igScheduler("getAppointmentsInRange", startDate, endDate);
+			 ]]></codeSamples>
+      <param name="start" type="date" optional="false">
+        <en>			Start date.</en>
+        <ja>開始日付。</ja>
+      </param>
+      <param name="end" type="date" optional="false">
+        <en>			End date.</en>
+        <ja>終了日付。</ja>
       </param>
     </method>
     <method name="getCalendar">

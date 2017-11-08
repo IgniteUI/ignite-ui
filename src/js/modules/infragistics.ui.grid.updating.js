@@ -2529,6 +2529,12 @@
 			return this;
 		},
 		changeRegional: function () {
+			/* changes the the regional settings of widget element to the language specified in [options.regional](ui.iggridupdating#options:regional)
+			Note that this method is for rare scenarios, use [regional](ui.iggridupdating#options:regional) option setter
+			```
+				$(".selector").%%WidgetName%%("changeRegional");
+			```
+			*/
 			var regional = this.grid.options.regional, key;
 			this._stopEditing();
 			if (this._editors) {
@@ -2544,6 +2550,12 @@
 		},
 		/* //change locale */
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.iggridupdating#options:language)
+			Note that this method is for rare scenarios, see [language](ui.iggridupdating#options:language) or [locale](ui.iggridupdating#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			var self = this, gridId = this.grid.id(), $elements = $(), key;
 			$elements = $elements.add(this.grid.fixedHeadersTable()
 											.children("thead")

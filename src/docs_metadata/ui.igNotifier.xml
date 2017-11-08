@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igNotifier" version="17.2.20172.36">
+<widget name="ui.igNotifier" version="17.2.20172.70">
   <overview>
     <en>
       <description />
@@ -281,8 +281,8 @@
       <choices>
         <choice name="auto" type="string">
           <description>
-            <en>lets the control show on the side where enough space is available with the priority specified by the <![CDATA[<a href="ui.igpopover#options:directionPriority" target="_blank">directionPriority</a>]]> property.</en>
-            <ja><![CDATA[<a href="ui.igpopover#options:directionPriority" target="_blank">directionPriority</a>]]> プロパティで指定した優先順序で、利用可能なスペースがある側にコントロールを表示します。</ja>
+            <en>lets the control show on the side where enough space is available with the priority specified by the <![CDATA[<a href="ui.ignotifier#options:directionPriority" target="_blank">directionPriority</a>]]> property.</en>
+            <ja><![CDATA[<a href="ui.ignotifier#options:directionPriority" target="_blank">directionPriority</a>]]> プロパティで指定した優先順序で、利用可能なスペースがある側にコントロールを表示します。</ja>
           </description>
         </choice>
         <choice name="left" type="string">
@@ -329,8 +329,8 @@
     </option>
     <option name="directionPriority" type="array" elementType="string" defValue="[]" inherited="true">
       <description>
-        <en>Controls the priority in which the control searches for space to show relative to the target element.<![CDATA[<br/>]]>				This property has effect only if the <![CDATA[<a href="ui.igpopover#options:direction" target="_blank">direction</a>]]> property value is "auto" or unset.</en>
-        <ja>ターゲット要素に相対するコントロールが表示スペースを検索する優先度を制御します。<![CDATA[<br/>]]>				このプロパティは、<![CDATA[<a href="ui.igpopover#options:direction" target="_blank">direction</a>]]> プロパティ値が "auto" または設定されていない場合のみに使用されます。</ja>
+        <en>Controls the priority in which the control searches for space to show relative to the target element.<![CDATA[<br/>]]>				This property has effect only if the <![CDATA[<a href="ui.ignotifier#options:direction" target="_blank">direction</a>]]> property value is "auto" or unset.</en>
+        <ja>ターゲット要素に相対するコントロールが表示スペースを検索する優先度を制御します。<![CDATA[<br/>]]>				このプロパティは、<![CDATA[<a href="ui.ignotifier#options:direction" target="_blank">direction</a>]]> プロパティ値が "auto" または設定されていない場合のみに使用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize

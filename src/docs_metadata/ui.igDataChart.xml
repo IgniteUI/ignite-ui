@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igDataChart" version="17.2.20172.36">
+<widget name="ui.igDataChart" version="17.2.20172.70">
   <overview>
     <en>
       <description><![CDATA[
@@ -2412,6 +2412,12 @@ $(".selector").igDataChart("option", "axes",
               <description>
                 <en>Specify the axis as numeric radius axis. Useful for displaying polar and radial series.</en>
                 <ja>数値半径軸として軸を指定します。ポーラおよびラジアル シリーズの表示に便利です。</ja>
+              </description>
+            </choice>
+            <choice name="time" type="string">
+              <description>
+                <en>Specify the axis as time X axis. Useful for displaying date based data with time breaks.</en>
+                <ja>時間 X 軸として軸を指定します。時間ブレークを持つデータに基づいて日付の表示で便利です。</ja>
               </description>
             </choice>
           </choices>
@@ -8741,6 +8747,24 @@ $(".selector").igDataChart("option", "series",
                 <ja>一般的な価格インジケーター シリーズとしてシリーズを指定します。</ja>
               </description>
             </choice>
+            <choice name="point" type="string">
+              <description>
+                <en>Specify the series as Point series.</en>
+                <ja>ポイント シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="polarSplineArea" type="string">
+              <description>
+                <en>Specify the series as Polar Spline Area series.</en>
+                <ja>極座標スプライン エリア シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="polarSpline" type="string">
+              <description>
+                <en>Specify the series as Polar Spline series.</en>
+                <ja>極座標スプライン シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
             <choice name="polarArea" type="string">
               <description>
                 <en>Specify the series as Polar Area series.</en>
@@ -8777,6 +8801,12 @@ $(".selector").igDataChart("option", "series",
                 <ja>ラジアル パイ シリーズとしてシリーズを指定します。</ja>
               </description>
             </choice>
+            <choice name="radialArea" type="string">
+              <description>
+                <en>Specify the series as Radial Area series.</en>
+                <ja>ラジアル エリア シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
             <choice name="scatter" type="string">
               <description>
                 <en>Specify the series as Scatter series.</en>
@@ -8787,6 +8817,36 @@ $(".selector").igDataChart("option", "series",
               <description>
                 <en>Specify the series as Scatter Line series.</en>
                 <ja>散布図 - 折れ線シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="scatterSpline" type="string">
+              <description>
+                <en>Specify the series as Scatter Spline series.</en>
+                <ja>散布図スプライン シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="scatterArea" type="string">
+              <description>
+                <en>Specify the series as Scatter Area series.</en>
+                <ja>散布エリア シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="scatterContour" type="string">
+              <description>
+                <en>Specify the series as Scatter Contour series.</en>
+                <ja>散布等高線シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="scatterPolygon" type="string">
+              <description>
+                <en>Specify the series as Scatter Polygon series.</en>
+                <ja>散布多角形シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="scatterPolyline" type="string">
+              <description>
+                <en>Specify the series as Scatter Polyline series.</en>
+                <ja>散布ポリライン シリーズとしてシリーズを指定します。</ja>
               </description>
             </choice>
             <choice name="bubble" type="string">
@@ -8817,6 +8877,300 @@ $(".selector").igDataChart("option", "series",
               <description>
                 <en>Specify the series as Average Directional Index Indicator series.</en>
                 <ja>平均指向指数インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="bollingerBandWidthIndicator" type="string">
+              <description>
+                <en>Specify the series as Bollinger Band Width Indicator series.</en>
+                <ja>ボリンジャー バンド幅インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="chaikinOscillatorIndicator" type="string">
+              <description>
+                <en>Specify the series as Chaikin Oscillator Indicator series.</en>
+                <ja>チャイキン オシレーター インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="chaikinVolatilityIndicator" type="string">
+              <description>
+                <en>Specify the series as Chaikin Volitility Indicator series.</en>
+                <ja>チャイキン ボラティリティ インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="commodityChannelIndexIndicator" type="string">
+              <description>
+                <en>Specify the series as Commodity Channel Index Indicator series.</en>
+                <ja>コモディティ チャネル インデックス (CCI) インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="detrendedPriceOscillatorIndicator" type="string">
+              <description>
+                <en>Specify the series as Detrended Price Oscillator Indicator series.</en>
+                <ja>トレンド除去価格オシレーター インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="easeOfMovementIndicator" type="string">
+              <description>
+                <en>Specify the series as Ease Of Movement Indicator series.</en>
+                <ja>イーズ オブ ムーブメント インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="fastStochasticOscillatorIndicator" type="string">
+              <description>
+                <en>Specify the series as Fast Stochastic Oscillator Indicator series.</en>
+                <ja>ファスト ストキャスティクス オシレーター インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="forceIndexIndicator" type="string">
+              <description>
+                <en>Specify the series as Force Index Indicator series.</en>
+                <ja>勢力指数インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="fullStochasticOscillatorIndicator" type="string">
+              <description>
+                <en>Specify the series as Full Stochastic Oscillator Indicator series.</en>
+                <ja>フル ストキャスティクス オシレーター インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="marketFacilitationIndexIndicator" type="string">
+              <description>
+                <en>Specify the series as Market Facilitation Index Indicator series.</en>
+                <ja>マーケット ファシリテーション インデックス インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="massIndexIndicator" type="string">
+              <description>
+                <en>Specify the series as Mass Index Indicator series.</en>
+                <ja>マス インデックス インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="medianPriceIndicator" type="string">
+              <description>
+                <en>Specify the series as Median Price Indicator series.</en>
+                <ja>中間価格インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="moneyFlowIndexIndicator" type="string">
+              <description>
+                <en>Specify the series as Money Flow Index Indicator series.</en>
+                <ja>マネー フロー インデックス (MFI) インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="movingAverageConvergenceDivergenceIndicator" type="string">
+              <description>
+                <en>Specify the series as Moving Average Convergence Divergence Indicator series.</en>
+                <ja>移動平均収束拡散手法インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="negativeVolumeIndexIndicator" type="string">
+              <description>
+                <en>Specify the series as Negative Volume Index Indicator series.</en>
+                <ja>負出来高指数 (NVI) インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="onBalanceVolumeIndicator" type="string">
+              <description>
+                <en>Specify the series as On Balance Volume Indicator series.</en>
+                <ja>バランスボリューム インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="percentagePriceOscillatorIndicator" type="string">
+              <description>
+                <en>Specify the series as Percentage Price Oscillator Indicator series.</en>
+                <ja>パーセンテージ価格オシレーター インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="percentageVolumeOscillatorIndicator" type="string">
+              <description>
+                <en>Specify the series as Percentage Volume Oscillator Indicator series.</en>
+                <ja>パーセンテージ ボリューム オシレーター インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="positiveVolumeIndexIndicator" type="string">
+              <description>
+                <en>Specify the series as Positive Volume Index Indicator series.</en>
+                <ja>ポジティブ ボリューム インデックス (PVI) インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="priceVolumeTrendIndictor" type="string">
+              <description>
+                <en>Specify the series as Price Volume Trend Indictor series.</en>
+                <ja>価格出来高トレンド インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="rateOfChangeAndMomentumIndicator" type="string">
+              <description>
+                <en>Specify the series as Rate Of Change And Momentum Indicator series.</en>
+                <ja>変化率とモメンタム インジケーター シリーズを表します。</ja>
+              </description>
+            </choice>
+            <choice name="relativeStrengthIndexIndicator" type="string">
+              <description>
+                <en>Specify the series as Relative Strength Index Indicator series.</en>
+                <ja>相対力指数インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="slowStochasticOscillatorIndicator" type="string">
+              <description>
+                <en>Specify the series as Slow Stochastic Oscillator Indicator series.</en>
+                <ja>スロー ストキャスティクス オシレーター インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="standardDeviationIndicator" type="string">
+              <description>
+                <en>Specify the series as Standard Deviation Indicator series.</en>
+                <ja>標準偏差インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="stochRSIIndicator" type="string">
+              <description>
+                <en>Specify the series as Stoch RSI Indicator series.</en>
+                <ja>ストキャスティクス RSI インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="trixIndicator" type="string">
+              <description>
+                <en>Specify the series as Trix Indicator series.</en>
+                <ja>TRIX インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="ultimateOscillatorIndicator" type="string">
+              <description>
+                <en>Specify the series as Ultimate Oscillator Indicator series.</en>
+                <ja>アルティメット オシレーター インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="weightedCloseIndicator" type="string">
+              <description>
+                <en>Specify the series as Weighted Close Indicator series.</en>
+                <ja>重み付きクローズ インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="williamsPercentRIndicator" type="string">
+              <description>
+                <en>Specify the series as Williams Percent R Indicator series.</en>
+                <ja>ウィリアム パーセント レンジ インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="bollingerBandsOverlay" type="string">
+              <description>
+                <en>Specify the series as Bollinger Bands Overlay series.</en>
+                <ja>ボリンジャー バンド オーバーレイ シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="priceChannelOverlay" type="string">
+              <description>
+                <en>Specify the series as Price Channel Overlay series.</en>
+                <ja>プライス チャネル オーバーレイ シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="customIndicator" type="string">
+              <description>
+                <en>Specify the series as Custom Indicator series.</en>
+                <ja>カスタム インジケーター シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="stackedBar" type="string">
+              <description>
+                <en>Specify the series as Stacked Bar series.</en>
+                <ja>積層棒シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="stacked100Bar" type="string">
+              <description>
+                <en>Specify the series as Stacked 100 Bar series.</en>
+                <ja>積層 100 棒シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="stackedArea" type="string">
+              <description>
+                <en>Specify the series as Stacked Area series.</en>
+                <ja>積層エリア シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="stacked100Area" type="string">
+              <description>
+                <en>Specify the series as Stacked 100 Area series.</en>
+                <ja>積層 100 エリア シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="stackedColumn" type="string">
+              <description>
+                <en>Specify the series as Stacked Column series.</en>
+                <ja>積層柱状シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="stacked100Column" type="string">
+              <description>
+                <en>Specify the series as Stacked 100 Column series.</en>
+                <ja>積層 100 柱状シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="stackedLine" type="string">
+              <description>
+                <en>Specify the series as Stacked Line series.</en>
+                <ja>積層折れ線シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="stacked100Line" type="string">
+              <description>
+                <en>Specify the series as Stacked 100 Line series.</en>
+                <ja>積層 100 折れ線シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="stackedSpline" type="string">
+              <description>
+                <en>Specify the series as Stacked Spline series.</en>
+                <ja>積層スプライン シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="stacked100Spline" type="string">
+              <description>
+                <en>Specify the series as Stacked 100 Spline series.</en>
+                <ja>積層 100 スプライン シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="stackedSplineArea" type="string">
+              <description>
+                <en>Specify the series as Stacked Spline Area series.</en>
+                <ja>積層スプライン エリア シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="stacked100SplineArea" type="string">
+              <description>
+                <en>Specify the series as Stacked 100 Spline Area series.</en>
+                <ja>積層 100 スプライン エリア シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="crosshairLayer" type="string">
+              <description>
+                <en>Specify the series as a crosshair layer.</en>
+                <ja>十字線レイヤーとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="categoryHighlightLayer" type="string">
+              <description>
+                <en>Specify the series as a category highlight layer.</en>
+                <ja>カテゴリ強調表示レイヤーとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="categoryItemHighlightLayer" type="string">
+              <description>
+                <en>Specify the series as a category item highlight layer.</en>
+                <ja>カテゴリ項目強調表示レイヤーとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="itemToolTipLayer" type="string">
+              <description>
+                <en>Specify the series as an item tooltip layer.</en>
+                <ja>項目ツールチップ レイヤーとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="categoryToolTipLayer" type="string">
+              <description>
+                <en>Specify the series as a category tooltip layer.</en>
+                <ja>カテゴリ ツールチップ レイヤーとしてシリーズを指定します。</ja>
               </description>
             </choice>
           </choices>

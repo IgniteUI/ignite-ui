@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTreeGridUpdating" version="17.2.20172.36">
+<widget name="ui.igTreeGridUpdating" version="17.2.20172.70">
   <overview>
     <en>
       <description><![CDATA[
@@ -1665,7 +1665,7 @@
         <option name="editorsTemplate" type="string" defValue="null">
           <description>
             <en>Specifies a template to be executed for each column in the grid's column collection (or just the read-write columns if <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.showReadonlyEditors" target="_blank">showReadonlyEditors</a>]]> is false). Decorate the element to be used as an editor with 'data-editor-for-${key}'. The ${key} template tag should be replaced with the chosen templating engine's syntax for rendering values. If any editors for columns are specified in the dialog markup they will be exluded from the data the template will be rendered for. This property is ignored if <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.dialogTemplate" target="_blank">dialogTemplate</a>]]> does not include an element with the 'data-render-tmpl' attribute. If both editorsTemplate and <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.editorsTemplateSelector" target="_blank">editorsTemplateSelector</a>]]> are specified, editorsTemplateSelector will be used.<![CDATA[<br/>]]>				The default template is '&amp;lt;tr&amp;gt;&amp;lt;td&amp;gt;${headerText}&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;&amp;lt;input data-editor-for-${key} /&amp;gt;&amp;lt;/td&amp;gt;&amp;lt;/tr&amp;gt;'.</en>
-            <ja>グリッドの列コレクション (showReadonlyEditors が false の場合、書き込む可能な列のみ) の各列のために実行するテンプレートを指定します。<![CDATA[<br/>]]>					showReadonlyEditors is false).エディターとして使用される要素を 'data-editor-for-${key}' と設定します。The ${key} template tag should<![CDATA[<br/>]]>					${key} テンプレート タグを指定したテンプレート エンジンの値の描画の構文と置き換えます。列のエディターがダイアログ マークアップで指定される場合、テンプレートが描画されるデータから除外されます。<![CDATA[<br/>]]>					they will be exluded from the data the template will be rendered for.<![CDATA[<br/>]]>					ダイアログ テンプレートが 'data-render-tmpl' 属性を持つ要素が含まれていない場合、このプロパティは無視されます。<![CDATA[<br/>]]>					editorsTemplate および editorsTemplateSelector の両方が指定される場合、editorsTemplateSelector が使用されます。<![CDATA[<br/>]]>					デフォルト テンプレートは "&amp;lt;tr&amp;gt;&amp;lt;td&amp;gt;${headerText}&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;&amp;lt;input data-editor-for-${key} /&amp;gt;&amp;lt;/td&amp;gt;&amp;lt;/tr&amp;gt;" です。</ja>
+            <ja>グリッドの列コレクション (showReadonlyEditors が false の場合、書き込む可能な列のみ) の各列のために実行するテンプレートを指定します。<![CDATA[<br/>]]>					エディターとして使用される要素を 'data-editor-for-${key}' と設定します。<![CDATA[<br/>]]>					${key} テンプレート タグを指定したテンプレート エンジンの値の描画の構文と置き換えます。列のエディターがダイアログ マークアップで指定される場合、テンプレートが描画されるデータから除外されます。<![CDATA[<br/>]]>					<![CDATA[<br/>]]>					ダイアログ テンプレートが 'data-render-tmpl' 属性を持つ要素が含まれていない場合、このプロパティは無視されます。<![CDATA[<br/>]]>					editorsTemplate および editorsTemplateSelector の両方が指定される場合、editorsTemplateSelector が使用されます。<![CDATA[<br/>]]>					デフォルト テンプレートは "&amp;lt;tr&amp;gt;&amp;lt;td&amp;gt;${headerText}&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;&amp;lt;input data-editor-for-${key} /&amp;gt;&amp;lt;/td&amp;gt;&amp;lt;/tr&amp;gt;" です。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					<script id="dialogTemplate" type="text/html">
@@ -4465,23 +4465,21 @@
     </method>
 	<method name="changeLocale">
       <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.igtreegridupdating#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.igtreegridupdating#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.igtreegridupdating#options:locale" target="_blank">locale</a>]]> option setter.</en>
+        <ja>ウィジェット要素のすべてのロケールを <![CDATA[<a href="ui.iggridupdating#options:language" target="_blank">options.language</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.iggridupdating#options:language" target="_blank">language</a>]]> または <![CDATA[<a href="ui.iggridupdating#options:locale" target="_blank">locale</a>]]> オプションのセッターを参照してください。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridUpdating("changeLocale");
+			 ]]></codeSamples>
     </method>
     <method name="changeRegional" inherited="true">
       <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>Changes the the regional settings of widget element to the language specified in <![CDATA[<a href="ui.iggridupdating#options:regional" target="_blank">options.regional</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, use <![CDATA[<a href="ui.iggridupdating#options:regional" target="_blank">regional</a>]]> option setter.</en>
+        <ja>ウィジェット要素の地域設定を <![CDATA[<a href="ui.iggridupdating#options:regional" target="_blank">options.regional</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.iggridupdating#options:regional" target="_blank">regional</a>]]> オプションのセッターを使用してください。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridUpdating("changeRegional");
+			 ]]></codeSamples>
     </method>
     <method name="deleteRow" inherited="true">
       <description>

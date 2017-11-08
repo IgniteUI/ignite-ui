@@ -45,7 +45,7 @@ function coreBundle (rootPath, locale, trial) {
     ];
 
     if (trial) {
-        files.push(`${rootPath}/js/modules/licensing.js`)
+        files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
 
     return files;
@@ -121,7 +121,7 @@ function lobBundle (rootPath, trial) {
     ];
 
     if (trial) {
-        files.push(`${rootPath}/js/modules/licensing.js`)
+        files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
 
     return files;
@@ -194,7 +194,7 @@ function dvBundle (rootPath, trial) {
     ];
     
     if (trial) {
-        files.push(`${rootPath}/js/modules/licensing.js`)
+        files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
 
     return files;
@@ -223,7 +223,7 @@ function excelBundle (rootPath, trial) {
     ];
     
     if (trial) {
-        files.push(`${rootPath}/js/modules/licensing.js`)
+        files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
 
     return files;
@@ -241,7 +241,7 @@ function spreadsheetBundle (rootPath, trial) {
     ];
     
     if (trial) {
-        files.push(`${rootPath}/js/modules/licensing.js`)
+        files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
 
     return files;
@@ -265,14 +265,14 @@ function schedulerBundle (rootPath, trial) {
     ];
     
     if (trial) {
-        files.push(`${rootPath}/js/modules/licensing.js`)
+        files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
 
     return files;
 }
 
 /**
- * Returns source files for the DV bundle
+ * Returns array of file pairs combining the original file with licensing.js
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
  * @param {bool} trial Add licensing file
  */
@@ -285,7 +285,27 @@ function allModuleTrialFiles (rootPath, trial) {
         if (files[i].indexOf("licensing") === -1) {
             pairs[ files[i] ] = [ 
                 files[i],
-                `${rootPath}/licensing.js`
+                `./Source/ClientUI/js/modules/licensing.js`
+            ];
+        }
+    }
+
+    return pairs;
+}
+
+/**
+ * Returns array of file pairs combining the original file with licensing.css
+ * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
+ */
+function allCSSTrialFiles (rootPath) {
+    var files = grunt.file.expand(rootPath + "/*.css"),
+        pairs = {};
+
+    for (var i = 0; i < files.length; i++) {
+        if (files[i].indexOf("licensing") === -1) {
+            pairs[ files[i] ] = [ 
+                files[i],
+                `./modules/igniteui/src/css/structure/modules/licensing.css`
             ];
         }
     }
@@ -1103,5 +1123,8 @@ module.exports = {
             dest: "./dist/TRIAL/ja/js/infragistics.scheduler-bundled.js",
             src: schedulerBundle("./dist/RELEASE/debug", true)
         }
+    },
+    cssmin: {
+        trialModules: allCSSTrialFiles("./dist/TRIAL/*/css/structure/modules")
     }
 };

@@ -2288,6 +2288,12 @@
 		},
 		/* change locale */
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.iggridgroupby#options:language)
+			Note that this method is for rare scenarios, see [language](ui.iggridgroupby#options:language) or [locale](ui.iggridgroupby#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			var $dialog = this._getModalDialog(), self = this, colHeaderText;
 			this._setGroupAreaTextContent(
 				$(".ui-iggrid-groupbyarea .ui-iggrid-groupbyareatext",
@@ -2336,6 +2342,12 @@
 		/* // change locale */
 		/* change regional */
 		changeRegional: function () {
+			/* changes the the regional settings of widget element to the language specified in [options.regional](ui.iggridgroupby#options:regional)
+			Note that this method is for rare scenarios, use [regional](ui.iggridgroupby#options:regional) option setter
+			```
+				$(".selector").%%WidgetName%%("changeRegional");
+			```
+			*/
 			var html;
 
 			// TO DO: re-render ONLY grouby and group-by summary records
@@ -5711,6 +5723,9 @@
 				this._groupedColumns = this._orderedGroupedCols;
 				this._optionsGC = this.options.groupedColumns;
 			}
+			/* S.K. Bug 243606 Due to sorting expressions not being updated in cell merging when grouping cell merging isn't applied on sorted columns. */
+			this.grid._fireInternalEvent("_sortedColumnsChanging",
+				this.grid.dataSource.settings.sorting.expressions);
 		},
 		_saveCollapseStates: function (grid) {
 			grid = grid || this.grid;

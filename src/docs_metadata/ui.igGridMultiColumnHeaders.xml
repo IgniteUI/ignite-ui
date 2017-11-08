@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridMultiColumnHeaders" version="17.2.20172.36">
+<widget name="ui.igGridMultiColumnHeaders" version="17.2.20172.70">
   <overview>
     <en>
       <description><![CDATA[ 
@@ -585,13 +585,12 @@
   <methods>
     <method name="changeLocale">
       <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.iggridmulticolumnheader#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.iggridmulticolumnheader#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.iggridmulticolumnheader#options:locale" target="_blank">locale</a>]]> option setter.</en>
+        <ja>ウィジェット要素のすべてのロケールを <![CDATA[<a href="ui.iggridmulticolumnheader#options:language" target="_blank">options.language</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.iggridmulticolumnheader#options:language" target="_blank">language</a>]]> または <![CDATA[<a href="ui.iggridmulticolumnheader#options:locale" target="_blank">locale</a>]]> オプションのセッターを参照してください。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridMultiColumnHeaders("changeLocale");
+			 ]]></codeSamples>
     </method>
     <method name="collapseGroup">
       <description>

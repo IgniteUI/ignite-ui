@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTreeGrid" version="17.2.20172.36">
+<widget name="ui.igTreeGrid" version="17.2.20172.70">
   <overview>
     <en>
       <description><![CDATA[
@@ -586,6 +586,36 @@
         </option>
         <option name="dataType" type="enumeration" defValue="string">
           <choices>
+			<choice name="string" type="string">
+              <description>
+                <en>Used when the data for the column is of type string.</en>
+                <ja>列のデータが string 型の場合に使用されます。</ja>
+              </description>
+            </choice>
+            <choice name="number" type="string">
+              <description>
+                <en>Used when the data for the column is of type number.</en>
+                <ja>列のデータが number 型の場合に使用されます。</ja>
+              </description>
+            </choice>
+            <choice name="boolean" type="string">
+              <description>
+                <en>Used when the data for the column is of type boolean.</en>
+                <ja>列のデータが boolean 型の場合に使用されます。</ja>
+              </description>
+            </choice>
+            <choice name="date" type="string">
+              <description>
+                <en>Used when the data for the column is of type date.</en>
+                <ja>列のデータが date 型の場合に使用されます。</ja>
+              </description>
+            </choice>
+            <choice name="object" type="string">
+              <description>
+                <en>Used when the data for the column is of type object.</en>
+                <ja>列のデータが object 型の場合に使用されます。</ja>
+              </description>
+            </choice>
           </choices>
           <description>
             <en>Data type of the column cell values: string, number, bool, date, object.</en>
@@ -2004,7 +2034,7 @@
     <option name="responseContentType" type="string" defValue="application/json; charset=utf-8" inherited="true">
       <description>
         <en>Content type of the response. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType.</en>
-        <ja>応答のコンテンツ タイプ。&lt;a href="http://api.jquery.com/jQuery.ajax/" target="_blank"&gt;http://api.jquery.com/jQuery.ajax/&lt;/a&gt; =&gt; contentType を参照してください。</ja>
+        <ja>応答のコンテンツ タイプ。<![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType を参照してください。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -2019,7 +2049,7 @@
     <option name="responseDataKey" type="string" defValue="null" inherited="true">
       <description>
         <en>See <![CDATA[<a href="ig.datasource#options:settings.responseDataKey" target="_blank">$.ig.DataSource responseDataKey</a>]]>. This is the property in the responses where data records are held, if the response is wrapped.</en>
-        <ja>$.ig.DataSource を参照してください。応答がラップされる場合、これは基本的に、データ レコードが保持される応答内のプロパティです。</ja>
+        <ja><![CDATA[<a href="ig.datasource#options:settings.responseDataKey" target="_blank">$.ig.DataSource responseDataKey</a>]]> を参照してください。応答がラップされる場合、これは基本的に、データ レコードが保持される応答内のプロパティです。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -2034,7 +2064,7 @@
     <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
       <description>
         <en>See <![CDATA[<a href="ig.datasource#options:settings.responseTotalRecCountKey" target="_blank">$.ig.DataSource responseTotalRecCountKey</a>]]>. Property in the response specifying the total number of records on the server.</en>
-        <ja>$.ig.DataSource を参照してください。サーバー上のレコード総数を指定する応答内のプロパティです。</ja>
+        <ja><![CDATA[<a href="ig.datasource#options:settings.responseTotalRecCountKey" target="_blank">$.ig.DataSource responseTotalRecCountKey</a>]]> を参照してください。サーバー上のレコード総数を指定する応答内のプロパティです。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -2045,345 +2075,6 @@
 				//Get
 				var recordsCount = $(".selector").igTreeGrid("option", "responseTotalRecCountKey");
 			 ]]></codeSamples>
-    </option>
-    <option name="restSettings" type="object" defValue="{}" inherited="true">
-      <description>
-        <en>Settings related to REST compliant update routines.</en>
-        <ja>REST コンプライアント更新ルーチンに関連する設定。</ja>
-      </description>
-      <codeSamples><![CDATA[ 
-				//Initialize
-				$(".selector").igTreeGrid({
-					restSettings : {
-						create: {
-							url: "/api/customers/",
-							batch: true
-						},
-						update: {
-							url: "/api/customers/",
-							batch: true
-						},
-						remove: {
-							url: "/api/customers/",
-							batch: true
-						}
-					}
-				});
-
-				//Get
-				var restSettings = $(".selector").igTreeGrid("option", "restSettings");
-			 ]]></codeSamples>
-      <children>
-        <option name="contentSerializer" type="function" defValue="null">
-          <description>
-            <en>Specifies a custom function to serialize content sent to the server. It should accept a single object or an array of objects and return a string. If not specified, JSON.stringify() will be used.</en>
-            <ja>サーバーに送信したコンテンツをシリアル化するカスタム関数を指定します。単一のオブジェクトまたはオブジェクトの配列を取得して文字列を返します。指定されていない場合、JSON.stringify() は使用されます。</ja>
-          </description>
-          <codeSamples><![CDATA[ 
-					//Initialize
-					$(".selector").igTreeGrid({
-						restSettings : {
-							contentSerializer : "customSerializeFunction" ; // the name of the function, it can be also a reference to a function
-						}
-					});
-
-					//Get
-					var restSettings = $(".selector").igTreeGrid("option", "restSettings");
-					var contentSerializerSetting = restSettings.contentSerializer;
-				 ]]></codeSamples>
-        </option>
-        <option name="contentType" type="string" defValue="application/json; charset=utf-8">
-          <description>
-            <en>Specifies the content type of the request. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType.</en>
-            <ja>要求のコンテンツ タイプを指定します。</ja>
-          </description>
-          <codeSamples><![CDATA[ 
-						//Initialize
-						$(".selector").igTreeGrid({
-							restSettings : {
-								contentType : "application/json; charset=utf-8";
-							}
-						});
-
-						//Get
-						var restSettings = $(".selector").igTreeGrid("option", "restSettings");
-						var contentTypeSetting = restSettings.contentType;
-				 ]]></codeSamples>
-        </option>
-        <option name="create" type="object" defValue="{}">
-          <description>
-            <en>Settings for create requests.</en>
-            <ja>作成要求の設定。</ja>
-          </description>
-          <codeSamples><![CDATA[ 
-					//Initialize
-					$(".selector").igTreeGrid({
-						restSettings : {
-							create: {
-								url: "/api/customers/",
-								batch: true
-							}
-						}
-					});
-
-					//Get
-					var restSettings = $(".selector").igTreeGrid("option", "restSettings");
-					var createRestSettings = restSettings.create;
-				 ]]></codeSamples>
-          <children>
-            <option name="batch" type="bool" defValue="false">
-              <description>
-                <en>Specifies whether create requests will be sent in batches.</en>
-                <ja>作成要求がバッチで送信するかどうかを指定します。</ja>
-              </description>
-              <codeSamples><![CDATA[ 
-						//Initialize
-						$(".selector").igTreeGrid({
-							restSettings : {
-								create: {
-									url: "/api/customers/",
-									batch: true
-								}
-							}
-						});
-
-						//Get
-						var restSettings = $(".selector").igTreeGrid("option", "restSettings");
-						var batch = restSettings.create.batch;
-					 ]]></codeSamples>
-            </option>
-            <option name="template" type="string" defValue="null">
-              <description>
-                <en>Specifies a remote URL template. Use ${id} in place of the resource id.</en>
-                <ja>リモート URL テンプレートを指定します。リソース ID の代わりに ${id} を使用します。</ja>
-              </description>
-              <codeSamples><![CDATA[ 
-						//Initialize
-						$(".selector").igTreeGrid({
-							restSettings : {
-								update: {
-									template: "/api/customers/${id}"
-								}
-							}
-						});
-
-						//Get
-						var restSettings = $(".selector").igTreeGrid("option", "restSettings");
-						var template = restSettings.update.template;
-					 ]]></codeSamples>
-            </option>
-            <option name="url" type="string" defValue="null">
-              <description>
-                <en>Specifies a remote URL to which create requests will be sent. This will be used for both batch and non-batch, however if template is also set, this URL will only be used for batch requests.</en>
-                <ja>作成要求に送信するリモート URL を指定します。バッチおよび非バッチのために使用されます。ただし、テンプレートも設定される場合、この URL はバッチ要求のみに使用されます。</ja>
-              </description>
-              <codeSamples><![CDATA[ 
-						//Initialize
-						$(".selector").igTreeGrid({
-							restSettings : {
-								update: {
-									url: "/api/customers/",
-									batch: true
-								}
-							}
-						});
-
-						//Get
-						var restSettings = $(".selector").igTreeGrid("option", "restSettings");
-						var url = restSettings.update.url;
-					 ]]></codeSamples>
-            </option>
-          </children>
-        </option>
-        <option name="encodeRemoveInRequestUri" type="bool" defValue="true">
-          <description>
-            <en>Specifies whether the ids of the removed resources are send through the request URI.</en>
-            <ja>削除されたリソースの id が要求 URI を介して送信されるかどうかを指定します。</ja>
-          </description>
-          <codeSamples><![CDATA[ 
-           //Initialize
-        $(".selector").igTreeGrid({
-            restSettings : {
-                encodeRemoveInRequestUri: true
-            }
-        });
-
-        //Get
-        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
-        var encodeRemoveInRequestUri = restSettings.encodeRemoveInRequestUri;
-          ]]></codeSamples>
-        </option>
-        <option name="remove" type="object" defValue="{}">
-          <description>
-            <en>Settings for remove requests.</en>
-            <ja>削除要求の設定。</ja>
-          </description>
-          <codeSamples><![CDATA[
-           //Initialize
-        $(".selector").igTreeGrid({
-            restSettings : {
-                remove: {
-                    url: "/api/customers/",
-                    batch: true
-                }
-            }
-        });
-
-        //Get
-        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
-        var removeRestSettings = restSettings.remove;
-          ]]></codeSamples>
-          <children>
-            <option name="batch" type="bool" defValue="false">
-              <description>
-                <en>Specifies whether update requests will be sent in batches.</en>
-                <ja>更新要求がバッチで送信するかどうかを指定します。</ja>
-              </description>
-              <codeSamples><![CDATA[ 
-                //Initialize
-        $(".selector").igTreeGrid({
-            restSettings : {
-                remove: {
-                    url: "/api/customers/",
-                    batch: true
-                }
-            }
-        });
-
-        //Get
-        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
-        var batch = restSettings.remove.batch;
-              ]]></codeSamples>
-            </option>
-            <option name="template" type="string" defValue="null">
-              <description>
-                <en>Specifies a remote URL template. Use ${id} in place of the resource id.</en>
-                <ja>リモート URL テンプレートを指定します。リソース ID の代わりに ${id} を使用します。</ja>
-              </description>
-              <codeSamples><![CDATA[ 
-                //Initialize
-        $(".selector").igTreeGrid({
-            restSettings : {
-                remove: {
-                    template: "/api/customers/${id}"
-                }
-            }
-        });
-
-        //Get
-        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
-        var template = restSettings.remove.template;
-              ]]></codeSamples>
-            </option>
-            <option name="url" type="string" defValue="null">
-              <description>
-                <en>Specifies a remote URL to which remove requests will be sent. This will be used for both batch and non-batch, however if template is also set, this URL will only be used for batch requests.</en>
-                <ja>削除要求に送信するリモート URL を指定します。バッチおよび非バッチのために使用されます。ただし、テンプレートも設定される場合、この URL はバッチ要求のみに使用されます。</ja>
-              </description>
-              <codeSamples><![CDATA[ 
-                //Initialize
-        $(".selector").igTreeGrid({
-            restSettings : {
-                remove: {
-                    url: "/api/customers/",
-                    batch: true
-                }
-            }
-        });
-
-        //Get
-        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
-        var url = restSettings.remove.url;
-              ]]></codeSamples>
-            </option>
-          </children>
-        </option>
-        <option name="update" type="object" defValue="{}">
-          <description>
-            <en>Settings for update requests.</en>
-            <ja>更新要求の設定。</ja>
-          </description>
-          <codeSamples><![CDATA[
-            //Initialize
-        $(".selector").igTreeGrid({
-            restSettings : {
-                update: {
-                    url: "/api/customers/",
-                    batch: true
-                }
-            }
-        });
-
-        //Get
-        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
-        var updateRestSettings = restSettings.updat
-          ]]></codeSamples>
-          <children>
-            <option name="batch" type="bool" defValue="false">
-              <description>
-                <en>Specifies whether update requests will be sent in batches.</en>
-                <ja>更新要求がバッチで送信するかどうかを指定します。</ja>
-              </description>
-              <codeSamples><![CDATA[ 
-                  //Initialize
-        $(".selector").igTreeGrid({
-            restSettings : {
-                update: {
-                    url: "/api/customers/",
-                    batch: true
-                }
-            }
-        });
-
-        //Get
-        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
-        var batch = restSettings.update.batch;
-              ]]></codeSamples>
-            </option>
-            <option name="template" type="string" defValue="null">
-              <description>
-                <en>Specifies a remote URL template. Use ${id} in place of the resource id.</en>
-                <ja>リモート URL テンプレートを指定します。リソース ID の代わりに ${id} を使用します。</ja>
-              </description>
-              <codeSamples><![CDATA[ 
-               //Initialize
-        $(".selector").igTreeGrid({
-            restSettings : {
-                update: {
-                    template: "/api/customers/${id}"
-                }
-            }
-        });
-
-        //Get
-        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
-        var template = restSettings.update.template;
-              ]]></codeSamples>
-            </option>
-            <option name="url" type="string" defValue="null">
-              <description>
-                <en>Specifies a remote URL to which update requests will be sent. This will be used for both batch and non-batch, however if template is also set, this URL will only be used for batch requests.</en>
-                <ja>更新要求に送信するリモート URL を指定します。バッチおよび非バッチのために使用されます。ただし、テンプレートも設定される場合、この URL はバッチ要求のみに使用されます。</ja>
-              </description>
-              <codeSamples><![CDATA[
-               //Initialize
-        $(".selector").igTreeGrid({
-            restSettings : {
-                update: {
-                    url: "/api/customers/",
-                    batch: true
-                }
-            }
-        });
-
-        //Get
-        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
-        var url = restSettings.update.url;
-              ]]></codeSamples>
-            </option>
-          </children>
-        </option>
-      </children>
     </option>
     <option name="rowVirtualization" type="bool" defValue="false" inherited="true">
       <description>
@@ -4940,13 +4631,12 @@
     </method>
 	<method name="changeRegional" inherited="true">
       <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>Changes the the regional settings of widget element to the language specified in <![CDATA[<a href="ui.iggrid#options:regional" target="_blank">options.regional</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, use <![CDATA[<a href="ui.iggrid#options:regional" target="_blank">regional</a>]]> option setter.</en>
+        <ja>ウィジェット要素の地域設定を <![CDATA[<a href="ui.iggrid#options:regional" target="_blank">options.regional</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.iggrid#options:regional" target="_blank">regional</a>]]> オプションのセッターを使用してください。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGrid("changeRegional");
+			 ]]></codeSamples>
     </method>
     <method name="children" inherited="true">
       <description>

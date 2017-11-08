@@ -564,18 +564,18 @@ $(".selector").igZoombar({
             <ja>ズームバーの幅がアタッチされたウィジェットと同じです。</ja>
           </description>
         </choice>
-        <type name="number">
+        <choice name="number" type="number">
           <description>
             <en>The widget width in pixels (px).</en>
             <ja>ピクセル単位 (px) でウィジェットの幅。</ja>
           </description>
-        </type>
-        <type name="string">
+        </choice>
+        <choice name="string" type="string">
           <description>
             <en>The widget width can be set in pixels (px) and percentage (%).</en>
             <ja>ウィジェットの幅はピクセル (px) およびパーセント (%) で設定できます (%)。</ja>
           </description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>
             <en>The Zoombar will stretch horizontally to fit its container if it has width set, otherwise assumes auto.</en>
