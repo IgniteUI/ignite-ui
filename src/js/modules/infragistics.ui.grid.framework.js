@@ -1468,7 +1468,7 @@
 				});
 
 				//Get
-				var enableHoverStyles = $(".selector").%%WidgetName%%("option", "enableUTCDates");
+				var enableUTCDates = $(".selector").%%WidgetName%%("option", "enableUTCDates");
 
 				//Set
 				$(".selector").%%WidgetName%%("option", "enableUTCDates", true);
