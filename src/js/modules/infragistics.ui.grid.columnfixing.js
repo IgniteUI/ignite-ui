@@ -272,13 +272,12 @@
 						}
 					]
 				});
-				```
                 //Get
 				var headerFixButtonText = $(".selector").%%WidgetName%%("option", "locale").headerFixButtonText;
 
                 //Set
                 $(".selector").%%WidgetName%%("option", "locale", { headerFixButtonText : "Click to fix this column"});
-				
+				```
                 */
 		        headerFixButtonText: undefined,
 		        /* type="string"  Specifies the tooltip text on the column fixing header icon when column is not fixed.
