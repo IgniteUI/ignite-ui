@@ -115,7 +115,9 @@
 				```
 				*/
 				addChildButtonLabel: undefined
-			}
+			},
+			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
+			inherit: false
 		},
 		css: {
 			/* Classes applied to the container of Done and Cancel editing buttons. Default value is "ui-iggrid-addrowicon ui-icon ui-icon-circle-plus" */

@@ -41,6 +41,10 @@
 	*/
     $.widget("ui.igTreeGridColumnMoving", $.ui.igGridColumnMoving, {
         /* parentWidgetName="igTreeGrid"*/
+		options: {
+			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
+			inherit: false
+		},
 		_create: function () {
 			this.element.data(
 				$.ui.igGridColumnMoving.prototype.widgetName,
