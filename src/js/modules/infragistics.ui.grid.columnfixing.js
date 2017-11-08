@@ -278,7 +278,7 @@
 
                 //Set
                 $(".selector").%%WidgetName%%("option", "locale", { headerFixButtonText : "Click to fix this column"});
-
+				```
                 */
 		        headerFixButtonText: undefined,
 		        /* type="string"  Specifies the tooltip text on the column fixing header icon when column is not fixed.
@@ -298,7 +298,7 @@
 
                 //Set
                 $(".selector").%%WidgetName%%("option", "locale", { headerUnfixButtonText : "Click to unfix this column"});
-
+				```
                 */
 		        headerUnfixButtonText: undefined,
 		        /* type="string" Text of the feature chooser button for fixing a currently unfixed column.
