@@ -130,8 +130,9 @@
     <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.datachart_core.js</dependency>
     <dependency>infragistics.datachart_categorycore.js</dependency>
-    <dependency>infragistics.dvcommonwidget.js</dependency>
+    <dependency>infragistics.dvcommonwidget.js</dependency>    
     <dependency>infragistics.ui.basechart.js</dependency>
+    <dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.datachart_category.js</dependency>
     <dependency>infragistics.categorychart.js</dependency>
   </dependencies>
