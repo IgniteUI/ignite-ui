@@ -331,6 +331,28 @@
 				*/
 				collapseTooltipText: undefined
 			},
+			/* type="continuous" Determines row virtualization mode. For igTreeGrid only continuous virtualization can be used.
+			```
+				// Initialize
+				$(".selector").%%WidgetName%%({
+					virtualizationMode : "continuous"
+				});
+
+				// Get
+				var virtualizationMode = $(".selector").%%WidgetName%%("option", "virtualizationMode");
+
+				// Set
+				$(".selector").%%WidgetName%%("option", "virtualizationMode", "continuous");
+			```
+				continuous type="string" renders a pre-defined number of rows in the grid. On scrolling the continuous virtualization loads another portion of rows and disposes the current one.
+			*/
+			virtualizationMode: "continuous",
+			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
+			avgColumnWidth: null,
+			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
+			avgRowHeight: null,
+			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
+			columnVirtualization: null,
 			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
 			restSettings: {}
 		},
