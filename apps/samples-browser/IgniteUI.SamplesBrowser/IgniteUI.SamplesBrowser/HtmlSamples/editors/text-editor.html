@@ -115,7 +115,9 @@
                 showOn: "mouseenter",
                 state: "info",
                 showIcon: true,
-                contentTemplate: "$$(info_message)"
+                locale: {
+                    infoMsg: "$$(info_message)"
+                }
             });
 
             $("#btn").click(function () {

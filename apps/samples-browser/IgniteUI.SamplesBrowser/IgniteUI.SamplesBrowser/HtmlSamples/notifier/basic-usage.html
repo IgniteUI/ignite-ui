@@ -95,26 +95,12 @@
         $(function () {
            $("#successEditor1").igNotifier({
                direction: "right",
-               notifyLevel: "success",
-               contentTemplate: function(status) {
-                   var template;
-
-                   switch (status) {
-                       case "info":
-                           template = "$$(info_msg)";
-                           break;
-                       case "success":
-                           template = "$$(success_msg)";
-                           break;
-                       case "warning":
-                           template = "$$(warning_msg)";
-                           break;
-                       case "error":
-                           template = "$$(error_msg)";
-                           break;
-                   }
-                   return template;
-               },
+               locale: {
+                   infoMsg: "$$(info_msg)",
+                   successMsg: "$$(success_msg)",
+                   warningMsg: "$$(warning_msg)",
+                   errorMsg: "$$(error_msg)"
+               }
             }).igNotifier("notify", "success");
 
             $("#state").on("change", function myfunction() {
