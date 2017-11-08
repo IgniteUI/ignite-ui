@@ -120,7 +120,7 @@ var today = new Date(),
             "location": "Guest room 1",
             "description": "",
             "resourceId": 7,
-            "recurrence": recurrence
+            "recurrence": recurrence.toICalendarString()
         }
     ],
     resources = [
