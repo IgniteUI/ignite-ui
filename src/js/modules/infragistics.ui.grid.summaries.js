@@ -1358,6 +1358,12 @@
 			}
 			this.options.compactRenderingMode = compactRenderingMode;
 		},
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		_setRenderSummaryCellFunction: function (func) {
 			if (func && $.type(func) !== "function") {
 				if (window[ func ] && typeof window[ func ] === "function") {

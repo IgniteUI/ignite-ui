@@ -1111,6 +1111,12 @@
 			this._oPageIndex = this.options.currentPageIndex;
 			this._oPageSize = this.options.pageSize;
 		},
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		/* change locale */
 		_changeLocaleForPager: function () {
 			var $pager = this._pager(), $e, self = this,

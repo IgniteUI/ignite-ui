@@ -2286,6 +2286,12 @@
 			return this.grid._rootContainer()
 					.find("#" + this.grid.id() + "_groupby_modalDialog");
 		},
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		/* change locale */
 		changeLocale: function () {
 			/* changes the all locales into the widget element to the language specified in [options.language](ui.iggridgroupby#options:language)

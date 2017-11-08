@@ -3062,6 +3062,12 @@
 				this.options.filterDropDownAnimations = "linear";
 			}
 		},
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		/* change locale */
 		_getLabelTextByCondition: function (condition) {
 			return this._getLocaleValue(condition + "Label");
