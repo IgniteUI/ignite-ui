@@ -200,6 +200,164 @@
 				*/
 				dateRangeInterval: 7
 			},
+			/* type="object" Gets/Sets WeekView settings.
+				```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					weekViewSettings: {
+						timeSlotInterval: "fiveMinutes",
+						weekViewDisplayMode: "workingDaysOnly",
+						workingHoursDisplayMode: "workingHoursOnly"
+					}
+				});
+
+				//Get
+				var setting = $(".selector").%%WidgetName%%("option", "weekViewSettings");
+
+				//Set
+				var setting = $(".selector").%%WidgetName%%("option", "weekViewSettings");
+				setting.timeSlotInterval = 30;
+				$(".selector").%%WidgetName%%("option", "weekViewSettings", settings);
+				```
+			*/
+			weekViewSettings: {
+				/* type="number" Gets/Sets the week view display mode (whether to show all days or just working days).
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						weekViewSettings: {
+							weekViewDisplayMode: "workingDaysOnly"
+						}
+					});
+
+					//Get
+					var setting = $(".selector").%%WidgetName%%("option", "weekViewSettings");
+
+					//Set
+					var setting = $(".selector").%%WidgetName%%("option", "weekViewSettings");
+					setting.weekViewDisplayMode = "all7Days";
+					$(".selector").%%WidgetName%%("option", "weekViewSettings", settings);
+					```
+				*/
+				weekViewDisplayMode: "workingDaysOnly",
+				/* type="number" Gets/Sets whether to display all hours or just working hours.
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						weekViewSettings: {
+							workingHoursDisplayMode: "workingHoursOnly"
+						}
+					});
+
+					//Get
+					var setting = $(".selector").%%WidgetName%%("option", "weekViewSettings");
+
+					//Set
+					var setting = $(".selector").%%WidgetName%%("option", "weekViewSettings");
+					setting.workingHoursDisplayMode = "workingHoursOnly";
+					$(".selector").%%WidgetName%%("option", "weekViewSettings", settings);
+					```
+				*/
+				workingHoursDisplayMode: "workingHoursOnly",
+				/* type="number" Gets/Sets the time slots duration. 5, 6, 10, 15, 30 and 60 minutes are supported.
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						weekViewSettings: {
+							timeSlotInterval: "tenMinutes"
+						}
+					});
+
+					//Get
+					var setting = $(".selector").%%WidgetName%%("option", "weekViewSettings");
+
+					//Set
+					var setting = $(".selector").%%WidgetName%%("option", "weekViewSettings");
+					setting.timeSlotInterval = "tenMinutes";
+					$(".selector").%%WidgetName%%("option", "weekViewSettings", settings);
+					```
+				*/
+				timeSlotInterval: "fiveMinutes"
+			},
+			/* type="object" Gets/Sets DayView settings.
+				```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					dayViewSettings: {
+						timeSlotInterval: "tenMinutes",
+						dayViewNumberOfDays: "3",
+						workingHoursDisplayMode: "workingHoursOnly"
+					}
+				});
+
+				//Get
+				var setting = $(".selector").%%WidgetName%%("option", "dayViewSettings");
+
+				//Set
+				var setting = $(".selector").%%WidgetName%%("option", "dayViewSettings");
+				setting.timeSlotInterval = "tenMinutes";
+				$(".selector").%%WidgetName%%("option", "dayViewSettings", settings);
+				```
+			*/
+			dayViewSettings: {
+				/* type="number" Gets/Sets the time slots duration. 5, 6, 10, 15, 30 and 60 minutes are supported.
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						dayViewSettings: {
+							timeSlotInterval: "tenMinutes"
+						}
+					});
+
+					//Get
+					var setting = $(".selector").%%WidgetName%%("option", "dayViewSettings");
+
+					//Set
+					var setting = $(".selector").%%WidgetName%%("option", "dayViewSettings");
+					setting.timeSlotInterval = "tenMinutes";
+					$(".selector").%%WidgetName%%("option", "dayViewSettings", settings);
+					```
+				*/
+				timeSlotInterval: "fiveMinutes",
+				/* type="number" Gets/Sets the number of days are visible at a time in the day view. 1 to 7 days are supported.
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						dayViewSettings: {
+							dayViewNumberOfDays: 5
+						}
+					});
+
+					//Get
+					var setting = $(".selector").%%WidgetName%%("option", "dayViewSettings");
+
+					//Set
+					var setting = $(".selector").%%WidgetName%%("option", "dayViewSettings");
+					setting.dayViewNumberOfDays = 5;
+					$(".selector").%%WidgetName%%("option", "dayViewSettings", settings);
+					```
+				*/
+				dayViewNumberOfDays: 1,
+				/* type="number" Gets/Sets whether to display all hours or just working hours.
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						dayViewSettings: {
+							workingHoursDisplayMode: "workingHoursAndNonWorkingHours"
+						}
+					});
+
+					//Get
+					var setting = $(".selector").%%WidgetName%%("option", "dayViewSettings");
+
+					//Set
+					var setting = $(".selector").%%WidgetName%%("option", "dayViewSettings");
+					setting.workingHoursDisplayMode = "workingHoursAndNonWorkingHours";
+					$(".selector").%%WidgetName%%("option", "dayViewSettings", settings);
+					```
+				*/
+				workingHoursDisplayMode: "workingHoursOnly"
+			},
 			/* type="object" Gets/Sets MonthView settings.
 				```
 				//Initialize
@@ -457,7 +615,18 @@
 				```
 			*/
 			dataSource: null,
-			/* type="object"
+			/* type="object" Gets the resources collection that holds the activities` owners
+
+			//Initialize
+				var resources = [
+					{ id: 1, displayName: "Trina Friesen" },
+					{ id: 2, displayName: "Mack Koch" }];
+				$(".selector").%%WidgetName%%({
+					resources: resources
+				});
+
+			// Get
+			var resources = $(".selector").%%WidgetName%%("option", "resources");
 			*/
 			resources: null
 		},
