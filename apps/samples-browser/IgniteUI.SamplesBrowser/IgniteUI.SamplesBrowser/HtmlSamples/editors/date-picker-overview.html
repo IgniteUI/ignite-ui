@@ -98,6 +98,7 @@
             $("#departure").igDatePicker({
                 dateInputFormat: "$$(date_input_format)",
                 value: today,
+                regional: "$$(datepicker_regional)",
                 dataMode: "date",
                 datepickerOptions: {
                     minDate: today
@@ -120,6 +121,7 @@
             $("#return").igDatePicker({
                 value: tomorrow,
                 dateInputFormat: "$$(date_input_format)",
+                regional: "$$(datepicker_regional)",
                 dataMode: "date",
                     datepickerOptions: {
                         minDate: tomorrow,
