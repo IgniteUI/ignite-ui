@@ -184,16 +184,16 @@
     <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
     <dependency>infragistics.templating.js</dependency>
+	<dependency>infragistics.dv_jquerydom.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ext_core.js</dependency>
     <dependency>infragistics.ext_collections.js</dependency>
     <dependency>infragistics.dv_core.js</dependency>
-    <dependency>infragistics.dv_jquerydom.js</dependency>
-	  <dependency>infragistics.dv_interactivity.js</dependency>
+	<dependency>infragistics.dv_interactivity.js</dependency>
     <dependency>infragistics.ext_ui.js</dependency>
     <dependency>infragistics.ui.basechart.js</dependency>
-    <dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.sparkline.js</dependency>
-    <dependency>infragistics.ui.widget.js</dependency>
+    
   </dependencies>
   <options>
     <option name="brush" type="string" defValue="null">

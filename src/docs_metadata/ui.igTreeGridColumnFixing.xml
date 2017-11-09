@@ -543,14 +543,46 @@
             <en>Specifies the tooltip text on the column fixing header icon when column is not fixed.</en>
             <ja>列が固定されていないときに列固定ヘッダー アイコンのツールチップ テキストを指定します。</ja>
           </description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [
+						{
+							name : "ColumnFixing",
+                            locale: { headerFixButtonText : "Click to fix this column"}
+						}
+					]
+				});
+
+                //Get
+				var headerFixButtonText = $(".selector").igTreeGridColumnFixing("option", "locale").headerFixButtonText;
+
+                //Set
+                $(".selector").igTreeGridColumnFixing("option", "locale", { headerFixButtonText : "Click to fix this column"});
+				 ]]></codeSamples>
         </option>
         <option name="headerUnfixButtonText" type="string" defValue="">
           <description>
             <en>Specifies the tooltip text on the column fixing header icon when column is not fixed.</en>
             <ja>列が固定されていないときに列固定ヘッダー アイコンのツールチップ テキストを指定します。</ja>
           </description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igTreeGrid({
+                    features: [
+                        {
+                            name : "ColumnFixing",
+                            locale: { headerUnfixButtonText : "Click to unfix this column"}
+                        }
+                    ]
+                });
+
+                //Get
+                var headerUnfixButtonText = $(".selector").igTreeGridColumnFixing("option", "locale").headerUnfixButtonText;
+
+                //Set
+                $(".selector").igTreeGridColumnFixing("option", "locale", { headerUnfixButtonText : "Click to unfix this column"});
+				 ]]></codeSamples>
         </option>
       </children>
     </option>

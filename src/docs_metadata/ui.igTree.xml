@@ -3758,23 +3758,21 @@
     </method>
 	<method name="changeGlobalLanguage" inherited="true">
       <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>Changes the widget language to global language. Global language is the value in $.ig.util.language.</en>
+        <ja>ウィジェットの言語をグローバルの言語に変更します。グローバルの言語は $.ig.util.language の値です。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("changeGlobalLanguage");
+			 ]]></codeSamples>
     </method>
     <method name="changeGlobalRegional" inherited="true">
       <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>Changes the widget regional settins to global regional settings. Global regional settings are container in $.ig.util.regional.</en>
+        <ja>ウィジェットの地域設定をグローバルの地域設定に変更します。グローバルの地域設定は $.ig.util.regional にあります。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("changeGlobalRegional");
+			 ]]></codeSamples>
     </method>
 	<method name="changeLocale">
       <description>
@@ -3914,7 +3912,7 @@
       <codeSamples><![CDATA[ 
 				$(".selector").igTree("deselect", targetNode);
 			 ]]></codeSamples>
-      <param name="node" type="jquery" optional="false">
+      <param name="node" type="object" optional="false">
         <en>				Specifies the node element to be deselected.</en>
         <ja>				選択解除するノード要素を指定します。</ja>
       </param>

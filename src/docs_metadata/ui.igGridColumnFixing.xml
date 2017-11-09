@@ -514,14 +514,46 @@
             <en>Specifies the tooltip text on the column fixing header icon when column is not fixed.</en>
             <ja>列が固定されていないときに列固定ヘッダー アイコンのツールチップ テキストを指定します。</ja>
           </description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "ColumnFixing",
+                            locale: { headerFixButtonText : "Click to fix this column"}
+						}
+					]
+				});
+
+                //Get
+				var headerFixButtonText = $(".selector").igGridColumnFixing("option", "locale").headerFixButtonText;
+
+                //Set
+                $(".selector").igGridColumnFixing("option", "locale", { headerFixButtonText : "Click to fix this column"});
+				 ]]></codeSamples>
         </option>
         <option name="headerUnfixButtonText" type="string" defValue="">
           <description>
             <en>Specifies the tooltip text on the column fixing header icon when column is not fixed.</en>
 			<ja>列が固定されていないときに列固定ヘッダー アイコンのツールチップ テキストを指定します。</ja>
           </description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "ColumnFixing",
+                            locale: { headerUnfixButtonText : "Click to unfix this column"}
+                        }
+                    ]
+                });
+
+                //Get
+                var headerUnfixButtonText = $(".selector").igGridColumnFixing("option", "locale").headerUnfixButtonText;
+
+                //Set
+                $(".selector").igGridColumnFixing("option", "locale", { headerUnfixButtonText : "Click to unfix this column"});
+				 ]]></codeSamples>
         </option>
       </children>
     </option>
@@ -1234,26 +1266,6 @@
     </class>
   </classes>
   <methods>
-	<method name="changeGlobalLanguage" inherited="true">
-      <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-    </method>
-    <method name="changeGlobalRegional" inherited="true">
-      <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-    </method>
     <method name="changeLocale">
       <description>
         <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.iggridcolumnfixing#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.iggridcolumnfixing#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.iggridcolumnfixing#options:locale" target="_blank">locale</a>]]> option setter.</en>

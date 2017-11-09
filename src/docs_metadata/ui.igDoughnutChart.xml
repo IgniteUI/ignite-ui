@@ -148,15 +148,15 @@
     <dependency>infragistics.ext_collections.js</dependency>
     <dependency>infragistics.ext_ui.js</dependency>
     <dependency>infragistics.dv_core.js</dependency>
-    <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.dv_geometry.js</dependency>
+	<dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.datachart_core.js</dependency>
     <dependency>infragistics.dvcommonwidget.js</dependency>
     <dependency>infragistics.piechart.js</dependency>
     <dependency>infragistics.doughnutchart.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ui.basechart.js</dependency>
     <dependency>infragistics.ui.doughnutchart.js</dependency>
-    <dependency>infragistics.ui.widget.js</dependency>
   </dependencies>
   <options>
     <option name="allowSliceExplosion" type="bool" defValue="true">
