@@ -9,7 +9,10 @@
 <script type="text/javascript" src="@Url.Content("~/igniteui/js/infragistics.lob.js")"></script>
 <script type="text/javascript" src="@Url.Content("~/igniteui/js/infragistics.dv.js")"></script>
 
-
+@if (Model.Locale == "ja")
+{
+	<script type="text/javascript" src="@Url.Content("~/igniteui/js/modules/i18n/regional/infragistics.ui.regional-ja.js")"></script>
+}
 <style type="text/css">
 
 	h2 {
@@ -191,7 +194,7 @@
 		$("#currencyEditor").igCurrencyEditor();
 		$("#numericEditor").igNumericEditor();
 		$("#percentEditor").igPercentEditor();
-		$("#datePicker").igDatePicker({ width: 149 });
+		$("#datePicker").igDatePicker({ width: 149, regional: "@Model.Locale" });
 
 		//igCombo
 		$("#combo").igCombo({
