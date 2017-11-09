@@ -3271,7 +3271,7 @@
 						features: [
 							{
 								name : "Filtering",
-								locale: { lessThanNullText : "Equals"}
+								locale: { lessThanNullText : "Less Than Null"}
 							}
 						]
 					});
@@ -3280,7 +3280,7 @@
 					var lessThanNullText = $(".selector").igGridFiltering("option", "locale").lessThanNullText;
 
 					//Set
-					$(".selector").igGridFiltering("option", "locale", {lessThanNullText : "Equals"});
+					$(".selector").igGridFiltering("option", "locale", {lessThanNullText : "Less Than Null"});
 				 ]]></codeSamples>
         </option>
         <option name="lessThanOrEqualToLabel" type="string" defValue="">
@@ -3639,7 +3639,7 @@
 						features: [
 							{
 								name : "Filtering",
-								locale: { thisYearLabel : "Next Month"}
+								locale: { thisYearLabel : "This Year"}
 							}
 						]
 					});
@@ -3648,7 +3648,7 @@
 					var thisYearLabel = $(".selector").igGridFiltering("option", "locale").thisYearLabel;
 
 					//Set
-					$(".selector").igGridFiltering("option", "locale", {thisYearLabel : "Next Month"});
+					$(".selector").igGridFiltering("option", "locale", {thisYearLabel : "This Year"});
 				 ]]></codeSamples>
         </option>
         <option name="todayLabel" type="string" defValue="">
