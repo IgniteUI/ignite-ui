@@ -1591,36 +1591,32 @@ $(".selector").igPieChart({
     </method>
 	<method name="changeGlobalLanguage" inherited="true">
       <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>Changes the widget language to global language. Global language is the value in $.ig.util.language.</en>
+        <ja>ウィジェットの言語をグローバルの言語に変更します。グローバルの言語は $.ig.util.language の値です。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igPieChart("changeGlobalLanguage");
+			 ]]></codeSamples>
     </method>
     <method name="changeGlobalRegional" inherited="true">
       <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>Changes the widget regional settins to global regional settings. Global regional settings are container in $.ig.util.regional.</en>
+        <ja>ウィジェットの地域設定をグローバルの地域設定に変更します。グローバルの地域設定は $.ig.util.regional にあります。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igPieChart("changeGlobalRegional");
+			 ]]></codeSamples>
     </method>
     <method name="changeLocale" inherited="true">
       <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.widget#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.widget#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.widget#options:locale" target="_blank">locale</a>]]> option setter.</en>
+        <ja>ウィジェット要素のすべてのロケールを <![CDATA[<a href="ui.widget#options:language" target="_blank">options.language</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.widget#options:language" target="_blank">language</a>]]> または <![CDATA[<a href="ui.widget#options:locale" target="_blank">locale</a>]]> オプションのセッターを参照してください。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igPieChart("changeLocale");
+			 ]]></codeSamples>
       <param name="$container" type="object" optional="false">
-        <en>
-        </en>
+        <en>				Optional parameter - if not set it would use the element of the widget as $container.</en>
         <ja>
           <br />
         </ja>

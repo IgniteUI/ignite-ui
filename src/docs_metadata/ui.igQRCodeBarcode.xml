@@ -103,17 +103,17 @@
     <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ext_core.js</dependency>
     <dependency>infragistics.ext_collections.js</dependency>
     <dependency>infragistics.ext_collectionsextended.js</dependency>
     <dependency>infragistics.ext_text.js</dependency>
     <dependency>infragistics.dv_core.js</dependency>
-    <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.encoding.core.js</dependency>
     <dependency>infragistics.barcode_core.js</dependency>
     <dependency>infragistics.ext_ui.js</dependency>
     <dependency>infragistics.barcode_qrcodebarcode.js</dependency>
-    <dependency>infragistics.ui.widget.js</dependency>
   </dependencies>
   <options>
     <option name="applicationIndicator" type="string" defValue="">
@@ -528,12 +528,66 @@ var height = $(".selector").igQRCodeBarcode("option", "height");
 $(".selector").igQRCodeBarcode("option", "height", "400px");
       ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igQRCodeBarcode({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igQRCodeBarcode("option", "language");
+
+				// Set
+				$(".selector").igQRCodeBarcode("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igQRCodeBarcode({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igQRCodeBarcode("option", "locale");
+
+				// Set
+				$(".selector").igQRCodeBarcode("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
       <description>
         <en>Gets or sets the scaling value used to affect the pixel density of the control.<![CDATA[<br/>]]>	A higher scaling ratio will produce crisper visuals at the expense of memory.  Lower values will cause the control<![CDATA[<br/>]]>	to appear blurry.</en>
         <ja>コントロールのピクセル密度に影響するために使用されるスケール値を取得または設定します。<![CDATA[<br/>]]>	より高いスケール比率はビジュアルを向上します。が、メモリの使用を増加します。より低い値はコントロールがぼやけます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igQRCodeBarcode({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igQRCodeBarcode("option", "regional");
+				// Set
+				$(".selector").igQRCodeBarcode("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="sizeVersion" type="enumeration" defValue="undefined">
       <choices>
@@ -982,6 +1036,39 @@ $(".selector").igQRCodeBarcode({
     </class>
   </classes>
   <methods>
+    <method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>Changes the widget language to global language. Global language is the value in $.ig.util.language.</en>
+        <ja>ウィジェットの言語をグローバルの言語に変更します。グローバルの言語は $.ig.util.language の値です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igQRCodeBarcode("changeGlobalLanguage");
+			 ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>Changes the widget regional settins to global regional settings. Global regional settings are container in $.ig.util.regional.</en>
+        <ja>ウィジェットの地域設定をグローバルの地域設定に変更します。グローバルの地域設定は $.ig.util.regional にあります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igQRCodeBarcode("changeGlobalRegional");
+			 ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>Changes the all locales contained into a specified container to the language specified in <![CDATA[<a href="ui.igwidget#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, use <![CDATA[<a href="ui.igwidget#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.igwidget#options:locale" target="_blank">locale</a>]]> option setter.</en>
+        <ja>ウィジェット要素のすべてのロケールを <![CDATA[<a href="ui.widget#options:language" target="_blank">options.language</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.widget#options:language" target="_blank">language</a>]]> または <![CDATA[<a href="ui.widget#options:locale" target="_blank">locale</a>]]> オプションのセッターを参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igQRCodeBarcode("changeLocale");
+			 ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>				Optional parameter - if not set it would use the element of the widget as $container.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
     <method name="destroy">
       <description>
         <en>Destroys widget.</en>

@@ -1063,15 +1063,6 @@
 				$("#grid").igTreeGridUpdating("option", "horizontalMoveOnEnter", true);
 			 ]]></codeSamples>
     </option>
-    <option name="inherit" type="bool" defValue="false" inherited="true">
-      <description>
-        <en>Enables/disables feature inheritance for the child layouts in igHierarchicalGrid.</en>
-        <ja>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</ja>
-      </description>
-      <codeSamples><![CDATA[	
-						
-						]]></codeSamples>
-    </option>
 	<option name="locale" type="object" defValue="{}">
       <description>
         <en>
@@ -1423,50 +1414,6 @@
 
 					//Set
 					$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").animationDuration = 400;
-				 ]]></codeSamples>
-        </option>
-        <option name="captionLabel" type="string" defValue="null">
-          <description>
-            <en>Specifies the caption of the dialog. If not set, $.ig.GridUpdating.locale.rowEditDialogCaptionLabel is used.</en>
-            <ja>ダイアログのキャプションを指定します設定されていない場合は、$ig.GridUpdating.locale.rowEditDialogCaptionLabel が使用されます。</ja>
-          </description>
-          <codeSamples><![CDATA[ 
-					<script id="dialogTemplate" type="text/html">
-						<table>
-							<colgroup>
-								<col></col>
-								<col></col>
-							</colgroup>
-							<tbody data-render-tmpl>
-							</tbody>
-						</table>
-					</script>
-					<script id="editorsTemplate" type="text/html">
-						<tr>
-							<td><strong>${headerText}</strong></td>
-							<td><input data-editor-for-${key}="true"/></td>
-						</tr>
-					</script>
-					//Initialize
-
-					$("#grid").igTreeGrid({
-						features: [
-							{
-								name: "Updating",
-								rowEditDialogOptions: {
-										captionLabel: "CaptionLabel",
-										dialogTemplateSelector: "#dialogTemplate",
-										editorsTemplateSelector: "#editorsTemplate"
-								}
-							}
-						]
-					});
-
-					//Get
-					var captionLabel = $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").captionLabel;
-
-					//Set
-					$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").captionLabel = "New Caption Label";
 				 ]]></codeSamples>
         </option>
         <option name="containment" type="enumeration" defValue="owner">

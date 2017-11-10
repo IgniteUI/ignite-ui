@@ -1584,9 +1584,9 @@
 				});
 
 				//Get
-				var enableHoverStyles = $(".selector").igTreeGrid("option", "enableUTCDates");
+				var enableUTCDates = $(".selector").igTreeGrid("option", "enableUTCDates");
         
-        //Set
+				//Set
 				$(".selector").igTreeGrid("option", "enableUTCDates", true);
 			 ]]></codeSamples>
     </option>
@@ -5248,7 +5248,9 @@
         <en>Returns whether the header identified by colKey is multicolumn header(has children).</en>
         <ja>colKey によって識別されるヘッダーが複数列ヘッダーかどうかを返します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+			 var isGroupHeader = $(".selector").igTreeGrid("isGroupHeader", "Name")
+			 ]]></codeSamples>
       <param name="colKey" type="string" optional="false">
         <en>				value of the column key.</en>
         <ja>				列キーの値。</ja>

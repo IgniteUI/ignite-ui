@@ -678,26 +678,6 @@
 				var fromLevel = $(".selector").igTreeGridSorting("option", "fromLevel");
 			 ]]></codeSamples>
     </option>
-    <option name="inherit" type="bool" defValue="false" inherited="true">
-      <description>
-        <en>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</en>
-        <ja>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</ja>
-      </description>
-      <codeSamples><![CDATA[ 
-				// Initialize
-				$(".selector").igHierarchicalGrid({
-					features: [
-						{
-							name: "Sorting",
-							inherit: true
-						}
-					]
-				});
-
-				// Get
-				var inherit = $(".selector").igTreeGridSorting("option", "inherit");
-			 ]]></codeSamples>
-    </option>
 	<option name="locale" type="object" defValue="{}" inherited="true">
       <description>
         <en>
@@ -1412,27 +1392,6 @@
 				// Set
 				$(".selector").igTreeGridSorting("option", "persist", true);
 			 ]]></codeSamples>
-    </option>
-    <option name="sortedColumnTooltip" type="string" defValue="" inherited="true">
-      <description>
-        <en>Custom sorted column tooltip in <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> format.</en>
-        <ja>並べ替えられた列の jQuery テンプレート化形式のカスタム ツールチップ。</ja>
-      </description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    sortedColumnTooltip : "Sorted"
-                }
-            ]
-        });
-
-        //Get
-        var tooltip = $(".selector").igTreeGridSorting("option", "sortedColumnTooltip");
-
-        //Set
-        $(".selector").igTreeGridSorting("option", "sortedColumnTooltip", "Sorted"); ]]></codeSamples>
     </option>
     <option name="sortingDialogContainment" type="string" defValue="owner" inherited="true">
       <description>

@@ -1232,7 +1232,8 @@
         <en>Returns/sets whether a DayView or WeekView displays activity for working and/or non-working hours.<![CDATA[<br/>]]>	workingHoursOnly  Identifies a mode that displays activity for working hours only in a DayView or WeekView.<![CDATA[<br/>]]>	workingHoursAndNonWorkingHours  Identifies a mode that displays activity for both working hours and non-working hours in a DayView or WeekView.</en>
         <ja>DayView または WeekView で稼働時間/非稼働時間にアクティビティを表示するかどうかを返すか、設定します。<![CDATA[<br/>]]>	workingHoursOnly  DayView または WeekView で稼働時間のみにアクティビティを表示するモードを識別します。<![CDATA[<br/>]]>	workingHoursAndNonWorkingHours  DayView または WeekView で稼働時間および非稼働時間の両方にアクティビティを表示するモードを識別します。</ja>
       </description>
-  </option>
+	  <codeSamples><![CDATA[  ]]></codeSamples>
+	</option>
   </options>
   <events>
     <event name="appointmentClicked" cancel="false">
@@ -1736,23 +1737,21 @@
   <methods>
 	<method name="changeGlobalLanguage" inherited="true">
       <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>Changes the widget language to global language. Global language is the value in $.ig.util.language.</en>
+        <ja>ウィジェットの言語をグローバルの言語に変更します。グローバルの言語は $.ig.util.language の値です。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igSchedulerCore("changeGlobalLanguage");
+			 ]]></codeSamples>
     </method>
     <method name="changeGlobalRegional" inherited="true">
       <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>Changes the widget regional settins to global regional settings. Global regional settings are container in $.ig.util.regional.</en>
+        <ja>ウィジェットの地域設定をグローバルの地域設定に変更します。グローバルの地域設定は $.ig.util.regional にあります。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igSchedulerCore("changeGlobalRegional");
+			 ]]></codeSamples>
     </method>
     <method name="changeLocale">
       <description>
