@@ -1,0 +1,226 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ScriptCombiner>
+<LocalizedContent Language="en">
+	<Groups>
+		<LocalizedDescriptionString ID="dvGroup" Value="Data Visualization" />
+		<LocalizedDescriptionString ID="editorsGroup" Value="Editors" />
+		<LocalizedDescriptionString ID="frameworkGroup" Value="Framework" />
+		<LocalizedDescriptionString ID="layoutGroup" Value="Layout" />
+		<LocalizedDescriptionString ID="gridGroup" Value="Grid" />
+		<LocalizedDescriptionString ID="interactionsGroup" Value="Interactions" />
+		<LocalizedDescriptionString ID="pivotGroup" Value="Olap Pivot" />
+		<LocalizedDescriptionString ID="miscGroup" Value="Miscellaneous" />
+	</Groups>
+	<Components>
+		<LocalizedDescriptionString ID="igWidget" Value="Contains util functions that extend the jQuery namespace."/>
+		<LocalizedDescriptionString ID="igSparkline" Value="Component used for displaying line graph that illustrates a single trend."/>
+		<LocalizedDescriptionString ID="igDialog" Value="Component that displays customizable dialog window."/>
+		<LocalizedDescriptionString ID="igEditors" Value="A set of components that allow editing of different types of values."/>
+		<LocalizedDescriptionString ID="igRating" Value="Component that allows rating items from a given range."/>
+		<LocalizedDescriptionString ID="igTree" Value="A graphical control that is used to present a hierarchical view of information."/>
+		<LocalizedDescriptionString ID="igNotifier" Value="Component that offers informative feedback about system state."/>
+		<LocalizedDescriptionString ID="igValidator" Value="Component that offers validation options for variety of page elements."/>
+		<LocalizedDescriptionString ID="igVideoPlayer" Value="Component that displays HTML 5 videos."/>
+		<LocalizedDescriptionString ID="igTemplating" Value="A JavaScript library used to apply a content template to HTML elements."/>
+		<LocalizedDescriptionString ID="gridDescription" Value="Component used for displaying tabular data."/>
+		<LocalizedDescriptionString ID="igGrid" Value="Allows moving columns to change their order."/>
+		<LocalizedDescriptionString ID="igDataSource" Value="Component used for binding to various kinds of data."/>
+		<LocalizedDescriptionString ID="igOlapFlatDataSource" Value="Component used for binding to flat data and transforming it into multi-dimensional data."/>
+		<LocalizedDescriptionString ID="igOlapXmlaDataSource" Value="Component used for binding to a multi-dimensional data from a SSAS server."/>
+		<LocalizedDescriptionString ID="AppendRowsOnDemand" Value="Appends the rows on demand."/>
+		<LocalizedDescriptionString ID="CellMerging" Value="Combines cells with the same values."/>
+		<LocalizedDescriptionString ID="ColumnFixing" Value="Allows pinning the columns on the left/right of the grid."/>
+		<LocalizedDescriptionString ID="FeatureChooser" Value="Provides menu-like interface to grid columns when multiple features are enabled."/>
+		<LocalizedDescriptionString ID="Filtering" Value="Allows filtering the data based on a given criteria."/>
+		<LocalizedDescriptionString ID="GridShared" Value="Grid shared code that contains commonly used widgets for the grid."/>
+		<LocalizedDescriptionString ID="GroupBy" Value="Allows grouping rows of data by common column values."/>
+		<LocalizedDescriptionString ID="Hiding" Value="Allows hiding/showing columns."/>
+		<LocalizedDescriptionString ID="MultiColumnHeaders" Value="Allows header grouping."/>
+		<LocalizedDescriptionString ID="Paging" Value="Allows the grid to render a limited number of rows per page."/>
+		<LocalizedDescriptionString ID="Resizing" Value="Allows resizing of the grid columns."/>
+		<LocalizedDescriptionString ID="Responsive" Value="Allows adoption of the grid size to the devices’ screen."/>
+		<LocalizedDescriptionString ID="Selection" Value="Allows selecting rows or cells in the grid."/>
+		<LocalizedDescriptionString ID="RowSelectors" Value="Renders a row selector column that allows managing row selection."/>
+		<LocalizedDescriptionString ID="Sorting" Value="Allows sorting the column data in ascending or descending order."/>
+		<LocalizedDescriptionString ID="Summaries" Value="Allows showing summary data for each column."/>
+		<LocalizedDescriptionString ID="Tooltips" Value="Allows showing tooltips for grid cells."/>
+		<LocalizedDescriptionString ID="Updating" Value="Allows editing, deleting and adding records in the grid."/>
+		<LocalizedDescriptionString ID="igHierarchicalGrid" Value="Component used for displaying hierarchical tabular data."/>
+		<LocalizedDescriptionString ID="igTreeGrid" Value="Component used for displaying hierarchical tabular data in a tree like structure."/>	
+		<LocalizedDescriptionString ID="igPivotDataSelector" Value="Component that enables users to select data slices when data is being visualized in a PivotGrid."/>
+		<LocalizedDescriptionString ID="igPivotGrid" Value="Component used for displaying data in a pivot table."/>
+		<LocalizedDescriptionString ID="igPivotShared" Value="Shared Pivot Grid code."/>
+		<LocalizedDescriptionString ID="igPivotView" Value="Component that combines a Pivot Grid and a Pivot Data Selector separated with a splitter."/>
+		<LocalizedDescriptionString ID="igScroll" Value="Component that enables support for custom fluid scrolling functionality on all devices."/>
+		<LocalizedDescriptionString ID="igUpload" Value="Component for uploading files for ASP.NET and ASP.NET MVC."/>
+		<LocalizedDescriptionString ID="igCombo" Value="Combo box that offers auto-complete, auto-suggest, and rich editing capabilities."/>
+		<LocalizedDescriptionString ID="igQRCodeBarcode" Value="The QRCodeBarcode control generates QR (Quick Response) barcode images."/>
+		<LocalizedDescriptionString ID="igSplitButton" Value="Drop down button that provides a default and secondary action/commands."/>
+		<LocalizedDescriptionString ID="igColorPicker" Value="Component that provides color selection from a grid layout."/>
+		<LocalizedDescriptionString ID="igColorPickerSplitButton" Value="Drop down button which default action is to select a color and the secondary action is to open the igColorPicker."/>
+		<LocalizedDescriptionString ID="igLayoutManager" Value="Component that enables easily applying different layouts to a page."/>
+		<LocalizedDescriptionString ID="igTileManager" Value="The TileManager is a layout control for rendering and arranging data into tiles."/>
+		<LocalizedDescriptionString ID="igSplitter" Value="Component that divides the space into two panels, separated by a splitter bar to allow resizing."/>
+		<LocalizedDescriptionString ID="igToolbar" Value="Component that groups buttons visually together into a single toolbar."/>
+		<LocalizedDescriptionString ID="igToolbarButton" Value="Component that defines a button and manages its state."/>
+		<LocalizedDescriptionString ID="igExcel" Value="The Excel Library is used to create, load and modify Excel workbooks through an object model."/>
+		<LocalizedDescriptionString ID="Functions" Value="Provides the custom functions used to solve formulas in the Excel library."/>
+		<LocalizedDescriptionString ID="LoadSaveXls" Value="Allows the Excel library to load and save .xls files - the Excel 97- Excel 2003 Binary file format (BIFF8)."/>
+		<LocalizedDescriptionString ID="LoadSaveXlt" Value="Allows the Excel library to load and save .xlt files - the Excel 97- Excel 2003 Binary file format (BIFF8) for an Excel template."/>
+		<LocalizedDescriptionString ID="LoadSaveXlsx" Value="Allows the Excel library to load and save .xlsx files - the default Office Excel 2007 (and later) XML-based file format."/>
+		<LocalizedDescriptionString ID="LoadSaveXlsm" Value="Allows the Excel library to load and save .xlsm files - the Office Excel 2007 (and later) XML-based and macro-enabled file format."/>
+		<LocalizedDescriptionString ID="LoadSaveXltx" Value="Allows the Excel library to load and save .xltx files - the Office Excel 2007 (and later) XML-based file format for an Excel template."/>
+		<LocalizedDescriptionString ID="LoadSaveXltm" Value="Allows the Excel library to load and save .xltm files - the Office Excel 2007 (and later) XML-based and macro-enabled file format for an Excel template."/>
+		<LocalizedDescriptionString ID="igSpreadsheet" Value="Component used to visualize and modify worksheets of a Workbook from the Excel library."/>
+		<LocalizedDescriptionString ID="igGridExcelExporter" Value="Component that allows instant exporting of the igGrid, igHierarchicalGrid or igTreeGrid data into an Excel Worksheet"/>
+		<LocalizedDescriptionString ID="igCategoryChart" Value="Component that renders categorized data into a canvas on the page."/>
+		<LocalizedDescriptionString ID="igDataChart" Value="Component that provides extremely rich functionality to create and render various types of charts in an HTML 5 canvas"/>
+		<LocalizedDescriptionString ID="igPieChart" Value="Component to create a pie chart with features like tooltips, legends, managing slices."/>
+		<LocalizedDescriptionString ID="Financial" Value="Contains the financial series for the igDataChart."/>
+		<LocalizedDescriptionString ID="igDoughnutChart" Value="Component to create a doughnut chart that displays multiple sets of data around a common center."/>
+		<LocalizedDescriptionString ID="igFunnelChart" Value="Component to create a funnel chart that displays values associated with different categories in a conic shape."/>
+		<LocalizedDescriptionString ID="igLinearGauge" Value="Component that visualizes data in the form of a linear gauge enriched with scales, tick marks and needles."/>
+		<LocalizedDescriptionString ID="igRadialGauge" Value="Component that visualizes data in the form of a circular gauge enriched with scales, tick marks and needles."/>
+		<LocalizedDescriptionString ID="igRadialMenu" Value="Component that visualizes a context menu presenting its items in a circular arrangement around a center button."/>
+		<LocalizedDescriptionString ID="igBulletGraph" Value="Component that visualizes data in the form of a linear bullet graph, enriched with scale and tick marks to represent progress."/>
+		<LocalizedDescriptionString ID="igHtmlEditor" Value="Component to provide a text editor for creating and formatting online content though standard HTML editing capabilities."/>
+		<LocalizedDescriptionString ID="theme" Value="Stylesheet containing the style rules for the corresponding theme."/>
+		<LocalizedDescriptionString ID="regional" Value="This component contains regional settings."/>
+		<LocalizedDescriptionString ID="igUtil" Value="Contains util functions that extend the jQuery namespace."/>
+		<LocalizedDescriptionString ID="igShared" Value="Containes shared localization resources."/>
+		<LocalizedDescriptionString ID="igReportViewer" Value="This component is designed to render NetAdvantage Reporting Reports within web applications."/>
+		<LocalizedDescriptionString ID="igPopover" Value="The igPopover control displays contextual information over elements in a user interface."/>
+		<LocalizedDescriptionString ID="igChartLegend" Value="The igChartLegend displays the name of a series or its elements represented in chart plot area."/>
+		<LocalizedDescriptionString ID="Annotation" Value="Component that provides displaying annotations over the chart like tooltips, highlight layers, crosshair, etc."/>
+		<LocalizedDescriptionString ID="ExtendedFinancial" Value="Contains the extended financial indicators for the Finance type chart series."/>
+		<LocalizedDescriptionString ID="Polar" Value="Contains the polar series for the igDataChart."/>
+		<LocalizedDescriptionString ID="Radial" Value="Contains the radial series to display category data evenly across a full circle."/>
+		<LocalizedDescriptionString ID="RangeCategory" Value="Contains the range category series, used to depict the spread between two values."/>
+		<LocalizedDescriptionString ID="Scatter" Value="Contains the scatter series used to depict individual points in orthogonal (Cartesian) coordinate system."/>
+		<LocalizedDescriptionString ID="Shape" Value="Contains the shape series used to depict areas in orthogonal (Cartesian) coordinate system."/>
+		<LocalizedDescriptionString ID="Category" Value="Contains the category series that allow data for separate distinct category axis values to be plotted."/>
+		<LocalizedDescriptionString ID="Stacked" Value="Containes the stacked series used to visualize categorized data in stacked segments."/>
+		<LocalizedDescriptionString ID="VerticalCategory" Value="Contains the column series that vsualizes categorized data with vertical columns."/>
+		<LocalizedDescriptionString ID="igDateTimeAxis" Value="Allows for configuring DateTimeAxis."/>
+		<LocalizedDescriptionString ID="igTimeXAxis" Value="Allows for configuring TimeXAxis."/>
+		<LocalizedDescriptionString ID="igOverviewPlusDetailPane" Value="Component that display an OverviewPlusDetailPane over the igDataChart plot area."/>
+		<LocalizedDescriptionString ID="igZoombar" Value="The igZoombar control provides zooming functionality to range-based controls."/>
+		<LocalizedDescriptionString ID="igMap" Value="The igMap visualize various kinds of maps based on the HTML5 canvas element and performs all rendering on the client-side."/>
+		<LocalizedDescriptionString ID="VisualData" Value="Enables visual data exporting for automated testing."/>
+		<LocalizedDescriptionString ID="Interactivity" Value="Provides support for user interaction such as panning, zooming, dragging, etc."/>
+		<LocalizedDescriptionString ID="igScheduler" Value="Component that provides scheduling solution for presenting and managing time periods and associated activities."/>
+	</Components>
+</LocalizedContent>
+<LocalizedContent Language="ja">
+	<Groups>
+		<LocalizedDescriptionString ID="dvGroup" Value="Data Visualization" />
+		<LocalizedDescriptionString ID="editorsGroup" Value="Editors" />
+		<LocalizedDescriptionString ID="frameworkGroup" Value="Framework" />
+		<LocalizedDescriptionString ID="layoutGroup" Value="Layout" />
+		<LocalizedDescriptionString ID="gridGroup" Value="Grid" />
+		<LocalizedDescriptionString ID="interactionsGroup" Value="Interactions" />
+		<LocalizedDescriptionString ID="pivotGroup" Value="Olap Pivot" />
+		<LocalizedDescriptionString ID="miscGroup" Value="Miscellaneous" />
+	</Groups>
+	<Components>
+		<LocalizedDescriptionString ID="igWidget" Value="Contains util functions that extend the jQuery namespace."/>
+		<LocalizedDescriptionString ID="igSparkline" Value="Component used for displaying line graph that illustrates a single trend."/>
+		<LocalizedDescriptionString ID="igDialog" Value="Component that displays customizable dialog window."/>
+		<LocalizedDescriptionString ID="igEditors" Value="A set of components that allow editing of different types of values."/>
+		<LocalizedDescriptionString ID="igRating" Value="Component that allows rating items from a given range."/>
+		<LocalizedDescriptionString ID="igTree" Value="A graphical control that is used to present a hierarchical view of information."/>
+		<LocalizedDescriptionString ID="igNotifier" Value="Component that offers informative feedback about system state."/>
+		<LocalizedDescriptionString ID="igValidator" Value="Component that offers validation options for variety of page elements."/>
+		<LocalizedDescriptionString ID="igVideoPlayer" Value="Component that displays HTML 5 videos."/>
+		<LocalizedDescriptionString ID="igTemplating" Value="A JavaScript library used to apply a content template to HTML elements."/>
+		<LocalizedDescriptionString ID="gridDescription" Value="Component used for displaying tabular data."/>
+		<LocalizedDescriptionString ID="igGrid" Value="Allows moving columns to change their order."/>
+		<LocalizedDescriptionString ID="igDataSource" Value="Component used for binding to various kinds of data."/>
+		<LocalizedDescriptionString ID="igOlapFlatDataSource" Value="Component used for binding to flat data and transforming it into multi-dimensional data."/>
+		<LocalizedDescriptionString ID="igOlapXmlaDataSource" Value="Component used for binding to a multi-dimensional data from a SSAS server."/>
+		<LocalizedDescriptionString ID="AppendRowsOnDemand" Value="Appends the rows on demand."/>
+		<LocalizedDescriptionString ID="CellMerging" Value="Combines cells with the same values."/>
+		<LocalizedDescriptionString ID="ColumnFixing" Value="Allows pinning the columns on the left/right of the grid."/>
+		<LocalizedDescriptionString ID="FeatureChooser" Value="Provides menu-like interface to grid columns when multiple features are enabled."/>
+		<LocalizedDescriptionString ID="Filtering" Value="Allows filtering the data based on a given criteria."/>
+		<LocalizedDescriptionString ID="GridShared" Value="Grid shared code that contains commonly used widgets for the grid."/>
+		<LocalizedDescriptionString ID="GroupBy" Value="Allows grouping rows of data by common column values."/>
+		<LocalizedDescriptionString ID="Hiding" Value="Allows hiding/showing columns."/>
+		<LocalizedDescriptionString ID="MultiColumnHeaders" Value="Allows header grouping."/>
+		<LocalizedDescriptionString ID="Paging" Value="Allows the grid to render a limited number of rows per page."/>
+		<LocalizedDescriptionString ID="Resizing" Value="Allows resizing of the grid columns."/>
+		<LocalizedDescriptionString ID="Responsive" Value="Allows adoption of the grid size to the devices’ screen."/>
+		<LocalizedDescriptionString ID="Selection" Value="Allows selecting rows or cells in the grid."/>
+		<LocalizedDescriptionString ID="RowSelectors" Value="Renders a row selector column that allows managing row selection."/>
+		<LocalizedDescriptionString ID="Sorting" Value="Allows sorting the column data in ascending or descending order."/>
+		<LocalizedDescriptionString ID="Summaries" Value="Allows showing summary data for each column."/>
+		<LocalizedDescriptionString ID="Tooltips" Value="Allows showing tooltips for grid cells."/>
+		<LocalizedDescriptionString ID="Updating" Value="Allows editing, deleting and adding records in the grid."/>
+		<LocalizedDescriptionString ID="igHierarchicalGrid" Value="Component used for displaying hierarchical tabular data."/>
+		<LocalizedDescriptionString ID="igTreeGrid" Value="Component used for displaying hierarchical tabular data in a tree like structure."/>
+		<LocalizedDescriptionString ID="igPivotDataSelector" Value="Component that enables users to select data slices when data is being visualized in a PivotGrid."/>
+		<LocalizedDescriptionString ID="igPivotGrid" Value="Component used for displaying data in a pivot table."/>
+		<LocalizedDescriptionString ID="igPivotShared" Value="Shared Pivot Grid code."/>
+		<LocalizedDescriptionString ID="igPivotView" Value="Component that combines a Pivot Grid and a Pivot Data Selector separated with a splitter."/>
+		<LocalizedDescriptionString ID="igScroll" Value="Component that enables support for custom fluid scrolling functionality on all devices."/>
+		<LocalizedDescriptionString ID="igUpload" Value="Component for uploading files for ASP.NET and ASP.NET MVC."/>
+		<LocalizedDescriptionString ID="igCombo" Value="Combo box that offers auto-complete, auto-suggest, and rich editing capabilities."/>
+		<LocalizedDescriptionString ID="igQRCodeBarcode" Value="The QRCodeBarcode control generates QR (Quick Response) barcode images."/>
+		<LocalizedDescriptionString ID="igSplitButton" Value="Drop down button that provides a default and secondary action/commands."/>
+		<LocalizedDescriptionString ID="igColorPicker" Value="Component that provides color selection from a grid layout."/>
+		<LocalizedDescriptionString ID="igColorPickerSplitButton" Value="Drop down button which default action is to select a color and the secondary action is to open the igColorPicker."/>
+		<LocalizedDescriptionString ID="igLayoutManager" Value="Component that enables easily applying different layouts to a page."/>
+		<LocalizedDescriptionString ID="igTileManager" Value="The TileManager is a layout control for rendering and arranging data into tiles."/>
+		<LocalizedDescriptionString ID="igSplitter" Value="Component that divides the space into two panels, separated by a splitter bar to allow resizing."/>
+		<LocalizedDescriptionString ID="igToolbar" Value="Component that groups buttons visually together into a single toolbar."/>
+		<LocalizedDescriptionString ID="igToolbarButton" Value="Component that defines a button and manages its state."/>
+		<LocalizedDescriptionString ID="igExcel" Value="The Excel Library is used to create, load and modify Excel workbooks through an object model."/>
+		<LocalizedDescriptionString ID="Functions" Value="Provides the custom functions used to solve formulas in the Excel library."/>
+		<LocalizedDescriptionString ID="LoadSaveXls" Value="Allows the Excel library to load and save .xls files - the Excel 97- Excel 2003 Binary file format (BIFF8)."/>
+		<LocalizedDescriptionString ID="LoadSaveXlt" Value="Allows the Excel library to load and save .xlt files - the Excel 97- Excel 2003 Binary file format (BIFF8) for an Excel template."/>
+		<LocalizedDescriptionString ID="LoadSaveXlsx" Value="Allows the Excel library to load and save .xlsx files - the default Office Excel 2007 (and later) XML-based file format."/>
+		<LocalizedDescriptionString ID="LoadSaveXlsm" Value="Allows the Excel library to load and save .xlsm files - the Office Excel 2007 (and later) XML-based and macro-enabled file format."/>
+		<LocalizedDescriptionString ID="LoadSaveXltx" Value="Allows the Excel library to load and save .xltx files - the Office Excel 2007 (and later) XML-based file format for an Excel template."/>
+		<LocalizedDescriptionString ID="LoadSaveXltm" Value="Allows the Excel library to load and save .xltm files - the Office Excel 2007 (and later) XML-based and macro-enabled file format for an Excel template."/>
+		<LocalizedDescriptionString ID="igSpreadsheet" Value="Component used to visualize and modify worksheets of a Workbook from the Excel library."/>
+		<LocalizedDescriptionString ID="igGridExcelExporter" Value="Component that allows instant exporting of the igGrid, igHierarchicalGrid or igTreeGrid data into an Excel Worksheet"/>
+		<LocalizedDescriptionString ID="igCategoryChart" Value="Component that renders categorized data into a canvas on the page."/>
+		<LocalizedDescriptionString ID="igDataChart" Value="Component that provides extremely rich functionality to create and render various types of charts in an HTML 5 canvas"/>
+		<LocalizedDescriptionString ID="igPieChart" Value="Component to create a pie chart with features like tooltips, legends, managing slices."/>
+		<LocalizedDescriptionString ID="Financial" Value="Contains the financial series for the igDataChart."/>
+		<LocalizedDescriptionString ID="igDoughnutChart" Value="Component to create a doughnut chart that displays multiple sets of data around a common center."/>
+		<LocalizedDescriptionString ID="igFunnelChart" Value="Component to create a funnel chart that displays values associated with different categories in a conic shape."/>
+		<LocalizedDescriptionString ID="igLinearGauge" Value="Component that visualizes data in the form of a linear gauge enriched with scales, tick marks and needles."/>
+		<LocalizedDescriptionString ID="igRadialGauge" Value="Component that visualizes data in the form of a circular gauge enriched with scales, tick marks and needles."/>
+		<LocalizedDescriptionString ID="igRadialMenu" Value="Component that visualizes a context menu presenting its items in a circular arrangement around a center button."/>
+		<LocalizedDescriptionString ID="igBulletGraph" Value="Component that visualizes data in the form of a linear bullet graph, enriched with scale and tick marks to represent progress."/>
+		<LocalizedDescriptionString ID="igHtmlEditor" Value="Component to provide a text editor for creating and formatting online content though standard HTML editing capabilities."/>
+		<LocalizedDescriptionString ID="theme" Value="Stylesheet containing the style rules for the corresponding theme."/>
+		<LocalizedDescriptionString ID="regional" Value="This component contains regional settings."/>
+		<LocalizedDescriptionString ID="igUtil" Value="Contains util functions that extend the jQuery namespace."/>
+		<LocalizedDescriptionString ID="igShared" Value="Containes shared localization resources."/>
+		<LocalizedDescriptionString ID="igReportViewer" Value="This component is designed to render NetAdvantage Reporting Reports within web applications."/>
+		<LocalizedDescriptionString ID="igPopover" Value="The igPopover control displays contextual information over elements in a user interface."/>
+		<LocalizedDescriptionString ID="igChartLegend" Value="The igChartLegend displays the name of a series or its elements represented in chart plot area."/>
+		<LocalizedDescriptionString ID="Annotation" Value="Component that provides displaying annotations over the chart like tooltips, highlight layers, crosshair, etc."/>
+		<LocalizedDescriptionString ID="ExtendedFinancial" Value="Contains the extended financial indicators for the Finance type chart series."/>
+		<LocalizedDescriptionString ID="Polar" Value="Contains the polar series for the igDataChart."/>
+		<LocalizedDescriptionString ID="Radial" Value="Contains the radial series to display category data evenly across a full circle."/>
+		<LocalizedDescriptionString ID="RangeCategory" Value="Contains the range category series, used to depict the spread between two values."/>
+		<LocalizedDescriptionString ID="Scatter" Value="Contains the scatter series used to depict individual points in orthogonal (Cartesian) coordinate system."/>
+		<LocalizedDescriptionString ID="Shape" Value="Contains the shape series used to depict areas in orthogonal (Cartesian) coordinate system."/>
+		<LocalizedDescriptionString ID="Category" Value="Contains the category series that allow data for separate distinct category axis values to be plotted."/>
+		<LocalizedDescriptionString ID="Stacked" Value="Containes the stacked series used to visualize categorized data in stacked segments."/>
+		<LocalizedDescriptionString ID="VerticalCategory" Value="Contains the column series that vsualizes categorized data with vertical columns."/>
+		<LocalizedDescriptionString ID="igDateTimeAxis" Value="Allows for configuring DateTimeAxis."/>
+		<LocalizedDescriptionString ID="igTimeXAxis" Value="Allows for configuring TimeXAxis."/>
+		<LocalizedDescriptionString ID="igOverviewPlusDetailPane" Value="Component that display an OverviewPlusDetailPane over the igDataChart plot area."/>
+		<LocalizedDescriptionString ID="igZoombar" Value="The igZoombar control provides zooming functionality to range-based controls."/>
+		<LocalizedDescriptionString ID="igMap" Value="The igMap visualize various kinds of maps based on the HTML5 canvas element and performs all rendering on the client-side."/>
+		<LocalizedDescriptionString ID="VisualData" Value="Enables visual data exporting for automated testing."/>
+		<LocalizedDescriptionString ID="Interactivity" Value="Provides support for user interaction such as panning, zooming, dragging, etc."/>
+		<LocalizedDescriptionString ID="igScheduler" Value="Component that provides scheduling solution for presenting and managing time periods and associated activities."/>
+	</Components>
+</LocalizedContent>
+</ScriptCombiner>
+

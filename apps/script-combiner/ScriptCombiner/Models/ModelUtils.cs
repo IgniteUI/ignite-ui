@@ -1,4 +1,5 @@
 ﻿#region using
+using Infragistics.ScriptCombiner.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,8 +12,11 @@ namespace Infragistics.ScriptCombiner.Models
 	// static utility/help methods related to changing properies of ScriptCombinerModel
 	internal class ModelUtils
 	{
+		private static Config config = new Config();
+		private static DescriptionsRespository descriptionsRepository = new DescriptionsRespository(new ResourceStrings(config).Culture, new FileSystemHelper(config));
+
 		#region InitGroupsMap
-		internal static bool InitGroupsMap(string loader, ScriptCombinerModel model, Dictionary<string, string> groupsMap)
+		internal static bool InitGroupsMap(string loader, ScriptCombinerModel model, Dictionary<string, string> groupsMap,string lang)
 		{
 			model.Groups = new Dictionary<string, Dictionary<string, Widget>>();
 			int iLen = ScriptCombinerModel.GROUPS_CONTAINER.Length;
@@ -38,7 +42,8 @@ namespace Infragistics.ScriptCombiner.Models
 				iEnd = items[i].IndexOf('\'', iStart + 2);
 				if (iEnd > iStart)
 				{
-					string value = items[i].Substring(iStart + 1, iEnd - iStart - 1);
+					//string value = items[i].Substring(iStart + 1, iEnd - iStart - 1);
+					string value = descriptionsRepository.GetLocalizedGroupDescription(key, lang);
 					groupsMap.Add(key, value);
 					model.Groups.Add(value, new Dictionary<string, Widget>());
 					model.LastGroupName = value;
@@ -222,27 +227,13 @@ namespace Infragistics.ScriptCombiner.Models
 		#endregion //InitDescriptions
 
 		#region GetDescription
-		internal static string GetDescription(string item, Dictionary<string, string> descriptions)
+		internal static string GetDescription(string item, string lang)
 		{
-			int descStart;
-			descStart = item.IndexOf("description:");
-			if (descStart > 1)
-				descStart = item.IndexOf(ScriptCombinerModel.DESCRIPTIONS_CONTAINER + ".", descStart + 11);
-			if (descStart < 12)
-				return "";
-			descStart += ScriptCombinerModel.DESCRIPTIONS_CONTAINER.Length + 1;
-			int descEnd = descStart;
-			while (++descEnd < item.Length)
-			{
-				if (!char.IsLetter(item[descEnd]))
-				{
-					item = item.Substring(descStart, descEnd - descStart);
-					if (descriptions.ContainsKey(item))
-						return descriptions[item];
-				}
-			}
-			return "";
+			var desc = descriptionsRepository.GetLocalizedDescription(item, lang);
+			return desc;
 		}
 		#endregion //GetDescription
+
+		protected DescriptionsRespository DescriptionsRepository { get; set; }
 	}
 }

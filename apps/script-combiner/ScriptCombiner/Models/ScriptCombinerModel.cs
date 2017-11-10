@@ -408,10 +408,10 @@ namespace Infragistics.ScriptCombiner.Models
 			this._userTheme = this.Theme;
 			this._userThemeContent = this.ThemeContent;
 			this._groupsMap = new Dictionary<string, string>();
-			if (!ModelUtils.InitGroupsMap(loader, this, this._groupsMap))
+			if (!ModelUtils.InitGroupsMap(loader, this, this._groupsMap, this.Locale))
 				return null;
-			this._descriptions = new Dictionary<string, string>();
-			ModelUtils.InitDescriptions(loader, this._descriptions);
+			//this._descriptions = new Dictionary<string, string>();
+			//ModelUtils.InitDescriptions(loader, this._descriptions);
 			this._zipFileName = Utils.GetOutputFileName(loader, this.IsMobile, this.UserVersion);
 			if (Utils.IsUnderscoreInFileName())
 				this._zipFileName = this._zipFileName.Replace('.', '_');
@@ -444,7 +444,7 @@ namespace Infragistics.ScriptCombiner.Models
 					widget = widgets[name];
 				else
 					widget = new Widget();
-				widget.Description = ModelUtils.GetDescription(item, this._descriptions);
+				widget.Description = ModelUtils.GetDescription(name, this.Locale);
 				widget.Hidden = item.IndexOf("internal: true") > 0 || item.IndexOf("internal:true") > 0;
 				widget.Index = i;
 				// check if widget was selected by user
