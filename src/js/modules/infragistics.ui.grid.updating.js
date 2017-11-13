@@ -5375,11 +5375,13 @@
 		},
 		_recOrPropFound: function (rowId, colKey) {
 			var pendingTransactions = this.grid.dataSource.pendingTransactions(),
-				rec, i = pendingTransactions.length, found;
+				rec, i = pendingTransactions.length, found,
+				hasUnboundValue;
 			rec = this.grid.dataSource.findRecordByKey(rowId);
 			found = !!rec;
 			if (colKey) {
-				found = found && rec.hasOwnProperty(colKey);
+				hasUnboundValue = this.grid._unboundValues && this.grid._unboundValues.hasOwnProperty(colKey);
+				found = found && (rec.hasOwnProperty(colKey) || hasUnboundValue);
 			}
 			if (!found) {
 				while (--i >= 0) {
