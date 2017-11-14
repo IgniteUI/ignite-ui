@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igUpload" version="17.2.20172.23">
+<widget name="ui.igUpload" version="17.2.20172.70">
   <overview>
     <en>
       <description><![CDATA[
@@ -817,6 +817,24 @@
 				$(".selector").igUpload("option", "labelUploadButton", "Choose File");
 			 ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igUpload({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igUpload("option", "language");
+
+				// Set
+				$(".selector").igUpload("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
 	<option name="locale" type="object" defValue="{}">
       <description>
         <en>
@@ -1601,6 +1619,24 @@
 
 				//Set
 				$(".selector").igUpload("option", "progressUrl", "IGUploadStatusHandler.ashx");
+			 ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igUpload({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igUpload("option", "regional");
+				// Set
+				$(".selector").igUpload("option", "regional", "ja");
 			 ]]></codeSamples>
     </option>
     <option name="showFileExtensionIcon" type="bool" defValue="true">
@@ -2809,15 +2845,32 @@
         <ja>				キャンセルする必要があるフォームの ID。</ja>
       </param>
     </method>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>Changes the widget language to global language. Global language is the value in $.ig.util.language.</en>
+        <ja>ウィジェットの言語をグローバルの言語に変更します。グローバルの言語は $.ig.util.language の値です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igUpload("changeGlobalLanguage");
+			 ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>Changes the widget regional settins to global regional settings. Global regional settings are container in $.ig.util.regional.</en>
+        <ja>ウィジェットの地域設定をグローバルの地域設定に変更します。グローバルの地域設定は $.ig.util.regional にあります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igUpload("changeGlobalRegional");
+			 ]]></codeSamples>
+    </method>
 	<method name="changeLocale">
       <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.igupload#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.igupload#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.igupload#options:locale" target="_blank">locale</a>]]> option setter.</en>
+        <ja>ウィジェット要素のすべてのロケールを <![CDATA[<a href="ui.igupload#options:language" target="_blank">options.language</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.igupload#options:language" target="_blank">language</a>]]> または <![CDATA[<a href="ui.igupload#options:locale" target="_blank">locale</a>]]> オプションのセッターを参照してください。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igUpload("changeLocale");
+			 ]]></codeSamples>
     </method>
     <method name="clearAll">
       <description>

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igLinearGauge" version="17.2.20172.23">
+<widget name="ui.igLinearGauge" version="17.2.20172.70">
   <overview>
     <en>
       <description><![CDATA[
@@ -132,6 +132,7 @@
     <dependency>infragistics.dv_geometry.js</dependency>
     <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.lineargauge.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
   </dependencies>
   <options>
     <option name="backingBrush" type="string" defValue="null">
@@ -417,6 +418,42 @@ var labelsPreTerminal = $(".selector").igLinearGauge("option", "labelsPreTermina
 // Set
 $(".selector").igLinearGauge("option", "labelsPreTerminal", 5000);
       ]]></codeSamples>
+    </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igLinearGauge({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igLinearGauge("option", "language");
+
+				// Set
+				$(".selector").igLinearGauge("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igLinearGauge({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igLinearGauge("option", "locale");
+
+				// Set
+				$(".selector").igLinearGauge("option", "locale", {});
+			 ]]></codeSamples>
     </option>
     <option name="maximumValue" type="number" defValue="100">
       <description>
@@ -1264,6 +1301,24 @@ var rangeToolTipTemplate = $(".selector").igLinearGauge("option", "rangeToolTipT
 $(".selector").igLinearGauge("option", "rangeToolTipTemplate", "myRangeToolTipTemplateScript");
       ]]></codeSamples>
     </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igLinearGauge({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igLinearGauge("option", "regional");
+				// Set
+				$(".selector").igLinearGauge("option", "regional", "ja");
+			 ]]></codeSamples>
+    </option>
     <option name="scaleBrush" type="string" defValue="null">
       <description>
         <en>Gets or sets the brush to use to fill the scale of the linear gauge.</en>
@@ -1759,6 +1814,39 @@ $(".selector").igLinearGauge({
       <param name="value" type="object" optional="false">
         <en>				The range object to be added.</en>
         <ja>				追加する範囲オブジェクト。</ja>
+      </param>
+    </method>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>Changes the widget language to global language. Global language is the value in $.ig.util.language.</en>
+        <ja>ウィジェットの言語をグローバルの言語に変更します。グローバルの言語は $.ig.util.language の値です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igLinearGauge("changeGlobalLanguage");
+			 ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>Changes the widget regional settins to global regional settings. Global regional settings are container in $.ig.util.regional.</en>
+        <ja>ウィジェットの地域設定をグローバルの地域設定に変更します。グローバルの地域設定は $.ig.util.regional にあります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igLinearGauge("changeGlobalRegional");
+			 ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.widget#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.widget#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.widget#options:locale" target="_blank">locale</a>]]> option setter.</en>
+        <ja>ウィジェット要素のすべてのロケールを <![CDATA[<a href="ui.widget#options:language" target="_blank">options.language</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.widget#options:language" target="_blank">language</a>]]> または <![CDATA[<a href="ui.widget#options:locale" target="_blank">locale</a>]]> オプションのセッターを参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igLinearGauge("changeLocale");
+			 ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>				Optional parameter - if not set it would use the element of the widget as $container.</en>
+        <ja>
+          <br />
+        </ja>
       </param>
     </method>
     <method name="destroy">

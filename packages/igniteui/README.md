@@ -3,7 +3,7 @@ IgniteUI build [![Build Status](http://tfs.infragistics.local:8080/tfs/Engineeri
 
 How to get started?
 --------------------------------------
-0. Get Latest of Source/ClientUI, Tests/Dev and Builds/JavaScript folders. Eventually this can be done automatically, but the build procedure is already doing this.
+0. Clone the ignite-ui repository.
 1. Install NodeJS (http://nodejs.org/).
 2. Install Java (https://java.com/en/download/manual.jsp).
 3. Install Git and use it as CLI. You can also use Windows PowerShell. It's seems Git (http://git-scm.com/downloads) is easier solution in our case, cause there is context menu and "Git bash here" command.

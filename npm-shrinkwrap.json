@@ -5,18 +5,13 @@
   "requires": true,
   "dependencies": {
     "@infragistics/ignite-ui-xplatform": {
-      "version": "17.2.28",
-      "resolved": "http://proget.infragistics.local:81/npm/IgniteUI/@infragistics/ignite-ui-xplatform/-/ignite-ui-xplatform-17.2.28.tgz",
-      "integrity": "sha1-4EorVHdQf+BVzZUDg1xpIl7CfW4=",
+      "version": "17.2.70",
+      "resolved": "http://proget.infragistics.local:81/npm/IgniteUI/@infragistics/ignite-ui-xplatform/-/ignite-ui-xplatform-17.2.70.tgz",
+      "integrity": "sha1-sNzeV41yflAQA7lU9IEqXAfRSmk=",
       "requires": {
         "jquery": "3.2.1",
         "jquery-ui": "1.12.1"
       }
-    },
-    "@types/ignite-ui": {
-      "version": "0.0.5",
-      "resolved": "https://registry.npmjs.org/@types/ignite-ui/-/ignite-ui-0.0.5.tgz",
-      "integrity": "sha512-ex6T0wYOBT/ycCRmMUgiw08qnb2AHpFZDnrhcopsfO7IkLLm+gVEwHvxBKdO/f+1XXI5qEDA2uvknDF7GVB2tA=="
     },
     "abbrev": {
       "version": "1.1.0",

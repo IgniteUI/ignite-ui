@@ -297,7 +297,7 @@
 
                 //Set
                 $(".selector").%%WidgetName%%("option", "locale", { headerUnfixButtonText : "Click to unfix this column"});
-				 ```
+				```
                 */
 		        headerUnfixButtonText: undefined,
 		        /* type="string" Text of the feature chooser button for fixing a currently unfixed column.
@@ -581,6 +581,12 @@
 			this._isFunctionsOverriden = false;
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		_unfixColumnInternal: function (colKey, target, after) {
 			var noCancel, res = { error: true }, grid = this.grid,
 				isGroupHeader = this.isGroupHeader(colKey);
@@ -807,6 +813,12 @@
 		},
 		/* change locale */
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.iggridcolumnfixing#options:language)
+			Note that this method is for rare scenarios, see [language](ui.iggridcolumnfixing#options:language) or [locale](ui.iggridcolumnfixing#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			var fc = this.grid.element.data("igGridFeatureChooser"),
 				$container = this.grid.container(), self = this;
 			if (fc && this.renderInFeatureChooser) {
@@ -2848,10 +2860,6 @@
 					/*width:  scW + 'px', */
 					left: 0
 				});
-				/* M.H. 11 Apr 2016 Fix for bug 216610: It is not possible to scroll using the swipe action on iPad when there are fixed columns */
-				if ($.ig.util.isTouchDevice() && this.element.igScroll !== undefined) {
-					$hScrollerContainer.width(scW);
-				}
 				/* M.H. 21 Feb 2013 Fix for bug #133521: When you fix and unfix a column the width of the columns changes and scrolling the grid to the right misaligns it. */
 				grid._hscrollbarinner().css({
 					width: (grid._hasVerticalScrollbar && grid.options.fixedHeaders && fdirLeft ?

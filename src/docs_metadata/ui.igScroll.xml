@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igScroll" version="17.2.20172.23">
+<widget name="ui.igScroll" version="17.2.20172.70">
   <overview>
     <en>
       <description><![CDATA[ 
@@ -268,6 +268,42 @@
 				$(".selector").igScroll("option", "inertiaStep", 2);
 			 ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igScroll({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igScroll("option", "language");
+
+				// Set
+				$(".selector").igScroll("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igScroll({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igScroll("option", "locale");
+
+				// Set
+				$(".selector").igScroll("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
     <option name="modifyDOM" type="bool" defValue="true">
       <description>
         <en>Sets or gets if igScroll can modify the DOM when it is initialized on certain element so that the content can be scrollable.</en>
@@ -281,6 +317,24 @@
 
 				//Get
 				var modifyDOM = $(".selector").igScroll("option", "modifyDOM");
+			 ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igScroll("option", "regional");
+				// Set
+				$(".selector").igScroll("option", "regional", "ja");
 			 ]]></codeSamples>
     </option>
     <option name="scrollbarH" type="string" defValue="null">
@@ -1409,15 +1463,34 @@
     </class>
   </classes>
   <methods>
+    <method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>Changes the widget language to global language. Global language is the value in $.ig.util.language.</en>
+        <ja>ウィジェットの言語をグローバルの言語に変更します。グローバルの言語は $.ig.util.language の値です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igScroll("changeGlobalLanguage");
+			 ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>Changes the widget regional settins to global regional settings. Global regional settings are container in $.ig.util.regional.</en>
+        <ja>ウィジェットの地域設定をグローバルの地域設定に変更します。グローバルの地域設定は $.ig.util.regional にあります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igScroll("changeGlobalRegional");
+			 ]]></codeSamples>
+    </method>
     <method name="changeLocale">
       <description>
-        <en>
-        </en>
+        <en>This method overrides the base method and does nothing, because the scoll container shouldn't change the container locales<![CDATA[<br/>]]>			Note that this method is for rare scenarios, use <![CDATA[<a href="ui.igupload#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.igupload#options:locale" target="_blank">locale</a>]]> option setter.</en>
         <ja>
           <br />
         </ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igScroll("changeLocale");
+			 ]]></codeSamples>
     </method>
     <method name="destroy">
       <description>

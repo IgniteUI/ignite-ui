@@ -1602,6 +1602,12 @@
 				blur: this._blurHandler
 			});
 		},
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		/* change locale */
 		_changeLocaleForModalDialog: function () {
 			var $button, $modalDialog = this._getModalDialog();
@@ -1642,6 +1648,12 @@
 			});
 		},
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.iggridsorting#options:language)
+			Note that this method is for rare scenarios, see [language](ui.iggridsorting#options:language) or [locale](ui.iggridsorting#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			this._changeLocaleForModalDialog();
 			this._changeLocaleForFeatureChooser();
 			this._changeLocaleForThs();

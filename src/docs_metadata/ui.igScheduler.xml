@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igScheduler" version="17.2.20172.23">
+<widget name="ui.igScheduler" version="17.2.20172.70">
   <overview>
     <en>
       <description>
@@ -181,7 +181,8 @@
     <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
-    <dependency>infragistics.scheduler.core.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
+	<dependency>infragistics.scheduler.core.js</dependency>
     <dependency>infragistics.ui.scheduler.core.js</dependency>
     <dependency>infragistics.ui.shared.js</dependency>
     <dependency>infragistics.ui.popover.js</dependency>
@@ -255,6 +256,137 @@
                 $(".selector").igScheduler("option", "appointmentDialogSuppress", true);
                  ]]></codeSamples>
     </option>
+	<option name="dataSource" type="object" defValue="null">
+      <description>
+        <en>Gets/Sets dataSource of type $.ig.scheduler.ScheduleListDataSource.</en>
+        <ja>$.ig.scheduler.ScheduleListDataSource 型の dataSource を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScheduler({
+					dataSource : ds
+				});
+
+				//Get
+				var ds = $(".selector").igScheduler("option", "dataSource");
+
+				This code will return the appointments which are of type [$.ig.DataSource](ig.datasource)
+				var appointmentItemsSource = ds.appointmentItemsSource();
+
+				This code will return the resources which are array of objects
+				var appointmentItemsSource = ds.resourceItemsSource();
+
+				//Set
+				$(".selector").igScheduler("option", "dataSource", ds);
+				 ]]></codeSamples>
+    </option>
+	<option name="dayViewSettings" type="object" defValue="{}">
+      <description>
+        <en>Gets/Sets DayView settings.</en>
+        <ja>DayView 設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScheduler({
+					dayViewSettings: {
+						timeSlotInterval: "tenMinutes",
+						dayViewNumberOfDays: "3",
+						workingHoursDisplayMode: "workingHoursOnly"
+					}
+				});
+
+				//Get
+				var setting = $(".selector").igScheduler("option", "dayViewSettings");
+
+				//Set
+				var setting = $(".selector").igScheduler("option", "dayViewSettings");
+				setting.timeSlotInterval = "tenMinutes";
+				$(".selector").igScheduler("option", "dayViewSettings", settings);
+				 ]]></codeSamples>
+      <children>
+        <option name="dayViewNumberOfDays" type="number" defValue="1">
+          <description>
+            <en>Gets/Sets the number of days are visible at a time in the day view. 1 to 7 days are supported.</en>
+            <ja>日表示で表示される日数を取得または設定します。1 日 ～ 7 日間がサポートされます。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igScheduler({
+						dayViewSettings: {
+							dayViewNumberOfDays: 5
+						}
+					});
+
+					//Get
+					var setting = $(".selector").igScheduler("option", "dayViewSettings");
+
+					//Set
+					var setting = $(".selector").igScheduler("option", "dayViewSettings");
+					setting.dayViewNumberOfDays = 5;
+					$(".selector").igScheduler("option", "dayViewSettings", settings);
+					 ]]></codeSamples>
+        </option>
+        <option name="timeSlotInterval" type="number" defValue="fiveMinutes">
+          <description>
+            <en>Gets/Sets the time slots duration. 5, 6, 10, 15, 30 and 60 minutes are supported.</en>
+            <ja>時間帯の期間を取得または設定します。5 分、6 分、10 分、15 分、30 分、および 60 分がサポートされます。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igScheduler({
+						dayViewSettings: {
+							timeSlotInterval: "tenMinutes"
+						}
+					});
+
+					//Get
+					var setting = $(".selector").igScheduler("option", "dayViewSettings");
+
+					//Set
+					var setting = $(".selector").igScheduler("option", "dayViewSettings");
+					setting.timeSlotInterval = "tenMinutes";
+					$(".selector").igScheduler("option", "dayViewSettings", settings);
+					 ]]></codeSamples>
+        </option>
+        <option name="workingHoursDisplayMode" type="number" defValue="workingHoursOnly">
+          <description>
+            <en>Gets/Sets whether to display all hours or just working hours.</en>
+            <ja>すべての時または稼動時間のみを表示するかどうかを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igScheduler({
+						dayViewSettings: {
+							workingHoursDisplayMode: "workingHoursAndNonWorkingHours"
+						}
+					});
+
+					//Get
+					var setting = $(".selector").igScheduler("option", "dayViewSettings");
+
+					//Set
+					var setting = $(".selector").igScheduler("option", "dayViewSettings");
+					setting.workingHoursDisplayMode = "workingHoursAndNonWorkingHours";
+					$(".selector").igScheduler("option", "dayViewSettings", settings);
+					 ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+	<option name="enableTodayButton" type="bool" defValue="true">
+      <description>
+        <en>Enables/Disables today button.</en>
+        <ja>[今日] ボタンを有効/無効にします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScheduler({
+					enableTodayButton: false
+				});
+
+				//Get
+				var isEnabled = $(".selector").igScheduler("option", "enableTodayButton");
+				 ]]></codeSamples>
+    </option>
     <option name="height" type="enumeration" defValue="100%">
       <choices>
         <type name="string">
@@ -288,6 +420,42 @@
 				//Get
 				var height = $(".selector").igScheduler("option", "height");
 				 ]]></codeSamples>
+    </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igScheduler({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igScheduler("option", "language");
+
+				// Set
+				$(".selector").igScheduler("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igScheduler({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igScheduler("option", "locale");
+
+				// Set
+				$(".selector").igScheduler("option", "locale", {});
+			 ]]></codeSamples>
     </option>
     <option name="monthViewSettings" type="object" defValue="{}">
       <description>
@@ -536,19 +704,57 @@
         </option>
       </children>
     </option>
-    <option name="selectedDate" type="bool" defValue="true">
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
       <description>
-        <en>Enables/Disables today button.</en>
-        <ja>[今日] ボタンを有効/無効にします。</ja>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igScheduler({
-					enableTodayButton: false
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igScheduler("option", "regional");
+				// Set
+				$(".selector").igScheduler("option", "regional", "ja");
+			 ]]></codeSamples>
+    </option>
+	<option name="resources" type="object" defValue="null">
+      <description>
+        <en>Gets the resources collection that holds the activities` owners</en>
+        <ja>アクティビティのオーナーを含むリソース コレクションを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				var resources = [
+					{ id: 1, displayName: "Trina Friesen" },
+					{ id: 2, displayName: "Mack Koch" }];
+				$(".selector").igScheduler({
+					resources: resources
+				});
+				// Get
+				var regional = $(".selector").igScheduler("option", "resources");
+			 ]]></codeSamples>
+    </option>
+    <option name="selectedDate" type="date" defValue="new newDate()">
+      <description>
+        <en>Gets/Sets selected date in the Scheduler.</en>
+        <ja>スケジューラで選択された日付を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScheduler({
+					selectedDate: new Date(2017, 3, 5)
 				});
 
 				//Get
-				var isEnabled = $(".selector").igScheduler("option", "enableTodayButton");
+				var date = $(".selector").igScheduler("option", "selectedDate");
+
+				//Set
+				$(".selector").igScheduler("option", "selectedDate", new Date(2017, 3, 5));
 				 ]]></codeSamples>
     </option>
     <option name="viewMode" type="enumeration" defValue="null">
@@ -578,7 +784,7 @@
 				//Get
 				var mode = $(".selector").igScheduler("option", "viewMode");
 				//Set
-				$(".selector").igScheduler("option", "width", "agendaView");
+				$(".selector").igScheduler("option", "viewMode", "agendaView");
 				 ]]></codeSamples>
     </option>
     <option name="views" type="array" elementType="string" defValue="[]">
@@ -595,6 +801,98 @@
 				//Get
 				var views = $(".selector").igScheduler("option", "views");
 				 ]]></codeSamples>
+    </option>
+	<option name="weekViewSettings" type="object" defValue="{}">
+      <description>
+        <en>Gets/Sets WeekView settings.</en>
+        <ja>WeekView 設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScheduler({
+					weekViewSettings: {
+						timeSlotInterval: "fiveMinutes",
+						weekViewDisplayMode: "workingDaysOnly",
+						workingHoursDisplayMode: "workingHoursOnly"
+					}
+				});
+
+				//Get
+				var setting = $(".selector").igScheduler("option", "weekViewSettings");
+
+				//Set
+				var setting = $(".selector").igScheduler("option", "weekViewSettings");
+				setting.timeSlotInterval = 30;
+				$(".selector").igScheduler("option", "weekViewSettings", settings);
+				 ]]></codeSamples>
+      <children>
+        <option name="timeSlotInterval" type="number" defValue="fiveMinutes">
+          <description>
+            <en>Gets/Sets the time slots duration. 5, 6, 10, 15, 30 and 60 minutes are supported.</en>
+            <ja>時間帯の期間を取得または設定します。5 分、6 分、10 分、15 分、30 分、および 60 分がサポートされます。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igScheduler({
+						weekViewSettings: {
+							timeSlotInterval: "tenMinutes"
+						}
+					});
+
+					//Get
+					var setting = $(".selector").igScheduler("option", "weekViewSettings");
+
+					//Set
+					var setting = $(".selector").igScheduler("option", "weekViewSettings");
+					setting.timeSlotInterval = "tenMinutes";
+					$(".selector").igScheduler("option", "weekViewSettings", settings);
+					 ]]></codeSamples>
+        </option>
+        <option name="weekViewDisplayMode" type="number" defValue="workingDaysOnly">
+          <description>
+            <en>Gets/Sets the week view display mode (whether to show all days or just working days).</en>
+            <ja>週表示の表示モード (すべての日または稼動日のみ) を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igScheduler({
+						weekViewSettings: {
+							weekViewDisplayMode: "workingDaysOnly"
+						}
+					});
+
+					//Get
+					var setting = $(".selector").igScheduler("option", "weekViewSettings");
+
+					//Set
+					var setting = $(".selector").igScheduler("option", "weekViewSettings");
+					setting.weekViewDisplayMode = "all7Days";
+					$(".selector").igScheduler("option", "weekViewSettings", settings);
+					 ]]></codeSamples>
+        </option>
+        <option name="workingHoursDisplayMode" type="number" defValue="workingHoursOnly">
+          <description>
+            <en>Gets/Sets whether to display all hours or just working hours.</en>
+            <ja>すべての時または稼動時間のみを表示するかどうかを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igScheduler({
+						weekViewSettings: {
+							workingHoursDisplayMode: "workingHoursOnly"
+						}
+					});
+
+					//Get
+					var setting = $(".selector").igScheduler("option", "weekViewSettings");
+
+					//Set
+					var setting = $(".selector").igScheduler("option", "weekViewSettings");
+					setting.workingHoursDisplayMode = "workingHoursOnly";
+					$(".selector").igScheduler("option", "weekViewSettings", settings);
+					 ]]></codeSamples>
+        </option>
+      </children>
     </option>
     <option name="width" type="enumeration" defValue="100%">
       <choices>
@@ -1541,6 +1839,152 @@
 				});
 			 ]]></codeSamples>
     </event>
+	<event name="dayChanged" cancel="false">
+      <description>
+        <en>Fired after day is changed when using previous and next buttons (fired only in Day View).</en>
+        <ja>[前へ] および [次へ] ボタンによって日が変更された後に発生されます。日ビューのみで発生されます。</ja>
+      </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the scheduler.</en>
+                <ja>スケジューラへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="newSelectedDate">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to newly selected date.</en>
+                <ja>新しく選択した日付への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igschedulerdaychanged", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the selected date.
+					ui.newSelectedDate;
+				});
+
+				//Initialize
+				$(".selector").igScheduler({
+					dayChanged: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="dayChanging" cancel="true">
+      <description>
+        <en>Fired before changing the day begins, when using previous and next buttons (fired only in Day View).</en>
+        <ja>[前へ] および [次へ] ボタンによって日が変更される前に発生されます。日ビューのみで発生されます。</ja>
+      </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the scheduler.</en>
+                <ja>スケジューラへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="newSelectedDate">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to newly selected date.</en>
+                <ja>新しく選択した日付への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="currentSelectedDate">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the currently selected date.</en>
+                <ja>現在選択している日付への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igschedulerdaychanging", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the new selected date.
+					ui.newSelectedDate;
+					//return reference to the currently selected date.
+					ui.currentSelectedDate;
+				});
+
+				//Initialize
+				$(".selector").igScheduler({
+					dayChanging: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
     <event name="daySelected" cancel="false">
       <description>
         <en>Fired when a day is selected from the datepicker calendar.</en>
@@ -2010,6 +2454,152 @@
 				});
 			 ]]></codeSamples>
     </event>
+	<event name="weekChanged" cancel="false">
+      <description>
+        <en>Fired after week is changed when using previous and next buttons (fired only in Week View).</en>
+        <ja>[前へ] および [次へ] ボタンによって週が変更された後に発生されます。週ビューのみで発生されます。</ja>
+      </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the scheduler.</en>
+                <ja>スケジューラへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="newSelectedDate">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to newly selected date.</en>
+                <ja>新しく選択した日付への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igschedulerweekchanged", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the selected date.
+					ui.newSelectedDate;
+				});
+
+				//Initialize
+				$(".selector").igScheduler({
+					weekChanged: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="weekChanging" cancel="true">
+      <description>
+        <en>Fired before changing the week begins, when using previous and next buttons (fired only in Week View).</en>
+        <ja>[前へ] および [次へ] ボタンによって週が変更される前に発生されます。週ビューのみで発生されます。</ja>
+      </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the scheduler.</en>
+                <ja>スケジューラへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="newSelectedDate">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to newly selected date.</en>
+                <ja>新しく選択した日付への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="currentSelectedDate">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the currently selected date.</en>
+                <ja>現在選択している日付への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igschedulerweekchanging", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the new selected date.
+					ui.newSelectedDate;
+					//return reference to the currently selected date.
+					ui.currentSelectedDate;
+				});
+
+				//Initialize
+				$(".selector").igScheduler({
+					weekChanging: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
   </events>
   <classes>
     <class name="agendaTabIcon" value="ui-icon ui-icon-note">
@@ -2080,9 +2670,9 @@
       <en>Class applied to the appointment popover content. Default value is 'ui-igscheduler-appointment-popover-content'.</en>
       <ja>予定ポップオーバーのコンテンツに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-popover-content' です。</ja>
     </class>
-    <class name="appointmentPopoverDeleteButton" value="ui-igscheduler-appointment-popover-delete-button">
-      <en>Class applied to the appointment popover delete button. Default value is 'ui-igscheduler-appointment-popover-delete-button'.</en>
-      <ja>予定ポップオーバーの [削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-popover-delete-button' です。</ja>
+    <class name="appointmentPopoverDeleteButton" value="ui-igscheduler-appointment-popover-delete-button ui-igdanger-btn">
+      <en>Class applied to the appointment popover delete button. Default value is 'ui-igscheduler-appointment-popover-delete-button ui-igdanger-btn'.</en>
+      <ja>予定ポップオーバーの [削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-popover-delete-button ui-igdanger-btn' です。</ja>
     </class>
     <class name="appointmentPopoverFromTo" value="ui-igscheduler-appointment-popover-from-to">
       <en>Class applied to the appointment popover start and end time. Default value is 'ui-igscheduler-appointment-popover-from-to'.</en>
@@ -2120,6 +2710,10 @@
       <en>Class applied to the day popover create button. Default value is 'ui-igscheduler-day-popover-create-button'.</en>
       <ja>日ポップオーバーの [作成] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-day-popover-create-button' です。</ja>
     </class>
+	<class name="dayTabIcon" value="ui-icon ui-icon-day">
+      <en>Class applied to the day view tab icon. Default value is 'ui-icon ui-icon-day'.</en>
+      <ja>日ビューのタブ アイコンに適用されるクラス。デフォルト値は 'ui-icon ui-icon-day' です。</ja>
+    </class>
     <class name="deleteAppointmentDialogActions" value="ui-igscheduler-delete-appointment-dialog-actions">
       <en>Class applied to the delete appointment dialog actions. Default value is 'ui-igscheduler-delete-appointment-dialog-actions'.</en>
       <ja>予定の削除ダイアログの操作に適用されるクラス。デフォルト値は 'ui-igscheduler-delete-appointment-dialog-actions' です。</ja>
@@ -2132,13 +2726,49 @@
       <en>Class applied to the delete appointment confirmation dialog. Default value is 'ui-igscheduler-delete-appointment-dialog-confirmation'.</en>
       <ja>予定の削除確認ダイアログに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-appointment-dialog-confirmation' です。</ja>
     </class>
-    <class name="deleteAppointmentDialogDeleteButton" value="ui-igscheduler-delete-appointment-dialog-delete-button">
-      <en>Class applied to the delete appointment dialog delete button. Default value is 'ui-igscheduler-delete-appointment-dialog-delete-button'.</en>
-      <ja>予定の削除ダイアログの [削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-appointment-dialog-delete-button' です。</ja>
+    <class name="deleteAppointmentDialogDeleteButton" value="ui-igscheduler-delete-appointment-dialog-delete-button ui-igdanger-btn">
+      <en>Class applied to the delete appointment dialog delete button. Default value is 'ui-igscheduler-delete-appointment-dialog-delete-button ui-igdanger-btn'.</en>
+      <ja>予定の削除ダイアログの [削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-appointment-dialog-delete-button ui-igdanger-btn' です。</ja>
+    </class>
+	<class name="deleteOccurrenceDialogActions" value="ui-igscheduler-delete-occurrence-dialog-actions">
+      <en>Class applied to the delete occurrence dialog actions. Default value is 'ui-igscheduler-delete-occurrence-dialog-actions'.</en>
+      <ja>インスタンスの削除ダイアログの操作に適用されるクラス。デフォルト値は 'ui-igscheduler-delete-occurrence-dialog-actions' です。</ja>
+    </class>
+    <class name="deleteOccurrenceDialogCancelButton" value="ui-igscheduler-delete-occurrence-dialog-cancel-button">
+      <en>Class applied to the delete occurrence dialog cancel button. Default value is 'ui-igscheduler-delete-occurrence-dialog-cancel-button'.</en>
+      <ja>インスタンスの削除ダイアログの [キャンセル] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-occurrence-dialog-cancel-button' です。</ja>
+    </class>
+    <class name="deleteOccurrenceDialogDeleteButton" value="ui-igscheduler-delete-occurrence-dialog-delete-button ui-igdanger-btn">
+      <en>Class applied to the delete occurrence dialog delete button. Default value is 'ui-igscheduler-delete-occurrence-dialog-delete-button ui-igdanger-btn'.</en>
+      <ja>インスタンスの削除ダイアログの [削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-occurrence-dialog-delete-button ui-igdanger-btn' です。</ja>
+    </class>
+    <class name="deleteOccurrenceDialogDeleteSeriesButton" value="ui-igscheduler-delete-occurrence-dialog-delete-series-button ui-igdanger-btn">
+      <en>Class applied to the delete occurrence dialog delete series button. Default value is 'ui-igscheduler-delete-occurrence-dialog-delete-series-button ui-igdanger-btn'.</en>
+      <ja>予定の削除ダイアログの [シリーズを削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-occurrence-dialog-delete-series-button ui-igdanger-btn' です。</ja>
+    </class>
+    <class name="deleteOccurrenceDialogText" value="ui-igscheduler-delete-occurrence-dialog-text">
+      <en>Class applied to the delete occurrence dialog text. Default value is 'ui-igscheduler-delete-occurence-text'.</en>
+      <ja>インスタンスの削除ダイアログのテキストに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-occurence-text' です。</ja>
     </class>
     <class name="disabledDateRangeButton" value="ui-igscheduler-navigator-disabled-date-range-button">
       <en>Class applied to the date display element in MonthView. Default value is 'ui-igscheduler-navigator-disabled-date-range-button'.</en>
       <ja>MonthView の日付表示要素に適用されるクラス。デフォルト値は 'ui-igscheduler-navigator-disabled-date-range-button' です。</ja>
+    </class>
+	<class name="editAppointmentDialogActions" value="ui-igscheduler-edit-appointment-dialog-actions">
+      <en>Class applied to the edit appointment dialog actions. Default value is 'ui-igscheduler-edit-appointment-dialog-actions'.</en>
+      <ja>予定の編集ダイアログの操作に適用されるクラス。デフォルト値は 'ui-igscheduler-edit-appointment-dialog-actions' です。</ja>
+    </class>
+    <class name="editAppointmentDialogConfirmation" value="ui-igscheduler-edit-appointment-dialog-confirmation">
+      <en>Class applied to the edit appointment confirmation dialog. Default value is 'ui-igscheduler-edit-appointment-dialog-confirmation'.</en>
+      <ja>予定の編集確認ダイアログに適用されるクラス。デフォルト値は 'ui-igscheduler-edit-appointment-dialog-confirmation' です。</ja>
+    </class>
+    <class name="editAppointmentDialogOccurrenceButton" value="ui-igscheduler-edit-appointment-dialog-occurrence-button">
+      <en>Class applied to the edit appointment dialog edit occurrence button. Default value is 'ui-igscheduler-edit-appointment-dialog-occurrence-button'.</en>
+      <ja>予定の編集ダイアログの [今回のみ] の編集ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-edit-appointment-dialog-occurrence-button' です。</ja>
+    </class>
+    <class name="editAppointmentDialogSeriesButton" value="ui-igscheduler-delete-appointment-dialog-series-button">
+      <en>Class applied to the edit appointment dialog delete button. Default value is 'ui-igscheduler-edit-appointment-dialog-series-button'.</en>
+      <ja>予定の編集ダイアログの [削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-edit-appointment-dialog-series-button' です。</ja>
     </class>
     <class name="header" value="ui-igscheduler-header">
       <en>Class applied to the header element, which contains date and view navigations. Default value is 'ui-igscheduler-header'.</en>
@@ -2204,37 +2834,51 @@
       <en>Class applied to the today button icon. Default value is 'ui-icon ui-icon-calendar-day'.</en>
       <ja>[今日] ボタン アイコンに適用されるクラス。デフォルト値は 'ui-icon ui-icon-calendar-day' です。</ja>
     </class>
+	<class name="weekTabIcon" value="ui-icon ui-icon-week">
+      <en>Class applied to the week view tab icon. Default value is 'ui-icon ui-icon-week'.</en>
+      <ja>週ビューのタブ アイコンに適用されるクラス。デフォルト値は 'ui-icon ui-icon-week' です。</ja>
+    </class>
   </classes>
   <methods>
-    <method name="createAppointment">
+    <method name="changeGlobalLanguage" inherited="true">
       <description>
-        <en>Creates a new appointment and renders it to the scheduler.</en>
-        <ja>新しい予定を作成してスケジュールに描画します。</ja>
+        <en>Changes the widget language to global language. Global language is the value in $.ig.util.language.</en>
+        <ja>ウィジェットの言語をグローバルの言語に変更します。グローバルの言語は $.ig.util.language の値です。</ja>
       </description>
       <codeSamples><![CDATA[ 
-			$(".selector").igScheduler("createAppointment", {
-				// if not set a GUID is for the id is autogenerated
-				id: 1,
-				subject: "Some subject",
-				location: "Somewhere",
-				start: new Date(2017, 04, 05, 12, 30),
-				end: new Date(2017, 04, 05, 12, 30),
-				// if not set the stone is considered for default
-				resourceId: 4,
-				description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit."
-			});
+				$(".selector").igScheduler("changeGlobalLanguage");
+			 ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>Changes the widget regional settins to global regional settings. Global regional settings are container in $.ig.util.regional.</en>
+        <ja>ウィジェットの地域設定をグローバルの地域設定に変更します。グローバルの地域設定は $.ig.util.regional にあります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igScheduler("changeGlobalRegional");
+			 ]]></codeSamples>
+    </method>
+    <method name="changeLocale">
+      <description>
+        <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.igscheduler#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.igscheduler#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.igscheduler#options:locale" target="_blank">locale</a>]]> option setter.</en>
+        <ja>ウィジェット要素のすべてのロケールを <![CDATA[<a href="ui.igscheduler#options:language" target="_blank">options.language</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.igscheduler#options:language" target="_blank">language</a>]]> または <![CDATA[<a href="ui.igscheduler#options:locale" target="_blank">locale</a>]]> オプションのセッターを参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igScheduler("changeLocale");
+			 ]]></codeSamples>
+    </method>
+    <method name="createAppointment">
+      <description>
+        <en>Creates an appointment and adds it to the appointment collection.</en>
+        <ja>予定を作成して appointment コレクションに追加します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igScheduler("createAppointment", appointment);
 			 ]]></codeSamples>
       <param name="appointment" type="object" optional="false">
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>			appointment.</en>
+        <ja>予定。</ja>
       </param>
-      <returns returnType="object">
-        <en>			The transaction appointment object that was created.</en>
-        <ja>作成されたトランザクション予定オブジェクト。</ja>
-      </returns>
     </method>
     <method name="dateRangeButton">
       <description>
@@ -2299,22 +2943,21 @@
         </ja>
       </param>
     </method>
-    <method name="getAppointmentById">
+    <method name="getAppointmentsInRange">
       <description>
-        <en>Gets reference to appointment by id.</en>
-        <ja>ID によって予定への参照を取得します。</ja>
+        <en>Gets reference to a collection of all appointments for the given time range.</en>
+        <ja>指定した時間範囲ですべての予定のコレクションへの参照を取得します。</ja>
       </description>
-      <codeSamples>
-        <![CDATA[ 
-			$(".selector").igScheduler("getAppointmentById", 1);
-			 ]]>
-      </codeSamples>
-      <param name="id" type="object" optional="false">
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+      <codeSamples><![CDATA[ 
+			$(".selector").igScheduler("getAppointmentsInRange", startDate, endDate);
+			 ]]></codeSamples>
+      <param name="start" type="date" optional="false">
+        <en>			Start date.</en>
+        <ja>開始日付。</ja>
+      </param>
+      <param name="end" type="date" optional="false">
+        <en>			End date.</en>
+        <ja>終了日付。</ja>
       </param>
     </method>
     <method name="getCalendar">

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igLayoutManager" version="17.2.20172.23">
+<widget name="ui.igLayoutManager" version="17.2.20172.70">
   <overview>
     <en>
       <description><![CDATA[
@@ -556,8 +556,8 @@
           <choices>
             <type name="string">
               <description>
-                <en>The column height can be set in pixels (px), %, em and other units.</en>
-                <ja>列の高さは、ピクセル (px)、パーセント (%)、em、および他の単位で設定できます。</ja>
+                <en>The column height can be set in pixels (px), %, em or *.</en>
+                <ja>列の高さは、ピクセル (px)、パーセント (%)、em、または * の単位で設定できます。</ja>
               </description>
             </type>
             <type name="number">
@@ -566,10 +566,17 @@
                 <ja>列の高さは数値で設定できます。</ja>
               </description>
             </type>
+			<type name="array">
+              <description>
+                <en>The column height can be set as an array of heights.</en>
+                <ja>列の高さは高さの配列として設定できます。</ja>
+              </description>
+            </type>
           </choices>
           <description>
-            <en>Accepts number or string with height in px or percents.</en>
-            <ja>高さが px またはパーセンテージの数値または文字列を許可します。</ja>
+            <en>Accepts number, string with height in px, percents,                        or asterisk (*) which will distribute all the height between all the columns equally.<![CDATA[<br/>]]>                        It can also accept an array, specifying height for each column. If more than one column<![CDATA[<br/>]]>                        has an asterisk value, the remaining height will be equally distributed between these columns.<![CDATA[<br/>]]>
+                    array The column height can be set as an array of heights.</en>
+            <ja>数値、ピクセル、パーセンテージ、またはすべての列の間に高さを分割する * で定義される高さの文字列によって設定できます。<![CDATA[<br/>]]>                        各列の高さを指定する配列も受け付けます。1 つ以上の列が * 値を持つ場合、残りの高さは列で均等に分割されます。<![CDATA[<br/>]]>                        列の高さは高さの配列として設定できます。</ja>
           </description>
           <codeSamples><![CDATA[ 
                     // Initialize
@@ -590,8 +597,8 @@
           <choices>
             <type name="string">
               <description>
-                <en>The column width can be set in pixels (px), %, em and other units.</en>
-                <ja>列の幅は、ピクセル (px)、パーセント (%)、em、および他の単位で設定できます。</ja>
+                <en>The column width can be set in pixels (px), %, em or *.</en>
+                <ja>列の幅は、ピクセル (px)、パーセント (%)、em、または * の単位で設定できます。</ja>
               </description>
             </type>
             <type name="number">
@@ -600,10 +607,18 @@
                 <ja>列幅は数値として設定できます。</ja>
               </description>
             </type>
+			<type name="array">
+              <description>
+                <en>The column width can be set as an array of widths.</en>
+                <ja>列の幅は幅の配列として設定できます。</ja>
+              </description>
+            </type>
           </choices>
           <description>
-            <en>Accepts number or string with width in px or percents.</en>
-            <ja>幅が px またはパーセンテージの数値または文字列を許可します。</ja>
+            <en>Accepts number or string with width in px, percents                        or asterisk (*) which will distribute all the width between all the columns equally.<![CDATA[<br/>]]>                        It can also accept an array, specifying width for each column. If more than one column<![CDATA[<br/>]]>                        has an asterisk value, the remaining width will be equally distributed between these columns.<![CDATA[<br/>]]>
+                    array The column width can be set as an array of widths.</en>
+            <ja>数値、ピクセル、パーセンテージ、またはすべての列の間に幅を分割する * で定義される幅の文字列によって設定できます。<![CDATA[<br/>]]>                        
+各列の幅を指定する配列も受け付けます。1 つ以上の列が * 値を持つ場合、残りの幅は列で均等に分割されます。<![CDATA[<br/>]]>                        列の幅は幅の配列として設定できます。</ja>
           </description>
           <codeSamples><![CDATA[ 
                     //Initialize

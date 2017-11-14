@@ -742,10 +742,22 @@
 			this.element.igGrid("option", key, value);
 		},
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.igpivotgrid#options:language)
+			Note that this method is for rare scenarios, see [language](ui.igpivotgrid#options:language) or [locale](ui.igpivotgrid#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			var $container = this.grid().container();
 			this._super($container.find("data-droparea"));
 		},
 		changeRegional: function () {
+			/* changes the the regional settings of widget element to the language specified in [options.regional](ui.igpivotgrid#options:regional)
+			Note that this method is for rare scenarios, use [regional](ui.igpivotgrid#options:regional) option setter
+			```
+				$(".selector").%%WidgetName%%("changeRegional");
+			```
+			*/
 			this._setGridOption("regional", this.options.regional);
 		},
 		_setOption: function (key, value) {

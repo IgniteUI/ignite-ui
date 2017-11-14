@@ -2741,6 +2741,38 @@
 					grid.igGrid("destroy").remove();
 				}
 			});
+
+			//bug 244160
+			test("Test if advanced filter dialog opens without errors.", function () {
+				var grid = $("<table></table>").attr("id", "grid_244160").appendTo($("#testbed"));
+				grid.igGrid({
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Date", key: "Date", dataType: "date" },
+						{ headerText: "Report Date", key: "ReportDate", dataType: "date", hidden: true }
+					],
+					width: "500px",
+					dataSource: [
+						{ "ProductID": 1, "Date": "2012-04-23T18:25:43.511Z", "ReportDate": "2012-04-23T18:25:43.511Z" }
+					],
+					features: [{ name: "Filtering", mode: "advanced" }]
+				});
+
+				//open dialog via btn
+				var btn = $("#grid_244160_dd_ProductID_button");
+				window.errorCount = 0, window.errorMessage;
+				btn.mousedown().mouseup().blur();
+				window.onerror = function (msg, url, lineNo, columnNo, error) {
+					this.errorMessage = msg
+					this.errorCount ++;
+				}
+				stop();
+				setTimeout(function () {
+					start();
+					equal(window.errorCount, 0 , "Error was thrown:" + window.errorMessage);
+					grid.igGrid("destroy").remove();
+				}, 50);
+			});
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>

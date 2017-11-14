@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTileManager" version="17.2.20172.23">
+<widget name="ui.igTileManager" version="17.2.20172.70">
   <overview>
     <en>
       <description>
@@ -291,14 +291,20 @@
       <choices>
         <choice name="string" type="string">
           <description>
-            <en>The column height can be set in pixels (px) or percentage (%).</en>
-            <ja>列高さをピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
+            <en>The column height can be set in pixels (px), percentage (%) or asterisk (*) which will distribute all the height between all the columns equally.</en>
+            <ja>列の高さを数値、ピクセル (px)、パーセンテージ (%)、またはすべての列の間に高さを分割する * によって設定できます。</ja>
           </description>
         </choice>
         <choice name="number" type="number">
           <description>
             <en>The column height can be set as a number representing value in pixels.</en>
             <ja>列高さをピクセル単位を表す数字に設定できます。</ja>
+          </description>
+        </choice>
+		<choice name="array" type="array">
+          <description>
+            <en>The column height can be set as an array, specifying height for each column. If more than one column has an asterisk value, the remaining height will be equally distributed between these columns.</en>
+            <ja>列の高さは各列の高さを指定する配列として設定できます。1 つ以上の列が * 値を持つ場合、残りの高さは列で均等に分割されます。</ja>
           </description>
         </choice>
         <choice name="null" type="object">
@@ -327,14 +333,20 @@
       <choices>
         <choice name="string" type="string">
           <description>
-            <en>The column width can be set in pixels (px) or percentage (%).</en>
-            <ja>列幅をピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
+            <en>The column width can be set in pixels (px), percentage (%) or asterisk (*) which will distribute all the width between all the columns equally.</en>
+            <ja>列幅を数値、ピクセル (px)、パーセンテージ (%)、またはすべての列の間に幅を分割する * によって設定できます。</ja>
           </description>
         </choice>
         <choice name="number" type="number">
           <description>
             <en>The column width can be set as a number representing value in pixels.</en>
             <ja>列幅をピクセル単位を表す数字に設定できます。</ja>
+          </description>
+        </choice>
+		<choice name="array" type="array">
+          <description>
+            <en>The column width can be set as an array, specifying width for each column. If more than one column has an asterisk value, the remaining width will be equally distributed between these columns.</en>
+            <ja>列幅は各列幅を指定する配列として設定できます。1 つ以上の列が * 値を持つ場合、残りの幅は列で均等に分割されます。</ja>
           </description>
         </choice>
         <choice name="null" type="object">
@@ -489,6 +501,42 @@
                                 { colSpan: 3, rowSpan: 1, colIndex: 0, rowIndex: 3 }];
                 $('.selector').igTileManager("option", "items", items);
              ]]></codeSamples>
+    </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igTileManager({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igTileManager("option", "language");
+
+				// Set
+				$(".selector").igTileManager("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igTileManager({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igTileManager("option", "locale");
+
+				// Set
+				$(".selector").igTileManager("option", "locale", {});
+			 ]]></codeSamples>
     </option>
     <option name="marginLeft" type="number" defValue="0">
       <description>
@@ -659,6 +707,24 @@
                 //Set
                 $(".selector").igTileManager("option", "rearrangeItems", false);
              ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTileManager({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igTileManager("option", "regional");
+				// Set
+				$(".selector").igTileManager("option", "regional", "ja");
+			 ]]></codeSamples>
     </option>
     <option name="requestType" type="string" defValue="GET">
       <description>
@@ -1402,6 +1468,39 @@
     </class>
   </classes>
   <methods>
+    <method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>Changes the widget language to global language. Global language is the value in $.ig.util.language.</en>
+        <ja>ウィジェットの言語をグローバルの言語に変更します。グローバルの言語は $.ig.util.language の値です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTileManager("changeGlobalLanguage");
+			 ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>Changes the widget regional settins to global regional settings. Global regional settings are container in $.ig.util.regional.</en>
+        <ja>ウィジェットの地域設定をグローバルの地域設定に変更します。グローバルの地域設定は $.ig.util.regional にあります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTileManager("changeGlobalRegional");
+			 ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.widget#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.widget#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.widget#options:locale" target="_blank">locale</a>]]> option setter.</en>
+        <ja>ウィジェット要素のすべてのロケールを <![CDATA[<a href="ui.widget#options:language" target="_blank">options.language</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.widget#options:language" target="_blank">language</a>]]> または <![CDATA[<a href="ui.widget#options:locale" target="_blank">locale</a>]]> オプションのセッターを参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTileManager("changeLocale");
+			 ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>				Optional parameter - if not set it would use the element of the widget as $container.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
     <method name="dataBind">
       <description>
         <en>Causes the TileManager to data bind to the data source (local or remote) , and re-render all of the data as well.</en>

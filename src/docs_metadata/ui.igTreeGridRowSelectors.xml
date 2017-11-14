@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTreeGridRowSelectors" version="17.2.20172.23">
+<widget name="ui.igTreeGridRowSelectors" version="17.2.20172.70">
   <overview>
     <en>
       <description>
@@ -379,12 +379,109 @@
 				var enableSelectAll = $(".selector").igTreeGridRowSelectors("option", "enableSelectAllForPaging");
 			 ]]></codeSamples>
     </option>
-    <option name="inherit" type="bool" defValue="false" inherited="true">
+	<option name="locale" type="object" defValue="{}" inherited="true">
       <description>
-        <en>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</en>
-        <ja>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</ja>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="deselectAllText" type="string" defValue="">
+          <description>
+            <en>Deselect all text for the select/deselect all overlay.</en>
+            <ja>すべて選択/すべて選択解除オーバーレイのすべて選択解除テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "RowSelectors",
+						locale: {
+							deselectAllText: "Deselect all ${totalRecordsCount} records"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridRowSelectors("option", "locale").deselectAllText;
+
+				//	Set
+				$(".selector").igTreeGridRowSelectors("option", "locale", { deselectAllText: "Deselect all ${totalRecordsCount} records"});
+				 ]]></codeSamples>
+        </option>
+        <option name="deselectedRecordsText" type="string" defValue="">
+          <description>
+            <en>Deselected records text for the select/deselect all overlay.</en>
+            <ja>すべて選択/すべて選択解除オーバーレイの選択解除されたレコード。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "RowSelectors",
+						locale: {
+							deselectedRecordsText: "You have deselected ${unchecked} records."
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridRowSelectors("option", "locale").deselectedRecordsText;
+
+				//	Set
+				$(".selector").igTreeGridRowSelectors("option", "locale", { deselectedRecordsText: "You have deselected ${unchecked} records." });
+				 ]]></codeSamples>
+        </option>
+        <option name="selectAllText" type="string" defValue="">
+          <description>
+            <en>Select all text for the select/deselect all overlay.</en>
+            <ja>すべて選択/すべて選択解除オーバーレイのすべて選択テキスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "RowSelectors",
+						locale: {
+							selectAllText: "Select all ${totalRecordsCount} records"
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridRowSelectors("option", "locale").selectAllText;
+
+				//	Set
+				$(".selector").igTreeGridRowSelectors("option", "locale", { selectAllText: "Select all ${totalRecordsCount} records."});
+				 ]]></codeSamples>
+        </option>
+        <option name="selectedRecordsText" type="string" defValue="">
+          <description>
+            <en>Selected records text for the select/deselect all overlay.</en>
+            <ja>すべて選択/すべて選択解除オーバーレイの選択されたレコード。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "RowSelectors",
+						locale: {
+							selectedRecordsText: "You have selected ${checked} records."
+						}
+					}]
+				});
+
+				//	Get
+				var text = $(".selector").igTreeGridRowSelectors("option", "locale").selectedRecordsText;
+
+				//	Set
+				$(".selector").igTreeGridRowSelectors("option", "locale", { selectedRecordsText: "You have selected ${checked} records." });
+				 ]]></codeSamples>
+        </option>
+      </children>
     </option>
     <option name="requireSelection" type="bool" defValue="true" inherited="true">
       <description>
@@ -1107,6 +1204,15 @@
         <en>				The new check state of the checkbox - true for checked or false for unchecked.</en>
         <ja>				チェックボックスの新しいチェック状態 - チェック済みは true で、チェックなしは false です。</ja>
       </param>
+    </method>
+	<method name="changeLocale">
+      <description>
+        <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.igtreegridrowselectors#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.igtreegridrowselectors#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.igtreegridrowselectors#options:locale" target="_blank">locale</a>]]> option setter.</en>
+        <ja>ウィジェット要素のすべてのロケールを <![CDATA[<a href="ui.igtreegridrowselectors#options:language" target="_blank">options.language</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.igtreegridrowselectors#options:language" target="_blank">language</a>]]> または <![CDATA[<a href="ui.igtreegridrowselectors#options:locale" target="_blank">locale</a>]]> オプションのセッターを参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridRowSelectors("changeLocale");
+			 ]]></codeSamples>
     </method>
     <method name="checkedRows">
       <description>

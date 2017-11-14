@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igRadialMenu" version="17.2.20172.23">
+<widget name="ui.igRadialMenu" version="17.2.20172.70">
   <overview>
     <en>
       <description><![CDATA[
@@ -179,6 +179,7 @@
     <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
+	<dependency>infragistics.ui.widget.js</dependency>
     <dependency>infragistics.ext_core.js</dependency>
     <dependency>infragistics.ext_collections.js</dependency>
     <dependency>infragistics.ext_collectionsextended.js</dependency>
@@ -1594,6 +1595,42 @@ $(".selector").igRadialMenu("itemOption", "item1", "wedgeSpan", 4);
         </option>
       </children>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igRadialMenu({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igRadialMenu("option", "language");
+
+				// Set
+				$(".selector").igRadialMenu("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igRadialMenu({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igRadialMenu("option", "locale");
+
+				// Set
+				$(".selector").igRadialMenu("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
     <option name="menuBackground" type="string" defValue="null">
       <description>
         <en>Returns or sets the brush for the backing of the radial menu.</en>
@@ -1783,6 +1820,24 @@ $(".selector").igRadialMenu("option", "outerRingThickness", 35);
     <option name="pixelScalingRatio" type="number" defValue="0">
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igRadialMenu({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igRadialMenu("option", "regional");
+				// Set
+				$(".selector").igRadialMenu("option", "regional", "ja");
+			 ]]></codeSamples>
+    </option>
     <option name="rotationAsPercentageOfWedge" type="number" defValue="-0.5">
       <description>
         <en>Returns or sets the starting angle of the items expressed as the percentage of the width of a single wedge/slice.</en>
@@ -1897,6 +1952,39 @@ $(".selector").igRadialMenu({
     </class>
   </classes>
   <methods>
+    <method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>Changes the widget language to global language. Global language is the value in $.ig.util.language.</en>
+        <ja>ウィジェットの言語をグローバルの言語に変更します。グローバルの言語は $.ig.util.language の値です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igRadialMenu("changeGlobalLanguage");
+			 ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>Changes the widget regional settins to global regional settings. Global regional settings are container in $.ig.util.regional.</en>
+        <ja>ウィジェットの地域設定をグローバルの地域設定に変更します。グローバルの地域設定は $.ig.util.regional にあります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igRadialMenu("changeGlobalRegional");
+			 ]]></codeSamples>
+    </method>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.widget#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.widget#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.widget#options:locale" target="_blank">locale</a>]]> option setter.</en>
+        <ja>ウィジェット要素のすべてのロケールを <![CDATA[<a href="ui.widget#options:language" target="_blank">options.language</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.widget#options:language" target="_blank">language</a>]]> または <![CDATA[<a href="ui.widget#options:locale" target="_blank">locale</a>]]> オプションのセッターを参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igRadialMenu("changeLocale");
+			 ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>				Optional parameter - if not set it would use the element of the widget as $container.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
     <method name="destroy">
       <description>
         <en>Destroys the widget.</en>

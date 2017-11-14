@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTree" version="17.2.20172.23">
+<widget name="ui.igTree" version="17.2.20172.70">
   <overview>
     <en>
       <description><![CDATA[
@@ -1301,6 +1301,24 @@
 				var expandDepth = $(".selector").igTree("option", "initialExpandDepth");
 			 ]]></codeSamples>
     </option>
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igTree({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igTree("option", "language");
+
+				// Set
+				$(".selector").igTree("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
     <option name="leafNodeImageClass" type="enumeration" defValue="null">
       <choices>
         <choice name="string" type="string">
@@ -1415,6 +1433,24 @@
 				var loadOnDemand = $(".selector").igTree("option", "loadOnDemand");
 			 ]]></codeSamples>
     </option>
+	<option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igTree({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igTree("option", "locale");
+
+				// Set
+				$(".selector").igTree("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
     <option name="parentNodeImageClass" type="enumeration" defValue="null">
       <choices>
         <choice name="string" type="string">
@@ -1525,6 +1561,24 @@
 
 				//Get
 				var pathSeparator = $(".selector").igTree("option", "pathSeparator");
+			 ]]></codeSamples>
+    </option>
+	<option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igTree("option", "regional");
+				// Set
+				$(".selector").igTree("option", "regional", "ja");
 			 ]]></codeSamples>
     </option>
     <option name="requestType" type="string" defValue="GET">
@@ -3702,6 +3756,24 @@
         <ja>ノードが更新することに基づく新しいデータ項目を指定します。</ja>
       </param>
     </method>
+	<method name="changeGlobalLanguage" inherited="true">
+      <description>
+        <en>Changes the widget language to global language. Global language is the value in $.ig.util.language.</en>
+        <ja>ウィジェットの言語をグローバルの言語に変更します。グローバルの言語は $.ig.util.language の値です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("changeGlobalLanguage");
+			 ]]></codeSamples>
+    </method>
+    <method name="changeGlobalRegional" inherited="true">
+      <description>
+        <en>Changes the widget regional settins to global regional settings. Global regional settings are container in $.ig.util.regional.</en>
+        <ja>ウィジェットの地域設定をグローバルの地域設定に変更します。グローバルの地域設定は $.ig.util.regional にあります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("changeGlobalRegional");
+			 ]]></codeSamples>
+    </method>
 	<method name="changeLocale">
       <description>
         <en>
@@ -3818,6 +3890,10 @@
         <en>				Specifies the node element to collapse.</en>
         <ja>				縮小するノード要素を指定します。</ja>
       </param>
+	  <param name="event" type="object" optional="true">
+        <en>				The original browser event that triggered the collapse.</en>
+        <ja>縮小をトリガーした元ののブラウザー イベント。</ja>
+      </param>
     </method>
     <method name="dataBind">
       <description>
@@ -3836,13 +3912,9 @@
       <codeSamples><![CDATA[ 
 				$(".selector").igTree("deselect", targetNode);
 			 ]]></codeSamples>
-      <param name="node" type="jquery" optional="false">
+      <param name="node" type="object" optional="false">
         <en>				Specifies the node element to be deselected.</en>
         <ja>				選択解除するノード要素を指定します。</ja>
-      </param>
-	  <param name="event" type="object" optional="true">
-        <en>				The original browser event that triggered the collapse.</en>
-        <ja>縮小をトリガーした元ののブラウザー イベント。</ja>
       </param>
     </method>
     <method name="destroy">

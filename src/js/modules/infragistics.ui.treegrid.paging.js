@@ -75,7 +75,7 @@
 					ui.currentPageIndex;
 
 					//	Get the current context row mode.
-					ui.owner.contextRowMode;
+					ui.contextRowMode;
 
 				});
 
@@ -305,7 +305,9 @@
 				```
 				*/
 				contextRowRootText: undefined
-			}
+			},
+			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
+			inherit: false
 		},
 		_create: function () {
 			this.element.data(
@@ -316,6 +318,12 @@
 		},
 		/* change locale */
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.igtreegridpaging#options:language)
+			Note that this method is for rare scenarios, see [language](ui.igtreegridpaging#options:language) or [locale](ui.igtreegridpaging#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			this._super(this.grid.container().find("[data-treegrid-contextrow-content]"));
 			this._renderContextRow(this.options.contextRowMode);
 		},

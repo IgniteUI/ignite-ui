@@ -345,6 +345,12 @@
 			}
 		},
 		/* public methods */
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		destroy: function () {
 			/* Removes all igGridCellMerging UI changes and destroys the widget
 			```

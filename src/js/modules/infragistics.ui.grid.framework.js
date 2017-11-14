@@ -94,6 +94,21 @@
 			"gridMeasurementContainerClass": "ui-iggrid-measurement-container"
 		},
 		options: {
+			/* type="object" Set/Get the locale setting for the widget.
+			```
+					//Initialize
+				$(".selector").%%WidgetName%%({
+					locale: { optionChangeNotSupported: "Changing {optionName} is not supported" }
+				});
+
+				// Get
+				var locale = $(".selector").%%WidgetName%%("option", "locale");
+
+				// Set
+				$(".selector").%%WidgetName%%("option", "locale", { optionChangeNotSupported: "Changing {optionName} is not supported" });
+			```
+			*/
+			locale: null,
 			/* type="string|number|null" Defines the grid width in pixels or percents. [Here you can find more info about setting igGrid width](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
 			```
 				// Initialize
@@ -406,6 +421,11 @@
 						var cols = $(".selector").%%WidgetName%%("option", "columns");
 						var productIdDataType = cols[0].dataType;
 					```
+						string type="string" Used when the data for the column is of type string
+						number type="string" Used when the data for the column is of type number
+						bool type="string" Used when the data for the column is of type boolean
+						date type="string" Used when the data for the column is of type date
+						object type="string" Used when the data for the column is of type object
 					*/
 					dataType: "string",
 					/* type="string|number" Width of the column in pixels or percentage. Can also be set as '*', in which case the width auto-size based on the content of the column cells (including the header text).
@@ -1448,7 +1468,7 @@
 				});
 
 				//Get
-				var enableHoverStyles = $(".selector").%%WidgetName%%("option", "enableUTCDates");
+				var enableUTCDates = $(".selector").%%WidgetName%%("option", "enableUTCDates");
 
 				//Set
 				$(".selector").%%WidgetName%%("option", "enableUTCDates", true);
@@ -2216,6 +2236,12 @@
 			return dataView;
 		},
 		changeRegional: function () {
+			/* changes the the regional settings of widget element to the language specified in [options.regional](ui.iggrid#options:regional)
+			Note that this method is for rare scenarios, use [regional](ui.iggrid#options:regional) option setter
+			```
+				$(".selector").%%WidgetName%%("changeRegional");
+			```
+			*/
 			var dataRecords = this._getRenderedDataRecords();
 			if (!dataRecords.length) {
 				return;
@@ -3559,7 +3585,9 @@
 			} else if (elem.is("tr")) {
 				rowIndex = elem.index() +
 				/* add virtualization start */
-				(this._startRowIndex || 0);
+				(this._startRowIndex || 0) -
+				/*S.K Bug 244010 - If there are rows that are not in the datasource inbetween substract them. Only igHierarchicalGrid child rows for now. */
+				elem.prevAll("[data-container='true']").length;
 				recordIndex = parseInt(rowIndex / this._recordVerticalSize(), 10);
 				if (this.options.primaryKey) {
 					rowId = this.dataSource.getCellValue(
@@ -13230,6 +13258,8 @@
 				this._superApply(arguments);
 			}
 			this.container().remove();
+			/* D.K. 23 Oct 2017 Fix for bug 244615: Using columns setter removes the grid caption */
+			this._captionContainer = null;
 			/* M.H. 15 June 2015 Fix for bug 201113: When the grid has defined height,
 			calling renderMultiColumnHeader API removes the root level header and grid
 			container styles when renderMultiColumnHeader is called this._container should

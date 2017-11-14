@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igNotifier" version="17.2.20172.23">
+<widget name="ui.igNotifier" version="17.2.20172.70">
   <overview>
     <en>
       <description />
@@ -281,8 +281,8 @@
       <choices>
         <choice name="auto" type="string">
           <description>
-            <en>lets the control show on the side where enough space is available with the priority specified by the <![CDATA[<a href="ui.igpopover#options:directionPriority" target="_blank">directionPriority</a>]]> property.</en>
-            <ja><![CDATA[<a href="ui.igpopover#options:directionPriority" target="_blank">directionPriority</a>]]> プロパティで指定した優先順序で、利用可能なスペースがある側にコントロールを表示します。</ja>
+            <en>lets the control show on the side where enough space is available with the priority specified by the <![CDATA[<a href="ui.ignotifier#options:directionPriority" target="_blank">directionPriority</a>]]> property.</en>
+            <ja><![CDATA[<a href="ui.ignotifier#options:directionPriority" target="_blank">directionPriority</a>]]> プロパティで指定した優先順序で、利用可能なスペースがある側にコントロールを表示します。</ja>
           </description>
         </choice>
         <choice name="left" type="string">
@@ -329,10 +329,21 @@
     </option>
     <option name="directionPriority" type="array" elementType="string" defValue="[]" inherited="true">
       <description>
-        <en>Controls the priority in which the control searches for space to show relative to the target element.<![CDATA[<br/>]]>				This property has effect only if the <![CDATA[<a href="ui.igpopover#options:direction" target="_blank">direction</a>]]> property value is "auto" or unset.</en>
-        <ja>ターゲット要素に相対するコントロールが表示スペースを検索する優先度を制御します。<![CDATA[<br/>]]>				このプロパティは、<![CDATA[<a href="ui.igpopover#options:direction" target="_blank">direction</a>]]> プロパティ値が "auto" または設定されていない場合のみに使用されます。</ja>
+        <en>Controls the priority in which the control searches for space to show relative to the target element.<![CDATA[<br/>]]>				This property has effect only if the <![CDATA[<a href="ui.ignotifier#options:direction" target="_blank">direction</a>]]> property value is "auto" or unset.</en>
+        <ja>ターゲット要素に相対するコントロールが表示スペースを検索する優先度を制御します。<![CDATA[<br/>]]>				このプロパティは、<![CDATA[<a href="ui.ignotifier#options:direction" target="_blank">direction</a>]]> プロパティ値が "auto" または設定されていない場合のみに使用されます。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igNotifier({
+						directionPriority:[ "top", "bottom", "left", "right" ]
+					});
+
+					//Get
+					var position = $(".selector").igNotifier("option", "directionPriority");
+
+					//Set
+					$(".selector").igNotifier("option", "directionPriority",[ "left", "top", "bottom", "right" ]);
+				 ]]></codeSamples>
     </option>
     <option name="headerTemplate" type="object" defValue="{}">
       <description>
@@ -438,15 +449,13 @@
         <ja>高さが設定されなくても、ポップオーバーの最大高さを定義します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-      //Initialize
-      $(".selector").igNotifier({
-          maxHeight: 200
-      });
-  
-      // Get
-      var maxHeight = $(".selector").igNotifier("option", "maxHeight");
-      
-      ]]></codeSamples>
+					//Initialize
+					$(".selector").igNotifier({
+						maxHeight:"300px"
+					});
+					// Get
+					var maxHeight = $(".selector").igNotifier("option", "maxHeight");
+				 ]]></codeSamples>
     </option>
     <option name="maxWidth" type="enumeration" defValue="200" inherited="true">
       <choices>
@@ -468,14 +477,13 @@
         <ja>幅が設定されなくても、ポップオーバーの最大幅を定義します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-      //Initialize
-      $(".selector").igNotifier({
-          maxWidth: 300
-      });
-  
-      // Get
-      var maxWidth = $(".selector").igNotifier("option", "maxWidth");
-      ]]></codeSamples>
+					//Initialize
+					$(".selector").igNotifier({
+						maxWidth:"300px"
+					});
+					//Get
+					var maxWidth = $(".selector").igNotifier("option", "maxWidth");
+				 ]]></codeSamples>
     </option>
     <option name="minWidth" type="enumeration" defValue="60" inherited="true">
       <choices>
@@ -497,16 +505,13 @@
         <ja>幅が設定されなくても、ポップオーバーの最小幅を定義します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-            //Initialize
-            $('.selector').igNotifier({
-                minWidth: "50px"
-
-            //Get
-            var minWidth = $(".selector").igNotifier("option", "minWidth");
- 
-            //Set
-            $(".selector").igNotifier("option", "minWidth", 50)
-      ]]></codeSamples>
+					//Initialize
+					$(".selector").igNotifier({
+						minWidth:"70px"
+					});
+					// Get
+					var minWidth = $(".selector").igNotifier("option", "minWidth");
+				 ]]></codeSamples>
     </option>
     <option name="mode" type="enumeration" defValue="auto">
       <choices>
@@ -749,14 +754,13 @@
         <ja>ポップオーバーの幅を定義します。null を指定すると、auto に解決します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-      //Initialize
-      $(".selector").igNotifier({
-            width: "200px"  
-      });
-  
-      // Get
-      var width = $(".selector").igNotifier("option", "width");
-      ]]></codeSamples>
+					//Initialize
+					$(".selector").igNotifier({
+						width:300
+					});
+					//Get
+					var width = $(".selector").igNotifier("option", "width");
+				 ]]></codeSamples>
     </option>
   </options>
   <events>
@@ -1222,13 +1226,12 @@
   <methods>
 	<method name="changeLocale">
       <description>
-        <en>
-        </en>
-        <ja>
-          <br />
-        </ja>
+        <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.ignotifier#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.ignotifier#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.ignotifier#options:locale" target="_blank">locale</a>]]> option setter.</en>
+        <ja>ウィジェット要素のすべてのロケールを <![CDATA[<a href="ui.ignotifier#options:language" target="_blank">options.language</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.ignotifier#options:language" target="_blank">language</a>]]> または <![CDATA[<a href="ui.ignotifier#options:locale" target="_blank">locale</a>]]> オプションのセッターを参照してください。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igNotifier("changeLocale");
+			 ]]></codeSamples>
     </method>
     <method name="container" inherited="true">
       <description>
@@ -1236,8 +1239,8 @@
         <ja>ポップオーバー コンテンツのコンテナーを返します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-				$( ".selector" ).igNotifier( "destroy" );
-				 ]]></codeSamples>
+				$( ".selector" ).igNotifier( "container" );
+			 ]]></codeSamples>
       <returns returnType="object">
         <en>.</en>
         <ja>				.</ja>

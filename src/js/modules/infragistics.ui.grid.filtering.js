@@ -3062,6 +3062,12 @@
 				this.options.filterDropDownAnimations = "linear";
 			}
 		},
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		/* change locale */
 		_getLabelTextByCondition: function (condition) {
 			return this._getLocaleValue(condition + "Label");
@@ -3102,6 +3108,12 @@
 			});
 		},
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.iggridfiltering#options:language)
+			Note that this method is for rare scenarios, see [language](ui.iggridfiltering#options:language) or [locale](ui.iggridfiltering#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			var self = this,
 				$container = this.grid._rootContainer(),
 				$summaryContainer = $container.find("[data-filter-summary-template]"),
@@ -3132,6 +3144,12 @@
 			}
 		},
 		changeRegional: function() {
+			/* changes the the regional settings of widget element to the language specified in [options.regional](ui.iggridfiltering#options:regional)
+			Note that this method is for rare scenarios, use [regional](ui.iggridfiltering#options:regional) option setter
+			```
+				$(".selector").%%WidgetName%%("changeRegional");
+			```
+			*/
 			var regional = this.grid.options.regional, colKey, i;
 			if (this._editors && this._editors.length > 0) {
 				for ( i = 0; i < this._editors.length; i++) {
@@ -6227,15 +6245,18 @@
 		},
 		_deactivateButton: function (event) {
 			var target = $(event.target).find("span"), self = this,
-			id = $(event.target).attr("id"),
-			dd = this.grid._rootContainer()
-			.find("#" + id.substring(0, id.lastIndexOf("_button"))).find("ul");
-			dd.data("focussed", false);
-			setTimeout(function () {
-				self._checkCloseDropDown({ target: dd, currentTarget: dd });
-			}, 10);
-			target.removeClass(this.css.filterButtonAdvancedActive);
-			target.removeClass(this.css.filterButtonActive);
+			id = $(event.target).attr("id"), dd;
+			if (this.options.mode === "advanced") {
+				target.removeClass(this.css.filterButtonAdvancedActive);
+			} else {
+				dd = this.grid._rootContainer()
+				.find("#" + id.substring(0, id.lastIndexOf("_button"))).find("ul");
+				dd.data("focussed", false);
+				setTimeout(function () {
+					self._checkCloseDropDown({ target: dd, currentTarget: dd });
+				}, 0);
+				target.removeClass(this.css.filterButtonActive);
+			}
 		},
 		_toggleDropDown: function (event, close, dontFocus) {
 			var $target = $(event.currentTarget),

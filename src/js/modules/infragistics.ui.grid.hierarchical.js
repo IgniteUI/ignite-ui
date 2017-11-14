@@ -85,7 +85,7 @@
 		options: {
 			// specific hierarchical grid options go here. everything else gets merged with the flat grid CSS (meaning root level)
 			// even though this widget *does not extend* the flat grid
-			/* type="number" Only the first level will be data-bound initially. Also serves as "render" depth, meaning that depending on this prop, the grid will
+			/* type="number" Only the first level will be data-bound initially. Also serves as "render" depth, meaning that depending on this prop, the grid will render the child grids up to the specified level.
 			```
 			//Initialize
 			$(".selector").%%WidgetName%%({
@@ -93,7 +93,7 @@
 			});
 
 			//Get
-			 var accessibility = $(".selector").%%WidgetName%%("option", "initialDataBindDepth");
+			 var initialDataBindDepth = $(".selector").%%WidgetName%%("option", "initialDataBindDepth");
 			```
 			*/
 			initialDataBindDepth: -1,
@@ -105,7 +105,7 @@
 			});
 
 			//Get
-			var accessibility = $(".selector").%%WidgetName%%("option", "initialExpandDepth");
+			var initialExpandDepth = $(".selector").%%WidgetName%%("option", "initialExpandDepth");
 			```
 			*/
 			initialExpandDepth: -1,
@@ -117,7 +117,7 @@
 			});
 
 			//Get
-			var accessibility = $(".selector").%%WidgetName%%("option", "odata");
+			var odata = $(".selector").%%WidgetName%%("option", "odata");
 
 			//Set
 			$(".selector").%%WidgetName%%("option", "odata", true);
@@ -145,7 +145,7 @@
 			});
 
 			//Get
-			var accessibility = $(".selector").%%WidgetName%%("option", "maxDataBindDepth");
+			var maxDataBindDepth = $(".selector").%%WidgetName%%("option", "maxDataBindDepth");
 			```
 			*/
 			maxDataBindDepth: -1,
@@ -156,7 +156,7 @@
 				defaultChildrenDataProperty: "childLayout"
 			});
 			//Get
-			var accessibility = $(".selector").%%WidgetName%%("option", "defaultChildrenDataProperty");
+			var defaultChildrenDataProperty = $(".selector").%%WidgetName%%("option", "defaultChildrenDataProperty");
 
 			//Set
 			$(".selector").%%WidgetName%%("option", "defaultChildrenDataProperty", "childLayout");
@@ -172,7 +172,7 @@
 			});
 
 			//Get
-			var accessibility = $(".selector").%%WidgetName%%("option", "autoGenerateLayouts");
+			var autoGenerateLayouts = $(".selector").%%WidgetName%%("option", "autoGenerateLayouts");
 
 			//Set
 			$(".selector").%%WidgetName%%("option", "autoGenerateLayouts", true);
@@ -187,7 +187,7 @@
 			});
 
 			//Get
-			var accessibility = $(".selector").%%WidgetName%%("option", "expandCollapseAnimations");
+			var expandCollapseAnimations = $(".selector").%%WidgetName%%("option", "expandCollapseAnimations");
 			//Set
 			$(".selector").%%WidgetName%%("option", "expandCollapseAnimations", true);
 			```
@@ -225,7 +225,7 @@
 			});
 
 			//Get
-			var accessibility = $(".selector").%%WidgetName%%("option", "animationDuration");
+			var animationDuration = $(".selector").%%WidgetName%%("option", "animationDuration");
 
 			//Set
 			$(".selector").%%WidgetName%%("option", "animationDuration", 1000);
@@ -615,6 +615,11 @@
 						var cols = $(".selector").%%WidgetName%%("option", "columns");
 						var productIdDataType = cols[0].dataType;
 					```
+						string type="string" The data inside the column is of type string
+						number type="string" The data inside the column is of type number
+						bool type="string" The data inside the column is of type boolean
+						date type="string" The data inside the column is of type date
+						object type="string" The data inside the column is of type object
 					*/
 					dataType: "string",
 					/* type="string|number" Width of the column in pixels or percentage. Can also be set as '*', in which case the width auto-size based on the content of the column cells (including the header text).
@@ -1137,7 +1142,7 @@
 					rowSpan: 1
 				}
 			],
-			/* @Inherited@ type="object" Can be any valid data source accepted by [$.ig.DataSource](ig.datasource), or an instance of an $.ig.DataSource itself
+			/* @Inherited@ type="string|array|object" Can be any valid data source accepted by [$.ig.DataSource](ig.datasource), or an instance of an $.ig.DataSource itself
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -1155,6 +1160,9 @@
 				//Set
 				$(".selector").%%WidgetName%%("option", "dataSource", ds);
 			```
+				string type="string" DataSource as a string. For example a Url.
+				array type="array" DataSource as an array.
+				object type="object" DataSource as an object. For example a JSON object
 			*/
 			dataSource: null,
 			/* @Inherited@ type="string" Specifies a remote URL as a data source, from which data will be retrieved using the [$.ig.DataSource](ig.datasource).
@@ -1654,7 +1662,7 @@
 				});
 
 				//Get
-				var enableHoverStyles = $(".selector").%%WidgetName%%("option", "enableUTCDates");
+				var enableUTCDates = $(".selector").%%WidgetName%%("option", "enableUTCDates");
 
 				//Set
 				$(".selector").%%WidgetName%%("option", "enableUTCDates", true);
@@ -2615,6 +2623,12 @@
 			}
 		},
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.ighierarchicalgrid#options:language)
+			Note that this method is for rare scenarios, see [language](ui.ighierarchicalgrid#options:language) or [locale](ui.ighierarchicalgrid#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			var self = this, rootWidget = this.rootWidget();
 			if (rootWidget) {
 				rootWidget.container()
@@ -2627,6 +2641,12 @@
 		/* //change locale */
 		/* change regional */
 		changeRegional: function () {
+			/* changes the the regional settings of widget element to the language specified in [options.regional](ui.ighierarchicalgrid#options:regional)
+			Note that this method is for rare scenarios, use [regional](ui.ighierarchicalgrid#options:regional) option setter
+			```
+				$(".selector").%%WidgetName%%("changeRegional");
+			```
+			*/
 			var rootWidget = this.rootWidget(), regional = this.options.regional;
 			if (rootWidget) {
 				rootWidget._setOption("regional", regional);
@@ -3000,7 +3020,7 @@
 				```
 				var parentGrid = $("#idGrid").%%WidgetName%%("rootWidget"),
 				rowDomElement = parentGrid.rowAt(0),
-				accessibility =  $(".selector").%%WidgetName%%("expanded", rowDomElement);
+				isExpanded =  $(".selector").%%WidgetName%%("expanded", rowDomElement);
 				```
 			*/
 			var $e = element.length !== undefined ? element : $(element);
@@ -3156,7 +3176,7 @@
 				```
 				var parentGrid = $("#idGrid").%%WidgetName%%("rootWidget"),
 				rowDomElement = parentGrid.rowAt(0),
-				accessibility = $(".selector").%%WidgetName%%("collapsed", rowDomElement);
+				isCollapsed = $(".selector").%%WidgetName%%("collapsed", rowDomElement);
 				```
 			*/
 			var $e = element.length !== undefined ? element : $(element);
@@ -3183,7 +3203,7 @@
 				```
 				var parentGrid = $("#idGrid").%%WidgetName%%("rootWidget"),
 				rowDomElement = parentGrid.rowAt(0),
-				accessibility =  $(".selector").%%WidgetName%%("populated", rowDomElement);
+				isPopulated =  $(".selector").%%WidgetName%%("populated", rowDomElement);
 				```
 			*/
 			var $e = element.length !== undefined ? element : $(element);

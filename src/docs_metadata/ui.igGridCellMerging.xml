@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridCellMerging" version="17.2.20172.23">
+<widget name="ui.igGridCellMerging" version="17.2.20172.70">
   <overview>
     <en>
       <description><![CDATA[
@@ -204,12 +204,150 @@
     <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
+	<dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.widget.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
     <dependency>infragistics.ui.grid.framework.js</dependency>
     <dependency>infragistics.ui.shared.js</dependency>
-    <dependency>infragistics.datasource.js</dependency>
-    <dependency>infragistics.util.js</dependency>
   </dependencies>
   <options>
+  <option name="columnSettings" type="array" elementType="object" defValue="[]">
+      <description>
+        <en>A list of column settings that specifies hiding options on a per column basis.</en>
+        <ja>非表示オプションを列ごとに指定する列設定のリスト。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").({
+					features : [
+						{
+							name : "CellMerging",
+							columnSettings: [
+								{ columnKey: "ProductID", mergeOn: "always" }
+							]
+						}
+					]
+				});
+				//Get
+				var columnSettings = $(".selector").igGridCellMerging("option", "columnSettings");
+			 ]]></codeSamples>
+      <children>
+        <option name="columnIndex" type="number" defValue="-1">
+          <description>
+            <en>Column index. This is a required property in every column setting if columnKey is not set.</en>
+            <ja>列インデックス。これは、columnKey が設定されていない場合に各列設定で必要なプロパティです。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").({
+							features: [
+								{
+									name: "CellMerging",
+									columnSettings: [
+										{ columnIndex: 0, mergeOn: "always" }
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
+        </option>
+        <option name="columnKey" type="string" defValue="null">
+          <description>
+            <en>Column key. This is a required property in every column setting if columnIndex is not set.</en>
+            <ja>列キー。これは、columnIndex が設定されていない場合に各列設定で必要なプロパティです。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").({
+							features: [
+								{
+									name: "CellMerging",
+									columnSettings: [
+										{ columnKey: "ProductID", mergeOn: "always" }
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
+        </option>
+        <option name="mergeOn" type="enumeration" defValue="sorting">
+          <choices>
+            <choice name="sorting" type="string">
+              <description>
+                <en>The column will only be merged when sorted.</en>
+                <ja>列は並べ替えたときのみ結合されます。</ja>
+              </description>
+            </choice>
+            <choice name="always" type="string">
+              <description>
+                <en>The column will always be merged.</en>
+                <ja>列は常に結合されます。</ja>
+              </description>
+            </choice>
+            <choice name="never" type="string">
+              <description>
+                <en>No merging will be applied.</en>
+                <ja>結合を適用しません。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Defines when merging should be applied.</en>
+            <ja>結合がいつ適用されるかを定義します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+							//Initialize
+							$(".selector").({
+								features : [
+									{
+										name : "CellMerging",
+										columnSettings: [
+											{ columnKey: "ProductID", mergeOn: "always" }
+										]
+									}
+								]
+							});
+						 ]]></codeSamples>
+        </option>
+        <option name="mergeStrategy" type="enumeration" defValue="duplicate">
+          <choices>
+            <choice name="duplicate" type="string">
+              <description>
+                <en>Duplicate values in the column will be merged together.</en>
+                <ja>列の重複する値が結合されます。</ja>
+              </description>
+            </choice>
+            <choice name="null" type="string">
+              <description>
+                <en>Merging will be applied for each subsequent null value after a non-null value.</en>
+                <ja>結合は null 以外の値の後の null 値に適用されます。</ja>
+              </description>
+            </choice>
+            <type name="function">
+              <description>
+                <en>type="function|string" Merging will be applied based on the provided function (either by reference or by name in which case it should be available as property of window). The function takes arguments 'prevRecord' (the previous record in the chain), 'curRecord' (the current record in the chain) and 'columnKey' which is the key of the column the merging is currently being executed for.</en>
+                <ja>type="function|string" 結合は提供された関数に基づいて適用されます。関数を参照または名前に基づいて提供できます。名前の場合、window のプロパティとして利用可能でなければなりません。関数は 'prevRecord' (チェーンの以前のレコード)、'curRecord' (チェーンの現在のレコード)、および 'columnKey' (結合が実行している列のキー) の引数を取得します。</ja>
+              </description>
+            </type>
+          </choices>
+          <description>
+            <en>Defines the rules merging is based on.</en>
+            <ja>結合に基づくルールを定義します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+							//Initialize
+							$(".selector").({
+								features : [
+									{
+										name : "CellMerging",
+										mergeOn: "always"
+									}
+								]
+							});;
+						 ]]></codeSamples>
+        </option>
+      </children>
+    </option>
     <option name="inherit" type="bool" defValue="false">
       <description>
         <en>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</en>
@@ -217,37 +355,176 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="initialState" type="enumeration" defValue="regular">
+	<option name="language" type="string" defValue="en" inherited="true">
+      <description>
+        <en>Set/Get the locale language setting for the widget.</en>
+        <ja>ウィジェットのロケール言語設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igGridCellMerging({
+					language: "ja"
+				});
+
+				// Get
+				var language = $(".selector").igGridCellMerging("option", "language");
+
+				// Set
+				$(".selector").igGridCellMerging("option", "language", "ja");
+			 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Set/Get the locale setting for the widget.</en>
+        <ja>ウィジェットのロケール設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+				$(".selector").igGridCellMerging({
+					locale: {}
+				});
+
+				// Get
+				var locale = $(".selector").igGridCellMerging("option", "locale");
+
+				// Set
+				$(".selector").igGridCellMerging("option", "locale", {});
+			 ]]></codeSamples>
+    </option>
+    <option name="mergeOn" type="enumeration" defValue="sorting">
       <choices>
-        <choice name="regular" type="string">
+        <choice name="sorting" type="string">
           <description>
-            <en>the grid won't be initialized with cells merged.</en>
-            <ja>グリッドはセルの結合で初期化されません。</ja>
+            <en>Only sorted columns will have merging applied.</en>
+            <ja>並べ替えた列のみ結合を適用します。</ja>
           </description>
         </choice>
-        <choice name="merged" type="string">
+        <choice name="always" type="string">
           <description>
-            <en>the grid will be initialized with cells merged.</en>
-            <ja>グリッドはセルの結合で初期化されます。</ja>
+            <en>Merging will be applied to all columns always.</en>
+            <ja>常にすべての列に結合を適用します。</ja>
+          </description>
+        </choice>
+        <choice name="never" type="string">
+          <description>
+            <en>No merging will be applied.</en>
+            <ja>結合を適用しません。</ja>
           </description>
         </choice>
       </choices>
       <description>
-        <en>controls the initial state.</en>
-        <ja>初期状態を制御します。</ja>
+        <en>Defines when merging should be applied.</en>
+        <ja>結合がいつ適用されるかを定義します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").({
+						features : [
+							{
+								name : "CellMerging",
+								mergeOn: "always"
+							}
+						]
+					});
+					//Get
+					var mergeOn = $(".selector").igGridCellMerging("option", "mergeOn");
+					//Set
+					$(".selector").igGridCellMerging("option", "mergeOn", "always");
+				 ]]></codeSamples>
+    </option>
+    <option name="mergeStrategy" type="enumeration" defValue="duplicate">
+      <choices>
+        <choice name="duplicate" type="string">
+          <description>
+            <en>Duplicate values in the column will be merged together.</en>
+            <ja>列の重複する値が結合されます。</ja>
+          </description>
+        </choice>
+        <choice name="null" type="string">
+          <description>
+            <en>Merging will be applied for each subsequent null value after a non-null value.</en>
+            <ja>結合は null 以外の値の後の null 値に適用されます。</ja>
+          </description>
+        </choice>
+        <type name="function">
+          <description>
+            <en>type="function|string" Merging will be applied based on the provided function (either by reference or by name in which case it should be available as property of window). The function takes arguments 'prevRecord' (the previous record in the chain), 'curRecord' (the current record in the chain) and 'columnKey' which is the key of the column the merging is currently being executed for.</en>
+            <ja>type="function|string" 結合は提供された関数に基づいて適用されます。関数を参照または名前に基づいて提供できます。名前の場合、window のプロパティとして利用可能でなければなりません。関数は 'prevRecord' (チェーンの以前のレコード)、'curRecord' (チェーンの現在のレコード)、および 'columnKey' (結合が実行している列のキー) の引数を取得します。</ja>
+          </description>
+        </type>
+      </choices>
+      <description>
+        <en>Defines the rules merging is based on.</en>
+        <ja>結合に基づくルールを定義します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").({
+						features : [
+							{
+								name : "CellMerging",
+								mergeOn: "null"
+							}
+						]
+					});
+					//Get
+					var mergeStrategy = $(".selector").igGridCellMerging("option", "mergeStrategy");
+					//Set
+					$(".selector").igGridCellMerging("option", "mergeStrategy", "null");
+				 ]]></codeSamples>
+    </option>
+    <option name="mergeType" type="enumeration" defValue="visual">
+      <choices>
+        <choice name="visual" type="string">
+          <description>
+            <en>the grid cells will be merged only visually.</en>
+            <ja>グリッド セルは視覚的にのみ結合されます。</ja>
+          </description>
+        </choice>
+        <choice name="physical" type="string">
+          <description>
+            <en>the grid cell will be merged physically throughout rowspan.</en>
+            <ja>グリッド セルは rowspan で物理的に結合されます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Defines the type of merging.</en>
+        <ja>結合のタイプを定義します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").({
 					features : [
 						{
 							name : "CellMerging",
-							initialState: "merged"
+							mergeType: "physical"
 						}
 					]
 				});
 				//Get
-				var state = $(".selector").igGridCellMerging("option", "initialState");
+				var mergeType = $(".selector").igGridCellMerging("option", "mergeType");
+			 ]]></codeSamples>
+    </option>
+    <option name="regional" type="enumeration" defValue="en-US" inherited="true">
+      <choices>
+      </choices>
+      <description>
+        <en>Set/Get the regional setting for the widget.</en>
+        <ja>ウィジェットの領域設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGridCellMerging({
+					regional: "ja"
+				});
+				// Get
+				var regional = $(".selector").igGridCellMerging("option", "regional");
+				// Set
+				$(".selector").igGridCellMerging("option", "regional", "ja");
+
+
+
 			 ]]></codeSamples>
     </option>
   </options>
@@ -282,37 +559,7 @@
             </ja>
           </description>
           <arguments>
-            <argument name="row">
-              <eventType>
-                <name>jQuery</name>
-                <link>http://api.jquery.com/Types/#jQuery</link>
-              </eventType>
-              <description>
-                <en>Gets a reference to the row the merged group starts in.</en>
-                <ja>結合されたグループが開始する行への参照を取得します。</ja>
-              </description>
-            </argument>
-            <argument name="rowIndex">
-              <eventType>
-                <name>Number</name>
-                <link>http://api.jquery.com/Types/#Number</link>
-              </eventType>
-              <description>
-                <en>Gets the index of the row the merged group starts in.</en>
-                <ja>結合されたグループが開始する行のインデックスを取得します。</ja>
-              </description>
-            </argument>
-            <argument name="rowKey">
-              <eventType>
-                <name>Object</name>
-                <link>http://api.jquery.com/Types/#Object</link>
-              </eventType>
-              <description>
-                <en>Gets the key of the row the merged group starts in.</en>
-                <ja>結合されたグループが開始する行のキーを取得します。</ja>
-              </description>
-            </argument>
-            <argument name="owner">
+			<argument name="owner">
               <eventType>
                 <name>Object</name>
                 <link>http://api.jquery.com/Types/#Object</link>
@@ -322,7 +569,7 @@
                 <ja>igGridCellMerging への参照を取得します。</ja>
               </description>
             </argument>
-            <argument name="grid">
+            <argument name="owner.grid">
               <eventType>
                 <name>Object</name>
                 <link>http://api.jquery.com/Types/#Object</link>
@@ -332,14 +579,65 @@
                 <ja>igGridCellMerging が初期化される igGrid への参照を取得します。</ja>
               </description>
             </argument>
-            <argument name="value">
+            <argument name="row">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the row the merged group starts in if available in the DOM.</en>
+                <ja>DOM で利用可能な場合、結合されたグループが開始する行への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the data index of the row the merged group starts in.</en>
+                <ja>結合されたグループが開始する行のデータ インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowId">
+              <eventType>
+                <name>Unknown</name>
+                <link>
+                </link>
+              </eventType>
+              <description>
+                <en>Gets the PK of the row the merged group starts in if available.</en>
+                <ja>利用可能な場合、結合されたグループが開始する行のプライマリ キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key the merge is being executed for.</en>
+                <ja>結合が実行されている列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="firstRecord">
               <eventType>
                 <name>Object</name>
                 <link>http://api.jquery.com/Types/#Object</link>
               </eventType>
               <description>
-                <en>Gets the cells value which is repeated and caused the merged group to be created.</en>
-                <ja>繰り返されるセル値を取得して結合グループを作成します。</ja>
+                <en>Gets the first record in the merging chain that the merge is executed for.</en>
+                <ja>結合が実行されている結合チェーンの最初のレコードを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="record">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the last record in the merging chain that the merge is executed for.</en>
+                <ja>結合が実行されている結合チェーンの最後のレコードを取得します。</ja>
               </description>
             </argument>
             <argument name="count">
@@ -361,23 +659,29 @@
 					//return the triggered event
 					evt;
 
-					// Get reference to the row the merged group starts in.
-					ui.row;
-
-					// Get the index of the row the merged group starts in.
-					ui.rowIndex;
-
-					// Get the key of the row the merged group starts in.
-					ui.rowKey;
-
-					// Get reference to igGridCellMerging widget.
+					// Gets reference to the igGridCellMerging widget.
 					ui.owner;
 
-					// Get reference to the igGrid the igGridCellMerging are initialized for.
-					ui.grid;
+					// Gets reference to the igGrid the igGridCellMerging is initialized for.
+					ui.owner.grid;
 
-					// Get the cells value which is repeated and caused the merged group to be created.
-					ui.value;
+					// Gets a reference to the row the merged group starts in if available in the DOM.
+					ui.row;
+
+					// Gets the data index of the row the merged group starts in.
+					ui.rowIndex;
+
+					// Gets the PK of the row the merged group starts in if available.
+					ui.rowId;
+
+					// Gets the column key the merge is being executed for.
+					ui.columnKey;
+
+					// Gets the first record in the merging chain that the merge is executed for.
+					ui.firstRecord;
+
+					// Gets the last record in the merging chain that the merge is executed for.
+					ui.record;
 
 					// Get the total count of cells that were merged.
 					ui.count;
@@ -424,37 +728,7 @@
             </ja>
           </description>
           <arguments>
-            <argument name="row">
-              <eventType>
-                <name>jQuery</name>
-                <link>http://api.jquery.com/Types/#jQuery</link>
-              </eventType>
-              <description>
-                <en>Gets a reference to the row the merged group starts in.</en>
-                <ja>結合されたグループが開始する行への参照を取得します。</ja>
-              </description>
-            </argument>
-            <argument name="rowIndex">
-              <eventType>
-                <name>Number</name>
-                <link>http://api.jquery.com/Types/#Number</link>
-              </eventType>
-              <description>
-                <en>Gets the index of the row the merged group starts in.</en>
-                <ja>結合されたグループが開始する行のインデックスを取得します。</ja>
-              </description>
-            </argument>
-            <argument name="rowKey">
-              <eventType>
-                <name>Object</name>
-                <link>http://api.jquery.com/Types/#Object</link>
-              </eventType>
-              <description>
-                <en>Gets the key of the row the merged group starts in.</en>
-                <ja>結合されたグループが開始する行のキーを取得します。</ja>
-              </description>
-            </argument>
-            <argument name="owner">
+			<argument name="owner">
               <eventType>
                 <name>Object</name>
                 <link>http://api.jquery.com/Types/#Object</link>
@@ -464,7 +738,7 @@
                 <ja>igGridCellMerging へを取得します。</ja>
               </description>
             </argument>
-            <argument name="grid">
+            <argument name="owner.grid">
               <eventType>
                 <name>Object</name>
                 <link>http://api.jquery.com/Types/#Object</link>
@@ -474,14 +748,65 @@
                 <ja>igGridCellMerging が初期化される igGrid への参照を取得します。</ja>
               </description>
             </argument>
-            <argument name="value">
+            <argument name="row">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the row the merged group starts in if available in the DOM.</en>
+                <ja>DOM に利用可能な場合、結合されたグループが開始する行への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the data index of the row the merged group starts in.</en>
+                <ja>結合されたグループが開始する行のデータ インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowId">
+              <eventType>
+                <name>Unknown</name>
+                <link>
+                </link>
+              </eventType>
+              <description>
+                <en>Gets the PK of the row the merged group starts in if available.</en>
+                <ja>利用可能な場合、結合されたグループが開始する行のプライマリ キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key the merge is being executed for.</en>
+                <ja>結合が実行されている列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="firstRecord">
               <eventType>
                 <name>Object</name>
                 <link>http://api.jquery.com/Types/#Object</link>
               </eventType>
               <description>
-                <en>Gets the cells value which is repeated and caused the merged group to be created.</en>
-                <ja>繰り返されるセル値を取得して結合グループを作成します。</ja>
+                <en>Gets the first record in the merging chain that the merge is executed for.</en>
+                <ja>結合が実行されている結合チェーンの最初のレコードを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="record">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the next record in the merging chain that the merge is executed for.</en>
+                <ja>結合が実行されている結合チェーンの次のレコードを取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -489,30 +814,36 @@
       </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridcellmergingcellsmerging", function (evt, ui) {
+				$(document).on("iggridcellmergingcellsmerging", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
-					// Get reference to the row the merged group starts in.
-					ui.row;
-
-					// Get the index of the row the merged group starts in.
-					ui.rowIndex;
-
-					// Get the key of the row the merged group starts in.
-					ui.rowKey;
-
-					// Get reference to igGridCellMerging widget.
+					// Gets reference to the igGridCellMerging widget.
 					ui.owner;
 
-					// Get reference to the igGrid the igGridCellMerging are initialized for.
-					ui.grid;
+					// Gets reference to the igGrid the igGridCellMerging is initialized for.
+					ui.owner.grid;
 
-					// Get the cells value which is repeated and caused the merged group to be created.
-					ui.value;
+					// Gets a reference to the row the merged group starts in if available in the DOM.
+					ui.row;
 
-					// Get the total count of cells that were merged.
-					ui.count;
+					// Gets the data index of the row the merged group starts in.
+					ui.rowIndex;
+
+					// Gets the PK of the row the merged group starts in if available.
+					ui.rowId;
+
+
+
+
+					// Gets the column key the merge is being executed for.
+					ui.columnKey;
+
+					// Gets the first record in the merging chain that the merge is executed for.
+					ui.firstRecord;
+
+					// Gets the next record in the merging chain that the merge is executed for.
+					ui.record;
 
 				});
 
@@ -530,28 +861,101 @@
   </events>
   <classes>
     <class name="mergedCell" value="ui-iggrid-mergedcell">
-      <en>Classes applied to every cell of a merged group.</en>
-      <ja>結合されたグループの各セルに適用されるクラス。</ja>
+      <en>Classes applied to every cell of a visually merged group.</en>
+      <ja>視覚的に結合されたグループの各セルに適用されるクラス。</ja>
     </class>
     <class name="mergedCellsBottom" value="ui-iggrid-mergedcellsbottom">
-      <en>Classes applied to the bottom cell of a merged group.</en>
-      <ja>結合されたグループの下のセルに適用されるクラス。</ja>
+      <en>Classes applied to the bottom cell of a visually merged group.</en>
+      <ja>視覚的に結合されたグループの一番下のセルに適用されるクラス。</ja>
     </class>
     <class name="mergedCellsTop" value="ui-iggrid-mergedcellstop">
-      <en>Classes applied to the top cell of a merged group.</en>
-      <ja>結合されたグループの上のセルに適用されるクラス。</ja>
+      <en>Classes applied to the top cell of a visually merged group.</en>
+      <ja>視覚的に結合されたグループの一番上のセルに適用されるクラス。</ja>
+    </class>
+	<class name="physicallyMergedCell" value="ui-iggrid-physicalmergedcell">
+      <en>Classes applied to every cell of a physically merged group.</en>
+      <ja>物理的に結合されたグループの各セルに適用されるクラス。</ja>
     </class>
   </classes>
   <methods>
+    <method name="changeLocale" inherited="true">
+      <description>
+        <en>Changes the all locales into the widget element to the language specified in <![CDATA[<a href="ui.widget#options:language" target="_blank">options.language</a>]]><![CDATA[<br/>]]>			Note that this method is for rare scenarios, see <![CDATA[<a href="ui.widget#options:language" target="_blank">language</a>]]> or <![CDATA[<a href="ui.widget#options:locale" target="_blank">locale</a>]]> option setter.</en>
+        <ja>ウィジェット要素のすべてのロケールを <![CDATA[<a href="ui.widget#options:language" target="_blank">options.language</a>]]> に指定される言語に変更します。<![CDATA[<br/>]]>			注: このメソッドは珍しいシナリオのみで使用されます。<![CDATA[<a href="ui.widget#options:language" target="_blank">language</a>]]> または <![CDATA[<a href="ui.widget#options:locale" target="_blank">locale</a>]]> オプションのセッターを参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridCellMerging("changeLocale");
+			 ]]></codeSamples>
+      <param name="$container" type="object" optional="false">
+        <en>				Optional parameter - if not set it would use the element of the widget as $container.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
     <method name="destroy">
       <description>
-        <en>
-        </en>
-        <ja />
+        <en>Removes all igGridCellMerging UI changes and destroys the widget.</en>
+        <ja>すべての igGridCellMerging UI 変更を削除し、ウィジェットを破棄します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").igGridCellMerging("destroy");
 			 ]]></codeSamples>
+    </method>
+    <method name="isMerged">
+      <description>
+        <en>Returns the merge state of a column.</en>
+        <ja>列の結合状態を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var isMerged = $(".selector").igGridCellMerging("isMerged", "ProductNumber");
+			 ]]></codeSamples>
+      <param name="column" type="object" optional="false">
+        <en>			The column index or column key to get the state for.</en>
+        <ja>状態を取得するための列インデックスまたは列キー。</ja>
+      </param>
+      <returns returnType="bool">
+        <en>			Returns 'true' if the column is merged and 'false' otherwise.</en>
+        <ja>列が結合済みの場合、'true' を返します。そうでない場合は 'false'。</ja>
+      </returns>
+    </method>
+    <method name="mergeColumn">
+      <description>
+        <en>Merges the specified column unless it is already merged.</en>
+        <ja>結合されていない場合、指定した列を結合します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridCellMerging("mergeColumn", "ProductNumber", false);
+			 ]]></codeSamples>
+      <param name="column" type="object" optional="false">
+        <en>			The column index or column key to merge.</en>
+        <ja>結合する列インデックスまたは列キー。</ja>
+      </param>
+      <param name="raiseEvents" type="bool" optional="false">
+        <en>			Specifies if the operation should raise merging-related events.</en>
+        <ja>操作が結合に関連するイベントを発生するかどうかを指定します。</ja>
+      </param>
+      <returns returnType="jquery">
+        <en>			Returns the widget element.</en>
+        <ja>ウィジェット要素を返します。</ja>
+      </returns>
+    </method>
+    <method name="unmergeColumn">
+      <description>
+        <en>Restores the column to its unmerged state. Does nothing if the column is not merged.</en>
+        <ja>列を結合していない状態に戻します。列が結合されていない場合は何もしません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridCellMerging("unmergeColumn", "ProductNumber");
+			 ]]></codeSamples>
+      <param name="column" type="object" optional="false">
+        <en>			The column index or column key to unmerge.</en>
+        <ja>結合解除する列インデックスまたは列キー。</ja>
+      </param>
+      <returns returnType="jquery">
+        <en>			Returns the widget element.</en>
+        <ja>ウィジェット要素を返します。</ja>
+      </returns>
     </method>
   </methods>
 </widget>

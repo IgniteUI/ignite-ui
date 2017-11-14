@@ -1487,6 +1487,12 @@
 				this.renderInFeatureChooser = false;
 			}
 		},
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		/* change locale */
 		_changeLocaleForMovingDialog: function () {
 			var md = this._movingDialog;
@@ -1527,6 +1533,12 @@
 			}
 		},
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.iggridcolumnmoving#options:language)
+			Note that this method is for rare scenarios, see [language](ui.iggridcolumnmoving#options:language) or [locale](ui.iggridcolumnmoving#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			this._changeLocaleForMovingDialog();
 			this._changeLocaleForFeatureChooser();
 			this._changeLocaleForMovingDropdown();
