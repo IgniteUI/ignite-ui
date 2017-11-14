@@ -1180,7 +1180,7 @@
 			var w, grid = this.grid, $tbl, $col,
 				funcGetWidth = function() {
 					$th = $th || this._getTH(col.key);
-					return ($th.length === 1) ? $th.outerWidth() : 0;
+					return ($th.length === 1 && $th.is(":visible")) ? $th.outerWidth() : (col.width || 0);
 				};
 			if (grid._isMultiColumnGrid) {
 				return funcGetWidth();
