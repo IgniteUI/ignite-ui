@@ -983,6 +983,7 @@
 				//check if value is applied
 				var val = $("#grid_238217").igGrid("getCellValue", 1, "Check");
 				equal(val, true, "Value should be updated.");
+				$("#grid_238217").igGrid("destroy");
 			});
 
 
