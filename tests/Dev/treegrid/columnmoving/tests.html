@@ -440,6 +440,7 @@
 				treegrid.igTreeGridColumnMoving("moveColumn", "id", "tasks", true, false);
 				//verify editing has ended.
 				ok(!treegrid.igTreeGridUpdating("isEditing"), "TreeGrid should exit edit mode.");
+				treegrid.igTreeGridUpdating("destroy");
 			});
 		});
 
