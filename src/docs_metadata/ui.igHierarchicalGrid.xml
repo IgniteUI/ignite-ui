@@ -1850,7 +1850,7 @@
     <option name="initialDataBindDepth" type="number" defValue="-1">
       <description>
         <en>Only the first level will be data-bound initially. Also serves as "render" depth, meaning that depending on this prop, the grid will render the child grids up to the specified level.</en>
-        <ja>最初のレベルのみが最初はデータ バインドされます。また「描画」の深さとしての機能を果たします。つまり、このプロパティによって、グリッドは指定したレベルまで子グリッドを描画します。</ja>
+        <ja>最初のレベルのみが最初はデータ バインドされます。また「描画」の階層としても機能します。つまり、このプロパティによって、グリッドは指定したレベルまで子グリッドを描画します。</ja>
       </description>
       <codeSamples><![CDATA[         
         //Initialize
