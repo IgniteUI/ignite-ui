@@ -75,6 +75,18 @@ namespace Infragistics.Web.Mvc
 			this.f.DefaultExpressions = b.Expressions;
 			return this;
 		}
+
+		/// <summary>
+		/// A list of strings that determine which conditions to display for this column.
+		/// </summary>
+		/// <param name="conditions"></param>
+		/// <returns></returns>
+		public ColumnFilteringSettingWrapper ConditionList(List<string> conditions)
+		{
+			this.f.ConditionList = conditions;
+			return this;
+		}
+
 		/// <summary>
 		/// Set list of custom filtering conditions for this column
 		/// </summary>
