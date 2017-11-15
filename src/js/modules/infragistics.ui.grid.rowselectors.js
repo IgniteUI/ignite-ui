@@ -1169,8 +1169,7 @@
 			}
 		},
 		_updateHeader: function () {
-			var sl, check = true, i,
-				dv = this._getDataView(), dvl = dv.length,
+			var dv = this._getDataView(), dvl = dv.length, sl, i, check = !!dvl,
 				selection = this._getSelectionInstance(), pk = selection._pkProp;
 			if (this.grid.element.data("igGridPaging")) {
 				for (i = 0; i < dvl; i++) {
