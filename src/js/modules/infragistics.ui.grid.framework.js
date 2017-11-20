@@ -1007,16 +1007,8 @@
 			```
 			*/
 			responseDataKey: null,
-			/* type="string" See [$.ig.DataSource responseTotalRecCountKey](ig.datasource#options:settings.responseTotalRecCountKey). Property in the response specifying the total number of records on the server.
-			```
-				//Initialize
-				$(".selector").%%WidgetName%%({
-					responseTotalRecCountKey : "totalRecords"
-				});
+			/* @Deprecated@ type="string" This option has been deprecated. See [$.ig.DataSource responseTotalRecCountKey](ig.datasource#options:settings.responseTotalRecCountKey). Property in the response specifying the total number of records on the server.
 
-				//Get
-				var recordsCount = $(".selector").%%WidgetName%%("option", "responseTotalRecCountKey");
-			```
 			*/
 			responseTotalRecCountKey: null,
 			/* type="string" Specifies the HTTP verb to be used to issue the requests to a remote data source.
