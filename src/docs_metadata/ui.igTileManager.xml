@@ -1496,9 +1496,7 @@
 			 ]]></codeSamples>
       <param name="$container" type="object" optional="false">
         <en>				Optional parameter - if not set it would use the element of the widget as $container.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>オプションのパラメーター: 設定しない場合、ウィジェットの要素を $container として使用します。</ja>
       </param>
     </method>
     <method name="dataBind">
