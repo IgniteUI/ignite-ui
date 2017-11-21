@@ -102,7 +102,7 @@ namespace Infragistics.ScriptCombiner.Models
 					this.Themes.Add("superhero", new ThemeElement[] { new ThemeFolder("bootstrap3/superhero") });
 					this.Themes.Add("yeti", new ThemeElement[] { new ThemeFolder("bootstrap3/yeti") });
 				}
-				else
+				else if (this.UserVersion == "17.1")
 				{
 					this.Themes.Add("bootstrap3", new ThemeElement[] {
 						new ThemeFile("bootstrap3/infragistics.theme.css"),
@@ -125,6 +125,15 @@ namespace Infragistics.ScriptCombiner.Models
 						new ThemeFolder("bootstrap3/yeti"),
 						new ThemeFolder("bootstrap3/_shared-styles")
 					});
+				}
+				else
+				{
+					this.Themes.Add("bootstrap", new ThemeElement[] { new ThemeFolder("bootstrap") });
+					this.Themes.Add("bootstrap4", new ThemeElement[] { new ThemeFolder("bootstrap4") });
+
+					this.Themes.Add("flatly", new ThemeElement[] { new ThemeFolder("flatly") });
+					this.Themes.Add("superhero", new ThemeElement[] { new ThemeFolder("superhero") });
+					this.Themes.Add("yeti", new ThemeElement[] { new ThemeFolder("yeti") });
 				}
 				this.Themes.Add("none", new ThemeElement[] { });
 			}
