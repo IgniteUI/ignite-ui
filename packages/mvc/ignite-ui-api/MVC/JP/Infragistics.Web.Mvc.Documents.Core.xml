@@ -1,0 +1,700 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <assembly>
+        <name>Infragistics.Web.Mvc.Documents.Core</name>
+    </assembly>
+    <members>
+        <member name="T:Infragistics.Documents.Core.DocumentEncryptedException">
+            <summary>暗号化された文書を開くときにパスワードを使用しない場合に発生するエラーを表します。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.DocumentEncryptedException.#ctor(System.Runtime.Serialization.SerializationInfo,System.Runtime.Serialization.StreamingContext)">
+            <summary>新しい <see cref="T:Infragistics.Documents.Core.DocumentEncryptedException"/> インスタンスを作成します。</summary>
+            <param name="context">ソースまたは保存先についてのコンテキスト情報。</param>
+            <param name="info">初期化されたオブジェクト データ。</param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.DocumentEncryptedException.#ctor">
+            <summary>新しい <see cref="T:Infragistics.Documents.Core.DocumentEncryptedException"/> インスタンスを作成します。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.DocumentEncryptedException.#ctor(System.String)">
+            <summary>新しい <see cref="T:Infragistics.Documents.Core.DocumentEncryptedException"/> インスタンスを作成します。</summary>
+            <param name="message">エラーを説明するメッセージ。</param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.DocumentEncryptedException.#ctor(System.String,System.Exception)">
+            <summary>新しい <see cref="T:Infragistics.Documents.Core.DocumentEncryptedException"/> インスタンスを作成します。</summary>
+            <param name="message">エラーを説明するメッセージ。</param>
+            <param name="innerException">この例外を発生した例外。</param>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Resources">
+            <summary>このアセンブリ用の <see cref="T:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer"/> インスタンスを公開します。</summary>
+            <seealso cref="P:Infragistics.Documents.Core.Resources.Customizer"/> 
+            <seealso cref="T:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer"/> 
+        </member>
+        <member name="P:Infragistics.Documents.Core.Resources.Customizer">
+            <summary>このアセンブリの <see cref="T:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer"/> を返します。</summary>
+            <seealso cref="T:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer"/> 
+        </member>
+        <member name="M:Infragistics.Documents.Core.Resources.GetString(System.String,System.Object[])">
+            <summary>指定された名前とデフォルト使用言語を使用してリソース文字列を返します。</summary>
+            <param name="name">取得する文字列リソースの名前。</param>
+            <param name="args">文字列を書式設定するとき、string.Format メソッドに提供される引数。</param>
+            <returns>指定したリソース名とデフォルトカルチャを使用して、リソース文字列。</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Resources.GetString(System.String)">
+            <summary>指定したリソース名とデフォルト使用言語を使用して リソース文字列を返します。この文字列は指定した引数を使用して書式設定されます。</summary>
+            <param name="name">取得する文字列リソースの名前。</param>
+            <returns>指定したリソース名とデフォルトカルチャを使用して、リソース文字列。</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Resources.GetObject(System.String)">
+            <summary>指定された名前を使用してリソース オブジェクトを返します。</summary>
+            <param name="name">リソース項目の名前。</param>
+            <returns>項目のオーナーデータを返します。</returns>
+        </member>
+        <member name="T:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException">
+            <summary>暗号化された文書が提供されたパスワードと読み込まれた際に、暗号化アルゴリズムがサポートされていない場合に発生するエラーを表します。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException.#ctor">
+            <summary>新しい <see cref="T:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException"/> インスタンスを作成します。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException.#ctor(System.String)">
+            <summary>新しい <see cref="T:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException"/> インスタンスを作成します。</summary>
+            <param name="message">エラーを説明するメッセージ。</param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException.#ctor(System.String,System.Exception)">
+            <summary>新しい <see cref="T:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException"/> インスタンスを作成します。</summary>
+            <param name="message">エラーを説明するメッセージ。</param>
+            <param name="innerException">この例外を発生した例外。</param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException.#ctor(System.Runtime.Serialization.SerializationInfo,System.Runtime.Serialization.StreamingContext)">
+            <summary>新しい <see cref="T:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException"/> インスタンスを作成します。</summary>
+            <param name="context">ソースまたは保存先についてのコンテキスト情報。</param>
+            <param name="info">初期化されたオブジェクト データ。</param>
+        </member>
+        <member name="T:Infragistics.Documents.Core.InvalidPasswordException">
+            <summary>文書を開くときに無効なパスワードを使用した場合に発生するエラーを表します。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.InvalidPasswordException.#ctor">
+            <summary>新しい <see cref="T:Infragistics.Documents.Core.InvalidPasswordException"/> インスタンスを作成します。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.InvalidPasswordException.#ctor(System.String)">
+            <summary>新しい <see cref="T:Infragistics.Documents.Core.InvalidPasswordException"/> インスタンスを作成します。</summary>
+            <param name="message">エラーを説明するメッセージ。</param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.InvalidPasswordException.#ctor(System.String,System.Exception)">
+            <summary>新しい <see cref="T:Infragistics.Documents.Core.InvalidPasswordException"/> インスタンスを作成します。</summary>
+            <param name="message">エラーを説明するメッセージ。</param>
+            <param name="innerException">この例外を発生した例外。</param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.InvalidPasswordException.#ctor(System.Runtime.Serialization.SerializationInfo,System.Runtime.Serialization.StreamingContext)">
+            <summary>新しい <see cref="T:Infragistics.Documents.Core.InvalidPasswordException"/> インスタンスを作成します。</summary>
+            <param name="context">ソースまたは保存先についてのコンテキスト情報。</param>
+            <param name="info">初期化されたオブジェクト データ。</param>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.AgileEncryptedStream">
+            <summary>メイン ストリームの暗号化/暗号化の解除を処理するストリーム ラッパー クラス。plaintext の長さが ciphertext の長さと等しい必要があります。現在のコンテンツ ブロックを処理するために 4k ウィンドウを使用します。</summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.AgileEncryptionConfig">
+            <summary>文書の暗号化の構成クラス。</summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.CipherConfig">
+            <summary>暗号化の構成クラス。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CipherConfig.GetAlg">
+            <summary>暗号化アルゴリズムのインスタンスを返します。</summary>
+            <returns></returns>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.HashConfig">
+            <summary>ハッシュの構成クラス。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.HashConfig.GetAlg">
+            <summary>ハッシュ アルゴリズムのインスタンスを返します。</summary>
+            <returns></returns>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig">
+            <summary>PasswordKeyEncryptor の構成情報。</summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.HmacData">
+            <summary>HMAC のためにファイルから読み込んだデータ。</summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.EncryptionData">
+            <summary>文書の暗号化のためにファイルから読み込んだデータ。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.EncryptionData.LoadFromXml(System.Xml.XmlReader,System.Boolean,Infragistics.Documents.Core.MsoCrypto.AgileEncryptionConfig@)">
+            <summary>EncryptionInfo XML の全体を構成とデータ クラスに読み込みます。</summary>
+            <param name="reader"></param>
+            <param name="useHmac"></param>
+            <param name="configOut"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.EncryptionData.WriteToStream(System.IO.Stream,Infragistics.Documents.Core.MsoCrypto.AgileEncryptionConfig,Infragistics.Documents.Core.MsoCrypto.EncryptionData)">
+            <summary>制定した構成とデータ クラスを EncryptionInfo ストリームに書き込みます。</summary>
+            <param name="stream"></param>
+            <param name="config"></param>
+            <param name="data"></param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.EncryptionData.WriteToXml(System.Xml.XmlWriter,Infragistics.Documents.Core.MsoCrypto.AgileEncryptionConfig,Infragistics.Documents.Core.MsoCrypto.EncryptionData)">
+            <summary>制定した構成とデータ クラスを XML に書き込みます。</summary>
+            <param name="writer"></param>
+            <param name="config"></param>
+            <param name="data"></param>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData">
+            <summary>PasswordKeyEncryptor のデータ。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData.LoadFromXml(System.Xml.XmlReader,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig@)">
+            <summary>構成とデータを XML から読み込みます。</summary>
+            <param name="reader"></param>
+            <param name="configOut"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData.WriteToXml(System.Xml.XmlWriter,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData)">
+            <summary>構成とデータを XML に書き込みます。</summary>
+            <param name="writer"></param>
+            <param name="config"></param>
+            <param name="data"></param>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.XmlNameToken">
+            <summary>XML 名前をトークナイズする非効果的な方法。</summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.AgileEncryptionSession">
+            <summary>文書の暗号化のインスタンスを表します。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ReadBytes(System.IO.Stream,System.Int32)">
+            <summary>指定したバイト数を読み込み、すべてのバイトがない場合は失敗します。</summary>
+            <param name="stream"></param>
+            <param name="bytesToRead"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ReadInt16(System.IO.Stream)">
+            <summary>Int16 を読み込みます。</summary>
+            <param name="stream"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ReadInt32(System.IO.Stream)">
+            <summary>Int32 を読み込みます。</summary>
+            <param name="stream"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ReadInt64(System.IO.Stream)">
+            <summary>Int64 を読み込みます。</summary>
+            <param name="stream"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.WriteInt16(System.IO.Stream,System.Int16)">
+            <summary>Int16 を書き込みます。</summary>
+            <param name="stream"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.WriteInt32(System.IO.Stream,System.Int32)">
+            <summary>Int32 を書き込みます。</summary>
+            <param name="stream"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.WriteInt64(System.IO.Stream,System.Int64)">
+            <summary>Int64 を書き込みます。</summary>
+            <param name="stream"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.RoundUp(System.Int32,System.Int32)">
+            <summary>整数を次の整数サイズに増加します。</summary>
+            <param name="value"></param>
+            <param name="round"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.CloneToFit(System.Byte[],System.Int32)">
+            <summary>サイズ変更された配列のコピーを返します。</summary>
+            <param name="input"></param>
+            <param name="size"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.CloneToFit(System.Byte[],System.Int32,System.Byte)">
+            <summary>サイズ変更された配列のコピーを返します。</summary>
+            <param name="input"></param>
+            <param name="size"></param>
+            <param name="pad"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetCryptoTransform(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Int32,System.Int32,System.Boolean)">
+            <summary>GetCryptoTransform の iCipher 拡張機能。</summary>
+            <param name="cipher"></param>
+            <param name="key1"></param>
+            <param name="key2"></param>
+            <param name="isEncryption"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetEncryptor(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Int32,System.Int32)">
+            <summary>Encryption オブジェクトを取得します</summary>
+            <param name="cipher"></param>
+            <param name="key1"></param>
+            <param name="key2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetEncryptor(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Byte[])">
+            <summary>Encryption オブジェクトを取得します</summary>
+            <param name="cipher"></param>
+            <param name="blockKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetDecryptor(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Int32,System.Int32)">
+            <summary>Decryption オブジェクトを取得します</summary>
+            <param name="cipher"></param>
+            <param name="key1"></param>
+            <param name="key2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetDecryptor(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Byte[])">
+            <summary>Decryption オブジェクトを取得します</summary>
+            <param name="cipher"></param>
+            <param name="blockKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.TransformInPlace(System.Security.Cryptography.ICryptoTransform,System.Byte[],System.Int32,System.Int32)">
+            <summary>crypto 操作を実行します。</summary>
+            <param name="transform"></param>
+            <param name="buffer"></param>
+            <param name="offset"></param>
+            <param name="count"></param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.EqualBytes(System.Byte[],System.Byte[])">
+            <summary>2 つの配列は等しいかどうか?</summary>
+            <param name="arr1"></param>
+            <param name="arr2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.CheckNode(System.Xml.XmlReader,System.String,System.String)">
+            <summary>現在のノード状態を検証します。</summary>
+            <param name="reader"></param>
+            <param name="namespaceUri"></param>
+            <param name="localName"></param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.MoveToStartElement(System.Xml.XmlReader)">
+            <summary>次の Content の部分に移動し、Element であるかどうかを確認します。</summary>
+            <param name="reader"></param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.MoveToNextContent(System.Xml.XmlReader)">
+            <summary>次の Content の部分に移動します。</summary>
+            <param name="reader"></param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.MoveToStartElement(System.Xml.XmlReader,System.String,System.String)">
+            <summary>リーダーを次の startElement に移動します。</summary>
+            <param name="reader"></param>
+            <param name="namespaceUri"></param>
+            <param name="localName"></param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.MoveToEndElement(System.Xml.XmlReader)">
+            <summary>リーダーを次の endElement に移動します。Empty の場合は開始要素のままです。</summary>
+            <param name="reader"></param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ParseAttributes(System.Xml.XmlReader,System.Int32,System.Func{Infragistics.Documents.Core.MsoCrypto.XmlNameToken,System.String,System.Boolean})">
+            <summary>各属性を Token に変換し、Action を起動します。</summary>
+            <param name="reader"></param>
+            <param name="attributeMax"></param>
+            <param name="action"></param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.IsXmlnsAttribute(System.Xml.XmlReader)">
+            <summary>現在の属性は XMLNS 属性であるかどうかを確認します。</summary>
+            <param name="reader"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.Hmac">
+            <summary>HMAC に関連する関数のセットを含みます。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.Hmac.GetHmac(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,Infragistics.Documents.Core.MsoCrypto.HashConfig,System.IO.Stream)">
+            <summary>指定したストリームの新しい HMAC を生成し、キーおよび結果を暗号化します。</summary>
+            <param name="cipher"></param>
+            <param name="hashInfo"></param>
+            <param name="stream"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.Hmac.CheckStream(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,Infragistics.Documents.Core.MsoCrypto.HashConfig,Infragistics.Documents.Core.MsoCrypto.HmacData,System.IO.Stream)">
+            <summary>指定したストリームのために HMAC を検索します。</summary>
+            <param name="cipher"></param>
+            <param name="hashInfo"></param>
+            <param name="hmacInfo"></param>
+            <param name="stream"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.ICipherProvider">
+            <summary>暗号化の型を抽象するためのシンプル インターフェイス。</summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.KeyManager">
+            <summary>秘密キーを管理する小さいクラスおよび KeyEncryptors。</summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey">
+            <summary>このクラスはパスワードに基づくキー設定を処理します。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey.#ctor(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig)">
+            <summary>新しいインスタンスを作成します。</summary>
+            <param name="config"></param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey.#ctor(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData)">
+            <summary>既存のデータから読み込みます。</summary>
+            <param name="config"></param>
+            <param name="data"></param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey.SetPassword(System.Byte[])">
+            <summary>パスワードが設定されるときにハッシュを取得します。</summary>
+            <param name="passwordUnicode"></param>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor">
+            <summary>このクラスは、秘密キーをパスワードから派生されたキーとの暗号化を処理します。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.#ctor(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig)">
+            <summary>新しい PasswordKeyEncryptor を作成します。</summary>
+            <param name="config"></param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.#ctor(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData)">
+            <summary>既存の PasswordKeyEncryptor を読み込みます。</summary>
+            <param name="config"></param>
+            <param name="data"></param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.CreateEncryptedHashInput(Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey,System.Byte[])">
+            <summary>検証ハッシュの入力のためのランダム データの新しいセットを作成し、暗号化します。</summary>
+            <param name="passwordEncryptor"></param>
+            <param name="passwordUnicode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.CreateVerifier(Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey,System.Byte[])">
+            <summary>パスワードの検証を作成します。ハッシュ入力を暗号化の解除します。ハッシュ値を暗号化します。</summary>
+            <param name="passwordEncryptor"></param>
+            <param name="encryptedHashInput"></param>
+            <returns>暗号化されたハッシュの出力</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.SetPassword(System.Byte[],System.Byte[])">
+            <summary>新しい検証子を作成し、秘密キーを暗号化するためにパスワードを使用します。</summary>
+            <param name="passwordUnicode"></param>
+            <param name="secretKey"></param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.TryUnlock(System.Byte[],System.Byte[]@)">
+            <summary>既存の秘密キーをパスワードとロック解除します。</summary>
+            <param name="passwordUnicode"></param>
+            <param name="secretKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.Save(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData)">
+            <summary>関連の構成とデータ情報をコピーします。</summary>
+            <param name="config"></param>
+            <param name="data"></param>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.PrimaryCipher">
+            <summary>メイン暗号化/暗号化の解除の IV およびキーの生成を管理します。</summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Packaging.IPackageFactory">
+            <summary>ストリームと FileMode を使用して IPackage を作成するのに使用されるファクトリ クラスです。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackageFactory.Open(System.IO.Stream,System.IO.FileMode)">
+            <summary>指定した IO ストリームとファイル モードを使用して IPackage を開きます。</summary>
+            <param name="stream">IPackage を開く IO ストリームです。</param>
+            <param name="packageMode">IPackage を開くファイル モードです。</param>
+            <returns>開かれた IPackage です。</returns>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Packaging.IPackage">
+            <summary>複数データー オブジェクトの保存ができるコンテナーを表します。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackage.CreatePart(System.Uri,System.String)">
+            <summary>指定する URI とコンテンツ タイプを使用して、非圧縮形式の部分を新しく作成します。</summary>
+            <param name="partUri">新しい部分の URI (Uniform Resource Identifier) です。</param>
+            <param name="contentType">データ ストリームのコンテンツ タイプです。</param>
+            <returns>新しく作成された部分です。</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackage.CreateRelationship(System.Uri,Infragistics.Documents.Core.Packaging.RelationshipTargetMode,System.String,System.String)">
+            <summary>指定する URI、ターゲット モード、関係タイプと識別子 (ID) を作成します。</summary>
+            <param name="targetUri">ターゲット 部分の URI (Uniform Resource Identifier) です。</param>
+            <param name="targetMode">ターゲット パートがパッケージの System.IO.Packaging.TagertMode.Internal または System.IO.Packaging.TargetMode.External かどうかを示します。</param>
+            <param name="relationshipType">関係のロールを一意に定義する URI です。</param>
+            <param name="id">一意の XML 識別子です。</param>
+            <returns>指定した部分のパッケージ レベル関係です。</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackage.GetRelationships">
+            <summary>すべてのパケージ レベル関係のコレクションを返します。</summary>
+            <returns>パケージに含まれるすべてのパケージ レベル関係のコレクションです。</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackage.GetRelationship(System.String)">
+            <summary>指定した IPackageRelationship.Id の関係を返します。</summary>
+            <param name="id">返される関係の IPackageRelationship.Id です。</param>
+            <returns>指定した ID と一致する関係です。</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackage.GetPart(System.Uri)">
+            <summary>指定した URI の部分を返します。</summary>
+            <param name="partUri">URI (Uniform Resource Identifier) の返される部分です。</param>
+            <returns>指定した URI を持つ部分です。</returns>        
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackage.GetParts">
+            <summary>パケージの全部分のコレクションを返します。</summary>
+            <returns>パケージに含まれるすべての System.IO.Packaging.PackagePart 要素のコレクションです。</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackage.PartExists(System.Uri)">
+            <summary>指定した URI の部分がパケージに含まれているかどうかを示します。</summary>
+            <param name="partUri">確認する部分の System.Uri です。</param>
+            <returns>指定した partUri がパケージに含まれている場合は、true です。それ以外 false です。</returns>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Packaging.IPackagePart">
+            <summary>Sytem.IO.Packaging.Package に保存される部分の基本クラスを提供します。抽象クラスです。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Packaging.IPackagePart.Package">
+            <summary>部分の親パケージを取得します。</summary>        
+        </member>
+        <member name="P:Infragistics.Documents.Core.Packaging.IPackagePart.Uri">
+            <summary>部分の URI を取得します。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Packaging.IPackagePart.ContentType">
+            <summary>コンテンツ ストリームの MIME タイプを取得します。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackagePart.GetStream(System.IO.FileMode,System.IO.FileAccess)">
+            <summary>指定した System.IO.FileMode と System.IO.FileAccess で開いた部分コンテンツ ストリームを返します。</summary>
+            <param name="mode">コンテンツ ストリームを開く IO モードです。</param>
+            <param name="access">コンテンツ ストリームを開く時のアクセス権限です。</param>
+            <returns>部分のコンテンツ ストリームです。</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackagePart.CreateRelationship(System.Uri,Infragistics.Documents.Core.Packaging.RelationshipTargetMode,System.String,System.String)">
+            <summary>指定したターゲット IPackagePart か外部リソースとこの IPackagePart の部分レベル関係を作成します。</summary>
+            <param name="targetUri">ターゲット部分の URI です。</param>
+            <param name="targetMode">列挙値の １ つです。たとえば、ターゲット部分が IPackage に含まれる場合は RelationshipTargetMode.Internal になります。ターゲットが IPackage の外のリソースの場合は RelationshipTargetMode.External になります。</param>
+            <param name="relationshipType">関係のロールです。</param>
+            <param name="id">関係の一意 ID です。</param>
+            <returns>ターゲット IPackagePart か外部リソースとこの IPackagePart の部分レベルです。</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackagePart.GetRelationships">
+            <summary>この部分に所有されるすべての関係のコレクションを返します。</summary>
+            <returns>この部分に所有されるすべての関係のコレクションです。</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackagePart.GetRelationship(System.String)">
+            <summary>指定した IPackageRelationship.Id の関係を返します。</summary>
+            <param name="id">返される関係の IPackageRelationship.Id です。</param>
+            <returns>指定した ID と一致する関係です。</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackagePartEx.CreateExternalRelationship(System.String,System.String,System.String)">
+            <summary>特定のターゲット、関係タイプ、および識別子 (ID) を持つ部分とのパッケージ レベル関係を作成します。</summary>
+            <param name="target">ターゲット部分のターゲット アドレス。</param>
+            <param name="relationshipType">関係のロールを一意に定義する URI です。</param>
+            <param name="id">一意の XML 識別子です。</param>
+            <returns>指定した部分のパッケージ レベル関係です。</returns>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Packaging.IPackageRelationship">
+            <summary>ソース IPackage か IPackagePart とターゲット オブジェクト (IPackagePart か外部のリソース) の関連付けを表します。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Packaging.IPackageRelationship.SourceUri">
+            <summary>関係のあるパッケージ部分の URI を取得します。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Packaging.IPackageRelationship.TargetUri">
+            <summary>関係のターゲット リソースの URI を取得します。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Packaging.IPackageRelationship.Id">
+            <summary>関係を識別文字列を取得します。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Packaging.IPackageRelationship.RelationshipType">
+            <summary>関係の修飾の型名を取得します。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Packaging.IPackageRelationship.TargetMode">
+            <summary>関係のターゲットは IPackage に RelationshipTargetMode.Internal または RelationshipTargetMode.External かどうかを示す値を取得します。</summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Packaging.RelationshipTargetMode">
+            <summary>IPackageRelationship のターゲットは IPackage 内か外部ですか指定します。</summary>
+        </member>
+        <member name="F:Infragistics.Documents.Core.Packaging.RelationshipTargetMode.Internal">
+            <summary>関係はパケージ内の部分を参照します。</summary>
+        </member>
+        <member name="F:Infragistics.Documents.Core.Packaging.RelationshipTargetMode.External">
+            <summary>関係はパケージ内の部分を参照します。</summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer">
+            <summary>リソース文字列のカスタマイズ機能を提供するクラス。</summary>
+            <remarks>
+            </remarks>
+        </member>
+        <member name="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.GetCustomizedString(System.String)">
+            <summary>指定した文字列リソース名によって識別されるカスタマイズされた文字列を取得します。</summary>
+            <param name="name">カスタマイズされた文字列リソース名。</param>
+            <returns>カスタマイズした文字列。リソースがカスタマイズされていなければ null。</returns>
+            <seealso cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.ResetAllCustomizedStrings"/>
+            <seealso cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.ResetCustomizedString(System.String)"/>
+            <seealso cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
+        </member>
+        <member name="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.ResetAllCustomizedStrings">
+            <summary><see cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.SetCustomizedString(System.String,System.String)"/> メソッドを呼び出してカスタマイズした文字列をすべてクリアします。</summary>
+            <seealso cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
+            <seealso cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.ResetCustomizedString(System.String)"/>
+        </member>
+        <member name="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.ResetCustomizedString(System.String)">
+            <summary>特定の文字列リソース名で識別されるカスタマイズ文字列をリセットします。</summary>
+            <param name="name">リセット後、対象の文字列はリソースファイルから読み込みされるようになります。</param>
+            <seealso cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
+        </member>
+        <member name="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.SetCustomizedString(System.String,System.String)">
+            <summary>指定された文字列リソース名によって識別されるカスタマイズされた文字列を設定します。</summary>
+            <param name="name">リセット後、対象の文字列はリソースファイルから読み込みされるようになります。</param>
+            <param name="customizedText">カスタマイズした文字列。null の場合、<see cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.ResetCustomizedString(System.String)"/> を呼び出したときと同じ結果になります。</param>
+            <seealso cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.ResetAllCustomizedStrings"/>
+            <seealso cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.ResetCustomizedString(System.String)"/>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Sgml.CaseFolding">
+            <summary>SGML は大文字と小文字を区別しません。小文字または大文字のタグに変換することができます。「None」に設定すると、大文字と小文字を変換しません。終了タグは開始タグと一致するためのみに変換されます。</summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Sgml.HWStack">
+            <summary>メモリ割り当てを減らすために、クライアントがスタックのオブジェクトを再使用するために割り当てたオブジェクトの最大サイズを保存します。各要素の要素スタックのパーサーの現在状態、および属性を保存するために使用されます。</summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Sgml.Attribute">
+            <summary>このクラスは属性を表します。AttDef が検証プロセスから割り当て、デフォルト値を提供するために使用されます。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Sgml.Attribute.Reset(System.String,System.String,System.Char)">
+            <summary>メモリ割り当てを減らすために属性オブジェクトが解析で再使用されます。Reset メソッドはそのためのものです。</summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Sgml.Node">
+            <summary>このクラスは XML ノードをモデルします。解析で検証のためにスコープの要素の配列が保存されています。この Node オブジェクトは、オブジェクトの割り当てを減らすために再使用されます。Reset メソッドはそのためのものです。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Sgml.Node.Reset(System.String,System.Xml.XmlNodeType,System.String)">
+            <summary>メモリ割り当てを減らすために属性オブジェクトが解析で再使用されます。Reset メソッドはそのためのものです。</summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Sgml.SgmlReader">
+            <summary>SgmlReader は SGML ドキュメントの XmlReader API です。HTML のサポートは定義済みです。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.Dtd">
+            <summary>SgmlDtd オブジェクトを直接指定します。Dtd をキャッシュし、複数の SgmlReader の間で共有することが可能になります。URL から DTD を読み込むには、SystemLiteral プロパティを使用します。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.DocType">
+            <summary>DOCTYPE タグに指定したルート要素の名前。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.PublicIdentifier">
+            <summary>DOCTYPE タグの PUBLIC 識別子。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.SystemLiteral">
+            <summary>DTD の位置を識別する DOCTYPE タグの SYSTEM リテラル。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.InternalSubset">
+            <summary>DOCTYPE タグの DTD 内部サブセット。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.InputStream">
+            <summary>解析する SGML データを含む入力ストリーム。Read() を呼び出す前に、このプロパティまたは Href プロパティを指定する必要があります。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.WebProxy">
+            <summary>ファイアウォール以外から HTTP によってデータを読み込むためにプロキシ サーバーを指定する可能性があります。例: "itgproxy:80"。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Sgml.SgmlReader.SetBaseUri(System.String)">
+            <summary>ベース URI は、SystemLiteral および Href プロパティなどの相対 URI を解決するために使用されます。BaseURI はベース XmlReader クラスの読み取り専用プロパティであるため、これはメソッドになります。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.Href">
+            <summary>入力 SGML ドキュメントの場所を URL として指定します。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.StripDocType">
+            <summary>入力から DOCTYPE タグを解除するかどうか。デフォルト値は true です。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.ErrorLog">
+            <summary>DTD 検証エラーはこのストリームに書き込んでいます。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Utilities.SortMergeGeneric``1(System.Collections.Generic.List{``0},System.Collections.Generic.IComparer{``0})">
+            <summary>渡されたリストを、渡された比較演算子に基づき、変更されたマージソートアルゴリズムを使用して並べ替えます。</summary>
+            <param name="list">並べ替えるリスト。</param>
+            <param name="comparer">比較子演算子 (null は指定できません)。</param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Utilities.SortMergeGeneric``1(``0[],``0[],System.Collections.Generic.IComparer{``0})">
+            <summary>渡された配列を、渡された比較子に基づき、変更されたマージソートアルゴリズムを使用して並べ替えます。オプションで、arr と同じサイズ (またはより大きいサイズ) の一時配列を渡すことができます。この場合は、一時配列を割り当てる代わりに、指定した配列が使用されます。null を渡した場合は、一時配列が割り当てられます。項目比較操作の負荷が高い場合はマージソートが使用されます。</summary>
+            <param name="arr">並べ替える配列。</param>
+            <param name="tmpArr">null、または arr と同じサイズ (またはより大きいサイズ) の一時配列。</param>
+            <param name="comparer">比較子。</param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Utilities.SortMergeGeneric``1(``0[],``0[],System.Collections.Generic.IComparer{``0},System.Int32,System.Int32)">
+            <summary>渡された配列を、渡された比較子に基づき、変更されたマージソートアルゴリズムを使用して並べ替えます。オプションで、arr と同じサイズ (またはより大きいサイズ) の一時配列を渡すことができます。この場合は、一時配列を割り当てる代わりに、指定した配列が使用されます。null を渡した場合は、一時配列が割り当てられます。項目比較操作の負荷が高い場合はマージソートが使用されます。</summary>
+            <param name="arr">並べ替える配列。</param>
+            <param name="tmpArr">null、または arr と同じサイズ (またはより大きいサイズ) の一時配列。</param>
+            <param name="comparer">比較子。</param>
+            <param name="si">配列内の開始インデックス。</param>
+            <param name="ei">配列内の終了インデックス。</param>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Core.OfficeDocumentManager.GetConformance">
+            <summary>コンストラクターに指定されたいない場合、ドキュメントの整合性を取得します。</summary>
+        </member>
+        <member name="P:Infragistics.Documents.OfficeOpenXml.Core.OfficeDocumentManager.ZipPackage">
+            <summary>ドキュメントを読み込む/保存する ZIP パッケージを取得します。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Excel.ExcelDocumentManager.GetConformance">
+            <summary>コンストラクターに指定されたいない場合、ドキュメントの整合性を取得します。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Word.WordDocumentManager.GetConformance">
+            <summary>コンストラクターに指定されたいない場合、ドキュメントの整合性を取得します。</summary>
+        </member>
+        <member name="T:Infragistics.Imaging.ImageFormat">
+            <summary>イメージ サポートで使用する System.Drawing.ImageFormat と等価なクラス。</summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.BmpGuid">
+            <summary>ビットマップ (BMP) 画像形式を取得します。</summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.DibGuid">
+            <summary>デバイスに依存しないビットマップ (DIB) 画像形式を取得します。</summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.EmfGuid">
+            <summary>拡張メタファイル (EMF) 画像形式を取得します。</summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.GifGuid">
+            <summary>グラフィックス交換形式 (GIF) 画像形式を取得します。</summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.JpegGuid">
+            <summary>Joint Photographic Experts Group (JPEG) 画像形式を取得します。</summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.PngGuid">
+            <summary>W3C ポータブル ネットワーク グラフィックス (PNG) 画像形式を取得します。</summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.TiffGuid">
+            <summary>Tagged Image File Format (TIFF) 画像形式を取得します。</summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.WmfGuid">
+            <summary>Windows メタファイル (WMF) 画像形式を取得します。</summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.Bmp">
+            <summary>Bmp 画像形式の静的変数</summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.Dib">
+            <summary>Dib 画像フォーマットの静的変数</summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.Emf">
+            <summary>Emf 画像形式の静的変数</summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.Gif">
+            <summary>Gif 画像フォーマットの静的変数</summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.Jpeg">
+            <summary>Jpeg 画像フォーマットの静的変数</summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.Png">
+            <summary>Png 画像フォーマットの静的変数</summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.Tiff">
+            <summary>Tiff 画像フォーマットの静的変数</summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.Wmf">
+            <summary>Wmf 画像形式の静的変数</summary>
+        </member>
+        <member name="M:Infragistics.Imaging.ImageFormat.#ctor(System.Guid)">
+            <summary><see cref="T:Infragistics.Imaging.ImageFormat"/> クラスの新しいインスタンスを初期化します。</summary>
+            <param name="formatGuid">この <see cref="T:Infragistics.Imaging.ImageFormat"/> を示すために使用する <see cref="P:Infragistics.Imaging.ImageFormat.Guid"/>。</param>
+        </member>
+        <member name="P:Infragistics.Imaging.ImageFormat.Guid">
+            <summary>この <see cref="T:Infragistics.Imaging.ImageFormat"/> を識別する <see cref="P:Infragistics.Imaging.ImageFormat.Guid"/> を取得します。</summary>
+        </member>
+        <member name="T:Infragistics.Shared.AssemblyVersion">
+            <summary>Infragistics アセンブリのバージョン情報を含みます。</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.MajorMinor">
+            <summary>アセンブリ バージョンの Major.Minor 番号部分</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Build">
+            <summary>アセンブリ バージョンのビルド番号部分</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Revision">
+            <summary>アセンブリ バージョンのリビジョン番号部分</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Version">
+            <summary>アセンブリ バージョン番号</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.CompanyName">
+            <summary>アセンブリ会社名。</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.EndCopyrightYear">
+            <summary>アセンブリ著作権の終了年。</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.SatelliteContractVersion">
+            <summary>サテライト アセンブリのアセンブリ バージョン番号。</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Configuration">
+            <summary>アセンブリ用の現在のビルド構成。</summary>
+        </member>
+    </members>
+</doc>
