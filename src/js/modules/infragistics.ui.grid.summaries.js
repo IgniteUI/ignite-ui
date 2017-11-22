@@ -2025,6 +2025,7 @@
 			var grid = this.grid, padding;
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			if (this.options.disabled !== true && this._isSummariesRowsHidden === false) {
+				this._clearAllRows();
 				this.calculateSummaries();
 				/* M.H. 11 Mar 2016 Fix for bug 215731: Cannot scroll to the last row when fixed virtualization and Summaries are enabled */
 				if (!grid._initialized) {
