@@ -2159,11 +2159,6 @@
 			});
 			/* M.H. 27 Apr 2016 Fix for bug 217439: When column fixing and cell selection is enabled(and there is at least one fixed column) trying to navigate from the first cell(from the first record) as pressing key UP - grid is not scrolled to the selected cell in IE */
 			if ($.ig.util.isIE) {
-				$hiddenScroll.bind({
-					"scroll.columnFixing": function () {
-						self._syncScrollTopContainers($(this), $scrollable);
-					}
-				});
 				$scrollable.bind({
 					"mousewheel.columnFixing": function (e) {
 						/* M.H. 9 Sep 2016 Fix for bug 224700: Parent element that has scroll bar and contains a grid with ColumnFixing is prevented from scrolling when wheeling unfixed area of the grid. */
