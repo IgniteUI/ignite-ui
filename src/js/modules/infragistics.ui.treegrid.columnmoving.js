@@ -68,12 +68,19 @@
 			this._registerEvents();
 		},
 		_updateLayout: function () {
-			var cols, self = this, firstRowChanged = false;
+			var cols, self = this, firstRowChanged = false,
+				hasVirtualization = this.grid.options.virtualization === true ||
+				this.grid.options.columnVirtualization === true ||
+				this.grid.options.rowVirtualization === true;
 			if (this._colsSave) {
 				firstRowChanged = this._colsSave[ 0 ].key !== this.grid._visibleColumns()[ 0 ].key;
 			}
-			if (firstRowChanged && !this.options.renderExpansionIndicatorColumn) {
-				this.grid._renderRecords();
+			if (firstRowChanged && !this.grid.options.renderExpansionIndicatorColumn) {
+				if (hasVirtualization) {
+					this.grid._renderVirtualRecords();
+				} else {
+					this.grid._renderRecords();
+				}
 				if (this.grid.element.data("igTreeGridSorting")) {
 					this.grid.element.data("igTreeGridSorting")._initDefaultSettings();
 				}

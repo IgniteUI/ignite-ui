@@ -1,4 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<meta charset="UTF-8" />
@@ -418,6 +418,34 @@
 
 				verifyContentOfCell("tasks", 0, treegrid);
 				verifyContentOfCell("id", 1, treegrid);
+			});
+
+			//bug 245991
+			test("Test if virtualization is retained when a first column is changed as a result from a moving operation.", 2, function () {
+				stop();
+				createTreeGrid({
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					height: "100px",
+					width: "600px",
+					features: [
+						{
+							name: "ColumnMoving"
+						}
+					]
+				}, true);
+				var treegrid = $("#treegrid");
+				var dsCount = treegrid.data("igTreeGrid").dataSource.getFlatData().length;
+				var rowsCount = $("#treegrid").find("tbody tr").length;
+
+				ok(dsCount > rowsCount, "Virtualization should be applied. Not all records should be rendered in the view.");
+
+				treegrid.igTreeGridColumnMoving("moveColumn", "id", "tasks", true, false);
+
+				dsCount = treegrid.data("igTreeGrid").dataSource.getFlatData().length;
+				rowsCount = $("#treegrid").find("tbody tr").length;
+
+				ok(dsCount > rowsCount, "Virtualization should be applied. Not all records should be rendered in the view.");
 			});
 		});
 
