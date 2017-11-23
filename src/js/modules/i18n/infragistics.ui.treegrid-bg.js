@@ -20,25 +20,35 @@
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.bg = $.ig.locale.bg || {};
 	$.ig.TreeGridHiding = $.ig.TreeGridHiding || {};
+	$.ig.locale.bg.TreeGridHiding = $.extend({}, $.ig.locale.bg.GridHiding);
+
 	$.ig.TreeGridResizing = $.ig.TreeGridResizing || {};
+	$.ig.locale.bg.TreeGridResizing = $.extend({}, $.ig.locale.bg.GridResizing);
+
 	$.ig.TreeGridSelection = $.ig.TreeGridSelection || {};
-	$.ig.TreeGridSummaries = $.ig.TreeGridSummaries || {};
-	$.ig.TreeColumnMoving = $.ig.TreeColumnMoving || {};
-	$.ig.TreeColumnFixing = $.ig.TreeColumnFixing || {};
-	$.ig.TreeGridAppendRowsOnDemand = $.ig.TreeGridAppendRowsOnDemand || {};
-	$.ig.TreeigGridResponsive = $.ig.TreeigGridResponsive || {};
-	$.ig.TreeigGridMultiColumnHeaders = $.ig.TreeigGridMultiColumnHeaders || {};
-	$.ig.TreeGridGroupBy = $.ig.TreeGridGroupBy || {};
+	$.ig.locale.bg.TreeGridSelection = $.extend({}, $.ig.locale.bg.GridSelection);
+
+	$.ig.TreeGridColumnMoving = $.ig.TreeGridColumnMoving || {};
+	$.ig.locale.bg.TreeGridColumnMoving = $.extend({}, $.ig.locale.bg.ColumnMoving);
+
+	$.ig.TreeGridColumnFixing = $.ig.TreeGridColumnFixing || {};
+	$.ig.locale.bg.TreeGridColumnFixing = $.extend({}, $.ig.locale.bg.ColumnFixing);
+
+	$.ig.TreeGridMultiColumnHeaders = $.ig.TreeGridMultiColumnHeaders || {};
+	$.ig.locale.bg.TreeGridMultiColumnHeaders = $.extend({}, $.ig.locale.bg.igGridMultiColumnHeaders);
+
 	$.ig.TreeGridSorting = $.ig.TreeGridSorting || {};
+	$.ig.locale.bg.TreeGridSorting = $.extend({}, $.ig.locale.bg.GridSorting);
+
+	$.ig.TreeGridTooltips = $.ig.TreeGridTooltips || {};
+	$.ig.locale.bg.TreeGridTooltips = $.extend({}, $.ig.locale.bg.GridTooltips);
 
 	$.ig.TreeGrid = $.ig.TreeGrid || {};
-
 	$.ig.locale.bg.TreeGrid = $.extend({}, $.ig.locale.bg.Grid, {
 		fixedVirtualizationNotSupported: 'RowVirtualization изисква различна virtualizationMode настройка, virtualizationMode трябва да бъде зададен като "continuous".'
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
-
 	$.ig.locale.bg.TreeGridPaging = $.extend({}, $.ig.locale.bg.GridPaging, {
 		contextRowLoadingText: "Зарежда...",
 		contextRowRootText: "Най-горно ниво",
@@ -46,13 +56,11 @@
 	});
 	
 	$.ig.TreeGridFiltering = $.ig.TreeGridFiltering || {};
-
 	$.ig.locale.bg.TreeGridFiltering = $.extend({}, $.ig.locale.bg.GridFiltering, {
 			filterSummaryInPagerTemplate: "${currentPageMatches} от ${totalMatches} съвпадащи записи"
 	});
 
 	$.ig.TreeGridRowSelectors = $.ig.TreeGridRowSelectors || {};
-
 	$.ig.locale.bg.TreeGridRowSelectors = $.extend({}, $.ig.locale.bg.GridRowSelectors, {
 		multipleSelectionWithTriStateCheckboxesNotSupported: "Множественото селектиране изисква различна настройка на checkBoxMode. checkBoxMode трябва да бъде зададен като biState. "
 	});
@@ -63,29 +71,18 @@
 	});
 
 	$.ig.TreeGrid.locale = $.ig.TreeGrid.locale || $.ig.locale.bg.TreeGrid;
-	
-	$.ig.TreeGridGroupBy.locale = $.ig.TreeGridGroupBy.locale || $.ig.locale.bg.TreeGridGroupBy;
 	$.ig.TreeGridHiding.locale = $.ig.TreeGridHiding.locale || $.ig.locale.bg.TreeGridHiding;
+	$.ig.TreeGridPaging.locale = $.ig.TreeGridPaging.locale || $.ig.locale.bg.TreeGridPaging;
 	$.ig.TreeGridResizing.locale = $.ig.TreeGridResizing.locale || $.ig.locale.bg.TreeGridResizing;
 	$.ig.TreeGridSelection.locale = $.ig.TreeGridSelection.locale || $.ig.locale.bg.TreeGridSelection;
+	$.ig.TreeGridRowSelectors.locale = $.ig.TreeGridRowSelectors.locale || $.ig.locale.bg.TreeGridRowSelectors;
 	$.ig.TreeGridSorting.locale = $.ig.TreeGridSorting.locale || $.ig.locale.bg.TreeGridSorting;
-	$.ig.TreeGridSummaries.locale = $.ig.TreeGridSummaries.locale || $.ig.locale.bg.TreeGridSummaries;
-	$.ig.TreeColumnMoving.locale = $.ig.TreeColumnMoving.locale || $.ig.locale.bg.TreeColumnMoving;
-	$.ig.TreeColumnFixing.locale = $.ig.TreeColumnFixing.locale || $.ig.locale.bg.TreeColumnFixing;
-	$.ig.TreeGridAppendRowsOnDemand.locale = $.ig.TreeGridAppendRowsOnDemand.locale || $.ig.locale.bg.TreeGridAppendRowsOnDemand;
-	$.ig.TreeigGridResponsive.locale = $.ig.TreeigGridResponsive.locale || $.ig.locale.bg.TreeigGridResponsive;
-	$.ig.TreeigGridMultiColumnHeaders.locale = $.ig.TreeigGridMultiColumnHeaders.locale || $.ig.locale.bg.TreeigGridMultiColumnHeaders;
+	$.ig.TreeGridColumnMoving.locale = $.ig.TreeGridColumnMoving.locale || $.ig.locale.bg.TreeGridColumnMoving;
+	$.ig.TreeGridColumnFixing.locale = $.ig.TreeGridColumnFixing.locale || $.ig.locale.bg.TreeGridColumnFixing;
+	$.ig.TreeGridMultiColumnHeaders.locale = $.ig.TreeGridMultiColumnHeaders.locale || $.ig.locale.bg.TreeGridMultiColumnHeaders;
+	$.ig.TreeGridFiltering.locale = $.ig.TreeGridFiltering.locale || $.ig.locale.bg.TreeGridFiltering;
+	$.ig.TreeGridTooltips.locale = $.ig.TreeGridTooltips.locale || $.ig.locale.bg.TreeGridTooltips;
+	$.ig.TreeGridUpdating.locale = $.ig.TreeGridUpdating.locale || $.ig.locale.bg.TreeGridUpdating;
 
-	$.ig.locale.bg.TreeGridGroupBy = $.extend({}, $.ig.locale.bg.GridGroupBy);
-	$.ig.locale.bg.TreeGridHiding = $.extend({}, $.ig.locale.bg.GridHiding);
-	$.ig.locale.bg.TreeGridResizing = $.extend({}, $.ig.locale.bg.GridResizing);
-	$.ig.locale.bg.TreeGridSelection = $.extend({}, $.ig.locale.bg.GridSelection);
-	$.ig.locale.bg.TreeGridSorting = $.extend({}, $.ig.locale.bg.GridSorting);
-	$.ig.locale.bg.TreeGridSummaries = $.extend({}, $.ig.locale.bg.GridSummaries);
-	$.ig.locale.bg.TreeColumnMoving = $.extend({}, $.ig.locale.bg.ColumnMoving);
-	$.ig.locale.bg.TreeColumnFixing = $.extend({}, $.ig.locale.bg.ColumnFixing);
-	$.ig.locale.bg.TreeGridAppendRowsOnDemand = $.extend({}, $.ig.locale.bg.GridAppendRowsOnDemand);
-	$.ig.locale.bg.TreeigGridResponsive = $.extend({}, $.ig.locale.bg.igGridResponsive);
-	$.ig.locale.bg.TreeigGridMultiColumnHeaders = $.extend({}, $.ig.locale.bg.igGridMultiColumnHeaders);
 	return $.ig.locale.bg;
 }));// REMOVE_FROM_COMBINED_FILES
