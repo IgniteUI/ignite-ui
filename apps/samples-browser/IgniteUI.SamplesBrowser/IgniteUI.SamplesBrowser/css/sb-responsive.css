@@ -2773,11 +2773,10 @@ span.mobiletoggleswitch
     }
 
 .sampleContainer,
-.igsb-running-sample
-{
-	width  : 100% !important;
-	height : auto;
-    }
+.igsb-running-sample {
+	width: 100% !important;
+	height: auto;
+}
 
 .sample-title
 {
