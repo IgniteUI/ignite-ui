@@ -741,6 +741,7 @@
 				});
 				$(document).delegate("#grid_246308", "iggridcellclick", function (evt, ui) {
 					ok(true, "Event handler called for cell at row: " + ui.rowKey + " and colKey: " + ui.colKey);
+					grid.igGrid("destroy");
 				});
 				var cell = $("#grid_246308").igGrid("cellAt", 1, 1);
 				$(cell).trigger("click");
