@@ -49,7 +49,7 @@
 					features : [
 						{
 							name : "ColumnMoving",
-			columnSettings: [
+							columnSettings: [
 								{ columnKey: "ProductID", allowMoving: true }
 							]
 						}
