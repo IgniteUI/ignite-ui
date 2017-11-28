@@ -717,6 +717,34 @@
 				ok(!row1.children().hasClass("ui-state-hover"), "The non-hovered row has hover style incorrectly.");
 				grid.igGrid("destroy").remove();
 			});
+
+			//bug 246308
+			test("Test if igGrid calls cell click event handler when in Responsive VerticalRendering mode.", 1, function () {
+				var grid = $("<table></table>").attr("id", "grid_246308").appendTo($("#test")), cellClickHandlerCalled = false;
+				$("#test").width(200);
+				grid.igGrid({
+					dataSource: northwindEmployees,
+					width: "100%",
+					autoGenerateColumns: false,
+					primaryKey: "ID",
+					columns: [
+						{ headerText: "Employee ID", key: "ID", dataType: "number", hidden: true },
+						{ headerText: "Image", key: "ImageUrl", dataType: "string", template: "<img width='100' height='90' src='${ImageUrl}'></img>" },
+						{ headerText: "Name", key: "Name", dataType: "string" },
+						{ headerText: "Title", key: "Title", dataType: "string" },
+						{ headerText: "Phone", key: "Phone", dataType: "string" },
+						{ headerText: "Hire Date", key: "HireDate", dataType: "date" }
+					],
+					features: [{
+						name: "Responsive"
+					}]
+				});
+				$(document).delegate("#grid_246308", "iggridcellclick", function (evt, ui) {
+					ok(true, "Event handler called for cell at row: " + ui.rowKey + " and colKey: " + ui.colKey);
+				});
+				var cell = $("#grid_246308").igGrid("cellAt", 1, 1);
+				$(cell).trigger("click");
+			});
 			
 			function isColumnVisible(grid, id) {
 				var gridCont = $("#" + grid).closest(".ui-widget");
