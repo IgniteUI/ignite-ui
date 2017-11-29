@@ -6246,7 +6246,7 @@
 		_deactivateButton: function (event) {
 			var target = $(event.target).find("span"), self = this,
 			id = $(event.target).attr("id"), dd;
-			if (this.options.mode === "advanced") {
+			if (this.options.mode === "advanced" && !this.options.advancedModeEditorsVisible) {
 				target.removeClass(this.css.filterButtonAdvancedActive);
 			} else {
 				dd = this.grid._rootContainer()
@@ -6521,7 +6521,8 @@
 		_selectDropDownItem: function (event, nav, expr) {
 			var $target = $(event.currentTarget), filterCondition, colIndex, sel, parent, requiresEntry,
 				button, currentCond, targetParent, evtArgs, focT, type, colKey, colType;
-			if ($target.find("input").length > 0 && this.options.mode === "advanced") {
+			if ($target.find("input").length > 0 && this.options.mode === "advanced" &&
+				!this.options.advancedModeEditorsVisible) {
 				return;
 			}
 			if (nav === "next" || nav === "prev") {

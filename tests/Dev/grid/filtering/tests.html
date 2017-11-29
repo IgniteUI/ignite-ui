@@ -2773,6 +2773,45 @@
 					grid.igGrid("destroy").remove();
 				}, 50);
 			});
+
+
+			//bug 246569
+			test("Test of Filtering dropdown closes when another is opened when advancedModeEditorsVisible option is true", 3, function () {
+				var grid = $("<table></table>").attr("id", "grid_246569").appendTo($("#testbed"));
+				grid.igGrid({
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Date", key: "Date", dataType: "date" },
+						{ headerText: "Report Date", key: "ReportDate", dataType: "date" }
+					],
+					width: "500px",
+					dataSource: [
+						{ "ProductID": 1, "Date": "2012-04-23T18:25:43.511Z", "ReportDate": "2012-04-23T18:25:43.511Z" }
+					],
+					features: [{ name: "Filtering", advancedModeEditorsVisible: true, mode: "advanced", filterDropDownAnimationDuration: 0 }]
+				});
+
+
+				var btn1 = $("#grid_246569_dd_ProductID_button");
+				var btn2 = $("#grid_246569_dd_Date_button");
+				//open drop-down
+				btn1.mousedown();
+				//verify dd for ProductID is visible
+				ok($("#grid_246569_dd_ProductID").is(":visible"), "First drop-down should be visible.");
+
+				$(document).delegate("#grid_246569", "iggridfilteringdropdownclosed", function (evt, ui) {
+					start();
+					//verify dd for ProductID is not visible
+					ok(!$("#grid_246569_dd_ProductID").is(":visible"), "First drop-down should not be visible.");
+					//verify dd for Date is visible
+					ok($("#grid_246569_dd_Date").is(":visible"), "Second drop-down should be visible.");
+				});
+
+				//Wait for the dropdownclosed event.
+				stop();
+				btn1.blur();
+				btn2.mousedown();
+			});
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>
