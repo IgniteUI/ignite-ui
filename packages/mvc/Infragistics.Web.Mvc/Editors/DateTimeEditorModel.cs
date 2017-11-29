@@ -241,8 +241,10 @@ namespace Infragistics.Web.Mvc
 
 			if (this.Value is DateTime)
 			{
-				offsetValue = (DateTime)this.Value;
-				offset = offsetValue.Value.Offset;
+				DateTime value = (DateTime)this.Value;
+
+				// D.P. 3rd Nov 2017 Bug 245288: Local/Unspecified are converted as local. However, Min/Max values can go out of range depending on local machine zone, avoid casting to DateTimeOffset
+				offset = value.Kind == DateTimeKind.Utc ? DateTimeOffset.UtcNow.Offset : DateTimeOffset.Now.Offset;
 			}
 			else if (this.Value is DateTimeOffset)
 			{
