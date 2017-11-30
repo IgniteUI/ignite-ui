@@ -64,32 +64,26 @@
     <Reference Include="EntityFramework, Version=4.4.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.5.0.0\lib\net40\EntityFramework.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=4.17.2.119, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc4.17.2.40\lib\net40\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=4.17.2.180, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc4.17.2.70\lib\net40\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc, Version=4.17.2.150, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Mvc.4.17.2.150\lib\Infragistics.Web.Mvc.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc, Version=4.17.2.180, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Mvc.4.17.2.180\lib\Infragistics.Web.Mvc.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.Core, Version=17.2.20172.53, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.Core.17.2.53\lib\net40\Infragistics.Web.Mvc.Documents.Core.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Core, Version=17.2.20172.70, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Core.17.2.70\lib\net40\Infragistics.Web.Mvc.Documents.Core.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.Excel, Version=17.2.20172.53, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.Excel.17.2.53\lib\net40\Infragistics.Web.Mvc.Documents.Excel.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Excel, Version=17.2.20172.70, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Excel.17.2.70\lib\net40\Infragistics.Web.Mvc.Documents.Excel.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.IO, Version=17.2.20172.53, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.IO.17.2.53\lib\net40\Infragistics.Web.Mvc.Documents.IO.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="Infragistics.Web.Mvc.Documents.IO, Version=17.2.20172.70, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.IO.17.2.70\lib\net40\Infragistics.Web.Mvc.Documents.IO.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.Reports, Version=17.2.20172.53, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.Reports.17.2.53\lib\net40\Infragistics.Web.Mvc.Documents.Reports.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Reports, Version=17.2.20172.70, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Reports.17.2.70\lib\net40\Infragistics.Web.Mvc.Documents.Reports.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.Word, Version=17.2.20172.53, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.Word.17.2.53\lib\net40\Infragistics.Web.Mvc.Documents.Word.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Word, Version=17.2.20172.70, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Word.17.2.70\lib\net40\Infragistics.Web.Mvc.Documents.Word.dll</HintPath>
     </Reference>
     <Reference Include="Ionic.Zip, Version=1.9.1.8, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
       <HintPath>..\packages\Unofficial.Ionic.Zip.1.9.1.8\lib\Ionic.Zip.dll</HintPath>
@@ -97,6 +91,9 @@
     </Reference>
     <Reference Include="LinqToTwitter">
       <HintPath>..\lib\LinqToTwitter.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AnalysisServices.AdomdClient, Version=10.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\lib\Microsoft.AnalysisServices.AdomdClient.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.AspNet.SignalR.Core">
       <HintPath>..\packages\Microsoft.AspNet.SignalR.Core.1.1.4\lib\net40\Microsoft.AspNet.SignalR.Core.dll</HintPath>
@@ -341,6 +338,9 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\data-chart\json-binding.xml" />
+    <Content Include="App_Data\metadata\data-chart\polygon.xml" />
+    <Content Include="App_Data\metadata\data-chart\polyline.xml" />
+    <Content Include="App_Data\metadata\data-chart\time-x-axis.xml" />
     <Content Include="App_Data\metadata\editors\date-picker-overview.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -419,17 +419,21 @@
     <Content Include="App_Data\metadata\radial-charts\radial-area.xml" />
     <Content Include="App_Data\metadata\range-charts\range-column.xml" />
     <Content Include="App_Data\metadata\range-charts\range-area.xml" />
+    <Content Include="App_Data\metadata\scheduler\recurrence.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\shape-charts\axis-intervals.xml" />
     <Content Include="App_Data\metadata\shape-charts\axis-labels.xml" />
     <Content Include="App_Data\metadata\shape-charts\axis-titles.xml" />
-    <Content Include="App_Data\metadata\shape-charts\binding-break-even-data.xml" />
+    <Content Include="App_Data\metadata\shapechart\binding-break-even-data.xml" />
     <Content Include="App_Data\metadata\shape-charts\binding-shapefile-multi.xml" />
     <Content Include="App_Data\metadata\shape-charts\binding-shapefile-single.xml" />
     <Content Include="App_Data\metadata\shape-charts\component.xml" />
     <Content Include="App_Data\metadata\shape-charts\shape-chart-types.xml" />
     <Content Include="App_Data\metadata\shape-charts\using-legend.xml" />
-	<Content Include="App_Data\metadata\shape-charts\polyline.xml" />
-    <Content Include="App_Data\metadata\shape-charts\polygon.xml" />
+    <Content Include="App_Data\metadata\shapechart\component.xml" />
+    <Content Include="App_Data\metadata\shapechart\polyline.xml" />
+    <Content Include="App_Data\metadata\shapechart\polygon.xml" />
     <Content Include="App_Data\metadata\spline-charts\spline-area.xml" />
     <Content Include="App_Data\metadata\spline-charts\spline.xml" />
     <Content Include="App_Data\metadata\spreadsheet\aspnet-mvc.xml" />
@@ -457,7 +461,7 @@
     <Content Include="App_Data\metadata\range-charts\component.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\scheduler\agenda-view.xml">
+    <Content Include="App_Data\metadata\scheduler\week-and-day-view.xml">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\scheduler\appointment-indicators.xml">
@@ -638,21 +642,24 @@
     <Content Include="HtmlSamples\bullet-graph\typescript.html" />
     <Content Include="HtmlSamples\business-charts\bar.html" />
     <Content Include="HtmlSamples\business-charts\bubble.html" />
-    <Content Include="HtmlSamples\business-charts\column.html" />
-    <Content Include="HtmlSamples\business-charts\line.html" />
-    <Content Include="HtmlSamples\business-charts\point.html" />
     <Content Include="HtmlSamples\category-chart\axis-intervals.html" />
     <Content Include="HtmlSamples\category-chart\axis-labels.html" />
     <Content Include="HtmlSamples\category-chart\axis-tickmarks.html" />
     <Content Include="HtmlSamples\category-chart\axis-titles.html" />
     <Content Include="HtmlSamples\category-chart\chart-types.html" />
+    <Content Include="HtmlSamples\category-chart\column.html" />
     <Content Include="HtmlSamples\category-chart\databinding.html" />
+    <Content Include="HtmlSamples\category-chart\line.html" />
     <Content Include="HtmlSamples\category-chart\marker-types.html" />
+    <Content Include="HtmlSamples\category-chart\point.html" />
     <Content Include="HtmlSamples\category-chart\titles.html" />
     <Content Include="HtmlSamples\category-chart\tooltips.html" />
     <Content Include="HtmlSamples\combo\grouping.html" />
     <Content Include="HtmlSamples\combo\keyboard-navigation.html" />
     <Content Include="HtmlSamples\data-chart\export-image.html" />
+    <Content Include="HtmlSamples\data-chart\polygon.html" />
+    <Content Include="HtmlSamples\data-chart\polyline.html" />
+    <Content Include="HtmlSamples\data-chart\time-x-axis.html" />
     <Content Include="HtmlSamples\editors\date-picker-overview.html" />
     <Content Include="HtmlSamples\editors\date-editor.html" />
     <Content Include="HtmlSamples\doughnut-chart\typescript.html" />
@@ -707,7 +714,8 @@
     <Content Include="HtmlSamples\radial-charts\radial-area.html" />
     <Content Include="HtmlSamples\range-charts\range-column.html" />
     <Content Include="HtmlSamples\range-charts\range-area.html" />
-    <Content Include="HtmlSamples\scheduler\agenda-view.html" />
+    <Content Include="HtmlSamples\scheduler\recurrence.html" />
+    <Content Include="HtmlSamples\scheduler\week-and-day-view.html" />
     <Content Include="HtmlSamples\html-editor\drag-and-drop-upload.html" />
     <Content Include="HtmlSamples\html-editor\highlight-code.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-formatting.html" />
@@ -751,16 +759,16 @@
     <Content Include="HtmlSamples\scroll\configuration-options.html" />
     <Content Include="HtmlSamples\scroll\scrolling-multiple-containers.html" />
     <Content Include="HtmlSamples\scroll\basic-usage.html" />
-    <Content Include="HtmlSamples\shape-chart\AxisIntervals.html" />
-    <Content Include="HtmlSamples\shape-chart\AxisLabels.html" />
-    <Content Include="HtmlSamples\shape-chart\AxisTitles.html" />
-    <Content Include="HtmlSamples\shape-chart\BindingBreakEvenData.html" />
-    <Content Include="HtmlSamples\shape-chart\BindingMultipleShapeFiles.html" />
-    <Content Include="HtmlSamples\shape-chart\BindingSingleShapeFile.html" />
-    <Content Include="HtmlSamples\shape-chart\ShapeChartTypes.html" />
-    <Content Include="HtmlSamples\shape-chart\UsingLegend.html" />
-    <Content Include="HtmlSamples\shape-charts\polyline.html" />
-    <Content Include="HtmlSamples\shape-charts\polygon.html" />
+    <Content Include="HtmlSamples\shape-charts\axis-intervals.html" />
+    <Content Include="HtmlSamples\shape-charts\axis-labels.html" />
+    <Content Include="HtmlSamples\shape-charts\axis-titles.html" />
+    <Content Include="HtmlSamples\shapechart\binding-break-even-data.html" />
+    <Content Include="HtmlSamples\shape-charts\binding-shapefile-multi.html" />
+    <Content Include="HtmlSamples\shape-charts\binding-shapefile-single.html" />
+    <Content Include="HtmlSamples\shape-charts\shape-chart-types.html" />
+    <Content Include="HtmlSamples\shape-charts\using-legend.html" />
+    <Content Include="HtmlSamples\shapechart\polyline.html" />
+    <Content Include="HtmlSamples\shapechart\polygon.html" />
     <Content Include="HtmlSamples\sparkline\typescript.html" />
     <Content Include="HtmlSamples\spline-charts\spline-area.html" />
     <Content Include="HtmlSamples\spline-charts\spline.html" />
@@ -1207,6 +1215,13 @@
     <TypeScriptCompile Include="TypeScriptSamples\data-source\json-binding.ts">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </TypeScriptCompile>
+    <Content Include="Resources\assets\modern\css\animate-custom.css" />
+    <Content Include="Resources\assets\modern\css\fontello.css" />
+    <Content Include="Resources\assets\modern\css\layout.css" />
+    <Content Include="Resources\assets\modern\scripts\navigation.js" />
+    <Content Include="Resources\assets\modern\scripts\plugins.nav.js" />
+    <Content Include="Resources\css\footer.css" />
+    <Content Include="Resources\css\navigation.css" />
     <Content Include="Scripts\jquery.signalR-1.1.4.js" />
     <Content Include="Scripts\jquery.signalR-1.1.4.min.js" />
     <Content Include="Views\Barcode\mvc-initialization.cshtml" />
@@ -2313,6 +2328,12 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Views\Spreadsheet\aspnet-mvc.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\assets\modern\fonts\icon2\icon2.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\assets\modern\fonts\icon2\icon2.woff" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

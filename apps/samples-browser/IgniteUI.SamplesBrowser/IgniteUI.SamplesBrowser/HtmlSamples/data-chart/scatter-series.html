@@ -95,15 +95,14 @@
                         xMemberPath: "Year",
                         yMemberPath: "Value",
                         markerType: "circle",
-                        showTooltip: true,
-                        title: "$$(Chart_sel_scatter)"
+                        title: "$$(Chart_sel_scatter)",
+                        showTooltip: true
                     }],
                     horizontalZoomable: true,
                     verticalZoomable: true,
                     windowResponse: "immediate"
                 });
             }
-
 
             function createScatterLineChart(selector, dataSource) {
                 $(selector).igDataChart({
@@ -129,15 +128,55 @@
                         }
                     }],
                     series: [{
-                        name: "scatterLine",
+                        name: "scatter",
                         type: "scatterLine",
                         xAxis: "xAxis",
                         yAxis: "yAxis",
                         xMemberPath: "Year",
                         yMemberPath: "Value",
                         markerType: "circle",
-                        showTooltip: true,
-                        title: "$$(Chart_sel_scatterLine)"
+                        title: "$$(Chart_sel_scatterLine)",
+                        showTooltip: true
+                    }],
+                    horizontalZoomable: true,
+                    verticalZoomable: true,
+                    windowResponse: "immediate"
+                });
+            }
+
+            function createScatterSplineChart(selector, dataSource) {
+                $(selector).igDataChart({
+                    width: "320px",
+                    height: "320px",
+                    dataSource: dataSource,
+                    title: "$$(Chart_sel_scatterSpline)",
+                    subtitle: "$$(Chart_title_us_fao)",
+                    axes: [{
+                        name: "xAxis",
+                        type: "numericX",
+                        interval: 10,
+                        title: "$$(XAxis_title_us_fao)",
+                    }, {
+                        name: "yAxis",
+                        type: "numericY",
+                        title: "$$(YAxis_title_us_fao)",
+                        maximumValue: 200000,
+                        formatLabel: function (val) {
+                            var bVal = (val / 1000),
+                            rounded = Math.round(bVal * 100) / 100;
+                            return "$" + rounded;
+                        }
+                    }],
+                    series: [{
+                        name: "scatterSpline",
+                        type: "scatterSpline",
+                        xAxis: "xAxis",
+                        yAxis: "yAxis",
+                        xMemberPath: "Year",
+                        yMemberPath: "Value",
+                        markerType: "circle",
+                        title: "$$(Chart_sel_scatterSpline)",
+                        showTooltip: true
                     }],
                     horizontalZoomable: true,
                     verticalZoomable: true,
@@ -220,8 +259,8 @@
                         fillMemberPath: "Population",
                         labelMemberPath: "Population",
                         markerType: "circle",
-                        showTooltip: true,
                         title: "$$(Chart_sel_bubble)",
+                        showTooltip: true,
                         radiusScale: {
                             minimumValue: 2,
                             maximumValue: 12,
@@ -264,8 +303,8 @@
                         xMemberPath: "X",
                         yMemberPath: "Y",                        
                         colorMemberPath: "Z",
-                        showTooltip: true,
                         title: "$$(Chart_sel_scatterArea)",
+                        showTooltip: true,
                         colorScale: {
                             palette: ["red", "orange", "yellow"],
                             interpolationMode: "interpolateRGB",
@@ -300,8 +339,8 @@
                         xMemberPath: "X",
                         yMemberPath: "Y",
                         valueMemberPath: "Z",
-                        showTooltip: true,
                         title: "$$(Chart_sel_scatterContour)",
+                        showTooltip: true,
                         fillScale: {
                             type: "value",
                             brushes: ["red", "orange", "yellow"],

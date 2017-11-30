@@ -22,11 +22,11 @@
         <Component>business-charts</Component>
         <Component>polar-charts</Component>
         <Component>radial-charts</Component>
-        <Component>range-charts</Component>        
+        <Component>range-charts</Component>
         <Component>spline-charts</Component>
         <Component>stacked-charts</Component>
         <Component>step-charts</Component>
-        <Component>shape-charts</Component>
+        <Component>shapechart</Component>
       </ControlGroup>
       <ControlGroup ID="3" Class="gauges" LinkUrl="gauges" Status="None">
         <Component>radial-gauge</Component>
@@ -71,7 +71,6 @@
         <Component>scheduler</Component>
       </ControlGroup>
       <ControlGroup ID="12" Class="frameworks" LinkUrl="frameworks" Status="None">
-        <Component>loader</Component>
         <Component>data-source</Component>
         <Component>infragistics-documents</Component>
         <Component>infragistics-excel</Component>

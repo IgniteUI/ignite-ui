@@ -31,8 +31,10 @@
             $("#polylineChart").igDataChart({
                 width: "98%",
                 height: "550px",
-                title: "Organization Chart",
-                subtitle: "Displays structure of various departments",
+                title: "$$(OrgChartTitle)",
+                subtitle: "$$(OrgChartSubtitle)",
+                isHorizontalZoomEnabled: true,
+                isVerticalZoomEnabled: true,
                 axes: [{
                     name: "xAxis",
                     type: "numericX",
@@ -55,7 +57,7 @@
                 }, {
                     name: "departmentNodes",
                     type: "bubble",
-                    title: "Departments",
+                    title: "$$(Departments)",
                     dataSource: data.Departments,
                     xMemberPath: "X",
                     yMemberPath: "Y",
@@ -70,7 +72,7 @@
                 }, {
                     name: "employeeNodes",
                     type: "bubble",
-                    title: "Employees",
+                    title: "$$(Employees)",
                     dataSource: data.Employees,
                     xMemberPath: "X",
                     yMemberPath: "Y",

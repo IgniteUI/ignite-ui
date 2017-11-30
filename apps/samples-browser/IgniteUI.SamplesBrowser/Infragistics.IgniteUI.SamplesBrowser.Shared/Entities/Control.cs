@@ -226,7 +226,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
                 case "polar-charts":
                 case "radial-charts":
                 case "range-charts":
-                case "shape-charts":
+                case "shapechart":
                 case "spline-charts":
                 case "stacked-charts":
                 case "step-charts":

@@ -1,6 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<Sample>
-  <RedirectToSample CopyTargetTitleAndDescription="none">shape-chart/UsingLegend</RedirectToSample>
+<Sample> 
   <LocalizedContent Language="en">
     <Title>Using Legend</Title>
     <Description></Description>
@@ -8,8 +7,8 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>凡例の使用</Title>
-    <Description>このサンプルは、凡例を使用する図形チャートを表示します。</Description>
-    <ShortDescription>このサンプルは、凡例を使用する図形チャートを表示します。</ShortDescription>
+    <Description></Description>
+    <ShortDescription>このサンプルは、凡例を使用するシェープ チャートを表示します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

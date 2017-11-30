@@ -1,6 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<Sample>
-  <RedirectToSample CopyTargetTitleAndDescription="none">shape-chart/BindingSingleShapefile</RedirectToSample>
+<Sample>  
   <LocalizedContent Language="en">
     <Title>Binding a Shapefile</Title>
     <Description></Description>
@@ -8,8 +7,8 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>シェープファイルをバインド</Title>
-    <Description>このサンプルは、単一のシェープファイルにバインドされた図形チャートを表示します。</Description>
-    <ShortDescription>このサンプルは、単一のシェープファイルにバインドされた図形チャートを表示します。</ShortDescription>
+    <Description></Description>
+    <ShortDescription>このサンプルは、単一のシェープファイルにバインドされたシェープ チャートを表示します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

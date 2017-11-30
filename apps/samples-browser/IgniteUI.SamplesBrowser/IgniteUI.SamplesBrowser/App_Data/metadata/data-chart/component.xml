@@ -328,6 +328,11 @@
       <LocalizedSampleString Key="Chart_lbl_highlight_item_layer" Value="Highlight Item Layer" />
       <LocalizedSampleString Key="Chart_lbl_tooltip_layer" Value="Tooltip Layer" />
       <LocalizedSampleString Key="Chart_lbl_tooltip_item_layer" Value="Tooltip Item Layer" />
+      <LocalizedSampleString Key="FloorPlanTitle" Value="Home Floor Plan"/>
+      <LocalizedSampleString Key="OrgChartTitle" Value="Organization Chart"/>
+      <LocalizedSampleString Key="OrgChartSubtitle" Value="Displays structure of various departments"/>
+      <LocalizedSampleString Key="Departments" Value="Departments"/>
+      <LocalizedSampleString Key="Employees" Value="Employees"/>
     </SampleStrings>
     <Description>
       Let your data tell the story, with the broadest range of interactive, high-performance HTML5 data charts that include support for a full range of business, scientific and financial charting scenarios, as well as animation, trend line and Touch support capabilities "right out of the box."
@@ -675,6 +680,11 @@
       <LocalizedSampleString Key="Chart_lbl_highlight_item_layer" Value="強調表示項目レイヤー" />
       <LocalizedSampleString Key="Chart_lbl_tooltip_layer" Value="ツールチップ レイヤー" />
       <LocalizedSampleString Key="Chart_lbl_tooltip_item_layer" Value="ツールチップ項目レイヤー" />
+      <LocalizedSampleString Key="FloorPlanTitle" Value="家の間取り図"/>
+      <LocalizedSampleString Key="OrgChartTitle" Value="組織図"/>
+      <LocalizedSampleString Key="OrgChartSubtitle" Value="部門の構造の表示"/>
+      <LocalizedSampleString Key="Departments" Value="部門"/>
+      <LocalizedSampleString Key="Employees" Value="社員"/>
     </SampleStrings>
     <Description>
       HTML5 データ チャート タイプが複数提供されるチャートは、さまざまなデータを視覚的に表示します。ビジネス、科学、ファイナンシャル チャートなどのシナリオをサポートし、アニメーションやトレンドライン機能に対応しています。
@@ -688,7 +698,7 @@
       <SampleGroup ID="2">極座標チャート</SampleGroup>
       <SampleGroup ID="3">ラジアル チャート</SampleGroup>
       <SampleGroup ID="4">範囲チャート</SampleGroup>
-      <SampleGroup ID="5">Shape Charts</SampleGroup>
+      <SampleGroup ID="5">図形チャート</SampleGroup>
       <SampleGroup ID="6">スプライン チャート</SampleGroup>
       <SampleGroup ID="7">積層型チャート</SampleGroup>
       <SampleGroup ID="8">ステップ チャート</SampleGroup>
@@ -719,6 +729,8 @@
     <Sample>composite-chart</Sample>
     <Sample>transition-animation</Sample>
     <Sample>export-image</Sample>
-	<Sample>time-x-axis"</Sample>
+    <Sample>polygon</Sample>
+    <Sample>polyline</Sample>
+	  <Sample>time_x_axis"</Sample>
   </TOC>
 </Component>

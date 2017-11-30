@@ -94,13 +94,13 @@
 	<script>
         $(function () {
            $("#successEditor1").igNotifier({
-                direction: "right",
-                messages: {
-                    info: "$$(info_msg)",
-                    success: "$$(success_msg)",
-                    warning: "$$(warning_msg)",
-                    error: "$$(error_msg)"
-                }
+               direction: "right",
+               locale: {
+                   infoMsg: "$$(info_msg)",
+                   successMsg: "$$(success_msg)",
+                   warningMsg: "$$(warning_msg)",
+                   errorMsg: "$$(error_msg)"
+               }
             }).igNotifier("notify", "success");
 
             $("#state").on("change", function myfunction() {

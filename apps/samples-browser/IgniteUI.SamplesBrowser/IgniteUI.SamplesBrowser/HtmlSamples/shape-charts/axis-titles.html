@@ -53,45 +53,35 @@
     <div class="optionsPane">
         <div class="optionsPane">
             <div class="optionsContainer">
-
-                <label>X Axis Title Angle</label>
-                <div id="xAxisTitleAngleSlider" class="chartSlider"></div>
+                <label>$$(XAxisTitleAngle)</label>
                 <label id="xAxisTitleAngleValue">0</label>
+                <div id="xAxisTitleAngleSlider" class="chartSlider"></div>
 
-                <br>
-
-                <label>X Axis Title Font Size</label>
-                <div id="xAxisTitleFontSizeSlider" class="chartSlider"></div>
+                <label>$$(XAxisTitleFontSize)</label>
                 <label id="xAxisTitleFontSizeValue">12</label>
+                <div id="xAxisTitleFontSizeSlider" class="chartSlider"></div>
 
-                <br>
-
-                <label>X Axis Title Margin</label>
-                <div id="xAxisTitleMarginSlider" class="chartSlider"></div>
+                <label>$$(XAxisTitleMargin)</label>
                 <label id="xAxisTitleMarginValue">2</label>
+                <div id="xAxisTitleMarginSlider" class="chartSlider"></div>
             </div>
         </div>
     </div>
 
-
     <div class="optionsPane">
         <div class="optionsPane">
             <div class="optionsContainer">
-                <label>Y Axis Title Angle</label>
-                <div id="yAxisTitleAngleSlider" class="chartSlider"></div>
+                <label>$$(YAxisTitleAngle)</label>
                 <label id="yAxisTitleAngleValue">270</label>
-
-                <br>
-
-                <label>Y Axis Title Font Size</label>
-                <div id="yAxisTitleFontSizeSlider" class="chartSlider"></div>
+                <div id="yAxisTitleAngleSlider" class="chartSlider"></div>
+                
+                <label>$$(YAxisTitleFontSize)</label>
                 <label id="yAxisTitleFontSizeValue">12</label>
-
-                <br>
-
-                <label>Y Axis Title Extent</label>
-                <div id="yAxisTitleMarginSlider" class="chartSlider"></div>
+                <div id="yAxisTitleFontSizeSlider" class="chartSlider"></div>
+                
+                <label>$$(YAxisTitleMargin)</label>
                 <label id="yAxisTitleMarginValue">2</label>
+                <div id="yAxisTitleMarginSlider" class="chartSlider"></div>
             </div>
         </div>
     </div>
@@ -114,8 +104,10 @@
                 yAxisMinimumValue: 0,
                 xAxisMaximumValue: 100,
                 yAxisMaximumValue: 100,
-                xAxisTitle: "X AXIS TITLE",
-                yAxisTitle: "Y AXIS TITLE"
+                xAxisTitle: "$$(XAxisTitle)",
+                yAxisTitle: "$$(YAxisTitle)",
+                isHorizontalZoomEnabled: true,
+                isVerticalZoomEnabled: true,
             });
         });
 

@@ -1,15 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<Sample>
-  <RedirectToSample CopyTargetTitleAndDescription="none">shape-chart/AxisTitles</RedirectToSample>
+<Sample>  
   <LocalizedContent Language="en">
     <Title>Configuring Axis Titles</Title>
     <Description></Description>
     <ShortDescription>This is a basic example demonstrating how to configure axis titles in igShapeChart.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>???</Title>
-    <Description>????</Description>
-    <ShortDescription>????</ShortDescription>
+    <Title>軸タイトルの構成</Title>
+    <Description></Description>
+    <ShortDescription>このサンプルで igShapeChart で軸タイトルを構成する方法を紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

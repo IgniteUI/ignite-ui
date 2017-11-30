@@ -21,27 +21,23 @@
     <div id="scheduler"></div>
     <script>
         $( function () {
-        	var appointmentsDateSource = new $.ig.DataSource({
-            locale: "$$(locale)",
-        		primaryKey: "id",
-        		dataSource: appointments
-        	});
-
-        	var scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
-
-        	scheduleListDataSource.resourceItemsSource(resources);
-        	scheduleListDataSource.appointmentItemsSource(appointmentsDateSource);
-
 			$("#scheduler").igScheduler({
 				height: "650px",
 				width: "100%",
 				agendaViewSettings: {
 					dateRangeInterval: 10
 				},
-                    locale: "$$(locale)",
-				views: ["agendaView"],
+                weekViewSettings: {
+                    timeSlotInterval: "fiveMinutes",
+                    weekViewDisplayMode: "workingDaysOnly"
+                },
+                dayViewSettings: {
+                    timeSlotInterval: "tenMinutes",
+                    dayViewNumberOfDays: "3",
+                },
 				selectedDate: today,
-				dataSource: scheduleListDataSource
+                dataSource: appointments,
+                resources: resources
 			});
 		});
     </script>

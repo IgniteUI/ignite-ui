@@ -11,6 +11,7 @@
     <HelpTopics>
       <HelpTopic Title="Schedule Help Overview" TopicName="igscheduler-overview" />
       <HelpTopic Title="Configuring igScheduler" TopicName="igscheduler-configuring" />
+      <HelpTopic Title="Configure recurrence activity" TopicName="igscheduler-configure-recurrence" />
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -19,11 +20,12 @@
       igScheduler は予定の件名タイトルをサポートします。
     </ShortDescription>
     <Description>
-      このサンプルは、igScheduler を月ビューおよび予定件名とともに初期化する方法を紹介します。時間間隔の間で移動し、アクティビティを作成、編集、または削除できます。
+      このサンプルは、igScheduler を月表示および予定件名とともに初期化する方法を紹介します。時間間隔の間で移動し、アクティビティを作成、編集、または削除できます。
     </Description>
     <HelpTopics>
       <HelpTopic Title="スケジュール ヘルプ概要" TopicName="igscheduler-overview" />
       <HelpTopic Title="igScheduler の構成" TopicName="igscheduler-configuring" />
+      <HelpTopic Title="定期的なアクティビティの構成" TopicName="igscheduler-configure-recurrence" />
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>

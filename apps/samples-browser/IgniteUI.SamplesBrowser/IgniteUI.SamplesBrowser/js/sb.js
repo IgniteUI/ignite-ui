@@ -340,14 +340,17 @@ function loadSampleAjax(url) {
 	sbSearch.hideSearchResults();
 	// scroll to top
 	sbCommon.scrollToTop();
-	window.history.pushState({ "html": url, "pageTitle": null }, "", url);
+
+	// D.P. 26th Oct 2017 Bug 238481: Use HistoryJS pushState if available, otherwise History.savedStates won't get updated and will fail navigating back to the first page
+	var history = History || window.history;
+	history.pushState({ "html": url, "pageTitle": null }, "", url);
 	var lastUrlClean = GetCleanURL(lastUrl);
 	var windowLocClean = GetCleanURL(window.location.href);
 				
 	if (lastUrlClean && windowLocClean && lastUrlClean != windowLocClean) {
 		historyChangeFunc(true);
-		}
-		}
+	}
+}
 
 function loadControlSamples(href, li) {
 	var $navContainer = $("#menuSamplesContainer"),
@@ -469,7 +472,7 @@ window.sbSideNav = {
 		this.navContainer.on("click", "li.navSample a", function (e) {
 			var a = $(this);
 			// AJAX nav:
-			if (!isIE9) {
+			if (!isIE9 && !this.href.startsWith("file:///")) {
 				e.preventDefault();
 				if (!a.parent().is(self.selectedSample)) {
 					self.setSelectedSample(a.parent());

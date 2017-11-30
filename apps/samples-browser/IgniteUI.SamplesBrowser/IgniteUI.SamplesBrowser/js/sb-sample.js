@@ -115,30 +115,31 @@ function StoreTags(source, tagName) {
 
 function loadSampleRequiredResources(newResources) {
 	try {
-		var startScript = $("#scriptMarker");
-		var next = startScript.next();
+		var startScript = $("#scriptMarker"), next;
 		var i, result = "", isBetweenMarkers = false,
-			scriptSrc, scriptSrcNoOrigin, re, useLoader = false;
+			scriptSrc, scriptSrcNoOrigin, re, resource;
 		for(i = 0; i < newResources.length; i++) {
 			if ($(newResources[i]).attr("id") === "endScriptMarker") {
 				break;
 			}
 			if (isBetweenMarkers) {
-				result += jQuery("<p>").append($(newResources[i]).clone()).html();
+				resource = $(newResources[i]).clone();
+				if (resource[0].tagName !== "SCRIPT" || !resource[0].src) {
+					result += jQuery("<p>").append(resource).html();
+				} else if (!isLoaded(resource)) {
+					scriptsHash[resource[0].src]= 1;
+					result += jQuery("<p>").append(resource).html();
+				}
 			} else if ($(newResources[i]).attr("id") === "scriptMarker") {
 				isBetweenMarkers = true;
 			}
 		}
-
-		if (result.indexOf("infragistics.loader.js") !== -1 && $.ig && $.ig.loader === undefined) {
-			useLoader = true;
-		}
-
+		next = startScript.next();
 		while(next.attr("id") !== "endScriptMarker") {
 			if(next[0].tagName === "SCRIPT" && next.attr("src") === undefined
 				|| next[0].tagName === "STYLE"
 				|| next[0].tagName === "LINK"
-				|| useLoader) {
+				) {
 				//remove all script and style tags without src
 				next = next.next();
 				next.prev().remove();
@@ -155,22 +156,14 @@ function loadSampleRequiredResources(newResources) {
 		}
 		//add what's left
 		if (result !== "") {
-			//all.js is loaded on all pages. This is no longer needed.
-			//if (useLoader) {
-				//when the loader is used reload jquery and jquery-ui
-				//next.before($('<script>', { 
-				//	'type': "text/javascript",
-				//	'src': "../js/jquery.min.js"})
-				//);
-				//next.before($('<script>', { 
-				//	'type': "text/javascript",
-				//	'src': "../js/jquery-ui.min.js"})
-				//);
-			//}
 			next.before(result);
 		}
 	}
 	catch (ex) { }
+}
+function isLoaded(resource) {
+	var src = resource[0].src;
+	return scriptsHash.hasOwnProperty(src);
 }
 
 function RemoveHeadTags(newResources) {

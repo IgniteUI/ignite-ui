@@ -1,15 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
-  <RedirectToSample CopyTargetTitleAndDescription="none">shape-charts/polygon</RedirectToSample>
   <LocalizedContent Language="en">
     <Title>Polygon</Title>
     <Description></Description>
     <ShortDescription>This sample demonstrates the Polygon Series available in the chart control.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>散布シリーズ</Title>
+    <Title>多角形</Title>
     <Description></Description>
-    <ShortDescription>このサンプルでは、チャート コントロールのさまざまな散布シリーズを紹介します。</ShortDescription>
+    <ShortDescription>このサンプルでは、チャート コントロールの多角形シリーズを紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>

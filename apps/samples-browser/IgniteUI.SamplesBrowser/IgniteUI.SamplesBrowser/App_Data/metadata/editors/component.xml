@@ -243,9 +243,8 @@
       <LocalizedSampleString Key="oneway_ticket" Value="One way ticket" />
       <LocalizedSampleString Key="book" Value="Book" />
       <LocalizedSampleString Key="date_input_format" Value="ddd, MMM d, yyyy" />
-      
-      
-    </SampleStrings>
+			<LocalizedSampleString Key="datepicker_regional" Value="en-US" />
+		</SampleStrings>
     <Description>
       Help users enter validated data into your Web applications right the first time with our localizable jQuery editors and accompanying controls for ASP.NET MVC that handle flexible input masks, dates, numbers, currencies, percentages, text - even passwords!
     </Description>
@@ -496,6 +495,7 @@
       <LocalizedSampleString Key="oneway_ticket" Value="片道" />
       <LocalizedSampleString Key="book" Value="予約" />
       <LocalizedSampleString Key="date_input_format" Value="yyyy 年 M 月 d 日 (ddd)" />
+      <LocalizedSampleString Key="datepicker_regional" Value="ja" />
     </SampleStrings>
     <Description>
       jQuery エディターは、入力マスク、日付、数値、通貨、パーセント、テキスト、パスワードの検証など、豊かなデータ検証機能を提供します。
