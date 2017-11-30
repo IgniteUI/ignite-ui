@@ -115,6 +115,7 @@
   <IconImage>jquery-bar-chart-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <IsFeatureComponent>True</IsFeatureComponent>
+  <Status>New</Status>
   <TOC>
     <Sample>shape-chart-types</Sample>
     <Sample>axis-labels</Sample>
