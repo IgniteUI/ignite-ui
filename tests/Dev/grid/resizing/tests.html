@@ -1249,6 +1249,55 @@
 			equal($("#gridCaption_caption").outerWidth(), 350, "The grid does not have the same width.");
 			equal($("#gridCaption_container").outerHeight(), 400, "The grid does not have the correct height.");
 		});
+
+		test("Test bug 246575 - The horizontal scrollbar does not have the correct width after column is resized and continuous virtualization is enabled.", function () {
+			var cols = [
+				{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "200px" },
+				{ headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+				{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" },
+				{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "200px" }
+			];
+			var data = [];
+			for (var i = 0; i < 100; i++) {
+				data.push({
+					"ProductId": i,
+					"Name": "Petko",
+					"MakeFlag": false,
+					"SellStartDate": "2016/01/10"
+				});
+			}
+
+			$('<table id="gridCaption"></table>').appendTo(document.body);
+			$("#gridCaption").igGrid({
+				virtualization: true,
+				virtualizationMode: "continuous",
+				autoGenerateColumns: false,
+				width: "500px",
+				height: "400px",
+				primaryKey: "ProductID",
+				columns: cols,
+				dataSource: data,
+				features: [
+					{
+						name: "Resizing"
+					},
+					{
+						name: "Selection"
+					},
+					{
+						name: "RowSelectors"
+					}
+				]
+			});
+
+			$("#gridCaption").igGridResizing("resize", "Name", 400);
+
+			equal($("#gridCaption").outerWidth(), 1038, "Grid's content's width is not correct!");
+			equal($("#gridCaption_horizontalScrollContainer div").outerWidth(), 1038, "Grid's horizontal scrollbar's width is not correct.");
+
+			$("#gridCaption").igGrid("destroy");
+			$("#gridCaption").remove();
+		});
 	</script>
 </head>
 <body>
