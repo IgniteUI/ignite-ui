@@ -995,6 +995,60 @@
 					"Indicator container should be rendered once and should have icon showing that column Name is sorted ASCending");
 				grid.igGrid("destroy").remove();
 			});
+
+			//bug #244574: Hiding indicator of column,which is part of column group, is not displayed on the correct position if column group  is fixed by moving(dragging)  it to the fixed area
+			test("Ensure hiding indicator of MCH is rendered correctly when moving a column into the fixed part", function () {
+				var grid = $("<table></table").attr("id", "moving_fixing").appendTo($("#container")), $th;
+				grid.igGrid({
+					dataSource: adventureWorks,
+					avgColumnWidth: "200px",
+					width: "800px",
+					height: "600px",
+					defaultColumnWidth: 200,
+					primaryKey: "ProductID",
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string", template: "Product: ${Name}" },
+						{ headerText: "Product Data", key: "ProductData", group: [
+							{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool"  },
+							{ headerText: "Sell Start Date", key: "SellStartDate", dataType: "date", hidden: true},
+						]},
+						{ headerText: "Price", key: "ListPrice", dataType: "number"  }
+					],
+					features: [
+						{
+							name: "ColumnFixing",
+							columnSettings: [
+								{ columnKey: "ProductID", isFixed: true }
+							]
+						},
+						{
+							name: "ColumnMoving"
+						},
+						{
+							name: "MultiColumnHeaders"
+						},
+						{
+							name: "Hiding"
+						}
+					]
+				});
+				//move ProductData before ProductID(into the fixed part)
+				grid.igGrid("moveColumn", "ProductData", "ProductID", false, true)
+				//move ProductData after ProductID(into the fixed part)
+				grid.igGrid("moveColumn", "ProductData", "ProductID", true, true);
+
+				$th = $("#moving_fixing_ProductData");
+				equal($th.find(".ui-iggrid-indicatorcontainer").length, 1,
+					"Indicator container should be rendered once for the header cell");
+				equal($th.index(), 1,
+					"Product Data column header should be the second one");
+				equal($("#moving_fixing_ProductID").index(), 0,
+					"ProductID column header should be the first one");
+				
+				grid.igGrid("destroy").remove();
+			});
+
 			function getColIndex(grid, key) {
 				return grid.closest(".ui-widget").find("#" + grid.attr("id") + "_" + key + ",th[data-mch-id='" + key + "']").index();
 			}

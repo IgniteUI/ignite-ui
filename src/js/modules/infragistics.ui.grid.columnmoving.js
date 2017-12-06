@@ -2457,6 +2457,7 @@
 					hcPreserve = $.extend(true, {}, this.grid._hiddenColumns);
 					this.grid._generateColumnFlatStructure(this.grid._oldCols);
 					this.grid._hiddenColumns = hcPreserve;
+					this.grid._preserveColspans(this.grid._oldCols);
 				} else {
 					this.grid.options.columns = this._colsSave;
 				}
