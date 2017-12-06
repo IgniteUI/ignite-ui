@@ -43,7 +43,9 @@ function coreBundle (rootPath, locale, trial) {
         `${rootPath}/js/modules/infragistics.ext_xml.js`,
         `${rootPath}/js/modules/infragistics.ext_web.js`
     ];
-
+    if (locale === "ja") {
+        files.push(`${rootPath}/js/modules/i18n/regional/infragistics.ui.regional-ja.js`);
+    }
     if (trial) {
         files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
