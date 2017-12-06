@@ -972,6 +972,12 @@
 		},
 		/* change locale */
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.iggridrowselectors#options:language)
+			Note that this method is for rare scenarios, see [language](ui.iggridrowselectors#options:language) or [locale](ui.iggridrowselectors#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			var $overlay = this.grid.container().find("[data-rs-overlay]").first();
 			if ($overlay.length) {
 				$overlay.remove();
@@ -1163,8 +1169,7 @@
 			}
 		},
 		_updateHeader: function () {
-			var sl, check = true, i,
-				dv = this._getDataView(), dvl = dv.length,
+			var dv = this._getDataView(), dvl = dv.length, sl, i, check = !!dvl,
 				selection = this._getSelectionInstance(), pk = selection._pkProp;
 			if (this.grid.element.data("igGridPaging")) {
 				for (i = 0; i < dvl; i++) {

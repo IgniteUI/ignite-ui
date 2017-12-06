@@ -1008,6 +1008,21 @@
 					equal(events_dropDownCancelClickedColumnKey, 'ReorderPoint', 'Test Cancel clicked client side event - columnKey');
 				});
 
+				// bug #244927 - Summary setting is reset when a grouping is canceled.
+				test("test data binding is reverting the summaries to their original state", function () {
+					$("#grid1").igGridSummaries("option", "columnSettings", [{
+						columnKey: "ReorderPoint",
+						summaryOperands:[
+							{ "rowDisplayLabel": "Count", "type": "count", "active":true, "order": 0 },
+							{ "rowDisplayLabel": "Sum", "type": "sum", "active":false, "order": 0 }
+						]
+					}]);
+					CheckColumn('grid1', 'ReorderPoint', ['count'], adventureWorks);
+					ClickDropDownMethods('grid1', 'ReorderPoint', ['sum'], true);
+					$('#grid1').igGrid('dataBind');
+					CheckColumn('grid1', 'ReorderPoint', ['count'], adventureWorks);
+				});
+
 				/***************** Events binding ***********************/
 				var events_dropDownOpeningColumnKey;
 				$('#grid1').bind('iggridsummariesdropdownopening', function (evt, ui) {

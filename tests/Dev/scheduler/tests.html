@@ -62,7 +62,6 @@
     <script src="../../../Source/ClientUI/js/modules/infragistics.ui.scheduler.js"></script>
     <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-en.js"></script>
     <script src="../../../node_modules/@infragistics/ignite-ui-xplatform/js/modules/infragistics.ui.scheduler.core.js"></script>
-    <script src="../../../Source/ClientUI/js/modules/infragistics.ui.scheduler.js"></script>
     <script src="../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
     <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-en.js"></script>
     <script src="../../../modules/igniteui/src/js/modules/infragistics.ui.validator.js"></script>
@@ -198,7 +197,8 @@
                     width: "1400px",
                     views: ["month", "agenda"],
                     viewMode: "monthView",
-                    dataSource: scheduleListDataSource,
+                    dataSource: appointments,
+                    resources: resources,
                     selectedDate: new Date(2017, 3, 15),
                 });
 
@@ -207,7 +207,8 @@
                     width: "1400px",
                     views: ["month", "agenda", "week", "day"],
                     viewMode: "monthView",
-                    dataSource: scheduleListDataSource,
+                    dataSource: appointments,
+                    resources: resources,
                     selectedDate: new Date(2017, 3, 15),
                     agendaViewSettings: {
                         // dateRangeInterval: 3
@@ -230,7 +231,8 @@
                     width: "1700px",
                     views: ["month"],
                     viewMode: "monthView",
-                    dataSource: scheduleListDataSource,
+                    dataSource: appointments,
+                    resources: resources,
                     selectedDate: new Date(2017, 3, 15),
                 });
 
@@ -239,7 +241,8 @@
                     width: "1700px",
                     views: ["agenda"],
                     viewMode: "agendaView",
-                    dataSource: scheduleListDataSource,
+                    dataSource: appointments,
+                    resources: resources
                 });
 
                 $("#weekView").igScheduler({
@@ -247,7 +250,8 @@
                     width: "1700px",
                     views: ["week"],
                     viewMode: "weekView",
-                    dataSource: scheduleListDataSource,
+                    dataSource: appointments,
+                    resources: resources
                 });
 
                 $("#dayView").igScheduler({
@@ -255,7 +259,8 @@
                     width: "1700px",
                     views: ["day"],
                     viewMode: "dayView",
-                    dataSource: scheduleListDataSource,
+                    dataSource: appointments,
+                    resources: resources
                 });
 
 
@@ -264,8 +269,9 @@
                     width: "1400px",
                     views: ["month", "agenda", "week", "day"],
                     viewMode: "monthView",
-                    dataSource: scheduleListDataSource,
-                    selectedDate: new Date(2017, 3, 15),
+                    dataSource: appointments,
+                    resources: resources,
+                    selectedDate: new Date(2017, 3, 15)
                 });
             }
 
@@ -473,48 +479,57 @@
 
             var testId = "Edit Appointments"
             test(testId, 112, function () {
-                var appId, appointmentPopover, options, appointment, args, event,
+                var appId, appointmentPopover, options,
+                    appointmentData,
+                    appointment,
+                    args, event,
                     $sched = $("#scheduler"),
                     selDate = $sched.igScheduler("option", "selectedDate");
 
                 // create the appointment programatically
-                appointment = new Object();
-                appointment.subject = "Musical performance";
-                appointment.description = "This is happening today !";
-                appointment.location = "Sofia";
-                appointment.start = selDate;
-                appointment.end = new Date(selDate.getTime() + 1);
-                appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
-				clickOnAppointment($sched, appId);
-				options = $sched.data().igScheduler._options;
-				app = $sched.data().igScheduler.getAppointmentById(appId);
+                appointmentData = new Object();
+                appointmentData.subject = "Musical performance";
+                appointmentData.description = "This is happening today !";
+                appointmentData.location = "Sofia";
+                appointmentData.start = selDate;
+                appointmentData.end = new Date(selDate.getTime() + 1);
+                appointment = $sched.data().igScheduler.createAppointment(appointmentData);
+                appId = appointment.id();
+                clickOnAppointment($sched, appointment);
+                options = $sched.data().igScheduler._options;
+
 				// actual test
 				equal(options.preventDayClickedEvent, true, "preventDayClickedEvent option is set to true");
-				equal(options.currentAppointment, app, "correct appointment is retrieved");
-				equal(options.$appointmentPopoverSubject.text(), app.subject(), "correct subjext text is retrieved");
-				equal(options.$appointmentPopoverFromTo.text(), $sched.data().igScheduler._formatDateToAMPM(app.start()) + " - " +
-					$sched.data().igScheduler._formatDateToAMPM(app.end()), "correct subjext text is retrieved");
+                equal(options.currentAppointment, appointment, "correct appointment is retrieved");
+                equal(options.$appointmentPopoverSubject.text(), appointment.subject(), "correct subjext text is retrieved");
+                equal(options.$appointmentPopoverFromTo.text(), $sched.data().igScheduler._formatDateToAMPM(appointment.start()) + " - " +
+                    $sched.data().igScheduler._formatDateToAMPM(appointment.end()), "correct subjext text is retrieved");
 				
 				var selectedDate = $sched.igScheduler("option", "selectedDate");
 				// verify selectedDate
-				equal(selectedDate.getFullYear(), app.start().getFullYear(), "selected date year is correct");
-				equal(selectedDate.getMonth(), app.start().getMonth(), "selected date month is correct");
-				equal(selectedDate.getDate(), app.start().getDate(), "selected date day is correct");
+                equal(selectedDate.getFullYear(), appointment.start().getFullYear(), "selected date year is correct");
+                equal(selectedDate.getMonth(), appointment.start().getMonth(), "selected date month is correct");
+                equal(selectedDate.getDate(), appointment.start().getDate(), "selected date day is correct");
 
 				// verify date range button text and the selected day element has proper css applied
 				if ($sched.igScheduler("option", "viewMode") === "monthView") {
-					equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", app.start())).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected date element has the corrected css class applied");
-					equal($sched.find(".date-range-button-text").text(), monthNames[app.start().getMonth()] + " " + app.start().getFullYear(), "Correct label is displayed for the date range button " +
+                    equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", appointment.start()))
+                        .hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected date element has the corrected css class applied");
+                    equal($sched.find(".date-range-button-text").text(),
+                        monthNames[appointment.start().getMonth()] + " " + appointment.start().getFullYear(),
+                        "Correct label is displayed for the date range button " +
 						$sched.find(".date-range-button-text").text());
 				} else {
-					var dateNum = app.start().getDate() < 10 ? "0" + app.start().getDate() : app.start().getDate();
-					equal($sched.find(".date-range-button-text").text(), dateNum + " " + monthNames[app.start().getMonth()] + " " + app.start().getFullYear(), "Correct label is displayed for the date range button " +
-						$sched.find(".date-range-button-text").text());
+                    var dateNum = appointment.start().getDate() < 10 ? "0" + appointment.start().getDate() : appointment.start().getDate();
+                    equal($sched.find(".date-range-button-text").text(),
+                        dateNum + " " + monthNames[appointment.start().getMonth()] + " " + appointment.start().getFullYear(),
+                        "Correct label is displayed for the date range button " + $sched.find(".date-range-button-text").text());
 				}
 
-				equal($sched.data().igScheduler._options.$calendar.datepicker("getDate").getFullYear(), app.start().getFullYear(), "selected date year is correct");
-				equal($sched.data().igScheduler._options.$calendar.datepicker("getDate").getMonth(), app.start().getMonth(), "selected date year is correct");
-				equal($sched.data().igScheduler._options.$calendar.datepicker("getDate").getDate(), app.start().getDate(), "selected date year is correct");
+                equal($sched.data().igScheduler._options.$calendar.datepicker("getDate").getFullYear(), appointment.start().getFullYear(), "selected date year is correct");
+                equal($sched.data().igScheduler._options.$calendar.datepicker("getDate").getMonth(), appointment.start().getMonth(), "selected date year is correct");
+                equal($sched.data().igScheduler._options.$calendar.datepicker("getDate").getDate(), appointment.start().getDate(), "selected date year is correct");
+
 				// test rendering appointment popover
 				var appointmentPopover = $sched.data().igScheduler._options.$appointmentPopover,
 					appointmentPopoverOpenButton = $sched.data().igScheduler._options.$appointmentPopoverOpenButton;
@@ -531,23 +546,25 @@
 				// cancel the appointment dialog
 				var appointmentDialogCancelButton = $sched.data().igScheduler._options.$appointmentDialogCancelButton;
 				appId = $sched.data().igScheduler._options.currentAppointment.id();
-				appointmentDialogCancelButton.click();
-				app = $sched.data().igScheduler.getAppointmentById(appId);
+                appointmentDialogCancelButton.click();
+                appointment = getAppointment($sched, appId,
+                    $sched.data().igScheduler._options.currentAppointment.start(),
+                    $sched.data().igScheduler._options.currentAppointment.end());
 
-				equal($sched.data().igScheduler._options.currentAppointment, app, "current appointment is null");
-				equal(appointment.subject, app.subject(), "correct subject value");
-				equal(appointment.location, app.location(), "correct location value");
+                equal($sched.data().igScheduler._options.currentAppointment, appointment, "current appointment is null");
+                equal(appointmentData.subject, appointment.subject(), "correct subject value");
+                equal(appointmentData.location, appointment.location(), "correct location value");
 
 				// close the appointment dialog
-				clickOnAppointment($sched, appId);
+				clickOnAppointment($sched, appointment);
 				var appointmentDialog = $sched.data().igScheduler._options.$appointmentDialog;
 				appointmentDialog.dialog("close");
 
-				equal($sched.data().igScheduler._options.currentAppointment, app, "current appointment is null");
-				equal(appointment.subject, app.subject(), "correct subject value");
-				equal(appointment.location, app.location(), "correct location value");
+                equal($sched.data().igScheduler._options.currentAppointment, appointment, "current appointment is null");
+                equal(appointmentData.subject, appointment.subject(), "correct subject value");
+                equal(appointmentData.location, appointment.location(), "correct location value");
 				// edit the appointment dialog
-				clickOnAppointment($sched, appId);
+				clickOnAppointment($sched, appointment);
 				testRenderingEditAppointmentPopover($sched);
 				appointmentPopoverOpenButton = $sched.data().igScheduler._options.$appointmentPopoverOpenButton;
 				// click the Open Appointment button
@@ -714,10 +731,11 @@
                 appointment.location = "Sofia";
                 appointment.start = today;
                 appointment.end = new Date(today.getTime() + 1);
-                appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
+                appId = $sched.data().igScheduler.createAppointment(appointment).id();
                 equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength + 1, "Corresnponding number of rows in the data");
 
-                app = $sched.data().igScheduler.getAppointmentById(appId);
+                app = getAppointment($sched, appId, appointment.start, appointment.end);
+
                 equal(appointment.subject, app.subject(), "correct subject value");
                 equal(appointment.description, app.description(), "correct description values");
                 equal(appointment.location, app.location(), "correct location value");
@@ -737,9 +755,11 @@
                     appointment.location = "Varna";
                     appointment.start = startDay
                     appointment.end = endDay;
-                    appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
+                    appId = $sched.data().igScheduler.createAppointment(appointment).id();
                     equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength + 1, "Corresnponding number of rows in the data");
-                    app = $sched.data().igScheduler.getAppointmentById(appId);
+
+                    app = getAppointment($sched, appId, appointment.start, appointment.end);
+
                     equal(appointment.subject, app.subject(), "correct subject value");
                     equal(appointment.description, app.description(), "correct description values");
                     equal(appointment.location, app.location(), "correct location value");
@@ -761,9 +781,9 @@
                     appointment.location = "Sofia";
                     appointment.start = startDay;
                     appointment.end = endDay;
-                    appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
+                    appId = $sched.data().igScheduler.createAppointment(appointment).id();
                     equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength + 1, "Corresnponding number of rows in the data");
-                    app = $sched.data().igScheduler.getAppointmentById(appId);
+                    app = getAppointment($sched, appId, appointment.start, appointment.end);
                     equal(appointment.subject, app.subject(), "correct subject value");
                     equal(appointment.description, app.description(), "correct description values");
                     equal(appointment.location, app.location(), "correct location value");
@@ -840,7 +860,9 @@
             var testId = 'Delete appointment';
             test(testId, 59, function () {
                 var $sched = $("#schedulerInteract"),
-                    appointment, appId, selDate;
+                    appointment,
+                    createdAppointment,
+                    appId, selDate;
 
                 selDate = $sched.igScheduler("option", "selectedDate");
 
@@ -851,9 +873,10 @@
                 appointment.location = "Sofia";
                 appointment.start = selDate;
                 appointment.end = new Date(selDate.getTime() + 1);
-                appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
+                createdAppointment = $sched.data().igScheduler.createAppointment(appointment);
+                appId = createdAppointment.id();
 
-				clickOnAppointment($sched, appId);
+                clickOnAppointment($sched, createdAppointment);
 				// test the appointment popover
 				testRenderingEditAppointmentPopover($sched);
 
@@ -868,7 +891,7 @@
 				deleteAppointmentDialogCancelButton = $sched.data().igScheduler._options.$deleteAppointmentDialogCancelButton;
 				deleteAppointmentDialogCancelButton.click();
 				equal($sched.data().igScheduler._options.currentAppointment, null, "Current appointment is null");
-				clickOnAppointment($sched, appId);
+                clickOnAppointment($sched, createdAppointment);
 				// test the appointment popover
 				testRenderingEditAppointmentPopover($sched);
 
@@ -889,7 +912,10 @@
 
             var testId = "Destroy";
             test(testId, 3, function () {
-                var $sched = $("#monthView");
+                var $sched = $("#monthView"),
+                    appointment,
+                    appId,
+                    createdAppointment;
 
                 // create the appointment programatically
                 appointment = new Object();
@@ -898,9 +924,10 @@
                 appointment.location = "Sofia";
                 appointment.start = $sched.igScheduler("option", "selectedDate");
                 appointment.end = new Date($sched.igScheduler("option", "selectedDate").getTime() + 1);
-                appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
+                createdAppointment = $sched.data().igScheduler.createAppointment(appointment);
+                appId = createdAppointment.id();
 
-				clickOnAppointment($sched, appId);
+                clickOnAppointment($sched, createdAppointment);
 				appointmentPopoverOpenButton = $sched.data().igScheduler._options.$appointmentPopoverOpenButton;
 				appointmentPopoverOpenButton.click();
 				$sched.igScheduler("destroy");
@@ -1082,8 +1109,13 @@
                 equal(appointmentDialogResourceCombo.data().igCombo != undefined, true, "igCombo is initialized");
                 equal(appointmentDialogResourceCombo.data().igCombo.options.textKey, "displayName", "igCombo text key is correct");
                 equal(appointmentDialogResourceCombo.data().igCombo.options.valueKey, "id", "igCombo value key is correct");
-                equal(appointmentDialogResourceCombo.data().igCombo.options.itemTemplate, $sched.data().igScheduler._options.resourcesComboItemTemplate, "igCombo item template is correct");
-                equal(appointmentDialogResourceCombo.data().igCombo.options.dataSource.data().length, $sched.data().igScheduler.options.dataSource.resourceItemsSource().length, "igCombo data source length is correct");
+                equal(appointmentDialogResourceCombo.data().igCombo.options.itemTemplate,
+                    $sched.data().igScheduler._options.resourcesComboItemTemplate,
+                        "igCombo item template is correct");
+
+                equal(appointmentDialogResourceCombo.data().igCombo.options.dataSource.data().length,
+                    $sched.data().igScheduler.options.resources ? $sched.data().igScheduler.options.resources.length : 0,
+                        "igCombo data source length is correct");
 
                 // 5. Test the Description field
                 equal(appointmentDialog.find("label")[8].innerText, $.ig.SchedulerLocale.locale.appointmentDialogDescriptionLabel, "Description label text is correct");
@@ -1142,9 +1174,9 @@
                 // equal(appointmentPopover.data().igPopover._visible, true, "appointment popover has shown");
                 equal(appointmentPopover.data().igPopover.options.headerTemplate.title, $.ig.SchedulerLocale.locale.appointmentPopoverTitle, "appointment popover has correct title");
                 equal(appointmentPopoverContent.find("div").length, 3, "appointment popover content has three div children");
-                equal(appointmentPopoverContent.find("div")[0].classList.contains(css.appointmentPopoverSubject), true, "correct css class applied");
-                equal(appointmentPopoverContent.find("div")[1].classList.contains(css.appointmentPopoverFromTo), true, "correct css class applied");
-                equal(appointmentPopoverContent.find("div")[2].classList.contains(css.appointmentPopoverDeleteButton), true, "correct css class applied");
+                equal(appointmentPopoverContent.find("div")[0].className.contains(css.appointmentPopoverSubject), true, "correct css class applied");
+                equal(appointmentPopoverContent.find("div")[1].className.contains(css.appointmentPopoverFromTo), true, "correct css class applied");
+                equal(appointmentPopoverContent.find("div")[2].className.contains(css.appointmentPopoverDeleteButton), true, "correct css class applied");
                 equal(appointmentPopoverDeleteButton.data().igButton !== undefined, true, "Delete button is initialized");
                 equal(appointmentPopoverDeleteButton.hasClass(css.appointmentPopoverDeleteButton), true, "Delete button has correct class applied");
                 equal(appointmentPopoverDeleteButton.data().igButton.options.labelText, $.ig.SchedulerLocale.locale.appointmentPopoverDeleteButtonLabel, "Delete button has correct label text");
@@ -1190,11 +1222,14 @@
                 appointmentDialogFromDate.igDatePicker("value", validDate);
 
                 equal(appointmentDialogToTime.hasClass($.ui.igNotifier.prototype.css.errorState), false, "Input does not has error class applied");
-
+                
                 var appId = $sched.data().igScheduler._options.currentAppointment.id();
-                    
+                var fromDate = appointmentDialogFromDate.igDatePicker("value");
+                var toDate = appointmentDialogToDate.igDatePicker("value");
+
                 appointmentDialogSaveButton.click();
-                var app = $sched.data().igScheduler.getAppointmentById(appId);
+
+                var app = getAppointment($sched, appId, fromDate, toDate);
 
                 equal($sched.data().igScheduler._options.currentAppointment, null, "current appointment is null");
 
@@ -1266,12 +1301,11 @@
                 equal(appointmentDialogToDate.igDatePicker("value").getDate(), appointment.end.getDate(), "correct start date day");
             }
 
-            function clickOnAppointment($sched, appId) {
+            function clickOnAppointment($sched, appointment) {
                 // create programatically the event and appointment that will be needed to simulate click
                 event = jQuery.Event("mouseup");
                 event.target = $sched;
                 event.currentTarget = $sched;
-                appointment = $sched.data().igScheduler.getAppointmentById(appId);
 
                 args = {
                     clickedInDate: appointment.start(),
@@ -1285,6 +1319,17 @@
                 // simulate clicking on the appointment
                 $sched.data().igScheduler._onAppointmentClicked(event, args);
                 $sched.data().igScheduler._onAppointmentSelected(event, args);
+            }
+
+            function getAppointment($scheduler, id, start, end) {
+                var i, appointments = $scheduler.data().igScheduler.getAppointmentsInRange(start, end);
+                for (i = 0; i < appointments.length; i++) {
+                    if (appointments[i].id() === id) {
+                        return appointments[i];
+                    }
+                }
+
+                return null;
             }
         });
 

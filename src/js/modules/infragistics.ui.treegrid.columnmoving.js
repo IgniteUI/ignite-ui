@@ -41,6 +41,10 @@
 	*/
     $.widget("ui.igTreeGridColumnMoving", $.ui.igGridColumnMoving, {
         /* parentWidgetName="igTreeGrid"*/
+		options: {
+			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
+			inherit: false
+		},
 		_create: function () {
 			this.element.data(
 				$.ui.igGridColumnMoving.prototype.widgetName,
@@ -64,16 +68,19 @@
 			this._registerEvents();
 		},
 		_updateLayout: function () {
-			var cols, self = this, firstColChanged = false;
+			var cols, self = this, firstRowChanged = false,
+				hasVirtualization = this.grid.options.virtualization === true ||
+				this.grid.options.columnVirtualization === true ||
+				this.grid.options.rowVirtualization === true;
 			if (this._colsSave) {
-				firstColChanged = this._fVisibleColumnKey !== this.grid._visibleColumns()[ 0 ].key;
-				this._fVisibleColumnKey = this.grid._visibleColumns()[ 0 ].key;
+				firstRowChanged = this._colsSave[ 0 ].key !== this.grid._visibleColumns()[ 0 ].key;
 			}
-			if (firstColChanged && !this.options.renderExpansionIndicatorColumn) {
-				if (this.grid.element.data("igTreeGridUpdating")) {
-					this.grid.element.data("igTreeGridUpdating").endEdit();
+			if (firstRowChanged && !this.grid.options.renderExpansionIndicatorColumn) {
+				if (hasVirtualization) {
+					this.grid._renderVirtualRecords();
+				} else {
+					this.grid._renderRecords();
 				}
-				this.grid._renderRecords();
 				if (this.grid.element.data("igTreeGridSorting")) {
 					this.grid.element.data("igTreeGridSorting")._initDefaultSettings();
 				}

@@ -74,7 +74,9 @@
 				var toLevel = $(".selector").%%WidgetName%%("option", "toLevel");
 			```
 			*/
-			toLevel: -1
+			toLevel: -1,
+			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
+			inherit: false
 		},
 		_create: function () {
 			this.element.data(
@@ -84,6 +86,12 @@
 			$.ui.igGridSorting.prototype._create.apply(this, arguments);
 		},
 		changeLocale:function() {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.igtreegridsorting#options:language)
+			Note that this method is for rare scenarios, see [language](ui.igtreegridsorting#options:language) or [locale](ui.igtreegridsorting#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			this._superApply(arguments);
 		},
 		isColumnSorted: function (columnKey) {

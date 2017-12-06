@@ -1602,6 +1602,12 @@
 				blur: this._blurHandler
 			});
 		},
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		/* change locale */
 		_changeLocaleForModalDialog: function () {
 			var $button, $modalDialog = this._getModalDialog();
@@ -1642,6 +1648,12 @@
 			});
 		},
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.iggridsorting#options:language)
+			Note that this method is for rare scenarios, see [language](ui.iggridsorting#options:language) or [locale](ui.iggridsorting#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			this._changeLocaleForModalDialog();
 			this._changeLocaleForFeatureChooser();
 			this._changeLocaleForThs();
@@ -2775,12 +2787,13 @@
 			var start = args.startColIndex, end = args.endColIndex,
 				i, j, cs = this.options.columnSettings, header,
 				ths = this.grid.headersTable().find("thead > tr").first().find("th").not("[ data-skip=true ]"),
-				visibleColumns = this.grid._visibleColumns();
+				visibleColumns = this.grid._visibleColumns(), key;
 			for (i = 0; i < ths.length; i++) {
 				header = ths.eq(i);
 				/* 1. clear && 2. apply styles
 				 set correct key/values using data()*/
-				this._clearSortStyles(header.attr("id"));
+				key = header.attr("id").replace(this.grid.id() + "_", "");
+				this._clearSortStyles(key);
 				header.removeClass(this.css.sortableColumnHeaderActive)
 					.removeClass(this.css.sortableColumnHeaderHover)
 					.addClass(this.grid.css.headerClass)
@@ -3689,9 +3702,7 @@
 					}
 				}
 			}
-			if (!isRebind) {
-				this._initDefaultSettings();
-			}
+			this._initDefaultSettings();
 			/*}
 			 when we have multi sorting + groupBy AND groupby is defined before sorting in features definition then
 			 sorting expressions is equal to dataSource sorting expressions and in ClearUI this.dataSource.sortingExpressions is cleared

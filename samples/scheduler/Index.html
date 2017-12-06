@@ -104,6 +104,7 @@
     <script src="../../../dist/RELEASE/debug/js/modules/infragistics.dv_visualdata.js"></script>
 
     <!-- scheduler -->
+    <script src="../../../dist/RELEASE/debug/js/modules/i18n/infragistics.scheduler.core-en.js"></script>
     <script src="../../../dist/RELEASE/debug/js/modules/infragistics.scheduler.core.js"></script>
     <script src="../../../dist/RELEASE/debug/js/modules/infragistics.ui.scheduler.core.js"></script>
 
@@ -130,22 +131,17 @@
     </style>
 </head>
 <body>
+    <input type="button" value="get appointments" onclick="getAppointments()" />
     <div id="scheduler"></div>
     <span id="message"></span>
 	<script type="text/javascript" src="data-files/scheduler-data.js"></script>
     <script type="text/javascript">
+        function getAppointments() {
+            var appointments = $("#scheduler").igScheduler("getAppointmentsInRange", new Date("01/10/17"), new Date("31/10/17"));
+            console.log(appointments);
+        };
+
         $(function () {
-			var appointmentsDateSource = new $.ig.DataSource({
-				primaryKey: "id",
-				dataSource: appointments
-			});
-
-            // appointmentsDateSource.dataBind();
-
-            var scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
-
-            scheduleListDataSource.resourceItemsSource(resources);
-            scheduleListDataSource.appointmentItemsSource(appointmentsDateSource);
 
             // var morningShift = new $.ig.scheduler.WorkingHoursCollection();
             // morningShift.add(6, 14);
@@ -173,7 +169,8 @@
                 selectedDate: today,
 				//language: 'en',
                 //regional: 'en',
-                dataSource: scheduleListDataSource,
+                dataSource: appointments,
+                resources: resources,
                 agendaViewSettings: {
                     // dateRangeInterval: 3
                 },
@@ -188,6 +185,15 @@
                     //isWeekNumberVisible: true, //monthViewWeekNumberVisibility: "collapsed",
                     //showPreviousMonthDays: true, //monthViewLeadingDayVisibility: "collapsed",
                     //showNextMonthDays: true //monthViewTrai
+                },
+                weekViewSettings: {
+                    timeSlotInterval: "fiveMinutes",
+                    weekViewDisplayMode: "workingDaysOnly",
+                    workingHoursDisplayMode: "workingHoursOnly"
+                },
+                dayViewSettings: {
+                    timeSlotInterval: "tenMinutes",
+                    dayViewNumberOfDays: "3",
                 },
                 views: [ "monthView", "agendaView", "weekView", "dayView" ],
                 viewChanging: function () {
@@ -208,31 +214,32 @@
                     //console.log("appointment dialog closed, is appointment new :" + ui.isAppointmentNew);
                 },
                 appointmentCreating: function (evt, ui) {
-                    //console.log("appointment creating");
-                    //console.log(ui.appointment);
-                    //return false;
+                    console.log("appointment creating");
+                    console.log("New appointment:", ui.appointment);
+                    // ui.appointment.subject = "Changed from event!!!";
+                    // return false;
                 },
                 appointmentCreated: function (evt, ui) {
-                    //console.log("appointment created");
-                    //console.log(ui.appointment);
+                    console.log("appointment created");
+                    console.log("New appointment:", ui.appointment);
                 },
                 appointmentDeleting: function (evt, ui) {
-                    //console.log("appointment deleting");
-                    //console.log(ui.appointment);
-                    //return false;
+                    console.log("appointment deleting");
+                    console.log(ui.appointment);
+                    // return false;
                 },
                 appointmentDeleted: function (evt, ui) {
-                    //console.log("appointment deleted");
-                    //console.log(ui.appointmentId);
+                    console.log("appointment deleted");
+                    console.log(ui.appointmentId);
                 },
                 appointmentEditing: function (evt, ui) {
-                    //console.log("appointment editing");
-                    //console.log(ui.appointment);
-                    //console.log(ui.newAppointment);
+                    console.log("appointment editing");
+                    console.log("Old appointment data:", ui.appointment);
+                    console.log("New appointment data:", ui.newAppointment);
                 },
                 appointmentEdited: function (evt, ui) {
-                    //console.log("appointment edited");
-                    //console.log(ui.appointment);
+                    console.log("appointment edited");
+                    console.log("Appointment data:", ui.appointment);
                 }
             });
         });

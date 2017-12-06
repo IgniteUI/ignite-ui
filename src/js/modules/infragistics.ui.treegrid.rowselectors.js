@@ -82,7 +82,9 @@
 				biState type="string" Checkboxes are rendered and support two states(checked and unchecked). Checkboxes do not cascade down or up in this mode.
 				triState type="string" Checkboxes are rendered and support three states(checked, partial and unchecked). Checkboxes cascade up and down in this mode.
 			*/
-			checkBoxMode: "biState"
+			checkBoxMode: "biState",
+			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
+			inherit: false
 		},
 		css: {
 			/* Classes applied to the row selectors treegrid parent cells if they should be partially or fully selected. Only when checkBoxMode is triState */
@@ -122,6 +124,12 @@
 			this.element.removeData($.ui.igGridRowSelectors.prototype.widgetName);
 		},
 		changeLocale:function() {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.igtreegridrowselectors#options:language)
+			Note that this method is for rare scenarios, see [language](ui.igtreegridrowselectors#options:language) or [locale](ui.igtreegridrowselectors#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			this._superApply(arguments);
 		},
 		_recordsRendering: function() {

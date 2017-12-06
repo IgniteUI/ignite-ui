@@ -1110,6 +1110,12 @@
 			this._oPageIndex = this.options.currentPageIndex;
 			this._oPageSize = this.options.pageSize;
 		},
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		/* change locale */
 		_changeLocaleForPager: function () {
 			var $pager = this._pager(), $e, self = this,
@@ -1141,6 +1147,12 @@
 			}
 		},
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.iggridpaging#options:language)
+			Note that this method is for rare scenarios, see [language](ui.iggridpaging#options:language) or [locale](ui.iggridpaging#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			this._changeLocaleForPager();
 			/* change locale for container which holds drop down(which changes page size)*/
 			this._super(this.grid.container()

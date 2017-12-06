@@ -297,7 +297,7 @@
 
                 //Set
                 $(".selector").%%WidgetName%%("option", "locale", { headerUnfixButtonText : "Click to unfix this column"});
-				 ```
+				```
                 */
 		        headerUnfixButtonText: undefined,
 		        /* type="string" Text of the feature chooser button for fixing a currently unfixed column.
@@ -581,6 +581,12 @@
 			this._isFunctionsOverriden = false;
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		_unfixColumnInternal: function (colKey, target, after) {
 			var noCancel, res = { error: true }, grid = this.grid,
 				isGroupHeader = this.isGroupHeader(colKey);
@@ -807,6 +813,12 @@
 		},
 		/* change locale */
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.iggridcolumnfixing#options:language)
+			Note that this method is for rare scenarios, see [language](ui.iggridcolumnfixing#options:language) or [locale](ui.iggridcolumnfixing#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			var fc = this.grid.element.data("igGridFeatureChooser"),
 				$container = this.grid.container(), self = this;
 			if (fc && this.renderInFeatureChooser) {
@@ -1180,7 +1192,7 @@
 			var w, grid = this.grid, $tbl, $col,
 				funcGetWidth = function() {
 					$th = $th || this._getTH(col.key);
-					return ($th.length === 1) ? $th.outerWidth() : 0;
+					return ($th.length === 1 && $th.is(":visible")) ? $th.outerWidth() : (col.width || 0);
 				};
 			if (grid._isMultiColumnGrid) {
 				return funcGetWidth();
@@ -2147,11 +2159,6 @@
 			});
 			/* M.H. 27 Apr 2016 Fix for bug 217439: When column fixing and cell selection is enabled(and there is at least one fixed column) trying to navigate from the first cell(from the first record) as pressing key UP - grid is not scrolled to the selected cell in IE */
 			if ($.ig.util.isIE) {
-				$hiddenScroll.bind({
-					"scroll.columnFixing": function () {
-						self._syncScrollTopContainers($(this), $scrollable);
-					}
-				});
 				$scrollable.bind({
 					"mousewheel.columnFixing": function (e) {
 						/* M.H. 9 Sep 2016 Fix for bug 224700: Parent element that has scroll bar and contains a grid with ColumnFixing is prevented from scrolling when wheeling unfixed area of the grid. */
@@ -2848,10 +2855,6 @@
 					/*width:  scW + 'px', */
 					left: 0
 				});
-				/* M.H. 11 Apr 2016 Fix for bug 216610: It is not possible to scroll using the swipe action on iPad when there are fixed columns */
-				if ($.ig.util.isTouchDevice() && this.element.igScroll !== undefined) {
-					$hScrollerContainer.width(scW);
-				}
 				/* M.H. 21 Feb 2013 Fix for bug #133521: When you fix and unfix a column the width of the columns changes and scrolling the grid to the right misaligns it. */
 				grid._hscrollbarinner().css({
 					width: (grid._hasVerticalScrollbar && grid.options.fixedHeaders && fdirLeft ?
@@ -3142,21 +3145,15 @@
 					}
 				}
 			}
-			if (countHidden === columnKeys.length && countHidden > 0) {
-				this._trigger(this.events.columnFixingRefused, null, {
-					"columnIdentifier": columnKeys,
-					owner: this.grid
-				});
-				return;
+			/*If there are initially fixed columns, that are also initially hidden an error should be thrown.*/
+			if (countHidden > 0) {
+				throw new Error(
+					$.ig.util.stringFormat(this._getLocaleValue("initialFixingNotApplied"),
+					columnKeys[ 0 ], this._getLocaleValue("alreadyHiddenError")));
 			}
 			/* M.H. 4 Mar 2013 Fix for bug #134230: ColumnSettings do not work with columnIndex. */
 			for (j = 0; j < columnKeys.length; j++) {
 				res = this.fixColumn(columnKeys[ j ]);
-				if (!res.result) {
-					throw new Error(
-						$.ig.util.stringFormat(this._getLocaleValue("initialFixingNotApplied"),
-							columnKeys[ j ], res.error));
-				}
 			}
 			if (this.options.fixNondataColumns) {
 				this.fixDataSkippedColumns();

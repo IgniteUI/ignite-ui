@@ -337,6 +337,12 @@
 					throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
 			}
 		},
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		destroy: function () {
 			/* destroys the resizing widget
 			```

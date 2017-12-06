@@ -94,6 +94,21 @@
 			"gridMeasurementContainerClass": "ui-iggrid-measurement-container"
 		},
 		options: {
+			/* type="object" Set/Get the locale setting for the widget.
+			```
+					//Initialize
+				$(".selector").%%WidgetName%%({
+					locale: { optionChangeNotSupported: "Changing {optionName} is not supported" }
+				});
+
+				// Get
+				var locale = $(".selector").%%WidgetName%%("option", "locale");
+
+				// Set
+				$(".selector").%%WidgetName%%("option", "locale", { optionChangeNotSupported: "Changing {optionName} is not supported" });
+			```
+			*/
+			locale: null,
 			/* type="string|number|null" Defines the grid width in pixels or percents. [Here you can find more info about setting igGrid width](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
 			```
 				// Initialize
@@ -406,6 +421,11 @@
 						var cols = $(".selector").%%WidgetName%%("option", "columns");
 						var productIdDataType = cols[0].dataType;
 					```
+						string type="string" Used when the data for the column is of type string
+						number type="string" Used when the data for the column is of type number
+						bool type="string" Used when the data for the column is of type boolean
+						date type="string" Used when the data for the column is of type date
+						object type="string" Used when the data for the column is of type object
 					*/
 					dataType: "string",
 					/* type="string|number" Width of the column in pixels or percentage. Can also be set as '*', in which case the width auto-size based on the content of the column cells (including the header text).
@@ -987,16 +1007,8 @@
 			```
 			*/
 			responseDataKey: null,
-			/* type="string" See [$.ig.DataSource responseTotalRecCountKey](ig.datasource#options:settings.responseTotalRecCountKey). Property in the response specifying the total number of records on the server.
-			```
-				//Initialize
-				$(".selector").%%WidgetName%%({
-					responseTotalRecCountKey : "totalRecords"
-				});
+			/* @Deprecated@ type="string" This option has been deprecated. See [$.ig.DataSource responseTotalRecCountKey](ig.datasource#options:settings.responseTotalRecCountKey). Property in the response specifying the total number of records on the server.
 
-				//Get
-				var recordsCount = $(".selector").%%WidgetName%%("option", "responseTotalRecCountKey");
-			```
 			*/
 			responseTotalRecCountKey: null,
 			/* type="string" Specifies the HTTP verb to be used to issue the requests to a remote data source.
@@ -1448,7 +1460,7 @@
 				});
 
 				//Get
-				var enableHoverStyles = $(".selector").%%WidgetName%%("option", "enableUTCDates");
+				var enableUTCDates = $(".selector").%%WidgetName%%("option", "enableUTCDates");
 
 				//Set
 				$(".selector").%%WidgetName%%("option", "enableUTCDates", true);
@@ -2216,6 +2228,12 @@
 			return dataView;
 		},
 		changeRegional: function () {
+			/* changes the the regional settings of widget element to the language specified in [options.regional](ui.iggrid#options:regional)
+			Note that this method is for rare scenarios, use [regional](ui.iggrid#options:regional) option setter
+			```
+				$(".selector").%%WidgetName%%("changeRegional");
+			```
+			*/
 			var dataRecords = this._getRenderedDataRecords();
 			if (!dataRecords.length) {
 				return;
@@ -2235,7 +2253,10 @@
 			});
 		},
 		_setOption: function (key, value) {
-			var isScrolling, caption, tmp, cval, t = $.type(value);
+			var isScrolling, caption, tmp, cval, t = $.type(value),
+			hasVirtualization = this.options.virtualization ||
+				this.options.rowVirtualization ||
+				this.options.columnVirtualization;
 			/* handle new settings and update options hash */
 			/* A.T. fix for bug #118369 ensure setting an option with the same value does nothing */
 			if (value === this.options[ key ] &&
@@ -2309,44 +2330,44 @@
 					if (this.options.autoAdjustHeight) {
 						this.container().css("height", value);
 						this._virtualHeightReset = true;
+						if (hasVirtualization && this.options.virtualizationMode !== "fixed") {
+							this._saveFirstVisibleTRIndex();
+						}
 						this._initializeHeights();
-					} else {
+						} else {
 						if (this.options.virtualization === true ||
 							this.options.columnVirtualization === true ||
 							this.options.rowVirtualization === true) {
 							this._vdisplaycontainer().css("height", value);
 							this._scrollContainer().css("height", value);
 							this.element.height(value);
-						} else {
+				} else {
 							this.scrollContainer().css("height", value);
-						}
-					}
-					/* M.H. 22 Apr 2014 Fix for bug #170404: avgRowHeight is not respected when resizing the igGrid */
-					if (this.options.virtualization ||
-						this.options.rowVirtualization ||
-						this.options.columnVirtualization) {
+							}
+							}
+								/* M.H. 22 Apr 2014 Fix for bug #170404: avgRowHeight is not respected when resizing the igGrid */
+					if (hasVirtualization) {
 						if (this.options.virtualizationMode === "fixed") {
-							//this._avgRowHeight = null;
+						//this._avgRowHeight = null;
 							this._buildVirtualDom();
 							this.virtualScrollTo(this._startRowIndex);
-						} else {
-							// we should re-render virtual records
-							// M.H. 25 Nov 2015 Fix for bug 210177: Resizing the grid at runtime results in less rows that the viewport when row virtualization is enabled
-							// this._renderVirtualRecordsContinuous();
-							// calling the wrapper function will still recognize the virt mode
-							// and call the one commented out, however also notifying features
-							// about the rerendering.
-							// M.H. 10 Mar 2016 Fix for bug 215624: Vertical scroll position is resetted after you resize the grid height dinamically when using virtualization:continuous.
+					} else {
+						// we should re-render virtual records
+						// M.H. 25 Nov 2015 Fix for bug 210177: Resizing the grid at runtime results in less rows that the viewport when row virtualization is enabled
+						// this._renderVirtualRecordsContinuous();
+						// calling the wrapper function will still recognize the virt mode
+						// and call the one commented out, however also notifying features
+						// about the rerendering.
+						// M.H. 10 Mar 2016 Fix for bug 215624: Vertical scroll position is resetted after you resize the grid height dinamically when using virtualization:continuous.
 							tmp = this._persistVirtualScrollTop;
 							this._persistVirtualScrollTop = true;
-							this._saveFirstVisibleTRIndex();
 							this._renderVirtualRecords();
 							this._persistVirtualScrollTop = tmp;
-							/* M.H. 14 Apr 2015 Fix for bug 192458: When virtualization is enabled and grid height
-							is changed on window resize event rows height becomes equal to grid height */
-							/* this._updateVirtualScrollContainer(); */
-						}
+						/* M.H. 14 Apr 2015 Fix for bug 192458: When virtualization is enabled and grid height
+						is changed on window resize event rows height becomes equal to grid height */
+						/* this._updateVirtualScrollContainer(); */
 					}
+							}
 					this._fireInternalEvent("_heightChanged");
 				} else {
 					throw new Error(this._getLocaleValue("optionChangeNotScrollingGrid")
@@ -3559,7 +3580,9 @@
 			} else if (elem.is("tr")) {
 				rowIndex = elem.index() +
 				/* add virtualization start */
-				(this._startRowIndex || 0);
+				(this._startRowIndex || 0) -
+				/*S.K Bug 244010 - If there are rows that are not in the datasource inbetween substract them. Only igHierarchicalGrid child rows for now. */
+				elem.prevAll("[data-container='true']").length;
 				recordIndex = parseInt(rowIndex / this._recordVerticalSize(), 10);
 				if (this.options.primaryKey) {
 					rowId = this.dataSource.getCellValue(
@@ -9406,9 +9429,6 @@
 							}
 						}
 					}
-					/* used by ColumnFixing(when there are initially fixed columns) -
-					this event is triggered when grid DOM is rendered BEFORE rendering <TR>s */
-					this._trigger("_gridContainersRendered", null, { owner: this, tbody: tbody });
 					if (this.options.virtualization && this.options.virtualizationMode === "continuous") {
 						this.element.bind("iggridvirtualrecordsrender.setFocusElement", function () {
 							if (_aNull(self._focusDataRowIndex)) {
@@ -9491,6 +9511,7 @@
 					});
 					this._initialHiddenCells = undefined;
 					this._initialHiddenColumns = undefined;
+					this._visibleColumnsArray = undefined;
 					/* M.H. 15 Oct 2013 Fix for bug #154942: When Summaries are enabled
 					and there is initially hidden column the grid does not have the
 					correct height and the headers are misaligned in Firefox. */
@@ -9504,6 +9525,11 @@
 						// this._refreshUI();
 						isToRefreshUI = true;
 					}
+				}
+				if (!this._initialized) {
+					/* used by ColumnFixing(when there are initially fixed columns) -
+					this event is triggered when grid DOM is rendered BEFORE rendering <TR>s */
+					this._trigger("_gridContainersRendered", null, { owner: this, tbody: tbody });
 				}
 				/* M.H. 27 April 2012 Fix for bug #108522 - it should be called datarendered after SetHidden columns is called */
 				this._registerAdditionalEvents();
@@ -13230,6 +13256,8 @@
 				this._superApply(arguments);
 			}
 			this.container().remove();
+			/* D.K. 23 Oct 2017 Fix for bug 244615: Using columns setter removes the grid caption */
+			this._captionContainer = null;
 			/* M.H. 15 June 2015 Fix for bug 201113: When the grid has defined height,
 			calling renderMultiColumnHeader API removes the root level header and grid
 			container styles when renderMultiColumnHeader is called this._container should

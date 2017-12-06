@@ -1358,6 +1358,12 @@
 			}
 			this.options.compactRenderingMode = compactRenderingMode;
 		},
+		changeGlobalLanguage: function () {
+			/*@Ignored@*/
+		},
+		changeGlobalRegional: function () {
+			/*@Ignored@*/
+		},
 		_setRenderSummaryCellFunction: function (func) {
 			if (func && $.type(func) !== "function") {
 				if (window[ func ] && typeof window[ func ] === "function") {
@@ -1618,6 +1624,12 @@
 		},
 		/* change locale */
 		changeLocale: function () {
+			/* changes the all locales into the widget element to the language specified in [options.language](ui.iggridsummaries#options:language)
+			Note that this method is for rare scenarios, see [language](ui.iggridsummaries#options:language) or [locale](ui.iggridsummaries#options:locale) option setter
+			```
+				$(".selector").%%WidgetName%%("changeLocale");
+			```
+			*/
 			var fc = this.grid.element.data("igGridFeatureChooser"), self = this,
 				$container = this.grid._rootContainer(), cols;
 			if (fc && this.renderInFeatureChooser) {
@@ -1644,6 +1656,12 @@
 			}, this);
 		},
 		changeRegional: function () {
+			/* changes the the regional settings of widget element to the language specified in [options.regional](ui.iggridsummaries#options:regional)
+			Note that this method is for rare scenarios, use [regional](ui.iggridsummaries#options:regional) option setter
+			```
+				$(".selector").%%WidgetName%%("changeRegional");
+			```
+			*/
 			var cols = this.grid._getAllFormattedColumns();
 			cols.forEach(function (col) {
 				this._renderFooterColumnInfo(col.key, this.summariesFor(col.key));
@@ -2007,6 +2025,7 @@
 			var grid = this.grid, padding;
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			if (this.options.disabled !== true && this._isSummariesRowsHidden === false) {
+				this._clearAllRows();
 				this.calculateSummaries();
 				/* M.H. 11 Mar 2016 Fix for bug 215731: Cannot scroll to the last row when fixed virtualization and Summaries are enabled */
 				if (!grid._initialized) {

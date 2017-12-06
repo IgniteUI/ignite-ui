@@ -294,6 +294,52 @@
 						.eq(grid.getVisibleIndexByKey("Name", true));
 				equal(col.css("width"), "200px", "Verify width in col group.");
 			});
+			//bug 244110
+			test("Test if fixed area has correct width and height  when Multi-Column Headers are enabled and grid is initialized while it is invisible.", 2, function () {
+				var data = [
+					{ "ID": 1, "name": "John Smith", "age": 45, "sex": "male" },
+					{ "ID": 2, "name": "Mary Johnson", "age": 32, "sex": "male" },
+					{ "ID": 3, "name": "Bob Ferguson", "age": 27, "sex": "male" }
+				];
+				var opts = {
+					primaryKey: "ID",
+					dataSource: data,
+					height: "100%",
+					autoGenerateColumns: false,
+					width: 400,
+					columns: [
+					{ headerText: "ID", key: "ID", dataType: "number", width: 100 },
+					{
+						headerText: "PersonalData", key: "PersonalData", group: [
+						{ headerText: "name", key: "name", width: 100 },
+						{ headerText: "age", key: "age", width: 100 },
+						{ headerText: "sex", key: "sex", width: 100 }
+						]
+					}
+					],
+					features: [{
+						name: "MultiColumnHeaders"
+					},
+					{
+						name: "ColumnFixing",
+						columnSettings: [
+						{ columnKey: "ID", isFixed: true }
+						]
+					}]
+				};
+				$("<div id='hiddenContainer' style='display:none;'><table id='grid_244110'></table></div>").appendTo("#container");
+				$.ig.testingCF.createGrid($("#grid_244110"), opts);
+				$("#hiddenContainer").show();
+
+				//since autoAdjustHeight is applied on a setInterval we need to use a timeout
+				stop();
+				setTimeout(function () {
+					start();
+					equal($("#grid_244110_mainFixedContainer").height(), $("#grid_244110_scroll").height() + $("#grid_244110_headers").height(), "Height of fixed and unfixed area should be the same.");
+					equal($("#grid_244110_mainFixedContainer").outerWidth(), opts.columns[0].width, "Fixed container should have the width of the same width as the fixed column.");
+					$("#hiddenContainer").remove();
+				}, 300);
+			});
 		});
 	</script>
 </head>
@@ -304,7 +350,7 @@
 		<h2 id="qunit-userAgent"></h2>
 		<ol id="qunit-tests"></ol>
 	</div>
-	<div style="float: left;">
+	<div style="float: left;" id="container">
 		<h2>MCH</h2>
 		<p>Flat Grid - Column Fixing with MCH</p>
 		<table id="grid1"></table>

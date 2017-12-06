@@ -421,26 +421,32 @@
 				verifyContentOfCell("id", 1, treegrid);
 			});
 
-			test("Test moving a column while updating a row.", 1, function () {
+			//bug 245991
+			test("Test if virtualization is retained when a first column is changed as a result from a moving operation.", 2, function () {
 				stop();
 				createTreeGrid({
-					height: "400px",
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					height: "100px",
 					width: "600px",
 					features: [
 						{
 							name: "ColumnMoving"
-						},
-						{
-							name: "Updating"
 						}
 					]
 				}, true);
 				var treegrid = $("#treegrid");
-				treegrid.igTreeGridUpdating("startEdit", 0, 0);
+				var dsCount = treegrid.data("igTreeGrid").dataSource.getFlatData().length;
+				var rowsCount = $("#treegrid").find("tbody tr").length;
+
+				ok(dsCount > rowsCount, "Virtualization should be applied. Not all records should be rendered in the view.");
+
 				treegrid.igTreeGridColumnMoving("moveColumn", "id", "tasks", true, false);
-				//verify editing has ended.
-				ok(!treegrid.igTreeGridUpdating("isEditing"), "TreeGrid should exit edit mode.");
-				treegrid.igTreeGrid("destroy");
+
+				dsCount = treegrid.data("igTreeGrid").dataSource.getFlatData().length;
+				rowsCount = $("#treegrid").find("tbody tr").length;
+
+				ok(dsCount > rowsCount, "Virtualization should be applied. Not all records should be rendered in the view.");
 			});
 		});
 
