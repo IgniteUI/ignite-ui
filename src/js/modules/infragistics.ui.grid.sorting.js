@@ -3702,9 +3702,7 @@
 					}
 				}
 			}
-			if (!isRebind) {
-				this._initDefaultSettings();
-			}
+			this._initDefaultSettings();
 			/*}
 			 when we have multi sorting + groupBy AND groupby is defined before sorting in features definition then
 			 sorting expressions is equal to dataSource sorting expressions and in ClearUI this.dataSource.sortingExpressions is cleared
