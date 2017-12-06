@@ -450,6 +450,28 @@
 			});
 		});
 
+		test("Test moving a column while updating a row.", 1, function () {
+			stop();
+			createTreeGrid({
+				height: "400px",
+				width: "600px",
+				features: [
+					{
+						name: "ColumnMoving"
+					},
+					{
+						name: "Updating"
+					}
+				]
+			}, true);
+			var treegrid = $("#treegrid");
+			treegrid.igTreeGridUpdating("startEdit", 0, 0);
+			treegrid.igTreeGridColumnMoving("moveColumn", "id", "tasks", true, false);
+			//verify editing has ended.
+			ok(!treegrid.igTreeGridUpdating("isEditing"), "TreeGrid should exit edit mode.");
+			treegrid.igTreeGrid("destroy");
+		});
+
 		function verifyHeadersOrder(expectedHeaderTexts) {
 			var headers = $("#treegrid_container")
 				.find("thead tr[data-header-row] th"),
