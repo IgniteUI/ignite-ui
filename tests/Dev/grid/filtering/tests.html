@@ -2773,6 +2773,41 @@
 					grid.igGrid("destroy").remove();
 				}, 50);
 			});
+			//bug 246730
+			test("Test if filtering dropdowns closes when pressing Space and press TAB before the animation is finished.", function () {
+				var grid = $("<table></table>").attr("id", "grid_246730").appendTo($("#testbed")), animationDuration = 200;
+				grid.igGrid({
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Date", key: "Date", dataType: "date" },
+						{ headerText: "Report Date", key: "ReportDate", dataType: "date", hidden: true }
+					],
+					width: "500px",
+					dataSource: [
+						{ "ProductID": 1, "Date": "2012-04-23T18:25:43.511Z", "ReportDate": "2012-04-23T18:25:43.511Z" }
+					],
+					features: [{ name: "Filtering", mode: "simple", filterDropDownAnimationDuration: animationDuration }]
+				});
+
+				var btn = $("#grid_246730_dd_ProductID_button");
+				btn.trigger({
+					type: 'keydown',
+					keyCode: $.ui.keyCode.SPACE
+				});
+				
+				btn.trigger({
+					type: 'keydown',
+					keyCode: $.ui.keyCode.TAB
+				});
+				//wait for animation to complete
+				stop();
+				setTimeout(function () {
+					//verify dd is closed
+					start();
+					ok(!$("#grid_246730_dd_ProductID").is(":visible"), "Drop-down should be closed.");
+					grid.igGrid("destroy");
+				}, animationDuration*2);
+			});
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>
