@@ -11,7 +11,7 @@ namespace IgniteUI.SamplesBrowser.Models
 		public string CompanyName { get; set; }
 		public double Price { get; set; }
 		public double Change { get; set; }
-		public string Volume { get; set; }
+		public decimal Volume { get; set; }
 		public List<StockData> ValueChangesList { get; set; }
 	}
 }
