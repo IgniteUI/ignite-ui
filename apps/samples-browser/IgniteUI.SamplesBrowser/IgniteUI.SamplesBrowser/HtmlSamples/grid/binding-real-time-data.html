@@ -216,7 +216,12 @@
 						}, {
 							name: "Filtering",
 							columnSettings: [{
+								columnKey: "Volume",
+								condition: "greaterThan",
+								conditionList:["greaterThan", "lessThan", "greaterThanOrEqualTo", "lessThanOrEqualTo"]
+							},{
 								columnKey: "Change",
+								condition: "greaterThan",
 								conditionList:["greaterThan", "lessThan", "greaterThanOrEqualTo", "lessThanOrEqualTo" ,"Positive", "Negative"],
 								customConditions: {
 									Positive: {
@@ -239,6 +244,7 @@
 								allowFiltering: false
 							}, {
 								columnKey: "Price",
+								condition: "greaterThan",
 								conditionList:["greaterThan", "lessThan", "greaterThanOrEqualTo", "lessThanOrEqualTo"],
 							}]
 						}]
