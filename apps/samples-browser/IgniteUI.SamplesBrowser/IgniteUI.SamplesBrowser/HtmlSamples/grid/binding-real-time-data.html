@@ -135,10 +135,23 @@
 				//update random number of records
 
 				$(data).each(function () {
-					$("#grid").igGridUpdating("updateRow", this.ID, this);
-					renderCharts(this.ID);
+					var grid = $("#grid"), cell = grid.igGrid("cellById", this.ID, "PriceChange"), chart;
+
+					chart = cell.find("div.sparkline").detach();
+					grid.igGridUpdating("updateRow", this.ID, this);
+
+					//clear transactions
+					var transactions = grid.igGrid("allTransactions");
+					transactions.pop();
+
+					cell.empty();
+					cell.append(chart);
+
+					chart.igSparkline("removeItem", 0);
+					chart.igSparkline("addItem", this.ValueChangesList[this.ValueChangesList.length - 1]);
+
 					//apply additional css to the updated record's Price and Change columns
-					var row = $("#grid").igGrid("rowById", this.ID);
+					var row = grid.igGrid("rowById", this.ID);
 					if (this.Change < 0) {
 						row.addClass("price-down").removeClass("price-down", 2000);
 					} else {
@@ -148,29 +161,18 @@
 			};
 
 			renderCharts = function (recID) {
-				if (recID) {
-					//render specific chart
-					var rec = $("#grid").igGrid("findRecordByKey", recID);
-					$("div.sparkline[data-id=" + recID + "]").igSparkline({
+				//render all
+				$(".sparkline").each(function (i) {
+					var id = $(this).attr("data-id");
+					var rec = $("#grid").igGrid("findRecordByKey", id);
+					$(this).igSparkline({
 						dataSource: rec.ValueChangesList,
 						height: "25px",
 						width: "100%",
 						valueMemberPath: 'Price'
-					}).css("background-color", "transparent");
-				} else { 
-					//render all
-					$(".sparkline").each(function (i) {
-						var id = $(this).attr("data-id");
-						var rec = $("#grid").igGrid("findRecordByKey", id);
-						$(this).igSparkline({
-							dataSource: rec.ValueChangesList,
-							height: "25px",
-							width: "100%",
-							valueMemberPath: 'Price'
-						})
-						.css("background-color", "transparent");
-					});
-				}
+					})
+					.css("background-color", "transparent");
+				});
 			}
 			formatNumericColumn = function (val) {
 				if (!val) {
