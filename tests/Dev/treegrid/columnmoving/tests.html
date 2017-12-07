@@ -50,6 +50,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.columnfixing.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.multicolumnheaders.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.columnmoving.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.updating.js"></script>
 
 	<script type="text/javascript" src="../../grid/columnfixing/basicTest.js"></script>
 	<script type="text/javascript" src="../common.js"></script>
@@ -447,6 +448,28 @@
 
 				ok(dsCount > rowsCount, "Virtualization should be applied. Not all records should be rendered in the view.");
 			});
+		});
+
+		test("Test moving a column while updating a row.", 1, function () {
+			stop();
+			createTreeGrid({
+				height: "400px",
+				width: "600px",
+				features: [
+					{
+						name: "ColumnMoving"
+					},
+					{
+						name: "Updating"
+					}
+				]
+			}, true);
+			var treegrid = $("#treegrid");
+			treegrid.igTreeGridUpdating("startEdit", 0, 0);
+			treegrid.igTreeGridColumnMoving("moveColumn", "id", "tasks", true, false);
+			//verify editing has ended.
+			ok(!treegrid.igTreeGridUpdating("isEditing"), "TreeGrid should exit edit mode.");
+			treegrid.igTreeGrid("destroy");
 		});
 
 		function verifyHeadersOrder(expectedHeaderTexts) {

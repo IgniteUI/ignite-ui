@@ -63,19 +63,23 @@
 		},
 		_injectGrid: function (grid, isRebind) {
 			$.ui.igGridColumnMoving.prototype._injectGrid.apply(this, arguments);
-
+			this._fVisibleColumnKey = this.grid._visibleColumns()[ 0 ].key;
 			this._unregisterEvents();
 			this._registerEvents();
 		},
 		_updateLayout: function () {
-			var cols, self = this, firstRowChanged = false,
+			var cols, self = this, firstColChanged = false,
 				hasVirtualization = this.grid.options.virtualization === true ||
 				this.grid.options.columnVirtualization === true ||
 				this.grid.options.rowVirtualization === true;
 			if (this._colsSave) {
-				firstRowChanged = this._colsSave[ 0 ].key !== this.grid._visibleColumns()[ 0 ].key;
+				firstColChanged = this._fVisibleColumnKey !== this.grid._visibleColumns()[ 0 ].key;
+				this._fVisibleColumnKey = this.grid._visibleColumns()[ 0 ].key;
 			}
-			if (firstRowChanged && !this.grid.options.renderExpansionIndicatorColumn) {
+			if (firstColChanged && !this.grid.options.renderExpansionIndicatorColumn) {
+				if (this.grid.element.data("igTreeGridUpdating")) {
+					this.grid.element.data("igTreeGridUpdating").endEdit();
+				}
 				if (hasVirtualization) {
 					this.grid._renderVirtualRecords();
 				} else {
