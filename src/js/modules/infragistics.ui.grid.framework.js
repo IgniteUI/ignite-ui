@@ -7297,20 +7297,6 @@
 			} else {
 				body = this.element;
 			}
-			if (this.options.fixedFooters === true) {
-				//footer = $("#" + this.id() + "_footers");
-				footer = fixed ? this.fixedFootersTable() : this.footersTable();
-				this._moveColumnInBodyFooter({
-					from: footer.children("tfoot")
-				}, movedColumn, targetColumn, after);
-				this._moveCols({
-					from: footer.children("colgroup")
-				}, movedColumn, targetColumn, after);
-			} else {
-				this._moveColumnInBodyFooter({
-					from: body.children("tfoot")
-				}, movedColumn, targetColumn, after);
-			}
 			this._rerenderColgroups();
 			/* when the dom has changed we need to throw an event
 			to notify other features to update dom related parameters */
