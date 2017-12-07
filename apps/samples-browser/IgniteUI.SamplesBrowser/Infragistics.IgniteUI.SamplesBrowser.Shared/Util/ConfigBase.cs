@@ -62,6 +62,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string jQueryCdnUrlForMobile { get { return GetAppSetting("jQueryCDNUrlForMobile"); } }
         public string IgCdnRoot { get { return GetAppSetting("IGCdnRoot"); } }
         public string BingMapsKey { get { return GetAppSetting("bingMapsKey"); } }
+        public string PrismJS { get { return GetAppSetting("PrismJS"); } }
         public string Host { get { return GetAppSetting("Host"); } }
         public string SamplesBrowserRoot { get { return GetAppSetting("SamplesBrowserRoot", false); } }
 

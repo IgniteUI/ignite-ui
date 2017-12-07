@@ -37,6 +37,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         string IgCdnRoot { get; }
         string BingMapsKey { get; }
         string SamplesBrowserRoot { get; }
+        string PrismJS { get; }
         bool IsLocalInstall { get; }
         bool IsHttps { get; }
         bool EnableLocalInstallGen { get; }
