@@ -1897,6 +1897,43 @@
 				}
 			});
 
+			//bug 246724
+			test("Default sorting expressions are not applied after data source is changed.", 2, function () {
+				var ds1 = [{ Column: 1 }, { Column: 2 }, { Column: 3 }];
+				var ds2 = [{ Column: 11 }, { Column: 22 }, { Column: 33 }];
+				var grid = $("<table></table>").attr("id", "grid_246724").appendTo($("#testbed"));
+				grid.igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Defaultly Sorted Column", key: "Column", dataType: "number", width: "400px" }
+					],
+					dataSource: ds1,
+					features: [
+						{
+							name: "Sorting",
+							columnSettings: [
+								{
+									columnKey: "Column",
+									currentSortDirection: "asc"
+								}
+							]
+						}
+					]
+				});
+
+				//check if default sorting is applied to ds
+				var igDs = grid.data("igGrid").dataSource;
+				equal(igDs.settings.sorting.defaultFields.length, 1, "There should be 1 default field passed to the data source.");
+
+				//set new data source
+				grid.igGrid("option", "dataSource", ds2);
+				igDs = grid.data("igGrid").dataSource;
+				//check if default sorting is applied to ds
+				equal(igDs.settings.sorting.defaultFields.length, 1, "There should be 1 default field passed to the data source.");
+
+				grid.igGrid("destroy");
+			});
+
 			function CheckSorting(columnKey, isAsc) {
 				var classToCheck = ((isAsc || (isAsc === 'asc') || (isAsc === 'ascending')) ? "ui-icon-arrowthick-1-n" : "ui-icon-arrowthick-1-s");
 				ok($('#grid1_' + columnKey + '_multiplesorting_modalDialog_sortedcolumns_buttonascdesc span:eq(0)').hasClass(classToCheck), "Check column with key " + columnKey + " is properly sorted");
