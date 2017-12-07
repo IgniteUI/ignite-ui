@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <description>Ignite UI MVC 5 Wrappers</description>
     <dependencies>
-        <dependency id="IgniteUI$lang$" version="17.2.413" />
+        <dependency id="IgniteUI$lang$" version="17.2.442" />
     </dependencies>
   </metadata>
   <files>
