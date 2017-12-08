@@ -9987,11 +9987,19 @@
 		},
 		_initializeHeightsInternal: function () {
 			var children, height, i, $child, ch, heightChanged = false, dc = this._vdisplaycontainer(),
-				vhcntnr, sc = this._scrollContainer();
+				vhcntnr, sc = this._scrollContainer(),
+				hasFixedHeader = this.options.height !== null &&
+					this.options.fixedHeaders === true &&
+					this.options.showHeader;
+
 			ch = this.container().height();
 			this._prevContainerHeight = ch;
 			if (this.options.height !== null) {
 				children = this.container().children(":visible");
+				if (!hasFixedHeader && this._headerParent) {
+					// use the headers into the calculation when fixedHeaders: false
+					children.push(this._headerParent.find(">thead"));
+				}
 				height = 0;
 				for (i = 0; i < children.length; i++) {
 					$child = $(children[ i ]);

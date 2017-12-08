@@ -229,7 +229,8 @@
 			var testId_3 = "Grid1 try to unfix column only one fixed column(and with 1 hidden fixed column)";
             var testId_4 = "Grid1 test unfixing columns";
             var testId_5 = "Grid1 test showing all fixed columns and unfix them";
-            var testId_6 = "Test columns visibility with column fixing and multicolumn headers";
+			var testId_6 = "Test columns visibility with column fixing and multicolumn headers";
+			var testId_7 = "Hide unfixed columns to remove the horizontal scrollbar";
 			test(testId_1, function () {
 				var id = 'grid1';
 				stop();
@@ -353,6 +354,25 @@
 				    equal($("#" + id + "_headers thead th#grid3_UnitPrice").is(":visible"), true, "UnitPrice column should be visible");
 				    equal($("#" + id + "_headers thead th#grid3_UnitPrice")[0].style.display != "none", true, "Display property of UnitPrice column should not be 'none'");
 				}, 100);
+			});
+
+			//bug #244565 - There is a misaligment between fixed and unfixed area when hiding column from unfixed area and fixedHeaders is set to false
+			test(testId_7, function () {
+				var id = 'grid1';
+				$.ig.testingCF.fixColumns(id, ['ProductID']);
+				stop();
+				setTimeout(function () {
+					$.ig.testingCF.hideColumn(id, 'UnitsInStock');
+					//$.ig.testingCF.hideColumn(id, 'ProductDescription');
+					$.ig.testingCF.hideColumn(id, 'UnitPrice');
+					$.ig.testingCF.hideColumn(id, 'Seller');
+					setTimeout(function () {
+						$.ig.testingCF.testRowsHeightsAndOffsets(id);
+						$.ig.testingCF.testContainerHeights(id);
+						equal($("#grid1_mainFixedContainer").height(), $("#grid1_scroll").height(), "Scroll containers between fixed and unfixed part should be equal");
+						start();
+					}, 200);
+				}, 200);
 			});
 
 			//Bug 218851(Hiding when having a fixed column, autofitLastColumn: false and the columns are smaller than the grid width autofits the headers)
