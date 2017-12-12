@@ -630,8 +630,8 @@
       <LocalizedSampleString Key="Columns_to_skip" Value="スキップする列" />
       <LocalizedSampleString Key="Options" Value="オプション" />
       <LocalizedSampleString Key="DeliveryDate" Value="出荷日付" />
-      <LocalizedSampleString Key="filtering_simple_filtering" Value="簡易なフィルタリング" />
-      <LocalizedSampleString Key="filtering_search_by_text" Value="テキストで検索する" />
+      <LocalizedSampleString Key="filtering_simple_filtering" Value="簡易フィルタリング" />
+      <LocalizedSampleString Key="filtering_search_by_text" Value="テキスト検索" />
       <LocalizedSampleString Key="filtering_switch_mode" Value="フィルタリング モードの切り替え:" />
       <LocalizedSampleString Key="filtering_search_label" Value="検索..." />
     </SampleStrings>
