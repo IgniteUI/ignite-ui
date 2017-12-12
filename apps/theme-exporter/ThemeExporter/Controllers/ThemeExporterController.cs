@@ -272,6 +272,13 @@ namespace Infragistics.ThemeExporter.Controllers
 
 		private bool CompileCustomTheme(string lessContent, string sessionId, string themeName)
 		{
+			//Copy the structure folder to temp, because the custom theme uses relative paths for icons, which usually are taken from IgniteUI structure folder.
+			string igniteuiStructSrcPath = Server.MapPath(Url.Content("~/IgniteUI/css/structure"));
+			string igniteuiStructTargetPath = Server.MapPath(Url.Content("~/Temp/structure"));
+			if (!Directory.Exists(igniteuiStructTargetPath))
+			{
+				ThemeExporterController.RecursiveCopy(igniteuiStructSrcPath, igniteuiStructTargetPath);
+			}
 			string customDir = Server.MapPath(Url.Content("~/Temp/Uploads/" + sessionId + "/custom"));
 			if (!Directory.Exists(customDir))
 			{
