@@ -74,6 +74,15 @@ namespace Infragistics.Web.Mvc
 			get { return GetModel<FilteringCustomConditions>("customConditions"); }
 			set { SetModel<FilteringCustomConditions>("customConditions", value); }
 		}
+
+		/// <summary>
+		/// A list of strings that determine which conditions to display for this column.
+		/// </summary>
+		public List<string> ConditionList
+		{
+			get { return GetIEnumerable<List<string>>("conditionList"); }
+			set { SetIEnumerable("conditionList", value); }
+		}
         #endregion // Properties
     }
     #endregion // ColumnFilteringSetting
