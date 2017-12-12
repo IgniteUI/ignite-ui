@@ -6246,7 +6246,7 @@
 		_deactivateButton: function (event) {
 			var target = $(event.target).find("span"), self = this,
 			id = $(event.target).attr("id"), dd;
-			if (this.options.mode === "advanced") {
+			if (this.options.mode === "advanced" && !this.options.advancedModeEditorsVisible) {
 				target.removeClass(this.css.filterButtonAdvancedActive);
 			} else {
 				dd = this.grid._rootContainer()
@@ -6266,7 +6266,7 @@
 				block = this.grid._rootContainer().find("#" + this.grid.container().attr("id") + "_block"),
 				dialog = this._getFilterDialog();
 			/* M.H. 19 Sep 2016 Fix for bug 225655: When renderFilterButton is false clicking on the input element of a boolen column throws an error */
-			if (this._animating && id === this._animatingId) {
+			if (this._animating && id === this._animatingId && !close) {
 				return;
 			}
 			/* L.A. 18 October 2012 - Fixing bug #123537 */
@@ -6521,7 +6521,8 @@
 		_selectDropDownItem: function (event, nav, expr) {
 			var $target = $(event.currentTarget), filterCondition, colIndex, sel, parent, requiresEntry,
 				button, currentCond, targetParent, evtArgs, focT, type, colKey, colType;
-			if ($target.find("input").length > 0 && this.options.mode === "advanced") {
+			if ($target.find("input").length > 0 && this.options.mode === "advanced" &&
+				!this.options.advancedModeEditorsVisible) {
 				return;
 			}
 			if (nav === "next" || nav === "prev") {

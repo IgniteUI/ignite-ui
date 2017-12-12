@@ -39,6 +39,7 @@
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
@@ -1408,6 +1409,33 @@
 			$('#treegrid').igTreeGridUpdating("startAddRowEdit");
 
 			equal(generatedValue, currData.length + 1, "Generated value should be correct.");
+		});
+
+		//bug 246718
+		test("Test if scroll container is scrolled when a child row is added.", 2, function () {
+			stop();
+			createTreeGrid({
+				autoCommit:true,
+				height: "300px",
+				features: [
+					{
+						name: "Updating"
+					}
+				],
+				width: "800px"
+			}, true);
+			var treeGrid = $('#treegrid');
+			var scrollContainer = $("#treegrid_scroll");
+
+			//add child row
+			treeGrid.igTreeGridUpdating("addChild", { "id": 100, "tasks": "Project Plan", "start": "6/2/2014", "finish": "8/22/2014", "duration": "60d", "progress": "32%" }, 1);
+			//verify scrollTop is 0
+			equal(scrollContainer.scrollTop(), 0, "TreeGrid should not scroll to bottom when a child row is added.");
+			//add parent row
+			treeGrid.igTreeGridUpdating("addRow", { "id": 1000 });
+			
+			//verify it's scrolled to the bottom
+			equal(scrollContainer.scrollTop() + scrollContainer.height(), treeGrid.height(), "TreeGrid should be scroll to bottom when a parent row is added.");
 		});
 
 		function clickElement(element, ctrl, shift) {

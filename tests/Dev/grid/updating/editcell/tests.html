@@ -957,6 +957,35 @@
 				ok($.ig.getZIndex(calendar) > $.ig.getZIndex($("#dialog")), "Drop-down z-index should be bigger than the dialog's zindex.");
 			});
 
+			//bug 238217
+			test("Test if setCellValue works with unbound columns.", 1, function () {
+				$('<table id="grid_238217"></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					height: "400px",
+					autoCommit: false,
+					renderCheckboxes: true,
+					columns: [
+						{ headerText: "ID", key: "ID", dataType: "number" },
+						{ headerText: "Units", key: "Units", dataType: "number" },
+						{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
+						{ headerText: "Check", key: "Check", dataType: "bool", unbound: true }
+					],
+					dataSource: [{ "ID": 1, "Units":1, "Discontinued":true }],
+					width: 600,
+					primaryKey: "ID",
+					features: [
+						{
+							name: "Updating"
+						}
+					]
+				});
+				$("#grid_238217").igGridUpdating("setCellValue", 1, "Check", true);
+				//check if value is applied
+				var val = $("#grid_238217").igGrid("getCellValue", 1, "Check");
+				equal(val, true, "Value should be updated.");
+				$("#grid_238217").igGrid("destroy");
+			});
+
 
 			function clickElement(element, ctrl, shift) {
 				var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup");

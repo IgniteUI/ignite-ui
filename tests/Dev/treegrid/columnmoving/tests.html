@@ -1,4 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<meta charset="UTF-8" />
@@ -50,6 +50,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.columnfixing.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.multicolumnheaders.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.columnmoving.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.updating.js"></script>
 
 	<script type="text/javascript" src="../../grid/columnfixing/basicTest.js"></script>
 	<script type="text/javascript" src="../common.js"></script>
@@ -419,6 +420,56 @@
 				verifyContentOfCell("tasks", 0, treegrid);
 				verifyContentOfCell("id", 1, treegrid);
 			});
+
+			//bug 245991
+			test("Test if virtualization is retained when a first column is changed as a result from a moving operation.", 2, function () {
+				stop();
+				createTreeGrid({
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					height: "100px",
+					width: "600px",
+					features: [
+						{
+							name: "ColumnMoving"
+						}
+					]
+				}, true);
+				var treegrid = $("#treegrid");
+				var dsCount = treegrid.data("igTreeGrid").dataSource.getFlatData().length;
+				var rowsCount = $("#treegrid").find("tbody tr").length;
+
+				ok(dsCount > rowsCount, "Virtualization should be applied. Not all records should be rendered in the view.");
+
+				treegrid.igTreeGridColumnMoving("moveColumn", "id", "tasks", true, false);
+
+				dsCount = treegrid.data("igTreeGrid").dataSource.getFlatData().length;
+				rowsCount = $("#treegrid").find("tbody tr").length;
+
+				ok(dsCount > rowsCount, "Virtualization should be applied. Not all records should be rendered in the view.");
+			});
+		});
+
+		test("Test moving a column while updating a row.", 1, function () {
+			stop();
+			createTreeGrid({
+				height: "400px",
+				width: "600px",
+				features: [
+					{
+						name: "ColumnMoving"
+					},
+					{
+						name: "Updating"
+					}
+				]
+			}, true);
+			var treegrid = $("#treegrid");
+			treegrid.igTreeGridUpdating("startEdit", 0, 0);
+			treegrid.igTreeGridColumnMoving("moveColumn", "id", "tasks", true, false);
+			//verify editing has ended.
+			ok(!treegrid.igTreeGridUpdating("isEditing"), "TreeGrid should exit edit mode.");
+			treegrid.igTreeGrid("destroy");
 		});
 
 		function verifyHeadersOrder(expectedHeaderTexts) {

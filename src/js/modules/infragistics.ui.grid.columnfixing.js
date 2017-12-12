@@ -2159,11 +2159,6 @@
 			});
 			/* M.H. 27 Apr 2016 Fix for bug 217439: When column fixing and cell selection is enabled(and there is at least one fixed column) trying to navigate from the first cell(from the first record) as pressing key UP - grid is not scrolled to the selected cell in IE */
 			if ($.ig.util.isIE) {
-				$hiddenScroll.bind({
-					"scroll.columnFixing": function () {
-						self._syncScrollTopContainers($(this), $scrollable);
-					}
-				});
 				$scrollable.bind({
 					"mousewheel.columnFixing": function (e) {
 						/* M.H. 9 Sep 2016 Fix for bug 224700: Parent element that has scroll bar and contains a grid with ColumnFixing is prevented from scrolling when wheeling unfixed area of the grid. */
@@ -3150,21 +3145,15 @@
 					}
 				}
 			}
-			if (countHidden === columnKeys.length && countHidden > 0) {
-				this._trigger(this.events.columnFixingRefused, null, {
-					"columnIdentifier": columnKeys,
-					owner: this.grid
-				});
-				return;
+			/*If there are initially fixed columns, that are also initially hidden an error should be thrown.*/
+			if (countHidden > 0) {
+				throw new Error(
+					$.ig.util.stringFormat(this._getLocaleValue("initialFixingNotApplied"),
+					columnKeys[ 0 ], this._getLocaleValue("alreadyHiddenError")));
 			}
 			/* M.H. 4 Mar 2013 Fix for bug #134230: ColumnSettings do not work with columnIndex. */
 			for (j = 0; j < columnKeys.length; j++) {
 				res = this.fixColumn(columnKeys[ j ]);
-				if (!res.result) {
-					throw new Error(
-						$.ig.util.stringFormat(this._getLocaleValue("initialFixingNotApplied"),
-							columnKeys[ j ], res.error));
-				}
 			}
 			if (this.options.fixNondataColumns) {
 				this.fixDataSkippedColumns();

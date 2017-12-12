@@ -5387,11 +5387,13 @@
 		},
 		_recOrPropFound: function (rowId, colKey) {
 			var pendingTransactions = this.grid.dataSource.pendingTransactions(),
-				rec, i = pendingTransactions.length, found;
+				rec, i = pendingTransactions.length, found,
+				hasUnboundValue;
 			rec = this.grid.dataSource.findRecordByKey(rowId);
 			found = !!rec;
 			if (colKey) {
-				found = found && rec.hasOwnProperty(colKey);
+				hasUnboundValue = this.grid._unboundValues && this.grid._unboundValues.hasOwnProperty(colKey);
+				found = found && (rec.hasOwnProperty(colKey) || hasUnboundValue);
 			}
 			if (!found) {
 				while (--i >= 0) {
@@ -5572,7 +5574,11 @@
 			this._notifyCellUpdated(rowId, cell);
 		},
 		_addRow: function (evt, addObj, defVals, suppress) {
-			var arg, key, t, row, fk = this.grid.options.foreignKey, ds = this.grid.dataSource;
+			var arg, key, t, row, fk = this.grid.options.foreignKey, ds = this.grid.dataSource, sl,
+				go = this.grid.options,
+				container = go.virtualization || go.rowVirtualization || go.columnVirtualization ?
+				this.grid._vdisplaycontainer() :
+				this.grid.scrollContainer();
 			addObj = $.extend({}, defVals, addObj);
 			arg = {
 				owner: this,
@@ -5603,6 +5609,13 @@
 			t = this.grid.dataSource.addRow(key, addObj, this.grid.options.autoCommit);
 			row = this._updateUIForTransaction(t);
 			this._notifyRowAdded(row);
+
+			sl = container.data("igScroll");
+			if (sl) {
+				/* S.K. 5 Jan 2017 Fix for bug 227168 */
+				/* Make sure the igScroll has it's position correct. For example when adding a row it will scroll to the bottom. */
+				sl._scrollTop(this.element.height() - container.height());
+			}
 			/* increase the inner counter for the auto-generated PK */
 			if ($.type(this._pkVal) === "number") {
 				this._pkVal++;
@@ -5644,9 +5657,6 @@
 					this.grid._enableVirtualTouchScrollbars();
 				} else {
 					this.grid._enableTouchScrollbars();
-					/* S.K. 5 Jan 2017 Fix for bug 227168 */
-					/* Make sure the igScroll has it's position correct. For example when adding a row it will scroll to the bottom. */
-					sl._scrollTop(this.element.height() - container.height());
 				}
 			}
 			this.grid._fireInternalEvent("_internalRowAdded", { row: row });

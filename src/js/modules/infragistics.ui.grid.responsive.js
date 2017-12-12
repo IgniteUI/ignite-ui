@@ -1106,7 +1106,8 @@
 						str += ">" + tstr;
 					}
 				} else {
-					str += ">" + this.grid._renderCell(data[ vc[ i ].key ], vc[ i ]);
+					str += " aria-describedby=\"" + this.grid.id() + "_" + vc[ i ].key +
+						"\">" + this.grid._renderCell(data[ vc[ i ].key ], vc[ i ]);
 				}
 				str += "</td></tr>";
 			}
