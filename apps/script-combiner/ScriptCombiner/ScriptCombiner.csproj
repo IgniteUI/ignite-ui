@@ -163,6 +163,7 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\AppUrlHelper.cs" />
+    <Compile Include="Models\FileSystemHelper.cs" />
     <Compile Include="Models\ThemeElements.cs" />
     <Compile Include="Models\CdnCode.cs" />
     <Compile Include="Models\CdnCodeGenerator.cs" />
@@ -178,6 +179,7 @@
     <Compile Include="Models\ObjectFactory.cs" />
     <Compile Include="Models\Widget.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositories\DescriptionsRespository.cs" />
     <Compile Include="Service References\CustomerService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -195,6 +197,7 @@
     <Content Include="Content\sp-redesign.css" />
     <Content Include="Global.asax" />
     <Content Include="Ionic.Zip.xml" />
+    <Content Include="descriptions.xml" />
     <Content Include="Scripts\jquery-1.4.4.min.js" />
     <Content Include="Properties\DataSources\System.Data.DataSet.datasource" />
     <!--<Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HamburgerMenu.cshtml">
@@ -381,7 +384,7 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="App_Data\metadata\" />
+    <Folder Include="App_Data\" />
     <Folder Include="Resources\Release\13.2\css\structure\images\" />
     <Folder Include="Resources\Release\13.2\css\structure\modules\" />
     <Folder Include="Resources\Release\13.2\css\themes\infragistics\images\" />
