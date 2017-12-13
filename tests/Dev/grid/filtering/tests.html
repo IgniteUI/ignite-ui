@@ -1659,7 +1659,81 @@
 					}, 200);
 				}, 200);
 			});
-
+			//GitHub issue 1424: Implement Clear Value icon in the Filter input - test if value in filtering input is cleared
+			test("Test if filtering input value is deleted when 'Clear' button is clicked", function(){
+				var grid = $("<table></table>").attr("id", "grid_clear_filtering_btn").appendTo($("#testbed"));
+					grid.igGrid({
+						autoGenerateColumns: false,
+						width: "500px",
+						height: "500px",
+						columns: [
+							{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+							{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number", hidden: true },
+							{ headerText: "Units in Stock", key: "UnitsInStock", width: "150px", dataType: "number" },
+							{ headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" }
+						],
+						dataSource: namedData,
+						primaryKey: "ProductID",
+						features: [
+							{
+								name: "Filtering",
+								type: "local",
+								columnSettings : [
+									{
+										columnKey: "ProductDescription", 
+										defaultExpressions: [
+											{ expr: "B", cond: "startsWith" }
+										]
+									}
+								]
+							}
+						]
+					});
+				$("#grid_clear_filtering_btn_container").find("div[title='Clear value']").first().click();
+				equal($($("#grid_clear_filtering_btn_headers").find(".ui-iggrid-filterrow").find("input.ui-igedit-input")[0]).parent().data("igTextEditor").value(), null, "Filtering input for Product description coluum is cleared successfully");
+				grid.igGrid("destroy");
+				grid.remove();
+			});
+			//GitHub issue 1424: Implement Clear Value icon in the Filter input - test click event for "Clear value" button
+			test("Test if 'Clear value' button click event is fired", function(){
+				var grid = $("<table></table>").attr("id", "grid_clear_filtering_btn_click").appendTo($("#testbed")),
+				count = 0;
+				grid.igGrid({
+					autoGenerateColumns: false,
+					width: "500px",
+					height: "500px",
+					columns: [
+						{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number", hidden: true },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "150px", dataType: "number" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" }
+					],
+					dataSource: namedData,
+					primaryKey: "ProductID",
+					features: [
+						{
+							name: "Filtering",
+							type: "local",
+							columnSettings : [
+								{
+									columnKey: "ProductDescription", 
+									defaultExpressions: [
+										{ expr: "B", cond: "startsWith" }
+									]
+								}
+							]
+						}
+					]
+				});
+				$("#grid_clear_filtering_btn_click_container").find("div[title='Clear value']").first().click(function(){
+					count++;
+				});
+				$("#grid_clear_filtering_btn_click_container").find("div[title='Clear value']").first().click();
+				ok(count === 1, "Click event was triggered");
+				grid.igGrid("destroy");
+				grid.remove();
+					
+			});
 			// bug 211185: Filtering editor is initially enabled for custom condition with requireExpr: false
 			test("Test setting conditions with requireExpr:false as defaultExpressions", function () {
 				stop();
