@@ -20,6 +20,16 @@ namespace Infragistics.Web.Mvc
         #endregion //Constructor
 
         #region Public Properties
+
+		/// <summary>
+		/// Gets/Sets if the data is to be served by a XMLA remote provider.
+		/// </summary>
+		public bool? IsRemote
+		{
+			get { return GetBool("isRemote"); }
+			set { SetBool("isRemote", value); }
+		}
+
         /// <summary>
         /// Gets or sets the server URL.
         /// </summary>

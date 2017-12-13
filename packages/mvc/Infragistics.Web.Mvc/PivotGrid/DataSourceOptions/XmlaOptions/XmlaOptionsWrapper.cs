@@ -40,6 +40,17 @@ namespace Infragistics.Web.Mvc
             return this;
         }
 
+		/// <summary>
+		/// Sets the XMLA options model <see cref="XmlaOptions.IsRemote"/>
+		/// </summary>
+		/// <param name="isRemote"></param>
+		/// <returns>self</returns>
+		public XmlaOptionsWrapper IsRemote(bool isRemote)
+		{
+			this.Model.IsRemote = isRemote;
+			return this;
+		}
+
         /// <summary>
         /// Sets the XMLA options model <see cref="XmlaOptions.Catalog"/>
         /// </summary>
