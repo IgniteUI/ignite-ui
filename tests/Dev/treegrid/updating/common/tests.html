@@ -1411,6 +1411,34 @@
 			equal(generatedValue, currData.length + 1, "Generated value should be correct.");
 		});
 
+		// bug 244344 - Done/Cancel button are not positioned next to the new child row when adding it while scrolling in igTreeGrid.
+		test("Test if Done/Cancel button are positioned next to the new child row when adding it while scrolling in igTreeGrid", function () {
+			stop();
+			createTreeGrid({
+				autoCommit: true,
+				columns: [
+					{ headerText: "ID", key: "id", width: "120px", dataType: "number" },
+					{ headerText: "Tasks", key: "tasks", width: "250px", dataType: "string" },
+					{ headerText: "Start", key: "start", width: "130px", dataType: "date" },
+					{ headerText: "Finish", key: "finish", width: "130px", dataType: "date" },
+					{ headerText: "Duration", key: "duration", width: "100px", dataType: "string" },
+					{ headerText: "Progress", key: "progress", width: "130px", dataType: "string" }
+				],
+				features: [
+					{
+						name: "Updating",
+						enableAddRow: true,
+						enableAddChild: true
+					}
+				],
+				width: "800px",
+				height: "300px",
+			}, true);
+			$("#treegrid").igTreeGridUpdating("startAddChildFor", 2);
+			$("#treegrid_scroll").scrollTop(400);
+			ok(parseInt($(".ui-iggrid-buttoncontainer").css("top"), 10) > 0, "Done/Cancel buttons container is not positioned correctly when scrolling");
+		});
+
 		//bug 246718
 		test("Test if scroll container is scrolled when a child row is added.", 2, function () {
 			stop();
