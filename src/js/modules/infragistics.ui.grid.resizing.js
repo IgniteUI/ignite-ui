@@ -1301,9 +1301,9 @@
 						if (!isFixed) {
 							this.grid._updateGridContentWidth();
 						}
-						$("#" + this.grid.element[ 0 ].id + "_horizontalScrollContainer")
+						/*$("#" + this.grid.element[ 0 ].id + "_horizontalScrollContainer")
 							.children("div")
-							.css("width", containerWidth);
+							.css("width", containerWidth);*/
 						/* M.H. 6 Aug 2013 Fix for bug #145572: When Resizing with continuous rowVirtualization no horizontal scrollbar appears when needed */
 						if (this.grid.options.virtualization === true ||
 								this.grid.options.rowVirtualization === true) {
