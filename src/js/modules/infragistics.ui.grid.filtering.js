@@ -5140,6 +5140,8 @@
 				if (addDefault) {
 					this._addFilterFromDialog();
 				}
+				/* V.K. 31 October 2017 Fixing bug #244549 */
+				this._setFilteringConditions(expressions, dialog);
 			} else {
 				this._addFilterFromDialog();
 			}
@@ -5215,6 +5217,18 @@
 			var dialog = this._getFilterDialog();
 			dialog[ this.options.dialogWidget ]("closeModalDialog", false, event);
 			event.preventDefault();
+		},
+		/* V.K. 31 October 2017 Fixing bug #244549 */
+		_setFilteringConditions: function(filtExpr, dialog) {
+			var boolLogicDropDown = dialog.find("div." +
+								    this.css.filterDialogAddConditionDropDown + " select:first");
+			if ( filtExpr.length > 0 ) {
+				if (filtExpr[ 0 ].logic === "AND") {
+					boolLogicDropDown.val("all");
+				} else {
+					boolLogicDropDown.val("any");
+				}
+			}
 		},
 		_filterDialogClosing: function (evt, ui) {
 			var noCancel = this._trigger(this.events.filterDialogClosing, null, { owner: this });
