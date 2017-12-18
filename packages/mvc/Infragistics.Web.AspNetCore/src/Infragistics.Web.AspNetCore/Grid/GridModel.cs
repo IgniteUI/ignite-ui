@@ -2254,7 +2254,8 @@ namespace Infragistics.Web.Mvc
 						{
 							throw new Exception("The supplied DataSource for layout: " + cl.Key + " must be of Type IEnumerable or IQueryable");
 						}
-						IQueryCollection queryString = this.HtmlHelper != null ? this.HtmlHelper.ViewContext.HttpContext.Request.Query :
+                        HttpContext context = this.HtmlHelper != null ? this.HtmlHelper.ViewContext.HttpContext : this._context;
+                        IQueryCollection queryString = context != null ? context.Request.Query :
 						  (IQueryCollection)new ReadOnlyCollection<StringValues>(new List<StringValues>());
 						// apply IQueryable transformations (features)
 						// now process the child layout
@@ -2402,12 +2403,13 @@ namespace Infragistics.Web.Mvc
 			// 1. see what's in the DataSource
 			IQueryable queryable = this.DataSource as IQueryable;
 
-			// 0. Apply Paging, Sorting and Filtering (the grid doesn't do that actually, the logic is delegated to the feature)
-			// IQueryCollection queryString = HttpContext.Current.Request.QueryString;
-			IQueryCollection queryString = this.HtmlHelper != null ?(IQueryCollection)this.HtmlHelper.ViewContext.HttpContext.Request.Query :
-							new Microsoft.AspNetCore.Http.Internal.QueryCollection();
+            // 0. Apply Paging, Sorting and Filtering (the grid doesn't do that actually, the logic is delegated to the feature)
+            // IQueryCollection queryString = HttpContext.Current.Request.QueryString;
+            HttpContext context = this.HtmlHelper != null ? this.HtmlHelper.ViewContext.HttpContext : this._context;
+            IQueryCollection queryString = context != null ? context.Request.Query :
+              (IQueryCollection)new ReadOnlyCollection<StringValues>(new List<StringValues>());
 
-			this.GetDataColumns();
+            this.GetDataColumns();
 
 			//  if (this.Columns.Count == 0 && this.AutoGenerateColumns == true)
 			if (this.AutoGenerateColumns == true && this.IsDataSetTableSource != true)
