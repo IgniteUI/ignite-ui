@@ -91,12 +91,16 @@ namespace Infragistics.Web.Mvc
            
 			 return new InternalGridModel();
 		}
-		/// <summary>
-		/// infers enabled grid features based on request parameters
-		/// </summary>
-		/// <param name="queryString"></param>
-		/// <returns></returns>
-		internal virtual List<GridFeature> GetFeaturesFromQueryString(IQueryCollection queryString)
+        internal virtual GridModel InstantiateGridModel(HttpContext context)
+        {
+            return new InternalGridModel(context);
+        }
+        /// <summary>
+        /// infers enabled grid features based on request parameters
+        /// </summary>
+        /// <param name="queryString"></param>
+        /// <returns></returns>
+        internal virtual List<GridFeature> GetFeaturesFromQueryString(IQueryCollection queryString)
 		{     
 			return GridDataSourceActionAttribute.InferFeatures(queryString);
 		}
@@ -122,7 +126,7 @@ namespace Infragistics.Web.Mvc
             if (AjaxRequestExtensions.IsAjaxRequest(filterContext.HttpContext.Request))
             {
                
-                   GridModel model = this.InstantiateGridModel();
+                   GridModel model = this.InstantiateGridModel(filterContext.HttpContext);
                 // since this is MVC and we don't have any info about the View, we are going to assume everything is passed in the request
                 // such as paging, sorting, filtering information
 
@@ -275,6 +279,10 @@ namespace Infragistics.Web.Mvc
     class InternalGridModel : GridModel
     {
         public InternalGridModel() 
+        {
+
+        }
+        public InternalGridModel(HttpContext context): base(context)
         {
 
         }
