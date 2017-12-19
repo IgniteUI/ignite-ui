@@ -20,7 +20,7 @@ namespace Infragistics.Web.Mvc
         #region Contructor
         private SR()
         {
-            string baseName = FrameworkAssemblyRef.BaseResourceName;
+            string baseName = FrameworkAssemblyRef.BaseResourceName.Replace("Infragistics.Web.Mvc", "Infragistics.Web.AspNetCore");
 #if !CLR4
             System.Diagnostics.Debug.Assert(baseName != null, string.Format("Invalid 'AssemblyRef.BaseResource' constant defined for the assembly '{0}'", System.Reflection.IntrospectionExtensions.GetTypeInfo(typeof(SR)).Assembly.FullName));
 #endif
