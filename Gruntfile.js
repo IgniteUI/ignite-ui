@@ -310,8 +310,12 @@ module.exports = function (grunt) {
 						name: "X#"
 					},
 					{
-						email: "IKosharov@infragistics.com",
-						name: "Vankata"
+						email: "CodeX@infragistics.com",
+						name: "CodeX"
+					},
+					{
+						email: "Samsara@infragistics.com",
+						name: "Samsara"
 					}
 				]
 			},
