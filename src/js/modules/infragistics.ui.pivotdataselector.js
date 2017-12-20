@@ -669,7 +669,7 @@
                     .igCombo($.extend({
                         placeHolder: this._getLocaleValue("catalog"),
                         selectionChanged: function (evt, ui) {
-                            $this._onCatalogSelected(ui.items[ 0 ].data.caption());
+                            $this._onCatalogSelected(ui.items[ 0 ].data.name());
                         }
                     }, comboOptions));
                 /*  Cube*/
@@ -678,7 +678,7 @@
                     .igCombo($.extend({
                         placeHolder: this._getLocaleValue("cube"),
                         selectionChanged: function (evt, ui) {
-                            $this._onCubeSelected(ui.items[ 0 ].data.caption());
+                            $this._onCubeSelected(ui.items[ 0 ].data.name());
                         }
                     }, comboOptions));
                 /*  Measure Group*/
@@ -687,7 +687,7 @@
                     .igCombo($.extend({
                         placeHolder: this._getLocaleValue("measureGroup"),
                         selectionChanged: function (evt, ui) {
-                            $this._onMeasureGroupSelected(ui.items[ 0 ].data.caption());
+                            $this._onMeasureGroupSelected(ui.items[ 0 ].data.name());
                         }
                     }, comboOptions));
             }
