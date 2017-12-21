@@ -981,19 +981,17 @@
 						return;
 					}
 					this._singleSelectChange(el, false, false);
-				} else {
-					el = target.closest("tr");
-					if (!el.length) {
-						return;
+					/* prevent scrolling */
+					if (event.keyCode === $.ui.keyCode.SPACE) {
+						event.preventDefault();
 					}
-					this._selection.activate(this._identifierForRow(el), el);
-					this._selection.toggle();
+					return;
 				}
-				/* prevent scrolling */
-				if (event.keyCode === $.ui.keyCode.SPACE) {
-					event.preventDefault();
+				el = target.closest("tr");
+				if (!el.length) {
+					return;
 				}
-				return;
+				this._selection.activate(this._identifierForRow(el), el);
 			}
 			event.preventDefault();
 			/* space and enter should toggle the selection on the active element */

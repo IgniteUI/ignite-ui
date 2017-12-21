@@ -2302,7 +2302,30 @@
 				ok(selectionState(row2) === false, "Row2 is not selected because hchb works.");
 				grid.igGrid("destroy").remove();
 			});
-
+			//bug 246830 - When a cell from selected row is focused pressing the arrow keys removes the selection.
+			test("Test if previous/next row is selected when focusing cell from currently selected row with TAB key and then pressing arrow key.", 2, function () {
+				var grid = $("<table></table>").attr("id", "grid_246830").appendTo($("#gridsContainer"));
+				grid.igGrid({
+					columns: [
+						{ headerText: "Key", key: "Key", dataType: "string", width: "35%" },
+						{ headerText: "Value", key: "Value", dataType: "string", width: "60%" }
+					],
+					width: "500px",
+					height: "300px",
+					dataSource: [{ Key: 1, Value: "Name 1" }, { Key: 2, Value: "Name 2" }],
+					autoGenerateColumns: false,
+					primaryKey: "Key",
+					features: [
+						{ name: "Selection", mode: "row" }
+					]
+				});
+				var cell = grid.igGrid("cellAt", 0, 0);
+				grid.igGridSelection("selectRow", 0);
+				$(cell).focus();
+				ok(document.activeElement.tagName === "TD", "Focused element should be cell")
+				emulateKeyDown("down", false, false, cell);
+				ok(grid.igGridSelection("selectedRow").index === 1, "Selected row is the second one");
+			});
 			function cellSelectionChanged(evt, ui) {
 				$("#elK").text(ui.cell.columnKey);
 				$("#elI").text(ui.cell.index);
