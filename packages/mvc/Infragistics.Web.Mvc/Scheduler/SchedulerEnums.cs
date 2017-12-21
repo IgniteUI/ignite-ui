@@ -165,7 +165,7 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// Represents #DC3F76 color.
         /// </summary>
-        Funchsia,
+        Fuchsia,
         /// <summary>
         /// Represents #F96232 color.
         /// </summary>
