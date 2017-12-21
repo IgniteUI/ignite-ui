@@ -943,7 +943,7 @@
 				event.keyCode !== $.ui.keyCode.UP && event.keyCode !== $.ui.keyCode.DOWN &&
 				event.keyCode !== $.ui.keyCode.LEFT && event.keyCode !== $.ui.keyCode.RIGHT) {
 				return;
-			} 
+			}
 			/* decide if prevent default is required */
 			target = event && event.target ? $(event.target) : null;
 			tId = target ? this._identifierForTarget(target) : null;
@@ -981,20 +981,17 @@
 						return;
 					}
 					this._singleSelectChange(el, false, false);
-						/* prevent scrolling */
-				if (event.keyCode === $.ui.keyCode.SPACE) {
-					event.preventDefault();
-				}
-				return;
-				} else {
-					el = target.closest("tr");
-					if (!el.length) {
-						return;
+					/* prevent scrolling */
+					if (event.keyCode === $.ui.keyCode.SPACE) {
+						event.preventDefault();
 					}
-					this._selection.activate(this._identifierForRow(el), el);
+					return;
 				}
-				/* prevent scrolling */
-			
+				el = target.closest("tr");
+				if (!el.length) {
+					return;
+				}
+				this._selection.activate(this._identifierForRow(el), el);
 			}
 			event.preventDefault();
 			/* space and enter should toggle the selection on the active element */
