@@ -66,6 +66,7 @@
 			"gridTableClass": "ui-iggrid-table ui-widget-content",
 			/* class applied to the grid TABLE when Multi-Row-Layout is used */
 			"mrlGridTableClass": "ui-iggrid-table-mrl ui-widget-content",
+			"mrlGridHeaderScrollableTableClass": "ui-iggrid-headertable-mrl-scrollable",
 			/* when fixed headers is enabled, this class is applied to the table that holds the header TH elements */
 			"gridHeaderTableClass": "ui-iggrid-headertable",
 			/* when Multi-Row-Layout is enabled, this class is applied to the table that holds the Multi-Row-Layout header */
@@ -9809,10 +9810,9 @@
 				if (hasVirtualization) {
 					if (hasFixedHeader) {
 						if (this._isMultiRowGrid()) {
-							this._headerParent.css("width", "calc(100% - " + this._scrollbarWidth() + "px)");
-						} else {
+							this._headerParent.addClass(this.css.mrlGridHeaderScrollableTableClass);
+						}
 						this._headerParent.css(this._padding, this._scrollbarWidth());
-					}
 					}
 					if (hasFixedFooter) {
 						this._footerParent.css(this._padding, this._scrollbarWidth());

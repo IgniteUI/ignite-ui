@@ -2767,10 +2767,12 @@
 		},
 		_scroll: function () {
 			if (this.isEditing()) {
-				if (this._editingForRowId === null) {
-					this._positionDoneCancelButtons(this.grid.headersTable().find("tr[data-new-row]"));
-				} else if (this._editingForRowId !== undefined) {
+				if (this._editingForRowId !== undefined && this._editingForRowId !== null) {
 					this._positionDoneCancelButtons(this.grid.rowById(this._editingForRowId));
+				} else if (this._isAddChild()) {
+					this._positionDoneCancelButtons(this.grid.element.find("tr[data-new-row][data-child-row]"));
+				} else {
+					this._positionDoneCancelButtons(this.grid.headersTable().find("tr[data-new-row]"));
 				}
 				this._hideValidatorMessages();
 			}
@@ -5425,17 +5427,15 @@
 			var gOpts = this.grid.options,
 				v = gOpts.virtualization || gOpts.rowVirtualization || gOpts.columnVirtualization,
 				scrollContainer = v ? this.grid._vdisplaycontainer() : this.grid.scrollContainer(),
-				cellPosition, ct, cl, paddingRight, borderLeft;
+				cellPosition, ct, cl, paddingRight;
 			if (scrollContainer.length && scrollContainer.has(cell).length) {
 				/* we might need to adjust the scroll to make the whole cell visible */
 				cellPosition = cell.position();
-				borderLeft = cell.css("border-left-width");
-				borderLeft = borderLeft ? parseInt(borderLeft, 10) : 0;
 				paddingRight = this.grid.element
 					.find("tbody > tr:first > :last-child").attr("data-vscr-padding-icrement");
 				paddingRight = paddingRight && !cell.is(":last-child") ? parseInt(paddingRight, 10) : 0;
 				ct = cellPosition.top + scrollContainer.scrollTop();
-				cl = cellPosition.left - borderLeft + scrollContainer.scrollLeft();
+				cl = cellPosition.left + scrollContainer.scrollLeft();
 				if (cellPosition.left < 0) {
 					/* cell is left of the view */
 					scrollContainer.scrollLeft(cl);
