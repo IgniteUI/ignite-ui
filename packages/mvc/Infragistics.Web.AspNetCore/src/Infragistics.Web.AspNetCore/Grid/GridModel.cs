@@ -2255,8 +2255,7 @@ namespace Infragistics.Web.Mvc
 							throw new Exception("The supplied DataSource for layout: " + cl.Key + " must be of Type IEnumerable or IQueryable");
 						}
                         HttpContext context = this.HtmlHelper != null ? this.HtmlHelper.ViewContext.HttpContext : this._context;
-                        IQueryCollection queryString = context != null ? context.Request.Query :
-						  (IQueryCollection)new ReadOnlyCollection<StringValues>(new List<StringValues>());
+                        IQueryCollection queryString = context != null ? context.Request.Query :  new Microsoft.AspNetCore.Http.Internal.QueryCollection();
 						// apply IQueryable transformations (features)
 						// now process the child layout
 						WrappedGridResponse childResponse = new WrappedGridResponse(children, cl);
@@ -2406,8 +2405,7 @@ namespace Infragistics.Web.Mvc
             // 0. Apply Paging, Sorting and Filtering (the grid doesn't do that actually, the logic is delegated to the feature)
             // IQueryCollection queryString = HttpContext.Current.Request.QueryString;
             HttpContext context = this.HtmlHelper != null ? this.HtmlHelper.ViewContext.HttpContext : this._context;
-            IQueryCollection queryString = context != null ? context.Request.Query :
-              (IQueryCollection)new ReadOnlyCollection<StringValues>(new List<StringValues>());
+            IQueryCollection queryString = context != null ? context.Request.Query : new Microsoft.AspNetCore.Http.Internal.QueryCollection();
 
             this.GetDataColumns();
 
