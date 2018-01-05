@@ -3281,7 +3281,7 @@
 						}
 						/* M.H. 2 Apr 2013 Fix for bug #138427: The condition set in the columnSettings of filtering feature is returned back to default after dataBind. */
 						condition = null;
-						if (this.options.columnSettings[ i ].columnKey) {
+						if (cs[ i ].columnKey || cs[ i ].columnIndex) {
 							condition = this._getNullTextByCondition(
 											this._findColumnSetting(cs[ i ].columnKey).condition);
 						}
