@@ -316,6 +316,7 @@
 			hiddenColumnValidationException: "Impossible d'éditer une ligne contenant une colonne masquée avec la validation activée.",
 			dataDirtyException: "La grille contient des transactions en cours qui peuvent affecter le rendu des données. Pour éviter l'exception, l'application peut activer l'option 'autoCommit' d'igGrid ou elle doit traiter l'événement 'dataDirty' d'igGridUpdating et retourner la mention faux. Tout en traitant cet événement, l'application peut aussi 'archiver()' les données dans igGrid.",
 			recordOrPropertyNotFoundException: 'L’archive ou la propriété spécifiée est introuvable. Vérifiez vos critères de recherche et modifiez-les si nécessaire.',
+			rowUpdatingNotSupportedWithColumnVirtualization: 'Mise à jour avec editMode: "row" nécessite une configuration différente. La virtualisation de colonne doit être désactivée.',
 			rowEditDialogCaptionLabel: 'Editer les données de ligne', 
 			excelNavigationNotSupportedWithCurrentEditMode: "ExcelNavigation requiert une configuration différente. editMode doit être défini sur « cell » ou « row ».",
 			columnNotFound: "La clé de colonne spécifiée n’a pas été trouvée dans l’ensemble des colonnes visibles ou l’index spécifié était hors plage.",

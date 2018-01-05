@@ -315,6 +315,7 @@
 			hiddenColumnValidationException: 'Невозможно редактировать запись со скрытой колонкой и валидацией.',
 			dataDirtyException: 'Таблица содержит несохраненные данные. Чтобы избежать сообщения об ошибке, установите опцию "autoCommit" в igGrid или обработайте событие "dataDirty" из igGridUpdating и возвратите false из обработчика. Обработчик также может вызвать "commit()" из igGrid.',
 			recordOrPropertyNotFoundException: 'Не удалось найти указанную запись или свойство. Проверьте критерии поиска и, при необходимости, выполните их настройку.',
+			rowUpdatingNotSupportedWithColumnVirtualization: 'Обновление с помощью editMode: "row" требует другой конфигурации. columnVirtualization должен быть отключен.',
 			rowEditDialogCaptionLabel: 'Редактировать запись',
 			excelNavigationNotSupportedWithCurrentEditMode: 'Требуется другая конфигурация ExcelNavigation. Для editMode следует задать значение "cell" или "row".',
 			columnNotFound: "Указанный ключ столбца не найден в видимом наборе столбцов или же указанный индекс находился за пределами допустимого диапазона.",

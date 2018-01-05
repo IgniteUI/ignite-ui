@@ -315,6 +315,7 @@
 			hiddenColumnValidationException: 'No se puede editar una fila que tiene una columna oculta con validación habilitada.',
 			dataDirtyException: 'La cuadrícula tiene transacciones pendientes que pueden afectar a la representación de datos. Para evitar excepciones, la aplicación puede habilitar la opción "autoCommit" de igGrid o bien debe procesar el evento "dataDirty" de igGridUpdating y devolver Falso. Al procesar ese evento, la aplicación también puede efectuar "commit()" datos en igGrid.',
 			recordOrPropertyNotFoundException: 'No se ha encontrado el registro o la propiedad especificados. Compruebe los criterios de búsqueda y ajústelos si es necesario.',
+			rowUpdatingNotSupportedWithColumnVirtualization: 'Actualizando con editMode: "row" requiere una configuración diferente. columna La virtualización debe estar deshabilitada.',
 			rowEditDialogCaptionLabel: 'Editar datos de fila',
 			excelNavigationNotSupportedWithCurrentEditMode: 'ExcelNavigation requiere una configuración diferente. editMode debe ajustarse a "cell" o "row".',
 			columnNotFound: "La clave de la columna especificada no se ha encontrado en la colección de columnas visible o el índice especificado estaba fuera de rango.",

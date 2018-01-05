@@ -223,7 +223,7 @@
 		module("Updating and fixed virtualization Integration Tests", {
 			setup: function () {
 				//pause testing until grid is rendered
-				stop(); stop();
+				stop(); stop(); 
 				$('<table id="grid1"></table>').appendTo("#gridContainer").igGrid({
 					dataSource: adventureWorks,
 					height: "320px",
@@ -288,6 +288,7 @@
 		var testId_12 = 'Fixed virtualization integration test 2: test add new row when autoCommit: true using the API';
 		var testId_13 = 'Fixed virtualization integration test 3: test deleting multiple rows on the same TR DOM when autoCommit: true';
 		var testId_14 = 'Fixed virtualization integration test 4: test updateRow API method with virtualization';
+		var testId_15 = 'Column virtualization integration test 5: test row editMode with column virtualization';
 
 		// bug: 164875
 		asyncTest(testId_11, function () {
@@ -306,6 +307,7 @@
 			var $grid1 = $("#grid1");
 			// add new row
 			$grid1.igGridUpdating("addRow", { "ProductID": 1001, "Name": "Adjustable Race 1001", "ProductNumber": "AR-1001", "MakeFlag": false, "FinishedGoodsFlag": false, "Color": null, "SafetyStockLevel": 1000, "ReorderPoint": 750, "StandardCost": 0.0000, "ListPrice": 0.0000, "Size": null, "SizeUnitMeasureCode": null, "WeightUnitMeasureCode": null, "Weight": null, "DaysToManufacture": 0, "ProductLine": null, "Class": null, "Style": null, "ProductSubcategoryID": null, "ProductModelID": null, "SellEndDate": null, "DiscontinuedDate": null, "rowguid": "694215b7-08f7-4c0d-acb1-d734ba44c0c8" });
+			$grid1.igGrid("virtualScrollTo", $("#grid1_virtualContainer").height()*2);
 			setTimeout(function () {
 				var row = $("#grid1>tbody>tr[data-id='1001']");
 				equal($("#grid1>tbody>tr[data-id='1001']").length, 1, "Row with id 1001 is not in the view port");
@@ -355,6 +357,42 @@
 				editorsCount++;
 			});
 			equal(editorsCount == 6, true, "There should be 6 editors available in first row");
+		});
+		
+		//bug 229970 - When columnVirtualization is enabled attempting to enter edit mode throws an error
+		asyncTest(testId_15, function () {
+			var errorMsg = "";
+			try {
+				$('<table id="grid3"></table>').appendTo("#gridContainer").igGrid({
+					dataSource: adventureWorks,
+					height: "320px",
+					width: 450,
+					avgRowHeight: 32,
+					columnVirtualization: true,
+					virtualizationMode: "fixed",
+					autoGenerateColumns: false,
+					autoCommit: true,
+					primaryKey: "ProductID",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "100px" },
+						{ headerText: "Product Name", key: "Name", dataType: "string", width: "300px" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" },
+						{ headerText: "Color", key: "Color", dataType: "string", width: "100px" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string", width: "100px" },
+						{ headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "100px" }
+					],
+					features: [
+						{
+							name: "Updating",
+							editMode: "row"
+						}
+					]
+				});
+			} catch (e) {
+				errorMsg = e.message;
+			}
+			equal(errorMsg, $.ig.GridUpdating.locale.rowUpdatingNotSupportedWithColumnVirtualization, "There should be an error when grid is initialized.");
+			ok($("#grid3").igGrid("container").length < 1, "Grid should not be initialized.");
 		});
 
 		module("Updating and continuous virtualization Integration Tests", {

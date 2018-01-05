@@ -316,6 +316,7 @@
 			dataDirtyException: 'Raster hat ausstehende Transaktionen, die das Rendern der Daten beeinflussen können Um eine Ausnahme zu vermeiden, kann die Anwendung die Option "autoCommit" von igGrid aktivieren oder sie muss das Ereignis "dataDirty" von igGridUpdating verarbeiten und False zurückgeben. Bei der Verarbeitung dieses Ereignisses kann die Anwendung auch "commit()" Daten in igGrid durchführen.',
 			recordOrPropertyNotFoundException: 'Der angegebene Datensatz oder die angegebene Eigenschaft wurde nicht gefunden. Überprüfen Sie die Kriterien für Ihre Suche und passen Sie sie, wenn nötig, an.',
 			rowEditDialogCaptionLabel: 'Zeilendaten bearbeiten',
+			rowUpdatingNotSupportedWithColumnVirtualization: 'Aktualisierung mit editMode: "row" erfordert eine andere Konfiguration. Spalte Virtualisierung sollte deaktiviert sein.',
 			excelNavigationNotSupportedWithCurrentEditMode: 'ExcelNavigation erfordert eine andere Konfiguration. editMode sollte auf "cell" oder "row" eingestellt werden.',
 			columnNotFound: "Der angegebene Spaltenschlüssel wurde nicht in der sichtbaren Spaltenauflistung gefunden oder der angegebene Index lag außerhalb des zulässigen Bereichs.",
 			rowOrColumnSpecifiedOutOfView: "Das Bearbeiten der angegebenen Reihe oder Spalte ist momentan nicht möglich. Es sollte auf der aktuellen Seite und im Virtualisierungsrahmen ersichtlich sein.",

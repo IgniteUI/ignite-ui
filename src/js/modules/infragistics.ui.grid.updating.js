@@ -6395,7 +6395,9 @@
 			and errorCallback params to the igDataSource.saveChanges API */
 			this._addDSSuccessHandler();
 			this._addDSErrorHandler();
-
+			if(this.grid.options.columnVirtualization && this.options.editMode === "row") {
+				throw new Error(this._getLocaleValue("rowUpdatingNotSupportedWithColumnVirtualization"));
+			}
 			if (isRebind) {
 				return;
 			}
