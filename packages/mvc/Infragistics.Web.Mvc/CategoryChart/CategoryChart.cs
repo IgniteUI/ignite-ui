@@ -248,7 +248,17 @@ namespace Infragistics.Web.Mvc
             Model.Legend = b.Model;
             return this;
         }
-
+		
+        public CategoryChart<T> XAxisFormatLabel(string function)
+        {
+            this.Model.XAxisFormatLabel = function;
+            return this;
+        }
+        public CategoryChart<T> YAxisFormatLabel(string function)
+        {
+            this.Model.YAxisFormatLabel = function;
+            return this;
+        }
         #endregion
         /*
 		#region Setters: ClientEvents
