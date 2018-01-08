@@ -55,6 +55,15 @@ namespace Infragistics.Web.Mvc
             get { return this.GetValue<string[]>("excludedProperties"); }
             set { this.SetValue<string[]>("excludedProperties", value); }
         }
+
+        /// <summary>
+        /// the chart legend
+        /// </summary>
+        public LegendModel Legend
+        {
+            get { return GetValueModel<LegendModel>("legend"); }
+            set { SetModel("legend", value); }
+        }
         #endregion
 
     }
