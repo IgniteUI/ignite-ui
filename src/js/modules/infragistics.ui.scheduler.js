@@ -2289,7 +2289,7 @@
 					self._overwriteSpinHandlers(ui.owner);
 				},
 				language: this.options.language,
-				regional: this.options.language
+				regional: this.options.language // Bug fix 245056 Z.K. 9 January 2018 [Scheduler] Calender used in Recurrent event dialog is in EN
 			}, this._options.appointmentDialogTimePickersOptions);
 
 			this._options.$appointmentDialogFromDate.igDatePicker(fromDateOptions);
@@ -2335,7 +2335,7 @@
 					self._overwriteSpinHandlers(ui.owner);
 				},
 				language: this.options.language,
-				regional: this.options.language
+				regional: this.options.language // Bug fix 245056 Z.K. 9 January 2018 [Scheduler] Calender used in Recurrent event dialog is in EN
 			}, this._options.appointmentDialogTimePickersOptions);
 
 			this._options.$appointmentDialogToDate.igDatePicker(toDateOptions);
