@@ -1374,7 +1374,7 @@
 						state = "partial";
 					}
 					$(nodeElement)
-						.find(".ui-igtree-node[data-value='" + filterMembers[ i ].uniqueName + "']")
+						.find(".ui-igtree-node[data-value=\"" + filterMembers[ i ].uniqueName + "\"]")
 						.children("[data-role=checkbox]")
 						.attr("data-chk", state)
 						.children("span")

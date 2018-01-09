@@ -148,6 +148,15 @@
 			event2.keyCode = 49;
 			$input.trigger(event2);
 		};
+		//V.K Bug 244549, Test: Test reverting advanced filtering dialog bool logic when 'Cancel' button is clicked
+		function waitForEvent($targerElem, eventName, callbackFunc) {
+			stop();
+			$targerElem.bind(eventName, function () {
+				start();
+				$targerElem.unbind(eventName);
+				callbackFunc();
+			})
+		}
 
 		$(document).ready(function () {
 			var initialized = false;
@@ -1134,7 +1143,54 @@
 					ok(false, e.message);
 				}
 			});
-
+			//V.K Bug 244549: Change in the filter dialog's add condition dropdown is not reverted when cancel button is clicked.
+			test("Test reverting advanced filtering dialog bool logic when 'Cancel' button is clicked", function () {
+				var grid = $("<table></table>").attr("id", "grid_244549").appendTo($("#testbed"));
+				grid.igGrid({
+					height: "340px",
+					width: "600px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date", format: 'yyyy/MM/dd' }
+					],
+					features: [
+						{
+							name: 'Filtering',
+							type: "local",
+							mode: "advanced"
+						}
+					],
+					dataSource: namedDataBig
+				});
+				//open filtering dialog
+				var advFilteringIcon = $("#grid_244549_headers span.ui-iggrid-filterbutton:eq(2)");
+				advFilteringIcon.click();
+				waitForEvent($("#grid_244549"), "iggridfilteringfilterdialogopened", function () {
+					//set filtering value to the input filtering editor and filter by this value
+					var dialogEdotorForPrdDescr = $("#grid_244549_container_dialog").find("input:eq(3)").data("igTextEditor"),
+						conditionsDropDown = $("#grid_244549_container_dialog").find("div.ui-iggrid-filterdialogaddconditionlist select:first");
+					dialogEdotorForPrdDescr.value("Test");
+					$("#grid_244549_container_dialog_footer_buttonok").click();
+					waitForEvent($("#grid_244549"), "iggridfilteringfilterdialogclosed", function () {
+						advFilteringIcon.click();
+						waitForEvent($("#grid_244549"), "iggridfilteringfilterdialogopened", function () {
+							conditionsDropDown.val("any").change();
+							$("#grid_244549_container_dialog_footer_buttoncancel").click();
+							waitForEvent($("#grid_244549"), "iggridfilteringfilterdialogclosed", function () {
+								advFilteringIcon.click();
+								waitForEvent($("#grid_244549"), "iggridfilteringfilterdialogopened", function () {
+									equal(conditionsDropDown.val(), "all");
+									grid.igGrid("destroy").remove();
+								});
+							});
+						});
+					});
+				});
+			});
 			//190769
 			test("Test Filter condition icon tooltip", function () {
 				var tr = $('#grid10').find('.ui-iggrid-filterrow');

@@ -7,7 +7,9 @@
   "dependencies": {
     "@infragistics/ignite-ui-xplatform": "^17.2.70",
     "@types/ignite-ui": "latest",
-    "npm": "^5.3.0"
+    "npm": "^5.3.0",
+    "jquery": "^1.9.1",
+    "jquery-ui": "^1.10.5"
   },
   "scripts": {
     "postinstall": "bower install && git submodule update --remote"
