@@ -2277,7 +2277,8 @@
 				valueChanged: function () {
 					self._triggerValidationForToDate();
 				},
-				language: this.options.language
+				language: this.options.language,
+				regional: this.options.language
 			}, this._options.appointmentDialogDatePickersOptions);
 
 			fromTimeOptions = $.extend({}, {
@@ -2287,7 +2288,8 @@
 				rendered: function (evt, ui) {
 					self._overwriteSpinHandlers(ui.owner);
 				},
-				language: this.options.language
+				language: this.options.language,
+				regional: this.options.language
 			}, this._options.appointmentDialogTimePickersOptions);
 
 			this._options.$appointmentDialogFromDate.igDatePicker(fromDateOptions);
@@ -2321,7 +2323,8 @@
 					.append($toTimeContainer));
 
 			toDateOptions = $.extend({}, {
-				language: this.options.language
+				language: this.options.language,
+				regional: this.options.language
 			}, this._options.appointmentDialogDatePickersOptions);
 
 			toTimeOptions = $.extend({}, {
@@ -2331,7 +2334,8 @@
 				rendered: function (evt, ui) {
 					self._overwriteSpinHandlers(ui.owner);
 				},
-				language: this.options.language
+				language: this.options.language,
+				regional: this.options.language
 			}, this._options.appointmentDialogTimePickersOptions);
 
 			this._options.$appointmentDialogToDate.igDatePicker(toDateOptions);
