@@ -322,6 +322,13 @@ namespace Infragistics.Olap
                 throw new InvalidOperationException("No axis found for the specified index.");
             }
 
+            // DD - 11/14/2017 - TFS243481
+            // Verify that the axis member actually exists and is expandable
+            var axisMemberIsValid = VerifyAxisMember(tupleIndex, memberIndex, resultAxis);
+
+            if (axisMemberIsValid == false)
+                return;
+
             PositionInfo positionInfo = this._positionsToExpand.
                 Where(pi => pi.AxisName == axisName && pi.TupleIndex == tupleIndex && pi.MemberIndex == memberIndex).
                 FirstOrDefault();
@@ -350,6 +357,13 @@ namespace Infragistics.Olap
             {
                 throw new InvalidOperationException("No axis found for the specified index.");
             }
+
+            // DD - 11/14/2017 - TFS243481
+            // Verify that the axis member actually exists and is expandable
+            var axisMemberIsValid = VerifyAxisMember(tupleIndex, memberIndex, resultAxis);
+
+            if (axisMemberIsValid == false)
+                return;
 
             PositionInfo positionInfo = this._positionsToExpand.
                 Where(pi => pi.AxisName == axisName && pi.TupleIndex == tupleIndex && pi.MemberIndex == memberIndex).
@@ -1244,6 +1258,26 @@ namespace Infragistics.Olap
 
             filtersCollection = null;
             return null;
+        }
+
+        // DD - 11/14/2017 - TFS243481
+        private static bool VerifyAxisMember(int tupleIndex, int memberIndex, Axis resultAxis)
+        {
+            if (tupleIndex < 0 || tupleIndex >= resultAxis.Tuples.Count)
+                throw new ArgumentOutOfRangeException("tupleIndex");
+            else
+            {
+                var tuple = resultAxis.Tuples[tupleIndex];
+                if (memberIndex < 0 || memberIndex >= tuple.Members.Count)
+                    throw new ArgumentOutOfRangeException("tupleIndex");
+
+                AxisMember member = tuple.Members[memberIndex];
+
+                if (member.IsExpandable == false)
+                    return false;
+            }
+
+            return true;
         }
 
         #endregion

@@ -173,10 +173,10 @@ namespace Infragistics.Web.Mvc.MiddleWare
 									message += string.Format("<serverMessage>{0}</serverMessage>", rp.ServerMessage);
 								}
 								byte[] byteData = GetBytes(String.Format("<root>{0}</root>", message));
-								context.Response.StatusCode = 200;
-								await context.Response.Body.WriteAsync(byteData, 0, byteData.Length);
-								return;
-							}
+                                context.Response.StatusCode = 200;
+                                await context.Response.Body.WriteAsync(byteData, 0, byteData.Length);                              
+                                return;
+                            }
                         }
                         #endregion
                     }

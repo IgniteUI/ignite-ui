@@ -307,7 +307,7 @@ namespace Infragistics.Olap.Core
                         MetadataTreeItem groupMetaItem = new MetadataTreeItem
                         {
                             Type = MetadataTreeItemType.Group,
-                            Caption = measure.MeasureGroupName
+                            Caption = measure.Caption
                         };
 
                         measureGroupTuple = new Tuple<MetadataTreeItem, IList<MetadataTreeItem>>(groupMetaItem, new List<MetadataTreeItem>());

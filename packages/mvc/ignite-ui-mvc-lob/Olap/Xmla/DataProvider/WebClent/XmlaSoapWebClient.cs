@@ -229,8 +229,8 @@ namespace Infragistics.Olap.Xmla
             
             //https://msdn.microsoft.com/en-us/library/ee301289(v=sql.105).aspx
             this._webClient.Headers["UserAgent"] = "XmlaClient";
-            this._webClient.Headers["SOAPAction"] = "urn:schemas-microsoft-com:xml-analysis:Execute";
-            this._webClient.Headers["Content-Type"] = "text/xml";
+                this._webClient.Headers["SOAPAction"] = "urn:schemas-microsoft-com:xml-analysis:Execute";
+                this._webClient.Headers["Content-Type"] = "text/xml";
             //this._webClient.Headers["Content-Type"] = "application/sx+xpress";
 
 #if SILVERLIGHT || TINYCLR
@@ -279,9 +279,20 @@ namespace Infragistics.Olap.Xmla
         private void RequestDataAsyncCompleted(object sender, UploadDataCompletedEventArgs e)
         {
             XDocument output = null;
-            var caps = _webClient.ResponseHeaders["X-Transport-Caps-Negotiation-Flags"];
-            var flags = caps.Split(',');
-            if (flags.Length == 5 && flags[4] == "1")
+
+            // DD - 11/2/2017 - TFS236629
+            // Prevent an exception since some servers don't send this header
+            string caps = null;
+
+            if(_webClient.ResponseHeaders != null)
+                caps = _webClient.ResponseHeaders["X-Transport-Caps-Negotiation-Flags"];
+
+            string[] flags = null;
+
+            if(caps != null)
+                flags = caps.Split(',');
+
+            if (flags!=null && flags.Length == 5 && flags[4] == "1")
             {
                 // stream is compressed.
                 this._requestCompleted = true;
