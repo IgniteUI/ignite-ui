@@ -209,6 +209,12 @@ module.exports = function (grunt) {
 						return content;
 					}
 				}
+			},
+			changedFiles: {
+				expand: true,
+				cwd: './Source/ClientUI/',
+				src: ['js/**/*.js', "!js/modules/licensing.js"],
+				dest: './dist/RELEASE/debug',
 			}
 		},
 		cssmin: {
@@ -442,11 +448,9 @@ module.exports = function (grunt) {
 		watch: {
 			scripts: {
 				files: [
-					"<%= config.scripts %>", "<%= config.mobileScripts %>",
-					"../../../2014.1/Source/ClientUI/js/**/*.js", "../../../2014.1/Source/MobileUI/js/**/*.js",
-					"../../../2013.2/Source/ClientUI/js/**/*.js", "../../../2013.2/Source/MobileUI/js/**/*.js"
+					"<%= config.scriptsDir %>"
 				],
-				tasks: ["jshint:changed"], // tell it to use the "changed" jshint config
+				tasks: ["jscs", "jshint:changed", "copy:changedFiles"], 
 				options: {
 					spawn: false
 				}
@@ -523,12 +527,18 @@ module.exports = function (grunt) {
 		changedFiles = Object.create(null);
 	}, 200);
 	grunt.event.on("watch", function(action, filepath, target) {
+		var srcPath = filepath.slice(filepath.indexOf("ClientUI") + 9).replace(/\\/g,"/");
+		if (action === "deleted") {
+			grunt.file.delete("./dist/RELEASE/debug/" + srcPath);
+		} else {
+			grunt.config('copy.changedFiles.src', srcPath);	
+		}
 		if (target === "scripts") {
 			changedFiles[filepath] = action;
 			onChange();
 		}
 	});
-	
+
 	// Load node modules
 	grunt.loadNpmTasks("grunt-contrib-jshint");
 	grunt.loadNpmTasks("grunt-contrib-qunit");
