@@ -337,112 +337,123 @@
         },
         events: {
             /* cancel="false" Fired after the data selector is rendered. Changing the data source instance will re-render the data selector.
-                Function takes arguments evt and ui.
-                Use ui.owner to get a reference to the data selector.
+                eventArgument="evt" argType="event" jQuery event object.
+                eventArgument="ui.owner" argType="object" Gets a reference to the data selector.
             */
             dataSelectorRendered: null,
             /* cancel="false" Fired after the data source has initialized.
-                Function takes arguments evt and ui.
-                Use ui.owner to get a reference to the data selector.
-                Use ui.dataSource to get a reference to the data source.
-                Use ui.error to see if an error has occured during initialization.
-                Use ui.metadataTreeRoot to get a reference to the root of the data source metatadata root item.
+                eventArgument="evt" argType="event" jQuery event object.
+                eventArgument="ui.owner" argType="object" Gets a reference to the data selector.
+                eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
+                eventArgument="ui.error" argType="object" See if an error has occured during initialization.
+                eventArgument="ui.metadataTreeRoot" argType="object" Gets a reference to the root of the data source metatadata root item.
             */
             dataSourceInitialized: null,
             /* cancel="false" Fired after the data source has updated.
-                Function takes arguments evt and ui.
-                Use ui.owner to get a reference to the data selector.
-                Use ui.dataSource to get a reference to the data source.
-                Use ui.error to see if an error has occured during update.
-                Use ui.result to get the result of the update operation.
+                eventArgument="evt" argType="event" jQuery event object.
+                eventArgument="ui.owner" argType="object" Gets a reference to the data selector.
+                eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
+                eventArgument="ui.error" argType="object" See if an error has occured during update.
+                eventArgument="ui.result" argType="object" Gets the result of the update operation.
             */
             dataSourceUpdated: null,
             /* cancel="false" Fired when the defer update checkbox changes.
-                Function takes arguments evt and ui.
-                Use ui.owner to get a reference to the data selector.
-                Use ui.deferUpdate to get the defer update value.
+                eventArgument="evt" argType="event" jQuery event object.
+                eventArgument="ui.owner" argType="object" Gets a reference to the data selector.
+                eventArgument="ui.deferUpdate" argType="bool" Gets the defer update value.
             */
             deferUpdateChanged: null,
             /* cancel="true" Fired on drag start. Return false to cancel the drag.
-				Use ui.metadata	to get a reference to the data.
-				Use ui.helper to get a reference to the helper.
-				Use ui.offset to get a reference to the offset.
-				Use ui.originalPosition to get a reference to the original position of the draggable element.
-				Use ui.position to get a reference to the current position of the draggable element.
+				eventArgument="ui.metadata" argType="object" Gets a reference to the data.
+				eventArgument="ui.helper" argType="jquery" Gets a reference to the helper.
+				eventArgument="ui.offset" argType="object" Gets a reference to the offset.
+				eventArgument="ui.originalPosition" argType="object" Gets a reference to the original position of the draggable element.
+				eventArgument="ui.position" argType="object" Gets a reference to the current position of the draggable element.
             */
             dragStart: null,
             /* cancel="true" Fired on drag. Return false to cancel the dragging.
-				Use ui.metadata	to get a reference to the data.
-				Use ui.helper to get a reference to the helper.
-				Use ui.offset to get a reference to the offset.
-				Use ui.originalPosition to get a reference to the original position of the draggable element.
-				Use ui.position to get a reference to the current position of the draggable element.
+                eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.metadata" argType="object" Gets a reference to the data.
+				eventArgument="ui.helper" argType="jquery" Gets a reference to the helper.
+				eventArgument="ui.offset" argType="object" Gets a reference to the offset.
+				eventArgument="ui.originalPosition" argType="object" Gets a reference to the original position of the draggable element.
+				eventArgument="ui.position" argType="object" Gets a reference to the current position of the draggable element.
             */
             drag: null,
             /* cancel="false" Fired on drag stop.
-				Use ui.helper to get a reference to the helper.
-				Use ui.offset to get a reference to the offset.
-				Use ui.originalPosition to get a reference to the original position of the draggable element.
-				Use ui.position to get a reference to the current position of the draggable element.
+                eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.helper" argType="jquery" Gets a reference to the helper.
+				eventArgument="ui.offset" argType="object" Gets a reference to the offset.
+				eventArgument="ui.originalPosition" argType="object" Gets a reference to the original position of the draggable element.
+				eventArgument="ui.position" argType="object" Gets a reference to the current position of the draggable element.
             */
             dragStop: null,
             /* cancel="true" Fired before a metadata item drop. Return false to cancel the drop.
-                Use ui.targetElement for a reference to the drop target.
-                Use ui.draggedElement for a reference to the dragged element.
-				Use ui.metadata	to get a reference to the data.
-                Use ui.metadataIndex to get the index at which the metadata will be inserted.
-				Use ui.helper to get a reference to the helper.
-				Use ui.offset to get a reference to the offset.
-				Use ui.position to get a reference to the current position of the draggable element.
+                eventArgument="evt" argType="event" jQuery event object.
+                eventArgument="ui.targetElement" argType="jquery" A reference to the drop target.
+                eventArgument="ui.draggedElement" argType="jquery" A reference to the dragged element.
+				eventArgument="ui.metadata" argType="object" Gets a reference to the data.
+                eventArgument="ui.metadataIndex" argType="number" Gets the index at which the metadata will be inserted.
+				eventArgument="ui.helper" argType="jquery" Gets a reference to the helper.
+				eventArgument="ui.offset" argType="object" Gets a reference to the offset.
+				eventArgument="ui.position" argType="object" Gets a reference to the current position of the draggable element.
             */
             metadataDropping: null,
             /* cancel="false" Fired after a metadata item drop.
-                Use ui.targetElement for a reference to the drop target.
-                Use ui.draggedElement for a reference to the dragged element.
-				Use ui.metadata	to get a reference to the data.
-                Use ui.metadataIndex to get the index at which the metadata is inserted.
-				Use ui.helper to get a reference to the helper.
-				Use ui.offset to get a reference to the offset.
-				Use ui.position to get a reference to the current position of the draggable element.
+                eventArgument="evt" argType="event" jQuery event object.
+                eventArgument="ui.targetElement" argType="jquery" A reference to the drop target.
+                eventArgument="ui.draggedElement" argType="jquery" A reference to the dragged element.
+				eventArgument="ui.metadata" argType="object" Gets a reference to the data.
+                eventArgument="ui.metadataIndex" argType="number" Gets the index at which the metadata is inserted.
+				eventArgument="ui.helper" argType="jquery" Gets a reference to the helper.
+				eventArgument="ui.offset" argType="object" Gets a reference to the offset.
+				eventArgument="ui.position" argType="object" Gets a reference to the current position of the draggable element.
             */
             metadataDropped: null,
             /* cancel="true" Fired before a metadata item is removed when the user clicks the close icon. Return false to cancel the removing.
-                Use ui.targetElement for a reference to the dragged element.
-                Use ui.metadata	to get a reference to the data.
+                eventArgument="evt" argType="event" jQuery event object.
+                eventArgument="ui.targetElement" argType="jquery" A reference to the dragged element.
+                eventArgument="ui.metadata" argType="object" Gets a reference to the data.
             */
             metadataRemoving: null,
             /* cancel="false" Fired after a metadata item is removed when the user clicks the close icon.
-                Use ui.metadata	to get a reference to the data.
+                eventArgument="evt" argType="event" jQuery event object.
+                eventArgument="ui.metadata" argType="object" Gets a reference to the data.
             */
             metadataRemoved: null,
             /* cancel="true" Fired before the filter members drop down opens. Return false to cancel the opening.
-                Use ui.hierarchy for a reference to the hierarchy.
+                eventArgument="evt" argType="event" jQuery event object.
+                eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
             */
             filterDropDownOpening: null,
             /* cancel="false" Fired after the filter members drop down opens.
-                Use ui.hierarchy for a reference to the hierarchy.
-                Use ui.dropDownElement for a reference to the drop down.
+                eventArgument="evt" argType="event" jQuery event object.
+                eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
+                eventArgument="ui.dropDownElement" argType="jquery" A reference to the drop down.
             */
             filterDropDownOpened: null,
             /* cancel="false" Fired after the filter members are loaded.
-                Use ui.parent to get the parent node or the igTree instance in the initial load.
-                Use ui.rootFilterMembers for a collection with the root filter members @Deprecated@.
-                Use ui.filterMembers for a collection with the newly loaded filter members.
+                eventArgument="evt" argType="event" jQuery event object.
+                eventArgument="ui.parent" argType="jquery" Gets the parent node or the igTree instance in the initial load.
+                eventArgument="ui.rootFilterMembers" argType="array" A collection with the root filter members @Deprecated@.
+                eventArgument="ui.filterMembers" argType="array" A collection with the newly loaded filter members.
             */
             filterMembersLoaded: null,
             /* cancel="true" Fired after the OK button in the filter members drop down is clicked. Return false to cancel the applying of the filters.
-                Use ui.hierarchy for a reference to the hierarchy.
-                Use ui.filterMembers for a collection with the selected filter members. If all filter members are selected the collection will be empty.
-                Use ui.dropDownElement for a reference to the drop down.
+                eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
+                eventArgument="ui.filterMembers" argType="array" A collection with the selected filter members. If all filter members are selected the collection will be empty.
+                eventArgument="ui.dropDownElement" argType="jquery" A reference to the drop down.
             */
             filterDropDownOk: null,
             /* cancel="true" Fired before the filter members drop down closes. Return false to cancel the closing.
-                Use ui.hierarchy for a reference to the hierarchy.
-                Use ui.dropDownElement for a reference to the drop down.
+                eventArgument="evt" argType="event" jQuery event object.
+                eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
+                eventArgument="ui.dropDownElement" argType="jquery" A reference to the drop down.
             */
             filterDropDownClosing: null,
             /* cancel="false" Fired after the filter members drop down closes.
-                Use ui.hierarchy for a reference to the hierarchy.
+                eventArgument="evt" argType="event" jQuery event object.
+                eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
             */
             filterDropDownClosed: null
         },

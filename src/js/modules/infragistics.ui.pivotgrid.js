@@ -486,176 +486,188 @@
 		},
 		events: {
 			/* cancel="false" Fired after the data source has initialized.
-			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to the pivot grid.
-			Use ui.dataSource to get a reference to the data source.
-			Use ui.error to see if an error has occured during initialization.
-			Use ui.metadataTreeRoot to get a reference to the root of the data source metatadata root item.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
+			eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
+			eventArgument="ui.error" argType="object" See if an error has occured during initialization.
+			eventArgument="ui.metadataTreeRoot" argType="object" Gets a reference to the root of the data source metatadata root item.
 			*/
 			dataSourceInitialized: null,
 			/* cancel="false" Fired after the data source has updated.
-			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to the pivot grid.
-			Use ui.dataSource to get a reference to the data source.
-			Use ui.error to see if an error has occured during update.
-			Use ui.result to get the result of the update operation.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
+			eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
+			eventArgument="ui.error" argType="object" See if an error has occured during update.
+			eventArgument="ui.result" argType="object" Gets the result of the update operation.
 			*/
 			dataSourceUpdated: null,
 			/* cancel="false" Event fired after the headers have been rendered.
-			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to the pivot grid.
-			Use ui.grid to get a reference to the igGrid widget, which holds the headers.
-			Use ui.table to get a reference to the headers table DOM element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
+			eventArgument="ui.grid" argType="object" Gets a reference to the igGrid widget, which holds the headers.
+			eventArgument="ui.table" argType="dom" Gets a reference to the headers table DOM element.
 			*/
 			pivotGridHeadersRendered: null,
 			/* cancel="false" Event fired after the whole grid widget has been rendered (including headers, footers, etc.).
-			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to the pivot grid.
-			Use ui.grid to get reference to the igGrid widget, which represents the data.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
+			eventArgument="ui.grid" argType="object" Gets reference to the igGrid widget, which represents the data.
 			*/
 			pivotGridRendered: null,
-			/* cancel="true" Fired before the expand of the tuple member.
-			Function takes arguments evt and ui. Return false to cancel the expanding.
-			Use ui.owner to get a reference to the pivot grid.
-			Use ui.dataSource to get a reference to the data source.
-			Use ui.axisName to get the name of axis, which holds the member and the tuple.
-			Use ui.tupleIndex to get the index of the tuple in the axis.
-			Use ui.memberIndex to get the index of the member in the tuple.
+			/* cancel="true" Fired before the expand of the tuple member. Return false to cancel the expanding.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
+			eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
+			eventArgument="ui.axisName" argType="string" Gets the name of axis, which holds the member and the tuple.
+			eventArgument="ui.tupleIndex" argType="number" Gets the index of the tuple in the axis.
+			eventArgument="ui.memberIndex" argType="number" Gets the index of the member in the tuple.
 			*/
 			tupleMemberExpanding: null,
 			/* cancel="false" Fired after the expand of the tuple member.
-			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to the pivot grid.
-			Use ui.dataSource to get a reference to the data source.
-			Use ui.axisName to get the name of axis, which holds the member and the tuple.
-			Use ui.tupleIndex to get the index of the tuple in the axis.
-			Use ui.memberIndex to get the index of the member in the tuple.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
+			eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
+			eventArgument="ui.axisName" argType="string" Gets the name of axis, which holds the member and the tuple.
+			eventArgument="ui.tupleIndex" argType="number" Gets the index of the tuple in the axis.
+			eventArgument="ui.memberIndex" argType="number" Gets the index of the member in the tuple.
 			*/
 			tupleMemberExpanded: null,
-			/* cancel="true" Fired before the collapse of the tuple member.
-			Function takes arguments evt and ui. Return false to cancel the collapsing.
-			Use ui.owner to get a reference to the pivot grid.
-			Use ui.dataSource to get a reference to the data source.
-			Use ui.axisName to get the name of axis, which holds the member and the tuple.
-			Use ui.tupleIndex to get the index of the tuple in the axis.
-			Use ui.memberIndex to get the index of the member in the tuple.
+			/* cancel="true" Fired before the collapse of the tuple member. Return false to cancel the collapsing.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
+			eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
+			eventArgument="ui.axisName" argType="string" Gets the name of axis, which holds the member and the tuple.
+			eventArgument="ui.tupleIndex" argType="number" Gets the index of the tuple in the axis.
+			eventArgument="ui.memberIndex" argType="number" Gets the index of the member in the tuple.
 			*/
 			tupleMemberCollapsing: null,
 			/* cancel="false" Fired after the collapse of the tuple member.
-			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to the pivot grid.
-			Use ui.dataSource to get a reference to the data source.
-			Use ui.axisName to get the name of axis, which holds the member and the tuple.
-			Use ui.tupleIndex to get the index of the tuple in the axis.
-			Use ui.memberIndex to get the index of the member in the tuple.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
+			eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
+			eventArgument="ui.axisName" argType="string" Gets the name of axis, which holds the member and the tuple.
+			eventArgument="ui.tupleIndex" argType="number" Gets the index of the tuple in the axis.
+			eventArgument="ui.memberIndex" argType="number" Gets the index of the member in the tuple.
 			*/
 			tupleMemberCollapsed: null,
-			/* cancel="true" Fired before the sorting of the columns.
-			Function takes arguments evt and ui. Return false to cancel the sorting.
-			Use ui.owner to get a reference to the pivot grid.
-			Use ui.sortDirections to get an array of the tuple indices and sort directions that will be used.
+			/* cancel="true" Fired before the sorting of the columns. Return false to cancel the sorting.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
+			eventArgument="ui.sortDirections" argType="array" Gets an array of the tuple indices and sort directions that will be used.
 			*/
 			sorting: null,
 			/* cancel="false" Fired after the sorting of the columns.
-			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to the pivot grid.
-			Use ui.sortDirections to get an array of the tuple indices and sort directions that were passed to the table view.
-			Use ui.appliedSortDirections to get an array of the tuple indices and sort directions that were actually applied to the table view.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
+			eventArgument="ui.sortDirections" argType="array" Gets an array of the tuple indices and sort directions that were passed to the table view.
+			eventArgument="ui.appliedSortDirections" argType="array" Gets an array of the tuple indices and sort directions that were actually applied to the table view.
 			*/
 			sorted: null,
-			/* cancel="true" Fired before the sorting of the headers.
-			Function takes arguments evt and ui. Return false to cancel the sorting.
-			Use ui.owner to get a reference to the pivot grid.
-			Use ui.levelSortDirections to get an array of the level names and sort directions that will be used.
+			/* cancel="true" Fired before the sorting of the headers. Return false to cancel the sorting.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
+			eventArgument="ui.levelSortDirections" argType="array" Gets an array of the level names and sort directions that will be used.
 			*/
 			headersSorting: null,
 			/* cancel="false" Fired after the sorting of the headers.
-			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to the pivot grid.
-			Use ui.levelSortDirections to get an array of the level names and sort directions that were used.
-			Use ui.appliedLevelSortDirections to get an array of the level names and sort directions that were actually applied to the table view.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
+			eventArgument="ui.levelSortDirections" argType="array" Gets an array of the level names and sort directions that were used.
+			eventArgument="ui.appliedLevelSortDirections" argType="array" Gets an array of the level names and sort directions that were actually applied to the table view.
 			*/
 			headersSorted: null,
 			/* cancel="true" Fired on drag start. Return false to cancel the dragging.
-			Use ui.metadata	to get a reference to the data.
-			Use ui.helper to get a reference to the helper.
-			Use ui.offset to get a reference to the offset.
-			Use ui.originalPosition to get a reference to the original position of the draggable element.
-			Use ui.position to get a reference to the current position of the draggable element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.metadata" argType="object" Gets a reference to the data.
+			eventArgument="ui.helper" argType="jquery" Gets a reference to the helper.
+			eventArgument="ui.offset" argType="object" Gets a reference to the offset.
+			eventArgument="ui.originalPosition" argType="object" Gets a reference to the original position of the draggable element.
+			eventArgument="ui.position" argType="object" Gets a reference to the current position of the draggable element.
 			*/
 			dragStart: null,
 			/* cancel="true" Fired on drag. Return false to cancel the drag.
-			Use ui.metadata	to get a reference to the data.
-			Use ui.helper to get a reference to the helper.
-			Use ui.offset to get a reference to the offset.
-			Use ui.originalPosition to get a reference to the original position of the draggable element.
-			Use ui.position to get a reference to the current position of the draggable element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.metadata" argType="object" Gets a reference to the data.
+			eventArgument="ui.helper" argType="jquery" Gets a reference to the helper.
+			eventArgument="ui.offset" argType="object" Gets a reference to the offset.
+			eventArgument="ui.originalPosition" argType="object" Gets a reference to the original position of the draggable element.
+			eventArgument="ui.position" argType="object" Gets a reference to the current position of the draggable element.
 			*/
 			drag: null,
 			/* cancel="false" Fired on drag stop.
-			Use ui.helper to get a reference to the helper.
-			Use ui.offset to get a reference to the offset.
-			Use ui.originalPosition to get a reference to the original position of the draggable element.
-			Use ui.position to get a reference to the current position of the draggable element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.helper" argType="jquery" Gets a reference to the helper.
+			eventArgument="ui.offset" argType="object" Gets a reference to the offset.
+			eventArgument="ui.originalPosition" argType="object" Gets a reference to the original position of the draggable element.
+			eventArgument="ui.position" argType="object" Gets a reference to the current position of the draggable element.
 			*/
 			dragStop: null,
 			/* cancel="true" Fired before a metadata item drop. Return false to cancel the drop.
-			Use ui.targetElement for a reference to the drop target.
-			Use ui.draggedElement for a reference to the metadata item element.
-			Use ui.metadata	to get a reference to the data.
-			Use ui.metadataIndex to get the index at which the metadata will be inserted.
-			Use ui.helper to get a reference to the helper.
-			Use ui.offset to get a reference to the offset.
-			Use ui.position to get a reference to the current position of the draggable element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.targetElement" argType="object" Gets a reference to the drop target.
+			eventArgument="ui.draggedElement" argType="object" Gets a reference to the metadata item element.
+			eventArgument="ui.metadata" argType="object" Gets a reference to the data.
+			eventArgument="ui.metadataIndex" argType="number" Gets the index at which the metadata will be inserted.
+			eventArgument="ui.helper" argType="jquery" Gets a reference to the helper.
+			eventArgument="ui.offset" argType="object" Gets a reference to the offset.
+			eventArgument="ui.position" argType="object" Gets a reference to the current position of the draggable element.
 			*/
 			metadataDropping: null,
 			/* cancel="false" Fired after a metadata item drop.
-			Use ui.targetElement for a reference to the drop target.
-			Use ui.draggedElement for a reference to the dragged element.
-			Use ui.metadata	to get a reference to the data.
-			Use ui.metadataIndex to get the index at which the metadata is inserted.
-			Use ui.helper to get a reference to the helper.
-			Use ui.offset to get a reference to the offset.
-			Use ui.position to get a reference to the current position of the draggable element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.targetElement" argType="jquery" Gets a reference to the drop target.
+			eventArgument="ui.draggedElement" argType="jquery" Gets a reference to the dragged element.
+			eventArgument="ui.metadata" argType="object" Gets a reference to the data.
+			eventArgument="ui.metadataIndex" argType="number" Gets the index at which the metadata is inserted.
+			eventArgument="ui.helper" argType="jquery" Gets a reference to the helper.
+			eventArgument="ui.offset" argType="object" Gets a reference to the offset.
+			eventArgument="ui.position" argType="object" Gets a reference to the current position of the draggable element.
 			*/
 			metadataDropped: null,
 			/* cancel="true" Fired before a metadata item is removed when the user clicks the close icon. Return false to cancel the removing.
-			Use ui.targetElement for a reference to the dragged element.
-			Use ui.metadata	to get a reference to the data.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.targetElement" argType="jquery" Gets a reference to the dragged element.
+			eventArgument="ui.metadata" argType="object" Gets a reference to the data.
 			*/
 			metadataRemoving: null,
 			/* cancel="false" Fired after a metadata item is removed when the user clicks the close icon.
-			Use ui.metadata	to get a reference to the data.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.metadata" argType="object" Gets a reference to the data.
 			*/
 			metadataRemoved: null,
 			/* cancel="true" Fired before the filter members drop down opens. Return false to cancel the opening.
-			Use ui.hierarchy for a reference to the hierarchy.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.hierarchy" argType="object" Gets a reference to the hierarchy.
 			*/
 			filterDropDownOpening: null,
 			/* cancel="false" Fired after the filter members drop down opens.
-			Use ui.hierarchy for a reference to the hierarchy.
-			Use ui.dropDownElement for a reference to the drop down.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.hierarchy" argType="object" Gets a reference to the hierarchy.
+			eventArgument="ui.dropDownElement" argType="object" Gets a reference to the drop down.
 			*/
 			filterDropDownOpened: null,
 			/* cancel="false" Fired after the filter members are loaded.
-			Use ui.parent to get the parent node or the igTree instance in the initial load.
-			Use ui.rootFilterMembers for a collection with the root filter members @Deprecated@.
-			Use ui.filterMembers for a collection with the newly loaded filter members.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.parent" argType="jquery" Gets the parent node or the igTree instance in the initial load.
+			eventArgument="ui.rootFilterMembers" argType="array" A collection with the root filter members @Deprecated@.
+			eventArgument="ui.filterMembers" argType="array" A collection with the newly loaded filter members.
 			*/
 			filterMembersLoaded: null,
 			/* cancel="true" Fired after the OK button in the filter members drop down is clicked. Return false to cancel the applying of the filters.
-			Use ui.hierarchy for a reference to the hierarchy.
-			Use ui.filterMembers for a collection with the selected filter members. If all filter members are selected the collection will be empty.
-			Use ui.dropDownElement for a reference to the drop down.
+			eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
+			eventArgument="ui.filterMembers" argType="array" A collection with the selected filter members. If all filter members are selected the collection will be empty.
+			eventArgument="ui.dropDownElement" argType="jquery" A reference to the drop down.
 			*/
 			filterDropDownOk: null,
 			/* cancel="true" Fired before the filter members drop down closes. Return false to cancel the closing.
-			Use ui.hierarchy for a reference to the hierarchy.
-			Use ui.dropDownElement for a reference to the drop down.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
+			eventArgument="ui.dropDownElement" argType="jquery" A reference to the drop down.
 			*/
 			filterDropDownClosing: null,
 			/* cancel="false" Fired after the filter members drop down closes.
-			Use ui.hierarchy for a reference to the hierarchy.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
 			*/
 			filterDropDownClosed: null
 		},
