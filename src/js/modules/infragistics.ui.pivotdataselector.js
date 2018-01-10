@@ -345,7 +345,7 @@
                 eventArgument="evt" argType="event" jQuery event object.
                 eventArgument="ui.owner" argType="object" Gets a reference to the data selector.
                 eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
-                eventArgument="ui.error" argType="object" See if an error has occured during initialization.
+                eventArgument="ui.error" argType="string" See if an error has occured during initialization.
                 eventArgument="ui.metadataTreeRoot" argType="object" Gets a reference to the root of the data source metatadata root item.
             */
             dataSourceInitialized: null,
@@ -353,7 +353,7 @@
                 eventArgument="evt" argType="event" jQuery event object.
                 eventArgument="ui.owner" argType="object" Gets a reference to the data selector.
                 eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
-                eventArgument="ui.error" argType="object" See if an error has occured during update.
+                eventArgument="ui.error" argType="string" See if an error has occured during update.
                 eventArgument="ui.result" argType="object" Gets the result of the update operation.
             */
             dataSourceUpdated: null,
