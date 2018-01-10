@@ -448,7 +448,7 @@ module.exports = function (grunt) {
 		watch: {
 			scripts: {
 				files: [
-					"<%= config.scriptsDir %>"
+					"<%= config.scripts %>"
 				],
 				tasks: ["jscs", "jshint:changed", "copy:changedFiles"], 
 				options: {
