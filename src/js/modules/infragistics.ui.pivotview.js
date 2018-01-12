@@ -818,7 +818,7 @@
 			/* Returns the igPivotGrid instance of the pivot view.
 			```
 			var pivotGrid = $(".selector").igPivotView("pivotGrid");
-			```	
+			```
 			returnType="object"
 			*/
 			try {
@@ -838,7 +838,7 @@
 			/* Returns the igPivotDataSelector instance of the pivot view.
 			```
 			var dataSelector = $(".selector").igPivotView("dataSelector");
-			```	
+			```
 			returnType="object"
 			*/
 			try {
@@ -862,7 +862,7 @@
 			/* Returns the igSplitter instance used to separate the pivot grid and the data selector.
 			```
 			var splitter = $(".selector").igPivotView("splitter");
-			```	
+			```
 			returnType="object"
 			*/
 			try {
