@@ -6395,9 +6395,6 @@
 			and errorCallback params to the igDataSource.saveChanges API */
 			this._addDSSuccessHandler();
 			this._addDSErrorHandler();
-			if (this.grid.options.columnVirtualization && this.options.editMode === "row") {
-				throw new Error(this._getLocaleValue("rowUpdatingNotSupportedWithColumnVirtualization"));
-			}
 			if (isRebind) {
 				return;
 			}
@@ -6406,6 +6403,11 @@
 				"<table><colgroup><col></col><col></col></colgroup><tbody data-render-tmpl></tbody></table>";
 			this._editors = this._editors || {};
 			/* check setup support */
+			if ((this.grid.options.virtualizationMode !== "continuous") &&
+				((this.grid.options.virtualization === true && this.grid.options.width) ||
+				this.grid.options.columnVirtualization === true) && this.options.editMode === "row") {
+				throw new Error(this._getLocaleValue("rowUpdatingNotSupportedWithColumnVirtualization"));
+			}
 			if (this.options.excelNavigationMode &&
 				(this.options.editMode !== "cell" && this.options.editMode !== "row")) {
 				throw new Error(this._getLocaleValue("excelNavigationNotSupportedWithCurrentEditMode"));
