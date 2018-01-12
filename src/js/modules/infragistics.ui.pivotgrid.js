@@ -165,7 +165,7 @@
 			null type="object" Will stretch vertically to fit data, if no other heights are defined
 			*/
 			height: null,
-			/* type="object" 
+			/* type="object" An instance of $.ig.OlapXmlaDataSource or $.ig.OlapFlatDataSource.
 			```
 			//Initialize
 			$(".selector").igPivotGrid({
