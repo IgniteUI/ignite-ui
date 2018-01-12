@@ -151,9 +151,9 @@
 			```
 			//Initialize
 			$('.selector').igPivotGrid({
-            	height : "600px"
-      		});
-        
+				height : "600px"
+	  		});
+		
 			//Get
 			$(".selector").igPivotGrid("option", "height");
 				
@@ -169,9 +169,9 @@
 			```
 			//Initialize
 			$(".selector").igPivotGrid({
-            	dataSource : ds
-        	});
-        
+				dataSource : ds
+			});
+		
 			//Get
 			var dataSource = $(".selector").igPivotGrid("option", "dataSource");
 			
@@ -1066,7 +1066,7 @@
 				//return a reference to the igPivotGrid
 				ui.owner;
 				});
-    
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				tupleMemberExpanding: function(evt, ui) {...}
