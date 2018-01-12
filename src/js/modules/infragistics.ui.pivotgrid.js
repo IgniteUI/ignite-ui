@@ -2406,12 +2406,18 @@
 		},
 		grid: function () {
 			/* Returns the igGrid instance used to render the OLAP data.
+			```
+			$(".selector").igPivotGrid("grid");
+			```
 			returnType="object"
 			*/
 			return this.element.data(_igGrid);
 		},
 		updateGrid: function () {
 			/* Triggers an update on the data source and the igPivotGrid.
+			```
+			$(".selector").igPivotGrid("updateGrid");
+			```
 			*/
 			this._updateGrid(false, true);
 		},
@@ -3874,6 +3880,9 @@
 		},
 		expandTupleMember: function (tupleLocation, tupleIndex, memberIndex, shouldUpdate) {
 			/* Expands a member from the data source and returns true if the expand succeeds. If the data source has a pending update, the method will return false. Note that igPivotGrid to will display the expanded result after the data source is updated.
+			```
+			$(".selector").igPivotGrid("expandTupleMember", "columnAxis", 0, 0, true);
+			```
 			paramType="string" The name of the parent axis - 'columnAxis' or 'rowAxis'.
 			paramType="number" The index of the containing tuple. This index should correspond to the position of the tuple in the original unsorted result of the data source.
 			paramType="number" The index of the member in the tuple. This index should correspond to the position of the member in the original unsorted result of the data source.
@@ -3911,6 +3920,9 @@
 		},
 		collapseTupleMember: function (tupleLocation, tupleIndex, memberIndex, shouldUpdate) {
 			/* Collapses a member from the data source and returns true if the collapse succeeds. If the data source has a pending update, the method will return false. Note that igPivotGrid to will display the expanded result after the data source is updated.
+			```
+			$(".selector").igPivotGrid("collapseTupleMember", "columnAxis", 0, 0, true);
+			```
 			paramType="string" The name of the parent axis - 'columnAxis' or 'rowAxis'.
 			paramType="number" The index of the containing tuple. This index should correspond to the position of the tuple in the original unsorted result of the data source.
 			paramType="number" The index of the member in the tuple. This index should correspond to the position of the member in the original unsorted result of the data source.
@@ -3948,6 +3960,9 @@
 		},
 		appliedColumnSortDirections: function () {
 			/* Returns an array with the applied sort directions on the igPivotGrid's columns. The returned array contains objects with the following properties:
+			```
+			$(".selector").igPivotGrid("appliedColumnSortDirections");
+			```
 			memberNames: The names of the members in the tuple.
 			tupleIndex: The index of the tuple on the column axis in the original unsorted result.
 			sortDirection: The direction of the sort - ascending or descending.
@@ -3957,6 +3972,9 @@
 		},
 		appliedLevelSortDirections: function () {
 			/* Returns an array with the applied level sort direction items, which were used for the sorting of the header cells. The returned array contains objects with the following properties:
+			```
+			$(".selector").igPivotGrid("appliedLevelSortDirections");
+			```
 			levelUniqueName: Specifies the unique name of the level, which was sorted.
 			sortDirection: The direction of the header sort - ascending or descending.
 			returnType="array"
@@ -3968,6 +3986,9 @@
 			1. Remove custom CSS classes that were added.
 			2. Unwrap any wrapping elements such as scrolling divs and other containers.
 			3. Unbind all events that were bound.
+			```
+			$(".selector").igPivotGrid("destroy");
+			```
 			*/
 			var grid = this.grid();
 			if (grid) {

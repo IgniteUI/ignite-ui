@@ -981,7 +981,7 @@
 			/* changes the all locales into the widget element to the language specified in [options.language](ui.igpivotdataselector#options:language)
 			Note that this method is for rare scenarios, see [language](ui.igpivotdataselector#options:language) or [locale](ui.igpivotdataselector#options:locale) option setter
 			```
-				$(".selector").%%WidgetName%%("changeLocale");
+				$(".selector").igPivotDataSelector("changeLocale");
 			```
 			*/
 			this._super();
@@ -1663,6 +1663,9 @@
 		},
 		update: function () {
 			/* Updates the data source.
+			```
+			$(".selector").igPivotDataSelector("update");
+			```
 			*/
 			this._ds.update();
 		},
@@ -1671,6 +1674,9 @@
 				1. Remove custom CSS classes that were added.
 				2. Unwrap any wrapping elements such as scrolling divs and other containers.
 				3. Unbind all events that were bound.
+				```
+				$(".selector").igPivotDataSelector("destroy");
+				```
 			*/
 			this._clearDataSource();
 			this.element.removeClass(this.css.dataSelector);

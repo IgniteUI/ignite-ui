@@ -816,7 +816,10 @@
 		},
 		pivotGrid: function () {
 			/* Returns the igPivotGrid instance of the pivot view.
-				returnType="object"
+			```
+			var pivotGrid = $(".selector").igPivotView("pivotGrid");
+			```	
+			returnType="object"
 			*/
 			try {
 				return this.element.find(":ui-igPivotGrid").data(_igPivotGrid);
@@ -833,7 +836,10 @@
 		},
 		dataSelector: function () {
 			/* Returns the igPivotDataSelector instance of the pivot view.
-				returnType="object"
+			```
+			var dataSelector = $(".selector").igPivotView("dataSelector");
+			```	
+			returnType="object"
 			*/
 			try {
 				return this.element
@@ -854,7 +860,10 @@
 		},
 		splitter: function () {
 			/* Returns the igSplitter instance used to separate the pivot grid and the data selector.
-				returnType="object"
+			```
+			var splitter = $(".selector").igPivotView("splitter");
+			```	
+			returnType="object"
 			*/
 			try {
 				return this.element.find(":ui-igSplitter").data(_igSplitter);
@@ -874,6 +883,9 @@
 				1. Remove custom CSS classes that were added.
 				2. Unwrap any wrapping elements such as scrolling divs and other containers.
 				3. Unbind all events that were bound.
+				```
+				$(".selector").igPivotView("destroy");
+				```
 			*/
 			this.element.removeClass("ui-igpivotview");
 			try {
