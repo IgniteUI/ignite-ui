@@ -92,24 +92,124 @@
             //filterDropDownOverlay: "ui-igpivot-overlay"
         },
         options: {
-            /* type="string|number|null"
+			/* type="string|number|null"
+				```
+				//Initialize
+				$('.selector').igPivotDataSelector({
+					width : "300px"
+				});
+				
+				//Get
+				$(".selector").igPivotDataSelector("option", "width");
+				
+				//Set
+				$(".selector").igPivotDataSelector("option", "width", "300px");
+				```
 				string type="string" The widget width can be set in pixels (px) and percentage (%). The recommended width is 250px.
 				number type="number" The widget width can be set as a number.
 				null type="object" will stretch to fit data, if no other widths are defined.
 			*/
             width: 250,
-            /* type="string|number|null" This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row -  (if any), etc.  
+			/* type="string|number|null" This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row -  (if any), etc.
+				```
+				//Initialize
+				$('.selector').igPivotDataSelector({
+					height : "600px"
+				});
+				
+				//Get
+				$(".selector").igPivotDataSelector("option", "height");
+				
+				//Set
+				$(".selector").igPivotDataSelector("option", "height", "600px");
+				```
 				string type="string" The widget height can be set in pixels (px) and percentage (%).
 				number type="number" The widget height can be set as a number.
 				null type="object" will stretch vertically to fit data, if no other heights are defined.
 			*/
             height: null,
             /* type="object" An instance of $.ig.OlapXmlaDataSource or $.ig.OlapFlatDataSource.
-            */
+			```
+			//Initialize
+			$(".selector").igPivotDataSelector({
+				dataSource : ds
+			});
+			
+			//Get
+			var dataSource = $(".selector").igPivotDataSelector("option", "dataSource");
+			
+			//Set
+			$(".selector").igPivotDataSelector("option", "dataSource", ds);
+			```
+			*/
             dataSource: null,
             /* type="object" An object that will be used to create an instance of $.ig.OlapXmlaDataSource or $.ig.OlapFlatDataSource.
                 The provided value must contain an object with settings for one of the data source types - xmlaOptions or flatDataOptions.
-            */
+			```
+			//Initialize
+        $(".selector").igPivotDataSelector({
+            dataSourceOptions: {
+                flatDataOptions:
+                    {
+                        [{ "ProductCategory": "Clothing", "UnitPrice": 12.81, "SellerName": "Stanley Brooker", "Country": "Bulgaria", "City": "Plovdiv", "Date": "01/01/2012", "UnitsSold": 282 },
+                        { "ProductCategory": "Clothing", "UnitPrice": 49.57, "SellerName": "Elisa Longbottom", "Country": "US", "City": "New York", "Date": "01/05/2013", "UnitsSold": 296 },
+                        { "ProductCategory": "Bikes", "UnitPrice": 3.56, "SellerName": "Lydia Burson", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "01/06/2011", "UnitsSold": 68 },
+                        { "ProductCategory": "Accessories", "UnitPrice": 85.58, "SellerName": "David Haley", "Country": "UK", "City": "London", "Date": "04/07/2012", "UnitsSold": 293 },
+                        { "ProductCategory": "Components", "UnitPrice": 18.13, "SellerName": "John Smith", "Country": "Japan", "City": "Yokohama", "Date": "12/08/2012", "UnitsSold": 240 },
+                        { "ProductCategory": "Clothing", "UnitPrice": 68.33, "SellerName": "Larry Lieb", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "05/12/2011", "UnitsSold": 456 },
+                        { "ProductCategory": "Components", "UnitPrice": 16.05, "SellerName": "Walter Pang", "Country": "Bulgaria", "City": "Sofia", "Date": "02/19/2013", "UnitsSold": 492 }],
+                        metadata: {
+                            cube: {
+                                name: "Sales",
+                                caption: "Sales",
+                                measuresDimension: {
+                                    caption: "Measures",
+                                    measures: [ //for each measure, name and aggregator are required
+                                        { caption: "UnitsSold", name: "UnitsSold", aggregator: $.ig.OlapUtilities.prototype.sumAggregator('UnitsSold') }]
+                                },
+                                dimensions: [ // for each dimension name and hierarchies are required
+                                    {
+                                        caption: "Seller", name: "Seller", hierarchies: [{
+                                            caption: "Seller", name: "Seller", levels: [
+                                                {
+                                                    name: "AllSellers", caption: "All Sellers",
+                                                    memberProvider: function (item) { return "All Sellers"; }
+                                                },
+                                                {
+                                                    name: "SellerName", caption: "Seller",
+                                                    memberProvider: function (item) { return item.SellerName; }
+                                                }]
+                                        }]
+                                    },
+                                    {
+                                        caption: "Date", name: "Date", hierarchies: [
+                                            $.ig.OlapUtilities.prototype.getDateHierarchy(
+                                                "Date", // the source property name
+                                                ["year", "quarter", "month", "date"], // the date parts for which levels will be generated (optional)
+                                                "Dates", // The name for the hierarchy (optional)
+                                                "Date", // The caption for the hierarchy (optional)
+                                                ["Year", "Quarter", "Month", "Day"], // the captions for the levels (optional)
+                                                "AllPeriods") // the root level caption (optional)
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                // Preload hiearhies for the rows, columns, filters and measures
+                rows: "[Date].[Dates]",
+                columns: "[Seller].[Seller]",
+                measures: "[Measures].[UnitsSold]"
+            }
+        });
+        
+        //Get
+        $(".selector").igPivotDataSelector("option", "dataSourceOptions");
+        
+        //Set
+        $(".selector").igPivotDataSelector("option", "dataSourceOptions", dataOptions);
+			```
+			*/
             dataSourceOptions: {
                 /* type="object" Settings for creating an instance of $.ig.OlapXmlaDataSource.
                 */
@@ -296,10 +396,38 @@
                 columns: null
             },
             /* type="bool" Setting deferUpdate to true will not apply changes to the data source until the update method is called or the update layout button is clicked.
-            */
+			```
+			//Initialize
+			$(".selector").igPivotDataSelector({
+				deferUpdate : true
+			});
+			
+			//Get
+			var deferUpdate = $(".selector").igPivotDataSelector("option", "deferUpdate");
+			
+			//Set
+			$(".selector").igPivotDataSelector("option", "deferUpdate", true);
+			```
+			*/
             deferUpdate: false,
             /* type="object" Settings for the drag and drop functionality of the igPivotDataSelector.
-            */
+			```
+			//Initialize
+			$(".selector").igPivotDataSelector({
+				dragAndDropSettings : {
+					appendTo : $("element"),
+					containment : true,
+					zIndex : 10
+				}
+			});
+			
+			//Get
+			var dragAndDropSettings = $(".selector").igPivotDataSelector("option", "dragAndDropSettings");
+			
+			//Set
+			$(".selector").igPivotDataSelector("option", "dragAndDropSettings", settings );
+			```
+			*/
             dragAndDropSettings: {
                 /* type="parent|selector|element" Which element the draggable helper should be appended to while dragging.
                 */
@@ -316,18 +444,91 @@
             */
             dropDownParent: "body",
             /* type="bool" Disable the drag and drop for the rows drop area and the ability to use filtering and remove items from it.
-            */
+			```
+			//Initialize
+			$('.selector').igPivotDataSelector({
+				disableRowsDropArea : true
+			});
+			
+			//Get
+			var disableRowsDropArea = $(".selector").igPivotDataSelector("option", "disableRowsDropArea");
+			
+			//Set
+			$(".selector").igPivotDataSelector("option", "disableRowsDropArea", true);
+			```
+			*/
             disableRowsDropArea: false,
             /* type="bool" Disable the drag and drop for the columns drop area and the ability to use filtering and remove items from it.
-            */
+			```
+			//Initialize
+			$('.selector').igPivotDataSelector({
+				disableColumnsDropArea : true
+			});
+			
+			//Get
+			var disableColumnsDropArea = $(".selector").igPivotDataSelector("option", "disableColumnsDropArea");
+			
+			//Set
+			$(".selector").igPivotDataSelector("option", "disableColumnsDropArea", true);
+			```
+			*/
             disableColumnsDropArea: false,
             /* type="bool" Disable the drag and drop for the measures drop area and the ability to use filtering and remove items from it.
-            */
+			```
+			//Initialize
+			$('.selector').igPivotDataSelector({
+				disableMeasuresDropArea : true
+			});
+			
+			//Get
+			var disableMeasuresDropArea = $(".selector").igPivotDataSelector("option", "disableMeasuresDropArea");
+			
+			//Set
+			$(".selector").igPivotDataSelector("option", "disableMeasuresDropArea", true);
+			```
+			*/
             disableMeasuresDropArea: false,
             /* type="bool" Disable the drag and drop for the filters drop area and the ability to use filtering and remove items from it.
-            */
+			```
+			//Initialize
+			$('.selector').igPivotDataSelector({
+				disableFiltersDropArea : true
+			});
+			
+			//Get
+			var disableFiltersDropArea = $(".selector").igPivotDataSelector("option", "disableFiltersDropArea");
+			
+			//Set
+			$(".selector").igPivotDataSelector("option", "disableFiltersDropArea", true);
+			```
+			*/
             disableFiltersDropArea: false,
-            /* type="function" A function that will be called to determine if an item can be moved in or dropped on an area of the data selector.
+			/* type="function" A function that will be called to determine if an item can be moved in or dropped on an area of the data selector.
+				```
+				//Initialize
+				$(".selector").igPivotDataSelector({
+					customMoveValidation : function(location, itemType, uniqueName) {
+						// disable moving of any element to the columns
+						if (location == 'columns') {
+							return false;
+						}
+						// if the current item is a hierarchy containing the word "Seller" in its uniqueName, disable the move
+						if (itemType == 'Hierarchy'
+							&& uniqueName.indexOf("Seller") !== -1) {
+							return false;
+						}
+						
+						// in all other cases allow the move
+						return true;
+					}
+				});
+				
+				//Get
+				var customValidation = $(".selector").igPivotDataSelector("option", "customMoveValidation");
+				
+				//Set
+				$(".selector").igPivotDataSelector("option", "customMoveValidation", validationFunc);
+				```
                 paramType="string" The location where the item will be moved - igPivotGrid, igPivotDataSelector, filters, rows, columns or measures.
                 paramType="string" The type of the item - Hierarchy, Measure or MeasureList.
                 paramType="string" The unique name of the item.
@@ -337,11 +538,41 @@
         },
         events: {
             /* cancel="false" Fired after the data selector is rendered. Changing the data source instance will re-render the data selector.
-                eventArgument="evt" argType="event" jQuery event object.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectordataselectorrendered", function (evt, ui) {
+				//return reference to igPivotDataSelector
+				ui.owner;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				dataSelectorRendered: function(evt, ui) {...}
+				});
+				```
+				eventArgument="evt" argType="event" jQuery event object.
                 eventArgument="ui.owner" argType="object" Gets a reference to the data selector.
             */
             dataSelectorRendered: null,
-            /* cancel="false" Fired after the data source has initialized.
+			/* cancel="false" Fired after the data source has initialized.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectordatasourceinitialized", function (evt, ui) {
+				//return reference to the data source
+				ui.dataSource;
+				//return a bool idicating whether an error has occured during initialization
+				ui.error;
+				//return a reference to the root of the data source metatadata root item
+				ui.metadataTreeRoot;
+				//return reference to igPivotDataSelector
+				ui.owner;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				dataSourceInitialized: function(evt, ui) {...}
+				});
+				```
                 eventArgument="evt" argType="event" jQuery event object.
                 eventArgument="ui.owner" argType="object" Gets a reference to the data selector.
                 eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
@@ -349,7 +580,25 @@
                 eventArgument="ui.metadataTreeRoot" argType="object" Gets a reference to the root of the data source metatadata root item.
             */
             dataSourceInitialized: null,
-            /* cancel="false" Fired after the data source has updated.
+			/* cancel="false" Fired after the data source has updated.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectordatasourceupdated", function (evt, ui) {
+				//return reference to the data source
+				ui.dataSource;
+				//return a bool idicating whether an error has occured during initialization
+				ui.error;
+				//return a reference to result of the update operation
+				ui.result;
+				//return reference to igPivotDataSelector
+				ui.owner;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				dataSourceUpdated: function(evt, ui) {...}
+				});
+				```
                 eventArgument="evt" argType="event" jQuery event object.
                 eventArgument="ui.owner" argType="object" Gets a reference to the data selector.
                 eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
@@ -357,13 +606,47 @@
                 eventArgument="ui.result" argType="object" Gets the result of the update operation.
             */
             dataSourceUpdated: null,
-            /* cancel="false" Fired when the defer update checkbox changes.
+			/* cancel="false" Fired when the defer update checkbox changes.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectordeferupdatechanged", function (evt, ui) {
+				//return the value of the deferUpdate option
+				ui.deferUpdate;
+				//return reference to igPivotDataSelector
+				ui.owner;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				deferUpdateChanged: function(evt, ui) {...}
+				});
+				```
                 eventArgument="evt" argType="event" jQuery event object.
                 eventArgument="ui.owner" argType="object" Gets a reference to the data selector.
                 eventArgument="ui.deferUpdate" argType="bool" Gets the defer update value.
             */
             deferUpdateChanged: null,
-            /* cancel="true" Fired on drag start. Return false to cancel the drag.
+			/* cancel="true" Fired on drag start. Return false to cancel the drag.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectordragstart", function (evt, ui) {
+				//return a reference to the data
+				ui.metadata;
+				//return a reference to the helper
+				ui.helper;
+				//return a reference to the offset
+				ui.offset;
+				//return a reference to the original position of the draggable element
+				ui.originalPosition;
+				//return a reference to the current position of the draggable element
+				ui.position;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				dragStart: function(evt, ui) {...}
+				});
+				```
 				eventArgument="ui.metadata" argType="object" Gets a reference to the data.
 				eventArgument="ui.helper" argType="jquery" Gets a reference to the helper.
 				eventArgument="ui.offset" argType="object" Gets a reference to the offset.
@@ -371,7 +654,25 @@
 				eventArgument="ui.position" argType="object" Gets a reference to the current position of the draggable element.
             */
             dragStart: null,
-            /* cancel="true" Fired on drag. Return false to cancel the dragging.
+			/* cancel="true" Fired on drag. Return false to cancel the dragging.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectordrag", function (evt, ui) {
+				//return a reference to the helper
+				ui.helper;
+				//return a reference to the offset
+				ui.offset;
+				//return a reference to the original position of the draggable element
+				ui.originalPosition;
+				//return a reference to the current position of the draggable element
+				ui.position;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				drag: function(evt, ui) {...}
+				});
+				```
                 eventArgument="evt" argType="event" jQuery event object.
 				eventArgument="ui.metadata" argType="object" Gets a reference to the data.
 				eventArgument="ui.helper" argType="jquery" Gets a reference to the helper.
@@ -380,7 +681,25 @@
 				eventArgument="ui.position" argType="object" Gets a reference to the current position of the draggable element.
             */
             drag: null,
-            /* cancel="false" Fired on drag stop.
+			/* cancel="false" Fired on drag stop.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectordragstop", function (evt, ui) {
+				//return a reference to the helper
+				ui.helper;
+				//return a reference to the offset
+				ui.offset;
+				//return a reference to the original position of the draggable element
+				ui.originalPosition;
+				//return a reference to the current position of the draggable element
+				ui.position;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				dragStop: function(evt, ui) {...}
+				});
+				```
                 eventArgument="evt" argType="event" jQuery event object.
 				eventArgument="ui.helper" argType="jquery" Gets a reference to the helper.
 				eventArgument="ui.offset" argType="object" Gets a reference to the offset.
@@ -388,7 +707,31 @@
 				eventArgument="ui.position" argType="object" Gets a reference to the current position of the draggable element.
             */
             dragStop: null,
-            /* cancel="true" Fired before a metadata item drop. Return false to cancel the drop.
+			/* cancel="true" Fired before a metadata item drop. Return false to cancel the drop.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectormetadatadropping", function (evt, ui) {
+				//return a reference to the dragged element
+				ui.draggedElement;
+				//return a reference to the drop target
+				ui.targetElement;
+				//return a reference to the data
+				ui.metadata;
+				//return the index at which the metadata is inserted
+				ui.metadataIndex;
+				//return a reference to the helper
+				ui.helper;
+				//return a reference to the offset
+				ui.offset;
+				//return a reference to the current position of the draggable element
+				ui.position;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				metadataDropping: function(evt, ui) {...}
+				});
+				```
                 eventArgument="evt" argType="event" jQuery event object.
                 eventArgument="ui.targetElement" argType="jquery" A reference to the drop target.
                 eventArgument="ui.draggedElement" argType="jquery" A reference to the dragged element.
@@ -399,7 +742,31 @@
 				eventArgument="ui.position" argType="object" Gets a reference to the current position of the draggable element.
             */
             metadataDropping: null,
-            /* cancel="false" Fired after a metadata item drop.
+			/* cancel="false" Fired after a metadata item drop.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectormetadatadropped", function (evt, ui) {
+				//return a reference to the dragged element
+				ui.draggedElement;
+				//return a reference to the drop target
+				ui.targetElement;
+				//return a reference to the data
+				ui.metadata;
+				//return the index at which the metadata is inserted
+				ui.metadataIndex;
+				//return a reference to the helper
+				ui.helper;
+				//return a reference to the offset
+				ui.offset;
+				//return a reference to the current position of the draggable element
+				ui.position;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				metadataDropped: function(evt, ui) {...}
+				});
+				```
                 eventArgument="evt" argType="event" jQuery event object.
                 eventArgument="ui.targetElement" argType="jquery" A reference to the drop target.
                 eventArgument="ui.draggedElement" argType="jquery" A reference to the dragged element.
@@ -410,48 +777,156 @@
 				eventArgument="ui.position" argType="object" Gets a reference to the current position of the draggable element.
             */
             metadataDropped: null,
-            /* cancel="true" Fired before a metadata item is removed when the user clicks the close icon. Return false to cancel the removing.
+			/* cancel="true" Fired before a metadata item is removed when the user clicks the close icon. Return false to cancel the removing.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectormetadataremoving", function (evt, ui) {
+				//return a reference to the drop target
+				ui.targetElement;
+				//return a reference to the data
+				ui.metadata;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				metadataRemoving: function(evt, ui) {...}
+				})
+				```
                 eventArgument="evt" argType="event" jQuery event object.
                 eventArgument="ui.targetElement" argType="jquery" A reference to the dragged element.
                 eventArgument="ui.metadata" argType="object" Gets a reference to the data.
             */
             metadataRemoving: null,
-            /* cancel="false" Fired after a metadata item is removed when the user clicks the close icon.
+			/* cancel="false" Fired after a metadata item is removed when the user clicks the close icon.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectormetadataremoved", function (evt, ui) {
+				//return a reference to the data
+				ui.metadata;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				metadataRemoved: function(evt, ui) {...}
+				});
+				```
                 eventArgument="evt" argType="event" jQuery event object.
                 eventArgument="ui.metadata" argType="object" Gets a reference to the data.
             */
             metadataRemoved: null,
-            /* cancel="true" Fired before the filter members drop down opens. Return false to cancel the opening.
+			/* cancel="true" Fired before the filter members drop down opens. Return false to cancel the opening.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectorfilterdropdownopening", function (evt, ui) {
+				//return a reference to the hierarchy
+				ui.hierarchy;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				filterDropDownOpening: function(evt, ui) {...}
+				});
+				```
                 eventArgument="evt" argType="event" jQuery event object.
                 eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
             */
             filterDropDownOpening: null,
-            /* cancel="false" Fired after the filter members drop down opens.
+			/* cancel="false" Fired after the filter members drop down opens.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectorfilterdropdownopened", function (evt, ui) {
+				//return a reference to the drop down
+				ui.dropDownElement;
+				//return a reference to the hierarchy
+				ui.hierarchy;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				filterDropDownOpened: function(evt, ui) {...}
+				});
+				```
                 eventArgument="evt" argType="event" jQuery event object.
                 eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
                 eventArgument="ui.dropDownElement" argType="jquery" A reference to the drop down.
             */
             filterDropDownOpened: null,
-            /* cancel="false" Fired after the filter members are loaded.
+			/* cancel="false" Fired after the filter members are loaded.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectorfiltermembersloaded", function (evt, ui) {
+				//return the collection with the root filter members
+				ui.parent;
+				//return the collection with the newly loaded filter members
+				ui.rootFilterMembers;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				filterMembersLoaded: function(evt, ui) {...}
+				});
+				```
                 eventArgument="evt" argType="event" jQuery event object.
                 eventArgument="ui.parent" argType="jquery" Gets the parent node or the igTree instance in the initial load.
                 eventArgument="ui.rootFilterMembers" argType="array" A collection with the root filter members @Deprecated@.
                 eventArgument="ui.filterMembers" argType="array" A collection with the newly loaded filter members.
             */
             filterMembersLoaded: null,
-            /* cancel="true" Fired after the OK button in the filter members drop down is clicked. Return false to cancel the applying of the filters.
+			/* cancel="true" Fired after the OK button in the filter members drop down is clicked. Return false to cancel the applying of the filters.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectorfilterdropdownok", function (evt, ui) {
+				//return a reference to the drop down
+				ui.dropDownElement;
+				//return the collection with the selected filter members. If all filter members are selected, the collection will be empty.
+				ui.filterMembers;
+				//return a reference to the hierarchy
+				ui.hierarchy;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				filterDropDownOk: function(evt, ui) {...}
+				});
+				```
                 eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
                 eventArgument="ui.filterMembers" argType="array" A collection with the selected filter members. If all filter members are selected the collection will be empty.
                 eventArgument="ui.dropDownElement" argType="jquery" A reference to the drop down.
             */
             filterDropDownOk: null,
-            /* cancel="true" Fired before the filter members drop down closes. Return false to cancel the closing.
+			/* cancel="true" Fired before the filter members drop down closes. Return false to cancel the closing.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectorfilterdropdownclosing", function (evt, ui) {
+				//return a reference to the drop down
+				ui.dropDownElement;
+				//return a reference to the hierarchy
+				ui.hierarchy;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				filterDropDownClosing: function(evt, ui) {...}
+				});
+				```
                 eventArgument="evt" argType="event" jQuery event object.
                 eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
                 eventArgument="ui.dropDownElement" argType="jquery" A reference to the drop down.
             */
             filterDropDownClosing: null,
-            /* cancel="false" Fired after the filter members drop down closes.
+			/* cancel="false" Fired after the filter members drop down closes.
+				```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectorfilterdropdownclosed", function (evt, ui) {
+				//return a reference to the hierarchy
+				ui.hierarchy;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				filterDropDownClosed: function(evt, ui) {...}
+				});
+				```
                 eventArgument="evt" argType="event" jQuery event object.
                 eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
             */

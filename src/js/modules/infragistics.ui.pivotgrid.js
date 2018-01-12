@@ -130,22 +130,122 @@
 		},
 		options: {
 			/* type="string|number|null"
+			```
+			//Initialize
+			$('.selector').igPivotGrid({
+				width : "300px"
+			});
+				
+			//Get
+			$(".selector").igPivotGrid("option", "width");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "width", "300px");
+			```
 			string The widget width can be set in pixels (px) and percentage (%).
 			number The widget width can be set as a number
 			null type="object" Will stretch to fit the data, if no other widths are defined.
 			*/
 			width: null,
 			/* type="string|number|null" This is the total height of the grid.
+			```
+			//Initialize
+			$('.selector').igPivotGrid({
+            	height : "600px"
+      		});
+        
+			//Get
+			$(".selector").igPivotGrid("option", "height");
+				
+			//Set
+			$(".selector").igPivotGrid("option", "height", "600px");
+			```
 			string The widget height can be set in pixels (px) and percentage (%).
 			number The widget height can be set as a number
 			null type="object" Will stretch vertically to fit data, if no other heights are defined
 			*/
 			height: null,
-			/* type="object" An instance of $.ig.OlapXmlaDataSource or $.ig.OlapFlatDataSource.
+			/* type="object" 
+			```
+			//Initialize
+			$(".selector").igPivotGrid({
+            	dataSource : ds
+        	});
+        
+			//Get
+			var dataSource = $(".selector").igPivotGrid("option", "dataSource");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "dataSource", ds);
+			```
 			*/
 			dataSource: null,
 			/* type="object" An object that will be used to create an instance of $.ig.OlapXmlaDataSource or $.ig.OlapFlatDataSource.
 			The provided value must contain an object with settings for one of the data source types - xmlaOptions or flatDataOptions.
+			```
+			$("#pivotGrid").igPivotGrid({
+				dataSourceOptions: {
+					flatDataOptions:
+						{
+							dataSource:
+							[{ "ProductCategory": "Clothing", "UnitPrice": 12.81, "SellerName": "Stanley Brooker", "Country": "Bulgaria", "City": "Plovdiv", "Date": "01/01/2012", "UnitsSold": 282 },
+							{ "ProductCategory": "Clothing", "UnitPrice": 49.57, "SellerName": "Elisa Longbottom", "Country": "US", "City": "New York", "Date": "01/05/2013", "UnitsSold": 296 },
+							{ "ProductCategory": "Bikes", "UnitPrice": 3.56, "SellerName": "Lydia Burson", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "01/06/2011", "UnitsSold": 68 },
+							{ "ProductCategory": "Accessories", "UnitPrice": 85.58, "SellerName": "David Haley", "Country": "UK", "City": "London", "Date": "04/07/2012", "UnitsSold": 293 },
+							{ "ProductCategory": "Components", "UnitPrice": 18.13, "SellerName": "John Smith", "Country": "Japan", "City": "Yokohama", "Date": "12/08/2012", "UnitsSold": 240 },
+							{ "ProductCategory": "Clothing", "UnitPrice": 68.33, "SellerName": "Larry Lieb", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "05/12/2011", "UnitsSold": 456 },
+							{ "ProductCategory": "Components", "UnitPrice": 16.05, "SellerName": "Walter Pang", "Country": "Bulgaria", "City": "Sofia", "Date": "02/19/2013", "UnitsSold": 492 }],
+							metadata: {
+								cube: {
+									name: "Sales",
+									caption: "Sales",
+									measuresDimension: {
+										caption: "Measures",
+										measures: [ //for each measure, name and aggregator are required
+											{ caption: "UnitsSold", name: "UnitsSold", aggregator: $.ig.OlapUtilities.prototype.sumAggregator('UnitsSold') }]
+									},
+									dimensions: [ // for each dimension name and hierarchies are required
+										{
+											caption: "Seller", name: "Seller", hierarchies: [{
+												caption: "Seller", name: "Seller", levels: [
+													{
+														name: "AllSellers", caption: "All Sellers",
+														memberProvider: function (item) { return "All Sellers"; }
+													},
+													{
+														name: "SellerName", caption: "Seller",
+														memberProvider: function (item) { return item.SellerName; }
+													}]
+											}]
+										},
+										{
+											caption: "Date", name: "Date", hierarchies: [
+												$.ig.OlapUtilities.prototype.getDateHierarchy(
+													"Date", // the source property name
+													["year", "quarter", "month", "date"], // the date parts for which levels will be generated (optional)
+													"Dates", // The name for the hierarchy (optional)
+													"Date", // The caption for the hierarchy (optional)
+													["Year", "Quarter", "Month", "Day"], // the captions for the levels (optional)
+													"AllPeriods") // the root level caption (optional)
+											]
+										}
+									]
+								}
+							}
+						},
+					// Preload hiearhies for the rows, columns, filters and measures
+					rows: "[Date].[Dates]",
+					columns: "[Seller].[Seller]",
+					measures: "[Measures].[UnitsSold]"
+				}
+			});
+			
+			//Get
+			$(".selector").igPivotGrid("option", "dataSourceOptions");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "dataSourceOptions", dataOptions);
+			```
 			*/
 			dataSourceOptions: {
 				/* type="object" Settings for creating an instance of $.ig.OlapXmlaDataSource.
@@ -333,22 +433,82 @@
 				columns: null
 			},
 			/* type="bool" Setting deferUpdate to true will not apply changes to the data source until the updateGrid method is called.
+			```
+			//Initialize
+			$(".selector").igPivotGrid({
+				deferUpdate : true
+			});
+			
+			//Get
+			var deferUpdate = $(".selector").igPivotGrid("option", "deferUpdate");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "deferUpdate", true);
+			```
 			*/
 			deferUpdate: false,
 			/* type="bool" A boolean value indicating whether a parent in the columns is in front of its children.
 			If set to true, the query set sorts members in a level in their natural order - child members immediately follow their parent members.
 			If set to false the query set sorts the members in a level using a post-natural order. In other words, child members precede their parents.
+			```
+			//Initialize
+			$('.selector').igPivotGrid({
+				isParentInFrontForColumns : true
+			});
+			
+			//Get
+			var isParentInFrontForColumns = $(".selector").igPivotGrid("option", "isParentInFrontForColumns");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "isParentInFrontForColumns", true);
+			```
 			*/
 			isParentInFrontForColumns: false,
 			/* type="bool" A boolean value indicating whether a parent in the rows is in front of its children.
 			If set to true, the query set sorts members in a level in their natural order - child members immediately follow their parent members.
 			If set to false the query set sorts the members in a level using a post-natural order. In other words, child members precede their parents.
+			```
+			//Initialize
+			$('.selector').igPivotGrid({
+				isParentInFrontForRows : true
+			});
+			
+			//Get
+			var isParentInFrontForRows = $(".selector").igPivotGrid("option", "isParentInFrontForRows");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "isParentInFrontForRows", true);
+			```
 			*/
 			isParentInFrontForRows: true,
 			/* type="bool" A boolean value indicating whether the column headers should be arranged for compact header layout i.e. each hierarchy is in a single row.
+			```
+			//Initialize
+			$(".selector").igPivotGrid({
+				compactColumnHeaders : true
+			});
+			
+			//Get
+			var compactColumnHeaders = $(".selector").igPivotGrid("option", "compactColumnHeaders");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "compactColumnHeaders", true);
+			```
 			*/
 			compactColumnHeaders: false,
 			/* type="bool" A boolean value indicating whether the row headers should be arranged for compact header layout i.e. each hierarchy is in a single column.
+			```
+			//Initialize
+			$(".selector").igPivotGrid({
+				compactRowHeaders : true
+			});
+			
+			//Get
+			var compactRowHeaders = $(".selector").igPivotGrid("option", "compactRowHeaders");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "compactRowHeaders", true);
+			```
 			*/
 			compactRowHeaders: true,
 			/* type="standard|superCompact|tree" A value indicating whether the layout that row headers should be arranged.
@@ -358,9 +518,33 @@
 			*/
 			rowHeadersLayout: null,
 			/* type="number" The indentation for every level column when the compactColumnHeaders is set to true.
+			```
+			//Initialize
+			$(".selector").igPivotGrid({
+				compactColumnHeaderIndentation : 20
+			});
+			
+			//Get
+			var indentation = $(".selector").igPivotGrid("option", "compactColumnHeaderIndentation");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "compactColumnHeaderIndentation", 20);
+			```
 			*/
 			compactColumnHeaderIndentation: 30, // default indentation for every level when columns are rendered in a "tree"-view structure in a compact way
 			/* type="number" The indentation for every level row when the rowHeadersLayout is set to 'superCompact'.
+			```
+			//Initialize
+			$(".selector").igPivotGrid({
+				compactRowHeaderIndentation : 20
+			});
+			
+			//Get
+			var indentation = $(".selector").igPivotGrid("option", "compactRowHeaderIndentation");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "compactRowHeaderIndentation", 20);
+			```
 			*/
 			compactRowHeaderIndentation: 20, // default indentation for every level when rows are rendered in a "tree"-view structure in a compact way
 			/* type="number" Use it when you set rowHeadersLayout to "tree". This property will set a margin between the level's caption and the next level's (underlined text) caption.
@@ -370,21 +554,96 @@
 			*/
 			treeRowHeaderIndentation: 10,
 			/* type="number" Specifies the width of the row headers.
+			```
+			//Initialize
+			$(".selector").igPivotGrid({
+				defaultRowHeaderWidth : 180
+			});
+			
+			//Get
+			var defaultRowHeaderWidth = $(".selector").igPivotGrid("option", "defaultRowHeaderWidth");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "defaultRowHeaderWidth", 180);
+			```
 			*/
 			defaultRowHeaderWidth: 200,
 			/* type="bool" Enables sorting of the value cells in columns.
+			```
+			//Initialize
+			$(".selector").igPivotGrid({
+				allowSorting : true
+			});
+			
+			//Get
+			var allowSorting = $(".selector").igPivotGrid("option", "allowSorting");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "allowSorting", true);
+			```
 			*/
 			allowSorting: false,
 			/* type="ascending|descending" Specifies the default sort direction for the rows.
+			```
+			//Initialize
+			$('.selector').igPivotGrid({
+				firstSortDirection : "descending"
+			});
+			
+			//Get
+			var firstSortDirection = $(".selector").igPivotGrid("option", "firstSortDirection");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "firstSortDirection", "descending");
+			```
 			*/
 			firstSortDirection: "ascending",
 			/* type="bool" Enables sorting of the header cells in rows.
+			```
+			//Initialize
+			$(".selector").igPivotGrid({
+				allowHeaderRowsSorting : true
+			});
+			
+			//Get
+			var allowHeaderRowsSorting = $(".selector").igPivotGrid("option", "allowHeaderRowsSorting");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "allowHeaderRowsSorting", true);
+			```
 			*/
 			allowHeaderRowsSorting: false,
 			/* type="bool" Enables sorting of the header cells in columns.
+			```
+			//Initialize
+			$(".selector").igPivotGrid({
+				allowHeaderColumnsSorting : true
+			});
+			
+			//Get
+			var allowHeaderColumnsSorting = $(".selector").igPivotGrid("option", "allowHeaderColumnsSorting");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "allowHeaderColumnsSorting", true);
+			```
 			*/
 			allowHeaderColumnsSorting: false,
 			/* type="array" An array of level sort direction items, which predefine the sorted header cells.
+			```
+			//Initialize
+			$('.selector').igPivotGrid({
+				levelSortDirections : [
+						{ levelUniqueName: "[Date].[Dates].[year]", sortDirection: "descending" },
+						{ levelUniqueName: "[Product].[Product].[ProductCategory]" }
+					]
+			});
+			
+			//Get
+			var levelSortDirections = $(".selector").igPivotGrid("option", "levelSortDirections");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "levelSortDirections", array);
+			```
 			*/
 			levelSortDirections: [{
 				/* type="string" Specifies the unique name of the level, which will be sorted.
@@ -407,9 +666,38 @@
 			*/
 			defaultLevelSortBehavior: "alphabetical",
 			/* type="ascending|descending" Specifies the default sort direction for the levels if no sort direction is specified in an item from the levelSortDirections option.
+			```
+			//Initialize
+			$('.selector').igPivotGrid({
+				firstLevelSortDirection : "descending"
+			});
+			
+			//Get
+			var firstLevelSortDirection = $(".selector").igPivotGrid("option", "firstLevelSortDirection");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "firstLevelSortDirection", "descending");
+			```
 			*/
 			firstLevelSortDirection: "ascending",
 			/* type="object" Options specific to the igGrid that will render the pivot grid view.
+			```
+			//Initialize
+			$(".selector").igPivotGrid({
+				gridOptions : {
+					alternateRowStyles: true,
+					caption: "My pivot grid",
+					defaultColumnWidth: 150,
+					enableHoverStyles: true
+				}
+			});
+			
+			//Get
+			var gridOptions = $(".selector").igPivotGrid("option", "gridOptions");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "gridOptions", options );
+			```
 			*/
 			gridOptions: {
 				/* type="string|number" Default column width that will be set for all columns.
@@ -418,15 +706,61 @@
 				*/
 				defaultColumnWidth: null,
 				/* type="bool" Headers will be fixed if this option is set to true, and only the grid data will be scrollable.
+				```
+				//Initialize
+				$('.selector').igPivotGrid({
+					fixedHeaders : true
+				});
+				
+				//Get
+				var fixedHeaders = $(".selector").igPivotGrid("option", "fixedHeaders");
+				
+				//Set
+				$(".selector").igPivotGrid("option", "fixedHeaders", true);
+				```
 				*/
 				fixedHeaders: true,
 				/* type="string" Caption text that will be shown above the pivot grid header.
 				*/
 				caption: null,
 				/* type="object" A list of grid features definitions. The supported features are Resizing and Tooltips. Each feature goes with its separate options that are documented for the feature accordingly.
+				```
+				//Initialize
+				$(".selector").igPivotGrid({
+					gridOptions : {
+						alternateRowStyles: true,
+						caption: "My pivot grid",
+						defaultColumnWidth: 150,
+						enableHoverStyles: true,
+						features: [
+							{
+							name: "Tooltips",
+							visibility: "always"
+							},
+							{
+							name: "Resizing",
+							deferredResizing: false,
+							allowDoubleClickToResize: true
+							}
+						]
+					}
+				});
+				```
 				*/
 				features: [],
 				/* type="number" Initial tabIndex attribute that will be set on the container element.
+				```
+				//Initialize
+				$('.selector').igPivotGrid({
+					tabIndex : 1
+				});
+				
+				//Get
+				var tabIndex = $(".selector").igPivotGrid("option", "tabIndex");
+				
+				//Set
+				$(".selector").igPivotGrid("option", "tabIndex", 1);
+				```
 				*/
 				tabIndex: 0,
 				/* type="bool" Enables/disables rendering of alternating row styles (odd and even rows receive different styling). Note that if a custom jQuery template is set, this has no effect and CSS for the row should be adjusted manually in the template contents.
@@ -437,6 +771,22 @@
 				enableHoverStyles: false
 			},
 			/* type="object" Settings for the drag and drop functionality of the igPivotGrid.
+			```
+			//Initialize
+			$(".selector").igPivotGrid({
+				dragAndDropSettings : {
+					appendTo : $("element"),
+					containment : true,
+					zIndex : 10
+				}
+			});
+			
+			//Get
+			var dragAndDropSettings = $(".selector").igPivotGrid("option", "dragAndDropSettings");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "dragAndDropSettings", settings )
+			```
 			*/
 			dragAndDropSettings: {
 				/* type="parent|selector|element" Which element the draggable helper should be appended to while dragging. */
@@ -453,30 +803,151 @@
 			*/
 			dropDownParent: "body",
 			/* type="bool" Disable the drag and drop for the rows drop area and the ability to use filtering and remove items from it.
+			```
+			//Initialize
+			$('.selector').igPivotGrid({
+				disableRowsDropArea : true
+			});
+			
+			//Get
+			var disableRowsDropArea = $(".selector").igPivotGrid("option", "disableRowsDropArea");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "disableRowsDropArea", true);
+			```
 			*/
 			disableRowsDropArea: false,
 			/* type="bool" Disable the drag and drop for the columns drop area and the ability to use filtering and remove items from it.
+			```
+			//Initialize
+			$('.selector').igPivotGrid({
+				disableColumnsDropArea : true
+			});
+			
+			//Get
+			var disableColumnsDropArea = $(".selector").igPivotGrid("option", "disableColumnsDropArea");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "disableColumnsDropArea", true);
+			```
 			*/
 			disableColumnsDropArea: false,
 			/* type="bool" Disable the drag and drop for the measures drop area and the ability to use filtering and remove items from it.
+			```
+			//Initialize
+			$('.selector').igPivotGrid({
+				disableMeasuresDropArea : true
+			});
+			
+			//Get
+			var disableMeasuresDropArea = $(".selector").igPivotGrid("option", "disableMeasuresDropArea");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "disableMeasuresDropArea", true);
+			```
 			*/
 			disableMeasuresDropArea: false,
 			/* type="bool" Disable the drag and drop for the filters drop area and the ability to use filtering and remove items from it.
+			```
+			//Initialize
+			$('.selector').igPivotGrid({
+				disableFiltersDropArea : true
+			});
+			
+			//Get
+			var disableFiltersDropArea = $(".selector").igPivotGrid("option", "disableFiltersDropArea");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "disableFiltersDropArea", true);
+			```
 			*/
 			disableFiltersDropArea: false,
 			/* type="bool" Hide the rows drop area.
+			```
+			//Initialize
+			$('.selector').igPivotGrid({
+				hideRowsDropArea : true
+			});
+			
+			//Get
+			var hideRowsDropArea = $(".selector").igPivotGrid("option", "hideRowsDropArea");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "hideRowsDropArea", true);
+			```
 			*/
 			hideRowsDropArea: false,
 			/* type="bool" Hide the columns drop area.
+			```
+			//Initialize
+			$('.selector').igPivotGrid({
+				hideColumnsDropArea : true
+			});
+			
+			//Get
+			var hideColumnsDropArea = $(".selector").igPivotGrid("option", "hideColumnsDropArea");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "hideColumnsDropArea", true);
+			```
 			*/
 			hideColumnsDropArea: false,
 			/* type="bool" Hide the measures drop area.
+			```
+			//Initialize
+			$('.selector').igPivotGrid({
+				hideMeasuresDropArea : true
+			});
+			
+			//Get
+			var hideMeasuresDropArea = $(".selector").igPivotGrid("option", "hideMeasuresDropArea");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "hideMeasuresDropArea", true);
+			```
 			*/
 			hideMeasuresDropArea: false,
 			/* type="bool" Hide the filters drop area.
+			```
+			//Initialize
+			$('.selector').igPivotGrid({
+				hideFiltersDropArea : true
+			});
+			
+			//Get
+			var hideFiltersDropArea = $(".selector").igPivotGrid("option", "hideFiltersDropArea");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "hideFiltersDropArea", true);
+			```
 			*/
 			hideFiltersDropArea: false,
 			/* type="function" A function that will be called to determine if an item can be moved in or dropped on an area of the pivot grid.
+			```
+			//Initialize
+			$(".selector").igPivotGrid({
+				customMoveValidation : function(location, itemType, uniqueName) {
+					// disable moving of any element to the columns
+					if (location == 'columns') {
+						return false;
+					}
+					// if the current item is a hierarchy containing the word "Seller" in its uniqueName, disable the move
+					if (itemType == 'Hierarchy'
+						&& uniqueName.indexOf("Seller") !== -1) {
+						return false;
+					}
+					
+					// in all other cases allow the move
+					return true;
+				}
+			});
+			
+			//Get
+			var customValidation = $(".selector").igPivotGrid("option", "customMoveValidation");
+			
+			//Set
+			$(".selector").igPivotGrid("option", "customMoveValidation", validationFunc);
+			```
 			paramType="string" The location where the item will be moved - igPivotGrid, igPivotDataSelector, filters, rows, columns or measures.
 			paramType="string" The type of the item - Hierarchy, Measure or MeasureList.
 			paramType="string" The unique name of the item.
@@ -486,6 +957,24 @@
 		},
 		events: {
 			/* cancel="false" Fired after the data source has initialized.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectordatasourceinitialized", function (evt, ui) {
+				//return reference to the data source
+				ui.dataSource;
+				//return a bool idicating whether an error has occured during initialization
+				ui.error;
+				//return a reference to the root of the data source metatadata root item
+				ui.metadataTreeRoot;
+				//return reference to igPivotDataSelector
+				ui.owner;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				dataSourceInitialized: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
 			eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
@@ -494,6 +983,24 @@
 			*/
 			dataSourceInitialized: null,
 			/* cancel="false" Fired after the data source has updated.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotdataselectordatasourceupdated", function (evt, ui) {
+				//return reference to the data source
+				ui.dataSource;
+				//return a bool idicating whether an error has occured during initialization
+				ui.error;
+				//return a reference to result of the update operation
+				ui.result;
+				//return reference to igPivotDataSelector
+				ui.owner;
+				});
+				
+				//Initialize
+				$(".selector").igPivotDataSelector({
+				dataSourceUpdated: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
 			eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
@@ -502,6 +1009,22 @@
 			*/
 			dataSourceUpdated: null,
 			/* cancel="false" Event fired after the headers have been rendered.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridpivotgridheadersrendered", function (evt, ui) {
+				//return a reference to the igGrid widget, which holds the headers
+				ui.grid;
+				//return a reference to the headers table DOM element
+				ui.table;
+				//return a reference to the igPivotGrid
+				ui.owner;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				pivotGridHeadersRendered: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
 			eventArgument="ui.grid" argType="object" Gets a reference to the igGrid widget, which holds the headers.
@@ -509,12 +1032,46 @@
 			*/
 			pivotGridHeadersRendered: null,
 			/* cancel="false" Event fired after the whole grid widget has been rendered (including headers, footers, etc.).
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridpivotgridrendered", function (evt, ui) {
+				//return a reference to the igGrid widget, which holds the headers
+				ui.grid;
+				//return a reference to the igPivotGrid
+				ui.owner;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				pivotGridRendered: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
 			eventArgument="ui.grid" argType="object" Gets reference to the igGrid widget, which represents the data.
 			*/
 			pivotGridRendered: null,
 			/* cancel="true" Fired before the expand of the tuple member. Return false to cancel the expanding.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridtuplememberexpanding", function (evt, ui) {
+				//return the name of axis, which holds the member and the tuple
+				ui.axisName;
+				//return a reference to the data source
+				ui.dataSource;
+				//return the index of the member in the tuple
+				ui.memberIndex;
+				//return the index of the tuple in the axis
+				ui.tupleIndex;
+				//return a reference to the igPivotGrid
+				ui.owner;
+				});
+    
+				//Initialize
+				$(".selector").igPivotGrid({
+				tupleMemberExpanding: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
 			eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
@@ -524,6 +1081,26 @@
 			*/
 			tupleMemberExpanding: null,
 			/* cancel="false" Fired after the expand of the tuple member.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridtuplememberexpanded", function (evt, ui) {
+				//return the name of axis, which holds the member and the tuple
+				ui.axisName;
+				//return a reference to the data source
+				ui.dataSource;
+				//return the index of the member in the tuple
+				ui.memberIndex;
+				//return the index of the tuple in the axis
+				ui.tupleIndex;
+				//return a reference to the igPivotGrid
+				ui.owner;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				tupleMemberExpanded: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
 			eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
@@ -533,6 +1110,26 @@
 			*/
 			tupleMemberExpanded: null,
 			/* cancel="true" Fired before the collapse of the tuple member. Return false to cancel the collapsing.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridtuplemembercollapsing", function (evt, ui) {
+				//return the name of axis, which holds the member and the tuple
+				ui.axisName;
+				//return a reference to the data source
+				ui.dataSource;
+				//return the index of the member in the tuple
+				ui.memberIndex;
+				//return the index of the tuple in the axis
+				ui.tupleIndex;
+				//return a reference to the igPivotGrid
+				ui.owner;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				tupleMemberCollapsing: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
 			eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
@@ -542,6 +1139,26 @@
 			*/
 			tupleMemberCollapsing: null,
 			/* cancel="false" Fired after the collapse of the tuple member.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridtuplemembercollapsed", function (evt, ui) {
+				//return the name of axis, which holds the member and the tuple
+				ui.axisName;
+				//return a reference to the data source
+				ui.dataSource;
+				//return the index of the member in the tuple
+				ui.memberIndex;
+				//return the index of the tuple in the axis
+				ui.tupleIndex;
+				//return a reference to the igPivotGrid
+				ui.owner;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				tupleMemberCollapsed: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
 			eventArgument="ui.dataSource" argType="object" Gets a reference to the data source.
@@ -551,12 +1168,42 @@
 			*/
 			tupleMemberCollapsed: null,
 			/* cancel="true" Fired before the sorting of the columns. Return false to cancel the sorting.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridsorting", function (evt, ui) {
+				//return an array of the tuple indices and sort directions that were passed to the table view
+				ui.sortDirections;
+				//return a reference to the igPivotGrid
+				ui.owner;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				sorting: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
 			eventArgument="ui.sortDirections" argType="array" Gets an array of the tuple indices and sort directions that will be used.
 			*/
 			sorting: null,
 			/* cancel="false" Fired after the sorting of the columns.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridsorted", function (evt, ui) {
+				//return an array of the tuple indices and sort directions that were actually applied to the table view
+				ui.appliedSortDirections;
+				//return an array of the tuple indices and sort directions that were passed to the table view
+				ui.sortDirections;
+				//return a reference to the igPivotGrid
+				ui.owner;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				sorted: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
 			eventArgument="ui.sortDirections" argType="array" Gets an array of the tuple indices and sort directions that were passed to the table view.
@@ -564,12 +1211,42 @@
 			*/
 			sorted: null,
 			/* cancel="true" Fired before the sorting of the headers. Return false to cancel the sorting.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridheaderssorting", function (evt, ui) {
+				//return an array of the level names and sort directions that were used
+				ui.levelSortDirections;
+				//return the igPivotGrid
+				ui.owner;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				headersSorting: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
 			eventArgument="ui.levelSortDirections" argType="array" Gets an array of the level names and sort directions that will be used.
 			*/
 			headersSorting: null,
 			/* cancel="false" Fired after the sorting of the headers.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridheaderssorted", function (evt, ui) {
+				//return an array of the level names and sort directions that were actually applied to the table view
+				ui.appliedLevelSortDirections;
+				//return an array of the level names and sort directions that were used
+				ui.levelSortDirections;
+				//return the igPivotGrid
+				ui.owner;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				headersSorted: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.owner" argType="object" Gets a reference to the pivot grid.
 			eventArgument="ui.levelSortDirections" argType="array" Gets an array of the level names and sort directions that were used.
@@ -577,6 +1254,26 @@
 			*/
 			headersSorted: null,
 			/* cancel="true" Fired on drag start. Return false to cancel the dragging.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgriddragstart", function (evt, ui) {
+				//return a reference to the data
+				ui.metadata;
+				//return a reference to the helper
+				ui.helper;
+				//return a reference to the offset
+				ui.offset;
+				//return a reference to the original position of the draggable element
+				ui.originalPosition;
+				//return a reference to the current position of the draggable element
+				ui.position;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				dragStart: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.metadata" argType="object" Gets a reference to the data.
 			eventArgument="ui.helper" argType="jquery" Gets a reference to the helper.
@@ -586,6 +1283,24 @@
 			*/
 			dragStart: null,
 			/* cancel="true" Fired on drag. Return false to cancel the drag.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgriddrag", function (evt, ui) {
+				//return a reference to the helper
+				ui.helper;
+				//return a reference to the offset
+				ui.offset;
+				//return a reference to the original position of the draggable element
+				ui.originalPosition;
+				//return a reference to the current position of the draggable element
+				ui.position;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				drag: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.metadata" argType="object" Gets a reference to the data.
 			eventArgument="ui.helper" argType="jquery" Gets a reference to the helper.
@@ -595,6 +1310,24 @@
 			*/
 			drag: null,
 			/* cancel="false" Fired on drag stop.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgriddragstop", function (evt, ui) {
+				//return a reference to the helper
+				ui.helper;
+				//return a reference to the offset
+				ui.offset;
+				//return a reference to the original position of the draggable element
+				ui.originalPosition;
+				//return a reference to the current position of the draggable element
+				ui.position;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				dragStop: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.helper" argType="jquery" Gets a reference to the helper.
 			eventArgument="ui.offset" argType="object" Gets a reference to the offset.
@@ -603,6 +1336,30 @@
 			*/
 			dragStop: null,
 			/* cancel="true" Fired before a metadata item drop. Return false to cancel the drop.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridmetadatadropping", function (evt, ui) {
+				//return a reference to the dragged element
+				ui.draggedElement;
+				//return a reference to the drop target
+				ui.targetElement;
+				//return a reference to the data
+				ui.metadata;
+				//return the index at which the metadata is inserted
+				ui.metadataIndex;
+				//return a reference to the helper
+				ui.helper;
+				//return a reference to the offset
+				ui.offset;
+				//return a reference to the current position of the draggable element
+				ui.position;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				metadataDropping: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.targetElement" argType="object" Gets a reference to the drop target.
 			eventArgument="ui.draggedElement" argType="object" Gets a reference to the metadata item element.
@@ -614,6 +1371,30 @@
 			*/
 			metadataDropping: null,
 			/* cancel="false" Fired after a metadata item drop.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridmetadatadropped", function (evt, ui) {
+				//return a reference to the dragged element
+				ui.draggedElement;
+				//return a reference to the drop target
+				ui.targetElement;
+				//return a reference to the data
+				ui.metadata;
+				//return the index at which the metadata is inserted
+				ui.metadataIndex;
+				//return a reference to the helper
+				ui.helper;
+				//return a reference to the offset
+				ui.offset;
+				//return a reference to the current position of the draggable element
+				ui.position;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				metadataDropped: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.targetElement" argType="jquery" Gets a reference to the drop target.
 			eventArgument="ui.draggedElement" argType="jquery" Gets a reference to the dragged element.
@@ -625,28 +1406,92 @@
 			*/
 			metadataDropped: null,
 			/* cancel="true" Fired before a metadata item is removed when the user clicks the close icon. Return false to cancel the removing.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridmetadataremoving", function (evt, ui) {
+				//return a reference to the drop target
+				ui.targetElement;
+				//return a reference to the data
+				ui.metadata;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				metadataRemoving: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.targetElement" argType="jquery" Gets a reference to the dragged element.
 			eventArgument="ui.metadata" argType="object" Gets a reference to the data.
 			*/
 			metadataRemoving: null,
 			/* cancel="false" Fired after a metadata item is removed when the user clicks the close icon.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridmetadataremoved", function (evt, ui) {
+				//return a reference to the data
+				ui.metadata;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				metadataRemoved: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.metadata" argType="object" Gets a reference to the data.
 			*/
 			metadataRemoved: null,
 			/* cancel="true" Fired before the filter members drop down opens. Return false to cancel the opening.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridfilterdropdownopening", function (evt, ui) {
+				//return a reference to the hierarchy
+				ui.hierarchy;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				filterDropDownOpening: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.hierarchy" argType="object" Gets a reference to the hierarchy.
 			*/
 			filterDropDownOpening: null,
 			/* cancel="false" Fired after the filter members drop down opens.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridfilterdropdownopened", function (evt, ui) {
+				//return a reference to the drop down
+				ui.dropDownElement;
+				//return a reference to the hierarchy
+				ui.hierarchy;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				filterDropDownOpened: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.hierarchy" argType="object" Gets a reference to the hierarchy.
 			eventArgument="ui.dropDownElement" argType="jquery" Gets a reference to the drop down.
 			*/
 			filterDropDownOpened: null,
 			/* cancel="false" Fired after the filter members are loaded.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridfiltermembersloaded", function (evt, ui) {
+				//return the collection with the root filter members
+				ui.rootFilterMembers;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				filterMembersLoaded: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.parent" argType="jquery" Gets the parent node or the igTree instance in the initial load.
 			eventArgument="ui.rootFilterMembers" argType="array" A collection with the root filter members @Deprecated@.
@@ -654,18 +1499,60 @@
 			*/
 			filterMembersLoaded: null,
 			/* cancel="true" Fired after the OK button in the filter members drop down is clicked. Return false to cancel the applying of the filters.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridfilterdropdownok", function (evt, ui) {
+				//return a reference to the drop down
+				ui.dropDownElement;
+				//return the collection with the selected filter members. If all filter members are selected, the collection will be empty.
+				ui.filterMembers;
+				//return a reference to the hierarchy
+				ui.hierarchy;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				filterDropDownOk: function(evt, ui) {...}
+				});
+			```
 			eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
 			eventArgument="ui.filterMembers" argType="array" A collection with the selected filter members. If all filter members are selected the collection will be empty.
 			eventArgument="ui.dropDownElement" argType="jquery" A reference to the drop down.
 			*/
 			filterDropDownOk: null,
 			/* cancel="true" Fired before the filter members drop down closes. Return false to cancel the closing.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridfilterdropdownclosing", function (evt, ui) {
+				//return a reference to the drop down
+				ui.dropDownElement;
+				//return a reference to the hierarchy
+				ui.hierarchy;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				filterDropDownClosing: function(evt, ui) {...}
+				});
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
 			eventArgument="ui.dropDownElement" argType="jquery" A reference to the drop down.
 			*/
 			filterDropDownClosing: null,
 			/* cancel="false" Fired after the filter members drop down closes.
+			```
+				//Delegate
+				$(document).delegate(".selector", "igpivotgridfilterdropdownclosed", function (evt, ui) {
+				//return a reference to the hierarchy
+				ui.hierarchy;
+				});
+				
+				//Initialize
+				$(".selector").igPivotGrid({
+				filterDropDownClosed: function(evt, ui) {...}
+				});	
+			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
 			*/

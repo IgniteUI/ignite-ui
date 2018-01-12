@@ -51,23 +51,124 @@
 	$.widget("ui.igPivotView", $.ui.igWidget, {
 		options: {
 			/* type="string|number|null"
+				```
+				//Initialize
+				$(".selector").igPivotView({
+					width : "700px"
+				});
+				
+				//Get
+				$(".selector").igPivotView("option", "width");
+				
+				//Set
+				$(".selector").igPivotView("option", "width", 700);
+				```
 				string type="string" The widget width can be set in pixels (px) and percentage (%).
 				number type="number" The widget width can be set as a number.
 				null type="object" will stretch to fit the parent, if no other widths are defined.
 			*/
 			width: null,
 			/* type="string|number|null"
+				```
+				//Initialize
+				$(".selector").igPivotView({
+					height : "640px"
+				});
+				
+				//Get
+				var height = $(".selector").igPivotView("option", "height");
+				
+				//Set
+				$(".selector").igPivotView("option", "height", 640);
+				```
 				string type="string" The widget height can be set in pixels (px) and percentage (%).
 				number type="number" The widget height can be set as a number.
 				null type="object" will stretch vertically to fit the parent, if no other heights are defined.
 			*/
 			height: null,
 			/* type="object" An instance of $.ig.OlapXmlaDataSource or $.ig.OlapFlatDataSource.
+			```
+			//Initialize
+			$(".selector").igPivotView({
+				dataSource : ds
+			});
+			
+			//Get
+			var ds = $(".selector").igPivotView("option", "dataSource");
+			
+			//Set
+			$(".selector").igPivotView("option", "dataSource", ds);
+			```
 			*/
 			dataSource: null,
 			/* type="object" An object that will be used to create an instance of $.ig.OlapXmlaDataSource or $.ig.OlapFlatDataSource.
 				The provided value must contain an object with settings for one of the data source types - xmlaOptions or flatDataOptions.
-			*/
+			```
+			//Initialize
+      $(".selector").igPivotView({
+            dataSourceOptions: {
+                flatDataOptions:
+                    {
+                        dataSource:
+                        [{ "ProductCategory": "Clothing", "UnitPrice": 12.81, "SellerName": "Stanley Brooker", "Country": "Bulgaria", "City": "Plovdiv", "Date": "01/01/2012", "UnitsSold": 282 },
+                        { "ProductCategory": "Clothing", "UnitPrice": 49.57, "SellerName": "Elisa Longbottom", "Country": "US", "City": "New York", "Date": "01/05/2013", "UnitsSold": 296 },
+                        { "ProductCategory": "Bikes", "UnitPrice": 3.56, "SellerName": "Lydia Burson", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "01/06/2011", "UnitsSold": 68 },
+                        { "ProductCategory": "Accessories", "UnitPrice": 85.58, "SellerName": "David Haley", "Country": "UK", "City": "London", "Date": "04/07/2012", "UnitsSold": 293 },
+                        { "ProductCategory": "Components", "UnitPrice": 18.13, "SellerName": "John Smith", "Country": "Japan", "City": "Yokohama", "Date": "12/08/2012", "UnitsSold": 240 },
+                        { "ProductCategory": "Clothing", "UnitPrice": 68.33, "SellerName": "Larry Lieb", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "05/12/2011", "UnitsSold": 456 },
+                        { "ProductCategory": "Components", "UnitPrice": 16.05, "SellerName": "Walter Pang", "Country": "Bulgaria", "City": "Sofia", "Date": "02/19/2013", "UnitsSold": 492 }],
+                        metadata: {
+                            cube: {
+                                name: "Sales",
+                                caption: "Sales",
+                                measuresDimension: {
+                                    caption: "Measures",
+                                    measures: [ //for each measure, name and aggregator are required
+                                        { caption: "UnitsSold", name: "UnitsSold", aggregator: $.ig.OlapUtilities.prototype.sumAggregator('UnitsSold') }]
+                                },
+                                dimensions: [ // for each dimension name and hierarchies are required
+                                    {
+                                        caption: "Seller", name: "Seller", hierarchies: [{
+                                            caption: "Seller", name: "Seller", levels: [
+                                                {
+                                                    name: "AllSellers", caption: "All Sellers",
+                                                    memberProvider: function (item) { return "All Sellers"; }
+                                                },
+                                                {
+                                                    name: "SellerName", caption: "Seller",
+                                                    memberProvider: function (item) { return item.SellerName; }
+                                                }]
+                                        }]
+                                    },
+                                    {
+                                        caption: "Date", name: "Date", hierarchies: [
+                                            $.ig.OlapUtilities.prototype.getDateHierarchy(
+                                                "Date", // the source property name
+                                                ["year", "quarter", "month", "date"], // the date parts for which levels will be generated (optional)
+                                                "Dates", // The name for the hierarchy (optional)
+                                                "Date", // The caption for the hierarchy (optional)
+                                                ["Year", "Quarter", "Month", "Day"], // the captions for the levels (optional)
+                                                "AllPeriods") // the root level caption (optional)
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                // Preload hiearhies for the rows, columns, filters and measures
+                rows: "[Date].[Dates]",
+                columns: "[Seller].[Seller]",
+                measures: "[Measures].[UnitsSold]"
+            }
+        });
+        
+        //Get
+        $(".selector").igPivotView("option", "dataSourceOptions");
+        
+        //Set
+        $(".selector").igPivotView("option", "dataSourceOptions", dataOptions);
+			```
+				*/
 			dataSourceOptions: {
 				/* type="object" Settings for creating an instance of $.ig.OlapXmlaDataSource.
 				*/
@@ -254,6 +355,68 @@
 				columns: null
 			},
 			/* type="object" Configuration settings that will be assigned to the igPivotGrid widget.
+			```
+			//Initialize
+			$(".selector").igPivotView({
+					pivotGridOptions : {
+						allowHeaderColumnsSorting : true,
+						allowHeaderRowsSorting : true,
+						allowSorting: true,
+						compactColumnHeaderIndentation: 20,
+						compactColumnHeaders : true,
+						compactRowHeaderIndentation : 30,
+						compactRowHeaders : true,
+						customMoveValidation: function(location, itemType, uniqueName) {
+							// disable moving of any element to the columns
+							if (location == 'columns') {
+								return false;
+							}
+							// if the current item is a hierarchy containing the word "Seller" in its uniqueName, disable the move
+							if (itemType == 'Hierarchy'
+								&& uniqueName.indexOf("Seller") !== -1) {
+								return false;
+							}
+						
+							// in all other cases allow the move
+							return true;
+						},
+						defaultRowHeaderWidth : 180,
+						disableColumnsDropArea : false,
+						disableFiltersDropArea : false,
+						disableMeasuresDropArea : false,
+						disableRowsDropArea : false,
+						dragAndDropSettings : {
+							appendTo : $("element"),
+							containment : true,
+							zIndex : 10
+						},
+						firstLevelSortDirection : "descending",
+						firstSortDirection : "descending",
+						gridOptions: {
+							alternateRowStyles: true,
+							caption: "My pivot grid",
+							defaultColumnWidth: 150,
+							enableHoverStyles: true
+						},
+						hideColumnsDropArea : false,
+						hideFiltersDropArea : false,
+						hideMeasuresDropArea : false,
+						hideRowsDropArea : false,
+						isParentInFrontForColumns : true,
+						isParentInFrontForRows : true,
+						levelSortDirections : [
+							{ levelUniqueName: "[Date].[Dates].[year]", sortDirection: "descending" },
+							{ levelUniqueName: "[Product].[Product].[ProductCategory]" }
+						]
+					}
+				});
+				
+				//Get
+				$(".selector").igPivotView("option", "pivotGridOptions");
+				
+				//Set
+				$(".selector").igPivotView("option", "pivotGridOptions", options);
+			```
 			*/
 			pivotGridOptions: {
 				/* type="bool" A boolean value indicating whether a parent in the columns is in front of its children.
@@ -383,6 +546,38 @@
 				customMoveValidation: null
 			},
 			/* type="object" Configuration settings that will be assigned to the igPivotDataSelector widget.
+			```
+			//Initialize
+			$(".selector").igPivotView({
+					dataSelectorOptions : {
+						customMoveValidation: function(location, itemType, uniqueName) {
+							// disable moving of any element to the columns
+							if (location == 'columns') {
+								return false;
+							}
+							// if the current item is a hierarchy containing the word "Seller" in its uniqueName, disable the move
+							if (itemType == 'Hierarchy'
+								&& uniqueName.indexOf("Seller") !== -1) {
+								return false;
+							}
+						
+							// in all other cases allow the move
+							return true;
+						},
+						dragAndDropSettings : {
+							appendTo : $("element"),
+							containment : true,
+							zIndex : 10
+						}
+					}
+				});
+				
+				//Get
+				$(".selector").igPivotView("option", "dataSelectorOptions");
+				
+				//Set
+				$(".selector").igPivotView("option", "dataSelectorOptions", options);
+			```
 			*/
 			dataSelectorOptions: {
 				/* type="object" Settings for the drag and drop functionality of the igPivotDataSelector.
@@ -411,6 +606,23 @@
 				customMoveValidation: null
 			},
 			/* type="object" Configuration settings for the panel containing the igPivotGrid.
+			```
+			//Initialize
+			$(".selector").igPivotView({
+				pivotGridPanel : {
+					collapsed : false,
+					collapsible : true,
+					resizable : false,
+					size : 250
+				}
+			});
+			
+			//Get
+			$(".selector").igPivotView("option", "pivotGridPanel");
+			
+			//Set
+			$(".selector").igPivotView("option", "pivotGridPanel", object);
+			```
 			*/
 			pivotGridPanel: {
 				/* type="bool" Determines if the panel containing the igPivotGrid will be resizable.
@@ -430,6 +642,24 @@
 				size: null
 			},
 			/* type="object" Configuration settings for the panel containing the igPivotDataSelector.
+			```
+			//Initialize
+			$(".selector").igPivotView({
+				dataSelectorPanel : {
+					collapsed : false,
+					collapsible : true,
+					location : "left",
+					resizable : false,
+					size : 250
+				}
+			});
+			
+			//Get
+			$(".selector").igPivotView("option", "dataSelectorPanel");
+			
+			//Set
+			$(".selector").igPivotView("option", "dataSelectorPanel", object);
+			```
 			*/
 			dataSelectorPanel: {
 				/* type="left|right" Determines the position of the data selector panel inside the igPivotView widget.
