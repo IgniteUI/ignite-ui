@@ -15,8 +15,50 @@
     <script src="../../igniteui/js/infragistics.core.js"></script>
     <script src="../../igniteui/js/infragistics.lob.js"></script>
 
+    <style>
+        .s-clearfix {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .mb10 {
+            margin-bottom: 10px;
+        }
+
+        .ml5 {
+            margin-left: 5px;
+        }
+
+        .mt4 {
+            margin-top: 4px;
+        }
+
+        .border-box {
+            box-sizing: border-box;
+        }
+
+        .igui-filter-f-left {
+            float: left;
+        }
+
+        .igui-filter-f-right {
+            float: right;
+        }
+
+        .igui-filter-checkbox label {
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
+
+    <div class="border-box igui-filter-checkbox">
+        <div class="mb10 s-clearfix">
+            <input class="mr5 igui-filter-f-left" id="useSingleRequestCheck" type="checkbox" />
+            <label class="ml5 igui-filter-f-right mt4" for="useSingleRequestCheck">$$(Perf_Use_One_Request)</label>
+        </div>
+    </div>
 
     <div id="igUpload1"></div>
     <div id="error-message" style="color: #FF0000; font-weight: bold;"></div>
@@ -42,6 +84,12 @@
             if (Modernizr.input.multiple) {
                 $(".ui-igstartupbrowsebutton").attr("style", "width: 320px; height: 80px;");
             }
+            $("#useSingleRequestCheck").igCheckboxEditor({
+                checked: false,
+                valueChanged: function (evt, ui) {
+                    $("#igUpload1").igUpload("option", "useSingleRequest", ui.newState);
+                }
+            });
         });
 
         function showAlert(args) {
