@@ -1152,42 +1152,42 @@
 				/*  Catalog*/
 				$("<input class='" + this.css.catalog + "' />").appendTo(rootDiv)
 					.attr("data-combo-catalog", true)
-                    .igCombo($.extend({
+					.igCombo($.extend({
 						locale: {
 							placeHolder: this._getLocaleValue("catalog")
 						},
-                        selectionChanged: function (evt, ui) {
-                            $this._onCatalogSelected(ui.items[ 0 ].data.name());
-                        }
-                    }, comboOptions));
-                /*  Cube*/
-                $("<input class='" + this.css.cube + "' />").appendTo(rootDiv)
+						selectionChanged: function (evt, ui) {
+							$this._onCatalogSelected(ui.items[ 0 ].data.name());
+						}
+					}, comboOptions));
+				/*  Cube*/
+				$("<input class='" + this.css.cube + "' />").appendTo(rootDiv)
 					.attr("data-combo-cube", true)
-                    .igCombo($.extend({
+					.igCombo($.extend({
 						locale: {
 							placeHolder: this._getLocaleValue("cube")
 						},
-                        selectionChanged: function (evt, ui) {
-                            $this._onCubeSelected(ui.items[ 0 ].data.name());
-                        }
-                    }, comboOptions));
-                /*  Measure Group*/
-                $("<input class='" + this.css.measureGroup + "' />").appendTo(rootDiv)
+						selectionChanged: function (evt, ui) {
+							$this._onCubeSelected(ui.items[ 0 ].data.name());
+						}
+					}, comboOptions));
+				/*  Measure Group*/
+				$("<input class='" + this.css.measureGroup + "' />").appendTo(rootDiv)
 					.attr("data-combo-group", true)
-                    .igCombo($.extend({
+					.igCombo($.extend({
 						locale: {
 							placeHolder: this._getLocaleValue("measureGroup")
 						},
-                        selectionChanged: function (evt, ui) {
-                            $this._onMeasureGroupSelected(ui.items[ 0 ].data.name());
-                        }
-                    }, comboOptions));
-            }
-            /*  Metadata*/
-            $("<div class='" + this.css.metadata + "'></div>").appendTo(rootDiv).addClass().igTree({
-                initialExpandDepth: 0,
-                bindings: {
-                    nodeContentTemplate:
+						selectionChanged: function (evt, ui) {
+							$this._onMeasureGroupSelected(ui.items[ 0 ].data.name());
+						}
+					}, comboOptions));
+			}
+			/*  Metadata*/
+			$("<div class='" + this.css.metadata + "'></div>").appendTo(rootDiv).addClass().igTree({
+				initialExpandDepth: 0,
+				bindings: {
+					nodeContentTemplate:
 						"<span class='ui-igpivot-metadataitem' data-name='${name}' data-type='${type}'>" +
 						"<span class='${image}'/>${caption}</span>",
 					childDataProperty: "children"
