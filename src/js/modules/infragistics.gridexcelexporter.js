@@ -14,15 +14,8 @@
  *  FileSaver.js
  *  Intl.js
  *  infragistics.ui.grid.framework.js
- *  infragistics.ui.grid.columnfixing.js
- *  infragistics.ui.grid.filtering.js
- *  infragistics.ui.grid.hiding.js
- *  infragistics.ui.grid.paging.js
- *  infragistics.ui.grid.sorting.js
- *  infragistics.ui.grid.summaries.js
  *  infragistics.excel_core.js
- *  infragistics.excel_functions.js
- *  infragistics.excel_openxml.js
+ *  infragistics.excel_serialization_openxml.js
  */
 
 /*global Class, saveAs */
@@ -35,14 +28,9 @@
 			"jquery",
 			"jquery-ui",
 			"./infragistics.util",
-			"./infragistics.excel",
 			"./infragistics.ui.grid.framework",
-			"./infragistics.ui.grid.columnfixing",
-			"./infragistics.ui.grid.filtering",
-			"./infragistics.ui.grid.hiding",
-			"./infragistics.ui.grid.paging",
-			"./infragistics.ui.grid.sorting",
-			"./infragistics.ui.grid.summaries"
+			"./infragistics.excel_core",
+			"./infragistics.excel_serialization_openxml"
 		], factory );
 	} else {
 
