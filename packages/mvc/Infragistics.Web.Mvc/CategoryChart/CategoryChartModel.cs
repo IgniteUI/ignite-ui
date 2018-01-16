@@ -55,6 +55,26 @@ namespace Infragistics.Web.Mvc
             get { return this.GetValue<string[]>("excludedProperties"); }
             set { this.SetValue<string[]>("excludedProperties", value); }
         }
+
+        /// <summary>
+        /// the chart legend
+        /// </summary>
+        public LegendModel Legend
+        {
+            get { return GetValueModel<LegendModel>("legend"); }
+            set { SetModel("legend", value); }
+        }
+        
+        public string XAxisFormatLabel
+        {
+            get { return this.GetJSLiteral("xAxisFormatLabel"); }
+            set { this.SetJSLiteral("xAxisFormatLabel", value); }
+        }
+        public string YAxisFormatLabel
+        {
+            get { return this.GetJSLiteral("yAxisFormatLabel"); }
+            set { this.SetJSLiteral("yAxisFormatLabel", value); }
+        }
         #endregion
 
     }

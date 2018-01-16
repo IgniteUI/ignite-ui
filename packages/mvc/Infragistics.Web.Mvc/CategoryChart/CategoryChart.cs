@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using System.Linq.Expressions;
+using Infragistics.Web.Mvc;
 
 #if MOBILE
 namespace Infragistics.Web.Mvc.Mobile
@@ -237,6 +238,27 @@ namespace Infragistics.Web.Mvc
             return this;
         }
 
+        /// <summary>
+        /// the chart legend
+        /// </summary>
+        public CategoryChart<T> Legend(Action<Legend<T>> builder)
+        {
+            Legend<T> b = new Legend<T>();
+            builder(b);
+            Model.Legend = b.Model;
+            return this;
+        }
+		
+        public CategoryChart<T> XAxisFormatLabel(string function)
+        {
+            this.Model.XAxisFormatLabel = function;
+            return this;
+        }
+        public CategoryChart<T> YAxisFormatLabel(string function)
+        {
+            this.Model.YAxisFormatLabel = function;
+            return this;
+        }
         #endregion
         /*
 		#region Setters: ClientEvents
@@ -305,6 +327,6 @@ namespace Infragistics.Web.Mvc
 		{
 			return MvcHtmlString.Create(new CategoryChartRenderer(this._helper, this.Model).Render());
 		}
-		#endregion
-	}
+        #endregion
+    }
 }
