@@ -8184,7 +8184,8 @@
 				visibleScroller = scrollerContainer.is(":visible"),
 				gridW = this._gridInnerWidth,
 				contW = this._gridContentWidth,
-				shouldInitHeights = false;
+				shouldInitHeights = false,
+				self = this;
 			/* M.H. 30 June 2015 Fix for bug 201916: Rows are extended vertically to
 			full the grid height when row virtualization and column fixing are enabled. */
 			if (!scrollerContainer.length &&
@@ -8210,7 +8211,7 @@
 						if (w && w.indexOf("px") > 0) {
 							contW += parseInt(w, 10);
 						} else {
-							contW = this.element.width();
+							contW = self.element.width();
 							return false; /*break*/
 						}
 					});
