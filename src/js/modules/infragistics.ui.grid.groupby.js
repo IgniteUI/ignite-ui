@@ -3871,7 +3871,6 @@
 			noCancel = grid._trigger(grid.events.rowsRendering, null, args);
 			if (noCancel) {
 				ds = this._getDataView();
-				this._indent = this.options.indentation;
 				if (grid.options.fixedHeaders === true) {
 					fh = true;
 				}
@@ -4443,6 +4442,7 @@
 						this.options.indentation.indexOf("%") >= 0) {
 					indent = this.options.indentation;
 				}
+				this._indent = indent;
 				/* M.H. 6 Apr 2016 Fix for bug 217266: [ IgGrid ] rowVirtualization property is not compatible with Hidden column*/
 				this._addOrUpdateDataSkipCol(indent);
 			}
@@ -6256,6 +6256,7 @@
 				/*this._groupAreaList(); */
 				/*this.grid._renderData(); */
 			}
+			this._indent = this.options.indentation;
 			this._allGroupedCols(this._orderedGroupedCols);
 		},
 		_colgroupsRerendered: function () {
