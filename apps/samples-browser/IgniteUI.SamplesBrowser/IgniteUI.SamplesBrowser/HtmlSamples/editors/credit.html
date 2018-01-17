@@ -235,9 +235,15 @@
 			});
 
 			$('#salaryInBank').igCheckboxEditor({
-				checked: function () { $('#pin').show(); },
-				unchecked: function () { $('#pin').hide(); }
-
+				checked: false,
+				valueChanging: function (evt, ui) {
+					if (ui.newValue === true) {
+						$('#pin').show();
+					}
+					else {
+						$('#pin').hide();
+					}
+				}
 			});
 
 			$('#pin').igMaskEditor({
