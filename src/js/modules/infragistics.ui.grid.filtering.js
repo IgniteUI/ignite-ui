@@ -6423,8 +6423,12 @@
 					.find("#" + this.grid.element[ 0 ].id + "_dd_" + colKey)
 					.find("ul");
 			if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
-				event.stopPropagation();
-				event.preventDefault();
+				/*V.K fix for bug 248288: Empty space can not be entered in filtering input when renderFilterButton option is set to false
+					Prevent default behavior only when there is a filter button rendered */
+				if (!$target.is("input")) {
+					event.stopPropagation();
+					event.preventDefault();
+				}
 				parent = dd;
 				if (parent.data("selectedItem") ||
 					parent.data("selectedItem") === 0) {
