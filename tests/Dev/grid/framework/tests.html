@@ -3099,6 +3099,34 @@
 					which: 3
 				});
 			});
+			//V.K Bug 248337 Text in the filtering input is right aligned when renderFilterButton is set to false
+			test("Test filtering input text align when renderFilterButton is set to false", function(){
+				 var products = [
+					 { "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+					 { "ProductID": 2, "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+					 { "ProductID": 3, "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" }
+				],
+				grid = $("<table></table>").attr("id", "grid_248337").appendTo($("#testbed"));
+				grid.igGrid({
+					height: "340px",
+					width: "600px",
+					autoGenerateColumns: false,
+                columns: [
+					{ headerText: "Product Name", key: "Name", dataType: "string" },
+                    { headerText: "Product ID", key: "ProductID", dataType: "number" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string" }
+                ],
+					features: [
+						{
+							name: 'Filtering',
+							renderFilterButton: false
+						}
+					],
+					dataSource: products
+				});
+				equal($("#grid_248337_headers").find('.ui-iggrid-filterrow').find('td:nth-child(1) span input').css("text-align"), "left", "Text align is correctly set to left");
+				grid.igGrid("destroy").remove();
+			});
 
 			//bug 240812
 			test("igGrid multi-row layout should throw an exception when column is set as hidden", function () {
