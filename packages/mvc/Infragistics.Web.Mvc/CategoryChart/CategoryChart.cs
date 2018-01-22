@@ -259,6 +259,16 @@ namespace Infragistics.Web.Mvc
             this.Model.YAxisFormatLabel = function;
             return this;
         }
+        public CategoryChart<T> YAxisMinimumValue(double value)
+        {
+            this.Model.YAxisMinimumValue = value;
+            return this;
+        }
+        public CategoryChart<T> YAxisMaximumValue(double value)
+        {
+            this.Model.YAxisMaximumValue = value;
+            return this;
+        }
         #endregion
         /*
 		#region Setters: ClientEvents
