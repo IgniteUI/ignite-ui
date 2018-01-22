@@ -75,16 +75,6 @@ namespace Infragistics.Web.Mvc
             get { return this.GetJSLiteral("yAxisFormatLabel"); }
             set { this.SetJSLiteral("yAxisFormatLabel", value); }
         }
-        public double? YAxisMinimumValue
-        {
-            get { return this.GetDouble("yAxisMinimumValue"); }
-            set { this.SetDouble("yAxisMinimumValue", value); }
-        }
-        public double? YAxisMaximumValue
-        {
-            get { return this.GetDouble("yAxisMaximumValue"); }
-            set { this.SetDouble("yAxisMaximumValue", value); }
-        }
         #endregion
 
     }
