@@ -45,6 +45,14 @@ module.exports = function (grunt) {
 				config: ".jscsrc",
 				maxErrors: null,
 				excludeFiles: grunt.file.readJSON('config/all/jshintIgnore.json').config
+			},
+			changed: {
+				src: [],
+				options: {
+					config: ".jscsrc",
+					maxErrors: null,
+					excludeFiles: grunt.file.readJSON('config/all/jshintIgnore.json').config
+				}
 			}
 		},
 		qunit: {
@@ -450,7 +458,7 @@ module.exports = function (grunt) {
 				files: [
 					"<%= config.scripts %>"
 				],
-				tasks: ["jscs", "jshint:changed", "copy:changedFiles"], 
+				tasks: ["jscs:changed", "jshint:changed", "copy:changedFiles"], 
 				options: {
 					spawn: false
 				}
@@ -532,6 +540,7 @@ module.exports = function (grunt) {
 			grunt.file.delete("./dist/RELEASE/debug/" + srcPath);
 		} else {
 			grunt.config('copy.changedFiles.src', srcPath);	
+			grunt.config("jscs.changed.src", srcPath);
 		}
 		if (target === "scripts") {
 			changedFiles[filepath] = action;
