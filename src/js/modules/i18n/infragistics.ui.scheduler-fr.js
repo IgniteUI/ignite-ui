@@ -18,7 +18,7 @@
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.fr = $.ig.locale.fr || {};
-	
+
 	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
 	$.ig.locale.fr.SchedulerLocale = {
 		tag: "fr-FR", // DO NOT TRANSLATE
@@ -64,7 +64,9 @@
 		dateRecurrenceFrequencyDaily: "Tous les jours",
 		dateRecurrenceFrequencyWeekly: "Toutes les semaines",
 		dateRecurrenceFrequencyMonthly: "Tous les mois",
-		dateRecurrenceFrequencyYearly: "Tous les ans"
+		dateRecurrenceFrequencyYearly: "Tous les ans",
+		editOccurenceDialogTitle: "Edit Recurring item",
+		editSeriesDialogTitle: "Edit series",
 	};
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.fr.SchedulerLocale;
 	return $.ig.locale.fr;

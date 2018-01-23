@@ -18,7 +18,7 @@
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.de = $.ig.locale.de || {};
-	
+
 	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
 	$.ig.locale.de.SchedulerLocale = {
 		tag: "de-DE", // DO NOT TRANSLATE
@@ -64,7 +64,9 @@
 		dateRecurrenceFrequencyDaily: "Täglich",
 		dateRecurrenceFrequencyWeekly: "Wöchentlich",
 		dateRecurrenceFrequencyMonthly: "Monatlich",
-		dateRecurrenceFrequencyYearly: "Jährlich"
+		dateRecurrenceFrequencyYearly: "Jährlich",
+		editOccurenceDialogTitle: "Edit Recurring item",
+		editSeriesDialogTitle: "Edit series"
 	}
     $.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.de.SchedulerLocale;
 	return $.ig.locale.de;

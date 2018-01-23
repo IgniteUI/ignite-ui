@@ -68,7 +68,8 @@
 		editAppointmentDialogConfirmation: "Редактиране на това събитие или цялата серия?",
 		editAppointmentDialogOccurenceButtonLabel: "Редактирай събитие",
 		editAppointmentDialogSeriesButtonLabel: "Редактирай серия",
-		editAppointmentDialogTitle: "Редактиране на повтарящо се събитие",
+		editOccurenceDialogTitle: "Редактиране на повтарящо се събитие",
+		editSeriesDialogTitle: "Редактиране на серия",
 		editSeriesButtonText: "Редактиране на серия"
 	};
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.bg.SchedulerLocale;

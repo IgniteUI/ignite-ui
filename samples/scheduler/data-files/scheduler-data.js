@@ -1,5 +1,4 @@
-﻿debugger;
-var recurrence = new $.ig.scheduler.DateRecurrence();
+﻿var recurrence = new $.ig.scheduler.DateRecurrence();
 	recurrence.frequency($.ig.scheduler.DateRecurrenceFrequency.weekly);
 	recurrence.count(5);
 
