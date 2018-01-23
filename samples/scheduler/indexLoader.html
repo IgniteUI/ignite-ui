@@ -16,19 +16,16 @@
 	<script type="text/javascript">
 		$.ig.loader({
 			scriptPath: "../../../dist/RELEASE/debug/js",
-			cssPath: "../../../dist/RELEASE/css",
-			resources: "igScheduler, ../../../../Samples/demos.dev/scheduler/data-files/scheduler-data.js"
+			cssPath: "../../../dist/RELEASE/debug/css",
+			resources: "igScheduler, ../../../../Samples/demos.dev/scheduler/data-files/loader-scheduler-data.js"
 		});
 
 		$.ig.loader(function () {
-			var scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource(),
-                appointmentsDS = new $.ig.DataSource({
-                primaryKey: "id",
-                dataSource: appointments
-            });
+			var recurrence = new $.ig.scheduler.DateRecurrence();
+				recurrence.frequency($.ig.scheduler.DateRecurrenceFrequency.weekly);
+				recurrence.count(5);
 
-			scheduleListDataSource.resourceItemsSource(resources);
-			scheduleListDataSource.appointmentItemsSource(appointmentsDS);
+			appointments[13].recurrence = recurrence.toICalendarString();
 
 			$("#scheduler").igScheduler({
 				height: "650px",
@@ -37,8 +34,9 @@
 					dateRangeInterval: 10
 				},
 				views: ["agendaView", "monthView"],
-				selectedDate: new Date(2017, 3, 15),
-				dataSource: scheduleListDataSource
+				selectedDate: new Date(),
+				dataSource: appointments,
+				resources: resources
 			});
         });
 
