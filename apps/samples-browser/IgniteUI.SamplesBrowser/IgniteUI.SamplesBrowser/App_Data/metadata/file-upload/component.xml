@@ -56,7 +56,7 @@
       <LocalizedSampleString Key="cannot_upload" Value="1 MB より大きいファイルはアップロードできません。"/>
       <LocalizedSampleString Key="file_exists" Value="ファイルはサーバーに既に存在します:"/>
       <LocalizedSampleString Key="Drag_And_Drop_Files" Value="ここにファイルをドラッグ アンド ドロップまたは&lt;br/&gt;クリックしてダイアログから選択"/>
-      <LocalizedSampleString Key="Perf_Use_One_Request" Value="Use a Single Request for Uploading Multiple Files"/>
+      <LocalizedSampleString Key="Perf_Use_One_Request" Value="複数ファイルのアップロードで単一の要求を使用"/>
     </SampleStrings>
     <Description>
       jQuery ファイル アップロード コントロールとその ASP.NET MVC 用のラッパーでユーザーが Web サイトにファイルをアップロードすることができるようになります。単一または複数の AJAX アップロードを背後で処理する間、ユーザーは快適にその他の操作を実行することが可能です。
