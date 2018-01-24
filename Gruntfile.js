@@ -47,12 +47,9 @@ module.exports = function (grunt) {
 				excludeFiles: grunt.file.readJSON('config/all/jshintIgnore.json').config
 			},
 			changed: {
-				src: [],
-				options: {
-					config: ".jscsrc",
-					maxErrors: null,
-					excludeFiles: grunt.file.readJSON('config/all/jshintIgnore.json').config
-				}
+				expand: true,
+				cwd: config.sourceDir,
+				src: []
 			}
 		},
 		qunit: {
