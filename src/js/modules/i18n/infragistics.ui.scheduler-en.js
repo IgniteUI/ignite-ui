@@ -68,7 +68,7 @@
 		editAppointmentDialogConfirmation: "Do you want to edit this occurrence or the entire series?",
 		editAppointmentDialogOccurrenceButtonLabel: "Edit occurrence",
 		editAppointmentDialogSeriesButtonLabel: "Edit series",
-		editOccurenceDialogTitle: "Edit Recurring item",
+		editOccurrenceDialogTitle: "Edit occurrence",
 		editSeriesDialogTitle: "Edit series",
 		editSeriesButtonText: "Edit Recurring item"
 	};

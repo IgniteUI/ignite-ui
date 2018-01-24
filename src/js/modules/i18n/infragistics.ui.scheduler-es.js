@@ -65,8 +65,8 @@
 		dateRecurrenceFrequencyWeekly: "Semanalmente",
 		dateRecurrenceFrequencyMonthly: "Mensualmente",
 		dateRecurrenceFrequencyYearly: "Anualmente",
-		editOccurenceDialogTitle: "Edit Recurring item",
-		editSeriesDialogTitle: "Edit series",
+		editOccurrenceDialogTitle: "Edit occurrence",
+		editSeriesDialogTitle: "Edit series"
 	}
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.es.SchedulerLocale;
 	return $.ig.locale.es;

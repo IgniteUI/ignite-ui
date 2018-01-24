@@ -65,8 +65,8 @@
 		dateRecurrenceFrequencyWeekly: "Еженедельно",
 		dateRecurrenceFrequencyMonthly: "Ежемесячно",
 		dateRecurrenceFrequencyYearly: "Ежегодно",
-		editOccurenceDialogTitle: "Edit Recurring item",
-		editSeriesDialogTitle: "Edit series",
+		editOccurrenceDialogTitle: "Edit occurrence",
+		editSeriesDialogTitle: "Edit series"
 	};
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.ru.SchedulerLocale;
 	return $.ig.locale.ru;

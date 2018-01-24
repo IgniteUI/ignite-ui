@@ -68,7 +68,7 @@
 		editAppointmentDialogConfirmation: "これは定期的な予定です。どのアイテムを開きますか？",
 		editAppointmentDialogOccurrenceButtonLabel: "この回のみ",
 		editAppointmentDialogSeriesButtonLabel: "定期的な予定全体",
-		editOccurenceDialogTitle: "Edit Recurring item",
+		editOccurrenceDialogTitle: "Edit occurrence",
 		editSeriesDialogTitle: "Edit series",
 		editSeriesButtonText: "定期的な項目を編集"
 	};

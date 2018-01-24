@@ -725,7 +725,7 @@
 			deleteAppointmentDialogCancelButton: "ui-igscheduler-delete-appointment-dialog-cancel-button",
 			/* Class applied to the delete appointment dialog delete button. Default value is 'ui-igscheduler-delete-appointment-dialog-delete-button ui-igdanger-btn'. */
             deleteAppointmentDialogDeleteButton: "ui-igscheduler-delete-appointment-dialog-delete-button ui-igdanger-btn",
-            /* Class applied to the delete occurrence dialog text. Default value is 'ui-igscheduler-delete-occurence-text'. */
+            /* Class applied to the delete occurrence dialog text. Default value is 'ui-igscheduler-delete-occurrence-text'. */
             deleteOccurrenceDialogText: "ui-igscheduler-delete-occurrence-dialog-text",
             /* Class applied to the delete occurrence dialog actions. Default value is 'ui-igscheduler-delete-occurrence-dialog-actions'. */
             deleteOccurrenceDialogActions: "ui-igscheduler-delete-occurrence-dialog-actions",
@@ -2034,7 +2034,7 @@
 					this._showResourceGroupElements(false);
 					this._showRecurrenceGroupElements(false);
 					this._options.$appointmentDialog.dialog("option", "title",
-						this._getLocaleValue("editOccurenceDialogTitle"));
+						this._getLocaleValue("editOccurrenceDialogTitle"));
 				}
 
 				fromDate = appointment.start();
@@ -2949,7 +2949,7 @@
 		},
 		_onDeleteAppointmentClicked: function (event) {
             var resourceColor = null,
-                isOccurence = this._options.currentAppointment.recurrenceRoot();
+                isOccurrence = this._options.currentAppointment.recurrenceRoot();
 
             event.preventDefault();
             this._options.$appointmentPopover.igPopover("hide");
@@ -2959,7 +2959,7 @@
                     this._options.currentAppointment.resourceId());
             }
 
-            if (isOccurence) {
+            if (isOccurrence) {
                 if (this._options.$deleteOccurrenceDialog === undefined) {
                     this._renderDeleteOccurrenceDialog();
                 }
