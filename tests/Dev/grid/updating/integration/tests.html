@@ -311,7 +311,9 @@
 			setTimeout(function () {
 				var row = $("#grid1>tbody>tr[data-id='1001']");
 				equal($("#grid1>tbody>tr[data-id='1001']").length, 1, "Row with id 1001 is not in the view port");
-				rowIsVisible($grid1, row);
+				if (row.length > 0) {
+					rowIsVisible($grid1, row);
+				}
 				start();
 			}, 200);
 		});

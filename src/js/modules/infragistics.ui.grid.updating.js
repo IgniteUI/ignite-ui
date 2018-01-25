@@ -5576,7 +5576,8 @@
 		_addRow: function (evt, addObj, defVals, suppress) {
 			var arg, key, t, row, fk = this.grid.options.foreignKey, ds = this.grid.dataSource, sl,
 				go = this.grid.options,
-				container = go.virtualization || go.rowVirtualization || go.columnVirtualization ?
+				isVirtualGrid = go.virtualization || go.rowVirtualization || go.columnVirtualization,
+				container = isVirtualGrid ?
 				this.grid._vdisplaycontainer() :
 				this.grid.scrollContainer();
 			addObj = $.extend({}, defVals, addObj);
@@ -5611,7 +5612,7 @@
 			this._notifyRowAdded(row);
 
 			sl = container.data("igScroll");
-			if (sl) {
+			if (sl && !isVirtualGrid) {
 				/* S.K. 5 Jan 2017 Fix for bug 227168 */
 				/* Make sure the igScroll has it's position correct. For example when adding a row it will scroll to the bottom. */
 				sl._scrollTop(this.element.height() - container.height());

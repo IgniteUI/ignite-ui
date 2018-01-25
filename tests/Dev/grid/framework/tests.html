@@ -4492,6 +4492,57 @@
 
 			});
 
+			//bug 247099
+			test("Test if zebra styles are reapplied with column fixing", 8, function () {
+				var grid = $("<table></table>").attr("id", "grid_fzebra").appendTo($("#testbed")),
+					row3, row4, frow3, frow4;
+				grid.igGrid({
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string", template: "Product: ${Name}" },
+						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool" },
+						{ headerText: "Sell Start Date", key: "SellStartDate", dataType: "date" },
+						{ headerText: "Price", key: "ListPrice", dataType: "number" }
+					],
+					autoGenerateColumns: false,
+					autoCommit: true,
+					defaultColumnWidth: 200,
+					dataSource: [
+						{ "ProductID": 1, "Name": "Adjustable Race", "MakeFlag": true, "ListPrice": "0.0000", "SellStartDate": "1998-06-01T00:00:00" },
+						{ "ProductID": 2, "Name": "Bearing Ball", "MakeFlag": false, "ListPrice": "0.0000", "SellStartDate": "1998-06-01T00:00:00" },
+						{ "ProductID": 3, "Name": "BB Ball Bearing", "MakeFlag": true, "ListPrice": "0.0000", "SellStartDate": "1998-06-01T00:00:00" },
+						{ "ProductID": 4, "Name": "BB Ball", "MakeFlag": true, "ListPrice": "0.0000", "SellStartDate": "1992-06-01T00:00:00" }
+					],
+					width: "800px",
+					height: "600px",
+					primaryKey: "ProductID",
+					features: [
+						{
+							name: "ColumnFixing",
+							columnSettings: [
+								{ columnKey: "ProductID", isFixed: true },
+								{ columnKey: "Name", isFixed: true }
+							]
+						},
+						{ name: "Updating" }
+					]
+				});
+				row3 = grid.igGrid("rowById", 3);
+				row4 = grid.igGrid("rowById", 4);
+				frow3 = grid.igGrid("rowById", 3, true);
+				frow4 = grid.igGrid("rowById", 4, true);
+				ok(!frow3.hasClass("ui-iggrid-altrecord"), "row with id 3 fixed area should not have alternate style");
+				ok(!row3.hasClass("ui-iggrid-altrecord"), "row with id 3 unfixed area should not have alternate style");
+				ok(frow4.hasClass("ui-iggrid-altrecord"), "row with id 4 fixed area should have alternate style");
+				ok(row4.hasClass("ui-iggrid-altrecord"), "row with id 4 unfixed area should have alternate style");
+				grid.igGridUpdating("deleteRow", 2);
+				ok(frow3.hasClass("ui-iggrid-altrecord"), "row with id 3 fixed area should have alternate style");
+				ok(row3.hasClass("ui-iggrid-altrecord"), "row with id 3 unfixed area should have alternate style");
+				ok(!frow4.hasClass("ui-iggrid-altrecord"), "row with id 4 fixed area should not have alternate style");
+				ok(!row4.hasClass("ui-iggrid-altrecord"), "row with id 4 unfixed area should not have alternate style");
+				grid.igGrid("destroy").remove();
+			});
+
 			function getGridHeaders(gridId, fixedHeaders, columnIndex) {
 				return getGridHeaderTable(gridId, fixedHeaders)
 					.children("thead")

@@ -10640,13 +10640,18 @@
 
 		_reapplyZebraStyle: function (from) {
 			var funcApplyStyles, funcApplyStylesMRL, getEvenRowsInMRLScenario,
-				getOddRowsInMRLScenario, grid = this, toChange,
-				dataRows = this.element.children("tbody")
-					.children("tr:not([data-container],[data-grouprow],[data-summaryrow])");
-			from = from || 0;
-			toChange = dataRows.slice(from);
+				getOddRowsInMRLScenario, grid = this, dataRows, fDataRows;
 			if (!this.options.alternateRowStyles) {
 				return;
+			}
+			dataRows = this.element.children("tbody")
+				.children("tr:not([data-container],[data-grouprow],[data-summaryrow])");
+			from = from || 0;
+			dataRows = dataRows.slice(from);
+			if (this.hasFixedColumns()) {
+				fDataRows = this.fixedBodyContainer().children("table").children("tbody")
+					.children("tr:not([data-container],[data-grouprow],[data-summaryrow])");
+				fDataRows = fDataRows.slice(from);
 			}
 			getEvenRowsInMRLScenario = function (rows) {
 				return rows.filter(function (index) {
@@ -10658,7 +10663,7 @@
 					return Math.floor(index / grid._rlp.length) % 2 !== 0;
 				});
 			};
-			funcApplyStylesMRL = function (dataRows) {
+			funcApplyStylesMRL = function (toChange) {
 				if ((from / grid._rlp.length) % 2 !== 0) {
 					getEvenRowsInMRLScenario(toChange).addClass(grid.css.recordAltClass);
 					getOddRowsInMRLScenario(toChange).removeClass(grid.css.recordAltClass);
@@ -10667,7 +10672,7 @@
 					getEvenRowsInMRLScenario(toChange).removeClass(grid.css.recordAltClass);
 				}
 			};
-			funcApplyStyles = function (dataRows) {
+			funcApplyStyles = function (toChange) {
 				toChange.filter(from % 2 === 0 ? ":odd" : ":even")
 					.addClass(grid.css.recordAltClass);
 				toChange.filter(from % 2 === 0 ? ":even" : ":odd")
@@ -10675,8 +10680,8 @@
 			};
 			if (!grid._isMultiRowGrid()) {
 				funcApplyStyles(dataRows);
-			if (this.hasFixedColumns()) {
-					funcApplyStyles(dataRows);
+				if (this.hasFixedColumns()) {
+					funcApplyStyles(fDataRows);
 				}
 			} else {
 				funcApplyStylesMRL(dataRows);
