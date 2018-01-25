@@ -29,18 +29,18 @@
     <script type="text/javascript">
 $(function () {
 
-			function CreateEarthquakes(count) {
-            count = count || 50; 
-            var data = [];
-            for (i = 0; i < count; i++)
-            {
-                var x = Math.floor((Math.random() * 360) - 180);
-                var y = Math.floor((Math.random() * 180) - 90);
-                var m = Math.floor((Math.random() * 10) + 1);
-                var point = { "Magnitude": m, "Longitude": x, "Latitude": y };
-                data.push(point);
-            }
-            return data;
+		function CreateEarthquakes(count) {
+		count = count || 50; 
+		var data = [];
+			for (i = 0; i < count; i++)
+			{
+				var x = Math.floor((Math.random() * 360) - 180);
+				var y = Math.floor((Math.random() * 180) - 90);
+				var m = Math.floor((Math.random() * 10) + 1);
+				var point = { "Magnitude": m, "Longitude": x, "Latitude": y };
+				data.push(point);
+			}
+			return data;
         }
         var data = CreateEarthquakes(100);
              
@@ -58,8 +58,7 @@ $(function () {
                     markerOutline: "black",
                     longitudeMemberPath: "Longitude",
                     latitudeMemberPath: "Latitude",
-                    radiusMemberPath: "Magnitude",
-					
+                    radiusMemberPath: "Magnitude",					
                     radiusScale: {
                         minimumValue: 10,
                         maximumValue: 40, 

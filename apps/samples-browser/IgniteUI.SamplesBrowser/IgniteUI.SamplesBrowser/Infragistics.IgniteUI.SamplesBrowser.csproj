@@ -394,6 +394,7 @@
     <Content Include="App_Data\metadata\loader\datachart-systemjs.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\map\geo-proportional-symbol-series.xml" />
     <Content Include="App_Data\metadata\moved-links.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -703,6 +704,7 @@
     <Content Include="HtmlSamples\hierarchical-grid\typescript.html" />
     <Content Include="HtmlSamples\hierarchical-grid\unbound-column.html" />
     <Content Include="HtmlSamples\layout-manager\grid-layout-custom-size.html" />
+    <Content Include="HtmlSamples\map\geo-proportional-series.html" />
     <Content Include="HtmlSamples\polar-charts\polar-spline-area.html" />
     <Content Include="HtmlSamples\polar-charts\polar-spline.html" />
     <Content Include="HtmlSamples\polar-charts\polar-point.html" />
