@@ -3,7 +3,7 @@
 <head>
     <title>Infragistics Scheduler QUnit tests</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
+
     <link type="text/css" href="../../../modules/igniteui/src/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
     <link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
     <link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
@@ -48,11 +48,11 @@
     <script type="text/javascript" src="../../../node_modules/@infragistics/ignite-ui-xplatform/js/modules/infragistics.xml.js"></script>
     <script type="text/javascript" src="../../../node_modules/@infragistics/ignite-ui-xplatform/js/modules/infragistics.dv_core.js"></script>
     <script type="text/javascript" src="../../../node_modules/@infragistics/ignite-ui-xplatform/js/modules/infragistics.dv_jquerydom.js"></script>
-    
+
     <script src="../../../node_modules/@infragistics/ignite-ui-xplatform/js/modules/infragistics.dv_interactivity.js"></script>
     <script src="../../../node_modules/@infragistics/ignite-ui-xplatform/js/modules/infragistics.dv_visualdata.js"></script>
 
-    
+
     <!-- $.ig.DataSource -->
     <script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
 
@@ -109,6 +109,9 @@
             <div id="monthView">
                 <span id="initDom"> This is the initial DOM of the scheduler element. Will be restored on destroy.</span>
             </div>
+        </div>
+        <div class="container">
+            <div id="monthViewNoDatasource"></div>
         </div>
         <div class="container">
             <div id="agendaView"></div>
@@ -236,6 +239,14 @@
                     selectedDate: new Date(2017, 3, 15),
                 });
 
+                $("#monthViewNoDatasource").igScheduler({
+                    height: "800px",
+                    width: "1700px",
+                    views: ["month"],
+                    viewMode: "monthView",
+                    selectedDate: new Date(2017, 3, 15),
+                });
+
                 $("#agendaView").igScheduler({
                     height: "800px",
                     width: "1700px",
@@ -290,7 +301,7 @@
             });
 
             var testId = 'Init in agenda view';
-            test(testId, 300, function () {
+            test(testId, 288, function () {
                 var $sched = $("#agendaView"), today = new Date(),
                     minDate = new Date($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate")),
                     dateRangeButton = $sched.data().igScheduler._options.$dateRangeButton,
@@ -336,9 +347,9 @@
 					equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
 				}
             });
-            
+
             var testId = 'Init in week view';
-            test(testId, 300, function () {
+            test(testId, 288, function () {
                 var $sched = $("#weekView"), today = new Date(),
                     dateRangeButton = $sched.data().igScheduler._options.$dateRangeButton,
                     dateEl, date;
@@ -386,7 +397,7 @@
             });
 
             var testId = 'Init in day view';
-            test(testId, 300, function () {
+            test(testId, 288, function () {
                 var $sched = $("#dayView"), today = new Date(),
                     dateRangeButton = $sched.data().igScheduler._options.$dateRangeButton,
                     dateEl, date;
@@ -477,6 +488,13 @@
                 testRendering($sched.igScheduler("option", "viewMode"), false, $sched);
             });
 
+            var testId = "Init with no data source passed"
+            test(testId, 17, function () {
+                var $sched = $("#monthViewNoDatasource");
+                ok($sched.data("igScheduler") !== undefined, "Scheduler is not initialized properly");
+                testRendering($sched.igScheduler("option", "viewMode"), false, $sched);
+            });
+
             var testId = "Edit Appointments"
             test(testId, 112, function () {
                 var appId, appointmentPopover, options,
@@ -504,7 +522,7 @@
                 equal(options.$appointmentPopoverSubject.text(), appointment.subject(), "correct subjext text is retrieved");
                 equal(options.$appointmentPopoverFromTo.text(), $sched.data().igScheduler._formatDateToAMPM(appointment.start()) + " - " +
                     $sched.data().igScheduler._formatDateToAMPM(appointment.end()), "correct subjext text is retrieved");
-				
+
 				var selectedDate = $sched.igScheduler("option", "selectedDate");
 				// verify selectedDate
                 equal(selectedDate.getFullYear(), appointment.start().getFullYear(), "selected date year is correct");
@@ -937,12 +955,12 @@
             });
 
             function testDateSelected($sched, date) {
-                
+
                 // verify selectedDate
                 equal($sched.igScheduler("option", "selectedDate").getFullYear(), date.getFullYear(), "selected date year is correct");
                 equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
                 equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
-                
+
                 // verify min and max dates
                 equal($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate").getFullYear(), date.getFullYear(), "AgendaView MinDate year is properly set");
                 equal($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate").getMonth(), date.getMonth(), "AgendaView MinDate monthy is properly set");
@@ -1222,7 +1240,7 @@
                 appointmentDialogFromDate.igDatePicker("value", validDate);
 
                 equal(appointmentDialogToTime.hasClass($.ui.igNotifier.prototype.css.errorState), false, "Input does not has error class applied");
-                
+
                 var appId = $sched.data().igScheduler._options.currentAppointment.id();
                 var fromDate = appointmentDialogFromDate.igDatePicker("value");
                 var toDate = appointmentDialogToDate.igDatePicker("value");
