@@ -3999,6 +3999,7 @@
 				/* M.H. 14 Sep 2015 Fix for bug 206312: The value of the editor is not removed when Clear Filter option is used for column of type number */
 				revertIfNotValid: false,
 				placeHolder: this._getNullTextByCondition(cond),
+				buttonType: "clear",
 				allowNullValue: true,
 				tabIndex: this.grid.options.tabIndex,
 				rendered: function (e, args) {
@@ -4036,7 +4037,8 @@
 					{
 						enableUTCDates: this.options.type === "remote" ? true : this.grid.options.enableUTCDates,
 						valueChanged: $.proxy(this._filter, this),
-						revertIfNotValid: false
+						revertIfNotValid: false,
+						buttonType: "dropdown"
 					});
 			/* M.H. 28 May 2014 Fix for bug #172388: Date filter editor doesn't take into account grid's column format */
 				if (col.format) {
