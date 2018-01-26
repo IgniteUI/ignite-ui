@@ -1120,6 +1120,7 @@
     <Content Include="HtmlSamples\map\geo-scatter-area.html" />
     <Content Include="HtmlSamples\map\geo-shapes-series.html" />
     <Content Include="HtmlSamples\map\geo-symbol-series.html" />
+	<Content Include="HtmlSamples\map\geo-proportional-symbol-series.html" />
     <Content Include="HtmlSamples\map\json-binding.html" />
     <Content Include="HtmlSamples\map\marker-template.html" />
     <Content Include="HtmlSamples\popover\basic-popover.html" />
@@ -1438,6 +1439,7 @@
     <Content Include="App_Data\metadata\map\geo-scatter-area.xml" />
     <Content Include="App_Data\metadata\map\geo-shapes-series.xml" />
     <Content Include="App_Data\metadata\map\geo-symbol-series.xml" />
+	<Content Include="App_Data\metadata\map\geo-proportional-symbol-series.html" />
     <Content Include="App_Data\metadata\map\marker-template.xml" />
     <Content Include="App_Data\metadata\pivot-data-selector\component.xml" />
     <Content Include="App_Data\metadata\pivot-grid\chart-integration.xml">
