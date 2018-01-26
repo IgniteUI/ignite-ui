@@ -725,7 +725,7 @@
 			deleteAppointmentDialogCancelButton: "ui-igscheduler-delete-appointment-dialog-cancel-button",
 			/* Class applied to the delete appointment dialog delete button. Default value is 'ui-igscheduler-delete-appointment-dialog-delete-button ui-igdanger-btn'. */
             deleteAppointmentDialogDeleteButton: "ui-igscheduler-delete-appointment-dialog-delete-button ui-igdanger-btn",
-            /* Class applied to the delete occurrence dialog text. Default value is 'ui-igscheduler-delete-occurence-text'. */
+            /* Class applied to the delete occurrence dialog text. Default value is 'ui-igscheduler-delete-occurrence-text'. */
             deleteOccurrenceDialogText: "ui-igscheduler-delete-occurrence-dialog-text",
             /* Class applied to the delete occurrence dialog actions. Default value is 'ui-igscheduler-delete-occurrence-dialog-actions'. */
             deleteOccurrenceDialogActions: "ui-igscheduler-delete-occurrence-dialog-actions",
@@ -2004,6 +2004,10 @@
 				this._options.$appointmentDialogLocation.igTextEditor("value",
 					appointment.location());
 
+				// Z.K. Fixing #244822Non-recurring appointments have a recurring appointment title
+				this._options.$appointmentDialog.dialog("option", "title",
+					this._getLocaleValue("editAppointmentDialogTitle"));
+
 				if (appointment.resourceId() !== null) {
 					this._options.$appointmentDialogResourceCombo
 						.igCombo("value", appointment.resourceId());
@@ -2025,11 +2029,15 @@
 						.igCombo("value", recurrence.frequency());
 
 					this._options.$appointmentDialogRecurrenceOptions.show();
+					this._options.$appointmentDialog.dialog("option", "title",
+						this._getLocaleValue("editSeriesDialogTitle"));
 				}
 
 				if (appointment.recurrenceRoot() !== null) {
 					this._showResourceGroupElements(false);
 					this._showRecurrenceGroupElements(false);
+					this._options.$appointmentDialog.dialog("option", "title",
+						this._getLocaleValue("editOccurrenceDialogTitle"));
 				}
 
 				fromDate = appointment.start();
@@ -2037,8 +2045,6 @@
 				this._setAppointmentDialogFromToDates(fromDate, toDate);
 				this._options.$appointmentDialogDescription.igTextEditor("value",
 					appointment.description());
-				this._options.$appointmentDialog.dialog("option", "title",
-					this._getLocaleValue("editAppointmentDialogTitle"));
 				this._updateAppointmentDialogTitleColor(resourceColor);
 				this._options.$appointmentDialogSaveButton.show();
 				this._options.$appointmentDialogCreateButton.hide();
@@ -2946,7 +2952,7 @@
 		},
 		_onDeleteAppointmentClicked: function (event) {
             var resourceColor = null,
-                isOccurence = this._options.currentAppointment.recurrenceRoot();
+                isOccurrence = this._options.currentAppointment.recurrenceRoot();
 
             event.preventDefault();
             this._options.$appointmentPopover.igPopover("hide");
@@ -2956,7 +2962,7 @@
                     this._options.currentAppointment.resourceId());
             }
 
-            if (isOccurence) {
+            if (isOccurrence) {
                 if (this._options.$deleteOccurrenceDialog === undefined) {
                     this._renderDeleteOccurrenceDialog();
                 }
