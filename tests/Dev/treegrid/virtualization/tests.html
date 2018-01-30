@@ -442,6 +442,28 @@
 					ok(events["keydown"] === undefined, "keydown event handler should be attached.");
 				}, 200);
 			});
+
+			//bug 248538
+			test("Test scrolling with wheel when the end of the scroll is reached.", function () {
+				stop();
+				createTreeGrid({
+					virtualization: true,
+					virtualizationMode: "continuous",
+					height: 200
+				}, true, false, 50);
+
+				//scroll down to bottom
+				$("#treegrid_scrollContainer").scrollTop($("#treegrid_scrollContainer")[0].scrollHeight);
+				var scrTop = $("#treegrid_scrollContainer").scrollTop();
+				//simulate wheel event
+				var evt = jQuery.Event("wheel");
+				evt.preventDefault = function () { };
+				evt.originalEvent = { deltaY: 100};
+				$("#treegrid").data("igTreeGrid")._isMouseOverVirtualTable = true;
+				$(document).trigger(evt);
+
+				equal($("#treegrid_scrollContainer").scrollTop(), scrTop, "Container should remain scrolled to the bottom.");
+			});
 		});
 	</script>
 	
