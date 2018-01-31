@@ -185,7 +185,7 @@
 				number type="number" The avarage column width can be set in pixels as a number (25).
 			*/
 			avgColumnWidth: null,
-			/* type="string|number" Default column width that will be set for all columns, that don't have [column width](ui.iggrid#options:columns.width) defined.
+			/* type="string|number" Default column width that will be set for all columns, that don't have [column width](ui.iggrid#options:columns.width) defined. Can also be set as '*', in which case the width auto-size based on the content of the column cells (including the header text).
 			```
 				// Initialize
 				$(".selector").%%WidgetName%%({
@@ -195,7 +195,7 @@
 				// Get
 				var width = $(".selector").%%WidgetName%%("option", "defaultColumnWidth");
 			```
-				string type="string" The default column width can be set in pixels ("100px").
+				string type="string" The default column width can be set in pixels ("100px") or as '*' in order to auto-size based on the cells and header content.
 				number type="number" The default column width can be set in pixels as a number (100).
 			*/
 			defaultColumnWidth: null,
