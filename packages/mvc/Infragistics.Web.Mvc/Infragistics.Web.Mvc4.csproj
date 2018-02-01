@@ -643,6 +643,10 @@
     <Compile Include="Editors\DatePickerOptionsWrapper.cs" />
     <Compile Include="Editors\EditorLocaleOptions.cs" />
     <Compile Include="Editors\EditorLocaleOptionsWrapper.cs" />
+    <Compile Include="Editors\TimePickerItemsDelta.cs" />
+    <Compile Include="Editors\TimePickerItemsDeltaWrapper.cs" />
+    <Compile Include="Editors\TimePickerModel.cs" />
+    <Compile Include="Editors\TimePickerWrapper.cs" />
     <Compile Include="Framework\BrushJsonModel.cs" />
     <Compile Include="Framework\LocalizationBaseModel.cs" />
     <Compile Include="Framework\LocalizationBaseWrapper.cs" />

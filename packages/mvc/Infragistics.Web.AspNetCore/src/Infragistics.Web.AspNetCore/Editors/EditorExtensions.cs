@@ -1462,6 +1462,178 @@ namespace Infragistics.Web.Mvc
         }
         #endregion // CheckBoxEditor
 
+        #region TimePicker
+        /// <summary>
+        /// Helper to configure a TimePicker.
+        /// </summary>
+        /// <returns>New instance of TimePickerWrapper</returns>
+        public TimePickerWrapper TimePicker()
+        {
+            return new TimePickerWrapper(this.Helper);
+        }
+        /// <summary>
+        /// Helper to configure a TimePicker.
+        /// </summary>
+        /// <param name="id">ID of control.</param>
+        /// <returns>New instance of TimePickerWrapper</returns>
+        public TimePickerWrapper TimePicker(string id)
+        {
+            return this.TimePicker(id, null, null);
+        }
+
+        /// <summary>
+        /// Helper to configure a TimePicker.
+        /// </summary>
+        /// <param name="id">ID of control and name of field.</param>
+        /// <param name="name">Name of the filed input.</param>
+        /// <returns>New instance of TimePickerWrapper</returns>
+        public TimePickerWrapper TimePicker(string id, string name)
+        {
+            if (string.IsNullOrEmpty(id))
+                throw new ArgumentNullException("id");
+            return this.InternalTimePicker(Helper.GetFullName(name), id, null, null, null);
+        }
+
+        /// <summary>
+        /// Helper to configure a TimePicker.
+        /// </summary>
+        /// <param name="id">ID of control and name of field.</param>
+        /// <param name="name">Name of the filed input.</param>
+        /// <param name="value">Editor value</param>
+        /// <returns>New instance of TimePickerWrapper</returns>
+        public TimePickerWrapper TimePicker(string id, string name, object value)
+        {
+            if (string.IsNullOrEmpty(id))
+                throw new ArgumentNullException("id");
+            return this.InternalTimePicker(Helper.GetFullName(name), id, value, null, null);
+        }
+
+        /// <summary>
+        /// Helper to configure a TimePicker.
+        /// </summary>
+        /// <param name="id">ID of control and name of field.</param>
+        /// <param name="name">Name of the filed input.</param>
+        /// <param name="value">Editor value</param>
+        /// <param name="htmlAttributes">Setter for HtmlAttributes property</param>
+        /// <returns>New instance of TimePickerWrapper</returns>
+        public TimePickerWrapper TimePicker(string id, string name, object value, IDictionary<string, object> htmlAttributes)
+        {
+            if (string.IsNullOrEmpty(id))
+                throw new ArgumentNullException("id");
+            return this.InternalTimePicker(Helper.GetFullName(name), id, value, htmlAttributes, null);
+        }
+
+        /// <summary>
+        /// Helper to configure a TimePicker.
+        /// </summary>
+        /// <param name="id">ID of control and name of field.</param>
+        /// <param name="name">Name of the filed input.</param>
+        /// <param name="value">Editor value</param>
+        /// <param name="htmlAttributes">Setter for HtmlAttributes property</param>
+        /// <returns>New instance of TimePickerWrapper</returns>
+        public TimePickerWrapper TimePicker(string id, string name, object value, object htmlAttributes)
+        {
+            if (string.IsNullOrEmpty(id))
+                throw new ArgumentNullException("id");
+            return this.InternalTimePicker(Helper.GetFullName(name), id, value, HtmlHelper.AnonymousObjectToHtmlAttributes(htmlAttributes), null);
+        }
+
+        /// <summary>
+        /// Helper to configure a TimePicker widget for a specific property of the model.
+        /// </summary>
+        /// <typeparam name="TProperty">The type of the property.</typeparam>
+        /// <param name="expression">The expression for a property of the model.</param>
+        /// <returns>New instance of TimePickerWrapper</returns>
+        public TimePickerWrapper TimePickerFor<TProperty>(Expression<Func<TModel, TProperty>> expression)
+        {
+            return this.TimePickerFor(expression, null);
+        }
+        /// <summary>
+        /// Helper to configure a TimePicker widget for a specific property of the model.
+        /// </summary>
+        /// <typeparam name="TProperty">The type of the property.</typeparam>
+        /// <param name="expression">The expression for a property of the model.</param>
+        /// <param name="htmlAttributes">Setter for HtmlAttributes property</param>
+        /// <returns>New instance of TimePickerWrapper</returns>
+        public TimePickerWrapper TimePickerFor<TProperty>(Expression<Func<TModel, TProperty>> expression, object htmlAttributes)
+        {
+            return this.TimePickerFor(expression, HtmlHelper.AnonymousObjectToHtmlAttributes(htmlAttributes));
+        }
+        /// <summary>
+        /// Helper to configure a TimePicker widget for a specific property of the model.
+        /// </summary>
+        /// <typeparam name="TProperty">The type of the property.</typeparam>
+        /// <param name="expression">The expression for a property of the model.</param>
+        /// <param name="htmlAttributes">Setter for HtmlAttributes property</param>
+        /// <returns>New instance of TimePickerWrapper</returns>
+        public TimePickerWrapper TimePickerFor<TProperty>(Expression<Func<TModel, TProperty>> expression, IDictionary<string, object> htmlAttributes)
+        {
+            if (expression == null)
+                throw new ArgumentNullException("expression");
+
+            string name;
+            object value;
+            Helper.GetNameValueFromExpression<TModel, TProperty>(expression, out name, out value);
+            ModelMetadata metaData = ExpressionMetadataProvider.FromLambdaExpression<TModel, TProperty>(expression, Helper.ViewData, Helper.MetadataProvider).Metadata;
+            return this.InternalTimePicker(name, name, value, htmlAttributes, metaData);
+        }
+        private TimePickerWrapper InternalTimePicker(string fullName, string id, object value, IDictionary<string, object> htmlAttributes, ModelMetadata metadata)
+        {
+            TimePickerWrapper wrapper = new TimePickerWrapper(this.Helper);
+            if (!string.IsNullOrEmpty(id))
+            {
+                wrapper.ID(id);
+            }
+            if (!string.IsNullOrEmpty(fullName))
+            {
+                wrapper.InputName(fullName);
+            }
+
+            if (htmlAttributes != null)
+                wrapper.HtmlAttributes(htmlAttributes);
+
+            wrapper.Value(value);
+
+            object mode = AdjustForDataAnnotations(Helper, wrapper.Model, id, true, false, false, metadata);
+            if (mode != null && mode is TextEditorTextMode)
+                wrapper.Model.TextMode = (TextEditorTextMode)mode;
+            return wrapper;
+        }
+        /// <summary>
+        /// Helper to configure and render TimePicker.
+        /// </summary>
+        /// <param name="model">Instance of TimePickerModel</param>
+        /// <returns>String that represents control</returns>
+        public HtmlString TimePicker(TimePickerModel model)
+        {
+            if (model == null)
+                throw new ArgumentNullException("model");
+
+            return new HtmlString(new BaseEditorRenderer<TimePickerModel>(this.Helper, model).Render());
+        }
+        /// <summary>
+        /// Helper to configure and render TimePicker.
+        /// </summary>
+        /// <param name="id">ID of control and name of field.</param>
+        /// <param name="model">Instance of TimePickerModel</param>
+        /// <returns>String that represents control</returns>
+        public HtmlString TimePicker(string id, TimePickerModel model)
+        {
+            if (string.IsNullOrEmpty(id))
+                throw new ArgumentNullException("id");
+
+            if (model == null)
+                throw new ArgumentNullException("model");
+
+            model.InputName = Helper.GetFullName(id);
+            model.ID = id;
+            object mode = AdjustForDataAnnotations(Helper, model, id, true, false, false, null);
+            if (mode != null && mode is TextEditorTextMode)
+                model.TextMode = (TextEditorTextMode)mode;
+            return new HtmlString(new BaseEditorRenderer<TimePickerModel>(this.Helper, model).Render());
+        }
+        #endregion // TimePicker
+
         #region EditorFor
 
         private static readonly Dictionary<string, string> _typeMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)

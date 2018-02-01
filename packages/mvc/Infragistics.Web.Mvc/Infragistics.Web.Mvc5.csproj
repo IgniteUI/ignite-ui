@@ -593,6 +593,10 @@
     <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Gauge\Generated\**">
       <Link>Gauge\Generated\%(FileName)</Link>
     </Compile>
+    <Compile Include="Editors\TimePickerItemsDelta.cs" />
+    <Compile Include="Editors\TimePickerItemsDeltaWrapper.cs" />
+    <Compile Include="Editors\TimePickerModel.cs" />
+    <Compile Include="Editors\TimePickerWrapper.cs" />
     <Compile Include="Framework\LocalizationFeatureWrapper.cs" />
     <Compile Include="Framework\LocalizationBaseWrapper.cs" />
     <Compile Include="CategoryChart\CategoryChart.cs" />
