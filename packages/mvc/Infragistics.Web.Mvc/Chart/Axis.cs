@@ -279,5 +279,20 @@ namespace Infragistics.Web.Mvc
             this.Model.CrossingValue = crossingValue;
             return (A)this;
         }
+        public A TitleAngle(double titleAngle)
+        {
+            this.Model.TitleAngle = titleAngle;
+            return (A)this;
+        }
+        public A TitleHorizontalAlignment(HorizontalAlignment horizontalAlignment)
+        {
+            this.Model.TitleHorizontalAlignment = horizontalAlignment;
+            return (A)this;
+        }
+        public A TitleVerticalAlignment(VerticalAlignment verticalAlignment)
+        {
+            this.Model.TitleVerticalAlignment = verticalAlignment;
+            return (A)this;
+        }
     }
 }
