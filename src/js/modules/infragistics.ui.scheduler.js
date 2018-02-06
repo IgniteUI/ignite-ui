@@ -689,6 +689,8 @@
             appointmentPopoverDeleteButton: "ui-igscheduler-appointment-popover-delete-button ui-igdanger-btn",
 			/* Class applied to the appointment popover open button. Default value is 'ui-igscheduler-appointment-popover-open-button'. */
 			appointmentPopoverOpenButton: "ui-igscheduler-appointment-popover-open-button",
+			/* Class applied to the appointment dialog. Default value is 'ui-igscheduler-appointment-dialog'. */
+			appointmentDialog: "ui-igscheduler-appointment-dialog",
 			/* Class applied to the appointment dialog form. Default value is 'ui-igscheduler-appointment-dialog-form'. */
 			appointmentDialogForm: "ui-igscheduler-appointment-dialog-form",
 			/* Class applied to an appointment dialog form group. Default value is 'ui-igscheduler-appointment-form-group'.*/
@@ -2182,6 +2184,7 @@
 					position: this._getDialogPosition(),
 					resizable: false,
 					closeText: this._getLocaleValue("dialogCloseButtonText"),
+					dialogClass: this.css.appointmentDialog,
 					create: function () {
 						$appointmentDialogForm.append($subjectLocationContainer);
 						self._renderAppointmentDialogSubject($subjectLocationContainer);
