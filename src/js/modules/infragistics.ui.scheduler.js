@@ -2289,7 +2289,8 @@
 				valueChanged: function () {
 					self._triggerValidationForToDate();
 				},
-				language: this.options.language
+				language: this.options.language,
+				regional: this.options.language
 			}, this._options.appointmentDialogDatePickersOptions);
 
 			fromTimeOptions = $.extend({}, {
@@ -2299,7 +2300,8 @@
 				rendered: function (evt, ui) {
 					self._overwriteSpinHandlers(ui.owner);
 				},
-				language: this.options.language
+				language: this.options.language,
+				regional: this.options.language // Bug fix 245056 Z.K. 9 January 2018 [Scheduler] Calender used in Recurrent event dialog is in EN
 			}, this._options.appointmentDialogTimePickersOptions);
 
 			this._options.$appointmentDialogFromDate.igDatePicker(fromDateOptions);
@@ -2333,7 +2335,8 @@
 					.append($toTimeContainer));
 
 			toDateOptions = $.extend({}, {
-				language: this.options.language
+				language: this.options.language,
+				regional: this.options.language
 			}, this._options.appointmentDialogDatePickersOptions);
 
 			toTimeOptions = $.extend({}, {
@@ -2343,7 +2346,8 @@
 				rendered: function (evt, ui) {
 					self._overwriteSpinHandlers(ui.owner);
 				},
-				language: this.options.language
+				language: this.options.language,
+				regional: this.options.language // Bug fix 245056 Z.K. 9 January 2018 [Scheduler] Calender used in Recurrent event dialog is in EN
 			}, this._options.appointmentDialogTimePickersOptions);
 
 			this._options.$appointmentDialogToDate.igDatePicker(toDateOptions);
