@@ -214,12 +214,6 @@ module.exports = function (grunt) {
 						return content;
 					}
 				}
-			},
-			changedFiles: {
-				expand: true,
-				cwd: './Source/ClientUI/',
-				src: ['js/**/*.js', "!js/modules/licensing.js"],
-				dest: './dist/RELEASE/debug',
 			}
 		},
 		cssmin: {
@@ -455,7 +449,7 @@ module.exports = function (grunt) {
 				files: [
 					"<%= config.scripts %>"
 				],
-				tasks: ["jscs:changed", "jshint:changed", "copy:changedFiles"], 
+				tasks: ["jscs:changed", "jshint:changed", "copy:js"], 
 				options: {
 					spawn: false
 				}
@@ -536,7 +530,7 @@ module.exports = function (grunt) {
 		if (action === "deleted") {
 			grunt.file.delete("./dist/RELEASE/debug/" + srcPath);
 		} else {
-			grunt.config('copy.changedFiles.src', srcPath);	
+			grunt.config('copy.js.src', srcPath);	
 			grunt.config("jscs.changed.src", srcPath);
 		}
 		if (target === "scripts") {
