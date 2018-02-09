@@ -165,65 +165,69 @@ namespace Infragistics.Web.Mvc
 		{
 			get
 			{
-				StringBuilder res = new StringBuilder("igDataChart");
+                StringBuilder res = new StringBuilder("igDataChart");
+                bool seriesHaveLegend = false;
 
-				foreach (SeriesModel series in this._model.Series)
-				{
-					switch (series.Type)
-					{
-						case "area":
-						case "splineArea":
-						case "bar":
-						case "column":
-						case "line":
-						case "spline":
-						case "stepLine":
+                foreach (SeriesModel series in this._model.Series)
+                {
+                    if (series.Legend != null)
+                        seriesHaveLegend = true;
+
+                    switch (series.Type)
+                    {
+                        case "area":
+                        case "splineArea":
+                        case "bar":
+                        case "column":
+                        case "line":
+                        case "spline":
+                        case "stepLine":
                         case "stepArea":
-						case "waterfall":
-							if (res.ToString().IndexOf(".Category") == -1)
-								res.Append(".Category");
-							break;
-						case "rangeArea":
-						case "rangeColumn":
-							if (res.ToString().IndexOf(".RangeCategory") == -1)
-								res.Append(".RangeCategory");
-							break;
- 						case "financialPrice":
+                        case "waterfall":
+                            if (res.ToString().IndexOf(".Category") == -1)
+                                res.Append(".Category");
+                            break;
+                        case "rangeArea":
+                        case "rangeColumn":
+                            if (res.ToString().IndexOf(".RangeCategory") == -1)
+                                res.Append(".RangeCategory");
+                            break;
+                        case "financialPrice":
                         case "financial":
- 						case "polarLine":
-						case "polarArea":
-						case "polarSpline":
-						case "polarSplineArea":
-						case "polarScatter":
-							if (res.ToString().IndexOf(".Polar") == -1)
-								res.Append(".Polar");
-							break;
- 						case "radialColumn":
-						case "radialLine":
-						case "radialPie":
-							if (res.ToString().IndexOf(".Radial") == -1)
-								res.Append(".Radial");
-							break;
- 						case "scatter":
-						case "scatterLine":
-						case "scatterSpline":
+                        case "polarLine":
+                        case "polarArea":
+                        case "polarSpline":
+                        case "polarSplineArea":
+                        case "polarScatter":
+                            if (res.ToString().IndexOf(".Polar") == -1)
+                                res.Append(".Polar");
+                            break;
+                        case "radialColumn":
+                        case "radialLine":
+                        case "radialPie":
+                            if (res.ToString().IndexOf(".Radial") == -1)
+                                res.Append(".Radial");
+                            break;
+                        case "scatter":
+                        case "scatterLine":
+                        case "scatterSpline":
                         case "bubble":
-							if (res.ToString().IndexOf(".Scatter") == -1)
-								res.Append(".Scatter");
-							break;
-			            case "stackedColumn":
-			            case "stacked100Column":
-			            case "stackedArea":
-			            case "stacked100Area":
-			            case "stackedBar":
-			            case "stacked100Bar":
-			            case "stackedLine":
-			            case "stacked100Line":
-			            case "stackedSpline":
-			            case "stacked100Spline":
-			            case "stackedSplineArea":
-			            case "stacked100SplineArea":
-			            case "stackedFragment":
+                            if (res.ToString().IndexOf(".Scatter") == -1)
+                                res.Append(".Scatter");
+                            break;
+                        case "stackedColumn":
+                        case "stacked100Column":
+                        case "stackedArea":
+                        case "stacked100Area":
+                        case "stackedBar":
+                        case "stacked100Bar":
+                        case "stackedLine":
+                        case "stacked100Line":
+                        case "stackedSpline":
+                        case "stacked100Spline":
+                        case "stackedSplineArea":
+                        case "stacked100SplineArea":
+                        case "stackedFragment":
                             if (res.ToString().IndexOf(".Stacked") == -1)
                                 res.Append(".Stacked");
                             break;
@@ -232,18 +236,20 @@ namespace Infragistics.Web.Mvc
                             if (res.ToString().IndexOf(".Financial") == -1)
                                 res.Append(".Financial");
                             break;
-					}
+                    }
 
                     if (series.Type != null && series.Type.EndsWith("Indicator"))
                     {
                         if (res.ToString().IndexOf(".Financial") == -1)
                             res.Append(".Financial");
                     }
-				}
+                }
 
-                
-				return res.ToString();
-			}
+                if (this._model.Legend != null || seriesHaveLegend)
+                    res.Append(",igChartLegend");
+
+                return res.ToString();
+            }
 		}
 
 		#endregion //Public Properties

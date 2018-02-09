@@ -119,7 +119,28 @@ namespace Infragistics.Web.Mvc
         /// </summary>
         public override string Resource
         {
-            get { return "igDoughnutChart"; }
+            get
+            {
+                var retVal = "igDoughnutChart";
+                var hasLegend = false;
+
+                if (this._model.Series != null)
+                {
+                    foreach (var series in this._model.Series)
+                    {
+                        if(series.Legend != null)
+                        {
+                            hasLegend = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (hasLegend)
+                    retVal += ",igChartLegend";
+
+                return retVal;
+            }
         }
 
         #endregion //Public Properties

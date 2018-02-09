@@ -116,7 +116,12 @@ namespace Infragistics.Web.Mvc
 		{
 			get
 			{
-				return "igFunnelChart";
+				var retVal = "igFunnelChart";
+
+                if (this._model.Legend != null)
+                    retVal += ",igChartLegend";
+
+                return retVal;
 			}
 		}
 		#endregion

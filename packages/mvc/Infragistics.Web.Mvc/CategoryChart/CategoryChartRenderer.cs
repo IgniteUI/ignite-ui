@@ -125,7 +125,12 @@ namespace Infragistics.Web.Mvc
 		{
 			get
 			{
-				return "igCategoryChart";
+				var retVal = "igCategoryChart";
+
+                if (this._model.Legend != null)
+                    retVal += ",igChartLegend";
+
+                return retVal;
 			}
 		}
 

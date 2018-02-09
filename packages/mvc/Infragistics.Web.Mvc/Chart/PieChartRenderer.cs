@@ -131,7 +131,14 @@ namespace Infragistics.Web.Mvc
 		/// </summary>
 		public override string Resource
 		{
-			get { return "igPieChart"; }
+			get
+            { 
+                var resourece = "igPieChart";
+                if (this._model.Legend != null)
+                    resourece += ",igChartLegend";
+
+                return resourece;
+            }
 		}
 
 		#endregion //Public Properties
