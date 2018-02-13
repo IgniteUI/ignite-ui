@@ -244,6 +244,12 @@
       <LocalizedSampleString Key="book" Value="Book" />
       <LocalizedSampleString Key="date_input_format" Value="ddd, MMM d, yyyy" />
 			<LocalizedSampleString Key="datepicker_regional" Value="en-US" />
+      <!--TimePicker sample-->
+      <LocalizedSampleString Key="day_organizer" Value="Organize your day" />
+      <LocalizedSampleString Key="alarm_time" Value="Set morning alarm time" />
+      <LocalizedSampleString Key="lunch_break" Value="Set lunchbreak start time" />meeting_workingHours
+      <LocalizedSampleString Key="meeting" Value="Set meeting start time" />
+      <LocalizedSampleString Key="meeting_workingHours" Value="(Between 09:00 AM and 06:00 PM)" />
 		</SampleStrings>
     <Description>
       Help users enter validated data into your Web applications right the first time with our localizable jQuery editors and accompanying controls for ASP.NET MVC that handle flexible input masks, dates, numbers, currencies, percentages, text - even passwords!
@@ -523,5 +529,6 @@
     <Sample>checkbox-editor</Sample>
     <Sample>with-igeditors</Sample>
     <Sample>mask-editor</Sample>
+    <Sample>time-picker</Sample>
   </TOC>
 </Component>
