@@ -216,42 +216,6 @@ module.exports = function (grunt) {
 				}
 			}
 		},
-		cssmin: {
-			all: {
-				files: [{
-					expand: true,
-					cwd: 'dist/',
-					src: ['**/*.css', '!**/*.min.css', '!RELEASE/debug/**/*', '!TRIAL/**/modules/*.css'],
-					dest: 'dist/'
-				}]
-			},
-			trailModules: {
-				files: require('./config/combined-files.js').cssmin.trialModules
-			},
-			structure: {
-				options: {
-					rebase: true
-				},
-				files: [{
-					'dist/RELEASE/en/css/structure/infragistics.css': ['dist/RELEASE/en/css/structure/modules/*.css'],
-					'dist/RELEASE/ja/css/structure/infragistics.css': ['dist/RELEASE/ja/css/structure/modules/*.css'],
-					'dist/TRIAL/en/css/structure/infragistics.css': [
-						'dist/TRIAL/en/css/structure/modules/*.css'
-					],
-					'dist/TRIAL/ja/css/structure/infragistics.css': [
-						'dist/TRIAL/ja/css/structure/modules/*.css'
-					]
-				}]
-			},
-			debug: {
-				options: {
-					rebase: true,
-					level: 0 //just rebase and combine, still minifies though
-				},
-				files: [{
-					'dist/RELEASE/debug/css/structure/infragistics.css': ['dist/RELEASE/debug/css/structure/modules/*.css']}]
-			}
-		},
 		replace: {
 			oss: {
 				src: ["<%= config.devTests %>",
@@ -477,8 +441,42 @@ module.exports = function (grunt) {
 	            command: 'powershell %CD%/stopServer.ps1'
 			}
 		},
-		uglify: require('./config/combined-files.js').uglify,
-		concat: require('./config/combined-files.js').concat
+		uglify: {
+			source: {
+				cwd: 'dist/',
+				expand: true,
+				src: ['RELEASE/**/js/**/*.js', '!RELEASE/**/js/modules/i18n/**/*.js', '!RELEASE/debug/js/**/*.js', 'TRIAL/**/js/**/*.js'],
+				dest: 'dist/',
+				options: {
+					preserveComments: /(?:^!|@(?:license|preserve|cc_on))/,
+					compress: false,
+					mangle: false,
+					ASCIIOnly: true
+				}
+			},
+			localeen: {
+				cwd: 'dist/RELEASE/en/js/modules/',
+				expand: true,
+				src: ['i18n/**/*.js'],
+				dest: 'dist/RELEASE/en/js/modules/',
+				options: {
+					preserveComments: /(?:^!|@(?:license|preserve|cc_on))/,
+					compress: false,
+					mangle: false
+				}
+			},
+			localeja: {
+				cwd: 'dist/RELEASE/ja/js/modules/',
+				expand: true,
+				src: ['i18n/**/*.js'],
+				dest: 'dist/RELEASE/ja/js/modules/',
+				options: {
+					preserveComments: /(?:^!|@(?:license|preserve|cc_on))/,
+					compress: false,
+					mangle: false
+				}
+			}
+		},
 	});
 
 	// Event handling
@@ -652,7 +650,14 @@ module.exports = function (grunt) {
 
 	// Save a task with all initial copy targets:
 	grunt.registerTask("copyFiles", Object.keys(grunt.config.getRaw("copy")).map(x => `copy:${x}`) );
-
+	grunt.registerTask("concatFiles", function() {
+		grunt.config("concat", require('./config/combined-files.js').concat);
+		grunt.task.run("concat");
+	});
+	grunt.registerTask("cssMinFiles", function() {
+		grunt.config("cssmin", require('./config/combined-files.js').cssmin);
+		grunt.task.run("cssmin");
+	});
 	grunt.task.registerTask("build", "Combine output files and prepare output", function(version) {
 		if (version) {
 			buildVersion = version;
@@ -660,9 +665,9 @@ module.exports = function (grunt) {
 
 		grunt.task.run("clean:build");
 		grunt.task.run("copyFiles");
-		grunt.task.run("concat");
+		grunt.task.run("concatFiles");
 		grunt.task.run("uglify");
-		grunt.task.run("cssmin");
+		grunt.task.run("cssMinFiles");
 
 		//copy xplat debug files:
 		var copyOpts = Object.assign({}, grunt.config.getRaw("copy.dvJs"));
