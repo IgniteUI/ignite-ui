@@ -3,16 +3,16 @@ var grunt = require('grunt');
 /**
  * Prepare bundles for each localization
  */
-function buildLocaleBundles () {
+function buildLocaleBundles() {
     var locales = ["bg", "de", "en", "es", "fr", "ja", "ru"],
-    newFiles = {}, i;
+        newFiles = {}, i;
 
     for (i = 0; i < locales.length; i++) {
         newFiles["./dist/RELEASE/en/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/RELEASE/en/js/modules/i18n/*-" + locales[i] + ".js";
         newFiles["./dist/RELEASE/ja/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/RELEASE/ja/js/modules/i18n/*-" + locales[i] + ".js";
         newFiles["./dist/TRIAL/en/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/TRIAL/en/js/modules/i18n/*-" + locales[i] + ".js";
         newFiles["./dist/TRIAL/ja/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/TRIAL/ja/js/modules/i18n/*-" + locales[i] + ".js";
-        newFiles["./dist/RELEASE/debug/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/RELEASE/debug/js/modules/i18n/*-" + locales[i] + ".js"; 
+        newFiles["./dist/RELEASE/debug/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/RELEASE/debug/js/modules/i18n/*-" + locales[i] + ".js";
     }
     return newFiles;
 }
@@ -23,7 +23,7 @@ function buildLocaleBundles () {
  * @param {string} locale Locale name to combine in file (en|ja)
  * @param {bool} trial Add licensing file
  */
-function coreBundle (rootPath, locale, trial) {
+function coreBundle(rootPath, locale, trial) {
     var files = [
         `${rootPath}/js/i18n/infragistics-${locale}.js`,
         `${rootPath}/js/modules/infragistics.util.js`,
@@ -58,7 +58,7 @@ function coreBundle (rootPath, locale, trial) {
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
  * @param {bool} trial Add licensing file
  */
-function lobBundle (rootPath, trial) {
+function lobBundle(rootPath, trial) {
     var files = [
         `${rootPath}/js/modules/infragistics.ui.combo.js`,
         `${rootPath}/js/modules/infragistics.ui.dialog.js`,
@@ -134,7 +134,7 @@ function lobBundle (rootPath, trial) {
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
  * @param {bool} trial Add licensing file
  */
-function dvBundle (rootPath, trial) {
+function dvBundle(rootPath, trial) {
     var files = [
         `${rootPath}/js/modules/infragistics.ext_ui.js`,
         `${rootPath}/js/modules/infragistics.dv_jquerydom.js`,
@@ -194,7 +194,7 @@ function dvBundle (rootPath, trial) {
         `${rootPath}/js/modules/infragistics.ui.shapechart.js`,
         `${rootPath}/js/modules/infragistics.ui.zoombar.js`
     ];
-    
+
     if (trial) {
         files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
@@ -208,7 +208,7 @@ function dvBundle (rootPath, trial) {
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
  * @param {bool} trial Add licensing file
  */
-function excelBundle (rootPath, trial) {
+function excelBundle(rootPath, trial) {
     var files = [
         `${rootPath}/js/modules/infragistics.ext_ui.js`,
         `${rootPath}/js/modules/infragistics.xml.js`,
@@ -223,7 +223,7 @@ function excelBundle (rootPath, trial) {
         `${rootPath}/js/modules/infragistics.dv_jquerydom.js`,
         `${rootPath}/js/modules/infragistics.dv_interactivity.js`
     ];
-    
+
     if (trial) {
         files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
@@ -236,12 +236,12 @@ function excelBundle (rootPath, trial) {
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
  * @param {bool} trial Add licensing file
  */
-function spreadsheetBundle (rootPath, trial) {
+function spreadsheetBundle(rootPath, trial) {
     var files = [
         `${rootPath}/js/modules/infragistics.spreadsheet.js`,
         `${rootPath}/js/modules/infragistics.ui.spreadsheet.js`
     ];
-    
+
     if (trial) {
         files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
@@ -254,7 +254,7 @@ function spreadsheetBundle (rootPath, trial) {
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
  * @param {bool} trial Add licensing file
  */
-function schedulerBundle (rootPath, trial) {
+function schedulerBundle(rootPath, trial) {
     var files = [
         `${rootPath}/js/modules/infragistics.ext_ui.js`,
         `${rootPath}/js/modules/infragistics.dv_core.js`,
@@ -265,7 +265,7 @@ function schedulerBundle (rootPath, trial) {
         `${rootPath}/js/modules/infragistics.ui.scheduler.core.js`,
         `${rootPath}/js/modules/infragistics.ui.scheduler.js`
     ];
-    
+
     if (trial) {
         files.push(`./Source/ClientUI/js/modules/licensing.js`)
     }
@@ -278,14 +278,14 @@ function schedulerBundle (rootPath, trial) {
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
  * @param {bool} trial Add licensing file
  */
-function allModuleTrialFiles (rootPath, trial) {
+function allModuleTrialFiles(rootPath, trial) {
     var files = grunt.file.expand(rootPath + "/*.js"),
         pairs = {};
-    
+
     files = files.concat(grunt.file.expand(rootPath + "/../infragistics.loader.js"));
     for (var i = 0; i < files.length; i++) {
         if (files[i].indexOf("licensing") === -1) {
-            pairs[ files[i] ] = [ 
+            pairs[files[i]] = [
                 files[i],
                 `./Source/ClientUI/js/modules/licensing.js`
             ];
@@ -299,13 +299,13 @@ function allModuleTrialFiles (rootPath, trial) {
  * Returns array of file pairs combining the original file with licensing.css
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
  */
-function allCSSTrialFiles (rootPath) {
+function allCSSTrialFiles(rootPath) {
     var files = grunt.file.expand(rootPath + "/*.css"),
         pairs = {};
 
     for (var i = 0; i < files.length; i++) {
         if (files[i].indexOf("licensing") === -1) {
-            pairs[ files[i] ] = [ 
+            pairs[files[i]] = [
                 files[i],
                 `./modules/igniteui/src/css/structure/modules/licensing.css`
             ];
@@ -319,7 +319,7 @@ function allCSSTrialFiles (rootPath) {
  * Get all locale files per locale and return merge pairs like:
  * { "modules/*.js": ["i18n/*-en.js", "modules/*.js"] }
  */
-function buildLocaleMergePairs (locale, rootPath) {
+function buildLocaleMergePairs(locale, rootPath) {
     var pairs = {}, i,
         modulePath = rootPath + locale + "/js/modules/",
         i18nPath = modulePath + "i18n/",
@@ -330,12 +330,12 @@ function buildLocaleMergePairs (locale, rootPath) {
     for (i = 0; i < localeFiles.length; i++) {
         fileName = localeFiles[i].split("/").pop();
         if (fileName === "infragistics.shared-" + locale + ".js") {
-             // shared resource file doesn't have "ui" in it.
+            // shared resource file doesn't have "ui" in it.
             pairs[modulePath + "infragistics.ui.shared.js"] = [
                 i18nPath + fileName,
                 modulePath + "infragistics.ui.shared.js"
             ];
-        } else if (fileName === `infragistics.ui.grid-${locale}.js`)  {
+        } else if (fileName === `infragistics.ui.grid-${locale}.js`) {
             // grid framework locale
             pairs[modulePath + "infragistics.ui.grid.framework.js"] = [
                 i18nPath + fileName,
@@ -356,9 +356,9 @@ function buildLocaleMergePairs (locale, rootPath) {
  * @param {string} config Property of the module export config to read files from
  * @param {string} locale Locale of the files
  */
-function processLocaleFiles (config, locale) {
+function processLocaleFiles(config, locale) {
     //return process function
-    return function(src, filepath) {
+    return function (src, filepath) {
         var files = module.exports.concat[config].files;
         if (!files[filepath]) {
             //locale file
@@ -384,13 +384,13 @@ function processLocaleFiles (config, locale) {
  * @param {string} path Path of locale file
  * @param {string} locale Path of locale file
  */
-function pairNameFromLocale (path, locale) {
+function pairNameFromLocale(path, locale) {
     if (path.indexOf("/infragistics.shared") !== -1) {
         path = path.replace("infragistics.shared", "infragistics.ui.shared");
     } else if (path.indexOf("/infragistics.ui.grid-") !== -1) {
         path = path.replace("infragistics.ui.grid", "infragistics.ui.grid.framework")
     }
-    return path.replace("i18n/", "").replace("-" + locale, ""); 
+    return path.replace("i18n/", "").replace("-" + locale, "");
 }
 
 /**
@@ -423,42 +423,6 @@ function replaceAMDWraps(src, filepath, skipLineRemove) {
 }
 
 module.exports = {
-    uglify: {
-        source: {
-            cwd: 'dist/',
-            expand: true,
-            src: ['RELEASE/**/js/**/*.js', '!RELEASE/**/js/modules/i18n/**/*.js', '!RELEASE/debug/js/**/*.js', 'TRIAL/**/js/**/*.js'],
-            dest: 'dist/',
-            options: {
-                preserveComments: /(?:^!|@(?:license|preserve|cc_on))/,
-                compress: false,
-                mangle: false,
-                ASCIIOnly: true
-            }
-        },
-        localeen: {
-            cwd: 'dist/RELEASE/en/js/modules/',
-            expand: true,
-            src: ['i18n/**/*.js'],
-            dest: 'dist/RELEASE/en/js/modules/',
-            options: {
-                preserveComments: /(?:^!|@(?:license|preserve|cc_on))/,
-                compress: false,
-                mangle: false
-            }
-        },
-        localeja: {
-            cwd: 'dist/RELEASE/ja/js/modules/',
-            expand: true,
-            src: ['i18n/**/*.js'],
-            dest: 'dist/RELEASE/ja/js/modules/',
-            options: {
-                preserveComments: /(?:^!|@(?:license|preserve|cc_on))/,
-                compress: false,
-                mangle: false
-            }
-        }
-	},
     concat: {
         locale: {
             files: buildLocaleBundles()
@@ -470,93 +434,93 @@ module.exports = {
                 process: processLocaleFiles("controls", "en")
             }
         },
-        core: { 
+        core: {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){' + '\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-						'			"jquery-ui/ui/core",\n' +
-						'			"jquery-ui/ui/data",\n' +
-						'			"jquery-ui/ui/focusable",\n' +
-						'			"jquery-ui/ui/keycode",\n' +
-						'			"jquery-ui/ui/tabbable",\n' +
-						'			"jquery-ui/ui/version",\n' +
-						'			"jquery-ui/ui/widget",\n' +
-						'			"jquery-ui/ui/widgets/mouse"\n' +
-						'		], factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"jquery-ui/ui/core",\n' +
+                    '			"jquery-ui/ui/data",\n' +
+                    '			"jquery-ui/ui/focusable",\n' +
+                    '			"jquery-ui/ui/keycode",\n' +
+                    '			"jquery-ui/ui/tabbable",\n' +
+                    '			"jquery-ui/ui/version",\n' +
+                    '			"jquery-ui/ui/widget",\n' +
+                    '			"jquery-ui/ui/widgets/mouse"\n' +
+                    '		], factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
             dest: "./dist/RELEASE/en/js/infragistics.core.js",
             src: coreBundle("./dist/RELEASE/debug", "en")
-        }, 
-        lob: { 
+        },
+        lob: {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-						'			"jquery-ui/ui/core",\n' +
-						'			"jquery-ui/ui/data",\n' +
-						'			"jquery-ui/ui/focusable",\n' +
-						'			"jquery-ui/ui/keycode",\n' +
-						'			"jquery-ui/ui/tabbable",\n' +
-						'			"jquery-ui/ui/version",\n' +
-						'			"jquery-ui/ui/widget",\n' +
-						'			"jquery-ui/ui/widgets/mouse",\n' +
-						'			"jquery-ui/ui/widgets/datepicker",\n' +
-						'			"jquery-ui/ui/widgets/draggable",\n' +
-						'			"jquery-ui/ui/widgets/droppable",\n' +
-						'			"jquery-ui/ui/widgets/mouse",\n' +
-						'			"jquery-ui/ui/widgets/resizable",\n' +
-						'			"./infragistics.core"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"jquery-ui/ui/core",\n' +
+                    '			"jquery-ui/ui/data",\n' +
+                    '			"jquery-ui/ui/focusable",\n' +
+                    '			"jquery-ui/ui/keycode",\n' +
+                    '			"jquery-ui/ui/tabbable",\n' +
+                    '			"jquery-ui/ui/version",\n' +
+                    '			"jquery-ui/ui/widget",\n' +
+                    '			"jquery-ui/ui/widgets/mouse",\n' +
+                    '			"jquery-ui/ui/widgets/datepicker",\n' +
+                    '			"jquery-ui/ui/widgets/draggable",\n' +
+                    '			"jquery-ui/ui/widgets/droppable",\n' +
+                    '			"jquery-ui/ui/widgets/mouse",\n' +
+                    '			"jquery-ui/ui/widgets/resizable",\n' +
+                    '			"./infragistics.core"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
             dest: "./dist/RELEASE/en/js/infragistics.lob.js",
             src: lobBundle("./dist/RELEASE/debug")
-		},
-		dv: { 
+        },
+        dv: {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-						'			"jquery-ui/ui/core",\n' +
-						'			"jquery-ui/ui/data",\n' +
-						'			"jquery-ui/ui/focusable",\n' +
-						'			"jquery-ui/ui/keycode",\n' +
-						'			"jquery-ui/ui/tabbable",\n' +
-						'			"jquery-ui/ui/version",\n' +
-						'			"jquery-ui/ui/widget",\n' +
-						'			"jquery-ui/ui/widgets/mouse",\n' +
-						'			"jquery-ui/ui/widgets/datepicker",\n' +
-						'			"jquery-ui/ui/widgets/draggable",\n' +
-						'			"jquery-ui/ui/widgets/droppable",\n' +
-						'			"jquery-ui/ui/widgets/mouse",\n' +
-						'			"jquery-ui/ui/widgets/resizable",\n' +
-						'			"./infragistics.core"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"jquery-ui/ui/core",\n' +
+                    '			"jquery-ui/ui/data",\n' +
+                    '			"jquery-ui/ui/focusable",\n' +
+                    '			"jquery-ui/ui/keycode",\n' +
+                    '			"jquery-ui/ui/tabbable",\n' +
+                    '			"jquery-ui/ui/version",\n' +
+                    '			"jquery-ui/ui/widget",\n' +
+                    '			"jquery-ui/ui/widgets/mouse",\n' +
+                    '			"jquery-ui/ui/widgets/datepicker",\n' +
+                    '			"jquery-ui/ui/widgets/draggable",\n' +
+                    '			"jquery-ui/ui/widgets/droppable",\n' +
+                    '			"jquery-ui/ui/widgets/mouse",\n' +
+                    '			"jquery-ui/ui/widgets/resizable",\n' +
+                    '			"./infragistics.core"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
@@ -567,17 +531,17 @@ module.exports = {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-                        '			"./infragistics.core",\n' +
-                        '           "./infragistics.lob"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"./infragistics.core",\n' +
+                    '           "./infragistics.lob"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
@@ -588,18 +552,18 @@ module.exports = {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-                        '			"./infragistics.core",\n' +
-                        '           "./infragistics.lob",\n' +
-                        '           "./infragistics.excel-bundled"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"./infragistics.core",\n' +
+                    '           "./infragistics.lob",\n' +
+                    '           "./infragistics.excel-bundled"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
@@ -610,117 +574,117 @@ module.exports = {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-                        '			"./infragistics.core",\n' +
-                        '           "./infragistics.lob"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"./infragistics.core",\n' +
+                    '           "./infragistics.lob"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
             dest: "./dist/RELEASE/en/js/infragistics.scheduler-bundled.js",
             src: schedulerBundle("./dist/RELEASE/debug")
         },
-		controlsja: {
+        controlsja: {
             files: buildLocaleMergePairs("ja", "./dist/RELEASE/"),
             options: {
                 // Process locale pairs
                 process: processLocaleFiles("controlsja", "ja")
             }
         },
-		coreja: { 
+        coreja: {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){' + '\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-						'			"jquery-ui/ui/core",\n' +
-						'			"jquery-ui/ui/data",\n' +
-						'			"jquery-ui/ui/focusable",\n' +
-						'			"jquery-ui/ui/keycode",\n' +
-						'			"jquery-ui/ui/tabbable",\n' +
-						'			"jquery-ui/ui/version",\n' +
-						'			"jquery-ui/ui/widget",\n' +
-						'			"jquery-ui/ui/widgets/mouse"\n' +
-						'		], factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"jquery-ui/ui/core",\n' +
+                    '			"jquery-ui/ui/data",\n' +
+                    '			"jquery-ui/ui/focusable",\n' +
+                    '			"jquery-ui/ui/keycode",\n' +
+                    '			"jquery-ui/ui/tabbable",\n' +
+                    '			"jquery-ui/ui/version",\n' +
+                    '			"jquery-ui/ui/widget",\n' +
+                    '			"jquery-ui/ui/widgets/mouse"\n' +
+                    '		], factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
             dest: "./dist/RELEASE/ja/js/infragistics.core.js",
             src: coreBundle("./dist/RELEASE/debug", "ja")
-        }, 
-        lobja: { 
+        },
+        lobja: {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-						'			"jquery-ui/ui/core",\n' +
-						'			"jquery-ui/ui/data",\n' +
-						'			"jquery-ui/ui/focusable",\n' +
-						'			"jquery-ui/ui/keycode",\n' +
-						'			"jquery-ui/ui/tabbable",\n' +
-						'			"jquery-ui/ui/version",\n' +
-						'			"jquery-ui/ui/widget",\n' +
-						'			"jquery-ui/ui/widgets/mouse",\n' +
-						'			"jquery-ui/ui/widgets/datepicker",\n' +
-						'			"jquery-ui/ui/widgets/draggable",\n' +
-						'			"jquery-ui/ui/widgets/droppable",\n' +
-						'			"jquery-ui/ui/widgets/mouse",\n' +
-						'			"jquery-ui/ui/widgets/resizable",\n' +
-						'			"./infragistics.core"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"jquery-ui/ui/core",\n' +
+                    '			"jquery-ui/ui/data",\n' +
+                    '			"jquery-ui/ui/focusable",\n' +
+                    '			"jquery-ui/ui/keycode",\n' +
+                    '			"jquery-ui/ui/tabbable",\n' +
+                    '			"jquery-ui/ui/version",\n' +
+                    '			"jquery-ui/ui/widget",\n' +
+                    '			"jquery-ui/ui/widgets/mouse",\n' +
+                    '			"jquery-ui/ui/widgets/datepicker",\n' +
+                    '			"jquery-ui/ui/widgets/draggable",\n' +
+                    '			"jquery-ui/ui/widgets/droppable",\n' +
+                    '			"jquery-ui/ui/widgets/mouse",\n' +
+                    '			"jquery-ui/ui/widgets/resizable",\n' +
+                    '			"./infragistics.core"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
             dest: "./dist/RELEASE/ja/js/infragistics.lob.js",
             src: lobBundle("./dist/RELEASE/debug")
-		},
-        dvja: { 
+        },
+        dvja: {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-						'			"jquery-ui/ui/core",\n' +
-						'			"jquery-ui/ui/data",\n' +
-						'			"jquery-ui/ui/focusable",\n' +
-						'			"jquery-ui/ui/keycode",\n' +
-						'			"jquery-ui/ui/tabbable",\n' +
-						'			"jquery-ui/ui/version",\n' +
-						'			"jquery-ui/ui/widget",\n' +
-						'			"jquery-ui/ui/widgets/mouse",\n' +
-						'			"jquery-ui/ui/widgets/datepicker",\n' +
-						'			"jquery-ui/ui/widgets/draggable",\n' +
-						'			"jquery-ui/ui/widgets/droppable",\n' +
-						'			"jquery-ui/ui/widgets/mouse",\n' +
-						'			"jquery-ui/ui/widgets/resizable",\n' +
-						'			"./infragistics.core"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"jquery-ui/ui/core",\n' +
+                    '			"jquery-ui/ui/data",\n' +
+                    '			"jquery-ui/ui/focusable",\n' +
+                    '			"jquery-ui/ui/keycode",\n' +
+                    '			"jquery-ui/ui/tabbable",\n' +
+                    '			"jquery-ui/ui/version",\n' +
+                    '			"jquery-ui/ui/widget",\n' +
+                    '			"jquery-ui/ui/widgets/mouse",\n' +
+                    '			"jquery-ui/ui/widgets/datepicker",\n' +
+                    '			"jquery-ui/ui/widgets/draggable",\n' +
+                    '			"jquery-ui/ui/widgets/droppable",\n' +
+                    '			"jquery-ui/ui/widgets/mouse",\n' +
+                    '			"jquery-ui/ui/widgets/resizable",\n' +
+                    '			"./infragistics.core"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
@@ -731,17 +695,17 @@ module.exports = {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-                        '			"./infragistics.core",\n' +
-                        '           "./infragistics.lob"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"./infragistics.core",\n' +
+                    '           "./infragistics.lob"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
@@ -752,18 +716,18 @@ module.exports = {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-                        '			"./infragistics.core",\n' +
-                        '           "./infragistics.lob",\n' +
-                        '           "./infragistics.excel-bundled"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"./infragistics.core",\n' +
+                    '           "./infragistics.lob",\n' +
+                    '           "./infragistics.excel-bundled"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
@@ -774,17 +738,17 @@ module.exports = {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-                        '			"./infragistics.core",\n' +
-                        '           "./infragistics.lob"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"./infragistics.core",\n' +
+                    '           "./infragistics.lob"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
@@ -801,93 +765,93 @@ module.exports = {
         controlsTrialEn: {
             files: allModuleTrialFiles("./dist/TRIAL/en/js/modules")
         },
-		coretrialen: { 
+        coretrialen: {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){' + '\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-						'			"jquery-ui/ui/core",\n' +
-						'			"jquery-ui/ui/data",\n' +
-						'			"jquery-ui/ui/focusable",\n' +
-						'			"jquery-ui/ui/keycode",\n' +
-						'			"jquery-ui/ui/tabbable",\n' +
-						'			"jquery-ui/ui/version",\n' +
-						'			"jquery-ui/ui/widget",\n' +
-						'			"jquery-ui/ui/widgets/mouse"\n' +
-						'		], factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"jquery-ui/ui/core",\n' +
+                    '			"jquery-ui/ui/data",\n' +
+                    '			"jquery-ui/ui/focusable",\n' +
+                    '			"jquery-ui/ui/keycode",\n' +
+                    '			"jquery-ui/ui/tabbable",\n' +
+                    '			"jquery-ui/ui/version",\n' +
+                    '			"jquery-ui/ui/widget",\n' +
+                    '			"jquery-ui/ui/widgets/mouse"\n' +
+                    '		], factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
             dest: "./dist/TRIAL/en/js/infragistics.core.js",
             src: coreBundle("./dist/RELEASE/debug", "en", true)
-        }, 
-        lobtrialen: { 
+        },
+        lobtrialen: {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-						'			"jquery-ui/ui/core",\n' +
-						'			"jquery-ui/ui/data",\n' +
-						'			"jquery-ui/ui/focusable",\n' +
-						'			"jquery-ui/ui/keycode",\n' +
-						'			"jquery-ui/ui/tabbable",\n' +
-						'			"jquery-ui/ui/version",\n' +
-						'			"jquery-ui/ui/widget",\n' +
-						'			"jquery-ui/ui/widgets/mouse",\n' +
-						'			"jquery-ui/ui/widgets/datepicker",\n' +
-						'			"jquery-ui/ui/widgets/draggable",\n' +
-						'			"jquery-ui/ui/widgets/droppable",\n' +
-						'			"jquery-ui/ui/widgets/mouse",\n' +
-						'			"jquery-ui/ui/widgets/resizable",\n' +
-						'			"./infragistics.core"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"jquery-ui/ui/core",\n' +
+                    '			"jquery-ui/ui/data",\n' +
+                    '			"jquery-ui/ui/focusable",\n' +
+                    '			"jquery-ui/ui/keycode",\n' +
+                    '			"jquery-ui/ui/tabbable",\n' +
+                    '			"jquery-ui/ui/version",\n' +
+                    '			"jquery-ui/ui/widget",\n' +
+                    '			"jquery-ui/ui/widgets/mouse",\n' +
+                    '			"jquery-ui/ui/widgets/datepicker",\n' +
+                    '			"jquery-ui/ui/widgets/draggable",\n' +
+                    '			"jquery-ui/ui/widgets/droppable",\n' +
+                    '			"jquery-ui/ui/widgets/mouse",\n' +
+                    '			"jquery-ui/ui/widgets/resizable",\n' +
+                    '			"./infragistics.core"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
             dest: "./dist/TRIAL/en/js/infragistics.lob.js",
             src: lobBundle("./dist/RELEASE/debug", true)
-		},
-		dvtrialen: { 
+        },
+        dvtrialen: {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-						'			"jquery-ui/ui/core",\n' +
-						'			"jquery-ui/ui/data",\n' +
-						'			"jquery-ui/ui/focusable",\n' +
-						'			"jquery-ui/ui/keycode",\n' +
-						'			"jquery-ui/ui/tabbable",\n' +
-						'			"jquery-ui/ui/version",\n' +
-						'			"jquery-ui/ui/widget",\n' +
-						'			"jquery-ui/ui/widgets/mouse",\n' +
-						'			"jquery-ui/ui/widgets/datepicker",\n' +
-						'			"jquery-ui/ui/widgets/draggable",\n' +
-						'			"jquery-ui/ui/widgets/droppable",\n' +
-						'			"jquery-ui/ui/widgets/mouse",\n' +
-						'			"jquery-ui/ui/widgets/resizable",\n' +
-						'			"./infragistics.core"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"jquery-ui/ui/core",\n' +
+                    '			"jquery-ui/ui/data",\n' +
+                    '			"jquery-ui/ui/focusable",\n' +
+                    '			"jquery-ui/ui/keycode",\n' +
+                    '			"jquery-ui/ui/tabbable",\n' +
+                    '			"jquery-ui/ui/version",\n' +
+                    '			"jquery-ui/ui/widget",\n' +
+                    '			"jquery-ui/ui/widgets/mouse",\n' +
+                    '			"jquery-ui/ui/widgets/datepicker",\n' +
+                    '			"jquery-ui/ui/widgets/draggable",\n' +
+                    '			"jquery-ui/ui/widgets/droppable",\n' +
+                    '			"jquery-ui/ui/widgets/mouse",\n' +
+                    '			"jquery-ui/ui/widgets/resizable",\n' +
+                    '			"./infragistics.core"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
@@ -898,17 +862,17 @@ module.exports = {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-                        '			"./infragistics.core",\n' +
-                        '           "./infragistics.lob"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"./infragistics.core",\n' +
+                    '           "./infragistics.lob"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
@@ -919,18 +883,18 @@ module.exports = {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-                        '			"./infragistics.core",\n' +
-                        '           "./infragistics.lob",\n' +
-                        '           "./infragistics.excel-bundled"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"./infragistics.core",\n' +
+                    '           "./infragistics.lob",\n' +
+                    '           "./infragistics.excel-bundled"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
@@ -941,17 +905,17 @@ module.exports = {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-                        '			"./infragistics.core",\n' +
-                        '           "./infragistics.lob"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"./infragistics.core",\n' +
+                    '           "./infragistics.lob"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
@@ -968,93 +932,93 @@ module.exports = {
         controlsTrialJa: {
             files: allModuleTrialFiles("./dist/TRIAL/ja/js/modules")
         },
-        coreTrialJa: { 
+        coreTrialJa: {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){' + '\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-						'			"jquery-ui/ui/core",\n' +
-						'			"jquery-ui/ui/data",\n' +
-						'			"jquery-ui/ui/focusable",\n' +
-						'			"jquery-ui/ui/keycode",\n' +
-						'			"jquery-ui/ui/tabbable",\n' +
-						'			"jquery-ui/ui/version",\n' +
-						'			"jquery-ui/ui/widget",\n' +
-						'			"jquery-ui/ui/widgets/mouse"\n' +
-						'		], factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"jquery-ui/ui/core",\n' +
+                    '			"jquery-ui/ui/data",\n' +
+                    '			"jquery-ui/ui/focusable",\n' +
+                    '			"jquery-ui/ui/keycode",\n' +
+                    '			"jquery-ui/ui/tabbable",\n' +
+                    '			"jquery-ui/ui/version",\n' +
+                    '			"jquery-ui/ui/widget",\n' +
+                    '			"jquery-ui/ui/widgets/mouse"\n' +
+                    '		], factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
             dest: "./dist/TRIAL/ja/js/infragistics.core.js",
             src: coreBundle("./dist/RELEASE/debug", "ja", true)
-        }, 
-        lobTrialJa: { 
+        },
+        lobTrialJa: {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-						'			"jquery-ui/ui/core",\n' +
-						'			"jquery-ui/ui/data",\n' +
-						'			"jquery-ui/ui/focusable",\n' +
-						'			"jquery-ui/ui/keycode",\n' +
-						'			"jquery-ui/ui/tabbable",\n' +
-						'			"jquery-ui/ui/version",\n' +
-						'			"jquery-ui/ui/widget",\n' +
-						'			"jquery-ui/ui/widgets/mouse",\n' +
-						'			"jquery-ui/ui/widgets/datepicker",\n' +
-						'			"jquery-ui/ui/widgets/draggable",\n' +
-						'			"jquery-ui/ui/widgets/droppable",\n' +
-						'			"jquery-ui/ui/widgets/mouse",\n' +
-						'			"jquery-ui/ui/widgets/resizable",\n' +
-						'			"./infragistics.core"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"jquery-ui/ui/core",\n' +
+                    '			"jquery-ui/ui/data",\n' +
+                    '			"jquery-ui/ui/focusable",\n' +
+                    '			"jquery-ui/ui/keycode",\n' +
+                    '			"jquery-ui/ui/tabbable",\n' +
+                    '			"jquery-ui/ui/version",\n' +
+                    '			"jquery-ui/ui/widget",\n' +
+                    '			"jquery-ui/ui/widgets/mouse",\n' +
+                    '			"jquery-ui/ui/widgets/datepicker",\n' +
+                    '			"jquery-ui/ui/widgets/draggable",\n' +
+                    '			"jquery-ui/ui/widgets/droppable",\n' +
+                    '			"jquery-ui/ui/widgets/mouse",\n' +
+                    '			"jquery-ui/ui/widgets/resizable",\n' +
+                    '			"./infragistics.core"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
             dest: "./dist/TRIAL/ja/js/infragistics.lob.js",
             src: lobBundle("./dist/RELEASE/debug", true)
-		},
-		dvTrialJa: { 
+        },
+        dvTrialJa: {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-						'			"jquery-ui/ui/core",\n' +
-						'			"jquery-ui/ui/data",\n' +
-						'			"jquery-ui/ui/focusable",\n' +
-						'			"jquery-ui/ui/keycode",\n' +
-						'			"jquery-ui/ui/tabbable",\n' +
-						'			"jquery-ui/ui/version",\n' +
-						'			"jquery-ui/ui/widget",\n' +
-						'			"jquery-ui/ui/widgets/mouse",\n' +
-						'			"jquery-ui/ui/widgets/datepicker",\n' +
-						'			"jquery-ui/ui/widgets/draggable",\n' +
-						'			"jquery-ui/ui/widgets/droppable",\n' +
-						'			"jquery-ui/ui/widgets/mouse",\n' +
-						'			"jquery-ui/ui/widgets/resizable",\n' +
-						'			"./infragistics.core"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"jquery-ui/ui/core",\n' +
+                    '			"jquery-ui/ui/data",\n' +
+                    '			"jquery-ui/ui/focusable",\n' +
+                    '			"jquery-ui/ui/keycode",\n' +
+                    '			"jquery-ui/ui/tabbable",\n' +
+                    '			"jquery-ui/ui/version",\n' +
+                    '			"jquery-ui/ui/widget",\n' +
+                    '			"jquery-ui/ui/widgets/mouse",\n' +
+                    '			"jquery-ui/ui/widgets/datepicker",\n' +
+                    '			"jquery-ui/ui/widgets/draggable",\n' +
+                    '			"jquery-ui/ui/widgets/droppable",\n' +
+                    '			"jquery-ui/ui/widgets/mouse",\n' +
+                    '			"jquery-ui/ui/widgets/resizable",\n' +
+                    '			"./infragistics.core"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
@@ -1065,17 +1029,17 @@ module.exports = {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-                        '			"./infragistics.core",\n' +
-                        '           "./infragistics.lob"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"./infragistics.core",\n' +
+                    '           "./infragistics.lob"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
@@ -1086,18 +1050,18 @@ module.exports = {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-                        '			"./infragistics.core",\n' +
-                        '           "./infragistics.lob",\n' +
-                        '           "./infragistics.excel-bundled"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"./infragistics.core",\n' +
+                    '           "./infragistics.lob",\n' +
+                    '           "./infragistics.excel-bundled"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
@@ -1108,17 +1072,17 @@ module.exports = {
             options: {
                 // Replace all AMD define statements with a single one at the top
                 banner: '(function(factory){\n' +
-						'	if(typeof define==="function"&&define.amd){\n' +
-						'		define([\n' +
-						'			"jquery",\n' +
-						'			"jquery-ui",\n' +
-                        '			"./infragistics.core",\n' +
-                        '           "./infragistics.lob"\n' +
-						'		],factory)\n' +
-						'	}else{\n' +
-						'		factory(jQuery)\n' +
-						'	}\n' +
-						'})(function($){\n',
+                    '	if(typeof define==="function"&&define.amd){\n' +
+                    '		define([\n' +
+                    '			"jquery",\n' +
+                    '			"jquery-ui",\n' +
+                    '			"./infragistics.core",\n' +
+                    '           "./infragistics.lob"\n' +
+                    '		],factory)\n' +
+                    '	}else{\n' +
+                    '		factory(jQuery)\n' +
+                    '	}\n' +
+                    '})(function($){\n',
                 process: replaceAMDWraps,
                 footer: '});'
             },
