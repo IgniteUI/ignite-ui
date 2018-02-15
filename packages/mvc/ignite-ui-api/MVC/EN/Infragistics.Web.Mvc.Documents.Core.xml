@@ -399,7 +399,6 @@
             <summary>
             Returns an Instance of the encryption alg
             </summary>
-            <returns></returns>
         </member>
         <member name="T:Infragistics.Documents.Core.MsoCrypto.HashConfig">
             <summary>
@@ -410,7 +409,6 @@
             <summary>
             Returns an instance of the hash alg
             </summary>
-            <returns></returns>
         </member>
         <member name="T:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig">
             <summary>
@@ -431,26 +429,16 @@
             <summary>
             Load the entire EncryptionInfo XML into the config + data classes
             </summary>
-            <param name="reader"></param>
-            <param name="useHmac"></param>
-            <param name="configOut"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.EncryptionData.WriteToStream(System.IO.Stream,Infragistics.Documents.Core.MsoCrypto.AgileEncryptionConfig,Infragistics.Documents.Core.MsoCrypto.EncryptionData)">
             <summary>
             Write the given config + data classes into the EncryptionInfo stream
             </summary>
-            <param name="stream"></param>
-            <param name="config"></param>
-            <param name="data"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.EncryptionData.WriteToXml(System.Xml.XmlWriter,Infragistics.Documents.Core.MsoCrypto.AgileEncryptionConfig,Infragistics.Documents.Core.MsoCrypto.EncryptionData)">
             <summary>
             Write the given config + data classes into XML
             </summary>
-            <param name="writer"></param>
-            <param name="config"></param>
-            <param name="data"></param>
         </member>
         <member name="T:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData">
             <summary>
@@ -461,17 +449,11 @@
             <summary>
             Loads the config + data from XML
             </summary>
-            <param name="reader"></param>
-            <param name="configOut"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData.WriteToXml(System.Xml.XmlWriter,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData)">
             <summary>
             Writes the config + data into XML
             </summary>
-            <param name="writer"></param>
-            <param name="config"></param>
-            <param name="data"></param>
         </member>
         <member name="T:Infragistics.Documents.Core.MsoCrypto.XmlNameToken">
             <summary>
@@ -487,186 +469,121 @@
             <summary>
             Read a given number of bytes and fail if not all present
             </summary>
-            <param name="stream"></param>
-            <param name="bytesToRead"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ReadInt16(System.IO.Stream)">
             <summary>
             Read an Int16
             </summary>
-            <param name="stream"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ReadInt32(System.IO.Stream)">
             <summary>
             Read an Int32
             </summary>
-            <param name="stream"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ReadInt64(System.IO.Stream)">
             <summary>
             Read an Int64
             </summary>
-            <param name="stream"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.WriteInt16(System.IO.Stream,System.Int16)">
             <summary>
             Write an Int16
             </summary>
-            <param name="stream"></param>
-            <param name="value"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.WriteInt32(System.IO.Stream,System.Int32)">
             <summary>
             Write an Int32
             </summary>
-            <param name="stream"></param>
-            <param name="value"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.WriteInt64(System.IO.Stream,System.Int64)">
             <summary>
             Write an Int64
             </summary>
-            <param name="stream"></param>
-            <param name="value"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.RoundUp(System.Int32,System.Int32)">
             <summary>
             Round an int up to the next 'round' boundary
             </summary>
-            <param name="value"></param>
-            <param name="round"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.CloneToFit(System.Byte[],System.Int32)">
             <summary>
             Return a copy of the array, sized to fit
             </summary>
-            <param name="input"></param>
-            <param name="size"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.CloneToFit(System.Byte[],System.Int32,System.Byte)">
             <summary>
             Return a copy of the array, sized to fit
             </summary>
-            <param name="input"></param>
-            <param name="size"></param>
-            <param name="pad"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetCryptoTransform(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Int32,System.Int32,System.Boolean)">
             <summary>
             ICipher extension around GetCryptoTransform
             </summary>
-            <param name="cipher"></param>
-            <param name="key1"></param>
-            <param name="key2"></param>
-            <param name="isEncryption"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetEncryptor(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Int32,System.Int32)">
             <summary>
             Get an Encryption object
             </summary>
-            <param name="cipher"></param>
-            <param name="key1"></param>
-            <param name="key2"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetEncryptor(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Byte[])">
             <summary>
             Get an Encryption object
             </summary>
-            <param name="cipher"></param>
-            <param name="blockKey"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetDecryptor(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Int32,System.Int32)">
             <summary>
             Get an Decryption object
             </summary>
-            <param name="cipher"></param>
-            <param name="key1"></param>
-            <param name="key2"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetDecryptor(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Byte[])">
             <summary>
             Get an Decryption object
             </summary>
-            <param name="cipher"></param>
-            <param name="blockKey"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.TransformInPlace(System.Security.Cryptography.ICryptoTransform,System.Byte[],System.Int32,System.Int32)">
             <summary>
             Perform the crypto operation in-place
             </summary>
-            <param name="transform"></param>
-            <param name="buffer"></param>
-            <param name="offset"></param>
-            <param name="count"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.EqualBytes(System.Byte[],System.Byte[])">
             <summary>
             Are two arrays equal?
             </summary>
-            <param name="arr1"></param>
-            <param name="arr2"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.CheckNode(System.Xml.XmlReader,System.String,System.String)">
             <summary>
             Validate the current node state
             </summary>
-            <param name="reader"></param>
-            <param name="namespaceUri"></param>
-            <param name="localName"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.MoveToStartElement(System.Xml.XmlReader)">
             <summary>
             Move to the next piece of Content, and check if it's an Element
             </summary>
-            <param name="reader"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.MoveToNextContent(System.Xml.XmlReader)">
             <summary>
             Move to the next piece of Content
             </summary>
-            <param name="reader"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.MoveToStartElement(System.Xml.XmlReader,System.String,System.String)">
             <summary>
             Position the reader on the next startElement
             </summary>
-            <param name="reader"></param>
-            <param name="namespaceUri"></param>
-            <param name="localName"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.MoveToEndElement(System.Xml.XmlReader)">
             <summary>
             Position the reader on the next endElement, or remain on the start element if Empty
             </summary>
-            <param name="reader"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ParseAttributes(System.Xml.XmlReader,System.Int32,System.Func{Infragistics.Documents.Core.MsoCrypto.XmlNameToken,System.String,System.Boolean})">
             <summary>
             Converts each attribute into a Token, and invokes the Action
             </summary>
-            <param name="reader"></param>
-            <param name="attributeMax"></param>
-            <param name="action"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.IsXmlnsAttribute(System.Xml.XmlReader)">
             <summary>
             Checks if the current attribute is an xmlns attribute
             </summary>
-            <param name="reader"></param>
-            <returns></returns>
         </member>
         <member name="T:Infragistics.Documents.Core.MsoCrypto.Hmac">
             <summary>
@@ -677,20 +594,11 @@
             <summary>
             Generate a new HMAC for the given stream and encrypt the key + result
             </summary>
-            <param name="cipher"></param>
-            <param name="hashInfo"></param>
-            <param name="stream"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.Hmac.CheckStream(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,Infragistics.Documents.Core.MsoCrypto.HashConfig,Infragistics.Documents.Core.MsoCrypto.HmacData,System.IO.Stream)">
             <summary>
             Check the HMAC for a given stream
             </summary>
-            <param name="cipher"></param>
-            <param name="hashInfo"></param>
-            <param name="hmacInfo"></param>
-            <param name="stream"></param>
-            <returns></returns>
         </member>
         <member name="T:Infragistics.Documents.Core.MsoCrypto.ICipherProvider">
             <summary>
@@ -711,20 +619,16 @@
             <summary>
             Creates a new instance
             </summary>
-            <param name="config"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey.#ctor(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData)">
             <summary>
             Loads from existing data
             </summary>
-            <param name="config"></param>
-            <param name="data"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey.SetPassword(System.Byte[])">
             <summary>
             When the password is set, derive the hash
             </summary>
-            <param name="passwordUnicode"></param>
         </member>
         <member name="T:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor">
             <summary>
@@ -735,22 +639,16 @@
             <summary>
             Create a new PasswordKeyEncryptor
             </summary>
-            <param name="config"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.#ctor(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData)">
             <summary>
             Load an existing PasswordKeyEncryptor
             </summary>
-            <param name="config"></param>
-            <param name="data"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.CreateEncryptedHashInput(Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey,System.Byte[])">
             <summary>
             Create a new set of random data for the verifier hash input, and encrypt it
             </summary>
-            <param name="passwordEncryptor"></param>
-            <param name="passwordUnicode"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.CreateVerifier(Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey,System.Byte[])">
             <summary>
@@ -759,31 +657,22 @@
                 Hash it
                 Encrypt hash value
             </summary>
-            <param name="passwordEncryptor"></param>
-            <param name="encryptedHashInput"></param>
             <returns>encrypted hash output</returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.SetPassword(System.Byte[],System.Byte[])">
             <summary>
             Use the password to create a new verifier and encrypt the secret key
             </summary>
-            <param name="passwordUnicode"></param>
-            <param name="secretKey"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.TryUnlock(System.Byte[],System.Byte[]@)">
             <summary>
             Try to unlock an existing secret key using the password
             </summary>
-            <param name="passwordUnicode"></param>
-            <param name="secretKey"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.Save(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData)">
             <summary>
             Copy the relevant config + data information
             </summary>
-            <param name="config"></param>
-            <param name="data"></param>
         </member>
         <member name="T:Infragistics.Documents.Core.MsoCrypto.PrimaryCipher">
             <summary>
@@ -910,6 +799,34 @@
             <summary>
             Gets the conformance of the document if it hasn't been specified in the constructor.
             </summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetML2009Main.ExtUri2009">
+            <summary>
+            The x14 value for the ext element's uri attribute. This identifies
+            the content as related to conditional formatting. I think :-/
+            </summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetMLMain.ExtUri">
+            <summary>
+            The non-x14 value for the ext element's uri attribute. This identifies
+            the content as related to conditional formatting. I think :-/
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetMLMain.ReadDatabarElement(Infragistics.Documents.OfficeOpenXml.Core.PartManagers.XmlPartManagerBase,System.Nullable{System.UInt32}@,System.Nullable{System.UInt32}@,System.Nullable{System.Boolean}@)">
+            <summary>
+            Reads the &lt;dataBar&gt; element attributes.
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetMLMain.ReadIconSetElement(Infragistics.Documents.OfficeOpenXml.Core.PartManagers.XmlPartManagerBase,Infragistics.Documents.OfficeOpenXml.Excel.ST_IconSetType@,System.Boolean@,System.Boolean@,System.Nullable{System.Boolean}@,System.Boolean@)">
+            <summary>
+            Reads the &lt;iconSet&gt; element attributes.
+            </summary>
+            <param name="partManager">The associated XmlPartManagerBase</param>
+            <param name="iconSetValue">IconCriterion.IconSet</param>
+            <param name="percent">Default value is true.</param>
+            <param name="reverse">Default value is false.</param>
+            <param name="showValue">Default value is true.</param>
+            <param name="custom">(x14 only) Default value is false.</param>
         </member>
         <member name="M:Infragistics.Documents.OfficeOpenXml.Word.WordDocumentManager.GetConformance">
             <summary>

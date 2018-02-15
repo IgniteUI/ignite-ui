@@ -100,14 +100,12 @@
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CipherConfig.GetAlg">
             <summary>暗号化アルゴリズムのインスタンスを返します。</summary>
-            <returns></returns>
         </member>
         <member name="T:Infragistics.Documents.Core.MsoCrypto.HashConfig">
             <summary>ハッシュの構成クラス。</summary>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.HashConfig.GetAlg">
             <summary>ハッシュ アルゴリズムのインスタンスを返します。</summary>
-            <returns></returns>
         </member>
         <member name="T:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig">
             <summary>PasswordKeyEncryptor の構成情報。</summary>
@@ -120,37 +118,21 @@
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.EncryptionData.LoadFromXml(System.Xml.XmlReader,System.Boolean,Infragistics.Documents.Core.MsoCrypto.AgileEncryptionConfig@)">
             <summary>EncryptionInfo XML の全体を構成とデータ クラスに読み込みます。</summary>
-            <param name="reader"></param>
-            <param name="useHmac"></param>
-            <param name="configOut"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.EncryptionData.WriteToStream(System.IO.Stream,Infragistics.Documents.Core.MsoCrypto.AgileEncryptionConfig,Infragistics.Documents.Core.MsoCrypto.EncryptionData)">
             <summary>制定した構成とデータ クラスを EncryptionInfo ストリームに書き込みます。</summary>
-            <param name="stream"></param>
-            <param name="config"></param>
-            <param name="data"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.EncryptionData.WriteToXml(System.Xml.XmlWriter,Infragistics.Documents.Core.MsoCrypto.AgileEncryptionConfig,Infragistics.Documents.Core.MsoCrypto.EncryptionData)">
             <summary>制定した構成とデータ クラスを XML に書き込みます。</summary>
-            <param name="writer"></param>
-            <param name="config"></param>
-            <param name="data"></param>
         </member>
         <member name="T:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData">
             <summary>PasswordKeyEncryptor のデータ。</summary>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData.LoadFromXml(System.Xml.XmlReader,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig@)">
             <summary>構成とデータを XML から読み込みます。</summary>
-            <param name="reader"></param>
-            <param name="configOut"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData.WriteToXml(System.Xml.XmlWriter,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData)">
             <summary>構成とデータを XML に書き込みます。</summary>
-            <param name="writer"></param>
-            <param name="config"></param>
-            <param name="data"></param>
         </member>
         <member name="T:Infragistics.Documents.Core.MsoCrypto.XmlNameToken">
             <summary>XML 名前をトークナイズする非効果的な方法。</summary>
@@ -160,158 +142,84 @@
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ReadBytes(System.IO.Stream,System.Int32)">
             <summary>指定したバイト数を読み込み、すべてのバイトがない場合は失敗します。</summary>
-            <param name="stream"></param>
-            <param name="bytesToRead"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ReadInt16(System.IO.Stream)">
             <summary>Int16 を読み込みます。</summary>
-            <param name="stream"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ReadInt32(System.IO.Stream)">
             <summary>Int32 を読み込みます。</summary>
-            <param name="stream"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ReadInt64(System.IO.Stream)">
             <summary>Int64 を読み込みます。</summary>
-            <param name="stream"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.WriteInt16(System.IO.Stream,System.Int16)">
             <summary>Int16 を書き込みます。</summary>
-            <param name="stream"></param>
-            <param name="value"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.WriteInt32(System.IO.Stream,System.Int32)">
             <summary>Int32 を書き込みます。</summary>
-            <param name="stream"></param>
-            <param name="value"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.WriteInt64(System.IO.Stream,System.Int64)">
             <summary>Int64 を書き込みます。</summary>
-            <param name="stream"></param>
-            <param name="value"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.RoundUp(System.Int32,System.Int32)">
             <summary>整数を次の整数サイズに増加します。</summary>
-            <param name="value"></param>
-            <param name="round"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.CloneToFit(System.Byte[],System.Int32)">
             <summary>サイズ変更された配列のコピーを返します。</summary>
-            <param name="input"></param>
-            <param name="size"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.CloneToFit(System.Byte[],System.Int32,System.Byte)">
             <summary>サイズ変更された配列のコピーを返します。</summary>
-            <param name="input"></param>
-            <param name="size"></param>
-            <param name="pad"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetCryptoTransform(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Int32,System.Int32,System.Boolean)">
             <summary>GetCryptoTransform の iCipher 拡張機能。</summary>
-            <param name="cipher"></param>
-            <param name="key1"></param>
-            <param name="key2"></param>
-            <param name="isEncryption"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetEncryptor(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Int32,System.Int32)">
             <summary>Encryption オブジェクトを取得します</summary>
-            <param name="cipher"></param>
-            <param name="key1"></param>
-            <param name="key2"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetEncryptor(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Byte[])">
             <summary>Encryption オブジェクトを取得します</summary>
-            <param name="cipher"></param>
-            <param name="blockKey"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetDecryptor(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Int32,System.Int32)">
             <summary>Decryption オブジェクトを取得します</summary>
-            <param name="cipher"></param>
-            <param name="key1"></param>
-            <param name="key2"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetDecryptor(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Byte[])">
             <summary>Decryption オブジェクトを取得します</summary>
-            <param name="cipher"></param>
-            <param name="blockKey"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.TransformInPlace(System.Security.Cryptography.ICryptoTransform,System.Byte[],System.Int32,System.Int32)">
             <summary>crypto 操作を実行します。</summary>
-            <param name="transform"></param>
-            <param name="buffer"></param>
-            <param name="offset"></param>
-            <param name="count"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.EqualBytes(System.Byte[],System.Byte[])">
             <summary>2 つの配列は等しいかどうか?</summary>
-            <param name="arr1"></param>
-            <param name="arr2"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.CheckNode(System.Xml.XmlReader,System.String,System.String)">
             <summary>現在のノード状態を検証します。</summary>
-            <param name="reader"></param>
-            <param name="namespaceUri"></param>
-            <param name="localName"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.MoveToStartElement(System.Xml.XmlReader)">
             <summary>次の Content の部分に移動し、Element であるかどうかを確認します。</summary>
-            <param name="reader"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.MoveToNextContent(System.Xml.XmlReader)">
             <summary>次の Content の部分に移動します。</summary>
-            <param name="reader"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.MoveToStartElement(System.Xml.XmlReader,System.String,System.String)">
             <summary>リーダーを次の startElement に移動します。</summary>
-            <param name="reader"></param>
-            <param name="namespaceUri"></param>
-            <param name="localName"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.MoveToEndElement(System.Xml.XmlReader)">
             <summary>リーダーを次の endElement に移動します。Empty の場合は開始要素のままです。</summary>
-            <param name="reader"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ParseAttributes(System.Xml.XmlReader,System.Int32,System.Func{Infragistics.Documents.Core.MsoCrypto.XmlNameToken,System.String,System.Boolean})">
             <summary>各属性を Token に変換し、Action を起動します。</summary>
-            <param name="reader"></param>
-            <param name="attributeMax"></param>
-            <param name="action"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.IsXmlnsAttribute(System.Xml.XmlReader)">
             <summary>現在の属性は XMLNS 属性であるかどうかを確認します。</summary>
-            <param name="reader"></param>
-            <returns></returns>
         </member>
         <member name="T:Infragistics.Documents.Core.MsoCrypto.Hmac">
             <summary>HMAC に関連する関数のセットを含みます。</summary>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.Hmac.GetHmac(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,Infragistics.Documents.Core.MsoCrypto.HashConfig,System.IO.Stream)">
             <summary>指定したストリームの新しい HMAC を生成し、キーおよび結果を暗号化します。</summary>
-            <param name="cipher"></param>
-            <param name="hashInfo"></param>
-            <param name="stream"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.Hmac.CheckStream(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,Infragistics.Documents.Core.MsoCrypto.HashConfig,Infragistics.Documents.Core.MsoCrypto.HmacData,System.IO.Stream)">
             <summary>指定したストリームのために HMAC を検索します。</summary>
-            <param name="cipher"></param>
-            <param name="hashInfo"></param>
-            <param name="hmacInfo"></param>
-            <param name="stream"></param>
-            <returns></returns>
         </member>
         <member name="T:Infragistics.Documents.Core.MsoCrypto.ICipherProvider">
             <summary>暗号化の型を抽象するためのシンプル インターフェイス。</summary>
@@ -324,56 +232,37 @@
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey.#ctor(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig)">
             <summary>新しいインスタンスを作成します。</summary>
-            <param name="config"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey.#ctor(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData)">
             <summary>既存のデータから読み込みます。</summary>
-            <param name="config"></param>
-            <param name="data"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey.SetPassword(System.Byte[])">
             <summary>パスワードが設定されるときにハッシュを取得します。</summary>
-            <param name="passwordUnicode"></param>
         </member>
         <member name="T:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor">
             <summary>このクラスは、秘密キーをパスワードから派生されたキーとの暗号化を処理します。</summary>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.#ctor(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig)">
             <summary>新しい PasswordKeyEncryptor を作成します。</summary>
-            <param name="config"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.#ctor(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData)">
             <summary>既存の PasswordKeyEncryptor を読み込みます。</summary>
-            <param name="config"></param>
-            <param name="data"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.CreateEncryptedHashInput(Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey,System.Byte[])">
             <summary>検証ハッシュの入力のためのランダム データの新しいセットを作成し、暗号化します。</summary>
-            <param name="passwordEncryptor"></param>
-            <param name="passwordUnicode"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.CreateVerifier(Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey,System.Byte[])">
             <summary>パスワードの検証を作成します。ハッシュ入力を暗号化の解除します。ハッシュ値を暗号化します。</summary>
-            <param name="passwordEncryptor"></param>
-            <param name="encryptedHashInput"></param>
             <returns>暗号化されたハッシュの出力</returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.SetPassword(System.Byte[],System.Byte[])">
             <summary>新しい検証子を作成し、秘密キーを暗号化するためにパスワードを使用します。</summary>
-            <param name="passwordUnicode"></param>
-            <param name="secretKey"></param>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.TryUnlock(System.Byte[],System.Byte[]@)">
             <summary>既存の秘密キーをパスワードとロック解除します。</summary>
-            <param name="passwordUnicode"></param>
-            <param name="secretKey"></param>
-            <returns></returns>
         </member>
         <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.Save(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData)">
             <summary>関連の構成とデータ情報をコピーします。</summary>
-            <param name="config"></param>
-            <param name="data"></param>
         </member>
         <member name="T:Infragistics.Documents.Core.MsoCrypto.PrimaryCipher">
             <summary>メイン暗号化/暗号化の解除の IV およびキーの生成を管理します。</summary>
@@ -607,6 +496,24 @@
         </member>
         <member name="M:Infragistics.Documents.OfficeOpenXml.Excel.ExcelDocumentManager.GetConformance">
             <summary>コンストラクターに指定されたいない場合、ドキュメントの整合性を取得します。</summary>
+        </member>
+		<member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetML2009Main.ExtUri2009">
+            <summary>ext 要素の uri 属性の x14 値。これがコンテンツを条件付き書式に関連付けられることとして識別します。</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetMLMain.ExtUri">
+            <summary>ext 要素の uri 属性の x14 以外の値。これがコンテンツを条件付き書式に関連付けられることとして識別します。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetMLMain.ReadDatabarElement(Infragistics.Documents.OfficeOpenXml.Core.PartManagers.XmlPartManagerBase,System.Nullable{System.UInt32}@,System.Nullable{System.UInt32}@,System.Nullable{System.Boolean}@)">
+            <summary>&lt;dataBar&gt; 要素の属性を読み込みます。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetMLMain.ReadIconSetElement(Infragistics.Documents.OfficeOpenXml.Core.PartManagers.XmlPartManagerBase,Infragistics.Documents.OfficeOpenXml.Excel.ST_IconSetType@,System.Boolean@,System.Boolean@,System.Nullable{System.Boolean}@,System.Boolean@)">
+            <summary>&lt;iconSet&gt; 要素の属性を読み込みます。</summary>
+            <param name="partManager">関連付けられた XmlPartManagerBase。</param>
+            <param name="iconSetValue">IconCriterion.IconSet</param>
+            <param name="percent">デフォルト値は true です。</param>
+            <param name="reverse">デフォルトは false です。</param>
+            <param name="showValue">デフォルト値は true です。</param>
+            <param name="custom">(x14 のみ) デフォルト値は false です。</param>
         </member>
         <member name="M:Infragistics.Documents.OfficeOpenXml.Word.WordDocumentManager.GetConformance">
             <summary>コンストラクターに指定されたいない場合、ドキュメントの整合性を取得します。</summary>
