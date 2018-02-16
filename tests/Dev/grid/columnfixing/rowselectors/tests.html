@@ -113,6 +113,7 @@
 			var testId_4 = "Grid2(dataskip is false) test selection rows(with keyboard navigation).";
 			var testId_5 = "Grid3(dataskip is true by default) test selection rows when clicking on checkbox.";
 			var testId_6 = "Grid3 test row selectors, fixed column and hidden column when there are MCH";
+			var testId_7 = "Grid4 test destroy method with column fixing and selection with row selectors";
 			// test grid with fixedHeaders: false and dataskip columns to be by default true. Main scenarios are:
 			// 1. Whether nondata columns(row selector column) is properly rendered in fixed area
 			// 2. Selecting first row
@@ -289,6 +290,34 @@
 					}
 				});
 			});
+
+			//test bug 248073
+			test(testId_7, 1, function () {
+				var grid = $("<table></table>").attr("id", "grid4").appendTo("#testbedContainer");
+				grid.igGrid({
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], gridColumns),
+					responseDataKey: 'result',
+					rowVirtualization: true,
+					virtualizationMode: 'continuous',
+					dataSource: $.extend(true, [], namedData),
+					width: '100%',
+					height: '500px',
+					features: [
+						{ name: "RowSelectors" },
+						{ name: "ColumnFixing", columnSettings: [{ columnIndex: 0, isFixed: true, }]},
+						{ name: "Selection" }
+					]
+				});
+				try {
+					grid.igGrid("destroy");
+					ok(!grid.data("igGrid"), "The grid was destroyed properly.");
+				} catch (ex) {
+					ok(false, "Grid threw an error:" + ex);
+				} finally {
+					grid.remove();
+				}
+			});
 		});
 
 		var cssSelectedRow = "ui-iggrid-activerow",
@@ -404,7 +433,7 @@
 		<h2 id="qunit-userAgent"></h2>
 		<ol id="qunit-tests"></ol>
 	</div>
-	<div style="float: left;">
+	<div style="float: left;" id="testbedContainer">
 		<h2>Row Selectors with fixedHeaders: false</h2>
 		<p>Flat Grid - Column Fixing Fixed Headers with height</p>
 		<table id="grid1"></table>
