@@ -459,7 +459,40 @@ namespace Infragistics.Web.Mvc
                 SetValue("crossingValue", value);
             }
         }
+        public double? TitleAngle
+        {
+            get
+            {
+                return GetDouble("titleAngle");
+            }
+            set
+            {
+                SetDouble("titleAngle", value);
+            }
+        }
+        public HorizontalAlignment? TitleHorizontalAlignment
+        {
+            get
+            {
+                return GetStringEnum<HorizontalAlignment>("titleHorizontalAlignment");
+            }
+            set
+            {
+                this.SetCamelizedStringEnum("titleHorizontalAlignment", value);
+            }
+        }
 
+        public VerticalAlignment? TitleVerticalAlignment
+        {
+            get
+            {
+                return GetStringEnum<VerticalAlignment>("titleVerticalAlignment");
+            }
+            set
+            {
+                this.SetCamelizedStringEnum("titleVerticalAlignment", value);
+            }
+        }
         #endregion
     }
 
