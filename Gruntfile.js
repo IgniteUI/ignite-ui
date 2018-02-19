@@ -691,7 +691,7 @@ module.exports = function (grunt) {
 		grunt.task.run("concat");
 	});
 	grunt.registerTask("cssMinFiles", function() {
-		grunt.config("cssmin.trailModules.files", require('./config/combined-files.js').cssmin.trialModules);
+		grunt.config("cssmin.trialModules.files", require('./config/combined-files.js').cssmin.trialModules);
 		grunt.task.run("cssmin");
 	});
 	grunt.task.registerTask("build", "Combine output files and prepare output", function(version) {
