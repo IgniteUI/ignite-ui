@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Time Picker</Title>
+    <Description>The igTimePicker allows you to have an input field with a drop-down and a specified time format display. The control supports localization by recognizing different regional options exposed from the browser, and also supports validation.</Description>
+    <ShortDescription>This sample demonstrates the igTimePicker control.</ShortDescription>
+    <HelpTopics>
+
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>TODO</Title>
+    <Description>
+      TODO
+    </Description>
+    <ShortDescription>
+      TODO
+    </ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/editors/time-picker.html</OSSSampleUrl>
+  <Tags>Formatting</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igTimePicker" LinkUrl="ui.igtimepicker" />
+    <ApiLink Text="timepickerOptions" LinkUrl="ui.igtimepicker#options:timepickerOptions" />
+    <ApiLink Text="timeInputFormat" LinkUrl="ui.igtimepicker#options:timeInputFormat" />
+    <ApiLink Text="dataMode" LinkUrl="ui.igtimepicker#options:dataMode" />
+  </ApiLinks>
+</Sample>
