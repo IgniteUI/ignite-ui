@@ -994,6 +994,27 @@
 			this._super(value);
 		}
 	});
+	/* Time */
+	$.ig.EditorProviderTimePicker = $.ig.EditorProviderTimePicker || $.ig.EditorProviderBase.extend({
+		createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {
+			element = element || $("<span />");
+			if (!element.igTimePicker) {
+				throw new Error($.ig.GridUpdating.locale.igTimePickerException);
+			}
+			this._super(callbacks, key, editorOptions, tabIndex, format, element);
+
+			this.options.allowNullValue = true;
+			this.options.buttonType = "spin";
+			this.options.spinDelta  = {
+				hours: 1,
+				minutes: 1
+			};
+
+			element.igTimePicker(this.options);
+			this.editor = element.data("igTimePicker");
+			return this.editor.editorContainer();
+		}
+	});
 	$.ig.EditorProviderBoolean = $.ig.EditorProviderBoolean || $.ig.EditorProviderBase.extend({
 		createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {
 			var requiresWrapper;

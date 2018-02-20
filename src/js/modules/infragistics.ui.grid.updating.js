@@ -97,7 +97,7 @@
 				```
 				*/
 				columnKey: null,
-				/* type="text|mask|date|datepicker|numeric|checkbox|currency|percent|combo|rating" Specifies the type of editor to use for the column.
+				/* type="text|mask|date|datepicker|numeric|checkbox|currency|percent|combo|rating|timepicker" Specifies the type of editor to use for the column.
 				```
 					//Initialize
 					$("#grid").%%ParentWidgetName%%({
@@ -130,6 +130,7 @@
 					percent type="string" An igPercentEditor will be created
 					combo type="string" An igCombo editor is created. Both the JS and CSS files used by ui.igCombo should be available.
 					rating type="string" An igRating editor is created. Both the JS and CSS files used by ui.igRating should be available.
+					timepicker type="string" An igTimePikcer editor is created. Both the JS and CSS files used by ui.igTimePicker should be available.
 				*/
 				editorType: null,
 				/* type="object" Specifies а custom editor provider instance. More information about editor providers can be found [here](http://www.igniteui.com/help/implementing-custom-editor-provider) and [here](http://www.igniteui.com/help/working-with-combo-editor-provider).
@@ -3967,6 +3968,8 @@
 				provider = new $.ig.EditorProviderDatePicker();
 			} else if ((editorType || dataType) === "date") {
 				provider = new $.ig.EditorProviderDate();
+			} else if (editorType === "timepicker") {
+				provider = new $.ig.EditorProviderTimePicker();
 			} else {
 				// determine the type by the value type of the first record's property value
 				ds = this.grid.dataSource;
