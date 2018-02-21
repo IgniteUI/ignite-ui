@@ -3968,7 +3968,7 @@
 				provider = new $.ig.EditorProviderDatePicker();
 			} else if ((editorType || dataType) === "date") {
 				provider = new $.ig.EditorProviderDate();
-			} else if (editorType === "timepicker") {
+			} else if (editorType === "timepicker" || dataType === "time") {
 				provider = new $.ig.EditorProviderTimePicker();
 			} else {
 				// determine the type by the value type of the first record's property value

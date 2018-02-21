@@ -1003,6 +1003,10 @@
 			}
 			this._super(callbacks, key, editorOptions, tabIndex, format, element);
 
+			if (!this.options.timeInputFormat) {
+				this.options.timeInputFormat = format ? format : "time";
+			}
+
 			this.options.allowNullValue = true;
 			this.options.buttonType = "spin";
 			this.options.spinDelta  = {

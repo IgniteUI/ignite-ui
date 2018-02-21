@@ -406,7 +406,7 @@
 						If value is set to "checkbox", then checkboxes are used regardless of renderCheckboxes option of the grid. That has effect only when dataType option of column is set to "bool".
 					*/
 					format: null,
-					/* type="string|number|bool|date|object" Data type of the column cell values: string, number, bool, date, object.
+					/* type="string|number|bool|date|time|object" Data type of the column cell values: string, number, bool, date, time, object.
 					```
 						//Initialize
 						$(".selector").%%WidgetName%%({
@@ -426,6 +426,7 @@
 						number type="string" Used when the data for the column is of type number
 						bool type="string" Used when the data for the column is of type boolean
 						date type="string" Used when the data for the column is of type date
+						time type="string" Used when the data for the column is of type date and but only the time portion is important
 						object type="string" Used when the data for the column is of type object
 					*/
 					dataType: "string",
@@ -12001,7 +12002,7 @@
 			if (!col || !val) {
 				return val;
 			}
-			if (col.dataType === "date" && !val.getTime) {
+			if ((col.dataType === "date" || col.dataType === "time") && !val.getTime) {
 				i = val.indexOf ? val.indexOf("ate(") : -1;
 				if (i > 0) {
 					d = val.substring(i + 4);
