@@ -87,6 +87,7 @@
     <Sample>binding-to-collection</Sample>
     <Sample>geo-high-density-scatter-series</Sample>
     <Sample>geo-symbol-series</Sample>
+	<Sample>geo-proportional-symbol-series</Sample>
     <Sample>geo-shapes-series</Sample>
     <Sample>geo-polyline-series</Sample>
     <Sample>geo-scatter-area</Sample>

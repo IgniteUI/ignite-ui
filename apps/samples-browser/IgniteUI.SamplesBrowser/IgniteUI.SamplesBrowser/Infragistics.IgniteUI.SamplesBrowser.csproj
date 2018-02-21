@@ -55,39 +55,45 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="AutoMapper">
+    <Reference Include="AutoMapper, Version=2.2.0.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
       <HintPath>..\packages\AutoMapper.2.2.0\lib\net40\AutoMapper.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Elmah">
+    <Reference Include="Elmah, Version=1.2.14706.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\elmah.corelibrary.1.2.2\lib\Elmah.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework, Version=4.4.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.5.0.0\lib\net40\EntityFramework.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=4.17.2.180, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc4.17.2.70\lib\net40\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
+    <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=4.18.1.8, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc4.18.1.31\lib\net40\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc, Version=4.17.2.180, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Mvc.4.17.2.180\lib\Infragistics.Web.Mvc.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc, Version=4.18.1.8, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Mvc.4.18.1.8\lib\Infragistics.Web.Mvc.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.Core, Version=17.2.20172.70, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.Core.17.2.70\lib\net40\Infragistics.Web.Mvc.Documents.Core.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Core, Version=18.1.20181.31, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Core.18.1.31\lib\net40\Infragistics.Web.Mvc.Documents.Core.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.Excel, Version=17.2.20172.70, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.Excel.17.2.70\lib\net40\Infragistics.Web.Mvc.Documents.Excel.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Excel, Version=18.1.20181.31, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Excel.18.1.31\lib\net40\Infragistics.Web.Mvc.Documents.Excel.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.IO, Version=17.2.20172.70, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.IO.17.2.70\lib\net40\Infragistics.Web.Mvc.Documents.IO.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc.Documents.IO, Version=18.1.20181.31, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.IO.18.1.31\lib\net40\Infragistics.Web.Mvc.Documents.IO.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.Reports, Version=17.2.20172.70, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.Reports.17.2.70\lib\net40\Infragistics.Web.Mvc.Documents.Reports.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Reports, Version=18.1.20181.31, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Reports.18.1.31\lib\net40\Infragistics.Web.Mvc.Documents.Reports.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.Word, Version=17.2.20172.70, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.Word.17.2.70\lib\net40\Infragistics.Web.Mvc.Documents.Word.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Word, Version=17.2.20172.104, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Word.17.2.104\lib\net40\Infragistics.Web.Mvc.Documents.Word.dll</HintPath>
     </Reference>
     <Reference Include="Ionic.Zip, Version=1.9.1.8, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
       <HintPath>..\packages\Unofficial.Ionic.Zip.1.9.1.8\lib\Ionic.Zip.dll</HintPath>
-      <Private>True</Private>
     </Reference>
     <Reference Include="LinqToTwitter">
       <HintPath>..\lib\LinqToTwitter.dll</HintPath>
@@ -394,6 +400,7 @@
     <Content Include="App_Data\metadata\loader\datachart-systemjs.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\map\geo-proportional-symbol-series.xml" />
     <Content Include="App_Data\metadata\moved-links.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -703,6 +710,7 @@
     <Content Include="HtmlSamples\hierarchical-grid\typescript.html" />
     <Content Include="HtmlSamples\hierarchical-grid\unbound-column.html" />
     <Content Include="HtmlSamples\layout-manager\grid-layout-custom-size.html" />
+    <Content Include="HtmlSamples\map\geo-proportional-series.html" />
     <Content Include="HtmlSamples\polar-charts\polar-spline-area.html" />
     <Content Include="HtmlSamples\polar-charts\polar-spline.html" />
     <Content Include="HtmlSamples\polar-charts\polar-point.html" />
@@ -1118,6 +1126,7 @@
     <Content Include="HtmlSamples\map\geo-scatter-area.html" />
     <Content Include="HtmlSamples\map\geo-shapes-series.html" />
     <Content Include="HtmlSamples\map\geo-symbol-series.html" />
+    <Content Include="HtmlSamples\map\geo-proportional-symbol-series.html" />
     <Content Include="HtmlSamples\map\json-binding.html" />
     <Content Include="HtmlSamples\map\marker-template.html" />
     <Content Include="HtmlSamples\popover\basic-popover.html" />
@@ -1436,6 +1445,7 @@
     <Content Include="App_Data\metadata\map\geo-scatter-area.xml" />
     <Content Include="App_Data\metadata\map\geo-shapes-series.xml" />
     <Content Include="App_Data\metadata\map\geo-symbol-series.xml" />
+    <Content Include="App_Data\metadata\map\geo-proportional-symbol-series.html" />
     <Content Include="App_Data\metadata\map\marker-template.xml" />
     <Content Include="App_Data\metadata\pivot-data-selector\component.xml" />
     <Content Include="App_Data\metadata\pivot-grid\chart-integration.xml">
