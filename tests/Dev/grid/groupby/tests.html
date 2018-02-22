@@ -256,8 +256,8 @@
 			$tr = $grid.find(">tbody>tr:not([data-grouprow])").first();
 			tdIdWidth = $tr.find(">td[aria-describedby='grid_ProductID']").outerWidth();
 			tdUnitsInStockWidth = $tr.find(">td[aria-describedby='grid_UnitsInStock']").outerWidth();
-			ok(tdIdWidth >= 25 && tdIdWidth <= 35, "Test width of <td> for column ProductID - it should be between 25 and 30px");
-			ok(tdUnitsInStockWidth >= 135 && tdUnitsInStockWidth <= 145, "Test width of <td> for column UnitsInStock - it should be between 135 and 140px");
+			ok(tdIdWidth >= 21 && tdIdWidth <= 31, "Test width of <td> for column ProductID - it should be between 25 and 30px");
+			ok(tdUnitsInStockWidth >= 138 && tdUnitsInStockWidth <= 148, "Test width of <td> for column UnitsInStock - it should be between 135 and 140px");
 		});
 		test("Test regroup columns from group by area", function () {
 			var $li0, $li1, dim, top, $trs, diff, $lItems,
@@ -4433,6 +4433,51 @@
 			var cell = $grid.igGrid("cellById", 1, "active");
 			equal(cell.attr("rowspan"), 2, "Last cell in the second group should have CellMerging's rowspan applied");
 			table.remove();
+		});
+
+		//Bug 247797 - Summary value on a group row is displayed in numeric format for a date column.
+		test("Test if summary value on a group row is displayed properly for date column", function() {
+			var data = [], $grid = $("#grid"), grSumVal = "", dateValFromString = "";
+			for(var i = 0; i < 10; i++)
+			{
+				data.push({"id":i, "col1":i, "col2":new Date().setTime(new Date().getTime() + (i % 3) * 86400000 ),"col3":i % 3});
+			}
+			createGrid({
+				primaryKey: "id",
+				autoCommit: true,
+				columns:[
+					{key:"id", headerText:"id", dataType:"number", width:"100px"},
+					{key:"col1", headerText:"col1", dataType:"number", width:"100px"},
+					{key:"col2", headerText:"col2", dataType:"date", width:"200px"},
+					{key:"col3", headerText:"col3", dataType:"number", width:"200px"}
+				],
+				dataSource: data,
+				features: [
+					{
+						name: "GroupBy",
+						type: "local",
+						initialExpand: true,
+						columnSettings: [
+							{
+								columnKey: "col2", 
+								allowGrouping: true, 
+								isGroupBy: true, 
+								summaries: [
+								{
+									summaryFunction:"max"
+								}],
+								groupSummaries: [
+								{
+									summaryFunction: "max"
+								}]
+							}
+						]
+					}
+				]
+			});
+			grSumVal = $("#grid tbody tr[data-grouprow]").eq(0).find("td[data-gbsummary='true']").html();
+			dateValFromString = grSumVal.substring(grSumVal.indexOf("max") + 4);
+			equal(dateValFromString, "2/22/2018", "The date column group summary value is not correct");
 		});
 
 		module("Test GroupBy with caption", {
