@@ -12035,7 +12035,10 @@
 			if (format === "checkbox" && type !== "bool") {
 				format = null;
 			}
-			type = (type === "date" || type === "number") ? type : "";
+			if (!format && type === "time") {
+				format = "time";
+			}
+			type = (type === "date" || type === "number" || type === "time") ? type : "";
 			if (format || ((auto === true || auto === "dateandnumber") && type) || (auto && auto === type)) {
 				col.formatted = true;
 
