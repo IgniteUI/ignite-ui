@@ -374,6 +374,13 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\file-upload\typescript.xml" />
+    <Content Include="App_Data\metadata\financial-chart\binding-to-data.xml" />
+    <Content Include="App_Data\metadata\financial-chart\binding-to-multiple.xml" />
+    <Content Include="App_Data\metadata\financial-chart\chart-type.xml" />
+    <Content Include="App_Data\metadata\financial-chart\component.xml" />
+    <Content Include="App_Data\metadata\financial-chart\indicator-type.xml" />
+    <Content Include="App_Data\metadata\financial-chart\trendlines.xml" />
+    <Content Include="App_Data\metadata\financial-chart\volume-type.xml" />
     <Content Include="App_Data\metadata\funnel-chart\typescript.xml" />
     <Content Include="App_Data\metadata\grid\collapsible-column-groups.xml" />
     <Content Include="App_Data\metadata\grid\column-management.xml" />
@@ -629,14 +636,18 @@
     <Content Include="data-files-ja\recipes.js" />
     <Content Include="data-files-ja\running-speed.js" />
     <Content Include="data-files-ja\scheduler-data.js" />
+    <Content Include="data-files\amzn.js" />
     <Content Include="data-files\credit-cards.js" />
     <Content Include="data-files\Customers.js" />
     <Content Include="css\sp-redesign.css" />
     <Content Include="data-files\company-data.js" />
+    <Content Include="data-files\Data.js" />
     <Content Include="data-files\employee-data-allDatatypes.js" />
     <Content Include="data-files\employee-data.json" />
+    <Content Include="data-files\goog.js" />
     <Content Include="data-files\js-controls.js" />
     <Content Include="data-files\last-month-run-km.js" />
+    <Content Include="data-files\msft.js" />
     <Content Include="data-files\nw-customers-with-orders-big.js" />
     <Content Include="data-files\org-chart-available-positions.js" />
     <Content Include="data-files\philosophers.js" />
@@ -645,7 +656,9 @@
     <Content Include="data-files\surface-3d-scatter.js" />
     <Content Include="data-files\scheduler-data.js" />
     <Content Include="data-files\stockData.js" />
+    <Content Include="data-files\tgt.js" />
     <Content Include="data-files\top-10-mountain-tops.js" />
+    <Content Include="data-files\tsla.js" />
     <Content Include="HtmlSamples\bullet-graph\typescript.html" />
     <Content Include="HtmlSamples\business-charts\bar.html" />
     <Content Include="HtmlSamples\business-charts\bubble.html" />
@@ -696,6 +709,12 @@
     <Content Include="HtmlSamples\editors\with-igeditors.html" />
     <Content Include="HtmlSamples\file-upload\angular.html" />
     <Content Include="HtmlSamples\file-upload\typescript.html" />
+    <Content Include="HtmlSamples\financial-chart\binding-to-data.html" />
+    <Content Include="HtmlSamples\financial-chart\binding-to-multiple.html" />
+    <Content Include="HtmlSamples\financial-chart\chart-type.html" />
+    <Content Include="HtmlSamples\financial-chart\indicator-type.html" />
+    <Content Include="HtmlSamples\financial-chart\trendlines.html" />
+    <Content Include="HtmlSamples\financial-chart\volume-type.html" />
     <Content Include="HtmlSamples\funnel-chart\typescript.html" />
     <Content Include="HtmlSamples\grid\column-management.html" />
     <Content Include="HtmlSamples\grid\custom-modal-dialog.html" />
