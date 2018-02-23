@@ -636,7 +636,6 @@
     <Content Include="data-files-ja\recipes.js" />
     <Content Include="data-files-ja\running-speed.js" />
     <Content Include="data-files-ja\scheduler-data.js" />
-    <Content Include="data-files\amzn.js" />
     <Content Include="data-files\credit-cards.js" />
     <Content Include="data-files\Customers.js" />
     <Content Include="css\sp-redesign.css" />
@@ -644,10 +643,9 @@
     <Content Include="data-files\Data.js" />
     <Content Include="data-files\employee-data-allDatatypes.js" />
     <Content Include="data-files\employee-data.json" />
-    <Content Include="data-files\goog.js" />
     <Content Include="data-files\js-controls.js" />
     <Content Include="data-files\last-month-run-km.js" />
-    <Content Include="data-files\msft.js" />
+    <Content Include="data-files\MultiData.js" />
     <Content Include="data-files\nw-customers-with-orders-big.js" />
     <Content Include="data-files\org-chart-available-positions.js" />
     <Content Include="data-files\philosophers.js" />
@@ -656,9 +654,7 @@
     <Content Include="data-files\surface-3d-scatter.js" />
     <Content Include="data-files\scheduler-data.js" />
     <Content Include="data-files\stockData.js" />
-    <Content Include="data-files\tgt.js" />
     <Content Include="data-files\top-10-mountain-tops.js" />
-    <Content Include="data-files\tsla.js" />
     <Content Include="HtmlSamples\bullet-graph\typescript.html" />
     <Content Include="HtmlSamples\business-charts\bar.html" />
     <Content Include="HtmlSamples\business-charts\bubble.html" />
