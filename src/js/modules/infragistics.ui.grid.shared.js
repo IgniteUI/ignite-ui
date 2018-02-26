@@ -996,7 +996,7 @@
 	});
 	/* Time */
 	$.ig.EditorProviderTimePicker = $.ig.EditorProviderTimePicker || $.ig.EditorProviderBase.extend({
-		createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {
+		createEditor: function (callbacks, key, editorOptions, tabIndex, format, element, offset) {
 			element = element || $("<span />");
 			if (!element.igTimePicker) {
 				throw new Error($.ig.GridUpdating.locale.igTimePickerException);
@@ -1008,6 +1008,7 @@
 			}
 
 			this.options.allowNullValue = true;
+			this.options.displayTimeOffset = offset;
 			this.options.buttonType = "spin";
 			this.options.spinDelta  = {
 				hours: 1,
@@ -1017,6 +1018,12 @@
 			element.igTimePicker(this.options);
 			this.editor = element.data("igTimePicker");
 			return this.editor.editorContainer();
+		},
+		setValue: function (value, fe, newOffset) {
+			if (newOffset !== undefined) {
+				this.editor._setOption("displayTimeOffset", newOffset);
+			}
+			this._super(value);
 		}
 	});
 	$.ig.EditorProviderBoolean = $.ig.EditorProviderBoolean || $.ig.EditorProviderBase.extend({
@@ -1421,5 +1428,74 @@
 			return exprs;
 		}
 	});
+	$.ig.GetEditorProviderForKey = function(grid, column, colSettings) {
+		var provider,
+			dataType = column.dataType,
+			format = column.format,
+			editorType = colSettings ? colSettings.editorType : null,
+			value, ds;
+		if (editorType === "checkbox" || dataType === "bool") {
+			provider = new $.ig.EditorProviderBoolean();
+			/* use checkbox if the format of the column is checkbox or if the grid has
+			rendercheckboxes enabled or if the user specified the editorType as checkbox */
+			if (format === "checkbox" || (!format && grid.options.renderCheckboxes) ||
+				editorType === "checkbox") {
+				provider.renderFormat = "checkbox";
+			} else {
+				// drop down editor with true and false as values
+				provider.renderFormat = "dropdown";
+			}
+		} else if (editorType === "combo" && dataType === "object") {
+			provider = new $.ig.EditorProviderObjectCombo();
+		} else if (editorType === "combo" && dataType !== "object") {
+			provider = new $.ig.EditorProviderCombo();
+		} else if (editorType === "rating") {
+			provider = new $.ig.EditorProviderRating();
+		} else if (editorType === "mask") {
+			provider = new $.ig.EditorProviderMask();
+			/*} else if (editorType === "html") {
+			provider = new $.ig.EditorProviderHtml(); */
+		} else if ((editorType || format) === "currency") {
+			provider = new $.ig.EditorProviderCurrency();
+		} else if ((editorType || format) === "percent") {
+			provider = new $.ig.EditorProviderPercent();
+		} else if (editorType === "numeric" || dataType === "number") {
+			provider = new $.ig.EditorProviderNumeric();
+		} else if (editorType === "text" || dataType === "string") {
+			provider = new $.ig.EditorProviderText();
+		} else if (editorType === "datepicker") {
+			provider = new $.ig.EditorProviderDatePicker();
+		} else if ((editorType || dataType) === "date") {
+			provider = new $.ig.EditorProviderDate();
+		} else if (editorType === "timepicker" || dataType === "time") {
+			provider = new $.ig.EditorProviderTimePicker();
+		} else {
+			// determine the type by the value type of the first record's property value
+			ds = grid.dataSource;
+			if (ds && ds.data() && ds.data().length) {
+				value = ds.data()[ 0 ][ column.key ];
+				switch ($.type(value)) {
+					case "number":
+						return new $.ig.EditorProviderNumeric();
+					case "string":
+						return new $.ig.EditorProviderText();
+					case "date":
+						return new $.ig.EditorProviderDate();
+					case "boolean":
+						provider = new $.ig.EditorProviderBoolean();
+						if (format === "checkbox" || (!format && grid.options.renderCheckboxes)) {
+							provider.renderFormat = "checkbox";
+						} else {
+							// drop down editor with true and false as values
+							provider.renderFormat = "dropdown";
+						}
+						return provider;
+				}
+			}
+			throw new Error(this._getLocaleValue("editorTypeCannotBeDetermined") + column.key);
+		}
+		return provider;
+	};
+
 	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES

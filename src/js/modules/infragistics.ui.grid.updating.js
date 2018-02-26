@@ -97,7 +97,7 @@
 				```
 				*/
 				columnKey: null,
-				/* type="text|mask|date|datepicker|numeric|checkbox|currency|percent|combo|rating|timepicker" Specifies the type of editor to use for the column.
+				/* type="text|mask|date|datepicker|timepicker|numeric|checkbox|currency|percent|combo|rating" Specifies the type of editor to use for the column.
 				```
 					//Initialize
 					$("#grid").%%ParentWidgetName%%({
@@ -124,13 +124,13 @@
 					mask type="string" An igMaskEditor will be created
 					date type="string" An igDateEditor will be created
 					datepicker type="string" An igDatePicker will be created
+					timepicker type="string" An igTimePikcer will be created
 					numeric type="string" An igNumericEditor will be created
 					checkbox type="string" An igCheckboxEditor will be created
 					currency type="string" An igCurrencyEditor will be created
 					percent type="string" An igPercentEditor will be created
 					combo type="string" An igCombo editor is created. Both the JS and CSS files used by ui.igCombo should be available.
 					rating type="string" An igRating editor is created. Both the JS and CSS files used by ui.igRating should be available.
-					timepicker type="string" An igTimePikcer editor is created. Both the JS and CSS files used by ui.igTimePicker should be available.
 				*/
 				editorType: null,
 				/* type="object" Specifies а custom editor provider instance. More information about editor providers can be found [here](http://www.igniteui.com/help/implementing-custom-editor-provider) and [here](http://www.igniteui.com/help/working-with-combo-editor-provider).
@@ -3901,7 +3901,7 @@
 				}
 			}
 			if (!provider) {
-				provider = this._getProviderForKey(column, colSetting);
+				provider = $.ig.GetEditorProviderForKey(this.grid, column, colSetting);
 			}
 			editorOptions.language = lang;
 			editorOptions.regional = regional;
@@ -3928,74 +3928,6 @@
 				"provider": provider
 			});
 			return wrapper;
-		},
-		_getProviderForKey: function (column, setting) {
-			var provider,
-				dataType = column.dataType,
-				format = column.format,
-				editorType = setting ? setting.editorType : null,
-				value, ds;
-			if (editorType === "checkbox" || dataType === "bool") {
-				provider = new $.ig.EditorProviderBoolean();
-				/* use checkbox if the format of the column is checkbox or if the grid has
-				rendercheckboxes enabled or if the user specified the editorType as checkbox */
-				if (format === "checkbox" || (!format && this.grid.options.renderCheckboxes) ||
-					editorType === "checkbox") {
-					provider.renderFormat = "checkbox";
-				} else {
-					// drop down editor with true and false as values
-					provider.renderFormat = "dropdown";
-				}
-			} else if (editorType === "combo" && dataType === "object") {
-				provider = new $.ig.EditorProviderObjectCombo();
-			} else if (editorType === "combo" && dataType !== "object") {
-				provider = new $.ig.EditorProviderCombo();
-			} else if (editorType === "rating") {
-				provider = new $.ig.EditorProviderRating();
-			} else if (editorType === "mask") {
-				provider = new $.ig.EditorProviderMask();
-				/*} else if (editorType === "html") {
-				provider = new $.ig.EditorProviderHtml(); */
-			} else if ((editorType || format) === "currency") {
-				provider = new $.ig.EditorProviderCurrency();
-			} else if ((editorType || format) === "percent") {
-				provider = new $.ig.EditorProviderPercent();
-			} else if (editorType === "numeric" || dataType === "number") {
-				provider = new $.ig.EditorProviderNumeric();
-			} else if (editorType === "text" || dataType === "string") {
-				provider = new $.ig.EditorProviderText();
-			} else if (editorType === "datepicker") {
-				provider = new $.ig.EditorProviderDatePicker();
-			} else if ((editorType || dataType) === "date") {
-				provider = new $.ig.EditorProviderDate();
-			} else if (editorType === "timepicker" || dataType === "time") {
-				provider = new $.ig.EditorProviderTimePicker();
-			} else {
-				// determine the type by the value type of the first record's property value
-				ds = this.grid.dataSource;
-				if (ds && ds.data() && ds.data().length) {
-					value = ds.data()[ 0 ][ column.key ];
-					switch ($.type(value)) {
-						case "number":
-							return new $.ig.EditorProviderNumeric();
-						case "string":
-							return new $.ig.EditorProviderText();
-						case "date":
-							return new $.ig.EditorProviderDate();
-						case "boolean":
-							provider = new $.ig.EditorProviderBoolean();
-							if (format === "checkbox" || (!format && this.grid.options.renderCheckboxes)) {
-								provider.renderFormat = "checkbox";
-							} else {
-								// drop down editor with true and false as values
-								provider.renderFormat = "dropdown";
-							}
-							return provider;
-					}
-				}
-				throw new Error(this._getLocaleValue("editorTypeCannotBeDetermined") + column.key);
-			}
-			return provider;
 		},
 		_getEditorKey: function (element) {
 			var id = element.attr("id"), colKey, idx;
