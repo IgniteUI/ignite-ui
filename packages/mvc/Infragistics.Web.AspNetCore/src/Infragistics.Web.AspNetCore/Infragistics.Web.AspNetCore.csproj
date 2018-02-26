@@ -39,6 +39,7 @@
 
   <ItemGroup>
     <Compile Include="..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\Enums.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\FileUploadingEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\FileWriter.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\RequestProcessor.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\SafeDictionary.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadBaseEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadCancellableBaseEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadFinishedEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadFinishingEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadInfo.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadModule.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadProgressManager.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadSettings.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadStartingEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadStatusHandler.cs" Exclude="bin\**;obj\**;**\*.xproj;packages\**" />
+    <Compile Include="..\..\..\ignite-ui-mvc-dv\Infragistics.Web.Mvc.Dnx\**\Generated\*.g.cs"/>
     <None Update="..\..\..\..\ProductGuidance\Documentation\API\JP\MVC6\Infragistics.Web.Mvc.XML">
       <PackagePath>lib\net46\ja</PackagePath>
       <Pack>true</Pack>
