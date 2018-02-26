@@ -1011,7 +1011,33 @@
 			ok($("#grid_destroy").children().length > 0, "The grid should have content");
 			equal(errorCount, 0, "There should be no errors");
 		});
-
+		//Automating bug 248242 -V.K.
+		test("Test whether expand column width is set correctly when calling autoSizeColumns", function () {
+			$("<table id='gridGroupByAutoSizeColumns'>")
+			.appendTo(document.body)
+			.igGrid({
+				autoGenerateColumns: true,
+				dataSource: products,
+				height: "400px",
+				rowsRendered: function (evt, ui) {
+					$(ui.owner.element).igGrid("autoSizeColumns");
+				},
+				features: [{
+					name: "GroupBy",
+					columnSettings: [{
+						columnKey: 'Name',
+						isGroupBy: true
+					},
+						{
+							columnKey: 'ProductNumber',
+							isGroupBy: true
+						}
+					]
+				}]
+			});
+			equal($("#gridGroupByAutoSizeColumns").children('colgroup').children("[data-groupby-col]")[0].style.width, "60px", "Expand/collapse column has correct width");
+			$("#gridGroupByAutoSizeColumns").remove();
+		})
 		//Automating bug 218306 - V.K
 		test("testGroupbyHeadertext", function () {
 			$('<table id="grid154"></table>')
