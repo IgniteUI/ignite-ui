@@ -4966,7 +4966,8 @@
 				defVals = {};
 				if (settings) {
 					for (i = 0; i < settings.length; i++) {
-						if (settings[ i ].defaultValue !== undefined && $.type(settings[ i ].columnKey) === "string") {
+						if (settings[ i ].defaultValue !== undefined &&
+							$.type(settings[ i ].columnKey) === "string") {
 							defVals[ settings[ i ].columnKey ] = settings[ i ].defaultValue;
 						}
 					}
