@@ -696,6 +696,7 @@
     <Content Include="HtmlSamples\editors\with-igeditors.html" />
     <Content Include="HtmlSamples\file-upload\angular.html" />
     <Content Include="HtmlSamples\file-upload\typescript.html" />
+    <Content Include="HtmlSamples\financial-chart\axis-settings.html" />
     <Content Include="HtmlSamples\funnel-chart\typescript.html" />
     <Content Include="HtmlSamples\grid\column-management.html" />
     <Content Include="HtmlSamples\grid\custom-modal-dialog.html" />
