@@ -3583,7 +3583,7 @@
 				}
 				cellWidth -= cells.eq(i).data("buttonWidth");
 				cells.eq(i)
-					.children("span[data-filter-editor]").first()
+					.find("span[data-filter-editor]").first()
 					.igGridFilterEditor("option", "width", cellWidth);
 			}
 		},
@@ -3935,11 +3935,14 @@
 				editor.element.data("editorType") !== "igDatePicker") {
 				editor._processValueChanging(editor._editorInput.val());
 			}
-			return editor.value();
+			return editor._currentInputTextValue;
 		},
 		_getEditorNameByColType: function (colType) {
 			if (colType === "date" || colType === "datetime") {
 				return "igDatePicker";
+			}
+			if (colType === "time") {
+				return "igTimePicker";
 			}
 			if (colType === "number" || colType === "numeric") {
 				return "igNumericEditor";
@@ -3948,7 +3951,7 @@
 		},
 		_createEditor: function (parent, w, colIndex, col) {
 			var $editor, colType, colKey, options, edtrType, self = this,
-				colSetting, isReadOnly = false, cond;
+				colSetting, isReadOnly = false, cond, provider, editorOptions, editorContainer;
 			colType = col.dataType;
 			colKey = col.key;
 			if (colType === "object") {
@@ -3957,17 +3960,25 @@
 			edtrType = this._getEditorNameByColType(colType);
 			colSetting = this._findColumnSetting(colKey);
 			cond = colSetting.condition;
+			editorOptions = colSetting ? colSetting.editorOptions || {} : {};
+			provider = colSetting ? colSetting.editorProvider : null;
+			if (!provider) {
+				provider = $.ig.GetEditorProviderForKey(this.grid, col, colSetting);
+			}
+
 			$editor = $("<span />")
 				.attr("data-filter-editor", true);
-				/*.css("float", 'left').css("width", '5px'); */
+			/*.css("float", 'left').css("width", '5px'); */
 			if (this.options.filterButtonLocation === "left") {
 				$editor.appendTo(parent);
 			} else {
 				$editor.prependTo(parent);
 			}
+
 			if (colType === "bool" || colType === "boolean") {
 				isReadOnly = true;
 			}
+
 			/*check if there's a default condition to be applied and if so if it requires entry */
 			if (colSetting.defaultExpressions && colSetting.defaultExpressions.length > 0) {
 				$(colSetting.defaultExpressions).each(function () {
@@ -3980,24 +3991,27 @@
 					isReadOnly = !self.requiresFilteringExpression(cond);
 				});
 			}
+
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			options = {
 				width: w,
 				language: this.grid.options.language,
-				regional: this.grid.columnByKey(colKey).regional || this.grid.options.regional,
-				preventSubmitOnEnter: true,
-				suppressNotifications: true,
+				regional: col.regional || this.grid.options.regional,
+				preventSubmitOnEnter: editorOptions.preventSubmitOnEnter ?
+									  editorOptions.preventSubmitOnEnter : true,
+				suppressNotifications: editorOptions.suppressNotifications ?
+									   editorOptions.suppressNotifications : true,
 				readOnly: isReadOnly,
-				textAlign: "left",
+				textAlign: editorOptions.textAlign ? editorOptions.textAlign : "left",
 				displayTimeOffset: this.grid._calcOffsetForCol(null, col),
 				/*button: isDatePicker ? 'dropdown' : null, */
 				/* fix for bug #76266 */
 				/*maxDecimals: 6, */
 				/* M.H. 14 Sep 2015 Fix for bug 206312: The value of the editor is not removed when Clear Filter option is used for column of type number */
-				revertIfNotValid: false,
+				revertIfNotValid: editorOptions.revertIfNotValid ? editorOptions.revertIfNotValid : false,
 				placeHolder: this._getNullTextByCondition(cond),
 				buttonType: "clear",
-				allowNullValue: true,
+				allowNullValue: editorOptions.allowNullValue ? editorOptions.allowNullValue : true,
 				tabIndex: this.grid.options.tabIndex,
 				rendered: function (e, args) {
 					var edtr = args.owner, $edtrCont = edtr.editorContainer(),
@@ -4022,30 +4036,42 @@
 					}
 				}
 			};
-			if (isReadOnly && this.options.renderFilterButton === false) {
-					this._renderDropDown(colType,
-						this.grid.element.attr("id") + "_dd_" + colKey, colKey);
-			}
 
-			$editor.data("colIndex", colIndex).data("colKey", colKey);
-			if (colType === "date" || colType === "datetime") {
+			if (colType === "date" || colType === "datetime" || colType === "time") {
 				options = $.extend({},
 					options,
 					{
 						enableUTCDates: this.options.type === "remote" ? true : this.grid.options.enableUTCDates,
 						valueChanged: $.proxy(this._filter, this),
 						revertIfNotValid: false,
-						buttonType: "dropdown"
+						buttonType: colType === "time" ? "spin" : "dropdown"
 					});
-			/* M.H. 28 May 2014 Fix for bug #172388: Date filter editor doesn't take into account grid's column format */
+				/* M.H. 28 May 2014 Fix for bug #172388: Date filter editor doesn't take into account grid's column format */
 				if (col.format) {
-				options.dateInputFormat = col.format;
-			}
+					options.dateInputFormat = col.format;
+				}
 			} else {
 				options.textChanged = $.proxy(this._filter, this);
 			}
+
+			editorContainer = provider.createEditor(
+				this._editorCallbacks,
+				colKey,
+				options,
+				this._getNextTabIndex(),
+				col.format,
+				$editor,
+				this.grid._calcOffsetForCol(null, col)
+			);
+
+			if (isReadOnly && this.options.renderFilterButton === false) {
+				this._renderDropDown(colType,
+					this.grid.element.attr("id") + "_dd_" + colKey, colKey);
+			}
+
+			$editor.data("colIndex", colIndex).data("colKey", colKey);
+			$editor.data("provider", provider);
 			$editor.data("editorType", edtrType);
-			$editor.igGridFilterEditor(options);
 			this._editors.push($editor.data(edtrType));
 			/* A.T. 29 Dec 2010 */
 			$editor.find("input").addClass(this.css.filterCellEditor);
