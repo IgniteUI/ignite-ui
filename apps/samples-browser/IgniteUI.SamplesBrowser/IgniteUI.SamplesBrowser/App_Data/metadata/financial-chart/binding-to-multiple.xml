@@ -3,12 +3,12 @@
   <LocalizedContent Language="en">
     <Title>Binding to Multiple Sets</Title>
     <Description></Description>
-    <ShortDescription>This sample demonstrates binding the Financial Chart conrtol to a datasource with multiple data sets.</ShortDescription>
+    <ShortDescription>This sample demonstrates binding the Financial Chart control to a datasource with multiple data sets.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>Binding to Multiple Sets</Title>
     <Description></Description>
-    <ShortDescription>This sample demonstrates binding the Financial Chart conrtol to a datasource with multiple data sets.</ShortDescription>
+    <ShortDescription>This sample demonstrates binding the Financial Chart control to a datasource with multiple data sets.</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
