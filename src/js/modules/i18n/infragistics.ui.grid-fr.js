@@ -308,6 +308,7 @@
 			igPercentEditorException: 'Il est actuellement impossible d’effectuer la mise à jour des colonnes numériques avec un format pourcentage dans la grille. ui.igPercentEditor doit d’abord être chargé.',
 			igDateEditorException: 'Il est actuellement impossible d’effectuer la mise à jour des colonnes de date dans la grille. ui.igDateEditor doit d’abord être chargé.',
 			igDatePickerException: 'Il est actuellement impossible d’effectuer la mise à jour des colonnes de date dans la grille. ui.igDatePicker doit d’abord être chargé.',
+			igTimePickerException: 'Il est actuellement impossible d’effectuer la mise à jour des colonnes de date dans la grille. ui.igTimePicker doit d’abord être chargé.',
 			igComboException: 'Pour utiliser le type combo pour ui.igGrid, ui.igCombo doit être chargé',
 			igRatingException: 'Pour utiliser le igRating comme éditeur pour ui.igGrid, ui.igRating doit être chargé',
 			igValidatorException: 'Les options de validation définies dans igGridUpdating requièrent de charger ui.igValidator',

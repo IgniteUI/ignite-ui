@@ -307,6 +307,7 @@
 			igPercentEditorException: 'It is currently not possible to update numeric columns with percent format in the grid. ui.igPercentEditor should be loaded first.',
 			igDateEditorException: 'It is currently not possible to update date columns in the grid. ui.igDateEditor should be loaded first.',
 			igDatePickerException: 'It is currently not possible to update date columns in the grid. ui.igDatePicker should be loaded first.',
+			igTimePickerException: 'It is currently not possible to update date columns in the grid. ui.igTimePicker should be loaded first.',
 			igComboException: 'It is currently not possible to use a combo in the grid. ui.igCombo should be loaded first.',
 			igRatingException: 'It is currently not possible to use igRating as an editor in the grid. ui.igRating should be loaded first.',
 			igValidatorException: 'It is currently not possible to support validation with the options defined in igGridUpdating. ui.igValidator should be loaded first.',

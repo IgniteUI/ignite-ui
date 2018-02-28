@@ -307,6 +307,7 @@
 			igPercentEditorException: 'En estos momentos no es posible actualizar columnas numéricas con formato de porcentaje en la tabla. Primero, debe cargarse ui.igPercentEditor.',
 			igDateEditorException: 'En estos momentos no es posible actualizar columnas de fecha en la tabla. Primero, debe cargarse ui.igDateEditor.',
 			igDatePickerException: 'En estos momentos no es posible actualizar columnas de fecha en la tabla. Primero, debe cargarse ui.igDatePicker.',
+			igTimePickerException: 'En estos momentos no es posible actualizar columnas de fecha en la tabla. Primero, debe cargarse ui.igTimePicker.',
 			igComboException: 'Para usar el tipo combinado para ui.igGrid, ui.igCombo debe estar cargado',
 			igRatingException: 'Para usar igRating como editor para ui.igGrid, ui.igRating debe estar cargado',
 			igValidatorException: 'Las opciones de validación definidas en igGridUpdating necesitan que ui.igValidator esté cargado',

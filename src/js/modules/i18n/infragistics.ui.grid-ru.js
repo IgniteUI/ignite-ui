@@ -307,6 +307,7 @@
 			igPercentEditorException: 'В настоящее время невозможно обновить числовые столбцы в процентном формате в сетке. Следует сначала загрузить ui.igPercentEditor.',
 			igDateEditorException: 'В настоящее время невозможно обновить столбцы с датами в сетке. Следует сначала загрузить ui.igDateEditor.',
 			igDatePickerException: 'В настоящее время невозможно обновить столбцы с датами в сетке. Следует сначала загрузить ui.igDatePicker.',
+			igTimePickerException: 'В настоящее время невозможно обновить столбцы с датами в сетке. Следует сначала загрузить ui.igTimePicker.',
 			igComboException: 'Использование редактора спискового типа в ui.igGrid возможно только при наличии ui.igCombo',
 			igRatingException: 'Использование редактора рейтингового типа в ui.igGrid возможно только при наличии ui.igRating',
 			igValidatorException: 'Опции валидности в igGridUpdating доступны только при наличии ui.igValidator',

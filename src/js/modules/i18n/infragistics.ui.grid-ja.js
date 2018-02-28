@@ -304,6 +304,7 @@
 				igPercentEditorException: 'グリッドのパーセンテージ書式の数値型の列を更新できません。最初に ui.igPercentEditor を読み込んでください。',
 				igDateEditorException: 'グリッドの日付型の列を更新できません。最初に ui.igDateEditor を読み込んでください。',
 				igDatePickerException: 'グリッドの日付型の列を更新できません。最初に ui.igDatePicker を読み込んでください。',
+				igTimePickerException: 'グリッドの日付型の列を更新できません。最初に ui.igTimePicker を読み込んでください。',
 				igComboException: 'グリッドにコンボを使用できません。最初に ui.igCombo を読み込んでください。',
 				igRatingException: 'グリッドにエディターとして igRating を使用できません。最初に ui.igRating を読み込んでください。',
 				igValidatorException: 'igGridUpdating で定義されるオプションと検証をサポートできません。最初に ui.igValidator を読み込んでください。',

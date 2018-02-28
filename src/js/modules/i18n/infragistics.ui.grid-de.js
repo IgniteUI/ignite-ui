@@ -307,6 +307,7 @@
 			igPercentEditorException: 'Es ist momentan nicht möglich, numerische Spalten mit Prozentformat im Raster zu aktualisieren. ui.igPercentEditor sollte zuerst geladen werden.',
 			igDateEditorException: 'Es ist momentan nicht möglich, Daten-Spalten im Raster zu aktualisieren. ui.igDateEditor sollte zuerst geladen werden.',
 			igDatePickerException: 'Es ist momentan nicht möglich, Daten-Spalten im Raster zu aktualisieren. ui.igDatePicker sollte zuerst geladen werden.',
+			igTimePickerException: 'Es ist momentan nicht möglich, Daten-Spalten im Raster zu aktualisieren. ui.igTimePicker sollte zuerst geladen werden.',
 			igComboException: 'Um den Kombinationstyp für ui.igGrid zu verwenden, muss ui.igCombo geladen werden',
 			igRatingException: 'Um igRating als Editor für ui.igGrid zu verwenden, muss ui.igRating geladen werden',
 			igValidatorException: 'Für die in igGridUpdating definierten Überprüfungsoptionen muss ui.igValidator geladen werden',
