@@ -5668,6 +5668,7 @@
 					div.igScroll("option", "scrollbarH", this._vhorizontalcontainer());
 				}
 
+				div.data("igScroll")._bMixedEnvironment = true;
 				/* We override the content to be the vertical scrollbar content because it can change it's height in many scenarios and igScroll can react to it */
 				div.data("igScroll")._content = this._scrollContainer().children(":first-child");
 				/* Set the contentX in this case only because the width would be the width of the scrollbar */
