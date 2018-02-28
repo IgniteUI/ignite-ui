@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+  <LocalizedContent Language="en">
+    <Name>Financial Chart</Name>
+    <SampleStrings>
+    </SampleStrings>
+    <Description></Description>
+    <PageKeywords>igFinancialChart</PageKeywords>
+    <SampleGroups>
+      <SampleGroup ID="1">Data Visualization</SampleGroup>
+    </SampleGroups>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Name>Financial Chart</Name>
+    <SampleStrings>
+    </SampleStrings>
+    <Description></Description>
+    <PageKeywords>igFinancialChart</PageKeywords>
+    <SampleGroups>
+      <SampleGroup ID="1">Data Visualization</SampleGroup>
+    </SampleGroups>
+  </LocalizedContent>
+  <ClientApiUrl>ui.igfinancialchart</ClientApiUrl>
+  <HelpPageName>igfinancialchart-landingpage</HelpPageName>
+  <ForumNumber>592</ForumNumber>
+  <IconImage>jquery-bar-chart-logo.png</IconImage>
+  <ClientRuntime>jQueryUI</ClientRuntime>
+  <IsFeatureComponent>True</IsFeatureComponent>
+  <TOC>
+    <Sample>binding-to-data</Sample>
+    <Sample>binding-to-multiple</Sample>
+    <Sample>chart-type</Sample>
+    <Sample>indicator-type</Sample>
+    <Sample>trendlines</Sample>
+    <Sample>volume-type</Sample>
+  </TOC>
+</Component>
