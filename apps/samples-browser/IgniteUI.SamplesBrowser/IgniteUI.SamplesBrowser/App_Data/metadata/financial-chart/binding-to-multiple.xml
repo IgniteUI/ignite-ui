@@ -6,9 +6,9 @@
     <ShortDescription>This sample demonstrates binding the Financial Chart control to a datasource with multiple data sets.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Binding to Multiple Sets</Title>
+    <Title>複数のデータ セットへのバインド</Title>
     <Description></Description>
-    <ShortDescription>This sample demonstrates binding the Financial Chart control to a datasource with multiple data sets.</ShortDescription>
+    <ShortDescription>このサンプルは、ファイナンシャル チャート コントロールを複数のデータ セットを含むデータ ソースにバインドする方法を紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

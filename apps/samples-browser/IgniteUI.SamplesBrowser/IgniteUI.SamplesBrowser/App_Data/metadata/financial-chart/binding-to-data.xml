@@ -6,9 +6,9 @@
     <ShortDescription>This sample demonstrates binding the Financial Chart control to a datasource.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Binding to Data</Title>
+    <Title>データ バインド</Title>
     <Description></Description>
-    <ShortDescription>This sample demonstrates binding the Financial Chart control to a datasource.</ShortDescription>
+    <ShortDescription>このサンプルは、ファイナンシャル チャート コントロールをデータ ソースにバインドする方法を紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
