@@ -1705,6 +1705,86 @@
 				```
 				*/
 				nextYearLabel: undefined,
+				/* type="string" 'At' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { atLabel : "At"}
+							}
+						]
+					});
+
+					//Get
+					var atLabel = $(".selector").%%WidgetName%%("option", "locale").atLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {atLabel : "At"});
+				```
+				*/
+				atLabel: undefined,
+				/* type="string" 'Not at' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { notAtLabel : "Not at"}
+							}
+						]
+					});
+
+					//Get
+					var notAtLabel = $(".selector").%%WidgetName%%("option", "locale").notAtLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {notAtLabel : "Not at"});
+				```
+				*/
+				notAtLabel: undefined,
+				/* type="string" 'At or before' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { atBeforeLabel : "At or before"}
+							}
+						]
+					});
+
+					//Get
+					var atBeforeLabel = $(".selector").%%WidgetName%%("option", "locale").atBeforeLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {atBeforeLabel : "At or before"});
+				```
+				*/
+				atBeforeLabel: undefined,
+				/* type="string" 'At or after' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { atAfterLabel : "At or after"}
+							}
+						]
+					});
+
+					//Get
+					var atAfterLabel = $(".selector").%%WidgetName%%("option", "locale").atAfterLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {atAfterLabel : "At or after"});
+				```
+				*/
+				atAfterLabel: undefined,
 				/* type="string" 'Clear' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
@@ -6055,6 +6135,37 @@
 					condition: "nextYear",
 					text: this._getLocaleValue("nextYearLabel"),
 					imgClass: css.filterItemIconNextYear
+				});
+			} else if (type === "time") {
+				validConditions.push({
+					condition: "at",
+					text: this._getLocaleValue("atLabel"),
+					imgClass: css.filterItemIconOn
+				});
+				validConditions.push({
+					condition: "notAt",
+					text: this._getLocaleValue("notAtLabel"),
+					imgClass: css.filterItemIconNotOn
+				});
+				validConditions.push({
+					condition: "before",
+					text: this._getLocaleValue("beforeLabel"),
+					imgClass: css.filterItemIconBefore
+				});
+				validConditions.push({
+					condition: "after",
+					text: this._getLocaleValue("afterLabel"),
+					imgClass: css.filterItemIconAfter
+				});
+				validConditions.push({
+					condition: "atBefore",
+					text: this._getLocaleValue("atBeforeLabel"),
+					imgClass: css.filterItemIconToday
+				});
+				validConditions.push({
+					condition: "atAfter",
+					text: this._getLocaleValue("atAfterLabel"),
+					imgClass: css.filterItemIconYesterday
 				});
 			} else if ( type === "string") { // string
 				validConditions.push({
