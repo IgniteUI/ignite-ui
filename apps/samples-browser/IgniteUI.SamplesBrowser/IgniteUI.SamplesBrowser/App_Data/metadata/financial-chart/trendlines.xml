@@ -6,9 +6,9 @@
     <ShortDescription>This sample demonstrates the Trendline of the Financial Chart.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Trendline</Title>
+    <Title>トレンドライン</Title>
     <Description></Description>
-    <ShortDescription>This sample demonstrates the Trendline of the Financial Chart.</ShortDescription>
+    <ShortDescription>このサンプルはファイナンシャル チャートのトレンドラインを紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

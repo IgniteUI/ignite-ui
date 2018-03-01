@@ -6,9 +6,9 @@
     <ShortDescription>This sample demonstrates the different Chart Types of the Financial Chart.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Chart Type</Title>
+    <Title>チャート タイプ</Title>
     <Description></Description>
-    <ShortDescription>This sample demonstrates the different Chart Types of the Financial Chart.</ShortDescription>
+    <ShortDescription>このサンプルはファイナンシャル チャートの様々なチャート タイプを紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
