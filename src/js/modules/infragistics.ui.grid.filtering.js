@@ -3853,7 +3853,8 @@
 			for (i = 0; i < this._editors.length || 0; i++) {
 				editor = this._editors[ i ];
 				if (editor.widgetName &&
-					(editor.widgetName === "igDateEditor" || editor.widgetName === "igDatePicker") &&
+					(editor.widgetName === "igDateEditor" || editor.widgetName === "igDatePicker" ||
+					 editor.widgetName === "igTimePicker") &&
 					$.contains(document.documentElement, editor.element)) {
 					editor._setOption("displayTimeOffset",
 						this.grid._calcOffsetForCol(
@@ -3951,7 +3952,8 @@
 		},
 		_createEditor: function (parent, w, colIndex, col) {
 			var $editor, colType, colKey, options, edtrType, self = this,
-				colSetting, isReadOnly = false, cond, provider, editorOptions, editorContainer;
+				colSetting, isReadOnly = false, cond, provider, editorOptions, editorContainer,
+				editorCallbacks;
 			colType = col.dataType;
 			colKey = col.key;
 			if (colType === "object") {
@@ -4044,18 +4046,20 @@
 						enableUTCDates: this.options.type === "remote" ? true : this.grid.options.enableUTCDates,
 						valueChanged: $.proxy(this._filter, this),
 						revertIfNotValid: false,
-						buttonType: colType === "time" ? "spin" : "dropdown"
+						buttonType: "dropdown"
 					});
 				/* M.H. 28 May 2014 Fix for bug #172388: Date filter editor doesn't take into account grid's column format */
 				if (col.format) {
 					options.dateInputFormat = col.format;
 				}
 			} else {
-				options.textChanged = $.proxy(this._filter, this);
+				editorCallbacks = {
+					textChanged: $.proxy(this._filter, this)
+				};
 			}
 
 			editorContainer = provider.createEditor(
-				this._editorCallbacks,
+				editorCallbacks,
 				colKey,
 				options,
 				this._getNextTabIndex(),
@@ -4067,6 +4071,17 @@
 			if (isReadOnly && this.options.renderFilterButton === false) {
 				this._renderDropDown(colType,
 					this.grid.element.attr("id") + "_dd_" + colKey, colKey);
+			}
+
+			if (colType === "time") {
+				/* TODO: replace this code with css if time picker with spin buttons is the current editor.
+					Currently the grid is shrinking the width of the editor div to free some space for the dropdown/clear button using the following css class:
+					.ui-iggrid-filtercell .ui-igedit-button-common ~ .ui-igeditor-input-container
+					The timepicker widget has two buttons and the space for the editor input is not enough.
+					Shrink the editor a little bit more so it fits alongside the two buttons.
+				*/
+				var editorWidth = $editor.width();
+				editorContainer.find("div.ui-igeditor-input-container").first().width(editorWidth - 25);
 			}
 
 			$editor.data("colIndex", colIndex).data("colKey", colKey);
