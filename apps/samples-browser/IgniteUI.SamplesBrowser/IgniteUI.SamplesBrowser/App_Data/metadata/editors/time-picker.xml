@@ -9,13 +9,9 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>TODO</Title>
-    <Description>
-      TODO
-    </Description>
-    <ShortDescription>
-      TODO
-    </ShortDescription>
+    <Title>タイムピッカー</Title>
+    <Description>igTimePicker は、入力フィールドとドロップダウンの統合、特定の時間書式の表示が可能です。コントロールは、ブラウザーから公開されるさまざまな地域オプションを認識することによるローカライズ サポート、また検証もサポートされます。</Description>
+    <ShortDescription>このサンプルでは igTimePicker コントロールを紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>
