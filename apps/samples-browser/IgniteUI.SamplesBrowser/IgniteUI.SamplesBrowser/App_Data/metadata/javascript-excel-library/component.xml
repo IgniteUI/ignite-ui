@@ -132,5 +132,6 @@
     <Sample>excel-formatting</Sample>
     <Sample>excel-formulas</Sample>
     <Sample>excel-import-data</Sample>
+    <Sample>excel-worksheet-sorting</Sample>
   </TOC>
 </Component>

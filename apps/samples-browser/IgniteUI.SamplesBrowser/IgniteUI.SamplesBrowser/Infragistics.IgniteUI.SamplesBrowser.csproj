@@ -725,6 +725,7 @@
     <Content Include="HtmlSamples\hierarchical-grid\selection-rowselectors.html" />
     <Content Include="HtmlSamples\hierarchical-grid\typescript.html" />
     <Content Include="HtmlSamples\hierarchical-grid\unbound-column.html" />
+    <Content Include="HtmlSamples\javascript-excel-library\excel-worksheet-sorting.html" />
     <Content Include="HtmlSamples\layout-manager\grid-layout-custom-size.html" />
     <Content Include="HtmlSamples\map\geo-proportional-series.html" />
     <Content Include="HtmlSamples\polar-charts\polar-spline-area.html" />
