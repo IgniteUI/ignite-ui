@@ -705,6 +705,7 @@
     <Content Include="HtmlSamples\editors\with-igeditors.html" />
     <Content Include="HtmlSamples\file-upload\angular.html" />
     <Content Include="HtmlSamples\file-upload\typescript.html" />
+    <Content Include="HtmlSamples\financial-chart\axis-settings.html" />
     <Content Include="HtmlSamples\financial-chart\binding-to-data.html" />
     <Content Include="HtmlSamples\financial-chart\binding-to-multiple.html" />
     <Content Include="HtmlSamples\financial-chart\chart-type.html" />

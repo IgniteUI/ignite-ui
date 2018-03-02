@@ -3,6 +3,20 @@
   <LocalizedContent Language="en">
     <Name>Financial Chart</Name>
     <SampleStrings>
+      <LocalizedSampleString Key="XFC_OptionsPanelHeader" Value="Axis Settings" />
+	  <LocalizedSampleString Key="XFC_XAxisModeLabel" Value="X-Axis Mode" />
+	  <LocalizedSampleString Key="XFC_YAxisModeLabel" Value="Y-Axis Mode" />
+	  <LocalizedSampleString Key="XFC_XAxisLabelVisibility" Value="X-Axis Label Visibility" />
+	  <LocalizedSampleString Key="XFC_YAxisLabelVisibility" Value="Y-Axis Label Visibility" />
+	  <LocalizedSampleString Key="XFC_XAxisAngle" Value="Axis Font Size" />
+	  <LocalizedSampleString Key="XFC_YAxisAngle" Value="Axis Font Size" />
+
+	  <LocalizedSampleString Key="XFC_XAxisMode_Ordinal" Value="Ordinal" />
+	  <LocalizedSampleString Key="XFC_XAxisMode_Time" Value="Time" />
+	  <LocalizedSampleString Key="XFC_YAxisMode_Numeric" Value="Numeric" />
+	  <LocalizedSampleString Key="XFC_YAxisMode_Percent" Value="Percent Change" />
+	  <LocalizedSampleString Key="XFC_Visibility_Visible" Value="Visible" />
+	  <LocalizedSampleString Key="XFC_Visibility_Collapsed" Value="Collapsed" />
     </SampleStrings>
     <Description></Description>
     <PageKeywords>igFinancialChart</PageKeywords>
@@ -27,6 +41,7 @@
   <ClientRuntime>jQueryUI</ClientRuntime>
   <IsFeatureComponent>True</IsFeatureComponent>
   <TOC>
+	<Sample>axis-settings</Sample>
     <Sample>binding-to-data</Sample>
     <Sample>binding-to-multiple</Sample>
     <Sample>chart-type</Sample>
