@@ -375,6 +375,7 @@
     </Content>
     <Content Include="App_Data\metadata\file-upload\typescript.xml" />
     <Content Include="App_Data\metadata\financial-chart\binding-to-data.xml" />
+    <Content Include="App_Data\metadata\financial-chart\binding-to-live-data.xml" />
     <Content Include="App_Data\metadata\financial-chart\binding-to-multiple.xml" />
     <Content Include="App_Data\metadata\financial-chart\chart-type.xml" />
     <Content Include="App_Data\metadata\financial-chart\component.xml" />
@@ -707,6 +708,7 @@
     <Content Include="HtmlSamples\file-upload\typescript.html" />
     <Content Include="HtmlSamples\financial-chart\axis-settings.html" />
     <Content Include="HtmlSamples\financial-chart\binding-to-data.html" />
+    <Content Include="HtmlSamples\financial-chart\binding-to-live-data.html" />
     <Content Include="HtmlSamples\financial-chart\binding-to-multiple.html" />
     <Content Include="HtmlSamples\financial-chart\chart-type.html" />
     <Content Include="HtmlSamples\financial-chart\indicator-type.html" />
