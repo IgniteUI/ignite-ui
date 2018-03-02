@@ -4,6 +4,7 @@ function Data() {
 	this.AMZN = function(){
 		if (this._amzn == undefined) {
 			this._amzn = this.GenerateAMZNData();
+			this._amzn.title = "AMZN";
 		}
 		return this._amzn;
 	};
