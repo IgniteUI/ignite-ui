@@ -4876,6 +4876,8 @@
 				result = "equals";
 			} else if (type === "date") {
 				result = "on";
+			} else if (type === "time") {
+				result = "at";
 			} else if (type === "bool" || type === "boolean") {
 				result = "true";
 			} else if (type === "object") {
