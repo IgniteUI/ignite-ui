@@ -61,6 +61,7 @@
     <Sample>chart-toolbar</Sample>
     <Sample>chart-type</Sample>
     <Sample>indicator-type</Sample>
+    <Sample>legend</Sample>
     <Sample>trendlines</Sample>
     <Sample>volume-type</Sample>
   </TOC>
