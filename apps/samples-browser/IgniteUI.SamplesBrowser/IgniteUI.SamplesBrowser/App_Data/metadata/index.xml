@@ -20,6 +20,7 @@
       </ControlGroup>
       <ControlGroup ID="2" Class="data-visualization" LinkUrl="data-visualization" Status="None">
         <Component>business-charts</Component>
+        <Component>financial-chart</Component>
         <Component>polar-charts</Component>
         <Component>radial-charts</Component>
         <Component>range-charts</Component>
