@@ -3319,7 +3319,9 @@
 			delete this._headerInitHandler;
 			delete this._onUIDirtyHandler;
 			delete this._columnsAlteredHandler;
-			this._editors = null;
+
+			this._destroyAllEditors();
+
 			this._fcData = null;
 			this.options.columnSettings = null;
 			this.options = null;
@@ -3343,6 +3345,18 @@
 			}
 			this._superApply(arguments);
 			return this;
+		},
+		_destroyAllEditors: function () {
+			var key;
+			for (key in this._editors) {
+				if (this._editors.hasOwnProperty(key)) {
+					if (this._editors[ key ].element.data("editorType")) {
+						this._editors[ key ].element.igGridFilterEditor("destroy");
+						this._editors[ key ].element.remove();
+					}
+				}
+			}
+			this._editors = null;
 		},
 		_initLoadingIndicator: function () {
 			/* attach loading indicator widget */
