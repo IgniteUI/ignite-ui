@@ -706,6 +706,7 @@
     <Content Include="HtmlSamples\editors\with-igeditors.html" />
     <Content Include="HtmlSamples\file-upload\angular.html" />
     <Content Include="HtmlSamples\file-upload\typescript.html" />
+    <Content Include="HtmlSamples\financial-chart\chart-toolbar.html" />
     <Content Include="HtmlSamples\financial-chart\axis-settings.html" />
     <Content Include="HtmlSamples\financial-chart\binding-to-data.html" />
     <Content Include="HtmlSamples\financial-chart\binding-to-live-data.html" />
@@ -2378,7 +2379,7 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>True</UseIIS>
+          <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>35932</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
