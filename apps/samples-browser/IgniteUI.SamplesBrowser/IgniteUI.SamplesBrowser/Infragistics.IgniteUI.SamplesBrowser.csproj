@@ -374,9 +374,11 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\file-upload\typescript.xml" />
+    <Content Include="App_Data\metadata\financial-chart\axis-settings.xml" />
     <Content Include="App_Data\metadata\financial-chart\binding-to-data.xml" />
     <Content Include="App_Data\metadata\financial-chart\binding-to-live-data.xml" />
     <Content Include="App_Data\metadata\financial-chart\binding-to-multiple.xml" />
+    <Content Include="App_Data\metadata\financial-chart\chart-toolbar.xml" />
     <Content Include="App_Data\metadata\financial-chart\chart-type.xml" />
     <Content Include="App_Data\metadata\financial-chart\component.xml" />
     <Content Include="App_Data\metadata\financial-chart\indicator-type.xml" />
