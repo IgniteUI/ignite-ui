@@ -36,7 +36,7 @@
 </head>
 <body>
     <br />
-    <button id="exportButton" onclick="createTableWorkbook()">Create File</button>
+    <button id="exportButton" onclick="createTableWorkbook()">$$(CreateFile)</button>
     <br />
     <img alt="Result in Excel" src="https://www.igniteui.com/images/samples/client-side-excel-library/excel-table.png" />
     <script type="text/javascript">
@@ -107,7 +107,7 @@
             workbook.save({ type: 'blob' }, function (data) {
                 saveAs(data, name);
             }, function (error) {
-                alert('Error exporting: : ' + error);
+                alert('$$(ErrorExporting): ' + error);
             });
         }
     </script>
