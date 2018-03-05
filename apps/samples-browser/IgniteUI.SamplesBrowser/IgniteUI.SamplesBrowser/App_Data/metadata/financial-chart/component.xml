@@ -58,8 +58,10 @@
 	<Sample>axis-settings</Sample>
     <Sample>binding-to-data</Sample>
     <Sample>binding-to-multiple</Sample>
+    <Sample>chart-toolbar</Sample>
     <Sample>chart-type</Sample>
     <Sample>indicator-type</Sample>
+    <Sample>legend</Sample>
     <Sample>trendlines</Sample>
     <Sample>volume-type</Sample>
   </TOC>

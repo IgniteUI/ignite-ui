@@ -3,31 +3,36 @@ var PriceData = new Data();
 function Data() {
     this.AMZN = function () {
         if (this._amzn == undefined) {
-            this._amzn = this.GenerateAMZNData();
+			this._amzn = this.GenerateAMZNData();
+			this._amzn.title = "AMZN";
         }
         return this._amzn;
     };
     this.GOOG = function () {
         if (this._goog == undefined) {
-            this._goog = this.GenerateGOOGData();
+			this._goog = this.GenerateGOOGData();
+			this._goog.title = "GOOG";
         }
         return this._goog;
     };
     this.MSFT = function () {
         if (this._msft == undefined) {
-            this._msft = this.GenerateMSFTData();
+			this._msft = this.GenerateMSFTData();
+			this._msft.title = "MSFT";
         }
         return this._msft;
     };
     this.TGT = function () {
         if (this._tgt == undefined) {
-            this._tgt = this.GenerateTGTData();
+			this._tgt = this.GenerateTGTData();
+			this._tgt.title = "TGT";
         }
         return this._tgt;
     };
     this.TSLA = function () {
         if (this._tsla == undefined) {
-            this._tsla = this.GenerateTSLAData();
+			this._tsla = this.GenerateTSLAData();
+			this._tsla.title = "TSLA";
         }
         return this._tsla;
     };
