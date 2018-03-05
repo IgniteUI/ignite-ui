@@ -27,20 +27,20 @@
   <LocalizedContent Language="ja">
     <Name>ファイナンシャル チャート</Name>
     <SampleStrings>
-	  <LocalizedSampleString Key="XFC_OptionsPanelHeader" Value="Axis Settings" />
-	  <LocalizedSampleString Key="XFC_XAxisModeLabel" Value="X-Axis Mode" />
-	  <LocalizedSampleString Key="XFC_YAxisModeLabel" Value="Y-Axis Mode" />
-	  <LocalizedSampleString Key="XFC_XAxisLabelVisibility" Value="X-Axis Label Visibility" />
-	  <LocalizedSampleString Key="XFC_YAxisLabelVisibility" Value="Y-Axis Label Visibility" />
-	  <LocalizedSampleString Key="XFC_XAxisAngle" Value="Axis Font Size" />
-	  <LocalizedSampleString Key="XFC_YAxisAngle" Value="Axis Font Size" />
+	  <LocalizedSampleString Key="XFC_OptionsPanelHeader" Value="軸設定" />
+	  <LocalizedSampleString Key="XFC_XAxisModeLabel" Value="X 軸モード" />
+	  <LocalizedSampleString Key="XFC_YAxisModeLabel" Value="Y 軸モード" />
+	  <LocalizedSampleString Key="XFC_XAxisLabelVisibility" Value="X 軸ラベルの表示状態" />
+	  <LocalizedSampleString Key="XFC_YAxisLabelVisibility" Value="Y 軸ラベルの表示状態" />
+	  <LocalizedSampleString Key="XFC_XAxisAngle" Value="軸のフォント サイズ" />
+	  <LocalizedSampleString Key="XFC_YAxisAngle" Value="軸のフォント サイズ" />
 
-	  <LocalizedSampleString Key="XFC_XAxisMode_Ordinal" Value="Ordinal" />
-	  <LocalizedSampleString Key="XFC_XAxisMode_Time" Value="Time" />
-	  <LocalizedSampleString Key="XFC_YAxisMode_Numeric" Value="Numeric" />
-	  <LocalizedSampleString Key="XFC_YAxisMode_Percent" Value="Percent Change" />
-	  <LocalizedSampleString Key="XFC_Visibility_Visible" Value="Visible" />
-	  <LocalizedSampleString Key="XFC_Visibility_Collapsed" Value="Collapsed" />
+	  <LocalizedSampleString Key="XFC_XAxisMode_Ordinal" Value="順序" />
+	  <LocalizedSampleString Key="XFC_XAxisMode_Time" Value="時刻" />
+	  <LocalizedSampleString Key="XFC_YAxisMode_Numeric" Value="数値" />
+	  <LocalizedSampleString Key="XFC_YAxisMode_Percent" Value="増減率" />
+	  <LocalizedSampleString Key="XFC_Visibility_Visible" Value="表示" />
+	  <LocalizedSampleString Key="XFC_Visibility_Collapsed" Value="縮小" />
     </SampleStrings>
     <Description></Description>
     <PageKeywords>igFinancialChart</PageKeywords>
