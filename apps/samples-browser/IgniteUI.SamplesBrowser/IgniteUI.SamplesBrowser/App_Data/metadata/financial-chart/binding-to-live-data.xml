@@ -6,9 +6,9 @@
     <ShortDescription>This sample demonstrates binding the Financial Chart control to a live datasource.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Binding to Live Data</Title>
+    <Title>ライブ データへのバインド</Title>
     <Description></Description>
-    <ShortDescription>This sample demonstrates binding the Financial Chart control to a live datasource.</ShortDescription>
+    <ShortDescription>このサンプルは、ファイナンシャル チャート コントロールをライブ データ ソースにバインドする方法を紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
