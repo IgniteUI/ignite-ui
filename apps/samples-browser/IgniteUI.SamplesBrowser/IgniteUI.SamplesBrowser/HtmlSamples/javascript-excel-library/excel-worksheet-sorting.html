@@ -107,7 +107,7 @@
             workbook.save({ type: 'blob' }, function (data) {
                 saveAs(data, name);
             }, function (error) {
-                alert('$$(ErrorExporting): ' + error);
+                alert('$$(ErrorExporting)' + error);
             });
         }
     </script>
