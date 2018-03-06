@@ -28,6 +28,7 @@
   <IsFeatureComponent>True</IsFeatureComponent>
   <TOC>
     <Sample>binding-to-data</Sample>
+    <Sample>binding-to-live-data</Sample>
     <Sample>binding-to-multiple</Sample>
     <Sample>chart-type</Sample>
     <Sample>indicator-type</Sample>
