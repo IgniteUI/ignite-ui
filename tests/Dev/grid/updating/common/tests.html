@@ -1455,6 +1455,23 @@
 				grid.igGrid("destroy").remove();
 			});
 
+			//Bug 248338 - Updating columnSettings object is available even when no columnSettings are defined
+			test("Test columnSettings object when no columnSettings are defined.", 2, function () {
+				var grid = $("<table></table>").attr("id", "grid_248338").appendTo(document.body);
+				grid.igGrid({
+					dataSource: [{ "ID": 1, "Name": "John Smith", "Assigned": true, "ViewBudget": true }],
+					primaryKey: "ID",
+					columns: [
+						{ headerText: "ID", key: "ID", dataType: "number", readOnly: true },
+						{ headerText: "Name", key: "Name", dataType: "string" },
+						{ headerText: "Assigned", key: "Assigned", dataType: "bool" },
+						{ headerText: "View Budget", key: "ViewBudget", dataType: "bool" },
+					],
+					features: [{ name: "Updating" }]
+				});
+				ok(!grid.data("igGridUpdating").options.columnSettings[0], "There are columnSettings defined");
+				equal(grid.data("igGridUpdating").options.columnSettings.length, 0,  "There are columnSettings defined");
+			});
 			function emulateTab(ctrl, shift, element) {
 				var keyDown = jQuery.Event("keydown"), keyUp = jQuery.Event("keyup");
 				element = $(element);

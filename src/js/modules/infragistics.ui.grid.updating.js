@@ -2226,6 +2226,11 @@
 			rowEditDialogTable: "ui-iggrid-filtertable ui-helper-reset"
 			/*jscs:enable*/
 		},
+		_createWidget: function () {
+			/* !Strip dummy objects from options, because they are defined for documentation purposes only! */
+			this.options.columnSettings = [];
+			$.Widget.prototype._createWidget.apply(this, arguments);
+		},
 		/* public API */
 		setCellValue: function (rowId, colKey, value) {
 			/* Sets a cell value for the specified cell. It also creates a transaction and updates the UI.
@@ -4960,19 +4965,17 @@
 		},
 		_getDefaultValues: function (columnKey) {
 			var defVals = this._defaultValues, allValues,
-				settings = $(this.grid.element).data("igGridUpdating").options.columnSettings,
+				settings = this.options.columnSettings,
 				i, gpkArgs;
 			if (!defVals) {
 				defVals = {};
-				if (settings) {
-					for (i = 0; i < settings.length; i++) {
-						if (settings[ i ].defaultValue !== undefined &&
-							$.type(settings[ i ].columnKey) === "string") {
-							defVals[ settings[ i ].columnKey ] = settings[ i ].defaultValue;
-						}
+				for (i = 0; i < settings.length; i++) {
+					if (settings[ i ].defaultValue !== undefined &&
+						$.type(settings[ i ].columnKey) === "string") {
+						defVals[ settings[ i ].columnKey ] = settings[ i ].defaultValue;
 					}
-					this._defaultValues = defVals;
 				}
+				this._defaultValues = defVals;
 			}
 			allValues = $.extend(true, {}, defVals);
 			if ((!columnKey || columnKey === this.grid.options.primaryKey) &&
@@ -6416,11 +6419,6 @@
 				//unsupported scenario
 				throw new Error(this._getLocaleValue("virtualizationNotSupportedWithoutAutoCommit"));
 			}
-			if (this.options.columnSettings &&
-					(this.options.columnSettings.length === 1) &&
-					!this.options.columnSettings[ 0 ].columnKey) {
-						this.options.columnSettings = undefined;
-					}
 			this._createHandlers();
 			this._bindGridEvents();
 			this._analyzeEditTriggers();
