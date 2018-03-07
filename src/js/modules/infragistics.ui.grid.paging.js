@@ -1453,8 +1453,13 @@
 			this._loadingIndicator.hide();
 		},
 		_bindEvents: function () {
-			var paging = this, grid = this.grid, noCancel = true, id, noCancelBinding = true;
+			var paging = this, grid = this.grid, noCancel = true, id, noCancelBinding = true, that = this;
 			id = "#" + grid.element[ 0 ].id + "_pager";
+			grid.element.bind({
+				"iggridvirtualrecordsrender": function() {
+					that._dataRendered();
+				}
+			});
 			/* M.H. 7 Nov 2013 Fix for bug #156757: Clicking a button the change the page index does not work if you dont click on the text */
 			$(id + " li").bind({
 				mousedown: function (event) {
@@ -2402,6 +2407,7 @@
 			/* rebind the grid by setting pageSize to 0 */
 			this.pageSize(0);
 			this._deleteOld(true);
+			this.grid.element.unbind("iggridvirtualrecordsrender");
 			/* unbind events and remove elements */
 			if (this.options.showPageSizeDropDown === true &&
 				this.options.pageSizeDropDownLocation === "above") {

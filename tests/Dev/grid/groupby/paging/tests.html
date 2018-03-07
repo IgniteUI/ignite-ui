@@ -205,6 +205,34 @@
 				ok(getPageItems().length === 3 && $trs.length === 30,
 					"Test count of rendered rows after expanding grouped row");
 			});
+			//V.K bug 247794: Page count in the pager is not correct if row Virtualization and GroupBy features are enabled.
+			test("Test if pager label is correctly updated when virtualization is enabled", function(){
+				var opts = {
+						rowVirtualization: true, 
+						virtualizationMode: "continuous", 
+						columns: [
+							{ headerText: "ID", key: "ProductID", dataType: "number" },
+							{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "string" },
+							{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+							{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##" },
+							{ headerText: "Date Added", key: "DateAdded", dataType: "date" },
+							{ headerText: "Is Even", key: "IsEven", dataType: "bool" }
+						],
+						features: [
+							{
+								name: "GroupBy",
+								groupSummaries: true
+							},
+							{
+								name: "Paging", pageSize: 10
+							}
+						]
+				};
+				createGrid(opts, "grid", 100);
+				$("#grid").igGridGroupBy("groupByColumn", "IsEven");
+				$("#grid").igGridGroupBy("collapse", $($("#grid").find("tr[data-grouprow]")[0]).attr("data-id") );
+				equal($("#grid_pager_label").html(), "1 - 10 of 53 records", "Verify label is correct after collapsing group row.");
+			});
 
 			module("GroupBy Summaries + Paging", {
 				teardown: function () {
@@ -274,6 +302,7 @@
 				equal(summaryRows.length, 1, "There should be 1 summary on the new page.");
 				equal(summaryRows.first().find("td.ui-iggrid-summaryiconcolumn").attr("title").trim(),"Summary for Is Even: true", "Verify title is correct.");
 			});
+
 		});
 	</script>
 </head>
