@@ -986,7 +986,64 @@
 				$("#grid_238217").igGrid("destroy");
 			});
 
+			// Bug 248479 - When editMode is 'cell', calling updateRow metod in editCellEnded event causes that cell value is reverted back to its old value.
+			test("Test when editMode is 'cell', if calling updateRow metod in editCellEnded event causes that cell value is reverted back to its old value.", function () {
+				$('<table id="grid_248479"></table>').appendTo(document.body);
+				var grid = $("#grid_248479");
+				$("#grid_248479").igGrid({
+					autoGenerateColumns: false,
+					height: "200px",
+					columns: [
+						{ headerText: "KEY", key: "KEY", dataType: "number", width: "200px" },
+						{ headerText: "VAL1", key: "VAL1", dataType: "number", width: "200px" },
+						{ headerText: "VAL2", key: "VAL2", dataType: "number", width: "200px" },
+						{ headerText: "VAL3", key: "VAL3", dataType: "number", width: "200px" },
+						{ headerText: "VAL4", key: "VAL4", dataType: "number", width: "200px" }
+					],
+					dataSource: [{ "KEY": 1, "VAL1": 0, "VAL2": 0, "VAL3": 0, "VAL4": 0 }],
+					width: 1000,
+					primaryKey: "KEY",
+					features: [
+						{
+							name: "Updating",
+							editMode: "cell",
+							editCellEnded: function (evt, ui) {
+								if (ui.update) {
+									if (ui.columnKey == "VAL1") {
+										$("#grid_248479").igGridUpdating("updateRow", ui.rowID, { VAL2: ui.value + 10, VAL3: ui.value + 20, VAL4: ui.value + 30 });
+									}
+									else if (ui.columnKey == "VAL2") {
+										$("#grid_248479").igGridUpdating("updateRow", ui.rowID, { VAL1: ui.value - 10, VAL3: ui.value + 10, VAL4: ui.value + 20 });
+									}
+								}
+							}
+						}
+					]
+				});
+				$("#grid_248479").igGridUpdating("startEdit", 1, "VAL1");
+				$("#grid_248479").igGridUpdating("setCellValue", 1, "VAL1", 10);
+				$("#grid_248479").igGridUpdating("endEdit", true, true);
 
+				equal($("#grid_248479").igGrid("pendingTransactions").length, 2, "There are 2 pending transactions");
+				equal($("#grid_248479").igGrid("pendingTransactions")[1].row.VAL1, 10, "VAL1 column value is correct");
+				equal($("#grid_248479").igGrid("pendingTransactions")[1].row.VAL2, 20, "VAL2 column value is correct");
+				equal($("#grid_248479").igGrid("pendingTransactions")[1].row.VAL3, 30, "VAL3 column value is correct");
+				equal($("#grid_248479").igGrid("pendingTransactions")[1].row.VAL4, 40, "VAL4 column value is correct");
+				equal($("#grid_248479").igGrid("getCellValue", 1, "VAL2"), 20, "VAL2 column value is correctly updated");
+				equal($("#grid_248479").igGrid("getCellValue", 1, "VAL2"), $("#grid_248479").igGrid("pendingTransactions")[1].row.VAL2, "Transaction and grid cell values are equal");
+
+				$("#grid_248479").igGridUpdating("startEdit", 1, "VAL2");
+				$("#grid_248479").igGridUpdating("setCellValue", 1, "VAL2", 50);
+				$("#grid_248479").igGridUpdating("endEdit", true, true);
+
+				equal($("#grid_248479").igGrid("pendingTransactions").length, 3, "There are 3 pending transactions");
+				equal($("#grid_248479").igGrid("pendingTransactions")[1].row.VAL1, 40, "VAL1 column value is correct");
+				equal($("#grid_248479").igGrid("pendingTransactions")[1].row.VAL2, 50, "VAL2 column value is correct");
+				equal($("#grid_248479").igGrid("pendingTransactions")[1].row.VAL3, 60, "VAL3 column value is correct");
+				equal($("#grid_248479").igGrid("pendingTransactions")[1].row.VAL4, 70, "VAL4 column value is correct");
+				equal($("#grid_248479").igGrid("getCellValue", 1, "VAL2"), 50, "VAL2 column value is correctly updated");
+				equal($("#grid_248479").igGrid("getCellValue", 1, "VAL2"), $("#grid_248479").igGrid("pendingTransactions")[1].row.VAL2, "Transaction and grid cell values are equal");
+			});
 			function clickElement(element, ctrl, shift) {
 				var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup");
 				if (!(element instanceof jQuery)) {

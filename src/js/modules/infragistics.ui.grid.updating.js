@@ -4929,7 +4929,7 @@
 			original = this.grid.dataSource.findRecordByKey(id);
 			record = $.extend(true, {}, original);
 			transactions = this.grid.dataSource.pendingTransactions();
-			for (i = transactions.length - 1; i >= 0; i--) {
+			for (i = 0; i < transactions.length; i++) {
 				if (transactions[ i ].rowId === id) {
 					switch (transactions[ i ].type) {
 						case "row":
