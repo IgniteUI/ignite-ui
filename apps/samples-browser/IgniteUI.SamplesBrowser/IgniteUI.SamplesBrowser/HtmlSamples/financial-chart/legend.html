@@ -21,41 +21,41 @@
 
 
     <script src="../../data-files/MultiData.js" type="text/javascript"></script>
-	
-	<style type="text/css">
-		.control-container 
-		{
-			display: flex;
-			flex-direction: row;
-		}
-		#chartLegend
-		{
-			border: solid 1px black;
-			height: 100%;
-		}
-	</style>
+    
+    <style type="text/css">
+        .control-container 
+        {
+            display: flex;
+            flex-direction: row;
+        }
+        #chartLegend
+        {
+            border: solid 1px black;
+            height: 100%;
+        }
+    </style>
 
 </head>
 <body>
 
-	<div class="control-container">
-		<div id="chart" style="width:800px;height:600px"></div>
+    <div class="control-container">
+        <div id="chart" style="width:800px;height:600px"></div>
 
-		<div id="chartLegend"></div>
-	</div>
+        <div id="chartLegend"></div>
+    </div>
 
     <script>
         $(function () {
-			var data = [];
-			data.push(PriceData.AMZN());
-			data.push(PriceData.GOOG());
-			data.push(PriceData.MSFT());
-			data.push(PriceData.TGT());
-			data.push(PriceData.TSLA());
+            var data = [];
+            data.push(PriceData.AMZN());
+            data.push(PriceData.GOOG());
+            data.push(PriceData.MSFT());
+            data.push(PriceData.TGT());
+            data.push(PriceData.TSLA());
 
             $("#chart").igFinancialChart({
                 dataSource: data,
-				legend: { element: "chartLegend" }
+                legend: { element: "chartLegend" }
             });
         });
     </script>

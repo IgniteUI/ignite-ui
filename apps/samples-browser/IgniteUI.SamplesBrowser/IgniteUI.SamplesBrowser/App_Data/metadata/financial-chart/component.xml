@@ -17,6 +17,7 @@
 	  <LocalizedSampleString Key="XFC_YAxisMode_Percent" Value="Percent Change" />
 	  <LocalizedSampleString Key="XFC_Visibility_Visible" Value="Visible" />
 	  <LocalizedSampleString Key="XFC_Visibility_Collapsed" Value="Collapsed" />
+    <LocalizedSampleString Key="XFC_ToolbarVisible" Value="Toolbar is Visible" />
     </SampleStrings>
     <Description></Description>
     <PageKeywords>igFinancialChart</PageKeywords>

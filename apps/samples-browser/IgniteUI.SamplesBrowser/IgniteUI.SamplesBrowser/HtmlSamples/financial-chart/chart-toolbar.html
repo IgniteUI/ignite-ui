@@ -21,34 +21,34 @@
 
 
     <script src="../../data-files/Data.js" type="text/javascript"></script>
-	
-	<style type="text/css">
-		.optionContainer {
-			width: 200px;
-			margin: 2px;
-			padding: 2px;
-			display: inline-block;
-			border: 1px solid #e0e0e0;
-			-moz-border-radius: 4px;
-			-webkit-border-radius: 4px;
-			border-radius: 4px;
-		}
-	</style>
+    
+    <style type="text/css">
+        .optionContainer {
+            width: 200px;
+            margin: 2px;
+            padding: 2px;
+            display: inline-block;
+            border: 1px solid #e0e0e0;
+            -moz-border-radius: 4px;
+            -webkit-border-radius: 4px;
+            border-radius: 4px;
+        }
+    </style>
 
 </head>
 <body>
 
     <div id="chart" style="width:800px;height:600px"></div>
-	
-	<div>
-		<fieldset id="chartOptions">
-			<legend>$$(XFC_OptionsPanelHeader)</legend>
+    
+    <div>
+        <fieldset id="chartOptions">
+            <legend>$$(XFC_OptionsPanelHeader)</legend>
 
-			<div class="optionContainer">
-				<input id="chkVisible" name="chkVisible" type="checkbox" /><label for="chkVisible">$$(XFC_ToolbarVisible)</label>
-			</div>
-		</fieldset>
-	</div>
+            <div class="optionContainer">
+                <input id="chkVisible" name="chkVisible" type="checkbox" /><label for="chkVisible">$$(XFC_ToolbarVisible)</label>
+            </div>
+        </fieldset>
+    </div>
 
     <script>
         $(function () {
@@ -58,8 +58,8 @@
             });
 
             $("#chkVisible").change(function(evt){
-				$("#chart").igFinancialChart("option", "isToolbarVisible", evt.target.checked);
-			});
+                $("#chart").igFinancialChart("option", "isToolbarVisible", evt.target.checked);
+            });
         });
     </script>
 
