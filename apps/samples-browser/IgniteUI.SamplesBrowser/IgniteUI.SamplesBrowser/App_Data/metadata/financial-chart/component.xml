@@ -42,6 +42,7 @@
 	  <LocalizedSampleString Key="XFC_YAxisMode_Percent" Value="増減率" />
 	  <LocalizedSampleString Key="XFC_Visibility_Visible" Value="表示" />
 	  <LocalizedSampleString Key="XFC_Visibility_Collapsed" Value="縮小" />
+	  <LocalizedSampleString Key="XFC_ToolbarVisible" Value="ツールバーの表示" />
     </SampleStrings>
     <Description></Description>
     <PageKeywords>igFinancialChart</PageKeywords>
