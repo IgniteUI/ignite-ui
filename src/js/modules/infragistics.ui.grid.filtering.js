@@ -297,6 +297,173 @@
 					```
 					*/
 					columnKey: null,
+					/* type="text|mask|date|datepicker|timepicker|numeric|checkbox|currency|percent|combo|rating" Specifies the type of editor to use for the column.
+					```
+						//Initialize
+						$("#grid").%%ParentWidgetName%%({
+							features: [
+								{
+									name: "Filtering",
+									columnSettings: [
+										{
+											columnKey : "BirthDate",
+											editorType: "datepicker"
+										}
+									]
+								}
+							]
+						});
+
+						//Get
+						var columnSettings = $("#grid").%%WidgetName%%("option", "columnSettings")[0].editorType;
+
+						//Set
+						$("#grid").%%WidgetName%%("option", "columnSettings", columnSettings);
+					```
+						text type="string" An igTextEditor will be created
+						mask type="string" An igMaskEditor will be created
+						date type="string" An igDateEditor will be created
+						datepicker type="string" An igDatePicker will be created
+						timepicker type="string" An igTimePikcer will be created
+						numeric type="string" An igNumericEditor will be created
+						checkbox type="string" An igCheckboxEditor will be created
+						currency type="string" An igCurrencyEditor will be created
+						percent type="string" An igPercentEditor will be created
+						combo type="string" An igCombo editor is created. Both the JS and CSS files used by ui.igCombo should be available.
+						rating type="string" An igRating editor is created. Both the JS and CSS files used by ui.igRating should be available.
+					*/
+					editorType: null,
+					/* type="object" Specifies а custom editor provider instance. More information about editor providers can be found [here](http://www.igniteui.com/help/implementing-custom-editor-provider) and [here](http://www.igniteui.com/help/working-with-combo-editor-provider).
+						It should either extend $.ig.EditorProvider or have definitions for the following methods:
+						$.ig.EditorProvider = $.ig.EditorProvider|| $.ig.EditorProvider.extend({
+							createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {},
+							attachErrorEvents: function (errorShowing, errorShown, errorHidden) {},
+							getEditor: function () {},
+							refreshValue: function () {},
+							getValue: function () {},
+							setValue: function (val) {},
+							setSize: function (width, height) {},
+							setFocus: function () {},
+							removeFromParent: function () {},
+							destroy: function () {},
+							validator: function () {},
+							validate: function (noLabel) {},
+							isValid: function () {}
+						});
+						```
+							// This editor provider demonstrates how to wrap HTML 5 number INPUT into editor provider for the %%WidgetName%%
+							$.ig.EditorProviderNumber = $.ig.EditorProviderNumber || $.ig.EditorProvider.extend({
+								// initialize the editor
+								createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {
+									element = element || $('<input type="number" />');
+									// call parent createEditor
+									this._super(callbacks, key, editorOptions, tabIndex, format, element);
+
+									element.on("keydown", $.proxy(this.keyDown, this));
+									element.on("change", $.proxy(this.change, this));
+
+									this.editor = {};
+									this.editor.element = element;
+										return element;
+								},
+								keyDown: function(evt) {
+									var ui = {};
+									ui.owner = this.editor.element;
+									ui.owner.element = this.editor.element;
+									this.callbacks.keyDown(evt, ui, this.columnKey);
+									// enable "Done" button only for numeric character
+									if ((evt.keyCode >= 48 && evt.keyCode <= 57) || (evt.keyCode >= 96 && evt.keyCode <= 105)) {
+										this.callbacks.textChanged(evt, ui, this.columnKey);
+									}
+								},
+								change: function (evt) {
+									var ui = {};
+									ui.owner = this.editor.element;
+									ui.owner.element = this.editor.element;
+									this.callbacks.textChanged(evt, ui, this.columnKey);
+								},
+								// get editor value
+								getValue: function () {
+									return parseFloat(this.editor.element.val());
+								},
+								// set editor value
+								setValue: function (val) {
+									return this.editor.element.val(val || 0);
+								},
+								// size the editor into the TD cell
+								setSize: function (width, height) {
+									this.editor.element.css({
+									width: width - 2,
+									height: height - 2,
+									borderWidth: "1px",
+									backgroundPositionY: "9px"
+								});
+								},
+								// focus the editor
+								setFocus: function () {
+									this.editor.element.select();
+								},
+								// validate the editor
+								validator: function () {
+									// no validator
+									return null;
+								},
+								// destroy the editor
+								destroy: function () {
+									this.editor.remove();
+								}
+							});
+
+							//Initialize
+							$("#grid").%%ParentWidgetName%%({
+								features: [
+									{
+										name: "Filtering",
+										columnSettings: [
+											{
+												columnKey : "SafetyStockLevel",
+												editorProvider: new $.ig.EditorProviderNumber()
+											}
+										]
+									}
+								]
+							});
+
+							//Get
+							var columnSettings = $("#grid").%%WidgetName%%("option", "columnSettings")[0].editorProvider;
+						```
+					*/
+					editorProvider: null,
+					/* type="object" Specifies options to initialize the corresponding editor with.
+					```
+						//Initialize
+						$("#grid").%%ParentWidgetName%%({
+							features: [
+								{
+									name: "Filtering",
+									columnSettings: [
+										{
+											columnKey : "Name",
+											editorType: "text",
+											editorOptions: {
+												buttonType: "dropdown",
+												listItems: names,
+												readOnly: true
+											}
+										}
+									]
+								}
+							]
+						});
+
+						//Get
+						var columnSettings = $("#grid").%%WidgetName%%("option", "columnSettings")[0].editorOptions;
+
+						//Set
+						$("#grid").%%WidgetName%%("option", "columnSettings", columnSettings);
+					```
+					*/
+					editorOptions: null,
 					/* type="number" Identifies the grid column by index. Either key or index must be set in every column setting. 
 					```
 					// Initialize
@@ -4045,7 +4212,7 @@
 			return "igTextEditor";
 		},
 		_createEditor: function (parent, w, colIndex, col) {
-			var $editor, colType, colKey, options, edtrType, self = this,
+			var $editor, colType, colKey, edtrType, self = this,
 				colSetting, isReadOnly = false, cond, provider, editorOptions, editorContainer,
 				editorCallbacks;
 			colType = col.dataType;
@@ -4089,53 +4256,52 @@
 			}
 
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
-			options = {
-				width: w,
-				language: this.grid.options.language,
-				regional: col.regional || this.grid.options.regional,
-				preventSubmitOnEnter: editorOptions.preventSubmitOnEnter ?
-									  editorOptions.preventSubmitOnEnter : true,
-				suppressNotifications: editorOptions.suppressNotifications ?
-									   editorOptions.suppressNotifications : true,
-				readOnly: isReadOnly,
-				textAlign: editorOptions.textAlign ? editorOptions.textAlign : "left",
-				displayTimeOffset: this.grid._calcOffsetForCol(null, col),
-				/*button: isDatePicker ? 'dropdown' : null, */
-				/* fix for bug #76266 */
-				/*maxDecimals: 6, */
-				/* M.H. 14 Sep 2015 Fix for bug 206312: The value of the editor is not removed when Clear Filter option is used for column of type number */
-				revertIfNotValid: editorOptions.revertIfNotValid ? editorOptions.revertIfNotValid : false,
-				placeHolder: this._getNullTextByCondition(cond),
-				buttonType: "clear",
-				allowNullValue: editorOptions.allowNullValue ? editorOptions.allowNullValue : true,
-				tabIndex: this.grid.options.tabIndex,
-				rendered: function (e, args) {
-					var edtr = args.owner, $edtrCont = edtr.editorContainer(),
-						$indCont = parent.find(".ui-iggrid-indicatorcontainer");
-					if (self.options.filterButtonLocation === "left") {
-						$indCont.prependTo($edtrCont);
-						/* M.H. 14 Sep 2015 Fix for bug 206389: When the input of the editor is disabled the filter button is not tapable */
-						/* the issue is caused by the DOM architecture of editors. Indicator container overflows disabled input - on touch device event is first triggered on disabled input */
-					} else {
-						$indCont.appendTo($edtrCont);
+			editorOptions = $.extend({},
+				{
+					width: w,
+					language: editorOptions.language || this.grid.options.language,
+					regional: editorOptions.regional || col.regional || this.grid.options.regional,
+					preventSubmitOnEnter: editorOptions.preventSubmitOnEnter || true,
+					suppressNotifications: editorOptions.suppressNotifications || true,
+					readOnly: isReadOnly,
+					textAlign: editorOptions.textAlign || "left",
+					displayTimeOffset: this.grid._calcOffsetForCol(null, col),
+					/*button: isDatePicker ? 'dropdown' : null, */
+					/* fix for bug #76266 */
+					/*maxDecimals: 6, */
+					/* M.H. 14 Sep 2015 Fix for bug 206312: The value of the editor is not removed when Clear Filter option is used for column of type number */
+					revertIfNotValid: editorOptions.revertIfNotValid || false,
+					placeHolder: this._getNullTextByCondition(cond),
+					buttonType: editorOptions.buttonType || "clear",
+					allowNullValue: editorOptions.allowNullValue || true,
+					tabIndex: this.grid.options.tabIndex,
+					rendered: function (e, args) {
+						var edtr = args.owner, $edtrCont = edtr.editorContainer(),
+							$indCont = parent.find(".ui-iggrid-indicatorcontainer");
+						if (self.options.filterButtonLocation === "left") {
+							$indCont.prependTo($edtrCont);
+							/* M.H. 14 Sep 2015 Fix for bug 206389: When the input of the editor is disabled the filter button is not tapable */
+							/* the issue is caused by the DOM architecture of editors. Indicator container overflows disabled input - on touch device event is first triggered on disabled input */
+						} else {
+							$indCont.appendTo($edtrCont);
+						}
+						if (!self.options.renderFilterButton) {
+							args.owner.element.on({
+								mousedown: function (e) {
+									if (edtr.options.readOnly) {
+										self._toggleDropDown(e);
+									}
+								},
+								blur: $.proxy(self._closeDropDown, self),
+								keydown: $.proxy(self._toggleDropDownKeyboard, self)
+							});
+						}
 					}
-					if (!self.options.renderFilterButton) {
-						args.owner.element.on({
-							mousedown: function (e) {
-								if (edtr.options.readOnly) {
-									self._toggleDropDown(e);
-								}
-							},
-							blur: $.proxy(self._closeDropDown, self),
-							keydown: $.proxy(self._toggleDropDownKeyboard, self)
-						});
-					}
-				}
-			};
+				});
 
 			if (colType === "date" || colType === "datetime" || colType === "time") {
-				options = $.extend({},
-					options,
+				editorOptions = $.extend({},
+					editorOptions,
 					{
 						enableUTCDates: this.options.type === "remote" ? true : this.grid.options.enableUTCDates,
 						valueChanged: $.proxy(this._filter, this),
@@ -4144,7 +4310,7 @@
 					});
 				/* M.H. 28 May 2014 Fix for bug #172388: Date filter editor doesn't take into account grid's column format */
 				if (col.format) {
-					options.dateInputFormat = col.format;
+					editorOptions.dateInputFormat = col.format;
 				}
 			} else {
 				editorCallbacks = {
@@ -4155,7 +4321,7 @@
 			editorContainer = provider.createEditor(
 				editorCallbacks,
 				colKey,
-				options,
+				editorOptions,
 				this._getNextTabIndex(),
 				col.format,
 				$editor,
