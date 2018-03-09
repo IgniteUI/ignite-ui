@@ -2819,7 +2819,10 @@
 			/* Classes applied to the filter dialog "Clear All" button. */
 			"filterDialogClearAllButton": "ui-iggrid-filterdialogclearall",
 			/*Classes applied to the feature chooser icon when filter shows advanced dialog*/
-			"featureChooserModalDialogIcon": "ui-icon ui-iggrid-icon-advanced-filter"
+			"featureChooserModalDialogIcon": "ui-icon ui-iggrid-icon-advanced-filter",
+			/* Classes applied to the parent div of the input container provided from custom editor provider */
+			"customEditorInputContainerDiv": "ui-igeditor-input-container ui-corner-all",
+			"customEditorParentDiv": "ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default"
 		},
 		events: {
 			/* cancel="true" Event fired before a filtering operation is executed (remote request or local).
@@ -4193,11 +4196,14 @@
 			}
 		},
 		_getEditorVal: function (editor) {
-			if (editor._editorInput.is(":focus") &&
-				editor.element.data("editorType") !== "igDatePicker") {
-				editor._processValueChanging(editor._editorInput.val());
+			var editorType = editor.element.data("editorType");
+			if (editorType) {
+				if (editor._editorInput.is(":focus") &&	editorType !== "igDatePicker") {
+					editor._processValueChanging(editor._editorInput.val());
+				}
+				return editor._currentInputTextValue;
 			}
-			return editor._currentInputTextValue;
+			return editor.element.val();
 		},
 		_getEditorNameByColType: function (colType) {
 			if (colType === "date" || colType === "datetime") {
@@ -4214,28 +4220,31 @@
 		_createEditor: function (parent, w, colIndex, col) {
 			var $editor, colType, colKey, edtrType, self = this,
 				colSetting, isReadOnly = false, cond, provider, editorOptions, editorContainer,
-				editorCallbacks;
+				editorCallbacks = {
+					keyDown: $.noop,
+					textChanged: $.noop
+				};
 			colType = col.dataType;
 			colKey = col.key;
 			if (colType === "object") {
 				colType = this._getColType(colKey);
 			}
-			edtrType = this._getEditorNameByColType(colType);
 			colSetting = this._findColumnSetting(colKey);
 			cond = colSetting.condition;
 			editorOptions = colSetting ? colSetting.editorOptions || {} : {};
 			provider = colSetting ? colSetting.editorProvider : null;
 			if (!provider) {
 				provider = $.ig.GetEditorProviderForKey(this.grid, col, colSetting);
-			}
+				edtrType = this._getEditorNameByColType(colType);
 
-			$editor = $("<span />")
-				.attr("data-filter-editor", true);
-			/*.css("float", 'left').css("width", '5px'); */
-			if (this.options.filterButtonLocation === "left") {
-				$editor.appendTo(parent);
-			} else {
-				$editor.prependTo(parent);
+				$editor = $("<span />")
+					.attr("data-filter-editor", true);
+				/*.css("float", 'left').css("width", '5px'); */
+				if (this.options.filterButtonLocation === "left") {
+					$editor.appendTo(parent);
+				} else {
+					$editor.prependTo(parent);
+				}
 			}
 
 			if (colType === "bool" || colType === "boolean") {
@@ -4259,8 +4268,8 @@
 			editorOptions = $.extend({},
 				{
 					width: w,
-					language: editorOptions.language || this.grid.options.language,
-					regional: editorOptions.regional || col.regional || this.grid.options.regional,
+					language: this.grid.options.language,
+					regional: col.regional || this.grid.options.regional,
 					preventSubmitOnEnter: editorOptions.preventSubmitOnEnter || true,
 					suppressNotifications: editorOptions.suppressNotifications || true,
 					readOnly: isReadOnly,
@@ -4299,7 +4308,8 @@
 					}
 				});
 
-			if (colType === "date" || colType === "datetime" || colType === "time") {
+			if (edtrType &&
+				(colType === "date" || colType === "datetime" || colType === "time")) {
 				editorOptions = $.extend({},
 					editorOptions,
 					{
@@ -4313,9 +4323,9 @@
 					editorOptions.dateInputFormat = col.format;
 				}
 			} else {
-				editorCallbacks = {
+				editorCallbacks = $.extend({}, editorCallbacks, {
 					textChanged: $.proxy(this._filter, this)
-				};
+				});
 			}
 
 			editorContainer = provider.createEditor(
@@ -4333,7 +4343,30 @@
 					this.grid.element.attr("id") + "_dd_" + colKey, colKey);
 			}
 
-			if (colType === "time") {
+			if (!$editor) {
+				/* Wrap the editor from a custom editor provider in the same divs as the predefined editors */
+				$editor = editorContainer;
+
+				var $indCont = parent.find(".ui-iggrid-indicatorcontainer");
+				var parentDiv = $("<div />").addClass(this.css.customEditorParentDiv);
+				var wrapperDiv = $("<div />").addClass(this.css.customEditorInputContainerDiv);
+				var wrapperSpan = $("<span />").attr("data-filter-editor", true);
+
+				$editor.appendTo(wrapperSpan);
+				wrapperSpan.appendTo(wrapperDiv);
+
+				if (self.options.filterButtonLocation === "left") {
+					wrapperDiv.appendTo(parentDiv);
+					$indCont.prependTo(parentDiv);
+				} else {
+					wrapperDiv.prependTo(parentDiv);
+					$indCont.appendTo(parentDiv);
+				}
+
+				parentDiv.appendTo(parent);
+			}
+
+			if (colType === "time" && edtrType) {
 				/* TODO: replace this code with css if time picker with spin buttons is the current editor.
 					Currently the grid is shrinking the width of the editor div to free some space for the dropdown/clear button using the following css class:
 					.ui-iggrid-filtercell .ui-igedit-button-common ~ .ui-igeditor-input-container
@@ -4346,10 +4379,16 @@
 
 			$editor.data("colIndex", colIndex).data("colKey", colKey);
 			$editor.data("provider", provider);
-			$editor.data("editorType", edtrType);
-			this._editors.push($editor.data(edtrType));
+			if (edtrType) {
+				$editor.data("editorType", edtrType);
+			}
+			this._editors.push(provider.editor);
 			/* A.T. 29 Dec 2010 */
-			$editor.find("input").addClass(this.css.filterCellEditor);
+			if ($editor.is("input")) {
+				$editor.addClass(this.css.filterCellEditor);
+			} else {
+				$editor.find("input").addClass(this.css.filterCellEditor);
+			}
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			/*return editor; */
 		},
@@ -7010,6 +7049,8 @@
 				$target.addClass(this.css.filterDropDownListItemActive);
 				targetParent.data("selectedItem", $("li", targetParent).index($target));
 			}
+
+			var currentEditor = this._editors[ colIndex ];
 			if (nav === undefined ||
 				event.keyCode === $.ui.keyCode.ENTER ||
 				event.keyCode === $.ui.keyCode.SPACE) {
@@ -7028,39 +7069,58 @@
 									"readOnly",
 									colType === "boolean" || colType === "bool");
 					}
-					this._editors[ colIndex ].value(null);
+
+					if (currentEditor.value) {
+						currentEditor.value(null);
+					} else if (currentEditor.element && currentEditor.element.val) {
+						currentEditor.element.val(null);
+					}
+
 					this._filterDataSourceClear(this.grid.options.columns[ colIndex ].key, colIndex);
 					/*close drop-down when Clear filter is selected. */
-					this._toggleDropDown({ currentTarget: this._editors[ colIndex ].element }, true);
+					this._toggleDropDown({ currentTarget: currentEditor.element }, true);
 					button.focus();
 				} else {
 					/* determine if the condition requires entry */
 					/* M.H. 19 Jul 2013 Fix for bug #147233: cannot set default filtering expressions in ig.DataSource (they aren't taken into account , similar to sorting default expressions) */
 					/* update filters UI updates also dropdowns - e.g. when filtering column is boolean then it causes infinite rebinding because _updateFiltersUI calls _selectDropDownItem which in these cases calls filtering again */
 					if (!requiresEntry && !expr) {
-						this._editors[ colIndex ].element.igGridFilterEditor("option", "readOnly", true);
+						currentEditor.element.igGridFilterEditor("option", "readOnly", true);
 						/* set correct input value if it doesn't require an entry */
-						this._editorValueForCondition(filterCondition, this._editors[ colIndex ]);
+						this._editorValueForCondition(filterCondition, currentEditor);
 						/* M.H. 25 Jun 2013 Fix for bug #143295: Wrong data in ui.columnKey and ui.columnIndex for dataFiltering and dataFiltered events */
 						this._args = undefined;
 						this._filterInternal(colIndex, this.grid.options.columns[ colIndex ].key);
 						button.focus();
 						/*A.T. 14 Feb 2011 - Fix for bug #64465 */
-					} else if (this._editors[ colIndex ].value() !== "" &&
-								this._editors[ colIndex ].value() !== null) {
-						/*M.K. 21 May 2015 Fix for bug 194293: Changing the filtering condition in simple mode should initiate a filtering */
-						this._editors[ colIndex ].setFocus(true);
-						evtArgs = {
-							owner: this._editors[ colIndex ],
-							text: this._editors[ colIndex ].displayValue()
-						};
-						this._filter(event, evtArgs);
+					} else {
+						var editorValue = this._getEditorVal(currentEditor);
+						if (editorValue !== "" && editorValue !== null) {
+							if (currentEditor.setFocus) {
+								/*M.K. 21 May 2015 Fix for bug 194293: Changing the filtering condition in simple mode should initiate a filtering */
+								currentEditor.setFocus(true);
+							} else if (currentEditor.element.focus) {
+								currentEditor.element.focus();
+							}
+							var editorDisplayValue = currentEditor.displayValue ?
+								currentEditor.displayValue() :
+								editorValue;
+							evtArgs = {
+								owner: currentEditor,
+								text: editorDisplayValue
+							};
+							this._filter(event, evtArgs);
+						}
 					}
 					if (requiresEntry) {
-						this._editors[ colIndex ].element.igGridFilterEditor("option", "readOnly", false);
+						currentEditor.element.igGridFilterEditor("option", "readOnly", false);
 					if (nav === undefined && filterCondition !== undefined) {
 						focT = $.ig.util.isTouchDevice() ? this.options.filterDropDownAnimationDuration : -1;
-						this._editors[ colIndex ].setFocus(focT);
+						if (currentEditor.setFocus) {
+							currentEditor.setFocus(focT);
+						} else if (currentEditor.element.focus) {
+							currentEditor.element.focus(focT);
+						}
 					}
 				}
 			}
@@ -7319,8 +7379,10 @@
 
 	$.fn.extend({
 		igGridFilterEditor: function () {
-			var edtrT = this.data("editorType"),
+			var edtrT = this.data("editorType"), func;
+			if (edtrT) {
 				func = this[ edtrT ];
+			}
 			if ($.type(func) !== "function") {
 				return;
 			}
