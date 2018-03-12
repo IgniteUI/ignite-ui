@@ -67,7 +67,7 @@
       <ControlGroup ID="10" Class="themes" LinkUrl="themes-overview" Status="None">
         <Component>themes</Component>
       </ControlGroup>
-      <ControlGroup ID="11" Class="scheduling" LinkUrl="scheduler-overview" Status="New">
+      <ControlGroup ID="11" Class="scheduling" LinkUrl="scheduler-overview" Status="None">
         <Component>scheduler</Component>
       </ControlGroup>
       <ControlGroup ID="12" Class="frameworks" LinkUrl="frameworks" Status="None">

@@ -106,12 +106,12 @@
 	<HelpPageName></HelpPageName>
 	<ForumNumber>982</ForumNumber>
 	<IconImage></IconImage>
-	<ClientRuntime>jQueryUI</ClientRuntime>
-	<Status>New</Status>
+	<ClientRuntime>jQueryUI</ClientRuntime>	
 	<TOC>
 		<Sample>aspnet-mvc</Sample>
 		<Sample>view-configuration</Sample>
 		<Sample>loading-data</Sample>
 		<Sample>create-view-save</Sample>
+    <Sample>spreadsheet-worksheet-sorting</Sample>
 	</TOC>
 </Component>
