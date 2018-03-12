@@ -1104,6 +1104,9 @@
 		dropDownVisibleItemsCount: 10,
 		_loadingIndicator: null,
 		_isPaging: false,
+		_onVirtRecordsRender: function() {
+			this._dataRendered();
+		},
 		/*jscs:enable*/
 		_create: function () {
 			/* M.H. 2 Dec 2014 Fix for bug #185831: When persistence for paging is disabled, databinding does not cause the grid to go on the currentPageIndex */
@@ -1453,13 +1456,8 @@
 			this._loadingIndicator.hide();
 		},
 		_bindEvents: function () {
-			var paging = this, grid = this.grid, noCancel = true, id, noCancelBinding = true, that = this;
+			var paging = this, grid = this.grid, noCancel = true, id, noCancelBinding = true;
 			id = "#" + grid.element[ 0 ].id + "_pager";
-			grid.element.bind({
-				"iggridvirtualrecordsrender": function() {
-					that._dataRendered();
-				}
-			});
 			/* M.H. 7 Nov 2013 Fix for bug #156757: Clicking a button the change the page index does not work if you dont click on the text */
 			$(id + " li").bind({
 				mousedown: function (event) {
@@ -2407,7 +2405,7 @@
 			/* rebind the grid by setting pageSize to 0 */
 			this.pageSize(0);
 			this._deleteOld(true);
-			this.grid.element.unbind("iggridvirtualrecordsrender");
+			this.grid.element.off("iggridvirtualrecordsrender", $.proxy(this._onVirtRecordsRender, this));
 			/* unbind events and remove elements */
 			if (this.options.showPageSizeDropDown === true &&
 				this.options.pageSizeDropDownLocation === "above") {
@@ -2471,6 +2469,9 @@
 			if (this._pageSizeDD) {
 				this._pageSizeDD.igNumericEditor("option", "value", this.options.pageSize);
 			}
+			this.grid.element
+				.off("iggridvirtualrecordsrender", $.proxy(this._onVirtRecordsRender, this))
+				.on("iggridvirtualrecordsrender", $.proxy(this._onVirtRecordsRender, this));
 		}
 	});
 	$.extend($.ui.igGridPaging, { version: "<build_number>" });
