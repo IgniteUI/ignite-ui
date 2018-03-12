@@ -616,6 +616,11 @@
     <Compile Include="..\ignite-ui-mvc-dv\Infragistics.Web.Mvc\Chart\Generated\**">
       <Link>Chart\Generated\%(FileName)</Link>
     </Compile>
+    <Compile Include="ColorPicker\ColorPickerClientEvents.cs" />
+    <Compile Include="ColorPicker\ColorPickerExtensions.cs" />
+    <Compile Include="ColorPicker\ColorPickerModel.cs" />
+    <Compile Include="ColorPicker\ColorPickerRenderer.cs" />
+    <Compile Include="ColorPicker\ColorPickerWrapper.cs" />
     <Compile Include="Combo\ComboClientEvents.cs" />
     <Compile Include="Combo\ComboDataSourceActionAttribute.cs" />
     <Compile Include="Combo\ComboEnums.cs" />
