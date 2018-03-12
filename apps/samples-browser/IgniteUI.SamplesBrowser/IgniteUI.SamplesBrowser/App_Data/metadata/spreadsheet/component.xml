@@ -112,6 +112,6 @@
 		<Sample>view-configuration</Sample>
 		<Sample>loading-data</Sample>
 		<Sample>create-view-save</Sample>
-    <Sample>spreadsheet-worksheet-sorting</Sample>
+    <Sample>spreadsheet-worksheet-sorting </Sample>
 	</TOC>
 </Component>
