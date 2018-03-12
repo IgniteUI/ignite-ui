@@ -631,8 +631,7 @@
 			}
 			var col, res, children, isGroupHeader, colKey, mch,
 				grid = this.grid, cols, aObj,
-				scrollContainer = this._containers.body.unfixedContainer,
-				verticalSrollContainer;
+				scrollContainer = this._containers.body.unfixedContainer;
 			isGroupHeader = this.isGroupHeader(colIdentifier);
 			res = {
 				error: this._getLocaleValue("noneError"),
@@ -707,12 +706,6 @@
 				if (this.grid.options.virtualization === true || this.grid.options.rowVirtualization === true) {
 					/* Update the scrollWidth because when virtualization is on we linked the scrollbar as content because it is constantly changing and the width is not the actual of the content. */
 					scrollContainer.igScroll("option", "scrollWidth", this.grid._calculateContainerWidth());
-					verticalSrollContainer = $(".igscroll-vcontainer", this.grid.container());
-					if (verticalSrollContainer.length) {
-						verticalSrollContainer
-							.css("top", (-scrollContainer.height()) + "px")
-							.css("left", scrollContainer.width() - verticalSrollContainer.width() + "px");
-					}
 				}
 				/* Reset position on touch when unfixing a column */
 				scrollContainer.igScroll("option", "scrollTop", 0);
@@ -1647,8 +1640,7 @@
 			var grid = this.grid,
 				scrollContainer = this._containers.body.unfixedContainer,
                 fixedContainer = this._containers.body.fixedContainer,
-                scrollSettings = grid.options.scrollSettings,
-                verticalSrollContainer;
+                scrollSettings = grid.options.scrollSettings;
 
 			/* S.K. When fixing or unfixing scrollTop and scrollLeft should be 0. This means the same for initially fixed columns as well. */
 			/* Scroll settings are only applied when fixing/unfixing a column*/
@@ -1664,12 +1656,6 @@
 				if (grid.options.virtualization === true || grid.options.rowVirtualization === true) {
 					/* Update the scrollWidth because when virtualization is on we linked the scrollbar as content because it is constantly changing and the width is not the actual of the content. */
 					scrollContainer.igScroll("option", "scrollWidth", grid._calculateContainerWidth());
-					verticalSrollContainer = $(".igscroll-vcontainer", grid.container());
-					if (verticalSrollContainer.length) {
-						verticalSrollContainer
-							.css("top", (-scrollContainer.height()) + "px")
-							.css("left", scrollContainer.width() - verticalSrollContainer.width() + "px");
-					}
 
 					/* Set igScroll settings when having virtualization after all is rendered*/
 					scrollContainer.on("iggridrendered", function () {
