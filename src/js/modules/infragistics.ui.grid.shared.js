@@ -814,6 +814,7 @@
 			this.editor._setOption("height", height);
 		},
 		setFocus: function () {
+			this.editor._focused = false;
 			this.editor.setFocus();
 		},
 		removeFromParent: function () {
