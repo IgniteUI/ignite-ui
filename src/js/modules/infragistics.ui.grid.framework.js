@@ -5554,7 +5554,7 @@
 		/* creates a scrolling, non-virtual grid */
 		_createScrollingGrid: function () {
 			var self = this, id = this.id() + "_scroll", dataContainer,
-				scrollDiv = "<div id=\"" + id + "\"></div>", isIE = $.ig.util.isIE;
+				scrollDiv = "<div id=\"" + id + "\"></div>";
 			this.element.wrap(scrollDiv);
 			/* dataContainer = $('#' + id); */
 			dataContainer = this.element.parent();
@@ -5616,12 +5616,6 @@
 			// Note that we're targeting the standards based wheel event, which means that this won't work for older browsers
 			this.scrollContainer().bind({
 				wheel: function (event) {
-					var $scrollContainer;
-					if (isIE) {
-						$scrollContainer = self.scrollContainer();
-						$scrollContainer.scrollTop($scrollContainer.scrollTop() + event.originalEvent.deltaY);
-						return false;
-					}
 					self._hscrollbarcontent()
 						.scrollLeft(self._hscrollbarcontent().scrollLeft() + event.originalEvent.deltaX);
 				}
@@ -6223,7 +6217,7 @@
 				this._scrollContainer().bind({
 					scroll: function (event) {
 						grid._onVirtualVerticalScroll(event);
-						/* bugs #70681  and bug #72116 */
+							/* bugs #70681  and bug #72116 */
 						grid._virtualScrollMouseDown = false;
 					},
 					mousedown: function () {
