@@ -1221,6 +1221,10 @@
 				this._selection.changeOwner(this.grid);
 			}
 			if (this.options.activation) {
+				//S.K. Fix for 245327 - On touch, since we are using transformat3d and if we have scrolled bellow the new activation, it will not scroll to active element
+				if ($.ig.util.isTouchDevice()) {
+					this.grid._setIgScrollPositionTop(0);
+				}
 				this._selection.activate(cellId, cellElement);
 			}
 			if (!this._selection.isSelected(cellId, this.grid)) {
@@ -1312,6 +1316,10 @@
 				this._selection.changeOwner(this.grid);
 			}
 			if (this.options.activation) {
+				//S.K. Fix for 245327 - On touch, since we are using transformat3d and if we have scrolled bellow the new activation, it will not scroll to active element
+				if ($.ig.util.isTouchDevice()) {
+					this.grid._setIgScrollPositionTop(0);
+				}
 				this._selection.activate(rowId, row);
 			}
 			if (!this._selection.isSelected(rowId, this.grid)) {

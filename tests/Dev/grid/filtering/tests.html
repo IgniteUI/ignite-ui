@@ -1144,6 +1144,38 @@
 					ok(false, e.message);
 				}
 			});
+			//V.K Bug 248288: Empty space can not be entered in filtering input when renderFilterButton option is set to false
+			test("Test if space can be enetered when renderFilterButton option is set to false", function () {
+				var grid = $("<table></table>").attr("id", "grid_248288").appendTo($("#testbed"));
+				grid.igGrid({
+					height: "340px",
+					width: "600px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date", format: 'yyyy/MM/dd' }
+					],
+					features: [
+						{
+							name: 'Filtering',
+							type: "local",
+							renderFilterButton: false
+						}
+					],
+					dataSource: namedDataBig
+				});
+				var tr = $("#grid_248288_headers").find('.ui-iggrid-filterrow'),
+					filteringInput = tr.find('td:nth-child(1) span input')[0],
+					kd = jQuery.Event("keydown");
+				kd.keyCode = 32;
+				
+				$(filteringInput).trigger(kd);
+				ok(!kd.isDefaultPrevented(), "The space keydown event was not prevented and space was succesfully entered");
+				grid.igGrid("destroy").remove();
+			});
 			//V.K Bug 244549: Change in the filter dialog's add condition dropdown is not reverted when cancel button is clicked.
 			test("Test reverting advanced filtering dialog bool logic when 'Cancel' button is clicked", function () {
 				var grid = $("<table></table>").attr("id", "grid_244549").appendTo($("#testbed"));
