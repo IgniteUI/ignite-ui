@@ -73,6 +73,7 @@ namespace Infragistics.ScriptCombiner.Models
 		{
 			this.Themes = new Dictionary<string, ThemeElement[]>();
 			bool mobile = this.IsMobile;
+            float userVersion;
 			this.Theme = mobile ? "ios6" : "infragistics";
 			if (mobile)
 			{
@@ -91,8 +92,8 @@ namespace Infragistics.ScriptCombiner.Models
 				this.Themes.Add("infragistics2012", new ThemeElement[] { new ThemeFolder("infragistics2012") });
 				this.Themes.Add("ios", new ThemeElement[] { new ThemeFolder("ios") });
 				this.Themes.Add("metro", new ThemeElement[] { new ThemeFolder("metro") });
-
-				if (this.UserVersion == "17.2")
+                userVersion = float.Parse(this.UserVersion);
+				if (userVersion > 17.1)
 				{
 					//different structure in 17.2
 					this.Themes.Add("bootstrap3", new ThemeElement[] { new ThemeFolder("bootstrap3/default") });
@@ -102,7 +103,7 @@ namespace Infragistics.ScriptCombiner.Models
 					this.Themes.Add("superhero", new ThemeElement[] { new ThemeFolder("bootstrap3/superhero") });
 					this.Themes.Add("yeti", new ThemeElement[] { new ThemeFolder("bootstrap3/yeti") });
 				}
-				else if (this.UserVersion == "17.1")
+				else if (userVersion <= 17.1)
 				{
 					this.Themes.Add("bootstrap3", new ThemeElement[] {
 						new ThemeFile("bootstrap3/infragistics.theme.css"),
