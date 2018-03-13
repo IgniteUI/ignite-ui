@@ -59,6 +59,7 @@
   <TOC>
 	<Sample>axis-settings</Sample>
     <Sample>binding-to-data</Sample>
+    <Sample>binding-to-live-data</Sample> 
     <Sample>binding-to-multiple</Sample>
     <Sample>chart-toolbar</Sample>
     <Sample>chart-type</Sample>
