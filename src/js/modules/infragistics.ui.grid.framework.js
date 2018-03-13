@@ -5668,6 +5668,7 @@
 					div.igScroll("option", "scrollbarH", this._vhorizontalcontainer());
 				}
 
+				div.data("igScroll")._bMixedEnvironment = true;
 				/* We override the content to be the vertical scrollbar content because it can change it's height in many scenarios and igScroll can react to it */
 				div.data("igScroll")._content = this._scrollContainer().children(":first-child");
 				/* Set the contentX in this case only because the width would be the width of the scrollbar */
@@ -5737,7 +5738,7 @@
 			evt.stopPropagation();
 		},
 		_igScrollResized: function () {
-			var scrollContainer, verticalSrollContainer;
+			var scrollContainer;
 			if (this.options.virtualization ||
 				this.options.rowVirtualization ||
 				this.options.columnVirtualization) {
@@ -5746,12 +5747,6 @@
 
 				/* Update the scrollWidth because when virtualization is on we linked the scrollbar as content because it is constantly changing and the width is not the actual of the content. */
 				scrollContainer.igScroll("option", "scrollWidth", this._calculateContainerWidth());
-				verticalSrollContainer = $(".igscroll-vcontainer", this.container());
-				if (verticalSrollContainer.length) {
-					verticalSrollContainer
-						.css("top", (-scrollContainer.height()) + "px")
-						.css("left", scrollContainer.width() - verticalSrollContainer.width() + "px");
-				}
 			} else {
 				scrollContainer = this.scrollContainer();
 				scrollContainer.igScroll("refresh");
@@ -5759,11 +5754,6 @@
 		},
 		_enableTouchScrollbars: function () {
 			var div = this.scrollContainer(),
-				self = this,
-				groupbyAreaHeight = $(".ui-iggrid-groupbyarea", this.container()).outerHeight(),
-				pagingAreaHeight = $(".ui-iggrid-pagesizedropdowncontainerabove",
-										this.container()).outerHeight(),
-				aboveAreaHeight = pagingAreaHeight + groupbyAreaHeight,
 				scrollbarsWrapper = $("#" + this.element[ 0 ].id + "_igscrolls_container", this.container());
 
 			if (div.data("igScroll") === undefined || !$.ig.util.isTouchDevice()) {
@@ -5792,38 +5782,22 @@
 				if ($(".igscroll-vcontainer", this.container()).length > 0) {
 					$(".igscroll-vcontainer", this.container()).css("top", -div.height() + "px");
 				}
-			}
-
-			/* Render native scrollbars when not on Safari */
-			if (!$.ig.util.isSafari && $.ig.util.getScrollWidth() === 0) {
+			} else if ($.ig.util.getScrollWidth() === 0) {
+				/* Render native scrollbars when not on Safari */
 				div.igScroll("option", "scrollbarType", "native");
 
 				if (div.data("igScroll")._vBarContainer) {
-					/* Position the vertical scrollbar if present */
+					/* Position the vertical scrollbar if present. Otherwise it is under the grid due to being sibling. */
 					div.data("igScroll")._vBarContainer
-						.css("position", "absolute")
 						.css("top", (-div.height()) + "px")
 						.css("height", div.height() + "px")
 						.css("z-index", 2)
 						.attr("touch-bar", "true");
 				}
-
-				if (!div.data("igScroll")._vBarContainer && div.data("igScroll")._hBarContainer) {
-					/* We don't have vertical scrollbar, so we need to reposition the horizontal */
-					aboveAreaHeight += this.headersTable().height();
-					div.data("igScroll")._hBarContainer
-						.css("position", "absolute")
-						.css("bottom", "2px")
-						.css("width", div.width() + "px")
-						.css("z-index", 2)
-						.attr("touch-bar", "true");
-				} else if (div.data("igScroll")._hBarContainer) {
+				if (div.data("igScroll")._hBarContainer) {
 					/* We have vertical scrollbar, so we don't need to reposition */
 					div.data("igScroll")._hBarContainer
-						.css("position", "absolute")
-						.css("bottom", "2px")
 						.css("z-index", 2)
-						.css("width", div.width() + "px")
 						.attr("touch-bar", "true");
 				}
 			}
@@ -5841,10 +5815,9 @@
 		_refreshIgScrollBars: function () {
 			var $scrollContainer = this.scrollContainer();
 
-			if (!$scrollContainer.length) {
-				$scrollContainer = this._vdisplaycontainer();
-			}
-			if ($scrollContainer.data("igScroll") === undefined) {
+			/* We need to apply these only when there is not virtualization */
+			if (!$scrollContainer.length ||
+				$scrollContainer.data("igScroll") === undefined) {
 				return;
 			}
 
@@ -5873,9 +5846,9 @@
 				scrollbarsWrapper = $("<div/>").appendTo(div.parent());
 				scrollbarsWrapper.addClass(this.css.gridScrollbarsWrapper)
 					.css("position", "absolute")
-					.css("height", div.height() + "px")
-					.css("width", div.width() + "px")
 					.css("top", "0px")
+					.css("bottom", "0px")
+					.css("left", "0px")
 					.css("right", "0px");
 				div.igScroll("refresh");
 				div.igScroll("option", "scrollWidth", this._calculateContainerWidth());

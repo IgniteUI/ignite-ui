@@ -4409,7 +4409,13 @@
 							argsData = arr;
 						}
 						val = $.ig.calcSummaries(s[ j ].summaryFunction, argsData, s[ j ].customSummary);
-						val = $.ig.formatter(val, "number", this.options.summarySettings.summaryFormat);
+						var dType = this.grid.columnByKey(gcval).dataType;
+						if (dType === "date" &&
+								(s[ j ].summaryFunction === "min" || s[ j ].summaryFunction === "max")) {
+							val = $.ig.formatter(new Date(val), "date", $.ig.regional.defaults.datePattern);
+						} else {
+							val = $.ig.formatter(val, "number", this.options.summarySettings.summaryFormat);
+						}
 						ret = ret.replace(cs[ i ].columnKey + s[ j ].summaryFunction + "$$value$$", val);
 					}
 				}

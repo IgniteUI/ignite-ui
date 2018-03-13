@@ -531,6 +531,47 @@
 			table.remove();
 			$.ig.util.isTouchDevice = function () { return false; };
 		});
+		
+		// Bug 245327
+		test("igScroll Bug Test #245327: test grid scrolls when selecting row through API", function () {
+			$.ig.util.isTouchDevice = function () { return true; };
+			var table = $("<table></table>").attr("id", "grid").appendTo($("#gridsContainer")), $grid, scrollContainer;
+			$grid = table.igGrid({
+				autoGenerateColumns: false,
+				localSchemaTransform: true,
+                columns: [
+					{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "200px" },
+                    { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" },
+                    { headerText: "List Price", key: "ListPrice", dataType: "number", width: "200px" },
+                    { headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "200px" }
+                ],
+                dataSource: adventureWorks,
+				scrollbars: true,
+				primaryKey: "ProductID",
+				autoCommit: true,
+				height: '500px',
+				features: [
+					{
+						name: "Selection",
+						mode: "row"
+					}
+				]
+			});
+			
+			scrollContainer = $("#grid_scroll");
+			scrollContainer.data("igScroll")._bMixedEnvironment = false;
+			
+			stop();
+			$grid.igGridSelection("selectRow", 60);
+			setTimeout(function () {
+				equal($("#grid").css("transform").match(/-?[\d\.]+/g)[5], -1521, "The grid scrolled to the activated row using transformations");
+				$.ig.util.isTouchDevice = function () { return false; };
+				table.remove();
+				start();
+			}, 50);
+			
+		});
 	</script>
 </head>
 <body>
