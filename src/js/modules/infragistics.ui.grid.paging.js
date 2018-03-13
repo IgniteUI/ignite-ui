@@ -1104,7 +1104,7 @@
 		dropDownVisibleItemsCount: 10,
 		_loadingIndicator: null,
 		_isPaging: false,
-		_onVirtRecordsRender: function() {
+		_onVirtRecordsRender: function () {
 			this._dataRendered();
 		},
 		/*jscs:enable*/
@@ -2405,7 +2405,7 @@
 			/* rebind the grid by setting pageSize to 0 */
 			this.pageSize(0);
 			this._deleteOld(true);
-			this.grid.element.off("iggridvirtualrecordsrender", $.proxy(this._onVirtRecordsRender, this));
+			this.grid.element.off(".paging");
 			/* unbind events and remove elements */
 			if (this.options.showPageSizeDropDown === true &&
 				this.options.pageSizeDropDownLocation === "above") {
@@ -2470,8 +2470,8 @@
 				this._pageSizeDD.igNumericEditor("option", "value", this.options.pageSize);
 			}
 			this.grid.element
-				.off("iggridvirtualrecordsrender", $.proxy(this._onVirtRecordsRender, this))
-				.on("iggridvirtualrecordsrender", $.proxy(this._onVirtRecordsRender, this));
+				.off(".paging")
+				.on("iggridvirtualrecordsrender.paging", $.proxy(this._onVirtRecordsRender, this));
 		}
 	});
 	$.extend($.ui.igGridPaging, { version: "<build_number>" });
