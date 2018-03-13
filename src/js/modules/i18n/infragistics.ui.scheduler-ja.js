@@ -68,7 +68,8 @@
 		editAppointmentDialogConfirmation: "これは定期的な予定です。どのアイテムを開きますか？",
 		editAppointmentDialogOccurrenceButtonLabel: "この回のみ",
 		editAppointmentDialogSeriesButtonLabel: "定期的な予定全体",
-		editAppointmentDialogTitle: "定期的な項目を編集",
+		editOccurrenceDialogTitle: "この回のみの編集",
+		editSeriesDialogTitle: "定期的な予定全体の編集",
 		editSeriesButtonText: "定期的な項目を編集"
 	};
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.ja.SchedulerLocale;

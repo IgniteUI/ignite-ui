@@ -1331,7 +1331,8 @@
 		_setMinWidthForGridContainer: function (w) {
 			var $fc = this._mainFixedCntnr || this._containers.body.fixedContainer,
 				$gc = this.grid.container();
-			if (this.grid.hasFixedColumns()) {
+			/* V.P. 16 Feb 2018 Fix for bug #248073: Exception when a column is fixed and trying to recreate a destroyed grid */
+			if (this.grid.hasFixedColumns() && $fc.length) {
 				w = w || parseFloat($fc[ 0 ].style.width) || $fc.outerWidth();
 				w += parseFloat(this.options.minimalVisibleAreaWidth);
 				$gc.css("min-width", w + "px");

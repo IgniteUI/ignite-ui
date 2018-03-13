@@ -68,7 +68,8 @@
 		editAppointmentDialogConfirmation: "Do you want to edit this occurrence or the entire series?",
 		editAppointmentDialogOccurrenceButtonLabel: "Edit occurrence",
 		editAppointmentDialogSeriesButtonLabel: "Edit series",
-		editAppointmentDialogTitle: "Edit Recurring item",
+		editOccurrenceDialogTitle: "Edit occurrence",
+		editSeriesDialogTitle: "Edit series",
 		editSeriesButtonText: "Edit Recurring item"
 	};
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.en.SchedulerLocale;

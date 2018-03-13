@@ -1373,6 +1373,14 @@
 					} else {
 						state = "partial";
 					}
+
+					// DD - 2/22/2018 - TFS247385
+					// Sync the checkstate of the attribute with the value on the object
+					var bindings = $(nodeElement).igTree("option", "bindings");
+					if (filterMembers[ i ].hasOwnProperty(bindings.checkedKey)) {
+						filterMembers[ i ][ bindings.checkedKey ] = state;
+					}
+
 					$(nodeElement)
 						.find(".ui-igtree-node[data-value=\"" + filterMembers[ i ].uniqueName + "\"]")
 						.children("[data-role=checkbox]")

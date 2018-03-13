@@ -34,7 +34,7 @@ How to get started?
 10. Use 'grunt verify' to run all the above (jshint, qunit, coverage). Before that you can go to 'nodemailer/options/recipients' configuration in the Gruntfile.js 
 	and put only your mail if you want to receive jshint and test reports on the mail and not to send your local results to the others.
 	Mails are not send when you run verify/hint/test for specific control. In this case the results will be automatically opened in your default browser.
-11. Use 'grunt watch' to check jshint on each save of the source file, you are working on.
+11. Use 'grunt watch' to check jscs, jshint on changed files and perform copy task on the modified files(added, deleted, updated) located under Source/ClientUI/js/ folder on each save of the source file, you are working on.
 12. Use 'grunt copy:syncFiles' to copy files and sub-folders from the open-source folder to your DEV branch folder. Before run this task you should configure in the Gruntfile.js variable "config/ossDir".
 NOTE: if you are specifying absolute path - use "/" as directory separator character.
 13. Use "syncOssFiles.ps1" to synchronize files between oss folder and DEV source folder. Running this script goes through all sub-folder(recursively) and files of the oss folder and creates hard symbolic links in target folder(branch source DEV folder). 

@@ -18,7 +18,7 @@
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ru = $.ig.locale.ru || {};
-	
+
 	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
 	$.ig.locale.ru.SchedulerLocale = {
 		tag: "ru-RU", // DO NOT TRANSLATE
@@ -64,7 +64,9 @@
 		dateRecurrenceFrequencyDaily: "Ежедневно",
 		dateRecurrenceFrequencyWeekly: "Еженедельно",
 		dateRecurrenceFrequencyMonthly: "Ежемесячно",
-		dateRecurrenceFrequencyYearly: "Ежегодно"
+		dateRecurrenceFrequencyYearly: "Ежегодно",
+		editOccurrenceDialogTitle: "Edit occurrence",
+		editSeriesDialogTitle: "Edit series"
 	};
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.ru.SchedulerLocale;
 	return $.ig.locale.ru;

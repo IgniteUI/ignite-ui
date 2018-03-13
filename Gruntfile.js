@@ -45,6 +45,11 @@ module.exports = function (grunt) {
 				config: ".jscsrc",
 				maxErrors: null,
 				excludeFiles: grunt.file.readJSON('config/all/jshintIgnore.json').config
+			},
+			changed: {
+				expand: true,
+				cwd: config.sourceDir,
+				src: []
 			}
 		},
 		qunit: {
@@ -221,7 +226,7 @@ module.exports = function (grunt) {
 				}]
 			},
 			trailModules: {
-				files: require('./config/combined-files.js').cssmin.trialModules
+				files: []
 			},
 			structure: {
 				options: {
@@ -442,11 +447,9 @@ module.exports = function (grunt) {
 		watch: {
 			scripts: {
 				files: [
-					"<%= config.scripts %>", "<%= config.mobileScripts %>",
-					"../../../2014.1/Source/ClientUI/js/**/*.js", "../../../2014.1/Source/MobileUI/js/**/*.js",
-					"../../../2013.2/Source/ClientUI/js/**/*.js", "../../../2013.2/Source/MobileUI/js/**/*.js"
+					"<%= config.scripts %>"
 				],
-				tasks: ["jshint:changed"], // tell it to use the "changed" jshint config
+				tasks: ["jscs:changed", "jshint:changed", "copy:js"], 
 				options: {
 					spawn: false
 				}
@@ -474,8 +477,42 @@ module.exports = function (grunt) {
 	            command: 'powershell %CD%/stopServer.ps1'
 			}
 		},
-		uglify: require('./config/combined-files.js').uglify,
-		concat: require('./config/combined-files.js').concat
+		uglify: {
+			source: {
+				cwd: 'dist/',
+				expand: true,
+				src: ['RELEASE/**/js/**/*.js', '!RELEASE/**/js/modules/i18n/**/*.js', '!RELEASE/debug/js/**/*.js', 'TRIAL/**/js/**/*.js'],
+				dest: 'dist/',
+				options: {
+					preserveComments: /(?:^!|@(?:license|preserve|cc_on))/,
+					compress: false,
+					mangle: false,
+					ASCIIOnly: true
+				}
+			},
+			localeen: {
+				cwd: 'dist/RELEASE/en/js/modules/',
+				expand: true,
+				src: ['i18n/**/*.js'],
+				dest: 'dist/RELEASE/en/js/modules/',
+				options: {
+					preserveComments: /(?:^!|@(?:license|preserve|cc_on))/,
+					compress: false,
+					mangle: false
+				}
+			},
+			localeja: {
+				cwd: 'dist/RELEASE/ja/js/modules/',
+				expand: true,
+				src: ['i18n/**/*.js'],
+				dest: 'dist/RELEASE/ja/js/modules/',
+				options: {
+					preserveComments: /(?:^!|@(?:license|preserve|cc_on))/,
+					compress: false,
+					mangle: false
+				}
+			}
+		},
 	});
 
 	// Event handling
@@ -523,12 +560,19 @@ module.exports = function (grunt) {
 		changedFiles = Object.create(null);
 	}, 200);
 	grunt.event.on("watch", function(action, filepath, target) {
+		var srcPath = filepath.slice(filepath.indexOf("ClientUI") + 9).replace(/\\/g,"/");
+		if (action === "deleted") {
+			grunt.file.delete("./dist/RELEASE/debug/" + srcPath);
+		} else {
+			grunt.config('copy.js.src', srcPath);	
+			grunt.config("jscs.changed.src", srcPath);
+		}
 		if (target === "scripts") {
 			changedFiles[filepath] = action;
 			onChange();
 		}
 	});
-	
+
 	// Load node modules
 	grunt.loadNpmTasks("grunt-contrib-jshint");
 	grunt.loadNpmTasks("grunt-contrib-qunit");
@@ -642,7 +686,14 @@ module.exports = function (grunt) {
 
 	// Save a task with all initial copy targets:
 	grunt.registerTask("copyFiles", Object.keys(grunt.config.getRaw("copy")).map(x => `copy:${x}`) );
-
+	grunt.registerTask("concatFiles", function() {
+		grunt.config("concat", require('./config/combined-files.js').concat);
+		grunt.task.run("concat");
+	});
+	grunt.registerTask("cssMinFiles", function() {
+		grunt.config("cssmin.trialModules.files", require('./config/combined-files.js').cssmin.trialModules);
+		grunt.task.run("cssmin");
+	});
 	grunt.task.registerTask("build", "Combine output files and prepare output", function(version) {
 		if (version) {
 			buildVersion = version;
@@ -650,9 +701,9 @@ module.exports = function (grunt) {
 
 		grunt.task.run("clean:build");
 		grunt.task.run("copyFiles");
-		grunt.task.run("concat");
+		grunt.task.run("concatFiles");
 		grunt.task.run("uglify");
-		grunt.task.run("cssmin");
+		grunt.task.run("cssMinFiles");
 
 		//copy xplat debug files:
 		var copyOpts = Object.assign({}, grunt.config.getRaw("copy.dvJs"));
