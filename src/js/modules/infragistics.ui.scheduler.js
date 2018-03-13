@@ -1268,6 +1268,9 @@
 				}
 			);
 
+			// Check and set an empty array in case of no data source passed
+			ds = ds || [];
+
 			ds = schema.transform(ds);
 			dataSource = new $.ig.DataSource({ dataSource: ds }).dataBind();
 
