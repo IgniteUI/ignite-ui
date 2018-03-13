@@ -1104,6 +1104,9 @@
 		dropDownVisibleItemsCount: 10,
 		_loadingIndicator: null,
 		_isPaging: false,
+		_onVirtRecordsRender: function () {
+			this._dataRendered();
+		},
 		/*jscs:enable*/
 		_create: function () {
 			/* M.H. 2 Dec 2014 Fix for bug #185831: When persistence for paging is disabled, databinding does not cause the grid to go on the currentPageIndex */
@@ -2402,6 +2405,7 @@
 			/* rebind the grid by setting pageSize to 0 */
 			this.pageSize(0);
 			this._deleteOld(true);
+			this.grid.element.off(".paging");
 			/* unbind events and remove elements */
 			if (this.options.showPageSizeDropDown === true &&
 				this.options.pageSizeDropDownLocation === "above") {
@@ -2465,6 +2469,9 @@
 			if (this._pageSizeDD) {
 				this._pageSizeDD.igNumericEditor("option", "value", this.options.pageSize);
 			}
+			this.grid.element
+				.off(".paging")
+				.on("iggridvirtualrecordsrender.paging", $.proxy(this._onVirtRecordsRender, this));
 		}
 	});
 	$.extend($.ui.igGridPaging, { version: "<build_number>" });
