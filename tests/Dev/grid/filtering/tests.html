@@ -773,6 +773,7 @@
 			var testId_33 = "igGridFiltering test 32: Test default conditions list when column has a mapper.";
 			var testId_34 = "igGridFiltering test 33: Test initial filtering on a mapped column";
 			var testId_35 = "igGridFiltering test 34: Test filtering by a column with mapper.";
+			var testId_36 = "igGridFiltering test 35: Test initial set filtering condition persistance after dataBind.";
 
 			// test if the filtering row is rendered
 			test(testId_1, function () {
@@ -1446,7 +1447,42 @@
 					equal($("#mappedGrid").igGrid("allRows").length, 0, "There should be no rows after filter is applied.");
 				}, 100);
 			});
-
+			//bug 247668 - Filter condition (when set in the columnSettings) got reset when igGrid.dataBind is called
+			test(testId_36, function () {
+				stop();
+				$('<table id="grid_247668"></table>').appendTo(document.body).igGrid({
+					autoCommit: true,
+					height: "400px",
+					primaryKey: "ID",
+					width: '600px',
+					columns: [
+						{ headerText: "", key: "ID", dataType: "number", width: "200px" },
+						{ headerText: "Name", key: "Name", dataType: "string", width: "200px" }
+					],
+					autoGenerateColumns: false,
+					dataSource: [
+						{"ID": 1, "Name": "Tsanna"},
+						{"ID": 2, "Name": "Vasya"},
+						{"ID": 3, "Name": "Maya"}
+					],
+					features: [
+						{
+						columnSettings: [{
+							columnKey: 'Name',
+							condition: 'startsWith'
+						}],
+						name: 'Filtering',
+						type: 'local',
+						mode: 'simple'
+					},
+					]
+				});
+				$("#grid_247668").igGrid("dataBind");
+				setTimeout(function () {
+					start();
+					ok($("#grid_247668_headers").children("thead").find("span[data-filter-editor]").eq(1).find("input").attr("placeholder") === $.ig.GridFiltering.locale.startsWithNullText, "Filtering condition is not the same after dataBind");
+				}, 100);
+			});
 			//bug 221423
 			test("Test if filter conditions are properly set if data source is wrapped in an object and dataSource type is not set.", function () {
 
