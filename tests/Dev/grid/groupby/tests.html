@@ -4468,6 +4468,7 @@
 			{
 				data.push({"id":i, "col1":i, "col2":new Date().setTime(new Date().getTime() + (i % 3) * 86400000 ),"col3":i % 3});
 			}
+			var maxDate = $.ig.formatter(new Date(data[9].col2), "date");
 			createGrid({
 				primaryKey: "id",
 				autoCommit: true,
@@ -4503,7 +4504,7 @@
 			});
 			grSumVal = $("#grid tbody tr[data-grouprow]").eq(0).find("td[data-gbsummary='true']").html();
 			dateValFromString = grSumVal.substring(grSumVal.indexOf("max") + 4);
-			equal(dateValFromString, "2/22/2018", "The date column group summary value is not correct");
+			equal(dateValFromString, maxDate, "The date column group summary value is not correct");
 		});
 
 		module("Test GroupBy with caption", {
