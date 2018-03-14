@@ -576,7 +576,22 @@
 				this.grid.dataSource.settings.sorting.caseSensitive === false) {
 				return prevRec[ columnKey ].toLowerCase() === curRec[ columnKey ].toLowerCase();
 			}
+
+			var column = this.grid.columnByKey(columnKey);
+			if (column.dataType === "time") {
+				return this._mergeDuplicateTime(prevRec, curRec, columnKey);
+			}
+
 			return prevRec[ columnKey ] === curRec[ columnKey ];
+		},
+		_mergeDuplicateTime: function (prevRec, curRec, columnKey) {
+			/* Cell merging for time columns is done by comparing cells' text representation in the grid
+			   because this is what the user sees and depends on the given format. */
+			var dataSourcePrimaryKey = this.grid.options.primaryKey,
+				prevRecCellText = this.grid.getCellText(prevRec[ dataSourcePrimaryKey ], columnKey),
+				curRecCellText = this.grid.getCellText(curRec[ dataSourcePrimaryKey ], columnKey);
+
+			return prevRecCellText === curRecCellText;
 		},
 		_mergeNull: function (prevRec, curRec, columnKey) {
 			return curRec[ columnKey ] === null;
