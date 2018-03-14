@@ -6100,9 +6100,11 @@
 			through a subset of the rows when using continuous virtualization in Chrome, Firefox, and Safari */
 			this._documentEvents = {
 				DOMMouseScroll: function (event) { // Firefox
-					var dir = "down", delta, step, deltaX, oldScrollX, scrolledX = 0, scrolledY = 0;
+					var dir = "down", delta, step, deltaX, oldScrollX, scrolledX = 0, scrolledY = 0,
+						avgRowHeight = grid.options.avgRowHeight !== null ?
+						parseInt(grid.options.avgRowHeight, 10) : 0;
 					step = grid.options.virtualizationMouseWheelStep === null ?
-						parseInt(grid.options.avgRowHeight, 10) :
+						avgRowHeight :
 						grid.options.virtualizationMouseWheelStep;
 					/* I.I. bug fix for 104505. The issue is reproducible with jquery 1.7.1 only */
 					delta = -event.originalEvent.detail / 3; // determine if we are scrolling up or down
@@ -6127,9 +6129,11 @@
 					}
 				},
 				mousewheel: function (event) { // IE, Chrome, Safari, Opera
-					var dir = "down", delta, step, oldScrollX, scrolledX = 0, scrolledY = 0;
+					var dir = "down", delta, step, oldScrollX, scrolledX = 0, scrolledY = 0,
+						avgRowHeight = grid.options.avgRowHeight !== null ?
+						parseInt(grid.options.avgRowHeight, 10) : 0;
 					step = grid.options.virtualizationMouseWheelStep === null ?
-						parseInt(grid.options.avgRowHeight, 10) :
+						avgRowHeight :
 						grid.options.virtualizationMouseWheelStep;
 					/* I.I. bug fix for 104505. The issue is reproducible with jquery 1.7.1 only */
 					delta = (event.originalEvent.wheelDeltaY === undefined ?
@@ -6153,9 +6157,11 @@
 					}
 				},
 				wheel: function (event) { // Standards based wheel event
-					var dir = "down", step, delta, oldScrollX, scrolledX = 0, scrolledY = 0;
+					var dir = "down", step, delta, oldScrollX, scrolledX = 0, scrolledY = 0,
+						avgRowHeight = grid.options.avgRowHeight !== null ?
+						parseInt(grid.options.avgRowHeight, 10) : 0;
 					step = grid.options.virtualizationMouseWheelStep === null ?
-						parseInt(grid.options.avgRowHeight, 10) :
+						avgRowHeight :
 						grid.options.virtualizationMouseWheelStep;
 					delta = -event.originalEvent.deltaY;
 					if (delta > 0) {
