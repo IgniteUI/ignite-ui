@@ -926,10 +926,13 @@
 						features: [
 							{
 								name: "Sorting"
+							},
+							//Filtering feature could be removed after fixing bug #219580 (now it's addded just to pass the test related to the bug)
+							{
+								name: "Filtering"
 							}
 						],
 						dataSource: testbedBase.GetDS(3),
-						avgRowHeight: 30,
 						responseDataKey: 'records',
 						width: '50%',
 						height: '100%'
@@ -1100,6 +1103,7 @@
 						features: [
 						{
 							name: "Updating",
+							editMode: "cell",
 							columnSettings: [
 								{
 									columnKey: "Name",

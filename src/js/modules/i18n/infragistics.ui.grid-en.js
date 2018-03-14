@@ -315,6 +315,7 @@
 			hiddenColumnValidationException: 'Cannot edit row which has a hidden column with enabled validation.',
 			dataDirtyException: 'Grid has pending transactions which may affect rendering of data. To prevent exception, application may enable autoCommit option of igGrid, or it should process dataDirty event of igGridUpdating and return false. While processing that event, application also may do commit() data in igGrid.',
 			recordOrPropertyNotFoundException: 'The specified record or property was not found. Verify the criteria for your search and adjust them if necessary.',
+			rowUpdatingNotSupportedWithColumnVirtualization: 'Updating with editMode: "row" requires different configuration. columnVirtualization should be disabled.',
 			rowEditDialogCaptionLabel: 'Edit row data',
 			excelNavigationNotSupportedWithCurrentEditMode: "Excel Navigation requires a different configuration. editMode should be set to 'cell' or 'row'",
 			columnNotFound: "The specified column key was not found in the visible columns' collection or the specified index was out of range.",
