@@ -72,8 +72,8 @@
 <body>
 
     <div>
-        <input class="spreadsheet-sample-btn" id="createWorkbookBtn" type="button" value="Generate Workbook" onclick="createWorkbook()">
-        <input class="spreadsheet-sample-btn" id="sortWorksheetBtn" type="button" value="Sort Worksheet Descending" onclick="sortWorksheet()">
+        <input class="spreadsheet-sample-btn" id="createWorkbookBtn" type="button" value="$$(Generate_Workbook)" onclick="createWorkbook()">
+        <input class="spreadsheet-sample-btn" id="sortWorksheetBtn" type="button" value="$$(Sort_Worksheet)" onclick="sortWorksheet()">
 
         <div id="spreadsheet"></div>
     </div>
@@ -152,18 +152,25 @@
 			// Load the workbook in igSpreadsheet
 			loadWorkbook(workbook);
 		}
-
+        
+		var sortDirection = $.ig.excel.SortDirection.descending
 
 		function sortWorksheet() {
 
-		 var workbook = $("#spreadsheet").igSpreadsheet("option", "workbook");
-		 var sheet = workbook.worksheets(0);
+		    var workbook = $("#spreadsheet").igSpreadsheet("option", "workbook");
+		    var sheet = workbook.worksheets(0);
 
-			sheet.sortSettings().sortType($.ig.excel.WorksheetSortType.rows);
-			sheet.sortSettings().caseSensitive(true);
-			sheet.sortSettings().setRegion("B2:B7");
-			sheet.sortSettings().sortConditions().add(new $.ig.excel.RelativeIndex(0), new $.ig.excel.OrderedSortCondition($.ig.excel.SortDirection.descending));
+		    sheet.sortSettings().sortType($.ig.excel.WorksheetSortType.rows);
+		    sheet.sortSettings().caseSensitive(true);
 
+		    sheet.sortSettings().setRegion("A2:D7");
+		    sheet.sortSettings().sortConditions().clear();
+		    sheet.sortSettings().sortConditions().add(new $.ig.excel.RelativeIndex(1), new $.ig.excel.OrderedSortCondition(sortDirection));
+
+		    if (sortDirection == $.ig.excel.SortDirection.descending)
+		        sortDirection = $.ig.excel.SortDirection.ascending;
+		    else
+		        sortDirection = $.ig.excel.SortDirection.descending;
 		}
 
     </script>
