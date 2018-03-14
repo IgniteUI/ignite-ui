@@ -2226,6 +2226,11 @@
 			rowEditDialogTable: "ui-iggrid-filtertable ui-helper-reset"
 			/*jscs:enable*/
 		},
+		_createWidget: function () {
+			/* !Strip dummy objects from options, because they are defined for documentation purposes only! */
+			this.options.columnSettings = [];
+			$.Widget.prototype._createWidget.apply(this, arguments);
+		},
 		/* public API */
 		setCellValue: function (rowId, colKey, value) {
 			/* Sets a cell value for the specified cell. It also creates a transaction and updates the UI.
@@ -4965,7 +4970,8 @@
 			if (!defVals) {
 				defVals = {};
 				for (i = 0; i < settings.length; i++) {
-					if (settings[ i ].defaultValue !== undefined && $.type(settings[ i ].columnKey) === "string") {
+					if (settings[ i ].defaultValue !== undefined &&
+						$.type(settings[ i ].columnKey) === "string") {
 						defVals[ settings[ i ].columnKey ] = settings[ i ].defaultValue;
 					}
 				}
