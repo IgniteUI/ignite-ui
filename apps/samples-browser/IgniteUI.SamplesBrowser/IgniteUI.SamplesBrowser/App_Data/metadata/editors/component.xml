@@ -247,7 +247,7 @@
       <!--TimePicker sample-->
       <LocalizedSampleString Key="day_organizer" Value="Organize your day" />
       <LocalizedSampleString Key="alarm_time" Value="Set morning alarm time" />
-      <LocalizedSampleString Key="lunch_break" Value="Set lunchbreak start time" />meeting_workingHours
+      <LocalizedSampleString Key="lunch_break" Value="Set lunchbreak start time" />
       <LocalizedSampleString Key="meeting" Value="Set meeting start time" />
       <LocalizedSampleString Key="meeting_workingHours" Value="(Between 09:00 AM and 06:00 PM)" />
 		</SampleStrings>
@@ -502,6 +502,12 @@
       <LocalizedSampleString Key="book" Value="予約" />
       <LocalizedSampleString Key="date_input_format" Value="yyyy 年 M 月 d 日 (ddd)" />
       <LocalizedSampleString Key="datepicker_regional" Value="ja" />
+	  <!--TimePicker sample-->
+      <LocalizedSampleString Key="day_organizer" Value="スケジュール" />
+      <LocalizedSampleString Key="alarm_time" Value="目覚ましアラーム設定" />
+      <LocalizedSampleString Key="lunch_break" Value="ランチ開始時間の設定" />
+      <LocalizedSampleString Key="meeting" Value="ミーティング開始時間の設定" />
+      <LocalizedSampleString Key="meeting_workingHours" Value="(09:00 ～ 18:00)" />
     </SampleStrings>
     <Description>
       jQuery エディターは、入力マスク、日付、数値、通貨、パーセント、テキスト、パスワードの検証など、豊かなデータ検証機能を提供します。

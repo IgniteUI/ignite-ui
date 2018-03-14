@@ -230,6 +230,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
                 case "spline-charts":
                 case "stacked-charts":
                 case "step-charts":
+                case "financial-chart":
                         return false;
             }
             return true;

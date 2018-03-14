@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+  <LocalizedContent Language="en">
+    <Name>Financial Chart</Name>
+    <SampleStrings>
+      <LocalizedSampleString Key="XFC_OptionsPanelHeader" Value="Axis Settings" />
+	  <LocalizedSampleString Key="XFC_XAxisModeLabel" Value="X-Axis Mode" />
+	  <LocalizedSampleString Key="XFC_YAxisModeLabel" Value="Y-Axis Mode" />
+	  <LocalizedSampleString Key="XFC_XAxisLabelVisibility" Value="X-Axis Label Visibility" />
+	  <LocalizedSampleString Key="XFC_YAxisLabelVisibility" Value="Y-Axis Label Visibility" />
+	  <LocalizedSampleString Key="XFC_XAxisAngle" Value="Axis Font Size" />
+	  <LocalizedSampleString Key="XFC_YAxisAngle" Value="Axis Font Size" />
+
+	  <LocalizedSampleString Key="XFC_XAxisMode_Ordinal" Value="Ordinal" />
+	  <LocalizedSampleString Key="XFC_XAxisMode_Time" Value="Time" />
+	  <LocalizedSampleString Key="XFC_YAxisMode_Numeric" Value="Numeric" />
+	  <LocalizedSampleString Key="XFC_YAxisMode_Percent" Value="Percent Change" />
+	  <LocalizedSampleString Key="XFC_Visibility_Visible" Value="Visible" />
+	  <LocalizedSampleString Key="XFC_Visibility_Collapsed" Value="Collapsed" />
+    <LocalizedSampleString Key="XFC_ToolbarVisible" Value="Toolbar is Visible" />
+    </SampleStrings>
+    <Description></Description>
+    <PageKeywords>igFinancialChart</PageKeywords>
+    <SampleGroups>
+      <SampleGroup ID="1">Data Visualization</SampleGroup>
+    </SampleGroups>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Name>ファイナンシャル チャート</Name>
+    <SampleStrings>
+	  <LocalizedSampleString Key="XFC_OptionsPanelHeader" Value="軸設定" />
+	  <LocalizedSampleString Key="XFC_XAxisModeLabel" Value="X 軸モード" />
+	  <LocalizedSampleString Key="XFC_YAxisModeLabel" Value="Y 軸モード" />
+	  <LocalizedSampleString Key="XFC_XAxisLabelVisibility" Value="X 軸ラベルの表示状態" />
+	  <LocalizedSampleString Key="XFC_YAxisLabelVisibility" Value="Y 軸ラベルの表示状態" />
+	  <LocalizedSampleString Key="XFC_XAxisAngle" Value="軸のフォント サイズ" />
+	  <LocalizedSampleString Key="XFC_YAxisAngle" Value="軸のフォント サイズ" />
+
+	  <LocalizedSampleString Key="XFC_XAxisMode_Ordinal" Value="順序" />
+	  <LocalizedSampleString Key="XFC_XAxisMode_Time" Value="時刻" />
+	  <LocalizedSampleString Key="XFC_YAxisMode_Numeric" Value="数値" />
+	  <LocalizedSampleString Key="XFC_YAxisMode_Percent" Value="増減率" />
+	  <LocalizedSampleString Key="XFC_Visibility_Visible" Value="表示" />
+	  <LocalizedSampleString Key="XFC_Visibility_Collapsed" Value="縮小" />
+	  <LocalizedSampleString Key="XFC_ToolbarVisible" Value="ツールバーの表示" />
+    </SampleStrings>
+    <Description></Description>
+    <PageKeywords>igFinancialChart</PageKeywords>
+    <SampleGroups>
+      <SampleGroup ID="1">Data Visualization</SampleGroup>
+    </SampleGroups>
+  </LocalizedContent>
+  <ClientApiUrl>ui.igfinancialchart</ClientApiUrl>
+  <HelpPageName>igfinancialchart-landingpage</HelpPageName>
+  <ForumNumber>592</ForumNumber>
+  <IconImage>jquery-bar-chart-logo.png</IconImage>
+  <ClientRuntime>jQueryUI</ClientRuntime>
+  <IsFeatureComponent>True</IsFeatureComponent>
+  <TOC>
+	<Sample>axis-settings</Sample>
+    <Sample>binding-to-data</Sample>
+    <Sample>binding-to-live-data</Sample> 
+    <Sample>binding-to-multiple</Sample>
+    <Sample>chart-toolbar</Sample>
+    <Sample>chart-type</Sample>
+    <Sample>indicator-type</Sample>
+    <Sample>legend</Sample>
+    <Sample>trendlines</Sample>
+    <Sample>volume-type</Sample>
+  </TOC>
+</Component>

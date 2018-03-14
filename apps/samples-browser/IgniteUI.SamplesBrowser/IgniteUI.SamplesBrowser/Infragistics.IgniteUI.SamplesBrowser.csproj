@@ -66,31 +66,25 @@
       <HintPath>..\packages\EntityFramework.5.0.0\lib\net40\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=4.18.1.8, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc4.18.1.31\lib\net40\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
-      <Private>True</Private>
+      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc4.18.1.63\lib\net40\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc, Version=4.18.1.8, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Mvc.4.18.1.8\lib\Infragistics.Web.Mvc.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="Infragistics.Web.Mvc, Version=4.18.1.14, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Mvc.4.18.1.14\lib\Infragistics.Web.Mvc.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.Core, Version=18.1.20181.31, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.Core.18.1.31\lib\net40\Infragistics.Web.Mvc.Documents.Core.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Core, Version=18.1.20181.63, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Core.18.1.63\lib\net40\Infragistics.Web.Mvc.Documents.Core.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.Excel, Version=18.1.20181.31, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.Excel.18.1.31\lib\net40\Infragistics.Web.Mvc.Documents.Excel.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Excel, Version=18.1.20181.63, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Excel.18.1.63\lib\net40\Infragistics.Web.Mvc.Documents.Excel.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.IO, Version=18.1.20181.31, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.IO.18.1.31\lib\net40\Infragistics.Web.Mvc.Documents.IO.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="Infragistics.Web.Mvc.Documents.IO, Version=18.1.20181.63, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.IO.18.1.63\lib\net40\Infragistics.Web.Mvc.Documents.IO.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.Reports, Version=18.1.20181.31, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.Reports.18.1.31\lib\net40\Infragistics.Web.Mvc.Documents.Reports.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Reports, Version=18.1.20181.63, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Reports.18.1.63\lib\net40\Infragistics.Web.Mvc.Documents.Reports.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.Word, Version=17.2.20172.104, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.Word.17.2.104\lib\net40\Infragistics.Web.Mvc.Documents.Word.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Word, Version=18.1.20181.63, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Word.18.1.63\lib\net40\Infragistics.Web.Mvc.Documents.Word.dll</HintPath>
     </Reference>
     <Reference Include="Ionic.Zip, Version=1.9.1.8, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
       <HintPath>..\packages\Unofficial.Ionic.Zip.1.9.1.8\lib\Ionic.Zip.dll</HintPath>
@@ -374,6 +368,17 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\file-upload\typescript.xml" />
+    <Content Include="App_Data\metadata\financial-chart\axis-settings.xml" />
+    <Content Include="App_Data\metadata\financial-chart\binding-to-data.xml" />
+    <Content Include="App_Data\metadata\financial-chart\binding-to-live-data.xml" />
+    <Content Include="App_Data\metadata\financial-chart\binding-to-multiple.xml" />
+    <Content Include="App_Data\metadata\financial-chart\legend.xml" />
+    <Content Include="App_Data\metadata\financial-chart\chart-toolbar.xml" />
+    <Content Include="App_Data\metadata\financial-chart\chart-type.xml" />
+    <Content Include="App_Data\metadata\financial-chart\component.xml" />
+    <Content Include="App_Data\metadata\financial-chart\indicator-type.xml" />
+    <Content Include="App_Data\metadata\financial-chart\trendlines.xml" />
+    <Content Include="App_Data\metadata\financial-chart\volume-type.xml" />
     <Content Include="App_Data\metadata\funnel-chart\typescript.xml" />
     <Content Include="App_Data\metadata\grid\collapsible-column-groups.xml" />
     <Content Include="App_Data\metadata\grid\column-management.xml" />
@@ -446,6 +451,7 @@
     <Content Include="App_Data\metadata\spline-charts\spline.xml" />
     <Content Include="App_Data\metadata\spreadsheet\aspnet-mvc.xml" />
     <Content Include="App_Data\metadata\spreadsheet\spreadsheet-worksheet-sorting.xml" />
+    <Content Include="App_Data\metadata\spreadsheet\conditional-formats.xml" />
     <Content Include="App_Data\metadata\stacked-charts\stacked-spline-area-100.xml" />
     <Content Include="App_Data\metadata\stacked-charts\stacked-spline-100.xml" />
     <Content Include="App_Data\metadata\stacked-charts\stacked-line-100.xml" />
@@ -635,10 +641,12 @@
     <Content Include="data-files\Customers.js" />
     <Content Include="css\sp-redesign.css" />
     <Content Include="data-files\company-data.js" />
+    <Content Include="data-files\Data.js" />
     <Content Include="data-files\employee-data-allDatatypes.js" />
     <Content Include="data-files\employee-data.json" />
     <Content Include="data-files\js-controls.js" />
     <Content Include="data-files\last-month-run-km.js" />
+    <Content Include="data-files\MultiData.js" />
     <Content Include="data-files\nw-customers-with-orders-big.js" />
     <Content Include="data-files\org-chart-available-positions.js" />
     <Content Include="data-files\philosophers.js" />
@@ -698,6 +706,16 @@
     <Content Include="HtmlSamples\editors\with-igeditors.html" />
     <Content Include="HtmlSamples\file-upload\angular.html" />
     <Content Include="HtmlSamples\file-upload\typescript.html" />
+    <Content Include="HtmlSamples\financial-chart\legend.html" />
+    <Content Include="HtmlSamples\financial-chart\chart-toolbar.html" />
+    <Content Include="HtmlSamples\financial-chart\axis-settings.html" />
+    <Content Include="HtmlSamples\financial-chart\binding-to-data.html" />
+    <Content Include="HtmlSamples\financial-chart\binding-to-live-data.html" />
+    <Content Include="HtmlSamples\financial-chart\binding-to-multiple.html" />
+    <Content Include="HtmlSamples\financial-chart\chart-type.html" />
+    <Content Include="HtmlSamples\financial-chart\indicator-type.html" />
+    <Content Include="HtmlSamples\financial-chart\trendlines.html" />
+    <Content Include="HtmlSamples\financial-chart\volume-type.html" />
     <Content Include="HtmlSamples\funnel-chart\typescript.html" />
     <Content Include="HtmlSamples\grid\column-management.html" />
     <Content Include="HtmlSamples\grid\custom-modal-dialog.html" />
@@ -786,6 +804,7 @@
     <Content Include="HtmlSamples\split-button\change-shapes.html" />
     <Content Include="HtmlSamples\split-button\typescript.html" />
     <Content Include="HtmlSamples\spreadsheet\basic-usage.html" />
+    <Content Include="HtmlSamples\spreadsheet\conditional-format.html" />
     <Content Include="HtmlSamples\spreadsheet\create-view-save.html" />
     <Content Include="HtmlSamples\spreadsheet\loading-data.html" />
     <Content Include="HtmlSamples\spreadsheet\spreadsheet-worksheet-sorting.html" />
@@ -3386,7 +3405,7 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>True</UseIIS>
+          <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>35932</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>

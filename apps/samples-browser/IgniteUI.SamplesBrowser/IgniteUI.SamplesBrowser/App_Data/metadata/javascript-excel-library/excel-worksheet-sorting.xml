@@ -13,15 +13,15 @@
        </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Excel Worksheet Sorting</Title>
+    <Title>Excel ワークシートの並べ替え</Title>
     <Description>
-      This sample demonstrate the Excel engine worksheet level sorting in descending order.
+      このサンプルは Excel エンジンのワークシート レベルで降順に並べ替える方法を紹介します。
     </Description>
     <ShortDescription>
-      This sample demonstrate the Worksheet sorting
+      このサンプルはワークシートの並べ替えを紹介します。
     </ShortDescription>
     <HelpTopics>
-      <HelpTopic Title="Javascript Excel Worksheet Sorting" TopicName="JavaScript-Excel-Library-Worksheet-Level-Sorting"/>
+      <HelpTopic Title="JavaScript Excel ワークシートの並べ替え" TopicName="JavaScript-Excel-Library-Worksheet-Level-Sorting"/>
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
