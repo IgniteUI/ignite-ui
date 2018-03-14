@@ -10,9 +10,9 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>ビューの生成とデータの保存</Title>
-    <Description>このサンプルは、カスタム データおよび書式設定を持つ Excel の表をブラウザーで生成する方法を紹介します。ワークブックを作成した後、可視化のために igSpreadsheet コントロールにオプションとして渡されます。読み込んだ後、公開された save メソッドによってローカルに保存できます。</Description>
-    <ShortDescription>このサンプルは、Infragistics Ignite UI JavaScript Excel ライブラリを使用してワークシートを生成し、igSpreadsheet コントロールで表示、編集、変更をファイルに保存する方法を紹介します。</ShortDescription>
+    <Title>条件付き書式</Title>
+    <Description>このサンプルでは、カスタム Excel ワークシートを生成し、各列に条件付き書式を適用する方法を紹介します。</Description>
+    <ShortDescription>このサンプルでは、カスタム Excel ワークシートを生成し、各列に条件付き書式を適用する方法を紹介します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="igSpreadsheet の概要" TopicName="igspreadsheet-overview" />
       <HelpTopic Title="igSpreadsheet のコンテキスト メニュー" TopicName="igspreadsheet-context-menu" />
