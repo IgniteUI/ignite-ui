@@ -3175,6 +3175,71 @@
 					});
 				});
 			});
+
+			//bug 247376
+			test("Test if expanded rows collapse after hiding columns.", function () {
+				var grid = $("<table></table>").attr("id", "hg_247376").appendTo(document.body);
+				grid.igHierarchicalGrid({
+					initialExpandDepth: 1,
+					width: "1000px",
+					height: "500px",
+					primaryKey: "txnId",
+					dataSource: testData.slice(0, 2),
+					autoCommit: true,
+					autoGenerateColumns: false,
+					autoGenerateLayouts: false,
+					columns: [
+						{ headerText: 'ID', key: 'txnId', dataType: 'string', width: '100px'/*, hidden: true*/ },
+						{ headerText: 'Description', key: 'statementNarrative', dataType: 'string', width: '400px' },
+						{ headerText: 'Amount', key: 'amount', dataType: 'number', format: "currency", width: '100px', columnCssClass: "numericAlignment" },
+						{ headerText: 'Curr', key: 'currency', dataType: 'string', width: '90px' },
+						{ headerText: 'Transaction Date', key: 'transactionDate', dataType: 'date', width: '150px' },
+						{ headerText: 'Category', key: 'categoryAlias', dataType: 'string', width: '90px' }
+					],
+					features: [
+						{ name: "Hiding" }
+					],
+					columnLayouts: [
+						{
+							key: "notes",
+							autoCommit: true,
+							autoGenerateColumns: false,
+							autofitLastColumn: false,
+							primaryKey: "noteid",
+							width: "100%",
+							height: "300px",
+							columns: [
+								{ key: "noteid", headerText: "ID", dataType: "number", width: "100px" },
+								{ key: "txnId", headerText: "blah", dataType: "number", width: "100px" },
+								{ key: "timestamp", headerText: "When", dataType: "string", width: "20%" },
+								{ key: "user", headerText: "By", dataType: "string", width: "20%" },
+								{ key: "text", headerText: "Message", dataType: "string" }
+							]
+						}
+					]
+				});
+				//verify all rows are expanded
+				var parentGrid = grid.igHierarchicalGrid("rootWidget"),
+				rows = parentGrid.allRows();
+
+				stop();
+				setTimeout(function () {
+					start();
+					for (var i = 0; i < rows.length; i++) {
+						var isExpanded = grid.igHierarchicalGrid("expanded", rows[i]);
+						ok(isExpanded, "Row should be expanded");
+					}
+					stop();
+					grid.igGridHiding("hideColumn", 0, function () {
+						start();
+						//verify all rows are still expanded
+						for (var i = 0; i < rows.length; i++) {
+							var isExpanded = grid.igHierarchicalGrid("expanded", rows[i]);
+							ok(isExpanded, "Row should be expanded");
+						}
+					});
+				}, 200);
+			});
 		}
 
 		module("Basic HierarchicalGrid tests", {

@@ -4439,16 +4439,18 @@
 		/* decorates the flat grid with hierarchical functionality */
 		_regevents: function (e, context) {
 			// M.H. 10 May 2012 Fix for bug #108221
-			var headerRenderedInternal, datarendered, schemaGenerated;
+			var headerRenderedInternal, datarendered, schemaGenerated, columnStateChanged;
 			/* M.H. 10 May 2012 Fix for bug #108221 */
 			headerRenderedInternal = $.proxy(context._headerrenderedinternal, context);
 			datarendered = $.proxy(this._handleBatchExpandRender, context);
 			schemaGenerated = $.proxy(this._schemaGenerated, context);
+			columnStateChanged = $.proxy(this._columnStateChanged, context);
 			/* M.H. 10 May 2012 Fix for bug #108221 - bind to this event. It is called even when showHeader is false */
 			e.bind("iggridheaderrenderedinternal.hierarchicalgrid", headerRenderedInternal);
 			e.bind("iggriddatarendered.hierarchicalgrid", datarendered);
 			e.bind("iggridschemagenerated.hierarchicalgrid", schemaGenerated);
 			e.bind("iggriddatabound.hierarchicalgrid", $.proxy(this._dataBound, this));
+			e.bind("iggridcolumnscollectionmodified.hierarchicalgrid", columnStateChanged);
 			/* A.T. watch out for live()'s perf. AND SELECTORS. */
 			/* M.H. 5 Nov 2012 Fix for bug #126444 */
 			/* M.H. 10 May 2012 Fix for bug #108221 */
@@ -4635,6 +4637,11 @@
 			}
 			/* unbind later (at destroy) */
 			/* this.element.unbind('iggriddatarendered', this._renderedHandler); */
+		},
+		_columnStateChanged: function (sender, args) {
+			if (args.owner._initialized) {
+				this._handleBatchExpandRender(sender, args);
+			}
 		},
 		_inheritRestSettings: function (path, pid, layout, popts, copts) {
 			var crest = copts.restSettings, prest = popts.restSettings, rs, ptmpl, fullpath;
