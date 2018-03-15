@@ -397,6 +397,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\html-editor\highlight-code.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-sorting.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-import-data.xml" />
     <Content Include="App_Data\metadata\layout-manager\grid-layout-custom-size.xml" />
     <Content Include="App_Data\metadata\loader\categorychart-systemjs.xml">
@@ -449,6 +450,7 @@
     <Content Include="App_Data\metadata\spline-charts\spline-area.xml" />
     <Content Include="App_Data\metadata\spline-charts\spline.xml" />
     <Content Include="App_Data\metadata\spreadsheet\aspnet-mvc.xml" />
+    <Content Include="App_Data\metadata\spreadsheet\spreadsheet-worksheet-sorting.xml" />
     <Content Include="App_Data\metadata\spreadsheet\conditional-formats.xml" />
     <Content Include="App_Data\metadata\stacked-charts\stacked-spline-area-100.xml" />
     <Content Include="App_Data\metadata\stacked-charts\stacked-spline-100.xml" />
@@ -805,6 +807,7 @@
     <Content Include="HtmlSamples\spreadsheet\conditional-format.html" />
     <Content Include="HtmlSamples\spreadsheet\create-view-save.html" />
     <Content Include="HtmlSamples\spreadsheet\loading-data.html" />
+    <Content Include="HtmlSamples\spreadsheet\spreadsheet-worksheet-sorting.html" />
     <Content Include="HtmlSamples\spreadsheet\view-configuration.html" />
     <Content Include="HtmlSamples\stacked-charts\stacked-spline-area-100.html" />
     <Content Include="HtmlSamples\stacked-charts\stacked-spline-100.html" />
