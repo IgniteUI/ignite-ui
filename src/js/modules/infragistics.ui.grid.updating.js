@@ -3850,6 +3850,7 @@
 				column = this.grid.columnByKey(columnKey),
 				provider = colSetting ? colSetting.editorProvider : null,
 				editorOptions = colSetting ? colSetting.editorOptions || {} : {},
+				editorType = colSetting ? colSetting.editorType : null,
 				validatorOptions,
 				required,
 				editorMargins,
@@ -3901,7 +3902,7 @@
 				}
 			}
 			if (!provider) {
-				provider = $.ig.GetEditorProviderForKey(this.grid, column, colSetting);
+				provider = $.ig.GetEditorProviderForKey(this.grid, column, editorType);
 			}
 			editorOptions.language = lang;
 			editorOptions.regional = regional;

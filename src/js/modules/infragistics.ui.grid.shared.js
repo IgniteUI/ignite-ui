@@ -810,8 +810,13 @@
 			}
 		},
 		setSize: function (width, height) {
-			this.editor._setOption("width", width);
-			this.editor._setOption("height", height);
+			if (width !== undefined) {
+				this.editor._setOption("width", width);
+			}
+
+			if (height !== undefined) {
+				this.editor._setOption("height", height);
+			}
 		},
 		setFocus: function () {
 			this.editor._focused = false;
@@ -1009,8 +1014,8 @@
 
 			this.options.allowNullValue = true;
 			this.options.displayTimeOffset = offset;
-			this.options.buttonType = "spin";
-			this.options.spinDelta  = {
+			this.options.buttonType = editorOptions.buttonType || "spin";
+			this.options.spinDelta = editorOptions.spinDelta || {
 				hours: 1,
 				minutes: 1
 			};
@@ -1428,11 +1433,10 @@
 			return exprs;
 		}
 	});
-	$.ig.GetEditorProviderForKey = function(grid, column, colSettings) {
+	$.ig.GetEditorProviderForKey = function(grid, column, editorType) {
 		var provider,
 			dataType = column.dataType,
 			format = column.format,
-			editorType = colSettings ? colSettings.editorType : null,
 			value, ds;
 		if (editorType === "checkbox" || dataType === "bool") {
 			provider = new $.ig.EditorProviderBoolean();

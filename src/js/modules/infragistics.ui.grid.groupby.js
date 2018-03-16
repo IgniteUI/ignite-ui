@@ -4276,7 +4276,7 @@
 			colKey = gbRec.id.split(":")[ indent * 2 ];
 			cscol = this.grid.columnByKey(colKey);
 			colHeader = cscol ? cscol.headerText : colKey;
-			if (cscol && cscol.dataType === "date") {
+			if (cscol && (cscol.dataType === "date" || cscol.dataType === "time")) {
 				groupVal = new Date(parseInt(groupVal, 10));
 			}
 			groupVal = this.grid._renderCell(groupVal, cscol);
@@ -4332,8 +4332,9 @@
 					summValue = gbRec.summaries[ col.key ][ summIndex ];
 					summLabel = colSetting[ 0 ].groupSummaries[ summIndex ].label;
 
-					/* Before we apply format and the column type is 'date' we need to transform the value */
-					if (col.dataType === "date" && colSetting[ 0 ].groupSummaries[ summIndex ].applyFormat) {
+					/* Before we apply format and the column type is 'date'/'time' we need to transform the value */
+					if ((col.dataType === "date" || col.dataType === "time") &&
+						colSetting[ 0 ].groupSummaries[ summIndex ].applyFormat) {
 						summValue = new Date(parseInt(summValue, 10));
 					}
 					/* Apply format if it is enabled for the summary */
@@ -4385,7 +4386,7 @@
 			});
 		},
 		_summaries: function (contents, data, gcval, allGroupData) {
-			var i, j, cs = this.options.columnSettings, s, ret = contents, arr, val, argsData;
+			var i, j, cs = this.options.columnSettings, s, ret = contents, arr, val, argsData, format;
 			/* check what summaries need to be applied
 			 the format is: columnKey_summaryFunction$$value$$
 			 nothing to calculate*/
@@ -4410,9 +4411,11 @@
 						}
 						val = $.ig.calcSummaries(s[ j ].summaryFunction, argsData, s[ j ].customSummary);
 						var dType = this.grid.columnByKey(gcval).dataType;
-						if (dType === "date" &&
+						if ((dType === "date" || dType === "time") &&
 								(s[ j ].summaryFunction === "min" || s[ j ].summaryFunction === "max")) {
-							val = $.ig.formatter(new Date(val), "date", $.ig.regional.defaults.datePattern);
+							format = dType === "date" ? $.ig.regional.defaults.datePattern :
+														$.ig.regional.defaults.timePattern;
+							val = $.ig.formatter(new Date(val), "date", format);
 						} else {
 							val = $.ig.formatter(val, "number", this.options.summarySettings.summaryFormat);
 						}

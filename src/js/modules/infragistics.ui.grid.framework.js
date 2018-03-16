@@ -399,6 +399,7 @@
 						var productIdFormat = cols[0].format;
 					```
 						If dataType is "date", then supported formats are following: "date", "dateLong", "dateTime", "time", "timeLong", "MM/dd/yyyy", "MMM-d, yy, h:mm:ss tt", "dddd d MMM", etc.
+						If dataType is "time", then supported formats are following: "date", "dateLong", "dateTime", "time", "timeLong", "MMM-d, yy, h:mm:ss tt", etc.
 						If dataType is "number", then supported numeric formats are following: "number", "currency", "percent", "int", "double", "0.00", "#.0####", "0", "#.#######", etc.
 						The value of "double" will be similar to "number", but with unlimited maximum number of decimal places.
 						The format patterns and rules for numbers and dates are defined in $.ig.regional.defaults object.
@@ -1223,7 +1224,7 @@
 			```
 			*/
 			aggregateTransactions: false,
-			/* type="date|number|dateandnumber|true|false" Sets gets ability to automatically format text in cells for numeric and date columns. The format patterns and rules for numbers and dates are defined in $.ig.regional.defaults object. [Here column formatting is explained in details](http://www.igniteui.com/help/iggrid-columns-and-layout#column-formatting)
+			/* type="date|time|number|dateandnumber|true|false" Sets gets ability to automatically format text in cells for numeric, date and time columns. The format patterns and rules for numbers and dates are defined in $.ig.regional.defaults object. [Here column formatting is explained in details](http://www.igniteui.com/help/iggrid-columns-and-layout#column-formatting)
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -12003,7 +12004,11 @@
 				return val;
 			}
 			if ((col.dataType === "date" || col.dataType === "time") && !val.getTime) {
-				i = val.indexOf ? val.indexOf("ate(") : -1;
+				if (col.dataType === "date") {
+					i = val.indexOf ? val.indexOf("ate(") : -1;
+				} else {
+					i = val.indexOf ? val.indexOf("ime(") : -1;
+				}
 				if (i > 0) {
 					d = val.substring(i + 4);
 					i = d.indexOf(")");
