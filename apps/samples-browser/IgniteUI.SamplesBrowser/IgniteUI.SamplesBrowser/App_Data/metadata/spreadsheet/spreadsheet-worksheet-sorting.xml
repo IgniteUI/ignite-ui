@@ -9,11 +9,11 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Spreadsheet Worksheet Sorting</Title>
+    <Title>スプレッドシート ワークシートの並べ替え</Title>
     <Description></Description>
-    <ShortDescription> This sample demonstrate the worksheet level sorting in descending order, supported by the igSpreadsheet control.</ShortDescription>
+    <ShortDescription>このサンプルはワークシート レベルの並べ替えを紹介します。</ShortDescription>
     <HelpTopics>
-      <HelpTopic Title="igSpreadsheet Worksheet Sorting" TopicName="igspreadsheet-worksheet-sorting" />
+      <HelpTopic Title="igSpreadsheet ワークシートの並べ替え" TopicName="igspreadsheet-worksheet-sorting" />
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
