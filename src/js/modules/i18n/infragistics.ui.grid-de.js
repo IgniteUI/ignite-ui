@@ -331,7 +331,7 @@
 
 	$.ig.locale.de.CellMerging = {
 		optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
-		mergeStrategyNotAFunction: "The mergeStrategy specified is not recognized as a valid pre-defined value or a function with this name is not found."
+		mergeStrategyNotAFunction: "Die angegebene mergeStrategy wird nicht als gültiger vordefinierter Wert erkannt oder eine Funktion mit diesem Namen wird nicht gefunden."
 	};
 
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
