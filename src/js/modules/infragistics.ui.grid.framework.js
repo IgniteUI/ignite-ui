@@ -10851,28 +10851,27 @@
 						this._startRowIndex + i < data.length; i++) {
 						if ($.type(data[ i ]) === "array") {
 							// K.D. January 17th, 2013 Bug #119619 The rendering should go through _renderRecord
-							row = this._renderRecord([ data[ this._startRowIndex + i ] ], i, isFixed, null, delimiter);
+							row = $(this._renderRecord([ data[ this._startRowIndex + i ] ], i, isFixed));
 						} else {
 							// K.D. January 17th, 2013 Bug #119619 The rendering should go through _renderRecord
-							row = this._renderRecord(data[ this._startRowIndex + i ], i, isFixed, null, delimiter);
+							row = $(this._renderRecord(data[ this._startRowIndex + i ], i, isFixed));
+						}
+						/* loop through cells */
+						c = row.children();
+						/*for (j = 0; j < c.length; j++) { */
+						for (j = 0; j < this._virtualColumnCount; j++) {
+							vd[ i ][ j ].innerHTML = c[ j + this._startColIndex ].innerHTML;
+							/* reset classes */
+							/* $(this._virtualDom[i][j]).attr('class', ''); */
+							vd[ i ][ j ].className = c[ j + this._startColIndex ].className;
+							vd[ i ][ j ].setAttribute("aria-describedby",
+								c[ j + this._startColIndex ].getAttribute("aria-describedby"));
+							vd[ i ][ j ].setAttribute("aria-readonly",
+								c[ j + this._startColIndex ].getAttribute("aria-readonly"));
 						}
 						/* fix for data-id */
 						iRow = this._startRowIndex + i;
-						tr = vd[ i ].row;
-						htmlRow = "";
-
-						// fix issues with row selectors and data skip columns
-						if (indexCell > 0) {
-							for (k = 0; k < indexCell; k++) {
-								htmlRow += tr.cells[ k ].outerHTML;
-							}
-						}
-						htmlRow += row
-										.split(delimiter)
-										.slice(1, -1)
-										.slice(this._startColIndex, this._startColIndex + this._virtualColumnCount)
-										.join("");
-						tr.innerHTML = htmlRow;
+						tr = vd[ i ][ 0 ].parentNode;
 						/* H.A. fix bug #232098 - Alternate row background color is applied to the first row when virtualizationMode is "fixed"*/
 						tr.className = (this.options.alternateRowStyles && (iRow % 2) ?
 							"ui-iggrid-virtualrow ui-ig-altrecord" : "ui-iggrid-virtualrow");
