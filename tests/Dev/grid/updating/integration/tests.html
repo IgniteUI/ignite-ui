@@ -362,7 +362,7 @@
 		});
 		
 		//bug 229970 - When columnVirtualization is enabled attempting to enter edit mode throws an error
-		asyncTest(testId_15, function () {
+		test(testId_15, function () {
 			var errorMsg = "";
 			try {
 				$('<table id="grid3"></table>').appendTo("#gridContainer").igGrid({
