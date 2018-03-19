@@ -3073,7 +3073,8 @@
 			return this._getLocaleValue(condition + "Label");
 		},
 		_getNullTextByCondition: function (condition) {
-			return this._getLocaleValue(condition + "NullText");
+			var nullText = this._getLocaleValue(condition + "NullText");
+			return nullText === "" ? this._getLabelTextByCondition(condition) : nullText;
 		},
 		_changeLocaleForFeatureChooser: function () {
 			var fc = this.grid.element.data("igGridFeatureChooser");
