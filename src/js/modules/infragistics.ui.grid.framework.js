@@ -4745,7 +4745,7 @@
 						this._dataOptions = dataOptions;
 						this.dataSource = dataSource;
 						/*Apply schema only after columns are generated in case autoGenerateColumns is true.*/
-						if (this.options.autoGenerateColumns) {
+						if (!this._initialized && this.options.autoGenerateColumns) {
 							this.dataSource.settings.localSchemaTransform = false;
 						}
 						if (!this._initialized) {
