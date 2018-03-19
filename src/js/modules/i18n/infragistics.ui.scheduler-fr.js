@@ -24,8 +24,8 @@
 		tag: "fr-FR", // DO NOT TRANSLATE
 		agenda: "Agenda",
 		month: "Mois",
-		week: "Week",
-		day: "Day",
+		week: "Semaine",
+		day: "Jour",
 		next: "Suivant",
 		previous: "Précédent",
 		dateRange: "Plage de dates",
@@ -50,11 +50,11 @@
 		deleteAppointmentDialogConfirmation: "Voulez-vous supprimer ce rendez-vous ?",
 		deleteAppointmentDialogDeleteButtonLabel: "Supprimer",
 		deleteAppointmentDialogCancelButtonLabel: "Annuler",
-        deleteOccurrenceDialogTitle: "Delete Recurring Item",
-        deleteOccurrenceDialogText: "Do you want to delete this occurrence or the entire series?",
-        deleteOccurrenceDialogDeleteButtonLabel: "Delete occurrence",
-        deleteOccurrenceDialogDeleteSeriesLabel: "Delete series",
-        deleteOccurrenceDialogCancelLabel: "Cancel",
+        deleteOccurrenceDialogTitle: "Supprimer un élément périodique",
+        deleteOccurrenceDialogText: "Voulez-vous supprimer cette occurrence ou la série entière ?",
+        deleteOccurrenceDialogDeleteButtonLabel: "Supprimer une occurrence",
+        deleteOccurrenceDialogDeleteSeriesLabel: "Supprimer une série",
+        deleteOccurrenceDialogCancelLabel: "Annuler",
 		appointmentDialogResourceLabel: "Ressource",
 		invalidIntervalErrorMessage: "La date de fin entrée a lieu avant la date de début.",
 		dialogCloseButtonText: "Fermer",
@@ -65,8 +65,12 @@
 		dateRecurrenceFrequencyWeekly: "Toutes les semaines",
 		dateRecurrenceFrequencyMonthly: "Tous les mois",
 		dateRecurrenceFrequencyYearly: "Tous les ans",
-		editOccurrenceDialogTitle: "Edit occurrence",
-		editSeriesDialogTitle: "Edit series"
+		editAppointmentDialogConfirmation: "Voulez-vous modifier cette occurrence ou la série entière ?",
+		editAppointmentDialogOccurrenceButtonLabel: "Modifier une occurrence",
+		editAppointmentDialogSeriesButtonLabel: "Modifier une série",
+		editOccurrenceDialogTitle: "Modifier une occurrence",
+		editSeriesDialogTitle: "Modifier une série",
+		editSeriesButtonText: "Modifier un élément périodique"
 	};
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.fr.SchedulerLocale;
 	return $.ig.locale.fr;

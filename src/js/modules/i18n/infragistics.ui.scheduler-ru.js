@@ -24,8 +24,8 @@
 		tag: "ru-RU", // DO NOT TRANSLATE
 		agenda: "Деловой календарь",
 		month: "Месяц",
-		week: "Week",
-		day: "Day",
+		week: "Неделя",
+		day: "День",
 		next: "Следующий",
 		previous: "Предыдущий",
 		dateRange: "Диапазон дат",
@@ -50,11 +50,11 @@
 		deleteAppointmentDialogConfirmation: "Удалить это назначение?",
 		deleteAppointmentDialogDeleteButtonLabel: "Удалить",
 		deleteAppointmentDialogCancelButtonLabel: "Отмена",
-        deleteOccurrenceDialogTitle: "Delete Recurring Item",
-        deleteOccurrenceDialogText: "Do you want to delete this occurrence or the entire series?",
-        deleteOccurrenceDialogDeleteButtonLabel: "Delete occurrence",
-        deleteOccurrenceDialogDeleteSeriesLabel: "Delete series",
-        deleteOccurrenceDialogCancelLabel: "Cancel",
+        deleteOccurrenceDialogTitle: "Удалить повторяющийся элемент",
+        deleteOccurrenceDialogText: "Удалить этот экземпляр или всю серию?",
+        deleteOccurrenceDialogDeleteButtonLabel: "Удалить экземпляр",
+        deleteOccurrenceDialogDeleteSeriesLabel: "Удалить серию",
+        deleteOccurrenceDialogCancelLabel: "Отмена",
 		appointmentDialogResourceLabel: "Ресурс",
 		invalidIntervalErrorMessage: "Введенная дата окончания наступает до даты начала.",
 		dialogCloseButtonText: "закрыть",
@@ -65,8 +65,12 @@
 		dateRecurrenceFrequencyWeekly: "Еженедельно",
 		dateRecurrenceFrequencyMonthly: "Ежемесячно",
 		dateRecurrenceFrequencyYearly: "Ежегодно",
-		editOccurrenceDialogTitle: "Edit occurrence",
-		editSeriesDialogTitle: "Edit series"
+		editAppointmentDialogConfirmation: "Редактировать этот экземпляр или всю серию?",
+		editAppointmentDialogOccurrenceButtonLabel: "Редактировать экземпляр",
+		editAppointmentDialogSeriesButtonLabel: "Редактировать серию",
+		editOccurrenceDialogTitle: "Редактировать экземпляр",
+		editSeriesDialogTitle: "Редактировать серию",
+		editSeriesButtonText: "Редактировать повторяющийся элемент"
 	};
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.ru.SchedulerLocale;
 	return $.ig.locale.ru;

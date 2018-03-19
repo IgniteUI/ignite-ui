@@ -24,8 +24,8 @@
 		tag: "es-ES", // DO NOT TRANSLATE
 		agenda: "Agenda",
 		month: "Mes",
-		week: "Week",
-		day: "Day",
+		week: "Semana",
+		day: "Día",
 		next: "Siguiente",
 		previous: "Anterior",
 		dateRange: "Intervalo de fechas",
@@ -50,11 +50,11 @@
 		deleteAppointmentDialogConfirmation: "¿Desea eliminar esta cita?",
 		deleteAppointmentDialogDeleteButtonLabel: "Eliminar",
         deleteAppointmentDialogCancelButtonLabel: "Cancelar",
-        deleteOccurrenceDialogTitle: "Delete Recurring Item",
-        deleteOccurrenceDialogText: "Do you want to delete this occurrence or the entire series?",
-        deleteOccurrenceDialogDeleteButtonLabel: "Delete occurrence",
-        deleteOccurrenceDialogDeleteSeriesLabel: "Delete series",
-        deleteOccurrenceDialogCancelLabel: "Cancel",
+        deleteOccurrenceDialogTitle: "Borrar elemento periódico",
+        deleteOccurrenceDialogText: "¿Desea borrar esta repetición o la serie completa?",
+        deleteOccurrenceDialogDeleteButtonLabel: "Borrar repetición",
+        deleteOccurrenceDialogDeleteSeriesLabel: "Borrar serie",
+        deleteOccurrenceDialogCancelLabel: "Cancelar",
 		appointmentDialogResourceLabel: "Recurso",
 		invalidIntervalErrorMessage: "La fecha de finalización introducida es anterior a la fecha de inicio.",
 		dialogCloseButtonText: "Cerrar",
@@ -65,8 +65,12 @@
 		dateRecurrenceFrequencyWeekly: "Semanalmente",
 		dateRecurrenceFrequencyMonthly: "Mensualmente",
 		dateRecurrenceFrequencyYearly: "Anualmente",
-		editOccurrenceDialogTitle: "Edit occurrence",
-		editSeriesDialogTitle: "Edit series"
+		editAppointmentDialogConfirmation: "¿Desea editar esta repetición o la serie completa?",
+		editAppointmentDialogOccurrenceButtonLabel: "Editar repetición",
+		editAppointmentDialogSeriesButtonLabel: "Editar serie",
+		editOccurrenceDialogTitle: "Editar repetición",
+		editSeriesDialogTitle: "Editar serie",
+		editSeriesButtonText: "Editar elemento periódico"
 	}
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.es.SchedulerLocale;
 	return $.ig.locale.es;
