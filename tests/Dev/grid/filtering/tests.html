@@ -2973,7 +2973,7 @@
 
 			//bug 246730
 			test("Test if filtering dropdowns closes when pressing Space and press TAB before the animation is finished.", function () {
-				var grid = $("<table></table>").attr("id", "grid_246730").appendTo($("#testbed")), animationDuration = 200;
+				var grid = $("<table></table>").attr("id", "grid_246730").appendTo($("#testbed")), animationDuration = 100;
 				grid.igGrid({
 					columns: [
 						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
@@ -2988,6 +2988,7 @@
 				});
 
 				var btn = $("#grid_246730_dd_ProductID_button");
+				btn.focus();
 				btn.trigger({
 					type: 'keydown',
 					keyCode: $.ui.keyCode.SPACE
@@ -2997,6 +2998,7 @@
 					type: 'keydown',
 					keyCode: $.ui.keyCode.TAB
 				});
+				btn.blur();
 				//wait for animation to complete
 				stop();
 				setTimeout(function () {
@@ -3004,7 +3006,7 @@
 					start();
 					ok(!$("#grid_246730_dd_ProductID").is(":visible"), "Drop-down should be closed.");
 					grid.igGrid("destroy");
-				}, animationDuration*2);
+				}, animationDuration*3);
 			});
 
 			//bug 246569

@@ -6258,16 +6258,19 @@
 		},
 		_deactivateButton: function (event) {
 			var target = $(event.target).find("span"), self = this,
-			id = $(event.target).attr("id"), dd;
+			id = $(event.target).attr("id"), ddId, dd, closeOnBlurTO;
 			if (this.options.mode === "advanced" && !this.options.advancedModeEditorsVisible) {
 				target.removeClass(this.css.filterButtonAdvancedActive);
 			} else {
+				ddId = id.substring(0, id.lastIndexOf("_button"));
 				dd = this.grid._rootContainer()
-				.find("#" + id.substring(0, id.lastIndexOf("_button"))).find("ul");
+				.find("#" + ddId).find("ul");
 				dd.data("focussed", false);
+				closeOnBlurTO = this._animating && ddId === this._animatingId ?
+					this.options.filterDropDownAnimationDuration : 0;
 				setTimeout(function () {
 					self._checkCloseDropDown({ target: dd, currentTarget: dd });
-				}, 0);
+				}, closeOnBlurTO);
 				target.removeClass(this.css.filterButtonActive);
 			}
 		},
@@ -6279,7 +6282,7 @@
 				block = this.grid._rootContainer().find("#" + this.grid.container().attr("id") + "_block"),
 				dialog = this._getFilterDialog();
 			/* M.H. 19 Sep 2016 Fix for bug 225655: When renderFilterButton is false clicking on the input element of a boolen column throws an error */
-			if (this._animating && id === this._animatingId && !close) {
+			if (this._animating && id === this._animatingId) {
 				return;
 			}
 			/* L.A. 18 October 2012 - Fixing bug #123537 */
