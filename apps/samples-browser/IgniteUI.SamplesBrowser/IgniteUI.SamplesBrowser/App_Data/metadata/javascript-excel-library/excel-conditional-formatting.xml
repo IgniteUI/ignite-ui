@@ -14,12 +14,12 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Excel の数式</Title>
+    <Title>Excel の条件付き書式設定</Title>
     <Description>
-      この例では、AVERAGE 関数を使用して数値の列に平均値を表示します。Excel ライブラリをブラウザー、あるいは Node.js などの JavaScript ランタイムでも使用できます。
+      このサンプルは Javascript Excel Library を使用して Duplicate、Average、および NonBlanks 条件などの条件付き書式を Excel ワークシートに複数適用し、ワークブックを Excel ファイルに保存します。
     </Description>
     <ShortDescription>
-      このサンプルでは、Infragistics Ignite UI JavaScript Excel ライブラリを使用してカスタム数式を持つ Excel ワークシートを作成する方法を紹介します。
+      このサンプルは Javascript Excel Library で条件付き書式設定関数の使用を紹介します。
     </ShortDescription>
     <HelpTopics>
       <HelpTopic Title="JavaScript Excel ライブラリの概要" TopicName="javascript-excel-library-overview"/>
