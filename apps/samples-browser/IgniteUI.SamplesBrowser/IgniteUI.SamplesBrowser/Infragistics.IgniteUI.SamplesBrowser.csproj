@@ -397,6 +397,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\html-editor\highlight-code.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-conditional-formatting.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-sorting.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-import-data.xml" />
     <Content Include="App_Data\metadata\layout-manager\grid-layout-custom-size.xml" />
@@ -729,6 +730,7 @@
     <Content Include="HtmlSamples\hierarchical-grid\selection-rowselectors.html" />
     <Content Include="HtmlSamples\hierarchical-grid\typescript.html" />
     <Content Include="HtmlSamples\hierarchical-grid\unbound-column.html" />
+    <Content Include="HtmlSamples\javascript-excel-library\excel-conditional-formatting.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-worksheet-sorting.html" />
     <Content Include="HtmlSamples\layout-manager\grid-layout-custom-size.html" />
     <Content Include="HtmlSamples\map\geo-proportional-series.html" />

@@ -129,6 +129,7 @@
   <IconImage></IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <Sample>excel-conditional-formatting</Sample>
     <Sample>excel-formatting</Sample>
     <Sample>excel-formulas</Sample>
     <Sample>excel-import-data</Sample>
