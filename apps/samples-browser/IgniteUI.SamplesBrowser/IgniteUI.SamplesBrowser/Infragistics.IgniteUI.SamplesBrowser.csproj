@@ -363,6 +363,7 @@
     <Content Include="App_Data\metadata\editors\text-editor.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\editors\time-picker.xml" />
     <Content Include="App_Data\metadata\editors\with-igeditors.xml" />
     <Content Include="App_Data\metadata\file-upload\angular.xml">
       <SubType>Designer</SubType>
@@ -703,6 +704,7 @@
     <TypeScriptCompile Include="TypeScriptSamples\grid\typescript.ts">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </TypeScriptCompile>
+    <Content Include="HtmlSamples\editors\time-picker.html" />
     <Content Include="HtmlSamples\editors\with-igeditors.html" />
     <Content Include="HtmlSamples\file-upload\angular.html" />
     <Content Include="HtmlSamples\file-upload\typescript.html" />
