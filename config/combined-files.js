@@ -28,7 +28,6 @@ function coreBundle(rootPath, locale, trial) {
         `${rootPath}/js/i18n/infragistics-${locale}.js`,
         `${rootPath}/js/modules/infragistics.util.js`,
         `${rootPath}/js/modules/infragistics.util.jquery.js`,
-        `${rootPath}/js/modules/infragistics.util.jquerydeferred.js`,
         `${rootPath}/js/modules/infragistics.datasource.js`,
         `${rootPath}/js/modules/infragistics.templating.js`,
         `${rootPath}/js/modules/infragistics.ui.widget.js`,
