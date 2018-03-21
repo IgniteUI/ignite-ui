@@ -3959,12 +3959,8 @@
 			cond = colSetting.condition;
 			$editor = $("<span />")
 				.attr("data-filter-editor", true);
-				/*.css("float", 'left').css("width", '5px'); */
-			if (this.options.filterButtonLocation === "left") {
-				$editor.appendTo(parent);
-			} else {
-				$editor.prependTo(parent);
-			}
+			/*.css("float", 'left').css("width", '5px'); */
+			$editor.appendTo(parent);
 			if (colType === "bool" || colType === "boolean") {
 				isReadOnly = true;
 			}
@@ -4002,12 +3998,9 @@
 				rendered: function (e, args) {
 					var edtr = args.owner, $edtrCont = edtr.editorContainer(),
 						$indCont = parent.find(".ui-iggrid-indicatorcontainer");
-					if (self.options.filterButtonLocation === "left") {
-						$indCont.prependTo($edtrCont);
-						/* M.H. 14 Sep 2015 Fix for bug 206389: When the input of the editor is disabled the filter button is not tapable */
-						/* the issue is caused by the DOM architecture of editors. Indicator container overflows disabled input - on touch device event is first triggered on disabled input */
-					} else {
-						$indCont.appendTo($edtrCont);
+					$indCont.prependTo($edtrCont);
+					if (self.options.filterButtonLocation === "right") {
+						$edtrCont.addClass("ui-iggrid-filterbuttonright");
 					}
 					if (!self.options.renderFilterButton) {
 						args.owner.element.on({
