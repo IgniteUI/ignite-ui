@@ -2471,6 +2471,8 @@
 			"filterButtonAdvanced": "ui-iggrid-filterbutton ui-iggrid-filterbuttonadvanced ui-icon ui-icon-search", // icon similar to Excel's filtering
 			/* Classes applied to the advanced filtering button when it is rendered on the right */
 			"filterButtonAdvancedRight": "ui-iggrid-filterbuttonright ui-iggrid-filterbuttonadvanced ui-icon ui-icon-search",
+			/* Class applied to the simple filtering editor container when the button is rendered on the right */
+			"filterButtonSimpleRight": "ui-iggrid-filterbuttonright",
 			/* Classes applied to the filter button when it is hovered */
 			"filterButtonHover": "ui-iggrid-filterbuttonhover ui-state-hover",
 			/* Classes applied to the filter button when it is selected */
@@ -4000,7 +4002,7 @@
 						$indCont = parent.find(".ui-iggrid-indicatorcontainer");
 					$indCont.prependTo($edtrCont);
 					if (self.options.filterButtonLocation === "right") {
-						$edtrCont.addClass("ui-iggrid-filterbuttonright");
+						$edtrCont.addClass(self.css.filterButtonSimpleRight);
 					}
 					if (!self.options.renderFilterButton) {
 						args.owner.element.on({
