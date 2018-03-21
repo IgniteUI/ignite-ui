@@ -6223,7 +6223,7 @@
 				this._scrollContainer().bind({
 					scroll: function (event) {
 						grid._onVirtualVerticalScroll(event);
-							/* bugs #70681  and bug #72116 */
+						/* bugs #70681  and bug #72116 */
 						grid._virtualScrollMouseDown = false;
 					},
 					mousedown: function () {
@@ -12824,7 +12824,8 @@
 		of rows which are used by the virtualization */
 		_determineVirtualRowCount: function () {
 			var div, rowNumber = 10, ds, rows = "", html, i, height, rrFunc,
-				avgRowHeight, displayContainerHeight, rowsPerPage, result, $colgroup;
+				avgRowHeight, displayContainerHeight, rowsPerPage, pageMultiplier,
+				result, $colgroup;
 			this._fireInternalEvent("_virtRowCountDetermining");
 			ds = this._getDataView();
 			if (rowNumber > ds.length) {
@@ -12864,13 +12865,23 @@
 			avgRowHeight = height / rowNumber;
 			displayContainerHeight = this._getDisplayContainerHeight();
 			rowsPerPage = displayContainerHeight / avgRowHeight;
-			result = Math.ceil(rowsPerPage * 3);
+			pageMultiplier = this._getPageMultiplier(this.options.columns.length);
+			result = Math.ceil(rowsPerPage * pageMultiplier);
 			div.remove();
 			this._fireInternalEvent("_virtRowCountDetermined", result);
 			return result;
 		},
 		_getTotalRowCount: function () {
 			return this._getDataView().length;
+		},
+		_getPageMultiplier: function (colsCount) {
+			/**
+			 *  We want for 10 cols or less to have 5 as mutiplier and for 100 or more 2 multiplier.
+			 *  We chose 2 as minimum because then you will still have what to scroll and it won't load new chunk right away when scrolling with arrows for example
+			 *  Linear function as result:  -0.03 * x + 5 = y; for range of (10, 5) to (100, 2)
+			 */
+			var clampCount = Math.max(10, Math.min(100, colsCount));
+			return (-0.03 * clampCount + 5);
 		},
 		/* continuous virtualization: called when grid tries to render its rows for first time */
 		_renderVirtualRecordsContinuous: function () {

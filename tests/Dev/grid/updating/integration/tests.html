@@ -478,12 +478,12 @@
 			//update row
 			$("#grid_232373").igGridUpdating("updateRow", 2, { Name: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis commodi, unde aut, facere tempora quibusdam ratione officia itaque! Quidem ex cupiditate modi ducimus obcaecati voluptatibus cumque, praesentium illo veritatis laudantium. Ducimus eum, mollitia sit laborum neque quia quod. Explicabo animi itaque optio dolore deleniti nobis, vel ab, pariatur accusantium iste nemo voluptatem nam a eveniet odio. Dicta incidunt alias odit dolor, consequatur expedita recusandae aut eveniet accusantium doloremque possimus maxime vero necessitatibus aspernatur in voluptas esse ullam totam rerum harum est repellendus iusto? Veniam porro dolorum deleniti at necessitatibus? Ex quis assumenda delectus corporis quod perspiciatis praesentium reiciendis, repudiandae incidunt." });
 			ok($("#grid_232373_scrollContainer > div").height() > h, "When updating value the container height shoudl be recalculated.");
-			ok($("#grid_232373_scrollContainer > div").height() > $("#grid_232373 > tbody").height(), "Scrollbar height should be larger than content height.");
+			ok($("#grid_232373_scrollContainer > div").height() > h, "Scrollbar height should be larger than old height.");
 
 			$("#grid_232373").igGridUpdating("setCellValue", 2, "Name", "1");
 
 			equal($("#grid_232373_scrollContainer > div").height(), h, "When updating value the container height shoudl be recalculated.");
-			equal($("#grid_232373_scrollContainer > div").height(), $("#grid_232373 > tbody").height(), "Scrollbar height should be equal to content height.");
+			equal($("#grid_232373_scrollContainer > div").height(), h, "Scrollbar height should be equal to old height.");
 
 		});
 
