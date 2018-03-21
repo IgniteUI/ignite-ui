@@ -6,7 +6,7 @@
   "dependencies": {
     "@infragistics/ignite-ui-xplatform": {
       "version": "18.1.0-dev.763",
-      "resolved": "http://proget.infragistics.local:81/npm/IgniteUI/@infragistics/ignite-ui-xplatform/-/ignite-ui-xplatform-18.1.0-dev.695.tgz",
+      "resolved": "http://proget.infragistics.local:81/npm/IgniteUI/@infragistics/ignite-ui-xplatform/-/ignite-ui-xplatform-18.1.0-dev.763.tgz",
       "integrity": "sha1-Tn6yQq2Oju2ta3RdrJd6SKbegzE=",
       "requires": {
         "jquery": "1.12.4",
