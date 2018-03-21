@@ -9173,6 +9173,10 @@
 				jsrnd = String(this.options.templatingEngine).toLowerCase() === "jsrender",
 				displayCont,
 				scrollTop = this._getIgScrollPositionTop();
+
+			if (!this._initialized && this.options.autoGenerateColumns === true) {
+				this._generateColumns();
+			}
 			/* M.H. 1 Oct 2012 Fix for bug #123198 */
 			/* M.H. 6 Nov 2012 Fix for bug #120553 */
 			if ((this.requiresDataBinding === true ||
@@ -9269,7 +9273,6 @@
 			if (!this._initialized) {
 				// auto generate the columns collection, if options.autogenerateColumns is true
 				if (this.options.autoGenerateColumns === true) {
-					this._generateColumns();
 					/* M.H. 3 Sep 2013 Fix for bug #146575: Horizontal bar is missing
 					when autoGenerateColumns = true and columnVirtualization = true */
 					if ((this.options.virtualization === true || this.options.columnVirtualization === true) &&
