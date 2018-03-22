@@ -117,7 +117,7 @@
 		<Sample>aspnet-mvc</Sample>
 		<Sample>view-configuration</Sample>
 		<Sample>loading-data</Sample>
-		<Sample>conditional-formats</Sample>
+		<Sample>spreadsheet-conditional-formats</Sample>
 		<Sample>create-view-save</Sample>
 		<Sample>spreadsheet-worksheet-sorting</Sample>
 		<Sample>filter-dialog-configurations</Sample>		
