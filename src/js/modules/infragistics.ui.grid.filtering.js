@@ -2471,6 +2471,8 @@
 			"filterButtonAdvanced": "ui-iggrid-filterbutton ui-iggrid-filterbuttonadvanced ui-icon ui-icon-search", // icon similar to Excel's filtering
 			/* Classes applied to the advanced filtering button when it is rendered on the right */
 			"filterButtonAdvancedRight": "ui-iggrid-filterbuttonright ui-iggrid-filterbuttonadvanced ui-icon ui-icon-search",
+			/* Class applied to the simple filtering editor container when the button is rendered on the right */
+			"filterButtonSimpleRight": "ui-iggrid-filterbuttonright",
 			/* Classes applied to the filter button when it is hovered */
 			"filterButtonHover": "ui-iggrid-filterbuttonhover ui-state-hover",
 			/* Classes applied to the filter button when it is selected */
@@ -3960,12 +3962,8 @@
 			cond = colSetting.condition;
 			$editor = $("<span />")
 				.attr("data-filter-editor", true);
-				/*.css("float", 'left').css("width", '5px'); */
-			if (this.options.filterButtonLocation === "left") {
-				$editor.appendTo(parent);
-			} else {
-				$editor.prependTo(parent);
-			}
+			/*.css("float", 'left').css("width", '5px'); */
+			$editor.appendTo(parent);
 			if (colType === "bool" || colType === "boolean") {
 				isReadOnly = true;
 			}
@@ -4003,12 +4001,9 @@
 				rendered: function (e, args) {
 					var edtr = args.owner, $edtrCont = edtr.editorContainer(),
 						$indCont = parent.find(".ui-iggrid-indicatorcontainer");
-					if (self.options.filterButtonLocation === "left") {
-						$indCont.prependTo($edtrCont);
-						/* M.H. 14 Sep 2015 Fix for bug 206389: When the input of the editor is disabled the filter button is not tapable */
-						/* the issue is caused by the DOM architecture of editors. Indicator container overflows disabled input - on touch device event is first triggered on disabled input */
-					} else {
-						$indCont.appendTo($edtrCont);
+					$indCont.prependTo($edtrCont);
+					if (self.options.filterButtonLocation === "right") {
+						$edtrCont.addClass(self.css.filterButtonSimpleRight);
 					}
 					if (!self.options.renderFilterButton) {
 						args.owner.element.on({
