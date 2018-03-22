@@ -269,6 +269,165 @@ namespace Infragistics.Web.Mvc
             this.Model.YAxisMaximumValue = value;
             return this;
         }
+
+        public CategoryChart<T> Brushes(List<string> brushes)
+        {
+            Model.Brushes = brushes;
+            return this;
+        }
+
+        /// <summary>
+        /// the chart brushes
+        /// </summary>
+        public CategoryChart<T> Brushes(Action<List<Brush>> action)
+        {
+            List<Brush> brushes = new List<Brush>();
+            action(brushes);
+            List<string> toSet = new List<string>();
+            foreach (var brush in brushes)
+            {
+                toSet.Add(brush.Model.ToJson());
+            }
+            Model.Brushes = toSet;
+            return this;
+        }
+        public CategoryChart<T> Outlines(List<string> outlines)
+        {
+            Model.Outlines = outlines;
+            return this;
+        }
+
+        /// <summary>
+        /// the chart outlines
+        /// </summary>
+        public CategoryChart<T> Outlines(Action<List<Brush>> action)
+        {
+            List<Brush> brushes = new List<Brush>();
+            action(brushes);
+            List<string> toSet = new List<string>();
+            foreach (var brush in brushes)
+            {
+                toSet.Add(brush.Model.ToJson());
+            }
+            Model.Outlines = toSet;
+            return this;
+        }
+        public CategoryChart<T> MarkerBrushes(List<string> markerBrushes)
+        {
+            Model.MarkerBrushes = markerBrushes;
+            return this;
+        }
+
+        /// <summary>
+        /// the chart marker brushes
+        /// </summary>
+        public CategoryChart<T> MarkerBrushes(Action<List<Brush>> action)
+        {
+            List<Brush> brushes = new List<Brush>();
+            action(brushes);
+            List<string> toSet = new List<string>();
+            foreach (var brush in brushes)
+            {
+                toSet.Add(brush.Model.ToJson());
+            }
+            Model.MarkerBrushes = toSet;
+            return this;
+        }
+        public CategoryChart<T> MarkerOutlines(List<string> markerOutlines)
+        {
+            Model.MarkerOutlines = markerOutlines;
+            return this;
+        }
+
+        /// <summary>
+        /// the chart marker outlines
+        /// </summary>
+        public CategoryChart<T> MarkerOutlines(Action<List<Brush>> action)
+        {
+            List<Brush> brushes = new List<Brush>();
+            action(brushes);
+            List<string> toSet = new List<string>();
+            foreach (var brush in brushes)
+            {
+                toSet.Add(brush.Model.ToJson());
+            }
+            Model.MarkerOutlines = toSet;
+            return this;
+        }
+
+        public CategoryChart<T> MarkerTypes(List<MarkerType> markerTypes)
+        {
+            Model.MarkerTypes = markerTypes;
+            return this;
+        }
+        public CategoryChart<T> NegativeBrushes(List<string> NegativeBrushes)
+        {
+            Model.NegativeBrushes = NegativeBrushes;
+            return this;
+        }
+
+        /// <summary>
+        /// the chart Negative brushes
+        /// </summary>
+        public CategoryChart<T> NegativeBrushes(Action<List<Brush>> action)
+        {
+            List<Brush> brushes = new List<Brush>();
+            action(brushes);
+            List<string> toSet = new List<string>();
+            foreach (var brush in brushes)
+            {
+                toSet.Add(brush.Model.ToJson());
+            }
+            Model.NegativeBrushes = toSet;
+            return this;
+        }
+        public CategoryChart<T> NegativeOutlines(List<string> NegativeOutlines)
+        {
+            Model.NegativeOutlines = NegativeOutlines;
+            return this;
+        }
+
+        /// <summary>
+        /// the chart Negative outlines
+        /// </summary>
+        public CategoryChart<T> NegativeOutlines(Action<List<Brush>> action)
+        {
+            List<Brush> brushes = new List<Brush>();
+            action(brushes);
+            List<string> toSet = new List<string>();
+            foreach (var brush in brushes)
+            {
+                toSet.Add(brush.Model.ToJson());
+            }
+            Model.NegativeOutlines = toSet;
+            return this;
+        }
+        public CategoryChart<T> TooltipTemplate(string value)
+        {
+            Model.TooltipTemplate = value;
+            return this;
+        }
+        public CategoryChart<T> TrendLineBrushes(List<string> TrendLineBrushes)
+        {
+            Model.TrendLineBrushes = TrendLineBrushes;
+            return this;
+        }
+
+        /// <summary>
+        /// the chart TrendLine brushes
+        /// </summary>
+        public CategoryChart<T> TrendLineBrushes(Action<List<Brush>> action)
+        {
+            List<Brush> brushes = new List<Brush>();
+            action(brushes);
+            List<string> toSet = new List<string>();
+            foreach (var brush in brushes)
+            {
+                toSet.Add(brush.Model.ToJson());
+            }
+            Model.TrendLineBrushes = toSet;
+            return this;
+        }
         #endregion
         /*
 		#region Setters: ClientEvents

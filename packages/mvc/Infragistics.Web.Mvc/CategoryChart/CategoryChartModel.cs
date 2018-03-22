@@ -85,6 +85,52 @@ namespace Infragistics.Web.Mvc
             get { return this.GetDouble("yAxisMaximumValue"); }
             set { this.SetDouble("yAxisMaximumValue", value); }
         }
+        public List<string> Brushes
+        {
+            get { return GetIEnumerable<List<string>>("brushes"); }
+            set { SetIEnumerable<List<string>>("brushes", value); }
+        }
+        public List<string> Outlines
+        {
+            get { return GetIEnumerable<List<string>>("outlines"); }
+            set { SetIEnumerable<List<string>>("outlines", value); }
+        }
+        public List<string> MarkerBrushes
+        {
+            get { return GetIEnumerable<List<string>>("markerBrushes"); }
+            set { SetIEnumerable<List<string>>("markerBrushes", value); }
+        }
+        public List<string> MarkerOutlines
+        {
+            get { return GetIEnumerable<List<string>>("markerOutlines"); }
+            set { SetIEnumerable<List<string>>("markerOutlines", value); }
+        }
+        public List<MarkerType> MarkerTypes
+        {
+            get { return new List<MarkerType>(from markerTypeString in GetIEnumerable<List<string>>("markerTypes") select (MarkerType)Enum.Parse(typeof(MarkerType), markerTypeString, true)); }
+            set { SetIEnumerable<List<string>>("markerTypes", new List<string>(from markerType in value select Camelize(markerType.ToString()))); }
+        }
+        public List<string> NegativeBrushes
+        {
+            get { return GetIEnumerable<List<string>>("negativeBrushes"); }
+            set { SetIEnumerable<List<string>>("negativeBrushes", value); }
+        }
+        public List<string> NegativeOutlines
+        {
+            get { return GetIEnumerable<List<string>>("negativeOutlines"); }
+            set { SetIEnumerable<List<string>>("negativeOutlines", value); }
+        }
+
+        public string TooltipTemplate
+        {
+            get { return GetJSLiteral("tooltipTemplate"); }
+            set { SetJSLiteral("tooltipTemplate", value); }
+        }
+        public List<string> TrendLineBrushes
+        {
+            get { return GetIEnumerable<List<string>>("trendLineBrushes"); }
+            set { SetIEnumerable<List<string>>("trendLineBrushes", value); }
+        }
         #endregion
 
     }
