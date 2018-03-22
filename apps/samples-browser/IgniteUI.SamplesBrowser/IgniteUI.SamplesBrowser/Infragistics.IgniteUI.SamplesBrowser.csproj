@@ -453,6 +453,7 @@
     <Content Include="App_Data\metadata\spline-charts\spline-area.xml" />
     <Content Include="App_Data\metadata\spline-charts\spline.xml" />
     <Content Include="App_Data\metadata\spreadsheet\aspnet-mvc.xml" />
+    <Content Include="App_Data\metadata\spreadsheet\filter-dialog-configurations.xml" />
     <Content Include="App_Data\metadata\spreadsheet\spreadsheet-worksheet-sorting.xml" />
     <Content Include="App_Data\metadata\spreadsheet\conditional-formats.xml" />
     <Content Include="App_Data\metadata\stacked-charts\stacked-spline-area-100.xml" />
@@ -811,6 +812,7 @@
     <Content Include="HtmlSamples\spreadsheet\basic-usage.html" />
     <Content Include="HtmlSamples\spreadsheet\conditional-format.html" />
     <Content Include="HtmlSamples\spreadsheet\create-view-save.html" />
+    <Content Include="HtmlSamples\spreadsheet\filter-dialog-configurations.html" />
     <Content Include="HtmlSamples\spreadsheet\loading-data.html" />
     <Content Include="HtmlSamples\spreadsheet\spreadsheet-worksheet-sorting.html" />
     <Content Include="HtmlSamples\spreadsheet\view-configuration.html" />
