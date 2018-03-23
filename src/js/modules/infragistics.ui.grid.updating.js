@@ -2782,6 +2782,9 @@
 				this._hideValidatorMessages();
 			}
 		},
+		_columnResized: function () {
+			this._stopEditing();
+		},
 		/* event handlers on tds that should start editing */
 		_mouseDown: function (evt) {
 			var target = $(evt.target).closest("td"),
@@ -6338,7 +6341,6 @@
 		_unbindAllEvents: function () {
 			this.grid.element.off({
 				"iggriduidirty.updating": this._gridHandlers.stopEditing,
-				"iggridresizingcolumnresizing.updating": this._gridHandlers.stopEditing,
 				"ighierarchicalgridrowexpanded.updating": this._gridHandlers.stopEditing,
 				/* should attach container events when the grid is rendered */
 				"iggridrendered.updating": this._gridHandlers.gridRendered,
@@ -6372,7 +6374,6 @@
 			this.grid.element.on({
 				/* should stop editing on these events */
 				"iggriduidirty.updating": this._gridHandlers.stopEditing,
-				"iggridresizingcolumnresizing.updating": this._gridHandlers.stopEditing,
 				"ighierarchicalgridrowexpanded.updating": this._gridHandlers.stopEditing,
 				/* should check for data dirty and PK existence on this event */
 				"iggriddatarendering.updating": this._gridHandlers.gridDataRendering,
