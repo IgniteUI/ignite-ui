@@ -452,8 +452,9 @@
     <Content Include="App_Data\metadata\spline-charts\spline-area.xml" />
     <Content Include="App_Data\metadata\spline-charts\spline.xml" />
     <Content Include="App_Data\metadata\spreadsheet\aspnet-mvc.xml" />
+    <Content Include="App_Data\metadata\spreadsheet\filter-dialog-configurations.xml" />
     <Content Include="App_Data\metadata\spreadsheet\spreadsheet-worksheet-sorting.xml" />
-    <Content Include="App_Data\metadata\spreadsheet\conditional-formats.xml" />
+    <Content Include="App_Data\metadata\spreadsheet\spreadsheet-conditional-formats.xml" />
     <Content Include="App_Data\metadata\stacked-charts\stacked-spline-area-100.xml" />
     <Content Include="App_Data\metadata\stacked-charts\stacked-spline-100.xml" />
     <Content Include="App_Data\metadata\stacked-charts\stacked-line-100.xml" />
@@ -808,8 +809,9 @@
     <Content Include="HtmlSamples\split-button\change-shapes.html" />
     <Content Include="HtmlSamples\split-button\typescript.html" />
     <Content Include="HtmlSamples\spreadsheet\basic-usage.html" />
-    <Content Include="HtmlSamples\spreadsheet\conditional-format.html" />
+    <Content Include="HtmlSamples\spreadsheet\spreadsheet-conditional-formats.html" />
     <Content Include="HtmlSamples\spreadsheet\create-view-save.html" />
+    <Content Include="HtmlSamples\spreadsheet\filter-dialog-configurations.html" />
     <Content Include="HtmlSamples\spreadsheet\loading-data.html" />
     <Content Include="HtmlSamples\spreadsheet\spreadsheet-worksheet-sorting.html" />
     <Content Include="HtmlSamples\spreadsheet\view-configuration.html" />
@@ -859,6 +861,7 @@
     <Content Include="images\marketing\app-samples\igfinance-sample.png" />
     <Content Include="images\marketing\app-samples\marketingdashboard-sample.png" />
     <Content Include="images\marketing\app-samples\project-management-dashboard-sample.png" />
+    <Content Include="images\samples\client-side-excel-library\excel-conditional-formatting-sample-image.PNG" />
     <Content Include="images\samples\client-side-excel-library\excel-formatting.PNG" />
     <Content Include="images\samples\client-side-excel-library\excel-formatting-ja.png" />
     <Content Include="images\samples\client-side-excel-library\excel-formulas.PNG" />
