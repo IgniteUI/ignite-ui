@@ -137,15 +137,19 @@ namespace Infragistics.Web.Mvc
 		/// <summary>
 		/// The igRating is used
 		/// </summary>
-		Rating = 11
-	}
-	#endregion
+		Rating = 11,
+	    /// <summary>
+	    /// The igTimePicker is used
+	    /// </summary>
+	    TimePicker = 12
+    }
+    #endregion
 
-	#region GridEditMode
-	/// <summary>
-	/// Edit mode of grid
-	/// </summary>
-	public enum GridEditMode
+    #region GridEditMode
+    /// <summary>
+    /// Edit mode of grid
+    /// </summary>
+    public enum GridEditMode
 	{
 		/// <summary>
 		/// Editors for all cells in a row are displayed
@@ -645,8 +649,12 @@ namespace Infragistics.Web.Mvc
 		After,
 		ThisYear,
 		LastYear,
-		NextYear
-	}
+		NextYear,
+	    At,
+        NotAt,
+	    AtOrBefore,
+	    AtOrAfter
+    }
 	#endregion
 
 	#region FilterLogic
