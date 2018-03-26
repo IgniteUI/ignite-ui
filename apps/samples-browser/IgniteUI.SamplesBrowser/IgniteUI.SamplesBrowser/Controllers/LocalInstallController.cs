@@ -279,7 +279,8 @@ namespace IgniteUI.SamplesBrowser.Controllers
 					.Replace(rootSrc, "src=\"./../")
 					.Replace(path, "/Resources")
 					.Replace(appRoot, "/")
-					.Replace("./..//www.infragistics.com", "http://www.infragistics.com");
+					.Replace("./..//www.infragistics.com", "http://www.infragistics.com")
+					.Replace("SampleContentURL: '/aspnet/Home/Sample'", "SampleContentURL: './../"+controlPathID + "/" + samplePathID + ".html'");
 				string dirPath = Path.Combine(outDir, controlPathID);
 				if (!Directory.Exists(dirPath))
 					Directory.CreateDirectory(dirPath);
