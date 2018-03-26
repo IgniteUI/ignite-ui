@@ -170,7 +170,8 @@ namespace IgniteUI.SamplesBrowser.Controllers
 				.Replace("src=\"./../igniteui/", "src=\"./igniteui/")
 				.Replace(path, "/Resources")
 				.Replace(appRoot, "/")
-				.Replace(".//www.infragistics.com", "http://www.infragistics.com");
+				.Replace(".//www.infragistics.com", "http://www.infragistics.com")
+				.Replace("./bootstrap-theme-generator", "https://www.igniteui.com/bootstrap-theme-generator");
 			string gettingStartedFileName = Path.Combine(outDir, "getting-started.html");
 			parser.ChangeNavLinks(gettingStarted, gettingStartedFileName);
 
@@ -280,6 +281,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 					.Replace(path, "/Resources")
 					.Replace(appRoot, "/")
 					.Replace("./..//www.infragistics.com", "http://www.infragistics.com")
+					.Replace("./../bootstrap-theme-generator", "https://www.igniteui.com/bootstrap-theme-generator")
 					.Replace("SampleContentURL: '/aspnet/Home/Sample'", "SampleContentURL: './../"+controlPathID + "/" + samplePathID + ".html'");
 				string dirPath = Path.Combine(outDir, controlPathID);
 				if (!Directory.Exists(dirPath))
