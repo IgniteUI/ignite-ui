@@ -734,6 +734,7 @@
     <Content Include="HtmlSamples\hierarchical-grid\typescript.html" />
     <Content Include="HtmlSamples\hierarchical-grid\unbound-column.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-conditional-formatting.html" />
+    <Content Include="HtmlSamples\javascript-excel-library\excel-worksheet-filtering.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-worksheet-sorting.html" />
     <Content Include="HtmlSamples\layout-manager\grid-layout-custom-size.html" />
     <Content Include="HtmlSamples\map\geo-proportional-series.html" />
@@ -2389,11 +2390,11 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>False</UseIIS>
+          <UseIIS>True</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>35932</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>https://localhost:44306/</IISUrl>
+          <IISUrl>http://localhost:35932</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
