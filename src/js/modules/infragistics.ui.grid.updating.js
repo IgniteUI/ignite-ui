@@ -2782,7 +2782,7 @@
 				this._hideValidatorMessages();
 			}
 		},
-		_columnResized: function () {
+		_internalColumnResized: function () {
 			this._stopEditing();
 		},
 		/* event handlers on tds that should start editing */
