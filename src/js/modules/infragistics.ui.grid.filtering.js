@@ -4390,11 +4390,12 @@
 			}
 
 			if (colType === "time") {
-				/* TODO bvk: replace this code with css if time picker with spin buttons is the current editor.
+				/* TODO: replace this code with css if time picker with spin buttons is the current editor.
 					Currently the grid is shrinking the width of the editor div to free some space for the dropdown/clear button using the following css class:
 					.ui-iggrid-filtercell .ui-igedit-button-common ~ .ui-igeditor-input-container
 					The timepicker widget has two buttons and the space for the editor input is not enough.
 					Shrink the editor a little bit more so it fits alongside the two buttons.
+					Same thing could happen with the other editors too as now the user could control which buttons to be shown in any given editor.
 				*/
 				var editorWidth = $editor.width();
 				editorContainer.find("div.ui-igeditor-input-container").first().width(editorWidth - 25);
