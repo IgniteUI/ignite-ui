@@ -13,15 +13,11 @@
        </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Excel </Title>
-    <Description>
-      
-    </Description>
-    <ShortDescription>
-     
-    </ShortDescription>
+    <Title>Excel ワークシートのフィルタリング</Title>
+    <Description>このサンプルは、カスタム条件が適用された Excel Engine のワークシート レベル フィルタリングを紹介します。</Description>
+    <ShortDescription>このサンプルは、カスタム条件が適用された Excel Engine のワークシート レベル フィルタリングを紹介します。</ShortDescription>
     <HelpTopics>
-      <HelpTopic Title="JavaScript Excel " TopicName="JavaScript-Excel-Library-Worksheet-Level-Filtering"/>
+      <HelpTopic Title="JavaScript Excel ワークシートのフィルタリング" TopicName="JavaScript-Excel-Library-Worksheet-Level-Filtering"/>
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
