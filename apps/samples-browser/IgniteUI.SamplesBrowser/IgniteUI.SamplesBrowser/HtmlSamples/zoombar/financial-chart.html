@@ -45,7 +45,7 @@
 </head>
 <body>
 	<div id="chartOverview"></div>
-	<div id="zoom"></div>
+	<div id="zoomOverview"></div>
 	<div id="buttonset" class="buttonset">
 		<input type="radio" id="day" name="radio" /><label for="day">$$(Zoombar_Custom_Button_Day)</label>
 		<input type="radio" id="week" name="radio" /><label for="week">$$(Zoombar_Custom_Button_Week)</label>
@@ -59,7 +59,7 @@
 	<script type="text/javascript">
         $(document).ready(function () {
 		    var chartOverview = $("#chartOverview"),
-				zoombarOverview = $("#zoom"),
+				zoombarOverview = $("#zoomOverview"),
 				popoverTimeout = 0,
 				popoverLeft,
 				popoverRight,
@@ -151,7 +151,7 @@
 				    }
 				}
 			});
-			$("#zoom").igZoombar({
+			$("#zoomOverview").igZoombar({
 			    target: "#chartOverview",
 				zoomWindowMinWidth: 1.2,
 				windowResized: function (evt, ui) {
@@ -234,8 +234,8 @@
 					label = label.parentNode;
 				onClick(label.htmlFor, label);
 			});
-			popoverLeft = $("#zoom_zoombar_mask_left_handle");
-			popoverRight = $("#zoom_zoombar_mask_right_handle");
+			popoverLeft = $("#zoomOverview_zoombar_mask_left_handle");
+			popoverRight = $("#zoomOverview_zoombar_mask_right_handle");
 			popoverLeft.igPopover({
 				direction: "top",
 				showOn: "focus"
