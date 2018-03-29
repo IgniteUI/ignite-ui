@@ -4351,6 +4351,15 @@
 				});
 			}
 
+			if (colType === "bool" || colType === "boolean") {
+				/* In case of bool column the editor show allow null values */
+				editorOptions = $.extend({},
+					editorOptions, {
+						isLimitedToListValues: false,
+						allowNullValue: true
+					});
+			}
+
 			editorContainer = provider.createEditor(
 				editorCallbacks,
 				colKey,

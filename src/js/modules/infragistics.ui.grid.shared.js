@@ -1069,7 +1069,11 @@
 					this.options.listItems = [ "true", "false" ];
 					this.options.dropDownAttachToBody = true;
 					this.options.button = "dropdown";
-					this.options.isLimitedToListValues = true;
+					this.options.isLimitedToListValues =
+						this.options.isLimitedToListValues !== undefined &&
+						this.options.isLimitedToListValues !== null ?
+							this.options.isLimitedToListValues :
+							true;
 					this.options.dropDownAttachedToBody = true;
 					/* this.options.readOnly = true; */
 					element = element || $("<span />");
@@ -1094,14 +1098,21 @@
 			return false;
 		},
 		getValue: function () {
+			var editorValue = this.editor.value();
 			if (this.renderFormat === "checkbox") {
-				return this.editor.value();
+				return editorValue;
 			}
-			return this.editor.value() === "true";
+			if (this.options.allowNullValue && !this.options.isLimitedToListValues &&
+				editorValue === null) {
+				return null;
+			}
+			return editorValue && editorValue.toLowerCase() === "true";
 		},
 		setValue: function (val) {
 			if (this.renderFormat === "checkbox") {
 				this.editor.value(val !== null ? val : false);
+			} else if (this.options.allowNullValue && !this.options.isLimitedToListValues) {
+				this.editor.value(val !== null ? String(val) : null);
 			} else {
 				this.editor.value(val !== null ? String(val) : "false");
 			}
