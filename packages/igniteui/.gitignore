@@ -192,6 +192,7 @@ ClientBin/
 *.pfx
 *.publishsettings
 node_modules/
+output/
 orleans.codegen.cs
 package-lock.json
 npm-shrinkwrap.json
