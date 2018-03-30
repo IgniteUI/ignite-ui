@@ -2290,8 +2290,8 @@
 				this.grid._synchronizeHScroll();
 			} else if (direction === "right") {
 				if (fullLeft + child.outerWidth() > parentOffset.left + parent.outerWidth()) {
-					parent[ 0 ].scrollLeft = parent[ 0 ].scrollLeft + fullLeft -
-						(parentOffset.left + parent.outerWidth()) + child.outerWidth();
+					/* V.P. Fix for bug #247302: Selected cell is scrolled out in nagivating by keyboard */
+					parent[ 0 ].scrollLeft = fullLeft - (parentOffset.left + parent.outerWidth()) + child.outerWidth();
 					this.grid._synchronizeHScroll();
 				}
 			} else {
