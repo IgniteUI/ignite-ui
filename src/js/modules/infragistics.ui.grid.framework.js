@@ -12004,11 +12004,7 @@
 				return val;
 			}
 			if ((col.dataType === "date" || col.dataType === "time") && !val.getTime) {
-				if (col.dataType === "date") {
-					i = val.indexOf ? val.indexOf("ate(") : -1;
-				} else {
-					i = val.indexOf ? val.indexOf("ime(") : -1;
-				}
+				i = val.indexOf ? val.indexOf("ate(") : -1;
 				if (i > 0) {
 					d = val.substring(i + 4);
 					i = d.indexOf(")");

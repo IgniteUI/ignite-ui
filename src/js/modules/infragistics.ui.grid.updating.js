@@ -6268,7 +6268,8 @@
 			};
 			this._editorCallbacks = this._editorCallbacks || {
 				keyDown: $.proxy(this._editorKeyDown, this),
-				textChanged: $.proxy(this._editorTextChanged, this)
+				textChanged: $.proxy(this._editorTextChanged, this),
+				valueChanged: $.proxy(this._editorTextChanged, this)
 			};
 		},
 		_unbindAllEvents: function () {
