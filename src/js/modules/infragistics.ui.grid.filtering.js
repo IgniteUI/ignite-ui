@@ -3867,6 +3867,31 @@
 					editorProvider = this._editorProviders[ i ];
 				}
 				this._setEditorOption(editorProvider.getEditor(), "width", cellWidth);
+
+				this._setEditorInputWidth(editorProvider);
+			}
+		},
+		_setEditorInputWidth: function (editorProvider) {
+			/* Adjust the editor's input element width according to parent editor's width and the amount of buttons (clear/spin/dropdown) in the editor. */
+
+			if (!editorProvider.getEditor()._editorContainer) {
+				/* Custom providers' editors doesn't have our clear/spin/dropdown buttons so they don't need width adjustment. */
+				return;
+			}
+
+			var editorWidth, editorInputElement, buttonWidth, padding = 2,
+				editorButtons = editorProvider.getEditor()._editorContainer
+				.find("div.ui-igedit-button-common");
+
+			if (editorButtons.length > 0) {
+				editorInputElement = editorProvider.getEditor()._editorContainer
+					.find("div.ui-igeditor-input-container").first();
+
+				if (editorInputElement.length > 0) {
+					editorWidth = editorProvider.getEditor()._editorContainer.width();
+					buttonWidth = editorButtons.first().outerWidth();
+					editorInputElement.width(editorWidth - editorButtons.length * buttonWidth - padding);
+				}
 			}
 		},
 		_headerRendered: function (sender) {
@@ -4396,18 +4421,6 @@
 				}
 
 				parentDiv.appendTo(parent);
-			}
-
-			if (colType === "time") {
-				/* TODO: replace this code with css if time picker with spin buttons is the current editor.
-					Currently the grid is shrinking the width of the editor div to free some space for the dropdown/clear button using the following css class:
-					.ui-iggrid-filtercell .ui-igedit-button-common ~ .ui-igeditor-input-container
-					The timepicker widget has two buttons and the space for the editor input is not enough.
-					Shrink the editor a little bit more so it fits alongside the two buttons.
-					Same thing could happen with the other editors too as now the user could control which buttons to be shown in any given editor.
-				*/
-				var editorWidth = $editor.width();
-				editorContainer.find("div.ui-igeditor-input-container").first().width(editorWidth - 25);
 			}
 
 			$editor.data("colIndex", colIndex).data("colKey", colKey).data("provider", provider);
