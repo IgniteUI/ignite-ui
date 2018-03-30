@@ -52,7 +52,8 @@
 			multiRowLayoutMixedWidths: "Mixed widths (percentage and pixels) are not supported in the Multi-Row Layout. Please define all column widths in either pixels or percentage. ",
 			multiRowLayoutHidingNotSupported: "The Multi-Row Layout does not support hidden columns. Please remove hidden columns from the column definitions.",
 			scrollableGridAreaNotVisible: "Fixed header and footer areas are larger than the available grid height. The scrollable area is not visible.Please set a larger grid height.",
-			featureNotSupportedWithMRL: "{featureName} is not supported with Multi-Row Layout. Please remove the feature from the features' list."
+			featureNotSupportedWithMRL: "{featureName} is not supported with Multi-Row Layout. Please remove the feature from the features' list.",
+			editorTypeCannotBeDetermined: 'Updating did not have enough information to properly determine the type of editor to use for column: '
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -319,7 +320,6 @@
 			igComboException: 'It is currently not possible to use a combo in the grid. ui.igCombo should be loaded first.',
 			igRatingException: 'It is currently not possible to use igRating as an editor in the grid. ui.igRating should be loaded first.',
 			igValidatorException: 'It is currently not possible to support validation with the options defined in igGridUpdating. ui.igValidator should be loaded first.',
-			editorTypeCannotBeDetermined: 'Updating did not have enough information to properly determine the type of editor to use for column: ',
 			noPrimaryKeyException: 'In order to support update operations after a row was deleted, application should define primaryKey in options of igGrid.',
 			hiddenColumnValidationException: 'Cannot edit row which has a hidden column with enabled validation.',
 			dataDirtyException: 'Grid has pending transactions which may affect rendering of data. To prevent exception, application may enable autoCommit option of igGrid, or it should process dataDirty event of igGridUpdating and return false. While processing that event, application also may do commit() data in igGrid.',

@@ -1507,7 +1507,7 @@
 						return provider;
 				}
 			}
-			throw new Error(this._getLocaleValue("editorTypeCannotBeDetermined") + column.key);
+			throw new Error(grid._getLocaleValue("editorTypeCannotBeDetermined") + column.key);
 		}
 		return provider;
 	};
