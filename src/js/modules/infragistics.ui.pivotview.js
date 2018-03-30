@@ -13,7 +13,8 @@
 *	jquery.ui.draggable.js
 *	jquery.ui.droppable.js
 *	infragistics.util.js
- *	infragistics.ui.widget.js
+*   infragistics.util.jquerry.js
+*	infragistics.ui.widget.js
 *	infragistics.datasource.js
 *	infragistics.olapxmladatasource.js
 *	infragistics.olapflatdatasource.js
@@ -56,10 +57,10 @@
 				$(".selector").igPivotView({
 					width : "700px"
 				});
-				
+
 				//Get
 				$(".selector").igPivotView("option", "width");
-				
+
 				//Set
 				$(".selector").igPivotView("option", "width", 700);
 				```
@@ -74,10 +75,10 @@
 				$(".selector").igPivotView({
 					height : "640px"
 				});
-				
+
 				//Get
 				var height = $(".selector").igPivotView("option", "height");
-				
+
 				//Set
 				$(".selector").igPivotView("option", "height", 640);
 				```
@@ -92,10 +93,10 @@
 			$(".selector").igPivotView({
 				dataSource : ds
 			});
-			
+
 			//Get
 			var ds = $(".selector").igPivotView("option", "dataSource");
-			
+
 			//Set
 			$(".selector").igPivotView("option", "dataSource", ds);
 			```
@@ -161,10 +162,10 @@
 				measures: "[Measures].[UnitsSold]"
 			}
 		});
-		
+
 		//Get
 		$(".selector").igPivotView("option", "dataSourceOptions");
-		
+
 		//Set
 		$(".selector").igPivotView("option", "dataSourceOptions", dataOptions);
 			```
@@ -208,22 +209,22 @@
 						The object is treated as a key/value store where each property name is used as the key and the property value as the value.
 					*/
 					executeProperties: null,
-					/* type="object" optional="true" a javascript object containing information about how the request to the xmla server should be processed 
+					/* type="object" optional="true" a javascript object containing information about how the request to the xmla server should be processed
 					*/
 					mdxSettings: {
-						/* type="bool" optional="true" a value indicating whether a NON EMPTY clause is present on ROWS axis. Default value is true 
+						/* type="bool" optional="true" a value indicating whether a NON EMPTY clause is present on ROWS axis. Default value is true
 						*/
 						nonEmptyOnRows: true,
-						/* type="bool" optional="true" a value indicating whether a NON EMPTY clause is present on COLUMNS axis. Default value is true 
+						/* type="bool" optional="true" a value indicating whether a NON EMPTY clause is present on COLUMNS axis. Default value is true
 						*/
 						nonEmptyOnColumns: true,
-						/* type="bool" optional="true" a value indicating whether a members' set expressions on ROWS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true 
+						/* type="bool" optional="true" a value indicating whether a members' set expressions on ROWS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true
 						*/
 						addCalculatedMembersOnRows: true,
-						/* type="bool" optional="true" a value indicating whether a members' set expressions on COLUMNS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true 
+						/* type="bool" optional="true" a value indicating whether a members' set expressions on COLUMNS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true
 						*/
 						addCalculatedMembersOnColumns: true,
-						/* type="array" optional="true" a string array with the names of intrinsic non-context sensitive member properties applied on ROWS axis. By defult CHILDREN_CARDINALITY and PARENT_UNIQUE_NAME properties are always added to DIMENSION PROPERTIES 
+						/* type="array" optional="true" a string array with the names of intrinsic non-context sensitive member properties applied on ROWS axis. By defult CHILDREN_CARDINALITY and PARENT_UNIQUE_NAME properties are always added to DIMENSION PROPERTIES
 						*/
 						dimensionPropertiesOnRows: [],
 						/* type="array" optional="true" a string array with the names of intrinsic non-context sensitive member properties applied on COLUMNS axis. By defult CHILDREN_CARDINALITY and PARENT_UNIQUE_NAME properties are always added to DIMENSION PROPERTIES
@@ -240,15 +241,15 @@
 					/* type="string" Specifies a remote URL accepted by $.ig.DataSource in order to request data from it.
 					*/
 					dataSourceUrl: null,
-					/* type="string" Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property. 
+					/* type="string" Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.
 					*/
 					dataSourceType: null,
-					/* type="string" see $.ig.DataSource. 
-						string type="string" Specifies the name of the property in which data records are held if the response is wrapped. 
+					/* type="string" see $.ig.DataSource.
+						string type="string" Specifies the name of the property in which data records are held if the response is wrapped.
 						null type="object" Option is ignored.
 					*/
 					responseDataKey: null,
-					/* type="string" 
+					/* type="string"
 						string type="string" Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.
 						null type="object" Option is ignored.
 					*/
@@ -315,8 +316,8 @@
 									/* type="string" A caption for the hierarchy.
 									*/
 									caption: null,
-									/* type="string" The path to be used when displaying the hierarchy in the user interface. 
-										Nested folders are indicated by a backslash (\). 
+									/* type="string" The path to be used when displaying the hierarchy in the user interface.
+										Nested folders are indicated by a backslash (\).
 										The folder hierarchy will appear under parent dimension node.
 									*/
 									displayFolder: null,
@@ -376,7 +377,7 @@
 								&& uniqueName.indexOf("Seller") !== -1) {
 								return false;
 							}
-						
+
 							// in all other cases allow the move
 							return true;
 						},
@@ -410,10 +411,10 @@
 						]
 					}
 				});
-				
+
 				//Get
 				$(".selector").igPivotView("option", "pivotGridOptions");
-				
+
 				//Set
 				$(".selector").igPivotView("option", "pivotGridOptions", options);
 			```
@@ -484,7 +485,7 @@
 					/* type="string" Caption text that will be shown above the pivot grid header.
 					*/
 					caption: null,
-					/* type="object" A list of grid features definitions. The supported features are Resizing and Tooltips. Each feature goes with its separate options that are documented for the feature accordingly. 
+					/* type="object" A list of grid features definitions. The supported features are Resizing and Tooltips. Each feature goes with its separate options that are documented for the feature accordingly.
 					*/
 					features: [],
 					/* type="number" Initial tabIndex attribute that will be set on the container element.
@@ -502,11 +503,11 @@
 				dragAndDropSettings: {
 					/* type="parent|selector|element" Which element the draggable helper should be appended to while dragging. */
 					appendTo: "body",
-					/* type="boolean|selector|element|string|array" Specifies the containment for the drag helper. The area inside of which the 
+					/* type="boolean|selector|element|string|array" Specifies the containment for the drag helper. The area inside of which the
 										helper is contained would be scrollable while dragging.
 					*/
 					containment: false,
-					/* type="number" Specifies z-index that would be set for the drag helper. 
+					/* type="number" Specifies z-index that would be set for the drag helper.
 					*/
 					zIndex: 10
 				},
@@ -560,7 +561,7 @@
 								&& uniqueName.indexOf("Seller") !== -1) {
 								return false;
 							}
-						
+
 							// in all other cases allow the move
 							return true;
 						},
@@ -571,10 +572,10 @@
 						}
 					}
 				});
-				
+
 				//Get
 				$(".selector").igPivotView("option", "dataSelectorOptions");
-				
+
 				//Set
 				$(".selector").igPivotView("option", "dataSelectorOptions", options);
 			```
@@ -586,11 +587,11 @@
 					/* type="parent|selector|element" Which element the draggable helper should be appended to while dragging.
 					*/
 					appendTo: "body",
-					/* type="boolean|selector|element|string|array" Specifies the containment for the drag helper. The area inside of which the 
+					/* type="boolean|selector|element|string|array" Specifies the containment for the drag helper. The area inside of which the
 										helper is contained would be scrollable while dragging.
 					*/
 					containment: false,
-					/* type="number" Specifies z-index that would be set for the drag helper. 
+					/* type="number" Specifies z-index that would be set for the drag helper.
 					*/
 					zIndex: 10
 				},
@@ -616,10 +617,10 @@
 					size : 250
 				}
 			});
-			
+
 			//Get
 			$(".selector").igPivotView("option", "pivotGridPanel");
-			
+
 			//Set
 			$(".selector").igPivotView("option", "pivotGridPanel", object);
 			```
@@ -653,10 +654,10 @@
 					size : 250
 				}
 			});
-			
+
 			//Get
 			$(".selector").igPivotView("option", "dataSelectorPanel");
-			
+
 			//Set
 			$(".selector").igPivotView("option", "dataSelectorPanel", object);
 			```

@@ -13,6 +13,7 @@
 *   jquery.ui.draggable.js
 *   jquery.ui.droppable.js
 *   infragistics.util.js
+*   infragistics.util.jquerry.js
 *   infragistics.datasource.js
 *   infragistics.olapxmladatasource.js
 *   infragistics.olapflatdatasource.js
