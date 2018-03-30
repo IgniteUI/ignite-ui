@@ -19,8 +19,7 @@
     <script src="../../igniteui/js/infragistics.core.js"></script>
     <script src="../../igniteui/js/infragistics.dv.js"></script>
 
-
-    <script src="../../data-files/Data.js" type="text/javascript"></script>
+    <script src="../../data-files/MultiData.js" type="text/javascript"></script>
     
     <style type="text/css">
         .sliderBounds {
@@ -43,59 +42,94 @@
 </head>
 <body>
 
-    <div id="chart" style="width:800px;height:600px"></div>
+    <div id="chart" style="width:1000px;height:500px"></div>
     
-    <div>
+    <div style="width:1000px;height:600px">
         <fieldset id="chartOptions">
             <legend>$$(XFC_OptionsPanelHeader)</legend>
 
-            <div class="optionContainer">
-                $$(XFC_XAxisModeLabel)
-                <select id="xAxisMode">
-                    <option value="ordinal">$$(XFC_XAxisMode_Ordinal)</option>
-                    <option value="time">$$(XFC_XAxisMode_Time)</option>
-                </select>
-            </div>
-            <div class="optionContainer">
-                $$(XFC_YAxisModeLabel)
-                <select id="yAxisMode">
-                    <option value="numeric">$$(XFC_YAxisMode_Numeric)</option>
-                    <option value="percentChange">$$(XFC_YAxisMode_Percent)</option>
-                </select>
-            </div>
-            <div class="optionContainer">
-                $$(XFC_XAxisLabelVisibility)
-                <select id="xAxisLabelVisibility">
-                    <option value="visible">$$(XFC_Visibility_Visible)</option>
-                    <option value="collapsed">$$(XFC_Visibility_Collapsed)</option>
-                </select>
-            </div>
-            <div class="optionContainer">
-                $$(XFC_YAxisLabelVisibility)
-                <select id="yAxisLabelVisibility">
-                    <option value="visible">$$(XFC_Visibility_Visible)</option>
-                    <option value="collapsed">$$(XFC_Visibility_Collapsed)</option>
-                </select>
-            </div>
-            <div class="optionContainer">
-                $$(XFC_XAxisAngle)
-                <div id="xAxisAngleSlider" class="sliderBounds"></div>
-                <label id="xAxisAngleLabel">0</label>
-            </div>
-            <div class="optionContainer">
-                $$(XFC_YAxisAngle)
-                <div id="yAxisAngleSlider" class="sliderBounds"></div>
-                <label id="yAxisAngleLabel">0</label>
-            </div>
+            <table>
+
+                <tr> 
+                    <td>
+                        <div class="optionContainer">
+                            $$(XFC_XAxisModeLabel)
+                            <select id="xAxisMode">
+                                <option value="ordinal">$$(XFC_XAxisMode_Ordinal)</option>
+                                <option value="time">$$(XFC_XAxisMode_Time)</option>
+                            </select>
+                        </div>
+                    </td> 
+                         
+                    <td>
+                        <div class="optionContainer">
+                            $$(XFC_XAxisLabelVisibility)
+                            <select id="xAxisLabelVisibility">
+                                <option value="visible">$$(XFC_Visibility_Visible)</option>
+                                <option value="collapsed">$$(XFC_Visibility_Collapsed)</option>
+                            </select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="optionContainer">
+                            $$(XFC_XAxisAngle)
+                            <div id="xAxisAngleSlider" class="sliderBounds"></div>
+                            <label id="xAxisAngleLabel">0</label>
+                        </div>
+                    </td>                     
+                </tr>
+                <tr>
+
+                    <td>
+                        <div class="optionContainer">
+                            $$(XFC_YAxisModeLabel)
+                            <select id="yAxisMode">
+                                <option value="numeric">$$(XFC_YAxisMode_Numeric)</option>
+                                <option value="percentChange">$$(XFC_YAxisMode_Percent)</option>
+                            </select>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="optionContainer">
+                            $$(XFC_YAxisLabelVisibility)
+                            <select id="yAxisLabelVisibility">
+                                <option value="visible">$$(XFC_Visibility_Visible)</option>
+                                <option value="collapsed">$$(XFC_Visibility_Collapsed)</option>
+                            </select>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="optionContainer">
+                            $$(XFC_YAxisAngle)
+                            <div id="yAxisAngleSlider" class="sliderBounds"></div>
+                            <label id="yAxisAngleLabel">0</label>
+                        </div>
+                    </td> 
+
+                </tr>
+            </table>              
         </fieldset>
     </div>
 
     <script>
         $(function () {
-            var data = PriceData.AMZN();
+            var stocks = []; 
+            stocks.push(PriceData.AMZN());
+            stocks.push(PriceData.GOOG());
+
             $("#chart").igFinancialChart({
-                dataSource: data
-            });
+                dataSource: stocks,
+                zoomSliderType: "none", 
+                volumeType: "line", 
+                xAxisMode: "ordinal",
+                yAxisMode: "numeric",
+                xAxisLabelVisibility: "visible",
+                yAxisLabelVisibility: "visible",
+                xAxisLabelAngle: 0,
+                yAxisLabelAngle: 0,
+            }); 
             
             $("#xAxisMode").selectmenu({
                 select: function(evt, ui) {
@@ -119,9 +153,7 @@
             });
             
             $("#xAxisAngleSlider").slider({
-                min: -180,
-                max: 179,
-                value: 0,
+                min: 0, max: 180, value: 0,
                 slide: function (event, ui) {
                     $("#chart").igFinancialChart("option", "xAxisLabelAngle", ui.value);
                     $("#xAxisAngleLabel").text(ui.value);
@@ -129,9 +161,7 @@
             });
 
             $("#yAxisAngleSlider").slider({
-                min: -90,
-                max: 269,
-                value: 0,
+                min: -90, max: 90, value: 0,
                 slide: function (event, ui) {
                     $("#chart").igFinancialChart("option", "yAxisLabelAngle", ui.value);
                     $("#yAxisAngleLabel").text(ui.value);

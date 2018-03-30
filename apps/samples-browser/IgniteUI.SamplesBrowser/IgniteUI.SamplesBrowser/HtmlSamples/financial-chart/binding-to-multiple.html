@@ -8,8 +8,8 @@
     <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
     <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
 
-    <link rel="stylesheet" href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" />
-    <link rel="stylesheet" href="../../igniteui/css/structure/modules/infragistics.ui.financialchart.css" />
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.financialchart.css" rel="stylesheet" />
 
     <script src="../../js/modernizr.min.js"></script>
     <script src="../../js/jquery.min.js"></script>
@@ -31,15 +31,12 @@
 
         $(function () {
 
-            var data = [];
-            data.push(PriceData.AMZN());
-            data.push(PriceData.GOOG());
-            data.push(PriceData.MSFT());
-            data.push(PriceData.TGT());
-            data.push(PriceData.TSLA());
+            var stocks = [];
+            stocks.push(PriceData.MSFT());
+            stocks.push(PriceData.TGT());
 
             $("#chart").igFinancialChart({
-                dataSource: data
+                dataSource: stocks,  
             });
 
         });
