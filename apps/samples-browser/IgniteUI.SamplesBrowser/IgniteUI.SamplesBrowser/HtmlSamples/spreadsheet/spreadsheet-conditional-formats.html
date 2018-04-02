@@ -1,19 +1,22 @@
 <!DOCTYPE html>
 <html>    
     <head>    
+
+        <title>igSpreadsheet Conditional Formatting</title>
+
         <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />        
         <link href="../../igniteui/css/structure/modules/infragistics.ui.spreadsheet.css" rel="stylesheet" />
     
-        <script src="https://igniteui.com/js/modernizr.min.js"></script>
-        <script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
-        <script src="https://code.jquery.com/ui/1.10.3/jquery-ui.min.js"></script>
+        <script src="../../js/modernizr.min.js"></script>
+        <script src="../../js/jquery.min.js"></script>
+        <script src="../../js/jquery-ui.min.js"></script>
 
         <script src="../../igniteui/js/infragistics.core.js"></script>
         <script src="../../igniteui/js/infragistics.lob.js"></script>            
         <script src="../../igniteui/js/infragistics.excel-bundled.js"></script>
         <script src="../../igniteui/js/infragistics.spreadsheet-bundled.js"></script>           
 
-        <title>igSpreadsheet Conditional Formatting</title>
+       
     
     </head>
     
@@ -78,7 +81,7 @@
                                     cell.value(true);
                                 }
                                 else {
-                                    cell.value("");
+                                    cell.value(false);
                                 }
                             }
                             else if (i == 5) {
@@ -103,10 +106,15 @@
                 textCondition.cellFormat().font().colorInfo(new $.ig.excel.WorkbookColorInfo("blue"));
 
                 var uniqueCondition = sheet.conditionalFormats().addUniqueCondition("D2:D15");
-                uniqueCondition.cellFormat().font().colorInfo(new $.ig.excel.WorkbookColorInfo("orange"));
+                uniqueCondition.cellFormat().font().colorInfo(new $.ig.excel.WorkbookColorInfo("orange"));                
 
-                var notBlankCondition = sheet.conditionalFormats().addNoBlanksCondition("E2:E15");
-                notBlankCondition.cellFormat().font().colorInfo(new $.ig.excel.WorkbookColorInfo("green"));
+                var operatorCondition1 = sheet.conditionalFormats().addOperatorCondition("E2:E15");
+                operatorCondition1.setOperand1("TRUE");
+                operatorCondition1.cellFormat().font().colorInfo(new $.ig.excel.WorkbookColorInfo("green"));
+
+                var operatorCondition2 = sheet.conditionalFormats().addOperatorCondition("E2:E15");
+                operatorCondition2.setOperand1("FALSE");
+                operatorCondition2.cellFormat().font().colorInfo(new $.ig.excel.WorkbookColorInfo("red"));
 
                 sheet.conditionalFormats().addDataBarCondition("F2:F15");
 
