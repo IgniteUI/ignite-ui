@@ -14,6 +14,7 @@
 *	jquery.ui.draggable.js
 *	jquery.ui.droppable.js
 *	infragistics.util.js
+*   infragistics.util.jquery.js
 *	infragistics.datasource.js
 *	infragistics.olapxmladatasource.js
 *	infragistics.olapflatdatasource.js
@@ -98,10 +99,10 @@
 				$('.selector').igPivotDataSelector({
 					width : "300px"
 				});
-				
+
 				//Get
 				$(".selector").igPivotDataSelector("option", "width");
-				
+
 				//Set
 				$(".selector").igPivotDataSelector("option", "width", "300px");
 				```
@@ -116,10 +117,10 @@
 				$('.selector').igPivotDataSelector({
 					height : "600px"
 				});
-				
+
 				//Get
 				$(".selector").igPivotDataSelector("option", "height");
-				
+
 				//Set
 				$(".selector").igPivotDataSelector("option", "height", "600px");
 				```
@@ -134,10 +135,10 @@
 			$(".selector").igPivotDataSelector({
 				dataSource : ds
 			});
-			
+
 			//Get
 			var dataSource = $(".selector").igPivotDataSelector("option", "dataSource");
-			
+
 			//Set
 			$(".selector").igPivotDataSelector("option", "dataSource", ds);
 			```
@@ -202,10 +203,10 @@
 				measures: "[Measures].[UnitsSold]"
 			}
 		});
-		
+
 		//Get
 		$(".selector").igPivotDataSelector("option", "dataSourceOptions");
-		
+
 		//Set
 		$(".selector").igPivotDataSelector("option", "dataSourceOptions", dataOptions);
 			```
@@ -249,22 +250,22 @@
 						The object is treated as a key/value store where each property name is used as the key and the property value as the value.
 					*/
 					executeProperties: null,
-					/* type="object" optional="true" a javascript object containing information about how the request to the xmla server should be processed 
+					/* type="object" optional="true" a javascript object containing information about how the request to the xmla server should be processed
 					*/
 					mdxSettings: {
-						/* type="bool" optional="true" a value indicating whether a NON EMPTY clause is present on ROWS axis. Default value is true 
+						/* type="bool" optional="true" a value indicating whether a NON EMPTY clause is present on ROWS axis. Default value is true
 						*/
 						nonEmptyOnRows: true,
-						/* type="bool" optional="true" a value indicating whether a NON EMPTY clause is present on COLUMNS axis. Default value is true 
+						/* type="bool" optional="true" a value indicating whether a NON EMPTY clause is present on COLUMNS axis. Default value is true
 						*/
 						nonEmptyOnColumns: true,
-						/* type="bool" optional="true" a value indicating whether a members' set expressions on ROWS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true 
+						/* type="bool" optional="true" a value indicating whether a members' set expressions on ROWS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true
 						*/
 						addCalculatedMembersOnRows: true,
-						/* type="bool" optional="true" a value indicating whether a members' set expressions on COLUMNS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true 
+						/* type="bool" optional="true" a value indicating whether a members' set expressions on COLUMNS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true
 						*/
 						addCalculatedMembersOnColumns: true,
-						/* type="array" optional="true" a string array with the names of intrinsic non-context sensitive member properties applied on ROWS axis. By defult CHILDREN_CARDINALITY and PARENT_UNIQUE_NAME properties are always added to DIMENSION PROPERTIES 
+						/* type="array" optional="true" a string array with the names of intrinsic non-context sensitive member properties applied on ROWS axis. By defult CHILDREN_CARDINALITY and PARENT_UNIQUE_NAME properties are always added to DIMENSION PROPERTIES
 						*/
 						dimensionPropertiesOnRows: [],
 						/* type="array" optional="true" a string array with the names of intrinsic non-context sensitive member properties applied on COLUMNS axis. By defult CHILDREN_CARDINALITY and PARENT_UNIQUE_NAME properties are always added to DIMENSION PROPERTIES
@@ -281,15 +282,15 @@
 					/* type="string" Specifies a remote URL accepted by $.ig.DataSource in order to request data from it.
 					*/
 					dataSourceUrl: null,
-					/* type="string" Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property. 
+					/* type="string" Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.
 					*/
 					dataSourceType: null,
-					/* type="string" see $.ig.DataSource. 
-						string Specifies the name of the property in which data records are held if the response is wrapped. 
+					/* type="string" see $.ig.DataSource.
+						string Specifies the name of the property in which data records are held if the response is wrapped.
 						null Option is ignored.
 					*/
 					responseDataKey: null,
-					/* type="string" 
+					/* type="string"
 						string Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.
 						null Option is ignored.
 					*/
@@ -356,8 +357,8 @@
 									/* type="string" A caption for the hierarchy.
 									*/
 									caption: null,
-									/* type="string" The path to be used when displaying the hierarchy in the user interface. 
-										Nested folders are indicated by a backslash (\). 
+									/* type="string" The path to be used when displaying the hierarchy in the user interface.
+										Nested folders are indicated by a backslash (\).
 										The folder hierarchy will appear under parent dimension node.
 									*/
 									displayFolder: null,
@@ -401,10 +402,10 @@
 			$(".selector").igPivotDataSelector({
 				deferUpdate : true
 			});
-			
+
 			//Get
 			var deferUpdate = $(".selector").igPivotDataSelector("option", "deferUpdate");
-			
+
 			//Set
 			$(".selector").igPivotDataSelector("option", "deferUpdate", true);
 			```
@@ -420,10 +421,10 @@
 					zIndex : 10
 				}
 			});
-			
+
 			//Get
 			var dragAndDropSettings = $(".selector").igPivotDataSelector("option", "dragAndDropSettings");
-			
+
 			//Set
 			$(".selector").igPivotDataSelector("option", "dragAndDropSettings", settings );
 			```
@@ -432,11 +433,11 @@
 				/* type="parent|selector|element" Which element the draggable helper should be appended to while dragging.
 				*/
 				appendTo: "body",
-				/* type="boolean|selector|element|string|array" Specifies the containment for the drag helper. The area inside of which the 
+				/* type="boolean|selector|element|string|array" Specifies the containment for the drag helper. The area inside of which the
 									helper is contained would be scrollable while dragging.
 				*/
 				containment: false,
-				/* type="number" Specifies z-index that would be set for the drag helper. 
+				/* type="number" Specifies z-index that would be set for the drag helper.
 				*/
 				zIndex: 10
 			},
@@ -449,10 +450,10 @@
 			$('.selector').igPivotDataSelector({
 				disableRowsDropArea : true
 			});
-			
+
 			//Get
 			var disableRowsDropArea = $(".selector").igPivotDataSelector("option", "disableRowsDropArea");
-			
+
 			//Set
 			$(".selector").igPivotDataSelector("option", "disableRowsDropArea", true);
 			```
@@ -464,10 +465,10 @@
 			$('.selector').igPivotDataSelector({
 				disableColumnsDropArea : true
 			});
-			
+
 			//Get
 			var disableColumnsDropArea = $(".selector").igPivotDataSelector("option", "disableColumnsDropArea");
-			
+
 			//Set
 			$(".selector").igPivotDataSelector("option", "disableColumnsDropArea", true);
 			```
@@ -479,10 +480,10 @@
 			$('.selector').igPivotDataSelector({
 				disableMeasuresDropArea : true
 			});
-			
+
 			//Get
 			var disableMeasuresDropArea = $(".selector").igPivotDataSelector("option", "disableMeasuresDropArea");
-			
+
 			//Set
 			$(".selector").igPivotDataSelector("option", "disableMeasuresDropArea", true);
 			```
@@ -494,10 +495,10 @@
 			$('.selector').igPivotDataSelector({
 				disableFiltersDropArea : true
 			});
-			
+
 			//Get
 			var disableFiltersDropArea = $(".selector").igPivotDataSelector("option", "disableFiltersDropArea");
-			
+
 			//Set
 			$(".selector").igPivotDataSelector("option", "disableFiltersDropArea", true);
 			```
@@ -517,15 +518,15 @@
 							&& uniqueName.indexOf("Seller") !== -1) {
 							return false;
 						}
-						
+
 						// in all other cases allow the move
 						return true;
 					}
 				});
-				
+
 				//Get
 				var customValidation = $(".selector").igPivotDataSelector("option", "customMoveValidation");
-				
+
 				//Set
 				$(".selector").igPivotDataSelector("option", "customMoveValidation", validationFunc);
 				```
@@ -544,7 +545,7 @@
 				//return reference to igPivotDataSelector
 				ui.owner;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				dataSelectorRendered: function(evt, ui) {...}
@@ -567,7 +568,7 @@
 				//return reference to igPivotDataSelector
 				ui.owner;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				dataSourceInitialized: function(evt, ui) {...}
@@ -593,7 +594,7 @@
 				//return reference to igPivotDataSelector
 				ui.owner;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				dataSourceUpdated: function(evt, ui) {...}
@@ -615,7 +616,7 @@
 				//return reference to igPivotDataSelector
 				ui.owner;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				deferUpdateChanged: function(evt, ui) {...}
@@ -641,7 +642,7 @@
 				//return a reference to the current position of the draggable element
 				ui.position;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				dragStart: function(evt, ui) {...}
@@ -667,7 +668,7 @@
 				//return a reference to the current position of the draggable element
 				ui.position;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				drag: function(evt, ui) {...}
@@ -694,7 +695,7 @@
 				//return a reference to the current position of the draggable element
 				ui.position;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				dragStop: function(evt, ui) {...}
@@ -726,7 +727,7 @@
 				//return a reference to the current position of the draggable element
 				ui.position;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				metadataDropping: function(evt, ui) {...}
@@ -761,7 +762,7 @@
 				//return a reference to the current position of the draggable element
 				ui.position;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				metadataDropped: function(evt, ui) {...}
@@ -786,7 +787,7 @@
 				//return a reference to the data
 				ui.metadata;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				metadataRemoving: function(evt, ui) {...}
@@ -804,7 +805,7 @@
 				//return a reference to the data
 				ui.metadata;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				metadataRemoved: function(evt, ui) {...}
@@ -821,7 +822,7 @@
 				//return a reference to the hierarchy
 				ui.hierarchy;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				filterDropDownOpening: function(evt, ui) {...}
@@ -840,7 +841,7 @@
 				//return a reference to the hierarchy
 				ui.hierarchy;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				filterDropDownOpened: function(evt, ui) {...}
@@ -860,7 +861,7 @@
 				//return the collection with the newly loaded filter members
 				ui.rootFilterMembers;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				filterMembersLoaded: function(evt, ui) {...}
@@ -883,7 +884,7 @@
 				//return a reference to the hierarchy
 				ui.hierarchy;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				filterDropDownOk: function(evt, ui) {...}
@@ -903,7 +904,7 @@
 				//return a reference to the hierarchy
 				ui.hierarchy;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				filterDropDownClosing: function(evt, ui) {...}
@@ -921,7 +922,7 @@
 				//return a reference to the hierarchy
 				ui.hierarchy;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				filterDropDownClosed: function(evt, ui) {...}

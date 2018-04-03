@@ -1107,6 +1107,7 @@
 					};
 				}
 			}
+			this.grid._fireInternalEvent("_internalColumnResized");
 			/* M.H. 11 Feb 2014 Fix for bug #164074: Resizing column settings are not taken into account for a column if there is an initially hidden column with a lower column index than the configured column */
 			if (columnKey !== undefined) {
 				cs = this._findColumnSettingsByKey(columnKey);
