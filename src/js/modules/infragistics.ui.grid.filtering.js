@@ -7176,7 +7176,7 @@
 						$target.find(".ui-iggrid-filtericonclear").length > 0)) {
 					/* clear editor */
 					/* if the default condition does not require an entry, set disabled to false on the editor */
-					if (!requiresEntry || filterCondition === undefined) {
+					if (!requiresEntry || filterCondition === undefined || filterCondition === "") {
 						colType = this._getColType(this.grid.options.columns[ colIndex ].key);
 						this._setEditorOption(editor, "readOnly",
 							colType === "boolean" || colType === "bool");
