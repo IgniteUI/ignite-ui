@@ -200,7 +200,7 @@
 			eventArgument="ui.desiredWidth" argType="number" Gets the desired width(before min/max coercion) for the resized column.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnresizing", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnresizing", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -239,7 +239,7 @@
 			eventArgument="ui.desiredWidth" argType="number" Gets the desired width(before min/max coercion) for the resized column.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnresizingrefused", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnresizingrefused", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -281,7 +281,7 @@
 			eventArgument="ui.newWidth" argType="number" Gets the final column width after resizing.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnresized", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnresized", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 

@@ -61,7 +61,7 @@
 			eventArgument="ui.contextRowMode" argType="string" Gets the current context row mode.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "igtreegridpagingcontextrowrendering", function (evt, ui) {
+				$(document).on("igtreegridpagingcontextrowrendering", ".selector", function (evt, ui) {
 				//return the triggered event
 					evt;
 
@@ -98,7 +98,7 @@
 			eventArgument="ui.contextRowMode" argType="string" Gets the current context row mode.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "igtreegridpagingcontextrowrendered", function (evt, ui) {
+				$(document).on("igtreegridpagingcontextrowrendered", ".selector", function (evt, ui) {
 				//return the triggered event
 					evt;
 

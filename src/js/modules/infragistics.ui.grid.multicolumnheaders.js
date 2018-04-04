@@ -61,7 +61,7 @@
 			eventArgument="ui.element" argType="$" get a reference to the jQuery object for the column being collapsing (th).
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%groupcollapsing", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%groupcollapsing", ".selector", function (evt, ui) {
 					// return the triggered event
 					evt;
 
@@ -95,7 +95,7 @@
 			eventArgument="ui.element" argType="$" get a reference to the jQuery object for the column being collapsed (th).
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%groupcollapsed", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%groupcollapsed", ".selector", function (evt, ui) {
 					// return the triggered event
 					evt;
 
@@ -129,7 +129,7 @@
 			eventArgument="ui.element" argType="$" Gets a reference to the jQuery object for the column being expanded (th).
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%groupexpanded", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%groupexpanded", ".selector", function (evt, ui) {
 					// return the triggered event
 					evt;
 
@@ -163,7 +163,7 @@
 			eventArgument="ui.element" argType="$" Gets a reference to the jQuery object for the column being expanded (th).
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%groupexpanded", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%groupexpanded", ".selector", function (evt, ui) {
 					// return the triggered event
 					evt;
 

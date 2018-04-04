@@ -51,7 +51,7 @@
 			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnfixing", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columnfixing", ".selector", function (evt, args) {
 					//Get the column key of the fixed column
 					args.columnKey
 					//Get the column index of the fixed column
@@ -79,7 +79,7 @@
 			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnfixed", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columnfixed", ".selector", function (evt, args) {
 					//Get the column key of the fixed column
 					args.columnKey
 					//Get the column index of the fixed column
@@ -107,7 +107,7 @@
 			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnunfixing", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columnunfixing", ".selector", function (evt, args) {
 					//Get the column key of the column to be fixed
 					args.columnKey
 					//Get the column index of the unfixed column
@@ -135,7 +135,7 @@
 			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnunfixed", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columnunfixed", ".selector", function (evt, args) {
 					//Get the column key of the column to be fixed
 					args.columnKey
 					//Get the column index of the unfixed column
@@ -164,7 +164,7 @@
 			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnfixingrefused", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columnfixingrefused", ".selector", function (evt, args) {
 					//Get the column key of the column to be fixed
 					args.columnKey
 					//Get whether header cell is of type multi-column (when multi-column headers are defined)
@@ -195,7 +195,7 @@
 			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnunfixingrefused", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columnunfixingrefused", ".selector", function (evt, args) {
 					//Get a reference to the grid widget
 					args.owner
 					//Get the columnKey or columnIndex

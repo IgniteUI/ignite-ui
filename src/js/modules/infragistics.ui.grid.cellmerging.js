@@ -326,7 +326,7 @@
 			eventArgument="ui.count" argType="number" Gets the total count of cells that were merged.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridcellmergingcellsmerged", function (evt, ui) {
+				$(document).on("iggridcellmergingcellsmerged", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 

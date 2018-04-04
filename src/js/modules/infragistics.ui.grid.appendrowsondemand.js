@@ -194,7 +194,7 @@
 			eventArgument="ui.chunkSize" argType="number" Gets the chunk size.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridappendrowsondemandrowsrequesting", function (evt, ui) {
+				$(document).on( "iggridappendrowsondemandrowsrequesting", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -230,7 +230,7 @@
 			eventArgument="ui.rows" argType="array" Gets the requested rows.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridappendrowsondemandrowsrequested", function (evt, ui) {
+				$(document).on("iggridappendrowsondemandrowsrequested", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 

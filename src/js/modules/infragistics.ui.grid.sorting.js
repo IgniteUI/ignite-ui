@@ -1031,8 +1031,8 @@
 			eventArgument="ui.direction" argType="string" Gets the sorting direction.
 			eventArgument="ui.newExpressions" argType="array" Gets sorting expressions.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnsorting", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%columnsorting", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%% object
 					ui.owner;
 					//return reference to %%ParentWidgetName%% object
@@ -1064,8 +1064,8 @@
 			eventArgument="ui.direction" argType="string" Gets the sorting direction.
 			eventArgument="ui.expressions" argType="expressions" Gets the sorted expressions.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnsorted", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%columnsorted", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%% object
 					ui.owner;
 					//return reference to %%ParentWidgetName%% object
@@ -1095,8 +1095,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
-				// Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogopening", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%modaldialogopening", ".selector", function (evt, ui) {
 
 					// Get reference to %%WidgetName%% object
 					ui.owner;
@@ -1125,8 +1125,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
-				// Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogopened", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%modaldialogopened", ".selector", function (evt, ui) {
 
 					// Get reference to %%WidgetName%% object
 					ui.owner;
@@ -1157,8 +1157,8 @@
 			eventArgument="ui.originalPosition" argType="object" Gets the the original position of the modal dialog div as { top, left } object, relative to the page.
 			eventArgument="ui.position" argType="object" Gets the current position of the modal dialog div as { top, left } object, relative to the page.
 			```
-				// Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogmoving", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%modaldialogmoving", ".selector", function (evt, ui) {
 
 					// Get reference to %%WidgetName%% object
 					ui.owner;
@@ -1193,8 +1193,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
-				// Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogclosing", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%modaldialogclosing", ".selector", function (evt, ui) {
 
 					// Get reference to %%WidgetName%% object
 					ui.owner;
@@ -1223,8 +1223,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
-				// Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogclosed", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%modaldialogclosed", ".selector", function (evt, ui) {
 
 					// Get reference to %%WidgetName%% object
 					ui.owner;
@@ -1253,8 +1253,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
-				// Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogcontentsrendering", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%modaldialogcontentsrendering", ".selector", function (evt, ui) {
 
 					// Get reference to %%WidgetName%% object
 					ui.owner;
@@ -1283,8 +1283,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
-				// Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogcontentsrendered", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%modaldialogcontentsrendered", ".selector", function (evt, ui) {
 
 					// Get reference to %%WidgetName%% object
 					ui.owner;
@@ -1315,8 +1315,8 @@
 			eventArgument="ui.columnKey" argType="string" Gets the column key.
 			eventArgument="ui.isAsc" argType="bool" Gets whether column should be ascending or not. If true it should be ascending
 			```
-				// Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogsortingchanged", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%modaldialogsortingchanged", ".selector", function (evt, ui) {
 
 					// Get reference to %%WidgetName%% object
 					ui.owner;
@@ -1352,8 +1352,8 @@
 			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			eventArgument="ui.columnKey" argType="string" Gets the column key.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogbuttonunsortclick", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%modaldialogbuttonunsortclick", ".selector", function (evt, ui) {
 
 					// Get reference to %%WidgetName%% object
 					ui.owner;
@@ -1386,8 +1386,8 @@
 			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			eventArgument="ui.columnKey" argType="string" Gets the column key.
 			```
-				// Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogsortclick", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%modaldialogsortclick", ".selector", function (evt, ui) {
 
 					// Get reference to %%WidgetName%% object
 					ui.owner;
@@ -1421,8 +1421,8 @@
 			eventArgument="ui.columnKey" argType="string" Gets the column key.
 			eventArgument="ui.columnsToSort" argType="array" Gets the array of columns which should be sorted - array of objects of sort order - Asc/Desc and column key
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogbuttonapplyclick", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%modaldialogbuttonapplyclick", ".selector", function (evt, ui) {
 
 					// Get reference to %%WidgetName%% object
 					ui.owner;
@@ -1453,8 +1453,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogbuttonresetclick", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%modaldialogbuttonresetclick", ".selector", function (evt, ui) {
 
 					// Get reference to %%WidgetName%% object
 					ui.owner;

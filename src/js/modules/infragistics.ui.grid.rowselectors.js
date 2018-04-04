@@ -378,7 +378,7 @@
 			eventArgument="ui.grid" argType="object" Gets a reference to the grid the RowSelectors are initialized for.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowselectorclicked", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%rowselectorclicked", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -423,7 +423,7 @@
 			eventArgument="ui.isHeader" argType="bool" Checks if the header check box is the one being clicked. In this case no row related args are passed.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%checkboxstatechanging", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%checkboxstatechanging", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -477,7 +477,7 @@
 			eventArgument="ui.isHeader" argType="bool" Checks if the header check box is the one being clicked. In this case no row related args are passed.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%checkboxstatechanged", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%checkboxstatechanged", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 

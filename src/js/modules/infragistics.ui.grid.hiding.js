@@ -513,7 +513,7 @@
 			/* type="bool" Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooserbuttonapplyclick", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchooserbuttonapplyclick", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -599,7 +599,7 @@
 			eventArgument="ui.columnKey" argType="string" Gets the hidden column key. Has a value only if the column's key is a string.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnhiding", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnhiding", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -633,7 +633,7 @@
 			eventArgument="ui.columnKeys" argType="array" Array of column keys. Has a value only if the column's key is a string.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnhidingrefused", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnhidingrefused", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -667,7 +667,7 @@
 			eventArgument="ui.columnKeys" argType="array" Array of column keys. Has a value only if the column's key is a string.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnshowingrefused", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnshowingrefused", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -701,7 +701,7 @@
 			eventArgument="ui.columnKeys" argType="array" Gets the array of the hidden column keys. Only when you click on Reset button in column chooser there is an array of column keys.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%multicolumnhiding", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%multicolumnhiding", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -735,7 +735,7 @@
 			eventArgument="ui.columnKey" argType="string" Gets the hidden column key. Has a value only if the column's key is a string.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnhidden", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnhidden", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -770,7 +770,7 @@
 			eventArgument="ui.columnKey" argType="string" Gets the shown column key.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnshowing", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnshowing", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -805,7 +805,7 @@
 			eventArgument="ui.columnKey" argType="string" Gets the shown column key.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnshown", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnshown", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -839,7 +839,7 @@
 			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooseropening", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchooseropening", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -870,7 +870,7 @@
 			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooseropened", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchooseropened", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -902,7 +902,7 @@
 			eventArgument="ui.position" argType="object" Gets the current position of the column chooser div as { top, left } object, relative to the page.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchoosermoving", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchoosermoving", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -939,7 +939,7 @@
 			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooserclosing", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchooserclosing", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -969,7 +969,7 @@
 			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooserclosed", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchooserclosed", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -999,7 +999,7 @@
 			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchoosercontentsrendering", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchoosercontentsrendering", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1030,7 +1030,7 @@
 			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchoosercontentsrendered", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchoosercontentsrendered", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1070,7 +1070,7 @@
 			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooserbuttonresetclick", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchooserbuttonresetclick", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 

@@ -1717,7 +1717,7 @@
 			eventArgument="ui.triggeredBy" argType="string" Gets which user interaction triggers the event - possible options are dragAndDrop|modalDialog|sortStateChanged|removeButton|regroup.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridgroupbygroupedcolumnschanging", function (evt, ui) {
+				$(document).on("iggridgroupbygroupedcolumnschanging", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -1761,7 +1761,7 @@
 			eventArgument="ui.triggeredBy" argType="string" Gets which user interaction triggers the event - possible options are dragAndDrop|modalDialog|sortStateChanged|removeButton|regroup.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridgroupbygroupedcolumnschanged", function (evt, ui) {
+				$(document).on("iggridgroupbygroupedcolumnschanged", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -1803,7 +1803,7 @@
 			eventArgument="ui.position" argType="object" Gets the current position of the GroupBy Dialog div as { top, left } object, relative to the page.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridgroupbymodaldialogmoving", function (evt, ui) {
+				$(document).on("iggridgroupbymodaldialogmoving", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -1840,7 +1840,7 @@
 			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridgroupbymodaldialogclosing", function (evt, ui) {
+				$(document).on("iggridgroupbymodaldialogclosing", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -1871,7 +1871,7 @@
 			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridgroupbymodaldialogclosed", function (evt, ui) {
+				$(document).on("iggridgroupbymodaldialogclosed", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -1902,7 +1902,7 @@
 			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridgroupbymodaldialogopening", function (evt, ui) {
+				$(document).on("iggridgroupbymodaldialogopening", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -1933,7 +1933,7 @@
 			eventArgument="ui.modalDialogElement" argType="$"Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridgroupbymodaldialogopened", function (evt, ui) {
+				$(document).on("iggridgroupbymodaldialogopened", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -1964,7 +1964,7 @@
 			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridgroupbymodaldialogcontentsrendering", function (evt, ui) {
+				$(document).on("iggridgroupbymodaldialogcontentsrendering", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -1995,7 +1995,7 @@
 			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridgroupbymodaldialogcontentsrendered", function (evt, ui) {
+				$(document).on("iggridgroupbymodaldialogcontentsrendered", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -2029,7 +2029,7 @@
 			eventArgument="ui.sortingExpr" argType="array" Gets the array of sorted columns.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridgroupbymodaldialogbuttonapplyclick", function (evt, ui) {
+				$(document).on("iggridgroupbymodaldialogbuttonapplyclick", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -2069,7 +2069,7 @@
 			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridgroupbymodaldialogbuttonresetclick", function (evt, ui) {
+				$(document).on("iggridgroupbymodaldialogbuttonresetclick", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -2101,7 +2101,7 @@
 			eventArgument="ui.layout" argType="object" Gets a reference to the current layout object, if any.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridgroupbymodaldialoggroupingcolumn", function (evt, ui) {
+				$(document).on("iggridgroupbymodaldialoggroupingcolumn", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -2137,7 +2137,7 @@
 			eventArgument="ui.layout" argType="object" Gets a reference to the current layout object, if any.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridgroupbymodaldialoggroupcolumn", function (evt, ui) {
+				$(document).on("iggridgroupbymodaldialoggroupcolumn", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -2175,7 +2175,7 @@
 			eventArgument="ui.layout" argType="string" Get a reference to the current layout object, if any.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridgroupbymodaldialogungroupingcolumn", function (evt, ui) {
+				$(document).on("iggridgroupbymodaldialogungroupingcolumn", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -2211,7 +2211,7 @@
 			eventArgument="ui.layout" argType="object" Get a reference to the current layout object, if any.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridgroupbymodaldialogungroupcolumn", function (evt, ui) {
+				$(document).on("iggridgroupbymodaldialogungroupcolumn", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -2249,8 +2249,8 @@
 			eventArgument="ui.layout" argType="object" Get a reference to the current layout object, if any.
 			eventArgument="ui.isAsc" argType="bool" Gets whether column should be sorted ascending or descending.
 			```
-				 //Bind after initialization
-				$(document).delegate(".selector", "iggridgroupbymodaldialogsortgroupedcolumn", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("iggridgroupbymodaldialogsortgroupedcolumn", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
