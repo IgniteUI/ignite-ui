@@ -1,5 +1,5 @@
 ﻿
-var PriceData = new Data();
+var StockData = new Data();
 function Data() {
     this.AMZN = function () {
         if (this._amzn == undefined) {
