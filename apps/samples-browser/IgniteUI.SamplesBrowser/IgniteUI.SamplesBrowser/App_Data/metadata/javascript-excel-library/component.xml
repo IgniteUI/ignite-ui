@@ -52,6 +52,7 @@
       <LocalizedSampleString Key="TableImage" Value="../../images/samples/client-side-excel-library/excel-table.png"/>
       <LocalizedSampleString Key="FormattingImage" Value="../../images/samples/client-side-excel-library/excel-formatting.png"/>
       <LocalizedSampleString Key="FormulasImage" Value="../../images/samples/client-side-excel-library/excel-formulas.png"/>
+      <LocalizedSampleString Key="ConditionalFormatImage" Value="../../images/samples/client-side-excel-library/excel-conditional-formatting-sample-image.png"/>      
       <LocalizedSampleString Key="Download_file" Value="Download this"/>
       <LocalizedSampleString Key="Sample_file" Value="sample  Excel file"/>
       <LocalizedSampleString Key="Select_excel_file" Value="Click Choose File/Browse button below and pick the sample Excel file or another excel file."/>
