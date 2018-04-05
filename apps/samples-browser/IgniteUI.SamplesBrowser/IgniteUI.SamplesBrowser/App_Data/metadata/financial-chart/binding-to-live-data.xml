@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Binding to Live Data</Title>
+    <Title>Binding Data Service</Title>
     <Description></Description>
-    <ShortDescription>This sample demonstrates binding the Financial Chart control to a live datasource.</ShortDescription>
+    <ShortDescription>This sample demonstrates binding the Financial Chart control to a data service.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>ライブ データへのバインド</Title>
