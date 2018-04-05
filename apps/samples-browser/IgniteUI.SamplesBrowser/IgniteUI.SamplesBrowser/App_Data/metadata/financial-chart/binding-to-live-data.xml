@@ -6,9 +6,9 @@
     <ShortDescription>This sample demonstrates binding the Financial Chart control to a data service.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>ライブ データへのバインド</Title>
+    <Title>データ サービスへのバインド</Title>
     <Description></Description>
-    <ShortDescription>このサンプルは、ファイナンシャル チャート コントロールをライブ データ ソースにバインドする方法を紹介します。</ShortDescription>
+    <ShortDescription>このサンプルは、ファイナンシャル チャート コントロールをデータ サービスにバインドする方法を紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
