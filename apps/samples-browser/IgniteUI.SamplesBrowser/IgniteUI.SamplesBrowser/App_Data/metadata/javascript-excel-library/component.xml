@@ -116,6 +116,7 @@
       <LocalizedSampleString Key="TableImage" Value="../../images/samples/client-side-excel-library/excel-table-ja.png"/>
       <LocalizedSampleString Key="FormattingImage" Value="../../images/samples/client-side-excel-library/excel-formatting-ja.png"/>
       <LocalizedSampleString Key="FormulasImage" Value="../../images/samples/client-side-excel-library/excel-formulas-ja.png"/>
+	  <LocalizedSampleString Key="ConditionalFormatImage" Value="../../images/samples/client-side-excel-library/excel-conditional-formatting-sample-image.png"/>  
       <LocalizedSampleString Key="Download_file" Value="サンプル"/>
       <LocalizedSampleString Key="Sample_file" Value="Excel ファイルのダウンロード"/>
       <LocalizedSampleString Key="Select_excel_file" Value="[ファイルを選択]/[参照...] ボタンをクリックして、サンプル Excel ファイルを選択します。"/>
