@@ -51,7 +51,7 @@
     </SampleGroups>
   </LocalizedContent>
   <ClientApiUrl>ui.igfinancialchart</ClientApiUrl>
-  <HelpPageName>igfinancialchart-landingpage</HelpPageName>
+  <HelpPageName>financial-chart-overview</HelpPageName>
   <ForumNumber>592</ForumNumber>
   <IconImage>jquery-bar-chart-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
