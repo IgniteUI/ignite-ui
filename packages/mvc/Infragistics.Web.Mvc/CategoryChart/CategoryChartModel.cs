@@ -75,16 +75,6 @@ namespace Infragistics.Web.Mvc
             get { return this.GetJSLiteral("yAxisFormatLabel"); }
             set { this.SetJSLiteral("yAxisFormatLabel", value); }
         }
-        public double? YAxisMinimumValue
-        {
-            get { return this.GetDouble("yAxisMinimumValue"); }
-            set { this.SetDouble("yAxisMinimumValue", value); }
-        }
-        public double? YAxisMaximumValue
-        {
-            get { return this.GetDouble("yAxisMaximumValue"); }
-            set { this.SetDouble("yAxisMaximumValue", value); }
-        }
         public List<string> Brushes
         {
             get { return GetIEnumerable<List<string>>("brushes"); }
@@ -130,6 +120,38 @@ namespace Infragistics.Web.Mvc
         {
             get { return GetIEnumerable<List<string>>("trendLineBrushes"); }
             set { SetIEnumerable<List<string>>("trendLineBrushes", value); }
+        }
+
+        public CanvasRectModel WindowRect
+        {
+            get
+            {
+                return GetValue<CanvasRectModel>("windowRect");
+            }
+            set
+            {
+                SetValue<CanvasRectModel>("windowRect", value);
+            }
+        }
+        public double? XAxisExtent
+        {
+            get { return this.GetDouble("xAxisExtent"); }
+            set { this.SetDouble("xAxisExtent", value); }
+        }
+        public double? YAxisExtent
+        {
+            get { return this.GetDouble("yAxisExtent"); }
+            set { this.SetDouble("yAxisExtent", value); }
+        }
+        public string XAxisLabel
+        {
+            get { return this.GetString("xAxisLabel"); }
+            set { this.SetString("xAxisLabel", value); }
+        }
+        public string YAxisLabel
+        {
+            get { return this.GetString("yAxisLabel"); }
+            set { this.SetString("yAxisLabel", value); }
         }
         #endregion
 

@@ -259,16 +259,6 @@ namespace Infragistics.Web.Mvc
             this.Model.YAxisFormatLabel = function;
             return this;
         }
-        public CategoryChart<T> YAxisMinimumValue(double value)
-        {
-            this.Model.YAxisMinimumValue = value;
-            return this;
-        }
-        public CategoryChart<T> YAxisMaximumValue(double value)
-        {
-            this.Model.YAxisMaximumValue = value;
-            return this;
-        }
 
         public CategoryChart<T> Brushes(List<string> brushes)
         {
@@ -426,6 +416,32 @@ namespace Infragistics.Web.Mvc
                 toSet.Add(brush.Model.ToJson());
             }
             Model.TrendLineBrushes = toSet;
+            return this;
+        }
+        public CategoryChart<T> WindowRect(double left, double top, double width, double height)
+        {
+            CanvasRectModel rectModel = new CanvasRectModel(left, top, width, height);
+            Model.WindowRect = rectModel;
+            return this;
+        }
+        public CategoryChart<T> XAxisExtent(double value)
+        {
+            Model.XAxisExtent = value;
+            return this;
+        }
+        public CategoryChart<T> YAxisExtent(double value)
+        {
+            Model.YAxisExtent = value;
+            return this;
+        }
+        public CategoryChart<T> XAxisLabel(string value)
+        {
+            Model.XAxisLabel = value;
+            return this;
+        }
+        public CategoryChart<T> YAxisLabel(string value)
+        {
+            Model.YAxisLabel = value;
             return this;
         }
         #endregion
