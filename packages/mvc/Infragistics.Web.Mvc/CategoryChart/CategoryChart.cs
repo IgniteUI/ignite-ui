@@ -12,88 +12,81 @@ namespace Infragistics.Web.Mvc.Mobile
 namespace Infragistics.Web.Mvc
 #endif
 {
-	/// <summary>
-	/// Wrapper for <see cref="CategoryChartModel"/> model
-	/// </summary>
-	/// <typeparam name="T"></typeparam>
-	/// <remarks></remarks>
-	public partial class CategoryChart<T>
-		where T : class
-	{
-		#region Members
+    /// <summary>
+    /// Wrapper for <see cref="CategoryChartModel"/> model
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <remarks></remarks>
+    public partial class CategoryChart<T>
+        where T : class
+    {
+        #region Members
 
-		HtmlHelper _helper;
+        HtmlHelper _helper;
 
-		#endregion
+        #endregion
 
-		#region Model
-		/// <summary>
-		/// a reference to the model where all configurations are set as properties
-		/// </summary>
-		internal CategoryChartModel Model { get; set; }
-		#endregion
+        #region Constructors
 
-		#region Constructors
+        /// <summary>
+        /// Initializes a new instance of the <see cref="T:CategoryChart"/> class.
+        /// </summary>
+        /// <param name="helper">The helper.</param>
+        public CategoryChart(HtmlHelper helper)
+            : base()
+        {
+            this._helper = helper;
+            this.Model = new CategoryChartModel();
+        }
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="T:CategoryChart"/> class.
-		/// </summary>
-		/// <param name="helper">The helper.</param>
-		public CategoryChart(HtmlHelper helper)
-			: base()
-		{
-			this._helper = helper;
-			this.Model = new CategoryChartModel();
-		}
+        #endregion
 
-		#endregion
-		
-		#region Setters (for Chaining)
+        #region Setters (for Chaining)
 
-		/// <summary>
-		/// Sets the chart model ID.
-		/// </summary>
-		/// <param name="id">The id.</param>
-		/// <returns>self</returns>
-		public CategoryChart<T> ID(string id)
-		{
-			this.Model.ID = id;
-			return this;
-		}
+        /// <summary>
+        /// Sets the chart model ID.
+        /// </summary>
+        /// <param name="id">The id.</param>
+        /// <returns>self</returns>
+        public CategoryChart<T> ID(string id)
+        {
+            this.Model.ID = id;
+            return this;
+        }
 
-		/// <summary>
-		/// <see cref="ChartModelBase.LocalSchemaTransform"/>
-		/// </summary>
-		/// <param name="localSchemaTransform"></param>
-		/// <returns></returns>
-		public CategoryChart<T> LocalSchemaTransform(bool localSchemaTransform)
-		{
-			this.Model.LocalSchemaTransform = localSchemaTransform;
-			return this;
-		}
+        /// <summary>
+        /// <see cref="ChartModelBase.LocalSchemaTransform"/>
+        /// </summary>
+        /// <param name="localSchemaTransform"></param>
+        /// <returns></returns>
+        public CategoryChart<T> LocalSchemaTransform(bool localSchemaTransform)
+        {
+            this.Model.LocalSchemaTransform = localSchemaTransform;
+            return this;
+        }
 
-		/// <summary>
-		/// Sets the Data Chart Model <see cref="ChartModelBase.Width"/>.
-		/// </summary>
-		/// <param name="width">The width.</param>
-		/// <returns>self</returns>
-		public CategoryChart<T> Width(string width)
-		{
-			this.Model.Width = width;
-			return this;
-		}
+        /// <summary>
+        /// Sets the Data Chart Model <see cref="ChartModelBase.Width"/>.
+        /// </summary>
+        /// <param name="width">The width.</param>
+        /// <returns>self</returns>
+        public CategoryChart<T> Width(string width)
+        {
+            this.Model.Width = width;
+            return this;
+        }
 
-		/// <summary>
-		/// Sets the data chart model <see cref="ChartModelBase.Height"/>.
-		/// </summary>
-		/// <param name="height">The height.</param>
-		/// <returns>self</returns>
-		public CategoryChart<T> Height(string height)
-		{
-			this.Model.Height = height;
-			return this;
-		}
-		/*
+        /// <summary>
+        /// Sets the data chart model <see cref="ChartModelBase.Height"/>.
+        /// </summary>
+        /// <param name="height">The height.</param>
+        /// <returns>self</returns>
+        public CategoryChart<T> Height(string height)
+        {
+            this.Model.Height = height;
+            return this;
+        }
+        /*
 		///<summary>
 		///Sets the string path to the value column.
 		///</summary>
@@ -118,103 +111,103 @@ namespace Infragistics.Web.Mvc
 			return (CategoryChart<T>)this;
 		}
 		*/
-		/// <summary>
-		/// Performs databinding for the data chart model <see cref="ChartModelBase.DataBind()"/>.
-		/// </summary>
-		/// <returns>self</returns>
-		public CategoryChart<T> DataBind()
-		{
-			this.Model.DataBind();
-			return this;
-		}
+        /// <summary>
+        /// Performs databinding for the data chart model <see cref="ChartModelBase.DataBind()"/>.
+        /// </summary>
+        /// <returns>self</returns>
+        public CategoryChart<T> DataBind()
+        {
+            this.Model.DataBind();
+            return this;
+        }
 
-		/// <summary>
-		/// <see cref="ChartModelBase.DataSource"/>.
-		/// </summary>
-		/// <param name="dataSource">The data source.</param>
-		/// <returns>self</returns>
-		public CategoryChart<T> DataSource(object dataSource)
-		{
-			this.Model.DataSource = dataSource;
-			return this;
-		}
+        /// <summary>
+        /// <see cref="ChartModelBase.DataSource"/>.
+        /// </summary>
+        /// <param name="dataSource">The data source.</param>
+        /// <returns>self</returns>
+        public CategoryChart<T> DataSource(object dataSource)
+        {
+            this.Model.DataSource = dataSource;
+            return this;
+        }
 
-		/// <summary>
-		/// Sets the data chart model <see cref="ChartModelBase.DataSourceUrl"/>.
-		/// </summary>
-		/// <param name="dataSourceUrl">The data source URL.</param>
-		/// <returns>self</returns>
-		public CategoryChart<T> DataSourceUrl(string dataSourceUrl)
-		{
-			this.Model.DataSourceUrl = dataSourceUrl;
-			return this;
-		}
+        /// <summary>
+        /// Sets the data chart model <see cref="ChartModelBase.DataSourceUrl"/>.
+        /// </summary>
+        /// <param name="dataSourceUrl">The data source URL.</param>
+        /// <returns>self</returns>
+        public CategoryChart<T> DataSourceUrl(string dataSourceUrl)
+        {
+            this.Model.DataSourceUrl = dataSourceUrl;
+            return this;
+        }
 
-		/// <summary>
-		/// Sets the data chart model <see cref="ChartModelBase.DataSourceType"/>.
-		/// </summary>
-		/// <param name="dataSourceType">Type of the data source.</param>
-		/// <returns>self</returns>
-		public CategoryChart<T> DataSourceType(string dataSourceType)
-		{
-			this.Model.DataSourceType = dataSourceType;
-			return this;
-		}
+        /// <summary>
+        /// Sets the data chart model <see cref="ChartModelBase.DataSourceType"/>.
+        /// </summary>
+        /// <param name="dataSourceType">Type of the data source.</param>
+        /// <returns>self</returns>
+        public CategoryChart<T> DataSourceType(string dataSourceType)
+        {
+            this.Model.DataSourceType = dataSourceType;
+            return this;
+        }
 
-		/// <summary>
-		/// Sets the data chart model <see cref="ChartModelBase.ResponseDataKey"/>.
-		/// </summary>
-		/// <param name="responseDataKey">The response data key.</param>
-		/// <returns>self</returns>
-		public CategoryChart<T> ResponseDataKey(string responseDataKey)
-		{
-			this.Model.ResponseDataKey = responseDataKey;
-			return this;
-		}
+        /// <summary>
+        /// Sets the data chart model <see cref="ChartModelBase.ResponseDataKey"/>.
+        /// </summary>
+        /// <param name="responseDataKey">The response data key.</param>
+        /// <returns>self</returns>
+        public CategoryChart<T> ResponseDataKey(string responseDataKey)
+        {
+            this.Model.ResponseDataKey = responseDataKey;
+            return this;
+        }
 
-		/// <summary>
-		/// <see cref="ChartModelBase.MaxRecCount"/>.
-		/// </summary>
-		/// <param name="max">Maximum number of records displayed by chart.</param>
-		/// <returns>self</returns>
-		public CategoryChart<T> MaxRecCount(int max)
-		{
-			this.Model.MaxRecCount = max;
-			return this;
-		}
+        /// <summary>
+        /// <see cref="ChartModelBase.MaxRecCount"/>.
+        /// </summary>
+        /// <param name="max">Maximum number of records displayed by chart.</param>
+        /// <returns>self</returns>
+        public CategoryChart<T> MaxRecCount(int max)
+        {
+            this.Model.MaxRecCount = max;
+            return this;
+        }
 
-		/// <summary>
-		/// <see cref="ChartModelBase.ResponseTotalRecCountKey"/>.
-		/// </summary>
-		/// <param name="key">Key in response.</param>
-		/// <returns>self</returns>
-		public CategoryChart<T> ResponseTotalRecCountKey(string key)
-		{
-			this.Model.ResponseTotalRecCountKey = key;
-			return this;
-		}
+        /// <summary>
+        /// <see cref="ChartModelBase.ResponseTotalRecCountKey"/>.
+        /// </summary>
+        /// <param name="key">Key in response.</param>
+        /// <returns>self</returns>
+        public CategoryChart<T> ResponseTotalRecCountKey(string key)
+        {
+            this.Model.ResponseTotalRecCountKey = key;
+            return this;
+        }
 
-		/// <summary>
-		/// Set HtmlAttributes to the HTML div element
-		/// </summary>
-		/// <param name="htmlAttributes"></param>
-		/// <returns></returns>
-		public CategoryChart<T> HtmlAttributes(IDictionary<string, object> htmlAttributes)
-		{
-			this.Model.HtmlAttributes = htmlAttributes;
-			return this;
-		}
+        /// <summary>
+        /// Set HtmlAttributes to the HTML div element
+        /// </summary>
+        /// <param name="htmlAttributes"></param>
+        /// <returns></returns>
+        public CategoryChart<T> HtmlAttributes(IDictionary<string, object> htmlAttributes)
+        {
+            this.Model.HtmlAttributes = htmlAttributes;
+            return this;
+        }
 
-		/// <summary>
-		/// Sets the CategoryChart Model <see cref="CategoryChartModel.FormatLabel"/>.
-		/// </summary>
-		/// <param name="function">The javascript function.</param>
-		/// <returns>self</returns>
-		public CategoryChart<T> FormatLabel(string function)
-		{
-			this.Model.FormatLabel = function;
-			return this;
-		}
+        /// <summary>
+        /// Sets the CategoryChart Model <see cref="CategoryChartModel.FormatLabel"/>.
+        /// </summary>
+        /// <param name="function">The javascript function.</param>
+        /// <returns>self</returns>
+        public CategoryChart<T> FormatLabel(string function)
+        {
+            this.Model.FormatLabel = function;
+            return this;
+        }
 
         /// <summary>
         /// Sets the CategoryChart Model <see cref="CategoryChartModel.IncludedProperties"/>.
@@ -248,7 +241,7 @@ namespace Infragistics.Web.Mvc
             Model.Legend = b.Model;
             return this;
         }
-		
+
         public CategoryChart<T> XAxisFormatLabel(string function)
         {
             this.Model.XAxisFormatLabel = function;
@@ -509,9 +502,22 @@ namespace Infragistics.Web.Mvc
         /// </summary>
         /// <returns>Html String</returns>
         public MvcHtmlString Render()
-		{
-			return MvcHtmlString.Create(new CategoryChartRenderer(this._helper, this.Model).Render());
-		}
+        {
+            return MvcHtmlString.Create(new CategoryChartRenderer(this._helper, this.Model).Render());
+        }
+        #endregion
+    }
+
+    public abstract partial class DomainChart<T, M, A>
+        where T : class
+        where M : DomainChartModel, new()
+        where A : DomainChart<T, M, A>
+    {
+        #region Model
+        /// <summary>
+        /// a reference to the model where all configurations are set as properties
+        /// </summary>
+        internal CategoryChartModel Model { get; set; }
         #endregion
     }
 }

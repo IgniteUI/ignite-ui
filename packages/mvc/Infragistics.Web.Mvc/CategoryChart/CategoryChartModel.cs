@@ -13,7 +13,7 @@ namespace Infragistics.Web.Mvc
 	/// <summary>
 	/// Model containing the options for the igCategoryChart widget
 	/// </summary>
-	public partial class CategoryChartModel : ChartModelBase
+	public partial class CategoryChartModel : XYChartModel
 	{
 		#region Contructors
 		/// <summary>
@@ -156,4 +156,6 @@ namespace Infragistics.Web.Mvc
         #endregion
 
     }
+
+    public partial class DomainChartModel : ChartModelBase { }
 }
