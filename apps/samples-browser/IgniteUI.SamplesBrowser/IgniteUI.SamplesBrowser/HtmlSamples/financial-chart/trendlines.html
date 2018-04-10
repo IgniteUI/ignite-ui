@@ -22,7 +22,7 @@
     <script src="../../data-files/Data.js" type="text/javascript"></script>
 </head>
 <body>
-    <div id="chart" style="width:800px;height:600px"></div>
+    <div id="chart" style="width:98%;height:500px"></div>
 
     <script>
 
@@ -31,7 +31,9 @@
             var data = PriceData.AMZN();
             $("#chart").igFinancialChart({
                 dataSource: data,
-                trendLineType: "quadraticFit"
+                trendLineType: "quadraticFit",
+                trendLineThickness: 2,
+                trendLinePeriod: 5,
             });
 
         });
