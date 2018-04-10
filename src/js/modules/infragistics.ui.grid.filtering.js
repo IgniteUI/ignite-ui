@@ -3359,7 +3359,7 @@
 				condEditor = self._getDialogColSelByRow($row);
 				exprEditorProvider = self._getDialogExprSelByRow($row).data("provider");
 				condEditor.data("igTextEditor").option("language", self.grid.options.language);
-				this._setEditorOption(exprEditorProvider.getEditor(), "language", self.grid.options.language);
+				self._setEditorOption(exprEditorProvider.getEditor(), "language", self.grid.options.language);
 			});
 		},
 		changeLocale: function () {
