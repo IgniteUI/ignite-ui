@@ -33,8 +33,8 @@
 	  <LocalizedSampleString Key="XFC_YAxisModeLabel" Value="Y 軸モード" />
 	  <LocalizedSampleString Key="XFC_XAxisLabelVisibility" Value="X 軸ラベルの表示状態" />
 	  <LocalizedSampleString Key="XFC_YAxisLabelVisibility" Value="Y 軸ラベルの表示状態" />
-	  <LocalizedSampleString Key="XFC_XAxisLabelAngle" Value="軸のフォント サイズ" />
-	  <LocalizedSampleString Key="XFC_YAxisLabelAngle" Value="軸のフォント サイズ" />
+	  <LocalizedSampleString Key="XFC_XAxisLabelAngle" Value="X 軸のラベル角度" />
+	  <LocalizedSampleString Key="XFC_YAxisLabelAngle" Value="Y 軸のラベル角度" />
 
 	  <LocalizedSampleString Key="XFC_XAxisMode_Ordinal" Value="順序" />
 	  <LocalizedSampleString Key="XFC_XAxisMode_Time" Value="時刻" />
