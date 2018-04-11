@@ -61,7 +61,7 @@
     <Sample>binding-to-data</Sample>
     <Sample>binding-to-live-data</Sample> 
     <Sample>binding-to-multiple</Sample>
-    <Sample>chart-toolbar</Sample>
+    <!--<Sample>chart-toolbar</Sample> removed due to bug# 252111 -->
     <Sample>chart-type</Sample>
     <Sample>indicator-type</Sample>
     <Sample>legend</Sample>
