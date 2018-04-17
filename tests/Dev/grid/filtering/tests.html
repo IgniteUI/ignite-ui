@@ -1,4 +1,4 @@
-﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<meta charset="UTF-8" />
@@ -121,7 +121,7 @@
 		function filterGrid(gridId, columnKey, filterExpression) {
 			// ONLY for simple filtering - tries to type in filter editor for the column specified by columnKey(and grid specified by gridId)
 			// it is used hack to set properly value of the editor when test is executed in Grunt
-			var event1, event2, $editor, $input, edtrT,
+			var event1, event2, $editor, $input, providerEditor,
 				$th = $('#' + gridId + '_' + columnKey),
 				thIndex = $th.index(),
 				$thead = $th.closest('thead'),
@@ -135,14 +135,11 @@
 			$input = $editor.find('input:first');
 
 			$input.trigger(event1);
-			$input.focus();
-			$input.val(filterExpression);
-			// when test is executed in GRUNT $input does not take focus and value is explicitly set through option of the editor
-			if (!$input.is(':focus')) {
-				edtrT = $editor.data('editorType');
-				$editor.data(edtrT).options.value = filterExpression;
-			}
 
+			providerEditor = $editor.data('provider').getEditor();
+			providerEditor.setFocus();
+			providerEditor._currentInputTextValue = filterExpression;
+			$input.val(filterExpression);
 
 			event2 = jQuery.Event("keyup");
 			event2.keyCode = 49;
@@ -1117,7 +1114,7 @@
 			//Bug 187899
 			test(testId_24, function () {
 				$("#grid7_headers span.ui-iggrid-filterbutton:eq(4)").trigger("click");
-				ok($("#grid7_container_dialog").find("input:eq(3)").data("igDatePicker").options.dateInputFormat == "yyyy/MM/dd", "The date format of advanced filtering dialog should be 'yyyy/MM/dd'");
+				ok($("#grid7_container_dialog").find("input:eq(3)").data("provider").options.dateInputFormat == "yyyy/MM/dd", "The date format of advanced filtering dialog should be 'yyyy/MM/dd'");
 			});
 
 			//Bug 190869 - T.B.
@@ -1468,7 +1465,9 @@
 
 			test(testId_35, function () {
 				//check that editor type is correct
-				equal($('#mappedGrid_dd_Category_button').parent().parent().find("span[data-filter-editor]").data().editorType, "igDatePicker", "Editor should be of type DatePicker");
+				var spanElement = $('#mappedGrid_dd_Category_button').parent().parent().find("span[data-filter-editor]");
+				var provider = spanElement.data("provider");
+				equal(provider.getEditor().widgetName, "igDatePicker", "Editor should be of type DatePicker");
 
 				$('#mappedGrid_dd_Category_button').mousedown();
 				stop();
@@ -1932,9 +1931,11 @@
 						equal($(dateEditor).parent().data("igDatePicker").value().toLocaleDateString(), new Date().toLocaleDateString(), "DateEditor value should be the current date.");
 
 						//isEven
-						var boolEditor = $("#defaultExprGrid").find(".ui-iggrid-filterrow").find("input.ui-igedit-input")[5];
-						equal($(boolEditor).attr("readonly"), "readonly", "Editor for IsEven should be readOnly");
-						equal($(boolEditor).parent().data("igTextEditor").value(), "True", "The current value of the boolean editor should be true.");
+						var boolEditorSpan = $("#defaultExprGrid").find(".ui-iggrid-filterrow").find("span[data-filter-editor='true']")[5];
+						var boolEditorSpanElement = $(boolEditorSpan);
+						var boolEditorInputElement = boolEditorSpanElement.parent().find("input");
+						equal($(boolEditorInputElement).attr("readonly"), "readonly", "Editor for IsEven should be readOnly");
+						equal($(boolEditorSpanElement).data("provider").getValue(), true, "The current value of the boolean editor should be true.");
 
 					}, 200);
 
@@ -2534,8 +2535,8 @@
 					"33 matching records",
 					"Check if filtering footer label text is correct.");
 				equal($("#mappedGrid_container td[aria-describedby='mappedGrid_Description']")
-					.find("span[data-filter-editor='true']").first().igNumericEditor("value"),
-					1,
+					.find("span[data-filter-editor='true']").first().data("provider").getValue(),
+					"1",
 					"The value of the filtering editor should be correct");
 				equal($("#mappedGrid tbody tr").length, 33, "The data view is correct");
 			});

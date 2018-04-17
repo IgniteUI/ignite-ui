@@ -3536,7 +3536,8 @@
 		_destroyAllEditors: function () {
 			var key;
 			for (key in this._editorProviders) {
-				if (this._editorProviders.hasOwnProperty(key)) {
+				if (this._editorProviders.hasOwnProperty(key) &&
+					this._editorProviders[ key ].destroy) {
 					this._editorProviders[ key ].destroy();
 					this._editorProviders[ key ].getEditor().element.remove();
 				}
@@ -3866,9 +3867,11 @@
 				if (!editorProvider) {
 					editorProvider = this._editorProviders[ i ];
 				}
-				this._setEditorOption(editorProvider.getEditor(), "width", cellWidth);
 
-				this._setEditorInputWidth(editorProvider);
+				if (editorProvider.getEditor) {
+					this._setEditorOption(editorProvider.getEditor(), "width", cellWidth);
+					this._setEditorInputWidth(editorProvider);
+				}
 			}
 		},
 		_setEditorInputWidth: function (editorProvider) {
@@ -4159,7 +4162,8 @@
 			var i, editorProvider;
 			for (i = 0; i < this._editorProviders.length || 0; i++) {
 				editorProvider = this._editorProviders[ i ];
-				if (editorProvider.getEditor().widgetName &&
+				if (editorProvider.getEditor &&
+					editorProvider.getEditor().widgetName &&
 					(editorProvider.getEditor().widgetName === "igDateEditor" ||
 					 editorProvider.getEditor().widgetName === "igDatePicker" ||
 					 editorProvider.getEditor().widgetName === "igTimePicker") &&
@@ -4240,12 +4244,9 @@
 			}
 		},
 		_getEditorVal: function (editorProvider) {
-			if (editorProvider.getEditor()._currentInputTextValue !== undefined &&
-				editorProvider.getEditor()._currentInputTextValue !== null) {
-				if (editorProvider.getEditor().widgetName !== "igDatePicker") {
-					editorProvider.refreshValue();
-				}
-				return editorProvider.getEditor()._currentInputTextValue;
+			var editor = editorProvider.getEditor();
+			if (editor._focused && editor.widgetName  !== "igDatePicker") {
+				editor._processValueChanging(editor._editorInput.val());
 			}
 			return editorProvider.getValue();
 		},
@@ -4274,7 +4275,13 @@
 					editorType = "timepicker";
 				}
 
-				provider = $.ig.GetEditorProviderForKey(this.grid, col, editorType);
+				try {
+					provider = $.ig.GetEditorProviderForKey(this.grid, col, editorType);
+				} catch (err) {
+					/* In case the provider couldn't be determined the grid should behave similar to the case when the filtering is disabled. */
+					this._editorProviders.push({});
+					return;
+				}
 
 				$editor = $("<span />")
 					.attr("data-filter-editor", true);
@@ -4904,7 +4911,7 @@
 				editorProvider = this._editorProviders[ this._columnIndexFromKey(expressions[ i ].fieldName) ];
 				/* L.A. 06 November 2012 - Fixing bug #126543 */
 				/* igGridFiltering.filter method throws an error when filtered column is configured with allowFiltering: false */
-				if (editorProvider !== undefined && editorProvider !== null) {
+				if (editorProvider !== undefined && editorProvider !== null && editorProvider.getEditor) {
 					if (this.requiresFilteringExpression(condName)) {
 						editorProvider.setValue(expressions[ i ].expr);
 					} else {
