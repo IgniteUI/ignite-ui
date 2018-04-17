@@ -1858,7 +1858,6 @@
 			});
 			// bug 211185: Filtering editor is initially enabled for custom condition with requireExpr: false
 			test("Test setting conditions with requireExpr:false as defaultExpressions", function () {
-				stop();
 				$("#gridContainer").append("<table id='defaultExprGrid'></table>");
 
 				$("#defaultExprGrid").igGrid({
@@ -1911,10 +1910,13 @@
 					dataSource: namedDataBig
 				});
 
+				stop();
 				setTimeout(function () {
+					start();
 					$('#defaultExprGrid_dd_UnitPrice_button').click();
 					$('#defaultExprGrid_dd_IsEven_button').click();
 					$('#defaultExprGrid_dd_DateAdded_button').click();
+					stop();
 					setTimeout(function () {
 						start();
 						//Check that the editors for UnitPrice, IsEven and DateAdded are all readOnly and that they have the correcy null text/value

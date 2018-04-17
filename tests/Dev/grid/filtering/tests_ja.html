@@ -112,8 +112,15 @@
 
             //bug 219704 - Text in filter Row is not localized for bool values
 			test(testID_4, function () {
-			    $("#grid1").igGridFiltering("filter", ([{ fieldName: "colD", cond: "true" }]));
-			    equal($(".ui-igedit-input.ui-iggrid-filtereditor")[3].value, $.ig.GridFiltering.locale.trueLabel, "");
+				$("#grid1").igGridFiltering("filter", ([{ fieldName: "colD", cond: "true" }]));
+				stop();
+				setTimeout(function () {
+					var filterEditorProvider = $($("span[data-filter-editor='true']")[3]).data("provider");
+					equal(filterEditorProvider.getValue(), true,
+						"The value of the filtering editor for bool column should be 'true'");
+					
+					start();
+				}, 100);
 			});
         });
     </script>
