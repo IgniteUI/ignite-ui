@@ -2072,7 +2072,9 @@
 				});
 				/* S.K. 19 Aug 2016 Disable keyboard navigation of igScroll */
 				fc.data("igScroll")._bKeyboardNavigation = false;
-				fc.data("igScroll")._bMixedEnvironment = true;
+				if (grid.options.virtualization || grid.options.rowVirtualization) {
+					fc.data("igScroll")._bMixedEnvironment = true;
+				}
 				/* M.H. 17 Jul 2014 Fix for bug #175880: Cannot scroll the fixed area on Internet Explorer under touch devices */
 				fc.css("-ms-touch-action", "none");
 				/* S.K. 20 Sep 2016 Fix for bug 225736: Having Column Fixing with Row Selectors and no columns are fixed the unfixed area is out of sync with the fixed. */

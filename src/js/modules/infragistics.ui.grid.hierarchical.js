@@ -1201,7 +1201,7 @@
 			```
 			*/
 			responseDataKey: null,
-			/* @Inherited@ type="string" See [$.ig.DataSource responseTotalRecCountKey](ig.datasource#options:settings.responseTotalRecCountKey). Property in the response specifying the total number of records on the server.
+			/* @Inherited@ @Deprecated@ type="string" See [$.ig.DataSource responseTotalRecCountKey](ig.datasource#options:settings.responseTotalRecCountKey). Property in the response specifying the total number of records on the server.
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({

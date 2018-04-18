@@ -13,10 +13,11 @@
 *	jquery.ui.draggable.js
 *	jquery.ui.droppable.js
 *	infragistics.util.js
+*   infragistics.util.jquery.js
 *	infragistics.datasource.js
 *	infragistics.olapxmladatasource.js
 *	infragistics.olapflatdatasource.js
- *	infragistics.ui.widget.js
+*	infragistics.ui.widget.js
 *	infragistics.ui.shared.js
 *   infragistics.ui.scroll.js
 *	infragistics.ui.tree.js
@@ -135,10 +136,10 @@
 			$('.selector').igPivotGrid({
 				width : "300px"
 			});
-				
+
 			//Get
 			$(".selector").igPivotGrid("option", "width");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "width", "300px");
 			```
@@ -153,10 +154,10 @@
 			$('.selector').igPivotGrid({
 				height : "600px"
 	  		});
-		
+
 			//Get
 			$(".selector").igPivotGrid("option", "height");
-				
+
 			//Set
 			$(".selector").igPivotGrid("option", "height", "600px");
 			```
@@ -171,10 +172,10 @@
 			$(".selector").igPivotGrid({
 				dataSource : ds
 			});
-		
+
 			//Get
 			var dataSource = $(".selector").igPivotGrid("option", "dataSource");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "dataSource", ds);
 			```
@@ -239,10 +240,10 @@
 					measures: "[Measures].[UnitsSold]"
 				}
 			});
-			
+
 			//Get
 			$(".selector").igPivotGrid("option", "dataSourceOptions");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "dataSourceOptions", dataOptions);
 			```
@@ -438,10 +439,10 @@
 			$(".selector").igPivotGrid({
 				deferUpdate : true
 			});
-			
+
 			//Get
 			var deferUpdate = $(".selector").igPivotGrid("option", "deferUpdate");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "deferUpdate", true);
 			```
@@ -455,10 +456,10 @@
 			$('.selector').igPivotGrid({
 				isParentInFrontForColumns : true
 			});
-			
+
 			//Get
 			var isParentInFrontForColumns = $(".selector").igPivotGrid("option", "isParentInFrontForColumns");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "isParentInFrontForColumns", true);
 			```
@@ -472,10 +473,10 @@
 			$('.selector').igPivotGrid({
 				isParentInFrontForRows : true
 			});
-			
+
 			//Get
 			var isParentInFrontForRows = $(".selector").igPivotGrid("option", "isParentInFrontForRows");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "isParentInFrontForRows", true);
 			```
@@ -487,10 +488,10 @@
 			$(".selector").igPivotGrid({
 				compactColumnHeaders : true
 			});
-			
+
 			//Get
 			var compactColumnHeaders = $(".selector").igPivotGrid("option", "compactColumnHeaders");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "compactColumnHeaders", true);
 			```
@@ -502,10 +503,10 @@
 			$(".selector").igPivotGrid({
 				compactRowHeaders : true
 			});
-			
+
 			//Get
 			var compactRowHeaders = $(".selector").igPivotGrid("option", "compactRowHeaders");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "compactRowHeaders", true);
 			```
@@ -523,10 +524,10 @@
 			$(".selector").igPivotGrid({
 				compactColumnHeaderIndentation : 20
 			});
-			
+
 			//Get
 			var indentation = $(".selector").igPivotGrid("option", "compactColumnHeaderIndentation");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "compactColumnHeaderIndentation", 20);
 			```
@@ -538,10 +539,10 @@
 			$(".selector").igPivotGrid({
 				compactRowHeaderIndentation : 20
 			});
-			
+
 			//Get
 			var indentation = $(".selector").igPivotGrid("option", "compactRowHeaderIndentation");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "compactRowHeaderIndentation", 20);
 			```
@@ -559,10 +560,10 @@
 			$(".selector").igPivotGrid({
 				defaultRowHeaderWidth : 180
 			});
-			
+
 			//Get
 			var defaultRowHeaderWidth = $(".selector").igPivotGrid("option", "defaultRowHeaderWidth");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "defaultRowHeaderWidth", 180);
 			```
@@ -574,10 +575,10 @@
 			$(".selector").igPivotGrid({
 				allowSorting : true
 			});
-			
+
 			//Get
 			var allowSorting = $(".selector").igPivotGrid("option", "allowSorting");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "allowSorting", true);
 			```
@@ -589,10 +590,10 @@
 			$('.selector').igPivotGrid({
 				firstSortDirection : "descending"
 			});
-			
+
 			//Get
 			var firstSortDirection = $(".selector").igPivotGrid("option", "firstSortDirection");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "firstSortDirection", "descending");
 			```
@@ -604,10 +605,10 @@
 			$(".selector").igPivotGrid({
 				allowHeaderRowsSorting : true
 			});
-			
+
 			//Get
 			var allowHeaderRowsSorting = $(".selector").igPivotGrid("option", "allowHeaderRowsSorting");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "allowHeaderRowsSorting", true);
 			```
@@ -619,10 +620,10 @@
 			$(".selector").igPivotGrid({
 				allowHeaderColumnsSorting : true
 			});
-			
+
 			//Get
 			var allowHeaderColumnsSorting = $(".selector").igPivotGrid("option", "allowHeaderColumnsSorting");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "allowHeaderColumnsSorting", true);
 			```
@@ -637,10 +638,10 @@
 						{ levelUniqueName: "[Product].[Product].[ProductCategory]" }
 					]
 			});
-			
+
 			//Get
 			var levelSortDirections = $(".selector").igPivotGrid("option", "levelSortDirections");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "levelSortDirections", array);
 			```
@@ -671,10 +672,10 @@
 			$('.selector').igPivotGrid({
 				firstLevelSortDirection : "descending"
 			});
-			
+
 			//Get
 			var firstLevelSortDirection = $(".selector").igPivotGrid("option", "firstLevelSortDirection");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "firstLevelSortDirection", "descending");
 			```
@@ -691,10 +692,10 @@
 					enableHoverStyles: true
 				}
 			});
-			
+
 			//Get
 			var gridOptions = $(".selector").igPivotGrid("option", "gridOptions");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "gridOptions", options );
 			```
@@ -711,10 +712,10 @@
 				$('.selector').igPivotGrid({
 					fixedHeaders : true
 				});
-				
+
 				//Get
 				var fixedHeaders = $(".selector").igPivotGrid("option", "fixedHeaders");
-				
+
 				//Set
 				$(".selector").igPivotGrid("option", "fixedHeaders", true);
 				```
@@ -754,10 +755,10 @@
 				$('.selector').igPivotGrid({
 					tabIndex : 1
 				});
-				
+
 				//Get
 				var tabIndex = $(".selector").igPivotGrid("option", "tabIndex");
-				
+
 				//Set
 				$(".selector").igPivotGrid("option", "tabIndex", 1);
 				```
@@ -780,10 +781,10 @@
 					zIndex : 10
 				}
 			});
-			
+
 			//Get
 			var dragAndDropSettings = $(".selector").igPivotGrid("option", "dragAndDropSettings");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "dragAndDropSettings", settings )
 			```
@@ -808,10 +809,10 @@
 			$('.selector').igPivotGrid({
 				disableRowsDropArea : true
 			});
-			
+
 			//Get
 			var disableRowsDropArea = $(".selector").igPivotGrid("option", "disableRowsDropArea");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "disableRowsDropArea", true);
 			```
@@ -823,10 +824,10 @@
 			$('.selector').igPivotGrid({
 				disableColumnsDropArea : true
 			});
-			
+
 			//Get
 			var disableColumnsDropArea = $(".selector").igPivotGrid("option", "disableColumnsDropArea");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "disableColumnsDropArea", true);
 			```
@@ -838,10 +839,10 @@
 			$('.selector').igPivotGrid({
 				disableMeasuresDropArea : true
 			});
-			
+
 			//Get
 			var disableMeasuresDropArea = $(".selector").igPivotGrid("option", "disableMeasuresDropArea");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "disableMeasuresDropArea", true);
 			```
@@ -853,10 +854,10 @@
 			$('.selector').igPivotGrid({
 				disableFiltersDropArea : true
 			});
-			
+
 			//Get
 			var disableFiltersDropArea = $(".selector").igPivotGrid("option", "disableFiltersDropArea");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "disableFiltersDropArea", true);
 			```
@@ -868,10 +869,10 @@
 			$('.selector').igPivotGrid({
 				hideRowsDropArea : true
 			});
-			
+
 			//Get
 			var hideRowsDropArea = $(".selector").igPivotGrid("option", "hideRowsDropArea");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "hideRowsDropArea", true);
 			```
@@ -883,10 +884,10 @@
 			$('.selector').igPivotGrid({
 				hideColumnsDropArea : true
 			});
-			
+
 			//Get
 			var hideColumnsDropArea = $(".selector").igPivotGrid("option", "hideColumnsDropArea");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "hideColumnsDropArea", true);
 			```
@@ -898,10 +899,10 @@
 			$('.selector').igPivotGrid({
 				hideMeasuresDropArea : true
 			});
-			
+
 			//Get
 			var hideMeasuresDropArea = $(".selector").igPivotGrid("option", "hideMeasuresDropArea");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "hideMeasuresDropArea", true);
 			```
@@ -913,10 +914,10 @@
 			$('.selector').igPivotGrid({
 				hideFiltersDropArea : true
 			});
-			
+
 			//Get
 			var hideFiltersDropArea = $(".selector").igPivotGrid("option", "hideFiltersDropArea");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "hideFiltersDropArea", true);
 			```
@@ -936,15 +937,15 @@
 						&& uniqueName.indexOf("Seller") !== -1) {
 						return false;
 					}
-					
+
 					// in all other cases allow the move
 					return true;
 				}
 			});
-			
+
 			//Get
 			var customValidation = $(".selector").igPivotGrid("option", "customMoveValidation");
-			
+
 			//Set
 			$(".selector").igPivotGrid("option", "customMoveValidation", validationFunc);
 			```
@@ -969,7 +970,7 @@
 				//return reference to igPivotDataSelector
 				ui.owner;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				dataSourceInitialized: function(evt, ui) {...}
@@ -995,7 +996,7 @@
 				//return reference to igPivotDataSelector
 				ui.owner;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotDataSelector({
 				dataSourceUpdated: function(evt, ui) {...}
@@ -1019,7 +1020,7 @@
 				//return a reference to the igPivotGrid
 				ui.owner;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				pivotGridHeadersRendered: function(evt, ui) {...}
@@ -1040,7 +1041,7 @@
 				//return a reference to the igPivotGrid
 				ui.owner;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				pivotGridRendered: function(evt, ui) {...}
@@ -1095,7 +1096,7 @@
 				//return a reference to the igPivotGrid
 				ui.owner;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				tupleMemberExpanded: function(evt, ui) {...}
@@ -1124,7 +1125,7 @@
 				//return a reference to the igPivotGrid
 				ui.owner;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				tupleMemberCollapsing: function(evt, ui) {...}
@@ -1153,7 +1154,7 @@
 				//return a reference to the igPivotGrid
 				ui.owner;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				tupleMemberCollapsed: function(evt, ui) {...}
@@ -1176,7 +1177,7 @@
 				//return a reference to the igPivotGrid
 				ui.owner;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				sorting: function(evt, ui) {...}
@@ -1198,7 +1199,7 @@
 				//return a reference to the igPivotGrid
 				ui.owner;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				sorted: function(evt, ui) {...}
@@ -1219,7 +1220,7 @@
 				//return the igPivotGrid
 				ui.owner;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				headersSorting: function(evt, ui) {...}
@@ -1241,7 +1242,7 @@
 				//return the igPivotGrid
 				ui.owner;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				headersSorted: function(evt, ui) {...}
@@ -1268,7 +1269,7 @@
 				//return a reference to the current position of the draggable element
 				ui.position;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				dragStart: function(evt, ui) {...}
@@ -1295,7 +1296,7 @@
 				//return a reference to the current position of the draggable element
 				ui.position;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				drag: function(evt, ui) {...}
@@ -1322,7 +1323,7 @@
 				//return a reference to the current position of the draggable element
 				ui.position;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				dragStop: function(evt, ui) {...}
@@ -1354,7 +1355,7 @@
 				//return a reference to the current position of the draggable element
 				ui.position;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				metadataDropping: function(evt, ui) {...}
@@ -1389,7 +1390,7 @@
 				//return a reference to the current position of the draggable element
 				ui.position;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				metadataDropped: function(evt, ui) {...}
@@ -1414,7 +1415,7 @@
 				//return a reference to the data
 				ui.metadata;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				metadataRemoving: function(evt, ui) {...}
@@ -1432,7 +1433,7 @@
 				//return a reference to the data
 				ui.metadata;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				metadataRemoved: function(evt, ui) {...}
@@ -1449,7 +1450,7 @@
 				//return a reference to the hierarchy
 				ui.hierarchy;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				filterDropDownOpening: function(evt, ui) {...}
@@ -1468,7 +1469,7 @@
 				//return a reference to the hierarchy
 				ui.hierarchy;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				filterDropDownOpened: function(evt, ui) {...}
@@ -1486,7 +1487,7 @@
 				//return the collection with the root filter members
 				ui.rootFilterMembers;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				filterMembersLoaded: function(evt, ui) {...}
@@ -1509,7 +1510,7 @@
 				//return a reference to the hierarchy
 				ui.hierarchy;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				filterDropDownOk: function(evt, ui) {...}
@@ -1529,7 +1530,7 @@
 				//return a reference to the hierarchy
 				ui.hierarchy;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				filterDropDownClosing: function(evt, ui) {...}
@@ -1547,11 +1548,11 @@
 				//return a reference to the hierarchy
 				ui.hierarchy;
 				});
-				
+
 				//Initialize
 				$(".selector").igPivotGrid({
 				filterDropDownClosed: function(evt, ui) {...}
-				});	
+				});
 			```
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.hierarchy" argType="object" A reference to the hierarchy.
