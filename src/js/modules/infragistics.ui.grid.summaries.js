@@ -2042,6 +2042,10 @@
 				        grid._resetVirtualDom();
 				        grid._renderVirtualRecordsFixed();
 				    }
+				} else {
+					if (this._isVirtualization()) {
+						this.grid._synchronizeHScroll();
+					}
 				}
 			}
 		},
