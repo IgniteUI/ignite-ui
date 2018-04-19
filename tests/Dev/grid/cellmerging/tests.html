@@ -543,7 +543,7 @@
 				elem = $.extend({}, namedData[i % namedData.length]);
 				elem.ProductID = i + 1;
 
-				//This way we can have a merged group span more than one chunk with virutalization
+				//This way we can have a merged group span more than one chunk with virtualization
 				if(i >= bigMergeGroupStart && i <= bigMergeGroupEnd) {
 					elem.UnitPrice = "$ 1000";
 				}
@@ -1105,6 +1105,55 @@
 				ok(startOfMergeGroupCell(rows.eq(43).children().eq(4), 20), "Cell for UnitPrice with row-id=" + rows.eq(43).attr("data-id") + " should be merged and have rowspan 20");
 
 				//$("#testContent").empty();
+			});
+
+			test("Cell merging test timecolumn", function () {
+
+				var namedDataTime = [];
+
+				for (var index = 0; index < namedData.length; index++) {
+					var currentItem = namedData[index];
+					// split hours into three grops
+					if(index < 2){
+					currentItem.DateAdded = new Date(2010 - index, index % 12, 5, 0, index, 59- index, 00);
+					}else if(index < 5 ){
+					// set a new date - year, month, day, hours, minutes, seconds, milliseconds
+					currentItem.DateAdded = new Date(2010 - index, index % 12, 5, 1, 05, 59- index, 00);
+					}else{
+					currentItem.DateAdded = new Date(2010 - index, index % 12, 5, 12, 07, 59- index, 00);
+					}
+					namedDataTime.push(currentItem);
+				}
+
+				var headers, rows, cellsUnitPrice, i, grid;
+				grid = $("<div id='grid5'></div>").appendTo($("#testContent")).igGrid({
+					width: 550,
+					height: 400,
+					defaultColumnWidth: 140,
+					dataSource: namedDataTime,
+					autoGenerateColumns: false,
+					primaryKey: "ProductID",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: 100},
+						{ headerText: "DateAdded", key: "DateAdded", dataType: "time", width: 150 },
+					],
+					features: [
+						{
+							name: "CellMerging",
+							mergeOn: "always",
+							mergeType: "physical"
+						}
+					],
+				});
+
+				rows = $("#grid5 tbody.ui-iggrid-tablebody tr[role='row']");
+				
+
+				equal(rows.eq(0).find("td").eq(3).attr("rowspan"), undefined, "Rowspan should not be applied");
+				equal(rows.eq(1).find("td").eq(3).attr("rowspan"), undefined, "Rowspan should not be applied");
+				equal(rows.eq(2).find("td").eq(1).attr("rowspan"), 3, "Three cells from the row should have rowspan applied");
+				equal(rows.eq(5).find("td").eq(1).attr("rowspan"), 15, "Fifteen cells from the row should have rowspan applied");
+				$("<div id='grid5'></div>").remove();
 			});
 		});
 	</script>
