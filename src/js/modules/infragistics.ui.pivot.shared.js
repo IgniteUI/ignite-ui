@@ -13,6 +13,7 @@
 *   jquery.ui.draggable.js
 *   jquery.ui.droppable.js
 *   infragistics.util.js
+*   infragistics.util.jquery.js
 *   infragistics.datasource.js
 *   infragistics.olapxmladatasource.js
 *   infragistics.olapflatdatasource.js
@@ -1374,11 +1375,14 @@
 						state = "partial";
 					}
 
-					// DD - 2/22/2018 - TFS247385
-					// Sync the checkstate of the attribute with the value on the object
-					var bindings = $(nodeElement).igTree("option", "bindings");
-					if (filterMembers[ i ].hasOwnProperty(bindings.checkedKey)) {
-						filterMembers[ i ][ bindings.checkedKey ] = state;
+					// DD - 3/29/2018 - TFS251462/TFS251506
+					if ($(nodeElement).is(".ui-igpivot-filtermembers")) {
+						// DD - 2/22/2018 - TFS247385
+						// Sync the checkstate of the attribute with the value on the object
+						var bindings = $(nodeElement).igTree("option", "bindings");
+						if (filterMembers[ i ].hasOwnProperty(bindings.checkedKey)) {
+							filterMembers[ i ][ bindings.checkedKey ] = state;
+						}
 					}
 
 					$(nodeElement)

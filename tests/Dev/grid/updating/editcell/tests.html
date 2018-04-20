@@ -533,6 +533,52 @@
 					initialized = false;
 				}
 			});
+			//V.K 246635: Re-using columnSettings in Updating leads to issues because the change events are preserved in the original options
+			test("Re-using column settings causes exception", function(){
+				var ds =  [
+						{ Id: 1, Column1: "Z", Column2: "A" },
+						{ Id: 2, Column1: "X", Column2: "B" },
+						{ Id: 3, Column1: "A", Column2: "C" }
+					];
+				$('<table id="grid246635"></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					autoCommit: true,
+					columns: [
+						{ headerText: "PK", key: "Id", dataType: "number", hidden: true },
+						{ headerText: "Column 1", key: "Column1", dataType: "string", width: "400px" }
+					],
+					dataSource: ds,
+					width: 600,
+					primaryKey: "Id",
+					features: [
+						{
+							name: "Updating",
+							editMode: "cell",
+							enableAddRow: false,
+							enableDeleteRow: false,
+							columnSettings: [
+								{
+									columnKey: "Column1",
+									editorType: "text",
+									editorOptions: {
+										textAlign: "right"
+									}
+								}
+							]
+						}
+					]
+				});
+				var grid = $("#grid246635"),
+					columns = $("#grid246635").igGrid("option", "columns");
+					grid.igGridUpdating("startEdit", 1, 0);
+					grid.igGridUpdating("endEdit");
+					columns.push({ headerText: "Column 2", key: "Column2", dataType: "string", width: "400px" });
+					grid.igGrid("option", "columns", columns);
+					grid.igGridUpdating("startEdit", 1, 0);
+					$(grid.igGridUpdating("editorForKey", "Column1")[0]).find("input").keydown();
+					ok(true, "No exeption thrown when re-using columnSettings");
+				grid.igGrid('destroy').remove();
+			});
 			//bug 213285
 			test("Cell is updated when row virtualization is enabled", function () {
 				$('<table id="grid6"></table>').appendTo(document.body).igGrid({

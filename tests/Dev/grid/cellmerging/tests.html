@@ -536,9 +536,9 @@
 			//---------------------------------------------------------------
 			/* Make similar to namedData but bigger with repeating elements*/
 			var namedDataBig = [], elem,
-				bigMergeGroupStart = 43,
-				bigMergeGroupEnd = 150;
-			for(var i = 0; i < 200; i++)
+				bigMergeGroupStart = 63,
+				bigMergeGroupEnd = 200;
+			for(var i = 0; i < 500; i++)
 			{
 				elem = $.extend({}, namedData[i % namedData.length]);
 				elem.ProductID = i + 1;
@@ -664,7 +664,7 @@
 				equal(cells.eq(11).attr("rowspan"), undefined, "After a merged group of cells, cells do not have rowspan");
 				equal(cells.eq(11).is(":visible"), true, "After a merged group of cells, cells should be visible");
 
-				grid.igGrid("option", "scrollSettings", { scrollTop: 850 });
+				grid.igGrid("option", "scrollSettings", { scrollTop: 6800 });
 
 				stop();
 				setTimeout(function () {
@@ -717,7 +717,7 @@
 				/*	The merge group should span on 3 chunks, where the 2nd chunk for UnitPrice is all merged cells, except the first cell */
 				/*	That is why we need to scroll 3 times and check for correctness */
 				tbody = grid.children("tbody");
-				grid.igGrid("option", "scrollSettings", { scrollTop: 800 });
+				grid.igGrid("option", "scrollSettings", { scrollTop: 1500 });
 
 				/*	It takes some tome for the virtualization to work */
 				stop();
@@ -727,7 +727,7 @@
 					mergeStartRow = tbody.find("tr[data-id='" + bigMergeGroupStart + "']");
 					mergeStartTD = tbody.find("tr[data-id='" + bigMergeGroupStart + "'] td").eq(3);
 
-					ok(notPhysicallyMergedCell(tbody.find("tr[data-id='42'] td").eq(3)), "Cell for UnitPrice with row-id=42 should not be merged");
+					ok(notPhysicallyMergedCell(tbody.find("tr[data-id='62'] td").eq(3)), "Cell for UnitPrice with row-id=62 should not be merged");
 					equal(tbody.find("tr[data-id='" + bigMergeGroupStart + "'] td[rowspan]").length, 1, "Only one cell from the row has rowspan applied");
 					var lengthTillEndOfChunk = mergeStartTD.parent().nextAll("tr").length + 2;
 					ok(startOfMergeGroupCell(mergeStartTD, lengthTillEndOfChunk), "Cell for UnitPrice with row-id=" + bigMergeGroupStart + " should be merged and have rowspan " + lengthTillEndOfChunk + ", Actual: " + mergeStartTD.attr("rowSpan"));
@@ -738,7 +738,7 @@
 					}
 
 					/*	Scroll so we load the 2nd chunk */
-					grid.igGrid("option", "scrollSettings", { scrollTop: 1900 })
+					grid.igGrid("option", "scrollSettings", { scrollTop: 3000 });
 
 					setTimeout(function () {
 						rows = tbody.find("tr[role='row']");
@@ -753,7 +753,7 @@
 						}
 
 						/*	Scroll so we load the 3rd chunk */
-						grid.igGrid("option", "scrollSettings", { scrollTop: 3000 })
+						grid.igGrid("option", "scrollSettings", { scrollTop: 4500 });
 
 						setTimeout(function () {
 							rows = tbody.find("tr[role='row']");
@@ -1086,25 +1086,25 @@
 				cells = $("#grid3 tr td[aria-describedby='grid3_table_UnitPrice']");
 
 				/* Row with index 20 should be a group row */
-				equal(rows.eq(21).attr("data-grouprow"), "true", "Row with index 21 should be group row");
+				equal(rows.eq(51).attr("data-grouprow"), "true", "Row with index 21 should be group row");
 
 				/*	Check that only the first cell of a group has rowspan and it is correct right after the group row*/
-				ok(startOfMergeGroupCell(rows.eq(22).children().eq(2), 20), "Cell for UnitsInStock with row-id=" + rows.eq(22).attr("data-id") + " should be merged and have rowspan 20");
-				ok(startOfMergeGroupCell(rows.eq(22).children().eq(3), 20), "Cell for ProductDescription with row-id=" + rows.eq(22).attr("data-id") + " should be merged and have rowspan 20");
-				ok(startOfMergeGroupCell(rows.eq(22).children().eq(4), 20), "Cell for UnitPrice with row-id=" + rows.eq(22).attr("data-id") + " should be merged and have rowspan 20");
+				ok(startOfMergeGroupCell(rows.eq(52).children().eq(2), 50), "Cell for UnitsInStock with row-id=" + rows.eq(52).attr("data-id") + " should be merged and have rowspan 50");
+				ok(startOfMergeGroupCell(rows.eq(52).children().eq(3), 50), "Cell for ProductDescription with row-id=" + rows.eq(52).attr("data-id") + " should be merged and have rowspan 50");
+				ok(startOfMergeGroupCell(rows.eq(52).children().eq(4), 50), "Cell for UnitPrice with row-id=" + rows.eq(52).attr("data-id") + " should be merged and have rowspan 50");
 
 				/*	Check cells inside the merge group. They have to be not visible and don't have rowspan */
-				for (i = 23; i < 42; i++) {
+				for (i = 53; i < 102; i++) {
 					ok(inMergeGroupCell(rows.eq(i).children().eq(4)), "Cell for UnitPrice with row-id=" + rows.eq(i).attr("data-id") + " should be merged");
 				}
 
-				equal(rows.eq(42).attr("data-grouprow"), "true", "Row with index 42 should be group row");
+				equal(rows.eq(102).attr("data-grouprow"), "true", "Row with index 102 should be group row");
 
-				ok(startOfMergeGroupCell(rows.eq(43).children().eq(2), 20), "Cell for UnitsInStock with row-id=" + rows.eq(43).attr("data-id") + " should be merged and have rowspan 20");
-				ok(startOfMergeGroupCell(rows.eq(43).children().eq(3), 20), "Cell for ProductDescription with row-id=" + rows.eq(43).attr("data-id") + " should be merged and have rowspan 20");
-				ok(startOfMergeGroupCell(rows.eq(43).children().eq(4), 20), "Cell for UnitPrice with row-id=" + rows.eq(43).attr("data-id") + " should be merged and have rowspan 20");
+				ok(startOfMergeGroupCell(rows.eq(103).children().eq(2), 50), "Cell for UnitsInStock with row-id=" + rows.eq(103).attr("data-id") + " should be merged and have rowspan 50");
+				ok(startOfMergeGroupCell(rows.eq(103).children().eq(3), 50), "Cell for ProductDescription with row-id=" + rows.eq(103).attr("data-id") + " should be merged and have rowspan 50");
+				ok(startOfMergeGroupCell(rows.eq(103).children().eq(4), 50), "Cell for UnitPrice with row-id=" + rows.eq(103).attr("data-id") + " should be merged and have rowspan 50");
 
-				//$("#testContent").empty();
+				$("#testContent").empty();
 			});
 
 			test("Cell merging test timecolumn", function () {
