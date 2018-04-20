@@ -1,4 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<meta charset="UTF-8" />
@@ -62,6 +62,7 @@
 		// generate some test JSON data
 		var namedData = new Array(), expr, filter;
 		var namedDataBig = new Array();
+		var namedTimeData = new Array();
 
 		namedData[0] = { "ProductID": "1", "UnitsInStock": "100", "ProductDescription": "Laptop", "UnitPrice": "$ 1000", "DateAdded": new Date(), "InStock": true };
 		namedData[1] = { "ProductID": "2", "UnitsInStock": "15", "ProductDescription": "Hamburger", "UnitPrice": "$ 10", "DateAdded": new Date(), "InStock": true };
@@ -83,6 +84,20 @@
 				DateAdded: namedData[i % 10].DateAdded,
 				IsEven: i % 2 ? true : false
 			});
+		}
+
+		for (var index = 0; index < namedData.length; index++) {
+				var currentItem = namedData[index];
+				// split hours into three grops
+				if (index < 2) {
+					currentItem.DateAdded = new Date(2010 - index, index % 12, 5, 0, index, 59 - index, 00);
+				} else if (index < 5) {
+					// set a new date - year, month, day, hours, minutes, seconds, milliseconds
+					currentItem.DateAdded = new Date(2010 - index, index % 12, 5, 1, 05, 59 - index, 00);
+				} else {
+					currentItem.DateAdded = new Date(2010 - index, index % 12, 5, 12, 07, 59 - index, 00);
+				}
+				namedTimeData.push(currentItem);
 		}
 
 		var northwindProductsJSON = [
@@ -711,7 +726,30 @@
 					]
 				});
 			};
-
+			$("#grid15").igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: "200px", dataType: "time" }
+					],
+					tabIndex: 1,
+					//accessibilityRendering: true,
+					features:
+					[
+						{
+							name: 'Filtering',
+							enabled: true,
+							type: "local",
+							renderFilterButton: true,
+							caseSensitive: false,
+							filterDropDownAnimations: "none",
+						}
+					],
+					dataSource: namedTimeData
+			});
 			module("igGridFiltering", {
 				setup: function () {
 					//pause testing until grids are initialized
@@ -771,6 +809,11 @@
 			var testId_34 = "igGridFiltering test 33: Test initial filtering on a mapped column";
 			var testId_35 = "igGridFiltering test 34: Test filtering by a column with mapper.";
 			var testId_36 = "igGridFiltering test 35: Test initial set filtering condition persistance after dataBind.";
+
+			//timecolumn
+			var testId_37 = "igGridFiltering test 37: Test check if a time column type renders an igTimePicker in the filter editor area";
+			var testId_38 = "igGridFiltering test 38: Test filtering time column through UI";
+			var testId_39 = "igGridFiltering test 39: Test all filter conditions in time column.";
 
 			// test if the filtering row is rendered
 			test(testId_1, function () {
@@ -1513,6 +1556,78 @@
 					start();
 					ok($("#grid_247668_headers").children("thead").find("span[data-filter-editor]").eq(1).find("input").attr("placeholder") === $.ig.GridFiltering.locale.startsWithNullText, "Filtering condition is not the same after dataBind");
 				}, 100);
+			});
+			test(testId_37, function () {
+				var tr = $('#grid15').find('.ui-iggrid-filterrow');
+				equal(tr.children().last().find('.ui-igedit-spinlowerimage').length === 1, true, "the last column's filter editor must have spin lower button");
+				equal(tr.children().last().find('.ui-igedit-spinupperimage').length === 1, true, "the last column's filter editor must have spin upper button");
+				equal(tr.children().last().find('input').attr('aria-label'), "Time Picker", "the last column's filter editor must be of type igTimePicker");
+			});
+			test(testId_38, function () {
+				var tr = $('#grid15').find('.ui-iggrid-filterrow');
+
+				//check initial row count
+				equal($('#grid15 tbody').children().length, 10, "The grid should have 10 rows in the beggining");
+
+				//filter time column
+				$("#grid15_dd_DateAdded_button").mousedown();
+				$("#grid15_dd_DateAdded > ul > li[data-cond='notAt']").mousedown();
+				stop();
+				setTimeout(function () {
+					start();
+					equal($("#grid15_dd_DateAdded > ul").children().length, 7, "Filter drop down should have all items");
+					stop();
+					setTimeout(function () {
+						start();
+						$("#grid15 input[aria-label='Time Picker']")[0].value = '1:05 AM';
+						stop();
+						setTimeout(function () {
+							start();
+							$("#grid15 input[aria-label='Time Picker']").blur();
+							stop();
+							setTimeout(function () {
+								start();
+								equal($('#grid15 tbody').children().length, 7, "The grid should have rows filtered");
+								$("#grid15_dd_DateAdded_button").mousedown();
+								$("#grid15_dd_DateAdded > ul > li.ui-iggrid-filterddlistitemicons.ui-state-default.ui-iggrid-filterddlistitemclear > span.ui-iggrid-filterddlistitemcontainer").mousedown();
+								equal($('#grid15 tbody').children().length, 10, "The grid should not have rows filtered");
+							}, 500);
+						}, 500);
+					}, 500);
+				}, 500);
+			});
+			test(testId_39, function () {
+
+				// test all filter conditions
+				// at
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", expr: "12:00 AM", cond: "at" }]));
+				equal($("#grid15").igGrid("rows").length, 1, "Uisng 'at' filter the grid should have only one row filtered");
+				// notAt
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", expr: "12:00 AM", cond: "notAt" }]));
+				equal($("#grid15").igGrid("rows").length, 9, "Uisng 'notAt' filter the grid should have 9 rows filtered");
+				// before
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", expr: "12:07 AM", cond: "before" }]));
+				equal($("#grid15").igGrid("rows").length, 2, "Uisng 'before' filter the grid should have 2 rows filtered");
+				// after
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", expr: "12:07 AM", cond: "after" }]));
+				equal($("#grid15").igGrid("rows").length, 8, "Uisng 'after' filter the grid should have 8 rows filtered");
+				// atAfter
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", expr: "12:01 AM", cond: "atAfter" }]));
+				equal($("#grid15").igGrid("rows").length, 9, "Uisng 'atAfter' filter the grid should have 9 rows filtered");
+				// atBefore
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", expr: "12:01 AM", cond: "atBefore" }]));
+				equal($("#grid15").igGrid("rows").length, 2, "Uisng 'atBefore' filter the grid should have 2 rows filtered");
+
+				// test error
+				var errors = 0;
+				try {
+					$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", expr: "12:01 AM", cond: "notRealContition" }]));
+				} catch (e) {
+					errors++;
+				}
+				equal(errors, 1, "One error should be thrown.");
+				$("#grid15").remove();
+
 			});
 			//bug 221423
 			test("Test if filter conditions are properly set if data source is wrapped in an object and dataSource type is not set.", function () {
@@ -3091,6 +3206,7 @@
 		<table id="grid12"></table>
 		<table id="grid13"></table>
 		<table id="mappedGrid"></table>
+		<table id="grid15"></table>
 	</div>
 	<table id="grid14"></table>
 </body>
