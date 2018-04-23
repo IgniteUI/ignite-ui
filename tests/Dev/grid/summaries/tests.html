@@ -72,7 +72,7 @@
 		namedTimeData[9] = { "ProductID": "10", "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": 1000, "TimeAdded": new Date(2010,1,15,13,07,00), "InStock": false };
 
 		var columns = [
-				{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
+			{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
 			{ headerText: "Product Name", key: "Name", dataType: "string", width: "150px" },
 			{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number", width: "150px" },
 			{ headerText: "List Price", key: "ListPrice", dataType: "number", width: "150px" },
@@ -208,9 +208,6 @@
 			$grid.igGrid(opts);
 		}
 		isInitialized = false;
-
-
-
 
 		function loadTestbeds() {
 			$("#grid1").igGrid({
@@ -1696,6 +1693,7 @@
 
 				var testId_1 = "Test whether summaries are rendered";
 				var testId_2 = "Test whether time summaries is properly calculated and rendered";
+				var testId_3 = "Test UI time summaries interaction";
 
 				test(testId_1, function () {
 					var $footerTable = $('#grid7').igGrid('footersTable'),
@@ -1734,6 +1732,33 @@
 					equal(summaryCount, countTime.toString(), "The count summary is not correct")
 					equal(summaryMin, minTime, "The min summary is not correct")
 					equal(summaryMax, maxTime, "The max summary is not correct")
+				});
+
+				test(testId_3, function () {
+
+					$("#grid7_summaries_footer_row_icon_container_count_TimeAdded").mousedown();
+					equal($("#grid7_summaries_methods_dialog_TimeAdded")[0].style["display"], "", "the summaries dialog should be opened");
+
+					stop();
+					setTimeout(function () {
+						start();
+						$("#grid7_summaries_footer_checkbox_count_TimeAdded").click();
+						$("#grid7_summaries_dialog_button_ok_TimeAdded").click();
+						var nonEmtyRows = $("tfoot td[aria-describedby='grid7_TimeAdded']").filter(function () { return this.innerText }).length;
+						equal(nonEmtyRows, 2, 'two rows should have summaries');
+
+						// change grid option to 'onselect'
+						$("#grid7").igGridSummaries('option', 'calculateRenderMode', 'onselect');
+						$("#grid7_summaries_footer_row_icon_container_count_TimeAdded").mousedown();
+						$("#grid7_summaries_footer_checkbox_min_TimeAdded").click();
+						stop();
+						setTimeout(function () {
+							start();
+							$("#grid7_summaries_methods_dialog_TimeAdded").blur();
+							nonEmtyRows = $("tfoot td[aria-describedby='grid7_TimeAdded']").filter(function () { return this.innerText }).length;
+							equal(nonEmtyRows, 1, 'one row should have summaries');
+						}, 100);
+					}, 100);
 				});
 			}
 
@@ -1845,11 +1870,9 @@
 							text = parseInt(text);
 						}
 					}
-
 					equal(text, res, "Compare result for columnId " + columnId + " and summary method " + methodName);
 				});
 			}
-
 
 			function isFloat(n) {
 				return n === +n && n !== (n | 0);
@@ -1858,7 +1881,6 @@
 			function isInteger(n) {
 				return n === +n && n === (n | 0);
 			}
-
 
 
 			function GetCellResultByColumnIdMethodName(gridId, columnId, methodName) {
