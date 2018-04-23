@@ -559,6 +559,7 @@
 						.addClass(self.css.collapsedHeaderIndicator);
 					self._setToggleButtonTooltip(th.find("[data-expanded-state]"), false);
 				}
+				self._updateHiddenColumns();
 				if (throwEvents === true) {
 					self._trigger(column.groupOptions.expanded ?
 						self.events.groupExpanded : self.events.groupCollapsed,
@@ -611,10 +612,10 @@
 			if (parentCol && parentAlowsGroupCollapsing && shouldHide) {
 				if (col.group) {
 					for (i = 0; i < col.children.length; i++) {
-						this.grid._setHidden(col.children[ i ].key, true);
+						tthis._colsToHide.push(col.children[i]);
 					}
 				} else {
-					this.grid._setHidden(col.key, true);
+					this._colsToHide.push(col);
 				}
 			} else {
 				if (col.group) {
@@ -623,7 +624,7 @@
 					}
 				} else {
 					if (parentAlowsGroupCollapsing) {
-						this.grid._setHidden(col.key, false);
+						this._colsToShow.push(col);
 					}
 				}
 			}
@@ -664,6 +665,12 @@
 				this._validateGroup(col.group[ i ], col);
 			}
 		},
+		_updateHiddenColumns: function () {
+			this.grid._setHiddenColumns(this._colsToHide, true, false);
+			this.grid._setHiddenColumns(this._colsToShow, false, false);
+			this._colsToHide = [];
+			this._colsToShow = [];
+		},
 		_gridRendered: function () {
 			var i;
 			if (!this.grid._oldCols) {
@@ -677,6 +684,7 @@
 			for (i = 0; i < this.grid._oldCols.length; i++) {
 				this._refreshMultiColumnHierarchyVisibility(this.grid._oldCols[ i ], null);
 			}
+			this._updateHiddenColumns();
 		},
 		getMultiColumnHeaders: function () {
 			/* returns multicolumn headers array. if there aren"t multicolumn headers returns undefined
@@ -689,19 +697,12 @@
 		},
 		_createHandlers: function () {
 			this._headerIndicatorClickHandler = $.proxy(this._headerIndicatorClick, this);
-			this._gridRenderedHandler = $.proxy(this._gridRendered, this);
-		},
-		_detachEvents: function () {
-			if (this._gridRenderedHandler !== null &&
-			this._gridRenderedHandler !== undefined) {
-				this.grid.element.unbind("iggridrendered", this._gridRenderedHandler);
-			}
 		},
 		_injectGrid: function (gridInstance) {
 			this.grid = gridInstance;
 			this._createHandlers();
-			this._detachEvents();
-			this.grid.element.bind("iggridrendered", this._gridRenderedHandler);
+			this._colsToHide = this._colsToHide || [];
+			this._colsToShow = this._colsToShow || [];
 
 			/*M.K. 1/13/2014 187174: Errors should be thrown when the grid is initialized with unsupported configurations */
 			/*Multi-column headers feature is not supported with columnVirtualization */
