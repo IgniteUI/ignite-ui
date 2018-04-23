@@ -58,6 +58,19 @@
 	<script type="text/javascript" src="../../../../bower_components/simulate/simulate.js"></script>
 
 	<script type="text/javascript">
+		var namedTimeData = new Array();
+
+		namedTimeData[0] = { "ProductID": "1", "UnitsInStock": "100", "ProductDescription": "Laptop", "UnitPrice": 1000, "TimeAdded": new Date(2010,1,15,12,01,00), "InStock": true };
+		namedTimeData[1] = { "ProductID": "2", "UnitsInStock": "15", "ProductDescription": "Hamburger", "UnitPrice": 10, "TimeAdded": new Date(2010,1,15,12,01,00), "InStock": true };
+		namedTimeData[2] = { "ProductID": "3", "UnitsInStock": "4356", "ProductDescription": "Beer", "UnitPrice": 1000, "TimeAdded": new Date(2010,1,15,12,05,00), "InStock": false };
+		namedTimeData[3] = { "ProductID": "4", "UnitsInStock": "32", "ProductDescription": "mobile phone", "UnitPrice": 100, "TimeAdded": new Date(2010,1,15,13,00,00), "InStock": true };
+		namedTimeData[4] = { "ProductID": "5", "UnitsInStock": "65", "ProductDescription": "trainers", "UnitPrice": 10, "TimeAdded": new Date(2010,1,15,13,00,00), "InStock": true };
+		namedTimeData[5] = { "ProductID": "6", "UnitsInStock": "25", "ProductDescription": "coffee cup", "UnitPrice": 10, "TimeAdded": new Date(2010,1,15,13,00,00), "InStock": true };
+		namedTimeData[6] = { "ProductID": "7", "UnitsInStock": "98", "ProductDescription": "BMW 323 CI", "UnitPrice": 100, "TimeAdded": new Date(2010,1,15,13,07,00), "InStock": true };
+		namedTimeData[7] = { "ProductID": "8", "UnitsInStock": "998", "ProductDescription": "mouse", "UnitPrice": 1000, "TimeAdded": new Date(2010,1,15,13,07,00), "InStock": true };
+		namedTimeData[8] = { "ProductID": "9", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": 1000, "TimeAdded": new Date(2010,1,15,13,07,00), "InStock": true };
+		namedTimeData[9] = { "ProductID": "10", "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": 1000, "TimeAdded": new Date(2010,1,15,13,07,00), "InStock": false };
+
 		var columns = [
 				{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
 			{ headerText: "Product Name", key: "Name", dataType: "string", width: "150px" },
@@ -277,6 +290,26 @@
 					}
 				]
 			});
+			$("#grid7").igGrid({
+				columns: [
+					{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
+					{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "number", width: "150px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "150px"},
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", width: "150px", format: "currency"},
+					{ headerText: "Time Added", key: "TimeAdded", dataType: "time", width: "170px", format: "HH:mm" }
+				],
+				dataSource: namedTimeData,
+				fixedFooters: true,
+				virtualization: false,
+				autoGenerateColumns: false,
+				tabIndex: 1,
+				features: [
+					{
+						name: "Summaries",
+						dropDownDialogAnimationDuration: 0
+					}
+				]
+			});
 		}
 
 
@@ -360,6 +393,7 @@
 			TestGrid6();
 			TestGrid7();
 			TestGrid8();
+			TestGrid9();
 
 			function TestGrid2() {
 				module("igGridSummaries - Local Data Source - Fixed Footers Disabled, Fixed Headers - Default Settings", {
@@ -1263,9 +1297,6 @@
 						});
 					});
 				}
-
-
-
 			}
 
 			function TestGrid3() {
@@ -1654,6 +1685,58 @@
 				});
 			}
 
+			function TestGrid9() {
+				module("igGridSummaries - Local Data Source - Local Summaries and Time Column", {
+					setup: function () {
+						setupModuleTest();
+					},
+					teardown: function () {
+					}
+				});
+
+				var testId_1 = "Test whether summaries are rendered";
+				var testId_2 = "Test whether time summaries is properly calculated and rendered";
+
+				test(testId_1, function () {
+					var $footerTable = $('#grid7').igGrid('footersTable'),
+						footerRows = $footerTable.find('tfoot tr');
+					equal(footerRows.length, 5, 'Footer rows should be 5');
+					var nonEmtyRows = $("tfoot td[aria-describedby='grid7_TimeAdded']").filter(function(){ return this.innerText}).length;
+					equal(nonEmtyRows, 3, 'Three rows should have summaries');
+				});
+
+				test(testId_2, function () {
+					var countTime = 0;
+					var minTime = maxTime = $("#grid7").igGrid("option", "dataSource")[0]["TimeAdded"];
+
+					$.each($("#grid7").igGrid("option", "dataSource"), function () {
+						countTime++;
+						if(minTime > this["TimeAdded"]){
+							minTime = this["TimeAdded"];
+						}
+						if(maxTime < this["TimeAdded"]){
+							maxTime = this["TimeAdded"];
+						}
+					})
+					
+					var currentTime = minTime;
+					minTime = currentTime.getHours() < 10 ? "0" + currentTime.getHours() + ":" : currentTime.getHours() + ":";
+					minTime += currentTime.getMinutes() < 10 ? "0" + currentTime.getMinutes() : currentTime.getMinutes().toString();
+					
+					currentTime = maxTime;
+					maxTime = currentTime.getHours() < 10 ? "0" + currentTime.getHours() + ":" : currentTime.getHours() + ":";
+					maxTime += currentTime.getMinutes() < 10 ? "0" + currentTime.getMinutes() : currentTime.getMinutes().toString();
+					
+					var summaryCount = $("#grid7_summaries_footer_row_text_container_count_TimeAdded")[0].innerText.split("=")[1].trim();
+					var summaryMin = $("#grid7_summaries_footer_row_text_container_min_TimeAdded")[0].innerText.split("=")[1].trim();
+					var summaryMax = $("#grid7_summaries_footer_row_text_container_max_TimeAdded")[0].innerText.split("=")[1].trim();
+					
+					equal(summaryCount, countTime.toString(), "The count summary is not correct")
+					equal(summaryMin, minTime, "The min summary is not correct")
+					equal(summaryMax, maxTime, "The max summary is not correct")
+				});
+			}
+
 
 			/* Helper functions */
 			function GetFooterTable(gridId) {
@@ -1831,9 +1914,11 @@
 		<h1>Local Summaries french locale</h1>
 		<table id="grid4"></table>
 
-
 		<h1>Local Summaries and Virtualization</h1>
 		<table id="grid5"></table>
+		
+		<h1>Local Summaries and Time Column</h1>
+		<table id="grid7"></table>
 	</div>
 </body>
 </html>
