@@ -4248,8 +4248,12 @@
 		},
 		_getEditorVal: function (editorProvider) {
 			var editor = editorProvider.getEditor();
-			if (editor._focused && editor.widgetName  !== "igDatePicker") {
-				editor._processValueChanging(editor._editorInput.val());
+			if (editor._focused && editor.widgetName !== "igDatePicker") {
+				var newValue = editor._editorInput.val();
+				if (newValue === editor._maskWithPrompts) {
+					newValue = "";
+				}
+				editor._processInternalValueChanging(newValue);
 			}
 			return editorProvider.getValue();
 		},
