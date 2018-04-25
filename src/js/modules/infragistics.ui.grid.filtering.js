@@ -4379,7 +4379,7 @@
 							});
 						}
 					}
-				});
+				}, editorOptions);
 
 			if (colType === "date" || colType === "datetime" || colType === "time") {
 				editorOptions = $.extend({},
@@ -7158,12 +7158,7 @@
 							colType === "boolean" || colType === "bool");
 					}
 
-					if (currEditorProvider.getEditor().value) {
-						currEditorProvider.setValue(null);
-					} else if (currEditorProvider.getEditor().element &&
-							   currEditorProvider.getEditor().element.val) {
-						currEditorProvider.getEditor().element.val(null);
-					}
+					currEditorProvider.setValue(null);
 
 					this._filterDataSourceClear(this.grid.options.columns[ colIndex ].key, colIndex);
 					/*close drop-down when Clear filter is selected. */
