@@ -4346,15 +4346,27 @@
 					allowNullValue: editorOptions.allowNullValue || true,
 					tabIndex: this.grid.options.tabIndex,
 					rendered: function (e, args) {
-						var edtr = args.owner, $edtrCont = edtr.editorContainer(),
-							$indCont = parent.find(".ui-iggrid-indicatorcontainer");
-						if (self.options.filterButtonLocation === "left") {
-							$indCont.prependTo($edtrCont);
-							/* M.H. 14 Sep 2015 Fix for bug 206389: When the input of the editor is disabled the filter button is not tapable */
-							/* the issue is caused by the DOM architecture of editors. Indicator container overflows disabled input - on touch device event is first triggered on disabled input */
+						var edtr = args.owner, $edtrCont, $indCont;
+
+						// determine the wrapper element of the editor
+						if (edtr.editorContainer) {
+							$edtrCont = edtr.editorContainer();
 						} else {
-							$indCont.appendTo($edtrCont);
+							$edtrCont = edtr.element;
 						}
+
+						if ($edtrCont) {
+							$indCont = parent.find(".ui-iggrid-indicatorcontainer");
+
+							if (self.options.filterButtonLocation === "left") {
+								$indCont.prependTo($edtrCont);
+								/* M.H. 14 Sep 2015 Fix for bug 206389: When the input of the editor is disabled the filter button is not tapable */
+								/* the issue is caused by the DOM architecture of editors. Indicator container overflows disabled input - on touch device event is first triggered on disabled input */
+							} else {
+								$indCont.appendTo($edtrCont);
+							}
+						}
+
 						if (!self.options.renderFilterButton) {
 							args.owner.element.on({
 								mousedown: function (e) {
@@ -4435,6 +4447,8 @@
 				}
 
 				parentDiv.appendTo(parent);
+
+				provider.setSize(parentDiv.width(), parentDiv.height());
 			}
 
 			$editor.data("colIndex", colIndex).data("colKey", colKey).data("provider", provider);
