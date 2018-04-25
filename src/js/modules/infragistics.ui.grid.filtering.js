@@ -5131,18 +5131,18 @@
 						(dt === "date" && !this.requiresFilteringExpression(currentCondition))) {
 					if (expr !== "" && (dt !== "bool") && !this.options.filterExprUrlKey) {
 						isExprAdded = true;
-						exprs.push({ fieldName: cols[ i ].key, cond: currentCondition, expr: expr });
+						this._addExpressions(exprs, cols[ i ].key, currentCondition, expr);
 					} else if ((dt === "bool" && expr !== "" && expr !== null) || (dt !== "bool" &&
 							((this.options.filterExprUrlKey !== undefined &&
 								this.options.filterExprUrlKey !== null) ||
 									this.options.type === "local"))) {
 						isExprAdded = true;
-						exprs.push({ fieldName: cols[ i ].key, cond: currentCondition, expr: expr });
+						this._addExpressions(exprs, cols[ i ].key, currentCondition, expr);
 					} else if (dt === "bool" && (expr === "" || expr === null) &&
 								(currentCondition === "null" || currentCondition === "notNull" ||
 							currentCondition === "empty" || currentCondition === "notEmpty")) {
 						isExprAdded = true;
-						exprs.push({ fieldName: cols[ i ].key, cond: currentCondition, expr: expr });
+						this._addExpressions(exprs, cols[ i ].key, currentCondition, expr);
 					}
 					/* M.H. 6 Feb 2014 Fix for bug #162227: Handle Invalid Column Config in igGrid */
 					if (isExprAdded) {
@@ -5160,6 +5160,19 @@
 				}
 			}
 			return exprs;
+		},
+		_addExpressions(expressionsList, fieldName, condition, expressionValue) {
+			if ($.type(expressionValue) === "array") {
+				var i;
+				for (i = 0; i < expressionValue.length; i++) {
+					expressionsList.push({ fieldName: fieldName,
+									   cond: condition,
+									   expr: expressionValue[ i ],
+									   logic: "OR" });
+				}
+			} else {
+				expressionsList.push({ fieldName: fieldName, cond: condition, expr: expressionValue });
+			}
 		},
 		_getDefaultCondition: function (type) {
 			var result = "equals";
