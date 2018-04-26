@@ -4887,7 +4887,8 @@
 			if (this._editorProviders) {//expressions.length === 0 &&
 				/* make sure we update (clear) the inputs */
 				for (i = 0; i < this._editorProviders.length; i++) {
-					if (this.options.columnSettings[ i ].allowFiltering !== false) {
+					if (this.options.columnSettings[ i ].allowFiltering !== false &&
+						this._editorProviders[ i ].setValue) {
 						this._editorProviders[ i ].setValue(null);
 						/*this._editorProviders[i]._addedFromAdvanced = false; */
 					}
