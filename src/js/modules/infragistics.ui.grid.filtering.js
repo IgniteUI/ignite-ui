@@ -5161,7 +5161,7 @@
 			}
 			return exprs;
 		},
-		_addExpressions(expressionsList, fieldName, condition, expressionValue) {
+		_addExpressions: function (expressionsList, fieldName, condition, expressionValue) {
 			if ($.type(expressionValue) === "array") {
 				var i;
 				for (i = 0; i < expressionValue.length; i++) {
