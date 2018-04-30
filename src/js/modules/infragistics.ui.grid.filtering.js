@@ -3470,6 +3470,9 @@
 				rootContainer = this.grid._rootContainer(),
 				block = rootContainer.find("#" + gridId + "_container_block"),
 				dialog = rootContainer.find("#" + gridId + "_container_dialog");
+
+			this._destroyAllEditors();
+
 			/* remove the filter row, and it will take care of unbinding all events, also remove all filtering dropdowns */
 			this.grid.container().find(".ui-iggrid-filterrow, .ui-iggrid-filterdd").remove();
 			/* In case of hierarchical grid dropdown containers are rendered outside child grid container */
@@ -3509,8 +3512,6 @@
 			delete this._headerInitHandler;
 			delete this._onUIDirtyHandler;
 			delete this._columnsAlteredHandler;
-
-			this._destroyAllEditors();
 
 			this._fcData = null;
 			this.options.columnSettings = null;
