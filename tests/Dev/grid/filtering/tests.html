@@ -170,6 +170,49 @@
 			})
 		}
 
+		$.ig.CustomEditorProvider = $.ig.CustomEditorProvider || $.ig.EditorProvider.extend({
+					createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {
+						element = element || $('<input id="timeInput"/>');
+						element.attr("type", "text");
+
+						// call parent createEditor
+						this._super(callbacks, key, editorOptions, tabIndex, format, element);
+
+						element.on("keydown", $.proxy(this.keyDown, this));
+
+						this.editor = {};
+						this.editor.element = element;
+						return element;
+					},
+					keyDown: function (evt) {
+						var ui = {};
+						ui.owner = this.editor.element;
+						ui.owner.element = this.editor.element;
+						this.callbacks.keyDown(evt, ui, this.columnKey);
+
+						if (evt.keyCode === 13) {
+							this.callbacks.valueChanged(evt, ui, this.columnKey);
+						}
+					},
+					setSize: function (width, height) {
+						this.editor.element.css({
+							width: width - 2,
+							height: height - 2,
+							borderWidth: "1px"
+						});
+					},
+					attachErrorEvents: function (errorShowing, errorShown, errorHidden) { },
+					getValue: function () {
+						return this.editor.element.val();
+					},
+					setValue: function (val) {
+						this.editor.element.val(val);
+					},
+					destroy: function () {
+						this.editor.remove();
+					}
+				});
+
 		$(document).ready(function () {
 			var initialized = false;
 			$.mockjax({
@@ -814,6 +857,7 @@
 			var testId_37 = "igGridFiltering test 37: Test check if a time column type renders an igTimePicker in the filter editor area";
 			var testId_38 = "igGridFiltering test 38: Test filtering time column through UI";
 			var testId_39 = "igGridFiltering test 39: Test all filter conditions in time column.";
+			var testId_40 = "igGridFiltering test 40: Test time column filtering using customeditorprovider.";
 
 			// test if the filtering row is rendered
 			test(testId_1, function () {
@@ -1628,6 +1672,65 @@
 				equal(errors, 1, "One error should be thrown.");
 				$("#grid15").remove();
 
+			});
+			test(testId_40, function () {
+				$('<table id="gridTime"></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: "200px", dataType: "time" }
+					],
+					tabIndex: 1,
+					features:
+						[
+							{
+								name: "Filtering",
+								type: "local",
+								mode: "simple",
+								filterDialogContainment: "window",
+								columnSettings: [
+									{
+										columnKey: "DateAdded",
+										editorProvider: new $.ig.CustomEditorProvider()
+									}]
+							},
+						],
+					dataSource: namedTimeData
+				});
+
+				var e = jQuery.Event("keydown");
+				e.which = $.ui.keyCode.ENTER;
+				e.keyCode = $.ui.keyCode.ENTER;
+
+				$("#timeInput").click();
+				$("#timeInput").val("12:00 AM");
+				$("#timeInput").trigger(e);
+
+				stop();
+				setTimeout(function () {
+					start();
+					equal($("#gridTime").igGrid("rows").length, 1, "Grid rows should be filtered to one");
+					$("#timeInput").click();
+					$("#timeInput").val("1:05 AM");
+					$("#timeInput").trigger(e);
+					stop();
+					setTimeout(function () {
+						start();
+						equal($("#gridTime").igGrid("rows").length, 3, "Grid rows should be filtered to three");
+						$("#timeInput").click();
+						$("#timeInput").val("12:07 PM");
+						$("#timeInput").trigger(e);
+						stop();
+						setTimeout(function () {
+							start();
+							equal($("#gridTime").igGrid("rows").length, 5, "Grid rows should be filtered to five");
+							$("#grid15").remove();
+						}, 500);
+					}, 500);
+				}, 500);
 			});
 			//bug 221423
 			test("Test if filter conditions are properly set if data source is wrapped in an object and dataSource type is not set.", function () {
