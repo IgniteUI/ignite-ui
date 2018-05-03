@@ -209,7 +209,7 @@
 						this.editor.element.val(val);
 					},
 					destroy: function () {
-						this.editor.remove();
+						this.editor.element.remove();
 					}
 				});
 
@@ -1670,11 +1670,11 @@
 					errors++;
 				}
 				equal(errors, 1, "One error should be thrown.");
-				$("#grid15").remove();
+				$("#grid15").igGrid("destroy").remove();
 
 			});
 			test(testId_40, function () {
-				$('<table id="gridTime"></table>').appendTo(document.body).igGrid({
+				var $gridTime = $('<table></table>').appendTo(document.body).igGrid({
 					autoGenerateColumns: false,
 					columns: [
 						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
@@ -1701,34 +1701,32 @@
 					dataSource: namedTimeData
 				});
 
+				var timeInput = $("#timeInput");
+
 				var e = jQuery.Event("keydown");
 				e.which = $.ui.keyCode.ENTER;
 				e.keyCode = $.ui.keyCode.ENTER;
 
-				$("#timeInput").click();
-				$("#timeInput").val("12:00 AM");
-				$("#timeInput").trigger(e);
+				timeInput.click();
+				timeInput.val("12:00 AM");
+				timeInput.trigger(e);
 
 				stop();
 				setTimeout(function () {
 					start();
-					equal($("#gridTime").igGrid("rows").length, 1, "Grid rows should be filtered to one");
-					$("#timeInput").click();
-					$("#timeInput").val("1:05 AM");
-					$("#timeInput").trigger(e);
+					equal($gridTime.igGrid("rows").length, 1, "Grid rows should be filtered to one");
+					timeInput.click();
+					timeInput.val("12:07 PM");
+					timeInput.trigger(e);
 					stop();
 					setTimeout(function () {
 						start();
-						equal($("#gridTime").igGrid("rows").length, 3, "Grid rows should be filtered to three");
-						$("#timeInput").click();
-						$("#timeInput").val("12:07 PM");
-						$("#timeInput").trigger(e);
+						equal($gridTime.igGrid("rows").length, 5, "Grid rows should be filtered to five");
 						stop();
 						setTimeout(function () {
 							start();
-							equal($("#gridTime").igGrid("rows").length, 5, "Grid rows should be filtered to five");
-							$("#grid15").remove();
-						}, 500);
+							$gridTime.igGrid("destroy").remove();
+						}, 100)
 					}, 500);
 				}, 500);
 			});
