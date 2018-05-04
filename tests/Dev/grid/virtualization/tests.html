@@ -54,6 +54,19 @@
 		{
 			names: ['Ivan<br/>Krassimirov<br/>Ivanov', 'Dani<br/>Dankova', 'Bojidar<br/>Cherkezov', 'Rossen<br/>Nikolov', 'Lubo', 'Veli', 'Jordan', 'Angel', 'Niki'],
 			states: ['Polygona', 'Lulin', 'Nadejda', 'Mladost', 'Drujba', 'Svoboda', 'Vitosha', 'Dragalevci'],
+			GetNamedTimeData: function(count){
+				if (count == undefined || count == 0) return null;
+				
+				var namedTimeData = [];
+				for(var i = 1; i < count + 1; i++){
+					var entry = {};
+					entry.ProductID = i;
+					entry.UnitsInStock = i * 2;
+					entry.TimeAdded = new Date(1970 + i, i % 11, i % 28, i % 23, i % 59, i % 59);
+					namedTimeData.push(entry);
+				}
+				return namedTimeData;
+			},
 			GetDS: function (count) {
 				if (count == undefined || count == 0) return null;
 
@@ -880,6 +893,80 @@
 					equal(rowIsVisible($grid2, td.parent()), true, "field1_" + positions[i - 1] + " was not found in the rendered TDs");
 					start();
 				}, interval * i + 1);
+			});
+			test("Test time column with fixed virtualization", function () {
+				var $grid1 = $('<table id="timeGrid"></table>')
+					.appendTo($('#content'))
+					.igGrid({
+						virtualization: true,
+						virtualizationMode: 'fixed',
+						avgRowHeight: 30,
+						autoGenerateColumns: false,
+						columns: [
+							{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+							{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "string" },
+							{ headerText: "Time Added", key: "TimeAdded", dataType: "time", format: "H:m" }
+						],
+						dataSource: testbedBase.GetNamedTimeData(100),
+						width: '500px',
+						height: '210px'
+					});
+				var lastGridRows = $grid1.igGrid('option', 'dataSource').length - 1;
+
+				// scroll to the last row
+				$grid1.igGrid("virtualScrollTo", lastGridRows);
+				var lastCellTime = $grid1.igGrid("getCellValue", lastGridRows, "TimeAdded").getHours() + ":" + $grid1.igGrid("getCellValue", lastGridRows, "TimeAdded").getMinutes();
+
+				stop();
+				setTimeout(function () {
+					start();
+					equal($("#timeGrid > tbody > tr:last-child > td:last-child")[0].innerText, lastCellTime, "The time displayed should be as in the last cell.");
+					stop();
+					$grid1.igGrid("virtualScrollTo", 1);
+					setTimeout(function () {
+						start();
+						var firstCellTime = $grid1.igGrid("getCellValue", 0, "TimeAdded").getHours() + ":" + $grid1.igGrid("getCellValue", 0, "TimeAdded").getMinutes();
+						equal($("#timeGrid > tbody > tr:first-child > td:last-child")[0].innerText, firstCellTime, "The time displayed should be as in the first cell.");
+						$grid1.igGrid("destroy").remove();
+					}, 100)
+				}, 100)
+			});
+			test("Test time column with continuous virtualization", function () {
+				var $grid2 = $('<table id="timeGrid"></table>')
+					.appendTo($('#content'))
+					.igGrid({
+						virtualization: true,
+						virtualizationMode: 'continuous',
+						avgRowHeight: 30,
+						autoGenerateColumns: false,
+						columns: [
+							{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+							{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "string" },
+							{ headerText: "Time Added", key: "TimeAdded", dataType: "time", format: "H:m" }
+						],
+						dataSource: testbedBase.GetNamedTimeData(100),
+						width: '500px',
+						height: '210px'
+					});
+				var lastGridRows = $grid2.igGrid('option', 'dataSource').length - 1;
+
+				// scroll to the last row
+				$grid2.igGrid("virtualScrollTo", lastGridRows);
+				var lastCellTime = $grid2.igGrid("getCellValue", lastGridRows, "TimeAdded").getHours() + ":" + $grid2.igGrid("getCellValue", lastGridRows, "TimeAdded").getMinutes();
+
+				stop();
+				setTimeout(function () {
+					start();
+					equal($("#timeGrid > tbody > tr:last-child > td:last-child")[0].innerText, lastCellTime, "The time displayed should be as in the last cell.");
+					stop();
+					$grid2.igGrid("virtualScrollTo", 1);
+					setTimeout(function () {
+						start();
+						var firstCellTime = $grid2.igGrid("getCellValue", 0, "TimeAdded").getHours() + ":" + $grid2.igGrid("getCellValue", 0, "TimeAdded").getMinutes();
+						equal($("#timeGrid > tbody > tr:first-child > td:last-child")[0].innerText, firstCellTime, "The time displayed should be as in the first cell.");
+						$grid2.igGrid("destroy").remove();
+					}, 100)
+				}, 100)
 			});
 
 			function rowIsVisible(grid, row) {

@@ -293,12 +293,13 @@
 					{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "number", width: "150px" },
 					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "150px"},
 					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", width: "150px", format: "currency"},
-					{ headerText: "Time Added", key: "TimeAdded", dataType: "time", width: "170px", format: "HH:mm" }
+					{ headerText: "Time Added", key: "TimeAdded", dataType: "time", width: "170px", format:"HH:mm" }
 				],
 				dataSource: namedTimeData,
 				fixedFooters: true,
 				virtualization: false,
 				autoGenerateColumns: false,
+				primaryKey: "ProductID",
 				tabIndex: 1,
 				features: [
 					{
@@ -1694,6 +1695,7 @@
 				var testId_1 = "Test whether summaries are rendered";
 				var testId_2 = "Test whether time summaries is properly calculated and rendered";
 				var testId_3 = "Test UI time summaries interaction";
+				var testId_4 = "Test regional time formats";
 
 				test(testId_1, function () {
 					var $footerTable = $('#grid7').igGrid('footersTable'),
@@ -1759,6 +1761,22 @@
 							equal(nonEmtyRows, 1, 'one row should have summaries');
 						}, 100);
 					}, 100);
+				});
+				test(testId_4, function () {
+					$("#grid7").igGrid("option", "columns")[4].format = undefined
+					$("#grid7").igGrid("dataBind");
+
+					$("#grid7").igGrid("option", "regional", "fr");
+					var cellValueDisplayed = $("#grid7 > tbody > tr:first-child > td:last-child")[0].innerText;
+
+					ok(cellValueDisplayed.indexOf("PM") === -1 && cellValueDisplayed.indexOf("AM") === -1, "Time should be in 24h format")
+					
+					$("#grid7").igGrid("option","regional","en-US");
+					cellValueDisplayed = $("#grid7 > tbody > tr:first-child > td:last-child")[0].innerText;
+					ok(cellValueDisplayed.indexOf("PM") !== -1 || cellValueDisplayed.indexOf("AM") !== -1, "Time should be in 12h format")
+
+					$("#grid7").igGrid("option", "columns")[4].format = "HH:mm"
+					$("#grid7").igGrid("dataBind");
 				});
 			}
 
