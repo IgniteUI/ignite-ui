@@ -54,7 +54,7 @@ namespace Infragistics.Web.Mvc
 					// M.H. 26 May 2014 Fix for bug #172103: Filtering  doesn't work correctly if the filter contains "SPACE" after double quotes (")
 					expr = expr.Replace("\"", "\"\"");
 				}
-				if (e.Column.DataType == "date")
+				if (e.Column.DataType == "date" || e.Column.DataType == "time")
 				{
 					// M.H. 20 Jun 2013 Fix for bug #143290: Microsoft Jscript runtime error is thrown when DateTime column has null value and sorted
 					if (expr == "null")
@@ -93,19 +93,20 @@ namespace Infragistics.Web.Mvc
 					}
 				}
 
-				if (e.Condition.ToLower() == "StartsWith".ToLower())
+                string conditionLower = e.Condition.ToLower();
+                if (conditionLower == "StartsWith".ToLower())
 				{
 					builder.Append(e.Key + " != null AND " + e.Key + (isCaseSensitive != true ? ".toLower()" : "") + ".StartsWith(\"" + expr + "\")");
 				}
-				else if (e.Condition.ToLower() == "Contains".ToLower())
+				else if (conditionLower == "Contains".ToLower())
 				{
 					builder.Append(e.Key + " != null AND " + e.Key + (isCaseSensitive != true ? ".toLower()" : "") + ".Contains(\"" + expr + "\")");
 				}
-				else if (e.Condition.ToLower() == "EndsWith".ToLower())
+				else if (conditionLower == "EndsWith".ToLower())
 				{
 					builder.Append(e.Key + " != null AND " + e.Key + (isCaseSensitive != true ? ".toLower()" : "") + ".EndsWith(\"" + expr + "\")");
 				}
-				else if (e.Condition.ToLower() == "Equals".ToLower())
+				else if (conditionLower == "Equals".ToLower())
 				{
 					// A.T. 4 Oct 2011 - fix for bug #90230 - make sure bool is considered as well
 					if (e.Column.DataType == "numeric" || e.Column.DataType == "number" || e.Column.DataType == "bool")
@@ -117,7 +118,7 @@ namespace Infragistics.Web.Mvc
 						builder.Append(e.Key + " != null AND " + e.Key + ((isCaseSensitive != true) ? ".toLower()" : "") + " == \"" + expr + "\"");
 					}
 				}
-				else if (e.Condition.ToLower() == "DoesNotEqual".ToLower())
+				else if (conditionLower == "DoesNotEqual".ToLower())
 				{
 					// A.T. 4 Oct 2011 - fix for bug #90230 - make sure bool is considered as well
 					if (e.Column.DataType == "numeric" || e.Column.DataType == "number" || e.Column.DataType == "bool")
@@ -129,35 +130,35 @@ namespace Infragistics.Web.Mvc
 						builder.Append("(" + e.Key + " == null OR " + e.Key + " == \"\" OR " + e.Key + ((isCaseSensitive != true) ? ".toLower()" : "") + " != \"" + expr + "\")");
 					}
 				}
-				else if (e.Condition.ToLower() == "DoesNotContain".ToLower())
+				else if (conditionLower == "DoesNotContain".ToLower())
 				{
 					builder.Append("(" + e.Key + " == null OR " + e.Key + " == \"\" OR ! " + e.Key + (isCaseSensitive != true ? ".toLower()" : "") + ".Contains(\"" + expr + "\"))");
 				}
-				else if (e.Condition.ToLower() == "LessThan".ToLower())
+				else if (conditionLower == "LessThan".ToLower())
 				{
 					builder.Append(e.Key + " < " + expr);
 				}
-				else if (e.Condition.ToLower() == "GreaterThan".ToLower())
+				else if (conditionLower == "GreaterThan".ToLower())
 				{
 					builder.Append(e.Key + " > " + expr);
 				}
-				else if (e.Condition.ToLower() == "LessThanOrEqualTo".ToLower())
+				else if (conditionLower == "LessThanOrEqualTo".ToLower())
 				{
 					builder.Append(e.Key + " <= " + expr);
 				}
-				else if (e.Condition.ToLower() == "GreaterThanOrEqualTo".ToLower())
+				else if (conditionLower == "GreaterThanOrEqualTo".ToLower())
 				{
 					builder.Append(e.Key + " >= " + expr);
 				}
-				else if (e.Condition.ToLower() == "NotNull".ToLower())
+				else if (conditionLower == "NotNull".ToLower())
 				{
 					builder.Append(e.Key + " != null");
 				}
-				else if (e.Condition.ToLower() == "Null".ToLower())
+				else if (conditionLower == "Null".ToLower())
 				{
 					builder.Append(e.Key + " == null");
 				}
-				else if (e.Condition.ToLower() == "Empty".ToLower())
+				else if (conditionLower == "Empty".ToLower())
 				{
 					if (e.Column.DataType == "number" || e.Column.DataType == "date" || e.Column.DataType == "bool")
 					{
@@ -168,7 +169,7 @@ namespace Infragistics.Web.Mvc
 						builder.Append("(" + e.Key + " == null OR " + e.Key + " == \"\")");
 					}
 				}
-				else if (e.Condition.ToLower() == "NotEmpty".ToLower())
+				else if (conditionLower == "NotEmpty".ToLower())
 				{
 					if (e.Column.DataType == "number" || e.Column.DataType == "date" || e.Column.DataType == "bool")
 					{
@@ -180,16 +181,16 @@ namespace Infragistics.Web.Mvc
 					}
 				}
 				// bool filters support
-				else if (e.Condition.ToLower() == "True".ToLower())
+				else if (conditionLower == "True".ToLower())
 				{
 					builder.Append(e.Key + " == true");
 				}
-				else if (e.Condition.ToLower() == "False".ToLower())
+				else if (conditionLower == "False".ToLower())
 				{
 					builder.Append(e.Key + " == false");
 				}
 				// date filters support
-				else if (e.Condition.ToLower() == "On".ToLower() && e.Column.DataType == "date")
+				else if (conditionLower == "On".ToLower() && e.Column.DataType == "date")
 				{
 					if (e.Column.Nullable)
 					{
@@ -204,7 +205,7 @@ namespace Infragistics.Web.Mvc
 						 ".Year == " + dt.Year + " AND " + e.Key + ".Month == " + dt.Month + ")");
 					}
 				}
-				else if (e.Condition.ToLower() == "NotOn".ToLower() && e.Column.DataType == "date")
+				else if (conditionLower == "NotOn".ToLower() && e.Column.DataType == "date")
 				{
 					if (e.Column.Nullable)
 					{
@@ -218,7 +219,7 @@ namespace Infragistics.Web.Mvc
 						 ".Year == " + dt.Year + " AND " + e.Key + ".Month == " + dt.Month + "))");
 					}
 				}
-				else if (e.Condition.ToLower() == "After".ToLower() && e.Column.DataType == "date")
+				else if (conditionLower == "After".ToLower() && e.Column.DataType == "date")
 				{
 					// 1. compare years. 
 					// 2. compare months, same years
@@ -240,7 +241,7 @@ namespace Infragistics.Web.Mvc
 							e.Key + ".Month == " + dt.Month + "))");
 					}
 				}
-				else if (e.Condition.ToLower() == "Before".ToLower() && e.Column.DataType == "date")
+				else if (conditionLower == "Before".ToLower() && e.Column.DataType == "date")
 				{
 					if (e.Column.Nullable)
 					{
@@ -259,7 +260,7 @@ namespace Infragistics.Web.Mvc
 							e.Key + ".Month == " + dt.Month + "))");
 					}
 				}
-				else if (e.Condition.ToLower() == "Today".ToLower() && e.Column.DataType == "date")
+				else if (conditionLower == "Today".ToLower() && e.Column.DataType == "date")
 				{
 					if (e.Column.Nullable)
 					{
@@ -273,7 +274,7 @@ namespace Infragistics.Web.Mvc
 						 ".Year == " + currentYear + " AND " + e.Key + ".Month == " + currentMonth + ")");
 					}
 				}
-				else if (e.Condition.ToLower() == "Yesterday".ToLower() && e.Column.DataType == "date")
+				else if (conditionLower == "Yesterday".ToLower() && e.Column.DataType == "date")
 				{
 					DateTime yesterday = now.AddDays(-1);
 					if (e.Column.Nullable)
@@ -288,7 +289,7 @@ namespace Infragistics.Web.Mvc
 						 ".Year == " + yesterday.Year + " AND " + e.Key + ".Month == " + yesterday.Month + ")");
 					}
 				}
-				else if (e.Condition.ToLower() == "ThisMonth".ToLower() && e.Column.DataType == "date")
+				else if (conditionLower == "ThisMonth".ToLower() && e.Column.DataType == "date")
 				{
 					if (e.Column.Nullable)
 					{
@@ -300,7 +301,7 @@ namespace Infragistics.Web.Mvc
 						builder.Append("(" + e.Key + ".Year == " + currentYear + " AND " + e.Key + ".Month == " + currentMonth + ")");
 					}
 				}
-				else if (e.Condition.ToLower() == "LastMonth".ToLower() && e.Column.DataType == "date")
+				else if (conditionLower == "LastMonth".ToLower() && e.Column.DataType == "date")
 				{
 					if (currentMonth == 1)
 					{
@@ -327,7 +328,7 @@ namespace Infragistics.Web.Mvc
 						}
 					}
 				}
-				else if (e.Condition.ToLower() == "NextMonth".ToLower() && e.Column.DataType == "date")
+				else if (conditionLower == "NextMonth".ToLower() && e.Column.DataType == "date")
 				{
 					if (currentMonth == 12)
 					{
@@ -354,7 +355,7 @@ namespace Infragistics.Web.Mvc
 						}
 					}
 				}
-				else if (e.Condition.ToLower() == "ThisYear".ToLower() && e.Column.DataType == "date")
+				else if (conditionLower == "ThisYear".ToLower() && e.Column.DataType == "date")
 				{
 					if (e.Column.Nullable)
 					{
@@ -366,7 +367,7 @@ namespace Infragistics.Web.Mvc
 						builder.Append(e.Key + ".Year == " + currentYear);
 					}
 				}
-				else if (e.Condition.ToLower() == "LastYear".ToLower() && e.Column.DataType == "date")
+				else if (conditionLower == "LastYear".ToLower() && e.Column.DataType == "date")
 				{
 					if (e.Column.Nullable)
 					{
@@ -378,7 +379,7 @@ namespace Infragistics.Web.Mvc
 						builder.Append(e.Key + ".Year == " + (currentYear - 1));
 					}
 				}
-				else if (e.Condition.ToLower() == "NextYear".ToLower() && e.Column.DataType == "date")
+				else if (conditionLower == "NextYear".ToLower() && e.Column.DataType == "date")
 				{
 					if (e.Column.Nullable)
 					{
@@ -390,9 +391,99 @@ namespace Infragistics.Web.Mvc
 						builder.Append(e.Key + ".Year == " + (currentYear + 1));
 					}
 				}
+				else if (conditionLower == "At".ToLower() && e.Column.DataType == "time")
+				{
+					// compare only the hour and the minutes
+					if (e.Column.Nullable)
+					{
+						// L.A. 02 July 2012 - Fixing bug #115680 The control throws js exception when the filtering is applied for a datetime column with null values
+						builder.Append("(" + e.Key + " != null AND " + e.Key + ".Value.Hour == " + dt.Hour + " AND " + e.Key +
+									   ".Value.Minute == " + dt.Minute + ")");
+					}
+					else
+					{
+						// L.A. 02 July 2012 - Fixing bug #115680 The control throws js exception when the filtering is applied for a datetime column with null values
+						builder.Append("(" + e.Key + " != null AND " + e.Key + ".Hour == " + dt.Hour + " AND " + e.Key +
+									   ".Minute == " + dt.Minute + ")");
+					}
+				}
+				else if (conditionLower == "NotAt".ToLower() && e.Column.DataType == "time")
+				{
+					// compare only the hour and the minutes
+					if (e.Column.Nullable)
+					{
+						// L.A. 02 July 2012 - Fixing bug #115680 The control throws js exception when the filtering is applied for a datetime column with null values
+						builder.Append("(" + e.Key + " != null AND (" + e.Key + ".Value.Hour != " + dt.Hour + " OR " + e.Key +
+									   ".Value.Minute != " + dt.Minute + "))");
+					}
+					else
+					{
+						// L.A. 02 July 2012 - Fixing bug #115680 The control throws js exception when the filtering is applied for a datetime column with null values
+						builder.Append("(" + e.Key + " != null AND (" + e.Key + ".Hour != " + dt.Hour + " OR " + e.Key +
+									   ".Minute != " + dt.Minute + "))");
+					}
+				}
+				else if (conditionLower == "Before".ToLower() && e.Column.DataType == "time")
+				{
+					if (e.Column.Nullable)
+					{
+						// L.A. 02 July 2012 - Fixing bug #115680 The control throws js exception when the filtering is applied for a datetime column with null values
+						builder.Append(e.Key + " != null AND " + "(" + e.Key + ".Value.Hour < " + dt.Hour + " OR (" +
+									   e.Key + ".Value.Minute < " + dt.Minute + " AND " + e.Key + ".Value.Hour == " + dt.Hour + "))");
+
+					}
+					else
+					{
+						builder.Append("(" + e.Key + ".Hour < " + dt.Hour + " OR (" +
+									   e.Key + ".Minute < " + dt.Minute + " AND " + e.Key + ".Hour == " + dt.Hour + "))");
+					}
+				}
+				else if (conditionLower == "After".ToLower() && e.Column.DataType == "time")
+				{
+					if (e.Column.Nullable)
+					{
+						// L.A. 02 July 2012 - Fixing bug #115680 The control throws js exception when the filtering is applied for a datetime column with null values
+						builder.Append(e.Key + " != null AND " + "(" + e.Key + ".Value.Hour > " + dt.Hour + " OR (" +
+							e.Key + ".Value.Minute > " + dt.Minute + " AND " + e.Key + ".Value.Hour == " + dt.Hour + "))");
+
+					}
+					else
+					{
+						builder.Append("(" + e.Key + ".Hour > " + dt.Hour + " OR (" +
+							e.Key + ".Minute > " + dt.Minute + " AND " + e.Key + ".Hour == " + dt.Hour + "))");
+					}
+				}
+				else if (conditionLower == "AtBefore".ToLower() && e.Column.DataType == "time")
+				{
+					if (e.Column.Nullable)
+					{
+						// L.A. 02 July 2012 - Fixing bug #115680 The control throws js exception when the filtering is applied for a datetime column with null values
+						builder.Append(e.Key + " != null AND " + e.Key + ".Value.Minute <= " + dt.Minute + " AND " + e.Key + ".Value.Hour <= " + dt.Hour);
+					}
+					else
+					{
+						builder.Append("(" + e.Key + ".Minute <= " + dt.Minute + " AND " + e.Key + ".Hour <= " + dt.Hour + ")");
+					}
+				}
+				else if (conditionLower == "AtAfter".ToLower() && e.Column.DataType == "time")
+				{
+					if (e.Column.Nullable)
+					{
+						// L.A. 02 July 2012 - Fixing bug #115680 The control throws js exception when the filtering is applied for a datetime column with null values
+						builder.Append(e.Key + " != null AND " + e.Key + ".Value.Minute >= " + dt.Minute + " AND " + e.Key + ".Value.Hour >= " + dt.Hour);
+					}
+					else
+					{
+						builder.Append("(" + e.Key + ".Minute >= " + dt.Minute + " AND " + e.Key + ".Hour >= " + dt.Hour + ")");
+					}
+				}
 				else if (e.Column.DataType == "date")
 				{
 					throw new Exception(SR.GetString("DateColumn_ButDateFilterConditionInvalid"));
+				}
+				else if (e.Column.DataType == "time")
+				{
+					throw new Exception(SR.GetString("TimeColumn_ButDateFilterConditionInvalid"));
 				}
 				count++;
 			}

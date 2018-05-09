@@ -261,4 +261,7 @@
   <data name="LINQ_Expressions_Not_Supported_For_DataTable_Or_DataSet" xml:space="preserve">
     <value>LINQ expressions used internally by the Filtering, Sorting, and Grouping features don’t work with DataTables or DataSets. As a result when the DataSource type is DataTable or DataSet the Filtering, GroupBy and Sorting features can be only Local type and setting initially grouped columns via the GroupBy ColumnSettings option is not supported (even when the Type is Local, since the data is pre-sorted by the MVC wrapper).</value>
   </data>
+  <data name="TimeColumn_ButDateFilterConditionInvalid" xml:space="preserve">
+    <value>You have specified an invalid Filtering condition on a time column.</value>
+  </data>
 </root>
