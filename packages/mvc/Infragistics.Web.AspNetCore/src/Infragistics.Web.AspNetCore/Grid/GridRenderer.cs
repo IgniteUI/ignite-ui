@@ -1,7 +1,7 @@
 ﻿#region usings
 using System;
 using System.Collections.Generic;
-//using System.Linq;
+using System.Linq;
 using System.Text;
 
 using Microsoft.AspNetCore.Mvc;
@@ -77,7 +77,14 @@ namespace Infragistics.Web.Mvc
 
             if (this.Model.LocalSchemaTransform == null)
             {
-                this.Model.LocalSchemaTransform = false;
+	            if (this.Model.Columns != null)
+	            {
+		            this.Model.LocalSchemaTransform = this.Model.Columns.Any(c => c.DataType == "date" || c.DataType == "time");
+	            }
+	            else
+	            {
+		            this.Model.LocalSchemaTransform = false;
+	            }
             }
             StringBuilder builder = new StringBuilder();
 

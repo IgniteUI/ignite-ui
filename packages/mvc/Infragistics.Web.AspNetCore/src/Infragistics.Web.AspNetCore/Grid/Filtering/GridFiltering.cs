@@ -537,7 +537,20 @@ namespace Infragistics.Web.Mvc
 			{
 				if (!string.IsNullOrEmpty(key) && key.StartsWith(this.FilterExprUrlKey + "("))
 				{
-					string columnKey = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "");
+					string columnDescription = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "");
+
+					string columnKey, columnType = null;
+					int colonIndex = columnDescription.IndexOf(":", StringComparison.Ordinal);
+					if (colonIndex > -1)
+					{
+						columnKey = columnDescription.Substring(0, colonIndex);
+						columnType = columnDescription.Substring(colonIndex + 1);
+					}
+					else
+					{
+						columnKey = columnDescription;
+					}
+
 					string logic = "AND";
 
 					if (queryString[this.FilterLogicUrlKey].ToString() != null && (queryString[this.FilterLogicUrlKey].ToString().ToLower() == "and" || queryString[this.FilterLogicUrlKey].ToString().ToLower() == "or"))
@@ -557,6 +570,11 @@ namespace Infragistics.Web.Mvc
 						if (c.Key == columnKey)
 						{
 							col = c;
+							if (!string.IsNullOrEmpty(columnType) && col.DataType != columnType)
+							{
+								col.DataType = columnType;
+							}
+
 							break;
 						}
 					}

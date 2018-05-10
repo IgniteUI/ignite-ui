@@ -2391,7 +2391,7 @@ namespace Infragistics.Web.Mvc
 			{
 				foreach (GridColumn c in this.Columns)
 				{
-					if (c.DataType == "date" && this.LocalSchemaTransform == null)
+					if ((c.DataType == "date" || c.DataType == "time") && this.LocalSchemaTransform == null)
 					{
 						this.LocalSchemaTransform = true;
 					}
@@ -2420,7 +2420,7 @@ namespace Infragistics.Web.Mvc
 				// then set it to true, so that the Date values are rendered correctly
 				foreach (GridColumn c in this.Columns)
 				{
-					if (c.DataType == "date" && this.LocalSchemaTransform == null)
+					if ((c.DataType == "date" || c.DataType == "time") && this.LocalSchemaTransform == null)
 					{
 						this.LocalSchemaTransform = true;
 					}
