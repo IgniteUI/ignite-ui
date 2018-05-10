@@ -11,46 +11,9 @@ namespace Infragistics.Web.Mvc
 	/// class used to wrap the ColumnUpdatingSetting, so that methods with the same names as props can be exposed
 	/// and we can configure the MVC igGrid via Lambda expressions in the View
 	/// </summary>
-	public class ColumnUpdatingSettingWrapper
+	public class ColumnUpdatingSettingWrapper : ColumnEditingSettingWrapperBase<ColumnUpdatingSetting, ColumnUpdatingSettingWrapper>
 	{
-		#region Members
-		private ColumnUpdatingSetting s = new ColumnUpdatingSetting();
-		#endregion
-
-		#region Setting
-		/// <summary>
-		/// returns the wrapped ColumnFilteringSetting object
-		/// </summary>
-		public ColumnUpdatingSetting Setting
-		{
-			get
-			{
-				return this.s;
-			}
-		}
-		#endregion
-
 		#region Wrapped methods
-		/// <summary>
-		/// the custom Type of editor for cells in column
-		/// </summary>
-		/// <param name="Type">Type of editor</param>
-		/// <returns>this</returns>
-		public ColumnUpdatingSettingWrapper EditorType(ColumnEditorType Type)
-		{
-			this.s.EditorType = Type;
-			return this;
-		}
-		/// <summary>
-		/// <see cref="ColumnUpdatingSetting.EditorProvider"/>
-		/// </summary>
-		/// <param name="provider">provider instance to use</param>
-		/// <returns></returns>
-		public ColumnUpdatingSettingWrapper EditorProvider(string provider)
-		{
-			this.s.EditorProvider = provider;
-			return this;
-		}
 		/// <summary>
 		/// sets default value of cell in column when add new row is started
 		/// </summary>
@@ -61,6 +24,7 @@ namespace Infragistics.Web.Mvc
 			this.s.DefaultValue = value;
 			return this;
 		}
+
 		/// <summary>
 		/// sets default value of cell in column when add new row is started
 		/// </summary>
@@ -71,6 +35,7 @@ namespace Infragistics.Web.Mvc
 			this.s.DefaultValue = value;
 			return this;
 		}
+
 		/// <summary>
 		/// sets default value of cell in column when add new row is started
 		/// </summary>
@@ -81,6 +46,7 @@ namespace Infragistics.Web.Mvc
 			this.s.DefaultValue = value;
 			return this;
 		}
+
 		/// <summary>
 		/// sets default value of cell in column when add new row is started
 		/// </summary>
@@ -91,6 +57,7 @@ namespace Infragistics.Web.Mvc
 			this.s.DefaultValue = value;
 			return this;
 		}
+
 		/// <summary>
 		/// enables validation of cells in column
 		/// </summary>
@@ -101,6 +68,7 @@ namespace Infragistics.Web.Mvc
 			this.s.Validation = enable;
 			return this;
 		}
+
 		/// <summary>
 		/// enables validation of cells in column for required entry
 		/// </summary>
@@ -111,6 +79,7 @@ namespace Infragistics.Web.Mvc
 			this.s.Required = enable;
 			return this;
 		}
+
 		/// <summary>
 		/// disables ability to edit cells in column
 		/// </summary>
@@ -121,61 +90,67 @@ namespace Infragistics.Web.Mvc
 			this.s.ReadOnly = enable;
 			return this;
 		}
+
 		/// <summary>
-		/// <see cref="ColumnUpdatingSetting.TextEditorOptions"/>
+		/// <see cref="ColumnEditingSettingBase.TextEditorOptions"/>
 		/// </summary>
 		/// <param name="wrapperAction"></param>
 		/// <returns></returns>
 		public ColumnUpdatingSettingWrapper TextEditorOptions(Action<ColumnUpdatingTextEditorOptionsWrapper> wrapperAction)
 		{
-			ColumnUpdatingTextEditorOptionsWrapper wrapper = new ColumnUpdatingTextEditorOptionsWrapper(this.s.TextEditorOptions);
-			wrapperAction(wrapper);
-			return this;
+			return this.ExecuteWrapperAction(wrapperAction, this.s.TextEditorOptions);
 		}
+
 		/// <summary>
-		/// <see cref="ColumnUpdatingSetting.MaskEditorOptions"/>
+		/// <see cref="ColumnEditingSettingBase.MaskEditorOptions"/>
 		/// </summary>
 		/// <param name="wrapperAction"></param>
 		/// <returns></returns>
 		public ColumnUpdatingSettingWrapper MaskEditorOptions(Action<ColumnUpdatingMaskEditorOptionsWrapper> wrapperAction)
 		{
-			ColumnUpdatingMaskEditorOptionsWrapper wrapper = new ColumnUpdatingMaskEditorOptionsWrapper(this.s.MaskEditorOptions);
-			wrapperAction(wrapper);
-			return this;
+			return this.ExecuteWrapperAction(wrapperAction, this.s.MaskEditorOptions);
 		}
+
 		/// <summary>
-		/// <see cref="ColumnUpdatingSetting.DateEditorOptions"/>
+		/// <see cref="ColumnEditingSettingBase.DateEditorOptions"/>
 		/// </summary>
 		/// <param name="wrapperAction"></param>
 		/// <returns></returns>
 		public ColumnUpdatingSettingWrapper DateEditorOptions(Action<ColumnUpdatingDateEditorOptionsWrapper> wrapperAction)
 		{
-			ColumnUpdatingDateEditorOptionsWrapper wrapper = new ColumnUpdatingDateEditorOptionsWrapper(this.s.DateEditorOptions);
-			wrapperAction(wrapper);
-			return this;
+			return this.ExecuteWrapperAction(wrapperAction, this.s.DateEditorOptions);
 		}
+
 		/// <summary>
-		/// <see cref="ColumnUpdatingSetting.NumericEditorOptions"/>
+		/// <see cref="ColumnEditingSettingBase.TimePickerOptions"/>
+		/// </summary>
+		/// <param name="wrapperAction"></param>
+		/// <returns></returns>
+		public ColumnUpdatingSettingWrapper TimePickerOptions(Action<ColumnUpdatingTimePickerOptionsWrapper> wrapperAction)
+		{
+			return this.ExecuteWrapperAction(wrapperAction, this.s.TimePickerOptions);
+		}
+
+		/// <summary>
+		/// <see cref="ColumnEditingSettingBase.NumericEditorOptions"/>
 		/// </summary>
 		/// <param name="wrapperAction"></param>
 		/// <returns></returns>
 		public ColumnUpdatingSettingWrapper NumericEditorOptions(Action<ColumnUpdatingNumericEditorOptionsWrapper> wrapperAction)
 		{
-			ColumnUpdatingNumericEditorOptionsWrapper wrapper = new ColumnUpdatingNumericEditorOptionsWrapper(this.s.NumericEditorOptions);
-			wrapperAction(wrapper);
-			return this;
+			return this.ExecuteWrapperAction(wrapperAction, this.s.NumericEditorOptions);
 		}
+
 		/// <summary>
-		/// <see cref="ColumnUpdatingSetting.CheckBoxEditorOptions"/>
+		/// <see cref="ColumnEditingSettingBase.CheckBoxEditorOptions"/>
 		/// </summary>
 		/// <param name="wrapperAction"></param>
 		/// <returns></returns>
 		public ColumnUpdatingSettingWrapper CheckBoxEditorOptions(Action<ColumnUpdatingCheckBoxEditorOptionsWrapper> wrapperAction)
 		{
-			ColumnUpdatingCheckBoxEditorOptionsWrapper wrapper = new ColumnUpdatingCheckBoxEditorOptionsWrapper(this.s.CheckBoxEditorOptions);
-			wrapperAction(wrapper);
-			return this;
+			return this.ExecuteWrapperAction(wrapperAction, this.s.CheckBoxEditorOptions);
 		}
+
 #if !FREE
 		/// <summary>
 		/// <see cref="ColumnUpdatingSetting.RatingEditorOptions"/>
@@ -189,39 +164,15 @@ namespace Infragistics.Web.Mvc
 			return this;
 		}
 #endif
+
 		/// <summary>
-		/// <see cref="ColumnUpdatingSetting.ComboEditorOptions"/>
+		/// <see cref="ColumnEditingSettingBase.ComboEditorOptions"/>
 		/// </summary>
 		/// <param name="wrapperAction"></param>
 		/// <returns></returns>
 		public ColumnUpdatingSettingWrapper ComboEditorOptions(Action<ColumnUpdatingComboEditorOptionsWrapper> wrapperAction)
 		{
-			ColumnUpdatingComboEditorOptionsWrapper wrapper = new ColumnUpdatingComboEditorOptionsWrapper(this.s.ComboEditorOptions);
-			wrapperAction(wrapper);
-			return this;
-		}
-		/// <summary>
-		/// The options for editor. That should include pairs of specific option and its value in javascript format for an object. Name of option and value should be separated by the ":" character and pairs should be separated by the "," character.
-		/// </summary>
-		/// <param name="options">Options for editor.<br></br>
-		/// Example for mask editor: "inputMask:'(000) 000-0000'"<br></br>
-		/// Example for numeric editor: "button:'spin',maxValue:1000,minValue:0"
-		/// </param>
-		/// <returns></returns>
-		public ColumnUpdatingSettingWrapper EditorOptions(string options)
-		{
-			this.s.EditorOptions = options;
-			return this;
-		}
-		/// <summary>
-		/// see ColumnUpdatingSetting.ColumnKey
-		/// </summary>
-		/// <param name="key"></param>
-		/// <returns></returns>
-		public ColumnUpdatingSettingWrapper ColumnKey(string key)
-		{
-			this.s.ColumnKey = key;
-			return this;
+			return this.ExecuteWrapperAction(wrapperAction, this.s.ComboEditorOptions);
 		}
 		#endregion
 	}
