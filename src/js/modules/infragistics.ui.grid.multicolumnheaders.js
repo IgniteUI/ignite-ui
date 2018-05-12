@@ -612,10 +612,14 @@
 			if (parentCol && parentAlowsGroupCollapsing && shouldHide) {
 				if (col.group) {
 					for (i = 0; i < col.children.length; i++) {
-						tthis._colsToHide.push(col.children[i]);
+						if (!col.children[ i ].hidden) {
+							this._colsToHide.push(col.children[ i ]);
+						}
 					}
 				} else {
-					this._colsToHide.push(col);
+					if (!col.hidden) {
+						this._colsToHide.push(col);
+					}
 				}
 			} else {
 				if (col.group) {
@@ -623,7 +627,7 @@
 						this._refreshMultiColumnHierarchyVisibility(col.group[ i ], col);
 					}
 				} else {
-					if (parentAlowsGroupCollapsing) {
+					if (parentAlowsGroupCollapsing && col.hidden) {
 						this._colsToShow.push(col);
 					}
 				}
