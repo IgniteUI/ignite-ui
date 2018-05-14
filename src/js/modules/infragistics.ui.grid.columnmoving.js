@@ -1891,7 +1891,7 @@
 					if (i > 0) {
 						this._cKey = args;
 						this._cIdx = i;
-						this._tIdx = i - 1;
+						this._tIdx = this.grid._getCellIndexByColumnKey(args) - 1;
 						tid = sib[ i - 1 ].key || sib[ i - 1 ].identifier;
 						this._moveColumn(cid, tid, false, this.options.moveType === "dom", false);
 					}
@@ -1907,7 +1907,7 @@
 					if (i < sib.length - 1) {
 						this._cKey = args;
 						this._cIdx = i;
-						this._tIdx = i + 1;
+						this._tIdx = this.grid._getCellIndexByColumnKey(args) + 1;
 						tid = sib[ i + 1 ].key || sib[ i + 1 ].identifier;
 						this._moveColumn(cid, tid, true, this.options.moveType === "dom", false);
 					}
@@ -1923,7 +1923,7 @@
 					if (i !== 0) {
 						this._cKey = args;
 						this._cIdx = i;
-						this._tIdx = 0;
+						this._tIdx = this.grid._getCellIndexByColumnKey(sib[ 0 ].key);
 						tid = sib[ 0 ].key || sib[ 0 ].identifier;
 						this._moveColumn(cid, tid, false, this.options.moveType === "dom", false);
 					}
@@ -1939,7 +1939,7 @@
 					if (i !== sib.length - 1) {
 						this._cKey = args;
 						this._cIdx = i;
-						this._tIdx = sib.length - 1;
+						this._tIdx = this.grid._getCellIndexByColumnKey(sib[ sib.length - 1 ].key);
 						tid = sib[ sib.length - 1 ].key || sib[ sib.length - 1 ].identifier;
 						this._moveColumn(cid, tid, true, this.options.moveType === "dom", false);
 					}
