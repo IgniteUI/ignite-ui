@@ -5050,7 +5050,7 @@
 		_generateExpressions: function (filterRowTrigger) {
 			/* iterate over the columns and generate the current filtering expressions array */
 			var exprs = [], cols = this.grid.options.columns, expr, i,
-				currentCondition, requiresEntry, isExprAdded, dt,
+				currentCondition, requiresEntry, isExprAdded, dt, isDateObject,
 				defExpr, precise, format, preciseInd;
 			for (i = 0; i < cols.length; i++) {
 				if (this._editorProviders && this._editorProviders[ i ] &&
@@ -5084,8 +5084,9 @@
 				*/
 				precise = "";
 				dt = cols[ i ].dataType;
+				isDateObject = dt === "date" || dt === "time";
 				/* M.H. 17 Jun 2013 Fix for bug #144579: Filtering by date when browser timezone is negative gives wrong results (date is one day behind) */
-				if (dt === "date" && expr) {
+				if (isDateObject && expr) {
 					if (this.options.type === "remote" &&
 						this.options.filterExprUrlKey !== null &&
 						this.options.filterExprUrlKey !== undefined) {
@@ -5126,11 +5127,11 @@
 				}
 				isExprAdded = false;
 				/*A.T. 28 March 2011 - Fix for bug #69561 */
-				if (dt !== "date" || (dt === "date" && expr !== null &&
+				if (!isDateObject || (isDateObject && expr !== null &&
 						expr !== undefined && currentCondition !== "empty" &&
 						currentCondition !== "notEmpty" &&
 						currentCondition !== "null" && currentCondition !== "notNull") ||
-						(dt === "date" && !this.requiresFilteringExpression(currentCondition))) {
+						(isDateObject && !this.requiresFilteringExpression(currentCondition))) {
 					if (expr !== "" && (dt !== "bool") && !this.options.filterExprUrlKey) {
 						isExprAdded = true;
 						this._addExpressions(exprs, cols[ i ].key, currentCondition, expr);
