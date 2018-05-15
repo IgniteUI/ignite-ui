@@ -1,5 +1,5 @@
 ﻿
-var PriceData = new Data();
+var StockData = new Data();
 function Data() {
     this.AMZN = function () {
         if (this._amzn == undefined) {
@@ -4962,14 +4962,14 @@ Data.prototype.GenerateTGTData = function () {
         { time: new Date(2017, 6, 26), open: 55.06, high: 55.16, low: 54.27, close: 54.96, volume: 3403388 },
         { time: new Date(2017, 6, 27), open: 54.96, high: 56.06, low: 54.53, close: 56.05, volume: 4489102 },
         { time: new Date(2017, 6, 28), open: 56.00, high: 56.36, low: 55.64, close: 56.11, volume: 5371968 },
-        { time: new Date(2017, 6, 31), open: 0, high: 56.75, low: 0, close: 56.67, volume: 5662758 },
+        { time: new Date(2017, 6, 31), open: 54.65, high: 54.86, low: 54.02, close: 54.05, volume: 5627145 },
         { time: new Date(2017, 7, 1), open: 56.58, high: 56.88, low: 56.14, close: 56.86, volume: 4029009 },
         { time: new Date(2017, 7, 2), open: 56.78, high: 57.12, low: 56.42, close: 56.80, volume: 3677123 },
         { time: new Date(2017, 7, 3), open: 56.96, high: 57.38, low: 56.38, close: 57.04, volume: 5321706 },
         { time: new Date(2017, 7, 4), open: 57.18, high: 57.65, low: 57.16, close: 57.58, volume: 4462766 },
         { time: new Date(2017, 7, 7), open: 57.57, high: 57.97, low: 57.50, close: 57.88, volume: 3904191 },
         { time: new Date(2017, 7, 8), open: 58.00, high: 59.21, low: 58.00, close: 58.74, volume: 8129344 },
-        { time: new Date(2017, 7, 9), open: 58.57, high: 58.58, low: 57.38, close: 57.87, volume: 6389443 },
+        { time: new Date(2017, 7, 9),  open: 58.57, high: 58.58, low: 57.38, close: 57.87, volume: 6389443 },
         { time: new Date(2017, 7, 10), open: 57.32, high: 57.32, low: 55.47, close: 55.64, volume: 10853103 },
         { time: new Date(2017, 7, 11), open: 55.34, high: 55.92, low: 55.11, close: 55.65, volume: 6022770 },
         { time: new Date(2017, 7, 14), open: 55.40, high: 56.05, low: 55.40, close: 55.79, volume: 5775165 },
@@ -4985,7 +4985,7 @@ Data.prototype.GenerateTGTData = function () {
         { time: new Date(2017, 7, 28), open: 54.62, high: 54.86, low: 54.07, close: 54.44, volume: 6368469 },
         { time: new Date(2017, 7, 29), open: 54.19, high: 54.86, low: 54.05, close: 54.55, volume: 4347842 },
         { time: new Date(2017, 7, 30), open: 54.57, high: 54.84, low: 54.15, close: 54.32, volume: 3494538 },
-        { time: new Date(2017, 7, 31), open: 54.28, high: 55.00, low: 54.18, close: 54.53, volume: 6017827 },
+        { time: new Date(2017, 7, 31), open: 54.28, high: 55.20, low: 54.18, close: 54.53, volume: 6017827 },
         { time: new Date(2017, 8, 1), open: 54.84, high: 56.42, low: 54.84, close: 56.22, volume: 7047510 },
         { time: new Date(2017, 8, 5), open: 56.13, high: 57.41, low: 56.12, close: 57.35, volume: 7890396 },
         { time: new Date(2017, 8, 6), open: 57.49, high: 58.63, low: 57.47, close: 58.02, volume: 9376782 },

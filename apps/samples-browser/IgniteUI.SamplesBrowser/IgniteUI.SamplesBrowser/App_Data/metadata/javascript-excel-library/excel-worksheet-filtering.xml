@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Excel Worksheet Filtering</Title>
+    <Description>
+    This sample demonstrate the Excel engine worksheet level filtering with a custom condition applied.   
+    </Description>
+    <ShortDescription>
+    This sample demonstrate the Excel engine worksheet level filtering with a custom condition applied.   
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Javascript Excel Worksheet Filtering" TopicName="JavaScript-Excel-Library-Worksheet-Level-Filtering"/>
+       </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>Excel ワークシートのフィルタリング</Title>
+    <Description>このサンプルは、カスタム条件が適用された Excel Engine のワークシート レベル フィルタリングを紹介します。</Description>
+    <ShortDescription>このサンプルは、カスタム条件が適用された Excel Engine のワークシート レベル フィルタリングを紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="JavaScript Excel ワークシートのフィルタリング" TopicName="JavaScript-Excel-Library-Worksheet-Level-Filtering"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Grid Excel Exporter, Data Binding, Excel</Tags>
+</Sample>

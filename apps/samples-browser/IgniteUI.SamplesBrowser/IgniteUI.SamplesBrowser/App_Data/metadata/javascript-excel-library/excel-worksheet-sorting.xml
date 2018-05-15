@@ -18,7 +18,7 @@
       このサンプルは Excel エンジンのワークシート レベルで降順に並べ替える方法を紹介します。
     </Description>
     <ShortDescription>
-      このサンプルはワークシートの並べ替えを紹介します。
+      このサンプルは Excel エンジンのワークシート レベルで降順に並べ替える方法を紹介します。
     </ShortDescription>
     <HelpTopics>
       <HelpTopic Title="JavaScript Excel ワークシートの並べ替え" TopicName="JavaScript-Excel-Library-Worksheet-Level-Sorting"/>

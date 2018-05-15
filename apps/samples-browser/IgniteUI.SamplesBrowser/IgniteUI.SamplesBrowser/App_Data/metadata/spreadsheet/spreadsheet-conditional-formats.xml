@@ -15,7 +15,7 @@
     <ShortDescription>このサンプルでは、カスタム Excel ワークシートを生成し、各列に条件付き書式を適用する方法を紹介します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="igSpreadsheet の概要" TopicName="igspreadsheet-overview" />
-      <HelpTopic Title="igSpreadsheet のコンテキスト メニュー" TopicName="igspreadsheet-conditional-formatting" />
+      <HelpTopic Title="igSpreadsheet の条件付き書式" TopicName="igspreadsheet-conditional-formatting" />
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>

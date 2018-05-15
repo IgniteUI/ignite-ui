@@ -1,50 +1,22 @@
+<!DOCTYPE html>
 <html>    
     <head>    
+
+        <title>igSpreadsheet Conditional Formatting</title>
+
         <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />        
         <link href="../../igniteui/css/structure/modules/infragistics.ui.spreadsheet.css" rel="stylesheet" />
     
-        <script src="https://igniteui.com/js/modernizr.min.js"></script>
-        <script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
-        <script src="https://code.jquery.com/ui/1.10.3/jquery-ui.min.js"></script>
+        <script src="../../js/modernizr.min.js"></script>
+        <script src="../../js/jquery.min.js"></script>
+        <script src="../../js/jquery-ui.min.js"></script>
 
-<!--         <script src="../../igniteui/js/infragistics.core.js"></script>
+        <script src="../../igniteui/js/infragistics.core.js"></script>
         <script src="../../igniteui/js/infragistics.lob.js"></script>            
         <script src="../../igniteui/js/infragistics.excel-bundled.js"></script>
-        <script src="../../igniteui/js/infragistics.spreadsheet-bundled.js"></script> -->
+        <script src="../../igniteui/js/infragistics.spreadsheet-bundled.js"></script>           
 
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.util.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.util.jquery.js"></script>        
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ui.widget.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.datasource.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.templating.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ui.scroll.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ui.popover.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ui.notifier.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ui.validator.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ui.combo.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_core.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_collections.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_text.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_io.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_ui.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.documents.core_core.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_collectionsextended.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.excel_core.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.excel_functions.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_threading.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_web.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.xml.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.dv_core.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.dv_jquerydom.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.dv_interactivity.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.documents.core_openxml.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.undo.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.spreadsheet.js"></script>
-        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ui.spreadsheet.js"></script>
-
-        <script src="https://www.igniteui.com/js/external/FileSaver.js"></script>
-
-        <title>igSpreadsheet Conditional Formatting</title>
+       
     
     </head>
     
@@ -70,16 +42,6 @@
             //display the workbook via igSpreadsheet
             function loadWorkbook(workbook) {
                 $("#spreadsheet").igSpreadsheet("option", "workbook", workbook);
-            }
-    
-            //using the save method, which is exposed by the Excel library
-            function saveWorkbook(workbook, name) {
-                $("#spreadsheet").igSpreadsheet("option", "workbook")
-                    .save({ type: 'blob' }, function (data) {
-                        saveAs(data, name);
-                    }, function (error) {
-                        alert('Error exporting: : ' + error);
-                    });
             }
             
             function createWorkbook() {
@@ -119,7 +81,7 @@
                                     cell.value(true);
                                 }
                                 else {
-                                    cell.value("");
+                                    cell.value(false);
                                 }
                             }
                             else if (i == 5) {
@@ -144,10 +106,15 @@
                 textCondition.cellFormat().font().colorInfo(new $.ig.excel.WorkbookColorInfo("blue"));
 
                 var uniqueCondition = sheet.conditionalFormats().addUniqueCondition("D2:D15");
-                uniqueCondition.cellFormat().font().colorInfo(new $.ig.excel.WorkbookColorInfo("orange"));
+                uniqueCondition.cellFormat().font().colorInfo(new $.ig.excel.WorkbookColorInfo("orange"));                
 
-                var notBlankCondition = sheet.conditionalFormats().addNoBlanksCondition("E2:E15");
-                notBlankCondition.cellFormat().font().colorInfo(new $.ig.excel.WorkbookColorInfo("green"));
+                var operatorCondition1 = sheet.conditionalFormats().addOperatorCondition("E2:E15");
+                operatorCondition1.setOperand1("TRUE");
+                operatorCondition1.cellFormat().font().colorInfo(new $.ig.excel.WorkbookColorInfo("green"));
+
+                var operatorCondition2 = sheet.conditionalFormats().addOperatorCondition("E2:E15");
+                operatorCondition2.setOperand1("FALSE");
+                operatorCondition2.cellFormat().font().colorInfo(new $.ig.excel.WorkbookColorInfo("red"));
 
                 sheet.conditionalFormats().addDataBarCondition("F2:F15");
 

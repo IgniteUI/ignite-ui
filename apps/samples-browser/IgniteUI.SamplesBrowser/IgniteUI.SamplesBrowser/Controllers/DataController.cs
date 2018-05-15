@@ -29,7 +29,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			var processedData = m.GetData();
 
 			List<object> recData = (List<object>)((WrappedGridResponse)processedData.Data).Records;
-			int totalRecCount = ((WrappedGridResponse)processedData.Data).TotalRecordsCount;
+			int totalRecCount = ((WrappedGridResponse)processedData.Data).TotalRecordsCount != 0 ? ((WrappedGridResponse)processedData.Data).TotalRecordsCount : recData.Count;
 
 			IEnumerable<string> colNames = m.Columns.Select(x => x.Key).Take(colscount);
 
@@ -55,7 +55,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
 
 			List<object> recData = (List<object>)((WrappedGridResponse)processedData.Data).Records;
-			int totalRecCount = ((WrappedGridResponse)processedData.Data).TotalRecordsCount;
+			int totalRecCount = ((WrappedGridResponse)processedData.Data).TotalRecordsCount != 0 ? ((WrappedGridResponse)processedData.Data).TotalRecordsCount : recData.Count;
 
 			IEnumerable<string> colNames = m.Columns.Select(x => x.Key).Take(colscount);
 

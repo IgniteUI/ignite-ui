@@ -16,37 +16,11 @@
     <script src="../../js/jquery.min.js"></script>
     <script src="../../js/jquery-ui.min.js"></script>
 
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.util.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.util.jquery.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.util.jquerydeferred.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ui.widget.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.datasource.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.templating.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ui.scroll.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ui.popover.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ui.notifier.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ui.validator.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ui.combo.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_core.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_collections.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_collectionsextended.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_text.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_io.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_threading.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_web.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.xml.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_ui.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.dv_core.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.dv_jquerydom.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.dv_interactivity.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.documents.core_core.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.documents.core_openxml.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.excel_core.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.undo.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.spreadsheet.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ui.spreadsheet.js"></script>
-
-    <script src="https://www.igniteui.com/js/external/FileSaver.js"></script>
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>            
+    <script src="../../igniteui/js/infragistics.excel-bundled.js"></script>
+    <script src="../../igniteui/js/infragistics.spreadsheet-bundled.js"></script>      
+        
     <style>
         .ui-igspreadsheet .ui-menu-item {
             white-space: nowrap;
@@ -81,42 +55,36 @@
         <div id="spreadsheet"></div>
     </div>
     <script>
-		$(function () {
-			
-		//Initializing igSpreadsheet
-			$("#spreadsheet").igSpreadsheet({
-				height: "600",
-				width: "100%",
-			});
+        $(function () {
+            
+        //Initializing igSpreadsheet
+            $("#spreadsheet").igSpreadsheet({
+                height: "600",
+                width: "100%",
+            });
 
-		});
+        });
 
-		//display the workbook via igSpreadsheet
-		function loadWorkbook(workbook) {
-			$("#spreadsheet").igSpreadsheet("option", "workbook", workbook);
-		}
+        //display the workbook via igSpreadsheet
+        function loadWorkbook(workbook) {
+            $("#spreadsheet").igSpreadsheet("option", "workbook", workbook);
+        }
 
 
-		function createWorkbook() {
-			var workbook = new $.ig.excel.Workbook($.ig.excel.WorkbookFormat.excel2007);
-			var sheet = workbook.worksheets().add('Sheet1');
+        function createWorkbook() {
+            var workbook = new $.ig.excel.Workbook($.ig.excel.WorkbookFormat.excel2007);
+            var sheet = workbook.worksheets().add('Sheet1');
 
-			sheet.columns(0).setWidth(72, $.ig.excel.WorksheetColumnWidthUnit.pixel);
+            sheet.columns(0).setWidth(72, $.ig.excel.WorksheetColumnWidthUnit.pixel);
             sheet.columns(1).setWidth(160, $.ig.excel.WorksheetColumnWidthUnit.pixel);
             sheet.columns(2).setWidth(110, $.ig.excel.WorksheetColumnWidthUnit.pixel);
             sheet.columns(3).setWidth(275, $.ig.excel.WorksheetColumnWidthUnit.pixel);
 
-			// Add a light color fill to all cells in the A3:G17 region to visually separate it from the rest of the sheet. We can iterate
-			// all cells in the regions by getting an enumerator for the region and enumerating each item.
-			var light1Fill = $.ig.excel.CellFill.createSolidFill(new $.ig.excel.WorkbookColorInfo($.ig.excel.WorkbookThemeColorType.light1));
-			var cells = sheet.getRegion('A2:D9').getEnumerator();
-			while (cells.moveNext()) {
-				cells.current().cellFormat().fill(light1Fill);
-			}
+            sheet.rows(0).cellFormat().font().bold(true);
 
-			// Populate the sheet with data
+            // Populate the sheet with data
 
-		    sheet.getCell('A1').value('ID');
+            sheet.getCell('A1').value('ID');
             sheet.getCell('B1').value('Applicant');
             sheet.getCell('C1').value('Status');
             sheet.getCell('D1').value('Comment');
@@ -152,29 +120,29 @@
             sheet.getCell('C7').value('New');
             sheet.getCell('D7').value('');
 
-			// Load the workbook in igSpreadsheet
-			loadWorkbook(workbook);
-		}
+            // Load the workbook in igSpreadsheet
+            loadWorkbook(workbook);
+        }
         
-		var sortDirection = $.ig.excel.SortDirection.descending
+        var sortDirection = $.ig.excel.SortDirection.descending
 
-		function sortWorksheet() {
+        function sortWorksheet() {
 
-		    var workbook = $("#spreadsheet").igSpreadsheet("option", "workbook");
-		    var sheet = workbook.worksheets(0);
+            var workbook = $("#spreadsheet").igSpreadsheet("option", "workbook");
+            var sheet = workbook.worksheets(0);
 
-		    sheet.sortSettings().sortType($.ig.excel.WorksheetSortType.rows);
-		    sheet.sortSettings().caseSensitive(true);
+            sheet.sortSettings().sortType($.ig.excel.WorksheetSortType.rows);
+            sheet.sortSettings().caseSensitive(true);
 
-		    sheet.sortSettings().setRegion("A2:D7");
-		    sheet.sortSettings().sortConditions().clear();
-		    sheet.sortSettings().sortConditions().add(new $.ig.excel.RelativeIndex(1), new $.ig.excel.OrderedSortCondition(sortDirection));
+            sheet.sortSettings().setRegion("A2:D7");
+            sheet.sortSettings().sortConditions().clear();
+            sheet.sortSettings().sortConditions().add(new $.ig.excel.RelativeIndex(1), new $.ig.excel.OrderedSortCondition(sortDirection));
 
-		    if (sortDirection == $.ig.excel.SortDirection.descending)
-		        sortDirection = $.ig.excel.SortDirection.ascending;
-		    else
-		        sortDirection = $.ig.excel.SortDirection.descending;
-		}
+            if (sortDirection == $.ig.excel.SortDirection.descending)
+                sortDirection = $.ig.excel.SortDirection.ascending;
+            else
+                sortDirection = $.ig.excel.SortDirection.descending;
+        }
 
     </script>
 </body>

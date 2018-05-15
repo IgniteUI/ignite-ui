@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Excel Conditional Formatting</Title>
+    <Description>
+      This example uses the Javascript Excel Library to apply multiple conditional formats to an Excel worksheet such as Duplicate, Average, and NonBlanks conditions and save the workbook to an Excel file.
+    </Description>
+    <ShortDescription>
+      This sample demonstrates usage of the conditional formatting functions in the Javascript Excel Library.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Javascript Excel Library Overview" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="Using the JavaScript Excel Library" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>Excel の条件付き書式設定</Title>
+    <Description>
+      このサンプルは Javascript Excel Library を使用して Duplicate、Average、および NonBlanks 条件などの条件付き書式を Excel ワークシートに複数適用し、ワークブックを Excel ファイルに保存します。
+    </Description>
+    <ShortDescription>
+      このサンプルは Javascript Excel Library で条件付き書式設定関数の使用を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="JavaScript Excel ライブラリの概要" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="JavaScript Excel ライブラリの使用" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Exporting, Excel</Tags>
+</Sample>

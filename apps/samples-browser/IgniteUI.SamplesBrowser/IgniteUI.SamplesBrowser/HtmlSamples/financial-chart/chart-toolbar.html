@@ -8,8 +8,8 @@
     <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
     <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
 
-    <link rel="stylesheet" href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" />
-    <link rel="stylesheet" href="../../igniteui/css/structure/modules/infragistics.ui.financialchart.css" />
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.financialchart.css" rel="stylesheet" />
 
     <script src="../../js/modernizr.min.js"></script>
     <script src="../../js/jquery.min.js"></script>
@@ -38,14 +38,14 @@
 </head>
 <body>
 
-    <div id="chart" style="width:800px;height:600px"></div>
-    
-    <div>
+    <div id="chart" style="width:98%;height:500px"></div>
+
+    <div style="width:98%;height:200px;margin:10px">
         <fieldset id="chartOptions">
             <legend>$$(XFC_OptionsPanelHeader)</legend>
 
             <div class="optionContainer">
-                <input id="chkVisible" name="chkVisible" type="checkbox" /><label for="chkVisible">$$(XFC_ToolbarVisible)</label>
+                <label><input type="checkbox" name="chkVisible" id="chkVisible" checked>$$(XFC_ToolbarVisible)</label>
             </div>
         </fieldset>
     </div>
@@ -54,7 +54,8 @@
         $(function () {
             var data = PriceData.AMZN();
             $("#chart").igFinancialChart({
-                dataSource: data
+                dataSource: data,
+                isToolbarVisible: true,
             });
 
             $("#chkVisible").change(function(evt){

@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+	<LocalizedContent Language="en">
+		<Title>Filter Dialog</Title>
+		<Description></Description>
+		<ShortDescription>This is a basic sample showing the spreadsheet's filtering capabilities. Inside the Worksheet, a table and region is defined in code to accomidate the button interaction. Clicking on "Show Table Dialog" generates a table from the data and shows the Filter Dialog based on the pre-selected Applicant for the values under 'B1'. Clicking on "Show Region Dialog" generates a region from the data and shows the Filter Dialog based on the pre-selected Applicant for the values under 'B1'. </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igSpreadsheet Overview" TopicName="igspreadsheet-overview" />
+    </HelpTopics>
+	</LocalizedContent>
+	<LocalizedContent Language="ja">
+		<Title>フィルター ダイアログ</Title>
+		<Description></Description>
+		<ShortDescription>スプレッドシートのフィルター機能の基本的なサンプルです。ワークシートにボタン操作のためのテーブルおよび領域をコードで定義します。[テーブル ダイアログの表示] をクリックすると、データからテーブルを生成し、'B1' の下の値に選択済みの Applicant に基づいてフィルター ダイアログを表示します。[領域ダイアログの表示] をクリックすると、データから領域を生成し、'B1' の下の値に選択済みの Applicant に基づいてフィルター ダイアログを表示します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igSpreadsheet の概要" TopicName="igspreadsheet-overview" />
+    </HelpTopics>
+	</LocalizedContent>
+	<ServerRuntime>File</ServerRuntime>
+	<Status></Status>
+	<IsOSS>False</IsOSS>
+	<OSSSampleUrl></OSSSampleUrl>
+	<Tags></Tags>
+</Sample>

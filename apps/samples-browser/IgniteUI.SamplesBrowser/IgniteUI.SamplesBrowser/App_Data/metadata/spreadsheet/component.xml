@@ -44,7 +44,9 @@
 			<LocalizedSampleString Key="Enable_decimal_places" Value="Enable decimal places formatting"></LocalizedSampleString>
 			<LocalizedSampleString Key="isFixedDecimalEnabled_Message" Value="Indicates whether a fixed decimal place is automatically added when a whole number is entered while in edit mode."></LocalizedSampleString>
 			<LocalizedSampleString Key="fixedDecimalCount_Message" Value="Number of decimal places by which a whole number typed in during edit mode should be adjusted."></LocalizedSampleString>
-      <LocalizedSampleString Key="Sort_Worksheet" Value="Sort Worksheet"/>
+			<LocalizedSampleString Key="Sort_Worksheet" Value="Sort Worksheet"/>
+			<LocalizedSampleString Key="Dialog_Table" Value="Show Filter Dialog for Table"></LocalizedSampleString>
+			<LocalizedSampleString Key="Dialog_Region" Value="Show Filter Dialog for Region"></LocalizedSampleString>
 		</SampleStrings>
 		<Description>
 		</Description>
@@ -97,6 +99,8 @@
 			<LocalizedSampleString Key="isFixedDecimalEnabled_Message" Value="編集モードで整数が入力されたときに固定小数位が自動的に追加されるかどうかを示します。"></LocalizedSampleString>
 			<LocalizedSampleString Key="fixedDecimalCount_Message" Value="編集モードで入力された整数に使用される小数位。"></LocalizedSampleString>
 			<LocalizedSampleString Key="Sort_Worksheet" Value="ワークシートを並べ替える"/>
+			<LocalizedSampleString Key="Dialog_Table" Value="テーブルのフィルター ダイアログを表示"></LocalizedSampleString>
+			<LocalizedSampleString Key="Dialog_Region" Value="領域のフィルター ダイアログを表示"></LocalizedSampleString>
 		</SampleStrings>
 		<Description>
 		</Description>
@@ -113,8 +117,9 @@
 		<Sample>aspnet-mvc</Sample>
 		<Sample>view-configuration</Sample>
 		<Sample>loading-data</Sample>
-    <Sample>conditional-formats</Sample>
+		<Sample>spreadsheet-conditional-formats</Sample>
 		<Sample>create-view-save</Sample>
 		<Sample>spreadsheet-worksheet-sorting</Sample>
+		<Sample>filter-dialog-configurations</Sample>		
 	</TOC>
 </Component>
