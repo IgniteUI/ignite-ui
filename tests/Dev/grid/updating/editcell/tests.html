@@ -60,8 +60,8 @@
 				{ "ProductID": "4", "UnitsInStock": "32", "ProductDescription": "mobile phone", "UnitPrice": 100, "TimeAdded": new Date(2007, 4, 15, 13, 00, 00), "InStock": true },
 				{ "ProductID": "5", "UnitsInStock": "65", "ProductDescription": "trainers", "UnitPrice": 10, "TimeAdded": new Date(2010, 5, 15, 13, 00, 00), "InStock": true },
 				{ "ProductID": "6", "UnitsInStock": "25", "ProductDescription": "coffee cup", "UnitPrice": 10, "TimeAdded": new Date(2008, 6, 15, 13, 00, 00), "InStock": true },
-				{ "ProductID": "7", "UnitsInStock": "98", "ProductDescription": "BMW 323 CI", "UnitPrice": 100, "TimeAdded": new Date(2010, 7, 15, 13, 07, 00), "InStock": true },
-				{ "ProductID": "8", "UnitsInStock": "998", "ProductDescription": "mouse", "UnitPrice": 1000, "TimeAdded": new Date(2010, 1, 15, 13, 07, 00), "InStock": true },
+				{ "ProductID": "7", "UnitsInStock": "98", "ProductDescription": "BMW 323 CI", "UnitPrice": 100, "TimeAdded": new Date(2010, 7, 15, 13, 17, 00), "InStock": true },
+				{ "ProductID": "8", "UnitsInStock": "998", "ProductDescription": "mouse", "UnitPrice": 1000, "TimeAdded": new Date(2010, 1, 15, 1, 07, 00), "InStock": true },
 				{ "ProductID": "9", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": 1000, "TimeAdded": new Date(2010, 1, 15, 13, 07, 00), "InStock": true },
 				{ "ProductID": "10", "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": 1000, "TimeAdded": new Date(2011, 1, 15, 13, 07, 00), "InStock": false }
 			];
@@ -148,7 +148,6 @@
 						}
 					]
 				});
-
 				var dsArray = [
 					{ "ID": 0, "Name": "Bread", "Description": "Whole grain bread", "DiscontinuedDate": null, "Rating": 4, "Price": "2.5", "Category": [{ "ID": 0, "Name": "Food" }, { "ID": 2, "Name": "Electronics" }] },
 					{ "ID": 1, "Name": "Milk", "Description": "Low fat milk", "DiscontinuedDate": null, "Rating": 3, "Price": "3.5", "Category": [{ "ID": 1, "Name": "Beverages" }] },
@@ -278,6 +277,8 @@
 				testId3 = "igGridUpdating cell editing time column minutes";
 				testId4 = "igGridUpdating cell editing time column hours";
 				testId5 = "igGridUpdating cell editing time column dropdown";
+				testId6 = "igGridUpdating cell editing time column formats";
+				testId7 = "igGridUpdating cell editing time column dateDisplayType";
 
 			test(testId1, 16, function () {
 				var updating, bool, elem$, main$, tbl$;
@@ -384,7 +385,7 @@
 				}, 200);
 			});
 			test(testId5, 1, function () {
-				//set the edit butto to be dropdown
+				//set the edit button to be dropdown
 				$("#grid3").igGridUpdating("option", "columnSettings", [{ columnKey: "TimeAdded", editorOptions: {buttonType:"dropdown"}}])
 				$("#grid3").data("igGridUpdating").startEdit(3, 4);
 				$(".ui-igedit-dropdown-button").trigger("click");
@@ -394,6 +395,92 @@
 					start();
 					$("#grid3").igGrid("commit");
 					equal($("#grid3").igGrid("cellAt", 4, 2).innerText, "01:00", "Expected time is not set");
+				}, 100);
+			});
+			test(testId6, 16, function () {
+				var $grid4 = $('<table></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
+						{ headerText: "format:time", key: "TimeAdded", dataType: "time", width: "170px", format: "time"},
+						{ headerText: "format:HH:mm", key: "TimeAdded", dataType: "time", width: "170px", format: "HH:mm" },
+						{ headerText: "format:H:mm", key: "TimeAdded", dataType: "time", width: "170px", format: "H:mm" },
+						{ headerText: "format:H:m", key: "TimeAdded", dataType: "time", width: "170px", format: "H:m" },
+						{ headerText: "format:hh:mm", key: "TimeAdded", dataType: "time", width: "170px", format: "hh:mm" },
+						{ headerText: "format:h:mm", key: "TimeAdded", dataType: "time", width: "170px", format: "h:mm" },
+						{ headerText: "format:h:m", key: "TimeAdded", dataType: "time", width: "170px", format: "h:m" },
+						{ headerText: "format:h:m tt", key: "TimeAdded", dataType: "time", width: "170px", format: "h:m tt" },
+					],
+					dataSource: namedTimeData,
+					primaryKey: "ProductID"
+				});
+
+				var singleHMRow = $grid4.find("tbody tr[data-id='8']")[0];
+				var doubleHMRow = $grid4.find("tbody tr[data-id='7']")[0];
+
+				// test different formats with single hour and minutes digit
+				equal(singleHMRow.cells[1].innerText, "1:07 AM", "Time column format:time is not displayed properly");
+				equal(singleHMRow.cells[2].innerText, "01:07", "Time column format:HH:mm is not displayed properly");
+				equal(singleHMRow.cells[3].innerText, "1:07", "Time column format:H:mm is not displayed properly");
+				equal(singleHMRow.cells[4].innerText, "1:7", "Time column format:H:m is not displayed properly");
+				equal(singleHMRow.cells[5].innerText, "01:07", "Time column format:hh:mm is not displayed properly");
+				equal(singleHMRow.cells[6].innerText, "1:07", "Time column format:h:mm is not displayed properly");
+				equal(singleHMRow.cells[7].innerText, "1:7", "Time column format:h:m is not displayed properly");
+				equal(singleHMRow.cells[8].innerText, "1:7 AM", "Time column format:h:m tt is not displayed properly");
+				
+				// test different formats with double hour and minutes digits
+				equal(doubleHMRow.cells[1].innerText, "1:17 PM", "Time column format:time is not displayed properly");
+				equal(doubleHMRow.cells[2].innerText, "13:17", "Time column format:HH:mm is not displayed properly");
+				equal(doubleHMRow.cells[3].innerText, "13:17", "Time column format:H:mm is not displayed properly");
+				equal(doubleHMRow.cells[4].innerText, "13:17", "Time column format:H:m is not displayed properly");
+				equal(doubleHMRow.cells[5].innerText, "01:17", "Time column format:hh:mm is not displayed properly");
+				equal(doubleHMRow.cells[6].innerText, "1:17", "Time column format:h:mm is not displayed properly");
+				equal(doubleHMRow.cells[7].innerText, "1:17", "Time column format:h:m is not displayed properly");
+				equal(doubleHMRow.cells[8].innerText, "1:17 PM", "Time column format:h:m tt is not displayed properly");
+
+				$grid4.igGrid("destroy").remove();
+				
+			});
+			test(testId7, 3, function () {
+				// mockdate should be used so "dateDisplayType" can be tested even when the machine time is set to utc
+				var mockDate = new Date();
+				mockDate.getHours = function () { return 12 };
+				mockDate.getUTCHours = function () { return 10 };
+
+				$grid5 = $('<table></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
+						{ headerText: "format:time", key: "TimeAdded", dataType: "time", width: "170px", format: "time" }
+					],
+					dataSource: [
+						{ ProductID: 1, TimeAdded: mockDate }
+					],
+					primaryKey: "ProductID"
+				});
+
+				var getDateCell = $grid5.igGrid("getCellValue", 1, "TimeAdded");
+				var getHourCell = getDateCell.getHours();
+				var initialCellDisplay = $grid5.find("tbody tr[data-id='1']")[0].cells[1].innerText;
+
+				equal(getHourCell, initialCellDisplay.split(":")[0], "Initial hours shoulbe the same as displayed");
+
+				stop();
+				setTimeout(function () {
+					start();
+					$grid5.igGrid("option", "columns")[1].dateDisplayType = "utc";
+					$grid5.igGrid("dataBind");
+					var currentCellDisplay = $grid5.find("tbody tr[data-id='1']")[0].cells[1].innerText;
+					equal(currentCellDisplay.split(":")[0], 10, "The display hour should have changed");
+					stop();
+					setTimeout(function () {
+						start();
+						$grid5.igGrid("option", "columns")[1].dateDisplayType = "local";
+						$grid5.igGrid("dataBind");
+						currentCellDisplay = $grid5.find("tbody tr[data-id='1']")[0].cells[1].innerText;
+						equal(currentCellDisplay.split(":")[0], 12, "The display hour should have changed");
+						$grid5.igGrid("destroy").remove();
+					}, 100);
 				}, 100);
 			});
 			//bug 184732
