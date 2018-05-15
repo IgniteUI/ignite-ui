@@ -2339,6 +2339,8 @@ namespace Infragistics.Web.Mvc
 			this.CheckNullables();
 			this.GetUnboundColumnKeys(this, queryable);
 
+			this.UpdateColumnTypes(queryString);
+
 			this.TransformDatasource(queryString, queryable);
 		}
 		/// <summary>
@@ -2431,7 +2433,7 @@ namespace Infragistics.Web.Mvc
 				c.Width = null;
 				c.DataType = DataUtils.GetColumnType(prop.PropertyType);
 
-				if (c.DataType == "date" && this.LocalSchemaTransform == null)
+				if ((c.DataType == "date" || c.DataType == "time") && this.LocalSchemaTransform == null)
 				{
 					this.LocalSchemaTransform = true;
 				}
@@ -2447,6 +2449,40 @@ namespace Infragistics.Web.Mvc
 			this.DidGenerateColumns = true;
 		}
 		#endregion //GenerateColumns
+
+		#region UpdateColumnTypes
+
+		private void UpdateColumnTypes(NameValueCollection queryString)
+		{
+			var gridDataColumns = this.GetDataColumns();
+			if (gridDataColumns == null || gridDataColumns.Count == 0)
+			{
+				return;
+			}
+
+			foreach (string key in queryString.Keys)
+			{
+				if (!string.IsNullOrEmpty(key) &&
+				    (key.StartsWith(GridSorting.DEFAULT_SORT_KEY) || key.StartsWith(GridFiltering.DEFAULT_FILTER_KEY) || key.StartsWith(GridSummaries.DEFAULT_SUMMARIES_KEY)) &&
+				    key.IndexOf("(") > -1)
+				{
+					string columnDescription = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "");
+					int colonIndex = columnDescription.IndexOf(":", StringComparison.Ordinal);
+					if (colonIndex > -1)
+					{
+						string columnKey = columnDescription.Substring(0, colonIndex);
+						string columnType = columnDescription.Substring(colonIndex + 1);
+
+						GridColumn column = gridDataColumns.FirstOrDefault(c => c.Key == columnKey);
+						if (column != null && column.DataType != columnType)
+						{
+							column.DataType = columnType;
+						}
+					}
+				}
+			}
+		}
+		#endregion
 
 		#region ShouldAutoGenerate
 		private bool ShouldAutoGenerate(PropertyInfo prop)

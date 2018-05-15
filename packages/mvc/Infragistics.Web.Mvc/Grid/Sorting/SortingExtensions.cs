@@ -28,17 +28,52 @@ namespace Infragistics.Web.Mvc.Mobile
         /// <param name="expressions"></param>
         /// <param name="queryString"></param>
         /// <param name="sortKey"></param>
-        public static void BuildExpressions(List<SortExpression> expressions, NameValueCollection queryString, string sortKey)
+        public static void BuildExpressions(List<SortExpression> expressions, NameValueCollection queryString, string sortKey, IEnumerable<GridColumn> gridDataColumns = null)
         {
+			var dataColumns = gridDataColumns?.ToArray();
             foreach (string key in queryString.Keys)
             {
 				if (!string.IsNullOrEmpty(key) && key.StartsWith(sortKey) && key.IndexOf("(") > -1)
                 {
-                    SortExpression e = new SortExpression();
-                    e.Key = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "");
-					e.Logic = "AND";
-                    e.Mode = queryString[key].ToLower().StartsWith("asc") ? SortMode.Ascending : SortMode.Descending;
-                    expressions.Add(e);
+	                string columnDescription = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "");
+	                int colonIndex = columnDescription.IndexOf(":", StringComparison.Ordinal);
+	                string columnKey = colonIndex > -1 ? columnDescription.Substring(0, colonIndex) : columnDescription;
+
+	                var dataColumn = dataColumns?.FirstOrDefault(c => c.Key == columnKey);
+	                if (dataColumn?.DataType == "time")
+	                {
+		                SortExpression e = new SortExpression
+		                {
+			                Key = columnKey + ".Hour",
+			                Logic = "AND",
+			                Mode = queryString[key].ToLower().StartsWith("asc") ? SortMode.Ascending : SortMode.Descending
+		                };
+		                expressions.Add(e);
+
+		                e = new SortExpression
+		                {
+			                Key = columnKey + ".Minute",
+			                Logic = "AND",
+			                Mode = queryString[key].ToLower().StartsWith("asc") ? SortMode.Ascending : SortMode.Descending
+		                };
+		                expressions.Add(e);
+
+		                e = new SortExpression
+		                {
+			                Key = columnKey + ".Second",
+			                Logic = "AND",
+			                Mode = queryString[key].ToLower().StartsWith("asc") ? SortMode.Ascending : SortMode.Descending
+		                };
+		                expressions.Add(e);
+	                }
+	                else
+	                {
+		                SortExpression e = new SortExpression();
+		                e.Key = columnKey;
+		                e.Logic = "AND";
+		                e.Mode = queryString[key].ToLower().StartsWith("asc") ? SortMode.Ascending : SortMode.Descending;
+		                expressions.Add(e);
+	                }
                 }
             }
         }

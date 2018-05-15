@@ -539,17 +539,8 @@ namespace Infragistics.Web.Mvc
 				{
 					string columnDescription = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "");
 
-					string columnKey, columnType = null;
 					int colonIndex = columnDescription.IndexOf(":", StringComparison.Ordinal);
-					if (colonIndex > -1)
-					{
-						columnKey = columnDescription.Substring(0, colonIndex);
-						columnType = columnDescription.Substring(colonIndex + 1);
-					}
-					else
-					{
-						columnKey = columnDescription;
-					}
+					string columnKey = colonIndex > -1 ? columnDescription.Substring(0, colonIndex) : columnDescription;
 
 					string logic = "AND";
 
@@ -570,11 +561,6 @@ namespace Infragistics.Web.Mvc
 						if (c.Key == columnKey)
 						{
 							col = c;
-							if (!string.IsNullOrEmpty(columnType) && col.DataType != columnType)
-							{
-								col.DataType = columnType;
-							}
-
 							break;
 						}
 					}
