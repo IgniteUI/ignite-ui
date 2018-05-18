@@ -1686,7 +1686,7 @@
 					}
 					/* check if the row has the same amount of cells and if not select the right most */
 					nextElementIndex = currentCellIndex >= nextRow.children().length ?
-						nextRow.children().length - 1 : this._storedActiveIndex || currentCellIndex;
+						nextRow.children().length - 1 : currentCellIndex;
 					nextElement = nextRow.children().eq(nextElementIndex);
 				} while (!nextElement.is(":visible"));
 			} else if (code === $.ui.keyCode.DOWN) {
