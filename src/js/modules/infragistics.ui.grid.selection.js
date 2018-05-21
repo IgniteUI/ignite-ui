@@ -1674,8 +1674,8 @@
 				nextElement, nextElementIndex, nextRow, wrapped,
 				go = this.grid.options,
 				vVirt = go.virtualization || go.rowVirtualization,
-				cellRowSpan = typeof currentActiveElement.attr("rowspan") !== "undefined",
-				cellColSpan = typeof currentActiveElement.attr("colspan") !== "undefined",
+				cellRowSpan = currentActiveElement.attr("rowspan") !== undefined,
+				cellColSpan = currentActiveElement.attr("colspan") !== undefined,
 				cellColSpanVal = parseInt(currentActiveElement.attr("colspan")),
 				hierRowSkip = this.options.skipChildren ? "[data-container=true]" : "",
 				lastSmallSelection;
@@ -1707,8 +1707,8 @@
 					this._rowMergeOffset = 0;
 				}
 
-				if (typeof nextElement.attr("aria-rowmerged") !== "undefined") {
-					while (typeof nextElement.attr("aria-rowmerged") !== "undefined") {
+				if (nextElement.attr("aria-rowmerged") !== undefined) {
+					while (nextElement.attr("aria-rowmerged") !== undefined) {
 						this._rowMergeOffset++;
 						nextElementIndex--;
 						nextElement = nextRow.children().eq(nextElementIndex);
@@ -1716,7 +1716,7 @@
 				}
 
 				while (!nextElement.is(":visible") &&
-					typeof nextElement.attr("aria-rowmerged") === "undefined") {
+					nextElement.attr("aria-rowmerged") === undefined) {
 					nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, false, vVirt);
 					currentRow = nextRow;
 					if (this.options.mode === "row" || !nextRow) {
@@ -1752,8 +1752,8 @@
 					this._rowMergeOffset = 0;
 				}
 
-				if (typeof nextElement.attr("aria-rowmerged") !== "undefined") {
-					while (typeof nextElement.attr("aria-rowmerged") !== "undefined") {
+				if (nextElement.attr("aria-rowmerged") !== undefined) {
+					while (nextElement.attr("aria-rowmerged") !== undefined) {
 						this._rowMergeOffset++;
 						nextElementIndex--;
 						nextElement = nextRow.children().eq(nextElementIndex);
@@ -1825,13 +1825,13 @@
 				nextElementIndex = wrapped ? nextRow.children().length - 1 : currentCellIndex - 1;
 				nextElement = nextRow.children().eq(nextElementIndex);
 
-				if (typeof nextElement.attr("colspan") === "undefined") {
+				if (nextElement.attr("colspan") === undefined) {
 					this._rowMergeOffset = 0;
 				}
 
 				while (!nextElement.is(":visible")) {
-					if (typeof nextElement.attr("aria-rowmerged") !== "undefined") {
-						while (typeof nextElement.attr("aria-rowmerged") !== "undefined") {
+					if (nextElement.attr("aria-rowmerged") !== undefined) {
+						while (nextElement.attr("aria-rowmerged") !== undefined) {
 							this._rowMergeOffset++;
 							nextElementIndex--;
 							nextElement = nextRow.children().eq(nextElementIndex);
@@ -1917,13 +1917,13 @@
 				nextElementIndex = wrapped ? 0 : currentCellIndex + 1;
 				nextElement = nextRow.children().eq(nextElementIndex);
 
-				if (typeof nextElement.attr("colspan") === "undefined") {
+				if (nextElement.attr("colspan") === undefined) {
 					this._rowMergeOffset = 0;
 				}
 
 				while (!nextElement.is(":visible")) {
-					if (typeof nextElement.attr("aria-rowmerged") !== "undefined") {
-						while (typeof nextElement.attr("aria-rowmerged") !== "undefined") {
+					if (nextElement.attr("aria-rowmerged") !== undefined) {
+						while (nextElement.attr("aria-rowmerged") !== undefined) {
 							this._rowMergeOffset++;
 							nextRow = this._getPrevRow(nextRow, wrapAround, isFixedElement, false, vVirt);
 
@@ -2238,7 +2238,7 @@
 			v = (this.grid.options.virtualization || this.grid.options.rowVirtualization);
 			c = v && this.grid.options.virtualizationMode === "continuous";
 
-			if (typeof nextActiveElement.attr("rowspan") !== "undefined") {
+			if (nextActiveElement.attr("rowspan") !== undefined) {
 				if (direction === "down") {
 					childh = (nextActiveElement.outerHeight() + child.outerHeight()) -
 						($(parent).outerHeight() - (childOffset.top - parentOffset.top));
@@ -2250,7 +2250,7 @@
 			}
 
 			if (!v || c) {
-				if (typeof nextActiveElement.attr("rowspan") !== "undefined") {
+				if (nextActiveElement.attr("rowspan") !== undefined) {
 					isDown = childOffset.top + nextActiveElement.outerHeight() + this.grid._scrollbarWidth() >
 						parentOffset.top + $(parent).outerHeight();
 				} else {
