@@ -2771,6 +2771,9 @@
 			}
 			this._paintModifiedCells();
 		},
+		_columnsMoved: function () {
+			this._hideValidatorMessages();
+		},
 		_scroll: function () {
 			if (this.isEditing()) {
 				if (this._editingForRowId !== undefined && this._editingForRowId !== null) {
@@ -3676,6 +3679,7 @@
 				this._fireEndedEvents(evt, prevValues, newValues, colElements, rowId, add, update);
 			}
 			this._hideDoneCancelButtons();
+			this._hideValidatorMessages();
 			this._selectionToggle(null, dontToggle);
 			delete this._fromExitEditing;
 			return true;
@@ -4829,8 +4833,8 @@
 		},
 		_rebindEditTriggers: function () {
 			var selector = "#" + this.grid.id() + ">tbody>tr>td,#" +
-				this.grid.id() + "_fixed>tbody>tr>td", hId, scr;
-			if (this.options.enableAddRow && this.grid.options.showHeader) {
+				this.grid.id() + "_fixed>tbody>tr>td", hId, scr, v, go = this.grid.options;
+			if (this.options.enableAddRow && go.showHeader) {
 				hId = this.grid.headersTable().attr("id");
 				selector += ",#" + hId + ">thead>tr.ui-iggrid-addrow,#" +
 					hId + "_fixed>thead>tr.ui-iggrid-addrow";
@@ -4857,8 +4861,9 @@
 				this._renderDeleteButton();
 			}
 			/* bind to scroll */
-			scr = this._addElementToScrollContainer($());
-			if (scr && scr.length && scr[ 0 ] !== this.grid.container()[ 0 ]) {
+			v = go.virtualization || go.rowVirtualization || go.columnVirtualization;
+			scr = v ? this.grid._vdisplaycontainer() : this.grid.scrollContainer();
+			if (scr && scr.length) {
 				scr
 					.unbind("scroll", this._handlers.scroll)
 					.bind("scroll", this._handlers.scroll);
@@ -6216,7 +6221,8 @@
 				rendered: $.proxy(this._headerRendered, this),
 				virtualFrameChanging: $.proxy(this._virtPreRender, this),
 				virtualFrameChanged: $.proxy(this._virtPostRender, this),
-				columnsCollectionModified: $.proxy(this._columnsModified, this)
+				columnsCollectionModified: $.proxy(this._columnsModified, this),
+				columnsMoved: $.proxy(this._columnsMoved, this)
 			};
 			this._handlers = this._handlers || {
 				mouseDown: $.proxy(this._mouseDown, this),
@@ -6294,7 +6300,8 @@
 				"iggridvirtualrecordsrender.updating": this._gridHandlers.virtualFrameChanged,
 				"iggridcolumnscollectionmodified.updating": this._gridHandlers.columnsCollectionModified,
 				"iggridheaderrendering.updating": this._gridHandlers.headerRendering,
-				"iggriddatabinding": this._gridHandlers.gridDataRendering
+				"iggriddatabinding": this._gridHandlers.gridDataRendering,
+				"iggrid_columnsmoved.updating": this._gridHandlers.columnsMoved
 			});
 			if (this.options.enableAddRow) {
 				this.grid.element.off({
@@ -6322,7 +6329,8 @@
 				"iggridvirtualrecordsrender.updating": this._gridHandlers.virtualFrameChanged,
 				"iggridcolumnscollectionmodified.updating": this._gridHandlers.columnsCollectionModified,
 				"iggridheaderrendering.updating": this._gridHandlers.headerRendering,
-				"iggriddatabinding": this._gridHandlers.gridDataRendering
+				"iggriddatabinding": this._gridHandlers.gridDataRendering,
+				"iggrid_columnsmoved.updating": this._gridHandlers.columnsMoved
 			});
 			if (this.options.enableAddRow) {
 				this.grid.element.on({
