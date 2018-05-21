@@ -4387,6 +4387,7 @@
 					editorOptions,
 					{
 						enableUTCDates: this.options.type === "remote" ? true : this.grid.options.enableUTCDates,
+						displayTimeOffset: this.options.type === "remote" ? 0 : this.grid._calcOffsetForCol(null, col),
 						valueChanged: $.proxy(this._filter, this),
 						revertIfNotValid: false
 					});
@@ -4419,7 +4420,7 @@
 				this._getNextTabIndex(),
 				col.format,
 				$editor,
-				this.grid._calcOffsetForCol(null, col)
+				this.options.type === "remote" ? 0 : this.grid._calcOffsetForCol(null, col)
 			);
 
 			if (isReadOnly && this.options.renderFilterButton === false) {
@@ -6330,7 +6331,7 @@
 				if (col && col.format) {
 					options.dateInputFormat = col.format;
 				}
-				options.displayTimeOffset = this.grid._calcOffsetForCol(null, col);
+				options.displayTimeOffset = this.options.type === "remote" ? 0 : this.grid._calcOffsetForCol(null, col);
 			}
 			/* do not allow to create same igEditor for different elements. First time it is INPUT, but later it can be SPAN or INPUT */
 			if (!input.is("input")) {
@@ -6349,7 +6350,7 @@
 				this._getNextTabIndex(),
 				col.format,
 				input,
-				this.grid._calcOffsetForCol(null, col)
+				this.options.type === "remote" ? 0 : this.grid._calcOffsetForCol(null, col)
 			);
 			input.data("provider", provider);
 
