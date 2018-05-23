@@ -4387,7 +4387,9 @@
 					editorOptions,
 					{
 						enableUTCDates: this.options.type === "remote" ? true : this.grid.options.enableUTCDates,
-						displayTimeOffset: this.options.type === "remote" ? 0 : this.grid._calcOffsetForCol(null, col),
+						displayTimeOffset: this.options.type === "remote" ?
+										0 :
+										this.grid._calcOffsetForCol(null, col),
 						valueChanged: $.proxy(this._filter, this),
 						revertIfNotValid: false
 					});
@@ -5680,7 +5682,7 @@
 		},
 		_searchFilterDialog: function () {
 			var expressions = [], rows, boolLogic, selectLogic, i, type, exprObj, $row, selectedCol,
-				expr, noCancelFiltering = true, cond, col, $input, hrs, mins, sec, ms;
+				expr, noCancelFiltering = true, cond, col, $input, hrs, mins, sec, ms, provider;
 
 				/* construct filter expressions from table */
 			rows = this._getFilterDialog().find("[data-af-row]");
@@ -5713,12 +5715,13 @@
 					continue;
 				}
 				type = col.dataType; // get the column type
-				expr = this._getDialogExprSelByRow($row).data("provider").getValue();
+				provider = this._getDialogExprSelByRow($row).data("provider");
+				expr = provider.getValue();
 				/* M.H. 2 Mar 2016 Fix for bug 215135: Filtering by "Ends with" condition from the advanced filtering dialog  when there's no input throws an error */
 				expr = (!expr && type === "string") ? "" : expr;
 				cond = this._getDialogCondSelByRow($row)[ 0 ].value;
 					/* M.H. 1 Apr 2013 Fix for bug #137908: Date filter value is one day behind the selected date */
-					if ($.type(expr) === "date" && type !== "time") {
+					if ($.type(expr) === "date") {
 						/* M.H. 14 Jan 2014 Fix for bug #161067: Using the after filter condition will leave values from the selected date unfiltered. */
 						/* M.H. 14 Sep 2015 Fix for bug 206390: When conditions are changed on the same date valie, filtering results are incorret in advanced filtering mode */
 						/* M.H. 18 Sep 2015 Fix for bug 206802: Uncaught TypeError: expr.setHours is not a function occurred when using advanced filter on datetime columns and set filter condition "After" */
@@ -5739,7 +5742,7 @@
 								ms = 0;
 							}
 						}
-						if (this.grid.options.enableUTCDates) {
+						if (provider.editor && provider.editor.options.enableUTCDates) {
 							if (hrs === undefined) {
 								hrs = expr.getUTCHours();
 								mins = expr.getUTCMinutes();
@@ -6331,7 +6334,9 @@
 				if (col && col.format) {
 					options.dateInputFormat = col.format;
 				}
-				options.displayTimeOffset = this.options.type === "remote" ? 0 : this.grid._calcOffsetForCol(null, col);
+				options.displayTimeOffset = this.options.type === "remote" ?
+											0 :
+											this.grid._calcOffsetForCol(null, col);
 			}
 			/* do not allow to create same igEditor for different elements. First time it is INPUT, but later it can be SPAN or INPUT */
 			if (!input.is("input")) {
