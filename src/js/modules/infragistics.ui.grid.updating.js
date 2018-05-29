@@ -3888,7 +3888,7 @@
 				if (!this.grid.element.igValidator) {
 					throw new Error(this._getLocaleValue("igValidatorException"));
 				}
-				if (colSetting) {
+				if (colSetting && !colSetting.editorOptions) {
 					// if only validation is enabled we need to assign the validator options to the column settings
 					colSetting.editorOptions = editorOptions;
 				}
