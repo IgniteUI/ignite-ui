@@ -530,6 +530,13 @@
 				col.value = value;
 			}
 		},
+		_scroll: function () {
+			if (this.isEditing() && this._isAddChild()) {
+				this._positionDoneCancelButtons(this.grid.element.find("tr[data-new-row][data-child-row]"));
+			} else {
+				this._super();
+			}
+		},
 		_attachEvents: function () {
 			/* M.H. 14 Nov 2014 Fix for bug #185126: When autoCommit:true deleting all childs of a row
 			does not remove the expand indicator for the root row of the treegrid */
