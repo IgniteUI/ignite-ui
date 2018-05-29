@@ -596,11 +596,11 @@
 							first = tabElems.first();
 							last = tabElems.last();
 							if (e.target === last[ 0 ] && !e.shiftKey) {
-								first.focus(1);
+								first.focus();
 								return false;
 							}
 							if (e.target === first[ 0 ] && e.shiftKey) {
-								last.focus(1);
+								last.focus();
 								return false;
 							}
 						}
