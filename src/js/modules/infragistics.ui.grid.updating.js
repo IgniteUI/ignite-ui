@@ -3909,7 +3909,7 @@
 				}
 			}
 			if (!provider) {
-				provider = $.ig.GetEditorProviderForKey(this.grid, column, editorType);
+				provider = $.ig.GetEditorProvider(this.grid, column, editorType);
 			}
 			editorOptions.language = lang;
 			editorOptions.regional = regional;

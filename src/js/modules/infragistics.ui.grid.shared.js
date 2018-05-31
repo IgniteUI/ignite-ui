@@ -1444,7 +1444,7 @@
 			return exprs;
 		}
 	});
-	$.ig.GetEditorProviderForKey = function(grid, column, editorType) {
+	$.ig.GetEditorProvider = function(grid, column, editorType) {
 		var provider,
 			dataType = column.dataType,
 			format = column.format,

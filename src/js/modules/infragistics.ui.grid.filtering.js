@@ -4163,19 +4163,19 @@
 		},
 		_dataBound: function () {
 			// go through date editors and change offsets based on bound values
-			var i, editorProvider;
+			var i, editorProvider, editor;
 			for (i = 0; i < this._editorProviders.length || 0; i++) {
 				editorProvider = this._editorProviders[ i ];
-				if (editorProvider.getEditor &&
-					editorProvider.getEditor().widgetName &&
-					(editorProvider.getEditor().widgetName === "igDateEditor" ||
-					 editorProvider.getEditor().widgetName === "igDatePicker" ||
-					 editorProvider.getEditor().widgetName === "igTimePicker") &&
-					$.contains(document.documentElement, editorProvider.getEditor().element)) {
-					this._setEditorOption(editorProvider.getEditor(), "displayTimeOffset",
+				editor = editorProvider.getEditor ? editorProvider.getEditor() : null;
+				if (editor && editor.widgetName &&
+					(editor.widgetName === "igDateEditor" ||
+					 editor.widgetName === "igDatePicker" ||
+					 editor.widgetName === "igTimePicker") &&
+					$.contains(document.documentElement, editor.element)) {
+					this._setEditorOption(editor, "displayTimeOffset",
 						this.grid._calcOffsetForCol(
 							null,
-							this.grid.getColumnByTD(editorProvider.getEditor().element.closest("td")).column)
+							this.grid.getColumnByTD(editor.element.closest("td")).column)
 					);
 				}
 			}
@@ -4284,7 +4284,7 @@
 				}
 
 				try {
-					provider = $.ig.GetEditorProviderForKey(this.grid, col, editorType);
+					provider = $.ig.GetEditorProvider(this.grid, col, editorType);
 				} catch (err) {
 					/* In case the provider couldn't be determined the grid should behave similar to the case when the filtering is disabled. */
 					this._editorProviders.push({});
@@ -6307,7 +6307,7 @@
 
 			provider = colSetting ? colSetting.editorProvider : null;
 			if (!provider) {
-				provider = $.ig.GetEditorProviderForKey(this.grid, col, colSetting);
+				provider = $.ig.GetEditorProvider(this.grid, col, colSetting);
 				isCustomProvider = false;
 			}
 

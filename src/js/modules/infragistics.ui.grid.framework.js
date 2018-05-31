@@ -1235,6 +1235,7 @@
 				var autoFormat = $(".selector").%%WidgetName%%("option", "autoFormat");
 			```
 				date type="string" formats only Date columns
+				time type="string" formats only Time columns
 				number type="string" formats only number columns
 				dateandnumber type="string" formats both Date and number columns
 				true type="bool" formats Date and number columns
