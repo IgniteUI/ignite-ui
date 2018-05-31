@@ -500,6 +500,7 @@
 			var testId_89 = "igGridSelection test 8.9: Test if selection affects the height of the selected cell";
 			var testId_90 = "igGridSelection test 9.0: Test when using keyboard navigation to move selection from the first row- first cell to the last row- last cell.";
 			var testId_91 = "igGridSelection test 9.1: Test selection with column virtualization";
+			var testId_92 = "igGridSelection test 9.2: Test ui.cell parameter when activation is canceled and user navigates using keyboard";
 
 			// Test if grids render correctly with Selection enabled.
 			test(testId_11, 12, function () {
@@ -1215,7 +1216,7 @@
 			});
 
 			asyncTest(testId_88, 21, test78Func);
-
+			
 			// bug 177068
 			test("igGridSelection Bug Test #177068", 1, function () {
 				//generate a new grid with specific data source and column width
@@ -2326,6 +2327,56 @@
 				emulateKeyDown("down", false, false, cell);
 				ok(grid.igGridSelection("selectedRow").index === 1, "Selected row is the second one");
 			});
+
+			//bug 253050 - ui.cell is wrong after selection and activation are canceled.
+			test(testId_92, 4, function () {
+				var data1 = [
+					{ "Col1": 1, "Col2": "data 1", "Col3": 30 },
+					{ "Col1": 2, "Col2": "data 2", "Col3": 80 },
+					{ "Col1": 3, "Col2": "data 3", "Col3": 40 },
+					{ "Col1": 4, "Col2": "data 4", "Col3": 50 }
+            	], noCancel = true;
+				$('<table id="grid_253050"></table>').appendTo("#gridsContainer").igGrid({
+					columns: [
+						{ headerText: "Col 1", key: "Col1", dataType: "number", width: "30%" },
+						{ headerText: "Col 2", key: "Col2", dataType: "string", width: "35%" },
+						{ headerText: "Col 3", key: "Col3", dataType: "number", width: "35%" }
+					],
+					dataSource: data1,
+					width: "100%",
+					height: "300px",
+					primaryKey: "Col1",
+					features : [
+						{
+							name: "Selection",
+							mode: "cell",
+							multipleSelection: false,
+							multipleCellSelectOnClick: false,
+							activeCellChanging: function(evt, ui) {
+								if(ui.cell.columnKey === "Col3") {
+									return false;
+								}
+							},
+							cellSelectionChanging: function(evt, ui) {
+								if(ui.cell.columnKey === "Col3") {
+									return false;
+								}
+							}
+						}
+					]
+				});
+				var cell = $("#grid_253050").igGrid("cellAt", 0, 2);
+				clickElement(cell);
+				emulateKeyDown("left", false, false, cell);
+				emulateKeyDown("up", false, false, $("#grid_253050").igGridSelection("selectedCell").element[0]);
+				var activeCell = $("#grid_253050").igGridSelection("activeCell");
+				var selectedCell = $("#grid_253050").igGridSelection("selectedCell");
+				equal(activeCell.columnKey, "Col1", "The currently activated cell belongs to Col1");
+				equal(activeCell.rowIndex, 1, "The currently activated cell belongs to 1 row");
+				equal(selectedCell.columnKey, "Col1", "The currently selected cell belongs to Col1");
+				equal(selectedCell.rowIndex, 1, "The currently selected cell belongs to 1 row");
+			});
+
 			function cellSelectionChanged(evt, ui) {
 				$("#elK").text(ui.cell.columnKey);
 				$("#elI").text(ui.cell.index);
