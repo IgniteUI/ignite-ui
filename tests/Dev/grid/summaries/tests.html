@@ -150,6 +150,46 @@
 					ok($(this).hasClass("ui-icon-calculator"), "Summaries buttons should use the new calculator icon");
 				});
 			});
+			
+			//bug 251963 - Scroll position is reset when summaries and virtualization are enabled and sorting is applied
+			test("Test bug #251963", function () {
+				$("<table id='grid_251963'></table>").appendTo($("#container")).igGrid({
+					autoCommit: true,
+					dataSource: [
+						  { id: 1, "Name": "John Smith", "Age": 45 },
+						  { id: 2, "Name": "Mary Johnson", "Age": 32 },
+						  { id: 3, "Name": "Bob Ferguson", "Age": 27 }
+					],
+					width: 500,
+					height: 400,
+					primaryKey: "id",
+					virtualization : true,
+					virtualizationMode : "continuous",
+					columns: [
+
+						{ headerText: "id", key: "id", dataType: "number", width: 200 },
+						{ headerText: "Name", key: "Name", dataType: "string", width: 200 },
+						{ headerText: "Age", key: "Age", dataType: "number", width: 200 }
+					],
+					features: [
+						{ 
+							name: "Summaries"
+						},
+						{
+							name: "Sorting"
+						}
+					]
+				});
+				stop();
+				$("#grid_251963_horizontalScrollContainer").scrollLeft(100);
+				setTimeout(function() {
+					$("#grid_251963").igGridSorting("sortColumn", "Age", "descending");
+					setTimeout(function() {
+						equal($("#grid_251963_horizontalScrollContainer").scrollLeft(), 100, "Horizontal scrollbar resets");
+						start();
+					}, 100);
+				}, 100);	
+			});
 			/***** //Bug fixes testing ******/
 
 			startTesting();
