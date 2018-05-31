@@ -7031,7 +7031,8 @@
 		},
 		_selectDropDownItem: function (event, nav, expr) {
 			var $target = $(event.currentTarget), filterCondition, colIndex, sel, parent, requiresEntry,
-				button, currentCond, targetParent, evtArgs, focT, type, colKey, colType;
+				button, currentCond, targetParent, evtArgs, focT, type, colKey, colType,
+				currEditorProvider, editor;
 			if ($target.find("input").length > 0 && this.options.mode === "advanced" &&
 				!this.options.advancedModeEditorsVisible) {
 				return;
@@ -7164,7 +7165,8 @@
 				targetParent.data("selectedItem", $("li", targetParent).index($target));
 			}
 
-			var currEditorProvider = this._editorProviders[ colIndex ];
+			currEditorProvider = this._editorProviders[ colIndex ];
+			editor = currEditorProvider.getEditor();
 			if (nav === undefined ||
 				event.keyCode === $.ui.keyCode.ENTER ||
 				event.keyCode === $.ui.keyCode.SPACE) {
@@ -7176,7 +7178,7 @@
 					/* if the default condition does not require an entry, set disabled to false on the editor */
 					if (!requiresEntry || filterCondition === undefined) {
 						colType = this._getColType(this.grid.options.columns[ colIndex ].key);
-						this._setEditorOption(currEditorProvider.getEditor(), "readOnly",
+						this._setEditorOption(editor, "readOnly",
 							colType === "boolean" || colType === "bool");
 					}
 
@@ -7184,7 +7186,7 @@
 
 					this._filterDataSourceClear(this.grid.options.columns[ colIndex ].key, colIndex);
 					/*close drop-down when Clear filter is selected. */
-					this._toggleDropDown({ currentTarget: currEditorProvider.getEditor().element },
+					this._toggleDropDown({ currentTarget: editor.element },
 										 true);
 					button.focus();
 				} else {
@@ -7192,7 +7194,7 @@
 					/* M.H. 19 Jul 2013 Fix for bug #147233: cannot set default filtering expressions in ig.DataSource (they aren't taken into account , similar to sorting default expressions) */
 					/* update filters UI updates also dropdowns - e.g. when filtering column is boolean then it causes infinite rebinding because _updateFiltersUI calls _selectDropDownItem which in these cases calls filtering again */
 					if (!requiresEntry && !expr) {
-						this._setEditorOption(currEditorProvider.getEditor(), "readOnly", true);
+						this._setEditorOption(editor, "readOnly", true);
 						/* set correct input value if it doesn't require an entry */
 						this._editorValueForCondition(filterCondition, currEditorProvider);
 						/* M.H. 25 Jun 2013 Fix for bug #143295: Wrong data in ui.columnKey and ui.columnIndex for dataFiltering and dataFiltered events */
@@ -7203,35 +7205,35 @@
 					} else {
 						var editorValue = this._getEditorVal(currEditorProvider);
 						if (editorValue !== "" && editorValue !== null) {
-							if (currEditorProvider.getEditor().setFocus) {
+							if (editor.setFocus) {
 								/*M.K. 21 May 2015 Fix for bug 194293: Changing the filtering condition in simple mode should initiate a filtering */
-								currEditorProvider.getEditor().setFocus(true);
-							} else if (currEditorProvider.getEditor().element.focus) {
-								currEditorProvider.getEditor().element.focus();
+								editor.setFocus(true);
+							} else if (editor.element.focus) {
+								editor.element.focus();
 							}
-							var editorDisplayValue = currEditorProvider.getEditor().displayValue ?
-								currEditorProvider.getEditor().displayValue() :
+							var editorDisplayValue = editor.displayValue ?
+							editor.displayValue() :
 								editorValue;
 							evtArgs = {
-								owner: currEditorProvider.getEditor(),
+								owner: editor,
 								text: editorDisplayValue
 							};
 							this._filter(event, evtArgs);
 						}
 					}
 					if (requiresEntry) {
-						this._setEditorOption(currEditorProvider.getEditor(), "readOnly", false);
+						this._setEditorOption(editor, "readOnly", false);
 					if (nav === undefined && filterCondition !== undefined) {
 						focT = $.ig.util.isTouchDevice() ? this.options.filterDropDownAnimationDuration : -1;
-						if (currEditorProvider.getEditor().setFocus) {
-							currEditorProvider.getEditor().setFocus(focT);
-						} else if (currEditorProvider.getEditor().element.focus) {
-							currEditorProvider.getEditor().element.focus(focT);
+						if (editor.setFocus) {
+							editor.setFocus(focT);
+						} else if (editor.element.focus) {
+							editor.element.focus(focT);
 						}
 					}
 				}
 			}
-				this._toggleDropDown({ currentTarget: currEditorProvider.getEditor().element }, true);
+				this._toggleDropDown({ currentTarget: editor.element }, true);
 				$target.parent().data("focussed", false);
 			}
 		},
