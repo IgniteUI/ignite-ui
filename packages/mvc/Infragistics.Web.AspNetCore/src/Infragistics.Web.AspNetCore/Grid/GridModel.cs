@@ -23,6 +23,7 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 
 using Constants = Infragistics.Web.Mvc.TagHelpers.Grids.Grid.Constants.GridTagHelper;
 using Infragistics.Web.Mvc.Framework;
+using System.Data;
 #endregion //usings
 
 namespace Infragistics.Web.Mvc
@@ -1507,7 +1508,7 @@ namespace Infragistics.Web.Mvc
 			{
 				searchVal = 0;
 			}
-#if DNX4
+
             if (this.DataSource != null && (typeof(System.Data.DataTable).IsAssignableFrom(this.DataSource.GetType())
 				|| typeof(System.Data.DataSet).IsAssignableFrom(this.DataSource.GetType())))
             {
@@ -1574,15 +1575,15 @@ namespace Infragistics.Web.Mvc
             }
             else
             {
-#endif
+
 			this.OriginalDataSource = this.DataSource as IQueryable;
-#if DNX4
+
 
             }
-#endif
+
 		}
 
-#if DNX4
+
 
         private void SetPrimaryKeyFromTable(GridModel model, DataTable dataTable)
         {
@@ -1668,7 +1669,7 @@ namespace Infragistics.Web.Mvc
                 newDataSource.Add(dict);
             }
         }
-#endif
+
 		private GridColumnLayoutModel HasLayoutWithKey(GridModel model, string targetKey)
 		{
 			foreach (GridColumnLayoutModel searchFor in model.ColumnLayouts)
@@ -1760,11 +1761,11 @@ namespace Infragistics.Web.Mvc
 			object pkval = null;
 			int pkValInt = 0;
 			bool isDataSetDataTable = false;
-#if DNX4
+
             isDataSetDataTable = (this.DataSource != null
 				&& (typeof(System.Data.DataTable).IsAssignableFrom(this.DataSource.GetType())
 				|| typeof(System.Data.DataSet).IsAssignableFrom(this.DataSource.GetType())));
-#endif
+
 			if (this is GridColumnLayoutModel && ((GridColumnLayoutModel)this).Key == layout)
 			{
 				layoutModel = this as GridColumnLayoutModel;
@@ -3067,7 +3068,7 @@ namespace Infragistics.Web.Mvc
 		}
 		#endregion
 
-#if DNX4
+
 		#region CreateDataTable
         /// <summary>
         /// 
@@ -3131,7 +3132,7 @@ namespace Infragistics.Web.Mvc
         }
 
 		#endregion //CreateDataTable
-#endif
+
 	}
 	#endregion //GridModel
 }

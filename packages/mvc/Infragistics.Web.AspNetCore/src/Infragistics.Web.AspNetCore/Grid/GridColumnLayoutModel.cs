@@ -12,6 +12,10 @@ namespace Infragistics.Web.Mvc
     /// </summary>
     public class GridColumnLayoutModel : GridModel, IGridColumnLayoutModel
     {
+        public GridColumnLayoutModel()
+        {
+
+        }
         public GridColumnLayoutModel(IHtmlHelper helper) : base(helper)
         {
 
