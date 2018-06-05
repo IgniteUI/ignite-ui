@@ -1292,14 +1292,14 @@
 				},
 				{
 					"rowDisplayLabel": this._getLocaleValue("defaultSummaryRowDisplayLabelMin"),
-					"type": "min", "allowed": [ "number", "date", "numeric" ],
+					"type": "min", "allowed": [ "number", "date", "time", "numeric" ],
 					"active": true,
 					"order": 1
 				},
 				{
 					"rowDisplayLabel": this._getLocaleValue("defaultSummaryRowDisplayLabelMax"),
 					"type": "max",
-					"allowed": [ "number", "date", "numeric" ],
+					"allowed": [ "number", "date", "time", "numeric" ],
 					"active": true,
 					"order": 2
 				},
@@ -3674,7 +3674,7 @@
 		},
 		calculateSummaryColumn: function (ck, columnMethods, data, dataType) {
 			/*
-			Summary calculate the whole data for the specified column key, columnMethods and dataType (used when datasource is remote and dataType is date)
+			Summary calculate the whole data for the specified column key, columnMethods and dataType (used when datasource is remote and dataType is date or time)
 			```
 				$("#grid1").igGridSummaries("calculateSummaryColumn", "ProductID", [{type: "min", active: true, rowDisplayLabel: "Min", format: "number"}], [{"ProductID": 1}, {"ProductID": 2}], "number");
 			```
@@ -3694,7 +3694,9 @@
 				resElement,
 				methodName,
 				gridDataSource,
-				isDate;
+				isDate,
+				isTime,
+				cellValue;
 
 			if (ck === null || ck === undefined) {
 				/* M.H. 22 March 2012 Fix for bug #105616 */
@@ -3708,11 +3710,15 @@
 			if (o.type === "local") { // && ds._runtimeType !== "remoteUrl"
 				rowsCount = data.length;
 				isDate = (dataType === "date");
-				if (isDate === true) {
+				isTime = (dataType === "time");
+				if (isDate === true || isTime === true) {
 					for (i = 0; i < rowsCount; i++) {
 						if (data[ i ][ ck ] !== null && data[ i ][ ck ] !== undefined) {
 							if (data[ i ][ ck ].getTime) {
-								tmpArr.push(this.grid.dataSource.getCellValue(ck, data[ i ]).getTime());
+								cellValue = this.grid.dataSource.getCellValue(ck, data[ i ]);
+								tmpArr.push(isDate ?
+											cellValue.getTime() :
+											$.ig.Date.prototype.resetDateToCurrentDate(cellValue).getTime());
 								/*tmpArr.push(data[i][ck].getTime()); */
 							} else {
 								tmpArr.push(this.grid.dataSource.getCellValue(ck, data[ i ]));
@@ -3775,10 +3781,14 @@
 									gridDataSource = this.grid.dataSource._data;
 									rowsCount = gridDataSource.length;
 									isDate = (dataType === "date");
-									if (isDate === true) {
+									isTime = (dataType === "time");
+									if (isDate === true || isTime === true) {
 										for (j = 0; j < rowsCount; j++) {
 											if (gridDataSource[ j ][ ck ] !== null && gridDataSource[ j ][ ck ] !== undefined) {
-												tmpArr.push(this.grid.dataSource.getCellValue(ck, gridDataSource[ j ]).getTime());
+												cellValue = this.grid.dataSource.getCellValue(ck, gridDataSource[ j ]);
+												tmpArr.push(isDate ?
+															cellValue.getTime() :
+															$.ig.Date.prototype.resetDateToCurrentDate(cellValue).getTime());
 											}
 										}
 									} else {
@@ -3993,7 +4003,7 @@
 			if (isNumber && dataType === "bool") {
 				applyFormat = false;
 			}
-			if (dataType === "date" && isNumber &&
+			if ((dataType === "date" || dataType === "time") && isNumber &&
 				(summaryOperand === "min" || summaryOperand === "max")) {
 				/* M.H. 18 Oct. 2011 Fix for bug 92467 */
 				value = new Date(parseInt(value, 10));

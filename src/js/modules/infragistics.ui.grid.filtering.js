@@ -297,6 +297,173 @@
 					```
 					*/
 					columnKey: null,
+					/* type="text|mask|date|datepicker|timepicker|numeric|checkbox|currency|percent|combo|rating" Specifies the type of editor to use for the column.
+					```
+						//Initialize
+						$("#grid").%%ParentWidgetName%%({
+							features: [
+								{
+									name: "Filtering",
+									columnSettings: [
+										{
+											columnKey : "BirthDate",
+											editorType: "datepicker"
+										}
+									]
+								}
+							]
+						});
+
+						//Get
+						var columnSettings = $("#grid").%%WidgetName%%("option", "columnSettings")[0].editorType;
+
+						//Set
+						$("#grid").%%WidgetName%%("option", "columnSettings", columnSettings);
+					```
+						text type="string" An igTextEditor will be created
+						mask type="string" An igMaskEditor will be created
+						date type="string" An igDateEditor will be created
+						datepicker type="string" An igDatePicker will be created
+						timepicker type="string" An igTimePikcer will be created
+						numeric type="string" An igNumericEditor will be created
+						checkbox type="string" An igCheckboxEditor will be created
+						currency type="string" An igCurrencyEditor will be created
+						percent type="string" An igPercentEditor will be created
+						combo type="string" An igCombo editor is created. Both the JS and CSS files used by ui.igCombo should be available.
+						rating type="string" An igRating editor is created. Both the JS and CSS files used by ui.igRating should be available.
+					*/
+					editorType: null,
+					/* type="object" Specifies а custom editor provider instance. More information about editor providers can be found [here](http://www.igniteui.com/help/implementing-custom-editor-provider) and [here](http://www.igniteui.com/help/working-with-combo-editor-provider).
+						It should either extend $.ig.EditorProvider or have definitions for the following methods:
+						$.ig.EditorProvider = $.ig.EditorProvider|| $.ig.EditorProvider.extend({
+							createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {},
+							attachErrorEvents: function (errorShowing, errorShown, errorHidden) {},
+							getEditor: function () {},
+							refreshValue: function () {},
+							getValue: function () {},
+							setValue: function (val) {},
+							setSize: function (width, height) {},
+							setFocus: function () {},
+							removeFromParent: function () {},
+							destroy: function () {},
+							validator: function () {},
+							validate: function (noLabel) {},
+							isValid: function () {}
+						});
+						```
+							// This editor provider demonstrates how to wrap HTML 5 number INPUT into editor provider for the %%WidgetName%%
+							$.ig.EditorProviderNumber = $.ig.EditorProviderNumber || $.ig.EditorProvider.extend({
+								// initialize the editor
+								createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {
+									element = element || $('<input type="number" />');
+									// call parent createEditor
+									this._super(callbacks, key, editorOptions, tabIndex, format, element);
+
+									element.on("keydown", $.proxy(this.keyDown, this));
+									element.on("change", $.proxy(this.change, this));
+
+									this.editor = {};
+									this.editor.element = element;
+										return element;
+								},
+								keyDown: function(evt) {
+									var ui = {};
+									ui.owner = this.editor.element;
+									ui.owner.element = this.editor.element;
+									this.callbacks.keyDown(evt, ui, this.columnKey);
+									// enable "Done" button only for numeric character
+									if ((evt.keyCode >= 48 && evt.keyCode <= 57) || (evt.keyCode >= 96 && evt.keyCode <= 105)) {
+										this.callbacks.textChanged(evt, ui, this.columnKey);
+									}
+								},
+								change: function (evt) {
+									var ui = {};
+									ui.owner = this.editor.element;
+									ui.owner.element = this.editor.element;
+									this.callbacks.textChanged(evt, ui, this.columnKey);
+								},
+								// get editor value
+								getValue: function () {
+									return parseFloat(this.editor.element.val());
+								},
+								// set editor value
+								setValue: function (val) {
+									return this.editor.element.val(val || 0);
+								},
+								// size the editor into the TD cell
+								setSize: function (width, height) {
+									this.editor.element.css({
+									width: width - 2,
+									height: height - 2,
+									borderWidth: "1px",
+									backgroundPositionY: "9px"
+								});
+								},
+								// focus the editor
+								setFocus: function () {
+									this.editor.element.select();
+								},
+								// validate the editor
+								validator: function () {
+									// no validator
+									return null;
+								},
+								// destroy the editor
+								destroy: function () {
+									this.editor.remove();
+								}
+							});
+
+							//Initialize
+							$("#grid").%%ParentWidgetName%%({
+								features: [
+									{
+										name: "Filtering",
+										columnSettings: [
+											{
+												columnKey : "SafetyStockLevel",
+												editorProvider: new $.ig.EditorProviderNumber()
+											}
+										]
+									}
+								]
+							});
+
+							//Get
+							var columnSettings = $("#grid").%%WidgetName%%("option", "columnSettings")[0].editorProvider;
+						```
+					*/
+					editorProvider: null,
+					/* type="object" Specifies options to initialize the corresponding editor with.
+					```
+						//Initialize
+						$("#grid").%%ParentWidgetName%%({
+							features: [
+								{
+									name: "Filtering",
+									columnSettings: [
+										{
+											columnKey : "Name",
+											editorType: "text",
+											editorOptions: {
+												buttonType: "dropdown",
+												listItems: names,
+												readOnly: true
+											}
+										}
+									]
+								}
+							]
+						});
+
+						//Get
+						var columnSettings = $("#grid").%%WidgetName%%("option", "columnSettings")[0].editorOptions;
+
+						//Set
+						$("#grid").%%WidgetName%%("option", "columnSettings", columnSettings);
+					```
+					*/
+					editorOptions: null,
 					/* type="number" Identifies the grid column by index. Either key or index must be set in every column setting. 
 					```
 					// Initialize
@@ -346,7 +513,7 @@
 					```
 					*/
 					allowFiltering: true,
-					/* type="empty|notEmpty|null|notNull|equals|doesNotEqual|startsWith|contains|doesNotContain|endsWith|greaterThan|lessThan|greaterThanOrEqualTo|lessThanOrEqualTo|true|false|on|notOn|before|after|today|yesterday|thisMonth|lastMonth|nextMonth|thisYear|nextYear|lastYear" Initial filtering condition for the column.
+					/* type="empty|notEmpty|null|notNull|equals|doesNotEqual|startsWith|contains|doesNotContain|endsWith|greaterThan|lessThan|greaterThanOrEqualTo|lessThanOrEqualTo|true|false|on|notOn|before|after|today|yesterday|thisMonth|lastMonth|nextMonth|thisYear|nextYear|lastYear|at|notAt|atBefore|atAfter" Initial filtering condition for the column.
 					```
 					// Initialize
 					$(".selector").%%ParentWidgetName%%({
@@ -398,6 +565,10 @@
 					thisYear type="string"
 					nextYear type="string"
 					lastYear type="string"
+					at type="string"
+					notAt type="string"
+					atBefore type="string"
+					atAfter type="string"
 					*/
 					condition: null,
 					/* type="array" An array of strings that determine which [conditions](ui.iggridfiltering#options:columnSettings.condition) to display for this column. 
@@ -1705,6 +1876,86 @@
 				```
 				*/
 				nextYearLabel: undefined,
+				/* type="string" 'At' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { atLabel : "At"}
+							}
+						]
+					});
+
+					//Get
+					var atLabel = $(".selector").%%WidgetName%%("option", "locale").atLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {atLabel : "At"});
+				```
+				*/
+				atLabel: undefined,
+				/* type="string" 'Not at' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { notAtLabel : "Not at"}
+							}
+						]
+					});
+
+					//Get
+					var notAtLabel = $(".selector").%%WidgetName%%("option", "locale").notAtLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {notAtLabel : "Not at"});
+				```
+				*/
+				notAtLabel: undefined,
+				/* type="string" 'At or before' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { atBeforeLabel : "At or before"}
+							}
+						]
+					});
+
+					//Get
+					var atBeforeLabel = $(".selector").%%WidgetName%%("option", "locale").atBeforeLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {atBeforeLabel : "At or before"});
+				```
+				*/
+				atBeforeLabel: undefined,
+				/* type="string" 'At or after' label that is used for the predefined filtering conditions in the filter dropdowns.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								locale: { atAfterLabel : "At or after"}
+							}
+						]
+					});
+
+					//Get
+					var atAfterLabel = $(".selector").%%WidgetName%%("option", "locale").atAfterLabel;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "locale", {atAfterLabel : "At or after"});
+				```
+				*/
+				atAfterLabel: undefined,
 				/* type="string" 'Clear' label that is used for the predefined filtering conditions in the filter dropdowns.
 				```
 					//Initialize
@@ -2574,7 +2825,10 @@
 			/* Classes applied to the filter dialog "Clear All" button. */
 			"filterDialogClearAllButton": "ui-iggrid-filterdialogclearall",
 			/*Classes applied to the feature chooser icon when filter shows advanced dialog*/
-			"featureChooserModalDialogIcon": "ui-icon ui-iggrid-icon-advanced-filter"
+			"featureChooserModalDialogIcon": "ui-icon ui-iggrid-icon-advanced-filter",
+			/* Classes applied to the parent div of the input container provided from custom editor provider */
+			"customEditorInputContainerDiv": "ui-igeditor-input-container ui-corner-all",
+			"customEditorParentDiv": "ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default"
 		},
 		events: {
 			/* cancel="true" Event fired before a filtering operation is executed (remote request or local).
@@ -3048,7 +3302,7 @@
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
 		_create: function () {
-			this._editors = [];
+			this._editorProviders = [];
 			this._filteringRequestCount = 0;
 			if (!$.fn.fadeToggle) {
 				$.fn.fadeToggle = $.fn.toggle;
@@ -3087,7 +3341,8 @@
 			this._initFC();
 		},
 		_changeLocaleForFilterDialog: function () {
-			var $filterDialog = this._getFilterDialog(), rows, $row, condEditor, exprEditor, self = this;
+			var $filterDialog = this._getFilterDialog(), rows, $row, condEditor, exprEditorProvider,
+				self = this;
 			$.ui.igWidget.prototype.changeLocale.call(this, $filterDialog);
 			$filterDialog[ this.options.dialogWidget ]("option", {
 				locale: {
@@ -3105,9 +3360,9 @@
 			rows.each(function () {
 				$row = $(this);
 				condEditor = self._getDialogColSelByRow($row);
-				exprEditor = self._getDialogExprSelByRow($row);
+				exprEditorProvider = self._getDialogExprSelByRow($row).data("provider");
 				condEditor.data("igTextEditor").option("language", self.grid.options.language);
-				exprEditor.igGridFilterEditor("option", "language", self.grid.options.language);
+				self._setEditorOption(exprEditorProvider.getEditor(), "language", self.grid.options.language);
 			});
 		},
 		changeLocale: function () {
@@ -3133,10 +3388,10 @@
 			if ($filterDialog.length) {
 				this._changeLocaleForFilterDialog();
 			}
-			if (this._editors && this._editors.length > 0) {
-				for ( i = 0; i < this._editors.length; i++) {
-					this._editors[ i ].element
-						.igGridFilterEditor("option", "language", this.grid.options.language);
+			if (this._editorProviders && this._editorProviders.length > 0) {
+				for ( i = 0; i < this._editorProviders.length; i++) {
+					this._setEditorOption(this._editorProviders[ i ].getEditor(), "language",
+						this.grid.options.language);
 				}
 			}
 			if ($summaryContainer.length) {
@@ -3154,11 +3409,12 @@
 			```
 			*/
 			var regional = this.grid.options.regional, colKey, i;
-			if (this._editors && this._editors.length > 0) {
-				for ( i = 0; i < this._editors.length; i++) {
-					colKey = this._editors[ i ].element.data("colKey");
+			if (this._editorProviders && this._editorProviders.length > 0) {
+				for ( i = 0; i < this._editorProviders.length; i++) {
+					colKey = this._editorProviders[ i ].getEditor().element.data("colKey");
 					if (!this.grid.columnByKey(colKey).regional) {
-						this._editors[ i ].element.igGridFilterEditor("option", "regional", regional);
+						this._setEditorOption(this._editorProviders[ i ].getEditor(),
+							"regional", regional);
 					}
 				}
 			}
@@ -3193,6 +3449,17 @@
 				this._initDefaultSettings();
 			}
 		},
+		_setEditorOption: function(editor, optionName, optionValue) {
+			if (editor._setOption) {
+				editor._setOption(optionName, optionValue);
+			} else {
+				if (optionName === "width") {
+					editor.element.width(optionValue);
+				} else if (optionName === "readOnly") {
+					editor.element.prop("readonly", optionValue);
+				}
+			}
+		},
 		destroy: function () {
 		    /* Destroys the filtering widget - remove fitler row, unbinds events, returns the grid to its previous state.
 			```
@@ -3203,6 +3470,9 @@
 				rootContainer = this.grid._rootContainer(),
 				block = rootContainer.find("#" + gridId + "_container_block"),
 				dialog = rootContainer.find("#" + gridId + "_container_dialog");
+
+			this._destroyAllEditors();
+
 			/* remove the filter row, and it will take care of unbinding all events, also remove all filtering dropdowns */
 			this.grid.container().find(".ui-iggrid-filterrow, .ui-iggrid-filterdd").remove();
 			/* In case of hierarchical grid dropdown containers are rendered outside child grid container */
@@ -3242,7 +3512,7 @@
 			delete this._headerInitHandler;
 			delete this._onUIDirtyHandler;
 			delete this._columnsAlteredHandler;
-			this._editors = null;
+
 			this._fcData = null;
 			this.options.columnSettings = null;
 			this.options = null;
@@ -3267,6 +3537,17 @@
 			this._superApply(arguments);
 			return this;
 		},
+		_destroyAllEditors: function () {
+			var key;
+			for (key in this._editorProviders) {
+				if (this._editorProviders.hasOwnProperty(key) &&
+					this._editorProviders[ key ].destroy) {
+					this._editorProviders[ key ].destroy();
+					this._editorProviders[ key ].getEditor().element.remove();
+				}
+			}
+			this._editorProviders = null;
+		},
 		_initLoadingIndicator: function () {
 			/* attach loading indicator widget */
 			this._loadingIndicator = this.grid._rootContainer().length > 0 ?
@@ -3275,12 +3556,12 @@
 		},
 		_setNullTextsInFilteringEditors: function () {
 			var i, condition, cs = this.options.columnSettings,
-				editors = this._editors, cols = this.grid.options.columns;
-			if (editors) {
-				for (i = 0; i < editors.length; i++) {
+				editorProviders = this._editorProviders, cols = this.grid.options.columns;
+			if (editorProviders) {
+				for (i = 0; i < editorProviders.length; i++) {
 					if (cs[ i ] && cs[ i ].allowFiltering !== false) {
-						if (editors[ i ].value() === null) {
-							editors[ i ].value(null);
+						if (editorProviders[ i ].getValue() === null) {
+							editorProviders[ i ].setValue(null);
 						}
 						/* M.H. 2 Apr 2013 Fix for bug #138427: The condition set in the columnSettings of filtering feature is returned back to default after dataBind. */
 						condition = this._getNullTextByCondition(
@@ -3289,7 +3570,7 @@
 							condition = this._getNullTextByCondition(
 											this._getDefaultCondition(this._getColType(cols[ i ].key)));
 						}
-						editors[ i ].element.igGridFilterEditor("option", "placeHolder", condition);
+						this._setEditorOption(editorProviders[ i ].getEditor(), "placeHolder", condition);
 					}
 				}
 			}
@@ -3560,7 +3841,8 @@
 				cellWidth,
 				i,
 				j,
-				skipColumn;
+				skipColumn,
+				editorProvider;
 
 			for (i = 0; i < cols.length; i++) {
 				/* continue if filtering is disabled for that particular column */
@@ -3585,9 +3867,38 @@
 					cellWidth = cells.eq(i).width();
 				}
 				cellWidth -= cells.eq(i).data("buttonWidth");
-				cells.eq(i)
-					.children("span[data-filter-editor]").first()
-					.igGridFilterEditor("option", "width", cellWidth);
+				editorProvider = cells.eq(i).find("span[data-filter-editor]").first().data("provider");
+				if (!editorProvider) {
+					editorProvider = this._editorProviders[ i ];
+				}
+
+				if (editorProvider.getEditor) {
+					this._setEditorOption(editorProvider.getEditor(), "width", cellWidth);
+					this._setEditorInputWidth(editorProvider);
+				}
+			}
+		},
+		_setEditorInputWidth: function (editorProvider) {
+			/* Adjust the editor's input element width according to parent editor's width and the amount of buttons (clear/spin/dropdown) in the editor. */
+
+			if (!editorProvider.getEditor()._editorContainer) {
+				/* Custom providers' editors doesn't have our clear/spin/dropdown buttons so they don't need width adjustment. */
+				return;
+			}
+
+			var editorWidth, editorInputElement, buttonWidth, padding = 2,
+				editorButtons = editorProvider.getEditor()._editorContainer
+				.find("div.ui-igedit-button-common");
+
+			if (editorButtons.length > 0) {
+				editorInputElement = editorProvider.getEditor()._editorContainer
+					.find("div.ui-igeditor-input-container").first();
+
+				if (editorInputElement.length > 0) {
+					editorWidth = editorProvider.getEditor()._editorContainer.width();
+					buttonWidth = editorButtons.first().outerWidth();
+					editorInputElement.width(editorWidth - editorButtons.length * buttonWidth - padding);
+				}
 			}
 		},
 		_headerRendered: function (sender) {
@@ -3692,7 +4003,7 @@
 				for (j = 0; j < cs.length; j++) {
 					if (cs[ j ].columnKey === cols[ i ].key && cs[ j ].allowFiltering === false) {
 						if (this.options.advancedModeEditorsVisible === true || this.options.mode !== "advanced") {
-							this._editors.push({});
+							this._editorProviders.push({});
 					}
 						skipColumn = true;
 						break;
@@ -3852,17 +4163,20 @@
 		},
 		_dataBound: function () {
 			// go through date editors and change offsets based on bound values
-			var i, editor;
-			for (i = 0; i < this._editors.length || 0; i++) {
-				editor = this._editors[ i ];
-				if (editor.widgetName &&
-					(editor.widgetName === "igDateEditor" || editor.widgetName === "igDatePicker") &&
+			var i, editorProvider, editor;
+			for (i = 0; i < this._editorProviders.length || 0; i++) {
+				editorProvider = this._editorProviders[ i ];
+				editor = editorProvider.getEditor ? editorProvider.getEditor() : null;
+				if (editor && editor.widgetName &&
+					(editor.widgetName === "igDateEditor" ||
+					 editor.widgetName === "igDatePicker" ||
+					 editor.widgetName === "igTimePicker") &&
 					$.contains(document.documentElement, editor.element)) {
-					editor._setOption("displayTimeOffset",
+					this._setEditorOption(editor, "displayTimeOffset",
 						this.grid._calcOffsetForCol(
 							null,
 							this.grid.getColumnByTD(editor.element.closest("td")).column)
-						);
+					);
 				}
 			}
 		},
@@ -3933,40 +4247,64 @@
 				}
 			}
 		},
-		_getEditorVal: function (editor) {
-			if (editor._editorInput.is(":focus") &&
-				editor.element.data("editorType") !== "igDatePicker") {
-				editor._processValueChanging(editor._editorInput.val());
+		_getEditorVal: function (editorProvider) {
+			var editor = editorProvider.getEditor();
+			if (editor._focused && editor.widgetName !== "igDatePicker") {
+				var newValue = editor._editorInput.val();
+				if (newValue === editor._maskWithPrompts) {
+					newValue = "";
+				}
+				editor._processInternalValueChanging(newValue);
 			}
-			return editor.value();
-		},
-		_getEditorNameByColType: function (colType) {
-			if (colType === "date" || colType === "datetime") {
-				return "igDatePicker";
-			}
-			if (colType === "number" || colType === "numeric") {
-				return "igNumericEditor";
-			}
-			return "igTextEditor";
+			return editorProvider.getValue();
 		},
 		_createEditor: function (parent, w, colIndex, col) {
-			var $editor, colType, colKey, options, edtrType, self = this,
-				colSetting, isReadOnly = false, cond;
+			var $editor, colType, colKey, self = this, editorType, buttonType,
+				colSetting, isReadOnly = false, cond, provider, editorOptions, editorContainer,
+				editorCallbacks = {
+					keyDown: $.noop,
+					textChanged: $.noop
+				};
 			colType = col.dataType;
 			colKey = col.key;
 			if (colType === "object") {
 				colType = this._getColType(colKey);
 			}
-			edtrType = this._getEditorNameByColType(colType);
 			colSetting = this._findColumnSetting(colKey);
 			cond = colSetting.condition;
-			$editor = $("<span />")
-				.attr("data-filter-editor", true);
-			/*.css("float", 'left').css("width", '5px'); */
-			$editor.appendTo(parent);
+			editorOptions = colSetting ? colSetting.editorOptions || {} : {};
+			editorType = colSetting ? colSetting.editorType : null;
+			provider = colSetting ? colSetting.editorProvider : null;
+			if (!provider) {
+				if (!editorType && colType === "date") {
+					editorType = "datepicker";
+				}
+				if (colType === "time" && editorType !== "timepicker" && editorType !== "date") {
+					editorType = "timepicker";
+				}
+
+				try {
+					provider = $.ig.GetEditorProvider(this.grid, col, editorType);
+				} catch (err) {
+					/* In case the provider couldn't be determined the grid should behave similar to the case when the filtering is disabled. */
+					this._editorProviders.push({});
+					return;
+				}
+
+				$editor = $("<span />")
+					.attr("data-filter-editor", true);
+				/*.css("float", 'left').css("width", '5px'); */
+				if (this.options.filterButtonLocation === "left") {
+					$editor.appendTo(parent);
+				} else {
+					$editor.prependTo(parent);
+				}
+			}
+
 			if (colType === "bool" || colType === "boolean") {
 				isReadOnly = true;
 			}
+
 			/*check if there's a default condition to be applied and if so if it requires entry */
 			if (colSetting.defaultExpressions && colSetting.defaultExpressions.length > 0) {
 				$(colSetting.defaultExpressions).each(function () {
@@ -3979,72 +4317,152 @@
 					isReadOnly = !self.requiresFilteringExpression(cond);
 				});
 			}
-			/* M.H. 29 Oct 2012 Fix for bug #120642 */
-			options = {
-				width: w,
-				language: this.grid.options.language,
-				regional: this.grid.columnByKey(colKey).regional || this.grid.options.regional,
-				preventSubmitOnEnter: true,
-				suppressNotifications: true,
-				readOnly: isReadOnly,
-				textAlign: "left",
-				displayTimeOffset: this.grid._calcOffsetForCol(null, col),
-				/*button: isDatePicker ? 'dropdown' : null, */
-				/* fix for bug #76266 */
-				/*maxDecimals: 6, */
-				/* M.H. 14 Sep 2015 Fix for bug 206312: The value of the editor is not removed when Clear Filter option is used for column of type number */
-				revertIfNotValid: false,
-				placeHolder: this._getNullTextByCondition(cond),
-				buttonType: "clear",
-				allowNullValue: true,
-				tabIndex: this.grid.options.tabIndex,
-				rendered: function (e, args) {
-					var edtr = args.owner, $edtrCont = edtr.editorContainer(),
-						$indCont = parent.find(".ui-iggrid-indicatorcontainer");
-					$indCont.prependTo($edtrCont);
-					if (self.options.filterButtonLocation === "right") {
-						$edtrCont.addClass(self.css.filterButtonSimpleRight);
-					}
-					if (!self.options.renderFilterButton) {
-						args.owner.element.on({
-							mousedown: function (e) {
-								if (edtr.options.readOnly) {
-									self._toggleDropDown(e);
-								}
-							},
-							blur: $.proxy(self._closeDropDown, self),
-							keydown: $.proxy(self._toggleDropDownKeyboard, self)
-						});
-					}
-				}
-			};
-			if (isReadOnly && this.options.renderFilterButton === false) {
-					this._renderDropDown(colType,
-						this.grid.element.attr("id") + "_dd_" + colKey, colKey);
+
+			if (editorType === "datepicker") {
+				buttonType = "dropdown";
+			} else if (editorOptions.buttonType) {
+				buttonType = editorOptions.buttonType;
+			} else {
+				buttonType = editorType === "timepicker" || colType === "time" ? "spin" : "clear";
 			}
 
-			$editor.data("colIndex", colIndex).data("colKey", colKey);
-			if (colType === "date" || colType === "datetime") {
-				options = $.extend({},
-					options,
+			/* M.H. 29 Oct 2012 Fix for bug #120642 */
+			editorOptions = $.extend({},
+				{
+					width: w,
+					language: this.grid.options.language,
+					regional: col.regional || this.grid.options.regional,
+					preventSubmitOnEnter: editorOptions.preventSubmitOnEnter || true,
+					suppressNotifications: editorOptions.suppressNotifications || true,
+					readOnly: isReadOnly,
+					textAlign: editorOptions.textAlign || "left",
+					displayTimeOffset: this.grid._calcOffsetForCol(null, col),
+					/*button: isDatePicker ? 'dropdown' : null, */
+					/* fix for bug #76266 */
+					/*maxDecimals: 6, */
+					/* M.H. 14 Sep 2015 Fix for bug 206312: The value of the editor is not removed when Clear Filter option is used for column of type number */
+					revertIfNotValid: editorOptions.revertIfNotValid || false,
+					placeHolder: this._getNullTextByCondition(cond),
+					buttonType: buttonType,
+					allowNullValue: editorOptions.allowNullValue || true,
+					tabIndex: this.grid.options.tabIndex,
+					rendered: function (e, args) {
+						var edtr = args.owner, $edtrCont, $indCont;
+
+						// determine the wrapper element of the editor
+						if (edtr.editorContainer) {
+							$edtrCont = edtr.editorContainer();
+						} else {
+							$edtrCont = edtr.element;
+						}
+
+						if ($edtrCont) {
+							$indCont = parent.find(".ui-iggrid-indicatorcontainer");
+
+							if (self.options.filterButtonLocation === "left") {
+								$indCont.prependTo($edtrCont);
+								/* M.H. 14 Sep 2015 Fix for bug 206389: When the input of the editor is disabled the filter button is not tapable */
+								/* the issue is caused by the DOM architecture of editors. Indicator container overflows disabled input - on touch device event is first triggered on disabled input */
+							} else {
+								$indCont.appendTo($edtrCont);
+							}
+						}
+
+						if (!self.options.renderFilterButton) {
+							args.owner.element.on({
+								mousedown: function (e) {
+									if (edtr.options.readOnly) {
+										self._toggleDropDown(e);
+									}
+								},
+								blur: $.proxy(self._closeDropDown, self),
+								keydown: $.proxy(self._toggleDropDownKeyboard, self)
+							});
+						}
+					}
+				}, editorOptions);
+
+			if (colType === "date" || colType === "datetime" || colType === "time") {
+				editorOptions = $.extend({},
+					editorOptions,
 					{
 						enableUTCDates: this.options.type === "remote" ? true : this.grid.options.enableUTCDates,
+						displayTimeOffset: this.options.type === "remote" ?
+										0 :
+										this.grid._calcOffsetForCol(null, col),
 						valueChanged: $.proxy(this._filter, this),
-						revertIfNotValid: false,
-						buttonType: "dropdown"
+						revertIfNotValid: false
 					});
-			/* M.H. 28 May 2014 Fix for bug #172388: Date filter editor doesn't take into account grid's column format */
+				editorCallbacks = $.extend(editorCallbacks, {
+					valueChanged: $.proxy(this._filter, this)
+				});
+					/* M.H. 28 May 2014 Fix for bug #172388: Date filter editor doesn't take into account grid's column format */
 				if (col.format) {
-				options.dateInputFormat = col.format;
-			}
+					editorOptions.dateInputFormat = col.format;
+				}
 			} else {
-				options.textChanged = $.proxy(this._filter, this);
+				editorCallbacks = $.extend(editorCallbacks, {
+					textChanged: $.proxy(this._filter, this)
+				});
 			}
-			$editor.data("editorType", edtrType);
-			$editor.igGridFilterEditor(options);
-			this._editors.push($editor.data(edtrType));
+
+			if (colType === "bool" || colType === "boolean") {
+				/* In case of bool column the editor show allow null values */
+				editorOptions = $.extend({},
+					editorOptions, {
+						isLimitedToListValues: false,
+						allowNullValue: true
+					});
+			}
+
+			editorContainer = provider.createEditor(
+				editorCallbacks,
+				colKey,
+				editorOptions,
+				this._getNextTabIndex(),
+				col.format,
+				$editor,
+				this.options.type === "remote" ? 0 : this.grid._calcOffsetForCol(null, col)
+			);
+
+			if (isReadOnly && this.options.renderFilterButton === false) {
+				this._renderDropDown(colType,
+					this.grid.element.attr("id") + "_dd_" + colKey, colKey);
+			}
+
+			if (!$editor) {
+				/* Wrap the editor from a custom editor provider in the same divs as the predefined editors */
+				$editor = editorContainer;
+
+				var $indCont = parent.find(".ui-iggrid-indicatorcontainer");
+				var parentDiv = $("<div />").addClass(this.css.customEditorParentDiv);
+				var wrapperDiv = $("<div />").addClass(this.css.customEditorInputContainerDiv);
+				var wrapperSpan = $("<span />").attr("data-filter-editor", true);
+
+				$editor.appendTo(wrapperSpan);
+				wrapperSpan.appendTo(wrapperDiv);
+
+				if (self.options.filterButtonLocation === "left") {
+					wrapperDiv.appendTo(parentDiv);
+					$indCont.prependTo(parentDiv);
+				} else {
+					wrapperDiv.prependTo(parentDiv);
+					$indCont.appendTo(parentDiv);
+				}
+
+				parentDiv.appendTo(parent);
+
+				provider.setSize(parentDiv.width(), parentDiv.height());
+			}
+
+			$editor.data("colIndex", colIndex).data("colKey", colKey).data("provider", provider);
+			this._editorProviders.push(provider);
 			/* A.T. 29 Dec 2010 */
-			$editor.find("input").addClass(this.css.filterCellEditor);
+			if ($editor.is("input")) {
+				$editor.addClass(this.css.filterCellEditor);
+			} else {
+				$editor.find("input").addClass(this.css.filterCellEditor);
+			}
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			/*return editor; */
 		},
@@ -4053,12 +4471,12 @@
 				len = args.length,
 				at = args.at;
 			this.grid._rearrangeArray(this.options.columnSettings, start, len, at);
-			this.grid._rearrangeArray(this._editors, start, len, at);
-				for (i = 0; i < this._editors.length; i++) {
-				$edtr = $(this._editors[ i ].element);
+			this.grid._rearrangeArray(this._editorProviders, start, len, at);
+			for (i = 0; i < this._editorProviders.length; i++) {
+				$edtr = $(this._editorProviders[ i ].getEditor().element);
 				$edtr.data("colIndex", i);
 				$edtr.closest("td").find("span.ui-iggrid-filterbutton").data("colIndex", i);
-				}
+			}
 		},
 		_columnsAltered: function (event, args) {
 			var i, cs, start = args.start, len = args.len, idx = args.index;
@@ -4074,10 +4492,10 @@
 				}
 			}
 			this.grid._rearrangeArray(this.options.columnSettings, start, len, idx);
-			this.grid._rearrangeArray(this._editors, start, len, idx);
-			for (i = 0; i < this._editors.length; i++) {
-				$(this._editors[ i ].element).data("colIndex", i);
-				$(this._editors[ i ].element)
+			this.grid._rearrangeArray(this._editorProviders, start, len, idx);
+			for (i = 0; i < this._editorProviders.length; i++) {
+				$(this._editorProviders[ i ].getEditor().element).data("colIndex", i);
+				$(this._editorProviders[ i ].getEditor().element)
 					.closest("td")
 					.find("span.ui-iggrid-filterbutton")
 					.data("colIndex", i);
@@ -4139,7 +4557,7 @@
 		/*jshint -W106 */
 		_filterInternal: function (colIndex, colKey) {
 			/* determine the column */
-			var args = this._args, _colIndex, _colKey, noCancel, editor, exprs;
+			var args = this._args, _colIndex, _colKey, noCancel, editorProvider, exprs;
 			if (args !== undefined) {
 				_colIndex = $(args.owner.element).data("colIndex");
 				_colKey = $(args.owner.element).data("colKey");
@@ -4158,10 +4576,10 @@
 									});
 			if (noCancel) {
 				this._loadingIndicator.show();
-				editor = this._editors ? this._editors[ _colIndex ] : null;
+				editorProvider = this._editorProviders ? this._editorProviders[ _colIndex ] : null;
 				/* mark the column so that we know it's not generated from the advanced filters */
-				if (editor) {
-					editor._addedFromAdvanced = false;
+				if (editorProvider) {
+					editorProvider._addedFromAdvanced = false;
 				}
 				this._curColKey = _colKey;
 				this._curColIndex = _colIndex;
@@ -4466,16 +4884,17 @@
 			}
 		},
 		_updateFiltersUI: function (expressions) {
-			var i, j, editor, filterList, items, condName, $li, exprLen = expressions.length;
+			var i, j, editorProvider, filterList, items, condName, $li, exprLen = expressions.length;
 			/* L.A. 10 October 2012 - Fixing bug #124163 */
 			/* Filter method does not update the UI when empty array is used and updateUI=true */
 			/* M.H. 20 May 2013 Fix for bug #141618: When advancedModeEditorsVisible option is true, deleting an expression from the advanced filtering dialog does not change the value from the filtering editor. */
-			if (this._editors) {//expressions.length === 0 &&
+			if (this._editorProviders) {//expressions.length === 0 &&
 				/* make sure we update (clear) the inputs */
-				for (i = 0; i < this._editors.length; i++) {
-					if (this.options.columnSettings[ i ].allowFiltering !== false) {
-						this._editors[ i ].value(null);
-						/*this._editors[i]._addedFromAdvanced = false; */
+				for (i = 0; i < this._editorProviders.length; i++) {
+					if (this.options.columnSettings[ i ].allowFiltering !== false &&
+						this._editorProviders[ i ].setValue) {
+						this._editorProviders[ i ].setValue(null);
+						/*this._editorProviders[i]._addedFromAdvanced = false; */
 					}
 				}
 			}
@@ -4515,16 +4934,16 @@
 					}
 				}
 				/*2. update the editor text (and value) */
-				editor = this._editors[ this._columnIndexFromKey(expressions[ i ].fieldName) ];
+				editorProvider = this._editorProviders[ this._columnIndexFromKey(expressions[ i ].fieldName) ];
 				/* L.A. 06 November 2012 - Fixing bug #126543 */
 				/* igGridFiltering.filter method throws an error when filtered column is configured with allowFiltering: false */
-				if (editor !== undefined && editor !== null && editor.value) {
+				if (editorProvider !== undefined && editorProvider !== null && editorProvider.getEditor) {
 					if (this.requiresFilteringExpression(condName)) {
-					editor.value(expressions[ i ].expr);
+						editorProvider.setValue(expressions[ i ].expr);
 					} else {
-						editor.value(this._editorValueForCondition(condName, editor));
+						this._editorValueForCondition(condName, editorProvider);
 					}
-					editor._addedFromAdvanced = true;
+					editorProvider._addedFromAdvanced = true;
 				}
 			}
 			this._updateTooltips(expressions);
@@ -4550,13 +4969,17 @@
 				} else {
 					tempTooltipExpr = expressions[ i ].expr;
 					/* M.H. 1 Apr 2013 Fix for bug #137908: Date filter value is one day behind the selected date */
-					if (expressions[ i ].type === "date") {
+					if (expressions[ i ].type === "date" || expressions[ i ].type === "time") {
 						if ($.type(tempTooltipExpr) === "number") {
 							tempTooltipExpr = new Date(tempTooltipExpr);
 						}
-						if (this.grid.options.enableUTCDates &&
-								$.type(tempTooltipExpr) === "date" &&
-								tempTooltipExpr.toUTCString) {
+						if (expressions[ i ].type === "time") {
+							tempTooltipExpr = tempTooltipExpr.toTimeString ?
+								tempTooltipExpr.toTimeString() :
+								tempTooltipExpr;
+						} else if (this.grid.options.enableUTCDates &&
+							$.type(tempTooltipExpr) === "date" &&
+							tempTooltipExpr.toUTCString) {
 							tempTooltipExpr = tempTooltipExpr.toUTCString();
 						}
 					}
@@ -4630,11 +5053,11 @@
 		_generateExpressions: function (filterRowTrigger) {
 			/* iterate over the columns and generate the current filtering expressions array */
 			var exprs = [], cols = this.grid.options.columns, expr, i,
-				currentCondition, requiresEntry, isExprAdded, dt,
+				currentCondition, requiresEntry, isExprAdded, dt, isDateObject,
 				defExpr, precise, format, preciseInd;
 			for (i = 0; i < cols.length; i++) {
-				if (this._editors && this._editors[ i ] &&
-					this._editors[ i ]._addedFromAdvanced && !filterRowTrigger) {
+				if (this._editorProviders && this._editorProviders[ i ] &&
+					this._editorProviders[ i ]._addedFromAdvanced && !filterRowTrigger) {
 					continue;
 				}
 				/* if filtering is disabled for this column, exit - MH: for now exit if there aren't default expressions. */
@@ -4649,7 +5072,7 @@
 						continue;
 					}
 				} else {
-					expr = this._getEditorVal(this._editors[ i ]);
+					expr = this._getEditorVal(this._editorProviders[ i ]);
 					currentCondition = this.options.columnSettings[ i ].condition;
 				}
 				requiresEntry = this.requiresFilteringExpression(currentCondition);
@@ -4664,8 +5087,9 @@
 				*/
 				precise = "";
 				dt = cols[ i ].dataType;
+				isDateObject = dt === "date" || dt === "time";
 				/* M.H. 17 Jun 2013 Fix for bug #144579: Filtering by date when browser timezone is negative gives wrong results (date is one day behind) */
-				if (dt === "date" && expr) {
+				if (isDateObject && expr) {
 					if (this.options.type === "remote" &&
 						this.options.filterExprUrlKey !== null &&
 						this.options.filterExprUrlKey !== undefined) {
@@ -4706,25 +5130,25 @@
 				}
 				isExprAdded = false;
 				/*A.T. 28 March 2011 - Fix for bug #69561 */
-				if (dt !== "date" || (dt === "date" && expr !== null &&
+				if (!isDateObject || (isDateObject && expr !== null &&
 						expr !== undefined && currentCondition !== "empty" &&
 						currentCondition !== "notEmpty" &&
 						currentCondition !== "null" && currentCondition !== "notNull") ||
-						(dt === "date" && !this.requiresFilteringExpression(currentCondition))) {
+						(isDateObject && !this.requiresFilteringExpression(currentCondition))) {
 					if (expr !== "" && (dt !== "bool") && !this.options.filterExprUrlKey) {
 						isExprAdded = true;
-						exprs.push({ fieldName: cols[ i ].key, cond: currentCondition, expr: expr });
+						this._addExpressions(exprs, cols[ i ].key, currentCondition, expr);
 					} else if ((dt === "bool" && expr !== "" && expr !== null) || (dt !== "bool" &&
 							((this.options.filterExprUrlKey !== undefined &&
 								this.options.filterExprUrlKey !== null) ||
 									this.options.type === "local"))) {
 						isExprAdded = true;
-						exprs.push({ fieldName: cols[ i ].key, cond: currentCondition, expr: expr });
+						this._addExpressions(exprs, cols[ i ].key, currentCondition, expr);
 					} else if (dt === "bool" && (expr === "" || expr === null) &&
 								(currentCondition === "null" || currentCondition === "notNull" ||
 							currentCondition === "empty" || currentCondition === "notEmpty")) {
 						isExprAdded = true;
-						exprs.push({ fieldName: cols[ i ].key, cond: currentCondition, expr: expr });
+						this._addExpressions(exprs, cols[ i ].key, currentCondition, expr);
 					}
 					/* M.H. 6 Feb 2014 Fix for bug #162227: Handle Invalid Column Config in igGrid */
 					if (isExprAdded) {
@@ -4743,6 +5167,19 @@
 			}
 			return exprs;
 		},
+		_addExpressions: function (expressionsList, fieldName, condition, expressionValue) {
+			if ($.type(expressionValue) === "array") {
+				var i;
+				for (i = 0; i < expressionValue.length; i++) {
+					expressionsList.push({ fieldName: fieldName,
+									   cond: condition,
+									   expr: expressionValue[ i ],
+									   logic: "OR" });
+				}
+			} else {
+				expressionsList.push({ fieldName: fieldName, cond: condition, expr: expressionValue });
+			}
+		},
 		_getDefaultCondition: function (type) {
 			var result = "equals";
 			if (type === undefined || type === null || type === "string") {
@@ -4751,6 +5188,8 @@
 				result = "equals";
 			} else if (type === "date") {
 				result = "on";
+			} else if (type === "time") {
+				result = "at";
 			} else if (type === "bool" || type === "boolean") {
 				result = "true";
 			} else if (type === "object") {
@@ -5242,8 +5681,8 @@
 			}
 		},
 		_searchFilterDialog: function () {
-			var expressions = [], rows, boolLogic, selectLogic, i, type, exprObj, $row,
-				expr, noCancelFiltering = true, cond, col, $input, hrs, mins, sec, ms;
+			var expressions = [], rows, boolLogic, selectLogic, i, type, exprObj, $row, selectedCol,
+				expr, noCancelFiltering = true, cond, col, $input, hrs, mins, sec, ms, provider;
 
 				/* construct filter expressions from table */
 			rows = this._getFilterDialog().find("[data-af-row]");
@@ -5265,18 +5704,21 @@
 				$row = $(rows[ i ]);
 					/* M.H. 3 June 2015 Fix for bug 192909: Advanced filtering mode in igGrid builds wrong filtering expression */
 				$input = this._getDialogColSelByRow($row);
-					if ($input.data("value") !== undefined) {
-						col = this.grid.columnByKey($input.data("value"));
-					} else {
-						col = this.grid.columnByText($input[ 0 ].value);
-					}
-					if (!col) {
-						continue;
-					}
-					type = col.dataType; // get the column type
-					expr = this._getDialogExprSelByRow($row).igGridFilterEditor("value");
-					/* M.H. 2 Mar 2016 Fix for bug 215135: Filtering by "Ends with" condition from the advanced filtering dialog  when there's no input throws an error */
-					expr = (!expr && type === "string") ? "" : expr;
+				selectedCol = $input.val();
+				if (selectedCol !== undefined) {
+					col = this.grid.columnByKey(selectedCol);
+				}
+				if (!col) {
+					col = this.grid.columnByText($input[ 0 ].value);
+				}
+				if (!col) {
+					continue;
+				}
+				type = col.dataType; // get the column type
+				provider = this._getDialogExprSelByRow($row).data("provider");
+				expr = provider.getValue();
+				/* M.H. 2 Mar 2016 Fix for bug 215135: Filtering by "Ends with" condition from the advanced filtering dialog  when there's no input throws an error */
+				expr = (!expr && type === "string") ? "" : expr;
 				cond = this._getDialogCondSelByRow($row)[ 0 ].value;
 					/* M.H. 1 Apr 2013 Fix for bug #137908: Date filter value is one day behind the selected date */
 					if ($.type(expr) === "date") {
@@ -5300,7 +5742,7 @@
 								ms = 0;
 							}
 						}
-						if (this.grid.options.enableUTCDates) {
+						if (provider.editor && provider.editor.options.enableUTCDates) {
 							if (hrs === undefined) {
 								hrs = expr.getUTCHours();
 								mins = expr.getUTCMinutes();
@@ -5357,7 +5799,7 @@
 			this._dialogClientY = undefined;
 		},
 		_filterDialogMove: function (e, ui) {
-			$(e.target).find(".ui-igedit-fieldincontainer").igGridFilterEditor("hideDropDown");
+			$(e.target).find(".ui-igedit-fieldincontainer").igTextEditor("hideDropDown");
 			/*var dialog = $('#' + this.grid._rootContainer().attr('id') + '_dialog'), left, top, newLeft, newTop, noCancel = true; */
 			this._trigger(this.events.filterDialogMoving, null, {
 				/* M.H. 22 May 2014 Fix for bug #162225: Allow Users to Position the igGrid Advanced Filter Dialog Anywhere in Browser Window */
@@ -5615,14 +6057,16 @@
 			this._setFilterDialogInput(editor, condition);
 		},
 		_setFilterDialogInput: function (editor, condition) {
-			var editorObject, requiresEntry = this.requiresFilteringExpression(condition);
+			var editorProvider = editor.data("provider"),
+				requiresEntry = this.requiresFilteringExpression(condition);
+			if (!editorProvider) {
+				return;
+			}
+
+			this._setEditorOption(editorProvider.getEditor(), "readOnly", !requiresEntry);
 			if (!requiresEntry) {
-				editor.igGridFilterEditor("option", "readOnly", true);
-				editorObject = editor.data(editor.data("editorType"));
 				/* set correct input value if it doesn't require an entry */
-				this._editorValueForCondition(condition, editorObject);
-			} else {
-				editor.igGridFilterEditor("option", "readOnly", false);
+				this._editorValueForCondition(condition, editorProvider);
 			}
 		},
 		/* Advanced filter dialog element selectors by row */
@@ -5710,7 +6154,8 @@
 					condition = this._resolveConditionNameFromExpression(expression);
 					defaultValue = expression.expr;
 					/* M.H. 20 May 2013 Fix for bug #142681: When enableUTCDates is set to true and the Filtering is advanced after filtering a date column the value in the date picker is removed the second time you open the dialog. */
-					if (type === "date" && $.type(defaultValue) === "number" && this.grid.options.enableUTCDates) {
+					if ((type === "date" || type === "time") && $.type(defaultValue) === "number" &&
+						this.grid.options.enableUTCDates) {
 						defaultValue = new Date(defaultValue);
 					}
 				}
@@ -5787,9 +6232,8 @@
 				this._getDialogCondSelByRow(filterRow)
 					.css("width", this.options.filterDialogFilterDropDownDefaultWidth);
 				input = this._getDialogExprSelByRow(filterRow);
-				this._populateFilterDialogInput(this._getDialogExprSelByRow(filterRow),
-													type,
-													defaultValue, col, condition, shouldDisable);
+				this._populateFilterDialogInput(input, type, defaultValue, col, condition,
+					shouldDisable);
 				input.attr("disabled", shouldDisable);
 				/* M.H. 4 Dec 2015 Fix for bug 210323: When applying a boolean filter "true" from dialog in igGrid filtering expression returns null */
 				if (cnd.length && !this.requiresFilteringExpression(condition)) {
@@ -5823,7 +6267,7 @@
 			}
 		},
 		_polulateFilterConditionDropDown: function (e, args) {
-			var selectedColKey = args.newValue, conditionListElem,
+			var selectedColName = args.newValue, conditionListElem,
 				cols = this.grid.options.columns, type,
 				input, i, col, conds, $tr, $target = $(e.target);
 			$tr = $target.closest("[data-af-row]");
@@ -5833,19 +6277,12 @@
 			/* find the column, and populate the conditions based on the type */
 			conditionListElem = this._getDialogCondSelByRow($tr);
 			input = this._getDialogExprSelByRow($tr);
-			/* M.H. 3 June 2015 Fix for bug 192909: Advanced filtering mode in igGrid builds wrong filtering expression */
-			if ($(e.target).data("value") !== undefined) {
-				col = this.grid.columnByKey($(e.target).data("value"));
-				if (col) {
-					type = col.dataType;
-				}
-			} else {
-				for (i = 0; i < cols.length; i++) {
-					if (cols[ i ].headerText === selectedColKey) {
-						type = cols[ i ].dataType;
-						col = cols[ i ];
-						break;
-					}
+			/* Target contains column names not column keys so search for a column by it's header text. */
+			for (i = 0; i < cols.length; i++) {
+				if (cols[ i ].headerText === selectedColName) {
+					type = cols[ i ].dataType;
+					col = cols[ i ];
+					break;
 				}
 			}
 
@@ -5863,42 +6300,69 @@
 											col, conds[ 0 ].condition);
 		},
 		_populateFilterDialogInput: function (input, type, defaultValue, col, condition) {
-			var edtrT = this._getEditorNameByColType(type),
-				options = {
-					language: this.grid.options.language,
-					regional: col.regional || this.grid.options.regional,
-					preventSubmitOnEnter: true,
-					suppressNotifications: true,
-					tabIndex: this._getNextTabIndex(),
+			var options, provider, oldInputProvider, isCustomProvider = true,
+				editorCallbacks = { keyDown: $.noop, textChanged: $.noop, valueChanged: $.noop },
+				colSetting = this._findColumnSetting(col.key),
+				editorOptions = colSetting ? colSetting.editorOptions || {} : {};
+
+			provider = colSetting ? colSetting.editorProvider : null;
+			if (!provider) {
+				provider = $.ig.GetEditorProvider(this.grid, col, colSetting);
+				isCustomProvider = false;
+			}
+
+			options = $.extend({}, editorOptions, {
+				language: this.grid.options.language,
+				regional: col.regional || this.grid.options.regional,
+				preventSubmitOnEnter: true,
+				suppressNotifications: true,
+				tabIndex: this._getNextTabIndex(),
 				buttonHidden: type !== "date",
 				button: "dropdown",
-				readOnly: type === "bool",
+				readOnly: type === "bool" || type === "boolean",
 				maxDecimals: 12,
 				textAlign: (type === "number") ? "right" : "left",
 				width: this.options.filterDialogExprInputDefaultWidth,
 				value: defaultValue,
 				/*_utc: true */
 				enableUTCDates: this.options.type === "remote" ?
-									true :
-									this.grid.options.enableUTCDates
-			};
+					true :
+					this.grid.options.enableUTCDates
+			});
 			/* M.H. 30 May 2014 Fix for bug #172388: Date filter editor doesn't take into account grid's column format */
-			if (type === "date") {
+			if (type === "date" || type === "time") {
 				if (col && col.format) {
 					options.dateInputFormat = col.format;
 				}
-				options.displayTimeOffset = this.grid._calcOffsetForCol(null, col);
+				options.displayTimeOffset = this.options.type === "remote" ?
+											0 :
+											this.grid._calcOffsetForCol(null, col);
 			}
 			/* do not allow to create same igEditor for different elements. First time it is INPUT, but later it can be SPAN or INPUT */
 			if (!input.is("input")) {
 				input = input.find("INPUT").eq(0);
 			}
 			/* remove old editor and re-create new editor */
-			if (input.data("editorType")) {
-				input.igGridFilterEditor("destroy");
+			oldInputProvider = input.data("provider");
+			if (oldInputProvider) {
+				oldInputProvider.destroy();
 			}
-			input.data("editorType", edtrT);
-			input.igGridFilterEditor(options);
+
+			provider.createEditor(
+				editorCallbacks,
+				col.key,
+				options,
+				this._getNextTabIndex(),
+				col.format,
+				input,
+				this.options.type === "remote" ? 0 : this.grid._calcOffsetForCol(null, col)
+			);
+			input.data("provider", provider);
+
+			if (isCustomProvider) {
+				provider.setValue(defaultValue);
+			}
+
 			/*	M.W.H. Fix for bug #204736: When the mode is advanced and requireExpr is false you are able to write in the editor the second time you open the filtering dialog. */
 			if (condition) {
 				this._setFilterDialogInput(input, condition);
@@ -6010,6 +6474,37 @@
 					condition: "nextYear",
 					text: this._getLocaleValue("nextYearLabel"),
 					imgClass: css.filterItemIconNextYear
+				});
+			} else if (type === "time") {
+				validConditions.push({
+					condition: "at",
+					text: this._getLocaleValue("atLabel"),
+					imgClass: css.filterItemIconOn
+				});
+				validConditions.push({
+					condition: "notAt",
+					text: this._getLocaleValue("notAtLabel"),
+					imgClass: css.filterItemIconNotOn
+				});
+				validConditions.push({
+					condition: "before",
+					text: this._getLocaleValue("beforeLabel"),
+					imgClass: css.filterItemIconBefore
+				});
+				validConditions.push({
+					condition: "after",
+					text: this._getLocaleValue("afterLabel"),
+					imgClass: css.filterItemIconAfter
+				});
+				validConditions.push({
+					condition: "atBefore",
+					text: this._getLocaleValue("atBeforeLabel"),
+					imgClass: css.filterItemIconToday
+				});
+				validConditions.push({
+					condition: "atAfter",
+					text: this._getLocaleValue("atAfterLabel"),
+					imgClass: css.filterItemIconYesterday
 				});
 			} else if ( type === "string") { // string
 				validConditions.push({
@@ -6180,8 +6675,8 @@
 						return false;
 					}
 				});
-				this._closeDropDown({ target: this._editors[ colIndex ].element,
-					currentTarget: this._editors[ colIndex ].element });
+				this._closeDropDown({ target: this._editorProviders[ colIndex ].getEditor().element,
+					currentTarget: this._editorProviders[ colIndex ].getEditor().element });
 			}
 		},
 		/* append dropdowns as children of the grid container */
@@ -6536,7 +7031,8 @@
 		},
 		_selectDropDownItem: function (event, nav, expr) {
 			var $target = $(event.currentTarget), filterCondition, colIndex, sel, parent, requiresEntry,
-				button, currentCond, targetParent, evtArgs, focT, type, colKey, colType;
+				button, currentCond, targetParent, evtArgs, focT, type, colKey, colType,
+				currEditorProvider, editor;
 			if ($target.find("input").length > 0 && this.options.mode === "advanced" &&
 				!this.options.advancedModeEditorsVisible) {
 				return;
@@ -6624,9 +7120,8 @@
 				$target.addClass(this.css.filterDropDownListItemActive);
 				targetParent.data("selectedItem", $("li", targetParent).index($target));
 				/* reinitialize editor */
-				this._editors[ colIndex ]
-					.element.igGridFilterEditor("option", "placeHolder",
-							this._getNullTextByCondition(filterCondition));
+				this._setEditorOption(this._editorProviders[ colIndex ].getEditor(),
+					"placeHolder", this._getNullTextByCondition(filterCondition));
 			} else if (currentCond === "empty" ||
 						currentCond === "notEmpty" ||
 						currentCond === "null" ||
@@ -6643,22 +7138,19 @@
 					targetParent.data("selectedItem", null);
 					/*	M.W.H. Fix for bug #204724: When requireExpr is false and you clear a custom filter for column the text in the editor is not correct. */
 					/*if (this.grid.options.columns[colIndex].dataType !== "bool") {
-						this._editors[colIndex].element.igGridFilterEditor("option", "placeHolder", this._getDefaultCondition(this.grid.options.columns[colIndex].dataType));
+						this._editorProviders[colIndex].getEditor()._setOption("placeHolder", this._getDefaultCondition(this.grid.options.columns[colIndex].dataType));
 					} else { */
-					this._editors[ colIndex ]
-						.element
-						.igGridFilterEditor("option", "placeHolder",
-							this._getNullTextByCondition(this._getDefaultCondition(type)));
+					this._setEditorOption(this._editorProviders[ colIndex ].getEditor(), "placeHolder",
+						this._getNullTextByCondition(this._getDefaultCondition(type)));
 					/*}*/
 				}
 				/* M.H. 11 Mar 2013 Fix for bug #134207: null condition label is misleading after clearing a Null filter */
 				/* M.H. 7 Nov 2013 Fix for bug #157107: Date column preset filter nullText is retained after the filter is cleared */
 				if (currentCond === "null" ||
-					this.grid.options.columns[ colIndex ].dataType === "date") {
-					this._editors[ colIndex ]
-						.element
-						.igGridFilterEditor("option", "placeHolder",
-							this._getNullTextByCondition(this._getDefaultCondition(type)));
+					this.grid.options.columns[ colIndex ].dataType === "date" ||
+					this.grid.options.columns[ colIndex ].dataType === "time") {
+					this._setEditorOption(this._editorProviders[ colIndex ].getEditor(), "placeHolder",
+						this._getNullTextByCondition(this._getDefaultCondition(type)));
 				}
 			}
 
@@ -6672,6 +7164,9 @@
 				$target.addClass(this.css.filterDropDownListItemActive);
 				targetParent.data("selectedItem", $("li", targetParent).index($target));
 			}
+
+			currEditorProvider = this._editorProviders[ colIndex ];
+			editor = currEditorProvider.getEditor();
 			if (nav === undefined ||
 				event.keyCode === $.ui.keyCode.ENTER ||
 				event.keyCode === $.ui.keyCode.SPACE) {
@@ -6683,50 +7178,62 @@
 					/* if the default condition does not require an entry, set disabled to false on the editor */
 					if (!requiresEntry || filterCondition === undefined) {
 						colType = this._getColType(this.grid.options.columns[ colIndex ].key);
-						this._editors[ colIndex ]
-								.element
-								.igGridFilterEditor(
-									"option",
-									"readOnly",
-									colType === "boolean" || colType === "bool");
+						this._setEditorOption(editor, "readOnly",
+							colType === "boolean" || colType === "bool");
 					}
-					this._editors[ colIndex ].value(null);
+
+					currEditorProvider.setValue(null);
+
 					this._filterDataSourceClear(this.grid.options.columns[ colIndex ].key, colIndex);
 					/*close drop-down when Clear filter is selected. */
-					this._toggleDropDown({ currentTarget: this._editors[ colIndex ].element }, true);
+					this._toggleDropDown({ currentTarget: editor.element },
+										 true);
 					button.focus();
 				} else {
 					/* determine if the condition requires entry */
 					/* M.H. 19 Jul 2013 Fix for bug #147233: cannot set default filtering expressions in ig.DataSource (they aren't taken into account , similar to sorting default expressions) */
 					/* update filters UI updates also dropdowns - e.g. when filtering column is boolean then it causes infinite rebinding because _updateFiltersUI calls _selectDropDownItem which in these cases calls filtering again */
 					if (!requiresEntry && !expr) {
-						this._editors[ colIndex ].element.igGridFilterEditor("option", "readOnly", true);
+						this._setEditorOption(editor, "readOnly", true);
 						/* set correct input value if it doesn't require an entry */
-						this._editorValueForCondition(filterCondition, this._editors[ colIndex ]);
+						this._editorValueForCondition(filterCondition, currEditorProvider);
 						/* M.H. 25 Jun 2013 Fix for bug #143295: Wrong data in ui.columnKey and ui.columnIndex for dataFiltering and dataFiltered events */
 						this._args = undefined;
 						this._filterInternal(colIndex, this.grid.options.columns[ colIndex ].key);
 						button.focus();
 						/*A.T. 14 Feb 2011 - Fix for bug #64465 */
-					} else if (this._editors[ colIndex ].value() !== "" &&
-								this._editors[ colIndex ].value() !== null) {
-						/*M.K. 21 May 2015 Fix for bug 194293: Changing the filtering condition in simple mode should initiate a filtering */
-						this._editors[ colIndex ].setFocus(true);
-						evtArgs = {
-							owner: this._editors[ colIndex ],
-							text: this._editors[ colIndex ].displayValue()
-						};
-						this._filter(event, evtArgs);
+					} else {
+						var editorValue = this._getEditorVal(currEditorProvider);
+						if (editorValue !== "" && editorValue !== null) {
+							if (editor.setFocus) {
+								/*M.K. 21 May 2015 Fix for bug 194293: Changing the filtering condition in simple mode should initiate a filtering */
+								editor.setFocus(true);
+							} else if (editor.element.focus) {
+								editor.element.focus();
+							}
+							var editorDisplayValue = editor.displayValue ?
+							editor.displayValue() :
+								editorValue;
+							evtArgs = {
+								owner: editor,
+								text: editorDisplayValue
+							};
+							this._filter(event, evtArgs);
+						}
 					}
 					if (requiresEntry) {
-						this._editors[ colIndex ].element.igGridFilterEditor("option", "readOnly", false);
+						this._setEditorOption(editor, "readOnly", false);
 					if (nav === undefined && filterCondition !== undefined) {
 						focT = $.ig.util.isTouchDevice() ? this.options.filterDropDownAnimationDuration : -1;
-						this._editors[ colIndex ].setFocus(focT);
+						if (editor.setFocus) {
+							editor.setFocus(focT);
+						} else if (editor.element.focus) {
+							editor.element.focus(focT);
+						}
 					}
 				}
 			}
-				this._toggleDropDown({ currentTarget: this._editors[ colIndex ].element }, true);
+				this._toggleDropDown({ currentTarget: editor.element }, true);
 				$target.parent().data("focussed", false);
 			}
 		},
@@ -6747,42 +7254,42 @@
 			}
 			return true;
 		},
-		_editorValueForCondition: function (filterCondition, editor) {
+		_editorValueForCondition: function (filterCondition, editorProvider) {
 			var date = new Date(), custConds = this._dsTransformedCustomConditions;
 			if (filterCondition === "true") {
-				editor.value(this._getLocaleValue("trueLabel"));
+				editorProvider.setValue(this._getLocaleValue("trueLabel"));
 			} else if (filterCondition === "false") {
-				editor.value(this._getLocaleValue("falseLabel"));
+				editorProvider.setValue(this._getLocaleValue("falseLabel"));
 			} else if (filterCondition === "today") {
-				editor.value(new Date());
+				editorProvider.setValue(new Date());
 			} else if (filterCondition === "yesterday") {
 				if (this.grid.options.enableUTCDates) {
-					editor.value(new Date(
+					editorProvider.setValue(new Date(
 										Date.UTC(date.getFullYear(),
 												date.getMonth(),
 												date.getDate() - 1,
 												0, 0, 0, 0)));
 				} else {
-					editor.value(new Date(date.getFullYear(),
+					editorProvider.setValue(new Date(date.getFullYear(),
 										date.getMonth(),
 										date.getDate() - 1,
 										0, 0, 0, 0));
 				}
 			/*
 			} else if (filterCondition === "empty") {
-				editor.value('empty');
+				editorProvider.setValue('empty');
 			} else if (filterCondition === "notEmpty") {
-				editor.value('notEmpty');
+				editorProvider.setValue('notEmpty');
 			} else if (filterCondition === "null") {
-				editor.value('null');
+				editorProvider.setValue('null');
 			} else if (filterCondition === "notNull") {
-				editor.value('notNull');
+				editorProvider.setValue('notNull');
 			*/
 				/*	M.W.H. Fix for bug 203332: When you select the custom condition its text is not displayed in the editor. */
 			} else if (custConds && custConds[ filterCondition ]) {
-				editor.value(custConds[ filterCondition ].expressionText);
+				editorProvider.setValue(custConds[ filterCondition ].expressionText);
 			} else {
-				editor.value(null);
+				editorProvider.setValue(null);
 			}
 		},
 		_assignTemplates: function () {
@@ -6978,17 +7485,6 @@
 		}
 	});
 	$.extend($.ui.igGridFiltering, { version: "<build_number>" });
-
-	$.fn.extend({
-		igGridFilterEditor: function () {
-			var edtrT = this.data("editorType"),
-				func = this[ edtrT ];
-			if ($.type(func) !== "function") {
-				return;
-			}
-			return func.apply(this, arguments);
-		}
-	});
 
 	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES

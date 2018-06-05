@@ -52,7 +52,8 @@
 		multiRowLayoutMixedWidths: "Смешанные значения ширины (в процентах и пикселах) в макете с несколькими строками не поддерживаются. Определяйте ширину или в пикселах, или в процентах для всех столбцов.",
 		multiRowLayoutHidingNotSupported: "В многострочной компоновке не поддерживаются скрытые столбцы. Пожалуйста, удалите скрытые столбцы из определений столбцов.",
 		scrollableGridAreaNotVisible: "Области фиксированных верхнего и нижнего колонтитулов превышают доступную высоту сетки. Прокручиваемая область невидима. Установите большую высоту сетки.",
-		featureNotSupportedWithMRL: "В многострочной компоновке не поддерживается функция {featureName}. Пожалуйста, удалите эту функцию из списка функций."
+		featureNotSupportedWithMRL: "В многострочной компоновке не поддерживается функция {featureName}. Пожалуйста, удалите эту функцию из списка функций.",
+		editorTypeCannotBeDetermined: 'При обновлении отсутствует достаточно информации для правильного определения типа редактора, который должен использоваться для столбца: '
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -111,6 +112,14 @@
 			thisYearLabel: "В этом году",
 			lastYearLabel: "В прошлом году",
 			nextYearLabel: "В следующем году",
+			atLabel: "At",
+			atNullText: "At...",
+			notAtLabel: "Not at",
+			notAtNullText: "Not at...",
+			atBeforeLabel: "At or before",
+			atBeforeNullText: "At or before...",
+			atAfterLabel: "At or after",
+			atAfterNullText: "At or after...",
 			clearLabel: "Очистить фильтр",
 			noFilterLabel: "Нет",
 			onLabel: "На",
@@ -307,10 +316,10 @@
 			igPercentEditorException: 'В настоящее время невозможно обновить числовые столбцы в процентном формате в сетке. Следует сначала загрузить ui.igPercentEditor.',
 			igDateEditorException: 'В настоящее время невозможно обновить столбцы с датами в сетке. Следует сначала загрузить ui.igDateEditor.',
 			igDatePickerException: 'В настоящее время невозможно обновить столбцы с датами в сетке. Следует сначала загрузить ui.igDatePicker.',
+			igTimePickerException: 'В настоящее время невозможно обновить столбцы с датами в сетке. Следует сначала загрузить ui.igTimePicker.',
 			igComboException: 'Использование редактора спискового типа в ui.igGrid возможно только при наличии ui.igCombo',
 			igRatingException: 'Использование редактора рейтингового типа в ui.igGrid возможно только при наличии ui.igRating',
 			igValidatorException: 'Опции валидности в igGridUpdating доступны только при наличии ui.igValidator',
-			editorTypeCannotBeDetermined: 'При обновлении отсутствует достаточно информации для правильного определения типа редактора, который должен использоваться для столбца: ',
 			noPrimaryKeyException: 'Обновление после удаления возможно только если установлено "primaryKey" в опциях igGrid.',
 			hiddenColumnValidationException: 'Невозможно редактировать запись со скрытой колонкой и валидацией.',
 			dataDirtyException: 'Таблица содержит несохраненные данные. Чтобы избежать сообщения об ошибке, установите опцию "autoCommit" в igGrid или обработайте событие "dataDirty" из igGridUpdating и возвратите false из обработчика. Обработчик также может вызвать "commit()" из igGrid.',

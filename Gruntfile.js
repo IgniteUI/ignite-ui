@@ -95,6 +95,19 @@ module.exports = function (grunt) {
 				// 	return true;
 				// },
 			},
+			dvJsDebug: {
+				expand: true,
+				cwd: './node_modules/@infragistics/ignite-ui-xplatform/Debug/',
+				src: [
+					"<%= xplatModules %>",
+					'js/extensions/infragistics.ui.datachart.knockout-extensions.js'],
+				dest: './dist/RELEASE/debug/',
+				options: {
+					process: function (content, srcpath) {
+						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
+					}
+				}
+			},
 			js: {
 				expand: true,
 				cwd: './Source/ClientUI/',
@@ -704,11 +717,5 @@ module.exports = function (grunt) {
 		grunt.task.run("concatFiles");
 		grunt.task.run("uglify");
 		grunt.task.run("cssMinFiles");
-
-		//copy xplat debug files:
-		var copyOpts = Object.assign({}, grunt.config.getRaw("copy.dvJs"));
-		copyOpts.cwd = './node_modules/@infragistics/ignite-ui-xplatform/Debug/';
-		grunt.config.set("copy.dvJsDebug", copyOpts);
-		grunt.task.run("copy:dvJsDebug");
 	});
 };

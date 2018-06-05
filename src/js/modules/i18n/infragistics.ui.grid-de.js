@@ -52,7 +52,8 @@
 			multiRowLayoutMixedWidths: "Vermischte Breiten (Prozent und Pixel) werden im Multi-Row Layout nicht unterstützt. Definieren Sie bitte alle Spaltenbreiten in Pixeln oder Prozent. ",
 			multiRowLayoutHidingNotSupported: "Das mehrzeilige Layout unterstützt keine ausgeblendeten Spalten. Das mehrzeilige Layout unterstützt keine ausgeblendeten Spalten.Bitte entfernen Sie ausgeblendete Spalten aus den Spaltendefinitionen.",
 			scrollableGridAreaNotVisible: "Fixierte Kopf- und Fußzeilenbereiche sind größer als die verfügbare Rasterhöhe. Der verschiebbare Bereich ist nicht sichtbar. Legen Sie bitte eine größere Rasterhöhe fest.",
-			featureNotSupportedWithMRL: "{featureName} wird von mehrzeiligem Layout nicht unterstützt. Bitte entfernen Sie die Funktion aus der Funktionsliste."
+			featureNotSupportedWithMRL: "{featureName} wird von mehrzeiligem Layout nicht unterstützt. Bitte entfernen Sie die Funktion aus der Funktionsliste.",
+			editorTypeCannotBeDetermined: 'Bei der Aktualisierung waren nicht genügend Informationen zur richtigen Bestimmung des für die Spalte zu verwendenden Editortyps vorhanden: '
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -111,6 +112,14 @@
 			thisYearLabel: "Dieses Jahr",
 			lastYearLabel: "Letztes Jahr",
 			nextYearLabel: "Nächstes Jahr",
+			atLabel: "At",
+			atNullText: "At...",
+			notAtLabel: "Not at",
+			notAtNullText: "Not at...",
+			atBeforeLabel: "At or before",
+			atBeforeNullText: "At or before...",
+			atAfterLabel: "At or after",
+			atAfterNullText: "At or after...",
 			clearLabel: "Filter löschen",
 			noFilterLabel: "Kein",
 			onLabel: "Am",
@@ -307,10 +316,10 @@
 			igPercentEditorException: 'Es ist momentan nicht möglich, numerische Spalten mit Prozentformat im Raster zu aktualisieren. ui.igPercentEditor sollte zuerst geladen werden.',
 			igDateEditorException: 'Es ist momentan nicht möglich, Daten-Spalten im Raster zu aktualisieren. ui.igDateEditor sollte zuerst geladen werden.',
 			igDatePickerException: 'Es ist momentan nicht möglich, Daten-Spalten im Raster zu aktualisieren. ui.igDatePicker sollte zuerst geladen werden.',
+			igTimePickerException: 'Es ist momentan nicht möglich, Daten-Spalten im Raster zu aktualisieren. ui.igTimePicker sollte zuerst geladen werden.',
 			igComboException: 'Um den Kombinationstyp für ui.igGrid zu verwenden, muss ui.igCombo geladen werden',
 			igRatingException: 'Um igRating als Editor für ui.igGrid zu verwenden, muss ui.igRating geladen werden',
 			igValidatorException: 'Für die in igGridUpdating definierten Überprüfungsoptionen muss ui.igValidator geladen werden',
-			editorTypeCannotBeDetermined: 'Bei der Aktualisierung waren nicht genügend Informationen zur richtigen Bestimmung des für die Spalte zu verwendenden Editortyps vorhanden: ',
 			noPrimaryKeyException: 'Um Aktualisierungsvorgänge zu unterstützen, nachdem eine Zeile gelöscht wurde, muss die Anwendung "primaryKey" in Optionen von igGrid definieren.',
 			hiddenColumnValidationException: 'Eine Zeile mit ausgeblendeter Spalte mit aktivierter Überprüfung kann nicht bearbeitet werden.',
 			dataDirtyException: 'Raster hat ausstehende Transaktionen, die das Rendern der Daten beeinflussen können Um eine Ausnahme zu vermeiden, kann die Anwendung die Option "autoCommit" von igGrid aktivieren oder sie muss das Ereignis "dataDirty" von igGridUpdating verarbeiten und False zurückgeben. Bei der Verarbeitung dieses Ereignisses kann die Anwendung auch "commit()" Daten in igGrid durchführen.',

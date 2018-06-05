@@ -52,7 +52,8 @@
 		multiRowLayoutMixedWidths: "混合幅 (パーセンテージおよびピクセル単位) は複数行レイアウトでサポートされていません。すべての列幅をピクセル単位またはパーセンテージで定義してください。 ",
 		multiRowLayoutHidingNotSupported: "複数行レイアウトは非表示の列をサポートしません。非表示の列を列定義から削除してください。",
 		scrollableGridAreaNotVisible: "固定ヘッダーおよび固定フッター領域は利用可能なグリッドの高さより大きくなります。スクロール可能な領域が表示されていません。グリッドの高さをより大きく設定してください。",
-		featureNotSupportedWithMRL: "{featureName} は複数行レイアウトでサポートされません。機能リストから機能を削除してください。"
+		featureNotSupportedWithMRL: "{featureName} は複数行レイアウトでサポートされません。機能リストから機能を削除してください。",
+		editorTypeCannotBeDetermined: '更新操作には異なる構成が必要です。グリッドの primaryKey オプションを構成してください。'
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -111,6 +112,14 @@
 				thisYearLabel: "今年",
 				lastYearLabel: "昨年",
 				nextYearLabel: "来年",
+				atLabel: "特定の時間",
+				atNullText: "時間...",
+				notAtLabel: "特定の時間以外",
+				notAtNullText: "時間...",
+				atBeforeLabel: "以前",
+				atBeforeNullText: "以前...",
+				atAfterLabel: "以後",
+				atAfterNullText: "以後...",
 				clearLabel: "フィルターをクリア",
 				noFilterLabel: "なし",
 				onLabel: "指定日",
@@ -304,10 +313,10 @@
 				igPercentEditorException: 'グリッドのパーセンテージ書式の数値型の列を更新できません。最初に ui.igPercentEditor を読み込んでください。',
 				igDateEditorException: 'グリッドの日付型の列を更新できません。最初に ui.igDateEditor を読み込んでください。',
 				igDatePickerException: 'グリッドの日付型の列を更新できません。最初に ui.igDatePicker を読み込んでください。',
+				igTimePickerException: 'グリッドの日付型の列を更新できません。最初に ui.igTimePicker を読み込んでください。',
 				igComboException: 'グリッドにコンボを使用できません。最初に ui.igCombo を読み込んでください。',
 				igRatingException: 'グリッドにエディターとして igRating を使用できません。最初に ui.igRating を読み込んでください。',
 				igValidatorException: 'igGridUpdating で定義されるオプションと検証をサポートできません。最初に ui.igValidator を読み込んでください。',
-				editorTypeCannotBeDetermined: '更新操作には異なる構成が必要です。グリッドの primaryKey オプションを構成してください。',
 				noPrimaryKeyException: '更新操作には異なる構成が必要です。グリッドの primaryKey オプションを構成してください。',
 				hiddenColumnValidationException: '非表示の列および有効にした検証の行を編集できません。行編集の前に showColumn() メソッドを使用するか列の検証を無効にしてください。',
 				dataDirtyException: 'グリッドに保留中のトランザクションがあるため、データの描画に影響する可能性があります。igGrid の autoCommit オプションを有効にするか、dataDirty イベントで false を返す処理をしてください。このイベントの処理中にオプションで commit() メソッドを呼び出すこともできます。',

@@ -52,7 +52,8 @@
 		multiRowLayoutMixedWidths: "Les largeurs mixtes (pourcentage et pixels) ne sont pas prises en charge pour la mise en page à lignes multiples. Configurez l’ensemble des largeurs de colonne soit en pixels, soit en pourcentage. ",
 		multiRowLayoutHidingNotSupported: "La mise en page à lignes multiples ne prend pas en charge les colonnes masquées. Veuillez retirer les colonnes masquées des définitions de colonne.",
 		scrollableGridAreaNotVisible: "Les zones d’en-tête et de pied de page fixes sont supérieures à la hauteur de grille disponible. La zone de défilement n’est pas visible. Configurez une plus grande hauteur de grille.",
-			featureNotSupportedWithMRL: "{featureName} n’est pas pris en charge par la mise en page à lignes multiples. Veuillez retirer la caractéristique de la liste des caractéristiques. "
+		featureNotSupportedWithMRL: "{featureName} n’est pas pris en charge par la mise en page à lignes multiples. Veuillez retirer la caractéristique de la liste des caractéristiques. ",
+		editorTypeCannotBeDetermined: 'La mise à jour n’avait pas assez d’informations pour déterminer correctement le type d’éditeur à utiliser pour la colonne : '
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -111,6 +112,14 @@
 			thisYearLabel: "Cette année",
 			lastYearLabel: "Année précédente",
 			nextYearLabel: "Année suivante",
+			atLabel: "At",
+			atNullText: "At...",
+			notAtLabel: "Not at",
+			notAtNullText: "Not at...",
+			atBeforeLabel: "At or before",
+			atBeforeNullText: "At or before...",
+			atAfterLabel: "At or after",
+			atAfterNullText: "At or after...",
 			clearLabel: "Effacer le filtre",
 			noFilterLabel: "Non",
 			onLabel: "Le",
@@ -308,10 +317,10 @@
 			igPercentEditorException: 'Il est actuellement impossible d’effectuer la mise à jour des colonnes numériques avec un format pourcentage dans la grille. ui.igPercentEditor doit d’abord être chargé.',
 			igDateEditorException: 'Il est actuellement impossible d’effectuer la mise à jour des colonnes de date dans la grille. ui.igDateEditor doit d’abord être chargé.',
 			igDatePickerException: 'Il est actuellement impossible d’effectuer la mise à jour des colonnes de date dans la grille. ui.igDatePicker doit d’abord être chargé.',
+			igTimePickerException: 'Il est actuellement impossible d’effectuer la mise à jour des colonnes de date dans la grille. ui.igTimePicker doit d’abord être chargé.',
 			igComboException: 'Pour utiliser le type combo pour ui.igGrid, ui.igCombo doit être chargé',
 			igRatingException: 'Pour utiliser le igRating comme éditeur pour ui.igGrid, ui.igRating doit être chargé',
 			igValidatorException: 'Les options de validation définies dans igGridUpdating requièrent de charger ui.igValidator',
-			editorTypeCannotBeDetermined: 'La mise à jour n’avait pas assez d’informations pour déterminer correctement le type d’éditeur à utiliser pour la colonne : ',
 			noPrimaryKeyException: "Pour la prise en charge des opérations de mise à jour après la suppression d'une ligne, l'application doit définir la 'primaryKey' dans les options de igGrid.",
 			hiddenColumnValidationException: "Impossible d'éditer une ligne contenant une colonne masquée avec la validation activée.",
 			dataDirtyException: "La grille contient des transactions en cours qui peuvent affecter le rendu des données. Pour éviter l'exception, l'application peut activer l'option 'autoCommit' d'igGrid ou elle doit traiter l'événement 'dataDirty' d'igGridUpdating et retourner la mention faux. Tout en traitant cet événement, l'application peut aussi 'archiver()' les données dans igGrid.",

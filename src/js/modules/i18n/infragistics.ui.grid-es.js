@@ -52,7 +52,8 @@
 			multiRowLayoutMixedWidths: "Las anchuras mixtas (porcentaje y píxeles) no son compatibles en la disposición de renglón múltiple. Defina todos los anchos de columna en píxeles o porcentajes.",
 			multiRowLayoutHidingNotSupported: "La disposición de renglón múltiple no admite columnas ocultas. Elimine las columnas ocultas de las definiciones de columnas.",
 			scrollableGridAreaNotVisible: "Las áreas fijas de encabezado y pie de página son más grandes que la altura disponible de la cuadrícula. El área desplegable no es visible. Configure una altura de cuadrícula más grande.",
-			featureNotSupportedWithMRL: "{featureName} no se admite con la disposición de renglón múltiple. Elimine la función de la lista de funciones."
+			featureNotSupportedWithMRL: "{featureName} no se admite con la disposición de renglón múltiple. Elimine la función de la lista de funciones.",
+			editorTypeCannotBeDetermined: 'La actualización no tenía la información suficiente para determinar el tipo de editor que usar para la columna: '
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -111,6 +112,14 @@
 			thisYearLabel: "Este año",
 			lastYearLabel: "El año pasado",
 			nextYearLabel: "El año siguiente",
+			atLabel: "At",
+			atNullText: "At...",
+			notAtLabel: "Not at",
+			notAtNullText: "Not at...",
+			atBeforeLabel: "At or before",
+			atBeforeNullText: "At or before...",
+			atAfterLabel: "At or after",
+			atAfterNullText: "At or after...",
 			clearLabel: "Borrar filtro",
 			noFilterLabel: "No",
 			onLabel: "En",
@@ -307,10 +316,10 @@
 			igPercentEditorException: 'En estos momentos no es posible actualizar columnas numéricas con formato de porcentaje en la tabla. Primero, debe cargarse ui.igPercentEditor.',
 			igDateEditorException: 'En estos momentos no es posible actualizar columnas de fecha en la tabla. Primero, debe cargarse ui.igDateEditor.',
 			igDatePickerException: 'En estos momentos no es posible actualizar columnas de fecha en la tabla. Primero, debe cargarse ui.igDatePicker.',
+			igTimePickerException: 'En estos momentos no es posible actualizar columnas de fecha en la tabla. Primero, debe cargarse ui.igTimePicker.',
 			igComboException: 'Para usar el tipo combinado para ui.igGrid, ui.igCombo debe estar cargado',
 			igRatingException: 'Para usar igRating como editor para ui.igGrid, ui.igRating debe estar cargado',
 			igValidatorException: 'Las opciones de validación definidas en igGridUpdating necesitan que ui.igValidator esté cargado',
-			editorTypeCannotBeDetermined: 'La actualización no tenía la información suficiente para determinar el tipo de editor que usar para la columna: ',
 			noPrimaryKeyException: 'Para admitir las operaciones de actualización después de borrar una fila, la aplicación debe definir "primaryKey" en las opciones de igGrid.',
 			hiddenColumnValidationException: 'No se puede editar una fila que tiene una columna oculta con validación habilitada.',
 			dataDirtyException: 'La cuadrícula tiene transacciones pendientes que pueden afectar a la representación de datos. Para evitar excepciones, la aplicación puede habilitar la opción "autoCommit" de igGrid o bien debe procesar el evento "dataDirty" de igGridUpdating y devolver Falso. Al procesar ese evento, la aplicación también puede efectuar "commit()" datos en igGrid.',

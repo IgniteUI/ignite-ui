@@ -53,6 +53,19 @@
 			{ "ID": null, "Units": "65", "Description": "trainers", "Price": "$1000", "DateCol": "1/1/2222", "Discontinued": false }
 		];
 
+		var namedTimeData = [
+				{ "ProductID": "1", "UnitsInStock": "100", "ProductDescription": "Laptop", "UnitPrice": 1000, "TimeAdded": new Date(2004, 1, 15, 12, 01, 00), "InStock": true },
+				{ "ProductID": "2", "UnitsInStock": "15", "ProductDescription": "Hamburger", "UnitPrice": 10, "TimeAdded": new Date(2005, 2, 15, 12, 01, 00), "InStock": true },
+				{ "ProductID": "3", "UnitsInStock": "4356", "ProductDescription": "Beer", "UnitPrice": 1000, "TimeAdded": new Date(2006, 3, 15, 12, 05, 00), "InStock": false },
+				{ "ProductID": "4", "UnitsInStock": "32", "ProductDescription": "mobile phone", "UnitPrice": 100, "TimeAdded": new Date(2007, 4, 15, 13, 00, 00), "InStock": true },
+				{ "ProductID": "5", "UnitsInStock": "65", "ProductDescription": "trainers", "UnitPrice": 10, "TimeAdded": new Date(2010, 5, 15, 13, 00, 00), "InStock": true },
+				{ "ProductID": "6", "UnitsInStock": "25", "ProductDescription": "coffee cup", "UnitPrice": 10, "TimeAdded": new Date(2008, 6, 15, 13, 00, 00), "InStock": true },
+				{ "ProductID": "7", "UnitsInStock": "98", "ProductDescription": "BMW 323 CI", "UnitPrice": 100, "TimeAdded": new Date(2010, 7, 15, 13, 17, 00), "InStock": true },
+				{ "ProductID": "8", "UnitsInStock": "998", "ProductDescription": "mouse", "UnitPrice": 1000, "TimeAdded": new Date(2010, 1, 15, 1, 07, 00), "InStock": true },
+				{ "ProductID": "9", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": 1000, "TimeAdded": new Date(2010, 1, 15, 13, 07, 00), "InStock": true },
+				{ "ProductID": "10", "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": 1000, "TimeAdded": new Date(2011, 1, 15, 13, 07, 00), "InStock": false }
+			];
+
 		$(document).ready(function () {
 			var initialized = false;
 			function loadTestbeds() {
@@ -108,7 +121,33 @@
 						}
 					]
 				});
-
+				$('<table id="grid3"></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					autoCommit: true,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
+						{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "number", width: "150px" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "150px" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", width: "150px", format: "currency" },
+						{ headerText: "Time Added", key: "TimeAdded", dataType: "time", width: "170px", format: "HH:mm" }
+					],
+					dataSource: namedTimeData,
+					primaryKey: "ProductID",
+					features: [
+						{
+							name: "Updating",
+							"enableAddRow": false,
+							"enableDeleteRow": false,
+							"showDoneCancelButtons": false,
+							"editMode": "cell"
+						},
+						{
+							"name": "Selection",
+							"mode": "cell",
+							"multipleSelection": false
+						}
+					]
+				});
 				var dsArray = [
 					{ "ID": 0, "Name": "Bread", "Description": "Whole grain bread", "DiscontinuedDate": null, "Rating": 4, "Price": "2.5", "Category": [{ "ID": 0, "Name": "Food" }, { "ID": 2, "Name": "Electronics" }] },
 					{ "ID": 1, "Name": "Milk", "Description": "Low fat milk", "DiscontinuedDate": null, "Rating": 3, "Price": "3.5", "Category": [{ "ID": 1, "Name": "Beverages" }] },
@@ -228,12 +267,18 @@
 				teardown: function () {
 					$("#grid1").igGrid('destroy').remove();
 					$("#grid2").igGrid('destroy').remove();
+					$("#grid3").igGrid('destroy').remove();
 					initialized = false;
 				}
 			});
 			var val,
 				testId1 = "igGridUpdating cell editing",
 				testId2 = "igGridUpdating cell editing rollback";
+				testId3 = "igGridUpdating cell editing time column minutes";
+				testId4 = "igGridUpdating cell editing time column hours";
+				testId5 = "igGridUpdating cell editing time column dropdown";
+				testId6 = "igGridUpdating cell editing time column formats";
+				testId7 = "igGridUpdating cell editing time column dateDisplayType";
 
 			test(testId1, 16, function () {
 				var updating, bool, elem$, main$, tbl$;
@@ -299,6 +344,144 @@
 				// test the cell value and modified style
 				strictEqual($("#grid1").igGrid("rows").eq(2).children().eq(2).text(), "Beer", "Test that rollback will correctly change the cell value");
 				ok(!$("#grid1").igGrid("rows").eq(2).hasClass("ui-iggrid-modifiedrecord"), "Test that rollback detects the row doesn't have another pending transaction and should remove the style");
+			});
+			test(testId3, 3, function () {
+				var expectedTime = "01:03";
+				$("#grid3").igGridUpdating("setCellValue", 2, "TimeAdded", expectedTime);
+				equal($("#grid3").igGrid("cellAt", 4, 1).innerText, expectedTime, "Expected time is not set")
+				$("#grid3").data("igGridUpdating").startEdit(3, 4);
+
+				var spinButtons = $("#grid3 tbody .ui-igedit-button-common");
+				equal(spinButtons.length, 2, "There should be two spin buttons displayed");
+
+				stop();
+				setTimeout(function () {
+					$(".ui-igedit-input")[0].focus();
+					$(".ui-igedit-input")[0].setSelectionRange(4, 4);
+					start();
+					// click on lower spin button to modify minutes
+					clickOn($("#grid3 .ui-igedit-spinlowerimage")[0]);
+					stop();
+					equal($("#grid3 input[aria-label='Time Picker']").val(), "12:04", "The correct minutes should be set");
+
+					$("#grid3").igGrid("commit");
+					start();
+				}, 200);
+			});
+			test(testId4, 1, function () {
+				$("#grid3").data("igGridUpdating").startEdit(4, 4);
+
+				// move caret to hours and click upper spin button
+				$(".ui-igedit-input")[0].focus();
+				$(".ui-igedit-input")[0].setSelectionRange(1, 1);
+				stop();
+				setTimeout(function () {
+					start();
+					clickOn($("#grid3 .ui-igedit-spinupperimage")[0]);
+					equal($("#grid3 input[aria-label='Time Picker']").val(), "14:00", "The correct hour should be set");
+					stop();
+					$("#grid3").igGrid("commit");
+					start();
+				}, 200);
+			});
+			test(testId5, 1, function () {
+				//set the edit button to be dropdown
+				$("#grid3").igGridUpdating("option", "columnSettings", [{ columnKey: "TimeAdded", editorOptions: {buttonType:"dropdown"}}])
+				$("#grid3").data("igGridUpdating").startEdit(3, 4);
+				$(".ui-igedit-dropdown-button").trigger("click");
+				$("span[aria-posinset='3']").trigger("click");
+				stop();
+				setTimeout(function () {
+					start();
+					$("#grid3").igGrid("commit");
+					equal($("#grid3").igGrid("cellAt", 4, 2).innerText, "01:00", "Expected time is not set");
+				}, 100);
+			});
+			test(testId6, 16, function () {
+				var $grid4 = $('<table></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
+						{ headerText: "format:time", key: "TimeAdded", dataType: "time", width: "170px", format: "time"},
+						{ headerText: "format:HH:mm", key: "TimeAdded", dataType: "time", width: "170px", format: "HH:mm" },
+						{ headerText: "format:H:mm", key: "TimeAdded", dataType: "time", width: "170px", format: "H:mm" },
+						{ headerText: "format:H:m", key: "TimeAdded", dataType: "time", width: "170px", format: "H:m" },
+						{ headerText: "format:hh:mm", key: "TimeAdded", dataType: "time", width: "170px", format: "hh:mm" },
+						{ headerText: "format:h:mm", key: "TimeAdded", dataType: "time", width: "170px", format: "h:mm" },
+						{ headerText: "format:h:m", key: "TimeAdded", dataType: "time", width: "170px", format: "h:m" },
+						{ headerText: "format:h:m tt", key: "TimeAdded", dataType: "time", width: "170px", format: "h:m tt" },
+					],
+					dataSource: namedTimeData,
+					primaryKey: "ProductID"
+				});
+
+				var singleHMRow = $grid4.find("tbody tr[data-id='8']")[0];
+				var doubleHMRow = $grid4.find("tbody tr[data-id='7']")[0];
+
+				// test different formats with single hour and minutes digit
+				equal(singleHMRow.cells[1].innerText, "1:07 AM", "Time column format:time is not displayed properly");
+				equal(singleHMRow.cells[2].innerText, "01:07", "Time column format:HH:mm is not displayed properly");
+				equal(singleHMRow.cells[3].innerText, "1:07", "Time column format:H:mm is not displayed properly");
+				equal(singleHMRow.cells[4].innerText, "1:7", "Time column format:H:m is not displayed properly");
+				equal(singleHMRow.cells[5].innerText, "01:07", "Time column format:hh:mm is not displayed properly");
+				equal(singleHMRow.cells[6].innerText, "1:07", "Time column format:h:mm is not displayed properly");
+				equal(singleHMRow.cells[7].innerText, "1:7", "Time column format:h:m is not displayed properly");
+				equal(singleHMRow.cells[8].innerText, "1:7 AM", "Time column format:h:m tt is not displayed properly");
+				
+				// test different formats with double hour and minutes digits
+				equal(doubleHMRow.cells[1].innerText, "1:17 PM", "Time column format:time is not displayed properly");
+				equal(doubleHMRow.cells[2].innerText, "13:17", "Time column format:HH:mm is not displayed properly");
+				equal(doubleHMRow.cells[3].innerText, "13:17", "Time column format:H:mm is not displayed properly");
+				equal(doubleHMRow.cells[4].innerText, "13:17", "Time column format:H:m is not displayed properly");
+				equal(doubleHMRow.cells[5].innerText, "01:17", "Time column format:hh:mm is not displayed properly");
+				equal(doubleHMRow.cells[6].innerText, "1:17", "Time column format:h:mm is not displayed properly");
+				equal(doubleHMRow.cells[7].innerText, "1:17", "Time column format:h:m is not displayed properly");
+				equal(doubleHMRow.cells[8].innerText, "1:17 PM", "Time column format:h:m tt is not displayed properly");
+
+				$grid4.igGrid("destroy").remove();
+				
+			});
+			test(testId7, 3, function () {
+				// mockdate should be used so "dateDisplayType" can be tested even when the machine time is set to utc
+				var mockDate = new Date();
+				mockDate.getHours = function () { return 12 };
+				mockDate.getUTCHours = function () { return 10 };
+
+				$grid5 = $('<table></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
+						{ headerText: "format:time", key: "TimeAdded", dataType: "time", width: "170px", format: "time" }
+					],
+					dataSource: [
+						{ ProductID: 1, TimeAdded: mockDate }
+					],
+					primaryKey: "ProductID"
+				});
+
+				var getDateCell = $grid5.igGrid("getCellValue", 1, "TimeAdded");
+				var getHourCell = getDateCell.getHours();
+				var initialCellDisplay = $grid5.find("tbody tr[data-id='1']")[0].cells[1].innerText;
+
+				equal(getHourCell, initialCellDisplay.split(":")[0], "Initial hours shoulbe the same as displayed");
+
+				stop();
+				setTimeout(function () {
+					start();
+					$grid5.igGrid("option", "columns")[1].dateDisplayType = "utc";
+					$grid5.igGrid("dataBind");
+					var currentCellDisplay = $grid5.find("tbody tr[data-id='1']")[0].cells[1].innerText;
+					equal(currentCellDisplay.split(":")[0], 10, "The display hour should have changed");
+					stop();
+					setTimeout(function () {
+						start();
+						$grid5.igGrid("option", "columns")[1].dateDisplayType = "local";
+						$grid5.igGrid("dataBind");
+						currentCellDisplay = $grid5.find("tbody tr[data-id='1']")[0].cells[1].innerText;
+						equal(currentCellDisplay.split(":")[0], 12, "The display hour should have changed");
+						$grid5.igGrid("destroy").remove();
+					}, 100);
+				}, 100);
 			});
 			//bug 184732
 			var testId3 = "igGridUpdating: checking a checkbox on a cell of a column with format 'checkbox'.";
@@ -1093,6 +1276,15 @@
 				equal($("#grid_248479").igGrid("getCellValue", 1, "VAL2"), 50, "VAL2 column value is correctly updated");
 				equal($("#grid_248479").igGrid("getCellValue", 1, "VAL2"), $("#grid_248479").igGrid("pendingTransactions")[1].row.VAL2, "Transaction and grid cell values are equal");
 			});
+			function clickOn(element) {
+				var event = document.createEvent('MouseEvents');
+
+				event.initMouseEvent('mousedown', true, true, window, 1, 0, 0, null, null, false, false, false, false, 0, null);
+				element.dispatchEvent(event);
+
+				event.initMouseEvent('mouseup', true, true, window, 1, 0, 0, null, null, false, false, false, false, 0, null);
+				element.dispatchEvent(event);
+			};
 			function clickElement(element, ctrl, shift) {
 				var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup");
 				if (!(element instanceof jQuery)) {

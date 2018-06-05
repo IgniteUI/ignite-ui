@@ -399,6 +399,7 @@
 						var productIdFormat = cols[0].format;
 					```
 						If dataType is "date", then supported formats are following: "date", "dateLong", "dateTime", "time", "timeLong", "MM/dd/yyyy", "MMM-d, yy, h:mm:ss tt", "dddd d MMM", etc.
+						If dataType is "time", then supported formats are following: "date", "dateLong", "dateTime", "time", "timeLong", "MMM-d, yy, h:mm:ss tt", etc.
 						If dataType is "number", then supported numeric formats are following: "number", "currency", "percent", "int", "double", "0.00", "#.0####", "0", "#.#######", etc.
 						The value of "double" will be similar to "number", but with unlimited maximum number of decimal places.
 						The format patterns and rules for numbers and dates are defined in $.ig.regional.defaults object.
@@ -406,7 +407,7 @@
 						If value is set to "checkbox", then checkboxes are used regardless of renderCheckboxes option of the grid. That has effect only when dataType option of column is set to "bool".
 					*/
 					format: null,
-					/* type="string|number|bool|date|object" Data type of the column cell values: string, number, bool, date, object.
+					/* type="string|number|bool|date|time|object" Data type of the column cell values: string, number, bool, date, time, object.
 					```
 						//Initialize
 						$(".selector").%%WidgetName%%({
@@ -426,6 +427,7 @@
 						number type="string" Used when the data for the column is of type number
 						bool type="string" Used when the data for the column is of type boolean
 						date type="string" Used when the data for the column is of type date
+						time type="string" Used when the data for the column is of type date and but only the time portion is important
 						object type="string" Used when the data for the column is of type object
 					*/
 					dataType: "string",
@@ -1222,7 +1224,7 @@
 			```
 			*/
 			aggregateTransactions: false,
-			/* type="date|number|dateandnumber|true|false" Sets gets ability to automatically format text in cells for numeric and date columns. The format patterns and rules for numbers and dates are defined in $.ig.regional.defaults object. [Here column formatting is explained in details](http://www.igniteui.com/help/iggrid-columns-and-layout#column-formatting)
+			/* type="date|time|number|dateandnumber|true|false" Sets gets ability to automatically format text in cells for numeric, date and time columns. The format patterns and rules for numbers and dates are defined in $.ig.regional.defaults object. [Here column formatting is explained in details](http://www.igniteui.com/help/iggrid-columns-and-layout#column-formatting)
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -1233,6 +1235,7 @@
 				var autoFormat = $(".selector").%%WidgetName%%("option", "autoFormat");
 			```
 				date type="string" formats only Date columns
+				time type="string" formats only Time columns
 				number type="string" formats only number columns
 				dateandnumber type="string" formats both Date and number columns
 				true type="bool" formats Date and number columns
@@ -12003,7 +12006,7 @@
 			if (!col || !val) {
 				return val;
 			}
-			if (col.dataType === "date" && !val.getTime) {
+			if ((col.dataType === "date" || col.dataType === "time") && !val.getTime) {
 				i = val.indexOf ? val.indexOf("ate(") : -1;
 				if (i > 0) {
 					d = val.substring(i + 4);
@@ -12036,7 +12039,10 @@
 			if (format === "checkbox" && type !== "bool") {
 				format = null;
 			}
-			type = (type === "date" || type === "number") ? type : "";
+			if (!format && type === "time") {
+				format = "time";
+			}
+			type = (type === "date" || type === "number" || type === "time") ? type : "";
 			if (format || ((auto === true || auto === "dateandnumber") && type) || (auto && auto === type)) {
 				col.formatted = true;
 
