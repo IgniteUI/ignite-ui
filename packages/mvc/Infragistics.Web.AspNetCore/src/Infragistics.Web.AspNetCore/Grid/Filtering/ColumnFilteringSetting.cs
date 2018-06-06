@@ -10,7 +10,7 @@ namespace Infragistics.Web.Mvc
     /// <summary>
     /// class describing a column filtering settingo bject
     /// </summary>
-    public class ColumnFilteringSetting : ColumnSetting
+    public class ColumnFilteringSetting : ColumnEditingSettingBase
     {
         #region Constructor
         /// <summary>
@@ -50,6 +50,7 @@ namespace Infragistics.Web.Mvc
         /// empty
         /// notEmpty
         /// today, yesterday, on, notOn, thisMonth, lastMonth, nextMonth, thisYear, lastYear, nextYear
+        /// at, notAt, before, after, atOrBefore, atOrAfter
         /// </summary>
         public string FilterCondition
         {

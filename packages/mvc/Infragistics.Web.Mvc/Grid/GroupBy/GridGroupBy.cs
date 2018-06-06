@@ -409,7 +409,7 @@ namespace Infragistics.Web.Mvc
             if (queryString.Count > 0)
             {
                 // check the query string for sorting expressions
-                SortingExtensions.BuildExpressions(expressions, queryString, GridGroupBy.DEFAULT_KEY);
+                SortingExtensions.BuildExpressions(expressions, queryString, GridGroupBy.DEFAULT_KEY, grid.GetDataColumns());
             }
             else
             {
@@ -602,13 +602,15 @@ namespace Infragistics.Web.Mvc
                                             }
                                             string skey = setting.ColumnKey + "_" + summary.SummaryFunction;
                                             object summaryVal = null;
+	                                        string columnDataType = this._grid.GetDataColumns()
+		                                        .FirstOrDefault(c => c.Key == setting.ColumnKey)?.DataType;
                                             //if (this._grid.HtmlHelper.ViewData[skey] != null)
                                             //{
                                                 //
                                             //}
                                             //else
                                             //{
-                                                summaryVal = SummaryUtils.Calculate(tmpds, summary.SummaryFunction, setting.ColumnKey);
+                                                summaryVal = SummaryUtils.Calculate(tmpds, summary.SummaryFunction, setting.ColumnKey, columnDataType);
                                             //}
                                             if (!uniqueVals.ContainsKey(skey))
                                             {

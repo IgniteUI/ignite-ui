@@ -101,7 +101,7 @@ namespace Infragistics.Web.Mvc
 			bool hasDates = false;
 			foreach (GridColumn col in this._model.Columns)
 			{
-				if (col.DataType == "date")
+				if (col.DataType == "date" || col.DataType == "time")
 				{
 					hasDates = true;
 					break;
@@ -139,7 +139,7 @@ namespace Infragistics.Web.Mvc
 					}
 					foreach (GridColumn col in this._model.Columns)
 					{
-						if (col.DataType == "date" && col.DateDisplayType == null)
+						if ((col.DataType == "date" || col.DataType == "time" ) && col.DateDisplayType == null)
 						{
 							// get the primary key value
 							object primaryKeyValue = null;

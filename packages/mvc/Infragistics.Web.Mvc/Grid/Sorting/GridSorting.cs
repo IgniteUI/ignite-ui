@@ -342,6 +342,7 @@ namespace Infragistics.Web.Mvc
         {
             List<SortExpression> expressions = new List<SortExpression>();
             List<SortExpression> initialExpressions = new List<SortExpression>();
+	        List<GridColumn> gridDataColumns = grid.GetDataColumns();
             string layout = queryString["layout"];
 			// L.A. 22 February 2013 - Fixing bug #133004 
 			// When remote GroupBy and remote Sorting are enabled in HGrid grouping a column from child layout does not work.
@@ -353,10 +354,10 @@ namespace Infragistics.Web.Mvc
                 return;
             }
             // check the query string for sorting expressions
-            SortingExtensions.BuildExpressions(expressions, queryString, this.SortUrlKey);
+            SortingExtensions.BuildExpressions(expressions, queryString, this.SortUrlKey, gridDataColumns);
             if (layout == null && this.Type == OpType.Remote)
             {
-                this.BuildInitialExpressions(initialExpressions);
+                this.BuildInitialExpressions(initialExpressions, gridDataColumns);
             }
 
 			if ((expressions.Count > 0 || initialExpressions.Count > 0) && ((Infragistics.Web.Mvc.GridModel)(grid)).IsDataSetTableSource == true)
@@ -384,19 +385,50 @@ namespace Infragistics.Web.Mvc
 		/// Builds the initial sort expressions defined in the column sorting settings
 		/// </summary>
 		/// <param name="expressions"></param>
-        protected void BuildInitialExpressions(List<SortExpression> expressions)
-        {
-            foreach (ColumnSortingSetting cs in (this.ColumnSettings as List<ColumnSortingSetting>))
-            {
-                if (cs.CurrentSortDirection != null)
-                {
-                    SortExpression e = new SortExpression();
-                    e.Key = cs.ColumnKey;
-                    e.Logic = "AND";
-                    e.Mode = cs.CurrentSortDirection.StartsWith("asc") ? SortMode.Ascending : SortMode.Descending;
-                    expressions.Add(e);
-                }
-            }
+        protected void BuildInitialExpressions(List<SortExpression> expressions, IEnumerable<GridColumn> gridDataColumns = null)
+		{
+			var dataColumns = gridDataColumns?.ToArray();
+			foreach (ColumnSortingSetting cs in (this.ColumnSettings as List<ColumnSortingSetting>))
+			{
+				if (cs.CurrentSortDirection != null)
+				{
+					var dataColumn = dataColumns?.FirstOrDefault(c => c.Key == cs.ColumnKey);
+					if (dataColumn?.DataType == "time")
+					{
+						SortExpression e = new SortExpression
+						{
+							Key = cs.ColumnKey + ".Hour",
+							Logic = "AND",
+							Mode = cs.CurrentSortDirection.StartsWith("asc") ? SortMode.Ascending : SortMode.Descending
+						};
+						expressions.Add(e);
+
+						e = new SortExpression
+						{
+							Key = cs.ColumnKey + ".Minute",
+							Logic = "AND",
+							Mode = cs.CurrentSortDirection.StartsWith("asc") ? SortMode.Ascending : SortMode.Descending
+						};
+						expressions.Add(e);
+
+						e = new SortExpression
+						{
+							Key = cs.ColumnKey + ".Second",
+							Logic = "AND",
+							Mode = cs.CurrentSortDirection.StartsWith("asc") ? SortMode.Ascending : SortMode.Descending
+						};
+						expressions.Add(e);
+					}
+					else
+					{
+						SortExpression e = new SortExpression();
+						e.Key = cs.ColumnKey;
+						e.Logic = "AND";
+						e.Mode = cs.CurrentSortDirection.StartsWith("asc") ? SortMode.Ascending : SortMode.Descending;
+						expressions.Add(e);
+					}
+				}
+			}
         }
         #endregion // TransformDataSource
     }

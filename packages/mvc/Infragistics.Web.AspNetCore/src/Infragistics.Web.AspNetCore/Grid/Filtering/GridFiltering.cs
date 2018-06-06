@@ -537,7 +537,11 @@ namespace Infragistics.Web.Mvc
 			{
 				if (!string.IsNullOrEmpty(key) && key.StartsWith(this.FilterExprUrlKey + "("))
 				{
-					string columnKey = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "");
+					string columnDescription = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "");
+
+					int colonIndex = columnDescription.IndexOf(":", StringComparison.Ordinal);
+					string columnKey = colonIndex > -1 ? columnDescription.Substring(0, colonIndex) : columnDescription;
+
 					string logic = "AND";
 
 					if (queryString[this.FilterLogicUrlKey].ToString() != null && (queryString[this.FilterLogicUrlKey].ToString().ToLower() == "and" || queryString[this.FilterLogicUrlKey].ToString().ToLower() == "or"))

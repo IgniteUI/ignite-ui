@@ -655,6 +655,15 @@
     <Compile Include="Framework\BrushJsonModel.cs" />
     <Compile Include="Framework\LocalizationBaseModel.cs" />
     <Compile Include="Framework\LocalizationBaseWrapper.cs" />
+    <Compile Include="Grid\ColumnEditingSettingBase.cs" />
+    <Compile Include="Grid\ColumnEditingSettingWrapperBase.cs" />
+    <Compile Include="Grid\Filtering\ColumnFilteringCheckBoxEditorOptionsWrapper.cs" />
+    <Compile Include="Grid\Filtering\ColumnFilteringComboEditorOptionsWrapper.cs" />
+    <Compile Include="Grid\Filtering\ColumnFilteringDateEditorOptionsWrapper.cs" />
+    <Compile Include="Grid\Filtering\ColumnFilteringMaskEditorOptionsWrapper.cs" />
+    <Compile Include="Grid\Filtering\ColumnFilteringNumericEditorOptionsWrapper.cs" />
+    <Compile Include="Grid\Filtering\ColumnFilteringTextEditorOptionsWrapper.cs" />
+    <Compile Include="Grid\Filtering\ColumnFilteringTimePickerOptionsWrapper.cs" />
     <Compile Include="Grid\GridLocale.cs" />
     <Compile Include="Grid\GridLocaleBuilder.cs" />
     <Compile Include="Grid\AppendRowsOnDemand\AppendRowsOnDemandLocale.cs" />
@@ -701,6 +710,7 @@
     <Compile Include="Grid\Summaries\SummariesLocaleBuilder.cs" />
     <Compile Include="Grid\Updating\ColumnUpdatingCheckBoxEditorOptionsWrapper.cs" />
     <Compile Include="Grid\Updating\BaseGridUpdatingWrapper.cs" />
+    <Compile Include="Grid\Updating\ColumnUpdatingTimePickerOptionsWrapper.cs" />
     <Compile Include="Grid\Updating\RowEditDialogOptions.cs" />
     <Compile Include="Grid\Updating\RowEditDialogOptionsWrapper.cs" />
     <Compile Include="Grid\Updating\UpdatingLocale.cs" />

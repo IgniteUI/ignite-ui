@@ -228,7 +228,9 @@ namespace Infragistics.Web.Mvc
             {
                 if (key.StartsWith(this.SummaryExprUrlKey + "("))
                 {
-                    columnKey = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "");
+	                string columnDescription = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "");
+	                int colonIndex = columnDescription.IndexOf(":", StringComparison.Ordinal);
+	                columnKey = colonIndex > -1 ? columnDescription.Substring(0, colonIndex) : columnDescription;
 
                     GridColumn col = null;
 
@@ -349,7 +351,7 @@ namespace Infragistics.Web.Mvc
 							this.CalculateSummary(gridDataSource, "avg", columnKey, dataType);
 							this.CalculateSummary(gridDataSource, "sum", columnKey, dataType);
 						}
-						else if (dataType == "date")
+						else if (dataType == "date" || dataType == "time")
 						{
 							this.CalculateSummary(gridDataSource, "max", columnKey, dataType);
 							this.CalculateSummary(gridDataSource, "min", columnKey, dataType);
@@ -426,13 +428,13 @@ namespace Infragistics.Web.Mvc
 			// M.H. 31 Oct 2012 Fix for bug #124080
 			try
 			{
-				summaryVal = SummaryUtils.Calculate(gridDataSource, summaryFunction, columnKey);
+				summaryVal = SummaryUtils.Calculate(gridDataSource, summaryFunction, columnKey, dataType);
 			}
 			catch (Exception) {
 				summaryVal = null;
 			}
             // M.H. 10 Jan 2014 Fix for bug #160204: Remote Summaries display dates which differ from the ones displayed in the grid
-            if (summaryVal != null && dataType == "date" &&
+            if (summaryVal != null && (dataType == "date" || dataType == "time") &&
                     (summaryFunction == "max" || summaryFunction == "min"))
             {
                 // M.H. 10 Jan 2014 Fix for bug #160204: Remote Summaries display dates which differ from the ones displayed in the grid

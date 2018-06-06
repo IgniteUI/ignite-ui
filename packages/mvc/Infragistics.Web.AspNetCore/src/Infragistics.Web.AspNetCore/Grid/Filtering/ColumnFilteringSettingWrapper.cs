@@ -12,25 +12,8 @@ namespace Infragistics.Web.Mvc
     /// class used to wrap the ColumnFilteringSetting, so that methods with the same names as props can be exposed
     /// and we can configure the MVC igGrid via Lambda expressions in the View
     /// </summary>
-    public class ColumnFilteringSettingWrapper
+    public class ColumnFilteringSettingWrapper : ColumnEditingSettingWrapperBase<ColumnFilteringSetting, ColumnFilteringSettingWrapper>
     {
-        #region Members
-        private ColumnFilteringSetting f = new ColumnFilteringSetting();
-        #endregion
-
-        #region Setting
-        /// <summary>
-        /// returns the wrapped ColumnFilteringSetting object
-        /// </summary>
-        public ColumnFilteringSetting Setting
-        {
-            get
-            {
-                return f;
-            }
-        }
-        #endregion
-
         #region Chained methods
         /// <summary>
         /// ColumnFilteringSetting.AllowFiltering
@@ -39,9 +22,10 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public ColumnFilteringSettingWrapper AllowFiltering(bool allow)
         {
-            this.f.AllowFiltering = allow;
+            this.s.AllowFiltering = allow;
             return this;
         }
+
         /// <summary>
         /// see ColumnFilteringSetting.FilterCondition
         /// </summary>
@@ -49,9 +33,10 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public ColumnFilteringSettingWrapper FilterCondition(string condition)
         {
-            this.f.FilterCondition = condition;
+            this.s.FilterCondition = condition;
             return this;
         }
+
         /// <summary>
         /// Set list of default filtering expressions which should be applied on initialization
         /// </summary>
@@ -59,7 +44,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public ColumnFilteringSettingWrapper DefaultExpressions(List<DefaultFilterExpression> defaultExpressions)
         {
-            this.f.DefaultExpressions = defaultExpressions;
+            this.s.DefaultExpressions = defaultExpressions;
             return this;
         }
 
@@ -72,7 +57,7 @@ namespace Infragistics.Web.Mvc
         {
             var b = new DefaultFilterExpressionBuilder<DefaultFilterExpression>();
             builder(b);
-            this.f.DefaultExpressions = b.Expressions;
+            this.s.DefaultExpressions = b.Expressions;
             return this;
         }
 
@@ -83,7 +68,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public ColumnFilteringSettingWrapper ConditionList(List<string> conditions)
         {
-            this.f.ConditionList = conditions;
+            this.s.ConditionList = conditions;
             return this;
         }
 
@@ -96,7 +81,7 @@ namespace Infragistics.Web.Mvc
         {
             var c = new FilteringCustomConditionsWrapper();
             cond(c);
-            this.f.CustomConditions = c.CustomConditions;
+            this.s.CustomConditions = c.CustomConditions;
             return this;
         }
         /// <summary>
@@ -106,18 +91,78 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public ColumnFilteringSettingWrapper ColumnIndex(int index)
         {
-            this.f.ColumnIndex = index;
+            this.s.ColumnIndex = index;
             return this;
         }
-        /// <summary>
-        /// see ColumnFilteringSetting.ColumnKey
+
+		/// <summary>
+        /// <see cref="ColumnEditingSettingBase.TextEditorOptions"/>
         /// </summary>
-        /// <param name="key"></param>
+        /// <param name="wrapperAction"></param>
         /// <returns></returns>
-        public ColumnFilteringSettingWrapper ColumnKey(string key)
+        public ColumnFilteringSettingWrapper TextEditorOptions(Action<ColumnFilteringTextEditorOptionsWrapper> wrapperAction)
         {
-            this.f.ColumnKey = key;
-            return this;
+            return this.ExecuteWrapperAction(wrapperAction, this.s.TextEditorOptions);
+        }
+
+        /// <summary>
+        /// <see cref="ColumnEditingSettingBase.MaskEditorOptions"/>
+        /// </summary>
+        /// <param name="wrapperAction"></param>
+        /// <returns></returns>
+        public ColumnFilteringSettingWrapper MaskEditorOptions(Action<ColumnFilteringMaskEditorOptionsWrapper> wrapperAction)
+        {
+            return this.ExecuteWrapperAction(wrapperAction, this.s.MaskEditorOptions);
+        }
+
+        /// <summary>
+        /// <see cref="ColumnEditingSettingBase.DateEditorOptions"/>
+        /// </summary>
+        /// <param name="wrapperAction"></param>
+        /// <returns></returns>
+        public ColumnFilteringSettingWrapper DateEditorOptions(Action<ColumnFilteringDateEditorOptionsWrapper> wrapperAction)
+        {
+            return this.ExecuteWrapperAction(wrapperAction, this.s.DateEditorOptions);
+        }
+
+        /// <summary>
+        /// <see cref="ColumnEditingSettingBase.TimePickerOptions"/>
+        /// </summary>
+        /// <param name="wrapperAction"></param>
+        /// <returns></returns>
+        public ColumnFilteringSettingWrapper TimePickerOptions(Action<ColumnFilteringTimePickerOptionsWrapper> wrapperAction)
+        {
+            return this.ExecuteWrapperAction(wrapperAction, this.s.TimePickerOptions);
+        }
+
+        /// <summary>
+        /// <see cref="ColumnEditingSettingBase.NumericEditorOptions"/>
+        /// </summary>
+        /// <param name="wrapperAction"></param>
+        /// <returns></returns>
+        public ColumnFilteringSettingWrapper NumericEditorOptions(Action<ColumnFilteringNumericEditorOptionsWrapper> wrapperAction)
+        {
+            return this.ExecuteWrapperAction(wrapperAction, this.s.NumericEditorOptions);
+        }
+
+        /// <summary>
+        /// <see cref="ColumnEditingSettingBase.CheckBoxEditorOptions"/>
+        /// </summary>
+        /// <param name="wrapperAction"></param>
+        /// <returns></returns>
+        public ColumnFilteringSettingWrapper CheckBoxEditorOptions(Action<ColumnFilteringCheckBoxEditorOptionsWrapper> wrapperAction)
+        {
+            return this.ExecuteWrapperAction(wrapperAction, this.s.CheckBoxEditorOptions);
+        }
+
+        /// <summary>
+        /// <see cref="ColumnEditingSettingBase.ComboEditorOptions"/>
+        /// </summary>
+        /// <param name="wrapperAction"></param>
+        /// <returns></returns>
+        public ColumnFilteringSettingWrapper ComboEditorOptions(Action<ColumnFilteringComboEditorOptionsWrapper> wrapperAction)
+        {
+            return this.ExecuteWrapperAction(wrapperAction, this.s.ComboEditorOptions);
         }
         #endregion
 

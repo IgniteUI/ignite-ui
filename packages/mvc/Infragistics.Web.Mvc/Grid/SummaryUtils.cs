@@ -113,9 +113,10 @@ namespace Infragistics.Web.Mvc
         /// Calculate Max for the specified column and type
         /// </summary>
         /// <param name="col"></param>
-        /// <param name="t"></param>
+        /// <param name="t">The data type of the source data.</param>
+        /// <param name="dataType">The data type which comes from the client.</param>
         /// <returns></returns>
-        private static object Max(IQueryable col, Type t)
+        private static object Max(IQueryable col, Type t, string dataType)
         {
             object ret = 0;
 
@@ -145,19 +146,29 @@ namespace Infragistics.Web.Mvc
             }
             else if (t == typeof(DateTime) || t == typeof(DateTime?))
             {
-                ret = col.Cast<DateTime?>().Max();
+	            IQueryable<DateTime?> cols = col.Cast<DateTime?>();
+	            if (dataType == "time" && cols.Any())
+	            {
+					TimeSpan maxTime = cols.Max(c => c.Value.TimeOfDay);
+					ret = cols.First(c => c.Value.TimeOfDay == maxTime);
+				}
+				else
+	            {
+	                ret = col.Cast<DateTime?>().Max();
+	            }
             }
 
             return ret;
         }
 
-        /// <summary>
-        /// Calculate Min for the specified column and type
-        /// </summary>
-        /// <param name="col"></param>
-        /// <param name="t"></param>
-        /// <returns></returns>
-        private static object Min(IQueryable col, Type t)
+	    /// <summary>
+	    /// Calculate Min for the specified column and type
+	    /// </summary>
+	    /// <param name="col"></param>
+	    /// <param name="t">The data type of the source data.</param>
+	    /// <param name="dataType">The data type which comes from the client.</param>
+	    /// <returns></returns>
+	    private static object Min(IQueryable col, Type t, string dataType)
         {
             object ret = 0;
 
@@ -185,34 +196,46 @@ namespace Infragistics.Web.Mvc
             {
                 ret = col.Cast<decimal?>().Min();
             }
-            else if (t == typeof(DateTime) || t == typeof(DateTime?)) {
-                ret = col.Cast<DateTime?>().Min();
+            else if (t == typeof(DateTime) || t == typeof(DateTime?))
+            {
+	            IQueryable<DateTime?> cols = col.Cast<DateTime?>();
+	            if (dataType == "time" && cols.Any())
+	            {
+		            TimeSpan minTime = cols.Min(c => c.Value.TimeOfDay);
+		            ret = cols.First(c => c.Value.TimeOfDay == minTime);
+	            }
+	            else
+	            {
+		            ret = cols.Min();
+	            }
             }
 
             return ret;
         }
 
-        /// <summary>
-        /// calculates a summary on a data source using LINQ
-        /// </summary>
-        /// <param name="ds"></param>
-        /// <param name="func"></param>
-        /// <param name="key"></param>
-        /// <returns></returns>
-        public static object Calculate(IQueryable ds, SummaryFunction? func, string key)
+	    /// <summary>
+	    /// calculates a summary on a data source using LINQ
+	    /// </summary>
+	    /// <param name="ds"></param>
+	    /// <param name="func"></param>
+	    /// <param name="key"></param>
+	    /// <param name="dataType"></param>
+	    /// <returns></returns>
+	    public static object Calculate(IQueryable ds, SummaryFunction? func, string key, string dataType)
         {
             SummaryFunction funcVal = func == null ? SummaryFunction.Count : func.Value;
-            return SummaryUtils.Calculate(ds, funcVal.ToString().ToLower(), key);
+            return SummaryUtils.Calculate(ds, funcVal.ToString().ToLower(), key, dataType);
         }
 
-        /// <summary>
-        /// calculates a summary on a data source using LINQ
-        /// </summary>
-        /// <param name="ds"></param>
-        /// <param name="func"></param>
-        /// <param name="key"></param>
-        /// <returns></returns>
-        public static object Calculate(IQueryable ds, string func, string key)
+	    /// <summary>
+	    /// calculates a summary on a data source using LINQ
+	    /// </summary>
+	    /// <param name="ds"></param>
+	    /// <param name="func"></param>
+	    /// <param name="key"></param>
+	    /// <param name="dataType"></param>
+	    /// <returns></returns>
+	    public static object Calculate(IQueryable ds, string func, string key, string dataType)
         {
             object ret = 0;
 
@@ -241,7 +264,7 @@ namespace Infragistics.Web.Mvc
                         if (SummaryUtils.IsPrimitiveNullableDecimal(t) 
                             || t == typeof(DateTime) || t == typeof(DateTime?))
                         {
-                            ret = SummaryUtils.Min(col, t);
+                            ret = SummaryUtils.Min(col, t, dataType);
                         }
                         break;
                     }
@@ -261,7 +284,7 @@ namespace Infragistics.Web.Mvc
                         if (SummaryUtils.IsPrimitiveNullableDecimal(t)
                             || t == typeof(DateTime) || t == typeof(DateTime?))
                         {
-                            ret = SummaryUtils.Max(col, t);
+                            ret = SummaryUtils.Max(col, t, dataType);
                         }
                         break;
                     }

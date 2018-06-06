@@ -137,7 +137,11 @@ namespace Infragistics.Web.Mvc
 		/// <summary>
 		/// The igRating is used
 		/// </summary>
-		Rating = 11
+		Rating = 11,
+		/// <summary>
+		/// The igTimePicker is used
+		/// </summary>
+		TimePicker = 12
 	}
 	#endregion
 
@@ -644,7 +648,11 @@ namespace Infragistics.Web.Mvc
         After,
         ThisYear,
         LastYear,
-        NextYear
+        NextYear,
+	    At,
+	    NotAt,
+	    AtOrBefore,
+	    AtOrAfter
     }
     #endregion
 
