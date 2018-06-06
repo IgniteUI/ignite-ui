@@ -253,12 +253,12 @@
     <value>終了していない文字列リテラルがあります。</value>
   </data>
   <data name="LINQ_Expressions_Not_Supported_For_DataTable_Or_DataSet" xml:space="preserve">
-    <value>LINQ expressions used internally by the Filtering, Sorting, and Grouping features don’t work with DataTables or DataSets. As a result when the DataSource Type is DataTable or DataSet the Filtering, GroupBy and Sorting features can be only Local Type and setting initially grouped columns via the GroupBy ColumnSettings option is not supported (even when the Type is Local, since the data is pre-sorted by the MVC wrapper).</value>
+    <value>フィルタリング、並べ替え、グループ化の各機能で内部使用される LINQ 式は、DataTables や DataSets では使用できません。そのため DataSource 型が DataTable または DataSet の場合、フィルタリング、グループ化、および並べ替え機能の型は Local のみ設定可能で、GroupBy の ColumnSettings オプションで初期時にグループ化された列設定は、Type が Local の場合もデータが MVC ラッパーで並べ替えられるためサポートされません。</value>
   </data>
   <data name="GridGroupBy_Not_Supported_RemotePaging_With_PagingMode_AllRecords" xml:space="preserve">
     <value>PagingMode set to GroupByPagingMode.AllRecords is not supported when GroupBy is remote</value>
   </data>
   <data name="TimeColumn_ButDateFilterConditionInvalid" xml:space="preserve">
-    <value>You have specified an invalid Filtering condition on a time column.</value>
+    <value>時間列で無効なフィルタリング条件を指定しました。</value>
   </data>
 </root>
