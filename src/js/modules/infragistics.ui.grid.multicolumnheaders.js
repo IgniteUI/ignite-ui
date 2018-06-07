@@ -507,7 +507,9 @@
 			var self = this, i,
 				column, isExpanded, th,
 				headerRows = self.grid.headersTable().find("thead > tr"),
-				groupColumnsLength, noCancel, totalMchWidth = 0, isFixedHeader = false;;
+				groupColumnsLength, noCancel, totalMchWidth = 0, isFixedHeader = false,
+				cw = this.grid.container().width(),
+				fixing = this.grid.element.data("igGridColumnFixing");
 
 			column = self.grid._getMultiHeaderColumnById(groupKey);
 
@@ -529,8 +531,9 @@
 					totalMchWidth += parseInt(column.group[ i ].width, 10);
 				}
 				if (isFixedHeader) {
-					if (totalMchWidth > this.grid.container().width()) {
-						return;
+
+					if (totalMchWidth > cw - fixing.options.minimalVisibleAreaWidth) {
+						throw new Error(this._getLocaleValue("cannotExpandMultiColumnHeader"));
 					}
 				}
 			}
