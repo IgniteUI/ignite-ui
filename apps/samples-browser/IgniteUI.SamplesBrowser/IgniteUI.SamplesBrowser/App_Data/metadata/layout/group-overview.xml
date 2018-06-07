@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+		<Title>Layouts - jQuery / HTML5 Layout widgets – Ignite UI</Title>
+    <Description>
+      <![CDATA[
+      <link href="css/FeatureGroupPages.css" rel="stylesheet">
+      <div class="FeaturesGroup">
+        <div class="hero-section" style="background: url(images/marketing/Features-pages/FeaturePage_Header_Background.jpg) no-repeat scroll top !important; height:500px;">
+          <div class="hero-image foreground-image" style="background: url(images/marketing/Features-pages/layout/FeaturePage_Header_Foreground_Layout.png) no-repeat scroll 65px bottom; height:500px;">
+	          <div class="hero-section-inner-wrap container">
+	            <div class="hero-section-inner">
+		            <h1 class="heroImageTitle"><span class="bold">IgniteUI</span> jQuery and ASP.NET MVC Controls</h1>
+                <a class="be-button orange-bg white-text be-button-mobile" href="https://www.igniteui.com/download">Download</a>
+	            </div>
+	          </div>
+          </div>
+        </div>
+	      <div class="be-section gray-background">
+	        <div class="container">
+		        <h2 class="text-transform-uppercase orange-text group-title bold">Layout</h2>
+		        <div class="largeTitle">Overview</div>
+		        <div class="largeDesc">
+              <p class="padding-top-bottom-20">Multi-device, responsive layouts are expected in modern web applications today. Our suite of layout components helps you perfect your web layout be it 
+              a split screen, block grids, flow layout, basic grid, tiles or anything your imagination would come up.</p>
+              <a href="~/layout-manager/overview" class="orange-text align-center">Check out the samples</a>
+            </div>
+            <img src="images/marketing/Features-pages/layout/Layout_Overview.png" />
+          </div>
+	    </div>
+      <div class="be-section" style="background: #ededed url(images/marketing/Features-pages/layout/Layout_ResponsiveFluid_Background.jpg) no-repeat scroll center !important;">
+            <div class="container">
+                <div  class="mdTitle">Build <span class="orange-text bold">Responsive and Fluid</span> web designs</div>
+                <div class="medDesc">Today’s business needs call for Responsive and Fluid web designs. Our Layout Manager supports them out of the box with our suite of layouts – grid, flow, border, column and vertical.</div>
+                <img src="images/marketing/Features-pages/layout/Layout_ResponsiveFluid_Foreground.png" />
+            </div>
+        </div>
+        <div class="be-section white-background">
+          <div class="container">
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">Tile layout</div>
+              <div class="medDesc">Tile any widgets using a responsive, interactive grid layout with our Tile Manager.</div>
+              <img src="images/marketing/Features-pages/layout/Layout_TileManager.jpg" />
+            </div>
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">Split layout</div>
+              <div class="medDesc">Rich layouts are interactive, just like Microsoft Outlook’s one. Split your layout to provide independent functional panes, let your users expand, collapse or resize them.</div>
+              <img src="images/marketing/Features-pages/layout/Layout_SplitLayout.jpg" />
+            </div>
+          </div>
+        </div>
+    </div>
+    ]]>
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+		<Title>レイアウト - jQuery / HTML5 レイアウト コントロール – Ignite UI</Title>
+    <Description>
+      <![CDATA[
+<link href="css/FeatureGroupPages.css" rel="stylesheet">
+      <div class="FeaturesGroup">
+        <div class="hero-section" style="background: url(images/marketing/Features-pages/FeaturePage_Header_Background.jpg) no-repeat scroll top !important; height:500px;">
+          <div class="hero-image foreground-image" style="background: url(images/marketing/Features-pages/layout/FeaturePage_Header_Foreground_Layout.png) no-repeat scroll 65px bottom; height:500px;">
+	          <div class="hero-section-inner-wrap container">
+	            <div class="hero-section-inner">
+		            <h1 class="heroImageTitle"><span class="bold">Ignite UI</span> jQuery および ASP.NET MVC コントロール</h1>
+                <a class="be-button orange-bg white-text be-button-mobile" href="https://jp.igniteui.com/download">ダウンロード</a>
+	            </div>
+	          </div>
+          </div>
+        </div>
+	      <div class="be-section gray-background">
+	        <div class="container">
+		        <h2 class="text-transform-uppercase orange-text group-title bold">レイアウト</h2>
+		        <div class="largeTitle">概要</div>
+		        <div class="largeDesc">
+            <p class="padding-top-bottom-20">マルチ デバイス サポートやレスポンシブ レイアウトは、最新のウェブ アプリケーションの標準機能です。レイアウト コンポーネントは、ウェブ レイアウトの画面分割表示、ブロック グリッド、フロー レイアウト、ベーシック グリッド、タイルなど、便利な機能が揃っています。</p></div>
+		        <img src="images/marketing/Features-pages/layout/Layout_Overview.png" />
+          </div>
+	    </div>
+      <div class="be-section" style="background: #ededed url(images/marketing/Features-pages/layout/Layout_ResponsiveFluid_Background.jpg) no-repeat scroll center !important;">
+            <div class="container">
+                <div  class="mdTitle">レスポンシブで流れるようなウェブ アプリの作成</div>
+                <div class="medDesc">グリッド、フロー、境界線、列、垂直レイアウトなどが含まれるレイアウト マネージャーが含まれます。</div>
+                <img src="images/marketing/Features-pages/layout/Layout_ResponsiveFluid_Foreground.png" />
+            </div>
+        </div>
+        <div class="be-section white-background">
+          <div class="container">
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">タイルのレイアウト</div>
+              <div class="medDesc">タイル マネージャーは、ウィジェットをレスポンシブにタイル表示できます。</div>
+              <img src="images/marketing/Features-pages/layout/Layout_TileManager.jpg" />
+            </div>
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">分割レイアウト</div>
+              <div class="medDesc">Microsoft Outlook のようなインタラクティブなレイアウトを作成できます。レイアウトを分割し、展開、縮小、サイズ変更が可能な独立した機能ペインを作成できます。</div>
+              <img src="images/marketing/Features-pages/layout/Layout_SplitLayout.jpg" />
+            </div>
+          </div>
+        </div>
+    </div>
+    ]]>
+    </Description>
+  </LocalizedContent>
+</Sample>

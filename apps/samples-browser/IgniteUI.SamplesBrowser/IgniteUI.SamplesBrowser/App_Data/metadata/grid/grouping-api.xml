@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Grouping API</Title>
+    <Description>
+      This sample demonstrates how to use some of the API methods of the igGridGroupBy widget. 
+      Use the buttons and combos above the grid to group by different columns, expand and collapse different/all groups.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Column Grouping Overview (igGrid)" TopicName="iggrid-groupby-overview"/>
+      <HelpTopic Title="Enabling Column Grouping (igGrid)" TopicName="iggrid-enabling-groupby"/>
+      <HelpTopic Title="Group By Dialog Overview (igGrid)" TopicName="iggrid-group-by-dialog-overview"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>グループ化 API</Title>
+    <Description>
+      このサンプルでは、igGridGroupBy ウィジェットの API メソッドを使用する方法を紹介します。
+      グリッドの上にあるボタンおよびコンボを使用して列をグループ化し、グループを展開/縮小します。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="列のグループ化の概要 (igGrid)" TopicName="iggrid-groupby-overview"/>
+      <HelpTopic Title="列のグループ化の有効化 (igGrid)" TopicName="iggrid-enabling-groupby"/>
+      <HelpTopic Title="グループ化ダイアログの概要 (igGrid)" TopicName="iggrid-group-by-dialog-overview"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Grouping</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridGroupBy" LinkUrl="ui.iggridgroupby" />
+  </ApiLinks>
+</Sample>
+

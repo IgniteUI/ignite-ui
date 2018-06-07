@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Grouping Customization</Title>
+    <Description>
+        This sample demonstrates how to customize the grouping functionality of the igGrid group by feature.
+        A custom group comparer function groups the "Product Name" column by the first letter of the product.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Column Grouping Overview (igGrid)" TopicName="iggrid-groupby-overview"/>
+      <HelpTopic Title="Enabling Column Grouping (igGrid)" TopicName="iggrid-enabling-groupby"/>
+      <HelpTopic Title="Group By Dialog Overview (igGrid)" TopicName="iggrid-group-by-dialog-overview"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>グループ化のカスタマイズ</Title>
+    <Description>
+      このサンプルでは、igGrid のグループ化機能のグループ化をカスタマイズする方法を紹介します。
+      カスタム グループの比較関数は、「製品名」列を製品の最初の文字によってグループ化します。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igGrid GroupBy の概要" TopicName="iggrid-groupby-overview"/>
+      <HelpTopic Title="GroupBy を有効にする igGrid" TopicName="iggrid-enabling-groupby"/>
+      <HelpTopic Title="Group By ダイアログの概要" TopicName="iggrid-group-by-dialog-overview"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Grouping</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridGroupBy" LinkUrl="ui.iggridgroupby" />
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Responsive Web Design Mode</Title>
+    <Description>
+        This sample demonstrates the Responsive Web Design (RWD) Mode feature of the igGrid control.
+        Responsive Web Design mode allows you to support multiple screen sizes and form factors with single code base and design.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Responsive Web Design (RWD) Mode Overview (igGrid)" TopicName="iggrid-responsive-web-design-mode-overview"/>
+      <HelpTopic Title="Enabling Responsive Web Design (RWD) Mode (igGrid)" TopicName="iggrid-enabling-responsive-web-design-mode"/>
+      <HelpTopic Title="Configuring Responsive Web Design (RWD) Mode Overview (igGrid)" TopicName="iggrid-configuring-responsive-web-design-mode-overview"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>レスポンス Web デザイン モード</Title>
+    <Description>
+      このサンプルでは、igGrid コントロールのレスポンシブ Web デザイン (RWD) モード機能を紹介します。
+      レスポンス Web デザイン モードにより、複数の画面サイズおよびフォーム要素を単一のコード ベースおよび設計でサポートできます。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="レスポンス Web デザイン (RWD) モードの概要 (igGrid)" TopicName="iggrid-responsive-web-design-mode-overview"/>
+      <HelpTopic Title="レスポンス Web デザイン (RWD) モード構成を有効にする (igGrid)" TopicName="iggrid-enabling-responsive-web-design-mode"/>
+      <HelpTopic Title="レスポンス Web デザイン (RWD) モード構成の概要 (igGrid)" TopicName="iggrid-configuring-responsive-web-design-mode-overview"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Responsive Web Design</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridResponsive" LinkUrl="ui.iggridresponsive" />
+  </ApiLinks>
+</Sample>
+

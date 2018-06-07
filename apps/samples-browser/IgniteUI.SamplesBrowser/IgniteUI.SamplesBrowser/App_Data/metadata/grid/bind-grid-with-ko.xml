@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>KnockoutJS Configuration</Title>
+    <Description>
+      <![CDATA[
+        <b>Note: </b>The Knockout extensions do not work with the ASP.NET MVC Helpers.<br/>
+      This sample demonstrates support of knockout.js bindings with the igGrid widget. In this implementation, the selected row of the grid is bound using a standard two-way binding.
+     ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Configuring Knockout Support (igGrid)" TopicName="iggrid-configuring-knockout-support"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>KnockoutJS の構成</Title>
+    <Description>
+    <![CDATA[
+     <b>注: </b>Knockout 拡張機能は ASP.NET MVC ヘルパーとは動作しません。<br/>
+      このサンプルでは、igGrid ウィジェットの knockout.js バインディングのサポートを紹介します。この実装では、グリッドの選択された行は標準の TwoWay バインディングによってバインドされます。
+     ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Knockout サポートの構成 (igGrid)" TopicName="iggrid-configuring-knockout-support"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridUpdating" LinkUrl="ui.iggridupdating" />
+    <ApiLink Text="columns[i].key" LinkUrl="ui.iggrid#options:columns.key" />    
+  </ApiLinks>
+  <Tags>Data Binding,Knockout,Editing</Tags>
+</Sample>
