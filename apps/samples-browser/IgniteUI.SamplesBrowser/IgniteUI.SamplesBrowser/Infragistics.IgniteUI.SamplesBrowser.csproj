@@ -294,25 +294,58 @@
     <Content Include="AngularSamples\video-player\basic-usage.ts.html" />
     <Content Include="AngularSamples\zoombar\financial-chart.html" />
     <Content Include="AngularSamples\zoombar\financial-chart.ts.html" />
+    <Content Include="App_Data\metadata\application-samples.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\barcode\basic-configuration.xml" />
+    <Content Include="App_Data\metadata\barcode\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\barcode\configuring-colors.xml" />
+    <Content Include="App_Data\metadata\barcode\configuring-the-qr-code-specific-settings.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\barcode\mvc-initialization.xml" />
+    <Content Include="App_Data\metadata\barcode\overview.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\barcode\qr-barcode-dimensions.xml" />
+    <Content Include="App_Data\metadata\barcode\typescript.xml" />
+    <Content Include="App_Data\metadata\bullet-graph\animated-transitions.xml" />
+    <Content Include="App_Data\metadata\bullet-graph\basic-configuration.xml" />
+    <Content Include="App_Data\metadata\bullet-graph\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\bullet-graph\grid-integration.xml" />
+    <Content Include="App_Data\metadata\bullet-graph\mvc-initialization.xml" />
+    <Content Include="App_Data\metadata\bullet-graph\overview.xml" />
+    <Content Include="App_Data\metadata\bullet-graph\performance-bar-settings.xml" />
+    <Content Include="App_Data\metadata\bullet-graph\range-settings.xml" />
+    <Content Include="App_Data\metadata\bullet-graph\scale-labeling-settings.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\bullet-graph\tick-marks-settings.xml" />
+    <Content Include="App_Data\metadata\bullet-graph\tooltip-settings.xml" />
     <Content Include="App_Data\metadata\bullet-graph\typescript.xml" />
-    <Content Include="App_Data\metadata\business-charts\sparkline.xml" />
-    <Content Include="App_Data\metadata\business-charts\scatter.xml" />
-    <Content Include="App_Data\metadata\business-charts\point.xml" />
-    <Content Include="App_Data\metadata\business-charts\pie.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\business-charts\line.xml" />
-    <Content Include="App_Data\metadata\business-charts\funnel.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\business-charts\financial.xml" />
-    <Content Include="App_Data\metadata\business-charts\doughnut.xml" />
-    <Content Include="App_Data\metadata\business-charts\column.xml" />
-    <Content Include="App_Data\metadata\business-charts\bubble.xml" />
+    <Content Include="App_Data\metadata\bullet-graph\vertical-orientation.xml" />
     <Content Include="App_Data\metadata\business-charts\bar.xml" />
+    <Content Include="App_Data\metadata\business-charts\bubble.xml" />
+    <Content Include="App_Data\metadata\business-charts\column.xml" />
     <Content Include="App_Data\metadata\business-charts\component.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\business-charts\doughnut.xml" />
+    <Content Include="App_Data\metadata\business-charts\financial.xml" />
+    <Content Include="App_Data\metadata\business-charts\funnel.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\business-charts\line.xml" />
+    <Content Include="App_Data\metadata\business-charts\pie.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\business-charts\point.xml" />
+    <Content Include="App_Data\metadata\business-charts\scatter.xml" />
+    <Content Include="App_Data\metadata\business-charts\sparkline.xml" />
     <Content Include="App_Data\metadata\category-chart\aspnet-mvc-helper.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -323,232 +356,645 @@
     <Content Include="App_Data\metadata\category-chart\axis-tickmarks.xml" />
     <Content Include="App_Data\metadata\category-chart\axis-titles.xml" />
     <Content Include="App_Data\metadata\category-chart\chart-types.xml" />
-    <Content Include="App_Data\metadata\category-chart\marker-types.xml" />
-    <Content Include="App_Data\metadata\category-chart\overview.xml" />
     <Content Include="App_Data\metadata\category-chart\component.xml">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\category-chart\databinding.xml" />
+    <Content Include="App_Data\metadata\category-chart\marker-types.xml" />
+    <Content Include="App_Data\metadata\category-chart\overview.xml" />
     <Content Include="App_Data\metadata\category-chart\titles.xml" />
     <Content Include="App_Data\metadata\category-chart\tooltips.xml" />
+    <Content Include="App_Data\metadata\combo\angular.xml" />
+    <Content Include="App_Data\metadata\combo\aspnet-mvc-helper.xml" />
+    <Content Include="App_Data\metadata\combo\bind-combo-with-ko.xml" />
+    <Content Include="App_Data\metadata\combo\cascading-combos.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\combo\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\combo\editing.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\combo\filtering.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\combo\grid-with-combo-editor.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\combo\grouping.xml" />
+    <Content Include="App_Data\metadata\combo\html-binding.xml" />
+    <Content Include="App_Data\metadata\combo\json-binding.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\combo\keyboard-navigation.xml" />
+    <Content Include="App_Data\metadata\combo\load-on-demand.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\combo\overview.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\combo\selection-and-checkboxes.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\combo\templates.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\combo\typescript.xml" />
+    <Content Include="App_Data\metadata\combo\virtualization.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\combo\xml-binding.xml" />
+    <Content Include="App_Data\metadata\data-chart\angular.xml" />
+    <Content Include="App_Data\metadata\data-chart\aspnet-mvc-helper.xml" />
+    <Content Include="App_Data\metadata\data-chart\axis-title.xml" />
+    <Content Include="App_Data\metadata\data-chart\bar-and-column-series.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\data-chart\bind-data-chart-with-ko.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\data-chart\binding-high-volume-data.xml" />
+    <Content Include="App_Data\metadata\data-chart\binding-real-time-data.xml" />
+    <Content Include="App_Data\metadata\data-chart\category-highlight-layer.xml" />
+    <Content Include="App_Data\metadata\data-chart\category-item-highlight-layer.xml" />
+    <Content Include="App_Data\metadata\data-chart\category-series.xml" />
+    <Content Include="App_Data\metadata\data-chart\category-tooltip-layer.xml" />
+    <Content Include="App_Data\metadata\data-chart\category-xaxis-intervals.xml" />
+    <Content Include="App_Data\metadata\data-chart\chart-elements.xml" />
+    <Content Include="App_Data\metadata\data-chart\chart-fill-gradients.xml" />
+    <Content Include="App_Data\metadata\data-chart\chart-navigation.xml" />
+    <Content Include="App_Data\metadata\data-chart\chart-title.xml" />
+    <Content Include="App_Data\metadata\data-chart\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\data-chart\composite-chart.xml" />
+    <Content Include="App_Data\metadata\data-chart\crosshair-layer.xml" />
+    <Content Include="App_Data\metadata\data-chart\custom-series-highlighting.xml" />
+    <Content Include="App_Data\metadata\data-chart\drop-shadows.xml" />
+    <Content Include="App_Data\metadata\data-chart\edit-chart-items-with-knockout.xml" />
     <Content Include="App_Data\metadata\data-chart\export-image.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\data-chart\financial-indicators.xml" />
+    <Content Include="App_Data\metadata\data-chart\financial-series.xml" />
+    <Content Include="App_Data\metadata\data-chart\item-tooltip-layer.xml" />
     <Content Include="App_Data\metadata\data-chart\json-binding.xml" />
+    <Content Include="App_Data\metadata\data-chart\motion-framework.xml" />
+    <Content Include="App_Data\metadata\data-chart\multiple-layers.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\data-chart\numeric-xaxis-intervals.xml" />
+    <Content Include="App_Data\metadata\data-chart\overview.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\data-chart\polar-series.xml" />
     <Content Include="App_Data\metadata\data-chart\polygon.xml" />
     <Content Include="App_Data\metadata\data-chart\polyline.xml" />
+    <Content Include="App_Data\metadata\data-chart\radial-series.xml" />
+    <Content Include="App_Data\metadata\data-chart\range-category-series.xml" />
+    <Content Include="App_Data\metadata\data-chart\scatter-series.xml" />
+    <Content Include="App_Data\metadata\data-chart\series-highlighting-financial.xml" />
+    <Content Include="App_Data\metadata\data-chart\series-highlighting.xml" />
+    <Content Include="App_Data\metadata\data-chart\series-tooltips.xml" />
+    <Content Include="App_Data\metadata\data-chart\stacked-series.xml" />
     <Content Include="App_Data\metadata\data-chart\time-x-axis.xml" />
+    <Content Include="App_Data\metadata\data-chart\transition-animation-financial.xml" />
+    <Content Include="App_Data\metadata\data-chart\transition-animation.xml" />
+    <Content Include="App_Data\metadata\data-chart\typescript.xml" />
+    <Content Include="App_Data\metadata\data-chart\xml-binding.xml" />
+    <Content Include="App_Data\metadata\data-grids\group-overview.xml" />
+    <Content Include="App_Data\metadata\data-source\component.xml" />
+    <Content Include="App_Data\metadata\data-source\html-binding.xml" />
+    <Content Include="App_Data\metadata\data-source\json-binding.xml" />
+    <Content Include="App_Data\metadata\data-source\mashup.xml" />
+    <Content Include="App_Data\metadata\data-source\odata.xml" />
+    <Content Include="App_Data\metadata\data-source\overview.xml" />
+    <Content Include="App_Data\metadata\data-source\typescript.xml" />
+    <Content Include="App_Data\metadata\data-source\xml-binding.xml" />
+    <Content Include="App_Data\metadata\data-visualization\group-overview.xml" />
+    <Content Include="App_Data\metadata\dialog-window\angular.xml" />
+    <Content Include="App_Data\metadata\dialog-window\api-and-events.xml" />
+    <Content Include="App_Data\metadata\dialog-window\aspnet-mvc-helper.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\dialog-window\basic-usage.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\dialog-window\component.xml" />
+    <Content Include="App_Data\metadata\dialog-window\icons.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\dialog-window\loading-external-page.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\dialog-window\modal-dialog.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\dialog-window\overview.xml" />
+    <Content Include="App_Data\metadata\dialog-window\typescript.xml" />
+    <Content Include="App_Data\metadata\doughnut-chart\bind-json.xml" />
+    <Content Include="App_Data\metadata\doughnut-chart\bind-to-collection.xml" />
+    <Content Include="App_Data\metadata\doughnut-chart\component.xml" />
+    <Content Include="App_Data\metadata\doughnut-chart\configure-legend.xml" />
+    <Content Include="App_Data\metadata\doughnut-chart\labels-tooltips.xml" />
+    <Content Include="App_Data\metadata\doughnut-chart\other-category.xml" />
+    <Content Include="App_Data\metadata\doughnut-chart\overview.xml" />
+    <Content Include="App_Data\metadata\doughnut-chart\typescript.xml" />
+    <Content Include="App_Data\metadata\editors-group\group-overview.xml" />
+    <Content Include="App_Data\metadata\editors\angular.xml" />
+    <Content Include="App_Data\metadata\editors\basic-usage.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\editors\bind-editors-with-ko.xml" />
+    <Content Include="App_Data\metadata\editors\checkbox-editor.xml" />
+    <Content Include="App_Data\metadata\editors\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\editors\credit.xml" />
+    <Content Include="App_Data\metadata\editors\currency-editor.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\editors\data-annotation-validation.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\editors\date-and-time-formats.xml" />
+    <Content Include="App_Data\metadata\editors\date-editor-mvc.xml" />
+    <Content Include="App_Data\metadata\editors\date-editor.xml" />
+    <Content Include="App_Data\metadata\editors\date-picker-new.xml" />
     <Content Include="App_Data\metadata\editors\date-picker-overview.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\editors\date-editor.xml" />
-    <Content Include="App_Data\metadata\doughnut-chart\typescript.xml" />
+    <Content Include="App_Data\metadata\editors\load-and-save-form-values.xml" />
+    <Content Include="App_Data\metadata\editors\localizing-editors.xml" />
     <Content Include="App_Data\metadata\editors\mask-editor-basic.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\editors\mask-editor-mvc.xml" />
     <Content Include="App_Data\metadata\editors\mask-editor.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\editors\checkbox-editor.xml" />
-    <Content Include="App_Data\metadata\editors\credit.xml" />
+    <Content Include="App_Data\metadata\editors\numeric-editor-mvc.xml" />
     <Content Include="App_Data\metadata\editors\numeric-editor.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\editors\overview.xml" />
     <Content Include="App_Data\metadata\editors\percent-editor.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\editors\text-editor-mvc.xml" />
     <Content Include="App_Data\metadata\editors\text-editor.xml">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\editors\time-picker.xml" />
+    <Content Include="App_Data\metadata\editors\typescript.xml" />
     <Content Include="App_Data\metadata\editors\with-igeditors.xml" />
     <Content Include="App_Data\metadata\file-upload\angular.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\file-upload\api-events.xml" />
+    <Content Include="App_Data\metadata\file-upload\aspnet-mvc-helper.xml" />
+    <Content Include="App_Data\metadata\file-upload\basic-usage.xml" />
+    <Content Include="App_Data\metadata\file-upload\component.xml" />
+    <Content Include="App_Data\metadata\file-upload\multiple-upload.xml" />
+    <Content Include="App_Data\metadata\file-upload\overview.xml" />
+    <Content Include="App_Data\metadata\file-upload\progress-information.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\file-upload\typescript.xml" />
+    <Content Include="App_Data\metadata\file-upload\upload-progress-manager.xml" />
     <Content Include="App_Data\metadata\financial-chart\axis-settings.xml" />
     <Content Include="App_Data\metadata\financial-chart\binding-to-data.xml" />
     <Content Include="App_Data\metadata\financial-chart\binding-to-live-data.xml" />
     <Content Include="App_Data\metadata\financial-chart\binding-to-multiple.xml" />
-    <Content Include="App_Data\metadata\financial-chart\legend.xml" />
     <Content Include="App_Data\metadata\financial-chart\chart-toolbar.xml" />
     <Content Include="App_Data\metadata\financial-chart\chart-type.xml" />
     <Content Include="App_Data\metadata\financial-chart\component.xml" />
     <Content Include="App_Data\metadata\financial-chart\indicator-type.xml" />
+    <Content Include="App_Data\metadata\financial-chart\legend.xml" />
     <Content Include="App_Data\metadata\financial-chart\trendlines.xml" />
     <Content Include="App_Data\metadata\financial-chart\volume-type.xml" />
+    <Content Include="App_Data\metadata\frameworks\group-overview.xml" />
+    <Content Include="App_Data\metadata\funnel-chart\bezier-curve-and-tooltips.xml" />
+    <Content Include="App_Data\metadata\funnel-chart\component.xml" />
+    <Content Include="App_Data\metadata\funnel-chart\funnel-chart.xml" />
+    <Content Include="App_Data\metadata\funnel-chart\overview.xml" />
+    <Content Include="App_Data\metadata\funnel-chart\server-binding.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\funnel-chart\slice-selection.xml" />
+    <Content Include="App_Data\metadata\funnel-chart\styling.xml" />
     <Content Include="App_Data\metadata\funnel-chart\typescript.xml" />
-    <Content Include="App_Data\metadata\grid\collapsible-column-groups.xml" />
-    <Content Include="App_Data\metadata\grid\column-management.xml" />
-    <Content Include="App_Data\metadata\grid\grid-performance.xml" />
+    <Content Include="App_Data\metadata\funnel-chart\xml-binding.xml" />
+    <Content Include="App_Data\metadata\getting-started.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\grid\advanced-filtering.xml" />
+    <Content Include="App_Data\metadata\grid\angular.xml" />
+    <Content Include="App_Data\metadata\grid\append-rows-on-demand.xml" />
+    <Content Include="App_Data\metadata\grid\aspnet-mvc-helper.xml" />
+    <Content Include="App_Data\metadata\grid\auto-generate-columns.xml" />
+    <Content Include="App_Data\metadata\grid\basic-editing.xml" />
+    <Content Include="App_Data\metadata\grid\bind-grid-with-ko.xml" />
+    <Content Include="App_Data\metadata\grid\bind-web-api.xml" />
     <Content Include="App_Data\metadata\grid\binding-real-time-data.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\grid\cell-merging.xml" />
+    <Content Include="App_Data\metadata\grid\checkbox-column.xml" />
+    <Content Include="App_Data\metadata\grid\client-validation.xml" />
+    <Content Include="App_Data\metadata\grid\collapsible-column-groups.xml" />
+    <Content Include="App_Data\metadata\grid\column-fixing.xml" />
+    <Content Include="App_Data\metadata\grid\column-format-function.xml" />
+    <Content Include="App_Data\metadata\grid\column-formats.xml" />
+    <Content Include="App_Data\metadata\grid\column-hiding.xml" />
+    <Content Include="App_Data\metadata\grid\column-management.xml" />
+    <Content Include="App_Data\metadata\grid\column-moving.xml" />
+    <Content Include="App_Data\metadata\grid\column-resizing.xml" />
+    <Content Include="App_Data\metadata\grid\column-template.xml" />
+    <Content Include="App_Data\metadata\grid\combo-editor.xml" />
+    <Content Include="App_Data\metadata\grid\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\grid\configure-text-alignment.xml" />
+    <Content Include="App_Data\metadata\grid\custom-conditions-filtering.xml" />
     <Content Include="App_Data\metadata\grid\custom-modal-dialog.xml" />
+    <Content Include="App_Data\metadata\grid\customize-updating.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\grid\datatable-binding.xml" />
+    <Content Include="App_Data\metadata\grid\editing-api-events.xml" />
+    <Content Include="App_Data\metadata\grid\export-basic-grid.xml" />
+    <Content Include="App_Data\metadata\grid\export-client-events.xml" />
+    <Content Include="App_Data\metadata\grid\export-feature-rich-grid.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\grid\export-grid-loading-indicator.xml" />
+    <Content Include="App_Data\metadata\grid\export-treegrid.xml" />
+    <Content Include="App_Data\metadata\grid\feature-chooser.xml" />
+    <Content Include="App_Data\metadata\grid\feature-persistence.xml" />
+    <Content Include="App_Data\metadata\grid\grid-api-events.xml" />
+    <Content Include="App_Data\metadata\grid\grid-layout.xml" />
+    <Content Include="App_Data\metadata\grid\grid-performance.xml" />
+    <Content Include="App_Data\metadata\grid\grouping-api.xml" />
+    <Content Include="App_Data\metadata\grid\grouping-customization.xml" />
+    <Content Include="App_Data\metadata\grid\grouping.xml" />
+    <Content Include="App_Data\metadata\grid\handling-complex-objects.xml" />
+    <Content Include="App_Data\metadata\grid\history.xml" />
+    <Content Include="App_Data\metadata\grid\html-binding.xml" />
+    <Content Include="App_Data\metadata\grid\json-binding.xml" />
+    <Content Include="App_Data\metadata\grid\jsrender-integration.xml" />
+    <Content Include="App_Data\metadata\grid\manual-remote-features-handling.xml" />
+    <Content Include="App_Data\metadata\grid\multi-column-headers.xml" />
     <Content Include="App_Data\metadata\grid\multi-row-layout-editing.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\grid\multi-row-layout.xml" />
     <Content Include="App_Data\metadata\grid\overview-sample.xml" />
-    <Content Include="App_Data\metadata\hierarchical-grid\selection-rowselectors.xml" />
-    <Content Include="App_Data\metadata\hierarchical-grid\unbound-column.xml" />
-    <Content Include="App_Data\metadata\html-editor\drag-and-drop-upload.xml">
+    <Content Include="App_Data\metadata\grid\overview.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\html-editor\highlight-code.xml" />
-    <Content Include="App_Data\metadata\javascript-excel-library\excel-conditional-formatting.xml" />
-    <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-filtering.xml" />
-    <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-sorting.xml" />
-    <Content Include="App_Data\metadata\javascript-excel-library\excel-import-data.xml" />
-    <Content Include="App_Data\metadata\layout-manager\grid-layout-custom-size.xml" />
-    <Content Include="App_Data\metadata\loader\categorychart-systemjs.xml">
+    <Content Include="App_Data\metadata\grid\paging.xml" />
+    <Content Include="App_Data\metadata\grid\paste-from-excel.xml" />
+    <Content Include="App_Data\metadata\grid\responsive-single-column-template.xml" />
+    <Content Include="App_Data\metadata\grid\responsive-vertical-rendering.xml" />
+    <Content Include="App_Data\metadata\grid\responsive-web-design-mode.xml" />
+    <Content Include="App_Data\metadata\grid\rest-editing.xml" />
+    <Content Include="App_Data\metadata\grid\row-edit-dialog.xml" />
+    <Content Include="App_Data\metadata\grid\row-selectors.xml" />
+    <Content Include="App_Data\metadata\grid\selection.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\loader\datachart-systemjs.xml">
+    <Content Include="App_Data\metadata\grid\simple-filtering.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\map\geo-proportional-symbol-series.xml" />
-    <Content Include="App_Data\metadata\moved-links.xml">
+    <Content Include="App_Data\metadata\grid\sorting-local.xml" />
+    <Content Include="App_Data\metadata\grid\sorting-remote.xml" />
+    <Content Include="App_Data\metadata\grid\summaries-custom.xml" />
+    <Content Include="App_Data\metadata\grid\summaries-remote.xml" />
+    <Content Include="App_Data\metadata\grid\summaries.xml" />
+    <Content Include="App_Data\metadata\grid\tooltips.xml" />
+    <Content Include="App_Data\metadata\grid\twitter-bootstrap.xml" />
+    <Content Include="App_Data\metadata\grid\typescript.xml" />
+    <Content Include="App_Data\metadata\grid\unbound-column.xml" />
+    <Content Include="App_Data\metadata\grid\virtualization-continuous.xml" />
+    <Content Include="App_Data\metadata\grid\virtualization-fixed.xml" />
+    <Content Include="App_Data\metadata\grid\windows-ui-theme.xml" />
+    <Content Include="App_Data\metadata\grid\xml-binding.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\pie-chart\slice-selection.xml">
+    <Content Include="App_Data\metadata\help-jqui-code-examples\component.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\polar-charts\polar-spline-area.xml" />
-    <Content Include="App_Data\metadata\polar-charts\polar-spline.xml" />
-    <Content Include="App_Data\metadata\polar-charts\polar-point.xml" />
-    <Content Include="App_Data\metadata\polar-charts\polar-line.xml" />
-    <Content Include="App_Data\metadata\polar-charts\polar-area.xml" />
-    <Content Include="App_Data\metadata\polar-charts\component.xml">
+    <Content Include="App_Data\metadata\help-jqui-code-examples\getting-started-grid-and-chart.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\radial-charts\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\radial-charts\radial-pie.xml" />
-    <Content Include="App_Data\metadata\radial-charts\radial-column.xml" />
-    <Content Include="App_Data\metadata\radial-charts\radial-line.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\radial-charts\radial-area.xml" />
-    <Content Include="App_Data\metadata\range-charts\range-column.xml" />
-    <Content Include="App_Data\metadata\range-charts\range-area.xml" />
-    <Content Include="App_Data\metadata\scheduler\recurrence.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\shape-charts\axis-intervals.xml" />
-    <Content Include="App_Data\metadata\shape-charts\axis-labels.xml" />
-    <Content Include="App_Data\metadata\shape-charts\axis-titles.xml" />
-    <Content Include="App_Data\metadata\shapechart\binding-break-even-data.xml" />
-    <Content Include="App_Data\metadata\shape-charts\binding-shapefile-multi.xml" />
-    <Content Include="App_Data\metadata\shape-charts\binding-shapefile-single.xml" />
-    <Content Include="App_Data\metadata\shape-charts\component.xml" />
-    <Content Include="App_Data\metadata\shape-charts\shape-chart-types.xml" />
-    <Content Include="App_Data\metadata\shape-charts\using-legend.xml" />
-    <Content Include="App_Data\metadata\shapechart\component.xml" />
-    <Content Include="App_Data\metadata\shapechart\polyline.xml" />
-    <Content Include="App_Data\metadata\shapechart\polygon.xml" />
-    <Content Include="App_Data\metadata\spline-charts\spline-area.xml" />
-    <Content Include="App_Data\metadata\spline-charts\spline.xml" />
-    <Content Include="App_Data\metadata\spreadsheet\aspnet-mvc.xml" />
-    <Content Include="App_Data\metadata\spreadsheet\filter-dialog-configurations.xml" />
-    <Content Include="App_Data\metadata\spreadsheet\spreadsheet-worksheet-sorting.xml" />
-    <Content Include="App_Data\metadata\spreadsheet\spreadsheet-conditional-formats.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-spline-area-100.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-spline-100.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-line-100.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-column-100.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-bar-100.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-area-100.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-spline-area.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-spline.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-line.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-column.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-bar.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-area.xml" />
-    <Content Include="App_Data\metadata\step-charts\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\stacked-charts\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\spline-charts\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\range-charts\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\scheduler\week-and-day-view.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\scheduler\appointment-indicators.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\scheduler\component.xml" />
-    <Content Include="App_Data\metadata\scheduler\subject-indicators.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\scheduler\overview.xml" />
-    <Content Include="App_Data\metadata\scroll\styling-static.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\scroll\styling-dynamic.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\scroll\configuration-options.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\scroll\scrolling-multiple-containers.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\scroll\basic-usage.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\scroll\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\scroll\overview.xml" />
-    <Content Include="App_Data\metadata\grid\customize-updating.xml">
+    <Content Include="App_Data\metadata\help-jqui-code-examples\ignite-ui-boilerplate-jquery-ui.xml">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\hierarchical-grid\angular.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\hierarchical-grid\typescript.xml">
+    <Content Include="App_Data\metadata\hierarchical-grid\aspnet-mvc-helper.xml" />
+    <Content Include="App_Data\metadata\hierarchical-grid\bind-hgrid-with-ko.xml" />
+    <Content Include="App_Data\metadata\hierarchical-grid\cell-merging.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\javascript-excel-library\component.xml" />
-    <Content Include="App_Data\metadata\javascript-excel-library\excel-formatting.xml" />
-    <Content Include="App_Data\metadata\javascript-excel-library\excel-formulas.xml" />
-    <Content Include="App_Data\metadata\javascript-excel-library\overview.xml" />
-    <Content Include="App_Data\metadata\javascript-excel-library\excel-table.xml" />
-    <Content Include="App_Data\metadata\grid\export-feature-rich-grid.xml">
+    <Content Include="App_Data\metadata\hierarchical-grid\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\hierarchical-grid\dataset-binding.xml" />
+    <Content Include="App_Data\metadata\hierarchical-grid\editing-dataset.xml">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\hierarchical-grid\export-hierarchical-grid.xml" />
     <Content Include="App_Data\metadata\hierarchical-grid\hgrid-api-events.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\hierarchical-grid\json-binding.xml" />
+    <Content Include="App_Data\metadata\hierarchical-grid\load-on-demand.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\hierarchical-grid\overview.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\hierarchical-grid\row-edit-dialog.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\hierarchical-grid\row-selectors.xml" />
+    <Content Include="App_Data\metadata\hierarchical-grid\selection-rowselectors.xml" />
+    <Content Include="App_Data\metadata\hierarchical-grid\selection.xml" />
+    <Content Include="App_Data\metadata\hierarchical-grid\typescript.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\hierarchical-grid\unbound-column.xml" />
+    <Content Include="App_Data\metadata\hierarchical-grid\xml-binding.xml" />
+    <Content Include="App_Data\metadata\html-editor\angular.xml" />
+    <Content Include="App_Data\metadata\html-editor\api-and-events.xml" />
+    <Content Include="App_Data\metadata\html-editor\aspnet-mvc-helper.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\html-editor\basic-usage.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\html-editor\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\html-editor\custom-icons-and-styles.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\html-editor\custom-toolbars-and-buttons.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\html-editor\drag-and-drop-upload.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\html-editor\edit-content.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\html-editor\highlight-code.xml" />
+    <Content Include="App_Data\metadata\html-editor\overview.xml" />
     <Content Include="App_Data\metadata\html-editor\standalone-toolbar.xml" />
+    <Content Include="App_Data\metadata\html-editor\typescript.xml" />
+    <Content Include="App_Data\metadata\index.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\infragistics-documents\component.xml" />
+    <Content Include="App_Data\metadata\infragistics-documents\create-pdf-or-xps.xml" />
+    <Content Include="App_Data\metadata\infragistics-documents\overview.xml" />
+    <Content Include="App_Data\metadata\infragistics-excel\component.xml" />
+    <Content Include="App_Data\metadata\infragistics-excel\create-excel-worksheet.xml" />
+    <Content Include="App_Data\metadata\infragistics-excel\overview.xml" />
+    <Content Include="App_Data\metadata\infragistics-word\component.xml" />
+    <Content Include="App_Data\metadata\infragistics-word\create-word-table.xml" />
+    <Content Include="App_Data\metadata\infragistics-word\overview.xml" />
+    <Content Include="App_Data\metadata\Interactions\group-overview.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\component.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\create-excel-worksheet-in-browser.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-conditional-formatting.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-formatting.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-formulas.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-import-data.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-load-worksheet-and-populate-grid.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-table.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-filtering.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-sorting.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\overview.xml" />
+    <Content Include="App_Data\metadata\js.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\layout-manager\angular.xml" />
+    <Content Include="App_Data\metadata\layout-manager\aspnet-mvc-helper.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\layout-manager\border-layout-markup.xml" />
+    <Content Include="App_Data\metadata\layout-manager\border-layout.xml" />
+    <Content Include="App_Data\metadata\layout-manager\column-layout-markup.xml" />
+    <Content Include="App_Data\metadata\layout-manager\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\layout-manager\flow-layout.xml" />
+    <Content Include="App_Data\metadata\layout-manager\grid-layout-custom-size.xml" />
+    <Content Include="App_Data\metadata\layout-manager\grid-layout.xml" />
+    <Content Include="App_Data\metadata\layout-manager\overview.xml" />
+    <Content Include="App_Data\metadata\layout-manager\typescript.xml" />
+    <Content Include="App_Data\metadata\layout-manager\vertical-layout.xml" />
+    <Content Include="App_Data\metadata\layout\group-overview.xml" />
+    <Content Include="App_Data\metadata\linear-gauge\animated-transitions.xml" />
+    <Content Include="App_Data\metadata\linear-gauge\basic-configuration.xml" />
+    <Content Include="App_Data\metadata\linear-gauge\component.xml" />
+    <Content Include="App_Data\metadata\linear-gauge\grid-integration.xml" />
+    <Content Include="App_Data\metadata\linear-gauge\mvc-initialization.xml" />
+    <Content Include="App_Data\metadata\linear-gauge\needle-dragging.xml" />
+    <Content Include="App_Data\metadata\linear-gauge\needle-settings.xml" />
+    <Content Include="App_Data\metadata\linear-gauge\overview.xml" />
+    <Content Include="App_Data\metadata\linear-gauge\range-settings.xml" />
+    <Content Include="App_Data\metadata\linear-gauge\scale-settings.xml" />
     <Content Include="App_Data\metadata\linear-gauge\typescript.xml" />
+    <Content Include="App_Data\metadata\linear-gauge\vertical-horizontal-orientation.xml" />
+    <Content Include="App_Data\metadata\loader\aspnet-mvc-helper.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\loader\basic-usage.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\loader\categorychart-systemjs.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\loader\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\loader\datachart-systemjs.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\loader\download-all-features.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\loader\dynamic-download.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\loader\multiple-resources.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\loader\overview.xml" />
+    <Content Include="App_Data\metadata\loader\typescript.xml" />
+    <Content Include="App_Data\metadata\map\angular.xml" />
+    <Content Include="App_Data\metadata\map\binding-to-collection.xml" />
+    <Content Include="App_Data\metadata\map\bing-maps.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\map\cloudmade-maps.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\map\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\map\geo-contour-line.xml" />
+    <Content Include="App_Data\metadata\map\geo-high-density-scatter-series.xml" />
+    <Content Include="App_Data\metadata\map\geo-polyline-series.xml" />
+    <Content Include="App_Data\metadata\map\geo-proportional-symbol-series.html" />
+    <Content Include="App_Data\metadata\map\geo-proportional-symbol-series.xml" />
+    <Content Include="App_Data\metadata\map\geo-scatter-area.xml" />
+    <Content Include="App_Data\metadata\map\geo-shapes-series.xml" />
+    <Content Include="App_Data\metadata\map\geo-symbol-series.xml" />
+    <Content Include="App_Data\metadata\map\json-binding.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\map\map-tooltips.xml" />
+    <Content Include="App_Data\metadata\map\marker-template.xml" />
+    <Content Include="App_Data\metadata\map\openstreet-maps.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\map\overview.xml" />
+    <Content Include="App_Data\metadata\map\typescript.xml" />
+    <Content Include="App_Data\metadata\models.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\moved-links.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\notifier\basic-usage.xml" />
     <Content Include="App_Data\metadata\notifier\component.xml" />
     <Content Include="App_Data\metadata\notifier\inline-messages.xml" />
     <Content Include="App_Data\metadata\notifier\overview.xml" />
-    <Content Include="App_Data\metadata\pivot-data-selector\binding-to-flat-data-source.xml" />
-    <Content Include="App_Data\metadata\pivot-data-selector\typescript.xml" />
-    <Content Include="App_Data\metadata\pivot-grid\angular-with-xmla-data-source.xml">
+    <Content Include="App_Data\metadata\olap-pivot\group-overview.xml" />
+    <Content Include="App_Data\metadata\pie-chart\aspnet-mvc-helper.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\pie-chart\component.xml" />
+    <Content Include="App_Data\metadata\pie-chart\json-binding.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\pie-chart\layout-configuration.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\pie-chart\overview.xml" />
+    <Content Include="App_Data\metadata\pie-chart\slice-selection.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\pie-chart\typescript.xml" />
+    <Content Include="App_Data\metadata\pie-chart\xml-binding.xml" />
+    <Content Include="App_Data\metadata\pivot-data-selector\binding-to-flat-data-source.xml" />
+    <Content Include="App_Data\metadata\pivot-data-selector\component.xml" />
+    <Content Include="App_Data\metadata\pivot-data-selector\overview.xml" />
+    <Content Include="App_Data\metadata\pivot-data-selector\typescript.xml" />
+    <Content Include="App_Data\metadata\pivot-data-selector\using-the-asp-net-mvc-helper-with-flat-data-source.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\pivot-data-selector\using-the-asp-net-mvc-helper-with-xmla-data-source.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\pivot-grid\all-grid-features.xml" />
     <Content Include="App_Data\metadata\pivot-grid\angular-with-flat-data-source.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\pivot-grid\angular-with-xmla-data-source.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\pivot-grid\binding-to-flat-data-source.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\pivot-grid\binding-to-xmla-data-source.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\pivot-grid\chart-integration.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\pivot-grid\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\pivot-grid\custom-drag-drop-validation.xml" />
+    <Content Include="App_Data\metadata\pivot-grid\drag-drop-custom-elements.xml" />
+    <Content Include="App_Data\metadata\pivot-grid\expand-members.xml" />
+    <Content Include="App_Data\metadata\pivot-grid\layout-modes.xml" />
+    <Content Include="App_Data\metadata\pivot-grid\overview.xml" />
     <Content Include="App_Data\metadata\pivot-grid\remote-adomd-provider.xml" />
+    <Content Include="App_Data\metadata\pivot-grid\remote-xmla-provider.xml" />
+    <Content Include="App_Data\metadata\pivot-grid\sorting.xml" />
     <Content Include="App_Data\metadata\pivot-grid\typescript.xml" />
+    <Content Include="App_Data\metadata\pivot-grid\using-the-asp-net-mvc-helper-with-flat-data-source.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\pivot-grid\using-the-asp-net-mvc-helper-with-xmla-data-source.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\pivot-view\binding-to-flat-data-source.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\pivot-view\binding-to-xmla-data-source.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\pivot-view\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\pivot-view\overview.xml" />
+    <Content Include="App_Data\metadata\pivot-view\typescript.xml" />
+    <Content Include="App_Data\metadata\pivot-view\using-the-asp-net-mvc-helper-with-flat-data-source.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\pivot-view\using-the-asp-net-mvc-helper-with-xmla-data-source.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\polar-charts\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\polar-charts\polar-area.xml" />
+    <Content Include="App_Data\metadata\polar-charts\polar-line.xml" />
+    <Content Include="App_Data\metadata\polar-charts\polar-point.xml" />
+    <Content Include="App_Data\metadata\polar-charts\polar-spline-area.xml" />
+    <Content Include="App_Data\metadata\polar-charts\polar-spline.xml" />
     <Content Include="App_Data\metadata\popover\aspnet-mvc-helper.xml" />
+    <Content Include="App_Data\metadata\popover\basic-popover.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\popover\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\popover\overview.xml" />
     <Content Include="App_Data\metadata\popover\typescript.xml" />
+    <Content Include="App_Data\metadata\radial-charts\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\radial-charts\radial-area.xml" />
+    <Content Include="App_Data\metadata\radial-charts\radial-column.xml" />
+    <Content Include="App_Data\metadata\radial-charts\radial-line.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\radial-charts\radial-pie.xml" />
+    <Content Include="App_Data\metadata\radial-gauge\all-features.xml" />
+    <Content Include="App_Data\metadata\radial-gauge\api-usage.xml" />
+    <Content Include="App_Data\metadata\radial-gauge\component.xml" />
+    <Content Include="App_Data\metadata\radial-gauge\custom-styles.xml" />
+    <Content Include="App_Data\metadata\radial-gauge\drag-needle.xml" />
+    <Content Include="App_Data\metadata\radial-gauge\gauge-needle.xml" />
+    <Content Include="App_Data\metadata\radial-gauge\label-settings.xml" />
+    <Content Include="App_Data\metadata\radial-gauge\layouts.xml" />
+    <Content Include="App_Data\metadata\radial-gauge\motion-framework.xml" />
+    <Content Include="App_Data\metadata\radial-gauge\mvc-initialization.xml" />
+    <Content Include="App_Data\metadata\radial-gauge\overview.xml" />
+    <Content Include="App_Data\metadata\radial-gauge\range.xml" />
+    <Content Include="App_Data\metadata\radial-gauge\scale-settings.xml" />
+    <Content Include="App_Data\metadata\radial-gauge\tickmarks.xml" />
     <Content Include="App_Data\metadata\radial-gauge\typescript.xml" />
     <Content Include="App_Data\metadata\radial-menu\button-items.xml" />
     <Content Include="App_Data\metadata\radial-menu\color-items.xml" />
@@ -557,71 +1003,302 @@
     <Content Include="App_Data\metadata\radial-menu\customizing-center-button.xml" />
     <Content Include="App_Data\metadata\radial-menu\customizing-items.xml" />
     <Content Include="App_Data\metadata\radial-menu\customizing-outer-ring.xml" />
-    <Content Include="App_Data\metadata\radial-menu\numeric-items.xml" />
     <Content Include="App_Data\metadata\radial-menu\mvc-initialization.xml" />
+    <Content Include="App_Data\metadata\radial-menu\numeric-items.xml" />
     <Content Include="App_Data\metadata\radial-menu\overview.xml" />
     <Content Include="App_Data\metadata\radial-menu\typescript.xml" />
+    <Content Include="App_Data\metadata\range-charts\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\range-charts\range-area.xml" />
+    <Content Include="App_Data\metadata\range-charts\range-column.xml" />
+    <Content Include="App_Data\metadata\rating\aspnet-mvc-helper.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\rating\basic-usage.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\rating\component.xml" />
+    <Content Include="App_Data\metadata\rating\custom-items.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\rating\custom-styles.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\rating\overview.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\rating\precision.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\rating\typescript.xml" />
+    <Content Include="App_Data\metadata\scheduler\appointment-indicators.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\scheduler\component.xml" />
+    <Content Include="App_Data\metadata\scheduler\overview.xml" />
+    <Content Include="App_Data\metadata\scheduler\recurrence.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\scheduler\subject-indicators.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\scheduler\week-and-day-view.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\scroll\basic-usage.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\scroll\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\scroll\configuration-options.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\scroll\overview.xml" />
+    <Content Include="App_Data\metadata\scroll\scrolling-multiple-containers.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\scroll\styling-dynamic.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\scroll\styling-static.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\shape-charts\axis-intervals.xml" />
+    <Content Include="App_Data\metadata\shape-charts\axis-labels.xml" />
+    <Content Include="App_Data\metadata\shape-charts\axis-titles.xml" />
+    <Content Include="App_Data\metadata\shape-charts\binding-shapefile-multi.xml" />
+    <Content Include="App_Data\metadata\shape-charts\binding-shapefile-single.xml" />
+    <Content Include="App_Data\metadata\shape-charts\component.xml" />
+    <Content Include="App_Data\metadata\shape-charts\shape-chart-types.xml" />
+    <Content Include="App_Data\metadata\shape-charts\using-legend.xml" />
+    <Content Include="App_Data\metadata\shapechart\binding-break-even-data.xml" />
+    <Content Include="App_Data\metadata\shapechart\component.xml" />
+    <Content Include="App_Data\metadata\shapechart\polygon.xml" />
+    <Content Include="App_Data\metadata\shapechart\polyline.xml" />
+    <Content Include="App_Data\metadata\sparkline\api-and-events.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\sparkline\bind-collection.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\sparkline\bind-json.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\sparkline\bind-to-remote-data.xml" />
+    <Content Include="App_Data\metadata\sparkline\chart-types.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\sparkline\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\sparkline\normal-range-and-trend-lines.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\sparkline\overview.xml" />
+    <Content Include="App_Data\metadata\sparkline\sparkline-in-grid.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\sparkline\tooltips-and-markers.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\sparkline\typescript.xml" />
+    <Content Include="App_Data\metadata\sparkline\visual-customization.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\spline-charts\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\spline-charts\spline-area.xml" />
+    <Content Include="App_Data\metadata\spline-charts\spline.xml" />
+    <Content Include="App_Data\metadata\split-button\api-and-events.xml" />
     <Content Include="App_Data\metadata\split-button\change-shapes.xml" />
     <Content Include="App_Data\metadata\split-button\component.xml" />
     <Content Include="App_Data\metadata\split-button\overview.xml" />
     <Content Include="App_Data\metadata\split-button\typescript.xml" />
+    <Content Include="App_Data\metadata\splitter\api-events-splitter.xml" />
+    <Content Include="App_Data\metadata\splitter\aspnet-mvc-helper-splitter.xml" />
+    <Content Include="App_Data\metadata\splitter\basic-horizontal-splitter.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\splitter\basic-vertical-splitter.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\splitter\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\splitter\nested-splitters.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\splitter\overview.xml" />
+    <Content Include="App_Data\metadata\splitter\typescript.xml" />
+    <Content Include="App_Data\metadata\spreadsheet\aspnet-mvc.xml" />
     <Content Include="App_Data\metadata\spreadsheet\basic-usage.xml" />
     <Content Include="App_Data\metadata\spreadsheet\component.xml" />
     <Content Include="App_Data\metadata\spreadsheet\create-view-save.xml" />
+    <Content Include="App_Data\metadata\spreadsheet\filter-dialog-configurations.xml" />
     <Content Include="App_Data\metadata\spreadsheet\loading-data.xml" />
     <Content Include="App_Data\metadata\spreadsheet\overview.xml" />
+    <Content Include="App_Data\metadata\spreadsheet\spreadsheet-conditional-formats.xml" />
+    <Content Include="App_Data\metadata\spreadsheet\spreadsheet-worksheet-sorting.xml" />
     <Content Include="App_Data\metadata\spreadsheet\view-configuration.xml" />
-    <Content Include="App_Data\metadata\step-charts\waterfall.xml" />
-    <Content Include="App_Data\metadata\step-charts\step-line.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\stacked-charts\stacked-area-100.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-area.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-bar-100.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-bar.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-column-100.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-column.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-line-100.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-line.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-spline-100.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-spline-area-100.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-spline-area.xml" />
+    <Content Include="App_Data\metadata\stacked-charts\stacked-spline.xml" />
+    <Content Include="App_Data\metadata\step-charts\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\step-charts\step-area.xml" />
+    <Content Include="App_Data\metadata\step-charts\step-line.xml" />
+    <Content Include="App_Data\metadata\step-charts\waterfall.xml" />
+    <Content Include="App_Data\metadata\templating-engine\aspnet-mvc-usage.xml" />
+    <Content Include="App_Data\metadata\templating-engine\basic-usage.xml" />
+    <Content Include="App_Data\metadata\templating-engine\component.xml" />
+    <Content Include="App_Data\metadata\templating-engine\conditional-templates.xml" />
+    <Content Include="App_Data\metadata\templating-engine\grid-column-template.xml" />
+    <Content Include="App_Data\metadata\templating-engine\nested-templates.xml" />
+    <Content Include="App_Data\metadata\templating-engine\overview.xml" />
+    <Content Include="App_Data\metadata\templating-engine\typescript.xml" />
+    <Content Include="App_Data\metadata\themes-overview\group-overview.xml" />
+    <Content Include="App_Data\metadata\themes\bootstrap-default.xml" />
+    <Content Include="App_Data\metadata\themes\bootstrap-flatly.xml" />
+    <Content Include="App_Data\metadata\themes\bootstrap-superhero.xml" />
+    <Content Include="App_Data\metadata\themes\bootstrap-yeti.xml" />
     <Content Include="App_Data\metadata\themes\bootstrap4-default.xml" />
     <Content Include="App_Data\metadata\themes\component.xml" />
-    <Content Include="App_Data\metadata\themes\bootstrap-default.xml" />
-    <Content Include="App_Data\metadata\themes\bootstrap-superhero.xml" />
-    <Content Include="App_Data\metadata\themes\bootstrap-flatly.xml" />
-    <Content Include="App_Data\metadata\themes\bootstrap-yeti.xml" />
     <Content Include="App_Data\metadata\themes\ios.xml" />
-    <Content Include="App_Data\metadata\themes\overview.xml" />
     <Content Include="App_Data\metadata\themes\metro.xml" />
+    <Content Include="App_Data\metadata\themes\overview.xml" />
+    <Content Include="App_Data\metadata\tile-manager\angular.xml" />
+    <Content Include="App_Data\metadata\tile-manager\aspnet-mvc-helper.xml" />
+    <Content Include="App_Data\metadata\tile-manager\bind-json.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\tile-manager\collapsible-splitter.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\tile-manager\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\tile-manager\custom-size-tiles.xml" />
+    <Content Include="App_Data\metadata\tile-manager\item-configurations.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\tile-manager\leading-tile.xml" />
+    <Content Include="App_Data\metadata\tile-manager\markup.xml" />
+    <Content Include="App_Data\metadata\tile-manager\overview.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\tile-manager\typescript.xml" />
     <Content Include="App_Data\metadata\tree-grid\angular.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\tree-grid\aspnet-mvc-helper.xml" />
+    <Content Include="App_Data\metadata\tree-grid\balance-sheet.xml" />
+    <Content Include="App_Data\metadata\tree-grid\component.xml">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\tree-grid\editing-knockout.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\tree-grid\typescript.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\tree-grid\paging.xml" />
     <Content Include="App_Data\metadata\tree-grid\export-to-excel.xml" />
-    <Content Include="App_Data\metadata\tree-grid\remote-features.xml" />
-    <Content Include="App_Data\metadata\tree-grid\balance-sheet.xml" />
-    <Content Include="App_Data\metadata\tree-grid\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
+    <Content Include="App_Data\metadata\tree-grid\file-explorer.xml" />
+    <Content Include="App_Data\metadata\tree-grid\json-binding.xml" />
     <Content Include="App_Data\metadata\tree-grid\load-on-demand.xml">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\tree-grid\overview.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\tree-grid\paging.xml" />
+    <Content Include="App_Data\metadata\tree-grid\remote-features.xml" />
     <Content Include="App_Data\metadata\tree-grid\row-selectors.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\tree-grid\typescript.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\tree-grid\updating.xml" />
+    <Content Include="App_Data\metadata\tree\angular.xml" />
+    <Content Include="App_Data\metadata\tree\api-and-events.xml" />
+    <Content Include="App_Data\metadata\tree\aspnet-mvc-helper.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\tree\aspnet-mvc-load-on-demand.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\tree\bind-tree-with-ko.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\tree\component.xml" />
+    <Content Include="App_Data\metadata\tree\drag-and-drop-multiple-trees.xml" />
+    <Content Include="App_Data\metadata\tree\drag-and-drop-single-tree.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\tree\html-binding.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\tree\json-binding.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\tree\overview.xml" />
+    <Content Include="App_Data\metadata\tree\typescript.xml" />
+    <Content Include="App_Data\metadata\tree\xml-binding.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\validator\basic-usage.xml" />
     <Content Include="App_Data\metadata\validator\component.xml" />
     <Content Include="App_Data\metadata\validator\overview.xml" />
     <Content Include="App_Data\metadata\video-player\angular.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\video-player\aspnet-mvc-helper.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\video-player\banner-advertisements.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\video-player\basic-usage.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\video-player\bookmarks.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\video-player\commercials-support.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\video-player\common-features.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\video-player\component.xml" />
+    <Content Include="App_Data\metadata\video-player\fallback-video.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\video-player\overview.xml" />
+    <Content Include="App_Data\metadata\video-player\related-videos.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\video-player\typescript.xml" />
+    <Content Include="App_Data\metadata\zoombar\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\zoombar\financial-chart.xml" />
+    <Content Include="App_Data\metadata\zoombar\overview.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\zoombar\typescript.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -1263,128 +1940,6 @@
     <Content Include="ReactSamples\video-player\basic-usage.html" />
     <Content Include="ReactSamples\zoombar\financial-chart.html" />
     <Content Include="README.txt" />
-    <Content Include="App_Data\metadata\application-samples.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\barcode\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\barcode\overview.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\barcode\qr-barcode-dimensions.xml" />
-    <Content Include="App_Data\metadata\barcode\basic-configuration.xml" />
-    <Content Include="App_Data\metadata\barcode\configuring-colors.xml" />
-    <Content Include="App_Data\metadata\barcode\configuring-the-qr-code-specific-settings.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\bullet-graph\overview.xml" />
-    <Content Include="App_Data\metadata\combo\overview.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\data-chart\axis-title.xml" />
-    <Content Include="App_Data\metadata\data-chart\binding-real-time-data.xml" />
-    <Content Include="App_Data\metadata\data-chart\overview.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\data-source\overview.xml" />
-    <Content Include="App_Data\metadata\dialog-window\overview.xml" />
-    <Content Include="App_Data\metadata\doughnut-chart\overview.xml" />
-    <Content Include="App_Data\metadata\editors\overview.xml" />
-    <Content Include="App_Data\metadata\file-upload\overview.xml" />
-    <Content Include="App_Data\metadata\funnel-chart\overview.xml" />
-    <Content Include="App_Data\metadata\hierarchical-grid\aspnet-mvc-helper.xml" />
-    <Content Include="App_Data\metadata\infragistics-documents\component.xml" />
-    <Content Include="App_Data\metadata\infragistics-documents\create-pdf-or-xps.xml" />
-    <Content Include="App_Data\metadata\infragistics-documents\overview.xml" />
-    <Content Include="App_Data\metadata\infragistics-excel\component.xml" />
-    <Content Include="App_Data\metadata\infragistics-excel\create-excel-worksheet.xml" />
-    <Content Include="App_Data\metadata\infragistics-excel\overview.xml" />
-    <Content Include="App_Data\metadata\infragistics-word\component.xml" />
-    <Content Include="App_Data\metadata\infragistics-word\create-word-table.xml" />
-    <Content Include="App_Data\metadata\data-chart\transition-animation.xml" />
-    <Content Include="App_Data\metadata\data-chart\multiple-layers.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\getting-started.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\grid\basic-editing.xml">
-    </Content>
-    <Content Include="App_Data\metadata\grid\overview.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\grid\grouping.xml" />
-    <Content Include="App_Data\metadata\grid\summaries-remote.xml" />
-    <Content Include="App_Data\metadata\grid\windows-ui-theme.xml" />
-    <Content Include="App_Data\metadata\help-jqui-code-examples\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\help-jqui-code-examples\getting-started-grid-and-chart.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\help-jqui-code-examples\ignite-ui-boilerplate-jquery-ui.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\hierarchical-grid\overview.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\html-editor\overview.xml" />
-    <Content Include="App_Data\metadata\infragistics-word\overview.xml" />
-    <Content Include="App_Data\metadata\layout-manager\overview.xml" />
-    <Content Include="App_Data\metadata\linear-gauge\basic-configuration.xml" />
-    <Content Include="App_Data\metadata\linear-gauge\component.xml" />
-    <Content Include="App_Data\metadata\linear-gauge\needle-dragging.xml" />
-    <Content Include="App_Data\metadata\linear-gauge\needle-settings.xml" />
-    <Content Include="App_Data\metadata\linear-gauge\grid-integration.xml" />
-    <Content Include="App_Data\metadata\linear-gauge\animated-transitions.xml" />
-    <Content Include="App_Data\metadata\linear-gauge\overview.xml" />
-    <Content Include="App_Data\metadata\linear-gauge\range-settings.xml" />
-    <Content Include="App_Data\metadata\linear-gauge\scale-settings.xml" />
-    <Content Include="App_Data\metadata\linear-gauge\mvc-initialization.xml" />
-    <Content Include="App_Data\metadata\linear-gauge\vertical-horizontal-orientation.xml" />
-    <Content Include="App_Data\metadata\loader\overview.xml" />
-    <Content Include="App_Data\metadata\map\openstreet-maps.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\map\overview.xml" />
-    <Content Include="App_Data\metadata\pie-chart\overview.xml" />
-    <Content Include="App_Data\metadata\pivot-data-selector\overview.xml" />
-    <Content Include="App_Data\metadata\pivot-grid\overview.xml" />
-    <Content Include="App_Data\metadata\pivot-view\overview.xml" />
-    <Content Include="App_Data\metadata\popover\basic-popover.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\popover\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\popover\overview.xml" />
-    <Content Include="App_Data\metadata\radial-gauge\overview.xml" />
-    <Content Include="App_Data\metadata\rating\overview.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\sparkline\overview.xml" />
-    <Content Include="App_Data\metadata\splitter\overview.xml" />
-    <Content Include="App_Data\metadata\templating-engine\basic-usage.xml" />
-    <Content Include="App_Data\metadata\templating-engine\nested-templates.xml" />
-    <Content Include="App_Data\metadata\templating-engine\conditional-templates.xml" />
-    <Content Include="App_Data\metadata\templating-engine\aspnet-mvc-usage.xml" />
-    <Content Include="App_Data\metadata\templating-engine\overview.xml" />
-    <Content Include="App_Data\metadata\templating-engine\component.xml" />
-    <Content Include="App_Data\metadata\tile-manager\leading-tile.xml" />
-    <Content Include="App_Data\metadata\tile-manager\overview.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\tree\drag-and-drop-multiple-trees.xml" />
-    <Content Include="App_Data\metadata\tree\overview.xml" />
-    <Content Include="App_Data\metadata\video-player\overview.xml" />
-    <Content Include="App_Data\metadata\zoombar\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\zoombar\financial-chart.xml" />
-    <Content Include="App_Data\metadata\zoombar\overview.xml">
-      <SubType>Designer</SubType>
-    </Content>
     <Content Include="App_Data\sampledata\en\sql10\NORTHWND_log.LDF">
       <DependentUpon>NORTHWND.MDF</DependentUpon>
     </Content>
@@ -1567,237 +2122,6 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\SparklineController.cs" />
     <Compile Include="Controllers\FileUploadController.cs" />
-    <Content Include="App_Data\metadata\bullet-graph\basic-configuration.xml" />
-    <Content Include="App_Data\metadata\bullet-graph\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\bullet-graph\animated-transitions.xml" />
-    <Content Include="App_Data\metadata\bullet-graph\mvc-initialization.xml" />
-    <Content Include="App_Data\metadata\bullet-graph\performance-bar-settings.xml" />
-    <Content Include="App_Data\metadata\bullet-graph\range-settings.xml" />
-    <Content Include="App_Data\metadata\bullet-graph\grid-integration.xml" />
-    <Content Include="App_Data\metadata\bullet-graph\vertical-orientation.xml" />
-    <Content Include="App_Data\metadata\bullet-graph\tick-marks-settings.xml" />
-    <Content Include="App_Data\metadata\bullet-graph\scale-labeling-settings.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\combo\cascading-combos.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\data-chart\bind-data-chart-with-ko.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\combo\editing.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\combo\filtering.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\combo\grid-with-combo-editor.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\combo\load-on-demand.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\combo\selection-and-checkboxes.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\combo\templates.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\combo\virtualization.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\data-chart\stacked-series.xml" />
-    <Content Include="App_Data\metadata\dialog-window\aspnet-mvc-helper.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\dialog-window\modal-dialog.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\dialog-window\loading-external-page.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\dialog-window\icons.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\doughnut-chart\bind-to-collection.xml" />
-    <Content Include="App_Data\metadata\doughnut-chart\bind-json.xml" />
-    <Content Include="App_Data\metadata\doughnut-chart\component.xml" />
-    <Content Include="App_Data\metadata\doughnut-chart\configure-legend.xml" />
-    <Content Include="App_Data\metadata\doughnut-chart\labels-tooltips.xml" />
-    <Content Include="App_Data\metadata\doughnut-chart\other-category.xml" />
-    <Content Include="App_Data\metadata\grid\column-fixing.xml" />
-    <Content Include="App_Data\metadata\html-editor\aspnet-mvc-helper.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\editors\data-annotation-validation.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\editors\currency-editor.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\html-editor\edit-content.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\html-editor\custom-toolbars-and-buttons.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\html-editor\custom-icons-and-styles.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\layout-manager\aspnet-mvc-helper.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\layout-manager\border-layout-markup.xml" />
-    <Content Include="App_Data\metadata\layout-manager\column-layout-markup.xml" />
-    <Content Include="App_Data\metadata\layout-manager\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\layout-manager\flow-layout.xml" />
-    <Content Include="App_Data\metadata\layout-manager\grid-layout.xml" />
-    <Content Include="App_Data\metadata\layout-manager\vertical-layout.xml" />
-    <Content Include="App_Data\metadata\loader\aspnet-mvc-helper.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\loader\basic-usage.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\loader\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\loader\download-all-features.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\loader\dynamic-download.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\loader\multiple-resources.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\map\cloudmade-maps.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\map\bing-maps.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\map\geo-high-density-scatter-series.xml" />
-    <Content Include="App_Data\metadata\models.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\pie-chart\aspnet-mvc-helper.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\pie-chart\layout-configuration.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\pivot-data-selector\using-the-asp-net-mvc-helper-with-xmla-data-source.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\pivot-data-selector\using-the-asp-net-mvc-helper-with-flat-data-source.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\pivot-grid\using-the-asp-net-mvc-helper-with-flat-data-source.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\pivot-grid\using-the-asp-net-mvc-helper-with-xmla-data-source.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\pivot-view\binding-to-flat-data-source.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\pivot-view\binding-to-xmla-data-source.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\pivot-view\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\js.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\map\binding-to-collection.xml" />
-    <Content Include="App_Data\metadata\map\geo-contour-line.xml" />
-    <Content Include="App_Data\metadata\map\geo-polyline-series.xml" />
-    <Content Include="App_Data\metadata\map\geo-scatter-area.xml" />
-    <Content Include="App_Data\metadata\map\geo-shapes-series.xml" />
-    <Content Include="App_Data\metadata\map\geo-symbol-series.xml" />
-    <Content Include="App_Data\metadata\map\geo-proportional-symbol-series.html" />
-    <Content Include="App_Data\metadata\map\marker-template.xml" />
-    <Content Include="App_Data\metadata\pivot-data-selector\component.xml" />
-    <Content Include="App_Data\metadata\pivot-grid\chart-integration.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\pivot-grid\remote-xmla-provider.xml" />
-    <Content Include="App_Data\metadata\pivot-view\using-the-asp-net-mvc-helper-with-flat-data-source.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\pivot-view\using-the-asp-net-mvc-helper-with-xmla-data-source.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\radial-gauge\all-features.xml" />
-    <Content Include="App_Data\metadata\radial-gauge\api-usage.xml" />
-    <Content Include="App_Data\metadata\radial-gauge\component.xml" />
-    <Content Include="App_Data\metadata\radial-gauge\tickmarks.xml" />
-    <Content Include="App_Data\metadata\radial-gauge\scale-settings.xml" />
-    <Content Include="App_Data\metadata\radial-gauge\range.xml" />
-    <Content Include="App_Data\metadata\radial-gauge\gauge-needle.xml" />
-    <Content Include="App_Data\metadata\radial-gauge\custom-styles.xml" />
-    <Content Include="App_Data\metadata\radial-gauge\drag-needle.xml" />
-    <Content Include="App_Data\metadata\radial-gauge\layouts.xml" />
-    <Content Include="App_Data\metadata\radial-gauge\motion-framework.xml" />
-    <Content Include="App_Data\metadata\radial-gauge\mvc-initialization.xml" />
-    <Content Include="App_Data\metadata\rating\aspnet-mvc-helper.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\rating\precision.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\rating\custom-items.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\rating\custom-styles.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\tile-manager\bind-json.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\tile-manager\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\tile-manager\item-configurations.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\tile-manager\markup.xml" />
-    <Content Include="App_Data\metadata\tree\aspnet-mvc-helper.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\tree\aspnet-mvc-load-on-demand.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\tree\drag-and-drop-single-tree.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\video-player\banner-advertisements.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\video-player\bookmarks.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\video-player\commercials-support.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\video-player\common-features.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\video-player\related-videos.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\video-player\fallback-video.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\video-player\aspnet-mvc-helper.xml">
-      <SubType>Designer</SubType>
-    </Content>
     <Content Include="App_Data\sampledata\en\sql11\NORTHWND_log.ldf">
       <DependentUpon>NORTHWND.MDF</DependentUpon>
     </Content>
@@ -1973,175 +2297,6 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
-    <Content Include="App_Data\metadata\combo\json-binding.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\combo\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\data-chart\bar-and-column-series.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\data-chart\binding-high-volume-data.xml" />
-    <Content Include="App_Data\metadata\data-chart\category-series.xml" />
-    <Content Include="App_Data\metadata\data-chart\financial-indicators.xml" />
-    <Content Include="App_Data\metadata\data-chart\financial-series.xml" />
-    <Content Include="App_Data\metadata\data-chart\polar-series.xml" />
-    <Content Include="App_Data\metadata\data-chart\radial-series.xml" />
-    <Content Include="App_Data\metadata\data-chart\range-category-series.xml" />
-    <Content Include="App_Data\metadata\data-chart\scatter-series.xml" />
-    <Content Include="App_Data\metadata\data-source\component.xml" />
-    <Content Include="App_Data\metadata\data-source\html-binding.xml" />
-    <Content Include="App_Data\metadata\data-source\json-binding.xml" />
-    <Content Include="App_Data\metadata\data-source\mashup.xml" />
-    <Content Include="App_Data\metadata\data-source\odata.xml" />
-    <Content Include="App_Data\metadata\data-source\xml-binding.xml" />
-    <Content Include="App_Data\metadata\funnel-chart\bezier-curve-and-tooltips.xml" />
-    <Content Include="App_Data\metadata\funnel-chart\server-binding.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\funnel-chart\component.xml" />
-    <Content Include="App_Data\metadata\funnel-chart\funnel-chart.xml" />
-    <Content Include="App_Data\metadata\funnel-chart\slice-selection.xml" />
-    <Content Include="App_Data\metadata\funnel-chart\styling.xml" />
-    <Content Include="App_Data\metadata\grid\selection.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\grid\simple-filtering.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\hierarchical-grid\load-on-demand.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\hierarchical-grid\editing-dataset.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\hierarchical-grid\row-edit-dialog.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\hierarchical-grid\cell-merging.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\data-chart\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\dialog-window\basic-usage.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\dialog-window\component.xml" />
-    <Content Include="App_Data\metadata\editors\basic-usage.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\editors\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\grid\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\grid\xml-binding.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\hierarchical-grid\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\html-editor\basic-usage.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\html-editor\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\index.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\map\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\map\json-binding.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\pie-chart\component.xml" />
-    <Content Include="App_Data\metadata\pie-chart\json-binding.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\pivot-grid\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\pivot-grid\binding-to-flat-data-source.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\pivot-grid\binding-to-xmla-data-source.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\pivot-grid\sorting.xml" />
-    <Content Include="App_Data\metadata\pivot-grid\layout-modes.xml" />
-    <Content Include="App_Data\metadata\rating\basic-usage.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\rating\component.xml" />
-    <Content Include="App_Data\metadata\sparkline\bind-collection.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\sparkline\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\sparkline\bind-json.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\sparkline\chart-types.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\sparkline\sparkline-in-grid.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\sparkline\normal-range-and-trend-lines.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\sparkline\tooltips-and-markers.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\sparkline\visual-customization.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\sparkline\api-and-events.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\splitter\basic-vertical-splitter.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\splitter\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\splitter\basic-horizontal-splitter.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\splitter\nested-splitters.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\tree\component.xml" />
-    <Content Include="App_Data\metadata\tree\bind-tree-with-ko.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\tree\html-binding.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\tree\json-binding.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\tree\xml-binding.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\file-upload\aspnet-mvc-helper.xml" />
-    <Content Include="App_Data\metadata\file-upload\basic-usage.xml" />
-    <Content Include="App_Data\metadata\file-upload\component.xml" />
-    <Content Include="App_Data\metadata\file-upload\multiple-upload.xml" />
-    <Content Include="App_Data\metadata\file-upload\progress-information.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\file-upload\upload-progress-manager.xml" />
-    <Content Include="App_Data\metadata\video-player\basic-usage.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\video-player\component.xml" />
     <Content Include="App_Data\sampledata\ja\sql10\NORTHWND-JA.mdf" />
     <Content Include="App_Data\sampledata\en\sql10\NORTHWND.MDF" />
     <Content Include="App_Data\sampledata\en\sql11\NORTHWND.MDF" />

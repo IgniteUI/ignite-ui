@@ -31,9 +31,6 @@
     <Description>
       Chart diminishing values with Funnel Chart, a single series chart that displays data in a funnel shape with a variable number of section each representing the data as different portions of 100%. The funnel chart makes it easy for end users to illustrate value "fallout" in the sales process or bottlenecks in the flow of a multi-step process.
     </Description>
-<ShortDescription>
-      Chart diminishing values with Funnel Chart, a single series chart that displays data in a funnel shape with a variable number of section each representing the data as different portions of 100%. The funnel chart makes it easy for end users to illustrate value "fallout" in the sales process or bottlenecks in the flow of a multi-step process.
-    </ShortDescription>
     <PageKeywords>igFunnelChart</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -67,9 +64,6 @@
     <Description>
       ファンネル チャートは、ファンネル図形の単一シリーズでデータを表示するチャートです。セクションを複数含むことが可能で、データ全体に対する割合が一目で分かります。ファンネル チャートは、営業プロセスの課題やプロセスの手順をフローで表示することなどに使用できます。
     </Description>
-<ShortDescription>
-      ファンネル チャートは、ファンネル図形の単一シリーズでデータを表示するチャートです。セクションを複数含むことが可能で、データ全体に対する割合が一目で分かります。ファンネル チャートは、営業プロセスの課題やプロセスの手順をフローで表示することなどに使用できます。
-    </ShortDescription>
     <PageKeywords>igFunnelChart</PageKeywords>
   </LocalizedContent>
   <ClientApiUrl>ui.igFunnelChart</ClientApiUrl>
@@ -78,7 +72,9 @@
   <IconImage>jquery-funnel-chart.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <Sample>funnel-chart</Sample>
     <Sample>server-binding</Sample>
+    <Sample>xml-binding</Sample>
     <Sample>slice-selection</Sample>
     <Sample>styling</Sample>
     <Sample>bezier-curve-and-tooltips</Sample>

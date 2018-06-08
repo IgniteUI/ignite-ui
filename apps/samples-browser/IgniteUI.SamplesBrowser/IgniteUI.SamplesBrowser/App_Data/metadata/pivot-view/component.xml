@@ -58,9 +58,6 @@
     <Description>
       Using the Ignite UI Pivot Grid, Pivot Data Selector, and Splitter controls assembled in one two-panel control, The Pivot View gives you every tool you need for manipulating multidimensional (OLAP) data in on feature-rich pivot grid.
     </Description>
-<ShortDescription>
-      Using the Ignite UI Pivot Grid, Pivot Data Selector, and Splitter controls assembled in one two-panel control, The Pivot View gives you every tool you need for manipulating multidimensional (OLAP) data in on feature-rich pivot grid.
-    </ShortDescription>
     <PageKeywords>igPivotView</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -121,9 +118,6 @@
     <Description>
       Ignite UI Pivot Grid、Pivot Data Selector、および Splitter コントロールは、単一の ２-パネル コントロールで アセンブリできます。Pivot View は、ピボット グリッドでの多次元 (OLAP) データの管理に必要なすべてのツールを備えています。
     </Description>
-<ShortDescription>
-      Ignite UI Pivot Grid、Pivot Data Selector、および Splitter コントロールは、単一の ２-パネル コントロールで アセンブリできます。Pivot View は、ピボット グリッドでの多次元 (OLAP) データの管理に必要なすべてのツールを備えています。
-    </ShortDescription>
     <PageKeywords>igPivotView</PageKeywords>
   </LocalizedContent>
   <ClientApiUrl>ui.igPivotView</ClientApiUrl>
@@ -133,8 +127,10 @@
   <ClientRuntime>jQueryUI</ClientRuntime>
   <Status>Updated</Status>
   <TOC>
+    <Sample>binding-to-flat-data-source</Sample>
     <Sample>binding-to-xmla-data-source</Sample>
     <Sample>using-the-asp-net-mvc-helper-with-flat-data-source</Sample>
     <Sample>using-the-asp-net-mvc-helper-with-xmla-data-source</Sample>
+    <Sample>typescript</Sample>
   </TOC>
 </Component>

@@ -15,7 +15,6 @@
       <LocalizedSampleString Key="Zoombar_Chart_Axis_Date" Value="Date" />
 		</SampleStrings>
 		<Description>The</Description>
-<ShortDescription>The</ShortDescription>
 		<PageKeywords>igZoombar</PageKeywords>
 		<SampleGroups>
 			<SampleGroup ID="1">DataChart Integration</SampleGroup>
@@ -48,6 +47,7 @@
 	<ClientRuntime>jQueryUI</ClientRuntime>
 	<IsFeatureComponent>True</IsFeatureComponent>
 	<TOC>
+		<Sample>financial-chart</Sample>
     <Sample>typescript</Sample>
 	</TOC>
 </Component>

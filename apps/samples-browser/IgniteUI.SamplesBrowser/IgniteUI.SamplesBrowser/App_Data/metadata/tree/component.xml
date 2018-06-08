@@ -53,10 +53,9 @@
       <LocalizedSampleString Key="Backup" Value="Backup" />
 	  <LocalizedSampleString Key="file_manager" Value="File Manager" />
     </SampleStrings>
-    <Description></Description>
-    <ShortDescription>
+    <Description>
       Simplify the look of your hierarchical data into a web-based tree, depicting familiar parent-child relationships between nodes of information. Sporting a responsive user experience and high performance design, your users will love its comprehensive function features like checkbox selection, node templates and more.
-    </ShortDescription>
+    </Description>
     <PageKeywords>igTree</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -112,10 +111,9 @@
       <LocalizedSampleString Key="Backup" Value="バックアップ" />
 	  <LocalizedSampleString Key="file_manager" Value="ファイル マネージャー" />
     </SampleStrings>
-    <Description></Description>
-    <ShortDescription>
+    <Description>
       階層データをツリーに変換すると、情報のノードの親子関係を表示できます。チェックボックス選択、ノードテンプレートなどの機能を提供し、高いパフォーマンスを持つツリー コントロールを実現できます。
-    </ShortDescription>
+    </Description>
     <PageKeywords>igTree</PageKeywords>
   </LocalizedContent>
   <ClientApiUrl>ui.igtree</ClientApiUrl>
@@ -124,6 +122,7 @@
   <IconImage>jquery-tree-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <Sample>json-binding</Sample>
     <Sample>html-binding</Sample>
     <Sample>xml-binding</Sample>
     <Sample>aspnet-mvc-helper</Sample>
@@ -131,5 +130,8 @@
     <Sample>bind-tree-with-ko</Sample>
     <Sample>drag-and-drop-single-tree</Sample>
 	<Sample>drag-and-drop-multiple-trees</Sample>
+    <Sample>api-and-events</Sample>
+    <Sample>typescript</Sample>
+    <Sample>angular</Sample>
   </TOC>
 </Component>

@@ -243,20 +243,17 @@
       <LocalizedSampleString Key="oneway_ticket" Value="One way ticket" />
       <LocalizedSampleString Key="book" Value="Book" />
       <LocalizedSampleString Key="date_input_format" Value="ddd, MMM d, yyyy" />
-			<LocalizedSampleString Key="datepicker_regional" Value="en-US" />
+      <LocalizedSampleString Key="datepicker_regional" Value="en-US" />
       <!--TimePicker sample-->
       <LocalizedSampleString Key="day_organizer" Value="Organize your day" />
       <LocalizedSampleString Key="alarm_time" Value="Set morning alarm time" />
       <LocalizedSampleString Key="lunch_break" Value="Set lunchbreak start time" />
       <LocalizedSampleString Key="meeting" Value="Set meeting start time" />
-      <LocalizedSampleString Key="meeting_workingHours" Value="(Between 09:00 AM and 06:00 PM)" />
-		</SampleStrings>
+      <LocalizedSampleString Key="meeting_workingHours" Value="(Between 09:00 AM and 06:00 PM)" />  
+    </SampleStrings>
     <Description>
       Help users enter validated data into your Web applications right the first time with our localizable jQuery editors and accompanying controls for ASP.NET MVC that handle flexible input masks, dates, numbers, currencies, percentages, text - even passwords!
     </Description>
-<ShortDescription>
-      Help users enter validated data into your Web applications right the first time with our localizable jQuery editors and accompanying controls for ASP.NET MVC that handle flexible input masks, dates, numbers, currencies, percentages, text - even passwords!
-    </ShortDescription>
     <PageKeywords>igEditor,igTextEditor,igNumericEditor,igMaskEditor,igCurrencyEditor,igPercentEditor,igDateEditor</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -502,7 +499,7 @@
       <LocalizedSampleString Key="book" Value="予約" />
       <LocalizedSampleString Key="date_input_format" Value="yyyy 年 M 月 d 日 (ddd)" />
       <LocalizedSampleString Key="datepicker_regional" Value="ja" />
-	  <!--TimePicker sample-->
+      <!--TimePicker sample-->
       <LocalizedSampleString Key="day_organizer" Value="スケジュール" />
       <LocalizedSampleString Key="alarm_time" Value="目覚ましアラーム設定" />
       <LocalizedSampleString Key="lunch_break" Value="ランチ開始時間の設定" />
@@ -512,9 +509,6 @@
     <Description>
       jQuery エディターは、入力マスク、日付、数値、通貨、パーセント、テキスト、パスワードの検証など、豊かなデータ検証機能を提供します。
     </Description>
-<ShortDescription>
-      jQuery エディターは、入力マスク、日付、数値、通貨、パーセント、テキスト、パスワードの検証など、豊かなデータ検証機能を提供します。
-    </ShortDescription>
     <PageKeywords>igEditor,igTextEditor,igNumericEditor,igMaskEditor,igCurrencyEditor,igPercentEditor,igDateEditor</PageKeywords>
   </LocalizedContent>
   <ClientApiUrl></ClientApiUrl>
@@ -524,17 +518,30 @@
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
     <Sample>credit</Sample>
-    <Sample>data-annotation-validation</Sample>
-    <Sample>text-editor</Sample>
-    <Sample>numeric-editor</Sample>
-    <Sample>date-editor</Sample>
+    <Sample>basic-usage</Sample>
     <Sample>currency-editor</Sample>
     <Sample>percent-editor</Sample>
-    <Sample>mask-editor-basic</Sample>
-    <Sample>date-picker-overview</Sample>
-    <Sample>checkbox-editor</Sample>
-    <Sample>with-igeditors</Sample>
+    <Sample>date-and-time-formats</Sample>
+    <Sample>localizing-editors</Sample>
+    <Sample>bind-editors-with-ko</Sample>
+    <Sample>load-and-save-form-values</Sample>
+    <Sample>data-annotation-validation</Sample>
+    <Sample>text-editor</Sample>
+    <Sample>text-editor-mvc</Sample>
+    <Sample>credit</Sample>
+    <Sample>numeric-editor</Sample>
+    <Sample>numeric-editor-mvc</Sample>
     <Sample>mask-editor</Sample>
+    <Sample>mask-editor-mvc</Sample>
+    <Sample>mask-editor-basic</Sample>
+    <Sample>checkbox-editor</Sample>
+    <Sample>date-editor-mvc</Sample>
+    <Sample>date-editor</Sample>
+    <Sample>date-picker-new</Sample>   
+    <Sample>typescript</Sample>
+    <Sample>angular</Sample>
+    <Sample>date-picker-overview</Sample>
+    <Sample>with-igeditors</Sample>
     <Sample>time-picker</Sample>
   </TOC>
 </Component>

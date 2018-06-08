@@ -52,7 +52,7 @@
       <LocalizedSampleString Key="None" Value="None"/>
     </SampleStrings>
 		<Description>The</Description>
-<ShortDescription>The</ShortDescription>
+    <ShortDescription>The</ShortDescription>
 		<PageKeywords>igCategoryChart</PageKeywords>
 		<SampleGroups>
 			<SampleGroup ID="1">Data Visualization</SampleGroup>
@@ -122,7 +122,9 @@
 	<ClientRuntime>jQueryUI</ClientRuntime>
 	<IsFeatureComponent>True</IsFeatureComponent>
 	<TOC>
+    <Sample>databinding</Sample>
     <Sample>chart-types</Sample>
+    <Sample>titles</Sample>
     <Sample>marker-types</Sample>
     <Sample>tooltips</Sample>
     <Sample>axis-labels</Sample>
