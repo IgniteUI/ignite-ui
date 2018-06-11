@@ -23,7 +23,9 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 
 using Constants = Infragistics.Web.Mvc.TagHelpers.Grids.Grid.Constants.GridTagHelper;
 using Infragistics.Web.Mvc.Framework;
+#if Net_Core_2 
 using System.Data;
+#endif
 #endregion //usings
 
 namespace Infragistics.Web.Mvc
@@ -1508,7 +1510,7 @@ namespace Infragistics.Web.Mvc
 			{
 				searchVal = 0;
 			}
-
+#if Net_Core_2
             if (this.DataSource != null && (typeof(System.Data.DataTable).IsAssignableFrom(this.DataSource.GetType())
 				|| typeof(System.Data.DataSet).IsAssignableFrom(this.DataSource.GetType())))
             {
@@ -1575,16 +1577,16 @@ namespace Infragistics.Web.Mvc
             }
             else
             {
-
+#endif
 			this.OriginalDataSource = this.DataSource as IQueryable;
-
+#if Net_Core_2
 
             }
-
+#endif
 		}
 
 
-
+#if Net_Core_2
         private void SetPrimaryKeyFromTable(GridModel model, DataTable dataTable)
         {
             if (dataTable.PrimaryKey.Length > 0)
@@ -1669,7 +1671,7 @@ namespace Infragistics.Web.Mvc
                 newDataSource.Add(dict);
             }
         }
-
+#endif
 		private GridColumnLayoutModel HasLayoutWithKey(GridModel model, string targetKey)
 		{
 			foreach (GridColumnLayoutModel searchFor in model.ColumnLayouts)
@@ -1761,11 +1763,11 @@ namespace Infragistics.Web.Mvc
 			object pkval = null;
 			int pkValInt = 0;
 			bool isDataSetDataTable = false;
-
+#if Net_Core_2
             isDataSetDataTable = (this.DataSource != null
 				&& (typeof(System.Data.DataTable).IsAssignableFrom(this.DataSource.GetType())
 				|| typeof(System.Data.DataSet).IsAssignableFrom(this.DataSource.GetType())));
-
+#endif
 			if (this is GridColumnLayoutModel && ((GridColumnLayoutModel)this).Key == layout)
 			{
 				layoutModel = this as GridColumnLayoutModel;
@@ -3068,7 +3070,7 @@ namespace Infragistics.Web.Mvc
 		}
 		#endregion
 
-
+#if Net_Core_2
 		#region CreateDataTable
         /// <summary>
         /// 
@@ -3132,7 +3134,7 @@ namespace Infragistics.Web.Mvc
         }
 
 		#endregion //CreateDataTable
-
+#endif
 	}
 	#endregion //GridModel
 }

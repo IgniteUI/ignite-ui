@@ -100,6 +100,10 @@
     <DefineConstants>$(DefineConstants);MVC5;MVC;CLR5;DNX451;DNX</DefineConstants>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(TargetFramework)' != 'netcoreapp1.0' And '$(TargetFramework)' != 'netcoreapp1.1'">
+    <DefineConstants>Net_Core_2</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup>
     <DotNetCliToolReference Include="Microsoft.Extensions.SecretManager.Tools" Version="1.0.0" />
     <DotNetCliToolReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Tools" Version="1.0.0" />
