@@ -2065,19 +2065,6 @@
     <Content Include="Resources\css\navigation.css" />
     <Content Include="Scripts\jquery.signalR-1.1.4.js" />
     <Content Include="Scripts\jquery.signalR-1.1.4.min.js" />
-    <Content Include="Views\Barcode\mvc-initialization.cshtml" />
-    <Content Include="Views\BulletGraph\mvc-initialization.cshtml" />
-    <Content Include="Views\LinearGauge\mvc-initialization.cshtml" />
-    <Content Include="Views\Shared\_HelpContent.cshtml" />
-    <Content Include="Views\Shared\_HelpCodeExample.cshtml" />
-    <Content Include="Views\Shared\GettingStarted.cshtml" />
-    <Content Include="Views\LocalInstall\LocalInstallPageGeneration.cshtml" />
-    <Content Include="Views\Shared\_HamburgerMenu.cshtml" />
-    <Content Include="Views\Grid\summaries-remote.cshtml" />
-    <Content Include="Views\Grid\basic-editing.cshtml" />
-    <Content Include="Views\InfragisticsDocuments\create-pdf-or-xps.cshtml" />
-    <Content Include="Views\InfragisticsExcel\create-excel-worksheet.cshtml" />
-    <Content Include="Views\InfragisticsWord\create-word-table.cshtml" />
     <Compile Include="Controllers\BarcodeController.cs" />
     <Compile Include="Controllers\ComboController.cs" />
     <Compile Include="Controllers\BulletGraphController.cs" />
@@ -2265,8 +2252,87 @@
     <Content Include="js\qr\jquery.qrcode.js" />
     <Content Include="js\qr\qrcode.js" />
     <Content Include="images\samples\popover\BodyParts.png" />
-    <Content Include="xap\video-player-fallback.xap" />
+    <Content Include="Views\Barcode\mvc-initialization.cshtml" />
+    <Content Include="Views\BulletGraph\mvc-initialization.cshtml" />
+    <Content Include="Views\CategoryChart\aspnet-mvc-helper.cshtml" />
+    <Content Include="Views\Combo\aspnet-mvc-helper.cshtml" />
+    <Content Include="Views\DataChart\aspnet-mvc-helper.cshtml" />
+    <Content Include="Views\DialogWindow\aspnet-mvc-helper.cshtml" />
+    <Content Include="Views\DoughnutChart\bind-to-collection.cshtml" />
+    <Content Include="Views\Editors\data-annotation-validation.cshtml" />
+    <Content Include="Views\Error\NotFound.cshtml" />
+    <Content Include="Views\Error\ServerError.cshtml" />
+    <Content Include="Views\FileUpload\aspnet-mvc-helper.cshtml" />
+    <Content Include="Views\FileUpload\upload-progress-manager.cshtml" />
+    <Content Include="Views\FunnelChart\server-binding.cshtml" />
+    <Content Include="Views\Grid\basic-editing.cshtml" />
+    <Content Include="Views\Grid\partial-grid-performance.cshtml" />
+    <Content Include="Views\Grid\summaries-remote.cshtml" />
+    <Content Include="Views\HierarchicalGrid\aspnet-mvc-helper.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\HierarchicalGrid\editing-dataset.cshtml" />
+    <Content Include="Views\HierarchicalGrid\load-on-demand.cshtml" />
+    <Content Include="Views\HtmlEditor\aspnet-mvc-helper.cshtml" />
+    <Content Include="Views\InfragisticsDocuments\create-pdf-or-xps.cshtml" />
+    <Content Include="Views\InfragisticsExcel\create-excel-worksheet.cshtml" />
+    <Content Include="Views\InfragisticsWord\create-word-table.cshtml" />
+    <Content Include="Views\LayoutManager\aspnet-mvc-helper.cshtml" />
+    <Content Include="Views\LinearGauge\mvc-initialization.cshtml" />
+    <Content Include="Views\Loader\aspnet-mvc-helper.cshtml" />
+    <Content Include="Views\LocalInstall\LocalInstallPageGeneration.cshtml" />
+    <Content Include="Views\Map\binding-to-collection.cshtml" />
+    <Content Include="Views\PieChart\aspnet-mvc-helper.cshtml" />
+    <Content Include="Views\PivotDataSelector\using-the-asp-net-mvc-helper-with-flat-data-source.cshtml" />
+    <Content Include="Views\PivotDataSelector\using-the-asp-net-mvc-helper-with-xmla-data-source.cshtml" />
+    <Content Include="Views\PivotGrid\remote-adomd-provider.cshtml" />
+    <Content Include="Views\PivotGrid\remote-xmla-provider.cshtml" />
+    <Content Include="Views\PivotGrid\using-the-asp-net-mvc-helper-with-flat-data-source.cshtml" />
+    <Content Include="Views\PivotGrid\using-the-asp-net-mvc-helper-with-xmla-data-source.cshtml" />
+    <Content Include="Views\PivotView\using-the-asp-net-mvc-helper-with-flat-data-source.cshtml" />
+    <Content Include="Views\PivotView\using-the-asp-net-mvc-helper-with-xmla-data-source.cshtml" />
+    <Content Include="Views\Popover\aspnet-mvc-helper.cshtml" />
+    <Content Include="Views\RadialGauge\mvc-initialization.cshtml" />
+    <Content Include="Views\RadialMenu\mvc-initialization.cshtml" />
+    <Content Include="Views\Rating\aspnet-mvc-helper.cshtml" />
+    <Content Include="Views\Shared\ContentPage.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\GettingStarted.cshtml" />
+    <Content Include="Views\Shared\Sample.cshtml" />
+    <Content Include="Views\Shared\_CodeViewer.cshtml" />
+    <Content Include="Views\Shared\_ControlAppSamples.cshtml" />
+    <Content Include="Views\Shared\_CoverLayout.cshtml" />
+    <Content Include="Views\Shared\_Footer.cshtml" />
+    <Content Include="Views\Shared\_GA.cshtml" />
+    <Content Include="Views\Shared\_HamburgerMenu.cshtml" />
+    <Content Include="Views\Shared\_Header.cshtml" />
+    <Content Include="Views\Shared\_HeaderSecondary.cshtml" />
+    <Content Include="Views\Shared\_HelpCodeExample.cshtml" />
+    <Content Include="Views\Shared\_HelpContent.cshtml" />
+    <Content Include="Views\Shared\_HelpTabbedCodeSample.cshtml" />
+    <Content Include="Views\Shared\_LearningSection.cshtml" />
+    <Content Include="Views\Shared\_MasterLayout.cshtml" />
+    <Content Include="Views\Shared\_RunningSample.cshtml" />
+    <Content Include="Views\Shared\_SampleHead.cshtml" />
+    <Content Include="Views\Shared\_Search.cshtml" />
+    <Content Include="Views\Shared\_TopMenu.cshtml" />
+    <Content Include="Views\Sparkline\bind-collection.cshtml" />
+    <Content Include="Views\Splitter\aspnet-mvc-helper-splitter.cshtml" />
+    <Content Include="Views\Spreadsheet\aspnet-mvc.cshtml" />
+    <Content Include="Views\TemplatingEngine\aspnet-mvc-usage.cshtml" />
+    <Content Include="Views\TileManager\aspnet-mvc-helper.cshtml" />
+    <Content Include="Views\TreeGrid\editing-knockout.cshtml" />
+    <Content Include="Views\TreeGrid\load-on-demand.cshtml" />
     <Content Include="Views\TreeGrid\remote-features.cshtml" />
+    <Content Include="Views\TreeGrid\updating.cshtml" />
+    <Content Include="Views\Tree\aspnet-mvc-helper.cshtml" />
+    <Content Include="Views\Tree\aspnet-mvc-load-on-demand.cshtml" />
+    <Content Include="Views\VideoPlayer\aspnet-mvc-helper.cshtml" />
+    <Content Include="Views\VideoPlayer\fallback-video.cshtml" />
+    <Content Include="Views\Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="xap\video-player-fallback.xap" />
     <TypeScriptCompile Include="TypeScriptSamples\hierarchical-grid\typescript.ts" />
     <TypeScriptCompile Include="TypeScriptSamples\html-editor\typescript.ts" />
     <TypeScriptCompile Include="TypeScriptSamples\layout-manager\typescript.ts" />
@@ -2453,9 +2519,6 @@
     <Content Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
-    <Content Include="Views\Web.config">
-      <SubType>Designer</SubType>
-    </Content>
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config">
@@ -2470,12 +2533,6 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Views\Shared\_SampleHead.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\Shared\_RunningSample.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
     <Folder Include="igniteui\" />
     <Folder Include="Temp\Uploads\" />
   </ItemGroup>
@@ -2483,44 +2540,13 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Views\Sparkline\bind-collection.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
     <Content Include="data-files\shapes\Web.config" />
-    <Content Include="Views\Map\binding-to-collection.cshtml" />
     <Content Include="data-files\shapes\north_america_primary_roads.dbf" />
     <Content Include="data-files\shapes\north_america_primary_roads.shp" />
     <Content Include="data-files\shapes\nws_precip_2011091820.itf" />
-    <Content Include="Views\PivotGrid\using-the-asp-net-mvc-helper-with-flat-data-source.cshtml" />
-    <Content Include="Views\PivotView\using-the-asp-net-mvc-helper-with-flat-data-source.cshtml" />
-    <Content Include="Views\PivotDataSelector\using-the-asp-net-mvc-helper-with-flat-data-source.cshtml" />
-    <Content Include="Views\PivotGrid\using-the-asp-net-mvc-helper-with-xmla-data-source.cshtml" />
-    <Content Include="Views\PivotView\using-the-asp-net-mvc-helper-with-xmla-data-source.cshtml" />
-    <Content Include="Views\PivotDataSelector\using-the-asp-net-mvc-helper-with-xmla-data-source.cshtml" />
-    <Content Include="Views\DialogWindow\aspnet-mvc-helper.cshtml" />
-    <Content Include="Views\HtmlEditor\aspnet-mvc-helper.cshtml" />
-    <Content Include="Views\RadialGauge\mvc-initialization.cshtml" />
-    <Content Include="Views\Combo\aspnet-mvc-helper.cshtml" />
-    <Content Include="Views\Editors\data-annotation-validation.cshtml" />
-    <Content Include="Views\DataChart\aspnet-mvc-helper.cshtml" />
     <Content Include="data-files\shapes\world.dbf" />
     <Content Include="data-files\shapes\world.shp" />
-    <Content Include="Views\PieChart\aspnet-mvc-helper.cshtml" />
-    <Content Include="Views\Loader\aspnet-mvc-helper.cshtml" />
-    <Content Include="Views\Rating\aspnet-mvc-helper.cshtml" />
-    <Content Include="Views\VideoPlayer\aspnet-mvc-helper.cshtml" />
-    <Content Include="Views\VideoPlayer\fallback-video.cshtml" />
-    <Content Include="Views\Tree\aspnet-mvc-helper.cshtml" />
-    <Content Include="Views\Tree\aspnet-mvc-load-on-demand.cshtml" />
-    <Content Include="Views\Shared\Sample.cshtml" />
-    <Content Include="Views\DoughnutChart\bind-to-collection.cshtml" />
     <Content Include="data-files\shapes\GeoPlaces.Australia.csv" />
-    <Content Include="Views\Shared\_MasterLayout.cshtml" />
-    <Content Include="Views\Shared\_CoverLayout.cshtml" />
-    <Content Include="Views\LayoutManager\aspnet-mvc-helper.cshtml" />
-    <Content Include="Views\TileManager\aspnet-mvc-helper.cshtml" />
-    <Content Include="Views\Shared\_CodeViewer.cshtml" />
-    <Content Include="Views\TemplatingEngine\aspnet-mvc-usage.cshtml" />
     <Content Include="data-files\shapes\world_cities.dbf" />
     <Content Include="data-files\shapes\world_cities.prj" />
     <Content Include="data-files\shapes\world_cities.shp" />
@@ -2528,21 +2554,6 @@
     <Content Include="data-files\shapes\world_countries_reg.dbf" />
     <Content Include="data-files\shapes\world_countries_reg.shp" />
     <Content Include="data-files\shapes\world_countries_reg.shx" />
-    <Content Include="Views\Shared\_ControlAppSamples.cshtml" />
-    <Content Include="Views\HierarchicalGrid\aspnet-mvc-helper.cshtml">
-      <SubType>Code</SubType>
-    </Content>
-    <Content Include="Views\Error\NotFound.cshtml" />
-    <Content Include="Views\Error\ServerError.cshtml" />
-    <Content Include="Views\HierarchicalGrid\load-on-demand.cshtml" />
-    <Content Include="Views\FileUpload\aspnet-mvc-helper.cshtml" />
-    <Content Include="Views\FileUpload\upload-progress-manager.cshtml" />
-    <Content Include="Views\FunnelChart\server-binding.cshtml" />
-    <Content Include="Views\Splitter\aspnet-mvc-helper-splitter.cshtml" />
-    <Content Include="Views\PivotGrid\remote-xmla-provider.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\HierarchicalGrid\editing-dataset.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Infragistics.IgniteUI.SamplesBrowser.Shared\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj">
@@ -2551,34 +2562,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Views\Shared\Error.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\Shared\_GA.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\PivotGrid\remote-adomd-provider.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\Popover\aspnet-mvc-helper.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\RadialMenu\mvc-initialization.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\Shared\_LearningSection.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\TreeGrid\load-on-demand.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\TreeGrid\editing-knockout.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
     <Content Include="data-files\org-chart-data.json" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\Shared\ContentPage.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="css\Fonts\OpenSans-Bold.ttf" />
@@ -2601,19 +2585,7 @@
     <Content Include="css\Fonts\web-fonts\icon2.woff" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Views\Shared\_HelpTabbedCodeSample.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
     <Content Include="data-files\sample-data.xlsx" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\TreeGrid\updating.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\Grid\partial-grid-performance.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\CategoryChart\aspnet-mvc-helper.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="jspm_packages\.dependencies.json" />
@@ -2621,21 +2593,6 @@
     <Content Include="jspm_packages\system-csp-production.js.map" />
     <Content Include="jspm_packages\system-polyfills.js.map" />
     <Content Include="jspm_packages\system.js.map" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\Shared\_TopMenu.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\Shared\_Footer.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\Shared\_Header.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\Shared\_Search.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Views\Shared\_HeaderSecondary.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="data-files\LoadingData.xlsx" />
@@ -2648,13 +2605,30 @@
     <Content Include="package.json" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Views\Spreadsheet\aspnet-mvc.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
     <Content Include="Resources\assets\modern\fonts\icon2\icon2.ttf" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\assets\modern\fonts\icon2\icon2.woff" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Editors\date-editor-mvc.cshtml" />
+    <Content Include="Views\Editors\load-and-save-form-values.cshtml" />
+    <Content Include="Views\Editors\mask-editor-mvc.cshtml" />
+    <Content Include="Views\Editors\numeric-editor-mvc.cshtml" />
+    <Content Include="Views\Editors\text-editor-mvc.cshtml" />
+    <Content Include="Views\Grid\aspnet-mvc-helper.cshtml" />
+    <Content Include="Views\Grid\bind-web-api.cshtml" />
+    <Content Include="Views\Grid\client-validation.cshtml" />
+    <Content Include="Views\Grid\combo-editor.cshtml" />
+    <Content Include="Views\Grid\datatable-binding.cshtml" />
+    <Content Include="Views\Grid\grid-performance.cshtml" />
+    <Content Include="Views\Grid\manual-remote-features-handling.cshtml" />
+    <Content Include="Views\Grid\rest-editing.cshtml" />
+    <Content Include="Views\Grid\sorting-remote.cshtml" />
+    <Content Include="Views\HierarchicalGrid\dataset-binding.cshtml" />
+    <Content Include="Views\Shared\ApplicationSamples.cshtml" />
+    <Content Include="Views\Shared\Index.cshtml" />
+    <Content Include="Views\TreeGrid\aspnet-mvc-helper.cshtml" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
