@@ -291,7 +291,7 @@
           <Sample>xml-binding</Sample>
           <Sample>dataset-binding</Sample>
           <Sample>load-on-demand</Sample>
-          <Sample>bind-hgrid-with-ko</Sample>
+          <!--<Sample>bind-hgrid-with-ko</Sample>-->
           <Sample>typescript</Sample>
           <Sample>angular</Sample>
           <Sample>cell-merging</Sample>
