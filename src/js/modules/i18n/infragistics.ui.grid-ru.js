@@ -423,7 +423,8 @@
     $.ig.locale.ru.igGridMultiColumnHeaders = {
 			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
     	    multiColumnHeadersNotSupportedWithColumnVirtualization: 'Заголовки для нескольких столбцов не поддерживаются с опцией columnVirtualization',
-    	    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'При растягивании или сжатии заголовка для нескольких столбцов у вас должен отображаться хотя бы один столбец.',
+			cannotExpandMultiColumnHeader: "Multi-Column header exceeds the maximum allowed fixed area width and therefore cannot be expanded",
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'При растягивании или сжатии заголовка для нескольких столбцов у вас должен отображаться хотя бы один столбец.',
     	    collapsedColumnIconTooltip: "Растянуть",
     	    expandedColumnIconTooltip: "Сжать"
     };

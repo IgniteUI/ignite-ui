@@ -423,6 +423,7 @@
 	$.ig.locale.es.igGridMultiColumnHeaders = {
 			optionChangeNotSupported: "{optionName} no se puede editar tras la inicialización. Su valor debe establecerse durante la inicialización.",
 			multiColumnHeadersNotSupportedWithColumnVirtualization: 'La función de encabezados de columnas múltiples no se admite con columnVirtualization',
+			cannotExpandMultiColumnHeader: "Multi-Column header exceeds the maximum allowed fixed area width and therefore cannot be expanded",
 			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Debe mostrarse al menos una columna cuando expanda o contraiga un encabezado multicolumna.',
 			collapsedColumnIconTooltip: "Expandir",
 			expandedColumnIconTooltip: "Contraer"

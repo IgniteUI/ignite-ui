@@ -507,7 +507,9 @@
 			var self = this, i,
 				column, isExpanded, th,
 				headerRows = self.grid.headersTable().find("thead > tr"),
-				groupColumnsLength, noCancel;
+				groupColumnsLength, noCancel, totalMchWidth = 0, isFixedHeader = false,
+				cw = this.grid.container().width(),
+				fixing = this.grid.element.data("igGridColumnFixing");
 
 			column = self.grid._getMultiHeaderColumnById(groupKey);
 
@@ -519,6 +521,21 @@
 			isExpanded = column.groupOptions.expanded === true;
 			if (isExpanded === expanded) {
 				return;
+			}
+
+			if (this.grid.hasFixedColumns()) {
+				isFixedHeader = this.grid.fixedTable()
+							.find("th[data-mch-id='" + groupKey + "']")
+							.length ? true : false;
+				for (i = 0; i < column.group.length; i++) {
+					totalMchWidth += parseInt(column.group[ i ].width, 10);
+				}
+				if (isFixedHeader) {
+
+					if (totalMchWidth > cw - fixing.options.minimalVisibleAreaWidth) {
+						throw new Error(this._getLocaleValue("cannotExpandMultiColumnHeader"));
+					}
+				}
 			}
 
 			// In case toggle method is called.

@@ -425,6 +425,7 @@
 	$.ig.locale.fr.igGridMultiColumnHeaders = {
 			optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 			multiColumnHeadersNotSupportedWithColumnVirtualization: "La fonction d'en-têtes de colonnes multiples n'est pas prise en charge avec columnVirtualization",
+			cannotExpandMultiColumnHeader: "Multi-Column header exceeds the maximum allowed fixed area width and therefore cannot be expanded",
 			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Au moins un colonne doit être affichée lorsque vous agrandissez ou réduisez l’en-tête de colonnes multiples.',
 			collapsedColumnIconTooltip: "Développer",
 			expandedColumnIconTooltip: "Réduire"
