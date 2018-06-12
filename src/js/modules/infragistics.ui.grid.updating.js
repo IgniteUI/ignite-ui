@@ -2778,8 +2778,6 @@
 			if (this.isEditing()) {
 				if (this._editingForRowId !== undefined && this._editingForRowId !== null) {
 					this._positionDoneCancelButtons(this.grid.rowById(this._editingForRowId));
-				} else if (this._isAddChild()) {
-					this._positionDoneCancelButtons(this.grid.element.find("tr[data-new-row][data-child-row]"));
 				} else {
 					this._positionDoneCancelButtons(this.grid.headersTable().find("tr[data-new-row]"));
 				}
