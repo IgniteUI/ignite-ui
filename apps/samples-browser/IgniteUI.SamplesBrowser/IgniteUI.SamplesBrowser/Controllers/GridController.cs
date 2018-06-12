@@ -93,8 +93,13 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			return View("aspnet-mvc-helper");
 		}
 
+        [ActionName("sorting-remote")]
+        public ActionResult SortingRemote()
+        {
+            return View("sorting-remote");
+        }
 
-		[ActionName("summaries-remote")]
+        [ActionName("summaries-remote")]
 		public ActionResult SummariesRemote()
 		{
 			return View("summaries-remote");
@@ -112,6 +117,53 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			ViewBag.Customers = RepositoryFactory.GetCustomerRepository().Get().AsQueryable();
 			return View("basic-editing");
 		}
+
+        [ActionName("manual-remote-features-handling")]
+        public ActionResult GridRemoteFeaturesHandling()
+        {
+            return View("manual-remote-features-handling");
+        }
+
+        public JsonResult GridRemoteData()
+        {
+            IEnumerable<Order> customers = RepositoryFactory.GetOrderRepository().Get().Take(200);
+
+            IQueryable data = customers.AsQueryable();
+
+            //apply filtering
+            var filterExprs = Request.QueryString.AllKeys.Where(x => x.Contains("filter"));
+            if (filterExprs.Count() != 0)
+            {
+                data = ApplyFilterExpr(Request.QueryString, customers.AsQueryable());
+            }
+
+            //apply sorting
+            var sortExprs = Request.QueryString.AllKeys.Where(x => x.Contains("sort"));
+            if (sortExprs.Count() != 0)
+            {
+                data = ApplySorting(Request.QueryString, data);
+            }
+
+
+            int totalCount = data.Count();
+
+            //apply paging 
+            if (Request.QueryString["$top"] != null && Request.QueryString["$skip"] != null)
+            {
+                data = ApplyPaging(Request.QueryString, data);
+            }
+
+            JsonResult result = new JsonResult();
+            result.JsonRequestBehavior = JsonRequestBehavior.AllowGet;
+            result.Data = new { Records = data, TotalRecordsCount = totalCount };
+            return result;
+        }
+
+        [ActionName("rest-editing")]
+        public ActionResult RestEditing()
+        {
+            return View("rest-editing");
+        }
 
         //[ActionName("grid-performance")]
         //public ActionResult GridPerformance()
