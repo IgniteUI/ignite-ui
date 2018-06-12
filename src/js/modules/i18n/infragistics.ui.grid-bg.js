@@ -413,6 +413,7 @@
 	$.ig.locale.bg.igGridMultiColumnHeaders = {
 		optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
 		multiColumnHeadersNotSupportedWithColumnVirtualization: 'Multi-column headers изисква различна конфигурация. columnVirtualization трябва да бъде изключен.',
+		cannotExpandMultiColumnHeader: "Multi-Column header exceeds the maximum allowed fixed area width and therefore cannot be expanded",
 		atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Трябва да има поне 1 показана колона, когато multi-column header е collapsed или expanded.',
 		collapsedColumnIconTooltip: "Разтвори",
 		expandedColumnIconTooltip: "Свий"

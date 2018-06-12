@@ -412,6 +412,7 @@
 	$.ig.locale.ja.igGridMultiColumnHeaders = {
 			optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 			multiColumnHeadersNotSupportedWithColumnVirtualization: '複数列ヘッダーの構成で columnVirtualization を無効にしてください。',
+			cannotExpandMultiColumnHeader: "Multi-Column header exceeds the maximum allowed fixed area width and therefore cannot be expanded",
 			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: '複数列ヘッダーを展開/縮小するときに 1 列以上表示されている必要があります。',
 			collapsedColumnIconTooltip: "展開",
 			expandedColumnIconTooltip: "縮小"
