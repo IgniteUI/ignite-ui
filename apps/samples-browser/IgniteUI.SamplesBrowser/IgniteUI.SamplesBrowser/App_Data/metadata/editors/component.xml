@@ -528,7 +528,6 @@
     <Sample>data-annotation-validation</Sample>
     <Sample>text-editor</Sample>
     <Sample>text-editor-mvc</Sample>
-    <Sample>credit</Sample>
     <Sample>numeric-editor</Sample>
     <Sample>numeric-editor-mvc</Sample>
     <Sample>mask-editor</Sample>
