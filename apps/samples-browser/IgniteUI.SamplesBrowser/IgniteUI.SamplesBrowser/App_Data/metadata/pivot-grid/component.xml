@@ -97,7 +97,7 @@
       <LocalizedSampleString Key="Date" Value="日付"/>
       <LocalizedSampleString Key="Dates" Value="日付"/>
       <LocalizedSampleString Key="Day" Value="日"/>
-      <LocalizedSampleString Key="DirectXmlaAccess" Value="直接 XMLA アクセス"/>
+      <LocalizedSampleString Key="DirectXmlaAccess" Value="ダイレクト XMLA アクセス"/>
       <LocalizedSampleString Key="Discount" Value="割引"/>
       <LocalizedSampleString Key="Downloaded" Value="ダウンロード完了"/>
       <LocalizedSampleString Key="Freight" Value="発送"/>

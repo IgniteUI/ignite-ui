@@ -15,7 +15,7 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>リモート計算</Title>
+    <Title>集計 (リモート計算)</Title>
     <ShortDescription>
       <![CDATA[
       このサンプルでは、igGrid コントロールのリモート集計機能を紹介します。このモードでは、集計が Ignite UI グリッドの MVC ヘルパー ラッパーによってサーバーで計算され、応答としてクライアントに送信されます。
