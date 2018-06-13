@@ -1295,7 +1295,7 @@
 			}
 			rangeStats = selection._getRecordRange(fr, lr, dv);
 			this._suspendHeader = true;
-			this.grid._selection.rangeSelect(rangeStats.range, true, null, rangeStats, false);
+			this.grid._selection.rangeSelect(rangeStats.range, true, null, false, false);
 			/* D.K. 19 Sep 2015 Fix bug 206196 - When there is virtualization clicking
 			on the header checkbox to select all rows, focus is applied to the last
 			row and the scrollbar is not to the correct position */
