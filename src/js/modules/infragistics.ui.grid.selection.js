@@ -2902,7 +2902,7 @@
 					element: a.element,
 					row: a.element.closest("tr")
 				} : null
-			};
+			}, noCancel = true;
 			if (a) {
 				args.cell.index = this._getColIndexByKey(a.id.columnKey);
 				args.cell.rowIndex = this._getIndexForRow(args.cell.row);
@@ -2911,7 +2911,11 @@
 					args.cell.rowId = a.id.id;
 				}
 			}
-			return this._trigger(this.events.activeCellChanging, null, args);
+			noCancel = this._trigger(this.events.activeCellChanging, null, args);
+			if (!noCancel) {
+				this._storedActiveIndex = this._getCellByIdentifier(this._selection.activeElement).index();
+			}
+			return noCancel;
 		},
 		_onCellActivationChanged: function (a) {
 			var args = {
