@@ -38,7 +38,7 @@
     <PageKeywords>igHtmlEditor</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>HTML Editor</Name>
+    <Name>HTML エディター</Name>
     <Description>
       jQuery WYSIWYG 編集ツールをアプリケーションに追加すると、エンド ユーザーは HTML 形式で編集することができます。
     </Description>

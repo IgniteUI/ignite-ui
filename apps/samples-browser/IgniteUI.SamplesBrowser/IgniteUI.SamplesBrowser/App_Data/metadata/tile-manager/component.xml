@@ -129,7 +129,6 @@ The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for t
   <ClientApiUrl>ui.igtilemanager</ClientApiUrl>
   <IconImage>jquery-tile-manager.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
-  <Status>New</Status>
   <TOC>
     <Sample>collapsible-splitter</Sample>
     <Sample>leading-tile</Sample>

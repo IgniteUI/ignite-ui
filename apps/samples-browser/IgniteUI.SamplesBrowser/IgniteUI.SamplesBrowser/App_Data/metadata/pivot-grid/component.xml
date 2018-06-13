@@ -65,6 +65,7 @@
       <LocalizedSampleString Key="Bikes" Value="Bikes"/>
       <LocalizedSampleString Key="Clothing" Value="Clothing"/>
       <LocalizedSampleString Key="Components" Value="Components"/>
+      <LocalizedSampleString Key="RevenuePerUnitsSold" Value="Revenue per Units Sold"/>      
     </LocalizedSampleStrings>
     <Description>
       Get the facts straight with an HTML jQuery-based pivot grid that lets your end-users perform complex analysis on supplied data. Using the Online Analytical Processing (OLAP) approach to present the result of multi-dimensional queries in an easy to comprehend manner.
@@ -72,7 +73,7 @@
     <PageKeywords>igPivotGrid</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Pivot Grid</Name>
+    <Name>ピボット グリッド</Name>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="Address" Value="住所"/>
       <LocalizedSampleString Key="ADOMDErrorMessage" Value="サーバーでエラーが発生しました。 &lt;br&gt;
@@ -134,6 +135,7 @@
       <LocalizedSampleString Key="Bikes" Value="自転車"/>
       <LocalizedSampleString Key="Clothing" Value="衣類"/>
       <LocalizedSampleString Key="Components" Value="部品"/>
+      <LocalizedSampleString Key="RevenuePerUnitsSold" Value="販売単位ごとの売上"/>
     </LocalizedSampleStrings>
     <Description>
       HTML jQuery ベース ピボット グリッドでデータを分かりやすく表示できるため、エンドユーザーは複雑なデータを簡単に分析することができます。オンライン解析処理 (OLAP) を使用して多次元クエリの結果を分かりやすく表示します。

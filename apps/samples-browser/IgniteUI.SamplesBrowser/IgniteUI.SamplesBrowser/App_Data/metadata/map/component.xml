@@ -58,12 +58,6 @@
     </SampleStrings>
     <PageKeywords>igMap</PageKeywords>
   </LocalizedContent>
-  <LocalizedContent Language="ja">
-    <Name>Map</Name>
-    <Description>
-      詳細な地理マップを作成できます。カスタム図形テンプレート、ポリラインおよびポリ図形の描画、マップの移動、散布図エリア プロット、概要ペインなどの機能を提供します。
-    </Description>
-  </LocalizedContent>
   <ClientApiUrl>ui.igmap</ClientApiUrl>
   <HelpPageName>igmap-landing-page</HelpPageName>
   <ForumNumber>650</ForumNumber>
