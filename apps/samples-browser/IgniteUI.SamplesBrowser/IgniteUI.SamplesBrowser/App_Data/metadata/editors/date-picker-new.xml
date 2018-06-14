@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Date Picker</Title>
+    <Title>Date Picker Submit Form</Title>
     <Description>This sample illustrates the basic usage of the igDatePicker.</Description>
     <HelpTopics>
       <HelpTopic Title="Overview" TopicName="igdatepicker-overview"/>
