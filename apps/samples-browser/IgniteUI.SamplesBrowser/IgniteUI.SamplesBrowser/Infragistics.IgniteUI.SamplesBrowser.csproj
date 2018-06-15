@@ -17,7 +17,7 @@
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
     <UseIISExpress>true</UseIISExpress>
-    <IISExpressSSLPort>44306</IISExpressSSLPort>
+    <IISExpressSSLPort>44349</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
     <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
     <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
@@ -856,6 +856,7 @@
     <Content Include="images\close-btn.png" />
     <Content Include="images\download.png" />
     <Content Include="images\github-logo.svg" />
+    <Content Include="images\horz_logo.png" />
     <Content Include="images\infragistics-logo-1.png" />
     <Content Include="images\JSFiddle-img.png" />
     <Content Include="images\logo.png" />
