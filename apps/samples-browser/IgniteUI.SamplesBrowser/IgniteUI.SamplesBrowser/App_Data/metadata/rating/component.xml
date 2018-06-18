@@ -66,7 +66,7 @@
   <IconImage>jquery-rating-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
-    <Sample>basic-usage</Sample>
+    <!--<Sample>basic-usage</Sample>-->
     <Sample>aspnet-mvc-helper</Sample>.
     <Sample>precision</Sample>
     <Sample>custom-items</Sample>

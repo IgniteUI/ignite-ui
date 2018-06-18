@@ -38,7 +38,7 @@
   <IconImage>jquery-html-editor-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
-    <Sample>change-shapes</Sample>
+    <!--<Sample>change-shapes</Sample>-->
     <Sample>api-and-events</Sample>
     <Sample>typescript</Sample>
   </TOC>

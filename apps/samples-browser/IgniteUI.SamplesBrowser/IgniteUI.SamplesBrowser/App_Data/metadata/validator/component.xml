@@ -72,6 +72,6 @@
   <IconImage></IconImage>
   <ClientRuntime></ClientRuntime>
   <TOC>
-    <Sample>basic-usage</Sample>    
+    <!--<Sample>basic-usage</Sample>-->
   </TOC>
 </Component>

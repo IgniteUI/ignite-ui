@@ -518,7 +518,7 @@
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
     <Sample>credit</Sample>
-    <Sample>basic-usage</Sample>
+    <!--<Sample>basic-usage</Sample>-->
     <Sample>currency-editor</Sample>
     <Sample>percent-editor</Sample>
     <Sample>date-and-time-formats</Sample>

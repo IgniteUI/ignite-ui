@@ -94,7 +94,7 @@
   <IsFeatureComponent>True</IsFeatureComponent>
   <Status>Updated</Status>
   <TOC>
-    <Sample>basic-usage</Sample>
+    <!--<Sample>basic-usage</Sample>-->
     <Sample>inline-messages</Sample>   
   </TOC>
 </Component>
