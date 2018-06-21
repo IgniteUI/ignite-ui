@@ -4,9 +4,10 @@
   <LocalizedContent Language="en">
     <Description>
       <![CDATA[
-      The chart control can <a href="~/data-chart/binding-high-volume-data">render very large data sets</a> 
-      and includes tooltips, crosshairs, gradients, highlighting, 
-      and <a href="~/data-chart/transition-animation">animation</a> functionality. The igDataChart renders more than 50 chart types including the following:
+      The igDataChart is an HTML5 chart control built with performance in mind. It can <a href="~/data-chart/binding-high-volume-data">render very large data sets</a> 
+      and includes <a href="~/data-chart/series-tooltips">tooltips</a>, <a href="~/data-chart/crosshair-layer">crosshairs</a>, <a href="~/data-chart/chart-fill-gradients">gradients</a>,
+       <a href="~/data-chart/series-highlighting">highlighting</a>, 
+      and <a href="~/data-chart/transition-animation">animation</a> functionality. The igDataChart renders over 50 chart types including the following:
       <ul>
         <li><a href="~/data-chart/bar-and-column-series">Bar</a></li>
         <li><a href="~/data-chart/bar-and-column-series">Column</a></li>
@@ -31,17 +32,15 @@
         <li><a href="~/data-chart/range-category-series">Range Column</a></li>        
         <li><a href="~/data-chart/scatter-series">Scatter</a></li>      
       </ul>
+      And more listed in the menu!
     ]]>
     </Description>
-    <ShortDescription>
-      The igDataChart is an HTML5 chart control built with performance in mind.
-    </ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Description>
       <![CDATA[
-      チャート コントロールは、<a href="~/data-chart/binding-high-volume-data">大きいデータセットを描画し</a>、ツールチップ、十字線、グラデーション、強調表示、<a href="~/data-chart/transition-animation">アニメーション</a>などの機能を提供します。
-      igDataChart は 50 タイプ以上のチャートを描画します。
+      igDataChart は HTML5 チャート コントロールです。<a href="~/data-chart/binding-high-volume-data">大きいデータ セットを描画</a>し、<a href="~/data-chart/series-tooltips">ツールチップ</a>、<a href="~/data-chart/crosshair-layer">十字線</a>、<a href="~/data-chart/chart-fill-gradients">グラデーション</a>、<a href="~/data-chart/series-highlighting">強調表示</a>、<a href="~/data-chart/transition-animation">アニメーション</a>などの機能を提供します。 
+      igDataChart は 50 以上のチャート タイプを描画します:
       <ul>
         <li><a href="~/data-chart/bar-and-column-series">棒</a></li>
         <li><a href="~/data-chart/bar-and-column-series">柱状</a></li>
@@ -64,12 +63,10 @@
         <li><a href="~/data-chart/radial-series">ラジアル柱状</a></li>
         <li><a href="~/data-chart/radial-series">ラジアル円</a></li>             
         <li><a href="~/data-chart/range-category-series">範囲柱状</a></li>        
-        <li><a href="~/data-chart/scatter-series">散布図</a></li>      
+        <li><a href="~/data-chart/scatter-series">散布図</a></li>
       </ul>
+      すべてのサンプルを表示するには、メニューを参照してください。
     ]]>
     </Description>
-    <ShortDescription>
-      igDataChart は HTML5 チャート コントロールです。
-    </ShortDescription>
   </LocalizedContent>
 </Sample>
