@@ -5,18 +5,12 @@
     <Description>
       This sample demonstrates how to create Doughnut Chart with a legend in TypeScript.
     </Description>
-<ShortDescription>
-      This sample demonstrates how to create Doughnut Chart with a legend in TypeScript.
-    </ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>TypeScript との連携</Title>
     <Description>
       このサンプルでは、TypeScript で凡例を持つドーナツ型チャートを作成する方法を紹介します。
     </Description>
-<ShortDescription>
-      このサンプルでは、TypeScript で凡例を持つドーナツ型チャートを作成する方法を紹介します。
-    </ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>

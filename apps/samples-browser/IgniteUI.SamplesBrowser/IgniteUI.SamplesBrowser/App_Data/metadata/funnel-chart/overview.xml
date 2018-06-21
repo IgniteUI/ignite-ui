@@ -8,9 +8,6 @@
       The igFunnelChart supports <a href="~/funnel-chart/slice-selection">slice selection</a>, <a href="~/funnel-chart/bezier-curve-and-tooltips">tooltips, and bezier curver rendering</a>. See the complete list of samples in the menu.
     ]]>
     </Description>
-    <ShortDescription>
-      This sample demonstrates the igFunnelChart control and how to use it to render data as slices in ascending or descending order of value.
-    </ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Description>
@@ -19,8 +16,5 @@
       igFunnelChart は<a href="~/funnel-chart/slice-selection">スライス選択</a>、<a href="~/funnel-chart/bezier-curve-and-tooltips">ツールチップ、ベジエ曲線の描画</a>をサポートします。サンプルをすべて表示するには、メニューを参照してください。
     ]]>
     </Description>
-    <ShortDescription>
-      このサンプルは、igFunnelChart コントロールで値を昇順または降順でスライスとして描画する方法を紹介します。
-    </ShortDescription>
   </LocalizedContent>
 </Sample>

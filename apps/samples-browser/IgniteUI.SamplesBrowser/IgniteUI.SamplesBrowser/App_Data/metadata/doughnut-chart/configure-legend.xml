@@ -1,14 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Legend</Title>
+    <Title>Configure Legend</Title>
     <Description>This sample shows how to configure the doughnut chart's legend.</Description>
-<ShortDescription>This sample shows how to configure the doughnut chart's legend.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>凡例</Title>
+    <Title>凡例の構成</Title>
     <Description>このサンプルは、ドーナツ型チャートの凡例を構成する方法を紹介します。</Description>
-<ShortDescription>このサンプルは、ドーナツ型チャートの凡例を構成する方法を紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>
