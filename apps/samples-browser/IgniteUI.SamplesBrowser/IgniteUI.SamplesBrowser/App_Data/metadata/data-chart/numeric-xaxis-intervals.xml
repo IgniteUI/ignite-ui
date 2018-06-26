@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>NumericXAxis Intervals</Title>
+    <Description>This sample demonstrates the use of Major and Minor Axis Intervals on the ScatterLineSeries of the chart control.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>NumericXAxis の間隔</Title>
+    <Description>このサンプルは、チャート コントロールの ScatterLineSeries の主軸および副軸の間隔の使用を紹介します。</Description>
+    <HelpTopics>
+      <HelpTopic Title="シリーズ タイプ (igDataChart)" TopicName="igdatachart-series-types" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.type" LinkUrl="ui.igDataChart#options:series.type" />
+  </ApiLinks>
+</Sample>

@@ -3,7 +3,6 @@
   <LocalizedContent Language="en">
     <Title>Composite Chart</Title>
     <Description>This sample demonstrates how to configure a composite chart with two Y-axes with different range and two different data series types: column and line series.</Description>
-<ShortDescription>This sample demonstrates how to configure a composite chart with two Y-axes with different range and two different data series types: column and line series.</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
       <HelpTopic Title="Configurable Visual Elements (igDataChart)" TopicName="igdatachart-visual-elements" />
@@ -12,7 +11,6 @@
   <LocalizedContent Language="ja">
     <Title>複合チャート</Title>
     <Description>このサンプルでは、別の範囲を持つ 2 つの Y 軸と柱状シリーズと折れ線シリーズの 2 つのデータ シリーズ タイプを含む複合チャートを構成する方法を紹介します。</Description>
-<ShortDescription>このサンプルでは、別の範囲を持つ 2 つの Y 軸と柱状シリーズと折れ線シリーズの 2 つのデータ シリーズ タイプを含む複合チャートを構成する方法を紹介します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
       <HelpTopic Title="構成可能な視覚要素 (igDataChart)" TopicName="igdatachart-visual-elements" />
