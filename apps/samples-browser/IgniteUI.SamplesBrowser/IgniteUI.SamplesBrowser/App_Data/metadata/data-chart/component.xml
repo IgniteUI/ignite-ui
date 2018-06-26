@@ -30,6 +30,7 @@
       <LocalizedSampleString Key="Chart_lbl_datapoints" Value="Data Points" />
       <LocalizedSampleString Key="Chart_lbl_seriesType" Value="Series type" />
       <LocalizedSampleString Key="Chart_lbl_testSeries" Value="Test Series" />
+      <LocalizedSampleString Key="Chart_lbl_testSeriesAlt" Value="Alternative Test Series" />
       <LocalizedSampleString Key="Chart_sel_area" Value="Area" />
       <LocalizedSampleString Key="Chart_sel_column" Value="Column" />
       <LocalizedSampleString Key="Chart_sel_line" Value="Line" />
@@ -162,6 +163,8 @@
       <LocalizedSampleString Key="NumericAxis_title_price" Value="Price" />
       <LocalizedSampleString Key="NumericAxis_title_volume" Value="Volume" />
       <LocalizedSampleString Key="NumericAxis_title_temperature" Value="Temperature (Degrees Fahrenheit)" />
+      <LocalizedSampleString Key="US_Energy_Information" Value="U.S. Energy Information Administration (September 2012)" />
+      <LocalizedSampleString Key="Chart_KO_Change_Editor_Values" Value="Change grid cell values to update the charts below" />
       <LocalizedSampleString Key="Chart_KO_Change_Editor_Values" Value="Change editor values to update the charts below" />
       <LocalizedSampleString Key="Chart_KO_Move_Sliders" Value="Move slider to select month and view or change its data" />
       <LocalizedSampleString Key="Chart_KO_Label" Value="Label" />
@@ -286,6 +289,7 @@
       <LocalizedSampleString Key="AxisTitleOptions" Value="Axis Angle" />
       <LocalizedSampleString Key="StopDataFeed" Value="Stop Data Feed" />
       <LocalizedSampleString Key="StartDataFeed" Value="Start Data Feed" />
+      <LocalizedSampleString Key="RefreshesPerSecond" Value="Refresh rate" />
       <LocalizedSampleString Key="RefreshesPerSecond" Value="Refreshes Per Second" />
       <LocalizedSampleString Key="AddDataPoints" Value="Add Data Points" />
       <LocalizedSampleString Key="Interactions" Value="Interactions" />
@@ -321,16 +325,27 @@
       <LocalizedSampleString Key="YMinorIntervalValueSldr" Value="YMinorIntervalValue: " />
       <LocalizedSampleString Key="YMinorIntervalValueNumeric" Value="YMinorIntervalValue: 5000" />
       <LocalizedSampleString Key="ExportImage" Value="Export as image" />
-      
-      
+      <LocalizedSampleString Key="Chart_lbl_crosshair_layer" Value="Crosshair Layer" />
+      <LocalizedSampleString Key="Chart_lbl_highlight_layer" Value="Highlight Layer" />
+      <LocalizedSampleString Key="Chart_lbl_highlight_item_layer" Value="Highlight Item Layer" />
+      <LocalizedSampleString Key="Chart_lbl_tooltip_layer" Value="Tooltip Layer" />
+      <LocalizedSampleString Key="Chart_lbl_tooltip_item_layer" Value="Tooltip Item Layer" />
+      <LocalizedSampleString Key="FloorPlanTitle" Value="Home Floor Plan"/>
+      <LocalizedSampleString Key="OrgChartTitle" Value="Organization Chart"/>
+      <LocalizedSampleString Key="OrgChartSubtitle" Value="Displays structure of various departments"/>
+      <LocalizedSampleString Key="Departments" Value="Departments"/>
+      <LocalizedSampleString Key="Employees" Value="Employees"/>
     </SampleStrings>
     <Description>
       Let your data tell the story, with the broadest range of interactive, high-performance HTML5 data charts that include support for a full range of business, scientific and financial charting scenarios, as well as animation, trend line and Touch support capabilities "right out of the box."
     </Description>
+    <ShortDescription>
+      Let your data tell the story, with the broadest range of interactive, high-performance HTML5 data charts that include support for a full range of business, scientific and financial charting scenarios, as well as animation, trend line and Touch support capabilities "right out of the box."
+    </ShortDescription>
     <PageKeywords>igDataChart</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Name>Data Chart</Name>
+    <Name>データ チャート</Name>
     <SampleStrings>
       <LocalizedSampleString Key="Chart_lbl_AxisStokeLines" Value="軸のストローク線" />
       <LocalizedSampleString Key="Chart_lbl_AxisMajorLines" Value="軸の主線" />
@@ -358,7 +373,8 @@
       <LocalizedSampleString Key="Chart_lbl_refreshTime" Value="更新時間" />
       <LocalizedSampleString Key="Chart_lbl_datapoints" Value="データ ポイント" />
       <LocalizedSampleString Key="Chart_lbl_seriesType" Value="シリーズ タイプ" />
-      <LocalizedSampleString Key="Chart_lbl_testSeries" Value="テスト系列" />
+      <LocalizedSampleString Key="Chart_lbl_testSeries" Value="テスト シリーズ" />
+      <LocalizedSampleString Key="Chart_lbl_testSeriesAlt" Value="その他のテスト シリーズ" />
       <LocalizedSampleString Key="Chart_sel_area" Value="エリア チャート" />
       <LocalizedSampleString Key="Chart_sel_column" Value="柱状チャート" />
       <LocalizedSampleString Key="Chart_sel_line" Value="折れ線チャート" />
@@ -491,6 +507,8 @@
       <LocalizedSampleString Key="NumericAxis_title_price" Value="価格" />
       <LocalizedSampleString Key="NumericAxis_title_volume" Value="出来高" />
       <LocalizedSampleString Key="NumericAxis_title_temperature" Value="温度 (華氏)" />
+      <LocalizedSampleString Key="US_Energy_Information" Value="米国エネルギー情報局 (2012 年 9 月)" />
+      <LocalizedSampleString Key="Chart_KO_Change_Editor_Values" Value="グリッド セル値を変更すると、以下のチャートを更新します。" />
       <LocalizedSampleString Key="Chart_KO_Change_Editor_Values" Value="エディター値を変更すると、以下のチャートを更新します。" />
       <LocalizedSampleString Key="Chart_KO_Move_Sliders" Value="スライダーを移動すると、データを表示するか編集するために月を選択します。" />
       <LocalizedSampleString Key="Chart_KO_Label" Value="ラベル" />
@@ -615,7 +633,7 @@
       <LocalizedSampleString Key="AxisTitleOptions" Value="軸角度" />
       <LocalizedSampleString Key="StopDataFeed" Value="データ フィードの中止" />
       <LocalizedSampleString Key="StartDataFeed" Value="データ フィードの開始" />
-      <LocalizedSampleString Key="RefreshesPerSecond" Value="毎秒の更新の数" />
+      <LocalizedSampleString Key="RefreshesPerSecond" Value="更新レート" />
       <LocalizedSampleString Key="AddDataPoints" Value="データ ポイントの追加" />
       <LocalizedSampleString Key="Interactions" Value="操作" />
       <LocalizedSampleString Key="VerticalZooming" Value="垂直ズーム" />
@@ -651,10 +669,23 @@
       <LocalizedSampleString Key="YMinorIntervalValueSldr" Value="YMinorIntervalValue: " />
       <LocalizedSampleString Key="YMinorIntervalValueNumeric" Value="YMinorIntervalValue: 5000" />
       <LocalizedSampleString Key="ExportImage" Value="画像としてエクスポート" />
+      <LocalizedSampleString Key="Chart_lbl_crosshair_layer" Value="十字線レイヤー" />
+      <LocalizedSampleString Key="Chart_lbl_highlight_layer" Value="強調表示レイヤー" />
+      <LocalizedSampleString Key="Chart_lbl_highlight_item_layer" Value="強調表示項目レイヤー" />
+      <LocalizedSampleString Key="Chart_lbl_tooltip_layer" Value="ツールチップ レイヤー" />
+      <LocalizedSampleString Key="Chart_lbl_tooltip_item_layer" Value="ツールチップ項目レイヤー" />
+      <LocalizedSampleString Key="FloorPlanTitle" Value="家の間取り図"/>
+      <LocalizedSampleString Key="OrgChartTitle" Value="組織図"/>
+      <LocalizedSampleString Key="OrgChartSubtitle" Value="部門の構造の表示"/>
+      <LocalizedSampleString Key="Departments" Value="部門"/>
+      <LocalizedSampleString Key="Employees" Value="社員"/>
     </SampleStrings>
     <Description>
       HTML5 データ チャート タイプが複数提供されるチャートは、さまざまなデータを視覚的に表示します。ビジネス、科学、ファイナンシャル チャートなどのシナリオをサポートし、アニメーションやトレンドライン機能に対応しています。
     </Description>
+    <ShortDescription>
+      HTML5 データ チャート タイプが複数提供されるチャートは、さまざまなデータを視覚的に表示します。ビジネス、科学、ファイナンシャル チャートなどのシナリオをサポートし、アニメーションやトレンドライン機能に対応しています。
+    </ShortDescription>
     <PageKeywords>igDataChart</PageKeywords>
   </LocalizedContent>
   <ClientApiUrl>ui.igDataChart</ClientApiUrl>

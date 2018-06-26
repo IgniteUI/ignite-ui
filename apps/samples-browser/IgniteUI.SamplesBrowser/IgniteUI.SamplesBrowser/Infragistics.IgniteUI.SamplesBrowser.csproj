@@ -315,14 +315,37 @@
     <Content Include="App_Data\metadata\category-chart\tooltips.xml" />
     <Content Include="App_Data\metadata\combo\grouping.xml" />
     <Content Include="App_Data\metadata\combo\keyboard-navigation.xml" />
+    <Content Include="App_Data\metadata\data-chart\angular.xml" />
+    <Content Include="App_Data\metadata\data-chart\aspnet-mvc-helper.xml" />
+    <Content Include="App_Data\metadata\data-chart\category-highlight-layer.xml" />
+    <Content Include="App_Data\metadata\data-chart\category-item-highlight-layer.xml" />
+    <Content Include="App_Data\metadata\data-chart\category-tooltip-layer.xml" />
+    <Content Include="App_Data\metadata\data-chart\category-xaxis-intervals.xml" />
+    <Content Include="App_Data\metadata\data-chart\chart-elements.xml" />
+    <Content Include="App_Data\metadata\data-chart\chart-fill-gradients.xml" />
+    <Content Include="App_Data\metadata\data-chart\chart-navigation.xml" />
+    <Content Include="App_Data\metadata\data-chart\chart-title.xml" />
     <Content Include="App_Data\metadata\data-chart\composite-chart.xml" />
+    <Content Include="App_Data\metadata\data-chart\crosshair-layer.xml" />
+    <Content Include="App_Data\metadata\data-chart\custom-series-highlighting.xml" />
+    <Content Include="App_Data\metadata\data-chart\drop-shadows.xml" />
+    <Content Include="App_Data\metadata\data-chart\edit-chart-items-with-knockout.xml" />
     <Content Include="App_Data\metadata\data-chart\export-image.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\data-chart\item-tooltip-layer.xml" />
     <Content Include="App_Data\metadata\data-chart\json-binding.xml" />
+    <Content Include="App_Data\metadata\data-chart\motion-framework.xml" />
+    <Content Include="App_Data\metadata\data-chart\numeric-xaxis-intervals.xml" />
     <Content Include="App_Data\metadata\data-chart\polygon.xml" />
     <Content Include="App_Data\metadata\data-chart\polyline.xml" />
+    <Content Include="App_Data\metadata\data-chart\series-highlighting-financial.xml" />
+    <Content Include="App_Data\metadata\data-chart\series-highlighting.xml" />
+    <Content Include="App_Data\metadata\data-chart\series-tooltips.xml" />
     <Content Include="App_Data\metadata\data-chart\time-x-axis.xml" />
+    <Content Include="App_Data\metadata\data-chart\transition-animation-financial.xml" />
+    <Content Include="App_Data\metadata\data-chart\typescript.xml" />
+    <Content Include="App_Data\metadata\data-chart\xml-binding.xml" />
     <Content Include="App_Data\metadata\editors\date-picker-overview.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -363,6 +386,7 @@
     <Content Include="App_Data\metadata\financial-chart\trendlines.xml" />
     <Content Include="App_Data\metadata\financial-chart\volume-type.xml" />
     <Content Include="App_Data\metadata\funnel-chart\typescript.xml" />
+    <Content Include="App_Data\metadata\funnel-chart\xml-binding.xml" />
     <Content Include="App_Data\metadata\grid\collapsible-column-groups.xml" />
     <Content Include="App_Data\metadata\grid\column-management.xml" />
     <Content Include="App_Data\metadata\grid\grid-performance.xml" />
@@ -398,6 +422,8 @@
     <Content Include="App_Data\metadata\pie-chart\slice-selection.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\pie-chart\typescript.xml" />
+    <Content Include="App_Data\metadata\pie-chart\xml-binding.xml" />
     <Content Include="App_Data\metadata\polar-charts\polar-spline-area.xml" />
     <Content Include="App_Data\metadata\polar-charts\polar-spline.xml" />
     <Content Include="App_Data\metadata\polar-charts\polar-point.xml" />
@@ -659,10 +685,32 @@
     <Content Include="HtmlSamples\category-chart\tooltips.html" />
     <Content Include="HtmlSamples\combo\grouping.html" />
     <Content Include="HtmlSamples\combo\keyboard-navigation.html" />
+    <Content Include="HtmlSamples\data-chart\angular.html" />
+    <Content Include="HtmlSamples\data-chart\category-highlight-layer.html" />
+    <Content Include="HtmlSamples\data-chart\category-item-highlight-layer.html" />
+    <Content Include="HtmlSamples\data-chart\category-tooltip-layer.html" />
+    <Content Include="HtmlSamples\data-chart\category-xaxis-intervals.html" />
+    <Content Include="HtmlSamples\data-chart\chart-elements.html" />
+    <Content Include="HtmlSamples\data-chart\chart-fill-gradients.html" />
+    <Content Include="HtmlSamples\data-chart\chart-navigation.html" />
+    <Content Include="HtmlSamples\data-chart\chart-title.html" />
+    <Content Include="HtmlSamples\data-chart\crosshair-layer.html" />
+    <Content Include="HtmlSamples\data-chart\custom-series-highlighting.html" />
+    <Content Include="HtmlSamples\data-chart\drop-shadows.html" />
+    <Content Include="HtmlSamples\data-chart\edit-chart-items-with-knockout.html" />
     <Content Include="HtmlSamples\data-chart\export-image.html" />
+    <Content Include="HtmlSamples\data-chart\item-tooltip-layer.html" />
+    <Content Include="HtmlSamples\data-chart\motion-framework.html" />
+    <Content Include="HtmlSamples\data-chart\numeric-xaxis-intervals.html" />
     <Content Include="HtmlSamples\data-chart\polygon.html" />
     <Content Include="HtmlSamples\data-chart\polyline.html" />
+    <Content Include="HtmlSamples\data-chart\series-highlighting-financial.html" />
+    <Content Include="HtmlSamples\data-chart\series-highlighting.html" />
+    <Content Include="HtmlSamples\data-chart\series-tooltips.html" />
     <Content Include="HtmlSamples\data-chart\time-x-axis.html" />
+    <Content Include="HtmlSamples\data-chart\transition-animation-financial.html" />
+    <Content Include="HtmlSamples\data-chart\typescript.html" />
+    <Content Include="HtmlSamples\data-chart\xml-binding.html" />
     <Content Include="HtmlSamples\editors\date-picker-overview.html" />
     <Content Include="HtmlSamples\editors\date-editor.html" />
     <Content Include="HtmlSamples\doughnut-chart\typescript.html" />
