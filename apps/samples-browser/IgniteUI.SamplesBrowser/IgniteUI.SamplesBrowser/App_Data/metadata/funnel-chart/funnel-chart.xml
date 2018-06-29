@@ -1,26 +1,16 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Data Slices</Title>
-    <Description>
-      This sample demonstrates how to use the Funnel Chart control to render data as slices in ascending or descending order of value.
-    </Description>
-    <ShortDescription>
-      This sample demonstrates how to use the Funnel Chart control to render data as slices in ascending or descending order of value.
-    </ShortDescription>
+    <Title>Funnel Chart</Title>
+    <Description>This sample demonstrates how to use the Funnel Chart control to render data as slices from the largest value to the smallest value with the capability to invert the positions of the slices.</Description>
     <HelpTopics>
       <HelpTopic Title="Overview" TopicName="igfunnelchart-overview" />
       <HelpTopic Title="Configuring" TopicName="igfunnelchart-configuring" />
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>データ スライス</Title>
-    <Description>
-      このサンプルは、igFunnelChart コントロールで値を昇順または降順でスライスとして描画する方法を紹介します。
-    </Description>
-    <ShortDescription>
-      このサンプルは、igFunnelChart コントロールで値を昇順または降順でスライスとして描画する方法を紹介します。
-    </ShortDescription>
+    <Title>ファンネル チャート</Title>
+    <Description>このサンプルは、ファンネル チャート コントロールでデータをスライスとして描画します。大きい値は上側、小さい値は下側に描画されます。スライスの位置を反転することもできます。</Description>
     <HelpTopics>
       <HelpTopic Title="概要" TopicName="igfunnelchart-overview" />
       <HelpTopic Title="構成" TopicName="igfunnelchart-configuring" />

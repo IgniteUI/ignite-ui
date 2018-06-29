@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>XML Binding</Title>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
+      <HelpTopic Title="Binding igDataChart to Data" TopicName="igdatachart-databinding" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>XML のバインド</Title>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
+      <HelpTopic Title="データ バインド (igDataChart)" TopicName="igdatachart-databinding" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Data Binding,XML</Tags>
+  <ApiLinks>
+    <ApiLink Text="dataSource" LinkUrl="ui.igDataChart#options:dataSource" />
+    <ApiLink Text="axes" LinkUrl="ui.igDataChart#options:axes" />
+    <ApiLink Text="series" LinkUrl="ui.igDataChart#options:series" />
+  </ApiLinks>
+</Sample>
