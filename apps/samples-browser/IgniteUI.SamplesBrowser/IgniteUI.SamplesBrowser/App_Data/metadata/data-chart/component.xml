@@ -164,7 +164,6 @@
       <LocalizedSampleString Key="NumericAxis_title_volume" Value="Volume" />
       <LocalizedSampleString Key="NumericAxis_title_temperature" Value="Temperature (Degrees Fahrenheit)" />
       <LocalizedSampleString Key="US_Energy_Information" Value="U.S. Energy Information Administration (September 2012)" />
-      <LocalizedSampleString Key="Chart_KO_Change_Editor_Values" Value="Change grid cell values to update the charts below" />
       <LocalizedSampleString Key="Chart_KO_Change_Editor_Values" Value="Change editor values to update the charts below" />
       <LocalizedSampleString Key="Chart_KO_Move_Sliders" Value="Move slider to select month and view or change its data" />
       <LocalizedSampleString Key="Chart_KO_Label" Value="Label" />
@@ -289,7 +288,6 @@
       <LocalizedSampleString Key="AxisTitleOptions" Value="Axis Angle" />
       <LocalizedSampleString Key="StopDataFeed" Value="Stop Data Feed" />
       <LocalizedSampleString Key="StartDataFeed" Value="Start Data Feed" />
-      <LocalizedSampleString Key="RefreshesPerSecond" Value="Refresh rate" />
       <LocalizedSampleString Key="RefreshesPerSecond" Value="Refreshes Per Second" />
       <LocalizedSampleString Key="AddDataPoints" Value="Add Data Points" />
       <LocalizedSampleString Key="Interactions" Value="Interactions" />
@@ -508,7 +506,6 @@
       <LocalizedSampleString Key="NumericAxis_title_volume" Value="出来高" />
       <LocalizedSampleString Key="NumericAxis_title_temperature" Value="温度 (華氏)" />
       <LocalizedSampleString Key="US_Energy_Information" Value="米国エネルギー情報局 (2012 年 9 月)" />
-      <LocalizedSampleString Key="Chart_KO_Change_Editor_Values" Value="グリッド セル値を変更すると、以下のチャートを更新します。" />
       <LocalizedSampleString Key="Chart_KO_Change_Editor_Values" Value="エディター値を変更すると、以下のチャートを更新します。" />
       <LocalizedSampleString Key="Chart_KO_Move_Sliders" Value="スライダーを移動すると、データを表示するか編集するために月を選択します。" />
       <LocalizedSampleString Key="Chart_KO_Label" Value="ラベル" />
