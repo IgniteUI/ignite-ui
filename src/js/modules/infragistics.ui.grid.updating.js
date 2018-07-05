@@ -3854,7 +3854,7 @@
 				colSetting = this._getColSettingsForCol(columnKey),
 				column = this.grid.columnByKey(columnKey),
 				provider = colSetting ? colSetting.editorProvider : null,
-				editorOptions = colSetting ? colSetting.editorOptions || {} : {},
+				editorOptions = colSetting ? $.extend(true, {}, colSetting.editorOptions) || {} : {},
 				editorType = colSetting ? colSetting.editorType : null,
 				validatorOptions,
 				required,
