@@ -2031,14 +2031,8 @@
 					});
 				$("#grid_clear_filtering_btn_container").find("div[title='Clear value']").first().click();
 				equal($($("#grid_clear_filtering_btn_headers").find(".ui-iggrid-filterrow").find("input.ui-igedit-input")[0]).parent().data("igTextEditor").value(), null, "Filtering input for Product description coluum is cleared successfully");
-
-				// give the grid a little time to finish with filter clearing before destroying it
-				stop();
-				setTimeout(function () {
-					start();
-					grid.igGrid("destroy");
-					grid.remove();
-				}, 500);
+				grid.igGrid("destroy");
+				grid.remove();
 			});
 			//GitHub issue 1424: Implement Clear Value icon in the Filter input - test click event for "Clear value" button
 			test("Test if 'Clear value' button click event is fired", function(){
@@ -2077,14 +2071,8 @@
 				});
 				$("#grid_clear_filtering_btn_click_container").find("div[title='Clear value']").first().click();
 				ok(count === 1, "Click event was triggered");
-
-				// give the grid a little time to finish with filter clearing before destroying it
-				stop();
-				setTimeout(function () {
-					start();
-					grid.igGrid("destroy");
-					grid.remove();
-				}, 500);
+				grid.igGrid("destroy");
+				grid.remove();
 			});
 			// bug 211185: Filtering editor is initially enabled for custom condition with requireExpr: false
 			test("Test setting conditions with requireExpr:false as defaultExpressions", function () {
