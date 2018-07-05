@@ -1049,6 +1049,63 @@
 				grid.igGrid("destroy").remove();
 			});
 
+
+		    //bug #252722
+			test("Ensure cell content is correct after moving a column from fixed to unfixed area when MCH are enabled.", function () {
+			    var grid = $("<table></table").attr("id", "grid_252722").appendTo($("#container"));
+			    grid.igGrid({
+			        autoCommit: true,
+			        width: "1500px",
+			        defaultColumnWidth: "130px",
+			        dataSource: [{ "ProductID": 1, "ProductName": "ProductName 1", "StartDate": "2016/12/13", "CODE_StartCode": 1, "CODE_EndCode": 2 }],
+			        autoGenerateColumns: false,
+			        columns: [
+                        { key: 'ProductID', dataType: 'number', headerText: 'Id' },
+                        { key: 'ProductName', dataType: 'string', headerText: 'Name' },
+                        {
+                            headerText: "Code", group: [
+                              { key: 'CODE_StartCode', dataType: 'number', headerText: 'StartCode' },
+                              { key: 'CODE_EndCode', dataType: 'number', headerText: 'EndCode' },
+                            ]
+                        },
+                        { key: 'StartDate', dataType: 'date', headerText: 'Date' }
+			        ],
+			        features: [
+                        {
+                            name: "ColumnMoving"
+                        },
+                        {
+                            name: "ColumnFixing",
+                            columnSettings: [
+                            {
+                                columnKey: "ProductID",
+                                isFixed: true
+                            }]
+                        },
+                        {
+                            name: "MultiColumnHeaders"
+                        }
+			        ],
+			        autoCommit: true,
+			        primaryKey: 'ProductID'
+			    });
+
+			    grid.igGridColumnMoving("moveColumn", "ProductName", "ProductID", false, true);
+
+			    //verify header's and cells are in correct positions
+
+			    equal($("#grid_252722_ProductName").index(), 0, "ProductName header should be moved first.");
+			    equal($("#grid_252722_ProductID").index(), 1, "ProductID header should be moved second.");
+
+
+			    var fCell = $("#grid_252722").igGrid("cellAt", 0, 0, true);
+			    var sCell = $("#grid_252722").igGrid("cellAt", 1, 0, true);
+
+			    equal($(fCell).text().trim(), "ProductName 1", "Cell should be from ProductName.");
+			    equal($(sCell).text().trim(), "1", "Cell should be from ProductName.");
+			    grid.igGrid("destroy");
+			});
+
 			function getColIndex(grid, key) {
 				return grid.closest(".ui-widget").find("#" + grid.attr("id") + "_" + key + ",th[data-mch-id='" + key + "']").index();
 			}
