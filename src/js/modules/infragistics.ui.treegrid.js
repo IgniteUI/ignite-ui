@@ -350,7 +350,7 @@
 			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
 			avgColumnWidth: null,
 			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
-			avgRowHeight: null,
+			avgRowHeight: 25,
 			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
 			columnVirtualization: null,
 			/* @Ignored@ This option is inherited from a parent widget and it's not applicable for the igTreeGrid.*/
