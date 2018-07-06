@@ -1608,7 +1608,7 @@
 			if (res.colWidth !== parseFloat(res.col.width)) {
 				res.col.width = res.colWidth;
 			}
-			after = $.type(after) === "boolean" ? after : false;
+			after = $.type(after) === "boolean" ? after : true;
 			if (isInit && !this.element.data("fixingApplied")) {
 				this._renderMainFixedContainer();
 				this.fixNonDataColumns();
