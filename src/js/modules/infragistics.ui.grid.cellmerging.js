@@ -101,7 +101,7 @@
 						features : [
 							{
 								name : "CellMerging",
-								mergeOn: "null"
+								mergeStrategy: "null"
 							}
 						]
 					});
@@ -117,6 +117,49 @@
 				function type="function|string" Merging will be applied based on the provided function (either by reference or by name in which case it should be available as property of window). The function takes arguments 'prevRecord' (the previous record in the chain), 'curRecord' (the current record in the chain) and 'columnKey' which is the key of the column the merging is currently being executed for.
 			*/
 			mergeStrategy: "duplicate",
+			/* type="duplicate|null|function" Defines the rules merging is based on.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features : [
+							{
+								name : "CellMerging",
+								rowMergeStrategy: "null"
+							}
+						]
+					});
+
+					//Get
+					var rowMergeStrategy = $(".selector").%%WidgetName%%("option", "rowMergeStrategy");
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "rowMergeStrategy", "null");
+				```
+				duplicate type="string" Duplicate values in the column will be merged together.
+				null type="string" Merging will be applied for each subsequent null value after a non-null value.
+				function type="function|string" Merging will be applied based on the provided function (either by reference or by name in which case it should be available as property of window). The function takes arguments 'columnKey1' (the column key of the first cell), 'columnKey2' (the column key of the second cell) and 'record' which is the current record for which the merge is being executed.
+			*/
+			rowMergeStrategy: "duplicate",
+			/* type="true|false" Defines the whether the rows will be merged or not.
+				```
+					//Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features : [
+							{
+								name : "CellMerging",
+								mergeRows: true
+							}
+						]
+					});
+
+					//Get
+					var mergeRows = $(".selector").%%WidgetName%%("option", "mergeRows");
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "mergeRows", false);
+				```
+			*/
+			mergeRows: false,
 			/* type="array" A list of column settings that specifies hiding options on a per column basis.
 			```
 				//Initialize
@@ -244,11 +287,17 @@
 					// Gets the column key the merge is being executed for.
 					ui.columnKey;
 
-					// Gets the first record in the merging chain that the merge is executed for.
+					// Gets the first record in the merging chain that the merge is executed for (only for vertical merging).
 					ui.firstRecord;
+
+					// Gets the column key of the first column, where the merging starts (only for horizontal merging).
+					ui.firstColumnKey;
 
 					// Gets the next record in the merging chain that the merge is executed for.
 					ui.record;
+
+					// Gets the type of merging that is executed
+					ui.orientation;
 
 				});
 
@@ -299,14 +348,20 @@
 					// Gets the column key the merge is being executed for.
 					ui.columnKey;
 
-					// Gets the first record in the merging chain that the merge is executed for.
+					// Gets the first record in the merging chain that the merge is executed for (only for vertical merging).
 					ui.firstRecord;
+
+					// Gets the column key of the first column, where the merging starts (only for horizontal merging).
+					ui.firstColumnKey;
 
 					// Gets the last record in the merging chain that the merge is executed for.
 					ui.record;
 
 					// Get the total count of cells that were merged.
 					ui.count;
+
+					// Gets the type of merging that is executed
+					ui.orientation;
 
 				});
 
@@ -342,6 +397,12 @@
 					this._createModel();
 					this._mergeColumns();
 					break;
+				case "mergeRows":
+					this._createRowMergeModel();
+					break;
+				case "rowMergeStrategy":
+					$.Widget.prototype._setOption.apply(this, arguments);
+					break;
 			}
 		},
 		/* public methods */
@@ -357,6 +418,8 @@
 				$(".selector").igGridCellMerging("destroy");
 			```
 			*/
+
+			this._unmergeRows();
 			this._unmergeColumns();
 			this._unregisterEvents();
 			this._superApply(arguments);
@@ -402,18 +465,93 @@
 			*/
 			return this._mergingModel[ this._normalizeColumnId(column) ].merged;
 		},
+		mergeRow: function(id, fireEvents) {
+			var pkProp = this.grid.options.primaryKey,
+				dv = this.grid._getDataView(),
+				sri = this.grid._startRowIndex || 0,
+				tbody = this.grid.element.children("tbody"),
+				row;
+
+			if (!tbody) {
+				tbody = this.grid.fixedTable().children("tbody");
+			}
+
+			if (pkProp === null) {
+				var index = parseInt(id);
+				if (!isNaN(index)) {
+					if (index - sri >= 0) {
+						row = tbody.find("tr").eq(index - sri);
+
+						this._mergeRow(index, row, fireEvents);
+					}
+
+					this._rowMergingModel[ index ] = true;
+					return;
+				}
+			}
+
+			var rowIndex = -1;
+			for (var i = 0; i < dv.length; i++) {
+				if (dv[ i ][ pkProp ] === id) {
+					rowIndex = i;
+					break;
+				}
+			}
+
+			row = tbody.find("tr[data-id='" + id + "']").eq(0);
+			this._mergeRow(rowIndex, row, fireEvents);
+			this._rowMergingModel[ rowIndex ] = true;
+		},
+		unmergeRow: function(id, index) {
+			var pkProp = this.grid.options.primaryKey,
+				dv = this.grid._getDataView(),
+				sri = this.grid._startRowIndex || 0,
+				tbody = this.grid.element.children("tbody");
+
+			if (!tbody) {
+				tbody = this.grid.fixedTable().children("tbody");
+			}
+
+			var row = null;
+			if (id === null && index !== null && !isNaN(parseInt(index))) {
+				if (index - sri >= 0) {
+					row = tbody.find("tr").eq(index - sri);
+
+					this._unmergeRow(row);
+				}
+
+				this._rowMergingModel[ index ] = false;
+				return;
+			}
+
+			row = tbody.find("tr[data-id='" + id + "']").eq(0);
+			this._unmergeRow(row);
+
+			for (var i = 0; i < dv.length; i++) {
+				if (dv[ i ][ pkProp ] === id) {
+					this._rowMergingModel[ i ] = false;
+					break;
+				}
+			}
+		},
 		/* grid event handlers */
 		_gridRendered: function () {
 			this._mergeColumns();
+			this._mergeRows();
 		},
 		_rrn: function () {
 			this._mergeColumns();
+			this._unmergeRows();
+			this._mergeRows();
 		},
 		_rcn: function () {
 			this._mergeColumns();
+			this._unmergeRows();
+			this._mergeRows();
 		},
 		_columnsCollectionModified: function () {
 			this._mergeColumns();
+			this._mergeRows();
 		},
 		_sortedColumnsChanging: function (expressions) {
 			var key,
@@ -438,12 +576,16 @@
 			this._prevSortedColumns = sortedColumns;
 		},
 		_internalRowAdded: function () {
+			this._unmergeRows();
 			this._unmergeColumns();
 			this._mergeColumns();
+			this._mergeRows();
 		},
 		_internalRowDeleted: function () {
+			this._unmergeRows();
 			this._unmergeColumns();
 			this._mergeColumns();
+			this._mergeRows();
 		},
 		_internalCellUpdated: function (args) {
 			var column = this.grid.getColumnByTD(args.cell);
@@ -456,16 +598,22 @@
 			}
 		},
 		_internalRowUpdated: function () {
+			this._unmergeRows();
 			this._unmergeColumns();
 			this._mergeColumns();
+			this._mergeRows();
 		},
 		_rowExpanded: function () {
+			this._unmergeRows();
 			this._unmergeColumns();
 			this._mergeColumns();
+			this._mergeRows();
 		},
 		_rowCollapsed: function () {
+			this._unmergeRows();
 			this._unmergeColumns();
 			this._mergeColumns();
+			this._mergeRows();
 		},
 		/* private methods */
 		_createModel: function () {
@@ -502,6 +650,14 @@
 					}
 				}
 			}
+		},
+		_createRowMergeModel: function() {
+			var that = this,
+				dv = this.grid._getDataView();
+			this._rowMergingModel = {};
+			dv.forEach(function(record, index) {
+				that._rowMergingModel[ index ] = that.options.mergeRows;
+			});
 		},
 		_initColumnSettings: function () {
 			var i, columns, columnSettings, columnSetting, settings, setting, o = this.options;
@@ -596,6 +752,161 @@
 		_mergeNull: function (prevRec, curRec, columnKey) {
 			return curRec[ columnKey ] === null;
 		},
+		/* predefined row merge strategy funcs */
+		_rowMergeDuplicate: function(columnKey1, columnKey2, record) {
+			if (!record) {
+				return false;
+			}
+
+			if ($.type(record[ columnKey1 ]) === "string" &&
+				$.type(record[ columnKey2 ]) === "string" &&
+				this.grid.dataSource.settings.sorting.caseSensitive === false) {
+				return record[ columnKey1 ].toLowerCase() === record[ columnKey2 ].toLowerCase();
+			}
+			return record[ columnKey1 ] === record[ columnKey2 ];
+		},
+		_rowMergeNull: function (columnKey1, columnKey2, record) {
+			return record[ columnKey2 ] === null;
+		},
+		_isCellVerticallyMerged: function(cell) {
+			return cell.hasClass(this.css.mergedCellsTop) ||
+			cell.hasClass(this.css.mergedCellsBottom) ||
+			cell.hasClass(this.css.mergedCell) ||
+			cell.hasClass(this.css.physicallyMergedCell);
+		},
+		_mergeRows: function() {
+			var that = this,
+				sri = this.grid._startRowIndex || 0;
+
+			if (!this._rowMergingModel) {
+				this._createRowMergeModel();
+			}
+
+			if (!this.options.mergeRows) {
+				return;
+			}
+
+			var tbody = this.grid.element.children("tbody");
+			if (!tbody) {
+				tbody = this.grid.fixedTable().children("tbody");
+			}
+
+			var rows = tbody.find("tr");
+			rows.each(function(i, row) {
+				if (that._rowMergingModel[ i + sri ]) {
+					that._mergeRow(i, row, true);
+				}
+			});
+		},
+		_mergeRow: function(i, row, fireEvents) {
+			var curRec, noCancel, rms,
+				pkProp = this.grid.options.primaryKey,
+				dv = this.grid._getDataView(),
+				sri = this.grid._startRowIndex || 0,
+				visibleColumns = this.grid._visibleColumns(),
+				colspan, cellsToMerge;
+
+			switch (this.options.rowMergeStrategy) {
+				case "duplicate":
+					rms = this._rowMergeDuplicate;
+					break;
+				case "null":
+					rms = this._rowMergeNull;
+					break;
+				default:
+					if (typeof this.options.rowMergeStrategy === "function") {
+						rms = this.options.rowMergeStrategy;
+						break;
+					}
+					throw new Error(this._getLocaleValue("mergeStrategyNotAFunction"));
+			}
+
+			var cells = $(row).find("td");
+			for (var j = 0; j < cells.length - 1; j++) {
+				var currentCell = cells.eq(j);
+				var nextCell = cells.eq(j + 1);
+
+				colspan = 1;
+				cellsToMerge = [];
+				curRec = dv[ i + sri ];
+
+				if (rms.apply(this, [ visibleColumns[ j ].key, visibleColumns[ j + colspan ].key, curRec ]) &&
+					nextCell.css("display") !== "none" &&
+					!this._isCellVerticallyMerged(currentCell) &&
+					!this._isCellVerticallyMerged(nextCell)) {
+
+					while (j + colspan < visibleColumns.length &&
+						rms.apply(this, [ visibleColumns[ j ].key, visibleColumns[ j + colspan ].key, curRec ]) &&
+						currentCell.css("display") !== "none" &&
+						nextCell.css("display") !== "none" &&
+						!this._isCellVerticallyMerged(currentCell) &&
+						!this._isCellVerticallyMerged(nextCell)) {
+
+						cellsToMerge.push(nextCell);
+						colspan++;
+						nextCell = cells.eq(j + colspan);
+					}
+
+					var args = {
+						orientation: "horizontal",
+						owner: this,
+						row: currentCell.parent(),
+						rowIndex: i,
+						rowId: pkProp ? curRec[ pkProp ] : null,
+						firstColumnKey: visibleColumns[ j ].key,
+						columnKey: visibleColumns[ j + colspan - 1 ].key,
+						record: curRec
+					};
+
+					if (fireEvents) {
+						noCancel = this._trigger(this.events.cellsMerging, null, args);
+					}
+
+					if (noCancel === false) {
+						continue;
+					}
+
+					for (var k = 0; k < cellsToMerge.length; k++) {
+						cellsToMerge[ k ].attr("aria-rowmerged", "true");
+						cellsToMerge[ k ].css("display", "none");
+					}
+					currentCell.attr("colspan", colspan);
+					if (fireEvents) {
+						args.count = colspan;
+						this._trigger(this.events.cellsMerged, null, args);
+					}
+				}
+			}
+		},
+		_unmergeRows: function() {
+			var that = this;
+			var tbody = this.grid.element.children("tbody");
+			if (!tbody) {
+				tbody = this.grid.fixedTable().children("tbody");
+			}
+
+			var tr = tbody.find("tr");
+			tr.each(function(i, r) {
+				var row = $(r);
+				that._unmergeRow(row);
+			});
+		},
+		_unmergeRow: function(row) {
+			var cells = row.find("td");
+			cells.each(function(i, c) {
+				var cell = $(c);
+				if (typeof cell.attr("colspan") !== "undefined") {
+					cell.removeAttr("colspan");
+					return;
+				}
+
+				if (typeof cell.attr("aria-rowmerged") !== "undefined") {
+					cell.removeAttr("aria-rowmerged");
+					cell.css("display", "table-cell");
+				}
+			});
+
+		},
 		_mergeColumns: function () {
 			var i, key, visibleColumns = this.grid._visibleColumns();
 			if (this.options.mergeType === "physical" &&
@@ -638,10 +949,12 @@
 			for (i; i < dv.length && i < sri + vrc + 1; i++) {
 				curRec = dv[ i ];
 				curCell = cells.eq(i - sri);
+				/* prevCell = cells.eq(i - sri - 1); */
 				if (this._mergingModel[ key ].fn.apply(this, [ prevRec, curRec, key ])) {
 					if (!merging) {
 						/* a new merged group is being created */
 						args = {
+							orientation: "vertical",
 							owner: this,
 							row: prevCell.parent(),
 							rowIndex: i - sri,
@@ -655,6 +968,7 @@
 						}
 						/*	cancelling the event will result in moving to the next pair */
 						if (noCancel === false) {
+							/* prevRec = dv[ i ]; */
 							continue;
 						}
 						/* first pass applies group start styles */
