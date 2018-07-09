@@ -99,7 +99,8 @@
 							name: 'ColumnFixing'
 						},
 						{
-							name: 'Filtering'
+							name: 'Filtering',
+							filterDelay: 0
 						}
 					]
 				});
@@ -134,43 +135,43 @@
 				});
 				//grid with updating
 				$("#grid_updating").igGrid({
-				autoGenerateColumns: false,
-				primaryKey:"ProductID",
-				width: "800px",
-				height:"600px",
-				autoCommit : true,
-				columns: [
-					{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
-					{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "string", width: "350px" },
-					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "350px" },
-					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", width: "350px" }
-				],
-				dataSource: namedData,
-				features: [
-					{
-						name: "Selection",
-						multipleSelection: true
-					},
-					{
-						name: "ColumnFixing",
-						fixingDirection: "left"   
-					},
-					{
-						name: 'Paging',
-						type: "local",
-						pageSize: 5
-					},
-					{
-						name: "Updating"
-					},
-					{
-						name: "Filtering"
-					}
-				]
-			});
+					autoGenerateColumns: false,
+					primaryKey: "ProductID",
+					width: "800px",
+					height: "600px",
+					autoCommit: true,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
+						{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "string", width: "350px" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "350px" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", width: "350px" }
+					],
+					dataSource: namedData,
+					features: [
+						{
+							name: "Selection",
+							multipleSelection: true
+						},
+						{
+							name: "ColumnFixing",
+							fixingDirection: "left"
+						},
+						{
+							name: 'Paging',
+							type: "local",
+							pageSize: 5
+						},
+						{
+							name: "Updating"
+						},
+						{
+							name: "Filtering"
+						}
+					]
+				});
 			}
 			module("ColumnFixing and Filtering", {
-				setup: function() {
+				setup: function () {
 					//pause testing until grids are initialized
 					if (!initialized) {
 						stop();
@@ -179,14 +180,14 @@
 						initialized = true;
 					}
 				},
-				teardown: function() {
+				teardown: function () {
 				}
 			});
 			var testId_1 = "Basic test - fix and unfix 2 columns. ";
 			var testId_2 = "Fix 2 columns and apply filteirng for the ProductID = 1.";
 			var testId_3 = "Unfix these 2 columns and test properly rendered data.";
 			var testId_4 = "Fix a grid with 1 hidden(initially) column. Filter ProductID = 1.";
-			
+
 			var testId_5 = "Delete a row that's filtered out via the API";
 			var testId_6 = "Delete a row that's on another page via the API";
 			test(testId_1, function () {
@@ -241,9 +242,9 @@
 					}, 800);
 				}, 400);
 			});
-			
+
 			//Bug 231766 (Horizontal scroll position is reset when Paging, Sorting, Filtering and Hiding.)
-			test( "Test filtering unfixed column when there is fixed column doesn't reset scroll position", function () {
+			test("Test filtering unfixed column when there is fixed column doesn't reset scroll position", function () {
 				$("#grid_fixFilter").igGrid({
 					dataSource: namedData,
 					height: "400px",
@@ -274,7 +275,7 @@
 				});
 
 				equal($("#grid_fixFilter_hscroller").scrollLeft(), 0, "Initial horizontal scroll position of the unfixed area is at 0.");
-				
+
 				//1. Scroll to the right
 				$("#grid_fixFilter_hscroller").scrollLeft(300);
 				equal($("#grid_fixFilter_hscroller").scrollLeft(), 300, "The scroll position of the unfixed area is changed");
