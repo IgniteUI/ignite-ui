@@ -5383,7 +5383,7 @@
 					.find("tbody > tr:first > :last-child").attr("data-vscr-padding-icrement");
 				paddingRight = paddingRight && !cell.is(":last-child") ? parseInt(paddingRight, 10) : 0;
 				ct = cellPosition.top + scrollContainer.scrollTop();
-				cl = cellPosition.left + scrollContainer.scrollLeft();
+				cl = cell.offset().left - cell.offsetParent().offset().left + scrollContainer.scrollLeft();
 				if (cellPosition.left < 0) {
 					/* cell is left of the view */
 					scrollContainer.scrollLeft(cl);
