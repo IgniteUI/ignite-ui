@@ -489,6 +489,7 @@
 			var i, currentPage = [  ], noCancelError, sorting = this.grid.element.data("igGridSorting"),
 				filtering = this.grid.element.data("igGridFiltering"),
 				summaries = this.grid.element.data("igGridSummaries");
+				selection = this.grid.element.data("igGridSelection");
 
 			if (success === true) {
 				currentPage = this.grid.dataSource.dataView()
@@ -499,6 +500,11 @@
 			this.grid.dataSource.settings.paging.appendPage = false;
 			this.grid.dataSource.settings.callback = this._originalDataSourceCallback;
 			for (i = 0; i < currentPage.length; i++) {
+				if (selection) {
+					if (!this.grid.options.primaryKey && selection.options.persist) {
+						selection._createUidForData();
+					}
+				}
 				this.grid.renderNewRow(currentPage[ i ]);
 			}
 
