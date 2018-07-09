@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Custom Conditions Filtering</Title>
+    <Description>
+      <![CDATA[
+      Filtering feature also allows users to define custom conditions. Once defined these conditions are included in the default drop down list along with the default conditions avaliable for the column.<br/>
+      This sample demonstrates how this filtering functionality can be used in Country and Age. There are two custom conditions defined for the Country column which support values "USA" and "Canada"  to list entries from USA and Canada.
+			There is also a custom conditions for the "Age" column. In it users that are 21 years old and over could be filtered using "Over 21" condition.       ]]>
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>カスタム条件のフィルタリング</Title>
+    <Description>
+      <![CDATA[
+      フィルタリング機能はユーザーがカスタム条件を定義できます。定義した条件は列のデフォルト条件とドロップダウン リストで利用できます。<br/>
+      このサンプルでは、国および年齢でカスタム フィルター機能を紹介します。国列で米国またはカナダのエントリを表示するために「USA」および「Canada」のカスタム条件が定義されます。「年齢」列にもカスタム条件があり、「21 歳以上」の条件を使用して 21 歳以上のユーザーをフィルターできます。登録日付列で、2015 年に登録されたユーザーをフィルターするには、「2015 年」のカスタム条件を使用できます。      ]]>
+
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridFiltering" LinkUrl="ui.igGridFiltering" />
+    <ApiLink Text="columnSettings" LinkUrl="ui.igGridFiltering#options:columnSettings" />
+  </ApiLinks>
+  <Tags>Custom Conditions Filtering</Tags>
+</Sample>

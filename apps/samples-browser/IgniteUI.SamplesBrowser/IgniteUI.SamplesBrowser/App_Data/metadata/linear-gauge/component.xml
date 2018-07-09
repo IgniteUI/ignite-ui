@@ -124,6 +124,7 @@
   <IconImage>jquery-bullet-graph.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <Sample>basic-configuration</Sample>
     <Sample>scale-settings</Sample>
     <Sample>range-settings</Sample>
     <Sample>mvc-initialization</Sample>

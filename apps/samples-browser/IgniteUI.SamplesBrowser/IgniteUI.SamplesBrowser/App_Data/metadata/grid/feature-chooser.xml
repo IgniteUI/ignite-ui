@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Feature Chooser</Title>
+    <Description>
+        <![CDATA[
+      Feature Chooser provides menu-like interface to grid columns when multiple features are enabled. Click on the gear icon shown in each grid column (or tap on the header when on thouch device) to start interacting with Feature Chooser.
+      Feature Chooser supports the following features: Sorting (multi mode), Filtering (advanced mode), Hiding, Summaries, Column Moving.<br/>
+      <strong>Note:</strong> By default on touch devices the feature chooser icon (the gear icon) is hidden and the feature chooser will display when a column
+      header is tapped. This behavior can be altered by the igGrid.featureChooserIconDisplay option.
+      ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Feature Chooser (igGrid)" TopicName="iggrid-feature-chooser"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>機能セレクター</Title>
+    <Description>
+      機能セレクターは、複数の機能が有効になっている場合、グリッド列にメニュー インターフェイスを提供します。各グリッド列で表示されるギア アイコンをクリックするか、タップすると、機能セレクターを表示します。
+      機能セレクターは、並べ替え (複数列)、フィルタリング (詳細モード)、非表示、集計、列移動をサポートします。
+      <strong>注: </strong> タッチ デバイスの機能セレクター アイコン (ギア アイコン) のデフォルトは非表示です。機能セレクターは列ヘッダーをタップすると表示されます。
+      この動作を igGrid.featureChooserIconDisplay オプションで変更できます。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="機能セレクター" TopicName="iggrid-feature-chooser"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Feature Chooser</Tags>
+  <ApiLinks>
+    <ApiLink Text="featureChooserIconDisplay" LinkUrl="ui.iggrid#options:featureChooserIconDisplay" />
+  </ApiLinks>
+</Sample>
+

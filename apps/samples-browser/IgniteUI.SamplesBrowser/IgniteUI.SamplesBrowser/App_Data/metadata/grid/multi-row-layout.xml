@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Multi-Row Layout</Title>
+    <Description>
+      <![CDATA[
+     This sample demonstrates how to setup an igGrid with a Multi-Row Layout.
+     The Мulti-Row Layout is defined using rowIndex, columnIndex, rowSpan and colSpan attributes in the column collection, which allow defining a more complex structure for presenting the data.
+     This layout has support for the following grid features: 
+      <ul>
+      <li>Filtering (advanced filtering mode only)</li>
+      <li>Sorting</li>
+      <li>Updating</li>
+      <li>Paging</li>
+      <li>Row Virtualization (only with virtualizationMode - "continuous")</li> 
+     </ul>
+  ]]>
+
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Grid Multi-Row Layout" TopicName="iggrid-multirowlayout"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>複数行レイアウト</Title>
+    <Description>
+      <![CDATA[
+     このサンプルは、複数行レイアウトを持つ igGrid を構成する方法を紹介します。
+     複数行レイアウトは、列コレクションで rowIndex、columnIndex、rowSpan、および colSpan 属性により定義されます。データの表示で複雑な構造の定義を許可します。
+     このレイアウトは、以下のグリッド機能をサポートします。
+      <ul>
+      <li>フィルタリング (詳細フィルター モードのみ)</li>
+      <li>並べ替え</li>
+      <li>更新</li>
+      <li>ページング</li>
+      <li>行仮想化 (virtualizationMode = continuous のみ)</li>
+     </ul>
+  ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="グリッドの複数行レイアウト" TopicName="iggrid-multirowlayout"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="columns.rowIndex" LinkUrl="ui.igGrid#options:columns.rowIndex" />
+    <ApiLink Text="columns.columnIndex" LinkUrl="ui.igGrid#options:columns.columnIndex" />
+    <ApiLink Text="columns.rowSpan" LinkUrl="ui.igGrid#options:columns.rowSpan" />
+    <ApiLink Text="columns.colSpan" LinkUrl="ui.igGrid#options:columns.colSpan" />
+  </ApiLinks>
+  <Tags>Multi-Row Layout</Tags>
+</Sample>
