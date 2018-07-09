@@ -1115,7 +1115,8 @@
 										{
 											fixedThead: $fTbl.children("thead"),
 											unfixedThead: $ufTbl.children("thead"),
-											isToFix: isToFix
+											isToFix: isToFix,
+											after: after
 										}, movedCol.oCols);
 				} else {
 					/* fix non-data column */
@@ -1607,7 +1608,7 @@
 			if (res.colWidth !== parseFloat(res.col.width)) {
 				res.col.width = res.colWidth;
 			}
-			after = $.type(after) === "boolean" ? after : false;
+			after = $.type(after) === "boolean" ? after : true;
 			if (isInit && !this.element.data("fixingApplied")) {
 				this._renderMainFixedContainer();
 				this.fixNonDataColumns();
@@ -2459,6 +2460,7 @@
 				fixedThead = fixingParams.fixedThead,
 				unfixedThead = fixingParams.unfixedThead,
 				isToFix = fixingParams.isToFix,
+                after = fixingParams.after,
 				area = isToFix ? fixedThead : unfixedThead,
 				mchInstance = grid.element.data("igGridMultiColumnHeaders");
 			oCols = oCols || grid._oldCols;
@@ -2477,11 +2479,11 @@
 			}
 			mchInstance._rows = {};
 			mchInstance._analyzeRowspanRows(oCols, 0);
-			this._fixUnfixMCHColumnRecursive([ col ], mchInstance._rows, area, isToFix);
+			this._fixUnfixMCHColumnRecursive([ col ], mchInstance._rows, area, isToFix, after);
 		},
-		_fixUnfixMCHColumnRecursive: function (cols, rows, area, isToFix) {
+		_fixUnfixMCHColumnRecursive: function (cols, rows, area, isToFix, after) {
 			var i, grid = this.grid, $th, id, domLevel, cells, $ths = $(), ind,
-				tCell, after = isToFix, col, $targetTh, $tr;
+				tCell, col, $targetTh, $tr;
 			for (i = 0; i < cols.length; i++) {
 				col = cols[ i ];
 				if (col.level === 0) {
@@ -2543,10 +2545,12 @@
 				if (!cols[ i ].group) {
 					continue;
 				}
+				after = isToFix;
 				this._fixUnfixMCHColumnRecursive(cols[ i ].group,
 												rows,
 												area,
-												isToFix);
+												isToFix,
+                                                after);
 				cols[ i ].fixed = isToFix;
 			}
 		},
