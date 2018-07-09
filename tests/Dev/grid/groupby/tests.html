@@ -4518,6 +4518,46 @@
 			equal(dataSkipCol.length, 1, "There should be a data-skip column rendered.");
 
 		});
+		
+		//bug 253315
+		test("Test if when Grid with GroupBy feature is destroyed the data is rendred a second time before the grid is completely removed.", function () {
+		    stop();
+		    var timesRendered = 0;
+		    createGrid({
+		        autoGenerateColumns: true,
+		        autoCommit: false,
+		        primaryKey: "ID",
+		        dataSource: [],
+		        height: "300px",
+		        width: '800px',
+		        columns: [
+					{ headerText: "ID", key: "ID", width: "150px", dataType: "number" },
+					{ headerText: "Name", key: "Name", dataType: "String" },
+					{ headerText: "Age", key: "Age", dataType: "number" },
+					{ headerText: "active", key: "active", dataType: "bool" }
+		        ],
+		        features: [
+					{
+					    name: "GroupBy",
+					    columnSettings: [{
+					        columnKey: "active",
+					        isGroupBy: true
+					    }]
+					}
+		        ],
+		        rendered: function () {
+		            start();
+		        },
+		        dataRendered: function () {
+		            timesRendered++;
+		        }
+		    });
+		    $("#grid").igGrid("destroy");
+		    createGrid();
+		    equal(timesRendered, 1, "dataRendered should be called only once.");
+
+		});
+
 			
 		//bug 243606
 		test("Test cell merging is applied on initally grouped column.", function(){

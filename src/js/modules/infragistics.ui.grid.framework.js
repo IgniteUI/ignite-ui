@@ -13210,6 +13210,7 @@
 			if (this._resId) {
 				clearInterval(this._resId);
 			}
+			this._destroyed = true;
 			this._destroyFeatures();
 			if (this._detachedContainersInitialized) {
 				this._removeDetachedDOM(this._detachedHeaderCells);

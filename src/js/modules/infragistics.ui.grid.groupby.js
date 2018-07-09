@@ -5532,7 +5532,7 @@
 			/* remove any sorting expressions from the data source (this means that if a column has been sorted, that state will be lost when */
 			/* GroupBy is destroyed */
 			/* M.H. 13 Mar 2014 Fix for bug #166844: When the grouping is initial and you ungroup through modal dialog the grid remain grouped */
-			if (this.grid._initialized) {
+			if (this.grid._initialized && !this.grid._destroyed) {
 				this.ungroupAll();
 			}
 			/* M.H. 8 May 2012 Fix for bug #107895 */
