@@ -9745,11 +9745,11 @@
 			/* by calling height() on the various elements which have many children.
 			height() just calls offsetHeight, which is a performance killer on IE9
 			when invoked on elements with many children */
-			var hasVScrollbar;
+			var hasVScrollbar, tbody = this.element.children("tbody");
 			hasVScrollbar = (this.options.autoAdjustHeight &&
 				this.element.outerHeight() <= this.scrollContainer().height()) ||
 				(!this.options.autoAdjustHeight &&
-				this.options.avgRowHeight * this.element[ 0 ].rows.length < parseInt(this.options.height, 10));
+				tbody.innerHeight() < parseInt(this.options.height, 10));
 			return !hasVScrollbar;
 		},
 		_adjustLastColumnWidth: function (colgroupsRerendered) {
