@@ -24,7 +24,7 @@
   <Tags>Data Binding,XML</Tags>
   <ApiLinks>
     <ApiLink Text="dataSource" LinkUrl="ui.igPieChart#options:dataSource" />
-    <ApiLink Text="dataValue" LinkUrl="ui.igPieChart#options:dataValue" />
-    <ApiLink Text="dataLabel" LinkUrl="ui.igPieChart#options:dataLabel" />
+    <ApiLink Text="valueMemberPath" LinkUrl="ui.igPieChart#options:valueMemberPath" />
+    <ApiLink Text="labelMemberPath" LinkUrl="ui.igPieChart#options:labelMemberPath" />
   </ApiLinks>
 </Sample>

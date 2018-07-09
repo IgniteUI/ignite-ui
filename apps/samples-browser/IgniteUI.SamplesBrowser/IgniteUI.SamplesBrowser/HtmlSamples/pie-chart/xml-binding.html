@@ -14,12 +14,13 @@
     <!-- Ignite UI Required Combined JavaScript Files -->
     <script src="../../igniteui/js/infragistics.core.js"></script>
     <script src="../../igniteui/js/infragistics.dv.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
 
 </head>
 <body>
     
     <style type="text/css">
-        #chart {
+        #chart2 {
             position: relative;
             float: left;
             margin-right: 10px;
@@ -28,7 +29,7 @@
         
     </style>
 
-    <div id="chart"></div>
+    <div id="chart2"></div>
 
     <script>
 
@@ -63,12 +64,12 @@
                 schema: xmlSchema 
             });
 
-            $("#chart").igPieChart({
+            $("#chart2").igPieChart({
                 width: "435px",
                 height: "435px",
                 dataSource: ds, //$.ig.DataSource defined above
-                dataValue: "Population",
-                dataLabel: "Name",
+                valueMemberPath: "Population",
+                labelMemberPath: "Name",
                 labelsPosition: "bestFit"
             });
 

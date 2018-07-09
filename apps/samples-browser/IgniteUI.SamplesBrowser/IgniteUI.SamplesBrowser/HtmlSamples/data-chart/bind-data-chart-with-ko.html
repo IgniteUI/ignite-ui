@@ -6,92 +6,44 @@
     <!-- Ignite UI Required Combined CSS Files -->
     <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
     <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    
+    <!--CSS file specific for chart styling -->
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
 
-    <!-- Sample styles -->
-    <style type="text/css">
-        .float {
-            float: left;
-            margin: 10px 10px 0 0;
-        }
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+    <script src="../../js/jquery.animate-colors-min.js"></script>
 
-        .clear {
-            clear: both;
-        }
-
-        .hr {
-            border-top: 1px solid #2CBDF9;
-            margin-bottom: 10px;
-        }
-
-        .options-container {
-            width: 220px;
-            padding-top: 70px;
-        }
-
-        .main-container {
-            width: 100%;
-            height: 850px;
-        }
-
-        .editor-container {
-            float: left;
-            margin: 0 25px 20px 5px;
-        }
-
-            .editor-container .labels {
-                display: block;
-                font-size: 13px;
-                padding-bottom: 5px;
-            }
-
-        .year-profit {
-            float: right;
-            margin-left: 5px;
-            font-weight: bold;
-            border: none;
-        }
-
-        .eidtors-title {
-            padding: 0 0 3px 2px;
-        }
-
-        .number-container {
-            float: right;
-            font-size: 30px;
-            width: 200px;
-            text-align: right;
-            margin-right: 20px;
-        }
-
-        .btn-refresh {
-            float: right;
-            width: 48px;
-            height: 48px;
-            padding: 0;
-            margin: 0;
-            border-image-width: 0;
-            cursor: pointer;
-            border: 1px solid #999;
-            background-image: url(../../images/samples/data-chart/music-controls-sprite.png);
-            background-position: -434px -2px;
-            background-repeat: no-repeat;
-        }
-
-            .btn-refresh:hover {
-                background-position: -434px -50px;
-            }
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+</head>
+<body>
+    <style>
+        .float { float: left; margin: 10px 10px 0 0; }
+        .clear { clear: both; }
+        .hr { border-top: 1px solid #2CBDF9; margin-bottom: 10px; }
+        .options-container { width: 220px; padding-top: 70px; }
+        .main-container { width: 100%; height: 850px; }
+        .editor-container { float: left; margin: 0 25px 20px 5px; }
+        .editor-container .labels { display: block; font-size: 13px; padding-bottom: 5px; }
+        .year-profit { float: right; margin-left: 5px; font-weight: bold; border: none; }
+        .eidtors-title { padding: 0 0 3px 2px; }
+        .number-container { float: right; font-size: 30px; width: 200px; text-align: right; margin-right: 20px; }
+        .btn-refresh { float: right; width: 48px; height: 48px; padding: 0; margin: 0;
+            border-image-width: 0; cursor: pointer; border: 1px solid #999;
+            background-image: url(../../images/samples/data-chart/music-controls-sprite.png); 
+            background-position: -434px -2px; background-repeat: no-repeat; }
+            .btn-refresh:hover { background-position: -434px -50px; }
 
         /* Line chart container and legend */
         .sample-line-chart-holder {
             position: relative;
             width: 100%;
         }
-
-        #legendLineChart {
-            border: none;
-            background-color: transparent;
-            font-weight: bold;
-        }
+        #legendLineChart { position: absolute; top: 120px; left: 45px; border: none; background-color: transparent; font-weight: bold;}
 
         /* Polar chart container and legend */
         .sample-polar-chart-holder {
@@ -100,15 +52,7 @@
             float: left;
             margin-top: 10px;
         }
-
-        .polar-chart-legend {
-            position: absolute;
-            top: 250px;
-            left: 15px;
-            border: none;
-            background-color: transparent;
-            font-weight: bold;
-        }
+        .polar-chart-legend { position: absolute; top: 250px; left: 15px; border: none; background-color: transparent; font-weight: bold; }
 
         /* Line chart container and legend */
         .sample-bar-chart-holder {
@@ -117,19 +61,12 @@
             float: left;
             margin-top: 10px;
         }
-
-        #legendBarColumnChart {
-            border: none;
-            background-color: transparent;
-            font-weight: bold;
-        }
+        #legendBarColumnChart { position: absolute; top: 135px; left: 45px; border: none; background-color: transparent; font-weight: bold; }
 
 
-        @media screen and (max-width: 970px) {
-            .responsive-clear {
-                clear: both;
-            }
-        }
+    	@media screen and (max-width: 970px) {
+    		.responsive-clear { clear: both; }
+    	}
 
         @media screen and (max-width: 600px) {
             /* Polar chart container and legend under 600px */
@@ -139,60 +76,35 @@
                 float: left;
                 margin-top: 10px;
             }
-
-                .sample-polar-chart-holder > div:first-of-type {
+                .sample-polar-chart-holder > div:first-of-type { 
                     width: 99% !important;
                 }
-
-            .editor-container {
-                clear: both;
-            }
+			.editor-container { clear: both; }
         }
-
         @media screen and (max-width: 430px) {
             #sample > section > * {
                 margin: 0;
             }
         }
     </style>
-
-    <script type="text/javascript" src="../../js/modernizr.min.js"></script>
-    <script type="text/javascript" src="../../js/jquery.min.js"></script>
-    <script type="text/javascript" src="../../js/jquery-ui.min.js"></script>
-    <script type="text/javascript" src="../../js/jquery.animate-colors-min.js"></script>
-
-    <!-- Ignite UI Required Combined JavaScript Files -->
-    <script type="text/javascript" src="../../igniteui/js/infragistics.core.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/infragistics.lob.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/infragistics.dv.js"></script>
-
-    <script type="text/javascript" src="../../js/external/knockout-latest.js"></script>
-    <script type="text/javascript" src="../../js/external/knockout.mapping-latest.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/extensions/infragistics.ui.combo.knockout-extensions.js"></script>
+    <script src="../../js/external/knockout-latest.js" type="text/javascript"></script>
+    <script src="../../js/external/knockout.mapping-latest.js" type="text/javascript"></script>
+	<script type="text/javascript" src="../../igniteui/js/extensions/infragistics.ui.combo.knockout-extensions.js"></script>
     <script type="text/javascript" src="../../igniteui/js/extensions/infragistics.ui.editors.knockout-extensions.js"></script>
     <script type="text/javascript" src="../../igniteui/js/extensions/infragistics.ui.datachart.knockout-extensions.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/extensions/infragistics.datasource.knockoutjs.js"></script>
-    <script type="text/javascript" src="../../igniteui/js/extensions/infragistics.ui.grid.knockout-extensions.js"></script>
-</head>
-<body>
+
     <script type="text/javascript">
         $(function () {
-            var viewModel,
+            var dynamicModel,
                 overallProfit = 0,
-                MTHS = [
-                    "$$(Jan)", "$$(Feb)", "$$(Mar)", "$$(Apr)", "$$(May)", "$$(Jun)", "$$(Jul)", "$$(Aug)", "$$(Sep)",
-                    "$$(Oct)", "$$(Nov)", "$$(Dec)"
-                ];
-
+               MTHS = ["$$(Jan)", "$$(Feb)", "$$(Mar)", "$$(Apr)", "$$(May)", "$$(Jun)", "$$(Jul)", "$$(Aug)", "$$(Sep)", "$$(Oct)", "$$(Nov)", "$$(Dec)"],
+                MONTHS = ["$$(January)", "$$(February)", "$$(March)", "$$(April)", "$$(May)", "$$(June)",
+                        "$$(July)", "$$(August)", "$$(September)", "$$(October)", "$$(November)", "$$(December)"];
+                
+            // KO related functionallity starts here
             function generateData() {
-                var num = 12,
-                    data = [],
-                    rand1,
-                    rand2,
-                    rand3;
-
+                var num = 12, data = [], rand1, rand2, rand3;
                 overallProfit = 0;
-
                 for (var i = 0; i < num; i++) {
                     rand1 = Math.random() * 50.0;
                     rand2 = Math.random() * 40.0;
@@ -206,31 +118,26 @@
                         profit: ko.observable(rand3)
                     };
                 }
-
                 return data;
             }
 
             function randomizeData() {
-                var num = 12,
-                    rand1,
-                    rand2,
-                    rand3;
-                overallProfit = 0;
-
-                for (var i = 0; i < num; i++) {
-                    rand1 = Math.random() * 50.0;
-                    rand2 = Math.random() * 40.0;
-                    rand3 = rand1 - rand2;
-                    overallProfit += rand3;
-                    viewModel.data()[i].revenue(rand1);
-                    viewModel.data()[i].expenses(rand2);
-                    viewModel.data()[i].profit(rand3);
-                }
+            	var num = 12, rand1, rand2, rand3;
+            	overallProfit = 0;
+            	for (var i = 0; i < num; i++) {
+            		rand1 = Math.random() * 50.0;
+            		rand2 = Math.random() * 40.0;
+            		rand3 = rand1 - rand2;
+            		overallProfit += rand3;
+            		dynamicModel.data[i].revenue(rand1);
+            		dynamicModel.data[i].expenses(rand2);
+            		dynamicModel.data[i].profit(rand3);
+            	}
             }
 
             function ViewModel(data) {
-                this.data = ko.observableArray(data);
-
+            	var self = this;
+                this.data = data;
                 this.chartThickness = 2;
                 this.transitionDuration = 1000;
                 this.chartIntervalX = 1;
@@ -238,24 +145,102 @@
                 this.expensesColor = "#d3404b";
                 this.profitColor = "#216EDD";
                 this.outlineColor = "black";
-                this.yearProfit = ko.observable(overallProfit * 1000000);
-                this.months = ko.mapping.fromJS(MTHS);
-                
-                this.formatMonth = function (value) {
-                    return MTHS[value];
-                }
+            	this.yearProfit = ko.observable(overallProfit * 1000000);
+            	this.months = ko.mapping.fromJS(MTHS);
+            	this.currMonth = ko.observableArray([MTHS[3]]);
+            	this.currMonthLong = ko.computed(function () {
+            		return MONTHS[MTHS.indexOf(self.currMonth()[0])];
+            	});
+            	this.formatMonth = function (value) {
+            		return MTHS[value];
+            	}
+            	this.currentIndex = ko.computed(function () {
+            		return MTHS.indexOf(self.currMonth()[0]);
+            	});
+                this.currentRevenue = ko.computed({
+                    read: function () {
+                        return this.data[this.currentIndex()].revenue();
+                    },
+                    write: function (value) {
+                        this.data[this.currentIndex()].revenue(value);
+                    },
+                    owner: this
+                });
+                this.currentExpenses = ko.computed({
+                    read: function () {
+                        return this.data[this.currentIndex()].expenses();
+                    },
+                    write: function (value) {
+                        this.data[this.currentIndex()].expenses(value);
+                    },
+                    owner: this
+                });
+                this.currentProfit = ko.computed({
+                    read: function () {
+                        var currentItem = this.data[this.currentIndex()],
+                            newProfit = currentItem.revenue() - currentItem.expenses(),
+                            mil = 1000000;
+                        this.yearProfit((this.yearProfit()/mil - currentItem.profit() + newProfit)*mil);
+                        this.data[this.currentIndex()].profit(newProfit);
+                        return newProfit;
+                    },
+                    write: function (value) {
+                        var currentItem = this.data[this.currentIndex()],
+                            mil = 1000000,
+                            tempRevenue = currentItem.expenses() + value;
+                        this.yearProfit((this.yearProfit()/mil - currentItem.profit() + value)*mil);
+                        currentItem.profit(value);
 
-                this.toFixedTwoDigits = function(value) {
-                    return value.toFixed(2); 
-                }
+                        if (tempRevenue <= 50 && tempRevenue >= 0) {
+                            currentItem.revenue(tempRevenue);
+                            animateChartBorder("polarSplineChartRevenue");
+                        } else {
+                            tempRevenue = (tempRevenue > 50) ? 50 : 0;
+                            currentItem.revenue(tempRevenue);
+                            currentItem.expenses(tempRevenue - value);
+                            animateChartBorder("polarSplineChartExpenses");
+
+                        }
+                    },
+                    owner: this
+                });
             }
+            dynamicModel = new ViewModel(generateData());
+            ko.applyBindings(dynamicModel);
+        	// KO related functionallity ends here
 
-            viewModel = new ViewModel(generateData());
-            ko.applyBindings(viewModel);
-
-            $(".btn-refresh").click(function () {
-                randomizeData();
+            $(".btn-refresh").click(function (e) {
+            	randomizeData();
             });
+            $(".main-container").on("igtexteditortextchanged", "#ed-month", animateMonth);
+            $(".main-container").on("ignumericeditortextchanged", "#ed-revenue", animateRevenue);
+            $(".main-container").on("ignumericeditortextchanged", "#ed-expenses", animateExpenses);
+            $(".main-container").on("ignumericeditortextchanged", "#ed-profit", animateProfit);
+            function animateMonth() {
+                animateChartBorder("lineChart");
+                animateChartBorder("barColumnChart");
+            }
+            function animateRevenue() {
+                animateAlways();
+                animateChartBorder("polarSplineChartRevenue");
+            }
+            function animateExpenses() {
+                animateAlways();
+                animateChartBorder("polarSplineChartExpenses");
+            }
+            function animateProfit() {
+                animateAlways();
+            }
+            function animateAlways() {
+                animateChartBorder("lineChart"); animateChartBorder("barColumnChart");
+                animateChartBorder("polarSplineChartProfit");
+            }
+            function animateChartBorder(id) {
+                id = "#" + id + "_chart_container";
+                $(id).stop().animate({ borderColor: '#FA0000' }, 1000, function () {
+                    $(id).stop().animate({ borderColor: '#B1B1B1' }, 1000);
+                });
+            }
         });
     </script>
     <div class="main-container">
@@ -273,66 +258,60 @@
         </div>
         <div class="clear hr"></div>
         <div class="window-container-1">
-        <button class="btn-refresh" title="$$(Chart_KO_Refresh)"></button>
-            
-        <div class="grid-holder">
-            <table id="grid" data-bind="igGrid: {
-                    dataSource: data,
-                    width: '90%',
-                    height: 300,
-                    autoCommit: true,
-                    autoGenerateColumns: false,
-                    primaryKey: 'index',
-                    columns: [
-                        { key: 'index', hidden: true },
-                        { key: 'month', headerText: '$$(Chart_KO_Month)' },
-                        { key: 'revenue', headerText: '$$(Chart_KO_Revenue)', formatter: toFixedTwoDigits },
-                        { key: 'expenses', headerText: '$$(Chart_KO_Revenue)', formatter: toFixedTwoDigits },
-                        { key: 'profit', headerText: '$$(Chart_KO_Profit)', formatter: toFixedTwoDigits }
-                    ],
-                    features: [
-                        {
-                            name: 'Updating',
-                            enableAddRow: false,
-                            enableDeleteRow: false,
-                            columnSettings: [{
-                                columnKey: 'month',
-                                readOnly: true
-                            }, {
-                                columnKey: 'revenue',
-                                editorType: 'numeric',
-                                editorOptions: {
-                                    width: 100,
-					                minValue: 0,
-					                maxValue: 50,
-					                buttonType: 'spin',
-					                updateMode: 'immediate'
-                                }
-                            }, {
-                                columnKey: 'expenses',
-                                editorType: 'numeric',
-                                editorOptions: {
-                                    width: 100,
-					                minValue: 0,
-					                maxValue: 50,
-					                buttonType: 'spin',
-					                updateMode: 'immediate'
-                                }
-                            }, {
-                                columnKey: 'profit',
-                                editorType: 'numeric',
-                                editorOptions: {
-                                    width: 100,
-					                minValue: -50,
-					                buttonType: 'spin',
-					                updateMode: 'immediate'
-                                }
-                            }]
-                        }
-                    ]
-                }"></table>
-            </div>
-            <div class="clear"></div>
+			<button class="btn-refresh" title="$$(Chart_KO_Refresh)"></button>
+			<span data-bind="text: currMonthLong" class="number-container"></span>
+			<div class="editor-container">
+				<label class="labels">$$(Chart_KO_Select_Month):</label>
+				<div id="combo-month" data-bind="igCombo: {
+					selectedItems: currMonth,
+					dataSource: months,
+					mode: 'dropdown',
+					enableClearButton: false,
+					width: 100
+				}"></div>
+			</div>
+			<div class="editor-container">
+				<label class="labels">$$(Chart_KO_Month):</label>
+				<div id="ed-month" data-bind="igTextEditor: { value: currMonth, width: 100, updateMode: 'immediate', readOnly: true }"></div>
+			</div>
+			<div class="responsive-clear"></div>
+			<div class="editor-container">
+				<label class="labels">$$(Chart_KO_Revenue):</label>
+				<div id="ed-revenue" data-bind="igNumericEditor: {
+					value: currentRevenue,
+					width: 100,
+					minValue: 0,
+					maxValue: 50,
+					button: 'spin',
+					spinDelta: 0.01,
+					updateMode: 'immediate'
+				}"></div>
+			</div>
+			<div class="editor-container">
+				<label class="labels">$$(Chart_KO_Expenses):</label>
+				<div id="ed-expenses" data-bind="igNumericEditor: {
+					value: currentExpenses,
+					width: 100,
+					minValue: 0,
+					maxValue: 50,
+					button: 'spin',
+					spinDelta: 0.01,
+					updateMode: 'immediate'
+				}"></div>
+			</div>
+			<div class="editor-container">
+				<label class="labels">$$(Chart_KO_Profit):</label>
+				<div id="ed-profit" data-bind="igNumericEditor: {
+					value: currentProfit,
+					width: 100,
+					minValue: -50,
+					button: 'spin',
+					spinDelta: 0.01,
+					maxValue: 50,
+					updateMode: 'immediate'
+				}"></div>
+			</div>
+			<div class="clear"></div>
             <div class="sample-line-chart-holder">
                 <div id="lineChart" data-bind='igDataChart: {
                     dataSource: data,
@@ -392,7 +371,7 @@
                         brush: profitColor
                     }]
                 }'>
-                </div>
+	            </div>
                 <div id="legendLineChart"></div>
             </div>
             <div class="sample-polar-chart-holder">
@@ -424,7 +403,7 @@
                         brush: revenueColor
                     }]
                 }'>
-                </div>
+	            </div>
                 <div id="legendPolarChartRevenue" class="polar-chart-legend"></div>
             </div>
             <div class="sample-polar-chart-holder">
@@ -456,7 +435,7 @@
                         brush: expensesColor
                     }]
                 }'>
-                </div>
+	            </div>
                 <div id="legendPolarChartExpenses" class="polar-chart-legend"></div>
             </div>
             <div class="sample-polar-chart-holder">
@@ -488,7 +467,7 @@
                         brush: profitColor
                     }]
                 }'>
-                </div>
+	            </div>
                 <div id="legendPolarChartProfit" class="polar-chart-legend"></div>
             </div>
             <div class="sample-bar-chart-holder">
@@ -544,9 +523,9 @@
                         brush: profitColor
                     }]
                 }'></div>
-                <div id="legendBarColumnChart"></div>
-            </div>
+           <div id="legendBarColumnChart"></div>
         </div>
+    </div>
     </div>
 </body>
 </html>

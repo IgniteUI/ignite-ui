@@ -122,14 +122,17 @@
 	<ClientRuntime>jQueryUI</ClientRuntime>
 	<IsFeatureComponent>True</IsFeatureComponent>
 	<TOC>
-    <Sample>databinding</Sample>
-    <Sample>chart-types</Sample>
-    <Sample>titles</Sample>
-    <Sample>marker-types</Sample>
-    <Sample>tooltips</Sample>
+    <Sample>axis-intervals</Sample>
     <Sample>axis-labels</Sample>
     <Sample>axis-tickmarks</Sample>
-    <Sample>axis-intervals</Sample>
-    <Sample>aspnet-mvc-helper</Sample>
-	</TOC>
+    <Sample>axis-titles</Sample>
+    <Sample>chart-types</Sample>
+    <Sample>column</Sample>
+    <Sample>databinding</Sample>
+    <Sample>line</Sample>
+    <Sample>marker-types</Sample>
+    <Sample>point</Sample>
+    <Sample>titles</Sample>
+    <Sample>tooltips</Sample>
+ 	</TOC>
 </Component>

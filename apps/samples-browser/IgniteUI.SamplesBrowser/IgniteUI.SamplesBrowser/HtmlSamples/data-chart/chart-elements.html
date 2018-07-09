@@ -6,6 +6,9 @@
     <!-- Ignite UI Required Combined CSS Files -->
     <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
     <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    
+    <!--CSS file specific for chart styling -->
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
 
     <script src="../../js/modernizr.min.js"></script>
     <script src="../../js/jquery.min.js"></script>
@@ -20,7 +23,7 @@
     <script type="text/javascript" src="../../data-files/financial-data.js"></script>
 
     <script type="text/javascript">
-        var transperantBrush = "rgba(0,0,0,0)",
+        var evntCounter = 0, transperantBrush = "rgba(0,0,0,0)",
             axisStripBrush = "rgba(150,150,150,0.1)",
             axisStokeLinesBrush = "rgba(50,50,50,0.7)",
             axisMajorLinesBrush = "rgba(120,120,120,0.5)",
@@ -107,7 +110,10 @@
                     title: '$$(Chart_lbl_volumeSeries)',
                     xAxis: 'xAxis',
                     yAxis: 'yAxis2',
-                    valueMemberPath: 'Close'
+                    valueMemberPath: 'Close',
+                    //trendLineThickness: 3,
+                    //trendlineBrush: trendlineBrush,
+                    //trendLineType: 'modifiedAverage'
                 }],
             });
             
@@ -122,6 +128,7 @@
             $("#axisMajorLines").click(function () {
                 var brush = $(this).is(":checked") ? axisMajorLinesBrush : transperantBrush;
                 $("#chart").igDataChart("option", "axes", [
+                    //{ name: "xAxis", majorStroke: brush },
                     { name: "yAxis", majorStroke: brush }
                 ]);
                 $("#chart").igDataChart("styleUpdated");
@@ -129,6 +136,7 @@
             $("#axisMinorLines").click(function () {
                 var brush = $(this).is(":checked") ? axisMinorLinesBrush : transperantBrush;
                 $("#chart").igDataChart("option", "axes", [
+                    //{ name: "xAxis", minorStroke: brush },
                     { name: "yAxis", minorStroke: brush }
                 ]);
                 $("#chart").igDataChart("styleUpdated");
@@ -136,6 +144,7 @@
             $("#axisStripes").click(function () {
                 var brush = $(this).is(":checked") ? axisStripBrush : transperantBrush;
                 $("#chart").igDataChart("option", "axes", [
+                    //{ name: "xAxis", strip: brush },
                     { name: "yAxis", strip: brush }
                 ]);
                 $("#chart").igDataChart("styleUpdated");
@@ -188,17 +197,20 @@
                 var pBrush = ($(this).is(":checked")) ? priceTrendlineBrush : transperantBrush;
                 var vBrush = ($(this).is(":checked")) ? volumeTrendlineBrush : transperantBrush;
                 $("#chart").igDataChart("option", "series", [
-                    { name: "priceSeries", trendLineBrush: pBrush }
+                    { name: "priceSeries", trendLineBrush: pBrush }//,
+                    //{ name: "lineSeries", trendLineBrush: vBrush }
                 ]);
                 $("#chart").igDataChart("styleUpdated");
             });
             
             $("#lineSeries").click(function () {
                 var brush = ($(this).is(":checked")) ? lineSeriesBrush : transperantBrush;
+                //var mType = ($(this).is(":checked")) ? "circle" : "none";
                 var visibility = ($(this).is(":checked")) ? "visible" : "collapsed";
                 $("#chart").igDataChart("option", "series", [
                     {
                         name: "lineSeries", brush: brush,
+                        //markerType: mType,
                         legendItemVisibility: visibility
                     }]);
                 $("#chart").igDataChart("styleUpdated");
@@ -222,6 +234,31 @@
                 $("#chart").igDataChart("styleUpdated");
             });
         });
+        
+       
+        //$("#priceSeries").click(function () {
+        //    console.log('priceSeries');
+        //    var brush = ($(this).is(":checked")) ? priceBrush : transperantBrush;
+        //    var negBrush = ($(this).is(":checked")) ? negativeBrush : transperantBrush;
+        //    var visibility = ($(this).is(":checked")) ? "visible" : "collapsed";
+        //    $("#chart").igDataChart("option", "series", [
+        //        { name: "priceSeries", brush: brush, negativeBrush: negBrush, outline: negBrush, legendItemVisibility: visibility }]);
+        //    $("#chart").igDataChart("styleUpdated");
+        //});
+        
+       
+
+        //$("#volumeTrendline").click(function () {
+        //    console.log('volumeTrendline');
+        //    var brush = ($(this).is(":checked")) ? trendlineBrush : transperantBrush;
+        //    $("#chart").igDataChart("option", "series", [{ name: "series2", trendLineBrush: brush }]);
+        //    $("#chart").igDataChart("styleUpdated");
+        //});
+        
+       
+
+       
+       
     </script>
 
     <style type="text/css">
@@ -237,6 +274,7 @@
         #chartLegend
         {
             left: 10px;
+            /*position: absolute;*/
             font-size: 0.857em;
             top: 0px;
         }
@@ -282,11 +320,14 @@
                      </div>
                  </div> 
              </td>
+            
          </tr>
          <tr>
                 <td id="chartLegend" style="float: left"/>
+          
          </tr>
          </table>
+     
     <br/>
     <div class="Quandldata-attribution">
             $$(Chart_lbl_stockDataFrom):<br />

@@ -6,6 +6,9 @@
     <!-- Ignite UI Required Combined CSS Files -->
     <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
     <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    
+    <!--CSS file specific for chart styling -->
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
 
     <script src="../../js/modernizr.min.js"></script>
     <script src="../../js/jquery.min.js"></script>
@@ -56,9 +59,7 @@
                     <option value="blue">Blue</option>
                     <option value="green">Green</option>
                     <option value="yellow">Yellow</option>
-                    <option value="black">Black</option>
-                    <option value="indigo">Indigo</option>
-                    <option value="" selected="selected">Default</option>
+                    <option value="black" selected="selected">Black</option>
                 </select>
             </div>
            
@@ -73,7 +74,7 @@
                 $$(Opacity)
                 <br />
                 <div id="opacitySlider" class="sliderBounds"></div>
-                <label id="opacityLabel">1</label>
+                <label id="opacityLabel">0.5</label>
             </div>
             
             <br/>
@@ -119,7 +120,8 @@
                 windowResponse: "immediate",
                 dataSource: data,
                 axes: [
-                    {name: "NameAxis",
+                    {
+                        name: "NameAxis",
                         type: "categoryX",
                         title: "$$(CategoryAxis_title_countries_pop)",
                         label: "CountryName"
@@ -169,9 +171,9 @@
             
             // Thickness 
             $("#thicknessSlider").slider({
-                min: 1,
+                min: 0,
                 max: 10,
-                value: 1,
+                value: 2,
                 slide: function (event, ui) {
                     $("#chart").igDataChart("option", "series", [{ name: "crosshairLayer", thickness: ui.value }]);
                     $("#thicknessLabel").text(ui.value);
@@ -183,7 +185,7 @@
                 min: 0,
                 max: 1,
                 step: 0.1,
-                value: 1,
+                value: 0.5,
                 slide: function (event, ui) {
                     $("#chart").igDataChart("option", "series", [{ name: "crosshairLayer", opacity: ui.value }]);
                     $("#opacityLabel").text(ui.value);

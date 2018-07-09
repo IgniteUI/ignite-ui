@@ -17,7 +17,7 @@
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
     <UseIISExpress>true</UseIISExpress>
-    <IISExpressSSLPort>44306</IISExpressSSLPort>
+    <IISExpressSSLPort>44372</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
     <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
     <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
@@ -27,7 +27,7 @@
     <SccProvider>SAK</SccProvider>
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
     <RestorePackages>true</RestorePackages>
-    <TypeScriptToolsVersion>1.8</TypeScriptToolsVersion>
+    <TypeScriptToolsVersion>2.9</TypeScriptToolsVersion>
     <MvcProjectUpgradeChecked>true</MvcProjectUpgradeChecked>
     <FileUpgradeFlags>
     </FileUpgradeFlags>
@@ -328,24 +328,6 @@
     <Content Include="App_Data\metadata\bullet-graph\tooltip-settings.xml" />
     <Content Include="App_Data\metadata\bullet-graph\typescript.xml" />
     <Content Include="App_Data\metadata\bullet-graph\vertical-orientation.xml" />
-    <Content Include="App_Data\metadata\business-charts\bar.xml" />
-    <Content Include="App_Data\metadata\business-charts\bubble.xml" />
-    <Content Include="App_Data\metadata\business-charts\column.xml" />
-    <Content Include="App_Data\metadata\business-charts\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\business-charts\doughnut.xml" />
-    <Content Include="App_Data\metadata\business-charts\financial.xml" />
-    <Content Include="App_Data\metadata\business-charts\funnel.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\business-charts\line.xml" />
-    <Content Include="App_Data\metadata\business-charts\pie.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\business-charts\point.xml" />
-    <Content Include="App_Data\metadata\business-charts\scatter.xml" />
-    <Content Include="App_Data\metadata\business-charts\sparkline.xml" />
     <Content Include="App_Data\metadata\category-chart\aspnet-mvc-helper.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -2644,11 +2626,13 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>False</UseIIS>
+          <UseIIS>True</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>35932</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:44306</IISUrl>
+          <IISUrl>http://localhost:35932/</IISUrl>
+          <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
+          <IISAppRootUrl>http://localhost:35932/</IISAppRootUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
@@ -2668,6 +2652,18 @@
   </Target> -->
   <PropertyGroup Condition=" '$(IsTfsTeamBuild)' != 'True' ">
     <TypeScriptOutDir>js</TypeScriptOutDir>
+    <TypeScriptTarget>ES5</TypeScriptTarget>
+    <TypeScriptJSXEmit>None</TypeScriptJSXEmit>
+    <TypeScriptModuleKind />
+    <TypeScriptCompileOnSaveEnabled>True</TypeScriptCompileOnSaveEnabled>
+    <TypeScriptNoImplicitAny>False</TypeScriptNoImplicitAny>
+    <TypeScriptRemoveComments>False</TypeScriptRemoveComments>
+    <TypeScriptOutFile />
+    <TypeScriptGeneratesDeclarations>False</TypeScriptGeneratesDeclarations>
+    <TypeScriptNoEmitOnError>True</TypeScriptNoEmitOnError>
+    <TypeScriptSourceMap>True</TypeScriptSourceMap>
+    <TypeScriptMapRoot />
+    <TypeScriptSourceRoot />
   </PropertyGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
 </Project>
