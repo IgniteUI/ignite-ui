@@ -1139,7 +1139,7 @@
 			});
 
 			//bug #244574: Hiding indicator of column,which is part of column group, is not displayed on the correct position if column group  is fixed by moving(dragging)  it to the fixed area
-			test("Ensure hiding indicator of MCH is rendered correctly when moving a column into the fixed part", function () {
+			asyncTest("Ensure hiding indicator of MCH is rendered correctly when moving a column into the fixed part", function () {
 				var grid = $("<table></table").attr("id", "moving_fixing").appendTo($("#container")), $th;
 				grid.igGrid({
 					dataSource: adventureWorks,
@@ -1176,19 +1176,21 @@
 					]
 				});
 				//move ProductData before ProductID(into the fixed part)
-				grid.igGrid("moveColumn", "ProductData", "ProductID", false, true)
-				//move ProductData after ProductID(into the fixed part)
-				grid.igGrid("moveColumn", "ProductData", "ProductID", true, true);
+				grid.igGrid("moveColumn", "ProductData", "ProductID", false, true, function () {
+					//move ProductData after ProductID(into the fixed part)
+					grid.igGrid("moveColumn", "ProductData", "ProductID", true, true, function () {
+						start();
+						$th = $("#moving_fixing_ProductData");
+						equal($th.find(".ui-iggrid-indicatorcontainer").length, 1,
+							"Indicator container should be rendered once for the header cell");
+						equal($th.index(), 1,
+							"Product Data column header should be the second one");
+						equal($("#moving_fixing_ProductID").index(), 0,
+							"ProductID column header should be the first one");
 
-				$th = $("#moving_fixing_ProductData");
-				equal($th.find(".ui-iggrid-indicatorcontainer").length, 1,
-					"Indicator container should be rendered once for the header cell");
-				equal($th.index(), 1,
-					"Product Data column header should be the second one");
-				equal($("#moving_fixing_ProductID").index(), 0,
-					"ProductID column header should be the first one");
-				
-				grid.igGrid("destroy").remove();
+						grid.igGrid("destroy").remove();
+					});
+				});
 			});
 
 

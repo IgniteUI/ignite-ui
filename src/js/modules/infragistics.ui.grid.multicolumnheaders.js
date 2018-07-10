@@ -743,7 +743,6 @@
 			var collapsibleHeaderIcons = this.grid.headersTable()
 				.find("div." + this.css.collapsibleIndicatorContainer.split(" ").join("."));
 
-			this._detachEvents();
 			if (collapsibleHeaderIcons.length > 0) {
 				collapsibleHeaderIcons
 					.find("> a").off("keydown")
