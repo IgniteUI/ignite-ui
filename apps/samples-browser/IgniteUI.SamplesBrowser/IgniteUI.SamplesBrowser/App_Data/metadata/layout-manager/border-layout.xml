@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Border Layout - Initializing with JavaScript</Title>
+    <Description>This sample demonstrates initializing the Layout Manager control's Border layout from JavaScript, by handling itemrendered events and assigning content to the created regions.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Adding igLayoutManager" TopicName="iglayoutmanager-adding"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>境界線のレイアウト - JavaScript の初期化</Title>
+    <Description>このサンプルでは、itemrendered イベントを処理してコンテンツを作成した領域に割り当て、JavaScript で境界線のレイアウトを初期化する方法を紹介します。</Description>
+    <HelpTopics>
+      <HelpTopic Title="igLayoutManager の追加" TopicName="iglayoutmanager-adding"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <IsResponsive>True</IsResponsive>
+  <OSSSampleUrl>/tree/master/demos/layout-manager/border-layout.html</OSSSampleUrl>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="layoutMode" LinkUrl="ui.iglayoutmanager#options:layoutMode" />
+    <ApiLink Text="borderLayout" LinkUrl="ui.iglayoutmanager#options:borderLayout" />
+  </ApiLinks>
+</Sample>

@@ -5,9 +5,6 @@
     <Description>
       When static, and even responsive UI, isn't enough to deliver maximum user experience, you can rely on the Tile Manager to delivery a new level of richness to HTML pages. Based on the Layout Manager control, the Tile Manager give touch-friendly, table-ready, interactive UI that allows your end users to expand, collapse, and move widgets on the page. Create a grid-based layout in HTML that allows widgets to be hosted in defined column and row spans.
     </Description>
-<ShortDescription>
-      When static, and even responsive UI, isn't enough to deliver maximum user experience, you can rely on the Tile Manager to delivery a new level of richness to HTML pages. Based on the Layout Manager control, the Tile Manager give touch-friendly, table-ready, interactive UI that allows your end users to expand, collapse, and move widgets on the page. Create a grid-based layout in HTML that allows widgets to be hosted in defined column and row spans.
-    </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="whatIsLorem" Value="What is Lorem Ipsum" />
       <LocalizedSampleString Key="whatIsLoremDescription" Value="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum." />
@@ -70,9 +67,6 @@ The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for t
     <Description>
       静的なレスポンシブ UI でもタイルマネージャーを使用することにより、HTML ページに豊かな機能を追加できます。レイアウト マネージャー コントロールに基づいて、タイル マネージャーは、展開、縮小、ウィジェットの移動など、タブレットでレスポンシブな UI を提供します。ウィジェットを定義済みの列または行スパンでホストする HTML でグリッドベースのレイアウトを作成できます。
     </Description>
-<ShortDescription>
-      静的なレスポンシブ UI でもタイルマネージャーを使用することにより、HTML ページに豊かな機能を追加できます。レイアウト マネージャー コントロールに基づいて、タイル マネージャーは、展開、縮小、ウィジェットの移動など、タブレットでレスポンシブな UI を提供します。ウィジェットを定義済みの列または行スパンでホストする HTML でグリッドベースのレイアウトを作成できます。
-    </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="whatIsLorem" Value="Lorem Ipsum の概要" />
       <LocalizedSampleString Key="whatIsLoremDescription" Value="Lorem Ipsum は印刷業界で一般的に使用されているダミー テキストです。16 世紀に書籍の見本を作成するために初めて使用されて以来、印刷業で標準のダミー テキストになりました。電子文書に画期的な進歩があった現在も引き続き使用されています。Lorem Ipsum を含む Letraset シートのリリースで大衆文化に入り、最近では Aldus PageMaker などのソフトにも Lorem Ipsum が含まれます。" />
@@ -139,7 +133,12 @@ The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for t
     <Sample>collapsible-splitter</Sample>
     <Sample>leading-tile</Sample>
     <Sample>bind-json</Sample>
+    <!--<Sample>markup</Sample>-->
     <Sample>item-configurations</Sample>
     <Sample>custom-size-tiles</Sample>
+    <Sample>aspnet-mvc-helper</Sample>
+    <!--<Sample>computer-store</Sample>-->
+    <Sample>typescript</Sample>
+    <Sample>angular</Sample>
   </TOC>
 </Component>

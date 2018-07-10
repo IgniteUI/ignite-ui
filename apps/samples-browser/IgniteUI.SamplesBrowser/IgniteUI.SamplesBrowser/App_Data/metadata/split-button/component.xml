@@ -5,9 +5,6 @@
     <Description>
       Split button gives users the chance to use custom events.
     </Description>
-<ShortDescription>
-      Split button gives users the chance to use custom events.
-    </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="changeShape" Value=" - Change shape" />
       <LocalizedSampleString Key="changeColor" Value=" - Change color" />
@@ -25,9 +22,6 @@
     <Description>
       分割ボタンを使用してカスタム イベントを使用できます。
     </Description>
-<ShortDescription>
-      分割ボタンを使用してカスタム イベントを使用できます。
-    </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="changeShape" Value=" - 図形の変更" />
       <LocalizedSampleString Key="changeColor" Value=" - 色の変更" />
@@ -44,6 +38,8 @@
   <IconImage>jquery-html-editor-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <!--<Sample>change-shapes</Sample>-->
+    <Sample>api-and-events</Sample>
     <Sample>typescript</Sample>
   </TOC>
 </Component>

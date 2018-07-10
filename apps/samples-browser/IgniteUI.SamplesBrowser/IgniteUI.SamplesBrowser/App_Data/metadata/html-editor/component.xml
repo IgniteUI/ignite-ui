@@ -5,9 +5,6 @@
     <Description>
       Give your end users a comprehensive HTML editing experience with their web browser by adding our powerful jQuery WYSIWYG editing tool to your applications.
     </Description>
-<ShortDescription>
-      Give your end users a comprehensive HTML editing experience with their web browser by adding our powerful jQuery WYSIWYG editing tool to your applications.
-    </ShortDescription>
     <LocalizedSampleStrings>
         <LocalizedSampleString Key="customButtonClick" Value="Custom button click." />
         <LocalizedSampleString Key="btnInsertSignatureTooltip" Value="Insert e-mail signature" />
@@ -45,9 +42,6 @@
     <Description>
       jQuery WYSIWYG 編集ツールをアプリケーションに追加すると、エンド ユーザーは HTML 形式で編集することができます。
     </Description>
-<ShortDescription>
-      jQuery WYSIWYG 編集ツールをアプリケーションに追加すると、エンド ユーザーは HTML 形式で編集することができます。
-    </ShortDescription>
     <LocalizedSampleStrings>
         <LocalizedSampleString Key="customButtonClick" Value="カスタム ボタンのクリック" />
         <LocalizedSampleString Key="btnInsertSignatureTooltip" Value="メール署名の入力" />
@@ -86,12 +80,16 @@
   <IconImage>jquery-html-editor-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <!--<Sample>basic-usage</Sample>-->
     <Sample>aspnet-mvc-helper</Sample>
     <Sample>custom-icons-and-styles</Sample>
     <Sample>custom-toolbars-and-buttons</Sample>
     <Sample>standalone-toolbar</Sample>
     <Sample>edit-content</Sample>
     <Sample>drag-and-drop-upload</Sample>
+    <Sample>api-and-events</Sample>
     <Sample>highlight-code</Sample>
+    <Sample>typescript</Sample>
+    <Sample>angular</Sample>
   </TOC>
 </Component>

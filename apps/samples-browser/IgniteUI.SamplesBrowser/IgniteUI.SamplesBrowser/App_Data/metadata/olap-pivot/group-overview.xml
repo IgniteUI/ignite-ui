@@ -1,0 +1,177 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+		<Title>OLAP Pivots - jQuery / HTML5 OLAP Pivot widgets – Ignite UI</Title>
+    <Description>
+      <![CDATA[
+      <link href="css/sp-redesign.css" rel="stylesheet">
+      <div class="FeaturesGroup">
+        <div class="hero-section" style="background: url(images/marketing/Features-pages/FeaturePage_Header_Background.jpg) no-repeat scroll top !important; height:500px;">
+          <div class="hero-image foreground-image" style="background: url(images/marketing/Features-pages/Olap-Pivot/FeaturePage_Header_Foreground_OlapPivots.png) no-repeat scroll bottom left; height:525px;">
+            <div class="hero-section-inner-wrap container">
+              <div class="hero-section-inner">
+                <h1 class="heroImageTitle">
+                  <span class="bold">IgniteUI</span> jQuery and ASP.NET MVC Controls
+                </h1>
+                <a class="be-button orange-bg white-text be-button-mobile" href="https://www.igniteui.com/download">Download</a>
+              </div>
+            </div>
+          </div>
+        </div>
+	      <div class="be-section gray-background">
+	        <div class="container">
+		        <h2 class="text-transform-uppercase orange-text group-title bold">Olap Pivots</h2>
+		        <div class="largeTitle">Overview</div>
+		        <div class="largeDesc">
+              <p class="padding-top-bottom-20">The OLAP Pivots features include a Pivot Grid, Pivot Data Selector and Pivot View, which enable to perform in-depth multi-dimensional data analysis, read OLAP data and can be used with flat tables or XMLA data sources for delivering an overall high data presentation quality.</p>
+              <a href="~/pivot-data-selector/overview" class="orange-text align-center">Check out the samples</a>
+            </div>
+            <img src="images/marketing/Features-pages/Olap-Pivot/OlapPivots_Overview.png" />
+          </div>
+	      </div>
+	      <div class="be-section gray-background"	
+             style="background: #ededed url(images/marketing/Features-pages/Olap-Pivot/OlapPivots_Support_Background.jpg) no-repeat scroll center !important;">
+		      <div class="container">
+			      <div class="one-half clearfix column-block">
+				      <div class="mdTitle"><span class="orange-text bold">OLAP</span> Support</div>
+		          <div class="medDesc">
+                <p class="padding-top-bottom-20">Combining a Pivot Grid and Data Selector, the Pivot View control gives developers in one place the needed tools for manipulating multidimensional data.  As part of the Business Intelligence category, the Online Analytical Processing (OLAP) approach allows for visualizing multi-layered analytical and ad hoc queries with a swift execution time.</p>
+	              <a href="~/pivot-view/overview" class="orange-text align-center">Check out the samples</a>
+              </div>
+            </div>
+            <div class="one-half clearfix column-block">
+              <img src="images/marketing/Features-pages/Olap-Pivot/OlapPivots_Support_Foreground.png" />
+            </div>
+          </div>
+	      </div>
+        <div class="be-section  white-background">
+          <div class="container">
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">Data Arrangement & Multiple Layouts</div>
+              <div class="medDesc">
+                <p class="padding-top-bottom-20">Use hierarchies as columns, rows or filters and choose between multiple layout modes depending on how much space you have.</p>
+                <a href="~/pivot-grid/layout-modes" class="orange-text align-center">Check out the samples</a>
+              </div>
+              <img src="images/marketing/Features-pages/Olap-Pivot/OlapPivots_DataArrangement.jpg" />
+            </div>
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">Filtering</div>
+              <div class="medDesc">
+                <p class="padding-top-bottom-20">Choose the data you would like to display, relevant to you analysis.</p>
+                <a href="~/pivot-grid/all-grid-features" class="orange-text align-center">Check out the samples</a>
+              </div>
+              <img src="images/marketing/Features-pages/Olap-Pivot/OlapPivots_Filtering.jpg" />
+            </div>
+          </div>
+        </div>
+        <div class="be-section gray-background" style="background: #ededed url(images/marketing/Features-pages/Olap-Pivot/OlapPivots_Metrics_Background.jpg) no-repeat scroll center !important;">
+          <div class="container">
+            <div class="one-col clearfix column-block">
+              <div class="mdTitle">Visualize your OLAP data in a chart for better tabs on your <span class="orange-text bold">KPIs and actionable metrics</span></div>
+            </div>
+            <div class="one-col clearfix column-block margin-left-0">
+              <div class="one-half clearfix column-block">
+                <div class="medDesc">
+                  <p>Interactively analyze your data by visualizing it in our full featured charts for easier understanding of the data. Use the Pivot Grid to drill up and down through the data and feed the chart.</p>
+                  <p>Ignite UI rich chart functionality - including over 50 chart types in our Data chart alone - offers support for a full range of business, scientific and financial charting scenarios, as well as animations and trend line capabilities right out of the box.</p>
+                </div>
+              </div>
+              <div class="one-half clearfix column-block">
+                <img src="images/marketing/Features-pages/Olap-Pivot/OlapPivots_Metrics_Foreground.png" />
+              </div>
+            </div>
+           </div>
+        </div>
+        
+    </div>
+    ]]>
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+		<Title>OLAP ピボット グリッド - jQuery / HTML5 OLAP ピボット グリッド コントロール – Ignite UI</Title>
+    <Description>
+      <![CDATA[
+<link href="css/sp-redesign.css" rel="stylesheet">
+      <div class="FeaturesGroup">
+        <div class="hero-section" style="background: url(images/marketing/Features-pages/FeaturePage_Header_Background.jpg) no-repeat scroll top !important; height:500px;">
+          <div class="hero-image foreground-image" style="background: url(images/marketing/Features-pages/Olap-Pivot/FeaturePage_Header_Foreground_OlapPivots.png) no-repeat scroll bottom left; height:525px;">
+            <div class="hero-section-inner-wrap container">
+              <div class="hero-section-inner">
+                <h1 class="heroImageTitle">
+                  <span class="bold">Ignite UI</span> jQuery および ASP.NET MVC コントロール
+                </h1>
+                <a class="be-button orange-bg white-text be-button-mobile" href="https://jp.igniteui.com/download">ダウンロード</a>
+              </div>
+            </div>
+          </div>
+        </div>
+	      <div class="be-section gray-background">
+	        <div class="container">
+		        <h2 class="text-transform-uppercase orange-text group-title bold">OLAP ピボット</h2>
+		        <div class="largeTitle">概要</div>
+		        <div class="largeDesc">
+              <p class="padding-top-bottom-20">OLAP ピボットにはピボット グリッド、ピボット データ セレクターおよピボット ビューが含まれています。それらで多次元データの詳細な解析、OLAP データの読み込みができます。また、高質のデータ表現を提供するには、フラットなテーブルや XMLA  データ ソースと共にも使用できます。</p>
+              <a href="~/pivot-data-selector/overview" class="orange-text align-center">サンプルを見る</a>
+            </div>
+            <img src="images/marketing/Features-pages/Olap-Pivot/OlapPivots_Overview.png" />
+          </div>
+	      </div>
+	      <div class="be-section gray-background"	
+             style="background: #ededed url(images/marketing/Features-pages/Olap-Pivot/OlapPivots_Support_Background.jpg) no-repeat scroll center !important;">
+		      <div class="container">
+			      <div class="one-half clearfix column-block">
+				      <div class="mdTitle"><span class="orange-text bold">OLAP</span> サポート</div>
+		          <div class="medDesc">
+                <p class="padding-top-bottom-20">ピボット グリッドおよびデータ セレクターを結合するピボット ビュー コントロールは多次元データを操作するのためのツールと提供します。ビジネス インテリジェンス カテゴリに属するオンライン分析処理 (OLAP) で複数レイヤーの解析クエリーの視覚化やアドホック クエリーの短い実行時間をすることができます。</p>
+	              <a href="~/pivot-view/overview" class="orange-text align-center">サンプルを見る</a>
+              </div>
+            </div>
+            <div class="one-half clearfix column-block">
+              <img src="images/marketing/Features-pages/Olap-Pivot/OlapPivots_Support_Foreground.png" />
+            </div>
+          </div>
+	      </div>
+        <div class="be-section  white-background">
+          <div class="container">
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">データ管理 & マルチ レイアウト</div>
+              <div class="medDesc">
+                <p class="padding-top-bottom-20">列、行またはフィルターを階層として使用し、使用可能のスペースによってマルチ レイアウト モードの間で選択できます。</p>
+                <a href="~/pivot-grid/layout-modes" class="orange-text align-center">サンプルを見る</a>
+              </div>
+              <img src="images/marketing/Features-pages/Olap-Pivot/OlapPivots_DataArrangement.jpg" />
+            </div>
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">フィルタリング</div>
+              <div class="medDesc">
+                <p class="padding-top-bottom-20">分析に有効な見たいデータを選択します。</p>
+                <a href="~/pivot-grid/all-grid-features" class="orange-text align-center">サンプルを見る</a>
+              </div>
+              <img src="images/marketing/Features-pages/Olap-Pivot/OlapPivots_Filtering.jpg" />
+            </div>
+          </div>
+        </div>
+        <div class="be-section gray-background" style="background: #ededed url(images/marketing/Features-pages/Olap-Pivot/OlapPivots_Metrics_Background.jpg) no-repeat scroll center !important;">
+          <div class="container">
+            <div class="one-col clearfix column-block">
+              <div class="mdTitle"><span class="orange-text bold">KPI および動作可能なメトリックス</span> でタブにチャートとして OLAP データを視覚化します。</div>
+            </div>
+            <div class="one-col clearfix column-block margin-left-0">
+              <div class="one-half clearfix column-block">
+                <div class="medDesc">
+                  <p>データを簡単に理解するために機能豊かなチャートに視覚化し、解析できます。ピボット グリッドを使用し、チャートに提供されるデータに移動します。</p>
+                  <p>Ignite UI の豊かなチャート機能は、ビジネス、科学、ファイナンシャル チャートなど幅広いシナリオに対応する 50 以上のチャート タイプと同時に、<b>そのまますぐに使用できる</b>アニメーション機能や近似曲線機能を実現しています。</p>
+                </div>
+              </div>
+              <div class="one-half clearfix column-block">
+                <img src="images/marketing/Features-pages/Olap-Pivot/OlapPivots_Metrics_Foreground.png" />
+              </div>
+            </div>
+           </div>
+        </div>
+        
+    </div>
+    ]]>
+    </Description>
+  </LocalizedContent>
+</Sample>

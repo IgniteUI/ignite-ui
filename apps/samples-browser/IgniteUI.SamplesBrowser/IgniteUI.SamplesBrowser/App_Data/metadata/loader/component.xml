@@ -5,9 +5,6 @@
     <Description>
       No need to memorize that long list of required files; the Infragistics Loader does it for you. Our small widget helps load only the required JavaScript and CSS files. All it needs are the names of the controls on the page to load all the file automatically and in the correct order.
     </Description>
-<ShortDescription>
-      No need to memorize that long list of required files; the Infragistics Loader does it for you. Our small widget helps load only the required JavaScript and CSS files. All it needs are the names of the controls on the page to load all the file automatically and in the correct order.
-    </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="ID" Value="ID"/>
       <LocalizedSampleString Key="Name" Value="Name"/>
@@ -61,9 +58,6 @@
     <Description>
       必要なファイルはすべて Infragistics Loader が処理します。ウィジェットが必要な JavaScript および CSS ファイルのみを読み込みます。ページのコントロール名を設定するだけで自動的に正しい順番でファイルを読み込みます。
     </Description>
-<ShortDescription>
-      必要なファイルはすべて Infragistics Loader が処理します。ウィジェットが必要な JavaScript および CSS ファイルのみを読み込みます。ページのコントロール名を設定するだけで自動的に正しい順番でファイルを読み込みます。
-    </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="ID" Value="ID"/>
       <LocalizedSampleString Key="Name" Value="名前"/>
@@ -118,10 +112,12 @@
   <IconImage>jquery-loader.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <Sample>basic-usage</Sample>
     <Sample>aspnet-mvc-helper</Sample>
     <Sample>download-all-features</Sample>
     <Sample>dynamic-download</Sample>
     <Sample>multiple-resources</Sample>
+    <Sample>typescript</Sample>
     <Sample>datachart-systemjs</Sample>
     <Sample>categorychart-systemjs</Sample>
   </TOC>

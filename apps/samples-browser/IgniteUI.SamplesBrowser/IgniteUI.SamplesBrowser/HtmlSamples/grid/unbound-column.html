@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />    
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    
+</head>
+<body>   
+
+    <!-- Target element for the igGrid -->
+    <table id="grid10">
+    </table>    
+
+    <!--Sample JSON Data-->
+    <script src="../../data-files/northwindProducts.js"></script>
+
+    <script type="text/javascript">
+
+        $(function () {
+
+            var _isDataBound = false;
+
+            /*----------------- Event Examples -------------------------*/
+
+            $("#grid10").on("iggridupdatingdatadirty", function (event, ui) {
+                $("#grid10").igGrid("saveChanges");
+                return false;
+            });            
+
+            $("#grid10").on("iggriddatabound", function (event, ui) {
+
+                if (_isDataBound === false) {
+                    _isDataBound = true;
+                } else {
+                    return;
+                }
+
+                var i, grid = ui.owner,
+                       ds = grid.dataSource,
+                       data = ds.data(),
+                       dataLength = data.length;
+
+                for (i = 0; i < dataLength; i++) {
+                    if (data[i]["UnitPrice"] * data[i]["UnitsInStock"] < 1000) {
+                        data[i]["IsPromotion"] = true;
+                    }
+                    else {
+                        data[i]["IsPromotion"] = false;
+                    }
+                }
+            });
+
+            $("#grid10").on("iggridupdatingeditrowended", function (event, ui) {
+                var unitPrice = ui.values["UnitPrice"];
+                var unitsInStock = ui.values["UnitsInStock"];
+                var totalValue = (unitPrice * unitsInStock) || ui.values["Total"];
+                $("#grid10").igGridUpdating("setCellValue", ui.rowID, "Total", totalValue);
+
+                if (totalValue < 1000) {
+                    $("#grid10").igGridUpdating("setCellValue", ui.rowID, "IsPromotion", true);
+                }
+                else {
+                    $("#grid10").igGridUpdating("setCellValue", ui.rowID, "IsPromotion", false);
+                }
+            });
+
+            /*----------------- Instantiation -------------------------*/
+
+            $("#grid10").igGrid({
+                primaryKey: "ProductID",
+                width: "100%",
+                autoGenerateColumns: false,
+                autoCommit: true,
+                dataSourceType: "json",
+                responseDataKey: "results",
+                columns: [
+                    { headerText: "$$(json_productID)", key: "ProductID", dataType: "number" },
+                    { headerText: "$$(json_productName)", key: "ProductName", dataType: "string" },
+                    { headerText: "$$(json_units_in_stock)", key: "UnitsInStock", dataType: "number" },
+                    { headerText: "$$(json_unitPrice)", key: "UnitPrice", dataType: "number", format: "currency" },
+                    {
+                        headerText: "$$(unbound_promotionExpDate)", key: "PromotionExpDate", dataType: "date", unbound: true, format: "date",
+                        unboundValues: [new Date("4/24/2012"), new Date("8/24/2012"), new Date("6/24/2012"), new Date("7/24/2012"), new Date("9/24/2012"), new Date("10/24/2012"), new Date("11/24/2012")]
+                    },
+                    { headerText: "$$(unbound_isPromotion)", key: "IsPromotion", dataType: "bool", unbound: true, format: "checkbox" },
+                    {
+                        headerText: "$$(Northwind_Orders_TotalPrice)", key: "Total", dataType: "number", unbound: true, format: "currency",
+                        formula: function CalculateTotal(data, grid) { return data["UnitPrice"] * data["UnitsInStock"]; }
+                    }
+                ],
+                features:
+                [
+                    {
+                        name: "Responsive",
+                        enableVerticalRendering: false,
+                        columnSettings: [
+                            {
+                                columnKey: "ProductID",
+                                classes: "ui-hidden-tablet"
+                            }
+                        ]
+                    },
+                    {
+                        name: "Paging",
+                        type: "local",
+                        pageSize: 5
+                    },
+                    {
+                        name: "Updating",
+                        editMode: "row",
+                        enableAddRow: false,
+                        enableDeleteRow: true,
+                        columnSettings: [
+							{
+								columnKey: "ProductID",
+								readOnly: true
+							},
+                            {
+                                columnKey: "Total",
+                                editorType: "numeric",
+                                readOnly: true
+                            },
+                            {
+                                columnKey: "IsPromotion",
+                                editorType: "bool",
+                                readOnly: true
+                            },
+							{
+								columnKey: "UnitsInStock",
+								required: true
+							},
+							{
+								columnKey: "UnitPrice",
+								required: true
+							}
+                        ]
+                    }
+                ],
+                dataSource: northwindProducts
+            });
+        });
+    </script>
+</body>
+</html>

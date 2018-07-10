@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>DataTable Binding</Title>
+    <Description>Using the ASP.NET MVC helper, you can bind the igGrid directly to DataTable objects. Remote Sorting implementation is demonstrated by processing the request and sorting the data on DataTable level before returning it.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Binding igGrid to DataTable" TopicName="iggrid-binding-to-datatable"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>DataTable のバインド</Title>
+    <Description>ASP.NET MVC ヘルパーを使用して、igGrid を直接 DataTable オブジェクトにバインドできます。</Description>
+    <HelpTopics>
+      <HelpTopic Title="DataTable へのバインド" TopicName="iggrid-binding-to-datatable"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <Tags>DataTable,Data Binding,ASP.NET MVC</Tags>
+</Sample>

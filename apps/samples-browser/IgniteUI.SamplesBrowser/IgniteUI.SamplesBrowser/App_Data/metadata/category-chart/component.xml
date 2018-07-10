@@ -52,7 +52,7 @@
       <LocalizedSampleString Key="None" Value="None"/>
     </SampleStrings>
 		<Description>The</Description>
-<ShortDescription>The</ShortDescription>
+    <ShortDescription>The</ShortDescription>
 		<PageKeywords>igCategoryChart</PageKeywords>
 		<SampleGroups>
 			<SampleGroup ID="1">Data Visualization</SampleGroup>
