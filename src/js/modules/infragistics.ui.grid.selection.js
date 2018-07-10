@@ -1674,21 +1674,56 @@
 				nextElement, nextElementIndex, nextRow, wrapped,
 				go = this.grid.options,
 				vVirt = go.virtualization || go.rowVirtualization,
-				cellRowSpan = typeof currentActiveElement.attr("rowspan") !== "undefined",
+				cellRowSpan = currentActiveElement.attr("rowspan") !== undefined,
+				cellColSpan = currentActiveElement.attr("colspan") !== undefined,
+				cellColSpanVal = parseInt(currentActiveElement.attr("colspan")),
 				hierRowSkip = this.options.skipChildren ? "[data-container=true]" : "",
 				lastSmallSelection;
+
+			//top, left
+			if (!this._rowMergeOffset) {
+				this._rowMergeOffset = 0;
+			}
+
+			if (this._selectionHistory && this._selectionHistory.length === 1) {
+				this._rowMergeOffset = 0;
+			}
+
 			if (code === $.ui.keyCode.UP) {
-				do {
+
+				nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, false, vVirt);
+				currentRow = nextRow;
+				if (this.options.mode === "row" || !nextRow) {
+						return nextRow;
+				}
+				/* check if the row has the same amount of cells and if not select the right most */
+				nextElementIndex = currentCellIndex >= nextRow.children().length ?
+					nextRow.children().length - 1 : this._storedActiveIndex || currentCellIndex;
+				nextElement = nextRow.children().eq(nextElementIndex);
+
+				if (this._rowMergeOffset !== 0) {
+					nextElementIndex += this._rowMergeOffset;
+					nextElement = nextRow.children().eq(nextElementIndex);
+					this._rowMergeOffset = 0;
+				}
+
+				if (nextElement.attr("aria-rowmerged") !== undefined) {
+					while (nextElement.attr("aria-rowmerged") !== undefined) {
+						this._rowMergeOffset++;
+						nextElementIndex--;
+						nextElement = nextRow.children().eq(nextElementIndex);
+					}
+				}
+
+				while (!nextElement.is(":visible") &&
+					nextElement.attr("aria-rowmerged") === undefined) {
 					nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, false, vVirt);
 					currentRow = nextRow;
 					if (this.options.mode === "row" || !nextRow) {
 							return nextRow;
 					}
-					/* check if the row has the same amount of cells and if not select the right most */
-					nextElementIndex = currentCellIndex >= nextRow.children().length ?
-						nextRow.children().length - 1 : this._storedActiveIndex || currentCellIndex;
 					nextElement = nextRow.children().eq(nextElementIndex);
-				} while (!nextElement.is(":visible"));
+				}
 			} else if (code === $.ui.keyCode.DOWN) {
 				nextRow = this._getNextRow(currentRow, wrapAround, isFixedElement, false, vVirt);
 
@@ -1697,7 +1732,7 @@
 					var rowspan = parseInt(currentActiveElement.attr("rowspan"));
 					nextRow = this._getRowByIndex(currentRow.index() + rowspan, isFixedElement);
 					if (!nextRow.length) {
-							nextRow = this._firstRow(null, isFixedElement, hierRowSkip);
+						nextRow = this._firstRow(null, isFixedElement, hierRowSkip);
 					} else if (nextRow.attr("data-container")) {
 						nextRow = this._firstRow(nextRow, isFixedElement, hierRowSkip);
 					}
@@ -1710,24 +1745,48 @@
 				nextElementIndex = currentCellIndex >= nextRow.children().length ?
 					nextRow.children().length - 1 : this._storedActiveIndex || currentCellIndex;
 				nextElement = nextRow.children().eq(nextElementIndex);
+
+				if (this._rowMergeOffset !== 0) {
+					nextElementIndex += this._rowMergeOffset;
+					nextElement = nextRow.children().eq(nextElementIndex);
+					this._rowMergeOffset = 0;
+				}
+
+				if (nextElement.attr("aria-rowmerged") !== undefined) {
+					while (nextElement.attr("aria-rowmerged") !== undefined) {
+						this._rowMergeOffset++;
+						nextElementIndex--;
+						nextElement = nextRow.children().eq(nextElementIndex);
+					}
+				}
+
 			} else if (code === $.ui.keyCode.LEFT && this.options.mode === "cell") {
 				if (currentActiveElement.is(":first-child")) {
 					/* either we'll wrap to prev row or we'll move to the leftside grid */
 					if (hasFixedCols && !isFixedElement && fixingDir === "left") {
 						if (cellRowSpan && this._selectionHistory.length > 1) {
 							nextRow = this._getNextRowByEndMergedCell(code, wrapAround, isFixedElement, fixingDir);
+						} else if (cellColSpan) {
+							currentCellIndex -= cellColSpanVal - 1;
+							nextRow = this._getRowByIndex(currentRow.index(), true);
 						} else {
 							nextRow = this._getRowByIndex(currentRow.index(), true);
 						}
 					} else if (hasFixedCols && isFixedElement && fixingDir === "right") {
 						if (cellRowSpan && this._selectionHistory.length > 1) {
 							nextRow = this._getNextRowByEndMergedCell(code, wrapAround, isFixedElement, fixingDir);
+						} else if (cellColSpan) {
+							currentCellIndex -= cellColSpanVal - 1;
+							nextRow = this._getRowByIndex(currentRow.index(), false);
 						} else {
 							nextRow = this._getRowByIndex(currentRow.index(), false);
 						}
 					} else {
 						if (cellRowSpan && this._selectionHistory.length > 1) {
 							nextRow = this._getNextRowByEndMergedCell(code, wrapAround, isFixedElement, fixingDir);
+						} else if (cellColSpan) {
+							currentCellIndex -= cellColSpanVal - 1;
+							nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, hasFixedCols, vVirt);
 						} else {
 							nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, hasFixedCols, vVirt);
 						}
@@ -1759,16 +1818,29 @@
 						nextRow = currentRow;
 					}
 				}
-				if (!nextRow) {
+				if (!nextRow || nextRow.length === 0) {
 					return null;
 				}
 
 				nextElementIndex = wrapped ? nextRow.children().length - 1 : currentCellIndex - 1;
 				nextElement = nextRow.children().eq(nextElementIndex);
+
+				if (nextElement.attr("colspan") === undefined) {
+					this._rowMergeOffset = 0;
+				}
+
 				while (!nextElement.is(":visible")) {
-					nextRow = this._getPrevRow(nextRow, wrapAround, isFixedElement, false, vVirt);
-					nextElementIndex = wrapped ? nextRow.children().length - 1 : currentCellIndex - 1;
-					nextElement = nextRow.children().eq(nextElementIndex);
+					if (nextElement.attr("aria-rowmerged") !== undefined) {
+						while (nextElement.attr("aria-rowmerged") !== undefined) {
+							this._rowMergeOffset++;
+							nextElementIndex--;
+							nextElement = nextRow.children().eq(nextElementIndex);
+						}
+					} else {
+						nextRow = this._getPrevRow(nextRow, wrapAround, isFixedElement, false, vVirt);
+						nextElementIndex = wrapped ? nextRow.children().length - 1 : currentCellIndex - 1;
+						nextElement = nextRow.children().eq(nextElementIndex);
+					}
 				}
 
 				this._revertH = wrapped;
@@ -1778,18 +1850,27 @@
 					if (hasFixedCols && isFixedElement && fixingDir === "left") {
 						if (cellRowSpan && this._selectionHistory.length > 1) {
 							nextRow = this._getNextRowByEndMergedCell(code, wrapAround, isFixedElement, fixingDir);
+						} else if (cellColSpan) {
+							currentCellIndex += cellColSpanVal - 1;
+							nextRow = this._getRowByIndex(currentRow.index(), false);
 						} else {
 							nextRow = this._getRowByIndex(currentRow.index(), false);
 						}
 					} else if (hasFixedCols && !isFixedElement && fixingDir === "right") {
 						if (cellRowSpan && this._selectionHistory.length > 1) {
 							nextRow = this._getNextRowByEndMergedCell(code, wrapAround, isFixedElement, fixingDir);
+						} else if (cellColSpan) {
+							currentCellIndex += cellColSpanVal - 1;
+							nextRow = this._getRowByIndex(currentRow.index(), true);
 						} else {
 							nextRow = this._getRowByIndex(currentRow.index(), true);
 						}
 					} else {
 						if (cellRowSpan && this._selectionHistory.length > 1) {
 							nextRow = this._getNextRowByEndMergedCell(code, wrapAround, isFixedElement, fixingDir);
+						} else if (cellColSpan) {
+							currentCellIndex += cellColSpanVal - 1;
+							nextRow = this._getNextRow(currentRow, wrapAround, isFixedElement, hasFixedCols, vVirt);
 						} else {
 							nextRow = this._getNextRow(currentRow, wrapAround, isFixedElement, hasFixedCols, vVirt);
 						}
@@ -1817,6 +1898,14 @@
 						} else {
 							nextRow = currentRow;
 						}
+					} else if (cellColSpan) {
+						if (this.grid.options.columns.length <= currentCellIndex + parseInt(cellColSpanVal)) {
+							currentCellIndex = -1;
+							nextRow = this._getNextRow(currentRow, wrapAround, !isFixedElement, hasFixedCols, vVirt);
+						} else {
+							currentCellIndex += parseInt(cellColSpanVal) - 1;
+							nextRow = currentRow;
+						}
 					} else {
 						nextRow = currentRow;
 					}
@@ -1827,10 +1916,25 @@
 
 				nextElementIndex = wrapped ? 0 : currentCellIndex + 1;
 				nextElement = nextRow.children().eq(nextElementIndex);
+
+				if (nextElement.attr("colspan") === undefined) {
+					this._rowMergeOffset = 0;
+				}
+
 				while (!nextElement.is(":visible")) {
-					nextRow = this._getPrevRow(nextRow, wrapAround, isFixedElement, false, vVirt);
-					nextElementIndex = wrapped ? 0 : currentCellIndex + 1;
-					nextElement = nextRow.children().eq(nextElementIndex);
+					if (nextElement.attr("aria-rowmerged") !== undefined) {
+						while (nextElement.attr("aria-rowmerged") !== undefined) {
+							this._rowMergeOffset++;
+							nextRow = this._getPrevRow(nextRow, wrapAround, isFixedElement, false, vVirt);
+
+							nextElementIndex = wrapped ? 0 : currentCellIndex + 1;
+							nextElement = nextRow.children().eq(nextElementIndex);
+						}
+					} else {
+						nextRow = this._getPrevRow(nextRow, wrapAround, isFixedElement, false, vVirt);
+						nextElementIndex = wrapped ? 0 : currentCellIndex + 1;
+						nextElement = nextRow.children().eq(nextElementIndex);
+					}
 				}
 
 				this._revertH = wrapped;
@@ -2134,7 +2238,7 @@
 			v = (this.grid.options.virtualization || this.grid.options.rowVirtualization);
 			c = v && this.grid.options.virtualizationMode === "continuous";
 
-			if (typeof nextActiveElement.attr("rowspan") !== "undefined") {
+			if (nextActiveElement.attr("rowspan") !== undefined) {
 				if (direction === "down") {
 					childh = (nextActiveElement.outerHeight() + child.outerHeight()) -
 						($(parent).outerHeight() - (childOffset.top - parentOffset.top));
@@ -2146,7 +2250,7 @@
 			}
 
 			if (!v || c) {
-				if (typeof nextActiveElement.attr("rowspan") !== "undefined") {
+				if (nextActiveElement.attr("rowspan") !== undefined) {
 					isDown = childOffset.top + nextActiveElement.outerHeight() + this.grid._scrollbarWidth() >
 						parentOffset.top + $(parent).outerHeight();
 				} else {
@@ -2186,8 +2290,9 @@
 				this.grid._synchronizeHScroll();
 			} else if (direction === "right") {
 				if (fullLeft + child.outerWidth() > parentOffset.left + parent.outerWidth()) {
-					parent[ 0 ].scrollLeft = parent[ 0 ].scrollLeft + fullLeft -
-						(parentOffset.left + parent.outerWidth()) + child.outerWidth();
+					/* V.P. Fix for bug #247302: Selected cell is scrolled out in nagivating by keyboard */
+					parent[ 0 ].scrollLeft = fullLeft -
+					 (parentOffset.left + parent.outerWidth()) + child.outerWidth();
 					this.grid._synchronizeHScroll();
 				}
 			} else {

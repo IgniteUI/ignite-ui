@@ -15,6 +15,7 @@
 	<script type="text/javascript" src="../../../../bower_components/jquery-tmpl/jquery.tmpl.js"></script>
 	<script type="text/javascript" src="../../../../bower_components/jquery-ui/jquery-ui.js"></script>
 	<script type="text/javascript" src="../../../../bower_components/qunit/qunit/qunit.js"></script>
+	<script type="text/javascript" src="../../../../bower_components/jquery-mockjax/src/jquery.mockjax.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.datasource-en.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
@@ -371,6 +372,145 @@
 				$("#grid1_loadMoreButton").click();
 				$("#grid1 > tbody > tr:eq(5) > th:eq(0) > span[data-role='checkbox']").click();
 				equal($("#grid1 > tbody > tr:eq(5) > td.ui-iggrid-selectedcell").length, 6);
+			});
+
+			//bug 253462 - Select all button selects rows on the first chunk only if AppendRowsOnDemand feature is used with remote datasource.
+			test("testNewDataChunkSelectAll", function () {
+				var ds= ({ "d" : { "results": [
+					{
+						"ID": 1,
+						"ProductName": "Chai",
+						"QuantityPerUnit": "10 boxes x 20 bags",
+						"UnitPrice": 18.0000,
+						"UnitsInStock": 39
+					},
+					{
+						"ID": 2,
+						"ProductName": "Chang",
+						"QuantityPerUnit": "24 - 12 oz bottles",
+						"UnitPrice": 19.0000,
+						"UnitsInStock": 17
+					},
+					{
+						"ID": 3,
+						"ProductName": "Aniseed Syrup",
+						"QuantityPerUnit": "12 - 550 ml bottles",
+						"UnitPrice": 10.0000,
+						"UnitsInStock": 13
+					},
+					{
+						"ID": 4,
+						"ProductName": "Chef Anton's Cajun Seasoning",
+						"QuantityPerUnit": "48 - 6 oz jars",
+						"UnitPrice": 22.0000,
+						"UnitsInStock": 53
+					},
+					{
+						"ID": 5,
+						"ProductName": "Chef Anton's Gumbo Mix",
+						"QuantityPerUnit": "36 boxes",
+						"UnitPrice": 21.3500,
+						"UnitsInStock": 0
+					},
+					{
+						"ID": 6,
+						"ProductName": "Grandma's Boysenberry Spread",
+						"QuantityPerUnit": "12 - 8 oz jars",
+						"UnitPrice": 25.0000,
+						"UnitsInStock": 120
+					},
+					{
+						"ID": 7,
+						"ProductName": "Uncle Bob's Organic Dried Pears",
+						"QuantityPerUnit": "12 - 1 lb pkgs.",
+						"UnitPrice": 30.0000,
+						"UnitsInStock": 15
+					},
+					{
+						"ID": 8,
+						"ProductName": "Northwoods Cranberry Sauce",
+						"QuantityPerUnit": "12 - 12 oz jars",
+						"UnitPrice": 40.0000,
+						"UnitsInStock": 6
+					},
+					{
+						"ID": 9,
+						"ProductName": "Mishi Kobe Niku",
+						"QuantityPerUnit": "18 - 500 g pkgs.",
+						"UnitPrice": 97.0000,
+						"UnitsInStock": 29
+					},
+					{
+						"ID": 10,
+						"ProductName": "Ikura",
+						"QuantityPerUnit": "12 - 200 ml jars",
+						"UnitPrice": 31.0000,
+						"UnitsInStock": 31
+					}],
+					"Count": 10
+				}});
+				$.mockjax({
+					url: 'myUrl/products',
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: ds
+				});
+				stop();
+				$('<table id="grid_253462"></table>').appendTo(document.body).igGrid({
+					//dataSource: 'myUrl/products',
+					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					responseDataKey: "d.results.Results",
+					responseTotalRecCountKey: "d.results.Count",
+					columns: [
+						{ headerText: "Product ID", key: "ID", dataType: "number" },
+						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
+						{ headerText: "QuantityPerUnit", key: "QuantityPerUnit", dataType: "string" },
+						{ headerText: "UnitsInStock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "UnitPrice", key: "UnitPrice", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "remote",
+							loadTrigger: "button",
+							chunkSize: 5
+						},
+						{
+							name: "Selection",
+							multipleSelection: true
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							enableRowNumbering: false,
+							enableSelectAllForPaging: true
+						}
+					],
+					rendered: function() {
+					}
+				});
+				$(document).on("iggriddatarendered", "#grid_253462", function (evt, ui) {
+					if ($("#grid_253462").data("igGrid")._loadingIndicator._indicator.css("visibility") === "hidden") {
+						equal($("#grid_253462").find("tr").length, 5);
+						equal($("#grid_253462").igGrid("allRows").length, 5);
+						equal($("#grid_253462").igGrid("rows").length, 5);	
+						$("#grid_253462_loadMoreButton").click();
+					}
+					$(document).delegate("#grid_253462", "iggridappendrowsondemandrowsrequested", function (evt, ui) {
+						equal($("#grid_253462").find("tr").length, 10);
+						equal($("#grid_253462").igGrid("allRows").length, 10);
+						equal($("#grid_253462").igGrid("rows").length, 10);
+						$("#grid_253462_headers > thead > tr > th[data-role='rs']").find("span[data-role='checkbox']").click();
+						$("#grid_253462").find("tr").each(function(index) {
+							ok($(this).attr("aria-selected") === "true", "Row " + index + " is not selected.");
+						});
+						$("#grid_253462").igGrid("destroy").remove();
+						start();
+					});
+				});
 			});
 
 			test("testRowSelectorsSelectionPersistence", function () {

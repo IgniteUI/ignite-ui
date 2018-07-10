@@ -621,11 +621,8 @@ var _fixedColumns = [], _unfixedColumns = [];
 		$input.val(filterExpression);
 		if (!$input.is(':focus')) {
 			// dirty hack - when test is run in GRUNT value is not refreshed because of is(':filter') returns false
-			edtrT = $editor.data('editorType');
-			$editor.data(edtrT).options.value = filterExpression;
+			$editor.data("provider").editor.options.value = filterExpression;
 		}
-
-
 		event2 = jQuery.Event("keyup");
 		event2.keyCode = 49;
 		$input.trigger(event2);

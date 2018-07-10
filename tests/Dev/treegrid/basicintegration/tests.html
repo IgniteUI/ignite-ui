@@ -136,6 +136,7 @@
 			testId_22 = "test 22: test columnCssClass outer template *with class*";	// columnCssClass should be ingored
 			testId_23 = "test 23: test columnCssClass inner template";				// columnCssClass should be applied
 			testId_24 = "test 24: test columnCssClass outer template *no class*";	// columnCssClass should be ignored
+			testId_25 = "test 25: test test ignoring wrap arround navigation of the cells when there is virtualization";
 
 			function verifyMCH() {
 
@@ -1077,6 +1078,25 @@
 				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
 					strictEqual($(this).hasClass(ccss), false, "tests if the css class is incorrectly applied on the cells of the column with inner template");
 				});
+			});
+
+			// bug #248548 - igTreeGrid - last row loses focus upon wraparound when down arrow key is pressed
+			test(testId_25, function () {
+				stop();
+				createTreeGrid({
+					height: "400px",
+					virtualization: true,
+					virtualizationMode: "continuous",
+					features: [
+						{ name: "Selection", mode: "cell" }
+					]
+				});
+				$("#treegrid").igTreeGridSelection("selectCell", 21, 2);
+				$("#treegrid tbody").trigger($.Event('keydown', {which: $.ui.keyCode.DOWN, keyCode: $.ui.keyCode.DOWN}));
+				ok($("#treegrid_scrollContainer").scrollTop() !== 0, "Should not allow you to scroll to top");
+				var selected = $("#treegrid").data("igTreeGridSelection").selectedCell();
+				equal(selected.id, 21, "Selected cell shouldn't change");
+				equal(selected.index, 2, "Selected cell shouldn't change");
 			});
 		});
 	</script>

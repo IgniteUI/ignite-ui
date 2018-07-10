@@ -2636,7 +2636,7 @@
 							}
 						}
 						if (this._cKey && this._tKey) {
-							this._tIdx = this.grid._getCellIndexByColumnKey(this._tKey);
+							this._tIdx = this.grid.getVisibleIndexByKey(this._tKey);
 							this._moveColumn(this._cKey, this._tKey, after, true, false);
 						}
 						updateEvent = true;

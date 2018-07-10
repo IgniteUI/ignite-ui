@@ -1228,6 +1228,43 @@
 					ok(false, e.message);
 				}
 			});
+			//V.K Bug 252558: When showEmptyConditions and showNullConditions options are set to true "Empty", "Not Empty", "Null", "Not Null" labels are not displayed in conitions drop down list
+			test("Test if 'Empty', 'Not empty', 'Null', 'Not null' conditions has labels in filtering conditions drop down list", function(){
+				var grid = $("<table></table>").attr("id", "grid_252558").appendTo($("#testbed")), 
+				conditions,
+				emptyConditionLabel, notEmptyConditionLabel, nullConditionLabel, notNullConditionLabel;
+				grid.igGrid({
+					height: "340px",
+					width: "600px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date", format: 'yyyy/MM/dd' }
+					],
+					features: [
+						{
+							name: 'Filtering',
+							type: "local",
+							showEmptyConditions:true,
+							showNullConditions : true
+						}
+					],
+					dataSource: namedDataBig
+				});
+				conditions = $("#grid_252558_dd_UnitsInStock").find("ul").children();
+				emptyConditionLabel = $(conditions).eq(7).text();
+				notEmptyConditionLabel = $(conditions).eq(8).text();
+				nullConditionLabel = $(conditions).eq(9).text();
+				notNullConditionLabel = $(conditions).eq(10).text();
+				
+				equal(emptyConditionLabel, "Empty", "'Empty' condition label is correct - " + emptyConditionLabel);
+				equal(notEmptyConditionLabel, "Not empty", "'Not empty' condition label is correct - " + notEmptyConditionLabel);
+				equal(nullConditionLabel, "Null", "'Null' condition label is correct - " + nullConditionLabel);
+				equal(notNullConditionLabel, "Not null", "'Not null' condition label is correct - " + notNullConditionLabel);
+			});
 			//V.K Bug 248288: Empty space can not be entered in filtering input when renderFilterButton option is set to false
 			test("Test if space can be enetered when renderFilterButton option is set to false", function () {
 				var grid = $("<table></table>").attr("id", "grid_248288").appendTo($("#testbed"));
@@ -2016,6 +2053,7 @@
 						features: [
 							{
 								name: "Filtering",
+								filterDelay: 0,
 								type: "local",
 								columnSettings : [
 									{
@@ -2030,14 +2068,8 @@
 					});
 				$("#grid_clear_filtering_btn_container").find("div[title='Clear value']").first().click();
 				equal($($("#grid_clear_filtering_btn_headers").find(".ui-iggrid-filterrow").find("input.ui-igedit-input")[0]).parent().data("igTextEditor").value(), null, "Filtering input for Product description coluum is cleared successfully");
-
-				// give the grid a little time to finish with filter clearing before destroying it
-				stop();
-				setTimeout(function () {
-					start();
-					grid.igGrid("destroy");
-					grid.remove();
-				}, 500);
+				grid.igGrid("destroy");
+				grid.remove();
 			});
 			//GitHub issue 1424: Implement Clear Value icon in the Filter input - test click event for "Clear value" button
 			test("Test if 'Clear value' button click event is fired", function(){
@@ -2059,6 +2091,7 @@
 						{
 							name: "Filtering",
 							type: "local",
+							filterDelay: 0,
 							columnSettings : [
 								{
 									columnKey: "ProductDescription", 
@@ -2075,14 +2108,8 @@
 				});
 				$("#grid_clear_filtering_btn_click_container").find("div[title='Clear value']").first().click();
 				ok(count === 1, "Click event was triggered");
-
-				// give the grid a little time to finish with filter clearing before destroying it
-				stop();
-				setTimeout(function () {
-					start();
-					grid.igGrid("destroy");
-					grid.remove();
-				}, 500);
+				grid.igGrid("destroy");
+				grid.remove();
 			});
 			// bug 211185: Filtering editor is initially enabled for custom condition with requireExpr: false
 			test("Test setting conditions with requireExpr:false as defaultExpressions", function () {

@@ -4228,6 +4228,35 @@
 				}, 400);
 			});
 
+		    // #253189
+			test("hasVerticalScrollbar API returns incorrect results when autoAdjustHeight option is false.", function () {
+			    var grid = $("<table id='grid_253189'></table>").appendTo($("#testbed"));
+			    var data = [];
+			    for (var i = 0; i < 24; i++) {
+			        data.push({ ProductID: i * 2, Name: "Test" + i, ProductNumber: i * 3, MakeFlag: i % 2 == 0 });
+			    }
+			    var options = {
+			        autoGenerateColumns: false,
+			        autoAdjustHeight: false,
+			        autofitLastColumn: false,
+			        renderCheckboxes: true,
+			        width: "600px",
+			        height: 630,
+			        columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "100px" },
+						{ headerText: "Name", key: "Name", dataType: "string", width: "100px", hidden: true },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "number", width: "100px" },
+						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "100px" }
+			        ],
+			        dataSource: data
+			    };
+
+			    grid.igGrid(options);
+
+			    ok(grid.igGrid("hasVerticalScrollbar"), "hasVerticalScrollbar should return true, when content overflows the container.");
+			    grid.igGrid("destroy");
+			});
+
 			// bug 237292 and others
 			test("Ensure header height remains the same when features add icons to it", 7, function () {
 				var baseline, grid = $("<table></table>").attr("id", "height_check").appendTo($("#testbed")),
