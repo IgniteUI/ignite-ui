@@ -810,22 +810,24 @@
 				}, false, false, 50);
 
 				var doVerifications = function () {
-					//verify the last row selector has number value of 2449
-					equal($("#treegrid tbody tr:last span.ui-iggrid-rowselector-row-number").text(),
-						"2449",
-						"The value of the last row selector is correct");
-					//select the last row by clicking on the row selector
-					$("#treegrid tbody tr:last th.ui-iggrid-rowselector-class").click();
-					verifyRowSelected($("#treegrid tbody tr:last"));
-					//detach the handler
-					$("#treegrid_scrollContainer").off("scroll", doVerifications);
-					start();
+					setTimeout(function () {
+						//verify the last row selector has number value of 2449
+						equal($("#treegrid tbody tr:last span.ui-iggrid-rowselector-row-number").text(),
+							"2449",
+							"The value of the last row selector is correct");
+						//select the last row by clicking on the row selector
+						$("#treegrid tbody tr:last th.ui-iggrid-rowselector-class").click();
+						verifyRowSelected($("#treegrid tbody tr:last"));
+						start();
+					}, 20);
+					// detach the handler
+					$("#treegrid_scrollContainer").off(".testvirt");
 				};
+				stop();
 				//do verification after making sure the scrolling is done
-				$("#treegrid_scrollContainer").on("scroll", doVerifications);
+				$("#treegrid_scrollContainer").on("scroll.testvirt", doVerifications);
 				//10 000 is enough to scroll at the bottom of the treegrid
 				$("#treegrid").igTreeGrid("virtualScrollTo", 10000);
-				stop();
 			});
 
 			testName = "Test row selectors checkboxes with virtualizaiton";
@@ -847,19 +849,21 @@
 				}, false, false, 50);
 
 				var doVerifications = function () {
-					//verify the last row selector has number value of 2449
-					equal($("#treegrid tbody tr:last span.ui-iggrid-rowselector-row-number").text(),
-						"2449",
-						"The value of the last row selector is correct");
-					//select the last row by clicking on the row selector
-					$("#treegrid tbody tr:last .ui-igcheckbox-normal").click();
-					verifyRowSelected($("#treegrid tbody tr:last"));
-					//detach the handler
-					$("#treegrid_scrollContainer").off("scroll", doVerifications);
-					start();
+					setTimeout(function () {
+						//verify the last row selector has number value of 2449
+						equal($("#treegrid tbody tr:last span.ui-iggrid-rowselector-row-number").text(),
+							"2449",
+							"The value of the last row selector is correct");
+						//select the last row by clicking on the row selector
+						$("#treegrid tbody tr:last .ui-igcheckbox-normal").click();
+						verifyRowSelected($("#treegrid tbody tr:last"));
+						start();
+					}, 20);
+					// detach the handler
+					$("#treegrid_scrollContainer").off(".testvirt");
 				};
 				//do verification after making sure the scrolling is done
-				$("#treegrid_scrollContainer").on("scroll", doVerifications);
+				$("#treegrid_scrollContainer").on("scroll.testvirt", doVerifications);
 				//10 000 is enough to scroll at the bottom of the treegrid
 				$("#treegrid").igTreeGrid("virtualScrollTo", 10000);
 				stop();
@@ -886,34 +890,36 @@
 				}, false, false, 50);
 
 				var doVerifications = function () {
-					//verify the row with id 49 is in the view and its row selector is correct
-					equal($("#treegrid tbody tr[data-id='49'] span.ui-iggrid-rowselector-row-number").text(),
-						"1.48",
-						"The value of the rowselector for row with id 49 is correct");
-					//select the last row by clicking on the row selector
-					$("#treegrid tbody tr[data-id='49'] .ui-igcheckbox-normal").click();
-					//this row is the last parent so all tr after it in the dom should be selected since they are his children
-					$("#treegrid tbody tr[data-id='49']").nextAll(":not([data-id='2499'])").each(function (index, element) {
-						verifyRowNotSelected($(element));
-					});
-					verifyRowNotSelected($("#treegrid tbody tr[data-id='2499']"));
-					//select the last row only
-					clickElement($("#treegrid tbody tr:last"), null, null, true);
-					equal($("#treegrid tbody tr:last span.ui-iggrid-rowselector-row-number").text(),
-						"1.48.50",
-						"The value of the selector of the last row is correct");
-					//parent of the selected row is partially selected
-					verifyRowSelected($("#treegrid tbody tr[data-id='2499']"));
-					ok($("#treegrid tbody tr[data-id='2499'] span.ui-igcheckbox-normal > span").hasClass("ui-icon-check-f"),
-						"The parent should remain fully selected");
-					ok($("#treegrid tbody tr[data-id='2499'] span.ui-igcheckbox-normal > span").hasClass("ui-igcheckbox-normal-on"),
-						"The parent is fully selected");
-					//detach the handler
-					$("#treegrid_scrollContainer").off("scroll", doVerifications);
-					start();
+					setTimeout(function () {
+						//verify the row with id 49 is in the view and its row selector is correct
+						equal($("#treegrid tbody tr[data-id='49'] span.ui-iggrid-rowselector-row-number").text(),
+							"1.48",
+							"The value of the rowselector for row with id 49 is correct");
+						//select the last row by clicking on the row selector
+						$("#treegrid tbody tr[data-id='49'] .ui-igcheckbox-normal").click();
+						//this row is the last parent so all tr after it in the dom should be selected since they are his children
+						$("#treegrid tbody tr[data-id='49']").nextAll(":not([data-id='2499'])").each(function (index, element) {
+							verifyRowNotSelected($(element));
+						});
+						verifyRowNotSelected($("#treegrid tbody tr[data-id='2499']"));
+						//select the last row only
+						clickElement($("#treegrid tbody tr:last"), null, null, true);
+						equal($("#treegrid tbody tr:last span.ui-iggrid-rowselector-row-number").text(),
+							"1.48.50",
+							"The value of the selector of the last row is correct");
+						//parent of the selected row is partially selected
+						verifyRowSelected($("#treegrid tbody tr[data-id='2499']"));
+						ok($("#treegrid tbody tr[data-id='2499'] span.ui-igcheckbox-normal > span").hasClass("ui-icon-check-f"),
+							"The parent should remain fully selected");
+						ok($("#treegrid tbody tr[data-id='2499'] span.ui-igcheckbox-normal > span").hasClass("ui-igcheckbox-normal-on"),
+							"The parent is fully selected");
+						start();
+					}, 20);
+					// detach the handler
+					$("#treegrid_scrollContainer").off(".testvirt");
 				};
 				//do verification after making sure the scrolling is done
-				$("#treegrid_scrollContainer").on("scroll", doVerifications);
+				$("#treegrid_scrollContainer").on("scroll.testvirt", doVerifications);
 				//10 000 is enough to scroll at the bottom of the treegrid
 				$("#treegrid").igTreeGrid("virtualScrollTo", 2398);
 				stop();
@@ -945,25 +951,27 @@
 					1,
 					"First row is not checked");
 				doVerifications = function () {
-					//last row should be selected
-					verifyRowSelected($("#treegrid tbody tr:last"));
-					equal($("#treegrid tbody tr:last span.ui-iggrid-rowselector-row-number").text(),
-						"1.8.10",
-						"Row selector number is 1.8.10");
-					//selected row is not checked
-					equal($("#treegrid tbody tr:last span.ui-igcheckbox-normal-off").length,
-						1,
-						"Selected row is not checked");
-					//selected row parent is not checked
-					equal($("#treegrid tbody tr[data-id='9'] span.ui-igcheckbox-normal-off").length,
-						1,
-						"Selected row parent is not checked");
-					//detach the handler
-					$("#treegrid_scrollContainer").off("scroll", doVerifications);
-					start();
+					setTimeout(function () {
+						//last row should be selected
+						verifyRowSelected($("#treegrid tbody tr:last"));
+						equal($("#treegrid tbody tr:last span.ui-iggrid-rowselector-row-number").text(),
+							"1.8.10",
+							"Row selector number is 1.8.10");
+						//selected row is not checked
+						equal($("#treegrid tbody tr:last span.ui-igcheckbox-normal-off").length,
+							1,
+							"Selected row is not checked");
+						//selected row parent is not checked
+						equal($("#treegrid tbody tr[data-id='9'] span.ui-igcheckbox-normal-off").length,
+							1,
+							"Selected row parent is not checked");
+						start();
+					}, 20);
+					// detach the handler
+					$("#treegrid_scrollContainer").off(".testvirt");
 				};
 				//do verification after making sure the scrolling is done
-				$("#treegrid_scrollContainer").on("scroll", doVerifications);
+				$("#treegrid_scrollContainer").on("scroll.testvirt", doVerifications);
 				$("#treegrid").igTreeGrid("virtualScrollTo", 99);
 				stop();
 			});

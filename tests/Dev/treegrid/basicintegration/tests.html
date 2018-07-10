@@ -42,12 +42,14 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
 
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.updating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.selection.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.columnfixing.js"></script>
 
 	<script type="text/javascript" src="../common.js"></script>
@@ -152,20 +154,20 @@
 					lastCell = treegrid.find("tbody tr:first td:last"),
 					lastHeader = treegrid.find("#treegrid_progress");
 				equal(firstHeader.outerWidth(),
-					  firstCell.outerWidth(),
-					  "First column header and cell are equally big");
+					firstCell.outerWidth(),
+					"First column header and cell are equally big");
 
 				equal(firstCell.position().left,
-					  firstHeader.position().left,
-					  "First column header and cell are equally big");
+					firstHeader.position().left,
+					"First column header and cell are equally big");
 
 				equal(lastHeader.outerWidth(),
-					  lastCell.outerWidth(),
-					  "Last column header and cell are equally big");
+					lastCell.outerWidth(),
+					"Last column header and cell are equally big");
 
 				equal(lastCell.position().left,
-					  lastHeader.position().left,
-					  "Last column header and cell are equally big");
+					lastHeader.position().left,
+					"Last column header and cell are equally big");
 
 				equal(firstHeader.attr("role"), "columnheader",
 					"First column should have role columnheader");
@@ -202,9 +204,9 @@
 					columns: [
 						{
 							headerText: "MCH1", key: "mch1", group: [
-							  { headerText: "ID", key: "id", width: "120px", dataType: "number" },
-							  { headerText: "Tasks", key: "tasks", width: "250px", dataType: "string" },
-							  { headerText: "Start", key: "start", width: "130px", dataType: "string" }
+								{ headerText: "ID", key: "id", width: "120px", dataType: "number" },
+								{ headerText: "Tasks", key: "tasks", width: "250px", dataType: "string" },
+								{ headerText: "Start", key: "start", width: "130px", dataType: "string" }
 							]
 						},
 						{ headerText: "Finish", key: "finish", width: "130px", dataType: "string" },
@@ -225,9 +227,9 @@
 					columns: [
 						{
 							headerText: "MCH1", key: "mch1", group: [
-							  { headerText: "ID", key: "id", width: "120px", dataType: "number" },
-							  { headerText: "Tasks", key: "tasks", width: "250px", dataType: "string" },
-							  { headerText: "Start", key: "start", width: "130px", dataType: "string" },
+								{ headerText: "ID", key: "id", width: "120px", dataType: "number" },
+								{ headerText: "Tasks", key: "tasks", width: "250px", dataType: "string" },
+								{ headerText: "Start", key: "start", width: "130px", dataType: "string" },
 							]
 						},
 						{ headerText: "Finish", key: "finish", width: "130px", dataType: "string" },
@@ -247,12 +249,12 @@
 
 				//verify the alignment of the expand cell
 				equal(expandCellHeader.outerWidth(),
-					  expandCell.outerWidth(),
-					  "Expand column header and cell are equally big");
+					expandCell.outerWidth(),
+					"Expand column header and cell are equally big");
 
 				equal(expandCellHeader.position().left,
-					  expandCell.position().left,
-					  "Expand column header and cell are equally big");
+					expandCell.position().left,
+					"Expand column header and cell are equally big");
 			});
 
 			test(testId_3, function () {
@@ -279,15 +281,15 @@
 				//verify are row heights syncronized
 				treegrid.find("tbody tr").each(function (index, element) {
 					equal($(element).position().top,
-						  $("#treegrid_fixed tbody tr:eq(" + index + ")").position().top,
-						  "The top position of the fixed and unfixed part is syncronized");
+						$("#treegrid_fixed tbody tr:eq(" + index + ")").position().top,
+						"The top position of the fixed and unfixed part is syncronized");
 					equal($(element).outerHeight(),
-						  $("#treegrid_fixed tbody tr:eq(" + index + ")").outerHeight(),
-						  "The height of the fixed and unfixed rows");
+						$("#treegrid_fixed tbody tr:eq(" + index + ")").outerHeight(),
+						"The height of the fixed and unfixed rows");
 
 					//verify indentation
 					equal($("#treegrid_fixed tbody tr:eq(" + index + ")").find("span.ui-igtreegrid-expandcell").css("padding-left"),
-					$(element).attr("aria-level") * indentation + "px", "Indentation is correct");
+						$(element).attr("aria-level") * indentation + "px", "Indentation is correct");
 				});
 			});
 
@@ -296,16 +298,16 @@
 				stop();
 				createTreeGrid({
 					features: [
-							{
-								name: "ColumnFixing",
-								columnSettings: [
-									{
-										columnKey: "employeeID",
-										isFixed: true,
-									}
-								],
-								fixNondataColumns: false
-							}
+						{
+							name: "ColumnFixing",
+							columnSettings: [
+								{
+									columnKey: "employeeID",
+									isFixed: true,
+								}
+							],
+							fixNondataColumns: false
+						}
 					],
 					width: 600,
 					height: 400,
@@ -319,16 +321,16 @@
 
 				//verify the data from the first row
 				equal($("#treegrid_fixed tbody tr:first td[data-skip!='true']:first").text(),
-					  flatDS[0].employeeID,
-					  "First cell from fixed area has correct value");
+					flatDS[0].employeeID,
+					"First cell from fixed area has correct value");
 
 				equal($("#treegrid tbody tr:first td[data-skip!='true']:first").text(),
-					  flatDS[0].firstName,
-					  "First cell from fixed area has correct value");
+					flatDS[0].firstName,
+					"First cell from fixed area has correct value");
 
 				equal($("#treegrid tbody tr:first td[data-skip!='true']:last").text(),
-					  flatDS[0].reportsTo,
-					  "First cell from fixed area has correct value");
+					flatDS[0].reportsTo,
+					"First cell from fixed area has correct value");
 
 				//treegrid.igTreeGrid("toggleRowById", 4);
 				//equal(treegrid.find("tbody tr[data-id='4']").outerHeight(), rowHeight, "Row height does not change");
@@ -347,11 +349,11 @@
 				//verify are row heights syncronized
 				treegrid.find("tbody tr").each(function (index, element) {
 					equal($(element).position().top,
-						  $("#treegrid_fixed tbody tr:eq(" + index + ")").position().top,
-						  "The top position of the fixed and unfixed part is syncronized");
+						$("#treegrid_fixed tbody tr:eq(" + index + ")").position().top,
+						"The top position of the fixed and unfixed part is syncronized");
 					equal($(element).outerHeight(),
-						  $("#treegrid_fixed tbody tr:eq(" + index + ")").outerHeight(),
-						  "The height of the fixed and unfixed rows");
+						$("#treegrid_fixed tbody tr:eq(" + index + ")").outerHeight(),
+						"The height of the fixed and unfixed rows");
 				});
 			});
 
@@ -399,11 +401,11 @@
 						//verify are row heights syncronized
 						treegrid.find("tbody tr").each(function (index, element) {
 							equal($(element).position().top,
-								  $("#treegrid_fixed tbody tr:eq(" + index + ")").position().top,
-								  "The top position of the fixed and unfixed part is syncronized");
+								$("#treegrid_fixed tbody tr:eq(" + index + ")").position().top,
+								"The top position of the fixed and unfixed part is syncronized");
 							equal($(element).outerHeight(),
-								  $("#treegrid_fixed tbody tr:eq(" + index + ")").outerHeight(),
-								  "The height of the fixed and unfixed rows");
+								$("#treegrid_fixed tbody tr:eq(" + index + ")").outerHeight(),
+								"The height of the fixed and unfixed rows");
 						});
 						//off
 						$(document).off("igtreegridrowcollapsed");
@@ -446,7 +448,7 @@
 				//verify indentation
 				treegrid.find("tbody tr").each(function (index, element) {
 					equal($(element).find("span.ui-igtreegrid-expandcell").css("padding-left"),
-					$(element).attr("aria-level") * indentation + "px", "Indentation is correct");
+						$(element).attr("aria-level") * indentation + "px", "Indentation is correct");
 				});
 
 				//verify attributes of the first row
@@ -713,8 +715,8 @@
 				var cell = treegrid.find("tbody tr:first td:last"),
 					showTimeOut = treegrid.igGridTooltips("option", "showDelay");
 				target = cell[0],
-				evnt = jQuery.Event("mousemove"),
-				pos = getAbsolutePosition(target);
+					evnt = jQuery.Event("mousemove"),
+					pos = getAbsolutePosition(target);
 				evnt.pageX = pos.X + 3;
 				evnt.pageY = pos.Y + 3;
 				evnt.target = target;
@@ -759,8 +761,8 @@
 				var cell = treegrid.find("tbody tr:first td:first"),
 					showTimeOut = treegrid.igGridTooltips("option", "showDelay");
 				target = cell[0],
-				event = jQuery.Event("mousemove"),
-				pos = getAbsolutePosition(target);
+					event = jQuery.Event("mousemove"),
+					pos = getAbsolutePosition(target);
 				event.pageX = pos.X + 3;
 				event.pageY = pos.Y + 3;
 				event.target = target;
@@ -817,7 +819,7 @@
 
 					//verify indentation
 					equal($("#treegrid_fixed tbody tr:eq(" + index + ")").find("span.ui-igtreegrid-expansion-indicator-container").css("margin-left"),
-					$(element).attr("aria-level") * indentation + "px", "Indentation is correct");
+						$(element).attr("aria-level") * indentation + "px", "Indentation is correct");
 				});
 			});
 
@@ -838,15 +840,15 @@
 				//level * indentation == padding
 
 				equal(treegrid.find("tbody tr:first td").length,
-					  treegrid.igTreeGrid("option", "columns").length - 1,
-					  "There is one hidden column");
+					treegrid.igTreeGrid("option", "columns").length - 1,
+					"There is one hidden column");
 
 				//verify length of rows
 				equal(treegrid.find("tbody tr").length, flatDS.length, "All treegrid records are rendered");
 				//verify indentation of the expaner cell
 				treegrid.find("tbody tr").each(function (index, element) {
 					equal($(element).find("span.ui-igtreegrid-expandcell").css("padding-left"),
-					$(element).attr("aria-level") * indentation + "px", "Indentation is correct");
+						$(element).attr("aria-level") * indentation + "px", "Indentation is correct");
 				});
 				//there are expand buttons rendered
 				ok(treegrid.find("span[data-expand-button]").length !== 0, "treegrid has rendered it's expand buttons");
@@ -873,10 +875,10 @@
 				}, false);
 
 				var cell = $("#treegrid_fixed tbody tr:first td:first"),
-				showTimeOut = treegrid.igGridTooltips("option", "showDelay");
+					showTimeOut = treegrid.igGridTooltips("option", "showDelay");
 				target = cell[0],
-				event = jQuery.Event("mousemove"),
-				pos = getAbsolutePosition(target);
+					event = jQuery.Event("mousemove"),
+					pos = getAbsolutePosition(target);
 				event.pageX = pos.X + 3;
 				event.pageY = pos.Y + 3;
 				event.target = target;
@@ -1092,7 +1094,7 @@
 					]
 				});
 				$("#treegrid").igTreeGridSelection("selectCell", 21, 2);
-				$("#treegrid tbody").trigger($.Event('keydown', {which: $.ui.keyCode.DOWN, keyCode: $.ui.keyCode.DOWN}));
+				$("#treegrid tbody").trigger($.Event('keydown', { which: $.ui.keyCode.DOWN, keyCode: $.ui.keyCode.DOWN }));
 				ok($("#treegrid_scrollContainer").scrollTop() !== 0, "Should not allow you to scroll to top");
 				var selected = $("#treegrid").data("igTreeGridSelection").selectedCell();
 				equal(selected.id, 21, "Selected cell shouldn't change");
