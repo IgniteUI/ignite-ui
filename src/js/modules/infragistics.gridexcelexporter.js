@@ -829,9 +829,9 @@
 			        // H.A. 10.07.2017 fix bug #239459 - igGridExcelExporter exports the same row twice
 			        if ((dataRow[ prop ] &&
                         typeof dataRow[ prop ] === "object" &&
-						$.type(dataRow[ prop ]) !== "date" &&						
+						$.type(dataRow[ prop ]) !== "date" &&
                         dataRow.hasOwnProperty(prop) && typeof dataRow[ prop ] !== "function") &&
-						prop !== "__metadata" && prop !== "ig_pk"  ) {
+						prop !== "__metadata" && prop !== "ig_pk") {
 
 						for (y = 0; y < this._allColumnLayouts.length; y++) {
 						    if (this._isEqualColumnLayoutsAndDataRowProp(prop, this._allColumnLayouts[ y ])) {
