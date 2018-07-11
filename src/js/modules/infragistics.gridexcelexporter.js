@@ -773,7 +773,7 @@
 					chGrColNum = 0;
 					for (prop in dataRow) {
 					    if (prop !== "__metadata" && prop !== "ig_pk") {
-					        if (typeof (dataRow[ prop ]) === "object") {
+					        if (typeof (dataRow[ prop ]) === "object" || typeof (dataRow[ prop ]) === "function") {
 								continue;
 							}
 							chGrColNum++;
@@ -827,11 +827,11 @@
 						this._gridWidget;
 			    for (prop in dataRow) {
 			        // H.A. 10.07.2017 fix bug #239459 - igGridExcelExporter exports the same row twice
-			        if (dataRow[ prop ] &&
+			        if ((dataRow[ prop ] &&
                         typeof dataRow[ prop ] === "object" &&
-                        $.type(dataRow[ prop ]) !== "date" &&
-                        dataRow.hasOwnProperty(prop) &&
-                        prop !== "__metadata" && prop !== "ig_pk") {
+						$.type(dataRow[ prop ]) !== "date" &&						
+                        dataRow.hasOwnProperty(prop) && typeof dataRow[ prop ] !== "function") &&
+						prop !== "__metadata" && prop !== "ig_pk"  ) {
 
 						for (y = 0; y < this._allColumnLayouts.length; y++) {
 						    if (this._isEqualColumnLayoutsAndDataRowProp(prop, this._allColumnLayouts[ y ])) {
