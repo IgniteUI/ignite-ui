@@ -652,12 +652,11 @@
 			}
 		},
 		_createRowMergeModel: function() {
-			var that = this,
-				dv = this.grid._getDataView();
-			this._rowMergingModel = {};
-			dv.forEach(function(record, index) {
-				that._rowMergingModel[ index ] = that.options.mergeRows;
-			});
+			var dv = this.grid._getDataView(), i;
+			this._rowMergingModel = [];
+			for (i = 0; i < dv.length; i++) {
+				this._rowMergingModel[ i ] = this.options.mergeRows;
+			}
 		},
 		_initColumnSettings: function () {
 			var i, columns, columnSettings, columnSetting, settings, setting, o = this.options;
@@ -706,6 +705,17 @@
 			var groupBy = this.grid.element.data("igGridGroupBy");
 			return groupBy && groupBy.options && groupBy.options.groupedColumns &&
 				groupBy.options.groupedColumns.length > 0;
+		},
+		_dataRows: function (fixed, both) {
+			var table;
+			if (both) {
+				table = this.grid.element.add(this.grid.fixedTable);
+			} else {
+				table = fixed ? this.grid.fixedTable : this.grid.element;
+			}
+			return table.children("tbody").children(
+				"tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])"
+			);
 		},
 		_addDummyGroupElements: function (dv, elements) {
 			var i;
@@ -775,28 +785,24 @@
 			cell.hasClass(this.css.physicallyMergedCell);
 		},
 		_mergeRows: function() {
-			var that = this,
-				sri = this.grid._startRowIndex || 0;
-
-			if (!this._rowMergingModel) {
-				this._createRowMergeModel();
-			}
-
+			var sri = this.grid._startRowIndex || 0,
+				frows, rows, i;
 			if (!this.options.mergeRows) {
 				return;
 			}
-
-			var tbody = this.grid.element.children("tbody");
-			if (!tbody) {
-				tbody = this.grid.fixedTable().children("tbody");
+			if (!this._rowMergingModel) {
+				this._createRowMergeModel();
 			}
-
-			var rows = tbody.find("tr");
-			rows.each(function(i, row) {
-				if (that._rowMergingModel[ i + sri ]) {
-					that._mergeRow(i, row, true);
+			rows = this._dataRows(false);
+			frows = this._dataRows(true);
+			for (i = 0; i < rows.length; i++) {
+				if (this._rowMergingModel[ i + sri ]) {
+					this._mergeRow(i, rows.eq(i), true);
+					if (frows.length) {
+						this._mergeRow(i, frows.eq(i), true);
+					}
 				}
-			});
+			}
 		},
 		_mergeRow: function(i, row, fireEvents) {
 			var curRec, noCancel, rms,
@@ -879,17 +885,10 @@
 			}
 		},
 		_unmergeRows: function() {
-			var that = this;
-			var tbody = this.grid.element.children("tbody");
-			if (!tbody) {
-				tbody = this.grid.fixedTable().children("tbody");
+			var rows = this._dataRows(null, true), i;
+			for (i = 0; i < rows.length; i++) {
+				this._unmergeRow(rows.eq(i));
 			}
-
-			var tr = tbody.find("tr");
-			tr.each(function(i, r) {
-				var row = $(r);
-				that._unmergeRow(row);
-			});
 		},
 		_unmergeRow: function(row) {
 			var cells = row.find("td");
@@ -905,7 +904,6 @@
 					cell.css("display", "table-cell");
 				}
 			});
-
 		},
 		_mergeColumns: function () {
 			var i, key, visibleColumns = this.grid._visibleColumns();
@@ -1018,27 +1016,15 @@
 			}
 		},
 		_unmergeColumn: function (key) {
-			var tbody, dataRows, cells;
-			if (this.grid.hasFixedColumns() && this.grid.isFixedColumn(key)) {
-				tbody = this.grid.fixedTable().children("tbody");
-			} else {
-				tbody = this.grid.element.children("tbody");
-			}
-			dataRows = tbody.children(
-				"tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])"
-			);
+			var dataRows, cells;
+			dataRows = this._dataRows(this.grid.hasFixedColumns() && this.grid.isFixedColumn(key));
 			cells = dataRows.children("td[aria-describedby='" +
 				this.grid.id() + "_" + key + "']:not([gbsummarycell])");
 			this._removeMergingFromCells(cells);
 		},
 		_unmergeColumns: function () {
-			var tbody = this.grid.element.children("tbody"), dataRows, cells;
-			if (this.grid.hasFixedColumns()) {
-				tbody = tbody.add(this.grid.fixedTable().children("tbody"));
-			}
-			dataRows = tbody.children(
-				"tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])"
-			);
+			var dataRows, cells;
+			dataRows = this._dataRows(null, true);
 			cells = dataRows.children("td:not([gbsummarycell])");
 			this._removeMergingFromCells(cells);
 		},

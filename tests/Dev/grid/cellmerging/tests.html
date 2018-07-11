@@ -1155,6 +1155,30 @@
 				equal(rows.eq(5).find("td").eq(1).attr("rowspan"), 15, "Fifteen cells from the row should have rowspan applied");
 				$("<div id='grid5'></div>").remove();
 			});
+
+			//bug 255072
+			test("Cell merging not 'unmerging' group rows", 1, function () {
+				var grid = $("<table></table>").attr("id", "grpmerging").appendTo("#testContent"), gr;
+				grid.igGrid({
+					height: "300px",
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: 100},
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: 150},
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: 150},
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: 150 }
+					],
+					dataSource: namedData,
+					features: [
+						{ name: "GroupBy", columnSettings: [{ columnKey: "UnitsInStock", isGroupBy: true }] },
+						{ name: "CellMerging" }
+					]
+				});
+				gr = grid.find("tr.ui-iggrid-groupedrow").first();
+				equal(gr.children().last().attr("colspan"), "4", "The group row's colspan is preserved");
+				grid.igGrid("destroy").remove();
+			});
 		});
 	</script>
 </head>
