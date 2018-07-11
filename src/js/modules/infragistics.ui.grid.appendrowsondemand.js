@@ -488,7 +488,7 @@
 		_appendRecords: function (success, errmsg) {
 			var i, currentPage = [  ], noCancelError, sorting = this.grid.element.data("igGridSorting"),
 				filtering = this.grid.element.data("igGridFiltering"),
-				summaries = this.grid.element.data("igGridSummaries");
+				summaries = this.grid.element.data("igGridSummaries"),
 				selection = this.grid.element.data("igGridSelection");
 
 			if (success === true) {
