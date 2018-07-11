@@ -35,6 +35,8 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.cellmerging.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>
 	<script type="text/javascript" src="../../../../bower_components/qunit/qunit/qunit.js"></script>
 
@@ -1178,6 +1180,57 @@
 				gr = grid.find("tr.ui-iggrid-groupedrow").first();
 				equal(gr.children().last().attr("colspan"), "4", "The group row's colspan is preserved");
 				grid.igGrid("destroy").remove();
+			});
+
+			test("Row merging not throwing errors with groupby or row selectors", 2, function () {
+				var grid = $("<table></table>").attr("id", "grpmerging").appendTo("#testContent");
+				try {
+					grid.igGrid({
+						height: "300px",
+						rowVirtualization: true,
+						virtualizationMode: "continuous",
+						columns: [
+							{ headerText: "Product ID", key: "ProductID", dataType: "number", width: 100},
+							{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: 150},
+							{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: 150},
+							{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: 150 }
+						],
+						dataSource: namedData,
+						features: [
+							{ name: "GroupBy", columnSettings: [{ columnKey: "UnitsInStock", isGroupBy: true }] },
+							{ name: "CellMerging", mergeRows: true }
+						]
+					});
+					ok(true, "No exception thrown on init with groupby");
+				} catch (ex) {
+					ok(false, "Exception thrown on init: " + ex);
+				} finally {
+					grid.igGrid("destroy");
+				}
+				try {
+					grid.igGrid({
+						height: "300px",
+						rowVirtualization: true,
+						virtualizationMode: "continuous",
+						columns: [
+							{ headerText: "Product ID", key: "ProductID", dataType: "number", width: 100},
+							{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: 150},
+							{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: 150},
+							{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: 150 }
+						],
+						dataSource: namedData,
+						features: [
+							{ name: "Selection"},
+							{ name: "RowSelectors" },
+							{ name: "CellMerging", mergeRows: true }
+						]
+					});
+					ok(true, "No exception thrown on init with groupby");
+				} catch (ex) {
+					ok(false, "Exception thrown on init: " + ex);
+				} finally {
+					grid.igGrid("destroy").remove();
+				}
 			});
 		});
 	</script>

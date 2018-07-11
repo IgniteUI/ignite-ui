@@ -709,9 +709,9 @@
 		_dataRows: function (fixed, both) {
 			var table;
 			if (both) {
-				table = this.grid.element.add(this.grid.fixedTable);
+				table = this.grid.element.add(this.grid.fixedTable());
 			} else {
-				table = fixed ? this.grid.fixedTable : this.grid.element;
+				table = fixed ? this.grid.fixedTable() : this.grid.element;
 			}
 			return table.children("tbody").children(
 				"tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])"
@@ -827,7 +827,7 @@
 					throw new Error(this._getLocaleValue("mergeStrategyNotAFunction"));
 			}
 
-			var cells = $(row).find("td");
+			var cells = $(row).find("td:not([data-skip='true'],td[data-parent])");
 			for (var j = 0; j < cells.length - 1; j++) {
 				var currentCell = cells.eq(j);
 				var nextCell = cells.eq(j + 1);
