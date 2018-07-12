@@ -16,44 +16,7 @@
     <script src="../../igniteui/js/infragistics.core.js"></script>
     <script src="../../igniteui/js/infragistics.lob.js"></script>
     <script src="../../js/external/jsrender.js"></script>
-
-    <style type="text/css">
-        .tweet-user {
-            font-size: 14px;
-            font-family: Arial, sans-serif;
-            font-weight: bold;
-            float: left;
-        }
-
-        .tweet-text {
-            font-size: 14px;
-            font-family: Arial, sans-serif;
-        }
-
-        .tweet-screen-name {
-            font-size: 12px;
-            font-family: Arial, sans-serif;
-            color: #999;
-            margin-left: 10px;
-            float: left;
-        }
-
-        .tweet {
-            float: none;
-            padding-left: 50px;
-        }
-
-            .tweet p {
-                margin: 5px;
-            }
-
-        .tweet-date {
-            float: right;
-            font-size: 12px;
-            font-family: Arial, sans-serif;
-            color: #999;
-        }
-    </style>
+    <script src="../../data-files/adventureworks.min.js"></script>
 
 </head>
 <body>
@@ -64,7 +27,7 @@
     <h3>$$(AppendRowsOnDemand_Button_Caption)</h3>
     <table id="buttonAppendRowsOnDemand"></table>
     <br>
-<script>
+    <script>
 
     $(function () {
         //jsRender helper function which formats the string date
@@ -78,39 +41,23 @@
             }
         });
 
-        //Hide the button after all data is loaded.
-        $(document).delegate("#buttonAppendRowsOnDemand", "iggridrendered", function (evt, ui) {
-            $("#buttonAppendRowsOnDemand_loadMoreButton").click(function () {
-                var totalRecCount = $("#buttonAppendRowsOnDemand").data("igGrid").dataSource.totalRecordsCount();
-                var currentRecCount = $("#buttonAppendRowsOnDemand").data("igGrid").dataSource.totalLocalRecordsCount();
-                var chunkSize = $("#buttonAppendRowsOnDemand").igGridAppendRowsOnDemand("option", "chunkSize");
-                    if (totalRecCount <= currentRecCount + chunkSize) {
-                        $("#buttonAppendRowsOnDemand_loadMoreButton").hide();
-                    }
-            });
-        });
-
         $('#autoAppendRowsOnDemand').igGrid({
-            dataSource: '/api/tweets',
-            responseDataKey: 'Records',
-            autoGenerateColumns: false,
+        	dataSource: adventureWorks,
+        	autoGenerateColumns: false,
+        	columns: [
+				{ headerText: "$$(AdventureWorks_Products_Name)", key: "Name", dataType: "string", width: "20%" },
+				{ headerText: "$$(AdventureWorks_Products_ProductNumber)", key: "ProductNumber", dataType: "string", width: "20%" },
+				{ headerText: "$$(AdventureWorks_Products_MakeFlag)", key: "MakeFlag", dataType: "bool", width: "10%" },
+				{ headerText: "$$(AdventureWorks_Products_ReorderPoint)", key: "ReorderPoint", dataType: "number", width: "10%" },
+				{ headerText: "$$(AdventureWorks_Products_SellStartDate)", key: "SellStartDate", dataType: "date", width: "15%" }
+			],
             enableUTCDates: true,
-            columns: [
-                {
-                    unbound: true,
-                    key: 'Tweets',
-                    headerText: 'Infragistics Tweets',
-                    template: '<div style=\'float:left\'><img src=\'../../images/ig_twitter_logo.png\' ></img></div><div class=\'tweet\'><p style=\'height:20px\'><span class=\'tweet-user\'>{{>User.Name}}</span><span class=\'tweet-screen-name\'>@{{>ScreenName}}</span><span class=\'tweet-date\'>{{>#view.hlp(\'formatDate\')(CreatedAt)}}</span></p><p class=\'tweet-text\'>{{>Text}}</p></div>'
-                }
-            ],
             features: [
                 {
-                    recordCountKey: 'TotalRecordsCount',
                     chunkIndexUrlKey: 'page',
                     chunkSizeUrlKey: 'pageSize',
                     name: 'AppendRowsOnDemand',
-                    loadTrigger: 'auto',
-                    type: 'remote'
+                    loadTrigger: 'auto'
                 }
             ],
             width: '100%',
@@ -119,26 +66,22 @@
         });
 
         $('#buttonAppendRowsOnDemand').igGrid({
-            dataSource: '/api/tweets',
-            responseDataKey: 'Records',
+        	dataSource: adventureWorks,
             autoGenerateColumns: false,
             enableUTCDates: true,
             columns: [
-                {
-                    unbound: true,
-                    key: 'Tweets',
-                    headerText: 'Infragistics Tweets',
-                    template: '<div style=\'float:left\'><img src=\'../../images/ig_twitter_logo.png\' ></img></div><div class=\'tweet\'><p style=\'height:20px\'><span class=\'tweet-user\'>{{>User.Name}}</span><span class=\'tweet-screen-name\'>@{{>ScreenName}}</span><span class=\'tweet-date\'>{{>#view.hlp(\'formatDate\')(CreatedAt)}}</span></p><p class=\'tweet-text\'>{{>Text}}</p></div>'
-                }
-            ],
+				{ headerText: "$$(AdventureWorks_Products_Name)", key: "Name", dataType: "string", width: "20%" },
+				{ headerText: "$$(AdventureWorks_Products_ProductNumber)", key: "ProductNumber", dataType: "string", width: "20%" },
+				{ headerText: "$$(AdventureWorks_Products_MakeFlag)", key: "MakeFlag", dataType: "bool", width: "10%" },
+				{ headerText: "$$(AdventureWorks_Products_ReorderPoint)", key: "ReorderPoint", dataType: "number", width: "10%" },
+				{ headerText: "$$(AdventureWorks_Products_SellStartDate)", key: "SellStartDate", dataType: "date", width: "15%" }
+			],
             features: [
                 {
-                    recordCountKey: 'TotalRecordsCount',
                     chunkIndexUrlKey: 'page',
                     chunkSizeUrlKey: 'pageSize',
                     name: 'AppendRowsOnDemand',
-                    loadTrigger: 'button',
-                    type: 'remote'
+                    loadTrigger: 'button'
                 }
             ],
             width: '100%',
@@ -146,6 +89,7 @@
             templatingEngine: 'jsrender'
         });
     });
-</script>
+    </script>
+
 </body>
 </html>
