@@ -23,7 +23,7 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 
 using Constants = Infragistics.Web.Mvc.TagHelpers.Grids.Grid.Constants.GridTagHelper;
 using Infragistics.Web.Mvc.Framework;
-#if Net_Core_2 
+#if NETCOREAPP2_0 || NET46
 using System.Data;
 #endif
 #endregion //usings
@@ -1510,7 +1510,7 @@ namespace Infragistics.Web.Mvc
 			{
 				searchVal = 0;
 			}
-#if Net_Core_2
+#if NETCOREAPP2_0 || NET46
             if (this.DataSource != null && (typeof(System.Data.DataTable).IsAssignableFrom(this.DataSource.GetType())
 				|| typeof(System.Data.DataSet).IsAssignableFrom(this.DataSource.GetType())))
             {
@@ -1578,15 +1578,15 @@ namespace Infragistics.Web.Mvc
             else
             {
 #endif
-			this.OriginalDataSource = this.DataSource as IQueryable;
-#if Net_Core_2
+            this.OriginalDataSource = this.DataSource as IQueryable;
+#if NETCOREAPP2_0 || NET46
 
             }
 #endif
-		}
+        }
 
 
-#if Net_Core_2
+#if NETCOREAPP2_0 || NET46
         private void SetPrimaryKeyFromTable(GridModel model, DataTable dataTable)
         {
             if (dataTable.PrimaryKey.Length > 0)
@@ -1672,7 +1672,7 @@ namespace Infragistics.Web.Mvc
             }
         }
 #endif
-		private GridColumnLayoutModel HasLayoutWithKey(GridModel model, string targetKey)
+        private GridColumnLayoutModel HasLayoutWithKey(GridModel model, string targetKey)
 		{
 			foreach (GridColumnLayoutModel searchFor in model.ColumnLayouts)
 			{
@@ -1763,12 +1763,12 @@ namespace Infragistics.Web.Mvc
 			object pkval = null;
 			int pkValInt = 0;
 			bool isDataSetDataTable = false;
-#if Net_Core_2
+#if NETCOREAPP2_0 || NET46
             isDataSetDataTable = (this.DataSource != null
 				&& (typeof(System.Data.DataTable).IsAssignableFrom(this.DataSource.GetType())
 				|| typeof(System.Data.DataSet).IsAssignableFrom(this.DataSource.GetType())));
 #endif
-			if (this is GridColumnLayoutModel && ((GridColumnLayoutModel)this).Key == layout)
+            if (this is GridColumnLayoutModel && ((GridColumnLayoutModel)this).Key == layout)
 			{
 				layoutModel = this as GridColumnLayoutModel;
 				layoutIsRoot = true;
@@ -3068,10 +3068,10 @@ namespace Infragistics.Web.Mvc
 		{
 			return "'" + date.ToUniversalTime().ToString("o") + "'";
 		}
-		#endregion
+        #endregion
 
-#if Net_Core_2
-		#region CreateDataTable
+#if NETCOREAPP2_0 || NET46
+        #region CreateDataTable
         /// <summary>
         /// 
         /// </summary>
@@ -3133,8 +3133,8 @@ namespace Infragistics.Web.Mvc
             return dt;
         }
 
-		#endregion //CreateDataTable
+        #endregion //CreateDataTable
 #endif
-	}
-	#endregion //GridModel
+    }
+    #endregion //GridModel
 }

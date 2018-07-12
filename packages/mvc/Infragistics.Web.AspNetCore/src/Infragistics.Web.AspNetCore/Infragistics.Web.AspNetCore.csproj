@@ -39,7 +39,7 @@
 
   <ItemGroup>
     <Compile Include="..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\Enums.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\FileUploadingEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\FileWriter.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\RequestProcessor.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\SafeDictionary.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadBaseEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadCancellableBaseEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadFinishedEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadFinishingEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadInfo.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadModule.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadProgressManager.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadSettings.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadStartingEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadStatusHandler.cs" Exclude="bin\**;obj\**;**\*.xproj;packages\**" />
-    <Compile Include="..\..\..\ignite-ui-mvc-dv\Infragistics.Web.Mvc.Dnx\**\Generated\*.g.cs"/>
+    <Compile Include="..\..\..\ignite-ui-mvc-dv\Infragistics.Web.Mvc.Dnx\**\Generated\*.g.cs" />
     <None Update="..\..\..\..\ProductGuidance\Documentation\API\JP\MVC6\Infragistics.Web.Mvc.XML">
       <PackagePath>lib\net46\ja</PackagePath>
       <Pack>true</Pack>
@@ -97,11 +97,9 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <DefineConstants>$(DefineConstants);MVC5;MVC;CLR5;DNX451;DNX</DefineConstants>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(TargetFramework)' != 'netcoreapp1.0' And '$(TargetFramework)' != 'netcoreapp1.1'">
-    <DefineConstants>Net_Core_2</DefineConstants>
+    <DefineConstants Condition="'$(TargetFramework)'=='netcoreapp2.0'">NETCOREAPP2_0</DefineConstants>
+    <DefineConstants Condition="'$(TargetFramework)'=='net46'">NET46</DefineConstants>
+    <DefineConstants>TRACE;DEBUG;MVC5;MVC;CLR5;DNX451;DNX;NETCOREAPP1_0;</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>

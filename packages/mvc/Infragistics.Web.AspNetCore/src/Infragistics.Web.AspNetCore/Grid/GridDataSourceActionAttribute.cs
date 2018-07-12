@@ -130,11 +130,11 @@ namespace Infragistics.Web.Mvc
                 // since this is MVC and we don't have any info about the View, we are going to assume everything is passed in the request
                 // such as paging, sorting, filtering information
 
-//filterContext.Controller.
-// return "Type" should be JSON
-// the line below will invoke DataBind, and then create the JSON result 
-//filterContext.Result = model.GetData();
-#if DNX4
+                //filterContext.Controller.
+                // return "Type" should be JSON
+                // the line below will invoke DataBind, and then create the JSON result 
+                //filterContext.Result = model.GetData();
+#if NETCOREAPP2_0 || NET46
 				if (typeof(System.Data.DataTable).IsAssignableFrom(result.ViewData.Model.GetType()))
                 {
                     model.DataSource = result.ViewData.Model as System.Data.DataTable;
@@ -146,8 +146,8 @@ namespace Infragistics.Web.Mvc
                 else
                 {
 #endif
-                    model.DataSource = result.ViewData.Model as IQueryable;
-#if DNX4
+                model.DataSource = result.ViewData.Model as IQueryable;
+#if NETCOREAPP2_0 || NET46
                 }
 #endif
 
