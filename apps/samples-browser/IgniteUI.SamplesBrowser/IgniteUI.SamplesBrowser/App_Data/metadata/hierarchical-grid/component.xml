@@ -287,6 +287,7 @@
   <ClientRuntime>jQueryUI</ClientRuntime>
   <Status>Updated</Status>
   <TOC>
+    <SampleGroup ID="1">
           <Sample>json-binding</Sample>
           <Sample>xml-binding</Sample>
           <Sample>dataset-binding</Sample>
@@ -294,14 +295,23 @@
           <!--<Sample>bind-hgrid-with-ko</Sample>-->
           <Sample>typescript</Sample>
           <Sample>angular</Sample>
+    </SampleGroup>
+    <SampleGroup ID="2">
           <Sample>cell-merging</Sample>
           <Sample>unbound-column</Sample>
           <Sample>row-edit-dialog</Sample>
           <Sample>selection</Sample>
           <Sample>row-selectors</Sample>
           <Sample>aspnet-mvc-helper</Sample>
-        <Sample>hgrid-api-events</Sample>
-          <Sample>editing-dataset</Sample>
+    </SampleGroup>
+    <SampleGroup ID="5">
+      <Sample>hgrid-api-events</Sample>
+    </SampleGroup>
+    <SampleGroup ID="7">
+      <Sample>editing-dataset</Sample>
+    </SampleGroup>
+    <SampleGroup ID="9">
       <Sample>export-hierarchical-grid</Sample>
+    </SampleGroup>
   </TOC>
 </Component>
