@@ -2,16 +2,10 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
     <head>
         <title></title>
+        <!-- Ignite UI Required Combined CSS Files -->
+        <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+        <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
 
-        <style>
-        .right {
-            float: right;
-        }
-
-        #exportButton {
-            float: left;
-        }
-        </style>
         <!--Required scripts-->
         <script src="../../js/modernizr.min.js"></script>
         <script src="../../js/jquery.min.js"></script>
@@ -21,17 +15,26 @@
         <script src="../../js/external/FileSaver.js"></script>
         <script src="../../js/external/Blob.js"></script>
 
-        <!-- Ignite UI Loader Script -->
-        <script src="../../igniteui/js/infragistics.loader.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/infragistics.core.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/infragistics.lob.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/infragistics.excel-bundled.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.gridexcelexporter.js"></script>
 
+        <style>
+            .right {
+                float: right;
+            }
+
+            #exportButton {
+                float: left;
+            }
+        </style>
+    </head>
+    <body>
+        <table id="grid"></table><br />
+    <input type="button" id="exportButton" value="$$(Export_Excel_Button)" />
         <script>
-            $.ig.loader({
-                scriptPath: "../../igniteui/js/",
-                cssPath: "../../igniteui/css/",
-                resources:'igGrid,igGridExcelExporter' 
-            });
-
-        $.ig.loader(function () {
+        $(function () {
             $(function () {
                     var data = [
                         { 'ProductID': 1, 'Name': 'Omnis ut illum nisi.', 'ProductNumber': '2973311236' },
@@ -67,9 +70,5 @@
                 });
             });
         </script>
-    </head>
-    <body>
-        <table id="grid"></table><br />
-    <input type="button" id="exportButton" value="$$(Export_Excel_Button)" />
     </body>
 </html>
