@@ -2108,7 +2108,7 @@
 				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that's about to be populated.
 				eventArgument="args.childgrid" argType="object" Gets reference to the child grid.
 				```
-				$(document).delegate(".selector", "igchildgridrendered", function (evt, ui) {
+				$(document).delegate(".selector", "ighierarchicalgridchildgridrendered", function (evt, ui) {
 					//return the triggered event
 					evt;
 
