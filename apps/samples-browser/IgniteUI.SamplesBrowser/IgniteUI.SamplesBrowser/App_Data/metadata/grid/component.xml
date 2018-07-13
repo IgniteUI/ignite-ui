@@ -660,7 +660,7 @@
       <Sample>datatable-binding</Sample>
       <Sample>bind-grid-with-ko</Sample>
       <Sample>aspnet-mvc-helper</Sample>
-      <!--<Sample>append-rows-on-demand</Sample>-->
+      <Sample>append-rows-on-demand</Sample>
       <Sample>bind-web-api</Sample>
       <Sample>typescript</Sample>
       <Sample>angular</Sample>
