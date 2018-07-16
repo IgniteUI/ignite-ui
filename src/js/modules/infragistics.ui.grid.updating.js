@@ -2896,6 +2896,7 @@
 			this.hideDeleteButton();
 		},
 		_touchEnd: function (evt) {
+		    evt.stopPropagation();
 			var changedTouchX = evt.originalEvent.changedTouches && evt.originalEvent.changedTouches[ 0 ] ?
 				evt.originalEvent.changedTouches[ 0 ].pageX : evt.originalEvent.clientX;
 			this._storedScrollLeft -= this.grid.scrollContainer().scrollLeft() || 0;
