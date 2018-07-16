@@ -1,9 +1,9 @@
 ﻿/*!@license
-* Injaagistics.Web.ClientUI Pivot Grid localization resources <build_number>
+* Infragistics.Web.ClientUI Pivot Grid localization resources <build_number>
 *
-* Copyright (c) 2011-<year> Injaagistics Inc.
+* Copyright (c) 2011-<year> Infragistics Inc.
 *
-* http://www.injaagistics.com/
+* http://www.infragistics.com/
 *
 */
 
