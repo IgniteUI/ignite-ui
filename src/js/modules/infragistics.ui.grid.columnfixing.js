@@ -1519,7 +1519,8 @@
 		/**** //CHECK FIXING/UNFIXING ALLOWED ****/
 		_rearrangeColumns: function (colKey, targetKey, after, isToFix) {
 			var grid = this.grid, targetColInfo, tInd,
-				aObj = grid._analyzeColumnMovingObjects(colKey, targetKey, after, isToFix);
+				aObj = grid._analyzeColumnMovingObjects(colKey, targetKey, after, isToFix),
+			    children;
 			/*_rearrangeArray: function (array, start, length, at) { */
 			grid._rearrangeArray(grid.options.columns, // modified array
 									aObj.from.dIndex, // start
@@ -1535,7 +1536,10 @@
 			if (isToFix) {
 				targetColInfo = !_aNull(targetKey) ? grid._getColumnInfo(targetKey, grid._fixedColumns) : null;
 				tInd = !_aNull(targetColInfo) ? targetColInfo.index : grid._fixedColumns.length;
-				grid._fixedColumns.insertRange(tInd, aObj.from.children);
+				children = aObj.from.children.filter(function (col) {
+				    return col.hidden === false;
+				});
+				grid._fixedColumns.insertRange(tInd, children);
 			} else {
 				/* remove from fixedColumns */
 				grid._fixedColumns.splice(
@@ -3104,6 +3108,15 @@
 				}
 			}
 		},
+		_colCollectionModified: function () {
+		    var i = 0;
+		    this.grid._fixedColumns = [];
+		    for (i = 0; i < this.grid.options.columns.length; i++) {
+		        if (this.grid.options.columns[ i ].fixed && !this.grid.options.columns[ i ].hidden) {
+		            this.grid._fixedColumns.push(this.grid.options.columns[ i ]);
+		        }
+		    }
+		},
 		_gridContainersRendered: function () {//grid containers rendered on INIT - called before DOM rendered
 			/* apply initial column fixing */
 			var i, j, cs = this.options.columnSettings, csLength = cs.length,
@@ -3181,6 +3194,10 @@
 			}
 			if (this._gridContainersRenderedHandler) {
 				this.grid.element.unbind("iggrid_gridcontainersrendered", this._gridContainersRenderedHandler);
+			}
+
+			if (this._gridColCollectionModified) {
+			    this.grid.element.unbind("iggridcolumnscollectionmodified", this.gridColCollectionModified);
 			}
 		/* M.H. 6 Jun 2016 Fix for bug 220191: When rowselectors are enabled and grid width is greater than sum of column widths and autofitLastColumn is true horizontal scrollbar is shown */
 			if (this._lastColumnWidthAutoAdjustedHandler) {
@@ -4212,6 +4229,10 @@
 				this._lastColumnWidthAutoAdjustedHandler = $.proxy(this._lastColumnWidthAutoAdjusted, this);
 				this.grid.element.bind("iggrid_lastcolumnwidthautoadjusted",
 					this._lastColumnWidthAutoAdjustedHandler);
+
+				this._gridColCollectionModified = $.proxy(this._colCollectionModified, this);
+				this.grid.element.bind("iggridcolumnscollectionmodified", this._gridColCollectionModified);
+
 				/* override functions */
 				if (!this._isFunctionsOverriden) {
 					this.grid._visibleAreaWidth(this.options.minimalVisibleAreaWidth);
