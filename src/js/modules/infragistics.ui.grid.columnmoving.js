@@ -2472,7 +2472,7 @@
 				}
 				this.grid._fixedColumns = [];
 				for (i = 0; i < this.grid.options.columns.length; i++) {
-					if (this.grid.options.columns[ i ].fixed) {
+				    if (this.grid.options.columns[ i ].fixed && !this.grid.options.columns[ i ].hidden) {
 						this.grid._fixedColumns.push(this.grid.options.columns[ i ]);
 					}
 				}
