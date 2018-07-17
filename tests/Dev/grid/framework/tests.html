@@ -4635,6 +4635,27 @@
 				equal(text, formattedDate, "Should display correct date.");
 			});
 
+			// bug #251622
+			test("Test height:100% and pager not causing the height to gradually increase", function () {
+				var data = [], grid = $("<table></table>").attr("id", "heightpaging").appendTo($("#testbed")),
+					i, initialHeight;
+				for (i = 0; i < 200; i++) {
+					data.push({ "ID": i, "Name": "Name " + i, "Age": 45 });
+				}
+				grid.igGrid({
+					primaryKey: "ID",
+					height: "100%",
+					dataSource: data,
+					features: [
+						{ name: "Paging", type: "local", pageSize: 10 }
+					],
+				});
+				initialHeight = grid.igGrid("container").outerHeight();
+				grid.igGridPaging("pageIndex", 1);
+				equal(grid.igGrid("container").outerHeight(), initialHeight, "Height remains the same between pages.");
+				grid.igGrid("destroy").remove();
+			});
+
 			function getGridHeaders(gridId, fixedHeaders, columnIndex) {
 				return getGridHeaderTable(gridId, fixedHeaders)
 					.children("thead")
