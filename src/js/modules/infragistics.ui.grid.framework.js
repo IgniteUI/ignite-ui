@@ -6363,7 +6363,7 @@
 			$('#' + id + '_horizontalScrollContainer').css('width', parseInt(this.options.width, 10) - this._scrollbarWidth());
 			} else { */
 			w = this.hasFixedColumns() ? parseFloat(w) - this.fixedBodyContainer().outerWidth() : w;
-			if ($.ig.util.isIE) {
+			if ($.ig.util.isIE || $.ig.util.isEdge) {
 				/* M.H. 3 Sep 2012 Fix for bug #118189: When virtualization is enabled,
 				clicking on the horizontal scrollbar does not scroll the grid in IE9 */
 				/* M.H. 12 June 2015 Fix for bug 201174: With column virtualization
