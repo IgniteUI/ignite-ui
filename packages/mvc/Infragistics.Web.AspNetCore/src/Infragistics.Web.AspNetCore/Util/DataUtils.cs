@@ -12,6 +12,9 @@ using System.Runtime.Serialization.Json;
 #if MOBILE
 namespace Infragistics.Web.Mvc.Mobile
 #else
+#if NETCOREAPP2_0 || NET46
+using System.Data;
+#endif
 namespace Infragistics.Web.Mvc
 #endif
 {
@@ -88,7 +91,7 @@ namespace Infragistics.Web.Mvc
         /// </summary>
         /// <param name="dt"> a DataTable object </param>
         /// <returns></returns>
-#if DNX4
+#if NETCOREAPP2_0 || NET46
         public static LargeJsonResult DataTableToJSON(DataTable dt)
         {
             List<object[]> records = new List<object[]>();
