@@ -2896,9 +2896,14 @@
 			this.hideDeleteButton();
 		},
 		_touchEnd: function (evt) {
-		    evt.stopPropagation();
 			var changedTouchX = evt.originalEvent.changedTouches && evt.originalEvent.changedTouches[ 0 ] ?
-				evt.originalEvent.changedTouches[ 0 ].pageX : evt.originalEvent.clientX;
+				evt.originalEvent.changedTouches[ 0 ].pageX : evt.originalEvent.clientX,
+			    targetGrid = evt.target ? $(evt.target).closest(".ui-iggrid-table") : null,
+			    re = new RegExp("^" + this.grid.id() + "(_fixed)?$");
+		    /* ensure we are handling it in the correct grid */
+			if (targetGrid && targetGrid.length > 0 && !targetGrid.attr("id").match(re)) {
+			    return;
+			}
 			this._storedScrollLeft -= this.grid.scrollContainer().scrollLeft() || 0;
 			this._storedScrollWidth -= this.grid.scrollContainer().width() || 0;
 			if (this.options.enableDeleteRow &&
