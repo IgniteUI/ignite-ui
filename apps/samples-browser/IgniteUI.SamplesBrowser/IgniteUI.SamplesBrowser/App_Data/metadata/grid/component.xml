@@ -654,8 +654,10 @@
   <IsFeatureComponent>True</IsFeatureComponent>
   <Status>Updated</Status>
   <TOC>
+    <SampleGroup ID="1">
       <Sample>json-binding</Sample>
       <Sample>html-binding</Sample>
+   
       <!--<Sample>xml-binding</Sample>-->
       <Sample>datatable-binding</Sample>
       <Sample>bind-grid-with-ko</Sample>
@@ -665,6 +667,8 @@
       <Sample>typescript</Sample>
       <Sample>angular</Sample>
 			<Sample>binding-real-time-data</Sample>
+    </SampleGroup>
+    <SampleGroup ID="2">
       <Sample>feature-chooser</Sample>
       <Sample>feature-persistence</Sample>
       <Sample>history</Sample>
@@ -693,17 +697,21 @@
       <Sample>multi-column-headers</Sample>
       <Sample>multi-row-layout-editing</Sample>
       <Sample>handling-complex-objects</Sample>
-      <Sample>multi-row-layout</Sample>
+      <Sample>multi-row-layout</Sample>   
 			<Sample>manual-remote-features-handling</Sample>
       <Sample>collapsible-column-groups</Sample>
       <Sample>responsive-web-design-mode</Sample>
       <Sample>responsive-vertical-rendering</Sample>
       <Sample>twitter-bootstrap</Sample>
       <Sample>responsive-single-column-template</Sample>
+    </SampleGroup>
+    <SampleGroup ID="4">
       <Sample>export-basic-grid</Sample>
       <Sample>export-feature-rich-grid</Sample>
       <Sample>export-client-events</Sample>
       <Sample>export-grid-loading-indicator</Sample>
+    </SampleGroup>
+    <SampleGroup ID="5">
       <Sample>row-edit-dialog</Sample>
 			<Sample>customize-updating</Sample>
       <Sample>jsrender-integration</Sample>
@@ -714,14 +722,21 @@
         <Sample>grid-layout</Sample>
         <Sample>column-format-function</Sample>
         <Sample>column-formats</Sample>
+    </SampleGroup>
+    <SampleGroup ID="6">
       <Sample>editing-api-events</Sample>
       <Sample>grid-api-events</Sample>
-          <Sample>virtualization-fixed</Sample>
-          <Sample>virtualization-continuous</Sample>
-					<Sample>grid-performance</Sample>
-        <Sample>basic-editing</Sample>
-        <Sample>rest-editing</Sample>
-        <Sample>paste-from-excel</Sample>
+    </SampleGroup>
+    <SampleGroup ID="7">
+      <Sample>virtualization-fixed</Sample>
+      <Sample>virtualization-continuous</Sample>
+      <Sample>grid-performance</Sample>
+    </SampleGroup>
+    <SampleGroup ID="8">
+      <Sample>basic-editing</Sample>
+      <Sample>rest-editing</Sample>
+      <Sample>paste-from-excel</Sample>
+    </SampleGroup>
     <!--
       <SampleGroup ID="8">
           <Sample>windows-ui-theme</Sample>
