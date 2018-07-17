@@ -3,6 +3,24 @@
 <head>
     <title></title>
 
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <!--Required scripts-->
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- External files for exporting -->
+    <script src="../../js/external/FileSaver.js"></script>
+    <script src="../../js/external/Blob.js"></script>
+
+    <script type="text/javascript" src="../../igniteui/js/infragistics.core.js"></script>
+    <script type="text/javascript" src="../../igniteui/js/infragistics.lob.js"></script>
+    <script type="text/javascript" src="../../igniteui/js/infragistics.excel-bundled.js"></script>
+    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.gridexcelexporter.js"></script>
+
     <style>
         .right {
             float: right;
@@ -35,33 +53,13 @@
             vertical-align: middle;
         }
     </style>
-    <!--Required scripts-->
-    <script src="../../js/modernizr.min.js"></script>
-    <script src="../../js/jquery.min.js"></script>
-    <script src="../../js/jquery-ui.min.js"></script>
-
-    <!-- External files for exporting -->
-    <script src="../../js/external/FileSaver.js"></script>
-    <script src="../../js/external/Blob.js"></script>
-
-    <!-- Ignite UI Loader Script -->
-    <script src="../../igniteui/js/infragistics.loader.js"></script>
+</head>
+<body>
+    <table id="grid"></table><br />
+    <input type="button" id="exportButton" value="$$(Export_Excel_Button)" />
 
     <script>
-        $.ig.loader({
-            scriptPath: "../../igniteui/js/",
-            cssPath: "../../igniteui/css/",
-            resources: 'igGrid,' +
-                'igGrid.Hiding,' +
-                'igGrid.Filtering,' +
-                'igGrid.Sorting,' +
-                'igGrid.Paging,' +
-                'igGrid.Summaries,' +
-                'igGridExcelExporter'
-        });
-
-        $.ig.loader(function () {
-            $(function () {
+        $(function () {
                 var data = [
                         { 'ProductID': 1, 'Name': 'Omnis ut illum nisi.', 'ProductNumber': 2973311236, "InStock": true, "Quantity": 56 },
                         { 'ProductID': 2, 'Name': 'Quis quibusdam qui.', 'ProductNumber': 5907101619, "InStock": false, "Quantity": 0 },
@@ -131,11 +129,6 @@
             function hideExportingIndicator(exportingIndicator) {
                 exportingIndicator.remove();
             }
-        });
     </script>
-</head>
-<body>
-    <table id="grid"></table><br />
-    <input type="button" id="exportButton" value="$$(Export_Excel_Button)" />
 </body>
 </html>
