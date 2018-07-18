@@ -1559,6 +1559,7 @@
 			*/
 			filterDropDownClosed: null
 		},
+		containerVisibilityTimeout: 300,
 		_const: {
 			emptyCell: {
 				headerText: "&nbsp;",
@@ -1637,6 +1638,54 @@
 			};
 			this.element.addClass(this.css.pivotGrid);
 			this._setDataSource();
+			if (!this.element.is(":visible")) {
+			    this._recheckVisibility = true;
+			    this._visId = setInterval(
+                    $.proxy(this._checkContainerVisibility, this),
+                    this.containerVisibilityTimeout
+                );
+			}
+		},
+		_checkContainerVisibility: function () {
+		    var dropArea;
+		    /* update all drop areas when container becomes visible.*/
+		    if (this._recheckVisibility && this.element.is(":visible")) {
+		        this._recheckVisibility = false;
+		        clearInterval(this._visId);
+		        /* update column axis drop area */
+		        dropArea = $("#" + this.element.attr("id") + "_columns .ui-igpivot-droparea");
+		        this._updateDropArea(dropArea,
+										this._ds.columnAxis(),
+										this.options.disableColumnsDropArea,
+										this.options.disableColumnsDropArea ?
+										"disabledColumnsHeader" : "columnsHeader");
+
+		        /* update row axis drop area */
+
+		        dropArea = $("#" + this.element.attr("id") + "_rows .ui-igpivot-droparea");
+                this._updateDropArea(dropArea,
+										this._ds.rowAxis(),
+										this.options.disableRowsDropArea,
+										this.options.disableRowsDropArea ?
+										"disabledRowsHeader" : "rowsHeader");
+
+		        /* update measure axis drop area */
+                dropArea = $("#" + this.element.attr("id") + "_measures .ui-igpivot-droparea");
+                this._updateDropArea(dropArea,
+										this._ds.measures(),
+										this.options.disableMeasuresDropArea,
+										this.options.disableMeasuresDropArea ?
+											"disabledMeasuresHeader" : "measuresHeader");
+
+		        /* update filter axis drop area */
+                dropArea = $("#" + this.element.attr("id") + "_filters .ui-igpivot-droparea");
+
+                this._updateDropArea(dropArea,
+										this._ds.filters(),
+										this.options.disableFiltersDropArea,
+										this.options.disableFiltersDropArea ?
+										"disabledFiltersHeader" : "filtersHeader");
+		    }
 		},
 		_setGridOption: function (key, value) {
 			this.element.igGrid("option", key, value);
