@@ -10056,8 +10056,8 @@
 						sc.height(ch - height);
 						/* M.H. 1 July 2015 Fix for bug 201706: When virtualization is enabled along with
 						Filtering,Sorting and GroupBy grouping a column causes the only row in the grid to expand to grid`s height */
-						if (!this.options.rowVirtualization) {/*  || this.options.virtualizationMode !== "continuous" */
-							this.element.height(ch - height);
+						if (!(this.options.virtualization || this.options.rowVirtualization)) {/*  || this.options.virtualizationMode !== "continuous" */
+						    this.element.height(ch - height);
 						}
 						this._initialVirtualHeight = ch - height;
 						/* M.H. 12 Mar 2014 Fix for bug #166434: VirtualScrollTo inconsistent with pixels input and fixed virtualization */
