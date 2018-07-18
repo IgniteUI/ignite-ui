@@ -768,8 +768,7 @@
 						}
 					]
 				});
-			};
-			$("#grid15").igGrid({
+				$("#grid15").igGrid({
 					autoGenerateColumns: false,
 					columns: [
 						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
@@ -781,18 +780,20 @@
 					tabIndex: 1,
 					//accessibilityRendering: true,
 					features:
-					[
-						{
-							name: 'Filtering',
-							enabled: true,
-							type: "local",
-							renderFilterButton: true,
-							caseSensitive: false,
-							filterDropDownAnimations: "none",
-						}
-					],
+						[
+							{
+								name: 'Filtering',
+								enabled: true,
+								type: "local",
+								renderFilterButton: true,
+								caseSensitive: false,
+								filterDropDownAnimations: "none",
+							}
+						],
 					dataSource: namedTimeData
-			});
+				});
+			};
+			
 			module("igGridFiltering", {
 				setup: function () {
 					//pause testing until grids are initialized
