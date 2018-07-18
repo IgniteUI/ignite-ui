@@ -9973,7 +9973,7 @@
 					this.options.fixedHeaders === true &&
 					this.options.showHeader;
 
-			ch = this.container().height();
+			ch = Math.round(this.container().outerHeight()); // the pager causes oh to return floats that mess up calcs
 			this._prevContainerHeight = ch;
 			if (this.options.height !== null) {
 				children = this.container().children(":visible");
@@ -10011,7 +10011,7 @@
 					/* M.H. 7 Mar 2014 Fix for bug #147490: The "Search Result" span is
 					relocated when column is fixed and you filter the grid in Chrome. */
 					this._trigger("_heightChanging", null, { ch: ch, h: height });
-					this.scrollContainer().height((ch - height));
+					this.scrollContainer().outerHeight((ch - height));
 					heightChanged = true;
 				}
 				/* if there is virtualization, also adjust its containers accordingly */
