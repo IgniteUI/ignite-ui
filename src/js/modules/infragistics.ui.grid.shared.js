@@ -865,6 +865,11 @@
 			return this.editor.editorContainer();
 		},
 		keyDown: function (evt, ui) {
+			// don't pass enter key if it comes from a dropdown
+			if (ui.key === $.ui.keyCode.ENTER && this.editor.dropDownVisible()) {
+				return;
+			}
+
 			// notify Updating that a key has been pressed
 			if (this.callbacks && typeof this.callbacks.keyDown === "function") {
 				// don't notify if the editor is textarea and alt+enter is pressed
