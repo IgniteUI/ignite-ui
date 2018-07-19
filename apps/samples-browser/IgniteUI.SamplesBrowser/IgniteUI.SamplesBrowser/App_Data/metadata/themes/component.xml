@@ -4,8 +4,6 @@
     <Name>Themes</Name>
     <Description>
     </Description>
-<ShortDescription>
-    </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="AdventureWorks_Products_ProductID" Value="Product ID"/>
       <LocalizedSampleString Key="AdventureWorks_Products_Name" Value="Product Name"/>
@@ -46,8 +44,6 @@
     <Name>テーマ</Name>
     <Description>
     </Description>
-<ShortDescription>
-    </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="AdventureWorks_Products_ProductID" Value="製品 ID"/>
       <LocalizedSampleString Key="AdventureWorks_Products_Name" Value="製品名"/>
@@ -87,6 +83,7 @@
   <IconImage>jquery-theming-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <Sample>metro</Sample>
     <Sample>ios</Sample>
     <Sample>bootstrap-default</Sample>
     <Sample>bootstrap4-default</Sample>

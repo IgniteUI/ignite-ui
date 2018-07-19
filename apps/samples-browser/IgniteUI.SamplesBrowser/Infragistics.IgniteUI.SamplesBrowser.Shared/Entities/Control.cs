@@ -222,14 +222,11 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
         public bool HasOverviewSample()
         {
             switch (this.PathID) {
-                case "business-charts":
-                case "polar-charts":
-                case "radial-charts":
-                case "range-charts":
-                case "shapechart":
-                case "spline-charts":
-                case "stacked-charts":
-                case "step-charts":
+                case "data-chart":
+                case "category-chart":
+                case "doughnut-chart":
+                case "funnel-chart":
+                case "pie-chart":
                 case "financial-chart":
                         return false;
             }

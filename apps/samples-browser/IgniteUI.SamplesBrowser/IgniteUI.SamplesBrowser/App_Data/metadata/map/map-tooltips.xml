@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Map Tooltips</Title>
+    <Description>This sample demonstrates how to set map tooltips in the igMap control and bind a view model to the control. The locations of a set of cities around the world are provided by the server in a list of objects which is bound to a geographic symbol series in the map control. The tooltip template that displays city and country name, and geographic coordinates is assigned to the series and displayed when the mouse pointer hovers over the city marker on the map. Zoom in to reveal more detail using both the mouse scroll wheel and, on touch devices, the pinch gesture.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="overview-igmap" />
+      <HelpTopic Title="Visual Features" TopicName="igmap-configuring-visual-features" />
+      <HelpTopic Title="Styling" TopicName="styling-igmap" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>マップのツールチップ</Title>
+    <Description>このサンプルでは、マップ コントロールでマップ ツールチップを設定し、ビュー モデルをコントロールにバインドする方法を紹介します。世界の都市の位置は、サーバー側にマップ コントロールの地理記号シリーズにバインドされるオブジェクトのリストで保存されます。都市名、国名、地理座標を表示するツールチップ テンプレートがシリーズに割り当てられ、マウス ポインターがマップで都市マーカーの上にホバーしたときに表示されます。データへズーム インするには、マウス スクロール ホイールを使用します。タッチ デバイスでは、縮小ジェスチャを使用します。</Description>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="overview-igmap" />
+      <HelpTopic Title="ビジュアル機能" TopicName="igmap-configuring-visual-features" />
+      <HelpTopic Title="スタイル設定" TopicName="styling-igmap" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>TabletLandscape</MinSampleSize>
+  <Tags>Tooltips</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.showTooltip" LinkUrl="ui.igMap#options:series.showTooltip" />
+  </ApiLinks>
+</Sample>

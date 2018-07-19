@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ToolTip Settings</Title>
+    <Description>This sample demonstrates configuring of various ToolTips (default, semi-templated, and fully templated) for the igBulletGraph control.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Configuring the Tooltips (igBulletGraph)" TopicName="igbulletgraph-configuring-the-tooltips"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ツールチップ設定</Title>
+    <Description>このサンプルでは、igBulletGraph コントロールでデフォルトまたはテンプレート付きのツールチップの構成を紹介します。</Description>
+    <HelpTopics>
+      <HelpTopic Title="ツールチップの構成 (igBulletGraph)" TopicName="igbulletgraph-configuring-the-tooltips"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Tooltips</Tags>
+  <ApiLinks>
+    <ApiLink Text="showToolTip" LinkUrl="ui.igbulletgraph#options:showToolTip" />
+    <ApiLink Text="rangeToolTipTemplate" LinkUrl="ui.igbulletgraph#options:rangeToolTipTemplate" />
+    <ApiLink Text="targetValueToolTipTemplate" LinkUrl="ui.igbulletgraph#options:targetValueToolTipTemplate" />
+  </ApiLinks>
+</Sample>

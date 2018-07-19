@@ -2,8 +2,7 @@
 <Component>
   <LocalizedContent Language="en">
     <Name>Infragistics Documents</Name>
-    <Description>Produce and share PDF and XPS documents with the compiled assembly that lets you layout and publish quality electronic documents for Web-based distribution to millions of PDF and XPS supporting applications already installed worldwide.</Description>
-<ShortDescription>Produce and share PDF and XPS documents with the compiled assembly that lets you layout and publish quality electronic documents for Web-based distribution to millions of PDF and XPS supporting applications already installed worldwide.</ShortDescription>    
+    <Description>Produce and share PDF and XPS documents with the compiled assembly that lets you layout and publish quality electronic documents for Web-based distribution to millions of PDF and XPS supporting applications already installed worldwide.</Description>    
     <PageKeywords></PageKeywords>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="Congratulation_Exported_Page" Value="Congratulations! You have exported page {0} successfully!" />
@@ -33,7 +32,6 @@
   <LocalizedContent Language="ja">
     <Name>Infragistics Documents</Name>
     <Description>PDF および XPS ドキュメントを作成して共有できます。Web でドキュメントをレイアウトして公開すると、PDF または XPS をサポートするアプリケーションで表示できます。</Description>
-<ShortDescription>PDF および XPS ドキュメントを作成して共有できます。Web でドキュメントをレイアウトして公開すると、PDF または XPS をサポートするアプリケーションで表示できます。</ShortDescription>
     <PageKeywords></PageKeywords>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="Congratulation_Exported_Page" Value="エクスポートが完了しました。ページ {0} をエクスポートしました。" />
@@ -65,4 +63,7 @@
   <HelpPageName>win-infragistics-document-engine</HelpPageName>
   <IconImage></IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
+  <TOC>
+    <Sample>create-pdf-or-xps</Sample>
+  </TOC>
 </Component>

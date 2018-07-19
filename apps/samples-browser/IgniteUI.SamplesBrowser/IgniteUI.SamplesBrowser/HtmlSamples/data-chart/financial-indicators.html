@@ -6,6 +6,9 @@
     <!-- Ignite UI Required Combined CSS Files -->
     <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
     <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    
+    <!--CSS file specific for chart styling -->
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
 
     <script src="../../js/modernizr.min.js"></script>
     <script src="../../js/jquery.min.js"></script>
@@ -13,6 +16,7 @@
 
     <!-- Ignite UI Required Combined JavaScript Files -->
     <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
     <script src="../../igniteui/js/infragistics.dv.js"></script>
 
 </head>
@@ -118,39 +122,34 @@
     </script>
 
     <style type="text/css">
-        #priceChart, #indicatorChart {
+        #priceChart, #indicatorChart
+        {
             margin: 10px 0px 10px 0px;
-        }
-
-        .selectionOptions {
+        }       
+        
+        .selectionOptions
+        {
             width: 450px;
             margin-top: 10px;
         }
 
-            .selectionOptions > label {
-                display: block;
-            }
+        .selectionOptions > label 
+        {
+            display: block;
+        }
+
     </style>
 
-    <table style="width:100%">
-        <tr>
-            <td style="width:50%">
-                <div id="priceChart"></div>
-            </td>
-            <td style="width:50%">
-                <div id="indicatorChart"></div>
-            </td>
-        </tr>
-    </table>
+    <div id="priceChart"></div>
+    <div id="indicatorChart"></div>
 
     <div class="selectionOptions">
         <label>$$(Chart_Select_Indicator):</label>
         <select id="indicatorTypes"></select>
     </div>
-
+    
     <div class="selectionOptions" style="display: inline-block">
-        <label>
-            $$(Chart_lbl_stockDataFrom):
+        <label>$$(Chart_lbl_stockDataFrom):
             <a href="http://www.quandl.com/" target="_blank">Quandl</a>
         </label>
     </div>

@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Responsive Single Column Template</Title>
+    <Description>
+      The responsive single column template allows you to define a custom template that renders the data from a row into a single column based on the current layout mode (tablet or phone).
+      This option allows you to create a specialized look for the data in the grid when it's rendered on small devices.
+      In order to see the different modes take effect please open this sample on a mobile device or resize the browser's window.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Responsive Web Design (RWD) Mode Overview (igGrid)" TopicName="iggrid-responsive-web-design-mode-overview"/>
+      <HelpTopic Title="Enabling Responsive Web Design (RWD) Mode (igGrid)" TopicName="iggrid-enabling-responsive-web-design-mode"/>
+      <HelpTopic Title="Configuring Responsive Web Design (RWD) Mode Overview (igGrid)" TopicName="iggrid-configuring-responsive-web-design-mode-overview"/>    
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>レスポンシブ単一列テンプレート</Title>
+    <Description>
+      レスポンシブ単一列テンプレートを使用すると、行のデータを現在のレイアウト モード (タブレットまたは携帯) に基づいて単一列に描画するカスタム テンプレートを定義できます。
+      このオプションは、グリッドが小さいデバイスで描画される場合にデータのカスタム外観を作成できます。
+      さまざまなモードを表示するには、このサンプルをモバイル デバイスで開くか、ブラウザー ウィンドウをサイズ変更します。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="レスポンス Web デザイン (RWD) モードの概要 (igGrid)" TopicName="iggrid-responsive-web-design-mode-overview"/>
+      <HelpTopic Title="レスポンス Web デザイン (RWD) モード構成を有効にする (igGrid)" TopicName="iggrid-enabling-responsive-web-design-mode"/>
+      <HelpTopic Title="レスポンス Web デザイン (RWD) モード構成の概要 (igGrid)" TopicName="iggrid-configuring-responsive-web-design-mode-overview"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsResponsive>True</IsResponsive>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Responsive Web Design</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridResponsive" LinkUrl="ui.iggridresponsive" />
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Row Edit Dialog</Title>
+    <Description>
+        This sample demonstrates the Row Edit Dialog functionality of Updating feature in the igGrid. Row Edit Dialog provides the ability to be customized using two types of templates: editorsTemplate and dialogTemplate.
+        The editorsTemplate is executed for each column in the grid's column collection, while the dialogTemplate is rendered against the currently edited record.
+        In order to show the Row Edit Dialog you need to click or tap on a row to pop-it up.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Row Edit Dialog Overview (igGrid)" TopicName="iggrid-updating-roweditdialog"/>
+      <HelpTopic Title="Configuring the Row Edit Dialog (igGrid)" TopicName="iggrid-updating-roweditdialog-configuring"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>行編集ダイアログ</Title>
+    <Description>
+      このサンプルでは、igGrid の更新機能の行編集ダイアログ機能を紹介します。行編集ダイアログは、editorsTemplate および dialogTemplate の 2 つのテンプレート型によってカスタマイズできます。
+      editorsTemplate は、グリッドの列コレクションの各列で実行され、dialogTemplate は編集中レコードのために描画されます。
+      行編集ダイアログを表示するには、行をクリックするか、タップします。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="行編集ダイアログの概要 (igGrid)" TopicName="iggrid-updating-roweditdialog"/>
+      <HelpTopic Title="行編集ダイアログの構成 (igGrid)" TopicName="iggrid-updating-roweditdialog-configuring"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Editing,Templating</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridUpdating" LinkUrl="ui.iggridupdating" />
+    <ApiLink Text="editMode" LinkUrl="ui.iggridupdating#options:editMode" />
+    <ApiLink Text="rowEditDialogOptions" LinkUrl="ui.iggridupdating#options:rowEditDialogOptions" />
+    <ApiLink Text="editorsTemplate" LinkUrl="ui.iggridupdating#options:rowEditDialogOptions.editorsTemplate" />
+    <ApiLink Text="dialogTemplate" LinkUrl="ui.iggridupdating#options:rowEditDialogOptions.dialogTemplate" />
+  </ApiLinks>
+</Sample>
