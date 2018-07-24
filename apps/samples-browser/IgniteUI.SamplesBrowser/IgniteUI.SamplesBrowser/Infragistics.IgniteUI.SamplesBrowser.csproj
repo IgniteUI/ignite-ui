@@ -1798,6 +1798,7 @@
     <Content Include="images\close-btn.png" />
     <Content Include="images\download.png" />
     <Content Include="images\github-logo.svg" />
+    <Content Include="images\horz_logo.png" />
     <Content Include="images\infragistics-logo-1.png" />
     <Content Include="images\JSFiddle-img.png" />
     <Content Include="images\logo.png" />
@@ -2043,6 +2044,7 @@
     <Content Include="Resources\assets\modern\css\layout.css" />
     <Content Include="Resources\assets\modern\scripts\navigation.js" />
     <Content Include="Resources\assets\modern\scripts\plugins.nav.js" />
+    <Content Include="Resources\assets\modern\scripts\searchUtility.js" />
     <Content Include="Resources\css\footer.css" />
     <Content Include="Resources\css\navigation.css" />
     <Content Include="Scripts\jquery.signalR-1.1.4.js" />

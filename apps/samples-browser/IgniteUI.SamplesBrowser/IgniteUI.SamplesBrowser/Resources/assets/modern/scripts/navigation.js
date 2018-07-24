@@ -138,6 +138,8 @@ var igNavigation = (function ($) {
                 }
             });
 
+            searchUtility.init();
+
             // Google CSE Script
             var gcsePlaceholder = $('.globalnav__search').data('placeholder') || "Search Infragistics.com";
             var cx = $('.globalnav__search').data('cx') || '008615130266203034153:oleanbjsfso';
