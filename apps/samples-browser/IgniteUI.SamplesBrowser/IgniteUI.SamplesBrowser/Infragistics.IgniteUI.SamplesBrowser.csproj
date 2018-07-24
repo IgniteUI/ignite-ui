@@ -2044,6 +2044,7 @@
     <Content Include="Resources\assets\modern\css\layout.css" />
     <Content Include="Resources\assets\modern\scripts\navigation.js" />
     <Content Include="Resources\assets\modern\scripts\plugins.nav.js" />
+    <Content Include="Resources\assets\modern\scripts\searchUtility.js" />
     <Content Include="Resources\css\footer.css" />
     <Content Include="Resources\css\navigation.css" />
     <Content Include="Scripts\jquery.signalR-1.1.4.js" />
