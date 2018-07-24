@@ -3866,30 +3866,13 @@
 			/* iterate all records in the data source instead of rendered table rows */
 			var grid = this.grid, ds, noCancel = true, dataSkipWidth = 0, scrollContainer,
 				start, end, vrtWnd,
-				tbody = grid.element.children("tbody"), fh = false, html, $thDataSkip;
+				tbody = grid.element.children("tbody"), html, $thDataSkip;
 			/* M.H. 8 Oct 2014 Fix for bug #182146: When Grouping in the hierarchical grid, rowsRendered is fired before rowsRendering */
 			noCancel = grid._trigger(grid.events.rowsRendering, null, args);
 			if (noCancel) {
 				ds = this._getDataView();
-				if (grid.options.fixedHeaders === true) {
-					fh = true;
-				}
-				/* S.S. January 21st, 2012 Bug #98209 Colspan calculation should be done on a colgroup level
-				 because when showHeader is false for the grid there is no header row to calculate against
-				 L.A. 27 March 2012 Fixed bug #106069, 104826, 98209.
-				 I"ve combined the previous two fixes into one conditional */
-				if (grid._isMultiColumnGrid) {
-					/* M.H. 25 Sep 2015 Fix for bug 206738: Length of the data rows when hiding a multicolumn header in igGrid does not get updated in Mozilla Firefox */
-					this._colspan = grid.container().find("#" + grid.id() +
-						" colgroup:first>col:not([ data-hiding ])").length - 1;
-				} else {
-					if (grid.options.showHeader) {
-						this._colspan = grid.container().find("#" + grid.id() +
-							(fh === true ? "_headers" : "") + " thead>tr:first")
-							.children("th:not(.ui-iggrid-expandheadercellgb)").length;
-					} else {
-						this._colspan = grid.container().find("#" + grid.id() + " colgroup:first>col").length - 1;
-					}
+				if (this._colspan === undefined || this._colspan === null) {
+					this._determineColspan();
 				}
 				/* we need to insert group by rows and indentation cells based on the group #
 				 iterate through all rendered TRs */
@@ -5849,6 +5832,21 @@
 			}
 			return res;
 		},
+		_determineColspan: function () {
+			if (this.grid._isMultiColumnGrid) {
+				/* M.H. 25 Sep 2015 Fix for bug 206738: Length of the data rows when hiding a multicolumn header in igGrid does not get updated in Mozilla Firefox */
+				this._colspan = this.grid.container().find("#" + this.grid.id() +
+					" colgroup:first>col:not([ data-hiding ])").length - 1;
+			} else {
+				if (this.grid.options.showHeader) {
+					this._colspan = this.grid.headersTable().find("thead > tr:first")
+						.children("th:not(.ui-iggrid-expandheadercellgb)").length;
+				} else {
+					this._colspan = this.grid.container()
+						.find("#" + this.grid.id() + " colgroup:first>col").length - 1;
+				}
+			}
+		},
 		/* override grid framework functions */
 		_removeOverridenFunctions: function () {
 			if (this._getDataViewHandler) {
@@ -5879,6 +5877,9 @@
 		},
 		_renderRecordsForVirtRowCount: function (ds, rowNumber) {
 			var data = ds.slice(0, rowNumber);
+			if (this._colspan === undefined || this._colspan === null) {
+				this._determineColspan();
+			}
 			return this._generateGroupByRowsMarkup(data, 0, data.length - 1);
 		},
 		_getDataView: function () {

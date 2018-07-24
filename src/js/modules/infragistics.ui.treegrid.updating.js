@@ -151,14 +151,18 @@
 			return this._addEditableChildRow(row, raiseEvents);
 		},
 		_addEditableChildRow: function (row, raiseEvents) {
-			var newRow = $(this.grid._renderRecord({}, null)),
-				fixedRow, attr, fixDir, cellToFocus, cfInst,
-				hasFixedColumns = this.grid.hasFixedColumns(),
+			var newRow, fixedRow, attr, fixDir, cellToFocus, cfInst,
+				hasFixedColumns = this.grid.hasFixedColumns(), fr = {}, parentLevel,
 				rowId = this.grid._normalizedKey(row.attr("data-id"));
 			attr = {
 				"data-new-row": true,
 				"data-child-row": true
 			};
+			fr[ this.grid.options.dataSourceSettings.dataLevelKey ] =
+				parseInt(row.attr("aria-level"), 10) + 1;
+			fr[ this.grid.options.dataSourceSettings.expandedKey ] = false;
+			fr.__fr = rowId;
+			newRow = $(this.grid._renderRecord(fr, rowId));
 			/* P.Zh. 23 Feb 2016 Fix for bug #214544: rowID event argument is NaN when adding a child row*/
 			newRow.removeAttr("data-id");
 			newRow = newRow.attr(attr).addClass(this.css.addRow).data("parent-id", rowId);
@@ -167,7 +171,12 @@
 				fixedRow.attr(attr).addClass(this.css.addRow).data("parent-id", rowId);
 				fixDir = this.grid.fixingDirection();
 			}
-			row.after(newRow);
+			parentLevel = parseInt(row.attr("aria-level"), 10);
+			if (row.next("[aria-level='" + (parentLevel + 1) + "']").length) {
+				newRow.insertAfter(row.nextUntil("[aria-level='" + parentLevel + "']").last());
+			} else {
+				newRow.insertAfter(row);
+			}
 			if (hasFixedColumns) {
 				this.grid.rowById(rowId, true).after(fixedRow);
 				if (fixDir === "left" &&
@@ -659,9 +668,26 @@
 			$.ui.igGridUpdating.prototype._create.apply(this, arguments);
 		},
 		_addRow: function (evt, addObj, defVals, suppress, parentId) {
-			var arg, key, t, row, index;
+			var arg, key, t, row, index,
+				dataLevelKey = this.grid.options.dataSourceSettings.dataLevelKey,
+				expandedKey = this.grid.options.dataSourceSettings.expandedKey,
+				parentRecord;
+			/* we always need to add the treegrid props for the record to be considered valid */
+			addObj = $.extend({}, defVals, addObj);
+			if (dataLevelKey && !addObj.hasOwnProperty(dataLevelKey)) {
+				addObj[ dataLevelKey ] = 0;
+			}
+			if (expandedKey && !addObj.hasOwnProperty(expandedKey)) {
+				addObj[ expandedKey ] = true;
+			}
 			if (parentId !== undefined && parentId !== null) {
-				addObj = $.extend({}, defVals, addObj);
+				/* first modify the parent record */
+				parentRecord = this.grid.dataSource.findRecordByKey(parentId);
+				if (parentRecord === null) {
+					throw new Error($.ig.Grid.locale.recordNotFound.replace("{id}", parentId));
+				}
+				parentRecord[ expandedKey ] = true;
+				addObj[ dataLevelKey ] = parentRecord[ dataLevelKey ] + 1;
 				arg = {
 					owner: this,
 					values: addObj,
@@ -676,8 +702,7 @@
 				}
 				key = addObj[ this.grid.options.primaryKey ];
 				index = this.grid.dataSource.getChildrenByKey(parentId) ?
-					this.grid.dataSource.getChildrenByKey(parentId).length :
-					0;
+					this.grid.dataSource.getChildrenByKey(parentId).length : 0;
 				/* PZh: Fixing bug 240924 - Adding several child rows and calling commit changes the order of the newly added rows. */
 				index += this._pendingChildrenCount(parentId);
 				t = this.grid.dataSource

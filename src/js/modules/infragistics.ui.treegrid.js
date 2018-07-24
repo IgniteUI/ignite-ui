@@ -1808,6 +1808,10 @@
 						dataBoundDepth: dl
 					};
 					dataId = prevRow.attr("data-id");
+					this._fireInternalEvent("_childRowRendering", {
+						id: rec[ this.options.primaryKey ],
+						parentId: parentId
+					});
 					unfixedRow = this._renderRecord(rec, prevRow.index() + 1, false, rowData);
 					if (fixing) {
 						fixedRow = this._renderRecord(rec, prevRow.index() + 1, true, rowData);
