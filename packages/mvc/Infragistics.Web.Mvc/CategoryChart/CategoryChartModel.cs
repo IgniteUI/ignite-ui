@@ -13,7 +13,7 @@ namespace Infragistics.Web.Mvc
 	/// <summary>
 	/// Model containing the options for the igCategoryChart widget
 	/// </summary>
-	public partial class CategoryChartModel : ChartModelBase
+	public partial class CategoryChartModel : XYChartModel
 	{
 		#region Contructors
 		/// <summary>
@@ -75,17 +75,87 @@ namespace Infragistics.Web.Mvc
             get { return this.GetJSLiteral("yAxisFormatLabel"); }
             set { this.SetJSLiteral("yAxisFormatLabel", value); }
         }
-        public double? YAxisMinimumValue
+        public List<string> Brushes
         {
-            get { return this.GetDouble("yAxisMinimumValue"); }
-            set { this.SetDouble("yAxisMinimumValue", value); }
+            get { return GetIEnumerable<List<string>>("brushes"); }
+            set { SetIEnumerable<List<string>>("brushes", value); }
         }
-        public double? YAxisMaximumValue
+        public List<string> Outlines
         {
-            get { return this.GetDouble("yAxisMaximumValue"); }
-            set { this.SetDouble("yAxisMaximumValue", value); }
+            get { return GetIEnumerable<List<string>>("outlines"); }
+            set { SetIEnumerable<List<string>>("outlines", value); }
+        }
+        public List<string> MarkerBrushes
+        {
+            get { return GetIEnumerable<List<string>>("markerBrushes"); }
+            set { SetIEnumerable<List<string>>("markerBrushes", value); }
+        }
+        public List<string> MarkerOutlines
+        {
+            get { return GetIEnumerable<List<string>>("markerOutlines"); }
+            set { SetIEnumerable<List<string>>("markerOutlines", value); }
+        }
+        public List<MarkerType> MarkerTypes
+        {
+            get { return new List<MarkerType>(from markerTypeString in GetIEnumerable<List<string>>("markerTypes") select (MarkerType)Enum.Parse(typeof(MarkerType), markerTypeString, true)); }
+            set { SetIEnumerable<List<string>>("markerTypes", new List<string>(from markerType in value select Camelize(markerType.ToString()))); }
+        }
+        public List<string> NegativeBrushes
+        {
+            get { return GetIEnumerable<List<string>>("negativeBrushes"); }
+            set { SetIEnumerable<List<string>>("negativeBrushes", value); }
+        }
+        public List<string> NegativeOutlines
+        {
+            get { return GetIEnumerable<List<string>>("negativeOutlines"); }
+            set { SetIEnumerable<List<string>>("negativeOutlines", value); }
+        }
+
+        public string TooltipTemplate
+        {
+            get { return GetJSLiteral("tooltipTemplate"); }
+            set { SetJSLiteral("tooltipTemplate", value); }
+        }
+        public List<string> TrendLineBrushes
+        {
+            get { return GetIEnumerable<List<string>>("trendLineBrushes"); }
+            set { SetIEnumerable<List<string>>("trendLineBrushes", value); }
+        }
+
+        public CanvasRectModel WindowRect
+        {
+            get
+            {
+                return GetValue<CanvasRectModel>("windowRect");
+            }
+            set
+            {
+                SetValue<CanvasRectModel>("windowRect", value);
+            }
+        }
+        public double? XAxisExtent
+        {
+            get { return this.GetDouble("xAxisExtent"); }
+            set { this.SetDouble("xAxisExtent", value); }
+        }
+        public double? YAxisExtent
+        {
+            get { return this.GetDouble("yAxisExtent"); }
+            set { this.SetDouble("yAxisExtent", value); }
+        }
+        public string XAxisLabel
+        {
+            get { return this.GetString("xAxisLabel"); }
+            set { this.SetString("xAxisLabel", value); }
+        }
+        public string YAxisLabel
+        {
+            get { return this.GetString("yAxisLabel"); }
+            set { this.SetString("yAxisLabel", value); }
         }
         #endregion
 
     }
+
+    public partial class DomainChartModel : ChartModelBase { }
 }
