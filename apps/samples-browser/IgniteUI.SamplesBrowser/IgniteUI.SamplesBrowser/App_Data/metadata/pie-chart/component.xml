@@ -106,8 +106,6 @@
   <IconImage>jquery-pie-chart-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
-    <Sample>json-binding</Sample>
-    <Sample>xml-binding</Sample>
     <Sample>aspnet-mvc-helper</Sample>
     <Sample>json-binding</Sample>
     <Sample>layout-configuration</Sample>
