@@ -16,8 +16,13 @@
     <script src="../../igniteui/js/infragistics.lob.js"></script>
     
     <style>
-        #dataSelector, #pivotGrid {
+        #dataSelector {
             float: left;
+        }
+        
+        #pivotGrid {
+            width: 80%;
+            float:right;
         }
     </style>
 </head>
@@ -95,13 +100,12 @@
                 dataSource: dataSource,
                 customMoveValidation: shouldAcceptElement,
                 height: "565px",
-                width: "230px"
+                width: "20%"
             });
             $("#pivotGrid").igPivotGrid({
                 dataSource: dataSource,
                 customMoveValidation: shouldAcceptElement,
-                height: "565px",
-                width: "680px"
+                height: "565px"
             });
         });
     </script>
