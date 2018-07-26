@@ -16,7 +16,7 @@
     <AssemblyName>Infragistics.IgniteUI.SamplesBrowser</AssemblyName>
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort>44372</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
     <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
@@ -338,12 +338,15 @@
     <Content Include="App_Data\metadata\category-chart\axis-tickmarks.xml" />
     <Content Include="App_Data\metadata\category-chart\axis-titles.xml" />
     <Content Include="App_Data\metadata\category-chart\chart-types.xml" />
+    <Content Include="App_Data\metadata\category-chart\column.xml" />
     <Content Include="App_Data\metadata\category-chart\component.xml">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\category-chart\databinding.xml" />
+    <Content Include="App_Data\metadata\category-chart\line.xml" />
     <Content Include="App_Data\metadata\category-chart\marker-types.xml" />
     <Content Include="App_Data\metadata\category-chart\overview.xml" />
+    <Content Include="App_Data\metadata\category-chart\point.xml" />
     <Content Include="App_Data\metadata\category-chart\titles.xml" />
     <Content Include="App_Data\metadata\category-chart\tooltips.xml" />
     <Content Include="App_Data\metadata\combo\angular.xml" />
@@ -2628,7 +2631,7 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>True</UseIIS>
+          <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>35932</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
