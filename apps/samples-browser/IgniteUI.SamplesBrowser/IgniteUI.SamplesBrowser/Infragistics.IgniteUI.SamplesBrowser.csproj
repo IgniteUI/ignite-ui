@@ -338,12 +338,15 @@
     <Content Include="App_Data\metadata\category-chart\axis-tickmarks.xml" />
     <Content Include="App_Data\metadata\category-chart\axis-titles.xml" />
     <Content Include="App_Data\metadata\category-chart\chart-types.xml" />
+    <Content Include="App_Data\metadata\category-chart\column.xml" />
     <Content Include="App_Data\metadata\category-chart\component.xml">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\category-chart\databinding.xml" />
+    <Content Include="App_Data\metadata\category-chart\line.xml" />
     <Content Include="App_Data\metadata\category-chart\marker-types.xml" />
     <Content Include="App_Data\metadata\category-chart\overview.xml" />
+    <Content Include="App_Data\metadata\category-chart\point.xml" />
     <Content Include="App_Data\metadata\category-chart\titles.xml" />
     <Content Include="App_Data\metadata\category-chart\tooltips.xml" />
     <Content Include="App_Data\metadata\combo\angular.xml" />
