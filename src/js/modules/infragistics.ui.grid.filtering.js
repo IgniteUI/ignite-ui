@@ -2417,7 +2417,7 @@
 				*/
 				featureChooserTextAdvancedFilter: undefined
 			},
-			/* type="string" Custom template for add condition area in the filter dialog. The default template is "<div><span>${label1}</span><div><select></select></div><span>${label2}</span></div>".
+			/* type="string" Custom template for add condition area in the filter dialog. The default template is "<div><span>${label1}</span><div><input></input></div><span>${label2}</span></div>".
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -2439,7 +2439,8 @@
 			```
 			*/
 			filterDialogAddConditionTemplate: null,
-			/* type="string" Custom template for options in dropdown in add condition area in the filter dialog. The default template is "<option value='${value}'>${text}</option>".
+			/* type="string" Custom template for options in dropdown in add condition area in the filter dialog. The default template is "<option value='${value}'>${text}</option>"
+				and it is used when [filterDialogAddConditionTemplate](ui.iggridfiltering#options:filterDialogAddConditionTemplate) is applied
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -2465,7 +2466,7 @@
 				Each DOM element which is used for selecting filter conditions/columns/filter expressions has "data-*" attribute.
 				E.g.: DOM element used for selecting column has attribute "data-af-col", for selecting filter condition - "data-af-cond", for filter expression- "data-af-expr".
 				NOTE: The template is supported only with <tr />.
-				The default template is "<tr data-af-row><td><input data-af-col/></td><td><select data-af-cond></select></td><td><input data-af-expr /> </td><td><span data-af-rmv></span></td></tr>".
+				The default template is "<tr data-af-row><td><input data-af-col/></td><td><input data-af-cond/></td><td><input data-af-expr /> </td><td><span data-af-rmv></span></td></tr>".
 				```
 				// Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -2487,7 +2488,8 @@
 				```
 			*/
 			filterDialogFilterTemplate: null,
-			/* type="string" Custom template for options in condition list in filter dialog. The default template is "<option value='${condition}'>${text}</option>".
+			/* type="string" Custom template for options in condition list in filter dialog. The default template is "<option value='${condition}'>${text}</option>"
+				and it is used for custimizing DOM elemenent with attribute "data-af-cond".
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -5684,7 +5686,7 @@
 			var conds = this._populateConditionsList(colKey, this._getColType(colKey));
 			var cond = conds.filter(function(cond) {
 				return cond.text === text;
-			})
+			});
 			return cond.length !== 0 ? cond[ 0 ].condition : "";
 		},
 		_searchFilterDialog: function () {
@@ -5911,20 +5913,23 @@
 					typeof this.options.filterDialogAddConditionDropDownTemplate === "string") {
 					condDropDown = $(this._fTmplWrappers[ this.grid.id() +
 							"_filterDialogAddConditionDropDownTemplate" ](dropDownData));
+					condDropDown.appendTo(condElement.find("div")
+						.addClass(this.css.filterDialogAddConditionDropDown)
+						.find("select"));
 				} else {
 					condElement.find("div")
 					.addClass(this.css.filterDialogAddConditionDropDown)
 					.find("input").igTextEditor({
-							language: this.grid.options.language,
-							preventSubmitOnEnter: true,
-							listItems: [ dropDownData[ 0 ].text, dropDownData[ 1 ].text ],
-							button: "dropdown",
-							isLimitedToListValues: true,
-							allowNullValue: false,
-							buttonType: "dropdown",
-							width: "80px",
-							value: dropDownData[ 0 ].text,
-							dropDownAttachedToBody: true
+						language: this.grid.options.language,
+						preventSubmitOnEnter: true,
+						listItems: [ dropDownData[ 0 ].text, dropDownData[ 1 ].text ],
+						button: "dropdown",
+						isLimitedToListValues: true,
+						allowNullValue: false,
+						buttonType: "dropdown",
+						width: "80px",
+						value: dropDownData[ 0 ].text,
+						dropDownAttachedToBody: true
 					});
 				}
 
@@ -6628,6 +6633,7 @@
 				typeof this.options.filterDialogFilterConditionTemplate === "string") {
 				condList = $(this._fTmplWrappers[ this.grid.id() +
 								"_filterDialogFilterConditionTemplate" ](conditions));
+				condList.appendTo(conditionListElem);
 			} else {
 				for (i = 0; i < conditions.length; i++) {
 					condList.push(conditions[ i ].text);
