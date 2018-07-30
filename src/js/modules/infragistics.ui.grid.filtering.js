@@ -5680,11 +5680,12 @@
 				this._searchFilterDialog();
 			}
 		},
-		_getColumnCondByText: function (text, col) {
-			var conds = this._populateConditionsList(col.key, this._getColType(col.key));
-			return conds.filter(function(cond) {
+		_getColumnCondByText: function (text, colKey) {
+			var conds = this._populateConditionsList(colKey, this._getColType(colKey));
+			var cond = conds.filter(function(cond) {
 				return cond.text === text;
-			})[ 0 ].condition;
+			})
+			return cond.length !== 0 ? cond[ 0 ].condition : "";
 		},
 		_searchFilterDialog: function () {
 			var expressions = [], rows, boolLogic, filterLogic, i, type, exprObj, $row, selectedCol,
@@ -5725,7 +5726,7 @@
 				expr = provider.getValue();
 				/* M.H. 2 Mar 2016 Fix for bug 215135: Filtering by "Ends with" condition from the advanced filtering dialog  when there's no input throws an error */
 				expr = (!expr && type === "string") ? "" : expr;
-				cond = this._getColumnCondByText(this._getDialogCondSelByRow($row)[ 0 ].value, col);
+				cond = this._getColumnCondByText(this._getDialogCondSelByRow($row)[ 0 ].value, col.key);
 					/* M.H. 1 Apr 2013 Fix for bug #137908: Date filter value is one day behind the selected date */
 					if ($.type(expr) === "date") {
 						/* M.H. 14 Jan 2014 Fix for bug #161067: Using the after filter condition will leave values from the selected date unfiltered. */
@@ -5911,22 +5912,22 @@
 					condDropDown = $(this._fTmplWrappers[ this.grid.id() +
 							"_filterDialogAddConditionDropDownTemplate" ](dropDownData));
 				} else {
-					condDropDown = [ dropDownData[ 0 ].text, dropDownData[ 1 ].text ];
-				}
-				condElement.find("div")
+					condElement.find("div")
 					.addClass(this.css.filterDialogAddConditionDropDown)
 					.find("input").igTextEditor({
 							language: this.grid.options.language,
 							preventSubmitOnEnter: true,
-							listItems: condDropDown,
+							listItems: [ dropDownData[ 0 ].text, dropDownData[ 1 ].text ],
 							button: "dropdown",
 							isLimitedToListValues: true,
 							allowNullValue: false,
 							buttonType: "dropdown",
 							width: "80px",
-							value: condDropDown[ 0 ],
+							value: dropDownData[ 0 ].text,
 							dropDownAttachedToBody: true
 					});
+				}
+
 				addClearButtons = $("<div></div>").appendTo(dialogContent);
 				/* add filters table */
 				$(toStaticHTML("<input type=\"button\"></input>"))
@@ -6063,7 +6064,7 @@
 			if (!$row.length) {
 				$row = $target.closest("tr");
 			}
-			condition = e.target.value;
+			condition = this._getColumnCondByText(e.target.value, this._dialogCurrentColumn);
 			editor = this._getDialogExprSelByRow($row);
 			this._setFilterDialogInput(editor, condition);
 		},
@@ -6241,7 +6242,7 @@
 				}
 				cnd.attr("disabled", shouldDisable);
 				/* attach a handler to the conditions list for value change */
-				cnd.bind("change", $.proxy(this._changeFilterCondition, this));
+				cnd.bind("igtexteditordropdownitemselected", $.proxy(this._changeFilterCondition, this));
 				this._getDialogCondSelByRow(filterRow)
 					.css("width", this.options.filterDialogFilterDropDownDefaultWidth);
 				input = this._getDialogExprSelByRow(filterRow);
@@ -6631,26 +6632,27 @@
 				for (i = 0; i < conditions.length; i++) {
 					condList.push(conditions[ i ].text);
 				}
+				conditionListElem.igTextEditor({
+					language: this.grid.options.language,
+					preventSubmitOnEnter: true,
+					listItems: condList,
+					button: "dropdown",
+					isLimitedToListValues: true,
+					allowNullValue: false,
+					buttonType: "dropdown",
+					width: editorWidth,
+					dropDownAttachedToBody: true,
+					value: condList[ 0 ],
+					validatorOptions: {
+						notificationOptions:
+							{
+								appendTo: "#" + this.grid.container().attr("id") + "_dialog",
+								maxWidth: editorWidth
+							}
+					}
+				});
 			}
-			conditionListElem.igTextEditor({
-				language: this.grid.options.language,
-				preventSubmitOnEnter: true,
-				listItems: condList,
-				button: "dropdown",
-				isLimitedToListValues: true,
-				allowNullValue: false,
-				buttonType: "dropdown",
-				width: editorWidth,
-				dropDownAttachedToBody: true,
-				value: condList[ 0 ],
-				validatorOptions: {
-					notificationOptions:
-						{
-							appendTo: "#" + this.grid.container().attr("id") + "_dialog",
-							maxWidth: editorWidth
-						}
-				}
-			});
+
 			/*$.tmpl(this.options.filterDialogFilterConditionTemplate, conditions).appendTo(conditionList); */
 			/* IE9 has a pretty obvious bug, we need this hack to handle that case */
 			if ($.ig.util.isIE) {
