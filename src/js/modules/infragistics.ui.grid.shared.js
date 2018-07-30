@@ -1454,7 +1454,7 @@
 			dataType = column.dataType,
 			format = column.format,
 			value, ds;
-		if (editorType === "checkbox" || dataType === "bool") {
+		if (editorType === "checkbox" || dataType === "bool" || dataType === "boolean" ) {
 			provider = new $.ig.EditorProviderBoolean();
 			/* use checkbox if the format of the column is checkbox or if the grid has
 			rendercheckboxes enabled or if the user specified the editorType as checkbox */

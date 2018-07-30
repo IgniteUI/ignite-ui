@@ -3449,6 +3449,9 @@
 				this._initDefaultSettings();
 			}
 		},
+		_isBool: function(val) {
+			return val === "bool" || val === "boolean" ? true : false;
+		},
 		_setEditorOption: function(editor, optionName, optionValue) {
 			if (editor._setOption) {
 				editor._setOption(optionName, optionValue);
@@ -4301,7 +4304,7 @@
 				}
 			}
 
-			if (colType === "bool" || colType === "boolean") {
+			if (this._isBool(colType)) {
 				isReadOnly = true;
 			}
 
@@ -4336,6 +4339,7 @@
 					suppressNotifications: editorOptions.suppressNotifications || true,
 					readOnly: isReadOnly,
 					textAlign: editorOptions.textAlign || "left",
+					buttonType: "clear",
 					displayTimeOffset: this.grid._calcOffsetForCol(null, col),
 					/*button: isDatePicker ? 'dropdown' : null, */
 					/* fix for bug #76266 */
@@ -4343,7 +4347,6 @@
 					/* M.H. 14 Sep 2015 Fix for bug 206312: The value of the editor is not removed when Clear Filter option is used for column of type number */
 					revertIfNotValid: editorOptions.revertIfNotValid || false,
 					placeHolder: this._getNullTextByCondition(cond),
-					buttonType: buttonType,
 					allowNullValue: editorOptions.allowNullValue || true,
 					tabIndex: this.grid.options.tabIndex,
 					rendered: function (e, args) {
@@ -4406,7 +4409,7 @@
 				});
 			}
 
-			if (colType === "bool" || colType === "boolean") {
+			if (this._isBool(colType)) {
 				/* In case of bool column the editor show allow null values */
 				editorOptions = $.extend({},
 					editorOptions, {
@@ -4884,7 +4887,8 @@
 			}
 		},
 		_updateFiltersUI: function (expressions) {
-			var i, j, editorProvider, filterList, items, condName, $li, exprLen = expressions.length;
+			var i, j, editorProvider, filterList, items, condName, $li, exprLen = expressions.length,
+				clearButton;
 			/* L.A. 10 October 2012 - Fixing bug #124163 */
 			/* Filter method does not update the UI when empty array is used and updateUI=true */
 			/* M.H. 20 May 2013 Fix for bug #141618: When advancedModeEditorsVisible option is true, deleting an expression from the advanced filtering dialog does not change the value from the filtering editor. */
@@ -4942,6 +4946,13 @@
 						editorProvider.setValue(expressions[ i ].expr);
 					} else {
 						this._editorValueForCondition(condName, editorProvider);
+						if (editorProvider.renderFormat !== "checkbox") {
+							clearButton = editorProvider.editor.clearButton();
+							if (clearButton !== undefined && clearButton.attr("id") &&
+							clearButton.attr("id").indexOf("clearButton") !== -1) {
+								clearButton.hide();
+							}
+						}
 					}
 					editorProvider._addedFromAdvanced = true;
 				}
@@ -5135,16 +5146,17 @@
 						currentCondition !== "notEmpty" &&
 						currentCondition !== "null" && currentCondition !== "notNull") ||
 						(isDateObject && !this.requiresFilteringExpression(currentCondition))) {
-					if (expr !== "" && (dt !== "bool") && !this.options.filterExprUrlKey) {
+					if (expr !== "" && (!this._isBool(dt)) && !this.options.filterExprUrlKey) {
 						isExprAdded = true;
 						this._addExpressions(exprs, cols[ i ].key, currentCondition, expr);
-					} else if ((dt === "bool" && expr !== "" && expr !== null) || (dt !== "bool" &&
+					} else if ((this._isBool(dt) && expr !== "" && expr !== null) ||
+							((!this._isBool(dt)) &&
 							((this.options.filterExprUrlKey !== undefined &&
 								this.options.filterExprUrlKey !== null) ||
 									this.options.type === "local"))) {
 						isExprAdded = true;
 						this._addExpressions(exprs, cols[ i ].key, currentCondition, expr);
-					} else if (dt === "bool" && (expr === "" || expr === null) &&
+					} else if (this._isBool(dt) && (expr === "" || expr === null) &&
 								(currentCondition === "null" || currentCondition === "notNull" ||
 							currentCondition === "empty" || currentCondition === "notEmpty")) {
 						isExprAdded = true;
@@ -5190,7 +5202,7 @@
 				result = "on";
 			} else if (type === "time") {
 				result = "at";
-			} else if (type === "bool" || type === "boolean") {
+			} else if (this._isBool(type)) {
 				result = "true";
 			} else if (type === "object") {
 				result = "";
@@ -6319,7 +6331,7 @@
 				tabIndex: this._getNextTabIndex(),
 				buttonHidden: type !== "date",
 				button: "dropdown",
-				readOnly: type === "bool" || type === "boolean",
+				readOnly:this. _isBool(type),
 				maxDecimals: 12,
 				textAlign: (type === "number") ? "right" : "left",
 				width: this.options.filterDialogExprInputDefaultWidth,
@@ -6403,7 +6415,7 @@
 					text: this._getLocaleValue("lessThanOrEqualToLabel"),
 					imgClass: css.filterItemIconLessThanOrEqualTo
 				});
-			} else if (type === "bool" || type === "boolean") {
+			} else if (this._isBool(type)) {
 				validConditions.push({
 					condition: "true",
 					text: this._getLocaleValue("trueLabel"),
@@ -7032,7 +7044,7 @@
 		_selectDropDownItem: function (event, nav, expr) {
 			var $target = $(event.currentTarget), filterCondition, colIndex, sel, parent, requiresEntry,
 				button, currentCond, targetParent, evtArgs, focT, type, colKey, colType,
-				currEditorProvider, editor;
+				currEditorProvider, editor, clearButton;
 			if ($target.find("input").length > 0 && this.options.mode === "advanced" &&
 				!this.options.advancedModeEditorsVisible) {
 				return;
@@ -7179,7 +7191,7 @@
 					if (!requiresEntry || filterCondition === undefined || filterCondition === "") {
 						colType = this._getColType(this.grid.options.columns[ colIndex ].key);
 						this._setEditorOption(editor, "readOnly",
-							colType === "boolean" || colType === "bool");
+						this._isBool(colType));
 					}
 
 					currEditorProvider.setValue(null);
@@ -7197,6 +7209,39 @@
 						this._setEditorOption(editor, "readOnly", true);
 						/* set correct input value if it doesn't require an entry */
 						this._editorValueForCondition(filterCondition, currEditorProvider);
+						switch (type) {
+							case "date":
+								clearButton = this._editorProviders[ colIndex ].editor.element.igDatePicker("clearButton");
+									if (clearButton.attr("id") && clearButton.attr("id").indexOf("clearButton") !== -1 ) {
+											clearButton.hide();
+										}
+								break;
+							case "time":
+								clearButton = this._editorProviders[ colIndex ].editor.element.igTimePicker("clearButton");
+								if (clearButton.attr("id") && clearButton.attr("id").indexOf("clearButton") !== -1 ) {
+									clearButton.hide();
+								}
+								break;
+							case "number":
+							clearButton = this._editorProviders[ colIndex ].editor
+							.element.igNumericEditor("clearButton");
+							if (clearButton.attr("id") && clearButton.attr("id").indexOf("clearButton") !== -1 ) {
+								clearButton.hide();
+							}
+							break;
+							case "bool" || "boolean":
+								clearButton = this._editorProviders[ colIndex ].editor.element.igTextEditor("clearButton");
+								if (clearButton.attr("id") && clearButton.attr("id").indexOf("clearButton") !== -1 ) {
+										clearButton.hide();
+								}
+								break;
+							default:
+								clearButton = this._editorProviders[ colIndex ].editor.element.igTextEditor("clearButton");
+								if (clearButton.attr("id") && clearButton.attr("id").indexOf("clearButton") !== -1 ) {
+										clearButton.hide();
+								}
+								break;
+						}
 						/* M.H. 25 Jun 2013 Fix for bug #143295: Wrong data in ui.columnKey and ui.columnIndex for dataFiltering and dataFiltered events */
 						this._args = undefined;
 						this._filterInternal(colIndex, this.grid.options.columns[ colIndex ].key);
