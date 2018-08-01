@@ -48,9 +48,6 @@
     <Description>
       The Pivot Data Selector is an interactive jQuery-based UI control that enables users to select data slices, typically, when data is being visualized in a Pivot Grid. All of the UI features that you would expect to be used to interact with an actual XMLA or Flat data source are wrapped up in this controls, including drop-downs, metadata tree, deferred update checkbox, and more.
     </Description>
-<ShortDescription>
-      The Pivot Data Selector is an interactive jQuery-based UI control that enables users to select data slices, typically, when data is being visualized in a Pivot Grid. All of the UI features that you would expect to be used to interact with an actual XMLA or Flat data source are wrapped up in this controls, including drop-downs, metadata tree, deferred update checkbox, and more.
-    </ShortDescription>
     <PageKeywords>igPivotDataSelector</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -101,9 +98,6 @@
     <Description>
       ピボット データ セレクターは、データがピボット グリッドに視覚化されているときに、データ スライスを選択するための jQuery UI コントロールです。XMLA またはフラット データ ソースを操作するために、ドロップダウン、メタデータ ツリー、遅延更新チェックボックスなどの UI 機能を提供します。
     </Description>
-<ShortDescription>
-      ピボット データ セレクターは、データがピボット グリッドに視覚化されているときに、データ スライスを選択するための jQuery UI コントロールです。XMLA またはフラット データ ソースを操作するために、ドロップダウン、メタデータ ツリー、遅延更新チェックボックスなどの UI 機能を提供します。
-    </ShortDescription>
     <PageKeywords>igPivotDataSelector</PageKeywords>
   </LocalizedContent>
   <ClientApiUrl>ui.igPivotDataSelector</ClientApiUrl>
@@ -112,6 +106,7 @@
   <IconImage>jquery-olap-data-source.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <Sample>binding-to-flat-data-source</Sample>
     <Sample>using-the-asp-net-mvc-helper-with-flat-data-source</Sample>
     <Sample>using-the-asp-net-mvc-helper-with-xmla-data-source</Sample>
     <Sample>typescript</Sample>

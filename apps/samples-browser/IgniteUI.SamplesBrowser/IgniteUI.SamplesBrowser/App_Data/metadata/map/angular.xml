@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>AngularJS</Title>
+    <Description>
+      This sample demonstrates how create a Map using an AngularJS directive.
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>AngularJS との連携</Title>
+    <Description>
+      このサンプルは、AngularJS ディレクティブを使用してマップを作成する方法を紹介します。
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>AngularJS</Tags>
+</Sample>
+

@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Api and Events</Title>
+    <Description>This sample demonstrates how to handle events in the Split Button control and API usage.</Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>API およびイベント</Title>
+    <Description>このサンプルでは、分割ボタン コントロールのイベントを処理する方法を紹介し、API を使用する方法を紹介します。</Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/split-button/api-and-events.html</OSSSampleUrl>
+  <MinSampleSize>TabletLandscape</MinSampleSize>
+  <Tags>API</Tags>
+  <ApiLinks>
+    <ApiLink Text="click" LinkUrl="ui.igsplitbutton#events:click" />
+    <ApiLink Text="expanded" LinkUrl="ui.igsplitbutton#events:expanded" />
+    <ApiLink Text="expanding" LinkUrl="ui.igsplitbutton#events:expanding" />
+    <ApiLink Text="collapsed" LinkUrl="ui.igsplitbutton#events:collapsed" />
+    <ApiLink Text="collapsing" LinkUrl="ui.igsplitbutton#events:collapsing" />
+    <ApiLink Text="expand" LinkUrl="ui.igsplitbutton#methods:expand" />
+    <ApiLink Text="collapse" LinkUrl="ui.igsplitbutton#methods:collapse" />
+  </ApiLinks>
+</Sample>

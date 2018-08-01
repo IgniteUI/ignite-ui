@@ -228,7 +228,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
                 case "funnel-chart":
                 case "pie-chart":
                 case "financial-chart":
-                        return false;
+                case "shapechart":
+                    return false;
             }
             return true;
         }

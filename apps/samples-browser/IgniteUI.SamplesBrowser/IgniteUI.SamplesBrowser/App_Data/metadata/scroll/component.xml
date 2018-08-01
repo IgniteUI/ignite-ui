@@ -71,6 +71,7 @@
 	<IconImage>jquery-scroll-logo.png</IconImage>
 	<ClientRuntime>jQueryUI</ClientRuntime>
 	<TOC>
+		<Sample>basic-usage</Sample>
 		<Sample>scrolling-multiple-containers</Sample>
 		<Sample>configuration-options</Sample>
     <Sample>styling-static</Sample>

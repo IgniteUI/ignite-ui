@@ -115,9 +115,6 @@
     <Description>
       Using this fully featured Combo Box control with intuitive Auto-Suggest and Auto-Filtering built-in, your users will be able to find the choices they are looking for much more quickly. Single/Multi-Select capabilities are also available with the Combo Box.
     </Description>
-<ShortDescription>
-      Using this fully featured Combo Box control with intuitive Auto-Suggest and Auto-Filtering built-in, your users will be able to find the choices they are looking for much more quickly. Single/Multi-Select capabilities are also available with the Combo Box.
-    </ShortDescription>
     <PageKeywords>igCombo</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -235,9 +232,6 @@
     <Description>
       自動補完および自動フィルタリング機能を提供するコンボ ボックス コントロールでは、よりすばやく項目を検索できます。単一選択および複数選択機能がサポートされます。
     </Description>
-<ShortDescription>
-      自動補完および自動フィルタリング機能を提供するコンボ ボックス コントロールでは、よりすばやく項目を検索できます。単一選択および複数選択機能がサポートされます。
-    </ShortDescription>
     <PageKeywords>igCombo</PageKeywords>
   </LocalizedContent>
   <ClientApiUrl>ui.igCombo</ClientApiUrl>
@@ -246,6 +240,11 @@
   <IconImage>jquery-Combo-Box-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <Sample>json-binding</Sample>
+    <Sample>html-binding</Sample>
+    <Sample>xml-binding</Sample>
+    <Sample>bind-combo-with-ko</Sample>
+    <Sample>aspnet-mvc-helper</Sample>
     <Sample>selection-and-checkboxes</Sample>
     <Sample>editing</Sample>
     <Sample>filtering</Sample>    
@@ -256,5 +255,7 @@
     <Sample>keyboard-navigation</Sample>
     <Sample>grid-with-combo-editor</Sample>
     <Sample>grouping</Sample>
+    <Sample>typescript</Sample>
+    <Sample>angular</Sample>
   </TOC>
 </Component>

@@ -127,9 +127,6 @@
     <Description>
       Show multiple parent-child relationships in an expandable, hierarchical data grid that stands as the backbone of your data-centric JavaScript-based client applications. Users can drill down, as well as add, edit, delete, select, sort, group and filter rows using their mouse or keyboard.
     </Description>
-<ShortDescription>
-      Show multiple parent-child relationships in an expandable, hierarchical data grid that stands as the backbone of your data-centric JavaScript-based client applications. Users can drill down, as well as add, edit, delete, select, sort, group and filter rows using their mouse or keyboard.
-    </ShortDescription>
     <PageKeywords>igHierarchicalGrid</PageKeywords>
       <SampleGroups>
           <SampleGroup ID="1">Data Binding</SampleGroup>
@@ -270,9 +267,6 @@
     <Description>
       JavaScript のクライアント アプリケーションでは、展開可能な階層グリッドを使用して複数の親子関係を表示できます。ドリルダウン、行の追加、編集、削除、選択、並べ替え、グループ化、フィルタリングをサポートします。また、マウスおよびキーボードもサポートされます。
     </Description>
-<ShortDescription>
-      JavaScript のクライアント アプリケーションでは、展開可能な階層グリッドを使用して複数の親子関係を表示できます。ドリルダウン、行の追加、編集、削除、選択、並べ替え、グループ化、フィルタリングをサポートします。また、マウスおよびキーボードもサポートされます。
-    </ShortDescription>
     <PageKeywords>igHierarchicalGrid</PageKeywords>
       <SampleGroups>
           <SampleGroup ID="1">データ バインディング</SampleGroup>
@@ -293,15 +287,31 @@
   <ClientRuntime>jQueryUI</ClientRuntime>
   <Status>Updated</Status>
   <TOC>
+    <SampleGroup ID="1">
+          <Sample>json-binding</Sample>
+          <Sample>xml-binding</Sample>
+          <Sample>dataset-binding</Sample>
           <Sample>load-on-demand</Sample>
-          <Sample>cell-merging</Sample>
-          <Sample>row-edit-dialog</Sample>
-          <Sample>selection-rowselectors</Sample>
-          <Sample>aspnet-mvc-helper</Sample>
+          <!--<Sample>bind-hgrid-with-ko</Sample>-->
           <Sample>typescript</Sample>
           <Sample>angular</Sample>
-        <Sample>hgrid-api-events</Sample>
-          <Sample>editing-dataset</Sample>
+    </SampleGroup>
+    <SampleGroup ID="2">
+          <Sample>cell-merging</Sample>
+          <Sample>unbound-column</Sample>
+          <Sample>row-edit-dialog</Sample>
+          <Sample>selection</Sample>
+          <Sample>row-selectors</Sample>
+          <Sample>aspnet-mvc-helper</Sample>
+    </SampleGroup>
+    <SampleGroup ID="5">
+      <Sample>hgrid-api-events</Sample>
+    </SampleGroup>
+    <SampleGroup ID="7">
+      <Sample>editing-dataset</Sample>
+    </SampleGroup>
+    <SampleGroup ID="9">
       <Sample>export-hierarchical-grid</Sample>
+    </SampleGroup>
   </TOC>
 </Component>

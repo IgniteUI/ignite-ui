@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>KnockoutJS Configuration</Title>
+    <Description>
+        <![CDATA[
+  <b>Note: </b>The Knockout extensions do not work with the ASP.NET MVC Helpers.<br/>
+  This sample demonstrates support of KnockoutJS bindings with the igHierarchicalGrid widget. In this implementation, the first row of the hierarchical grid parent/child layout is bound using a standard two-way binding.
+        ]]>
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>KnockoutJS の構成</Title>
+    <Description>
+        <![CDATA[
+        <b>注: </b>Knockout 拡張機能は ASP.NET MVC ヘルパーとは動作しません。<br/>
+        このサンプルでは、igHierarchicalGrid ウィジェットの KnockoutJS バインディングのサポートを紹介します。この実装では、階層グリッドの親/子レイアウトの最初の行は標準の TwoWay バインディングによってバインドされます。
+        ]]>
+        </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>Knockout,Data Binding,Editing</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridUpdating" LinkUrl="ui.iggridupdating_hg" />
+    <ApiLink Text="columns[i].key" LinkUrl="ui.iggrid_hg#options:columns.key" />
+  </ApiLinks>
+</Sample>

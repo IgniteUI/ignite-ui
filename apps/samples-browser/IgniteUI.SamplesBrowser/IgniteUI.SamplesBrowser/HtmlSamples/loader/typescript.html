@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.loader.js"></script>
+
+    <style type="text/css">
+        #chart {
+            position: relative;
+            float: left;
+            margin-right: 10px;
+        }
+
+        #legend {
+            position: relative;
+            float: left;
+        }
+
+        .selectionOptions {
+            margin-bottom: 10px;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="selectionOptions">
+        <select id="seriesType">
+            <option value="radialLine" selected="selected">$$(radial_line)</option>
+            <option value="radialColumn">$$(radial_column)</option>
+            <option value="radialPie">$$(radia_pie)</option>
+        </select>
+    </div>
+
+    <div id="chart"></div>
+    <div id="legend"></div>
+
+    <script src="../../TypeScriptSamples/loader/typescript.js"></script>
+</body>
+</html>

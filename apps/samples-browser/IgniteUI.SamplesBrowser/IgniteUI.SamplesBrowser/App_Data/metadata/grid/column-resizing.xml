@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Column Resizing</Title>
+    <Description>
+        This sample demonstrates the igGrid column resizing functionality.
+        Use the mouse to resize a column by draging its header's right border.
+        Note: Column resizing is not supported on touch enabled devices.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Column Resizing (igGrid)" TopicName="iggrid-column-resizing"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>列サイズの変更</Title>
+    <Description>
+      このサンプルでは、igGrid の列サイズ変更機能を紹介します。
+      マウスでヘッダーの右境界線をドラッグすると、列をサイズ変更します。
+      注: 列サイズ変更はタッチ対応デバイスでサポートされません。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igGrid 列のサイズ変更" TopicName="iggrid-column-resizing"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Column Resizing</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridResizing" LinkUrl="ui.iggridresizing" />
+  </ApiLinks>
+</Sample>
+

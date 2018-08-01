@@ -214,7 +214,7 @@
 			    }
 			},
 			getMenu = function ($el) {
-			    return $el.closest('.' + c.menuClass);
+			    return $el.parent();
 			},
 			getOptions = function ($el) {
 			    return getMenu($el).data('sf-options');

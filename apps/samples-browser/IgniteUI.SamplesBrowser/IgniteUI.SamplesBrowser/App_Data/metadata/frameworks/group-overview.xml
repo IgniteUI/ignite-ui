@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+		<Title>Frameworks - jQuery / HTML5 frameworks – Ignite UI</Title>
+    <Description>
+      <![CDATA[
+      <link href="css/sp-redesign.css" rel="stylesheet">
+      <div class="FeaturesGroup">
+        <div class="hero-section" style="background: url(images/marketing/Features-pages/FeaturePage_Header_Background.jpg) no-repeat scroll top !important; height:500px;">
+          <div class="hero-image foreground-image" style="background: url(images/marketing/Features-pages/Frameworks/FeaturePage_Header_Foreground_Frameworks.png) no-repeat scroll 65px bottom; height:500px;">
+	          <div class="hero-section-inner-wrap container">
+	            <div class="hero-section-inner">
+		            <h1 class="heroImageTitle"><span class="bold">IgniteUI</span> jQuery and ASP.NET MVC Controls</h1>
+                <a class="be-button orange-bg white-text be-button-mobile" href="https://www.igniteui.com/download">Download</a>
+	            </div>
+	          </div>
+        </div>
+       </div>
+	     <div class="be-section gray-background">
+	       <div class="container">
+		        <h2 class="text-transform-uppercase orange-text group-title bold">Frameworks</h2>
+		        <div class="largeTitle">Overview</div>
+		        <div class="largeDesc">
+            <p class="padding-top-bottom-20">Ignite UI includes a number of lightweight frameworks to increase your productivity and performance of enterprise mobile and cross-browsers applications. 
+            Minimize the initial page load, use a powerful templating engine or work natively with Microsoft Excel and Word documents are only a few of the suite’s rich functionalities.</p>
+            <a href="~/loader/overview" class="orange-text align-center">Check out the samples</a>
+            </div>
+         </div>
+         <div class="container">
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">Loader</div>
+              <div class="medDesc">Enhance your page performance by reducing load times with Ignite UI Loader. We defer resource loading of JavaScript and CSS files until the moment they are actually needed. We also help you load all resources required by a widget feature and with the right regional settings.</div>
+              <div class="mdTitle">PDF & XPS Documents</div>
+              <div class="medDesc">Need to create a report in PDF or XPS directly from your .NET application? Using our Document Engine you can handle every report scenario. Add personality to your reports using graphics, table of contents, index and bookmarks.</div>
+              <img src="images/marketing/Features-pages/Frameworks/Frameworks_PDFXPS.jpg" />
+            </div>
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">Excel & Word Documents</div>
+              <div class="medDesc">Easily integrate Microsoft Word documents or import and export Microsoft Excel workbooks in high-fidelity into your client-side applications. Run them completely independent of Excel or use the Microsoft Word Library to write styled text, hyperlinks, images, tables, shapes and more.</div>
+              <img src="images/marketing/Features-pages/Frameworks/Frameworks_ExcelWord.jpg" />
+            </div>
+          </div>
+      </div>
+	    <div class="be-section gray-background"	style="background: url(images/marketing/Features-pages/Frameworks/Frameworks_DataSource_Background.jpg) no-repeat scroll center !important;">
+		    <div class="container">
+				    <div class="mdTitle">Data Source</div>
+		        <div class="medDesc">Working with various types of data can be tedious. Our Data Source component provide abstraction over the actual data source. It works with both local and remote data and supports paging, sorting, filtering and data schema support out of the box.</div>
+            <img src="images/marketing/Features-pages/Frameworks/Frameworks_DataSource_Foreground.png" />
+         </div>
+	    </div>
+      <div class="be-section  white-background">
+          <div class="container">
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">JavaScript Excel Library</div>
+              <div class="medDesc">Create, edit and load Excel Workbooks and Worksheets directly from your browser, leverage built-in powerful Excel formulas all in JavaScript from the client.  You can also export your data grids to Excel with formatting, grouping and filtering.</div>
+              <img src="images/marketing/Features-pages/Frameworks/Frameworks_ExcelLibrary_Foreground.png" />
+            </div>
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">Templating Engine</div>
+              <div class="medDesc">All Ignite UI controls support consistent templating syntax with the support of conditional logic and nested templates.</div>
+              <img src="images/marketing/Features-pages/Frameworks/Frameworks_Templating_Foreground.png" />
+            </div>
+          </div>
+        </div>
+    </div>
+    ]]>
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+		<Title>フレームワーク - jQuery / HTML5 フレームワーク – Ignite UI</Title>
+    <Description>
+      <![CDATA[
+<link href="css/sp-redesign.css" rel="stylesheet">
+      <div class="FeaturesGroup">
+        <div class="hero-section" style="background: url(images/marketing/Features-pages/FeaturePage_Header_Background.jpg) no-repeat scroll top !important; height:500px;">
+          <div class="hero-image foreground-image" style="background: url(images/marketing/Features-pages/Frameworks/FeaturePage_Header_Foreground_Frameworks.png) no-repeat scroll 65px bottom; height:500px;">
+	          <div class="hero-section-inner-wrap container">
+	            <div class="hero-section-inner">
+		            <h1 class="heroImageTitle"><span class="bold">Ignite UI</span> jQuery および ASP.NET MVC コントロール</h1>
+                <a class="be-button orange-bg white-text be-button-mobile" href="https://jp.igniteui.com/download">ダウンロード</a>
+	            </div>
+	          </div>
+        </div>
+       </div>
+	     <div class="be-section gray-background">
+	       <div class="container">
+		        <h2 class="text-transform-uppercase orange-text group-title bold">フレームワーク</h2>
+		        <div class="largeTitle">概要</div>
+		        <div class="largeDesc">
+            <p class="padding-top-bottom-20">Ignite UI には軽量なフレームワークが複数あり、業務用モバイルやクロス ブラウザー アプリケーションの生産性とパフォーマンスを強力にサポートします。初期ページ ロードを最小化し、</p></div>
+         </div>
+         <div class="container">
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">Loader</div>
+              <div class="medDesc">Ignite UI ローダーは、読み込み時間を削減し、ページ パフォーマンスを向上します。JavaScript および CSS ファイルを読み込みリソースは含まれません。ウィジェット機能に必要なすべてのリソースの読み込みと地域設定がサポートされます。</div>
+              <div class="mdTitle">PDF & XPS ドキュメント</div>
+              <div class="medDesc">.NET アプリケーションから PDF または XPS 形式のレポートを直接作成できます。Document Engine はあらゆるしなりををサポートします。グラフィックス、目次、インデックス、ブックマークなどが含まれます。</div>
+              <img src="images/marketing/Features-pages/Frameworks/Frameworks_PDFXPS.jpg" />
+            </div>
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">Excel & Word ドキュメント</div>
+              <div class="medDesc">Microsoft Word を簡単に統合、Microsoft Excel ワークブックのインポートやエクスポートがクライアントサイド アプリケーションで処理できます。完全に依存なしの Excel の実行や Microsoft Word ライブラリのスタイル付きのテキスト、ハイパーリンク、画像、表、図形などを使用できます。</div>
+              <img src="images/marketing/Features-pages/Frameworks/Frameworks_ExcelWord.jpg" />
+            </div>
+          </div>
+      </div>
+	    <div class="be-section gray-background"	style="background: url(images/marketing/Features-pages/Frameworks/Frameworks_DataSource_Background.jpg) no-repeat scroll center !important;">
+		    <div class="container">
+				    <div class="mdTitle">データ ソース</div>
+		        <div class="medDesc">さまざまなデータ タイプを処理するのは簡単ではありません。データ ソース コンポーネントは、実際のデータ ソースの抽象的概念を可視化します。ローカル データとリモート データの両方で使用でき、ページング、並べ替え、フィルタリング、データ スキーマ サポートが含まれます。</div>
+            <img src="images/marketing/Features-pages/Frameworks/Frameworks_DataSource_Foreground.png" />
+         </div>
+	    </div>
+      <div class="be-section  white-background">
+          <div class="container">
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">JavaScript Excel ライブラリ</div>
+              <div class="medDesc">Excel ワークブックやワークシートを作成、編集、読み込みが可能な上、パワフルな ビルトイン Excel 数式もあります。また、書式設定、グループ化、フィルタリングされたデータ グリッドをエクスポートできます。</div>
+              <img src="images/marketing/Features-pages/Frameworks/Frameworks_ExcelLibrary_Foreground.png" />
+            </div>
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">テンプレート エンジン</div>
+              <div class="medDesc">すべての Ignite UI コントロールには、条件付きロジックやネスト テンプレートを含む統一したテンプレート構文がサポートされます。</div>
+              <img src="images/marketing/Features-pages/Frameworks/Frameworks_Templating_Foreground.png" />
+            </div>
+          </div>
+        </div>
+    </div>
+    ]]>
+    </Description>
+  </LocalizedContent>
+</Sample>

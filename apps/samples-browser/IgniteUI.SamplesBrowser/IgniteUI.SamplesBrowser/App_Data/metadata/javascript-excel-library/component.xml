@@ -52,7 +52,7 @@
       <LocalizedSampleString Key="TableImage" Value="../../images/samples/client-side-excel-library/excel-table.png"/>
       <LocalizedSampleString Key="FormattingImage" Value="../../images/samples/client-side-excel-library/excel-formatting.png"/>
       <LocalizedSampleString Key="FormulasImage" Value="../../images/samples/client-side-excel-library/excel-formulas.png"/>
-      <LocalizedSampleString Key="ConditionalFormatImage" Value="../../images/samples/client-side-excel-library/excel-conditional-formatting-sample-image.png"/>      
+      <LocalizedSampleString Key="ConditionalFormatImage" Value="../../images/samples/client-side-excel-library/excel-conditional-formatting-sample-image.png"/>
       <LocalizedSampleString Key="Download_file" Value="Download this"/>
       <LocalizedSampleString Key="Sample_file" Value="sample  Excel file"/>
       <LocalizedSampleString Key="Select_excel_file" Value="Click Choose File/Browse button below and pick the sample Excel file or another excel file."/>
@@ -66,9 +66,6 @@
     <Description>
       Infragistics Ignite UI JavaScript Excel ライブラリは、弊社サーバー側 Excel エンジンと同様の拡張可能な Excel 文書オブジェクト モデルをブラウザーまたは Node.js などの JS ランタイムで提供します。Excel 文書を作成して操作し、数式などの機能も使用できます。このサンプルでは、簡易な表を Excel へエクスポートする方法を紹介します。
     </Description>
-<ShortDescription>
-      Infragistics Ignite UI JavaScript Excel ライブラリは、弊社サーバー側 Excel エンジンと同様の拡張可能な Excel 文書オブジェクト モデルをブラウザーまたは Node.js などの JS ランタイムで提供します。Excel 文書を作成して操作し、数式などの機能も使用できます。このサンプルでは、簡易な表を Excel へエクスポートする方法を紹介します。
-    </ShortDescription>
     <PageKeywords></PageKeywords>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="Export_Excel_Button" Value="Excel へエクスポート (.xlsx)"/>
@@ -116,7 +113,7 @@
       <LocalizedSampleString Key="TableImage" Value="../../images/samples/client-side-excel-library/excel-table-ja.png"/>
       <LocalizedSampleString Key="FormattingImage" Value="../../images/samples/client-side-excel-library/excel-formatting-ja.png"/>
       <LocalizedSampleString Key="FormulasImage" Value="../../images/samples/client-side-excel-library/excel-formulas-ja.png"/>
-	  <LocalizedSampleString Key="ConditionalFormatImage" Value="../../images/samples/client-side-excel-library/excel-conditional-formatting-sample-image.png"/>  
+      <LocalizedSampleString Key="ConditionalFormatImage" Value="../../images/samples/client-side-excel-library/excel-conditional-formatting-sample-image.png"/>
       <LocalizedSampleString Key="Download_file" Value="サンプル"/>
       <LocalizedSampleString Key="Sample_file" Value="Excel ファイルのダウンロード"/>
       <LocalizedSampleString Key="Select_excel_file" Value="[ファイルを選択]/[参照...] ボタンをクリックして、サンプル Excel ファイルを選択します。"/>
@@ -132,10 +129,11 @@
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
     <Sample>excel-conditional-formatting</Sample>
+    <Sample>excel-table</Sample>
     <Sample>excel-formatting</Sample>
     <Sample>excel-formulas</Sample>
     <Sample>excel-import-data</Sample>
-	  <Sample>excel-worksheet-filtering</Sample>
+    <Sample>excel-worksheet-filtering</Sample>
     <Sample>excel-worksheet-sorting</Sample>
   </TOC>
 </Component>

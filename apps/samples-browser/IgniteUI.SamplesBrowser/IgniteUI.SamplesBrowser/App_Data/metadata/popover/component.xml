@@ -4,8 +4,6 @@
     <Name>Popover</Name>
     <Description>
       </Description>
-<ShortDescription>
-      </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="sign_in_username" Value="Please enter your username or email address"/>
       <LocalizedSampleString Key="sign_in_pass" Value="Please enter your password"/>
@@ -26,8 +24,6 @@
     <Name>ポップオーバー</Name>
     <Description>
      </Description>
-<ShortDescription>
-     </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="sign_in_username" Value="ユーザー名またはメール アドレスを入力してください。"/>
       <LocalizedSampleString Key="sign_in_pass" Value="パスワードを入力してください。"/>
@@ -48,6 +44,7 @@
   <ForumNumber>814</ForumNumber>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>  
+    <Sample>basic-popover</Sample>
     <Sample>aspnet-mvc-helper</Sample>
     <Sample>typescript</Sample>
   </TOC>
