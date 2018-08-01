@@ -7209,39 +7209,10 @@
 						this._setEditorOption(editor, "readOnly", true);
 						/* set correct input value if it doesn't require an entry */
 						this._editorValueForCondition(filterCondition, currEditorProvider);
-						switch (type) {
-							case "date":
-								clearButton = this._editorProviders[ colIndex ].editor.element.igDatePicker("clearButton");
-									if (clearButton.attr("id") && clearButton.attr("id").indexOf("clearButton") !== -1 ) {
-											clearButton.hide();
-										}
-								break;
-							case "time":
-								clearButton = this._editorProviders[ colIndex ].editor.element.igTimePicker("clearButton");
-								if (clearButton.attr("id") && clearButton.attr("id").indexOf("clearButton") !== -1 ) {
-									clearButton.hide();
-								}
-								break;
-							case "number":
-							clearButton = this._editorProviders[ colIndex ].editor
-							.element.igNumericEditor("clearButton");
-							if (clearButton.attr("id") && clearButton.attr("id").indexOf("clearButton") !== -1 ) {
-								clearButton.hide();
-							}
-							break;
-							case "bool" || "boolean":
-								clearButton = this._editorProviders[ colIndex ].editor.element.igTextEditor("clearButton");
+						clearButton = this._editorProviders[ colIndex ].editor.clearButton();
 								if (clearButton.attr("id") && clearButton.attr("id").indexOf("clearButton") !== -1 ) {
 										clearButton.hide();
-								}
-								break;
-							default:
-								clearButton = this._editorProviders[ colIndex ].editor.element.igTextEditor("clearButton");
-								if (clearButton.attr("id") && clearButton.attr("id").indexOf("clearButton") !== -1 ) {
-										clearButton.hide();
-								}
-								break;
-						}
+									}
 						/* M.H. 25 Jun 2013 Fix for bug #143295: Wrong data in ui.columnKey and ui.columnIndex for dataFiltering and dataFiltered events */
 						this._args = undefined;
 						this._filterInternal(colIndex, this.grid.options.columns[ colIndex ].key);
