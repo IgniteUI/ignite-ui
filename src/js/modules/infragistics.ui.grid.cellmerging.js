@@ -836,10 +836,25 @@
 				cellsToMerge = [];
 				curRec = dv[ i + sri ];
 
+				var args = {
+					orientation: "horizontal",
+					owner: this,
+					row: currentCell.parent(),
+					rowIndex: i,
+					rowId: pkProp ? curRec[ pkProp ] : null,
+					firstColumnKey: visibleColumns[ j ].key,
+					columnKey: visibleColumns[ j + colspan - 1 ].key,
+					record: curRec
+				};
+
+				if (fireEvents) {
+					noCancel = this._trigger(this.events.cellsMerging, null, args);
+				}
+
 				if (rms.apply(this, [ visibleColumns[ j ].key, visibleColumns[ j + colspan ].key, curRec ]) &&
 					nextCell.css("display") !== "none" &&
 					!this._isCellVerticallyMerged(currentCell) &&
-					!this._isCellVerticallyMerged(nextCell)) {
+					!this._isCellVerticallyMerged(nextCell) && noCancel) {
 
 					while (j + colspan < visibleColumns.length &&
 						rms.apply(this, [ visibleColumns[ j ].key, visibleColumns[ j + colspan ].key, curRec ]) &&
@@ -851,25 +866,6 @@
 						cellsToMerge.push(nextCell);
 						colspan++;
 						nextCell = cells.eq(j + colspan);
-					}
-
-					var args = {
-						orientation: "horizontal",
-						owner: this,
-						row: currentCell.parent(),
-						rowIndex: i,
-						rowId: pkProp ? curRec[ pkProp ] : null,
-						firstColumnKey: visibleColumns[ j ].key,
-						columnKey: visibleColumns[ j + colspan - 1 ].key,
-						record: curRec
-					};
-
-					if (fireEvents) {
-						noCancel = this._trigger(this.events.cellsMerging, null, args);
-					}
-
-					if (noCancel === false) {
-						continue;
 					}
 
 					for (var k = 0; k < cellsToMerge.length; k++) {
