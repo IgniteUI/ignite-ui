@@ -1232,6 +1232,52 @@
 					grid.igGrid("destroy").remove();
 				}
 			});
+			test("Cancel cellMerging should not break grid layout", function () {
+				grid = $("<div id='grid3'></div>").appendTo($("#testContent")).igGrid({
+					height: "300px",
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: 100},
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: 150},
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: 150},
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: 150 }
+					],
+					dataSource: namedData,
+					features: [
+						{
+							name: "CellMerging",
+							mergeOn: "always",
+							mergeType: "physical",
+							mergeRows:true,
+							cellsMerging: function (evt, ui) {
+								console.log(ui);
+								if (ui.record.ProductID === 4 || ui.record.ProductID === 17) {
+									return false;
+								}
+							}
+						}
+					]
+				});
+				const trs = document.getElementById('grid3_table');
+
+				// Gets last cells from grid rows
+				const lastColumnCells = Array.from(trs.getElementsByTagName('td')).filter((value, index) => !((index + 1) % 4));
+				const forthIdColumnCell = lastColumnCells[3];
+				equal(forthIdColumnCell.style.display, "");
+				equal(forthIdColumnCell.className, "ui-iggrid-physicalmergedcell");
+				const fifthIdColumnCell = lastColumnCells[4];
+				equal(fifthIdColumnCell.style.display, "none");
+				const seventeenIdColumnCell = lastColumnCells[16];
+				equal(seventeenIdColumnCell.style.display, "");
+				equal(seventeenIdColumnCell.className, "ui-iggrid-physicalmergedcell");
+				const eighteenIdColumnCell = lastColumnCells[17];
+				equal(eighteenIdColumnCell.style.display, "none");
+				
+				const visibleColumnCells = lastColumnCells.filter((c) => c.style.display !== "none");
+				equal(visibleColumnCells.length, 8);
+				grid.igGrid("destroy").remove();
+			});
 		});
 	</script>
 </head>
