@@ -385,13 +385,14 @@
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
 		_setOption: function (opt) {
+			if (opt === "mergeType") {
+				throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", opt));
+			}
+			$.Widget.prototype._setOption.apply(this, arguments);
 			switch (opt) {
-				case "mergeType":
-					throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", opt));
 				case "mergeOn":
 				case "mergeStrategy":
 				case "columnSettings":
-					$.Widget.prototype._setOption.apply(this, arguments);
 					this._unmergeColumns();
 					this._initColumnSettings();
 					this._createModel();
@@ -399,9 +400,7 @@
 					break;
 				case "mergeRows":
 					this._createRowMergeModel();
-					break;
-				case "rowMergeStrategy":
-					$.Widget.prototype._setOption.apply(this, arguments);
+					this.grid.dataBind();
 					break;
 			}
 		},
