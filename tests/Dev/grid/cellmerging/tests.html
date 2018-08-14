@@ -1232,8 +1232,8 @@
 					grid.igGrid("destroy").remove();
 				}
 			});
-			//bug 253293
-			test("Cancel cellMerging should not break grid layout", function () {
+			// bug 253293
+			test("Cell merging shouldn't happen when it is canceled", function () {
 				grid = $("<div id='grid3'></div>").appendTo($("#testContent")).igGrid({
 					height: "300px",
 					rowVirtualization: true,
@@ -1252,7 +1252,6 @@
 							mergeType: "physical",
 							mergeRows:true,
 							cellsMerging: function (evt, ui) {
-								console.log(ui);
 								if (ui.record.ProductID === 4 || ui.record.ProductID === 17) {
 									return false;
 								}
@@ -1260,10 +1259,8 @@
 						}
 					]
 				});
-				const trs = document.getElementById('grid3_table');
+				const lastColumnCells = grid.find('table td[aria-describedby="grid3_table_UnitPrice"]');
 
-				// Gets last cells from grid rows
-				const lastColumnCells = Array.from(trs.getElementsByTagName('td')).filter((value, index) => !((index + 1) % 4));
 				const forthIdColumnCell = lastColumnCells[3];
 				equal(forthIdColumnCell.style.display, "");
 				equal(forthIdColumnCell.className, "ui-iggrid-physicalmergedcell");
@@ -1274,12 +1271,10 @@
 				equal(seventeenIdColumnCell.className, "ui-iggrid-physicalmergedcell");
 				const eighteenIdColumnCell = lastColumnCells[17];
 				equal(eighteenIdColumnCell.style.display, "none");
-				
-				const visibleColumnCells = lastColumnCells.filter((c) => c.style.display !== "none");
-				equal(visibleColumnCells.length, 8);
+
 				grid.igGrid("destroy").remove();
 			});
-			//bug 256133
+			// bug 256133
 			test("Row merging after rebind", 2, function () {
 				var grid = $("<table></table").attr("id", "rm_rebind").appendTo("#testContent"),
 					mergeAttempts = 0;
