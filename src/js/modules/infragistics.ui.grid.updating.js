@@ -1459,7 +1459,7 @@
 			/* cancel="true" Event fired before row editing begins.
 			Return false in order to cancel editing.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.rowID" argType="object" Gets the row's PK value.
 			eventArgument="ui.rowAdding" argType="bool" Checks if the edit mode is for adding a new row.
@@ -1493,7 +1493,7 @@
 			editRowStarting: "editRowStarting",
 			/* Event fired after row editing begins.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.rowID" argType="object" Gets the row's PK value.
 			eventArgument="ui.rowAdding" argType="bool" Checks if the edit mode is for adding a new row.
@@ -1528,7 +1528,7 @@
 			/* cancel="true" Event fired before row editing ends.
 			Return false in order to prevent the grid from exiting edit mode.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.owner.rowID" argType="object" Gets the row's PK value.
 			eventArgument="ui.update" argType="bool" Check if any of the values is changed which will cause update in the data source. Can be manually set to false to prevent this update.
@@ -1574,7 +1574,7 @@
 			editRowEnding: "editRowEnding",
 			/* Event fired after row editing ends.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.rowID" argType="object" Gets the row's PK value.
 			eventArgument="ui.update" argType="bool" Check if any of the values is changed which will cause update in the data source.
@@ -1621,12 +1621,12 @@
 			/* cancel="true" Event fired before cell editing begins (including when row editing opens editing for a cell).
 			Return false in order to cancel editing.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.rowID" argType="object" Gets the row's PK value.
 			eventArgument="ui.columnIndex" argType="number" Gets the index of the column.
 			eventArgument="ui.columnKey" argType="string" Gets the key of the column.
-			eventArgument="ui.editor" argType="$" Gets a reference to the editor used for editing the column.
+			eventArgument="ui.editor" argType="object" Gets a reference to the editor used for editing the column.
 			eventArgument="ui.value" argType="object" Gets or set the value of the editor.
 			eventArgument="ui.rowAdding" argType="bool" Checks if the edit mode is for adding a new row.
 			```
@@ -1671,12 +1671,12 @@
 			editCellStarting: "editCellStarting",
 			/* Event fired after cell editing begins (including when row editing opens editing for a cell).
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.rowID" argType="object" Gets the row's PK value.
 			eventArgument="ui.columnIndex" argType="number" Gets the index of the column.
 			eventArgument="ui.columnKey" argType="string" Gets the key of the column.
-			eventArgument="ui.editor" argType="$" Gets a reference to the editor used for editing the column.
+			eventArgument="ui.editor" argType="object" Gets a reference to the editor used for editing the column.
 			eventArgument="ui.value" argType="object" Gets or set the value of the editor.
 			eventArgument="ui.rowAdding" argType="bool" Checks if the edit mode is for adding a new row.
 			```
@@ -1721,12 +1721,12 @@
 			/* cancel="true" Event fired before cell editing ends (including when row editing closes editing for a cell).
 			Return false in order to prevent the grid from exiting edit mode (only functions if [editMode](ui.iggridupdating#options:editMode) is 'cell').
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.rowID" argType="object" Gets the row's PK value.
 			eventArgument="ui.columnIndex" argType="number" Gets the index of the column.
 			eventArgument="ui.columnKey" argType="string" Gets the key of the column.
-			eventArgument="ui.editor" argType="$" Gets a reference to the editor used for editing the column.
+			eventArgument="ui.editor" argType="object" Gets a reference to the editor used for editing the column.
 			eventArgument="ui.value" argType="object" Gets or set the value of the editor.
 			eventArgument="ui.oldValue" argType="object" Gets the old value.
 			eventArgument="ui.update" argType="bool" Check if the value is changed which will cause update in the data source. Can be manually set to false to prevent this update.
@@ -1779,12 +1779,12 @@
 			editCellEnding: "editCellEnding",
 			/* Event fired after cell editing ends (including when row editing closes editing for a cell).
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.rowID" argType="object" Gets the row's PK value.
 			eventArgument="ui.columnIndex" argType="number" Gets the index of the column.
 			eventArgument="ui.columnKey" argType="string" Gets the key of the column.
-			eventArgument="ui.editor" argType="$" Gets a reference to the editor used for editing the column.
+			eventArgument="ui.editor" argType="object" Gets a reference to the editor used for editing the column.
 			eventArgument="ui.value" argType="object" Gets the new value.
 			eventArgument="ui.oldValue" argType="object" Gets the old value.
 			eventArgument="ui.update" argType="bool" Check if the value is changed which will cause update in the data source. Can be manually set to false to prevent this update.
@@ -1835,7 +1835,7 @@
 			/* cancel="true" Event fired before adding a new row.
 			Return false in order to cancel the adding of the new row to the data source.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.values" argType="object" Gets the value for the column with the specified key.
 			eventArgument="ui.oldValues" argType="object" Gets the default value (before editing) for the column with the specified key.
@@ -1869,7 +1869,7 @@
 			rowAdding: "rowAdding",
 			/* Event fired after adding a new row.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.values" argType="object" Gets the value for the column with the specified key.
 			eventArgument="ui.oldValues" argType="object" Gets the default value (before editing) for the column with the specified key.
@@ -1904,9 +1904,9 @@
 			/* cancel="true" Event fired before deleting a row.
 			Return false in order to cancel the row's deletion.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
-			eventArgument="ui.element" argType="$" Gets a jQuery object containing the TR element of the row to delete.
+			eventArgument="ui.element" argType="object" Gets a jQuery object containing the TR element of the row to delete.
 			eventArgument="ui.rowID" argType="object" Gets the row's PK value.
 			```
 				//Bind after initialization
@@ -1938,9 +1938,9 @@
 			rowDeleting: "rowDeleting",
 			/* Event fired after a row is deleted.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
-			eventArgument="ui.element" argType="$" Gets a jQuery object containing the TR element of the deleted row.
+			eventArgument="ui.element" argType="object" Gets a jQuery object containing the TR element of the deleted row.
 			eventArgument="ui.rowID" argType="object" Gets the row's PK value.
 			```
 				//Bind after initialization
@@ -1973,7 +1973,7 @@
 			/* cancel="true" Event fired before the dataDirtyException is thrown. This can be controlled by the [enableDataDirtyException](ui.iggridupdating#options:enableDataDirtyException) property. Any pending changes may be committed in the handler of this event in order to prevent dataDirtyException from being thrown.
 			Return false in order to prevent the exception.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			```
 				//Bind after initialization
@@ -2000,7 +2000,7 @@
 			dataDirty: "dataDirty",
 			/* Event fired before editing starts for adding a new row, when Updating generates an automatic primary key for it.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.value" argType="object" Gets the auto-generated primary key (the number of records in the data source + 1) or set a custom unique primary key for the new row.
 			```
@@ -2030,9 +2030,9 @@
 			generatePrimaryKeyValue: "generatePrimaryKeyValue",
 			/* cancel="false" Event fired before the row edit dialog is opened.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
-			eventArgument="ui.dialogElement" argType="$" Gets a reference to row edit dialog DOM element.
+			eventArgument="ui.dialogElement" argType="object" Gets a reference to row edit dialog DOM element.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%roweditdialogbeforeopen", function (evt, ui) {
@@ -2058,9 +2058,9 @@
 			rowEditDialogBeforeOpen: "rowEditDialogBeforeOpen",
 			/* cancel="false" Event fired after the row edit dialog is opened.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
-			eventArgument="ui.dialogElement" argType="$" Gets a reference to row edit dialog DOM element.
+			eventArgument="ui.dialogElement" argType="object" Gets a reference to row edit dialog DOM element.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%roweditdialogafteropen", function (evt, ui) {
@@ -2086,9 +2086,9 @@
 			rowEditDialogAfterOpen: "rowEditDialogAfterOpen",
 			/* cancel="false" Event fired before the row edit dialog is closed.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
-			eventArgument="ui.dialogElement" argType="$" Gets a reference to row edit dialog DOM element.
+			eventArgument="ui.dialogElement" argType="object" Gets a reference to row edit dialog DOM element.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%roweditdialogbeforeclose", function (evt, ui) {
@@ -2114,9 +2114,9 @@
 			rowEditDialogBeforeClose: "rowEditDialogBeforeClose",
 			/* cancel="false" Event fired after the row edit dialog is closed.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
-			eventArgument="ui.dialogElement" argType="$" Gets a reference to row edit dialog DOM element.
+			eventArgument="ui.dialogElement" argType="object" Gets a reference to row edit dialog DOM element.
 			```
 				//Bind after initialization
 					$(document).delegate(".selector", "%%WidgetNameLowered%%roweditdialogafterclose", function (evt, ui) {
@@ -2142,9 +2142,9 @@
 			rowEditDialogAfterClose: "rowEditDialogAfterClose",
 			/* cancel="false" Event fired after the row edit dialog is rendered.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
-			eventArgument="ui.dialogElement" argType="$" Gets a reference to row edit dialog DOM element.
+			eventArgument="ui.dialogElement" argType="object" Gets a reference to row edit dialog DOM element.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%roweditdialogcontentsrendered", function (evt, ui) {
