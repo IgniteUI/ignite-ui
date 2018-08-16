@@ -156,6 +156,6 @@ namespace Infragistics.Web.Mvc
         #endregion
 
     }
-
+    public partial class XYChartModel : DomainChartModel { }
     public partial class DomainChartModel : ChartModelBase { }
 }
