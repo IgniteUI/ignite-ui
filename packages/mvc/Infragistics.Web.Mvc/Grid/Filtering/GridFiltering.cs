@@ -593,7 +593,8 @@ namespace Infragistics.Web.Mvc
 							//  e.Expr = filters[i].Substring(filters[i].IndexOf("(")).Replace("(", "").Replace(")", "");
 							e.Expr = StringExtensions.ReplaceFirst(tmp, "(", "");
 							e.Expr = StringExtensions.ReplaceLast(e.Expr, ")", "");
-						}
+                            e.Expr = HttpUtility.UrlDecode(e.Expr);
+                        }
 						expressions.Add(e);
 					}
 				}
