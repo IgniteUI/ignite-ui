@@ -930,14 +930,21 @@
 		},
 		/******** Update containers width ********/
 		_updateWidths: function (colWidth) {
-			var $fArea, $ufArea, grid = this.grid,
+		    var $fArea, $ufArea, grid = this.grid,
 				v = this._isVirtualGrid(),
-				$fCntnr = this._mainFixedCntnr, w;
+				$fCntnr = this._mainFixedCntnr, w,  width = 0;
 			/* M.H. 28 Apr 2016 Fix for bug 218722: Error saying fixedTable is undefined occurs when showHeader is false and ColumnFixing is enabled. */
 			if (grid.options.fixedHeaders && grid.options.showHeader) {
 				$fArea = this._containers.header.fixedTable;
 				$ufArea = this._containers.header.unfixedTable;
 				this._updateTblWidths($fArea, $ufArea, colWidth);
+				if (this._isVirtualGrid()) {
+                    $ufArea.find(">colgroup>col").each(function (ind, col) {
+                        width += parseInt(col.style.width, 10) || 0;
+                    });
+                    width -= colWidth;
+				    $ufArea[ 0 ].style.width = width + this.grid._scrollbarWidth() + "px";
+				}
 			}
 			$fArea = this._containers.body.fixedTable;
 			$ufArea = grid.element;
