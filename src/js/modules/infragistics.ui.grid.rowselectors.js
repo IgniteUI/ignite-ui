@@ -968,7 +968,7 @@
 			}
 			if (toCheck) {
 				/* select all */
-				if (v) {
+				if (v || this.grid.dataSource.isGroupByApplied()) {
 					this._selectAllVirtualRows(sel);
 				} else {
 					this._selectAllRows(sel);
@@ -976,7 +976,7 @@
 				this._alterCheckbox(checkbox, true);
 			} else {
 				/* unselect all on current page */
-				if (v) {
+				if (v || this.grid.dataSource.isGroupByApplied()) {
 					this._deselectAllVirtualRows(sel);
 				} else {
 					this._deselectAllRows(sel);
@@ -1361,7 +1361,7 @@
 					fr = 0;
 					lr = dv.length - 1;
 				}
-				rangeStats = selection._getRecordRange(fr, lr);
+				rangeStats = selection._getRecordRange(fr, lr, dv);
 				this._suspendHeader = true;
 				this.grid._selection.rangeDeselect(rangeStats.range, false, false);
 				this._suspendHeader = false;
