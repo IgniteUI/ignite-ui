@@ -1799,10 +1799,9 @@
 					if (cellRowSpan && this._selectionHistory.length > 1) {
 						if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.UP) {
 							currentRow = this._selectionHistory[ 1 ].rowOfElem;
-							nextRow = this._getPrevRow(currentRow, wrapAround, !isFixedElement, hasFixedCols, vVirt);
+							nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, false, vVirt);
 						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.DOWN) {
-							currentRow = this._selectionHistory[ 1 ].rowOfElem;
-							nextRow = this._getNextRow(currentRow, wrapAround, !isFixedElement, hasFixedCols, vVirt);
+							nextRow = this._selectionHistory[ 0 ].rowOfElem;
 						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.RIGHT) {
 							nextRow = this._selectionHistory[ 1 ].rowOfElem;
 						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.LEFT && isFixedElement) {
@@ -1883,10 +1882,9 @@
 					if (cellRowSpan && this._selectionHistory.length > 1) {
 						if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.UP) {
 							currentRow = this._selectionHistory[ 1 ].rowOfElem;
-							nextRow = this._getPrevRow(currentRow, wrapAround, !isFixedElement, hasFixedCols, vVirt);
+							nextRow = this._getPrevRow(currentRow, wrapAround, isFixedElement, false, vVirt);
 						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.DOWN) {
-							currentRow = this._selectionHistory[ 1 ].rowOfElem;
-							nextRow = this._getNextRow(currentRow, wrapAround, !isFixedElement, hasFixedCols, vVirt);
+							nextRow = this._selectionHistory[ 0 ].rowOfElem;
 						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.LEFT) {
 							nextRow = this._selectionHistory[ 1 ].rowOfElem;
 						} else if (this._selectionHistory[ 0 ].keyCode === $.ui.keyCode.RIGHT && isFixedElement) {

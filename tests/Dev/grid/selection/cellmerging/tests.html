@@ -149,7 +149,8 @@
 			var test_2_59 = "Test pressing Up to a merged cell and then Left, when the cell is first and is unfixed with fix direction right";
 			var test_2_60 = "Test pressing Up to a merged cell and then Right, when the cell is last and is fixed with fix direction right";
 			var test_2_61 = "Test pressing Up to a merged cell and then Right, when the cell is last and is unfixed with fix direction left";
-			
+			var test_2_62 = "Test pressing Left from merged cell that is selected after wrapping up on the grid"
+			var test_2_63 = "Test pressing Right to a merged cell, Down to another merged cell and Left should select the cell bellow the first cell"
 			
 			module("igGridCellMerging-Physical-CellSelection");
 			
@@ -3162,6 +3163,113 @@
 				emulateKeyDown("right", false, false, cell2);
 				ok(activationState(cell3), "Cell in 'Product ID' at row-id=12 is activated using Left Right inside unfixed table after the row has ended");
 
+				$("#testContent").empty();
+			});
+
+			test(test_2_62, function () {
+				var sourceData = { 
+					"Products": [
+						{ "ProductID": 1, "UnitsInStock": 1000 },
+						{ "ProductID": 2, "UnitsInStock": 1000 },
+						{ "ProductID": 3, "UnitsInStock": 999 },
+						{ "ProductID": 4, "UnitsInStock": 999 },
+						{ "ProductID": 5, "UnitsInStock": 999 }
+					],
+					"TotalRecordsCount": 250,
+					"Metadata": {}
+				};
+
+				var grid = $("<table id='grid1'></table>").appendTo($("#testContent")).igGrid({
+					autoGenerateColumns: true,
+					primaryKey: "ProductID",
+					autoCommit: true,
+					defaultColumnWidth: "300px",
+					width: "500px",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "number" }
+					],
+					dataSource: sourceData,
+					responseDataKey: "Products",
+					features: [
+						{
+							name: "CellMerging",
+							mergeOn: "always",
+							mergeType: "physical"
+						},
+						{
+							name: "Selection",
+							mode: "cell"
+						}
+					]
+				});
+
+				var cell1 = $("#grid1").igGrid("cellAt", 1, 0), //Merged cell;
+					cell2 = $("#grid1").igGrid("cellAt", 1, 2), //Merged cell;
+					cell3 = $("#grid1").igGrid("cellAt", 0, 4);
+				
+				clickElement(cell1);
+				ok(activationState(cell1), "Merged Cell in 'Units In Stock' at row-id=0 is activated using Cell Click");
+				emulateKeyDown("up", false, false, cell1);
+				ok(activationState(cell2), "Merged Cell in 'Units In Stock' at row-id=2 is activated using Up Arrow");
+				emulateKeyDown("left", false, false, cell2);
+				ok(activationState(cell3), "Cell in 'Product ID' at row-id=4 is activated using Left Arrow");
+
+				$("#testContent").empty();
+			});
+
+			test(test_2_63, function () {
+				var sourceData = { 
+					"Products": [
+						{ "ProductID": 1, "UnitsInStock": 1000 },
+						{ "ProductID": 2, "UnitsInStock": 1000 },
+						{ "ProductID": 3, "UnitsInStock": 999 },
+						{ "ProductID": 4, "UnitsInStock": 999 },
+						{ "ProductID": 5, "UnitsInStock": 999 }
+					],
+					"TotalRecordsCount": 250,
+					"Metadata": {}
+				};
+
+				var grid = $("<table id='grid1'></table>").appendTo($("#testContent")).igGrid({
+					autoGenerateColumns: true,
+					primaryKey: "ProductID",
+					autoCommit: true,
+					defaultColumnWidth: "300px",
+					width: "500px",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "number" }
+					],
+					dataSource: sourceData,
+					responseDataKey: "Products",
+					features: [
+						{
+							name: "CellMerging",
+							mergeOn: "always",
+							mergeType: "physical"
+						},
+						{
+							name: "Selection",
+							mode: "cell"
+						}
+					]
+				});
+				
+				var cell1 = $("#grid1").igGrid("cellAt", 0, 1),
+					cell2 = $("#grid1").igGrid("cellAt", 1, 0), //Merged cell;
+					cell3 = $("#grid1").igGrid("cellAt", 1, 2), //Merged cell;
+					cell4 = $("#grid1").igGrid("cellAt", 0, 2);
+
+				clickElement(cell1);
+				ok(activationState(cell1), "Merged Cell in 'Product ID' at row-id=1 is activated using Cell Click");
+				emulateKeyDown("right", false, false, cell1);
+				ok(activationState(cell2), "Merged Cell in 'Units In Stock' at row-id=0 is activated using Right Arrow");
+				emulateKeyDown("down", false, false, cell2);
+				ok(activationState(cell3), "Cell in 'Units In Stock' at row-id=2 is activated using Down Arrow");
+				emulateKeyDown("left", false, false, cell3);
+				ok(activationState(cell4), "Cell in 'Product ID' at row-id=2 is activated using Left Arrow");  
+ 
 				$("#testContent").empty();
 			});
 			
