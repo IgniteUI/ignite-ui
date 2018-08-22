@@ -808,7 +808,7 @@
 				string type="string" The dialog window height in pixels (350px).
 				number type="number" The dialog window height in pixels as a number (350).
 			*/
-			filterDialogHeight: "",
+			filterDialogHeight: 340,
 			/* type="string|number" Width of the filtering condition dropdowns in the advanced filter dialog.
 				```
 				// Initialize
@@ -830,7 +830,7 @@
 				string type="string" The filtering condition dropdowns width in pixels (80px).
 				number type="number" The filtering condition dropdowns width in pixels as a number (80).
 			*/
-			filterDialogFilterDropDownDefaultWidth: 80,
+			filterDialogFilterDropDownDefaultWidth: 150,
 			/* type="string|number" Width of the filtering expression input boxes in the advanced filter dialog.
 				```
 				// Initialize
@@ -852,7 +852,7 @@
 				string type="string" The filtering expression input boxes width in pixels (80px).
 				number type="number" The filtering expression input boxes width in pixels as a number (80).
 			*/
-			filterDialogExprInputDefaultWidth: 130,
+			filterDialogExprInputDefaultWidth: 100,
 			/* type="string|number" Width of the column chooser dropdowns in the advanced filter dialog.
 				```
 				// Initialize
@@ -5927,6 +5927,7 @@
 						isLimitedToListValues: true,
 						allowNullValue: false,
 						buttonType: "dropdown",
+						height: 24,
 						width: "80px",
 						value: dropDownData[ 0 ].text,
 						dropDownAttachedToBody: true
@@ -5981,7 +5982,10 @@
 					.addClass("ui-widget ui-state-error ui-igvalidator-label");
 				$("<table><tbody></tbody></table>")
 					.appendTo(dialogContent)
-					.addClass(this.css.filterDialogFiltersTable);
+					.addClass(this.css.filterDialogFiltersTable)
+					.css("width", "100%")
+					.css("border-collapse", "collapse")
+					.css("border-spacing", 0);
 				/*A.T. 14 Feb 2011 - Fix for #64483 */
 				if (this._hc === true) {
 					limit = this.grid._rootContainer()
@@ -6130,7 +6134,7 @@
 				cs = this.options.columnSettings, rows,
 				filterObj = {}, filterRow, colKeys, i, noCancel = true, field, type, cnd,
 				 defaultValue, condition, col, conds, shouldDisable = false, input,
-				 editorWidth = this.options.filterDialogColumnDropDownDefaultWidth || 120;
+				 editorWidth = this.options.filterDialogFilterDropDownDefaultWidth || 120;
 			noCancel = this._trigger(this.events.filterDialogFilterAdding, null,
 									{
 										filtersTableBody: tableBody,
@@ -6248,8 +6252,6 @@
 				cnd.attr("disabled", shouldDisable);
 				/* attach a handler to the conditions list for value change */
 				cnd.bind("igtexteditordropdownitemselected", $.proxy(this._changeFilterCondition, this));
-				this._getDialogCondSelByRow(filterRow)
-					.css("width", this.options.filterDialogFilterDropDownDefaultWidth);
 				input = this._getDialogExprSelByRow(filterRow);
 				this._populateFilterDialogInput(input, type, defaultValue, col, condition,
 					shouldDisable);
@@ -6624,7 +6626,7 @@
 		},
 		_renderAdvancedConditionsDropDown: function (conditionListElem, conditions) {
 			var i, condList = [],
-			editorWidth = this.options.filterDialogColumnDropDownDefaultWidth || 120;
+			editorWidth = this.options.filterDialogFilterDropDownDefaultWidth || 120;
 
 			/* clear the list from existing conditions */
 			conditionListElem.empty();
