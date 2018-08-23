@@ -2411,7 +2411,7 @@
 							name: 'Filtering',
 							type: "local",
 							mode: "advanced",
-							filterDialogColumnDropDownDefaultWidth: 200
+							filterDialogColumnDropDownDefaultWidth: 150
 						}
 					],
 					dataSource: namedData
@@ -2420,7 +2420,7 @@
 					setTimeout(function () {
 						start();
 						var filterEditor = $("#filterDialog_dropDownDefaultWidth_container_dialog").find("input.ui-igedit-input[data-af-col]").first();
-						equal(filterEditor.parent().parent().outerWidth(), 200, "Width of parent container should be equal to the filterDialogColumnDropDownDefaultWidth option");
+						equal(filterEditor.parent().parent().outerWidth(), 150, "Width of parent container should be equal to the filterDialogColumnDropDownDefaultWidth option");
 						equal(filterEditor.outerWidth(), filterEditor.parent().parent().width() - filterEditor.parent().parent().find("div[role='button']").outerWidth(), "Width of the input should be  equal to the total width of the container minus the button.");
 				}, 500);
 			});
