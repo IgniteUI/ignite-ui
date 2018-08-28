@@ -537,6 +537,8 @@
 		/* grid event handlers */
 		_gridRendered: function () {
 			this._mergeColumns();
+			/* on grid rendered the model needs to be reset */
+			this._rowMergingModel = null;
 			this._mergeRows();
 		},
 		_rrn: function () {
