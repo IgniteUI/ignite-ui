@@ -132,6 +132,7 @@
       <LocalizedSampleString Key="table_lbl_team" Value="Team"/>
       <LocalizedSampleString Key="table_lbl_age" Value="Age"/>
       <LocalizedSampleString Key="table_lbl_register_date" Value="Register Date"/>
+      <LocalizedSampleString Key="table_lbl_register_time" Value="Time"/>
       <LocalizedSampleString Key="table_lbl_number_no" Value="No."/>
       <LocalizedSampleString Key="table_lbl_position" Value="Pos."/>
       <LocalizedSampleString Key="table_lbl_goals" Value="Goals"/>
@@ -704,6 +705,7 @@
       <Sample>responsive-vertical-rendering</Sample>
       <Sample>twitter-bootstrap</Sample>
       <Sample>responsive-single-column-template</Sample>
+      <Sample>filtering-combo-editor-provider</Sample>
     </SampleGroup>
     <SampleGroup ID="4">
       <Sample>export-basic-grid</Sample>

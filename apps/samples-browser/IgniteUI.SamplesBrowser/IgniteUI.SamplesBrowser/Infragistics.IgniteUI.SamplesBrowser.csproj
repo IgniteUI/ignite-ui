@@ -618,6 +618,7 @@
     <Content Include="App_Data\metadata\grid\export-treegrid.xml" />
     <Content Include="App_Data\metadata\grid\feature-chooser.xml" />
     <Content Include="App_Data\metadata\grid\feature-persistence.xml" />
+    <Content Include="App_Data\metadata\grid\filtering-combo-editor-provider.xml" />
     <Content Include="App_Data\metadata\grid\grid-api-events.xml" />
     <Content Include="App_Data\metadata\grid\grid-layout.xml" />
     <Content Include="App_Data\metadata\grid\grid-performance.xml" />
@@ -1514,6 +1515,7 @@
     <Content Include="HtmlSamples\grid\export-grid-loading-indicator.html" />
     <Content Include="HtmlSamples\grid\feature-chooser.html" />
     <Content Include="HtmlSamples\grid\feature-persistence.html" />
+    <Content Include="HtmlSamples\grid\filtering-combo-editor-provider.html" />
     <Content Include="HtmlSamples\grid\grid-api-events.html" />
     <Content Include="HtmlSamples\grid\grid-layout.html" />
     <Content Include="HtmlSamples\grid\grid-performance.html" />
