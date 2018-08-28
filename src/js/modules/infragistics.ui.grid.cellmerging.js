@@ -537,8 +537,6 @@
 		/* grid event handlers */
 		_gridRendered: function () {
 			this._mergeColumns();
-			/* on grid rendered the model needs to be reset */
-			this._rowMergingModel = null;
 			this._mergeRows();
 		},
 		_rrn: function () {
@@ -949,22 +947,29 @@
 			for (i; i < dv.length && i < sri + vrc + 1; i++) {
 				curRec = dv[ i ];
 				curCell = cells.eq(i - sri);
-				args = {
-					orientation: "vertical",
-					owner: this,
-					row: prevCell.parent(),
-					rowIndex: i - sri,
-					rowId: pkProp ? prevRec[ pkProp ] : null,
-					columnKey: key,
-					firstRecord:prevRec,
-					record: curRec
-				};
-				if (raiseEvents) {
-					noCancel = this._trigger(this.events.cellsMerging, null, args);
-				}
 				/* prevCell = cells.eq(i - sri - 1); */
-				if (noCancel && this._mergingModel[ key ].fn.apply(this, [ prevRec, curRec, key ])) {
+				if (this._mergingModel[ key ].fn.apply(this, [ prevRec, curRec, key ])) {
 					if (!merging) {
+						/* a new merged group is being created */
+						args = {
+							orientation: "vertical",
+							owner: this,
+							row: prevCell.parent(),
+							rowIndex: i - sri,
+							rowId: pkProp ? prevRec[ pkProp ] : null,
+							columnKey: key,
+							firstRecord:prevRec,
+							record: curRec
+						};
+						if (raiseEvents) {
+							noCancel = this._trigger(this.events.cellsMerging, null, args);
+						}
+						/*	cancelling the event will result in moving to the next pair */
+						if (noCancel === false) {
+							prevCell = curCell;
+							prevRec = curRec;
+							continue;
+						}
 						/* first pass applies group start styles */
 						if (this.options.mergeType === "visual" && prevCell.length) {
 							prevCell.addClass(this.css.mergedCellsTop);
