@@ -1090,6 +1090,22 @@
 					return this.editor.editorContainer();
 			}
 		},
+		keyDown: function (evt, ui) {
+			// don't pass enter key if it comes from a dropdown
+			if (ui.key === $.ui.keyCode.ENTER && this.editor.dropDownVisible()) {
+				return;
+			}
+
+			// notify Updating that a key has been pressed
+			if (this.callbacks && typeof this.callbacks.keyDown === "function") {
+				this.callbacks.keyDown(evt, ui, this.columnKey);
+				evt.originalEvent.stopPropagation();
+				evt.originalEvent.preventDefault();
+			}
+			if (this.userHandlers.keyDown) {
+				this.userHandlers.keyDown.apply(this.editor, [ evt, ui ]);
+			}
+		},
 		valueChanged: function (evt, ui) {
 			// notify Updating that the value changed
 			if (this.callbacks && typeof this.callbacks.textChanged === "function") {
