@@ -4285,6 +4285,9 @@
 				if (colType === "time" && editorType !== "timepicker" && editorType !== "date") {
 					editorType = "timepicker";
 				}
+				if (!editorType && (colType === "bool" || colType === "boolean")) {
+					editorType = "text";
+				}
 
 				try {
 					provider = $.ig.GetEditorProvider(this.grid, col, editorType);
