@@ -41,7 +41,8 @@
 					},
 					{ name: "Country", type: "string" },
 					{ name: "Age", type: "number" },
-					{ name: "IsActive", type: "bool" }
+                    { name: "IsActive", type: "bool" },
+                    { name: "RegistererTime" }
 				],
 			});
 			ds = new $.ig.DataSource({
@@ -141,7 +142,8 @@
 					{ headerText: "$$(table_lbl_register_date)", key: "RegistererDate", dataType: "date" },
 					{ headerText: "$$(table_lbl_country)", key: "Country", dataType: "string" },
 					{ headerText: "$$(table_lbl_age)", key: "Age", dataType: "number" },
-					{ headerText: "$$(table_lbl_isActive)", key: "IsActive", dataType: "bool" }
+                    { headerText: "$$(table_lbl_isActive)", key: "IsActive", dataType: "bool" },
+                    { headerText: "$$(table_lbl_register_time)", key: "RegistererTime", dataType: "time" }
 				],
 				dataSource: ds.dataView(),
 				responseDataKey: "results",
