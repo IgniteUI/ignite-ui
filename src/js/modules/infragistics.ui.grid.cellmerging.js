@@ -972,7 +972,8 @@
 						}
 						/*	cancelling the event will result in moving to the next pair */
 						if (noCancel === false) {
-							/* prevRec = dv[ i ]; */
+							prevCell = curCell;
+							prevRec = curRec;
 							continue;
 						}
 						/* first pass applies group start styles */
