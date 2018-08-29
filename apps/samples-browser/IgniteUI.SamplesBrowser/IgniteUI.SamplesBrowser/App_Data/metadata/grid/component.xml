@@ -455,6 +455,7 @@
       <LocalizedSampleString Key="column_fixing_columnFixingRefused_event" Value="columnFixingRefused イベントが次の列キーのために発生しました: "/>
       <LocalizedSampleString Key="table_lbl_team" Value="チーム"/>
       <LocalizedSampleString Key="table_lbl_register_date" Value="登録日付"/>
+	  <LocalizedSampleString Key="table_lbl_register_time" Value="時刻"/>
       <LocalizedSampleString Key="table_lbl_age" Value="年齢"/>
       <LocalizedSampleString Key="table_lbl_number_no" Value="番号"/>
       <LocalizedSampleString Key="table_lbl_position" Value="ポジション"/>
