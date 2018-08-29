@@ -62,6 +62,16 @@ namespace Infragistics.Web.Mvc.Grid.Paging
             return this;
         }
         /// <summary>
+        /// see PagingLocale.prevPageLabelText
+        /// </summary>
+        /// <param name="prevPageLabelText"></param>
+        /// <returns></returns>
+        public PagingLocaleBuilder<T> PrevPageLabelText(string prevPageLabelText)
+        {
+            this.locale.PrevPageLabelText = prevPageLabelText;
+            return this;
+        }
+        /// <summary>
         /// see PagingLocale.nextPageLabelText
         /// </summary>
         /// <param name="nextPageLabelText"></param>

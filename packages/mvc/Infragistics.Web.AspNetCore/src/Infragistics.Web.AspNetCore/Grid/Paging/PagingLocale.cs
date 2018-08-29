@@ -34,6 +34,14 @@ namespace Infragistics.Web.Mvc.Grid.Paging
             set { SetString("pagerRecordsLabelTemplate", value); }
         }
         /// <summary>
+        /// Previous page label text
+        /// </summary>
+        public string PrevPageLabelText
+        {
+            get { return GetString("prevPageLabelText"); }
+            set { SetString("prevPageLabelText", value); }
+        }
+        /// <summary>
         /// Next page label text
         /// </summary>
         public string NextPageLabelText
