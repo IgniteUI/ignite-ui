@@ -6245,9 +6245,9 @@
 				this._renderAdvancedConditionsDropDown(cnd, conds);
 				/* M.H. 2 Apr 2013 Fix for bug #138403: The condition of the applied expression in the advanced dialog is not persisted after you open the dialog for the second time. */
 				if (condition !== undefined && cnd.length > 0) {
-					cnd[ 0 ].value = conds.filter(function (c) {
+					cnd.igTextEditor("value", conds.filter(function (c) {
 						return c.condition === condition;
-					})[ 0 ].text;
+					})[ 0 ].text);
 				}
 				cnd.attr("disabled", shouldDisable);
 				/* attach a handler to the conditions list for value change */
