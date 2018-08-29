@@ -788,6 +788,8 @@
 								renderFilterButton: true,
 								caseSensitive: false,
 								filterDropDownAnimations: "none",
+								showNullConditions : true,
+								showEmptyConditions : true,
 							}
 						],
 					dataSource: namedTimeData
@@ -1657,7 +1659,7 @@
 				stop();
 				setTimeout(function () {
 					start();
-					equal($("#grid15_dd_DateAdded > ul").children().length, 7, "Filter drop down should have all items");
+					equal($("#grid15_dd_DateAdded > ul").children().length, 11, "Filter drop down should have all items");
 					stop();
 					setTimeout(function () {
 						start();
@@ -1699,6 +1701,18 @@
 				// atBefore
 				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", expr: "12:01 AM", cond: "atBefore" }]));
 				equal($("#grid15").igGrid("rows").length, 2, "Uisng 'atBefore' filter the grid should have 2 rows filtered");
+				//null
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", cond: "null" }]));
+				equal($("#grid15").igGrid("rows").length, 0, "Uisng 'null' filter the grid should have 0 rows filtered");
+				//not null
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", cond: "notNull" }]));
+				equal($("#grid15").igGrid("rows").length, 10, "Uisng 'notNull' filter the grid should have 10 rows filtered");
+				//empty
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", cond: "empty" }]));
+				equal($("#grid15").igGrid("rows").length, 0, "Uisng 'empty' filter the grid should have 0 rows filtered");
+				//not empty
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", cond: "notEmpty" }]));
+				equal($("#grid15").igGrid("rows").length, 10, "Uisng 'not Empty' filter the grid should have 10 rows filtered");
 
 				// test error
 				var errors = 0;
