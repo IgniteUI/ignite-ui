@@ -537,9 +537,6 @@
 			this._gridRenderRecord = null;
 			/* stores the checkboxes visibility status */
 			this._checkBoxesShown = false;
-			/* stores a template for getting number span when templating is enabled */
-			this._nTmpl = "{{html ig_rs_idx}}";
-			this._sTmpl = "{{if ${ig_rs_sel} === true}}" + this.css.rowSelectorSelected + "{{/if}}";
 			/* stores fixed v flag */
 			this._v = false;
 			/* multiple selection flag */
@@ -661,17 +658,39 @@
 			return this._selection;
 		},
 		_recordsRendering: function (event, ui) {
+			var i, vs, ds = this.grid.dataSource,
+				data = ds._filteredData || ds.data(), gbData = ds._gbData;
 			if (this.grid.id() !== ui.owner.id()) {
 				return;
 			}
 			/* S.S. August 21, 2012, Bug #113279 Adding the continuous virtualization marker
 			detection so that proper numbering can be applied in the non-template case */
-			this._cIdx = ui.vrtWnd.start && ui.vrtWnd.end ? ui.vrtWnd.start : 0;
+			vs = ui.vrtWnd.start && ui.vrtWnd.end ? ui.vrtWnd.start : 0;
+			/* add paging */
+			vs += this.grid.dataSource.pageIndex() * this.grid.dataSource.pageSize();
+			if (gbData && gbData.length && ds.settings.groupby.pagingMode === "allRecords") {
+				// there is a groupby data view we need to take into account when numbering
+				for (; vs < gbData.length; vs++) {
+					if (!gbData[ vs ].__gbRecord) {
+						break;
+					}
+				}
+				for (i = 0; i < data.length; i++) {
+					if (data[ i ] === gbData[ vs ]) {
+						vs = i;
+						break;
+					}
+				}
+			}
+			this._cIdx = this._pIdx = vs;
 			/* M.H. 30 Jan 2015 Fix for bug #187995: When a column is fixed with ColumnFixing feature
 			and continuous rowVirtualization is enabled and if data	is not bound during initialization,
 			calling dataBind will render the first non-fixed column as rowSelectors */
 			this._redirectFunctions();
 			this._bindToSelectionCollection();
+		},
+		_virtRowCountDetermined: function () {
+			this._cIdx = this._pIdx;
 		},
 		_redirectFunctions: function () {
 			if (this._functionsRedirected === false) {
@@ -734,10 +753,8 @@
 				return markup;
 			}
 			/* M.H. 1 Mar 2016 Fix for bug 215077: RowSelectors in the fixed area are not checked after data binding */
-			rs = this._getRowSelectorCellMarkup(false,
-					isFixed && !this.grid._fixedColumns.length ?
-								this._rowHasSelection(data) :
-								markup.indexOf("ui-iggrid-selectedcell") !== -1,
+			rs = this._getRowSelectorCellMarkup(isFixed && !this.grid._fixedColumns.length ?
+				this._rowHasSelection(data) : markup.indexOf("ui-iggrid-selectedcell") !== -1,
 					data);
 			idx = markup.indexOf("ui-iggrid-expandcolumn");
 			if (idx >= 0) {
@@ -951,7 +968,7 @@
 			}
 			if (toCheck) {
 				/* select all */
-				if (v) {
+				if (v || this.grid.dataSource.isGroupByApplied()) {
 					this._selectAllVirtualRows(sel);
 				} else {
 					this._selectAllRows(sel);
@@ -959,7 +976,7 @@
 				this._alterCheckbox(checkbox, true);
 			} else {
 				/* unselect all on current page */
-				if (v) {
+				if (v || this.grid.dataSource.isGroupByApplied()) {
 					this._deselectAllVirtualRows(sel);
 				} else {
 					this._deselectAllRows(sel);
@@ -1205,7 +1222,7 @@
 				}
 			}
 		},
-		_getRowSelectorCellMarkup: function (template, selected, dataRow) {
+		_getRowSelectorCellMarkup: function (selected) {
 			var markup = "";
 			markup += "<th role=\"rowheader\" tabindex=\"" +
 				this.grid.options.tabIndex + "\" class=\"" +
@@ -1213,12 +1230,9 @@
 			if (selected) {
 				markup += " " + this.css.rowSelectorSelected;
 			}
-			if (template) {
-				markup += " " + this._sTmpl;
-			}
 			markup += "\"><span class=\"ui-icon ui-icon-triangle-1-e\" style=\"margin-left: -5px\"></span>";
 			if (this.options.enableRowNumbering) {
-				markup += template === true ? this._nTmpl : this._getCurrentNumber(null, dataRow);
+				markup += this._getCurrentNumber();
 			}
 			if (this.options.enableCheckBoxes) {
 				markup += this._getCheckBox(false, selected);
@@ -1239,22 +1253,10 @@
 			markup += "</span></span>";
 			return markup;
 		},
-		_getCurrentNumber: function (id, dataRow) {
-			var seed, ind;
-			if (this._gbRowIndexes && dataRow && this.grid.dataSource.isGroupByApplied()) {
-				ind = this._gbRowIndexes[ dataRow[ this.grid.options.primaryKey || "ig_pk" ] ];
-			} else {
-				if (id !== undefined && id !== null) {
-					seed = id;
-				} else {
-					seed = ++this._cIdx;
-				}
-				ind = seed + this.options.rowNumberingSeed + this._getStartingIndexForPage();
-			}
-			return "<span class=\"ui-iggrid-rowselector-row-number\">" + ind + "</span>";
-		},
-		_getStartingIndexForPage: function () {
-			return (this.grid.dataSource.pageIndex() * this.grid.dataSource.pageSize());
+		_getCurrentNumber: function () {
+			return "<span class=\"ui-iggrid-rowselector-row-number\">" +
+				(++this._cIdx + this.options.rowNumberingSeed) +
+				"</span>";
 		},
 		_selectAllRows: function (selection) {
 			var checkboxes = this._allCheckboxes(), i, range = [], row, rowId;
@@ -1359,7 +1361,7 @@
 					fr = 0;
 					lr = dv.length - 1;
 				}
-				rangeStats = selection._getRecordRange(fr, lr);
+				rangeStats = selection._getRecordRange(fr, lr, dv);
 				this._suspendHeader = true;
 				this.grid._selection.rangeDeselect(rangeStats.range, false, false);
 				this._suspendHeader = false;
@@ -1372,7 +1374,8 @@
 						.find("tbody > tr:not([data-grouprow='true'],[data-summaryrow='true']):first"),
 				rowId = row.attr("data-id");
 			rowId = rowId !== null && rowId !== undefined ?
-				this.grid._fixPKValue(rowId) : this._getStartingIndexForPage();
+				this.grid._fixPKValue(rowId) :
+				(this.grid.dataSource.pageIndex() * this.grid.dataSource.pageSize());
 			return this.grid._selection.isSelected(rowId, this.grid);
 		},
 		_rowHasSelection: function (data) {
@@ -1655,36 +1658,6 @@
 			}
 			this._checkBoxesShown = trans;
 		},
-		/* M.H. 28 Nov 2016 Fix for bug 229215: When virtualization, groupBy and row selectors are enabled the row selectors numbering is incorrect */
-		_groupByDataGenerated: function () {
-			var i, d = this.grid.dataSource.groupByData(), dLen = d.length, rowId, ind = 0;
-			this._gbRowIndexes = {};
-			for (i = 0; i < dLen; i++) {
-				if (!d[ i ].__gbRecord) {
-					rowId = d[ i ][ this.grid.options.primaryKey || "ig_pk" ];
-					if (rowId === undefined) {
-						this._gbRowIndexes = null;
-						break;
-					}
-					this._gbRowIndexes[ rowId ] = ++ind;
-				}
-			}
-		},
-		_resetIndexing: function () {
-			this._cIdx = 0;
-		},
-		_groupedColumnsChanging: function () {
-			this._gbRowIndexes = null;
-			/* internal event of GroupBy
-			handle index reset events*/
-			this._resetIndexing();
-		},
-		_virtRowCountDetermining: function () {
-			this._cachedCIdx = this._cIdx;
-		},
-		_virtRowCountDetermined: function () {
-			this._cIdx = this._cachedCIdx;
-		},
 		_cleanInterface: function (isRebind) {
 			var header, footer, cols, rsCells, w;
 			/* the function cleans all or some of the row selectors interface depending on context */
@@ -1909,9 +1882,6 @@
 					);
 				}
 			};
-			/* M.H. 28 Nov 2016 Fix for bug 229215: When virtualization, groupBy and row selectors are enabled the row selectors numbering is incorrect */
-			this.grid.dataSource.settings.groupby.dataGeneratedCallback =
-				$.proxy(this._groupByDataGenerated, this);
 			this._checkForSelection();
 			if (this._checkForColumnVirtualization()) {
 			    throw new Error(this._getLocaleValue("columnVirtualizationEnabled"));

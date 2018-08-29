@@ -1218,6 +1218,44 @@
 				grid.igGrid("destroy").remove();
 			});
 
+			//bug #253773
+			test("Test if rows may be selected through the header checkbox while collapsed by grouping", 4, function () {
+				var grid = $("<table></table>").attr("id", "grid_gb_rs").appendTo(".mainContainer"), row, cbox;
+				grid.igGrid({
+					autoGenerateColumns: false,
+					width: "800px",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "15%" },
+						{ headerText: "Product Name", key: "Name", dataType: "string", width: "40%" }
+					],
+					primaryKey: "ProductID",
+					dataSource: [
+						{ "ProductID": 1, "Name": "Adjustable Race" },
+						{ "ProductID": 2, "Name": "Adjustable Race" },
+						{ "ProductID": 3, "Name": "BB Ball Bearing" },
+						{ "ProductID": 4, "Name": "BB Ball Bearing" }
+					],
+					features: [
+						{ name: "RowSelectors",	enableCheckBoxes: true },
+						{ name: "Selection", multipleSelection: true },
+						{ name: "GroupBy", initialExpand: false, columnSettings: [{ columnKey: "Name", isGroupBy: true }] }
+					]
+				});
+				grid.data("igGridRowSelectors")._handleHeaderCheck(grid.find("[name='hchk']"));
+				grid.igGridGroupBy("expand", "Name:-682429656");
+				row = grid.igGrid("rowById", 1);
+				cbox = row.find("[name='chk']");
+				equal(cbox.attr("data-chk"), "on", "Checkbox should be checked after header check.");
+				ok(row.children("td").last().hasClass("ui-iggrid-selectedcell"), "Row is selected after hchk click.");
+				cbox.trigger("click");
+				grid.igGridGroupBy("expand", "Name:-1982478739");
+				row = grid.igGrid("rowById", 3);
+				cbox = row.find("[name='chk']");
+				equal(cbox.attr("data-chk"), "on", "Checkbox should be checked after header check.");
+				ok(row.children("td").last().hasClass("ui-iggrid-selectedcell"), "Row is selected after hchk click.");
+				grid.igGrid("destroy").remove();
+			});
+
 			function checkClass(cont, classToCheck) {
 				ok(cont.hasClass(classToCheck), 'The control with id: ' + cont[0].id + ' does not contain the class: ' + classToCheck);
 			}

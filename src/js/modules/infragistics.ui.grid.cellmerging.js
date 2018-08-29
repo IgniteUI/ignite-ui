@@ -385,13 +385,14 @@
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
 		_setOption: function (opt) {
+			if (opt === "mergeType") {
+				throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", opt));
+			}
+			$.Widget.prototype._setOption.apply(this, arguments);
 			switch (opt) {
-				case "mergeType":
-					throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", opt));
 				case "mergeOn":
 				case "mergeStrategy":
 				case "columnSettings":
-					$.Widget.prototype._setOption.apply(this, arguments);
 					this._unmergeColumns();
 					this._initColumnSettings();
 					this._createModel();
@@ -399,9 +400,7 @@
 					break;
 				case "mergeRows":
 					this._createRowMergeModel();
-					break;
-				case "rowMergeStrategy":
-					$.Widget.prototype._setOption.apply(this, arguments);
+					this.grid.dataBind();
 					break;
 			}
 		},
@@ -720,9 +719,14 @@
 			);
 		},
 		_addDummyGroupElements: function (dv, elements) {
-			var i;
-			for (i = 0; i < dv.length; i++) {
-				if (dv[ i ].__gbRecord) {
+			var i,
+				startIndex = this.grid._startRowIndex || 0,
+				endIndex = startIndex + this.grid._virtualRowCount || dv.length,
+				visibleDv = dv.slice(startIndex, endIndex);
+
+			// When there is virtualization _startRowIndex and _virtualRowCount will be populated, otherwise use all data
+			for (i = 0; i < visibleDv.length; i++) {
+				if (visibleDv[ i ].__gbRecord || visibleDv[ i ].__gbSummaryRecord) {
 					elements.splice(i, 0, $());
 				}
 			}

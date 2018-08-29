@@ -788,6 +788,8 @@
 								renderFilterButton: true,
 								caseSensitive: false,
 								filterDropDownAnimations: "none",
+								showNullConditions : true,
+								showEmptyConditions : true,
 							}
 						],
 					dataSource: namedTimeData
@@ -947,7 +949,7 @@
 			// check if a date column type renders an igDatePicker in the editor area
 			test(testId_12, function () {
 				var tr = $('#grid2').find('.ui-iggrid-filterrow');
-				equal(tr.children().last().find('.ui-igedit-buttonimage').length === 1, true, "the last column's filter editor must have drop-down button");
+				equal(tr.children().last().find('.ui-igedit-buttonimage').length === 2, true, "the last column's filter editor must have drop-down button");
 				equal(tr.children().last().find('.ui-igedit-dropdown-button').attr('title'), "Show calendar", "the last column's filter editor must be of type igDatePicker");
 			});
 
@@ -1641,8 +1643,8 @@
 			});
 			test(testId_37, function () {
 				var tr = $('#grid15').find('.ui-iggrid-filterrow');
-				equal(tr.children().last().find('.ui-igedit-spinlowerimage').length === 1, true, "the last column's filter editor must have spin lower button");
-				equal(tr.children().last().find('.ui-igedit-spinupperimage').length === 1, true, "the last column's filter editor must have spin upper button");
+				//equal(tr.children().last().find('.ui-igedit-spinlowerimage').length === 1, true, "the last column's filter editor must have spin lower button");
+				//equal(tr.children().last().find('.ui-igedit-spinupperimage').length === 1, true, "the last column's filter editor must have spin upper button");
 				equal(tr.children().last().find('input').attr('aria-label'), "Time Picker", "the last column's filter editor must be of type igTimePicker");
 			});
 			test(testId_38, function () {
@@ -1657,7 +1659,7 @@
 				stop();
 				setTimeout(function () {
 					start();
-					equal($("#grid15_dd_DateAdded > ul").children().length, 7, "Filter drop down should have all items");
+					equal($("#grid15_dd_DateAdded > ul").children().length, 11, "Filter drop down should have all items");
 					stop();
 					setTimeout(function () {
 						start();
@@ -1699,6 +1701,18 @@
 				// atBefore
 				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", expr: "12:01 AM", cond: "atBefore" }]));
 				equal($("#grid15").igGrid("rows").length, 2, "Uisng 'atBefore' filter the grid should have 2 rows filtered");
+				//null
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", cond: "null" }]));
+				equal($("#grid15").igGrid("rows").length, 0, "Uisng 'null' filter the grid should have 0 rows filtered");
+				//not null
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", cond: "notNull" }]));
+				equal($("#grid15").igGrid("rows").length, 10, "Uisng 'notNull' filter the grid should have 10 rows filtered");
+				//empty
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", cond: "empty" }]));
+				equal($("#grid15").igGrid("rows").length, 0, "Uisng 'empty' filter the grid should have 0 rows filtered");
+				//not empty
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", cond: "notEmpty" }]));
+				equal($("#grid15").igGrid("rows").length, 10, "Uisng 'not Empty' filter the grid should have 10 rows filtered");
 
 				// test error
 				var errors = 0;
@@ -2113,6 +2127,68 @@
 				grid.igGrid("destroy");
 				grid.remove();
 			});
+			//bug 251181: Clear button for the filtering editors shows for editors that don't require input.
+			test("Test whether 'clear' button is rendered for filtering editors that don`t require input", function(){
+				$("#testbed").append("<table id='grid_clear_button'></table>");
+				$("#grid_clear_button").igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date" },
+						{ headerText: "Is Even", key: "IsEven", width: "100px", dataType: "bool" }
+					],
+					renderCheckboxes: true,
+					features: [
+					{
+						name: "Filtering",
+						mode: "simple",
+						columnSettings: [
+							{
+								columnKey: "UnitPrice",
+								customConditions: {
+									Over100: {
+										labelText: 'Over 100',
+										expressionText: 'Over 100',
+										requireExpr: false,
+										filterFunc: function (value, expression, dataType, ignoreCase, preciseDateFormat) {
+											return value > 100;
+										}
+									}
+								},
+								defaultExpressions: [
+									{ cond: "Over100" }
+								]
+							},
+							{
+								columnKey: "IsEven",
+								defaultExpressions: [
+								{ cond: "true" }
+								]
+							},
+							{
+								columnKey: "ProductDescription",
+								defaultExpressions: [
+								{ expr: "B", cond: "startsWith" }
+								]
+							}
+						]
+					}
+					],
+					dataSource: namedDataBig
+				});
+				//Unit Price has custom filter with requireExpr:false - not supposed ot have 'clear' button
+						var unitPriceClearButton = $("#grid_clear_button").find(".ui-iggrid-filterrow").find("div.ui-igedit-cleararea")[3];
+						ok(!$(unitPriceClearButton).is(":visible"), "Clear button is not visible");
+				//isEven is boolean - not supposed to have 'clear' button
+						var isEvenClearButton = $("#grid_clear_button").find(".ui-iggrid-filterrow").find("div.ui-igedit-cleararea")[4];
+						ok(!$(isEvenClearButton).is(":visible"), "Clear button is not visible");
+						
+				$("#grid_clear_button").igGrid("destroy");
+				$("#grid_clear_button").remove();
+			})
 			// bug 211185: Filtering editor is initially enabled for custom condition with requireExpr: false
 			test("Test setting conditions with requireExpr:false as defaultExpressions", function () {
 				$("#gridContainer").append("<table id='defaultExprGrid'></table>");
@@ -2127,7 +2203,7 @@
 						{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date" },
 						{ headerText: "Is Even", key: "IsEven", width: "100px", dataType: "bool" }
 					],
-					renderCheckboxes: true,
+					//renderCheckboxes: true,
 					features: [
 					{
 						name: "Filtering",

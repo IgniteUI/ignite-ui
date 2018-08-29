@@ -9,7 +9,7 @@
 	<link type="text/css" href="../../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
-	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
 
@@ -735,13 +735,13 @@
 			// start child adding on expanded row from root level
 			updating._startAddChildFor(0, true);
 			editRow = updating.element.find('tr[data-child-row]')
-			ok(editRow.prev().data('id') === 0, "The edit row is not rendered in the correct place!");
+			equal(editRow.prev().data('id'), 7, "The edit row is not rendered in the correct place!");
 			updating.endEdit(true);
 
 			// start child adding on expanded row from child level
 			updating._startAddChildFor(6, true);
 			editRow = updating.element.find('tr[data-child-row]')
-			ok(editRow.prev().data('id') === 6, "The edit row is not rendered in the correct place!");
+			equal(editRow.prev().data('id'), 14, "The edit row is not rendered in the correct place!");
 			updating.endEdit(true);
 
 			// start child adding on collapsed row from root level
@@ -751,7 +751,7 @@
 			});
 			updating._startAddChildFor(0, true);
 			editRow = updating.element.find('tr[data-child-row]')
-			ok(editRow.prev().data('id') === 0, "The edit row is not rendered in the correct place!");
+			equal(editRow.prev().data('id'), 15, "The edit row is not rendered in the correct place!");
 			updating.endEdit(true);
 
 			// start child adding on collapsed row from root level
@@ -761,7 +761,7 @@
 			});
 			updating._startAddChildFor(6, true);
 			editRow = updating.element.find('tr[data-child-row]')
-			ok(editRow.prev().data('id') === 6, "The edit row is not rendered in the correct place!");
+			equal(editRow.prev().data('id'), 16, "The edit row is not rendered in the correct place!");
 			updating.endEdit(true);
 		});
 
@@ -908,7 +908,7 @@
 			grid = $(id)
 			grid.igTreeGridUpdating('startAddChildFor', 0);
 			editRow = updating.element.find('tr[data-child-row]')
-			ok(editRow.prev().data('id') === 0, "The edit row is not rendered in the correct place!");
+			equal(editRow.prev().data('id'), 7, "The edit row is not rendered in the correct place!");
 		});
 		testId_20 = "test 20:Test addChild method.";
 		test(testId_20, function () {
@@ -1307,7 +1307,7 @@
 			// start child adding on expanded row from root level
 			updating._startAddChildFor(0, true);
 			editRow = updating.element.find('tr[data-child-row]')
-			ok(editRow.prev().data('id') === 0, "The edit row is not rendered in the correct place!");
+			equal(editRow.prev().data('id'), 7, "The edit row is not rendered in the correct place!");
 			updating.endEdit(true);
 			$tr = $("#treegrid").find(">tbody>tr:last");
 			ok($tr.attr("aria-level") === "1" &&

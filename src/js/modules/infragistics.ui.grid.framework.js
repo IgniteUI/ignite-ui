@@ -5801,11 +5801,16 @@
 
 			/* In case we have fixed container align the horizontal scrollbar */
 			if (this.fixedBodyContainer().length) {
-				if ($(".igscroll-hcontainer", this.container()).length > 0) {
+				if ($(".igscroll-hcontainer", this.container()).length > 0 && this.fixingDirection() === "left") {
 					$(".igscroll-hcontainer", this.container()).css("left", this.fixedBodyContainer().width());
+				} else if ($(".igscroll-hcontainer", this.container()).length > 0 && this.fixingDirection() === "right")
+				{
+					$(".igscroll-hcontainer", this.container()).css("right", this.fixedBodyContainer().width());
 				}
-				if ($(".igscroll-hnative-outer", this.container()).length > 0) {
+				if ($(".igscroll-hnative-outer", this.container()).length > 0 && this.fixingDirection() === "left") {
 					$(".igscroll-hnative-outer", this.container()).css("left", this.fixedBodyContainer().width());
+				} else if ($(".igscroll-hnative-outer", this.container()).length > 0 && this.fixingDirection() === "right") {
+					$(".igscroll-hnative-outer", this.container()).css("right", this.fixedBodyContainer().width());
 				}
 			}
 		},

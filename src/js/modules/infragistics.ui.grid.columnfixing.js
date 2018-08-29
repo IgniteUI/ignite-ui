@@ -713,18 +713,35 @@
 			}
 			if ($(".igscroll-hnative-outer", this.grid.container()).length) {
 				if (this.grid.fixedBodyContainer().length) {
-					$(".igscroll-hnative-outer", this.grid.container())
-						.css("left", this.grid.fixedBodyContainer().width());
+					if (this.grid.fixingDirection() === "left") {
+						$(".igscroll-hnative-outer", this.grid.container()).css("left", this.grid.fixedBodyContainer().width());
+					}
+					else if (this.grid.fixingDirection() === "right") {
+						$(".igscroll-hnative-outer", this.grid.container()).css("right", this.grid.fixedBodyContainer().width());
+					}
 				} else {
-					$(".igscroll-hnative-outer", this.grid.container()).css("left", "");
+					if (this.grid.fixingDirection() === "left") {
+						$(".igscroll-hnative-outer", this.grid.container()).css("left", "");
+					}
+					else if (this.grid.fixingDirection() === "right") {
+						$(".igscroll-hnative-outer", this.grid.container()).css("right", "");
+					}
 				}
-			} else if ($(".igscroll-hcontainer", this.grid.container()).length &&
-				!this.grid._vdisplaycontainer().length) {
+			} else if ($(".igscroll-hcontainer", this.grid.container()).length && !this.grid._vdisplaycontainer().length) {
 				if (this.grid.fixedBodyContainer().length) {
-					$(".igscroll-hcontainer", this.grid.container())
-					.css("left", this.grid.fixedBodyContainer().width());
+					if (this.grid.fixingDirection("left")) {
+						$(".igscroll-hcontainer", this.grid.container()).css("left", this.grid.fixedBodyContainer().width());
+					}
+					else if (this.grid.fixingDirection("right")) {
+						$(".igscroll-hcontainer", this.grid.container()).css("right", this.grid.fixedBodyContainer().width());
+					}
 				} else {
-					$(".igscroll-hcontainer", this.grid.container()).css("left", "");
+					if (this.grid.fixingDirection("left")) {
+						$(".igscroll-hcontainer", this.grid.container()).css("left", "");
+					}
+					else if (this.grid.fixingDirection("right")) {
+						$(".igscroll-hcontainer", this.grid.container()).css("right", "");
+					}
 				}
 			}
 			return res;
@@ -1676,10 +1693,15 @@
 					}
 
 					/* Updating igScroll's scrollbar in non virtualization scenarios */
-					if ($(".igscroll-hnative-outer", grid.container()).length) {
+					if ($(".igscroll-hnative-outer", grid.container()).length && grid.fixingDirection() === "left") {
 						$(".igscroll-hnative-outer", grid.container()).css("left", fixedContainer.width());
-					} else if ($(".igscroll-hcontainer", grid.container()).length) {
+					} else if ($(".igscroll-hcontainer", grid.container()).length && grid.fixingDirection() === "left") {
 						$(".igscroll-hcontainer", grid.container()).css("left", fixedContainer.width());
+					}
+					if ($(".igscroll-hnative-outer", grid.container()).length && grid.fixingDirection() === "right") {
+						$(".igscroll-hnative-outer", grid.container()).css("right", fixedContainer.width());
+					} else if ($(".igscroll-hcontainer", grid.container()).length && grid.fixingDirection() === "right") {
+						$(".igscroll-hcontainer", grid.container()).css("right", fixedContainer.width());
 					}
 				}
 			} else {

@@ -103,12 +103,13 @@
 			/* when rowSelectorNumberingMode  === "hierarchical" */
 			/* used for current indexes of each data level */
 			this._cIndexes = {};
+			this._indexCache = {};
 			/* save current path when rowSelectorNumberingMode  === "hierarchical" */
 			this._path = "";
 			/* flag to show that the path is build on expanding rows */
 			this._pathBuild = false;
 			/* associative array pKey: rowSelectorNumber when rowSelectorNumberingMode  === "hierarchical" */
-			this._includedParentRecordNumbers = {};
+			this._nCache = {};
 			/* associative array pKey: rowSelectorNumber when rowSelectorNumberingMode  === "sequential" */
 			this._recordNumbers = {};
 			/* associative array for the checkbox states of the rows {pKey: 0|1} 0 - partially checked, 1 - fully checked */
@@ -132,24 +133,20 @@
 			*/
 			this._superApply(arguments);
 		},
-		_recordsRendering: function() {
+		_recordsRendering: function () {
 			$.ui.igGridRowSelectors.prototype._recordsRendering.apply(this, arguments);
-			if (this.options.rowSelectorNumberingMode  === "sequential") {
+			if (this.options.rowSelectorNumberingMode === "sequential") {
 				if (this._cIdx === this.options.rowNumberingSeed) {
 					this._numberRecords(this.grid.dataSource.data());
 				}
 				return;
 			}
 			/* only for rowSelectorNumberingMode  === "hierarchical" */
-			if (!this.grid._rerenderGridRowsOnToggle()) {
-				this._cIndexes = {};
-				this._pathBuild = false;
-			} else {
-				/* number them only if they are not numbered before */
-				if ($.isEmptyObject(this._includedParentRecordNumbers)) {
-					this._numberRecordsWithParents(this.grid.dataSource.data(), "");
-				}
-			}
+			/*if (!this.grid._rerenderGridRowsOnToggle()) { */
+			this._cIndexes = {};
+			this._pathBuild = false;
+			this._nCache = {};
+			this._numberRecordsWithParents(this.grid.dataSource.data(), "");
 		},
 		_rsExpandCollapseRow: function (row, expand) {
 			if (expand) {
@@ -171,9 +168,9 @@
 			childrenLength = directParent[ this.grid.options.childDataKey ] ?
 				directParent[ this.grid.options.childDataKey ].length : 1;
 
-			if (!$.isEmptyObject(this._includedParentRecordNumbers)) {
-				rsNumber = this._includedParentRecordNumbers[ directParentId ] + "." + childrenLength;
-				this._includedParentRecordNumbers[ row.data("id") ] = rsNumber;
+			if (!$.isEmptyObject(this._nCache)) {
+				rsNumber = this._nCache[ directParentId ] + "." + childrenLength;
+				this._nCache[ row.data("id") ] = rsNumber;
 			} else if (this.element.find("[data-id='" + directParentId + "']").length !== 0) {
 				rsNumber = this.element.find("[data-id='" + directParentId + "']")
 					.find("span.ui-iggrid-rowselector-row-number").html();
@@ -181,32 +178,16 @@
 			}
 			row.find("span.ui-iggrid-rowselector-row-number").html(rsNumber);
 		},
-		_rowAdded: function (row) {
-			var parents, directParent, t, lt;
-			/* M.H. 19 May 2017 Fix for bug 237420: When trying to add a row In TreeGrid and Paging is enabled JavaScript error is thrown */
-			if (!row || $.type(row) === "string") {
+		_childRowRendering: function (args) {
+			if (this.options.rowSelectorNumberingMode === "sequential") {
 				return;
 			}
-			if (this.options.rowSelectorNumberingMode  === "sequential") {
-				this._reapplyNumbering({ row: row });
-			} else {
-				parents = this.grid.dataSource.getParentRowsForRow(row.data("id"));
-				if (parents.length > 1) {
-					// make sure that a child is being added
-					directParent = parents[ parents.length - 2 ].row;
-					this._applyNumberToNewChild(directParent, row);
-				} else if (this.grid.options.autoCommit === false) {
-					t = this.grid.allTransactions();
-					lt = t[ t.length - 1 ];
-					if (lt.type === "insertnode") {
-						//only for inserting children
-						parents = this.grid.dataSource.getParentRowsForRow(lt.parentRowId);
-						directParent = parents[ parents.length - 1 ].row;
-						this._applyNumberToNewChild(directParent, row);
-					}
-				}
-				this._numberRecordsWithParents(this.grid.dataSource.data(), "");
-			}
+			this._getCurrentNumberForNewChild(
+				args.parentId,
+				args.id
+			);
+			/* update children count */
+			this._nCache[ args.parentId ].children++;
 		},
 		_redirectFunctions: function () {
 			if (this._functionsRedirected === false) {
@@ -271,7 +252,7 @@
 			this._alterCheckbox(this._headerCheckbox(), check);
 		},
 		_rowExpanded: function (ui) {
-			if (this.options.rowSelectorNumberingMode  === "sequential") {
+			if (this.options.rowSelectorNumberingMode === "sequential") {
 				this._reapplyNumbering(ui);
 			}
 			if (this.options.enableCheckBoxes === true && this._ms) {
@@ -287,31 +268,13 @@
 				this._updateHeader();
 			} */
 		},
-		_buildPath: function (rowData) {
-			var dataLevel = this.grid.options.dataSourceSettings.dataLevelKey,
-				dbDepth = rowData[ dataLevel ],
-				startingIndex;
-			if (!this._pathBuild) {
-				this._path = "";
-				while (dbDepth > 0) {
-					startingIndex = dbDepth === 1 && !this.grid._rerenderGridRowsOnToggle() ?
-						this._getStartingIndexForPage() :
-						0;
-					this._path = this._cIndexes[ dbDepth - 1 ] +
-						this.options.rowNumberingSeed +
-						startingIndex +
-						"." +
-						this._path;
-					dbDepth--;
-				}
-			}
-		},
 		_getCurrentNumber: function (rowData) {
-			var pKey = this.grid.options.primaryKey,
-				dataLevel = this.grid.options.dataSourceSettings.dataLevelKey,
-				expanded = this.grid.options.dataSourceSettings.expandedKey,
-				seed, startingIndex;
-			if (this.options.rowSelectorNumberingMode  === "sequential" &&
+			var pKey = this.grid.options.primaryKey, path;
+			/*childDataKey = this.grid.options.childDataKey,
+			dataLevel = this.grid.options.dataSourceSettings.dataLevelKey,
+			expanded = this.grid.options.dataSourceSettings.expandedKey,
+			seed , startingIndex,*/
+			if (this.options.rowSelectorNumberingMode === "sequential" &&
 				!$.isEmptyObject(this._recordNumbers)) {
 				return "<span class='ui-iggrid-rowselector-row-number'>" +
 					/* When expanding and value is not calculated yet undefined value
@@ -320,29 +283,46 @@
 					"</span>";
 			}
 			/* if object is not empty use their indexes */
-			if (!$.isEmptyObject(this._includedParentRecordNumbers)) {
+			if (!$.isEmptyObject(this._nCache)) {
+				if (rowData.hasOwnProperty("__fr")) {
+					path = this._getCurrentNumberForNewChild(rowData.__fr);
+				} else if (this._nCache[ rowData[ pKey ] ]) {
+					path = this._nCache[ rowData[ pKey ] ].path || "";
+				} else {
+					this._nCache[ rowData[ pKey ] ] = {
+						children: 0,
+						path: String(this._getNextNumberForParent())
+					};
+					path = this._nCache[ rowData[ pKey ] ].path;
+				}
 				return "<span class='ui-iggrid-rowselector-row-number'>" +
-					(this._includedParentRecordNumbers[ rowData[ pKey ] ] || "") +
+					path +
 					"</span>";
 			}
-			if (!this._cIndexes[ rowData[ dataLevel ] ]) {
-				this._cIndexes[ rowData[ dataLevel ] ] = 0;
-			}
-			if (rowData[ expanded ]) {
-				this._cIndexes[ rowData[ dataLevel ] + 1 ] = 0;
-			}
-			seed = ++this._cIndexes[ rowData[ dataLevel ] ];
-			startingIndex = this.grid._rerenderGridRowsOnToggle() ?
-				0 :
-				this._getStartingIndexForPage();
-			this._buildPath(rowData);
-			return "<span class='ui-iggrid-rowselector-row-number'>" +
-				(this._path === "" ?
-				seed + this.options.rowNumberingSeed + startingIndex :
-				this._path + seed) +
-				"</span>";
+			return this._super(rowData);
 		},
-		_getRowSelectorCellMarkup: function (template, selected, rowData) {
+		_getCurrentNumberForNewChild: function (parentId, rowId) {
+			var childIdx = this._nCache[ parentId ].path +
+				"." +
+				(this._nCache[ parentId ].children + 1);
+			if (rowId !== undefined) {
+				this._nCache[ rowId ] = {
+					path: childIdx,
+					children: 0
+				};
+			}
+			return childIdx;
+		},
+		_getNextNumberForParent: function () {
+			var i, pt = this.grid.dataSource.pendingTransactions(), count = 0;
+			for (i = 0; i < pt.length; i++) {
+				if (pt[ i ].type === "newrow") {
+					count++;
+				}
+			}
+			return this.grid.dataSource.data().length + count;
+		},
+		_getRowSelectorCellMarkup: function (selected, rowData) {
 			if (!rowData) {
 				return "";
 			}
@@ -362,12 +342,9 @@
 				markup += " " + this.css.rowSelectorChecked;
 			}
 
-			if (template) {
-				markup += " " + this._sTmpl;
-			}
 			markup += "'><span class='ui-icon ui-icon-triangle-1-e' style='margin-left: -5px'></span>";
 			if (o.enableRowNumbering) {
-				markup += template === true ? this._nTmpl : this._getCurrentNumber(rowData);
+				markup += this._getCurrentNumber(rowData);
 			}
 			if (o.enableCheckBoxes) {
 				/* in tri state we could have selected and not checked rows */
@@ -404,19 +381,18 @@
 			var pKey = this.grid.options.primaryKey,
 				childDataKey = this.grid.options.childDataKey,
 				counter = 1, cPath,
-				rs = this, dataLen, i, dataRow;
+				dataLen, i, dataRow;
 			if ($.type(data) === "array") {
 				dataLen = data.length;
 				for (i = 0; i < dataLen; i++, counter++) {
 					dataRow = data[ i ];
 					cPath = (currentPath === "" ? "" : (currentPath + ".")) + counter.toString();
-					if (rs._includedParentRecordNumbers === undefined ||
-						rs._includedParentRecordNumbers === null) {
-						rs._includedParentRecordNumbers = {};
-					}
-					rs._includedParentRecordNumbers[ dataRow[ pKey ] ] = cPath;
+					this._nCache[ dataRow[ pKey ] ] = {
+						path: cPath,
+						children: dataRow[ childDataKey ] ? (dataRow[ childDataKey ].length || 0) : 0
+					};
 					if (dataRow[ childDataKey ] !== undefined && dataRow[ childDataKey ] !== null) {
-						rs._numberRecordsWithParents(dataRow[ childDataKey ], cPath);
+						this._numberRecordsWithParents(dataRow[ childDataKey ], cPath);
 					}
 				}
 			}
