@@ -14,15 +14,15 @@
     </Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Excel-style Filtering</Title>
+    <Title>Excel スタイル フィルタリング</Title>
     <ShortDescription>
       <![CDATA[
-      This sample demonstrates how to use EditorProviderCombo to customize the filtering fields. 
+      このサンプルでは、EditorProviderCombo を使用してフィルタリング フィールドをカスタマイズする方法を紹介します。
       ]]>
     </ShortDescription>
     <Description>
       <![CDATA[
-      EditorProviderCombo is used in the Category column input field to enable filtering using combo with multiple selection and checkboxes enabled.
+      EditorProviderCombo を Category 列の入力フィールドで使用し、複数選択やチェックボックスを有効にしたコンボを使用してフィルタリングします。
       ]]>
     </Description>
   </LocalizedContent>
