@@ -3361,6 +3361,51 @@
 				btn1.blur();
 				btn2.mousedown();
 			});
+
+		    // bug 256877
+			test("Test that no errors are thrown if initial fixing is enabled and some columns in the grid don't have filtering enabled - allowFiltering is false. ", 1, function () {
+			    var grid = $("<table></table>").attr("id", "grid_256877").appendTo($("#testbed"));
+			    var errorCount = 0;
+			    var errMessage;
+			    try {
+			        grid.igGrid({
+			            columns: [
+                            { headerText: "Product ID", key: "ProductID", dataType: "number", width: 100 },
+                            { headerText: "Product Date", key: "Date", dataType: "date", width: 100 },
+                            { headerText: "Report Date", key: "ReportDate", dataType: "date", width: 100 }
+			            ],
+			            width: "500px",
+			            dataSource: [
+                            { "ProductID": 1, "Date": "2012-04-23T18:25:43.511Z", "ReportDate": "2012-04-23T18:25:43.511Z" }
+			            ],
+			            features: [
+                            {
+                                name: "Filtering",
+                                columnSettings: [
+                                {
+                                    columnKey: "ProductID",
+                                    allowFiltering: false
+                                }
+                                ]
+                            }, {
+                                name: "ColumnFixing",
+                                columnSettings: [
+                                     {
+                                         columnKey: "Date",
+                                         isFixed: true
+                                     }
+                                ]
+                            }
+			            ]
+			        });
+			    } catch (e) {
+			        errorCount++;
+			        errMessage = e.message;
+			    }
+
+			    equal(errorCount, 0, "Error was thrown:" + errMessage);
+			    grid.igGrid("destroy").remove();
+			});
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>
