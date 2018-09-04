@@ -22,7 +22,7 @@
     </ShortDescription>
     <Description>
       <![CDATA[
-      EditorProviderCombo を Category 列の入力フィールドで使用し、複数選択やチェックボックスを有効にしたコンボを使用してフィルタリングします。
+      EditorProviderCombo をカテゴリ列の入力フィールドで使用し、複数選択やチェックボックスを有効にしたコンボを使用してフィルタリングします。
       ]]>
     </Description>
   </LocalizedContent>
