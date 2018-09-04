@@ -1204,7 +1204,7 @@
 			//Bug 187899
 			test(testId_24, function () {
 				$("#grid7_headers span.ui-iggrid-filterbutton:eq(4)").trigger("click");
-				ok($("#grid7_container_dialog").find("input:eq(3)").data("provider").options.dateInputFormat == "yyyy/MM/dd", "The date format of advanced filtering dialog should be 'yyyy/MM/dd'");
+				ok($("#grid7_container_dialog").find("tr td:eq(2) input:eq(0)").data("provider").options.dateInputFormat == "yyyy/MM/dd", "The date format of advanced filtering dialog should be 'yyyy/MM/dd'");
 			});
 
 			//Bug 190869 - T.B.
@@ -1329,18 +1329,18 @@
 				waitForEvent($("#grid_244549"), "iggridfilteringfilterdialogopened", function () {
 					//set filtering value to the input filtering editor and filter by this value
 					var dialogEdotorForPrdDescr = $("#grid_244549_container_dialog").find("input:eq(3)").data("igTextEditor"),
-						conditionsDropDown = $("#grid_244549_container_dialog").find("div.ui-iggrid-filterdialogaddconditionlist select:first");
+						conditionsDropDown = $("#grid_244549_container_dialog").find("div.ui-iggrid-filterdialogaddconditionlist input:first");
 					dialogEdotorForPrdDescr.value("Test");
 					$("#grid_244549_container_dialog_footer_buttonok").click();
 					waitForEvent($("#grid_244549"), "iggridfilteringfilterdialogclosed", function () {
 						advFilteringIcon.click();
 						waitForEvent($("#grid_244549"), "iggridfilteringfilterdialogopened", function () {
-							conditionsDropDown.val("any").change();
+							conditionsDropDown.val("ANY").change();
 							$("#grid_244549_container_dialog_footer_buttoncancel").click();
 							waitForEvent($("#grid_244549"), "iggridfilteringfilterdialogclosed", function () {
 								advFilteringIcon.click();
 								waitForEvent($("#grid_244549"), "iggridfilteringfilterdialogopened", function () {
-									equal(conditionsDropDown.val(), "all");
+									equal(conditionsDropDown.val(), "ALL");
 									grid.igGrid("destroy").remove();
 								});
 							});
@@ -1405,14 +1405,13 @@
 				//wait for advanced filtering dialog to open
 				setTimeout(function () {
 					start();
-					var $options = $("#grid11_container_dialog .ui-iggrid-filtertable select").children();
-					equal($options.length, 4, "There are an incorrect number of options.");
-					$options.each(function () {
-						var value = $(this).val();
-						ok(value === "equals" ||
-							value === "startsWith" ||
-							value === "empty" ||
-							value === "contains",
+					var listItems = $("#grid11_container_dialog .ui-iggrid-filtertable input[data-af-cond]").igTextEditor("option", "listItems");
+					equal(listItems.length, 4, "There are an incorrect number of options.");
+					listItems.forEach(function (value) {
+						ok(value === "Equals" ||
+							value === "Starts with" ||
+							value === "Empty" ||
+							value === "Contains",
 							"Unexpected value in condition dropdown");
 					});
 					$('#grid11_container_dialog_footer_buttoncancel').click();
@@ -1429,14 +1428,13 @@
 					//wait for advanced filtering dialog to open
 					setTimeout(function () {
 						start();
-						var $options = $("#grid11_container_dialog .ui-iggrid-filtertable select").children();
-						equal($options.length, 4, "There are an incorrect number of options.");
-						$options.each(function () {
-							var value = $(this).val();
-							ok(value === "greaterThan" ||
-								value === "lessThanOrEqualTo" ||
-								value === "doesNotEqual" ||
-								value === "notEmpty",
+						var listItems = $("#grid11_container_dialog .ui-iggrid-filtertable input[data-af-cond]").igTextEditor("option", "listItems");
+						equal(listItems.length, 4, "There are an incorrect number of options.");
+						listItems.forEach(function (value) {
+							ok(value === "Greater than" ||
+								value === "Less than or equal to" ||
+								value === "Does not equal" ||
+								value === "Not empty",
 								"Unexpected value in condition dropdown - " + value);
 						});
 						$('#grid11_container_dialog_footer_buttoncancel').click();
@@ -2489,7 +2487,7 @@
 							name: 'Filtering',
 							type: "local",
 							mode: "advanced",
-							filterDialogColumnDropDownDefaultWidth: 200
+							filterDialogColumnDropDownDefaultWidth: 150
 						}
 					],
 					dataSource: namedData
@@ -2497,8 +2495,8 @@
 					$("#filterDialog_dropDownDefaultWidth_ProductDescription").find("a").click();
 					setTimeout(function () {
 						start();
-						var filterEditor = $("#filterDialog_dropDownDefaultWidth_container_dialog").find("input.ui-igedit-input").first();
-						equal(filterEditor.parent().parent().outerWidth(), 200, "Width of parent container should be equal to the filterDialogColumnDropDownDefaultWidth option");
+						var filterEditor = $("#filterDialog_dropDownDefaultWidth_container_dialog").find("input.ui-igedit-input[data-af-col]").first();
+						equal(filterEditor.parent().parent().outerWidth(), 150, "Width of parent container should be equal to the filterDialogColumnDropDownDefaultWidth option");
 						equal(filterEditor.outerWidth(), filterEditor.parent().parent().width() - filterEditor.parent().parent().find("div[role='button']").outerWidth(), "Width of the input should be  equal to the total width of the container minus the button.");
 				}, 500);
 			});
@@ -2576,8 +2574,8 @@
 							start();
 							var notifier = $("#grid_popover_message_container_dialog").find(".ui-ignotify");
 
-							equal(notifier.length, 1, "Notifier element should be inside the filter dialog container.");
-							equal(notifier.text(), "Pick a value from the drop-down list", "Warning message should be correct.");
+							equal(notifier.length, 2, "Notifier element should be inside the filter dialog container.");
+							equal(notifier.filter(":visible").text(), "Pick a value from the drop-down list", "Warning message should be correct.");
 						}, 200);
 					}, 200);
 				}, 100);
