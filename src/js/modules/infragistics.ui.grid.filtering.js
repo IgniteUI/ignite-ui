@@ -4474,7 +4474,7 @@
 			this.grid._rearrangeArray(this._editorProviders, start, len, at);
 			for (i = 0; i < this._editorProviders.length; i++) {
 			    /* Add check in case column does not have filtering editor */
-			    if (!(this._editorProviders[ i ] instanceof $.ig.EditorProvider)) {
+			    if ($.type(this._editorProviders[ i ].getEditor) !== "function") {
 			        continue;
 			    }
 				$edtr = $(this._editorProviders[ i ].getEditor().element);
