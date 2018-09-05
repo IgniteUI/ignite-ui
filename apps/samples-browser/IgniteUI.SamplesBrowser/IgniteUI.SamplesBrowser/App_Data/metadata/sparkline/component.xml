@@ -18,6 +18,8 @@
       <LocalizedSampleString Key="Order_History" Value="Order History" />
       <LocalizedSampleString Key="Low" Value="Low" />
       <LocalizedSampleString Key="High" Value="High" />
+      <LocalizedSampleString Key="API_Viewer" Value="API Viewer" />
+      <LocalizedSampleString Key="API_Explorer" Value="API Explorer" />
     </LocalizedSampleStrings>
     <Description>
       The Sparkline control is a data-intense, design-simple graphic that allows end users to spot trends, variations and patterns in data in a clear and compact representation.
@@ -42,6 +44,8 @@
       <LocalizedSampleString Key="Order_History" Value="注文履歴" />
       <LocalizedSampleString Key="Low" Value="安値" />
       <LocalizedSampleString Key="High" Value="高値" />
+      <LocalizedSampleString Key="API_Viewer" Value="API ビューアー" />
+      <LocalizedSampleString Key="API_Explorer" Value="API エクスプローラー" />
     </LocalizedSampleStrings>
     <Description>
       スパークライン チャート コントロールは、データのトレンド、変更、パターンをコンパクトで分かりやすいチャートで表示します。

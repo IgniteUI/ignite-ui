@@ -33,6 +33,7 @@
         <Component>linear-gauge</Component>
       </ControlGroup>
       <ControlGroup ID="4" Class="data-visualizations" LinkUrl="data-visualizations" Status="None">
+        <Component>sparkline</Component>
         <Component>map</Component>
         <Component>zoombar</Component>
       </ControlGroup>
