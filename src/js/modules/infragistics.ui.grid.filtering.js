@@ -6683,8 +6683,8 @@
 						return false;
 					}
 				});
-				this._closeDropDown({ target: this._editors[ colIndex ].element,
-					currentTarget: this._editors[ colIndex ].element });
+				this._closeDropDown({ target: this._editorProviders[ colIndex ].getEditor().element,
+					currentTarget: this._editorProviders[ colIndex ].getEditor().element });
 			}else if (this._cancelNextBlur) {
 				this.grid._rootContainer()
 					.find("#" + this.grid.id() + "_dd_" + colKey + "_button").focus();
