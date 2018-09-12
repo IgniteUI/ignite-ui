@@ -3958,6 +3958,10 @@
 			}
 			/* find all cells marked with a data-skip attribute */
 			ci = i + filterrow.find("[data-skip=true]").length;
+			if (this.options.advancedModeEditorsVisible === true || this.options.mode !== "advanced") {
+				this._renderDropDownElement(this.grid.id() + "_filtering_dd", cols[ 0 ].key);
+			}
+
 			for (i = 0; i < cols.length; i++, ci++) {
 				cond = this._findColumnSetting(cols[ i ].key).condition;
 				this._findColumnSetting(cols[ i ].key).condition =
@@ -4040,10 +4044,6 @@
 				if ((this.options.renderFilterButton === true && !showAdvancedInHeader) ||
 						(showAdvancedInHeader && this._renderFCFor(cols[ i ].key) === false)) {
 					id = this.grid.element.attr("id") + "_dd_" + cols[ i ].key;
-					/* render the dropdown associated with that button */
-					if (this.options.advancedModeEditorsVisible === true || this.options.mode !== "advanced") {
-						this._renderDropDown(cols[ i ].dataType, id, cols[ i ].key);
-					}
 					buttonCss = this.options.mode === "advanced" ?
 									this.css.filterButtonAdvanced :
 									this.css.filterButton;
@@ -4425,7 +4425,9 @@
 				editorCallbacks,
 				colKey,
 				editorOptions,
-				this._getNextTabIndex(),
+
+				//this._getNextTabIndex(),
+				this.grid.options.tabIndex,
 				col.format,
 				$editor,
 				this.options.type === "remote" ? 0 : this.grid._calcOffsetForCol(null, col)
@@ -5396,9 +5398,14 @@
 			this.grid.dataSource.settings.filtering.customConditions = this._dsTransformedCustomConditions;
 		},
 		_renderDropDown: function (type, id, colName) {
-			var ul = this._renderDropDownElement(id, colName), i, item, obj, conds,
-				cs = this.options.columnSettings, cols = this.grid.options.columns,
-				self = this, liHtml = "";
+			var ul, i, item, obj, conds,
+			cs = this.options.columnSettings, cols = this.grid.options.columns,
+			self = this, liHtml = "";
+			if ($("#" + this.grid.id() + "_filtering_dd").length) {
+				ul = $("#" + this.grid.id() + "_filtering_dd").find("ul");
+			} else {
+				ul = this._renderDropDownElement(id, colName);
+			}
 			conds = this._populateConditionsList(colName, this._getColType(colName));
 			if (this.options.filterDropDownItemIcons !== true && conds.length > 0 ) {
 				liHtml += "<li tabindex='" + this.grid.options.tabIndex + "' class='" +
@@ -6681,8 +6688,8 @@
 				ul.append(liHtml);
 		},
 		_checkCloseDropDown: function (evt) {
-			var colKey = $(evt.target).closest("ul").parent()
-			.attr("id").split(this.grid.element[ 0 ].id + "_dd_")[ 1 ], colIndex;
+			var colKey =  $(evt.target).closest("ul").parent().attr("aria-describedby"),
+			colIndex;
 			if (!$(evt.target).closest("ul").data("focussed") && this.options) {
 				$.each(this.options.columnSettings, function (index, col) {
 					if (col.columnKey === colKey) {
@@ -6702,7 +6709,8 @@
 				.appendTo(this.grid._rootContainer())
 				.attr({
 					"id": id,
-					"data-filter-dropdown": true
+					"data-filter-dropdown": true,
+					"aria-describedBy": colName
 				})
 				.addClass(this.css.filterDropDown)
 				.css("overflow", "hidden")
@@ -6748,9 +6756,7 @@
 		},
 		_activateButton: function (event) {
 			var $target = $(event.currentTarget).find("span"),
-				id = $(event.currentTarget).attr("id"),
-				dd = this.grid._rootContainer()
-				.find("#" + id.substring(0, id.lastIndexOf("_button"))).find("ul");
+				 dd = this.grid._rootContainer().find("#" + this.grid.id() + "_filtering_dd");
 			dd.data("focussed", true);
 			if (this._dontApplyStyles) {
 				this._dontApplyStyles = false;
@@ -6764,13 +6770,14 @@
 		},
 		_deactivateButton: function (event) {
 			var target = $(event.target).find("span"), self = this,
-			id = $(event.target).attr("id"), ddId, dd, closeOnBlurTO;
+			id = $(event.target).attr("id"), ddId, dd, closeOnBlurTO, colKey;
 			if (this.options.mode === "advanced" && !this.options.advancedModeEditorsVisible) {
 				target.removeClass(this.css.filterButtonAdvancedActive);
 			} else {
-				ddId = id.substring(0, id.lastIndexOf("_button"));
+				ddId =  this.grid.id() + "_filtering_dd";
 				dd = this.grid._rootContainer()
 				.find("#" + ddId).find("ul");
+				colKey = $(event.target).attr("id").substring(0, id.lastIndexOf("_button"));
 				dd.data("focussed", false);
 				closeOnBlurTO = this._animating && ddId === this._animatingId ?
 					this.options.filterDropDownAnimationDuration : 0;
@@ -6783,7 +6790,7 @@
 		_toggleDropDown: function (event, close, dontFocus) {
 			var $target = $(event.currentTarget),
 				colKey = this.grid.getColumnByTD($target.closest("td")).column.key,
-				id = this.grid.element[ 0 ].id + "_dd_" + colKey, maxZ,
+				id = this.grid.id() + "_filtering_dd", maxZ,
 				dd, left, top, noCancel = true, button = $target, rOffset,
 				block = this.grid._rootContainer().find("#" + this.grid.container().attr("id") + "_block"),
 				dialog = this._getFilterDialog();
@@ -6799,38 +6806,40 @@
 			dialog.css("zIndex", maxZ + 2);
 			/* find the dropdown */
 			dd = this.grid._rootContainer().find("#" + id);
-			if (dd.find("ul > li").length === 0) {
-				/*there are no conditions to show. */
-				return;
-			}
-			/* M.H. 1 Nov 2012 Fix for bug #123537 */
-			dd.css("zIndex", maxZ + 3);
-
-			if (!(!dd.is(":visible") && close === true)) {
-				this._animating = true;
-				this._animatingId = id;
-			}
-
-			if (this._openingAnimation !== true) {
-				this._dontFocus = dontFocus;
-			} else {
-				this._dontFocus = null;
-			}
 			this._isClosing = false;
-			/* trigger dropdown opening / closing */
-			if (dd.is(":visible")) {
+			if (dd.attr("aria-describedby") === colKey && dd.is(":visible")) {
 				/* trigger closing */
 				noCancel = this._trigger(this.events.dropDownClosing, null, {
 					dropDown: dd, owner: this
 				});
 				this._isClosing = true;
+			}
+			dd.attr("aria-describedby", colKey);
+			/* M.H. 1 Nov 2012 Fix for bug #123537 */
+			dd.css("zIndex", maxZ + 3);
+			if (!(!dd.is(":visible") && close === true)) {
+				this._animating = true;
+				this._animatingId = id;
+			}
+			if (this._openingAnimation !== true) {
+				this._dontFocus = dontFocus;
 			} else {
+				this._dontFocus = null;
+			}
+			/* trigger dropdown opening / closing */
 				/* trigger opening */
-				if (!close) {
-					noCancel = this._trigger(this.events.dropDownOpening, null, {
-						dropDown: dd, owner: this
-					});
+				if (!this._isClosing) {
+					$(dd.children()[ 0 ]).empty();
+					this._renderDropDown(this._getColType(colKey), this.grid.id() + "_dd_filtering", colKey);
+					if (!close) {
+						noCancel = this._trigger(this.events.dropDownOpening, null, {
+							dropDown: dd, owner: this
+						});
+					}
 				}
+			if (dd.find("ul > li").length === 0) {
+				/*there are no conditions to show. */
+				return;
 			}
 			if (noCancel) {
 				/* looks like this issue is fixed in FF4, therefore i am not going to */
@@ -6844,7 +6853,7 @@
 				/*left = left + parseInt($('body').css('margin-left'), 10) + parseInt($('body').css('padding-left'), 10); */
 				/*top = top + parseInt($('body').css('margin-top'), 10) + parseInt($('body').css('padding-top'), 10); */
 				/* finally, show the dropdown, if it is hidden, or hide it alternatively */
-				if (dd.offset().left !== left && dd.offset().top !== top) {
+				if (dd.offset().left !== left || dd.offset().top !== top) {
 					rOffset = $.ig.util.getRelativeOffset(dd);
 					left -= rOffset.left;
 					top -= rOffset.top;
@@ -6876,12 +6885,11 @@
 					}
 				} else {
 					if (this.options.filterDropDownAnimations !== "none") {
-						if (dd.is(":visible")) {
-							this._closingTarget = this._currentTarget;
-						} else {
-							this._openingTarget = this._currentTarget;
-							this._openingAnimation = true;
+						if (dd.is(":visible") && !this._isClosing) {
+							dd.hide();
 						}
+						this._openingTarget = this._currentTarget;
+						this._openingAnimation = true;
 						dd.toggle(this.options.filterDropDownAnimationDuration, $.proxy(this._animationEnd, this));
 					} else {
 						dd.toggle();
@@ -6890,6 +6898,7 @@
 							this._trigger(this.events.dropDownClosed, null, { dropDown: dd, owner: this });
 						} else {
 							this._trigger(this.events.dropDownOpened, null, { dropDown: dd, owner: this });
+							dd.scrollTop(0);
 						}
 						/* we need to focus the button manually */
 						if (dontFocus !== true) {
@@ -6913,6 +6922,7 @@
 			} else {
 				this._trigger(this.events.dropDownOpened, null, { dropDown: this._opendd, owner: this });
 				this._openingAnimation = false;
+				this._dd.scrollTop(0);
 			}
 			if (this._dd && $.ig.util.isIE) {
 				this._dd.css("overflow-y", "auto");
@@ -6926,10 +6936,7 @@
 		},
 		_toggleDropDownKeyboard: function (event) {
 			var parent, selectedItem, $target = $(event.target), ddVisible,
-			colKey = this.grid.getColumnByTD($target.closest("td")).column.key,
-			dd = this.grid._rootContainer()
-					.find("#" + this.grid.element[ 0 ].id + "_dd_" + colKey)
-					.find("ul");
+			dd = $("#" + this.grid.id() + "_filtering_dd").find("ul");
 			if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 				/*V.K fix for bug 248288: Empty space can not be entered in filtering input when renderFilterButton option is set to false
 					Prevent default behavior only when there is a filter button rendered */
@@ -6941,7 +6948,7 @@
 				if (parent.data("selectedItem") ||
 					parent.data("selectedItem") === 0) {
 					selectedItem = parent.find("li:nth-child(" + (parent.data("selectedItem") + 1) + ")");
-					ddVisible = this.grid._rootContainer().find("#" + this.grid.element[ 0 ].id + "_dd_" + colKey)
+					ddVisible = $("#" + this.grid.id() + "_filtering_dd").find("ul")
 									.is(":visible");
 					if ($(selectedItem).hasClass("ui-iggrid-filterddlistitemadvanced") && ddVisible) {
 						/* open advanced filter dialog */
@@ -6966,9 +6973,7 @@
 				var $target = $(event.target), dd, colKey;
 				if ($target.is("a") || $target.is("input")) {
 					colKey = this.grid.getColumnByTD($target.closest("td")).column.key;
-					dd = this.grid._rootContainer()
-					.find("#" + this.grid.element[ 0 ].id + "_dd_" + colKey)
-					.find("ul");
+					dd = $("#" + this.grid.id() + "_filtering_dd").find("ul");
 					$target = dd.find("li.ui-iggrid-filterddlistitemactive").length > 0 ?
 						 dd.find("li.ui-iggrid-filterddlistitemactive") : dd;
 				}
@@ -6991,7 +6996,8 @@
 			} else if (event.keyCode === $.ui.keyCode.TAB) {
 				event.stopPropagation();
 				event.preventDefault();
-				buttonId = $(event.target).closest("div").attr("id") + "_button";
+				buttonId = this.grid.id() + "_dd_" +
+				$(event.target).closest("div").attr("aria-describedby") + "_button";
 				$target = this.grid.container().find("#" + buttonId);
 				if (!event.shiftKey) {
 					//In all cases we can focus the input since even readOnly inputs are tabbable.
@@ -7008,9 +7014,7 @@
 		},
 		_closeDropDown: function (event) {
 			var curTarget = $(event.currentTarget),
-				colByTD = this.grid.getColumnByTD(curTarget.closest("td")),
-				colKey = colByTD && colByTD.column.key,
-				id = this.grid.element[ 0 ].id + "_dd_" + colKey,
+				id = this.grid.id() + "_filtering_dd",
 				closestUL = curTarget.closest("ul"),
 				$target = curTarget.find("span"), dd;
 			if (this._openingTarget &&
@@ -7084,9 +7088,10 @@
 				}
 			}
 			filterCondition = $target.attr("data-cond");
+			colKey =  $target.closest("div").attr("aria-describedBy");
 			/* update tooltip */
 			/* M.H. 23 Mar 2015 Fix for bug 190769: Filter condition icon tooltip is misleading */
-			button = this.grid._rootContainer().find("#" + $target.closest("div").attr("id") + "_button");
+			button = this.grid._rootContainer().find("#" + this.grid.id() + "_dd_" + colKey + "_button");
 			button.attr("title",
 						this._getLocaleValue("tooltipTemplate")
 							.replace("${condition}", this._getLocaleValue("noFilterLabel")));
@@ -7095,7 +7100,6 @@
 						this._getLocaleValue("tooltipTemplate")
 							.replace("${condition}", this._getLocaleValue("noFilterLabel")));
 			}
-			colKey =  $target.closest("div").attr("id").split(this.grid.element[ 0 ].id + "_dd_")[ 1 ];
 
 			//index in col settings
 			$.each(this.options.columnSettings, function (index, col) {
