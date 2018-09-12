@@ -45,6 +45,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
 	<script type="text/javascript" src="../../common/data/AdventureWorks.js"></script>
 	<script type="text/javascript" src="../../js/jquery.simulate.js"></script>
 
@@ -1066,6 +1067,47 @@
 					equal(child.first().html(), "Name <br> Name 2 <br>", "");
 				}, 800);
 			}, 200);
+		});
+
+        // bug 256760
+		test("Initially fixing and hiding columns in igGrid breaks the header layout in Safari.", function () {
+		    $.ig.util.isSafari = true;
+		    var table = $("<table id='grid_256760'></table>");
+		    table.appendTo("body");
+		    $(table).igGrid({
+		        autoCommit: true,
+		        dataSource: [
+					{ "id": 1, "Name": "John Smith", "Age": 45 }
+		        ],
+		        width: 500,
+		        height: 400,
+		        primaryKey: "id",
+		        columns: [
+					{ headerText: "id", key: "id", dataType: "number", width: 200, hidden:true },
+					{ headerText: "Name", key: "Name", dataType: "string", width: 200 },
+					{ headerText: "Age", key: "Age", dataType: "number", width: 200 }
+		        ],
+		        features: [
+					{ name: "Hiding" },
+                    {
+                        name: "ColumnFixing",
+                        columnSettings: [
+                       {
+                           columnKey: "Name",
+                           isFixed: true
+                       }
+                    ]}
+		        ]
+		    });
+		    stop();
+		    setTimeout(function () {
+                start();
+		        // verify headers are visible
+		        equal($("#grid_256760_Name").is(":visible"), true, "Fixed column header should be visible.");
+		        equal($("#grid_256760_Age").is(":visible"), true, "Unfixed column header should be visible.");
+		        $.ig.util.isSafari = false;
+		        table.igGrid("destroy").remove();
+		    }, 1);
 		});
 
 		//bug #237398

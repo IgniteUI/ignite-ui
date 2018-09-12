@@ -7731,9 +7731,11 @@
 			/* M.H. 31 Mar 2014 Fix for bug #167868: In Safari, IgniteUI grid header shifts right
 			when the Filtering is enabled and the first column is initially hidden */
 			if (columnNumberChanged && $.ig.util.isSafari && this.options.showHeader) {
-				self.headersTable().find("[data-header-row]").hide();
+			    self.headersTable().find("[data-header-row]").hide();
+			    self.fixedHeadersTable().find("[data-header-row]").hide();
 				setTimeout(function () {
-					self.headersTable().find("[data-header-row]").show();
+				    self.headersTable().find("[data-header-row]").show();
+				    self.fixedHeadersTable().find("[data-header-row]").show();
 					if (self.options.height) {
 						self._initializeHeights();
 					}
