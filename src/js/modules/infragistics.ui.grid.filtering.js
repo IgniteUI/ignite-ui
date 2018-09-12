@@ -4425,8 +4425,6 @@
 				editorCallbacks,
 				colKey,
 				editorOptions,
-
-				//this._getNextTabIndex(),
 				this.grid.options.tabIndex,
 				col.format,
 				$editor,
