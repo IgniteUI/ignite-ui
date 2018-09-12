@@ -3480,11 +3480,9 @@
 			this.grid.container().find(".ui-iggrid-filterrow, .ui-iggrid-filterdd").remove();
 			/* In case of hierarchical grid dropdown containers are rendered outside child grid container */
 			if (this.element.closest(".ui-iggrid-root").length) {
-				for (i = 0; i < cols.length; i++) {
 					rootContainer
-						.find("#" + gridId + "_dd_" + cols[ i ].key)
+						.find("#" + gridId + "filtering_dd")
 						.remove();
-				}
 			}
 			/* M.H. 1 Mar 2017 Fix for bug 229852: When igGridFiltering destroy method is called not all UI elements are destroyed. */
 			if (this.options.advancedModeEditorsVisible === false &&
@@ -3595,7 +3593,7 @@
 			/* clear selected items in the dropdowns: */
 			for (i = 0; i < cols.length; i++) {
 				this.grid._rootContainer()
-					.find("#" + this.grid.id() + "_dd_" + cols[ i ].key)
+					.find("#" + this.grid.id() + "filtering_dd")
 					.find("li")
 					.removeClass("ui-iggrid-filterddlistitemactive ui-state-active");
 			}
@@ -4043,7 +4041,7 @@
 						this.options.renderFilterButton === true);
 				if ((this.options.renderFilterButton === true && !showAdvancedInHeader) ||
 						(showAdvancedInHeader && this._renderFCFor(cols[ i ].key) === false)) {
-					id = this.grid.element.attr("id") + "_dd_" + cols[ i ].key;
+					id = this.grid.element.attr("id") + "_filtering_dd";
 					buttonCss = this.options.mode === "advanced" ?
 									this.css.filterButtonAdvanced :
 									this.css.filterButton;
