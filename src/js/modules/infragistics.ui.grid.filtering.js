@@ -4041,7 +4041,7 @@
 						this.options.renderFilterButton === true);
 				if ((this.options.renderFilterButton === true && !showAdvancedInHeader) ||
 						(showAdvancedInHeader && this._renderFCFor(cols[ i ].key) === false)) {
-					id = this.grid.element.attr("id") + "_filtering_dd";
+					id = this.grid.element.attr("id") + "_dd_" + cols[ i ].key;
 					buttonCss = this.options.mode === "advanced" ?
 									this.css.filterButtonAdvanced :
 									this.css.filterButton;
