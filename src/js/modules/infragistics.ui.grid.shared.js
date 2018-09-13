@@ -1099,8 +1099,6 @@
 			// notify Updating that a key has been pressed
 			if (this.callbacks && typeof this.callbacks.keyDown === "function") {
 				this.callbacks.keyDown(evt, ui, this.columnKey);
-				evt.originalEvent.stopPropagation();
-				evt.originalEvent.preventDefault();
 			}
 			if (this.userHandlers.keyDown) {
 				this.userHandlers.keyDown.apply(this.editor, [ evt, ui ]);
