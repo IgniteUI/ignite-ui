@@ -766,7 +766,7 @@
 						}
 
 					    // H.A. 11.07.2017 fix bug #238477 - formatter option is not applied to child grids' cell values when exporting igHierarchicalGrid.
-						dataCell = this._handleColumnsFormatting(gridColumn, dataRow, rowId);
+						dataCell = this._handleColumnsFormatting(gridColumn, dataRow);
 						this._exportCell(xlRow, gridColumn, columnIndex, dataCell, false, rowId, indent);
 					}
 				} else {
@@ -799,7 +799,7 @@
 
 				    // H.A. 11.07.2017 fix bug #238477 - formatter option is not applied to child grids' cell values when exporting igHierarchicalGrid.
 
-					dataCell = this._handleColumnsFormatting(gridColumn, dataRow, rowId);
+					dataCell = this._handleColumnsFormatting(gridColumn, dataRow);
 					this._exportCell(xlRow, gridColumn, columnIndex, dataCell, false, rowId, indent);
 				}
 			}
@@ -890,7 +890,7 @@
 			}
 		},
 
-		_handleColumnsFormatting: function (gridColumn, dataRow, rowId) {
+		_handleColumnsFormatting: function (gridColumn, dataRow) {
 			// H.А. 17 Sep 2018 Fix #256809 - IgGridExcelExporter throws an error when exporting unbound column in child grid 
 			var dataCell = dataRow[ gridColumn.key ];
 			
