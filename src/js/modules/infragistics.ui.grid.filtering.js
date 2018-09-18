@@ -4913,7 +4913,7 @@
 						condName === "null" || condName === "notNull") {
 						/* we need to reset to default filter condition in this case - to work properly _selectDropDownItem it is necessary to pass LI from the proper dropdown(no matter which LI) */
 						$li = this.grid._rootContainer()
-							.find("#" + this.grid.element[ 0 ].id + "_dd_" + this.options.columnSettings[ i ].columnKey)
+							.find("#" + this.grid.element[ 0 ].id + "_filtering_dd")
 							.find("ul").children().first();
 						if ($li.length) {
 							this._selectDropDownItem({ currentTarget: $li }, null);
@@ -4924,7 +4924,7 @@
 			for (i = 0; i < exprLen; i++) {
 				/*1.  update the selected item in the filter dropdown */
 				filterList = this.grid._rootContainer()
-					.find("#" + this.grid.element[ 0 ].id + "_dd_" + expressions[ i ].fieldName)
+					.find("#" + this.grid.element[ 0 ].id + "_filtering_dd")
 					.find("ul");
 				items = filterList.children();
 				/*	M.W.H. Fix for bug #204763: When custom filter is set as default its text is not in the editor. */
@@ -5395,8 +5395,8 @@
 		},
 		_renderDropDown: function (type, id, colName) {
 			var ul, i, item, obj, conds,
-			cs = this.options.columnSettings, cols = this.grid.options.columns,
-			self = this, liHtml = "";
+			cs = this.options.columnSettings,
+			self = this, liHtml = "", dsExpr;
 			if ($("#" + this.grid.id() + "_filtering_dd").length) {
 				ul = $("#" + this.grid.id() + "_filtering_dd").find("ul");
 			} else {
@@ -5447,8 +5447,7 @@
 			/*A.T. 14 Feb 2011 - Fix for bug #65814 */
 			/* set initially selected value, if any */
 			for (i = 0; i < cs.length; i++) {
-				if (cs[ i ].columnKey === colName &&
-					cs[ i ].condition !== this._getDefaultCondition(this._getColType(cols[ i ].key))) {
+				if (cs[ i ].columnKey === colName) {
 					// find the item
 					if (cs[ i ].condition === "null") {
 						item = ul.find(":contains(\"" + this._getLabelTextByCondition("null") + "\")");
@@ -5460,6 +5459,18 @@
 						.parent()
 						.data("selectedItem", $("li", item.parent()).index(item));
 				}
+			}
+			for (i = 0; i < this.grid.dataSource.settings.filtering.expressions; i++) {
+				if (this.grid.dataSource.settings.filtering.expressions[ i ].fieldName === colName) {
+					dsExpr.push(this.grid.dataSource.settings.filtering.expressions[ i ]);
+				}
+			}
+
+			//dsExpr = this.grid.dataSource.settings.filtering.expressions.find(function(el) {
+			//	return el.fieldName === colName;
+			//});
+			if (dsExpr) {
+				this._updateFiltersUI([ dsExpr ], false);
 			}
 		},
 		_renderAdvancedButton: function (ul) {
