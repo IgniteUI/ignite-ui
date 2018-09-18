@@ -120,7 +120,6 @@
 			{ "ID": 5, "Name": "Name 5", "Available": true, "Quantity": 10, "ExpireDate": new Date() },
 			{ "ID": 6, "Name": "Name 6", "Available": false, "Quantity": 24, "ExpireDate": new Date() }
 		];
-
 		//Formatting for igGrid cells to display igCombo text as opposed to igCombo value
 		function formatCategoryCombo(val) {
 			var i, category;
@@ -2277,70 +2276,70 @@
 						var boolEditorSpanElement = $(boolEditorSpan);
 						var boolEditorInputElement = boolEditorSpanElement.parent().find("input");
 						equal($(boolEditorInputElement).attr("readonly"), "readonly", "Editor for IsEven should be readOnly");
-						equal(Boolean($(boolEditorSpanElement).data("igTextEditor").value()), true, "The current value of the boolean editor should be true.");
+						equal($(boolEditorSpanElement).data("provider").getValue(), true, "The current value of the boolean editor should be true.");
 
 					}, 200);
 
 				}, 200);
 			});
 			//bug 251844: Filtering editor remains readOnly after custom filtering conidition is cleared
-			<!-- test("Test is filterg input is readOnly after custom condition is cleared", function(){ -->
-			<!-- stop(); -->
-				<!-- $("#testbed").append("<table id='grid_251844'></table>"); -->
-				<!-- $("#grid_251844").igGrid({ -->
-					<!-- autoGenerateColumns: false, -->
-					<!-- columns: [ -->
-						<!-- { headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" }, -->
-						<!-- { headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" }, -->
-						<!-- { headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" }, -->
-						<!-- { headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" }, -->
-						<!-- { headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date" }, -->
-						<!-- { headerText: "Is Even", key: "IsEven", width: "100px", dataType: "bool" } -->
-					<!-- ], -->
-					<!-- renderCheckboxes: true, -->
-					<!-- features: [ -->
-					<!-- { -->
-						<!-- name: "Filtering", -->
-						<!-- mode: "simple", -->
-						<!-- filterDropDownAnimations : "none", -->
-						<!-- filterDropDownAnimationDuration : 0, -->
-						<!-- filterDelay : 0, -->
-						<!-- columnSettings: [ -->
-							<!-- { -->
-								<!-- columnKey: "UnitPrice", -->
-								<!-- customConditions: { -->
-									<!-- Over100: { -->
-										<!-- labelText: 'Over 100', -->
-										<!-- expressionText: 'Over 100', -->
-										<!-- requireExpr: false, -->
-										<!-- filterFunc: function (value, expression, dataType, ignoreCase, preciseDateFormat) { -->
-											<!-- return value > 100; -->
-										<!-- } -->
-									<!-- } -->
-								<!-- }, -->
-								<!-- defaultExpressions: [ -->
-									<!-- { cond: "Over100" } -->
-								<!-- ] -->
-							<!-- } -->
-						<!-- ] -->
-					<!-- } -->
-					<!-- ], -->
-					<!-- dataSource: namedDataBig -->
-				<!-- }); -->
-				<!-- $("#grid_251844_dd_UnitPrice_button").mousedown(); -->
-				<!-- setTimeout(function(){ -->
-							<!-- var elem = $("#grid_251844_filtering_dd > ul li:contains('Clear')").find(".ui-iggrid-filterddlistitemcontainer"), editorUnitPrice; -->
-							<!-- $(elem).mousedown(); -->
-							<!-- setTimeout(function(){ -->
-								<!-- editorUnitPrice = $("#grid_251844").find(".ui-iggrid-filterrow").find("input.ui-igedit-input")[3]; -->
-								<!-- ok(!$(editorUnitPrice).parent().data("igTextEditor").options.readOnly, "Editor for Unit Price should be editable"); -->
-								<!-- equal($(editorUnitPrice).parent().data("igTextEditor").options.placeHolder, "Contains...", "Editor`s placholder text is correctly set"); -->
-								<!-- //$("#grid_251844").igGrid("destroy"); -->
-								<!-- //$("#grid_251844").remove(); -->
-								<!-- start(); -->
-							<!-- },1); -->
-				<!-- }, 0); -->
-			<!-- }) -->
+			test("Test is filterg input is readOnly after custom condition is cleared", function(){
+			stop();
+				$("#testbed").append("<table id='grid_251844'></table>");
+				$("#grid_251844").igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date" },
+						{ headerText: "Is Even", key: "IsEven", width: "100px", dataType: "bool" }
+					],
+					renderCheckboxes: true,
+					features: [
+					{
+						name: "Filtering",
+						mode: "simple",
+						filterDropDownAnimations : "none",
+						filterDropDownAnimationDuration : 0,
+						filterDelay : 0,
+						columnSettings: [
+							{
+								columnKey: "UnitPrice",
+								customConditions: {
+									Over100: {
+										labelText: 'Over 100',
+										expressionText: 'Over 100',
+										requireExpr: false,
+										filterFunc: function (value, expression, dataType, ignoreCase, preciseDateFormat) {
+											return value > 100;
+										}
+									}
+								},
+								defaultExpressions: [
+									{ cond: "Over100" }
+								]
+							}
+						]
+					}
+					],
+					dataSource: namedDataBig
+				});
+				$("#grid_251844_dd_UnitPrice_button").mousedown();
+				setTimeout(function(){
+							var elem = $("#grid_251844_filtering_dd > ul li:contains('Clear')").find(".ui-iggrid-filterddlistitemcontainer"), editorUnitPrice;
+							$(elem).mousedown();
+							setTimeout(function(){
+								editorUnitPrice = $("#grid_251844").find(".ui-iggrid-filterrow").find("input.ui-igedit-input")[3];
+								ok(!$(editorUnitPrice).parent().data("igTextEditor").options.readOnly, "Editor for Unit Price should be editable");
+								equal($(editorUnitPrice).parent().data("igTextEditor").options.placeHolder, "Contains...", "Editor`s placholder text is correctly set");
+								$("#grid_251844").igGrid("destroy");
+								$("#grid_251844").remove();
+								start();
+							},1);
+				}, 0);
+			})
 			//bug 162408
 			test("Test bug #162408 - ensure cellClick doesn't trigger when clicking on the filter row", 2, function () {
 				var table = $("<table></table>").attr("id", "cellclkgrid").appendTo(document.body), clc = 0;

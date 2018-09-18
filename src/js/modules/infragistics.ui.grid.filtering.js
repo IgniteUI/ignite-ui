@@ -7249,6 +7249,8 @@
 						colType = this._getColType(this.grid.options.columns[ colIndex ].key);
 						this._setEditorOption(editor, "readOnly",
 						this._isBool(colType));
+						this._setEditorOption(editor, "placeHolder",
+						this._getNullTextByCondition(this._getDefaultCondition(type)));
 					}
 
 					currEditorProvider.setValue(null);
