@@ -7731,9 +7731,11 @@
 			/* M.H. 31 Mar 2014 Fix for bug #167868: In Safari, IgniteUI grid header shifts right
 			when the Filtering is enabled and the first column is initially hidden */
 			if (columnNumberChanged && $.ig.util.isSafari && this.options.showHeader) {
-				self.headersTable().find("[data-header-row]").hide();
+			    self.headersTable().find("[data-header-row]").hide();
+			    self.fixedHeadersTable().find("[data-header-row]").hide();
 				setTimeout(function () {
-					self.headersTable().find("[data-header-row]").show();
+				    self.headersTable().find("[data-header-row]").show();
+				    self.fixedHeadersTable().find("[data-header-row]").show();
 					if (self.options.height) {
 						self._initializeHeights();
 					}
@@ -9521,6 +9523,10 @@
 			if (this._fixScrollY) {
 				this.scrollContainer().css("overflow-y", this.rows().length > 1 ? "hidden" : "visible");
 			}
+			/* S.K. Fix for bug 234064: Scrolling to the bottom of a grid and update the datasource to have less records on iPad leaves blank area.*/
+			if ($.ig.util.isTouchDevice()) {
+				this._setIgScrollPositionTop(scrollTop);
+			}
 			/* A.T. 2 March 2012 - fix for bug #99081 */
 			/* the grid doesn't have a width, but such has been set on the container, which means columns have widths */
 			/* M.H. 23 March 2012 Fix for bug #105213 */
@@ -9569,10 +9575,6 @@
 			a column is hidden through columnSettings the grid is misaligned in firefox */
 			if (isToRefreshUI) {
 				this._refreshUI();
-			}
-			/* S.K. Fix for bug 234064: Scrolling to the bottom of a grid and update the datasource to have less records on iPad leaves blank area.*/
-			if ($.ig.util.isTouchDevice()) {
-				this._setIgScrollPositionTop(scrollTop);
 			}
 		},
 		_updateContainersWidthOnGridWidthNull: function () {

@@ -783,10 +783,10 @@
 				// Set
 				$(".selector").%%WidgetName%%("option", "filterDialogWidth", 500);
 				```
-				string type="string" The dialog window width in pixels (370px).
-				number type="number" The dialog window width in pixels as a number (370).
+				string type="string" The dialog window width in pixels (500px).
+				number type="number" The dialog window width in pixels as a number (500).
 			*/
-			filterDialogWidth: 430,
+			filterDialogWidth: 500,
 			/* type="string|number" default filter dialog height (used for Advanced filtering [mode](ui.iggridfiltering#options:mode)).
 				```
 				// Initialize
@@ -808,7 +808,7 @@
 				string type="string" The dialog window height in pixels (350px).
 				number type="number" The dialog window height in pixels as a number (350).
 			*/
-			filterDialogHeight: "",
+			filterDialogHeight: 340,
 			/* type="string|number" Width of the filtering condition dropdowns in the advanced filter dialog.
 				```
 				// Initialize
@@ -830,7 +830,7 @@
 				string type="string" The filtering condition dropdowns width in pixels (80px).
 				number type="number" The filtering condition dropdowns width in pixels as a number (80).
 			*/
-			filterDialogFilterDropDownDefaultWidth: 80,
+			filterDialogFilterDropDownDefaultWidth: 150,
 			/* type="string|number" Width of the filtering expression input boxes in the advanced filter dialog.
 				```
 				// Initialize
@@ -852,7 +852,7 @@
 				string type="string" The filtering expression input boxes width in pixels (80px).
 				number type="number" The filtering expression input boxes width in pixels as a number (80).
 			*/
-			filterDialogExprInputDefaultWidth: 130,
+			filterDialogExprInputDefaultWidth: 100,
 			/* type="string|number" Width of the column chooser dropdowns in the advanced filter dialog.
 				```
 				// Initialize
@@ -2417,7 +2417,7 @@
 				*/
 				featureChooserTextAdvancedFilter: undefined
 			},
-			/* type="string" Custom template for add condition area in the filter dialog. The default template is "<div><span>${label1}</span><div><select></select></div><span>${label2}</span></div>".
+			/* type="string" Custom template for add condition area in the filter dialog. The default template is "<div><span>${label1}</span><div><input></input></div><span>${label2}</span></div>".
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -2439,7 +2439,8 @@
 			```
 			*/
 			filterDialogAddConditionTemplate: null,
-			/* type="string" Custom template for options in dropdown in add condition area in the filter dialog. The default template is "<option value='${value}'>${text}</option>".
+			/* type="string" Custom template for options in dropdown in add condition area in the filter dialog. The default template is "<option value='${value}'>${text}</option>"
+				and it is used when [filterDialogAddConditionTemplate](ui.iggridfiltering#options:filterDialogAddConditionTemplate) is applied
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -2465,7 +2466,7 @@
 				Each DOM element which is used for selecting filter conditions/columns/filter expressions has "data-*" attribute.
 				E.g.: DOM element used for selecting column has attribute "data-af-col", for selecting filter condition - "data-af-cond", for filter expression- "data-af-expr".
 				NOTE: The template is supported only with <tr />.
-				The default template is "<tr data-af-row><td><input data-af-col/></td><td><select data-af-cond></select></td><td><input data-af-expr /> </td><td><span data-af-rmv></span></td></tr>".
+				The default template is "<tr data-af-row><td><input data-af-col/></td><td><input data-af-cond/></td><td><input data-af-expr /> </td><td><span data-af-rmv></span></td></tr>".
 				```
 				// Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -2487,7 +2488,8 @@
 				```
 			*/
 			filterDialogFilterTemplate: null,
-			/* type="string" Custom template for options in condition list in filter dialog. The default template is "<option value='${condition}'>${text}</option>".
+			/* type="string" Custom template for options in condition list in filter dialog. The default template is "<option value='${condition}'>${text}</option>"
+				and it is used for custimizing DOM elemenent with attribute "data-af-cond".
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -4477,6 +4479,10 @@
 			this.grid._rearrangeArray(this.options.columnSettings, start, len, at);
 			this.grid._rearrangeArray(this._editorProviders, start, len, at);
 			for (i = 0; i < this._editorProviders.length; i++) {
+			    /* Add check in case column does not have filtering editor */
+			    if ($.type(this._editorProviders[ i ].getEditor) !== "function") {
+			        continue;
+			    }
 				$edtr = $(this._editorProviders[ i ].getEditor().element);
 				$edtr.data("colIndex", i);
 				$edtr.closest("td").find("span.ui-iggrid-filterbutton").data("colIndex", i);
@@ -5684,12 +5690,12 @@
 		/* V.K. 31 October 2017 Fixing bug #244549 */
 		_setFilteringConditions: function(filtExpr, dialog) {
 			var boolLogicDropDown = dialog.find("div." +
-								    this.css.filterDialogAddConditionDropDown + " select:first");
+								    this.css.filterDialogAddConditionDropDown + " input:first");
 			if ( filtExpr.length > 0 ) {
 				if (filtExpr[ 0 ].logic === "AND") {
-					boolLogicDropDown.val("all");
+					boolLogicDropDown.val("ALL");
 				} else {
-					boolLogicDropDown.val("any");
+					boolLogicDropDown.val("ANY");
 				}
 			}
 		},
@@ -5709,8 +5715,15 @@
 				this._searchFilterDialog();
 			}
 		},
+		_getColumnCondByText: function (text, colKey) {
+			var conds = this._populateConditionsList(colKey, this._getColType(colKey));
+			var cond = conds.filter(function(cond) {
+				return cond.text === text;
+			});
+			return cond.length !== 0 ? cond[ 0 ].condition : "";
+		},
 		_searchFilterDialog: function () {
-			var expressions = [], rows, boolLogic, selectLogic, i, type, exprObj, $row, selectedCol,
+			var expressions = [], rows, boolLogic, filterLogic, i, type, exprObj, $row, selectedCol,
 				expr, noCancelFiltering = true, cond, col, $input, hrs, mins, sec, ms, provider;
 
 				/* construct filter expressions from table */
@@ -5720,13 +5733,13 @@
 					.find("#" + this.grid.container().attr("id") + "_dialog table tbody").children();
 			}
 				boolLogic = "and";
-				selectLogic = this.grid._rootContainer()
-					.find("#" + this.grid.container().attr("id") + "_dialog select:first");
-				if (selectLogic.length > 0) {
+				filterLogic = this.grid._rootContainer()
+					.find("#" + this.grid.container().attr("id") + "_dialog input:first");
+				if (filterLogic.length > 0) {
 					boolLogic =
 						this.grid._rootContainer()
 						.find("#" + this.grid.container().attr("id") +
-						"_dialog select:first")[ 0 ].value === "all" ?
+						"_dialog input:first")[ 0 ].value === this._getLocaleValue("filterDialogAllLabel") ?
 							"AND" : "OR";
 				}
 				for (i = 0; i < rows.length; i++) {
@@ -5748,7 +5761,7 @@
 				expr = provider.getValue();
 				/* M.H. 2 Mar 2016 Fix for bug 215135: Filtering by "Ends with" condition from the advanced filtering dialog  when there's no input throws an error */
 				expr = (!expr && type === "string") ? "" : expr;
-				cond = this._getDialogCondSelByRow($row)[ 0 ].value;
+				cond = this._getColumnCondByText(this._getDialogCondSelByRow($row)[ 0 ].value, col.key);
 					/* M.H. 1 Apr 2013 Fix for bug #137908: Date filter value is one day behind the selected date */
 					if ($.type(expr) === "date") {
 						/* M.H. 14 Jan 2014 Fix for bug #161067: Using the after filter condition will leave values from the selected date unfiltered. */
@@ -5920,12 +5933,12 @@
 				} else {
 					/* K.D. July 15, 2015 Bug #201576 Adding title to the select. */
 					condElement = $("<div><span data-localeid='filterDialogConditionLabel1'>" + condObj.label1 +
-									"</span><div><select tabindex='" + this._getNextTabIndex() + "' " +
+									"</span><div><input tabindex='" + this._getNextTabIndex() + "' " +
 									"data-localeattr='title' " +
 									"data-localeid='filterDialogConditionDropDownLabel' " +
 									" title='" +
 									this._getLocaleValue("filterDialogConditionDropDownLabel") +
-									"'></select></div><span data-localeid='filterDialogConditionLabel2'>" +
+									"'/></div><span data-localeid='filterDialogConditionLabel2'>" +
 									condObj.label2 + "</span></div>");
 				}
 				condElement.appendTo(dialogContent).addClass(this.css.filterDialogAddCondition);
@@ -5933,18 +5946,27 @@
 					typeof this.options.filterDialogAddConditionDropDownTemplate === "string") {
 					condDropDown = $(this._fTmplWrappers[ this.grid.id() +
 							"_filterDialogAddConditionDropDownTemplate" ](dropDownData));
+					condDropDown.appendTo(condElement.find("div")
+						.addClass(this.css.filterDialogAddConditionDropDown)
+						.find("select"));
 				} else {
-					condDropDown = $("<option value='" + dropDownData[ 0 ].value + "' " +
-										"data-localeid='" + dropDownData[ 0 ].dataLocale + "'>" +
-										dropDownData[ 0 ].text + "</option>" +
-										"<option value='" + dropDownData[ 1 ].value + "' " +
-										"data-localeid='" + dropDownData[ 1 ].dataLocale + "'>" +
-										dropDownData[ 1 ].text + "</option>"
-					);
+					condElement.find("div")
+					.addClass(this.css.filterDialogAddConditionDropDown)
+					.find("input").igTextEditor({
+						language: this.grid.options.language,
+						preventSubmitOnEnter: true,
+						listItems: [ dropDownData[ 0 ].text, dropDownData[ 1 ].text ],
+						button: "dropdown",
+						isLimitedToListValues: true,
+						allowNullValue: false,
+						buttonType: "dropdown",
+						height: 24,
+						width: "80px",
+						value: dropDownData[ 0 ].text,
+						dropDownAttachedToBody: true
+					});
 				}
-				condDropDown.appendTo(condElement.find("div")
-									.addClass(this.css.filterDialogAddConditionDropDown)
-									.find("select"));
+
 				addClearButtons = $("<div></div>").appendTo(dialogContent);
 				/* add filters table */
 				$(toStaticHTML("<input type=\"button\"></input>"))
@@ -5993,7 +6015,10 @@
 					.addClass("ui-widget ui-state-error ui-igvalidator-label");
 				$("<table><tbody></tbody></table>")
 					.appendTo(dialogContent)
-					.addClass(this.css.filterDialogFiltersTable);
+					.addClass(this.css.filterDialogFiltersTable)
+					.css("width", "100%")
+					.css("border-collapse", "collapse")
+					.css("border-spacing", 0);
 				/*A.T. 14 Feb 2011 - Fix for #64483 */
 				if (this._hc === true) {
 					limit = this.grid._rootContainer()
@@ -6081,7 +6106,7 @@
 			if (!$row.length) {
 				$row = $target.closest("tr");
 			}
-			condition = e.target.value;
+			condition = this._getColumnCondByText(e.target.value, this._dialogCurrentColumn);
 			editor = this._getDialogExprSelByRow($row);
 			this._setFilterDialogInput(editor, condition);
 		},
@@ -6111,7 +6136,7 @@
 			/* get filtering condition field(by default it is dropdown) */
 			var $elem = $frow.find("[data-af-cond]");
 			if (!$elem.length) {
-				$elem = $frow.find("td:nth-child(2)").find("select").first();
+				$elem = $frow.find("td:nth-child(2)").find("input").first();
 			}
 			return $elem;
 		},
@@ -6142,7 +6167,7 @@
 				cs = this.options.columnSettings, rows,
 				filterObj = {}, filterRow, colKeys, i, noCancel = true, field, type, cnd,
 				 defaultValue, condition, col, conds, shouldDisable = false, input,
-				 editorWidth = this.options.filterDialogColumnDropDownDefaultWidth || 120;
+				 editorWidth = this.options.filterDialogFilterDropDownDefaultWidth || 120;
 			noCancel = this._trigger(this.events.filterDialogFilterAdding, null,
 									{
 										filtersTableBody: tableBody,
@@ -6196,12 +6221,12 @@
 									"_filterDialogFilterTemplate" ](filterObj));
 				} else {
 					filterRow = $("<tr data-af-row><td><input data-af-col/></td>" +
-								"<td><select data-af-cond tabindex='" +
+								"<td><input data-af-cond tabindex='" +
 								this._getNextTabIndex() + "' title='" +
 								this._getLocaleValue("filterDialogConditionDropDownLabel") +
 								"' data-localeid='filterDialogConditionDropDownLabel' " +
 								"data-localeattr='title' " +
-								"></select></td><td><input data-af-expr /> " +
+								"/></td><td><input data-af-expr /> " +
 								"</td><td><span data-af-rmv></span></td></tr>");
 				}
 				filterRow.appendTo(tableBody);
@@ -6253,13 +6278,13 @@
 				this._renderAdvancedConditionsDropDown(cnd, conds);
 				/* M.H. 2 Apr 2013 Fix for bug #138403: The condition of the applied expression in the advanced dialog is not persisted after you open the dialog for the second time. */
 				if (condition !== undefined && cnd.length > 0) {
-					cnd[ 0 ].value = condition;
+					cnd.igTextEditor("value", conds.filter(function (c) {
+						return c.condition === condition;
+					})[ 0 ].text);
 				}
 				cnd.attr("disabled", shouldDisable);
 				/* attach a handler to the conditions list for value change */
-				cnd.bind("change", $.proxy(this._changeFilterCondition, this));
-				this._getDialogCondSelByRow(filterRow)
-					.css("width", this.options.filterDialogFilterDropDownDefaultWidth);
+				cnd.bind("igtexteditordropdownitemselected", $.proxy(this._changeFilterCondition, this));
 				input = this._getDialogExprSelByRow(filterRow);
 				this._populateFilterDialogInput(input, type, defaultValue, col, condition,
 					shouldDisable);
@@ -6633,7 +6658,8 @@
 			return conditions;
 		},
 		_renderAdvancedConditionsDropDown: function (conditionListElem, conditions) {
-			var i, condList = "";
+			var i, condList = [],
+			editorWidth = this.options.filterDialogFilterDropDownDefaultWidth || 120;
 
 			/* clear the list from existing conditions */
 			conditionListElem.empty();
@@ -6642,15 +6668,32 @@
 				typeof this.options.filterDialogFilterConditionTemplate === "string") {
 				condList = $(this._fTmplWrappers[ this.grid.id() +
 								"_filterDialogFilterConditionTemplate" ](conditions));
+				condList.appendTo(conditionListElem);
 			} else {
 				for (i = 0; i < conditions.length; i++) {
-					condList += "<option data-localeid='" + conditions[ i ].condition + "Label'" +
-								" value='" + conditions[ i ].condition + "'>" +
-								conditions[ i ].text + "</option>";
+					condList.push(conditions[ i ].text);
 				}
-				condList = $(condList);
+				conditionListElem.igTextEditor({
+					language: this.grid.options.language,
+					preventSubmitOnEnter: true,
+					listItems: condList,
+					button: "dropdown",
+					isLimitedToListValues: true,
+					allowNullValue: false,
+					buttonType: "dropdown",
+					width: editorWidth,
+					dropDownAttachedToBody: true,
+					value: condList[ 0 ],
+					validatorOptions: {
+						notificationOptions:
+							{
+								appendTo: "#" + this.grid.container().attr("id") + "_dialog",
+								maxWidth: editorWidth
+							}
+					}
+				});
 			}
-			condList.appendTo(conditionListElem);
+
 			/*$.tmpl(this.options.filterDialogFilterConditionTemplate, conditions).appendTo(conditionList); */
 			/* IE9 has a pretty obvious bug, we need this hack to handle that case */
 			if ($.ig.util.isIE) {

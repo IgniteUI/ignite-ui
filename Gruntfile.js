@@ -73,6 +73,19 @@ module.exports = function (grunt) {
 			}
 		},
 		copy: {
+			dvJsDebug: {
+				expand: true,
+				cwd: './node_modules/@infragistics/ignite-ui-xplatform/Debug/',
+				src: [
+					"<%= xplatModules %>",
+					'js/extensions/infragistics.ui.datachart.knockout-extensions.js'],
+				dest: './dist/RELEASE/debug/',
+				options: {
+					process: function (content, srcpath) {
+						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
+					}
+				}
+			},
 			dvJs: {
 				expand: true,
 				cwd: './node_modules/@infragistics/ignite-ui-xplatform/',
@@ -94,19 +107,6 @@ module.exports = function (grunt) {
 				// 	console.log(filepath);
 				// 	return true;
 				// },
-			},
-			dvJsDebug: {
-				expand: true,
-				cwd: './node_modules/@infragistics/ignite-ui-xplatform/Debug/',
-				src: [
-					"<%= xplatModules %>",
-					'js/extensions/infragistics.ui.datachart.knockout-extensions.js'],
-				dest: './dist/RELEASE/debug/',
-				options: {
-					process: function (content, srcpath) {
-						return content.replace(/<build_number>/g, buildVersion).replace("<year>", year);
-					}
-				}
 			},
 			js: {
 				expand: true,
