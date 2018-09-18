@@ -891,20 +891,20 @@
 		},
 
 		_handleColumnsFormatting: function (gridColumn, dataRow) {
-			// H.А. 17 Sep 2018 Fix #256809 - IgGridExcelExporter throws an error when exporting unbound column in child grid 
+			// H.А. 17 Sep 2018 Fix #256809 - IgGridExcelExporter throws an error when exporting unbound column in child grid
 			var dataCell = dataRow[ gridColumn.key ];
-			
+
 			// H.A. 03 June 2016 Fix #220186 - trying to export igHierarchicalGrid with unbound column results in an error
 			if (gridColumn.dataType === "object" && $.type(gridColumn.mapper) === "function") {
 				dataCell = gridColumn.mapper(dataRow);
 			}
-			
+
 		    // H.A. 23.11.2016 Fix #229183 - igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null
 		    // exporting complex objects will call the formatter or mapper function if available
 			if ($.type(gridColumn.formula) === "function") {
 		        dataCell = gridColumn.formula(dataRow);
 		    }
-			
+
 		    if ($.type(gridColumn.formatter) === "function") {
 		        dataCell = gridColumn.formatter(dataCell);
 		    }
