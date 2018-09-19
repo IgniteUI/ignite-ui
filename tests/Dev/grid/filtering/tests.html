@@ -2268,7 +2268,7 @@
 						var boolEditorSpanElement = $(boolEditorSpan);
 						var boolEditorInputElement = boolEditorSpanElement.parent().find("input");
 						equal($(boolEditorInputElement).attr("readonly"), "readonly", "Editor for IsEven should be readOnly");
-						equal($(boolEditorSpanElement).data("provider").getValue(), true, "The current value of the boolean editor should be true.");
+						equal($(boolEditorSpanElement).data("provider").getValue(), "True", "The current value of the boolean editor should be true.");
 
 					}, 200);
 

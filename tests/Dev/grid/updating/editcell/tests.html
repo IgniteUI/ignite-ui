@@ -1276,6 +1276,56 @@
 				equal($("#grid_248479").igGrid("getCellValue", 1, "VAL2"), 50, "VAL2 column value is correctly updated");
 				equal($("#grid_248479").igGrid("getCellValue", 1, "VAL2"), $("#grid_248479").igGrid("pendingTransactions")[1].row.VAL2, "Transaction and grid cell values are equal");
 			});
+
+			// Bug 251924:Boolean column editors not working when using keyboard
+			test("Test when editing a boolean column and the keyboard is used to select a dropdown item, the dropdown doesn't close upon pressing 'Enter' key and the cell value doesn't get updated", function () {
+				$('<table id="grid_251924"></table>').appendTo(document.body).igGrid({
+					primaryKey: "ProductID",
+					width: '100%',
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "15%", hidden: true},
+						{ headerText: "Is Present", key: "isPresent", dataType: "bool", width: "20%"},
+						{ headerText: "Is Present", key: "isPresent2", dataType: "bool", width: "20%"},
+						{ headerText: "Product Name", key: "ProductName", dataType: "string", width: "25%" },
+						{ headerText: "Category", key: "CategoryName", dataType: "string", width: "25%" },
+						{ headerText: "Units In Stock", key: "InStock", dataType: "number", width: "35%" }
+					],
+					autofitLastColumn: false,
+					autoGenerateColumns: false,
+					dataSource: [
+						{ "ProductID": 1, "isPresent" : true,"isPresent2" : false, "ProductName": "Chai", "CategoryName": "Beverages", "InStock": 39 },
+                    	{ "ProductID": 2, "isPresent" : true,"isPresent2" : false, "ProductName": "Chang", "CategoryName": "Beverages", "InStock": 17 },
+                    	{ "ProductID": 3, "isPresent" : true,"isPresent2" : false, "ProductName": "Aniseed Syrup", "CategoryName": "Condiments", "InStock": 13 },
+                    	{ "ProductID": 4, "isPresent" : true,"isPresent2" : false, "ProductName": "Chef Anton\u0027s Cajun Seasoning", "CategoryName": "Condiments", "InStock": 53 },
+                    	{ "ProductID": 5, "isPresent" : true,"isPresent2" : false, "ProductName": "Chef Anton\u0027s Gumbo Mix", "CategoryName": "Condiments", "InStock": 0 },,
+					],
+					responseDataKey: "results",
+					autoCommit: true,
+					features: [
+						{
+							name: "Updating",
+                            editMode: "cell",
+                            enableAddRow: true,
+                            columnSettings: [{ columnKey: "isPresent", editorOptions: { dropDownAnimationDuration: -1 }}],                            
+                            enableDeleteRow: true,
+						}
+					]
+				});
+				var grid = $("#grid_251924");
+				$(grid).igGridUpdating("startEdit", 1, 0);
+				var dropDownButton = $("#grid_251924").find("[id*='dropDownButton']")[0];
+				$(dropDownButton).trigger('click');
+                var arrowDownEvt = $.Event("keydown", {keyCode: 40, key: "ArrowDown", bubbles: true});
+                var EnterKeyEvt = $.Event("keydown", {keyCode: 13, key: "Enter", bubbles: true});
+                var input = grid.find(".ui-igedit-input[role='combobox']")[0];
+                $(input).trigger(arrowDownEvt);                
+				$(input).trigger(EnterKeyEvt);
+				$(input).trigger(EnterKeyEvt);
+				$(grid).igGridUpdating("endEdit");
+				equal($(grid).igGrid("getCellValue", 1, "isPresent"), false, "Value should be updated to 'false'");
+				$(grid).igGrid('destroy').remove();
+			});
+
 			function clickOn(element) {
 				var event = document.createEvent('MouseEvents');
 
