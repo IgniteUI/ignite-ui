@@ -1050,36 +1050,31 @@
 				}, 1000);
 				var timeoutIDclosed = setTimeout(function () {
 					ok(false, "The dropdown closed event didn't fire");
-					start();
 				}, 1000);
 				var handlerOpening = function () { opening = true; };
 				var handlerOpened = function () {
 					opened = true;
 					setTimeout(function () {
 						ddButton.trigger('mousedown');
-					}, 10);
+					}, 1);
 				};
 
 				var handlerClosing = function () {
 					clearTimeout(timeoutID);
-					test("Testing if dropdownclosing has fired", function () {
-						ok(true, "The dropDownClosing event has fired");
-					});
+					ok(true, "The dropDownClosing event has fired");
 					closing = true;
 				};
 				var handlerClosed = function () {
 					closed = true;
 					clearTimeout(timeoutIDclosed);
-					test("Testing if dropdownclosed has fired and that the dropdown list is not visible", function () {
-						equal(ul.is(':visible'), false, "The dropdown filter list for the columns must be invisible after we close it");
-						ok(true, "The dropDownClosed event has fired");
-					});
+					equal($('#grid1_filtering_dd').find('ul').is(':visible'), false, "The dropdown filter list for the columns must be invisible after we close it");
+					ok(true, "The dropDownClosed event has fired");
 					start();
 				};
-				$('#grid1').bind('iggridfilteringdropdownopening', handlerOpening);
-				$('#grid1').bind('iggridfilteringdropdownopened', handlerOpened);
-				$('#grid1').bind('iggridfilteringdropdownclosing', handlerClosing);
-				$('#grid1').bind('iggridfilteringdropdownclosed', handlerClosed);
+				$('#grid1').one('iggridfilteringdropdownopening', handlerOpening);
+				$('#grid1').one('iggridfilteringdropdownopened', handlerOpened);
+				$('#grid1').one('iggridfilteringdropdownclosing', handlerClosing);
+				$('#grid1').one('iggridfilteringdropdownclosed', handlerClosed);
 
 				// 1. dropdown must be invisible before we open it
 				var ul = $('#grid1_filtering_dd').find('ul');
@@ -1089,7 +1084,7 @@
 				equal(ul.is(':visible'), true, "The dropdown filter list for the columns must become visible after we open it");
 				// check events
 				equal(opening, true, "The dropDownOpening event must fire");
-				ddButton.trigger('mousedown');
+				
 			});
 
 			//Bug 161067, 171705
@@ -2276,7 +2271,7 @@
 						var boolEditorSpanElement = $(boolEditorSpan);
 						var boolEditorInputElement = boolEditorSpanElement.parent().find("input");
 						equal($(boolEditorInputElement).attr("readonly"), "readonly", "Editor for IsEven should be readOnly");
-						equal($(boolEditorSpanElement).data("provider").getValue(), true, "The current value of the boolean editor should be true.");
+						equal($(boolEditorSpanElement).data("provider").getValue(), "True", "The current value of the boolean editor should be true.");
 
 					}, 200);
 

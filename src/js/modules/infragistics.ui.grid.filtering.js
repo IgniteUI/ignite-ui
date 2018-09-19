@@ -6820,20 +6820,24 @@
 		},
 		_deactivateButton: function (event) {
 			var target = $(event.target).find("span"), self = this,
-			id = $(event.target).attr("id"), ddId, dd, closeOnBlurTO, colKey;
+			id = $(event.target).attr("id"), ddId, dd, closeOnBlurTO, colKey, index;
 			if (this.options.mode === "advanced" && !this.options.advancedModeEditorsVisible) {
 				target.removeClass(this.css.filterButtonAdvancedActive);
 			} else {
 				ddId =  this.grid.id() + "_filtering_dd";
 				dd = this.grid._rootContainer()
 				.find("#" + ddId).find("ul");
-				colKey = $(event.target).attr("id").substring(0, id.lastIndexOf("_button"));
+				index = (this.grid.id() + "_dd_").length;
+				colKey = $(event.target).attr("id").substring(index, id.lastIndexOf("_button"));
 				dd.data("focussed", false);
-				closeOnBlurTO = this._animating && ddId === this._animatingId ?
+				closeOnBlurTO = this._animating && colKey === this._animatingId ?
 					this.options.filterDropDownAnimationDuration : 0;
-				setTimeout(function () {
-					self._checkCloseDropDown({ target: dd, currentTarget: dd });
-				}, closeOnBlurTO);
+				if (colKey === this._animatingId) {
+					setTimeout(function () {
+						self._checkCloseDropDown({ target: dd, currentTarget: dd });
+
+					}, closeOnBlurTO);
+				}
 				target.removeClass(this.css.filterButtonActive);
 			}
 		},
@@ -6869,7 +6873,7 @@
 			dd.css("zIndex", maxZ + 3);
 			if (!(!dd.is(":visible") && close === true)) {
 				this._animating = true;
-				this._animatingId = id;
+				this._animatingId = colKey;
 			}
 			if (this._openingAnimation !== true) {
 				this._dontFocus = dontFocus;
