@@ -333,7 +333,7 @@
 			*/
 			columns: [
 				{
-					/* type="string" Header text for the specified column.
+					/* type="string" Header text for the specified column. HTML and special characters should not be included as part of the header text content, because the browsers can interpret it and break the grid UI.
 					```
 						// Initialize
 						$(".selector").%%WidgetName%%({
