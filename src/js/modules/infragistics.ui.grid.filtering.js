@@ -6858,13 +6858,29 @@
 			/* find the dropdown */
 			dd = this.grid._rootContainer().find("#" + id);
 			this._isClosing = false;
+
 			if (dd.attr("aria-describedby") === colKey && dd.is(":visible")) {
-				/* trigger closing */
+				this._isClosing = true;
+			}
+
+			/* trigger dropdown opening / closing */
+			/* trigger opening */
+			if (!this._isClosing && noCancel) {
+				$(dd.children()[ 0 ]).empty();
+				this._renderDropDown(this._getColType(colKey), this.grid.id() + "_dd_filtering", colKey);
+				if (!close) {
+					noCancel = this._trigger(this.events.dropDownOpening, null, {
+						dropDown: dd, owner: this
+					});
+				}
+			}
+
+			if (dd.is(":visible")) {
 				noCancel = this._trigger(this.events.dropDownClosing, null, {
 					dropDown: dd, owner: this
 				});
-				this._isClosing = true;
 			}
+
 			dd.attr("aria-describedby", colKey);
 			/* M.H. 1 Nov 2012 Fix for bug #123537 */
 			dd.css("zIndex", maxZ + 3);
@@ -6877,17 +6893,7 @@
 			} else {
 				this._dontFocus = null;
 			}
-			/* trigger dropdown opening / closing */
-				/* trigger opening */
-				if (!this._isClosing) {
-					$(dd.children()[ 0 ]).empty();
-					this._renderDropDown(this._getColType(colKey), this.grid.id() + "_dd_filtering", colKey);
-					if (!close) {
-						noCancel = this._trigger(this.events.dropDownOpening, null, {
-							dropDown: dd, owner: this
-						});
-					}
-				}
+
 			if (dd.find("ul > li").length === 0) {
 				/*there are no conditions to show. */
 				return;
@@ -6937,7 +6943,16 @@
 				} else {
 					if (this.options.filterDropDownAnimations !== "none") {
 						if (dd.is(":visible") && !this._isClosing) {
-							dd.hide();
+							if (noCancel) {
+								dd.hide();
+								this._trigger(this.events.dropDownClosed, null,
+									{
+										dropDown: dd,
+										owner: this
+									});
+							} else {
+								return;
+							}
 						}
 						this._openingTarget = this._currentTarget;
 						this._openingAnimation = true;
