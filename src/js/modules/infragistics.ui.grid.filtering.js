@@ -4349,7 +4349,7 @@
 					/*maxDecimals: 6, */
 					/* M.H. 14 Sep 2015 Fix for bug 206312: The value of the editor is not removed when Clear Filter option is used for column of type number */
 					revertIfNotValid: editorOptions.revertIfNotValid || false,
-					placeHolder: this._getNullTextByCondition(cond),
+					placeHolder: this.requiresFilteringExpression(cond) ? this._getNullTextByCondition(cond) : "",
 					allowNullValue: editorOptions.allowNullValue || true,
 					tabIndex: this.grid.options.tabIndex,
 					rendered: function (e, args) {
@@ -4430,11 +4430,6 @@
 				$editor,
 				this.options.type === "remote" ? 0 : this.grid._calcOffsetForCol(null, col)
 			);
-
-			if (isReadOnly && this.options.renderFilterButton === false) {
-				this._renderDropDown(colType,
-					this.grid.element.attr("id") + "_dd_" + colKey, colKey);
-			}
 
 			if (!$editor) {
 				/* Wrap the editor from a custom editor provider in the same divs as the predefined editors */
@@ -5450,6 +5445,11 @@
 			if (this.options.mode === "advanced") {
 				this._renderAdvancedButton(ul);
 			}
+			for (i = 0; i < this.grid.dataSource.settings.filtering.expressions.length; i++) {
+				if (this.grid.dataSource.settings.filtering.expressions[ i ].fieldName === colName) {
+					dsExpr = this.grid.dataSource.settings.filtering.expressions[ i ];
+				}
+			}
 			/*A.T. 14 Feb 2011 - Fix for bug #65814 */
 			/* set initially selected value, if any */
 			for (i = 0; i < cs.length; i++) {
@@ -5457,6 +5457,8 @@
 					// find the item
 					if (cs[ i ].condition === "null") {
 						item = ul.find(":contains(\"" + this._getLabelTextByCondition("null") + "\")");
+					} else if (!this.requiresFilteringExpression(cs[ i ].condition) && !dsExpr) {
+						continue;
 					} else {
 						item = ul.find(":contains(\"" + this._getLabelTextByCondition(cs[ i ].condition) + "\")");
 					}
@@ -5464,11 +5466,6 @@
 					item.addClass(this.css.filterDropDownListItemActive)
 						.parent()
 						.data("selectedItem", $("li", item.parent()).index(item));
-				}
-			}
-			for (i = 0; i < this.grid.dataSource.settings.filtering.expressions; i++) {
-				if (this.grid.dataSource.settings.filtering.expressions[ i ].fieldName === colName) {
-					dsExpr.push(this.grid.dataSource.settings.filtering.expressions[ i ]);
 				}
 			}
 
@@ -7253,8 +7250,6 @@
 						colType = this._getColType(this.grid.options.columns[ colIndex ].key);
 						this._setEditorOption(editor, "readOnly",
 						this._isBool(colType));
-						this._setEditorOption(editor, "placeHolder",
-						this._getNullTextByCondition(this._getDefaultCondition(type)));
 					}
 
 					currEditorProvider.setValue(null);
