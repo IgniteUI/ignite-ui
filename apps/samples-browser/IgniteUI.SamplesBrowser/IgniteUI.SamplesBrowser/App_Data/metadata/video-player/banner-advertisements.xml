@@ -12,10 +12,11 @@
   <LocalizedContent Language="ja">
     <Title>バナー広告</Title>
     <Description>
-      このサンプルは、jQuery ビデオ プレーヤーコントロールでビデオ再生時のバナーの表示とそのプロパティの設定方法を紹介します。
       以下のサンプルはバナーのディメンションをプロパティを使用して調整する方法を示します。bannerVisible イベントを処理してバナー表示の位置を変更したり、ユーザーがバナーをクリックしたときに bannerClick イベントを使用してビデオを停止して新しいタブでリンクを開いたりする方法を紹介します。
     </Description>
-    <ShortDescription></ShortDescription>
+    <ShortDescription>
+	このサンプルは、jQuery ビデオ プレーヤーコントロールでビデオ再生時のバナーの表示とそのプロパティの設定方法を紹介します。
+	</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>Remote</ServerRuntime>
   <Status></Status>
