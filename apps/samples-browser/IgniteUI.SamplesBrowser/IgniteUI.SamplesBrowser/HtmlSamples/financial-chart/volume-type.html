@@ -17,6 +17,7 @@
 
     <!-- Ignite UI Required Combined JavaScript Files -->
     <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
     <script src="../../igniteui/js/infragistics.dv.js"></script>
 
 
@@ -24,10 +25,17 @@
 
 </head>
 <body>
-
+    <div style="font-size:17px;">$$(XFC_Label_VolumeType)</div>
+    <select id="chartTypePicker"></select>
+    <br /><br />
     <div id="chart" style="width:98%;height:500px"></div>
 
     <script>
+        var comboData = [
+            { "VolumeType": "column" },
+            { "VolumeType": "line" },
+            { "VolumeType": "area" }
+        ];
 
         $(function () {
 
@@ -37,6 +45,19 @@
                 volumeType: "area"
             });
 
+            $("#chartTypePicker").igCombo({
+                dataSource: comboData,
+                mode: "dropdown",
+                valueKey: "VolumeType",
+                textKey: "VolumeType",
+                dropDownOnFocus: true,
+                initialSelectedItems: [
+                    { index: 2 }
+                ],
+                selectionChanged: function (evt, ui) {
+                    $("#chart").igFinancialChart("option", "volumeType", $("#chartTypePicker").igCombo("value"));
+                }
+            });
         });
     </script>
 
