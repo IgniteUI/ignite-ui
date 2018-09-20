@@ -3646,8 +3646,8 @@
 			/* M.H. 19 Jul 2013 Fix for bug #147233: cannot set default filtering expressions in ig.DataSource (they aren't taken into account , similar to sorting default expressions) */
 			if (this._defaultExpressions && this._defaultExpressions.length > 0) {
 				defExpr = this._defaultExpressions;
-				this._updateFiltersUI(defExpr, false);
 				this._defaultExpressions = [];
+				this._updateFiltersUI(defExpr, false);
 				isInitiallyFiltered = true;
 				this._filteringRequestCount++;
 			}
@@ -4895,7 +4895,7 @@
 		},
 		_updateFiltersUI: function (expressions) {
 			var i, j, editorProvider, filterList, items, condName, $li, exprLen = expressions.length,
-				clearButton, fieldName;
+				clearButton;
 			/* L.A. 10 October 2012 - Fixing bug #124163 */
 			/* Filter method does not update the UI when empty array is used and updateUI=true */
 			/* M.H. 20 May 2013 Fix for bug #141618: When advancedModeEditorsVisible option is true, deleting an expression from the advanced filtering dialog does not change the value from the filtering editor. */
@@ -4935,11 +4935,6 @@
 				items = filterList.children();
 				/*	M.W.H. Fix for bug #204763: When custom filter is set as default its text is not in the editor. */
 				condName = this._resolveConditionNameFromExpression(expressions[ i ]);
-				fieldName = expressions[ i ].fieldName;
-				if (items.length === 0 && this._defaultExpressions.length !== 0) {
-					this._renderDropDown(this._getColType(fieldName), this.grid.id() + "_dd_filtering", fieldName);
-					items = filterList.children();
-				}
 				for (j = 0; j < items.length; j++) {
 					if ($(items[ j ]).attr("data-cond") === condName ||
 						($(items[ j ]).attr("data-cond") === "" && condName === undefined)) {
