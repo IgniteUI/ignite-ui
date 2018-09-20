@@ -401,19 +401,19 @@
 					features: [{
 						name: "Sorting",
 						locale: {
-							sortedColumnTooltipFormat: "Sorted ${direction}"
+							sortedColumnTooltip: "Sorted ${direction}"
 						}
 					}]
 				});
 
 				//	Get
-				var text = $(".selector").%%WidgetName%%("option", "locale").sortedColumnTooltipFormat;
+				var text = $(".selector").%%WidgetName%%("option", "locale").sortedColumnTooltip;
 
 				//	Set
-				$(".selector").%%WidgetName%%("option", "locale", { sortedColumnTooltipFormat: "Sorted ${direction}" });
+				$(".selector").%%WidgetName%%("option", "locale", { sortedColumnTooltip: "Sorted ${direction}" });
 				```
 				*/
-				sortedColumnTooltipFormat: undefined,
+				sortedColumnTooltip: undefined,
 				/* type="string" Unsorted column tooltip.
 				```
 				//Initialize

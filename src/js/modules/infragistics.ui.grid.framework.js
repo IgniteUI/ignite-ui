@@ -333,7 +333,7 @@
 			*/
 			columns: [
 				{
-					/* type="string" Header text for the specified column.
+					/* type="string" Header text for the specified column. HTML and special characters should not be included as part of the header text content, because the browsers can interpret it and break the grid UI.
 					```
 						// Initialize
 						$(".selector").%%WidgetName%%({
@@ -5801,15 +5801,19 @@
 
 			/* In case we have fixed container align the horizontal scrollbar */
 			if (this.fixedBodyContainer().length) {
-				if ($(".igscroll-hcontainer", this.container()).length > 0 && this.fixingDirection() === "left") {
+				if ($(".igscroll-hcontainer", this.container()).length > 0 &&
+				this.fixingDirection() === "left") {
 					$(".igscroll-hcontainer", this.container()).css("left", this.fixedBodyContainer().width());
-				} else if ($(".igscroll-hcontainer", this.container()).length > 0 && this.fixingDirection() === "right")
+				} else if ($(".igscroll-hcontainer", this.container()).length > 0 &&
+				this.fixingDirection() === "right")
 				{
 					$(".igscroll-hcontainer", this.container()).css("right", this.fixedBodyContainer().width());
 				}
-				if ($(".igscroll-hnative-outer", this.container()).length > 0 && this.fixingDirection() === "left") {
+				if ($(".igscroll-hnative-outer", this.container()).length > 0 &&
+				this.fixingDirection() === "left") {
 					$(".igscroll-hnative-outer", this.container()).css("left", this.fixedBodyContainer().width());
-				} else if ($(".igscroll-hnative-outer", this.container()).length > 0 && this.fixingDirection() === "right") {
+				} else if ($(".igscroll-hnative-outer", this.container()).length > 0 &&
+				this.fixingDirection() === "right") {
 					$(".igscroll-hnative-outer", this.container()).css("right", this.fixedBodyContainer().width());
 				}
 			}
