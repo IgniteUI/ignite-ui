@@ -45,8 +45,8 @@
 	  <LocalizedSampleString Key="XFC_Visibility_Visible" Value="表示" />
 	  <LocalizedSampleString Key="XFC_Visibility_Collapsed" Value="縮小" />
 	  <LocalizedSampleString Key="XFC_ToolbarVisible" Value="ツールバーの表示" />
-    <LocalizedSampleString Key="XFC_Label_ChartType" Value="Use the combo below to change the Financial Chart type." />
-    <LocalizedSampleString Key="XFC_Label_VolumeType" Value="Use the combo below to change the Financial Volume type." />
+    <LocalizedSampleString Key="XFC_Label_ChartType" Value="以下のコンボを使用してファイナンシャル チャート タイプを変更します。" />
+    <LocalizedSampleString Key="XFC_Label_VolumeType" Value="以下のコンボを使用してファイナンシャル ボリューム タイプを変更します。" />
     </SampleStrings>
     <Description></Description>
     <PageKeywords>igFinancialChart</PageKeywords>
