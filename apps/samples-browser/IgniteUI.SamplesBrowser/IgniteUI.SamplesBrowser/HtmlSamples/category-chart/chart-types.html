@@ -26,10 +26,10 @@
 
     <script type="text/javascript">
         var data = [
-            { "Label": "1995", "Brazil": 161, "Indonesia": 197, "United States": 266, "India": 920, "China": 1297 },
-            { "Label": "2005", "Brazil": 186, "Indonesia": 229, "United States": 295, "India": 1090, "China": 1216 },
-            { "Label": "2015", "Brazil": 204, "Indonesia": 256, "United States": 322, "India": 1251, "China": 1361 },
-            { "Label": "2025", "Brazil": 218, "Indonesia": 277, "United States": 351, "India": 1396, "China": 1394 }
+            { "Label": "1995", "China": 1297, "India": 920, "United States": 266, "Indonesia": 197, "Brazil": 161 },
+            { "Label": "2005", "China": 1216, "India": 1090, "United States": 295, "Indonesia": 229, "Brazil": 186 },
+            { "Label": "2015", "China": 1361, "India": 1251, "United States": 322, "Indonesia": 256, "Brazil": 204 },
+            { "Label": "2025", "China": 1394, "India": 1396, "United States": 351, "Indonesia": 277, "Brazil": 218 }
         ];
 
         var comboData = [
@@ -56,7 +56,10 @@
                 valueKey: "ChartType",
                 textKey: "ChartType",
                 placeHolder: "$$(combo_placeholder_chart_types)",
-                dropDownOnFocus : true,
+                dropDownOnFocus: true,
+                initialSelectedItems: [
+                    { index: 1 }
+                ],
                 selectionChanged: function (evt, ui) {
                     $("#theChart").igCategoryChart("option", "chartType", $("#chartTypePicker").igCombo("value"));
                 }

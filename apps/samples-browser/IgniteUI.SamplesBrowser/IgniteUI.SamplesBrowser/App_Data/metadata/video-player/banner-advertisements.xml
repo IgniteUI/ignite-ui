@@ -3,19 +3,20 @@
   <LocalizedContent Language="en">
     <Title>Banner Ads</Title>
     <Description>
-      This sample demonstrates how to display and adjust the properties of banners during video playback in the jQuery video player control. [image of sample]
-
       The sample demonstrates how to adjust the banner dimensions using properties, how to handle the bannerVisible event to alternate the position of the displayed banner, and how to handle the bannerClick events to pause the video when the end user clicks on a banner and opens its link in a new tab.
     </Description>
-    <ShortDescription></ShortDescription>
+    <ShortDescription>
+      This sample demonstrates how to display and adjust the properties of banners during video playback in the jQuery video player control. 
+    </ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>バナー広告</Title>
     <Description>
-      このサンプルは、jQuery ビデオ プレーヤーコントロールでビデオ再生時のバナーの表示とそのプロパティの設定方法を紹介します。
       以下のサンプルはバナーのディメンションをプロパティを使用して調整する方法を示します。bannerVisible イベントを処理してバナー表示の位置を変更したり、ユーザーがバナーをクリックしたときに bannerClick イベントを使用してビデオを停止して新しいタブでリンクを開いたりする方法を紹介します。
     </Description>
-    <ShortDescription></ShortDescription>
+    <ShortDescription>
+	このサンプルは、jQuery ビデオ プレーヤーコントロールでビデオ再生時のバナーの表示とそのプロパティの設定方法を紹介します。
+	</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>Remote</ServerRuntime>
   <Status></Status>
