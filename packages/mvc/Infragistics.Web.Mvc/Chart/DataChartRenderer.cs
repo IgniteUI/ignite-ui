@@ -247,6 +247,11 @@ namespace Infragistics.Web.Mvc
 
                 if (this._model.Legend != null || seriesHaveLegend)
                     res.Append(",igChartLegend");
+                    
+                if (res.ToString().Contains("."))
+                {
+                    res.Append(".Interactivity");
+                }
 
                 return res.ToString();
             }
