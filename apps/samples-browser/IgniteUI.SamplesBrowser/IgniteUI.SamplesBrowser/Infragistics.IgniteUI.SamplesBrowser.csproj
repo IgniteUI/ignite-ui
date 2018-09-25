@@ -1127,6 +1127,7 @@
     <Content Include="App_Data\metadata\spreadsheet\loading-data.xml" />
     <Content Include="App_Data\metadata\spreadsheet\overview.xml" />
     <Content Include="App_Data\metadata\spreadsheet\spreadsheet-conditional-formats.xml" />
+    <Content Include="App_Data\metadata\spreadsheet\spreadsheet-sort-dialog-configurations.xml" />
     <Content Include="App_Data\metadata\spreadsheet\spreadsheet-worksheet-sorting.xml" />
     <Content Include="App_Data\metadata\spreadsheet\view-configuration.xml" />
     <Content Include="App_Data\metadata\stacked-charts\component.xml">
@@ -1732,6 +1733,7 @@
     <Content Include="HtmlSamples\spreadsheet\filter-dialog-configurations.html" />
     <Content Include="HtmlSamples\spreadsheet\loading-data.html" />
     <Content Include="HtmlSamples\spreadsheet\spreadsheet-conditional-formats.html" />
+    <Content Include="HtmlSamples\spreadsheet\spreadsheet-sort-dialog-configurations.html" />
     <Content Include="HtmlSamples\spreadsheet\spreadsheet-worksheet-sorting.html" />
     <Content Include="HtmlSamples\spreadsheet\view-configuration.html" />
     <Content Include="HtmlSamples\stacked-charts\stacked-area-100.html" />
@@ -2618,6 +2620,9 @@
     <Content Include="Views\Shared\ApplicationSamples.cshtml" />
     <Content Include="Views\Shared\Index.cshtml" />
     <Content Include="Views\TreeGrid\aspnet-mvc-helper.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="data-files\CustomSortData.xlsx" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
