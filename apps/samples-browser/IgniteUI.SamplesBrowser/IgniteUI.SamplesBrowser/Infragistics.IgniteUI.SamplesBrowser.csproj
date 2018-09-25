@@ -763,6 +763,7 @@
     <Content Include="App_Data\metadata\javascript-excel-library\excel-import-data.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-load-worksheet-and-populate-grid.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-table.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-working-with-sparklines.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-filtering.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-sorting.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\overview.xml" />
@@ -1582,6 +1583,7 @@
     <Content Include="HtmlSamples\javascript-excel-library\excel-import-data.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-load-worksheet-and-populate-grid.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-table.html" />
+    <Content Include="HtmlSamples\javascript-excel-library\excel-working-with-sparklines.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-worksheet-filtering.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-worksheet-sorting.html" />
     <Content Include="HtmlSamples\javascript-excel-library\report.xlsx" />
