@@ -196,7 +196,7 @@
 			/* type="number" Specifies the expand column width
 			```
 			//Initialize
-			$(".selector").%%ParentWidgetName%%({
+			$(".selector").%%WidgetName%%({
 				expandColWidth: 50
 			});
 
@@ -1916,7 +1916,7 @@
 				});
 
 				//Initialize
-				$(".selector").%%ParentWidgetName%%({
+				$(".selector").%%WidgetName%%({
 					rowExpanding : function(e, args) {...}
 				});
 				```
@@ -1950,7 +1950,7 @@
 				});
 
 				//Initialize
-				$(".selector").%%ParentWidgetName%%({
+				$(".selector").%%WidgetName%%({
 					rowExpanded : function(e, args) {...}
 				});
 				```
@@ -1984,7 +1984,7 @@
 				});
 
 				//Initialize
-				$(".selector").%%ParentWidgetName%%({
+				$(".selector").%%WidgetName%%({
 					rowCollapsing : function(e, args) {...}
 				});
 				```
@@ -2019,7 +2019,7 @@
 				});
 
 				//Initialize
-				$(".selector").%%ParentWidgetName%%({
+				$(".selector").%%WidgetName%%({
 					rowCollapsed : function(e, args) {...}
 				});
 				```
@@ -2057,7 +2057,7 @@
 				});
 
 				//Initialize
-				$(".selector").%%ParentWidgetName%%({
+				$(".selector").%%WidgetName%%({
 					childrenPopulating : function(e, args) {...}
 				});
 				```
@@ -2096,7 +2096,7 @@
 				});
 
 				//Initialize
-				$(".selector").%%ParentWidgetName%%({
+				$(".selector").%%WidgetName%%({
 					childrenPopulated : function(e, args) {...}
 				});
 				```
