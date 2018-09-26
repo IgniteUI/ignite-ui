@@ -1912,7 +1912,7 @@
 				$("#" + id).igGridPaging("pageSize", 5);
 				$container = $('#' + id + '_container');
 				ok($container.find(".ui-dialog").length < 4 &&
-					$container.find(".ui-iggrid-filterdd").length === 1, "Test count of rendered filtering drop down containers");
+					$container.find(".ui-iggrid-filterdd").length === 2, "Test count of rendered filtering drop down containers");
 			});
 
 			//test for bug #230440
