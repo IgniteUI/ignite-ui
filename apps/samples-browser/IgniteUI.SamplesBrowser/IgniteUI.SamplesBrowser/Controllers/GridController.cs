@@ -252,7 +252,8 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			Expression expr = arg;
 			foreach (string prop in props)
 			{
-				PropertyInfo pi = type.GetProperty(prop);
+                var propName = prop.Split(':')[0];
+				PropertyInfo pi = type.GetProperty(propName);
 				expr = Expression.Property(expr, pi);
 				type = pi.PropertyType;
 			}
@@ -408,7 +409,8 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			{
 				if (!string.IsNullOrEmpty(key) && key.StartsWith("filter("))
 				{
-					string columnKey = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "");
+					string val = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "");
+                    string columnKey = val.Substring(0, val.IndexOf(":"));
 					string logic = "AND";
 
 					if (queryString["filter"] != null && (queryString["filter"].ToLower() == "and" || queryString["filter"].ToLower() == "or"))
