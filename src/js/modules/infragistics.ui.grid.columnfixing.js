@@ -1559,18 +1559,18 @@
 									aObj.at.dMCHIndex); // at
 			}
 			this._setFixingStateByCol(aObj.from.colMCHObj || aObj.from.colObj, isToFix);
+			children = aObj.from.children.filter(function (col) {
+				return col.hidden === false;
+			});
 			if (isToFix) {
 				targetColInfo = !_aNull(targetKey) ? grid._getColumnInfo(targetKey, grid._fixedColumns) : null;
 				tInd = !_aNull(targetColInfo) ? targetColInfo.index : grid._fixedColumns.length;
-				children = aObj.from.children.filter(function (col) {
-				    return col.hidden === false;
-				});
 				grid._fixedColumns.insertRange(tInd, children);
 			} else {
 				/* remove from fixedColumns */
 				grid._fixedColumns.splice(
-					grid._getColumnInfo(aObj.from.children[ 0 ].key, grid._fixedColumns).index,
-					aObj.from.children.length);
+					grid._getColumnInfo(children[ 0 ].key, grid._fixedColumns).index,
+					children.length);
 			}
 			/*we should reset collections that are already cached - like grid._visibleColumnsArray, grid._virtualDom */
 			grid._columnMovingResets();
