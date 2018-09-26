@@ -6862,7 +6862,7 @@
 			if (dd.attr("aria-describedby") === colKey && dd.is(":visible")) {
 				this._isClosing = true;
 			}
-
+			dd.attr("aria-describedby", colKey);
 			/* trigger dropdown opening / closing */
 			/* trigger opening */
 			if (!this._isClosing && noCancel) {
@@ -6880,8 +6880,6 @@
 					dropDown: dd, owner: this
 				});
 			}
-
-			dd.attr("aria-describedby", colKey);
 			/* M.H. 1 Nov 2012 Fix for bug #123537 */
 			dd.css("zIndex", maxZ + 3);
 			if (!(!dd.is(":visible") && close === true)) {
