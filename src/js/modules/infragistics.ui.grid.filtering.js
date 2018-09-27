@@ -4100,6 +4100,15 @@
 								mouseout: $.proxy(this._unhoverButton, this),
 								focus: $.proxy(this._activateButton, this)
 						});
+						/* L.A. 08 May 2012 Fixing bug #106229 - Filtering dropdown item list does not close after you select item in IE7. */
+						/* L.A. 17 October 2012 Fixing bug #120937 - Filter dropdown is not hiding in IE 9 compatibility mode when the grid is inside tab */
+						/* Browser mode may be IE9, but rendering mode may be IE7 or IE8 */
+						/* D.K. 20 Sep 2017 Fixing bug #237407 - Filtering dropdowns do not close when opening in sequence */
+						if ($.ig.util.isIE) {
+							button.parent().bind({
+									focusout: $.proxy(this._deactivateButton, this)
+							});
+						}
 					} else if (this._renderFCFor(cols[ i ].key) === false) {
 						button.parent().bind({
 								click: $.proxy(this._openFilterDialog, this),
@@ -6812,7 +6821,8 @@
 		},
 		_deactivateButton: function (event) {
 			var target = $(event.target).find("span"), self = this,
-			id = $(event.target).attr("id"), ddId, dd, closeOnBlurTO, colKey, index;
+			id = $(event.target).attr("id") || $(event.currentTarget).attr("id"),
+			ddId, dd, closeOnBlurTO, colKey, index;
 			if (this.options.mode === "advanced" && !this.options.advancedModeEditorsVisible) {
 				target.removeClass(this.css.filterButtonAdvancedActive);
 			} else {
@@ -6820,7 +6830,7 @@
 				dd = this.grid._rootContainer()
 				.find("#" + ddId).find("ul");
 				index = (this.grid.id() + "_dd_").length;
-				colKey = $(event.target).attr("id").substring(index, id.lastIndexOf("_button"));
+				colKey = id.substring(index, id.lastIndexOf("_button"));
 				dd.data("focussed", false);
 				closeOnBlurTO = this._animating && colKey === this._animatingId ?
 					this.options.filterDropDownAnimationDuration : 0;
