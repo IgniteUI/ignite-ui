@@ -786,7 +786,7 @@
 			var dragAndDropSettings = $(".selector").igPivotGrid("option", "dragAndDropSettings");
 
 			//Set
-			$(".selector").igPivotGrid("option", "dragAndDropSettings", settings )
+			$(".selector").igPivotGrid("option", "dragAndDropSettings", settings);
 			```
 			*/
 			dragAndDropSettings: {
