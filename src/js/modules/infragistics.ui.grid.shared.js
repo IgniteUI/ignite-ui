@@ -866,7 +866,7 @@
 		},
 		keyDown: function (evt, ui) {
 			// don't pass enter key if it comes from a dropdown
-			if (ui.key === $.ui.keyCode.ENTER && this.editor.dropDownVisible()) {
+			if (ui.key === $.ui.keyCode.ENTER && this.editor.dropDownContainer() && this.editor.dropDownVisible()) {
 				return;
 			}
 
@@ -1092,7 +1092,7 @@
 		},
 		keyDown: function (evt, ui) {
 			// don't pass enter key if it comes from a dropdown
-			if (ui.key === $.ui.keyCode.ENTER && this.editor.dropDownVisible()) {
+			if (ui.key === $.ui.keyCode.ENTER && this.editor.dropDownContainer() && this.editor.dropDownVisible()) {
 				return;
 			}
 
