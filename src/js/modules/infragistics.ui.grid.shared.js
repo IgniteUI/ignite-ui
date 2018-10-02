@@ -1508,7 +1508,7 @@
 			// determine the type by the value type of the first record's property value
 			ds = grid.dataSource;
 			if (ds && ds.data() && ds.data().length) {
-				value = ds.data()[ 0 ][ column.key ];
+			    value = ds.getCellValue(column.key, ds.data()[ 0 ]);
 				switch ($.type(value)) {
 					case "number":
 						return new $.ig.EditorProviderNumeric();
