@@ -3545,7 +3545,6 @@
 			for (key in this._editorProviders) {
 				if (this._editorProviders.hasOwnProperty(key) &&
 					this._editorProviders[ key ].destroy) {
-					this._editorProviders[ key ].destroy();
 					this._editorProviders[ key ].getEditor().element.remove();
 				}
 			}
