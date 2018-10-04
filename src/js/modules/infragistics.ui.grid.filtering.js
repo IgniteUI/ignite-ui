@@ -4264,6 +4264,7 @@
 		_createEditor: function (parent, w, colIndex, col) {
 			var $editor, colType, colKey, self = this, editorType, buttonType,
 				colSetting, isReadOnly = false, cond, provider, editorOptions, editorContainer,
+				placeHolderText,
 				editorCallbacks = {
 					keyDown: $.noop,
 					textChanged: $.noop
@@ -4275,6 +4276,7 @@
 			}
 			colSetting = this._findColumnSetting(colKey);
 			cond = colSetting.condition;
+			placeHolderText =  this._getNullTextByCondition(cond);
 			editorOptions = colSetting ? colSetting.editorOptions || {} : {};
 			editorType = colSetting ? colSetting.editorType : null;
 			provider = colSetting ? colSetting.editorProvider : null;
@@ -4309,6 +4311,7 @@
 
 			if (this._isBool(colType)) {
 				isReadOnly = true;
+				placeHolderText = "";
 			}
 
 			/*check if there's a default condition to be applied and if so if it requires entry */
@@ -4317,8 +4320,10 @@
 					if (colSetting.customConditions && colSetting.customConditions.hasOwnProperty(this.cond)) {
 						/*if it's a custom condition */
 						cond = colKey + "_" + this.cond;
+						placeHolderText = this.cond;
 					} else {
 						cond = this.cond;
+						placeHolderText = self._getNullTextByCondition(cond);
 					}
 					isReadOnly = !self.requiresFilteringExpression(cond);
 				});
@@ -4349,7 +4354,7 @@
 					/*maxDecimals: 6, */
 					/* M.H. 14 Sep 2015 Fix for bug 206312: The value of the editor is not removed when Clear Filter option is used for column of type number */
 					revertIfNotValid: editorOptions.revertIfNotValid || false,
-					placeHolder: this.requiresFilteringExpression(cond) ? this._getNullTextByCondition(cond) : "",
+					placeHolder: placeHolderText,
 					allowNullValue: editorOptions.allowNullValue || true,
 					tabIndex: this.grid.options.tabIndex,
 					rendered: function (e, args) {
@@ -7228,8 +7233,13 @@
 					/*if (this.grid.options.columns[colIndex].dataType !== "bool") {
 						this._editorProviders[colIndex].getEditor()._setOption("placeHolder", this._getDefaultCondition(this.grid.options.columns[colIndex].dataType));
 					} else { */
+					if (this._isBool(this.grid.options.columns[ colIndex ].dataType)) {
+						this._setEditorOption(this._editorProviders[ colIndex ].getEditor(), "placeHolder",
+						"");
+					}else {
 					this._setEditorOption(this._editorProviders[ colIndex ].getEditor(), "placeHolder",
 						this._getNullTextByCondition(this._getDefaultCondition(type)));
+					}
 					/*}*/
 				}
 				/* M.H. 11 Mar 2013 Fix for bug #134207: null condition label is misleading after clearing a Null filter */

@@ -2276,6 +2276,96 @@
 
 				}, 200);
 			});
+			//V.K 258043: When filtering defaultExpressions is initially set to a custom condition the condition`s label text is not displayed in the editor.
+				test("Test is filterg input`s placholder when custom condition is set as default", function(){
+					$("#testbed").append("<table id='grid_258043'></table>");
+					$("#grid_258043").igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "150px", dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date" },
+						{ headerText: "Is Even", key: "IsEven", width: "100px", dataType: "bool" }
+					],
+					renderCheckboxes: true,
+					features: [
+					{
+						name: "Filtering",
+						mode: "simple",
+						filterDropDownAnimations : "none",
+						filterDropDownAnimationDuration : 0,
+						filterDelay : 0,
+						columnSettings: [
+							{
+								columnKey: "UnitPrice",
+								customConditions: {
+									Over100: {
+										labelText: 'Over 100',
+										expressionText: 'Over 100',
+										requireExpr: false,
+										filterFunc: function (value, expression, dataType, ignoreCase, preciseDateFormat) {
+											return value > 100;
+										}
+									}
+								},
+								defaultExpressions: [
+									{ cond: "Over100" }
+								]
+							}
+						]
+					}
+					],
+					dataSource: namedDataBig
+				});
+				//check whether the condition label text is correctly set when setting default condition to a custom condition which does not require input
+				editorUnitPrice = $("#grid_258043").find(".ui-iggrid-filterrow").find("input.ui-igedit-input")[3];
+				equal($(editorUnitPrice).parent().data("igTextEditor").options.value, "Over 100", "Editor`s placholder text is correctly set");
+				ok($(editorUnitPrice).parent().data("igTextEditor").options.readOnly, "Editor for Unit Price should not be editable");
+				
+				$("#grid_258043").igGrid("destroy");
+				$("#grid_258043").remove();
+				});
+				
+				//V.K 258069: When the filtering of a boolean column is cleared a label "true" appears.
+				test("Test is filterg input`s placholder for boolean column", function(){
+					$("#testbed").append("<table id='grid_258069'></table>");
+					$("#grid_258069").igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "150px", dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date" },
+						{ headerText: "Is Even", key: "IsEven", width: "100px", dataType: "bool" }
+					],
+					renderCheckboxes: true,
+					features: [
+					{
+						name: "Filtering",
+						mode: "simple",
+						filterDropDownAnimations : "none",
+						filterDropDownAnimationDuration : 0,
+						filterDelay : 0
+					}
+					],
+					dataSource: namedDataBig
+				});
+				
+				editorIsEven = $("#grid_258069").find(".ui-iggrid-filterrow").find("input.ui-igedit-input")[5];
+				equal($(editorIsEven).parent().data("igTextEditor").options.value, null, "Editor`s placholder text should be empty");
+				ok($(editorIsEven).parent().data("igTextEditor").options.readOnly, "Editor for IsEven should not be editable");
+				$("#grid_258069").igGridFiltering("filter", ([{ fieldName: "IsEven", cond: "true" }]));
+				equal($(editorIsEven).parent().data("igTextEditor").options.value, "True", "Editor`s placholder text should be True");
+				$("#grid_258069").igGridFiltering("filter", ([]));
+				equal($(editorIsEven).parent().data("igTextEditor").options.value, null, "Editor`s placholder text should be empty after clearing filter");
+				
+				$("#grid_258069").igGrid("destroy");
+				$("#grid_258069").remove();
+				});
+			
 			//bug 251844: Filtering editor remains readOnly after custom filtering conidition is cleared
 			test("Test is filterg input is readOnly after custom condition is cleared", function(){
 			stop();
