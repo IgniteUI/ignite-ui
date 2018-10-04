@@ -9,9 +9,9 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title></Title>
+    <Title>スプレッドシート並べ替えダイアログ</Title>
     <Description></Description>
-    <ShortDescription></ShortDescription>
+    <ShortDescription>このサンプルはワークシート並べ替えダイアログについて紹介します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="igSpreadsheet " TopicName="igspreadsheet-sort-dialog-configurations" />
     </HelpTopics>
