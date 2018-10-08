@@ -141,19 +141,8 @@
 				 $.ig.GridExcelExporter.exportGrid($("#hierarchicalGrid"), {
 				 columnsToSkip: ["Orders"],
 					}, 
-					{
-					exportStarting: function(sender, args) {
-									
-									return true;
-								},
-								cellExported: function (sender, args) {
-									getColumnData(args);
-									
-									
-									return true;
-								},
-								exportEnding: function(sender, args) {
-									createSparkline(args)
+					{					
+								exportEnding: function(sender, args) {									
 									
 									var sparkline1 = args.worksheet.sparklineGroups().add($.ig.excel.SparklineType.column, "Sheet1!A2:A2", "Sheet1!B4:B9");
 									var sparkline2 = args.worksheet.sparklineGroups().add($.ig.excel.SparklineType.column, "Sheet1!A10:A10", "Sheet1!B12:B15");
@@ -194,55 +183,9 @@
 									args.worksheet.rows(105).height(1000);
 									args.worksheet.rows(121).height(1000);
 									return true;
-								},
-								
+								}								
 					});
-			}
-					
-			function getColumnData(args) {
-		
-				if (args.columnKey == 'UnboundOrders') {
-				//&& args.xlRow.cells[0].cellValue == 0
-					var xlRow = args.xlRow;
-					var xlCell = xlRow.cells;
-					if (xlCell.Value == null)
-					{
-					// apply a Sparkline to a cell				
-					sparklineDestination.push(xlCell);
-					}
-					
-				}
-				if (args.columnKey == "Freight") {
-						// format the font and the cell fill color
-						dataArr.push(xlCell);
-						args.xlRow.getCellFormat(args.columnIndex).font().bold(1);
-						args.xlRow.getCellFormat(args.columnIndex).fill($.ig.excel.CellFill.createLinearGradientFill(45, '#FF0000', '#00FFFF'));
-					}
-				//get 
-				
-				//saveWorkbook(workbook, "Sparklines.xlsx");
-				
-			   //sparklines logic
-			   
-			   //export grid
-		    
-			}
-		
-			function createSparkline(args)
-			{
-			  for(i = 0; i < sparklineDestination.length; i++){			  
-			 
-					sparklineDestination.forEach(function(item) {
-					
-					 for(i = 0; i < dataArr.length; i++){
-						
-					  };	
-					
-					});
-					
-				  };
-				
-			}
+			}			
         });
         </script>
     </body>

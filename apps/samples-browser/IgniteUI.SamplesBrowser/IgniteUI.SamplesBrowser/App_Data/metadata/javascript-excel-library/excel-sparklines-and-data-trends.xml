@@ -3,11 +3,9 @@
   <LocalizedContent Language="en">
     <Title>Sparklines and Data Trends</Title>
     <Description>
-      This is an advanced sample demonstrating how to use Sparklines with the Infragistics Excel Engine combined with "real world" dummy data. Below is an Infragistics igHierarchicalGrid with igSparklines in an unbound templated column. When clicking the export button, below the grid, an excel sheet is created from the data in the grid using the igGridExcelExporter. Sparklines are added programmatically during the export ending event of the exporter. 
-    </Description>
+      This sample demonstrates how to use Sparklines within the Infragistics Excel Engine. This samples uses igHierarchicalGrid with igSparklines in an unbound templated column. When you click the Export button, an excel sheet is created from the data in the grid using the igGridExcelExporter. Sparklines are added programmatically during the ExportEnding event of the exporter. </Description>
     <ShortDescription>
-      This is an advanced sample demonstrating how to use Sparklines with the Infragistics Excel Engine combined with "real world" dummy data. Below is an Infragistics igHierarchicalGrid with igSparklines in an unbound templated column. When clicking the export button, below the grid, an excel sheet is created from the data in the grid using the igGridExcelExporter. Sparklines are added programmatically during the export ending event of the exporter. 
-    </ShortDescription>
+      This sample demonstrates how to use Sparklines within the Infragistics Excel Engine. This samples uses igHierarchicalGrid with igSparklines in an unbound templated column. When you click the Export button, an excel sheet is created from the data in the grid using the igGridExcelExporter. Sparklines are added programmatically during the ExportEnding event of the exporter. </ShortDescription>
     <HelpTopics>
       <HelpTopic Title="Sparklines and Data Trends" TopicName="Sparklines and Data Trends"/>
        </HelpTopics>
