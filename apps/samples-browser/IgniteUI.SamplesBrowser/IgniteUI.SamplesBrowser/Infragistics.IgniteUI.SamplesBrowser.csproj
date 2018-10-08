@@ -762,6 +762,7 @@
     <Content Include="App_Data\metadata\javascript-excel-library\excel-formulas.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-import-data.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-load-worksheet-and-populate-grid.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-sparklines-and-data-trends.html" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-table.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-working-with-sparklines.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-filtering.xml" />

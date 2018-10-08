@@ -136,5 +136,6 @@
     <Sample>excel-worksheet-filtering</Sample>
     <Sample>excel-worksheet-sorting</Sample>
 	<Sample>excel-working-with-sparklines</Sample>
+	<Sample>excel-sparklines-and-data-trends</Sample>
   </TOC>
 </Component>
