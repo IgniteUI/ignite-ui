@@ -1291,6 +1291,14 @@
     <Content Include="App_Data\metadata\zoombar\typescript.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\sampledata\en\sql13\NORTHWND.MDF" />
+    <Content Include="App_Data\sampledata\en\sql13\NORTHWND_log.ldf">
+      <DependentUpon>NORTHWND.MDF</DependentUpon>
+    </Content>
+    <Content Include="App_Data\sampledata\ja\sql13\NORTHWND-JA.mdf" />
+    <Content Include="App_Data\sampledata\ja\sql13\NORTHWND-JA_log.ldf">
+      <DependentUpon>NORTHWND-JA.mdf</DependentUpon>
+    </Content>
     <Content Include="css\bootstrap\bootstrap-theme.min.css" />
     <Content Include="css\bootstrap\bootstrap.min.css" />
     <Content Include="css\fontello.css" />
