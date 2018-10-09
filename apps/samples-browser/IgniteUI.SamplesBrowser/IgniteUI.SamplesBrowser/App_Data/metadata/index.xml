@@ -26,14 +26,16 @@
         <Component>pie-chart</Component>
         <Component>funnel-chart</Component>
         <Component>shapechart</Component>
+		<Component>spline-charts</Component>
+		<Component>step-charts</Component>
+		<Component>sparkline</Component>		
       </ControlGroup>
       <ControlGroup ID="3" Class="gauges" LinkUrl="gauges" Status="None">
         <Component>radial-gauge</Component>
         <Component>bullet-graph</Component>
         <Component>linear-gauge</Component>
       </ControlGroup>
-      <ControlGroup ID="4" Class="data-visualizations" LinkUrl="data-visualizations" Status="None">
-        <Component>sparkline</Component>
+      <ControlGroup ID="4" Class="data-visualizations" LinkUrl="data-visualizations" Status="None">       
         <Component>map</Component>
         <Component>zoombar</Component>
       </ControlGroup>

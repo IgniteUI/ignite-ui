@@ -698,6 +698,7 @@
     <Sample>binding-real-time-data</Sample>
     <Sample>binding-high-volume-data</Sample>
     <Sample>bind-data-chart-with-ko</Sample>
+	  <Sample>bubble</Sample>
     <Sample>json-binding</Sample>
     <Sample>xml-binding</Sample>
     <Sample>edit-chart-items-with-knockout</Sample>
@@ -723,7 +724,12 @@
     <Sample>scatter-series</Sample>
     <Sample>financial-indicators</Sample>
     <Sample>financial-series</Sample>
+	<Sample>spline</Sample>
+    <Sample>spline-area</Sample>
     <Sample>stacked-series</Sample>
+	<Sample>step-area</Sample>
+    <Sample>step-line</Sample>
+	<Sample>waterfall</Sample>
     <Sample>chart-title</Sample>
     <Sample>chart-navigation</Sample>
     <Sample>chart-elements</Sample>
