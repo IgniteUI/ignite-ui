@@ -1473,6 +1473,7 @@
     <Content Include="HtmlSamples\file-upload\multiple-upload.html" />
     <Content Include="HtmlSamples\file-upload\progress-information.html" />
     <Content Include="HtmlSamples\file-upload\typescript.html" />
+    <Content Include="HtmlSamples\financial-chart\annotations.html" />
     <Content Include="HtmlSamples\financial-chart\axis-settings.html" />
     <Content Include="HtmlSamples\financial-chart\binding-to-data.html" />
     <Content Include="HtmlSamples\financial-chart\binding-to-live-data.html" />
