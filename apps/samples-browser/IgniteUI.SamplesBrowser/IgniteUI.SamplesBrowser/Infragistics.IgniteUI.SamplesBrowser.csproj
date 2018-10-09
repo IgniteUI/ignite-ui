@@ -1402,6 +1402,7 @@
     <Content Include="HtmlSamples\data-chart\bind-data-chart-with-ko.html" />
     <Content Include="HtmlSamples\data-chart\binding-high-volume-data.html" />
     <Content Include="HtmlSamples\data-chart\binding-real-time-data.html" />
+    <Content Include="HtmlSamples\data-chart\bubble.html" />
     <Content Include="HtmlSamples\data-chart\category-highlight-layer.html" />
     <Content Include="HtmlSamples\data-chart\category-item-highlight-layer.html" />
     <Content Include="HtmlSamples\data-chart\category-series.html" />
@@ -1433,7 +1434,11 @@
     <Content Include="HtmlSamples\data-chart\series-highlighting-financial.html" />
     <Content Include="HtmlSamples\data-chart\series-highlighting.html" />
     <Content Include="HtmlSamples\data-chart\series-tooltips.html" />
+    <Content Include="HtmlSamples\data-chart\spline-area.html" />
+    <Content Include="HtmlSamples\data-chart\spline.html" />
     <Content Include="HtmlSamples\data-chart\stacked-series.html" />
+    <Content Include="HtmlSamples\data-chart\step-area.html" />
+    <Content Include="HtmlSamples\data-chart\step-line.html" />
     <Content Include="HtmlSamples\data-chart\time-x-axis.html" />
     <Content Include="HtmlSamples\data-chart\transition-animation-financial.html" />
     <Content Include="HtmlSamples\data-chart\transition-animation.html" />
