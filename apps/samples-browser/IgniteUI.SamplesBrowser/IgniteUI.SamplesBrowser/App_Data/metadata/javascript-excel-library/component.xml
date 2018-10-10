@@ -133,6 +133,7 @@
     <Sample>excel-formatting</Sample>
     <Sample>excel-formulas</Sample>
     <Sample>excel-import-data</Sample>
+    <Sample>excel-worksheet-charts</Sample>
     <Sample>excel-worksheet-filtering</Sample>
     <Sample>excel-worksheet-sorting</Sample>
 	<Sample>excel-working-with-sparklines</Sample>

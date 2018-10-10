@@ -557,6 +557,7 @@
     <Content Include="App_Data\metadata\financial-chart\component.xml" />
     <Content Include="App_Data\metadata\financial-chart\indicator-type.xml" />
     <Content Include="App_Data\metadata\financial-chart\legend.xml" />
+    <Content Include="App_Data\metadata\financial-chart\scale-breaks.xml" />
     <Content Include="App_Data\metadata\financial-chart\trendlines.xml" />
     <Content Include="App_Data\metadata\financial-chart\volume-type.xml" />
     <Content Include="App_Data\metadata\frameworks\group-overview.xml" />
@@ -765,6 +766,7 @@
     <Content Include="App_Data\metadata\javascript-excel-library\excel-sparklines-and-data-trends.html" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-table.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-working-with-sparklines.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-charts.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-filtering.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-sorting.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\overview.xml" />
@@ -1322,6 +1324,7 @@
     <Content Include="data-files\Data.js" />
     <Content Include="data-files\employee-data-allDatatypes.js" />
     <Content Include="data-files\employee-data.json" />
+    <Content Include="data-files\expense-data.js" />
     <Content Include="data-files\js-controls.js" />
     <Content Include="data-files\last-month-run-km.js" />
     <Content Include="data-files\MultiData.js" />
@@ -1495,6 +1498,7 @@
     <Content Include="HtmlSamples\financial-chart\chart-type.html" />
     <Content Include="HtmlSamples\financial-chart\indicator-type.html" />
     <Content Include="HtmlSamples\financial-chart\legend.html" />
+    <Content Include="HtmlSamples\financial-chart\scale-breaks.html" />
     <Content Include="HtmlSamples\financial-chart\trendlines.html" />
     <Content Include="HtmlSamples\financial-chart\volume-type.html" />
     <Content Include="HtmlSamples\funnel-chart\bezier-curve-and-tooltips.html" />
@@ -1599,6 +1603,7 @@
     <Content Include="HtmlSamples\javascript-excel-library\excel-load-worksheet-and-populate-grid.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-table.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-working-with-sparklines.html" />
+    <Content Include="HtmlSamples\javascript-excel-library\excel-worksheet-charts.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-worksheet-filtering.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-worksheet-sorting.html" />
     <Content Include="HtmlSamples\javascript-excel-library\report.xlsx" />
