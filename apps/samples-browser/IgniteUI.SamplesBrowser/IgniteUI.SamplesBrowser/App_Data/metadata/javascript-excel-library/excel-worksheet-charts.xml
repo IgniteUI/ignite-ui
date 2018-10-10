@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Worksheet Charts</Title>
+    <Description>      
+    </Description>
+    <ShortDescription>
+      This sample demonstrates how to create charts within a worksheet using the Infragistics Excel Engine.
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>Excel </Title>
+    <Description>
+      Excel
+    </Description>
+    <ShortDescription>
+    </ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Grid Excel Exporter, Data Binding, Excel, Charts</Tags>
+</Sample>
