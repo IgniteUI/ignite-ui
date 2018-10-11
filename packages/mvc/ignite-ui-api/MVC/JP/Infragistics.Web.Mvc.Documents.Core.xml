@@ -1695,5 +1695,20 @@
       <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetML2009Main.colorSeries">
         <summary>http://schemas.microsoft.com/office/spreadsheetml/2009/9/main:colorSeries</summary>
       </member>
+	  <member name="M:Infragistics.Documents.Core.ContextStack.Get(System.Func{System.Object,System.Boolean})">
+            <summary>コンテキスト スタックを逆反復し、各オブジェクトで指定したコールバックを呼び出します。</summary>
+        </member>
+	<member name="M:Infragistics.Documents.OfficeOpenXml.Core.PartManagers.XmlPartManagerBase.IsSameCallback(System.Action{Infragistics.Documents.OfficeOpenXml.Core.PartManagers.XmlPartManagerBase},System.Action{Infragistics.Documents.OfficeOpenXml.Core.PartManagers.XmlPartManagerBase})">
+            <summary>指定したコールバックの両方が同じクラスの同じメソッドに参照する場合に True を返します。</summary>
+        </member>
+        <member name="T:Infragistics.Documents.OfficeOpenXml.Core.ST_LineWidth">
+            <summary>この簡易な型は折れ線の幅を EMU 単位で指定します。1 pt = 12700 EMU。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Core.ST_PositiveFixedPercentage.ToPercent(System.Double)">
+            <summary>0 ～1 の範囲を想定して指定した値をパーセンテージで返します。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Core.ST_PositiveFixedPercentage.ToThousandthsPercent(System.Double)">
+            <summary>1000 で乗算される値を返します。</summary>
+        </member>
     </members>
 </doc>
