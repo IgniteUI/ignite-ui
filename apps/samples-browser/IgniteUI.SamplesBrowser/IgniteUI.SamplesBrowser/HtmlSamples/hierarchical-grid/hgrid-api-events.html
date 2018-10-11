@@ -253,7 +253,7 @@
                 var _root = $gridElement.data("igHierarchicalGrid") || $gridElement.closest(".ui-iggrid-root").data("igHierarchicalGrid");
                 //get all rows in the grid that are not child grid container
                 var rows = $gridElement.children('tbody').find('>tr:not([data-container])');
-                var rowsCount = rows.length;
+                var rowsCount = rows.find("span.ui-iggrid-expandbutton").length;
                 var gridChildElements = [];
                 var index = 0;
                 //Callback function used for the expand/collapse methods.
