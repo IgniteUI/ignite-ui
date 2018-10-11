@@ -21,58 +21,11 @@
 
 
 	<script src="../../data-files/Data.js" type="text/javascript"></script>
-	
-	<style type="text/css">
-        .optionContainer {
-            margin: 2px;
-            padding: 2px;
-            display: inline-block;
-            -moz-border-radius: 4px;
-            -webkit-border-radius: 4px;
-            border-radius: 4px;
-        }
-    </style>
 
 </head>
 <body>
 
 	<div id="chart" style="width:95%;height:500px"></div>
-
-	<div style="width:98%;height:300px">
-        <fieldset class="chartOptions">
-            <legend>$$(XFC_OptionsPanelHeader)</legend>
-
-			<fieldset class="optionContainer">
-				<legend>$$(XFC_CrosshairsLayer)</legend>
-				<label>crosshairsDisplayMode:</label>
-				<select id="crosshairsDisplayMode">
-					<option value="default">default</option>
-					<option value="none">none</option>
-					<option value="horizontal">horizontal</option>
-					<option value="vertical">vertical</option>
-					<option value="both" selected="selected">both</option>
-				</select>
-				<div>
-					<label for="crosshairsSnap">crosshairsSnapToData:</label>
-					<input id="crosshairsSnap" name="crosshairsSnapToData" type="checkbox" checked="checked" />
-				</div>
-				<div>
-					<label for="crosshairsAnnotation">crosshairsAnnotationEnabled:</label>
-					<input id="crosshairsAnnotation" name="crosshairsAnnotationEnabled" type="checkbox" checked="checked" />
-				</div>
-			</fieldset>
-
-			<div>
-				<label for="finalValueVisible">finalValueAnnotationsVisible:</label>
-				<input id="finalValueVisible" name="finalValueAnnotationsVisible" type="checkbox" checked="checked" />
-			</div>
-
-			<div>
-				<label for="calloutsVisible">calloutsVisible:</label>
-				<input id="calloutsVisible" name="calloutsVisible" type="checkbox" checked="checked" />
-			</div>
-        </fieldset>
-    </div>
 
 	<script>
 
@@ -130,12 +83,6 @@
             $("#chart").igFinancialChart({
 				dataSource: data,
 
-				crosshairsDisplayMode: "both",
-				crosshairsSnapToData: true,
-				crosshairsAnnotationEnabled: true,
-				
-				finalValueAnnotationsVisible: true,
-
 				calloutsVisible: true,
 				calloutsItemsSource: calloutData,
 				calloutsXMemberPath: "index",
@@ -143,14 +90,6 @@
 				calloutsLabelMemberPath: "content",
 				calloutsContentMemberPath: "content"
             });
-			
-			$("#crosshairsDisplayMode").change(function(evt) {
-				$("#chart").igFinancialChart("option", "crosshairsDisplayMode", evt.target.value);
-			});
-			
-			$(".chartOptions input[type=checkbox]").change(function(evt){
-				$("#chart").igFinancialChart("option", evt.target.name, evt.target.checked);
-			});
 
         });
 	</script>
