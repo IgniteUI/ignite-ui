@@ -13,12 +13,12 @@
        </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Excel </Title>
+    <Title>スパークライン</Title>
     <Description>
-       Excel 
+       このサンプルは Excel Engine のスパークラインを紹介します。
     </Description>
     <ShortDescription>
-      
+       このサンプルは Excel Engine のスパークラインを紹介します。
     </ShortDescription>
     <HelpTopics>
       <HelpTopic Title="JavaScript Excel " TopicName="JavaScript-Excel-Library-Working-With-Sparklines"/>
