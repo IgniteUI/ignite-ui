@@ -9,11 +9,12 @@
     </ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Excel </Title>
+    <Title>ワークシート チャート</Title>
     <Description>
-      Excel
+    このサンプルは、Infragistics Excel エンジンを使用してワークシートにを作成する方法を紹介します。
     </Description>
     <ShortDescription>
+	このサンプルは、Infragistics Excel エンジンを使用してワークシートにを作成する方法を紹介します。
     </ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
