@@ -2046,7 +2046,7 @@
 				/* M.H. 29 March 2012 Fix for bug #107039 */
 				self._columnsToHide[ columnIdentifier ] = isToHide;
 				self._renderColumnChooserHideButton(
-					self.grid.container()
+					self.grid._rootContainer()
 					.find("#" + self.grid.id() + "_" + columnIdentifier + "_columnchooser_li a:first"),
 					isToHide
 				);
@@ -2066,7 +2066,7 @@
 				modalDialog = this.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog"),
 				$captionButtonContainer,
 				$resetButton;
-			if (this.grid.container().find("#" + resetButtonId).length === 0) {
+			if (this.grid._rootContainer().find("#" + resetButtonId).length === 0) {
 				$captionButtonContainer = modalDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
 				$resetButton = $("<button type='button'></button>")
 					.attr("id", resetButtonId)
@@ -2088,7 +2088,8 @@
 				$(".selector").%%WidgetName%%("removeColumnChooserResetButton");
 			```
 			*/
-			this.grid.container().find("#" + this.grid.id() + "_hiding_modalDialog_reset_button").remove();
+			this.grid._rootContainer()
+				.find("#" + this.grid.id() + "_hiding_modalDialog_reset_button").remove();
 		},
 		_renderColumnChooserHideButton: function ($a, isHidden) {
 			var attrIsHidden, css = this.css, $li = $a.closest("li"), localeId;
