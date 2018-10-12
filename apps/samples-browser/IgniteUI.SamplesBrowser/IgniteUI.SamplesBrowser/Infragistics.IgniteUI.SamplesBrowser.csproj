@@ -1400,6 +1400,7 @@
     <Content Include="HtmlSamples\data-chart\bind-data-chart-with-ko.html" />
     <Content Include="HtmlSamples\data-chart\binding-high-volume-data.html" />
     <Content Include="HtmlSamples\data-chart\binding-real-time-data.html" />
+    <Content Include="HtmlSamples\data-chart\callout-layer.html" />
     <Content Include="HtmlSamples\data-chart\category-highlight-layer.html" />
     <Content Include="HtmlSamples\data-chart\category-item-highlight-layer.html" />
     <Content Include="HtmlSamples\data-chart\category-series.html" />
@@ -1415,6 +1416,7 @@
     <Content Include="HtmlSamples\data-chart\drop-shadows.html" />
     <Content Include="HtmlSamples\data-chart\edit-chart-items-with-knockout.html" />
     <Content Include="HtmlSamples\data-chart\export-image.html" />
+    <Content Include="HtmlSamples\data-chart\final-value-layer.html" />
     <Content Include="HtmlSamples\data-chart\financial-indicators.html" />
     <Content Include="HtmlSamples\data-chart\financial-series.html" />
     <Content Include="HtmlSamples\data-chart\item-tooltip-layer.html" />
