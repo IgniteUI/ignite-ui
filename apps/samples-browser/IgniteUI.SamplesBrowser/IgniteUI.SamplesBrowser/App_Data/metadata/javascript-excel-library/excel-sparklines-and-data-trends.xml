@@ -11,12 +11,12 @@
        </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Excel </Title>
+    <Title>スパークラインとデータ トレンド</Title>
     <Description>
-       Excel 
+      サンプルでは、Infragistics Excel Engine でダミーデータを使用してスパークライン表示しています。Infragistics igHierarchicalGrid でバインドしていないテンプレート列に igSparklines を使用しています。グリッドの下のエクスポート ボタンをクリックすると igGridExcelExporter を使用してグリッドのデータから Excel シート が作成されます。コードのエクスポーターのエクスポート終了イベントでスパークラインが追加されます。
     </Description>
     <ShortDescription>
-      
+      サンプルでは、Infragistics Excel Engine でダミーデータを使用してスパークライン表示しています。Infragistics igHierarchicalGrid でバインドしていないテンプレート列に igSparklines を使用しています。グリッドの下のエクスポート ボタンをクリックすると igGridExcelExporter を使用してグリッドのデータから Excel シート が作成されます。コードのエクスポーターのエクスポート終了イベントでスパークラインが追加されます。
     </ShortDescription>
     <HelpTopics>
       <HelpTopic Title="JavaScript Excel " TopicName="JavaScript-Excel-Library-Sparklines-and-Data-Trends"/>
