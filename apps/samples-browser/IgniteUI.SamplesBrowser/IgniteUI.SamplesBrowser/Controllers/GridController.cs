@@ -67,7 +67,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 				if (!string.IsNullOrEmpty(key) && key.StartsWith(sortKey))
 				{
 					SortExpression e = new SortExpression();
-					e.Key = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "");
+					e.Key = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "").Split(':')[0];
 					e.Logic = "AND";
 					e.Mode = queryString[key].ToLower().StartsWith("asc") ? SortMode.Ascending : SortMode.Descending;
 					expressions.Add(e);

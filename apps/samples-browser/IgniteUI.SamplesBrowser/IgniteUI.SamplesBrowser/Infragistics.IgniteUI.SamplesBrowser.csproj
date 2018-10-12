@@ -557,6 +557,7 @@
     <Content Include="App_Data\metadata\financial-chart\component.xml" />
     <Content Include="App_Data\metadata\financial-chart\indicator-type.xml" />
     <Content Include="App_Data\metadata\financial-chart\legend.xml" />
+    <Content Include="App_Data\metadata\financial-chart\scale-breaks.xml" />
     <Content Include="App_Data\metadata\financial-chart\trendlines.xml" />
     <Content Include="App_Data\metadata\financial-chart\volume-type.xml" />
     <Content Include="App_Data\metadata\frameworks\group-overview.xml" />
@@ -762,8 +763,10 @@
     <Content Include="App_Data\metadata\javascript-excel-library\excel-formulas.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-import-data.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-load-worksheet-and-populate-grid.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-sparklines-and-data-trends.html" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-table.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-working-with-sparklines.xml" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-charts.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-filtering.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-sorting.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\overview.xml" />
@@ -1290,6 +1293,14 @@
     <Content Include="App_Data\metadata\zoombar\typescript.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\sampledata\en\sql13\NORTHWND.MDF" />
+    <Content Include="App_Data\sampledata\en\sql13\NORTHWND_log.ldf">
+      <DependentUpon>NORTHWND.MDF</DependentUpon>
+    </Content>
+    <Content Include="App_Data\sampledata\ja\sql13\NORTHWND-JA.mdf" />
+    <Content Include="App_Data\sampledata\ja\sql13\NORTHWND-JA_log.ldf">
+      <DependentUpon>NORTHWND-JA.mdf</DependentUpon>
+    </Content>
     <Content Include="css\bootstrap\bootstrap-theme.min.css" />
     <Content Include="css\bootstrap\bootstrap.min.css" />
     <Content Include="css\fontello.css" />
@@ -1313,6 +1324,7 @@
     <Content Include="data-files\Data.js" />
     <Content Include="data-files\employee-data-allDatatypes.js" />
     <Content Include="data-files\employee-data.json" />
+    <Content Include="data-files\expense-data.js" />
     <Content Include="data-files\js-controls.js" />
     <Content Include="data-files\last-month-run-km.js" />
     <Content Include="data-files\MultiData.js" />
@@ -1401,6 +1413,7 @@
     <Content Include="HtmlSamples\data-chart\binding-high-volume-data.html" />
     <Content Include="HtmlSamples\data-chart\binding-real-time-data.html" />
     <Content Include="HtmlSamples\data-chart\callout-layer.html" />
+    <Content Include="HtmlSamples\data-chart\bubble.html" />
     <Content Include="HtmlSamples\data-chart\category-highlight-layer.html" />
     <Content Include="HtmlSamples\data-chart\category-item-highlight-layer.html" />
     <Content Include="HtmlSamples\data-chart\category-series.html" />
@@ -1433,7 +1446,11 @@
     <Content Include="HtmlSamples\data-chart\series-highlighting-financial.html" />
     <Content Include="HtmlSamples\data-chart\series-highlighting.html" />
     <Content Include="HtmlSamples\data-chart\series-tooltips.html" />
+    <Content Include="HtmlSamples\data-chart\spline-area.html" />
+    <Content Include="HtmlSamples\data-chart\spline.html" />
     <Content Include="HtmlSamples\data-chart\stacked-series.html" />
+    <Content Include="HtmlSamples\data-chart\step-area.html" />
+    <Content Include="HtmlSamples\data-chart\step-line.html" />
     <Content Include="HtmlSamples\data-chart\time-x-axis.html" />
     <Content Include="HtmlSamples\data-chart\transition-animation-financial.html" />
     <Content Include="HtmlSamples\data-chart\transition-animation.html" />
@@ -1495,6 +1512,7 @@
     <Content Include="HtmlSamples\financial-chart\indicator-type.html" />
     <Content Include="HtmlSamples\financial-chart\item-tooltip-layer.html" />
     <Content Include="HtmlSamples\financial-chart\legend.html" />
+    <Content Include="HtmlSamples\financial-chart\scale-breaks.html" />
     <Content Include="HtmlSamples\financial-chart\trendlines.html" />
     <Content Include="HtmlSamples\financial-chart\volume-type.html" />
     <Content Include="HtmlSamples\funnel-chart\bezier-curve-and-tooltips.html" />
@@ -1599,6 +1617,7 @@
     <Content Include="HtmlSamples\javascript-excel-library\excel-load-worksheet-and-populate-grid.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-table.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-working-with-sparklines.html" />
+    <Content Include="HtmlSamples\javascript-excel-library\excel-worksheet-charts.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-worksheet-filtering.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-worksheet-sorting.html" />
     <Content Include="HtmlSamples\javascript-excel-library\report.xlsx" />
