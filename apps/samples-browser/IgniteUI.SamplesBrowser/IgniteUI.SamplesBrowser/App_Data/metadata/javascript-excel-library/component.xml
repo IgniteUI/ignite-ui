@@ -58,6 +58,61 @@
       <LocalizedSampleString Key="Select_excel_file" Value="Click Choose File/Browse button below and pick the sample Excel file or another excel file."/>
       <LocalizedSampleString Key="Invalid_file" Value="The format of the file you have selected is not supported. Please select a valid Excel file ('.xls, *.xlsx')."/>
       <LocalizedSampleString Key="Corrupted_file" Value="The excel file is corrupted."/>
+	  <LocalizedSampleString Key="Northwind_Company_CompanyID" Value="Company ID"/>
+	  <LocalizedSampleString Key="Northwind_Company_CompanyName" Value="Company Name"/>
+	  <LocalizedSampleString Key="Northwind_Company_FreightExpenses" Value="Freight Expenses"/>
+	  <LocalizedSampleString Key="Northwind_Company_FreightExpenses" Value="Freight Expenses"/>
+	  <LocalizedSampleString Key="Northwind_Customers_CustomerID" Value="Customer ID"/>
+      <LocalizedSampleString Key="Northwind_Customers_ContactName" Value="Contact Name"/>
+	  <LocalizedSampleString Key="Northwind_Customers_ContactTitle" Value="Contact Title"/>
+      <LocalizedSampleString Key="Northwind_Customers_City" Value="City"/>
+      <LocalizedSampleString Key="Northwind_Customers_Country" Value="Country"/>
+      <LocalizedSampleString Key="Northwind_Employees_EmployeeID" Value="Employee ID"/>
+      <LocalizedSampleString Key="Northwind_Employees_FirstName" Value="First Name"/>
+      <LocalizedSampleString Key="Northwind_Employees_LastName" Value="Last Name"/>
+      <LocalizedSampleString Key="Northwind_Employees_Title" Value="Title"/>
+      <LocalizedSampleString Key="Northwind_Employees_BirthDate" Value="Birth Date"/>
+      <LocalizedSampleString Key="Northwind_Employees_Address" Value="Address"/>
+      <LocalizedSampleString Key="Northwind_Employees_City" Value="City"/>
+      <LocalizedSampleString Key="Northwind_Employees_Region" Value="Region"/>
+      <LocalizedSampleString Key="Northwind_Employees_Country" Value="Country"/>
+      <LocalizedSampleString Key="Northwind_Employees_PostCode" Value="Postal Code"/>
+      <LocalizedSampleString Key="Northwind_Employees_HomePhone" Value="Home Phone"/>
+      <LocalizedSampleString Key="Northwind_Employees_Extension" Value="Extension"/>
+      <LocalizedSampleString Key="Northwind_Employees_AllEmployees" Value="All Employees"/>
+      <LocalizedSampleString Key="Northwind_Products_ProductID" Value="Product ID"/>
+      <LocalizedSampleString Key="Northwind_Products_ProductName" Value="Product Name"/>
+      <LocalizedSampleString Key="Northwind_Products_Category" Value="Category"/>
+      <LocalizedSampleString Key="Northwind_Products_UnitsInStock" Value="Units In Stock"/>
+      <LocalizedSampleString Key="Northwind_Products_SupplierName" Value="Supplier Name"/>
+      <LocalizedSampleString Key="Northwind_Products_Discontinued" Value="Discontinued"/>
+      <LocalizedSampleString Key="Northwind_Products_UnitPrice" Value="Unit Price"/>
+      <LocalizedSampleString Key="Northwind_Products_UnitsOnOrder" Value="Units On Order"/>
+      <LocalizedSampleString Key="Northwind_Category_CategoryID" Value="Category ID"/>
+      <LocalizedSampleString Key="Northwind_Category_CategoryName" Value="Category Name"/>
+      <LocalizedSampleString Key="Northwind_Category_Description" Value="Description"/>
+      <LocalizedSampleString Key="Northwind_Category_ProductsCount" Value="Products Count"/>
+      <LocalizedSampleString Key="Northwind_Orders_OrderID" Value="Order ID"/>
+      <LocalizedSampleString Key="Northwind_Orders_CustomerID" Value="Customer ID"/>
+      <LocalizedSampleString Key="Northwind_Orders_Freight" Value="Freight"/>
+      <LocalizedSampleString Key="Northwind_Orders_FreightExpense" Value="Freight Expense"/>      
+      <LocalizedSampleString Key="Northwind_Orders_TotalItems" Value="Total Items"/>
+      <LocalizedSampleString Key="Northwind_Orders_TotalPrice" Value="Total Price"/>
+      <LocalizedSampleString Key="Northwind_Orders_OrderDate" Value="Order Date"/>      
+      <LocalizedSampleString Key="Northwind_Orders_ShipName" Value="Ship Name"/>
+      <LocalizedSampleString Key="Northwind_Orders_ShipAddress" Value="Ship Address"/>
+      <LocalizedSampleString Key="Northwind_Orders_ShipCity" Value="Ship City"/>
+      <LocalizedSampleString Key="Northwind_Orders_ShipCountry" Value="Ship Country"/>
+      <LocalizedSampleString Key="Northwind_Orders_Name" Value="Name"/>
+      <LocalizedSampleString Key="Northwind_Orders_Age" Value="Age"/>
+      <LocalizedSampleString Key="Northwind_Orders_Email" Value="Email"/>
+      <LocalizedSampleString Key="Northwind_Orders_Quantity" Value="Quantity"/>
+      <LocalizedSampleString Key="Northwind_Orders_USA" Value="In USA"/>
+	  <LocalizedSampleString Key="ExpenseHeaders" Value="Expenses;Feb;Feb;Mar;Apr;May;Jun;Jul;Aug;Sep;Oct;Nov;Dec"/>
+	  <LocalizedSampleString Key="Months" Value="Jan;Feb;Mar;Apr;May;Jun;Jul;Aug;Sep;Oct;Nov;Dec"/>
+	  <LocalizedSampleString Key="Line" Value="Line"/>
+	  <LocalizedSampleString Key="Column" Value="Column"/>
+	  
     </LocalizedSampleStrings>
   </LocalizedContent>
   
