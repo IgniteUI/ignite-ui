@@ -93,13 +93,13 @@
                 </div>
 
                 <div>
-                    <label id="XAxisLabelMarginLbl">XAxisLabelMargin:</label>
+                    <label id="XAxisLabelMargin">XAxisLabelMargin:</label>
                     <div id="XAxisLabelMarginSlider" class="slider"></div>
                     <label id="XAxisLabelMarginValueLbl" class="labels2">5</label>
                 </div>
 
                 <div>
-                    <label id="ForegroundLbl" class="labels">Foreground:</label>
+                    <label id="AxisLabelTextColor" class="labels">Foreground:</label>
 
                     <select class="selector" id="XAxisLabelColorPicker">
                         <option value="lightgray">lightgray</option>
@@ -134,13 +134,13 @@
                 </div>
 
                 <div>
-                    <label id="YAxisLabelMarginLbl">YAxisLabelMargin:</label>
+                    <label id="YAxisLabelMargin">YAxisLabelMargin:</label>
                     <div id="YAxisLabelMarginSlider" class="slider"></div>
                     <label id="YAxisLabelMarginValueLbl" class="labels2">5</label>
                 </div>
 
                 <div>
-                    <label id="ForegroundLbl" class="labels">Foreground:</label>
+                    <label id="AxisLabelTextColor" class="labels">Foreground:</label>
 
                     <select class="selector" id="YAxisLabelColorPicker">
                         <option value="lightgray">lightgray</option>
@@ -219,7 +219,7 @@
             value: 5,
             slide: function (e, ui) {
                 $("#chart").igCategoryChart("option", "xAxisLabelTopMargin", ui.value);
-                $("#chart").igCategoryChart("option", "xAxisLabelBottomMargin", ui.value);
+                //$("#chart").igCategoryChart("option", "xAxisLabelBottomMargin", ui.value);
                 $("#XAxisLabelMarginValueLbl").text(ui.value);
             }
         });
@@ -256,7 +256,7 @@
             max: 25,
             value: 5,
             slide: function (e, ui) {
-                $("#chart").igCategoryChart("option", "yAxisLabelLeftMargin", ui.value);
+                //$("#chart").igCategoryChart("option", "yAxisLabelLeftMargin", ui.value);
                 $("#chart").igCategoryChart("option", "yAxisLabelRightMargin", ui.value);
                 $("#YAxisLabelMarginValueLbl").text(ui.value);
             }

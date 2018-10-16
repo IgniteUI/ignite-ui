@@ -95,8 +95,8 @@
                         <div id="XMinorIntervalThicknessSlider" class="slider"></div>
                     </div>
                     <div>
-                        <label id="XMinorIntervalValueLbl" class="labels2">$$(XMinorIntervalValue)</label>
-                        <div id="XMinorIntervalValueSlider" class="slider"></div>
+                        <label id="XAxisMinorGridlinesIntervalLbl" class="labels2">$$(XAxisMinorGridlinesInterval)</label>
+                        <div id="XAxisMinorGridlinesIntervalSlider" class="slider"></div>
                     </div>
                 </div>
             </div>
@@ -121,8 +121,8 @@
                     <div id="YMinorIntervalThicknessSlider" class="slider"></div>
                 </div>
                 <div>
-                    <label id="YMinorIntervalValueLbl" class="labels3">$$(YMinorIntervalValue)</label>
-                    <div id="YMinorIntervalValueSlider" class="slider"></div>
+                    <label id="YAxisMinorGridlinesIntervalLbl" class="labels3">$$(YAxisMinorGridlinesInterval)</label>
+                    <div id="YAxisMinorGridlinesIntervalSlider" class="slider"></div>
                 </div>
             </div>
         </div>
@@ -275,23 +275,23 @@
             }
         });
 
-        $("#XMinorIntervalValueSlider").slider({
+        $("#XAxisMinorGridlinesIntervalSlider").slider({
             min: 1,
             max: 10,
             value: 50,
             slide: function (e, ui) {
                 $("#chart").igDataChart("option", "axes", [{ name: "xAxis", minorInterval: (ui.value * .1) }]);
                 var num = ui.value * 0.1;
-                $("#XMinorIntervalValueLbl").text("$$(XMinorIntervalValueSldr)" + num.toFixed(2));
+                $("#XAxisMinorGridlinesIntervalLbl").text("$$(XAxisMinorGridlinesIntervalSldr)" + num.toFixed(2));
             }
         });
-        $("#YMinorIntervalValueSlider").slider({
+        $("#YAxisMinorGridlinesIntervalSlider").slider({
             min: 1,
             max: 20,
             value: 10,
             slide: function (e, ui) {
                 $("#chart").igDataChart("option", "axes", [{ name: "yAxis", minorInterval: (ui.value * 10) }]);
-                $("#YMinorIntervalValueLbl").text("$$(YMinorIntervalValueSldr)" + (ui.value * 10));
+                $("#YAxisMinorGridlinesIntervalLbl").text("$$(YAxisMinorGridlinesIntervalSldr)" + (ui.value * 10));
             }
         });
 
