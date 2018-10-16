@@ -313,7 +313,7 @@
 				});
 
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%tooltipshowing", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%tooltipshowing", ".selector", function (evt, args) {
 					//return the triggered event
 					evt;
 
@@ -362,7 +362,7 @@
 				});
 
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%tooltipshown", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%tooltipshown", ".selector", function (evt, args) {
 					//return the triggered event
 					evt;
 
@@ -411,7 +411,7 @@
 					]
 				});
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%tooltiphidding", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%tooltiphidding", ".selector", function (evt, args) {
 					//return the triggered event
 					evt;
 
@@ -460,7 +460,7 @@
 				});
 
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%tooltiphidden", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%tooltiphidden", ".selector", function (evt, args) {
 					//return the triggered event
 					evt;
 

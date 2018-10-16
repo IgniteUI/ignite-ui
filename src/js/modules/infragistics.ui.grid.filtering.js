@@ -2842,8 +2842,8 @@
 			eventArgument="ui.columnKey" argType="string" Gets the column key. Applicable only when filtering mode is "simple".
 			eventArgument="ui.newExpressions" argType="array" Gets the filtering expressions. Filtering expressions could be changed in this event handler and after that data binding is applied. In this way the user could control filtering more easily before applying data-binding.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%datafiltering", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%datafiltering", ".selector", function (evt, ui) {
                     //return column key
                     ui.columnKey;
                     //return column index
@@ -2876,8 +2876,8 @@
 			eventArgument="ui.columnKey" argType="string" Gets the column key. Applicable only when filtering mode is "simple".
 			eventArgument="ui.expressions" argType="array" Gets the filtered expressions.
             ```
-                //Delegate
-                 $(document).delegate(".selector", "%%WidgetNameLowered%%datafiltered", function (evt, ui) {
+                //Bind after initialization
+                 $(document).on("%%WidgetNameLowered%%datafiltered", ".selector", function (evt, ui) {
                      //return column key
                      ui.columnKey;
                      //return column index
@@ -2909,8 +2909,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dropDown" argType="$" Gets reference to dropdown DOM element.
 			            ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%dropdownopening", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%dropdownopening", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -2937,8 +2937,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dropDown" argType="$" Gets reference to the dropdown DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%dropdownopened", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%dropdownopened", ".selector", function (evt, ui) {
                     //return reference to %%ParentWidgetName%%Filtering
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -2966,8 +2966,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dropDown" argType="$" Gets reference to the dropdown DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%dropdownclosing", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%dropdownclosing", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -2994,8 +2994,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dropDown" argType="$" Gets reference to the dropdown DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%dropdownclosed", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%dropdownclosed", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3023,8 +3023,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dialog" argType="$" Gets reference to the filtering dialog DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogopening", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogopening", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3051,8 +3051,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dialog" argType="$" Gets reference to the filtering dialog DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogopened", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogopened", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3081,8 +3081,8 @@
 			eventArgument="ui.originalPosition" argType="object" Gets the original position of the groupby dialog div as { top, left } object, relative to the page.
 			eventArgument="ui.position" argType="object" Gets the current position of the groupby dialog div as { top, left } object, relative to the page.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogmoving", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogmoving", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3110,8 +3110,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.filtersTableBody" argType="$" Gets reference to filters table body DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogfilteradding", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogfilteradding", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3138,8 +3138,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.filter" argType="$" Gets reference to the filters table row DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogfilteradded", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogfilteradded", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3166,8 +3166,8 @@
 			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogclosing", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogclosing", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3191,8 +3191,8 @@
 			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogclosed", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogclosed", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3218,8 +3218,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dialogElement" argType="$" Gets reference to the filtering dialog DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogcontentsrendering", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogcontentsrendering", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3246,8 +3246,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dialogElement" argType="$" Gets reference to the filtering dialog DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogcontentsrendered", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogcontentsrendered", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3274,8 +3274,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dialog" argType="$" Gets reference to filtering dialog DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogfiltering", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogfiltering", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%

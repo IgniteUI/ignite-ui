@@ -1692,8 +1692,8 @@
 		events: {
 			/* Event fired when a cell is clicked.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%cellclick", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%cellclick", ".selector", function (evt, ui) {
 					//return cell html element in the DOM
 					ui.cellElement;
 					//return row index
@@ -1724,7 +1724,7 @@
 			cellClick: "cellClick",
 			/* Event fired when a cell is right clicked.
 			```
-				$(document).delegate(".selector", "%%WidgetNameLowered%%cellrightclick", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%cellrightclick", ".selector", function (evt, ui) {
 				//return cell html element in the DOM
 				ui.cellElement;
 				//return row index
@@ -1756,8 +1756,8 @@
 			cellRightClick: "cellRightClick",
 			/* cancel="true" Event fired before data binding takes place.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%databinding", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%databinding", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -1775,8 +1775,8 @@
 			dataBinding: "dataBinding",
 			/* Event fired after data binding is complete.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%databound", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%databound", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -1799,8 +1799,8 @@
 
 			Return false in order to cancel grid rendering.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rendering", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%rendering", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -1835,8 +1835,8 @@
 			/* cancel="true" Event fired before the TBODY holding the data records starts its rendering.
 			Return false in order to cancel data records rendering.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%datarendering", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%datarendering", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 					//return grid's table body DOM element
@@ -1854,8 +1854,8 @@
 			dataRendering: "dataRendering",
 			/* Event fired after all of the data records in the grid table body have been rendered.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%datarendered", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%datarendered", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -1988,8 +1988,8 @@
 			/* Event fired before actual data rows (TRs) are rendered.
 			Return false in order to cancel rows rendering.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowsrendering", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%rowsrendering", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 					//return grid's table body
@@ -2008,8 +2008,8 @@
 			rowsRendering: "rowsRendering",
 			/* Event fired after data rows are rendered.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowsrendered", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%rowsrendered", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 					//return grid's table body DOM element
@@ -2028,8 +2028,8 @@
 			rowsRendered: "rowsRendered",
 			/* Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%schemagenerated", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%schemagenerated", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 					//return data source schema
@@ -2051,8 +2051,8 @@
 			schemaGenerated: "schemaGenerated",
 			/* Event fired after the columns colection has been modified(e.g. a column is hidden)
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnscollectionmodified", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%columnscollectionmodified", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -2070,8 +2070,8 @@
 				event fired if there is an error in the request, when the grid is doing a remote operation,
 				such as data binding, paging, sorting, etc.
 				```
-					//Delegate
-					$(document).delegate(".selector", '%%WidgetNameLowered%%requesterror', function (evt, ui) {
+					//Bind after initialization
+					$(document).on("%%WidgetNameLowered%%requesterror", ".selector", function (evt, ui) {
 						//return reference to %%WidgetName%%
 						ui.owner
 						//return error message coming from the server
@@ -2092,8 +2092,8 @@
 			/*
 				fired when the grid is created and the initial structure is rendered (this doesn't necessarily imply the data will be there if the data source is remote)
 			```
-				//Delegate before the %%WidgetName%% initialization code
-				$(document).delegate(".selector", "igcontrolcreated", function (evt, ui) {
+				//Bind before the %%WidgetName%% initialization code
+				$(document).on("igcontrolcreated", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -2105,8 +2105,8 @@
 			/*
 				fired when the grid is destroyed
 			```
-				//Delegate
-				$(document).delegate(".selector", "igcontroldestroyed", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igcontroldestroyed", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
