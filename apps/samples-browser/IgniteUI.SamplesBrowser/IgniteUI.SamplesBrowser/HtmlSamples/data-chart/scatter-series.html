@@ -19,7 +19,7 @@
         .chart {
             position: relative;
             float: left;
-            margin-right: 10px;
+            margin-right: 10px
         }
     </style>
 
@@ -35,30 +35,31 @@
 <body>
 
     <script type="text/javascript" src="../../data-files/us-fao-gross-production.js"></script>
+    <div>
+        <div class="chartContainer">
+            <div class="chart">
+                <h4>$$(ChartType_scatter)</h4>
+                <div id="chartScatter"></div>
+            </div>
+            <div class="chart">
+                <h4>$$(ChartType_scatterLine)</h4>
+                <div id="chartScatterLine"></div>
+            </div>
+            <div class="chart">
+                <h4>$$(ChartType_scatterSpline)</h4>
+                <div id="chartScatterSpline"></div>
+            </div>
+            <div class="chart">
+                <h4>$$(ChartType_bubble)</h4>
+                <div id="chartBubble"></div>
+            </div>
+        </div>
 
-    <div class="chartContainer">
-        <div class="chart">
-            <h4>$$(Chart_sel_scatter)</h4>
-            <div id="chartScatter"></div>
-        </div>
-        <div class="chart">
-            <h4>$$(Chart_sel_scatterLine)</h4>
-            <div id="chartScatterLine"></div>
-        </div>
-        <div class="chart">
-            <h4>$$(Chart_sel_scatterSpline)</h4>
-            <div id="chartScatterSpline"></div>
-        </div>
-        <div class="chart">
-            <h4>$$(Chart_sel_bubble)</h4>
-            <div id="chartBubble"></div>
+        <div class="UNdata-attribution">
+            $$(Chart_lbl_faoDataFrom):<br />
+            <a href="http://data.un.org/" target="_blank">UNdata</a>
         </div>
 
-    </div>
-
-    <div class="UNdata-attribution">
-    $$(Chart_lbl_faoDataFrom):<br />
-    <a href="http://data.un.org/" target="_blank">UNdata</a>
     </div>
 
     <script type="text/javascript">
@@ -66,8 +67,8 @@
         $(function () {
             function createScatterChart(selector, seriesType, dataSource) {
                 $(selector).igDataChart({
-                    width: "400px",
-                    height: "400px",
+                    width: "300px",
+                    height: "300px",
                     dataSource: dataSource,
                     title: "$$(Chart_title_us_fao)",
                     subtitle: "$$(Chart_subtitle_us_fao)",
@@ -104,8 +105,8 @@
 
             function createBubbleChart(selector, dataSource) {
                 $(selector).igDataChart({
-                    width: "400px",
-                    height: "400px",
+                    width: "300px",
+                    height: "300px",
                     dataSource: dataSource,
                     title: "$$(Chart_title_us_fao)",
                     subtitle: "$$(Chart_subtitle_us_fao)",
@@ -136,6 +137,8 @@
                         fillMemberPath: "Population",
                         labelMemberPath: "Population",
                         markerType: "circle",
+                        markerBrush: "gray",
+                        thickness: 1,
                         radiusScale: {
                             minimumValue: 2,
                             maximumValue: 12,

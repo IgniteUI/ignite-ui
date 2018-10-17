@@ -1058,12 +1058,11 @@
     <Content Include="App_Data\metadata\shape-charts\binding-shapefile-multi.xml" />
     <Content Include="App_Data\metadata\shape-charts\binding-shapefile-single.xml" />
     <Content Include="App_Data\metadata\shape-charts\component.xml" />
-    <Content Include="App_Data\metadata\shape-charts\shape-chart-types.xml" />
+    <Content Include="App_Data\metadata\shape-charts\chart-types.xml" />
     <Content Include="App_Data\metadata\shape-charts\using-legend.xml" />
-    <Content Include="App_Data\metadata\shapechart\binding-break-even-data.xml" />
-    <Content Include="App_Data\metadata\shapechart\component.xml" />
-    <Content Include="App_Data\metadata\shapechart\polygon.xml" />
-    <Content Include="App_Data\metadata\shapechart\polyline.xml" />
+    <Content Include="App_Data\metadata\shape-charts\binding-break-even-data.xml" />
+    <Content Include="App_Data\metadata\shape-charts\chart-type-polygon.xml" />
+    <Content Include="App_Data\metadata\shape-charts\chart-type-polyline.xml" />
     <Content Include="App_Data\metadata\sparkline\api-and-events.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -1737,11 +1736,11 @@
     <Content Include="HtmlSamples\shape-charts\axis-titles.html" />
     <Content Include="HtmlSamples\shape-charts\binding-shapefile-multi.html" />
     <Content Include="HtmlSamples\shape-charts\binding-shapefile-single.html" />
-    <Content Include="HtmlSamples\shape-charts\shape-chart-types.html" />
+    <Content Include="HtmlSamples\shape-charts\chart-types.html" />
     <Content Include="HtmlSamples\shape-charts\using-legend.html" />
-    <Content Include="HtmlSamples\shapechart\binding-break-even-data.html" />
-    <Content Include="HtmlSamples\shapechart\polygon.html" />
-    <Content Include="HtmlSamples\shapechart\polyline.html" />
+    <Content Include="HtmlSamples\shape-charts\binding-break-even-data.html" />
+    <Content Include="HtmlSamples\shape-charts\chart-type-polygon.html" />
+    <Content Include="HtmlSamples\shape-charts\chart-type-polyline.html" />
     <Content Include="HtmlSamples\sparkline\api-and-events.html" />
     <Content Include="HtmlSamples\sparkline\bind-json.html" />
     <Content Include="HtmlSamples\sparkline\bind-to-remote-data.html" />
@@ -2557,6 +2556,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="HtmlSamples\shapechart\" />
     <Folder Include="igniteui\" />
     <Folder Include="Temp\Uploads\" />
   </ItemGroup>
