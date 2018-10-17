@@ -31,15 +31,15 @@
       <LocalizedSampleString Key="Chart_lbl_seriesType" Value="Series type" />
       <LocalizedSampleString Key="Chart_lbl_testSeries" Value="Test Series" />
       <LocalizedSampleString Key="Chart_lbl_testSeriesAlt" Value="Alternative Test Series" />
-      <LocalizedSampleString Key="Chart_sel_area" Value="Area" />
-      <LocalizedSampleString Key="Chart_sel_column" Value="Column" />
-      <LocalizedSampleString Key="Chart_sel_line" Value="Line" />
-      <LocalizedSampleString Key="Chart_sel_splineArea" Value="Spline Area" />
-      <LocalizedSampleString Key="Chart_sel_spline" Value="Spline" />
-      <LocalizedSampleString Key="Chart_sel_stepArea" Value="Step Area" />
-      <LocalizedSampleString Key="Chart_sel_stepLine" Value="Step Line" />
-      <LocalizedSampleString Key="Chart_sel_waterfall" Value="Waterfall" />
-      <LocalizedSampleString Key="Chart_sel_bar" Value="Bar" />
+      <LocalizedSampleString Key="ChartType_area" Value="Area" />
+      <LocalizedSampleString Key="ChartType_column" Value="Column" />
+      <LocalizedSampleString Key="ChartType_line" Value="Line" />
+      <LocalizedSampleString Key="ChartType_splineArea" Value="Spline Area" />
+      <LocalizedSampleString Key="ChartType_spline" Value="Spline" />
+      <LocalizedSampleString Key="ChartType_stepArea" Value="Step Area" />
+      <LocalizedSampleString Key="ChartType_stepLine" Value="Step Line" />
+      <LocalizedSampleString Key="ChartType_waterfall" Value="Waterfall" />
+      <LocalizedSampleString Key="ChartType_bar" Value="Bar" />
       <LocalizedSampleString Key="Chart_Composite_China_DS" Value="China" />
       <LocalizedSampleString Key="Chart_Composite_US_DS" Value="US" />
       <LocalizedSampleString Key="Chart_Composite_Russia_DS" Value="Russia" />
@@ -50,8 +50,8 @@
       <LocalizedSampleString Key="Chart_Composite_Oil_DS" Value="Oil" />
       <LocalizedSampleString Key="Chart_Composite_Total_DS" Value="Total Energy" />
       <LocalizedSampleString Key="Chart_Select_Indicator" Value="Select Indicator" />
-      <LocalizedSampleString Key="Chart_sel_candleStick" Value="Candlestick" />
-      <LocalizedSampleString Key="Chart_sel_ohlc" Value="OHLC" />
+      <LocalizedSampleString Key="ChartType_candleStick" Value="Candlestick" />
+      <LocalizedSampleString Key="ChartType_ohlc" Value="OHLC" />
       <LocalizedSampleString Key="Chart_genre_Indie" Value="Indie" />
       <LocalizedSampleString Key="Chart_genre_ShortFilm" Value="Short Film" />
       <LocalizedSampleString Key="Chart_genre_SilentFilm" Value="Silent Film" />
@@ -102,18 +102,18 @@
       <LocalizedSampleString Key="Radial_Line" Value="Radial Line" />
       <LocalizedSampleString Key="Radial_Column" Value="Radial Column" />
       <LocalizedSampleString Key="Radial_Pie" Value="Radial Pie" />
-      <LocalizedSampleString Key="Chart_sel_rangeArea" Value="Range Area" />
-      <LocalizedSampleString Key="Chart_sel_rangeColumn" Value="Range Column" />
-      <LocalizedSampleString Key="Chart_sel_scatter" Value="Scatter" />
-      <LocalizedSampleString Key="Chart_sel_scatterLine" Value="Scatter Line" />
-      <LocalizedSampleString Key="Chart_sel_bubble" Value="Bubble Chart" />
+      <LocalizedSampleString Key="ChartType_rangeArea" Value="Range Area" />
+      <LocalizedSampleString Key="ChartType_rangeColumn" Value="Range Column" />
+      <LocalizedSampleString Key="ChartType_scatter" Value="Scatter" />
+      <LocalizedSampleString Key="ChartType_scatterLine" Value="Scatter Line" />
+      <LocalizedSampleString Key="ChartType_bubble" Value="Bubble Chart" />
       <LocalizedSampleString Key="Chart_lbl_priceSeries" Value="Price Series" />
       <LocalizedSampleString Key="Chart_lbl_volumeSeries" Value="Volume Series" />
-      <LocalizedSampleString Key="Chart_sel_point" Value="Point" />
+      <LocalizedSampleString Key="ChartType_point" Value="Point" />
       <LocalizedSampleString Key="Radial_Area" Value="Radial Area" />    
       <LocalizedSampleString Key="Polar_Spline" Value="Polar Spline" />
       <LocalizedSampleString Key="Polar_Spline_Area" Value="Polar Spline Area" />
-      <LocalizedSampleString Key="Chart_sel_scatterSpline" Value="Scatter Spline" />
+      <LocalizedSampleString Key="ChartType_scatterSpline" Value="Scatter Spline" />
       <LocalizedSampleString Key="SaudiArabia" Value="Saudi Arabia" />
       <LocalizedSampleString Key="Stacked_Bar" Value="Stacked Bar" />
       <LocalizedSampleString Key="Stacked_100_Bar" Value="Stacked 100 Bar" />
@@ -374,15 +374,15 @@
       <LocalizedSampleString Key="Chart_lbl_seriesType" Value="シリーズ タイプ" />
       <LocalizedSampleString Key="Chart_lbl_testSeries" Value="テスト シリーズ" />
       <LocalizedSampleString Key="Chart_lbl_testSeriesAlt" Value="その他のテスト シリーズ" />
-      <LocalizedSampleString Key="Chart_sel_area" Value="エリア チャート" />
-      <LocalizedSampleString Key="Chart_sel_column" Value="柱状チャート" />
-      <LocalizedSampleString Key="Chart_sel_line" Value="折れ線チャート" />
-      <LocalizedSampleString Key="Chart_sel_splineArea" Value="スプライン エリア チャート" />
-      <LocalizedSampleString Key="Chart_sel_spline" Value="スプライン チャート" />
-      <LocalizedSampleString Key="Chart_sel_stepArea" Value="ステップ エリア チャート" />
-      <LocalizedSampleString Key="Chart_sel_stepLine" Value="ステップ折れ線チャート" />
-      <LocalizedSampleString Key="Chart_sel_waterfall" Value="ウォーターフォール" />
-      <LocalizedSampleString Key="Chart_sel_bar" Value="棒チャート" />
+      <LocalizedSampleString Key="ChartType_area" Value="エリア チャート" />
+      <LocalizedSampleString Key="ChartType_column" Value="柱状チャート" />
+      <LocalizedSampleString Key="ChartType_line" Value="折れ線チャート" />
+      <LocalizedSampleString Key="ChartType_splineArea" Value="スプライン エリア チャート" />
+      <LocalizedSampleString Key="ChartType_spline" Value="スプライン チャート" />
+      <LocalizedSampleString Key="ChartType_stepArea" Value="ステップ エリア チャート" />
+      <LocalizedSampleString Key="ChartType_stepLine" Value="ステップ折れ線チャート" />
+      <LocalizedSampleString Key="ChartType_waterfall" Value="ウォーターフォール" />
+      <LocalizedSampleString Key="ChartType_bar" Value="棒チャート" />
       <LocalizedSampleString Key="Chart_Composite_China_DS" Value="中国" />
       <LocalizedSampleString Key="Chart_Composite_US_DS" Value="アメリカ" />
       <LocalizedSampleString Key="Chart_Composite_Russia_DS" Value="ロシア" />
@@ -393,8 +393,8 @@
       <LocalizedSampleString Key="Chart_Composite_Oil_DS" Value="石油" />
       <LocalizedSampleString Key="Chart_Composite_Total_DS" Value="総エネルギー" />
       <LocalizedSampleString Key="Chart_Select_Indicator" Value="インジケーターの選択" />
-      <LocalizedSampleString Key="Chart_sel_candleStick" Value="ローソク足チャート" />
-      <LocalizedSampleString Key="Chart_sel_ohlc" Value="OHLC" />
+      <LocalizedSampleString Key="ChartType_candleStick" Value="ローソク足チャート" />
+      <LocalizedSampleString Key="ChartType_ohlc" Value="OHLC" />
       <LocalizedSampleString Key="Chart_genre_Indie" Value="インディーズ" />
       <LocalizedSampleString Key="Chart_genre_ShortFilm" Value="ショート フィルム" />
       <LocalizedSampleString Key="Chart_genre_SilentFilm" Value="無声映画" />
@@ -445,18 +445,18 @@
       <LocalizedSampleString Key="Radial_Line" Value="ラジアル折れ線チャート" />
       <LocalizedSampleString Key="Radial_Column" Value="ラジアル柱状チャート" />
       <LocalizedSampleString Key="Radial_Pie" Value="ラジアル円チャート" />
-      <LocalizedSampleString Key="Chart_sel_rangeArea" Value="範囲エリア チャート" />
-      <LocalizedSampleString Key="Chart_sel_rangeColumn" Value="範囲柱状チャート" />
-      <LocalizedSampleString Key="Chart_sel_scatter" Value="散布図" />
-      <LocalizedSampleString Key="Chart_sel_scatterLine" Value="散布図 - 折れ線" />
-      <LocalizedSampleString Key="Chart_sel_bubble" Value="バブル" />
+      <LocalizedSampleString Key="ChartType_rangeArea" Value="範囲エリア チャート" />
+      <LocalizedSampleString Key="ChartType_rangeColumn" Value="範囲柱状チャート" />
+      <LocalizedSampleString Key="ChartType_scatter" Value="散布図" />
+      <LocalizedSampleString Key="ChartType_scatterLine" Value="散布図 - 折れ線" />
+      <LocalizedSampleString Key="ChartType_bubble" Value="バブル" />
       <LocalizedSampleString Key="Chart_lbl_priceSeries" Value="価格シリーズ" />
       <LocalizedSampleString Key="Chart_lbl_volumeSeries" Value="ボリューム シリーズ" />
-      <LocalizedSampleString Key="Chart_sel_point" Value="ポイント" />
+      <LocalizedSampleString Key="ChartType_point" Value="ポイント" />
       <LocalizedSampleString Key="Radial_Area" Value="ラジアル エリア" />
       <LocalizedSampleString Key="Polar_Spline" Value="極座標スプライン" />
       <LocalizedSampleString Key="Polar_Spline_Area" Value="極座標スプライン エリア" />
-      <LocalizedSampleString Key="Chart_sel_scatterSpline" Value="散布図 - スプライン" />
+      <LocalizedSampleString Key="ChartType_scatterSpline" Value="散布図 - スプライン" />
       <LocalizedSampleString Key="SaudiArabia" Value="サウジアラビア" />
       <LocalizedSampleString Key="Stacked_Bar" Value="積層型棒" />
       <LocalizedSampleString Key="Stacked_100_Bar" Value="積層型 100 棒" />

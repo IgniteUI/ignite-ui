@@ -17,7 +17,7 @@
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
     <UseIISExpress>true</UseIISExpress>
-    <IISExpressSSLPort>44372</IISExpressSSLPort>
+    <IISExpressSSLPort>44351</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
     <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
     <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
@@ -297,7 +297,6 @@
     <Content Include="App_Data\metadata\application-samples.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\barcode\basic-configuration.xml" />
     <Content Include="App_Data\metadata\barcode\component.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -312,7 +311,6 @@
     <Content Include="App_Data\metadata\barcode\qr-barcode-dimensions.xml" />
     <Content Include="App_Data\metadata\barcode\typescript.xml" />
     <Content Include="App_Data\metadata\bullet-graph\animated-transitions.xml" />
-    <Content Include="App_Data\metadata\bullet-graph\basic-configuration.xml" />
     <Content Include="App_Data\metadata\bullet-graph\component.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -763,7 +761,7 @@
     <Content Include="App_Data\metadata\javascript-excel-library\excel-formulas.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-import-data.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-load-worksheet-and-populate-grid.xml" />
-    <Content Include="App_Data\metadata\javascript-excel-library\excel-sparklines-and-data-trends.html" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-sparklines-and-data-trends.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-table.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-working-with-sparklines.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-charts.xml" />
@@ -791,7 +789,6 @@
     <Content Include="App_Data\metadata\layout-manager\vertical-layout.xml" />
     <Content Include="App_Data\metadata\layout\group-overview.xml" />
     <Content Include="App_Data\metadata\linear-gauge\animated-transitions.xml" />
-    <Content Include="App_Data\metadata\linear-gauge\basic-configuration.xml" />
     <Content Include="App_Data\metadata\linear-gauge\component.xml" />
     <Content Include="App_Data\metadata\linear-gauge\grid-integration.xml" />
     <Content Include="App_Data\metadata\linear-gauge\mvc-initialization.xml" />
@@ -1061,12 +1058,11 @@
     <Content Include="App_Data\metadata\shape-charts\binding-shapefile-multi.xml" />
     <Content Include="App_Data\metadata\shape-charts\binding-shapefile-single.xml" />
     <Content Include="App_Data\metadata\shape-charts\component.xml" />
-    <Content Include="App_Data\metadata\shape-charts\shape-chart-types.xml" />
+    <Content Include="App_Data\metadata\shape-charts\chart-types.xml" />
     <Content Include="App_Data\metadata\shape-charts\using-legend.xml" />
-    <Content Include="App_Data\metadata\shapechart\binding-break-even-data.xml" />
-    <Content Include="App_Data\metadata\shapechart\component.xml" />
-    <Content Include="App_Data\metadata\shapechart\polygon.xml" />
-    <Content Include="App_Data\metadata\shapechart\polyline.xml" />
+    <Content Include="App_Data\metadata\shape-charts\binding-break-even-data.xml" />
+    <Content Include="App_Data\metadata\shape-charts\chart-type-polygon.xml" />
+    <Content Include="App_Data\metadata\shape-charts\chart-type-polyline.xml" />
     <Content Include="App_Data\metadata\sparkline\api-and-events.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -1382,7 +1378,6 @@
     <Content Include="HtmlSamples\category-chart\crosshairs-layer.html" />
     <Content Include="HtmlSamples\category-chart\databinding.html" />
     <Content Include="HtmlSamples\category-chart\final-value-layer.html" />
-    <Content Include="HtmlSamples\category-chart\igCategoryChart_Labels.html" />
     <Content Include="HtmlSamples\category-chart\item-hightlight-layer.html" />
     <Content Include="HtmlSamples\category-chart\item-tooltip-layer.html" />
     <Content Include="HtmlSamples\category-chart\line.html" />
@@ -1615,6 +1610,7 @@
     <Content Include="HtmlSamples\javascript-excel-library\excel-formulas.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-import-data.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-load-worksheet-and-populate-grid.html" />
+    <Content Include="HtmlSamples\javascript-excel-library\excel-sparklines-and-data-trends.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-table.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-working-with-sparklines.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-worksheet-charts.html" />
@@ -1739,11 +1735,11 @@
     <Content Include="HtmlSamples\shape-charts\axis-titles.html" />
     <Content Include="HtmlSamples\shape-charts\binding-shapefile-multi.html" />
     <Content Include="HtmlSamples\shape-charts\binding-shapefile-single.html" />
-    <Content Include="HtmlSamples\shape-charts\shape-chart-types.html" />
+    <Content Include="HtmlSamples\shape-charts\chart-types.html" />
     <Content Include="HtmlSamples\shape-charts\using-legend.html" />
-    <Content Include="HtmlSamples\shapechart\binding-break-even-data.html" />
-    <Content Include="HtmlSamples\shapechart\polygon.html" />
-    <Content Include="HtmlSamples\shapechart\polyline.html" />
+    <Content Include="HtmlSamples\shape-charts\binding-break-even-data.html" />
+    <Content Include="HtmlSamples\shape-charts\chart-type-polygon.html" />
+    <Content Include="HtmlSamples\shape-charts\chart-type-polyline.html" />
     <Content Include="HtmlSamples\sparkline\api-and-events.html" />
     <Content Include="HtmlSamples\sparkline\bind-json.html" />
     <Content Include="HtmlSamples\sparkline\bind-to-remote-data.html" />
@@ -2559,6 +2555,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="HtmlSamples\shapechart\" />
     <Folder Include="igniteui\" />
     <Folder Include="Temp\Uploads\" />
   </ItemGroup>

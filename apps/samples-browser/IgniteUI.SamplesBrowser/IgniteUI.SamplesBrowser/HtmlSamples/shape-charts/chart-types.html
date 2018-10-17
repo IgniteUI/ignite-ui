@@ -38,14 +38,14 @@
 
     <script> 
         var scatterData = [
-            { "X": 30, "Y": 30, "R": 10, "Value": 10 },
-            { "X": 30, "Y": 70, "R": 40, "Value": 10 },
-            { "X": 70, "Y": 70, "R": 40, "Value": 90 },
-            { "X": 70, "Y": 30, "R": 10, "Value": 90 }
+            { "X": 30, "Y": 20, "R": 10, "Value": 10 },
+            { "X": 30, "Y": 80, "R": 30, "Value": 10 },
+            { "X": 70, "Y": 80, "R": 30, "Value": 90 },
+            { "X": 70, "Y": 20, "R": 10, "Value": 90 }
         ];  
         var shapeData = [ [GetRectShapes(30, 20)] ];
 
-        var highDensityData = GetDensityData(30, 30);
+        var highDensityData = GetDensityData(30, 20);
 
         $(function () {
             // CODE SNIPPET
@@ -141,8 +141,8 @@
             var points = [
                 { "x": x, "y": y , },
                 { "x": x + 40, "y": y, },
-                { "x": x, "y": y + 40, },
-                { "x": x + 40, "y": y + 40 }];
+                { "x": x, "y": y + 60, },
+                { "x": x + 40, "y": y + 60 }];
 
             var range1 = 5;
             var range2 = 2.5;

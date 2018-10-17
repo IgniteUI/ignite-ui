@@ -25,10 +25,10 @@
         <Component>doughnut-chart</Component>
         <Component>pie-chart</Component>
         <Component>funnel-chart</Component>
-        <Component>shapechart</Component>
-		<Component>spline-charts</Component>
-		<Component>step-charts</Component>
-		<Component>sparkline</Component>		
+        <Component>shape-chart</Component>
+		    <Component>spline-charts</Component>
+		    <Component>step-charts</Component>
+		    <Component>sparkline</Component>		
       </ControlGroup>
       <ControlGroup ID="3" Class="gauges" LinkUrl="gauges" Status="None">
         <Component>radial-gauge</Component>

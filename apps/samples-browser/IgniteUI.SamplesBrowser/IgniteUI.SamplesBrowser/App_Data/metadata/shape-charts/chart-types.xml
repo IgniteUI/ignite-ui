@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample> 
   <LocalizedContent Language="en">
-    <Title>Shape Chart Types</Title>
+    <Title>Chart Types</Title>
     <Description></Description>
-    <ShortDescription>This example showcases the different igShapeChart chartTypes.</ShortDescription>
+    <ShortDescription>This example showcases the different chart types in the igShapeChart.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>シェープ チャートのタイプ</Title>
