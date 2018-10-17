@@ -1378,7 +1378,6 @@
     <Content Include="HtmlSamples\category-chart\crosshairs-layer.html" />
     <Content Include="HtmlSamples\category-chart\databinding.html" />
     <Content Include="HtmlSamples\category-chart\final-value-layer.html" />
-    <Content Include="HtmlSamples\category-chart\igCategoryChart_Labels.html" />
     <Content Include="HtmlSamples\category-chart\item-hightlight-layer.html" />
     <Content Include="HtmlSamples\category-chart\item-tooltip-layer.html" />
     <Content Include="HtmlSamples\category-chart\line.html" />
