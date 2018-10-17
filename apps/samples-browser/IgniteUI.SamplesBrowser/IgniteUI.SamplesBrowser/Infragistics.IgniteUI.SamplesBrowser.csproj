@@ -17,7 +17,7 @@
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
     <UseIISExpress>true</UseIISExpress>
-    <IISExpressSSLPort>44372</IISExpressSSLPort>
+    <IISExpressSSLPort>44351</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
     <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
     <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
@@ -297,7 +297,6 @@
     <Content Include="App_Data\metadata\application-samples.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\barcode\basic-configuration.xml" />
     <Content Include="App_Data\metadata\barcode\component.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -312,7 +311,6 @@
     <Content Include="App_Data\metadata\barcode\qr-barcode-dimensions.xml" />
     <Content Include="App_Data\metadata\barcode\typescript.xml" />
     <Content Include="App_Data\metadata\bullet-graph\animated-transitions.xml" />
-    <Content Include="App_Data\metadata\bullet-graph\basic-configuration.xml" />
     <Content Include="App_Data\metadata\bullet-graph\component.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -763,7 +761,7 @@
     <Content Include="App_Data\metadata\javascript-excel-library\excel-formulas.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-import-data.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-load-worksheet-and-populate-grid.xml" />
-    <Content Include="App_Data\metadata\javascript-excel-library\excel-sparklines-and-data-trends.html" />
+    <Content Include="App_Data\metadata\javascript-excel-library\excel-sparklines-and-data-trends.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-table.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-working-with-sparklines.xml" />
     <Content Include="App_Data\metadata\javascript-excel-library\excel-worksheet-charts.xml" />
@@ -791,7 +789,6 @@
     <Content Include="App_Data\metadata\layout-manager\vertical-layout.xml" />
     <Content Include="App_Data\metadata\layout\group-overview.xml" />
     <Content Include="App_Data\metadata\linear-gauge\animated-transitions.xml" />
-    <Content Include="App_Data\metadata\linear-gauge\basic-configuration.xml" />
     <Content Include="App_Data\metadata\linear-gauge\component.xml" />
     <Content Include="App_Data\metadata\linear-gauge\grid-integration.xml" />
     <Content Include="App_Data\metadata\linear-gauge\mvc-initialization.xml" />
@@ -1615,6 +1612,7 @@
     <Content Include="HtmlSamples\javascript-excel-library\excel-formulas.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-import-data.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-load-worksheet-and-populate-grid.html" />
+    <Content Include="HtmlSamples\javascript-excel-library\excel-sparklines-and-data-trends.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-table.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-working-with-sparklines.html" />
     <Content Include="HtmlSamples\javascript-excel-library\excel-worksheet-charts.html" />
