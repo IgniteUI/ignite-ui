@@ -9,28 +9,29 @@
       <LocalizedSampleString Key="combo_placeholder_marker_types" Value="Select Marker type" />
       <LocalizedSampleString Key="XAxisOptionsLbl" Value="X-Axis Options"/>
       <LocalizedSampleString Key="YAxisOptionsLbl" Value="Y-Axis Options"/>
-      <LocalizedSampleString Key="ShowMajorGridLines" Value="Show Major Grid Lines:"/>
-      <LocalizedSampleString Key="MajorGridLineThickness" Value="Major Grid Lines Thickness:"/>
-      <LocalizedSampleString Key="ShowMinorGridLines" Value="Show Minor Grid Lines:"/>
-      <LocalizedSampleString Key="MinorGridLineThickness" Value="Minor Grid Lines Thickness:"/>
-      <LocalizedSampleString Key="MinorIntervalValue" Value="Minor Interval:"/>
-      <LocalizedSampleString Key="AxisIntervals_ChartTitle" Value="Population per Country"/>
-      <LocalizedSampleString Key="AxisIntervals_ChartSubtitle" Value="A comparison of population in 1995 and 2005"/>
-      <LocalizedSampleString Key="AxisIntervals_XAxisTitle" Value="Country"/>
-      <LocalizedSampleString Key="AxisIntervals_YAxisTitle" Value="Millions of People"/>
-      <LocalizedSampleString Key="AxisTickmarkLengthLbl" Value="Length:"/>
-      <LocalizedSampleString Key="AxisTickmarkOptionsLbl" Value="Axis Tickmark Options"/>
-      <LocalizedSampleString Key="XAxisTickmarksLbl" Value="X-Axis Tickmarks"/>
-      <LocalizedSampleString Key="AxisTickmarkThicknessLbl" Value="Thickness:"/>
-      <LocalizedSampleString Key="AxisTickMarkStrokeLbl" Value="Stroke:"/>
-      <LocalizedSampleString Key="YAxisTickmarksLbl" Value="Y-Axis Tickmarks"/>
-      <LocalizedSampleString Key="AxisLabelOptionsLbl" Value="Axis Label Options:"/>
-      <LocalizedSampleString Key="XAxisLabelOptionsLbl" Value="X-Axis Label Options:"/>
-      <LocalizedSampleString Key="ShowXAxisLbl" Value="Show X-Axis Labels:"/>
-      <LocalizedSampleString Key="AxisLabelMarginLbl" Value="Label Margin:"/>
-      <LocalizedSampleString Key="ForegroundLbl" Value="Foreground:"/>
-      <LocalizedSampleString Key="YAxisLabelOptionsLbl" Value="Y-Axis Label Options:"/>
-      <LocalizedSampleString Key="ShowYAxisLbl" Value="Show Y-Axis Labels:"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesVisible" Value="Major Grid Lines Visible:"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesThickness" Value="Major Grid Lines Thickness:"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesInterval" Value="Major Grid Lines Interval:"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesVisible" Value="Minor Grid Lines Visible:"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesThickness" Value="Minor Grid Lines Thickness:"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="Minor Grid Lines Interval:"/>
+      <LocalizedSampleString Key="DataInfo_PopulationPerCountry" Value="Population per Country"/>
+      <LocalizedSampleString Key="DataInfo_PopulationComparison" Value="A comparison of population in 1995 and 2005"/>
+      <LocalizedSampleString Key="DataInfo_Country" Value="Country"/>
+      <LocalizedSampleString Key="DataInfo_PopulationInMln" Value="Millions of People"/>
+      <LocalizedSampleString Key="AxisTickmarkLength" Value="Tickmarks Length"/>
+      <LocalizedSampleString Key="AxisTickmarkThickness" Value="Tickmarks Thickness:"/>
+      <LocalizedSampleString Key="AxisTickmarkStroke" Value="Tickmarks Stroke:"/>
+      <LocalizedSampleString Key="AxisLabelVisible" Value="Labels Visible:"/>
+      <LocalizedSampleString Key="AxisLabelMargin" Value="Labels Margin:"/>
+      <LocalizedSampleString Key="AxisLabelTextColor" Value="Labels Color:"/>
+      <LocalizedSampleString Key="AxisLabelFontSize" Value="Labels Font:"/>
+      <LocalizedSampleString Key="AxisLabelAngle" Value="Labels Angle:"/>      
+      <LocalizedSampleString Key="AxisTitleVisible" Value="Title Visible:"/>
+      <LocalizedSampleString Key="AxisTitleMargin" Value="Title Margin:"/>
+      <LocalizedSampleString Key="AxisTitleTextColor" Value="Title Color:"/>
+      <LocalizedSampleString Key="AxisTitleFontSize" Value="Title Font:"/>
+      <LocalizedSampleString Key="AxisTitleAngle" Value="Title Angle:"/>
       <LocalizedSampleString Key="US_Energy_Information" Value="U.S. Energy Information Administration (September 2012)" />
       <LocalizedSampleString Key="YAxisTitle" Value="Y-Axis Title" />
       <LocalizedSampleString Key="XAxisTitle" Value="X-Axis Title" />
@@ -75,28 +76,28 @@
       <LocalizedSampleString Key="combo_placeholder_marker_types" Value="マーカー タイプの選択" />
       <LocalizedSampleString Key="XAxisOptionsLbl" Value="X 軸オプション"/>
       <LocalizedSampleString Key="YAxisOptionsLbl" Value="Y 軸オプション"/>
-      <LocalizedSampleString Key="ShowMajorGridLines" Value="主グリッド線の表示:"/>
-      <LocalizedSampleString Key="MajorGridLineThickness" Value="主グリッド線の太さ:"/>
-      <LocalizedSampleString Key="ShowMinorGridLines" Value="副グリッド線の表示:"/>
-      <LocalizedSampleString Key="MinorGridLineThickness" Value="副グリッド線の太さ:"/>
-      <LocalizedSampleString Key="MinorIntervalValue" Value="補助目盛り間隔:"/>
-      <LocalizedSampleString Key="AxisIntervals_ChartTitle" Value="国別人口"/>
-      <LocalizedSampleString Key="AxisIntervals_ChartSubtitle" Value="1995 年と 2005 年の人口比較"/>
-      <LocalizedSampleString Key="AxisIntervals_XAxisTitle" Value="国"/>
-      <LocalizedSampleString Key="AxisIntervals_YAxisTitle" Value="人口 (百万)"/>
-      <LocalizedSampleString Key="AxisTickmarkLengthLbl" Value="長さ:"/>
-      <LocalizedSampleString Key="AxisTickmarkOptionsLbl" Value="軸目盛のオプション"/>
-      <LocalizedSampleString Key="XAxisTickmarksLbl" Value="X 軸目盛"/>
-      <LocalizedSampleString Key="AxisTickmarkThicknessLbl" Value="太さ:"/>
-      <LocalizedSampleString Key="AxisTickMarkStrokeLbl" Value="ストローク:"/>
-      <LocalizedSampleString Key="YAxisTickmarksLbl" Value="Y 軸目盛"/>
-      <LocalizedSampleString Key="AxisLabelOptionsLbl" Value="軸ラベルのオプション:"/>
-      <LocalizedSampleString Key="XAxisLabelOptionsLbl" Value="X 軸ラベルのオプション:"/>
-      <LocalizedSampleString Key="ShowXAxisLbl" Value="X 軸ラベルの表示:"/>
-      <LocalizedSampleString Key="AxisLabelMarginLbl" Value="ラベル マージン:"/>
-      <LocalizedSampleString Key="ForegroundLbl" Value="前景:"/>
-      <LocalizedSampleString Key="YAxisLabelOptionsLbl" Value="Y 軸ラベルのオプション:"/>
-      <LocalizedSampleString Key="ShowYAxisLbl" Value="Y 軸ラベルの表示:"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesVisible" Value="主グリッド線の表示:"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesThickness" Value="主グリッド線の太さ:"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesVisible" Value="副グリッド線の表示:"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesThickness" Value="副グリッド線の太さ:"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="補助目盛り間隔:"/>
+      <LocalizedSampleString Key="DataInfo_PopulationPerCountry" Value="国別人口"/>
+      <LocalizedSampleString Key="DataInfo_PopulationComparison" Value="1995 年と 2005 年の人口比較"/>
+      <LocalizedSampleString Key="DataInfo_Country" Value="国"/>
+      <LocalizedSampleString Key="DataInfo_PopulationInMln" Value="人口 (百万)"/>
+      <LocalizedSampleString Key="AxisTickmarkLength" Value="長さ:"/>
+      <LocalizedSampleString Key="AxisTickmarkThickness" Value="太さ:"/>
+      <LocalizedSampleString Key="AxisTickmarkStroke" Value="ストローク:"/>
+      <LocalizedSampleString Key="AxisLabelVisible" Value="X 軸ラベルの表示:"/>
+      <LocalizedSampleString Key="AxisLabelMargin" Value="ラベル マージン:"/>
+      <LocalizedSampleString Key="AxisLabelTextColor" Value="Labels Color:"/>
+      <LocalizedSampleString Key="AxisLabelFontSize" Value="Labels Font:"/>
+      <LocalizedSampleString Key="AxisLabelAngle" Value="Labels Angle:"/>  
+      <LocalizedSampleString Key="AxisTitleVisible" Value="Title Visible:"/>
+      <LocalizedSampleString Key="AxisTitleMargin" Value="Title Margin:"/>
+      <LocalizedSampleString Key="AxisTitleTextColor" Value="Title Color:"/>
+      <LocalizedSampleString Key="AxisTitleFontSize" Value="Title Font:"/>
+      <LocalizedSampleString Key="AxisTitleAngle" Value="Title Angle:"/>
       <LocalizedSampleString Key="US_Energy_Information" Value="米国エネルギー情報局 (2012 年 9 月)" />
       <LocalizedSampleString Key="YAxisTitle" Value="Y 軸タイトル" />
       <LocalizedSampleString Key="XAxisTitle" Value="X 軸タイトル" />

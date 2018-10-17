@@ -2,179 +2,117 @@
 <html>
 
 <head>
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
 
     <!-- Ignite UI Required Combined CSS Files -->
     <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
     <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
 
-    <script src="../../js/modernizr.min.js"></script>
-    <script src="../../js/jquery.min.js"></script>
-    <script src="../../js/jquery-ui.min.js"></script>
-
     <!-- Ignite UI Required Combined JavaScript Files -->
     <script src="../../igniteui/js/infragistics.core.js"></script>
     <script src="../../igniteui/js/infragistics.dv.js"></script>
 
-    <title>17.2</title>
+    <title>ShapeChart Types</title>
 
 </head>
 
 <body>
 
     <style>
-        .chartElement {
+        .chart {
             display: inline-block;
         }
     </style>
 
-    <div id="pointChart" class="chartElement"></div>
-    <div id="bubbleChart" class="chartElement"></div>
-    <div id="areaChart" class="chartElement"></div>
-    <div id="splineChart" class="chartElement"></div>
-    <div id="lineChart" class="chartElement"></div>
-    <div id="highDensityChart" class="chartElement"></div>
-    <div id="contourChart" class="chartElement"></div>
-    <div id="polylineChart" class="chartElement"></div>
-    <div id="polygonChart" class="chartElement"></div>
+    <div id="pointChart" class="chart"></div>
+    <div id="bubbleChart" class="chart"></div>
+    <div id="areaChart" class="chart"></div>
+    <div id="splineChart" class="chart"></div>
+    <div id="lineChart" class="chart"></div>
+    <div id="highDensityChart" class="chart"></div>
+    <div id="contourChart" class="chart"></div>
+    <div id="polylineChart" class="chart"></div>
+    <div id="polygonChart" class="chart"></div>
 
-    <script>
-
-        var data = [
+    <script> 
+        var scatterData = [
             { "X": 30, "Y": 30, "R": 10, "Value": 10 },
             { "X": 30, "Y": 70, "R": 40, "Value": 10 },
             { "X": 70, "Y": 70, "R": 40, "Value": 90 },
-            { "X": 70, "Y": 30, "R": 10, "Value": 90 }];
-
-        var polyData = [[GetRectShapes(30, 20)]];
+            { "X": 70, "Y": 30, "R": 10, "Value": 90 }
+        ];  
+        var shapeData = [ [GetRectShapes(30, 20)] ];
 
         var highDensityData = GetDensityData(30, 30);
 
         $(function () {
+            // CODE SNIPPET
             $("#pointChart").igShapeChart({
                 chartType: "point",
-                dataSource: data,
-                width: "33%",
-                height: "200px",
-                title: "$$(Point)",
-                xAxisMinimumValue: 0,
-                yAxisMinimumValue: 0,
-                xAxisMaximumValue: 100,
-                yAxisMaximumValue: 100,
-                isHorizontalZoomEnabled: true,
-                isVerticalZoomEnabled: true,
+                dataSource: scatterData, 
+                title: "$$(Point)", 
             });
 
             $("#bubbleChart").igShapeChart({
                 chartType: "bubble",
-                dataSource: data,
-                width: "33%",
-                height: "200px",
-                title: "$$(Bubble)",
-                xAxisMinimumValue: 0,
-                yAxisMinimumValue: 0,
-                xAxisMaximumValue: 100,
-                yAxisMaximumValue: 100,
-                isHorizontalZoomEnabled: true,
-                isVerticalZoomEnabled: true,
+                dataSource: scatterData, 
+                title: "$$(Bubble)", 
             });
 
             $("#areaChart").igShapeChart({
                 chartType: "area",
-                dataSource: data,
-                width: "33%",
-                height: "200px",
-                title: "$$(Area)",
-                xAxisMinimumValue: 0,
-                yAxisMinimumValue: 0,
-                xAxisMaximumValue: 100,
-                yAxisMaximumValue: 100,
-                isHorizontalZoomEnabled: true,
-                isVerticalZoomEnabled: true,
+                dataSource: scatterData, 
+                title: "$$(Area)", 
             });
 
             $("#polygonChart").igShapeChart({
                 chartType: "polygon",
-                dataSource: polyData,
-                width: "33%",
-                height: "200px",
-                title: "$$(Polygon)",
-                xAxisMinimumValue: 0,
-                yAxisMinimumValue: 0,
-                xAxisMaximumValue: 100,
-                yAxisMaximumValue: 100,
-                isHorizontalZoomEnabled: true,
-                isVerticalZoomEnabled: true,
+                dataSource: shapeData, 
+                title: "$$(Polygon)", 
             });
 
             $("#lineChart").igShapeChart({
                 chartType: "line",
-                dataSource: data,
-                width: "33%",
-                height: "200px",
-                title: "$$(Line)",
-                xAxisMinimumValue: 0,
-                yAxisMinimumValue: 0,
-                xAxisMaximumValue: 100,
-                yAxisMaximumValue: 100,
-                isHorizontalZoomEnabled: true,
-                isVerticalZoomEnabled: true,
+                dataSource: scatterData, 
+                title: "$$(Line)", 
             });
 
             $("#highDensityChart").igShapeChart({
                 chartType: "highDensity",
-                dataSource: highDensityData,
-                width: "33%",
-                height: "200px",
-                title: "$$(HighDensity)",
-                xAxisMinimumValue: 0,
-                yAxisMinimumValue: 0,
-                xAxisMaximumValue: 100,
-                yAxisMaximumValue: 100,
-                isHorizontalZoomEnabled: true,
-                isVerticalZoomEnabled: true,
+                dataSource: highDensityData, 
+                title: "$$(HighDensity)", 
             });
 
             $("#contourChart").igShapeChart({
                 chartType: "contour",
-                dataSource: data,
-                width: "33%",
-                height: "200px",
-                title: "$$(Contour)",
-                xAxisMinimumValue: 0,
-                yAxisMinimumValue: 0,
-                xAxisMaximumValue: 100,
-                yAxisMaximumValue: 100,
-                isHorizontalZoomEnabled: true,
-                isVerticalZoomEnabled: true,
+                dataSource: scatterData, 
+                title: "$$(Contour)", 
             });
 
             $("#polylineChart").igShapeChart({
                 chartType: "polyline",
-                dataSource: polyData,
-                width: "33%",
-                height: "200px",
-                title: "$$(Polyline)",
-                xAxisMinimumValue: 0,
-                yAxisMinimumValue: 0,
-                xAxisMaximumValue: 100,
-                yAxisMaximumValue: 100,
-                isHorizontalZoomEnabled: true,
-                isVerticalZoomEnabled: true,
+                dataSource: shapeData, 
+                title: "$$(Polyline)", 
             });
 
             $("#splineChart").igShapeChart({
                 chartType: "spline",
-                dataSource: data,
-                width: "33%",
-                height: "200px",
-                title: "$$(Spline)",
-                xAxisMinimumValue: 0,
-                yAxisMinimumValue: 0,
-                xAxisMaximumValue: 100,
-                yAxisMaximumValue: 100,
-                isHorizontalZoomEnabled: true,
-                isVerticalZoomEnabled: true,
-            });
+                dataSource: scatterData, 
+                title: "$$(Spline)", 
+            }); 
+            // CODE SNIPPET
+
+            styleChart("#pointChart");
+            styleChart("#bubbleChart");
+            styleChart("#areaChart");
+            styleChart("#splineChart");
+            styleChart("#lineChart");
+            styleChart("#highDensityChart");
+            styleChart("#contourChart");
+            styleChart("#polylineChart");
+            styleChart("#polygonChart");
         });
 
         function GetRectShapes(x, y) {
@@ -227,6 +165,30 @@
             return Math.random() * (max - min) + min;
         }
 
+
+        function styleChart(chartID) {
+
+            $(chartID).igShapeChart({
+                width: "33%",
+                height: "200px",
+                xAxisInterval: 10,
+                yAxisInterval: 20,
+                xAxisMinimumValue: 0,
+                yAxisMinimumValue: 0,
+                xAxisMaximumValue: 100,
+                yAxisMaximumValue: 100,
+                xAxisTickLength: 5,
+                yAxisTickLength: 5,
+                xAxisTickStrokeThickness: 1,
+                yAxisTickStrokeThickness: 1,
+                xAxisTickStroke: "gray",
+                yAxisTickStroke: "gray",
+                thickness: 2,
+                markerTypes: [ "circle" ],
+                isHorizontalZoomEnabled: true,
+                isVerticalZoomEnabled: true,
+            });
+        }
 
     </script>
 
