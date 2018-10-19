@@ -44,12 +44,13 @@
 
             $("#chart").igCategoryChart({
 				dataSource: data,
-				chartType: "column",
+				chartType: "line",
 				title: "$$(AxisIntervals_ChartTitle)",
                 subtitle: "$$(AxisIntervals_ChartSubtitle)",
                 xAxisTitle: "$$(AxisIntervals_XAxisTitle)",
                 yAxisTitle: "$$(AxisIntervals_YAxisTitle)",
 				xAxisFormatLabel: formatDateLabel,
+				yAxisLabelLocation: "outsideRight",
 				
 				finalValueAnnotationsVisible: true
             });
