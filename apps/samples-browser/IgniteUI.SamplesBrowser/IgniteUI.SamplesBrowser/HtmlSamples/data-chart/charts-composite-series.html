@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Composite Chart</title>
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    
+    <!--CSS file specific for chart styling -->
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+    
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>   
+    <script type="text/javascript" src="../../data-files/world-energy-production.js"></script>
+
+    <script type="text/javascript">
+        $(function () {
+            // generating new data column based on existing values
+            for (i = 0; i < everyThreeYears.length; i++) {
+                var chn = everyThreeYears[i]["China"];
+                var usa = everyThreeYears[i]["UnitedStates"];
+                var rus = everyThreeYears[i]["Russia"];
+                everyThreeYears[i].Total = (chn + usa + rus).toFixed(2);
+            }
+
+            $("#chart").igDataChart({
+                dataSource: everyThreeYears,
+                width: "550px",
+                height: "450px", 
+                title: "$$(Chart_title_energy_production)",
+                legend: { element: "legend" },
+                horizontalZoomable: true,
+                verticalZoomable: true,
+                leftMargin: 5,
+                topMargin: 15, 
+                axes: [{
+                    // this axis is shared between column and line series 
+                    type: "categoryX",
+                    name: "sharedXAxis",
+                    label: "Year",
+                    strokeThickness: 5,
+                    title: "$$(Data_Year)"
+                }, {
+                    // this axis is shared between column series 
+                    type: "numericY",
+                    name: "sharedYAxis",
+                    minimumValue: 0,
+                    maximumValue: 100,
+                    strokeThickness: 5,
+                    title: "$$(Data_EnergyUnits)"
+                }, {
+                    // this axis is not shared between any series 
+                    type: "numericY",
+                    name: "lineYAxis",
+                    minimumValue: 50,
+                    maximumValue: 250,
+                    labelLocation: "outsideRight",
+                    title: "$$(Data_EnergyUnits)",
+                }],
+                series: [ 
+                    CreateColumnSeries("China", "$$(Country_China)"),
+                    CreateColumnSeries("UnitedStates", "$$(Country_USA)"),
+                    CreateColumnSeries("Russia", "$$(Country_Russia)"),
+                    CreateLineSeries("Total", "$$(Country_Total)"),
+                ],
+            }); 
+
+            function CreateColumnSeries(seriesMemberPath, seriesTitle) {
+                var series = {
+                    type: "column",
+                    markerType: "none",
+                    xAxis: "sharedXAxis",
+                    yAxis: "sharedYAxis",
+                    name: seriesMemberPath + "series",
+                    title: seriesTitle,
+                    valueMemberPath: seriesMemberPath,
+                    isTransitionInEnabled: true,
+                    isHighlightingEnabled: true,
+                    showTooltip: true,
+                    thickness: 0
+                }
+                return series;
+            }
+
+            function CreateLineSeries(seriesMemberPath, seriesTitle) {
+                var series = {
+                    type: "line",
+                    markerType: "none",
+                    xAxis: "sharedXAxis",
+                    yAxis: "lineYAxis",
+                    brush: "#008DFF",
+                    name: seriesMemberPath + "series",
+                    title: seriesTitle,
+                    valueMemberPath: seriesMemberPath,
+                    isTransitionInEnabled: true,
+                    isHighlightingEnabled: true,
+                    showTooltip: true,
+                    thickness: 3
+                }
+                return series;
+            }
+        });
+    </script>
+
+    <style>
+        .tooltip { margin: 0px 5px 0px 5px; }
+
+        .chart {
+            display: inline-block;
+        }
+        .legend {
+            display: inline-block; 
+        }
+    </style>
+
+    <div>
+        <div  >
+            <div id="chart" class="chart"></div>
+            <div id="legend" class="legend"></div>
+        </div> 
+    </div>
+
+    <div class="EIAdata-attribution">
+        $$(Chart_lbl_energyDataFrom):<br />
+        <a href="http://www.eia.gov/" target="_blank">U.S. Energy Information Administration (2012)</a>
+    </div>
+</body>
+</html>

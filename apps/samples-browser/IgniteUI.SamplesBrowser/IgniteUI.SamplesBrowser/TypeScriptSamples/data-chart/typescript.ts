@@ -15,7 +15,7 @@ class CountryPopulation {
 }
 
 var samplePopulation: CountryPopulation[] = [];
-samplePopulation.push(new CountryPopulation("$$(Chart_Composite_China_DS)", 1216,  1297));
+samplePopulation.push(new CountryPopulation("$$(Country_China)", 1216,  1297));
 samplePopulation.push(new CountryPopulation("$$(India)", 920, 1090));
 samplePopulation.push(new CountryPopulation("$$(UnitedStates)", 266, 295));
 samplePopulation.push(new CountryPopulation("$$(Indonesia)", 197, 229));
@@ -39,7 +39,7 @@ $(function () {
                 name: "PopulationAxis",
                 type: "numericY",
                 minimumValue: 0,
-                title: "$$(NumericAxis_title_population)",
+                title: "$$(Data_PopulationUnits)",
             }
         ],
         series: [

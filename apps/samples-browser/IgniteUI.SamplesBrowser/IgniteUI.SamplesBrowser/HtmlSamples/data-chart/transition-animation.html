@@ -48,7 +48,7 @@
                         name: "PopulationAxis",
                         type: "numericY",
                         minimumValue: 0,
-                        title: "$$(NumericAxis_title_population)",
+                        title: "$$(Data_PopulationUnits)",
                     }
                 ],
                 series: [
@@ -109,7 +109,7 @@
                         type: "categoryY",
                         minimumValue: 0,
                         label: "CountryName",
-                        title: "$$(NumericAxis_title_population)"
+                        title: "$$(Data_PopulationUnits)"
                     }]);
                     
                     $("#chart").igDataChart("option", "series", [{
@@ -150,7 +150,7 @@
                         name: "PopulationAxis",
                         type: "numericY",
                         minimumValue: 0,
-                        title: "$$(NumericAxis_title_population)",
+                        title: "$$(Data_PopulationUnits)",
                     }]);
                     
                     if (seriesType == "rangeColumn" || seriesType == "rangeArea") {
@@ -253,17 +253,17 @@
     <div class="selectionOptions" >
         $$(Chart_lbl_seriesType):
         <select id="seriesType" class="selectBounds">
-            <option value="area">$$(ChartType_area)</option>
-            <option value="column">$$(ChartType_column)</option>
-            <option value="line" selected="selected">$$(ChartType_line)</option>
-            <option value="splineArea">$$(ChartType_splineArea)</option>
-            <option value="spline">$$(ChartType_spline)</option>
-            <option value="stepArea">$$(ChartType_stepArea)</option>
-            <option value="stepLine">$$(ChartType_stepLine)</option>
-            <option value="point">$$(ChartType_point)</option>
-            <option value="rangeColumn">$$(ChartType_rangeColumn)</option>
-            <option value="rangeArea">$$(ChartType_rangeArea)</option>
-            <option value="bar">$$(ChartType_bar)</option>
+            <option value="area">$$(SeriesType_CategoryArea)</option>
+            <option value="column">$$(SeriesType_CategoryColumn)</option>
+            <option value="line" selected="selected">$$(SeriesType_CategoryLine)</option>
+            <option value="splineArea">$$(SeriesType_CategorySplineArea)</option>
+            <option value="spline">$$(SeriesType_CategorySpline)</option>
+            <option value="stepArea">$$(SeriesType_CategoryStepArea)</option>
+            <option value="stepLine">$$(SeriesType_CategoryStepLine)</option>
+            <option value="point">$$(SeriesType_CategoryPoint)</option>
+            <option value="rangeColumn">$$(SeriesType_RangeColumn)</option>
+            <option value="rangeArea">$$(SeriesType_RangeArea)</option>
+            <option value="bar">$$(SeriesType_CategoryBar)</option>
         </select>
     </div>
     <table>

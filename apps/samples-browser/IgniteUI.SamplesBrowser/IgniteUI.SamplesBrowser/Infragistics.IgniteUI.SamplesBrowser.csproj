@@ -391,19 +391,18 @@
     <Content Include="App_Data\metadata\data-chart\angular.xml" />
     <Content Include="App_Data\metadata\data-chart\aspnet-mvc-helper.xml" />
     <Content Include="App_Data\metadata\data-chart\axis-title.xml" />
-    <Content Include="App_Data\metadata\data-chart\bar-and-column-series.xml">
+    <Content Include="App_Data\metadata\data-chart\charts-bar-series.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\data-chart\bind-data-chart-with-ko.xml">
+    <Content Include="App_Data\metadata\data-chart\binding-with-knockoutJS.xml">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\data-chart\binding-high-volume-data.xml" />
     <Content Include="App_Data\metadata\data-chart\binding-real-time-data.xml" />
     <Content Include="App_Data\metadata\data-chart\category-highlight-layer.xml" />
     <Content Include="App_Data\metadata\data-chart\category-item-highlight-layer.xml" />
-    <Content Include="App_Data\metadata\data-chart\category-series.xml" />
+    <Content Include="App_Data\metadata\data-chart\charts-category-series.xml" />
     <Content Include="App_Data\metadata\data-chart\category-tooltip-layer.xml" />
-    <Content Include="App_Data\metadata\data-chart\category-xaxis-intervals.xml" />
     <Content Include="App_Data\metadata\data-chart\chart-elements.xml" />
     <Content Include="App_Data\metadata\data-chart\chart-fill-gradients.xml" />
     <Content Include="App_Data\metadata\data-chart\chart-navigation.xml" />
@@ -411,41 +410,41 @@
     <Content Include="App_Data\metadata\data-chart\component.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\data-chart\composite-chart.xml" />
+    <Content Include="App_Data\metadata\data-chart\charts-composite-series.xml" />
     <Content Include="App_Data\metadata\data-chart\crosshair-layer.xml" />
     <Content Include="App_Data\metadata\data-chart\custom-series-highlighting.xml" />
     <Content Include="App_Data\metadata\data-chart\drop-shadows.xml" />
-    <Content Include="App_Data\metadata\data-chart\edit-chart-items-with-knockout.xml" />
+    <Content Include="App_Data\metadata\data-chart\editing-with-knockoutJS.xml" />
     <Content Include="App_Data\metadata\data-chart\export-image.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\data-chart\financial-indicators.xml" />
-    <Content Include="App_Data\metadata\data-chart\financial-series.xml" />
+    <Content Include="App_Data\metadata\data-chart\charts-financial-indicators.xml" />
+    <Content Include="App_Data\metadata\data-chart\charts-financial-series.xml" />
     <Content Include="App_Data\metadata\data-chart\item-tooltip-layer.xml" />
-    <Content Include="App_Data\metadata\data-chart\json-binding.xml" />
+    <Content Include="App_Data\metadata\data-chart\binding-json-data.xml" />
     <Content Include="App_Data\metadata\data-chart\motion-framework.xml" />
     <Content Include="App_Data\metadata\data-chart\multiple-layers.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\data-chart\numeric-xaxis-intervals.xml" />
+    <Content Include="App_Data\metadata\data-chart\axis-intervals.xml" />
     <Content Include="App_Data\metadata\data-chart\overview.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\data-chart\polar-series.xml" />
+    <Content Include="App_Data\metadata\data-chart\charts-polar-series.xml" />
     <Content Include="App_Data\metadata\data-chart\polygon.xml" />
     <Content Include="App_Data\metadata\data-chart\polyline.xml" />
-    <Content Include="App_Data\metadata\data-chart\radial-series.xml" />
-    <Content Include="App_Data\metadata\data-chart\range-category-series.xml" />
-    <Content Include="App_Data\metadata\data-chart\scatter-series.xml" />
+    <Content Include="App_Data\metadata\data-chart\charts-radial-series.xml" />
+    <Content Include="App_Data\metadata\data-chart\charts-range-series.xml" />
+    <Content Include="App_Data\metadata\data-chart\charts-scatter-series.xml" />
     <Content Include="App_Data\metadata\data-chart\series-highlighting-financial.xml" />
     <Content Include="App_Data\metadata\data-chart\series-highlighting.xml" />
     <Content Include="App_Data\metadata\data-chart\series-tooltips.xml" />
-    <Content Include="App_Data\metadata\data-chart\stacked-series.xml" />
+    <Content Include="App_Data\metadata\data-chart\charts-stacked-series.xml" />
     <Content Include="App_Data\metadata\data-chart\time-x-axis.xml" />
     <Content Include="App_Data\metadata\data-chart\transition-animation-financial.xml" />
     <Content Include="App_Data\metadata\data-chart\transition-animation.xml" />
     <Content Include="App_Data\metadata\data-chart\typescript.xml" />
-    <Content Include="App_Data\metadata\data-chart\xml-binding.xml" />
+    <Content Include="App_Data\metadata\data-chart\binding-xml-data.xml" />
     <Content Include="App_Data\metadata\data-grids\group-overview.xml" />
     <Content Include="App_Data\metadata\data-source\component.xml" />
     <Content Include="App_Data\metadata\data-source\html-binding.xml" />
@@ -942,14 +941,6 @@
     <Content Include="App_Data\metadata\pivot-view\using-the-asp-net-mvc-helper-with-xmla-data-source.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\polar-charts\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\polar-charts\polar-area.xml" />
-    <Content Include="App_Data\metadata\polar-charts\polar-line.xml" />
-    <Content Include="App_Data\metadata\polar-charts\polar-point.xml" />
-    <Content Include="App_Data\metadata\polar-charts\polar-spline-area.xml" />
-    <Content Include="App_Data\metadata\polar-charts\polar-spline.xml" />
     <Content Include="App_Data\metadata\popover\aspnet-mvc-helper.xml" />
     <Content Include="App_Data\metadata\popover\basic-popover.xml">
       <SubType>Designer</SubType>
@@ -959,15 +950,6 @@
     </Content>
     <Content Include="App_Data\metadata\popover\overview.xml" />
     <Content Include="App_Data\metadata\popover\typescript.xml" />
-    <Content Include="App_Data\metadata\radial-charts\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\radial-charts\radial-area.xml" />
-    <Content Include="App_Data\metadata\radial-charts\radial-column.xml" />
-    <Content Include="App_Data\metadata\radial-charts\radial-line.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\radial-charts\radial-pie.xml" />
     <Content Include="App_Data\metadata\radial-gauge\all-features.xml" />
     <Content Include="App_Data\metadata\radial-gauge\api-usage.xml" />
     <Content Include="App_Data\metadata\radial-gauge\component.xml" />
@@ -994,11 +976,6 @@
     <Content Include="App_Data\metadata\radial-menu\numeric-items.xml" />
     <Content Include="App_Data\metadata\radial-menu\overview.xml" />
     <Content Include="App_Data\metadata\radial-menu\typescript.xml" />
-    <Content Include="App_Data\metadata\range-charts\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\range-charts\range-area.xml" />
-    <Content Include="App_Data\metadata\range-charts\range-column.xml" />
     <Content Include="App_Data\metadata\rating\aspnet-mvc-helper.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -1093,11 +1070,6 @@
     <Content Include="App_Data\metadata\sparkline\visual-customization.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\spline-charts\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\spline-charts\spline-area.xml" />
-    <Content Include="App_Data\metadata\spline-charts\spline.xml" />
     <Content Include="App_Data\metadata\split-button\api-and-events.xml" />
     <Content Include="App_Data\metadata\split-button\change-shapes.xml" />
     <Content Include="App_Data\metadata\split-button\component.xml" />
@@ -1130,27 +1102,6 @@
     <Content Include="App_Data\metadata\spreadsheet\spreadsheet-sort-dialog-configurations.xml" />
     <Content Include="App_Data\metadata\spreadsheet\spreadsheet-worksheet-sorting.xml" />
     <Content Include="App_Data\metadata\spreadsheet\view-configuration.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\stacked-charts\stacked-area-100.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-area.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-bar-100.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-bar.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-column-100.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-column.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-line-100.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-line.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-spline-100.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-spline-area-100.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-spline-area.xml" />
-    <Content Include="App_Data\metadata\stacked-charts\stacked-spline.xml" />
-    <Content Include="App_Data\metadata\step-charts\component.xml">
-      <SubType>Designer</SubType>
-    </Content>
-    <Content Include="App_Data\metadata\step-charts\step-area.xml" />
-    <Content Include="App_Data\metadata\step-charts\step-line.xml" />
-    <Content Include="App_Data\metadata\step-charts\waterfall.xml" />
     <Content Include="App_Data\metadata\templating-engine\aspnet-mvc-usage.xml" />
     <Content Include="App_Data\metadata\templating-engine\basic-usage.xml" />
     <Content Include="App_Data\metadata\templating-engine\component.xml" />
@@ -1364,8 +1315,6 @@
     <Content Include="HtmlSamples\bullet-graph\tooltip-settings.html" />
     <Content Include="HtmlSamples\bullet-graph\typescript.html" />
     <Content Include="HtmlSamples\bullet-graph\vertical-orientation.html" />
-    <Content Include="HtmlSamples\business-charts\bar.html" />
-    <Content Include="HtmlSamples\business-charts\bubble.html" />
     <Content Include="HtmlSamples\category-chart\axis-intervals.html" />
     <Content Include="HtmlSamples\category-chart\axis-labels.html" />
     <Content Include="HtmlSamples\category-chart\axis-tickmarks.html" />
@@ -1403,54 +1352,48 @@
     <Content Include="HtmlSamples\combo\xml-binding.html" />
     <Content Include="HtmlSamples\data-chart\angular.html" />
     <Content Include="HtmlSamples\data-chart\axis-title.html" />
-    <Content Include="HtmlSamples\data-chart\bar-and-column-series.html" />
-    <Content Include="HtmlSamples\data-chart\bind-data-chart-with-ko.html" />
+    <Content Include="HtmlSamples\data-chart\charts-bar-series.html" />
+    <Content Include="HtmlSamples\data-chart\binding-with-knockoutJS.html" />
     <Content Include="HtmlSamples\data-chart\binding-high-volume-data.html" />
     <Content Include="HtmlSamples\data-chart\binding-real-time-data.html" />
     <Content Include="HtmlSamples\data-chart\callout-layer.html" />
-    <Content Include="HtmlSamples\data-chart\bubble.html" />
     <Content Include="HtmlSamples\data-chart\category-highlight-layer.html" />
     <Content Include="HtmlSamples\data-chart\category-item-highlight-layer.html" />
-    <Content Include="HtmlSamples\data-chart\category-series.html" />
+    <Content Include="HtmlSamples\data-chart\charts-category-series.html" />
     <Content Include="HtmlSamples\data-chart\category-tooltip-layer.html" />
-    <Content Include="HtmlSamples\data-chart\category-xaxis-intervals.html" />
+    <Content Include="HtmlSamples\data-chart\axis-intervals.html" />
     <Content Include="HtmlSamples\data-chart\chart-elements.html" />
     <Content Include="HtmlSamples\data-chart\chart-fill-gradients.html" />
     <Content Include="HtmlSamples\data-chart\chart-navigation.html" />
     <Content Include="HtmlSamples\data-chart\chart-title.html" />
-    <Content Include="HtmlSamples\data-chart\composite-chart.html" />
+    <Content Include="HtmlSamples\data-chart\charts-composite-series.html" />
     <Content Include="HtmlSamples\data-chart\crosshair-layer.html" />
     <Content Include="HtmlSamples\data-chart\custom-series-highlighting.html" />
     <Content Include="HtmlSamples\data-chart\drop-shadows.html" />
-    <Content Include="HtmlSamples\data-chart\edit-chart-items-with-knockout.html" />
+    <Content Include="HtmlSamples\data-chart\editing-with-knockoutJS.html" />
     <Content Include="HtmlSamples\data-chart\export-image.html" />
     <Content Include="HtmlSamples\data-chart\final-value-layer.html" />
-    <Content Include="HtmlSamples\data-chart\financial-indicators.html" />
-    <Content Include="HtmlSamples\data-chart\financial-series.html" />
+    <Content Include="HtmlSamples\data-chart\charts-financial-indicators.html" />
+    <Content Include="HtmlSamples\data-chart\charts-financial-series.html" />
     <Content Include="HtmlSamples\data-chart\item-tooltip-layer.html" />
-    <Content Include="HtmlSamples\data-chart\json-binding.html" />
+    <Content Include="HtmlSamples\data-chart\binding-json-data.html" />
     <Content Include="HtmlSamples\data-chart\motion-framework.html" />
     <Content Include="HtmlSamples\data-chart\multiple-layers.html" />
-    <Content Include="HtmlSamples\data-chart\numeric-xaxis-intervals.html" />
-    <Content Include="HtmlSamples\data-chart\polar-series.html" />
+    <Content Include="HtmlSamples\data-chart\charts-polar-series.html" />
     <Content Include="HtmlSamples\data-chart\polygon.html" />
     <Content Include="HtmlSamples\data-chart\polyline.html" />
-    <Content Include="HtmlSamples\data-chart\radial-series.html" />
-    <Content Include="HtmlSamples\data-chart\range-category-series.html" />
-    <Content Include="HtmlSamples\data-chart\scatter-series.html" />
+    <Content Include="HtmlSamples\data-chart\charts-radial-series.html" />
+    <Content Include="HtmlSamples\data-chart\charts-range-series.html" />
+    <Content Include="HtmlSamples\data-chart\charts-scatter-series.html" />
     <Content Include="HtmlSamples\data-chart\series-highlighting-financial.html" />
     <Content Include="HtmlSamples\data-chart\series-highlighting.html" />
     <Content Include="HtmlSamples\data-chart\series-tooltips.html" />
-    <Content Include="HtmlSamples\data-chart\spline-area.html" />
-    <Content Include="HtmlSamples\data-chart\spline.html" />
-    <Content Include="HtmlSamples\data-chart\stacked-series.html" />
-    <Content Include="HtmlSamples\data-chart\step-area.html" />
-    <Content Include="HtmlSamples\data-chart\step-line.html" />
+    <Content Include="HtmlSamples\data-chart\charts-stacked-series.html" />
     <Content Include="HtmlSamples\data-chart\time-x-axis.html" />
     <Content Include="HtmlSamples\data-chart\transition-animation-financial.html" />
     <Content Include="HtmlSamples\data-chart\transition-animation.html" />
     <Content Include="HtmlSamples\data-chart\typescript.html" />
-    <Content Include="HtmlSamples\data-chart\xml-binding.html" />
+    <Content Include="HtmlSamples\data-chart\binding-xml-data.html" />
     <Content Include="HtmlSamples\data-source\html-binding.html" />
     <Content Include="HtmlSamples\data-source\json-binding.html" />
     <Content Include="HtmlSamples\data-source\mashup.html" />
@@ -1684,17 +1627,8 @@
     <Content Include="HtmlSamples\pivot-view\binding-to-flat-data-source.html" />
     <Content Include="HtmlSamples\pivot-view\binding-to-xmla-data-source.html" />
     <Content Include="HtmlSamples\pivot-view\typescript.html" />
-    <Content Include="HtmlSamples\polar-charts\polar-area.html" />
-    <Content Include="HtmlSamples\polar-charts\polar-line.html" />
-    <Content Include="HtmlSamples\polar-charts\polar-point.html" />
-    <Content Include="HtmlSamples\polar-charts\polar-spline-area.html" />
-    <Content Include="HtmlSamples\polar-charts\polar-spline.html" />
     <Content Include="HtmlSamples\popover\basic-popover.html" />
     <Content Include="HtmlSamples\popover\typescript.html" />
-    <Content Include="HtmlSamples\radial-charts\radial-area.html" />
-    <Content Include="HtmlSamples\radial-charts\radial-column.html" />
-    <Content Include="HtmlSamples\radial-charts\radial-line.html" />
-    <Content Include="HtmlSamples\radial-charts\radial-pie.html" />
     <Content Include="HtmlSamples\radial-gauge\api-usage.html" />
     <Content Include="HtmlSamples\radial-gauge\bind-to-live-data.html" />
     <Content Include="HtmlSamples\radial-gauge\drag-needle.html" />
@@ -1714,8 +1648,6 @@
     <Content Include="HtmlSamples\radial-menu\customizing-outer-ring.html" />
     <Content Include="HtmlSamples\radial-menu\numeric-items.html" />
     <Content Include="HtmlSamples\radial-menu\typescript.html" />
-    <Content Include="HtmlSamples\range-charts\range-area.html" />
-    <Content Include="HtmlSamples\range-charts\range-column.html" />
     <Content Include="HtmlSamples\rating\basic-usage.html" />
     <Content Include="HtmlSamples\rating\custom-items.html" />
     <Content Include="HtmlSamples\rating\custom-styles.html" />
@@ -1749,8 +1681,6 @@
     <Content Include="HtmlSamples\sparkline\tooltips-and-markers.html" />
     <Content Include="HtmlSamples\sparkline\typescript.html" />
     <Content Include="HtmlSamples\sparkline\visual-customization.html" />
-    <Content Include="HtmlSamples\spline-charts\spline-area.html" />
-    <Content Include="HtmlSamples\spline-charts\spline.html" />
     <Content Include="HtmlSamples\split-button\api-and-events.html" />
     <Content Include="HtmlSamples\split-button\change-shapes.html" />
     <Content Include="HtmlSamples\split-button\typescript.html" />
@@ -1767,21 +1697,6 @@
     <Content Include="HtmlSamples\spreadsheet\spreadsheet-sort-dialog-configurations.html" />
     <Content Include="HtmlSamples\spreadsheet\spreadsheet-worksheet-sorting.html" />
     <Content Include="HtmlSamples\spreadsheet\view-configuration.html" />
-    <Content Include="HtmlSamples\stacked-charts\stacked-area-100.html" />
-    <Content Include="HtmlSamples\stacked-charts\stacked-area.html" />
-    <Content Include="HtmlSamples\stacked-charts\stacked-bar-100.html" />
-    <Content Include="HtmlSamples\stacked-charts\stacked-bar.html" />
-    <Content Include="HtmlSamples\stacked-charts\stacked-column-100.html" />
-    <Content Include="HtmlSamples\stacked-charts\stacked-column.html" />
-    <Content Include="HtmlSamples\stacked-charts\stacked-line-100.html" />
-    <Content Include="HtmlSamples\stacked-charts\stacked-line.html" />
-    <Content Include="HtmlSamples\stacked-charts\stacked-spline-100.html" />
-    <Content Include="HtmlSamples\stacked-charts\stacked-spline-area-100.html" />
-    <Content Include="HtmlSamples\stacked-charts\stacked-spline-area.html" />
-    <Content Include="HtmlSamples\stacked-charts\stacked-spline.html" />
-    <Content Include="HtmlSamples\step-charts\step-area.html" />
-    <Content Include="HtmlSamples\step-charts\step-line.html" />
-    <Content Include="HtmlSamples\step-charts\waterfall.html" />
     <Content Include="HtmlSamples\templating-engine\basic-usage.html" />
     <Content Include="HtmlSamples\templating-engine\conditional-templates.html" />
     <Content Include="HtmlSamples\templating-engine\grid-column-templates.html" />
@@ -2555,7 +2470,6 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="HtmlSamples\shapechart\" />
     <Folder Include="igniteui\" />
     <Folder Include="Temp\Uploads\" />
   </ItemGroup>
