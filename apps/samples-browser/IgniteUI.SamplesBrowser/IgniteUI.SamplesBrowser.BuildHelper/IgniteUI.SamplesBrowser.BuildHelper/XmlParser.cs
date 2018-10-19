@@ -154,10 +154,10 @@ namespace IgniteUI.SamplesBrowser.BuildHelper
                 var msg = "Cannot add duplicated localization strings: \n";
                 foreach (var str in duplicatedStrings)
                 {
-                    msg += str.Key + " = " + str.Value + "\n";
+                    msg += "- " + str.Key + " = " + str.Value + "\n";
                 } 
                 Log.Error(msg);
-                throw new Exception("Remove duplicated localization strings in above file.");
+                throw new Exception("Remove duplicated strings in LocalizedSampleStrings element of above file.");
             }
 
             return localizedStrings;

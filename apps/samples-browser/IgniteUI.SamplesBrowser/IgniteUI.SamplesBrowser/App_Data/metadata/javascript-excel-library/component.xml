@@ -60,8 +60,7 @@
       <LocalizedSampleString Key="Corrupted_file" Value="The excel file is corrupted."/>
 	    <LocalizedSampleString Key="Northwind_Company_CompanyID" Value="Company ID"/>
 	    <LocalizedSampleString Key="Northwind_Company_CompanyName" Value="Company Name"/>
-	    <LocalizedSampleString Key="Northwind_Company_FreightExpenses" Value="Freight Expenses"/>
-	    <LocalizedSampleString Key="Northwind_Company_FreightExpenses" Value="Freight Expenses"/>
+	    <LocalizedSampleString Key="Northwind_Company_FreightExpenses" Value="Freight Expenses"/> 
 	    <LocalizedSampleString Key="Northwind_Customers_CustomerID" Value="Customer ID"/>
       <LocalizedSampleString Key="Northwind_Customers_ContactName" Value="Contact Name"/>
 	    <LocalizedSampleString Key="Northwind_Customers_ContactTitle" Value="Contact Title"/>

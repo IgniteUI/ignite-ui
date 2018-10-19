@@ -89,8 +89,8 @@ namespace IgniteUI.SamplesBrowser.BuildHelper.Engines
 
             foreach (var folder in metadataFolders)
             {
-                Console.WriteLine("\n----------------------------------------------------------------------------");
-                Console.WriteLine("\nLocalizing folder: {0}", folder);
+                Console.WriteLine("----------------------------------------------------------------------------");
+                Console.WriteLine("Localizing folder: {0}", folder);
 
                 pathArray = folder.Split("\\".ToCharArray());
 
@@ -103,17 +103,16 @@ namespace IgniteUI.SamplesBrowser.BuildHelper.Engines
                 count = localizedStrings.Count();
 
                 if (count == 0)
-                {
-                    WriteWarning("No strings to localize");
+                { 
+                    Console.WriteLine("Localized no strings.");
                     continue;
                 }
 
-                Console.WriteLine("Strings to localize: {0}", count);
+                Console.WriteLine("Localized {0} strings.", count);
 
                 LocalizeHtmlFiles(componentPath, localizedStrings);
                 LocalizeControllerFile(componentPath, localizedStrings);
                 LocalizeViewFiles(componentPath, localizedStrings);
-                
             }
 
             LocalizeSharedFiles(this.SourceJsPath, this.JsMetaDataFile, "JavaScript Files");
@@ -136,7 +135,7 @@ namespace IgniteUI.SamplesBrowser.BuildHelper.Engines
 
         private Dictionary<string, string> GetLocalizedStringsFromXml(string filePath)
         {
-            Console.WriteLine("\nLocalizing file: {0}", filePath);
+            Console.WriteLine("Localizing file:   {0}", filePath);
             using (XmlParser parser = new XmlParser(filePath))
             {
                 if (parser.IsValid)
@@ -185,8 +184,8 @@ namespace IgniteUI.SamplesBrowser.BuildHelper.Engines
         {
             //see if the directory exists
             if (!Directory.Exists(directory))
-            {
-                WriteWarning("No directory found: " + directory);
+            { 
+                Log.Warning(string.Format("Missing directory: {0}", directory));
                 return;
             }
 
@@ -207,7 +206,7 @@ namespace IgniteUI.SamplesBrowser.BuildHelper.Engines
         {
             if (!File.Exists(file))
             {
-                WriteError(string.Format("No file found: {0}!", file));
+                Log.Warning(string.Format("Missing file: {0}", file));
                 return;
             }
 
