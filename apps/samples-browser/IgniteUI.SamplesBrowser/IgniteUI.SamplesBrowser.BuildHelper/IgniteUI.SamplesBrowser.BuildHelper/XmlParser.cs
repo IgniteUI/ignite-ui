@@ -144,7 +144,7 @@ namespace IgniteUI.SamplesBrowser.BuildHelper
                     }
                     else
                     { 
-                        localizedStrings.Add(key.Value, value.Value);
+                        localizedStrings.Add(strKey, strValue);
                     }
                 }
             }
