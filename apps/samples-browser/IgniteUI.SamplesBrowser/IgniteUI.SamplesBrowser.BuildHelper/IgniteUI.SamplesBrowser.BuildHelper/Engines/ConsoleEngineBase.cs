@@ -118,7 +118,7 @@ namespace IgniteUI.SamplesBrowser.BuildHelper
         public static void Warning(string message)
         {
             Console.ForegroundColor = ConsoleColor.DarkYellow;
-            Console.WriteLine(message);
+            Console.WriteLine("WARNING " + message);
             Console.ForegroundColor = ConsoleColor.Gray;
         }
     }
