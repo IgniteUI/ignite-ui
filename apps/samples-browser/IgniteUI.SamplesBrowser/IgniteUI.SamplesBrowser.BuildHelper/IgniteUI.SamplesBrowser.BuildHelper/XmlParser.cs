@@ -120,7 +120,7 @@ namespace IgniteUI.SamplesBrowser.BuildHelper
 
         public Dictionary<string, string> ParseLocalizedSampleStrings(string culture)
         {
-            Dictionary<string, string> localizedStrings = new Dictionary<string, string>();
+            var localizedStrings = new Dictionary<string, string>();
 
             var nodes = GetLocalizedContentNodes(BuildHelperConfig.LocalizedSampleString, culture);
             XAttribute key;
@@ -132,7 +132,13 @@ namespace IgniteUI.SamplesBrowser.BuildHelper
                 value = node.Attribute(BuildHelperConfig.Value);
 
                 if (key != null && value != null)
+                {
+                    if (localizedStrings.ContainsKey(key.Value))
+                    {
+                        Log.Error("Cannot add already existing localization key: '" + key.Value + "'"); 
+                    }
                     localizedStrings.Add(key.Value, value.Value);
+                }
             }
 
             return localizedStrings;
