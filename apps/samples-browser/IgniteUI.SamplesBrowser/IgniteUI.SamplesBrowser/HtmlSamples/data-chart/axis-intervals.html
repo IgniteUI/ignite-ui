@@ -18,121 +18,11 @@
     <script src="../../igniteui/js/infragistics.core.js"></script>
     <script src="../../igniteui/js/infragistics.dv.js"></script>
 
-    <style type="text/css">
-        .chart {
-            position: relative;
-            float: left;
-            margin-right: 10px;
-        }
-
-        .slider {
-            width: 150px;
-            margin: 6px 3px -1px 6px;
-            display: inline-block;
-        }
-
-        .optionsPane {
-            position: relative;
-            float: initial;
-            width: 500px;
-            margin: 6px 3px 6px 6px;
-            display: inline-block;
-            padding-top: 18px;
-        }
-
-
-        .optionContainer {
-            float: left;
-            position: relative;
-            width: 315px;
-            margin: 2px;
-            padding: 2px;
-            display: inline-block;
-            border: 1px solid #e0e0e0;
-            -moz-border-radius: 4px;
-            -webkit-border-radius: 4px;
-            border-radius: 4px;
-        }
-
-        .labels {
-            padding-right: 8px;
-        }
-
-        .labels2 {
-            padding-right: 8px;
-        }
-
-        .labels3 {
-            padding-right: 0px;
-        }
-    </style>
     
 </head>
 <body>
-
     <script type="text/javascript" src="../../data-files/us-fao-gross-production.js"></script>
-
-    <div class="chart" id="chart"></div>
-
-    <div class="optionsPane">
-        <div class="optionsPane">
-            <div><b>$$(XAxisIntervalOptions)</b></div>
-            <div class="optionContainer">
-                <label id="showXMajorAxisLinesLbl" class="labels">$$(ShowXAxisMajorInterval)</label>
-                <input id="xAxisMajorLinesCkBx" type="checkbox" class="chkBoxMargin" checked />
-                <div>
-                    <label id="XMajorIntervalThicknessLbl">$$(XMajorIntervalThickness)</label>
-                    <div id="XMajorIntervalThicknessSlider" class="slider"></div>
-                </div>
-            </div>
-
-            <div>
-                <div class="optionContainer">
-                    <label id="showXMinorAxisLinesLbl" class="labels">$$(ShowXAxisMinorInterval)</label>
-                    <input id="xAxisMinorLinesCkBx" type="checkbox" class="chkBoxMargin" checked />
-                    <div>
-                        <label id="XMinorIntervalThicknessLbl">$$(XMinorIntervalThickness)</label>
-                        <div id="XMinorIntervalThicknessSlider" class="slider"></div>
-                    </div>
-                    <div>
-                        <label id="XAxisMinorGridlinesIntervalLbl" class="labels2">$$(XAxisMinorGridlinesInterval)</label>
-                        <div id="XAxisMinorGridlinesIntervalSlider" class="slider"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="optionsPane">
-            <div><b>$$(YAxisIntervalOptions)</b></div>
-            <div class="optionContainer">
-                <label id="showYMajorAxisLinesLbl" class="labels">$$(ShowYAxisMajorInterval)</label>
-                <input id="yAxisMajorLinesCkBx" type="checkbox" class="chkBoxMargin" checked />
-                <div>
-                    <label id="YMajorIntervalThicknessLbl">$$(YMajorIntervalThickness)</label>
-                    <div id="YMajorIntervalThicknessSlider" class="slider"></div>
-                </div>
-            </div>
-
-            <div class="optionContainer">
-                <label id="showYMinorAxisLinesLbl" class="labels">$$(ShowYAxisMinorInterval)</label>
-                <input id="yAxisMinorLinesCkBx" type="checkbox" class="chkBoxMargin" checked />
-                <div>
-                    <label id="YMinorIntervalThicknessLbl">$$(YMinorIntervalThickness)</label>
-                    <div id="YMinorIntervalThicknessSlider" class="slider"></div>
-                </div>
-                <div>
-                    <label id="YAxisMinorGridlinesIntervalLbl" class="labels3">$$(YAxisMinorGridlinesInterval)</label>
-                    <div id="YAxisMinorGridlinesIntervalSlider" class="slider"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="USCensus-attribution">
-        $$(Chart_lbl_popDataFrom):<br />
-        <a href="http://www.census.gov/" target="_blank">U.S. Census Bureau</a>
-    </div>
-
+    
     <script type="text/javascript">
 
         var transparentBrush = "rgba(0,0,0,0)";
@@ -154,6 +44,9 @@
                 title: "$$(Chart_title_countries_pop)",
                 subtitle: "$$(Chart_subtitle_countries_1995_v_2005)",
                 dataSource: data,
+                horizontalZoomable: true,
+                verticalZoomable: true,
+                windowResponse: "immediate",
                 axes: [
                 {
                     name: "xAxis",
@@ -196,18 +89,7 @@
                     xAxis: "xAxis",
                     yAxis: "yAxis",
                     valueMemberPath: "Pop1995"
-                },
-                {
-                    name: "catItemHighlightLayer",
-                    title: "categoryItemHighlight",
-                    type: "categoryItemHighlightLayer",
-                    opacity: 0.5,
-                    thickness: 1,
-                    transitionDuration: 150
-                }],
-                horizontalZoomable: true,
-                verticalZoomable: true,
-                windowResponse: "immediate"
+                }]
             })
         });
 
@@ -297,6 +179,109 @@
 
     </script>
 
+    <style type="text/css">
+        .chart {
+            position: relative;
+            float: left;
+            margin-right: 10px;
+        }
 
+        .slider {
+            width: 150px;
+            margin: 6px 3px -1px 6px;
+            display: inline-block;
+        }
+
+        .optionsPane {
+            position: relative;
+            float: initial;
+            width: 500px;
+            margin: 6px 3px 6px 6px;
+            display: inline-block;
+            padding-top: 18px;
+        }
+
+
+        .optionContainer {
+            float: left;
+            position: relative;
+            width: 315px;
+            margin: 2px;
+            padding: 2px;
+            display: inline-block;
+            border: 1px solid #e0e0e0;
+            -moz-border-radius: 4px;
+            -webkit-border-radius: 4px;
+            border-radius: 4px;
+        }
+
+        .labels {
+            padding-right: 8px;
+        }
+
+        .labels2 {
+            padding-right: 8px;
+        }
+
+        .labels3 {
+            padding-right: 0px;
+        }
+    </style>
+
+    <div class="chart" id="chart"></div>
+    <div class="optionsPane">
+        <div class="optionsPane">
+            <div><b>$$(XAxisIntervalOptions)</b></div>
+            <div class="optionContainer">
+                <label id="showXMajorAxisLinesLbl" class="labels">$$(ShowXAxisMajorInterval)</label>
+                <input id="xAxisMajorLinesCkBx" type="checkbox" class="chkBoxMargin" checked />
+                <div>
+                    <label id="XMajorIntervalThicknessLbl">$$(XMajorIntervalThickness)</label>
+                    <div id="XMajorIntervalThicknessSlider" class="slider"></div>
+                </div>
+            </div>
+            <div>
+                <div class="optionContainer">
+                    <label id="showXMinorAxisLinesLbl" class="labels">$$(ShowXAxisMinorInterval)</label>
+                    <input id="xAxisMinorLinesCkBx" type="checkbox" class="chkBoxMargin" checked />
+                    <div>
+                        <label id="XMinorIntervalThicknessLbl">$$(XMinorIntervalThickness)</label>
+                        <div id="XMinorIntervalThicknessSlider" class="slider"></div>
+                    </div>
+                    <div>
+                        <label id="XAxisMinorGridlinesIntervalLbl" class="labels2">$$(XAxisMinorGridlinesInterval)</label>
+                        <div id="XAxisMinorGridlinesIntervalSlider" class="slider"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="optionsPane">
+            <div><b>$$(YAxisIntervalOptions)</b></div>
+            <div class="optionContainer">
+                <label id="showYMajorAxisLinesLbl" class="labels">$$(ShowYAxisMajorInterval)</label>
+                <input id="yAxisMajorLinesCkBx" type="checkbox" class="chkBoxMargin" checked />
+                <div>
+                    <label id="YMajorIntervalThicknessLbl">$$(YMajorIntervalThickness)</label>
+                    <div id="YMajorIntervalThicknessSlider" class="slider"></div>
+                </div>
+            </div>
+            <div class="optionContainer">
+                <label id="showYMinorAxisLinesLbl" class="labels">$$(ShowYAxisMinorInterval)</label>
+                <input id="yAxisMinorLinesCkBx" type="checkbox" class="chkBoxMargin" checked />
+                <div>
+                    <label id="YMinorIntervalThicknessLbl">$$(YMinorIntervalThickness)</label>
+                    <div id="YMinorIntervalThicknessSlider" class="slider"></div>
+                </div>
+                <div>
+                    <label id="YAxisMinorGridlinesIntervalLbl" class="labels3">$$(YAxisMinorGridlinesInterval)</label>
+                    <div id="YAxisMinorGridlinesIntervalSlider" class="slider"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="USCensus-attribution">
+        $$(Chart_lbl_popDataFrom):<br />
+        <a href="http://www.census.gov/" target="_blank">U.S. Census Bureau</a>
+    </div>
 </body>
 </html>

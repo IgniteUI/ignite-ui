@@ -2,6 +2,10 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <title>Axis Title</title>
+    
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
 
     <!-- Ignite UI Required Combined CSS Files -->
     <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
@@ -10,71 +14,13 @@
     <!--CSS file specific for chart styling -->
     <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
 
-    <script src="../../js/modernizr.min.js"></script>
-    <script src="../../js/jquery.min.js"></script>
-    <script src="../../js/jquery-ui.min.js"></script>
-
     <!-- Ignite UI Required Combined JavaScript Files -->
     <script src="../../igniteui/js/infragistics.core.js"></script>
     <script src="../../igniteui/js/infragistics.dv.js"></script>
 
 </head>
     <body>
-        <style type="text/css">
-            td { vertical-align: top; }
-            .chartElement {
-                padding-bottom: 20px;
-            }
-
-          
-            .sliderBounds {
-                width: 95px;
-                margin: 6px 3px 6px 6px;
-                display: inline-block;
-            }
-            .optionContainer {
-                width: 200px;
-                margin: 2px;
-                padding: 2px;
-                display: inline-block;
-                border: 1px solid #e0e0e0;
-                -moz-border-radius: 4px;
-                -webkit-border-radius: 4px;
-                border-radius: 4px;
-            }
-            .selectBounds {
-                min-width: 120px;
-                max-width: 132px;
-            }
-        
-
-        </style>
-        <table><tr><td id="chart" class="chartElement"></td><td id="columnLegend" style="float: left"></td></tr></table>
-                
-        <div class="EIA-attribution">
-            $$(Chart_lbl_energyDataFrom):<br />
-            <a href="http://www.eia.gov" target="_blank">U.S. Energy Information Administration (September 2012) </a>
-        </div>
-        <br/>
-        <div>
-            <fieldset id="chartOptions">
-                <legend>$$(AxisTitleOptions)</legend>
-            
-
-                <div class="optionContainer">
-                    $$(YAxisRotate)
-                    <div id="yAxisAngleSlider" class="sliderBounds"></div>
-                    <label id="yAxisAngleLabel">-90</label>
-                </div>
-            <div class="optionContainer">
-                    $$(XAxisRotate)
-                    <div id="xAxisAngleSlider" class="sliderBounds"></div>
-                    <label id="xAxisAngleLabel">0</label>
-                </div>
-            </fieldset>
-        </div>
         <script type="text/javascript" src="../../data-files/world-energy-production.js">    </script>
-
         <script type="text/javascript">
             $(function () {
                 $("#chart").igDataChart({
@@ -154,8 +100,8 @@
                             showTooltip: true
                         }]
                 });
-           
-        
+
+
             //yAxis Angle Transiton Duration Slider
             $("#yAxisAngleSlider").slider({
                 min: -180,
@@ -166,7 +112,7 @@
                     $("#yAxisAngleLabel").text(ui.value);
                 }
             });
-                
+
                 //xAxis Angle Transiton Duration Slider
             $("#xAxisAngleSlider").slider({
                 min: -180,
@@ -177,8 +123,62 @@
                     $("#xAxisAngleLabel").text(ui.value);
                 }
             });
-                
+
             });
         </script>
+
+        <style type="text/css">
+            td { vertical-align: top; }
+            .chartElement {
+                padding-bottom: 20px;
+            }
+
+          
+            .sliderBounds {
+                width: 95px;
+                margin: 6px 3px 6px 6px;
+                display: inline-block;
+            }
+            .optionContainer {
+                width: 200px;
+                margin: 2px;
+                padding: 2px;
+                display: inline-block;
+                border: 1px solid #e0e0e0;
+                -moz-border-radius: 4px;
+                -webkit-border-radius: 4px;
+                border-radius: 4px;
+            }
+            .selectBounds {
+                min-width: 120px;
+                max-width: 132px;
+            }
+        
+
+        </style>
+        <table><tr><td id="chart" class="chartElement"></td><td id="columnLegend" style="float: left"></td></tr></table>
+                
+        <div class="EIA-attribution">
+            $$(Chart_lbl_energyDataFrom):<br />
+            <a href="http://www.eia.gov" target="_blank">U.S. Energy Information Administration (September 2012) </a>
+        </div>
+        <br/>
+        <div>
+            <fieldset id="chartOptions">
+                <legend>$$(AxisTitleOptions)</legend>
+            
+
+                <div class="optionContainer">
+                    $$(YAxisRotate)
+                    <div id="yAxisAngleSlider" class="sliderBounds"></div>
+                    <label id="yAxisAngleLabel">-90</label>
+                </div>
+            <div class="optionContainer">
+                    $$(XAxisRotate)
+                    <div id="xAxisAngleSlider" class="sliderBounds"></div>
+                    <label id="xAxisAngleLabel">0</label>
+                </div>
+            </fieldset>
+        </div>
     </body>
 </html>
