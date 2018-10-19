@@ -126,6 +126,8 @@ namespace IgniteUI.SamplesBrowser.BuildHelper
             XAttribute key;
             XAttribute value;
 
+            var duplicatedStrings = new Dictionary<string, string>(); 
+
             foreach (var node in nodes)
             {
                 key = node.Attribute(BuildHelperConfig.Key);
@@ -133,12 +135,29 @@ namespace IgniteUI.SamplesBrowser.BuildHelper
 
                 if (key != null && value != null)
                 {
+                    var strKey = key.Value;
+                    var strValue = value.Value;
+                     
                     if (localizedStrings.ContainsKey(key.Value))
                     {
-                        Log.Error("Cannot add already existing localization key: '" + key.Value + "'"); 
+                        duplicatedStrings.Add(strKey, strValue);
                     }
-                    localizedStrings.Add(key.Value, value.Value);
+                    else
+                    { 
+                        localizedStrings.Add(key.Value, value.Value);
+                    }
                 }
+            }
+
+            if (duplicatedStrings.Count > 0)
+            {
+                var msg = "Cannot add duplicated localization strings: \n";
+                foreach (var str in duplicatedStrings)
+                {
+                    msg += str.Key + " = " + str.Value + "\n";
+                } 
+                Log.Error(msg);
+                throw new Exception("Remove duplicated localization strings in above file.");
             }
 
             return localizedStrings;
