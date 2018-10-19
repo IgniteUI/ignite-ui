@@ -76,7 +76,8 @@ namespace IgniteUI.SamplesBrowser.BuildHelper.Engines
                 componentXmlFile = string.Format("{0}\\{1}", folder, BuildHelperConfig.ComponentXmlName);
                 serverRuntime = null;                
                 componentMetadata = ComponentMetadata.Create(componentXmlFile, this.Culture);
-
+                var componentKey = string.Format("{0}/{1}", componentDirName, BuildHelperConfig.IndexPage);
+                    
                 foreach (var file in files)
                 {
                     if (file.EndsWith(BuildHelperConfig.ComponentXmlName))
@@ -139,14 +140,25 @@ namespace IgniteUI.SamplesBrowser.BuildHelper.Engines
                     else
                         continue;
 
-                    sampleList.Add(string.Format("{0}", sampleFileName), sampleTitle);
+                    var sampleKey = string.Format("{0}", sampleFileName);
+                    if (sampleList.ContainsKey(sampleKey))
+                    {
+                        Log.Error("Cannot add already existing sample with key: '" + sampleKey + "' for component: " + componentKey); 
+                    } 
+
+                    sampleList.Add(sampleKey, sampleTitle);
 
                     WriteSuccess(string.Format("{0} copied!", sampleDest));
                 }
 
                 if (sampleList.Count > 0)
                 {
-                    componentList.Add(string.Format("{0}/{1}", componentDirName, BuildHelperConfig.IndexPage), componentMetadata.ComponentName);
+                    if (componentList.ContainsKey(componentKey))
+                    {
+                        Log.Error("Cannot add already existing component with key: '" + componentKey + "'"); 
+                    } 
+
+                    componentList.Add(componentKey, componentMetadata.ComponentName);
                     CreateComponentIndex(componentDestDirPath, sampleList, componentMetadata);
                 }
             }

@@ -89,7 +89,8 @@ namespace IgniteUI.SamplesBrowser.BuildHelper.Engines
 
             foreach (var folder in metadataFolders)
             {
-                Console.WriteLine("\n----------------------------------------------------------------------------\nLocalizing {0}", folder);
+                Console.WriteLine("\n----------------------------------------------------------------------------");
+                Console.WriteLine("\nLocalizing folder: {0}", folder);
 
                 pathArray = folder.Split("\\".ToCharArray());
 
@@ -98,7 +99,6 @@ namespace IgniteUI.SamplesBrowser.BuildHelper.Engines
                 filePath = string.Format("{0}\\{1}", folder, BuildHelperConfig.ComponentXmlName);
 
                 localizedStrings = GetLocalizedStringsFromXml(filePath);
-
 
                 count = localizedStrings.Count();
 
@@ -136,6 +136,7 @@ namespace IgniteUI.SamplesBrowser.BuildHelper.Engines
 
         private Dictionary<string, string> GetLocalizedStringsFromXml(string filePath)
         {
+            Console.WriteLine("\nLocalizing file: {0}", filePath);
             using (XmlParser parser = new XmlParser(filePath))
             {
                 if (parser.IsValid)

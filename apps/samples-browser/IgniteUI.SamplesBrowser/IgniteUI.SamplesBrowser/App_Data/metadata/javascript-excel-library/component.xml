@@ -58,13 +58,13 @@
       <LocalizedSampleString Key="Select_excel_file" Value="Click Choose File/Browse button below and pick the sample Excel file or another excel file."/>
       <LocalizedSampleString Key="Invalid_file" Value="The format of the file you have selected is not supported. Please select a valid Excel file ('.xls, *.xlsx')."/>
       <LocalizedSampleString Key="Corrupted_file" Value="The excel file is corrupted."/>
-	  <LocalizedSampleString Key="Northwind_Company_CompanyID" Value="Company ID"/>
-	  <LocalizedSampleString Key="Northwind_Company_CompanyName" Value="Company Name"/>
-	  <LocalizedSampleString Key="Northwind_Company_FreightExpenses" Value="Freight Expenses"/>
-	  <LocalizedSampleString Key="Northwind_Company_FreightExpenses" Value="Freight Expenses"/>
-	  <LocalizedSampleString Key="Northwind_Customers_CustomerID" Value="Customer ID"/>
+	    <LocalizedSampleString Key="Northwind_Company_CompanyID" Value="Company ID"/>
+	    <LocalizedSampleString Key="Northwind_Company_CompanyName" Value="Company Name"/>
+	    <LocalizedSampleString Key="Northwind_Company_FreightExpenses" Value="Freight Expenses"/>
+	    <LocalizedSampleString Key="Northwind_Company_FreightExpenses" Value="Freight Expenses"/>
+	    <LocalizedSampleString Key="Northwind_Customers_CustomerID" Value="Customer ID"/>
       <LocalizedSampleString Key="Northwind_Customers_ContactName" Value="Contact Name"/>
-	  <LocalizedSampleString Key="Northwind_Customers_ContactTitle" Value="Contact Title"/>
+	    <LocalizedSampleString Key="Northwind_Customers_ContactTitle" Value="Contact Title"/>
       <LocalizedSampleString Key="Northwind_Customers_City" Value="City"/>
       <LocalizedSampleString Key="Northwind_Customers_Country" Value="Country"/>
       <LocalizedSampleString Key="Northwind_Employees_EmployeeID" Value="Employee ID"/>
@@ -108,10 +108,10 @@
       <LocalizedSampleString Key="Northwind_Orders_Email" Value="Email"/>
       <LocalizedSampleString Key="Northwind_Orders_Quantity" Value="Quantity"/>
       <LocalizedSampleString Key="Northwind_Orders_USA" Value="In USA"/>
-	  <LocalizedSampleString Key="ExpenseHeaders" Value="Expenses;Feb;Feb;Mar;Apr;May;Jun;Jul;Aug;Sep;Oct;Nov;Dec"/>
-	  <LocalizedSampleString Key="Months" Value="Jan;Feb;Mar;Apr;May;Jun;Jul;Aug;Sep;Oct;Nov;Dec"/>
-	  <LocalizedSampleString Key="Line" Value="Line"/>
-	  <LocalizedSampleString Key="Column" Value="Column"/>
+	    <LocalizedSampleString Key="ExpenseHeaders" Value="Expenses;Feb;Feb;Mar;Apr;May;Jun;Jul;Aug;Sep;Oct;Nov;Dec"/>
+	    <LocalizedSampleString Key="Months" Value="Jan;Feb;Mar;Apr;May;Jun;Jul;Aug;Sep;Oct;Nov;Dec"/>
+	    <LocalizedSampleString Key="Line" Value="Line"/>
+	    <LocalizedSampleString Key="Column" Value="Column"/>
 	  
     </LocalizedSampleStrings>
   </LocalizedContent>
