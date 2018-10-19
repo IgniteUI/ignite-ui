@@ -36,11 +36,11 @@
                     type: "categoryX",
                     label: "Date",
                     name: "xAxis",
-                    title: "$$(CategoryAxis_title_date)"
+                    title: "$$(Data_Date)"
                 }, {
                     type: "numericY",
                     name: "yAxis",
-                    title: "$$(NumericAxis_title_price)"
+                    title: "$$(Data_Price)"
                 }],
                 series: [{
                     type: "financial",
@@ -182,8 +182,8 @@
   <div class="selectionOptions" >
         $$(Chart_lbl_seriesType):
         <select id="seriesType" class="selectBounds">
-            <option value="candlestick" selected="selected">$$(ChartType_candleStick)</option>
-            <option value="ohlc">$$(ChartType_ohlc)</option>
+            <option value="candlestick" selected="selected">$$(SeriesType_FinancialCandle)</option>
+            <option value="ohlc">$$(SeriesType_FinancialOHLC)</option>
             <option value="absoluteVolumeOscillatorIndicator" >$$(absoluteVolumeOscillatorIndicator)</option>
             <option value="averageTrueRangeIndicator">$$(averageTrueRangeIndicator)</option>
             <option value="accumulationDistributionIndicator">$$(accumulationDistributionIndicator)</option>

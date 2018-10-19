@@ -22,14 +22,12 @@
 <body>
     <script type="text/javascript" src="../../data-files/us-fao-gross-production.js"></script>
     <script type="text/javascript" src="../../data-files/uk-france-population.js"></script>
-
-    <h4 style="text-align: center">$$(ChartType_bubble)</h4>
+     
     <div id="chartBubble"></div>
     <div class="UNdata-attribution">
         $$(Chart_lbl_faoDataFrom): <a href="http://data.un.org/" target="_blank">UNdata</a>
     </div>
-
-    <h4 style="text-align: center; margin-top: 10px">$$(Line_Chart)</h4>
+     
     <div id="chartLine"></div>
     <div class="Quandl-attribution">
         $$(Chart_lbl_popDataFrom): <a href="http://www.quandl.com/" target="_blank">Quandl</a>
@@ -52,7 +50,7 @@
                 }, {
                     name: "yAxis",
                     type: "numericY",
-                    title: "$$(YAxis_title_us_fao)",
+                    title: "$$(Data_DollarUnits)",
                     maximumValue: 200000,
 
                     formatLabel: function (val) {
@@ -99,14 +97,14 @@
                     label: "Date",
                     isInverted: true,
                     interval: 2,
-                    title: "$$(CategoryAxis_title_ukfrance)"
+                    title: "$$(Data_Year)"
                 },
                 {
                     name: "yAxis",
                     type: "numericY",
                     interval: 5,
                     minimumValue: 45,
-                    title: "$$(NumericAxis_title_population)"
+                    title: "$$(Data_PopulationUnits)"
                 }],
                 series: [{
                     isDropShadowEnabled: true,

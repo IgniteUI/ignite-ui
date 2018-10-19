@@ -45,7 +45,7 @@
                 playing = false,
                 intervalId = 0,
                 isRadial = true,
-                maxValue = 400,
+                maxValue = 500,
                 localizedGenres = null,
                 angleLabelExtent = 40;
 
@@ -222,8 +222,9 @@
                     type: "numericRadius",
                     strip: "rgba(0,0,0,.1)",
                     minimumValue: 0,
-                    maximumValue: 400,
-                    innerRadiusExtentScale: .2
+                    maximumValue: 600,
+                    interval: 150,
+                    innerRadiusExtentScale: .15
                 }],
                 series: [{
                     name: "series1",
@@ -232,7 +233,7 @@
                     angleAxis: "angleAxis",
                     valueAxis: "radiusAxis",
                     valueMemberPath: "Count",
-                    transitionDuration: 500,
+                    transitionDuration: 300,
                     showTooltip: true,
                     tooltipTemplate: "tooltipTemplate",
                     thickness: 3
@@ -284,19 +285,7 @@
                 if (!isRadial) {
                     axisName = "yAxis";
                 }
-
-                if (maxCount < 400) {
-                    if (maxValue != 400) {
-                        maxValue = 400;
-                        $("#chart").igDataChart("option", "axes", [{ name: axisName, maximumValue: maxValue }]);
-                    }
-                }
-                else if (maxCount < 1400) {
-                    if (maxValue != 1400) {
-                        maxValue = 1400;
-                        $("#chart").igDataChart("option", "axes", [{ name: axisName, maximumValue: maxValue }]);
-                    }
-                }
+                 
                 updateYearText(year);
                 currentYear = year;
                 $("#timeSlider").slider("option", "value", currentYear);
@@ -326,7 +315,7 @@
 
                         changeYear(currentYear);
                         updateYearText(currentYear);
-                    }, 510);
+                    }, 310);
                     $("#playIcon").removeClass("ui-icon-play");
                     $("#playIcon").addClass("ui-icon-pause");
                 } else {
@@ -362,7 +351,7 @@
                         xAxis: "xAxis",
                         yAxis: "yAxis",
                         valueMemberPath: "Count",
-                        transitionDuration: 500,
+                        transitionDuration: 300,
                         showTooltip: true,
                         tooltipTemplate: "tooltipTemplate",
                         thickness: 3
@@ -383,9 +372,11 @@
                     {
                         name: "radiusAxis",
                         type: "numericRadius",
-                        strip: "rgba(0,0,0,.1)",
-                        maximumValue: maxValue,
-                        innerRadiusExtentScale: .2
+                        strip: "rgba(0,0,0,.1)", 
+                        minimumValue: 0,
+                        maximumValue: 600,
+                        interval: 150,
+                        innerRadiusExtentScale: .15
                     }]);
                     $("#chart").igDataChart("option", "series", [{
                         name: "series1",
@@ -394,7 +385,7 @@
                         angleAxis: "angleAxis",
                         valueAxis: "radiusAxis",
                         valueMemberPath: "Count",
-                        transitionDuration: 500,
+                        transitionDuration: 300,
                         showTooltip: true,
                         tooltipTemplate: "tooltipTemplate",
                         thickness: 3

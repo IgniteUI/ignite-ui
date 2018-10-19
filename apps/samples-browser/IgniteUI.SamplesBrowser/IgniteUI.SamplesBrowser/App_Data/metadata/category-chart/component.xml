@@ -52,11 +52,11 @@
       <LocalizedSampleString Key="Marketing" Value="Marketing"/>
       <LocalizedSampleString Key="None" Value="None"/>
       <LocalizedSampleString Key="Chart_lbl_energyDataFrom" Value="Energy data from" />
-      <LocalizedSampleString Key="NumericAxis_title_energy_production" Value="Quadrillion Btu" />
+      <LocalizedSampleString Key="Data_EnergyUnits" Value="Quadrillion Btu" />
       <LocalizedSampleString Key="Chart_subtitle_energy_production" Value="The top five Total Primary Energy producers" />
       <LocalizedSampleString Key="Chart_title_energy_production" Value="Energy Production Per Country" />
       <LocalizedSampleString Key="Chart_lbl_popDataFrom" Value="Population data from" />
-      <LocalizedSampleString Key="NumericAxis_title_population" Value="Millions of People" />
+      <LocalizedSampleString Key="Data_PopulationUnits" Value="Millions of People" />
       <LocalizedSampleString Key="Chart_subtitle_countries_1995_v_2005" Value="A comparison of population in 1995 and 2005" />
       <LocalizedSampleString Key="Chart_title_countries_pop" Value="Population per Country" />
     </SampleStrings>
@@ -118,11 +118,11 @@
       <LocalizedSampleString Key="Marketing" Value="マーケティング"/>
       <LocalizedSampleString Key="None" Value="なし"/>
       <LocalizedSampleString Key="Chart_lbl_energyDataFrom" Value="エネルギーのデータ ソース" />
-      <LocalizedSampleString Key="NumericAxis_title_energy_production" Value="生産されたエネルギー (BTU 40 億単位)" />
+      <LocalizedSampleString Key="Data_EnergyUnits" Value="生産されたエネルギー (BTU 40 億単位)" />
       <LocalizedSampleString Key="Chart_subtitle_energy_production" Value="総一次エネルギー生産国トップ 5 " />
       <LocalizedSampleString Key="Chart_title_energy_production" Value="国別エネルギー生産量" />
       <LocalizedSampleString Key="Chart_lbl_popDataFrom" Value="人口のデータ ソース" />
-      <LocalizedSampleString Key="NumericAxis_title_population" Value="人口 (百万人単位)" />
+      <LocalizedSampleString Key="Data_PopulationUnits" Value="人口 (百万人単位)" />
       <LocalizedSampleString Key="Chart_subtitle_countries_1995_v_2005" Value="1995 年と 2005 年の人口の比較" />
       <LocalizedSampleString Key="Chart_title_countries_pop" Value="国別人口" />
     </SampleStrings>

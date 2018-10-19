@@ -48,8 +48,8 @@
       <LocalizedSampleString Key="XAxisRotate" Value="Rotate X Axis"/>
       <LocalizedSampleString Key="Chart_title_energy_production" Value="Energy Production Per Country"/>
       <LocalizedSampleString Key="Chart_subtitle_energy_production" Value="The top five Total Primary Energy producers"/>
-      <LocalizedSampleString Key="CategoryAxis_title_energy_production" Value="Year"/>
-      <LocalizedSampleString Key="NumericAxis_title_energy_production" Value="Quadrillion Btu"/>
+      <LocalizedSampleString Key="Data_Year" Value="Year"/>
+      <LocalizedSampleString Key="Data_EnergyUnits" Value="Quadrillion Btu"/>
     </LocalizedSampleStrings>
     <PageKeywords>igLoader</PageKeywords>
   </LocalizedContent>
@@ -101,8 +101,8 @@
       <LocalizedSampleString Key="XAxisRotate" Value="X 軸を回転"/>
       <LocalizedSampleString Key="Chart_title_energy_production" Value="国別エネルギー生産量"/>
       <LocalizedSampleString Key="Chart_subtitle_energy_production" Value="総一次エネルギー生産国トップ 5"/>
-      <LocalizedSampleString Key="CategoryAxis_title_energy_production" Value="年"/>
-      <LocalizedSampleString Key="NumericAxis_title_energy_production" Value="BTU 40 億単位"/>
+      <LocalizedSampleString Key="Data_Year" Value="年"/>
+      <LocalizedSampleString Key="Data_EnergyUnits" Value="BTU 40 億単位"/>
     </LocalizedSampleStrings>
     <PageKeywords>igLoader</PageKeywords>
   </LocalizedContent>
