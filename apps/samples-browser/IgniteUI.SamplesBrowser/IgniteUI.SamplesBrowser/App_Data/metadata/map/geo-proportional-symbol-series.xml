@@ -13,7 +13,7 @@
   <LocalizedContent Language="ja">
     <Title>比例シンボル シリーズ</Title>
     <Description>マップはデータ駆動型の記号サイズを持つ散布シリーズを使用します。</Description>
-    <ShortDescription>This sample demonstrates how to create maps and visualize locations of the earthquake magnitudes around the world using a geographic proportional symbol series.</ShortDescription>
+    <ShortDescription>このサンプルは、マップを作成し、世界で発生した地震のマグニチュードを地理比例シンボル シリーズで表示する方法を示します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="概要" TopicName="overview-igmap" />
       <HelpTopic Title="マップ種類の作成" TopicName="igmap-creating-different-kinds-maps" />
