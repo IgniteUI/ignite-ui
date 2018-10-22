@@ -90,14 +90,14 @@
       <LocalizedSampleString Key="AxisTickmarkStroke" Value="ストローク:"/>
       <LocalizedSampleString Key="AxisLabelVisible" Value="X 軸ラベルの表示:"/>
       <LocalizedSampleString Key="AxisLabelMargin" Value="ラベル マージン:"/>
-      <LocalizedSampleString Key="AxisLabelTextColor" Value="Labels Color:"/>
-      <LocalizedSampleString Key="AxisLabelFontSize" Value="Labels Font:"/>
-      <LocalizedSampleString Key="AxisLabelAngle" Value="Labels Angle:"/>  
-      <LocalizedSampleString Key="AxisTitleVisible" Value="Title Visible:"/>
-      <LocalizedSampleString Key="AxisTitleMargin" Value="Title Margin:"/>
-      <LocalizedSampleString Key="AxisTitleTextColor" Value="Title Color:"/>
-      <LocalizedSampleString Key="AxisTitleFontSize" Value="Title Font:"/>
-      <LocalizedSampleString Key="AxisTitleAngle" Value="Title Angle:"/>
+      <LocalizedSampleString Key="AxisLabelTextColor" Value="ラベルの色:"/>
+      <LocalizedSampleString Key="AxisLabelFontSize" Value="ラベルのフォント:"/>
+      <LocalizedSampleString Key="AxisLabelAngle" Value="ラベルの角度:"/>  
+      <LocalizedSampleString Key="AxisTitleVisible" Value="タイトルの表示:"/>
+      <LocalizedSampleString Key="AxisTitleMargin" Value="タイトルのマージン:"/>
+      <LocalizedSampleString Key="AxisTitleTextColor" Value="タイトルの色:"/>
+      <LocalizedSampleString Key="AxisTitleFontSize" Value="タイトルのフォント:"/>
+      <LocalizedSampleString Key="AxisTitleAngle" Value="タイトルの角度:"/>
       <LocalizedSampleString Key="US_Energy_Information" Value="米国エネルギー情報局 (2012 年 9 月)" />
       <LocalizedSampleString Key="YAxisTitle" Value="Y 軸タイトル" />
       <LocalizedSampleString Key="XAxisTitle" Value="X 軸タイトル" />
