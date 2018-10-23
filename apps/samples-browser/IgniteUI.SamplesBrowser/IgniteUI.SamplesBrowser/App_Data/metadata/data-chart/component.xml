@@ -299,25 +299,16 @@
       <LocalizedSampleString Key="Population" Value="Population" />
       <LocalizedSampleString Key="YAxisRotate" Value="Rotate Y Axis" />
       <LocalizedSampleString Key="XAxisRotate" Value="Rotate X Axis" />
-      <LocalizedSampleString Key="ShowXAxisMajorInterval" Value="ShowXAxisMajorInterval:" />
-      <LocalizedSampleString Key="XMajorIntervalThickness" Value="XMajorIntervalThickness: 2" />
-      <LocalizedSampleString Key="ShowXAxisMinorInterval" Value="ShowXAxisMinorInterval:" />
-      <LocalizedSampleString Key="XMinorIntervalThickness" Value="XMinorIntervalThickness: 1" />
-      <LocalizedSampleString Key="XAxisMinorGridlinesInterval" Value="XAxisMinorGridlinesInterval: 2.5" />
-      <LocalizedSampleString Key="XAxisIntervalOptions" Value="XAxis IntervalOptions" />
-      <LocalizedSampleString Key="YAxisIntervalOptions" Value="YAxis IntervalOptions" />
-      <LocalizedSampleString Key="ShowYAxisMajorInterval" Value="ShowYAxisMajorInterval:" />
-      <LocalizedSampleString Key="YMajorIntervalThickness" Value="YMajorIntervalThickness: 2" />
-      <LocalizedSampleString Key="ShowYAxisMinorInterval" Value="ShowYAxisMinorInterval:" />
-      <LocalizedSampleString Key="YMinorIntervalThickness" Value="YMinorIntervalThickness: 1" />
-      <LocalizedSampleString Key="YAxisMinorGridlinesInterval" Value="YAxisMinorGridlinesInterval: 100" />
-      <LocalizedSampleString Key="XMajorIntervalThicknessSldr" Value="XMajorIntervalThickness: " />
-      <LocalizedSampleString Key="XMinorIntervalThicknessSldr" Value="XMinorIntervalThickness: " />
-      <LocalizedSampleString Key="YMajorIntervalThicknessSldr" Value="YMajorIntervalThickness: " />
-      <LocalizedSampleString Key="YMinorIntervalThicknessSldr" Value="YMinorIntervalThickness: " />
-      <LocalizedSampleString Key="XAxisMinorGridlinesIntervalSldr" Value="XAxisMinorGridlinesInterval: " />
-      <LocalizedSampleString Key="YAxisMinorGridlinesIntervalSldr" Value="YAxisMinorGridlinesInterval: " />
-      <LocalizedSampleString Key="YAxisMinorGridlinesIntervalNumeric" Value="YAxisMinorGridlinesInterval: 5000" />
+      
+      <LocalizedSampleString Key="XAxisOptions" Value="XAxis Options" />
+      <LocalizedSampleString Key="YAxisOptions" Value="YAxis Options" />
+      <LocalizedSampleString Key="AxisMajorGridlinesVisible" Value="Major Gridlines Visible:" />
+      <LocalizedSampleString Key="AxisMajorGridlinesThickness" Value="Major Gridlines Thickness:" />
+      <LocalizedSampleString Key="AxisMajorGridlinesInterval" Value="Major Gridlines Interval:" />
+      <LocalizedSampleString Key="AxisMinorGridlinesVisible" Value="Minor Gridlines Visible:" />
+      <LocalizedSampleString Key="AxisMinorGridlinesThickness" Value="Minor Gridlines Thickness:" />
+      <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="Minor Gridlines Interval:" />
+        
       <LocalizedSampleString Key="ExportImage" Value="Export as image" />
       <LocalizedSampleString Key="Chart_lbl_crosshair_layer" Value="Crosshair Layer" />
       <LocalizedSampleString Key="Chart_lbl_highlight_layer" Value="Highlight Layer" />
@@ -639,25 +630,15 @@
       <LocalizedSampleString Key="YAxisRotate" Value="Y 軸を回転" />
       <LocalizedSampleString Key="XAxisRotate" Value="X 軸を回転" />
       
-      <LocalizedSampleString Key="ShowXAxisMajorInterval" Value="ShowXAxisMajorInterval:" />
-      <LocalizedSampleString Key="XMajorIntervalThickness" Value="XMajorIntervalThickness: 2" />
-      <LocalizedSampleString Key="ShowXAxisMinorInterval" Value="ShowXAxisMinorInterval:" />
-      <LocalizedSampleString Key="XMinorIntervalThickness" Value="XMinorIntervalThickness: 1" />
-      <LocalizedSampleString Key="XAxisMinorGridlinesInterval" Value="XAxisMinorGridlinesInterval: 2.5" />
-      <LocalizedSampleString Key="XAxisIntervalOptions" Value="XAxis IntervalOptions" />
-      <LocalizedSampleString Key="YAxisIntervalOptions" Value="YAxis IntervalOptions" />
-      <LocalizedSampleString Key="ShowYAxisMajorInterval" Value="ShowYAxisMajorInterval:" />
-      <LocalizedSampleString Key="YMajorIntervalThickness" Value="YMajorIntervalThickness: 2" />
-      <LocalizedSampleString Key="ShowYAxisMinorInterval" Value="ShowYAxisMinorInterval:" />
-      <LocalizedSampleString Key="YMinorIntervalThickness" Value="YMinorIntervalThickness: 1" />
-      <LocalizedSampleString Key="YAxisMinorGridlinesInterval" Value="YAxisMinorGridlinesInterval: 100" />
-      <LocalizedSampleString Key="XMajorIntervalThicknessSldr" Value="XMajorIntervalThickness: " />
-      <LocalizedSampleString Key="XMinorIntervalThicknessSldr " Value="XMinorIntervalThickness: " />
-      <LocalizedSampleString Key="YMajorIntervalThicknessSldr" Value="YMajorIntervalThickness: " />
-      <LocalizedSampleString Key="YMinorIntervalThicknessSldr" Value="YMinorIntervalThickness: " />
-      <LocalizedSampleString Key="XAxisMinorGridlinesIntervalSldr" Value="XAxisMinorGridlinesInterval: " />
-      <LocalizedSampleString Key="YAxisMinorGridlinesIntervalSldr" Value="YAxisMinorGridlinesInterval: " />
-      <LocalizedSampleString Key="YAxisMinorGridlinesIntervalNumeric" Value="YAxisMinorGridlinesInterval: 5000" />
+      <LocalizedSampleString Key="XAxisOptions" Value="XAxis Options" />
+      <LocalizedSampleString Key="YAxisOptions" Value="YAxis Options" />
+      <LocalizedSampleString Key="AxisMajorGridlinesVisible" Value="Major Gridlines Visible:" />
+      <LocalizedSampleString Key="AxisMajorGridlinesThickness" Value="Major Gridlines Thickness:" />
+      <LocalizedSampleString Key="AxisMajorGridlinesInterval" Value="Major Gridlines Interval:" />
+      <LocalizedSampleString Key="AxisMinorGridlinesVisible" Value="Minor Gridlines Visible:" />
+      <LocalizedSampleString Key="AxisMinorGridlinesThickness" Value="Minor Gridlines Thickness:" />
+      <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="Minor Gridlines Interval:" />
+ 
       <LocalizedSampleString Key="ExportImage" Value="画像としてエクスポート" />
       <LocalizedSampleString Key="Chart_lbl_crosshair_layer" Value="十字線レイヤー" />
       <LocalizedSampleString Key="Chart_lbl_highlight_layer" Value="強調表示レイヤー" />
