@@ -107,11 +107,11 @@
       <LocalizedSampleString Key="Northwind_Orders_Email" Value="Email"/>
       <LocalizedSampleString Key="Northwind_Orders_Quantity" Value="Quantity"/>
       <LocalizedSampleString Key="Northwind_Orders_USA" Value="In USA"/>
-	    <LocalizedSampleString Key="ExpenseHeaders" Value="Expenses;Feb;Feb;Mar;Apr;May;Jun;Jul;Aug;Sep;Oct;Nov;Dec"/>
-	    <LocalizedSampleString Key="Months" Value="Jan;Feb;Mar;Apr;May;Jun;Jul;Aug;Sep;Oct;Nov;Dec"/>
-	    <LocalizedSampleString Key="Line" Value="Line"/>
-	    <LocalizedSampleString Key="Column" Value="Column"/>
-	  
+	  <LocalizedSampleString Key="ExpenseHeaders" Value="Expenses;Feb;Feb;Mar;Apr;May;Jun;Jul;Aug;Sep;Oct;Nov;Dec"/>
+	  <LocalizedSampleString Key="Months" Value="Jan;Feb;Mar;Apr;May;Jun;Jul;Aug;Sep;Oct;Nov;Dec"/>
+	  <LocalizedSampleString Key="Line" Value="Line"/>
+	  <LocalizedSampleString Key="Column" Value="Column"/>
+	  <LocalizedSampleString Key="Generate_Workbook" Value="Generate Workbook"/>	  
     </LocalizedSampleStrings>
   </LocalizedContent>
   
