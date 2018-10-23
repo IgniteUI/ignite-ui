@@ -6,9 +6,9 @@
     <ShortDescription>This sample demonstrates using the Callouts Layer with the Category Chart control.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Callouts Layer</Title>
+    <Title>コールアウト レイヤー</Title>
     <Description></Description>
-    <ShortDescription>This sample demonstrates using the Callouts Layer with the Category Chart control.</ShortDescription>
+    <ShortDescription>このサンプルは、Category Chart コントロールで Callouts Layer を使用しています。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
