@@ -6,9 +6,9 @@
     <ShortDescription>This sample demonstrates using the Crosshairs Layer with the Category Chart control.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Crosshairs Layer</Title>
+    <Title>十字線レイヤー</Title>
     <Description></Description>
-    <ShortDescription>This sample demonstrates using the Crosshairs Layer with the Category Chart control.</ShortDescription>
+    <ShortDescription>このサンプルは、Category Chart コントロールで Crosshairs Layer を使用しています。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
