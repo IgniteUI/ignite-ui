@@ -74,5 +74,10 @@
     <Sample>scale-breaks</Sample>
     <Sample>trendlines</Sample>
     <Sample>volume-type</Sample>
+    <Sample>callout-layer</Sample>
+    <Sample>category-tooltip-layer</Sample>
+    <Sample>crosshairs-layer</Sample>
+    <Sample>final-value-layer</Sample>
+    <Sample>item-tooltip-layer</Sample> 
   </TOC>
 </Component>

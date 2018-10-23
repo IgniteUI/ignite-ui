@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Edit Chart Items with KnockoutJS</Title>
+    <Title>Editing with KnockoutJS</Title>
     <Description>
     <![CDATA[
       <b>Note: </b>The Knockout extensions do not work with the ASP.NET MVC Helpers.<br/>   

@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Financial Series</Title>
+    <Title>Charts - Financial Series</Title>
     <Description>This sample demonstrates various modes of Financial Series available in the chart. Zoom in to inspect the data using both the mouse scroll wheel and, on touch devices, the pinch gesture.</Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />

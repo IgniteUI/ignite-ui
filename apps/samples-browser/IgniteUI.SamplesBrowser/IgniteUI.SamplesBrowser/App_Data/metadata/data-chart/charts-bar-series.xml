@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Bar and Column Series</Title>
+    <Title>Charts - Bar Series</Title>
     <Description>This sample shows Bar and Column Series of our jQuery Chart control.</Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />

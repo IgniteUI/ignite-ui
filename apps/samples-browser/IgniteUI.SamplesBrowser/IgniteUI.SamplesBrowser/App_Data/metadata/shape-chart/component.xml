@@ -92,12 +92,13 @@
     <Sample>chart-types</Sample> 
     <Sample>chart-type-polygon</Sample>
     <Sample>chart-type-polyline</Sample>
-    <Sample>axis-labels</Sample>
     <Sample>axis-intervals</Sample>
+    <Sample>axis-labels</Sample>
     <Sample>axis-titles</Sample>    
-    <Sample>using-legend</Sample>    
     <Sample>binding-break-even-data</Sample>  
     <Sample>binding-shapefile-single</Sample>
     <Sample>binding-shapefile-multi</Sample>
+    <Sample>using-legend</Sample>    
+    
   </TOC>
 </Component>
