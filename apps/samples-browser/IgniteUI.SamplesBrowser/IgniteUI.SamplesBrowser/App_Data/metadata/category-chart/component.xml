@@ -63,7 +63,7 @@
       <LocalizedSampleString Key="WeatherData_ChartTitle" Value="Weather Data" />
       <LocalizedSampleString Key="WeatherData_ChartSubtitle" Value="(High, Low)" />
       <LocalizedSampleString Key="WeatherData_XAxisTitle" Value="Day in Study" />
-      <LocalizedSampleString Key="WeatherData_YAxisTitle " Value="Temperature" />
+      <LocalizedSampleString Key="WeatherData_YAxisTitle" Value="Temperature" />
     </SampleStrings>
 		<Description>The</Description>
     <ShortDescription>The</ShortDescription>
@@ -134,7 +134,7 @@
       <LocalizedSampleString Key="WeatherData_ChartTitle" Value="Weather Data" />
       <LocalizedSampleString Key="WeatherData_ChartSubtitle" Value="(High, Low)" />
       <LocalizedSampleString Key="WeatherData_XAxisTitle" Value="Day in Study" />
-      <LocalizedSampleString Key="WeatherData_YAxisTitle " Value="Temperature" />
+      <LocalizedSampleString Key="WeatherData_YAxisTitle" Value="Temperature" />
     </SampleStrings>
 		<Description></Description>
 		<PageKeywords>igCategoryChart</PageKeywords>
