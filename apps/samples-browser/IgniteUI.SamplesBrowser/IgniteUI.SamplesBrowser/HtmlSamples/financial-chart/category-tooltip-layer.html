@@ -20,7 +20,7 @@
 	<script src="../../igniteui/js/infragistics.dv.js"></script>
 
 
-	<script src="../../data-files/Data.js" type="text/javascript"></script>
+	<script src="../../data-files/MultiData.js" type="text/javascript"></script>
 
 </head>
 <body>
@@ -31,12 +31,12 @@
 
         $(function () {
 
-            var data = PriceData.AMZN();
+            var data = [StockData.AMZN(), StockData.GOOG()];
 
             $("#chart").igFinancialChart({
 				dataSource: data,
 				
-				toolTipType: "item"
+				toolTipType: "category"
             });
 
         });
