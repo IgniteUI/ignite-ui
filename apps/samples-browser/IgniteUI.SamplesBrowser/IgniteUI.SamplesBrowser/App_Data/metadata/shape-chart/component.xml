@@ -61,11 +61,10 @@
       <LocalizedSampleString Key="AxisMinorGridlinesThickness" Value="軸の副グリッド線の太さ"/>
       <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="軸の副グリッド線の間隔"/>
       <LocalizedSampleString Key="AxisMajorGridlinesInterval" Value="軸の主グリッド線の間隔"/>  
-      <LocalizedSampleString Key="AxisLabelAngle" Value="Axis Labels Angle"/>
+      <LocalizedSampleString Key="AxisLabelAngle" Value="軸ラベルの角度"/>
       <LocalizedSampleString Key="AxisLabelVisible" Value="Axis Labels Visible:"/>
       <LocalizedSampleString Key="AxisLabelMargin" Value="Axis Labels Margin:"/>
       <LocalizedSampleString Key="AxisLabelTextColor" Value="Axis Labels Color:"/>
-      <LocalizedSampleString Key="AxisLabelAngle" Value="軸ラベルの角度"/>
       <LocalizedSampleString Key="AxisLabelFontSize" Value="軸ラベル フォント サイズ"/>
       <LocalizedSampleString Key="AxisLabelExtent" Value="軸ラベルの範囲"/>    
       <LocalizedSampleString Key="AxisTitleAngle" Value="軸タイトルの角度"/>
