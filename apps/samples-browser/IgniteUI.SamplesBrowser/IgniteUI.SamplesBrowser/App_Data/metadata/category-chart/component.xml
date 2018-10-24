@@ -149,6 +149,7 @@
 	<ClientRuntime>jQueryUI</ClientRuntime>
 	<IsFeatureComponent>True</IsFeatureComponent>
 	<TOC>
+    <Sample>overview</Sample>
     <Sample>chart-types</Sample> 
     <Sample>axis-intervals</Sample>
     <Sample>axis-labels</Sample>

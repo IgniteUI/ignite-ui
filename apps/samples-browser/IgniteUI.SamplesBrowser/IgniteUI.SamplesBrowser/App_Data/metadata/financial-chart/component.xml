@@ -63,6 +63,7 @@
   <ClientRuntime>jQueryUI</ClientRuntime>
   <IsFeatureComponent>True</IsFeatureComponent>
   <TOC>
+    <Sample>overview</Sample>
 	  <Sample>axis-settings</Sample>
     <Sample>binding-to-data</Sample>
     <Sample>binding-to-live-data</Sample> 

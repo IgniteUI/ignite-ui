@@ -573,7 +573,7 @@
     <Content Include="App_Data\metadata\frameworks\group-overview.xml" />
     <Content Include="App_Data\metadata\funnel-chart\bezier-curve-and-tooltips.xml" />
     <Content Include="App_Data\metadata\funnel-chart\component.xml" />
-    <Content Include="App_Data\metadata\funnel-chart\funnel-chart.xml" />
+    <Content Include="App_Data\metadata\funnel-chart\slice-display.xml" />
     <Content Include="App_Data\metadata\funnel-chart\overview.xml" />
     <Content Include="App_Data\metadata\funnel-chart\server-binding.xml">
       <SubType>Designer</SubType>
@@ -581,7 +581,7 @@
     <Content Include="App_Data\metadata\funnel-chart\slice-selection.xml" />
     <Content Include="App_Data\metadata\funnel-chart\styling.xml" />
     <Content Include="App_Data\metadata\funnel-chart\typescript.xml" />
-    <Content Include="App_Data\metadata\funnel-chart\xml-binding.xml" />
+    <Content Include="App_Data\metadata\funnel-chart\binding-xml-data.xml" />
     <Content Include="App_Data\metadata\getting-started.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -881,7 +881,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\pie-chart\component.xml" />
-    <Content Include="App_Data\metadata\pie-chart\json-binding.xml">
+    <Content Include="App_Data\metadata\pie-chart\binding-json-data.xml">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\pie-chart\layout-configuration.xml">
@@ -892,7 +892,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\pie-chart\typescript.xml" />
-    <Content Include="App_Data\metadata\pie-chart\xml-binding.xml" />
+    <Content Include="App_Data\metadata\pie-chart\binding-xml-data.xml" />
     <Content Include="App_Data\metadata\pivot-data-selector\binding-to-flat-data-source.xml" />
     <Content Include="App_Data\metadata\pivot-data-selector\component.xml" />
     <Content Include="App_Data\metadata\pivot-data-selector\overview.xml" />
@@ -1469,11 +1469,11 @@
     <Content Include="HtmlSamples\financial-chart\trendlines.html" />
     <Content Include="HtmlSamples\financial-chart\volume-type.html" />
     <Content Include="HtmlSamples\funnel-chart\bezier-curve-and-tooltips.html" />
-    <Content Include="HtmlSamples\funnel-chart\funnel-chart.html" />
+    <Content Include="HtmlSamples\funnel-chart\slice-display.html" />
     <Content Include="HtmlSamples\funnel-chart\slice-selection.html" />
     <Content Include="HtmlSamples\funnel-chart\styling.html" />
     <Content Include="HtmlSamples\funnel-chart\typescript.html" />
-    <Content Include="HtmlSamples\funnel-chart\xml-binding.html" />
+    <Content Include="HtmlSamples\funnel-chart\binding-xml-data.html" />
     <Content Include="HtmlSamples\grid\advanced-filtering.html" />
     <Content Include="HtmlSamples\grid\angular.html" />
     <Content Include="HtmlSamples\grid\append-rows-on-demand.html" />
@@ -1619,11 +1619,11 @@
     <Content Include="HtmlSamples\map\typescript.html" />
     <Content Include="HtmlSamples\notifier\basic-usage.html" />
     <Content Include="HtmlSamples\notifier\inline-messages.html" />
-    <Content Include="HtmlSamples\pie-chart\json-binding.html" />
+    <Content Include="HtmlSamples\pie-chart\binding-json-data.html" />
     <Content Include="HtmlSamples\pie-chart\layout-configuration.html" />
     <Content Include="HtmlSamples\pie-chart\slice-selection.html" />
     <Content Include="HtmlSamples\pie-chart\typescript.html" />
-    <Content Include="HtmlSamples\pie-chart\xml-binding.html" />
+    <Content Include="HtmlSamples\pie-chart\binding-xml-data.html" />
     <Content Include="HtmlSamples\pivot-data-selector\binding-to-flat-data-source.html" />
     <Content Include="HtmlSamples\pivot-data-selector\typescript.html" />
     <Content Include="HtmlSamples\pivot-grid\all-grid-features.html" />

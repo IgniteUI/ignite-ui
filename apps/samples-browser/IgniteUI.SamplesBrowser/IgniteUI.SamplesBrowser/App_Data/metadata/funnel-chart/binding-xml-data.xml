@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>XML Binding</Title>
+    <Title>Binding XML Data</Title>
     <Description>This sample shows how to bind an igFunnelChart to data available in XML structure. For that purpose the XML data is passed to an igDataSource which provides the data to the funnel chart.</Description>
     <HelpTopics>
       <HelpTopic Title="Binding to Data" TopicName="igfunnelchart-binding-to-data" />
