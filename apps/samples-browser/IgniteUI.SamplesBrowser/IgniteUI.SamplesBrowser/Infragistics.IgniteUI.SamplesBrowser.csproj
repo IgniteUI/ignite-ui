@@ -392,7 +392,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\combo\xml-binding.xml" />
-    <Content Include="App_Data\metadata\data-chart\angular.xml" />
+    <Content Include="App_Data\metadata\data-chart\using-angular.xml" />
     <Content Include="App_Data\metadata\data-chart\aspnet-mvc-helper.xml" />
     <Content Include="App_Data\metadata\data-chart\axis-title.xml" />
     <Content Include="App_Data\metadata\data-chart\callout-layer.xml" />
@@ -450,7 +450,7 @@
     <Content Include="App_Data\metadata\data-chart\time-x-axis.xml" />
     <Content Include="App_Data\metadata\data-chart\transition-animation-category.xml" />
     <Content Include="App_Data\metadata\data-chart\transition-animation-financial.xml" />
-    <Content Include="App_Data\metadata\data-chart\typescript.xml" />
+    <Content Include="App_Data\metadata\data-chart\using-typescript.xml" />
     <Content Include="App_Data\metadata\data-chart\binding-xml-data.xml" />
     <Content Include="App_Data\metadata\data-grids\group-overview.xml" />
     <Content Include="App_Data\metadata\data-source\component.xml" />
@@ -566,6 +566,7 @@
     <Content Include="App_Data\metadata\financial-chart\indicator-type.xml" />
     <Content Include="App_Data\metadata\financial-chart\item-tooltip-layer.xml" />
     <Content Include="App_Data\metadata\financial-chart\legend.xml" />
+    <Content Include="App_Data\metadata\financial-chart\overview.xml" />
     <Content Include="App_Data\metadata\financial-chart\scale-breaks.xml" />
     <Content Include="App_Data\metadata\financial-chart\trendlines.xml" />
     <Content Include="App_Data\metadata\financial-chart\volume-type.xml" />
@@ -1048,6 +1049,7 @@
     <Content Include="App_Data\metadata\shape-chart\binding-shapefile-single.xml" />
     <Content Include="App_Data\metadata\shape-chart\component.xml" />
     <Content Include="App_Data\metadata\shape-chart\chart-types.xml" />
+    <Content Include="App_Data\metadata\shape-chart\overview.xml" />
     <Content Include="App_Data\metadata\shape-chart\using-legend.xml" />
     <Content Include="App_Data\metadata\shape-chart\binding-break-even-data.xml" />
     <Content Include="App_Data\metadata\shape-chart\chart-type-polygon.xml" />
@@ -1362,7 +1364,7 @@
     <Content Include="HtmlSamples\combo\typescript.html" />
     <Content Include="HtmlSamples\combo\virtualization.html" />
     <Content Include="HtmlSamples\combo\xml-binding.html" />
-    <Content Include="HtmlSamples\data-chart\angular.html" />
+    <Content Include="HtmlSamples\data-chart\using-angular.html" />
     <Content Include="HtmlSamples\data-chart\axis-title.html" />
     <Content Include="HtmlSamples\data-chart\charts-bar-series.html" />
     <Content Include="HtmlSamples\data-chart\binding-with-knockoutJS.html" />
@@ -1405,7 +1407,7 @@
     <Content Include="HtmlSamples\data-chart\time-x-axis.html" />
     <Content Include="HtmlSamples\data-chart\transition-animation-category.html" />
     <Content Include="HtmlSamples\data-chart\transition-animation-financial.html" />
-    <Content Include="HtmlSamples\data-chart\typescript.html" />
+    <Content Include="HtmlSamples\data-chart\using-typescript.html" />
     <Content Include="HtmlSamples\data-chart\binding-xml-data.html" />
     <Content Include="HtmlSamples\data-source\html-binding.html" />
     <Content Include="HtmlSamples\data-source\json-binding.html" />
