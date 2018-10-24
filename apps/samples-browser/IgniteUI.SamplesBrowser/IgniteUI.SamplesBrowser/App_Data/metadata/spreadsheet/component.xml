@@ -120,7 +120,7 @@
 		<Sample>spreadsheet-conditional-formats</Sample>
 		<Sample>create-view-save</Sample>
 		<Sample>spreadsheet-worksheet-sorting</Sample>
-		<Sample>spreadsheet-sort-dialog-configurations></Sample>
+		<Sample>spreadsheet-sort-dialog-configurations</Sample>
 		<Sample>filter-dialog-configurations</Sample>	
 	</TOC>
 </Component>
