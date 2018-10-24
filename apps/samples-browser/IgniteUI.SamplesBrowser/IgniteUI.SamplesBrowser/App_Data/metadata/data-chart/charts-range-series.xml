@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Range Category Series</Title>
-    <Description>This sample demonstrates various Range Category Series available in the Data Chart control.</Description>
+    <Title>Charts - Range Series</Title>
+    <Description>This sample demonstrates various Range Series available in the Data Chart control.</Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
     </HelpTopics>

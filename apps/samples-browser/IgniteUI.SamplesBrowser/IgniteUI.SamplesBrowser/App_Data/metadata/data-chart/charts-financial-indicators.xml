@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Financial Indicators</Title>
+    <Title>Charts - Financial Indicators</Title>
     <Description>This sample shows the variety of financial indicators that are supported by the chart control. Financial indicators are exposed as separate chart series types and they complement the financial chart series. Financial indicators provide additional information about stocks prices and trends.</Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />

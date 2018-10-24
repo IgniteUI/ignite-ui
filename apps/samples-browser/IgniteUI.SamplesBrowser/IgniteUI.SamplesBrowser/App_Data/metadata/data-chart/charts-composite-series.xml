@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Composite Chart</Title>
+    <Title>Charts - Composite Series</Title>
     <Description>This sample demonstrates how to configure a composite chart with two Y-axes with different range and two different data series types: column and line series.</Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />

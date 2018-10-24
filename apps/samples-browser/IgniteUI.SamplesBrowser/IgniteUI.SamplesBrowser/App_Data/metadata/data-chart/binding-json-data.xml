@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>JSON Binding</Title>
+    <Title>Binding JSON Data</Title>
     <Description>This is a basic example of the data chart bound to JSON data.</Description>
     <ShortDescription>This is a basic example of the data chart bound to JSON data.</ShortDescription>
     <HelpTopics>

@@ -17,7 +17,7 @@
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
     <UseIISExpress>true</UseIISExpress>
-    <IISExpressSSLPort>44372</IISExpressSSLPort>
+    <IISExpressSSLPort>44351</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
     <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
     <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
@@ -335,16 +335,20 @@
     <Content Include="App_Data\metadata\category-chart\axis-labels.xml" />
     <Content Include="App_Data\metadata\category-chart\axis-tickmarks.xml" />
     <Content Include="App_Data\metadata\category-chart\axis-titles.xml" />
+    <Content Include="App_Data\metadata\category-chart\callout-layer.xml" />
+    <Content Include="App_Data\metadata\category-chart\category-highlight-layer.xml" />
+    <Content Include="App_Data\metadata\category-chart\category-tooltip-layer.xml" />
     <Content Include="App_Data\metadata\category-chart\chart-types.xml" />
-    <Content Include="App_Data\metadata\category-chart\column.xml" />
     <Content Include="App_Data\metadata\category-chart\component.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_Data\metadata\category-chart\crosshairs-layer.xml" />
     <Content Include="App_Data\metadata\category-chart\databinding.xml" />
-    <Content Include="App_Data\metadata\category-chart\line.xml" />
+    <Content Include="App_Data\metadata\category-chart\final-value-layer.xml" />
+    <Content Include="App_Data\metadata\category-chart\item-hightlight-layer.xml" />
+    <Content Include="App_Data\metadata\category-chart\item-tooltip-layer.xml" />
     <Content Include="App_Data\metadata\category-chart\marker-types.xml" />
     <Content Include="App_Data\metadata\category-chart\overview.xml" />
-    <Content Include="App_Data\metadata\category-chart\point.xml" />
     <Content Include="App_Data\metadata\category-chart\titles.xml" />
     <Content Include="App_Data\metadata\category-chart\tooltips.xml" />
     <Content Include="App_Data\metadata\combo\angular.xml" />
@@ -391,6 +395,7 @@
     <Content Include="App_Data\metadata\data-chart\angular.xml" />
     <Content Include="App_Data\metadata\data-chart\aspnet-mvc-helper.xml" />
     <Content Include="App_Data\metadata\data-chart\axis-title.xml" />
+    <Content Include="App_Data\metadata\data-chart\callout-layer.xml" />
     <Content Include="App_Data\metadata\data-chart\charts-bar-series.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -404,22 +409,21 @@
     <Content Include="App_Data\metadata\data-chart\charts-category-series.xml" />
     <Content Include="App_Data\metadata\data-chart\category-tooltip-layer.xml" />
     <Content Include="App_Data\metadata\data-chart\chart-elements.xml" />
-    <Content Include="App_Data\metadata\data-chart\chart-fill-gradients.xml" />
     <Content Include="App_Data\metadata\data-chart\chart-navigation.xml" />
     <Content Include="App_Data\metadata\data-chart\chart-title.xml" />
+    <Content Include="App_Data\metadata\data-chart\charts-shape-series.xml" />
     <Content Include="App_Data\metadata\data-chart\component.xml">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\data-chart\charts-composite-series.xml" />
     <Content Include="App_Data\metadata\data-chart\crosshair-layer.xml" />
-    <Content Include="App_Data\metadata\data-chart\custom-series-highlighting.xml" />
-    <Content Include="App_Data\metadata\data-chart\drop-shadows.xml" />
     <Content Include="App_Data\metadata\data-chart\editing-with-knockoutJS.xml" />
     <Content Include="App_Data\metadata\data-chart\export-image.xml">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\data-chart\charts-financial-indicators.xml" />
     <Content Include="App_Data\metadata\data-chart\charts-financial-series.xml" />
+    <Content Include="App_Data\metadata\data-chart\final-value-layer.xml" />
     <Content Include="App_Data\metadata\data-chart\item-tooltip-layer.xml" />
     <Content Include="App_Data\metadata\data-chart\binding-json-data.xml" />
     <Content Include="App_Data\metadata\data-chart\motion-framework.xml" />
@@ -436,13 +440,16 @@
     <Content Include="App_Data\metadata\data-chart\charts-radial-series.xml" />
     <Content Include="App_Data\metadata\data-chart\charts-range-series.xml" />
     <Content Include="App_Data\metadata\data-chart\charts-scatter-series.xml" />
+    <Content Include="App_Data\metadata\data-chart\series-custom-highlighting.xml" />
+    <Content Include="App_Data\metadata\data-chart\series-drop-shadows.xml" />
+    <Content Include="App_Data\metadata\data-chart\series-fill-gradients.xml" />
+    <Content Include="App_Data\metadata\data-chart\series-highlighting-category.xml" />
     <Content Include="App_Data\metadata\data-chart\series-highlighting-financial.xml" />
-    <Content Include="App_Data\metadata\data-chart\series-highlighting.xml" />
     <Content Include="App_Data\metadata\data-chart\series-tooltips.xml" />
     <Content Include="App_Data\metadata\data-chart\charts-stacked-series.xml" />
     <Content Include="App_Data\metadata\data-chart\time-x-axis.xml" />
+    <Content Include="App_Data\metadata\data-chart\transition-animation-category.xml" />
     <Content Include="App_Data\metadata\data-chart\transition-animation-financial.xml" />
-    <Content Include="App_Data\metadata\data-chart\transition-animation.xml" />
     <Content Include="App_Data\metadata\data-chart\typescript.xml" />
     <Content Include="App_Data\metadata\data-chart\binding-xml-data.xml" />
     <Content Include="App_Data\metadata\data-grids\group-overview.xml" />
@@ -549,10 +556,15 @@
     <Content Include="App_Data\metadata\financial-chart\binding-to-data.xml" />
     <Content Include="App_Data\metadata\financial-chart\binding-to-live-data.xml" />
     <Content Include="App_Data\metadata\financial-chart\binding-to-multiple.xml" />
+    <Content Include="App_Data\metadata\financial-chart\callout-layer.xml" />
+    <Content Include="App_Data\metadata\financial-chart\category-tooltip-layer.xml" />
     <Content Include="App_Data\metadata\financial-chart\chart-toolbar.xml" />
     <Content Include="App_Data\metadata\financial-chart\chart-type.xml" />
     <Content Include="App_Data\metadata\financial-chart\component.xml" />
+    <Content Include="App_Data\metadata\financial-chart\crosshairs-layer.xml" />
+    <Content Include="App_Data\metadata\financial-chart\final-value-layer.xml" />
     <Content Include="App_Data\metadata\financial-chart\indicator-type.xml" />
+    <Content Include="App_Data\metadata\financial-chart\item-tooltip-layer.xml" />
     <Content Include="App_Data\metadata\financial-chart\legend.xml" />
     <Content Include="App_Data\metadata\financial-chart\scale-breaks.xml" />
     <Content Include="App_Data\metadata\financial-chart\trendlines.xml" />
@@ -1029,17 +1041,17 @@
     <Content Include="App_Data\metadata\scroll\styling-static.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\shape-charts\axis-intervals.xml" />
-    <Content Include="App_Data\metadata\shape-charts\axis-labels.xml" />
-    <Content Include="App_Data\metadata\shape-charts\axis-titles.xml" />
-    <Content Include="App_Data\metadata\shape-charts\binding-shapefile-multi.xml" />
-    <Content Include="App_Data\metadata\shape-charts\binding-shapefile-single.xml" />
-    <Content Include="App_Data\metadata\shape-charts\component.xml" />
-    <Content Include="App_Data\metadata\shape-charts\chart-types.xml" />
-    <Content Include="App_Data\metadata\shape-charts\using-legend.xml" />
-    <Content Include="App_Data\metadata\shape-charts\binding-break-even-data.xml" />
-    <Content Include="App_Data\metadata\shape-charts\chart-type-polygon.xml" />
-    <Content Include="App_Data\metadata\shape-charts\chart-type-polyline.xml" />
+    <Content Include="App_Data\metadata\shape-chart\axis-intervals.xml" />
+    <Content Include="App_Data\metadata\shape-chart\axis-labels.xml" />
+    <Content Include="App_Data\metadata\shape-chart\axis-titles.xml" />
+    <Content Include="App_Data\metadata\shape-chart\binding-shapefile-multi.xml" />
+    <Content Include="App_Data\metadata\shape-chart\binding-shapefile-single.xml" />
+    <Content Include="App_Data\metadata\shape-chart\component.xml" />
+    <Content Include="App_Data\metadata\shape-chart\chart-types.xml" />
+    <Content Include="App_Data\metadata\shape-chart\using-legend.xml" />
+    <Content Include="App_Data\metadata\shape-chart\binding-break-even-data.xml" />
+    <Content Include="App_Data\metadata\shape-chart\chart-type-polygon.xml" />
+    <Content Include="App_Data\metadata\shape-chart\chart-type-polyline.xml" />
     <Content Include="App_Data\metadata\sparkline\api-and-events.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -1363,13 +1375,11 @@
     <Content Include="HtmlSamples\data-chart\category-tooltip-layer.html" />
     <Content Include="HtmlSamples\data-chart\axis-intervals.html" />
     <Content Include="HtmlSamples\data-chart\chart-elements.html" />
-    <Content Include="HtmlSamples\data-chart\chart-fill-gradients.html" />
     <Content Include="HtmlSamples\data-chart\chart-navigation.html" />
     <Content Include="HtmlSamples\data-chart\chart-title.html" />
     <Content Include="HtmlSamples\data-chart\charts-composite-series.html" />
+    <Content Include="HtmlSamples\data-chart\charts-shape-series.html" />
     <Content Include="HtmlSamples\data-chart\crosshair-layer.html" />
-    <Content Include="HtmlSamples\data-chart\custom-series-highlighting.html" />
-    <Content Include="HtmlSamples\data-chart\drop-shadows.html" />
     <Content Include="HtmlSamples\data-chart\editing-with-knockoutJS.html" />
     <Content Include="HtmlSamples\data-chart\export-image.html" />
     <Content Include="HtmlSamples\data-chart\final-value-layer.html" />
@@ -1385,13 +1395,16 @@
     <Content Include="HtmlSamples\data-chart\charts-radial-series.html" />
     <Content Include="HtmlSamples\data-chart\charts-range-series.html" />
     <Content Include="HtmlSamples\data-chart\charts-scatter-series.html" />
+    <Content Include="HtmlSamples\data-chart\series-custom-highlighting.html" />
+    <Content Include="HtmlSamples\data-chart\series-drop-shadows.html" />
+    <Content Include="HtmlSamples\data-chart\series-fill-gradients.html" />
+    <Content Include="HtmlSamples\data-chart\series-highlighting-category.html" />
     <Content Include="HtmlSamples\data-chart\series-highlighting-financial.html" />
-    <Content Include="HtmlSamples\data-chart\series-highlighting.html" />
     <Content Include="HtmlSamples\data-chart\series-tooltips.html" />
     <Content Include="HtmlSamples\data-chart\charts-stacked-series.html" />
     <Content Include="HtmlSamples\data-chart\time-x-axis.html" />
+    <Content Include="HtmlSamples\data-chart\transition-animation-category.html" />
     <Content Include="HtmlSamples\data-chart\transition-animation-financial.html" />
-    <Content Include="HtmlSamples\data-chart\transition-animation.html" />
     <Content Include="HtmlSamples\data-chart\typescript.html" />
     <Content Include="HtmlSamples\data-chart\binding-xml-data.html" />
     <Content Include="HtmlSamples\data-source\html-binding.html" />
@@ -1662,16 +1675,16 @@
     <Content Include="HtmlSamples\scroll\scrolling-multiple-containers.html" />
     <Content Include="HtmlSamples\scroll\styling-dynamic.html" />
     <Content Include="HtmlSamples\scroll\styling-static.html" />
-    <Content Include="HtmlSamples\shape-charts\axis-intervals.html" />
-    <Content Include="HtmlSamples\shape-charts\axis-labels.html" />
-    <Content Include="HtmlSamples\shape-charts\axis-titles.html" />
-    <Content Include="HtmlSamples\shape-charts\binding-shapefile-multi.html" />
-    <Content Include="HtmlSamples\shape-charts\binding-shapefile-single.html" />
-    <Content Include="HtmlSamples\shape-charts\chart-types.html" />
-    <Content Include="HtmlSamples\shape-charts\using-legend.html" />
-    <Content Include="HtmlSamples\shape-charts\binding-break-even-data.html" />
-    <Content Include="HtmlSamples\shape-charts\chart-type-polygon.html" />
-    <Content Include="HtmlSamples\shape-charts\chart-type-polyline.html" />
+    <Content Include="HtmlSamples\shape-chart\axis-intervals.html" />
+    <Content Include="HtmlSamples\shape-chart\axis-labels.html" />
+    <Content Include="HtmlSamples\shape-chart\axis-titles.html" />
+    <Content Include="HtmlSamples\shape-chart\binding-shapefile-multi.html" />
+    <Content Include="HtmlSamples\shape-chart\binding-shapefile-single.html" />
+    <Content Include="HtmlSamples\shape-chart\chart-types.html" />
+    <Content Include="HtmlSamples\shape-chart\using-legend.html" />
+    <Content Include="HtmlSamples\shape-chart\binding-break-even-data.html" />
+    <Content Include="HtmlSamples\shape-chart\chart-type-polygon.html" />
+    <Content Include="HtmlSamples\shape-chart\chart-type-polyline.html" />
     <Content Include="HtmlSamples\sparkline\api-and-events.html" />
     <Content Include="HtmlSamples\sparkline\bind-json.html" />
     <Content Include="HtmlSamples\sparkline\bind-to-remote-data.html" />

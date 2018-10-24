@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Crosshairs Layer</Title>
+    <Description></Description>
+    <ShortDescription>This sample demonstrates using the Crosshairs Layer with the Financial Chart control.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>十字線レイヤー</Title>
+    <Description></Description>
+    <ShortDescription>このサンプルは、Financial Chart コントロールで Crosshairs Layer を使用しています。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>

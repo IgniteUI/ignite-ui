@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Polar Series</Title>
+    <Title>Charts - Polar Series</Title>
     <Description>This sample demonstrates how to use various Polar Series in the chart control.</Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
