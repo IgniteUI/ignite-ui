@@ -59,6 +59,11 @@
       <LocalizedSampleString Key="Data_PopulationUnits" Value="Millions of People" />
       <LocalizedSampleString Key="Chart_subtitle_countries_1995_v_2005" Value="A comparison of population in 1995 and 2005" />
       <LocalizedSampleString Key="Chart_title_countries_pop" Value="Population per Country" />
+      <LocalizedSampleString Key="SampleOptionsHeader" Value="Sample Options" />
+      <LocalizedSampleString Key="WeatherData_ChartTitle" Value="Weather Data" />
+      <LocalizedSampleString Key="WeatherData_ChartSubtitle" Value="(High, Low)" />
+      <LocalizedSampleString Key="WeatherData_XAxisTitle" Value="Day in Study" />
+      <LocalizedSampleString Key="WeatherData_YAxisTitle " Value="Temperature" />
     </SampleStrings>
 		<Description>The</Description>
     <ShortDescription>The</ShortDescription>
@@ -125,6 +130,11 @@
       <LocalizedSampleString Key="Data_PopulationUnits" Value="人口 (百万人単位)" />
       <LocalizedSampleString Key="Chart_subtitle_countries_1995_v_2005" Value="1995 年と 2005 年の人口の比較" />
       <LocalizedSampleString Key="Chart_title_countries_pop" Value="国別人口" />
+      <LocalizedSampleString Key="SampleOptionsHeader" Value="Sample Options" />
+      <LocalizedSampleString Key="WeatherData_ChartTitle" Value="Weather Data" />
+      <LocalizedSampleString Key="WeatherData_ChartSubtitle" Value="(High, Low)" />
+      <LocalizedSampleString Key="WeatherData_XAxisTitle" Value="Day in Study" />
+      <LocalizedSampleString Key="WeatherData_YAxisTitle " Value="Temperature" />
     </SampleStrings>
 		<Description></Description>
 		<PageKeywords>igCategoryChart</PageKeywords>

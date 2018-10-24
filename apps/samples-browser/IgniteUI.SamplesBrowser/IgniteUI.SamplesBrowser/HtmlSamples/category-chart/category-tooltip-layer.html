@@ -1,65 +1,65 @@
 ﻿<!DOCTYPE html>
 <html>
 <head>
-	<meta charset="utf-8" />
-	<title></title>
+    <meta charset="utf-8" />
+    <title></title>
 
-	<!-- Ignite UI Required Combined CSS Files -->
-	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
-	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
 
-	<script src="../../js/modernizr.min.js"></script>
-	<script src="../../js/jquery.min.js"></script>
-	<script src="../../js/jquery-ui.min.js"></script>
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
 
-	<!-- Ignite UI Required Combined JavaScript Files -->
-	<script src="../../igniteui/js/infragistics.core.js"></script>
-	<script src="../../igniteui/js/infragistics.dv.js"></script>
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
 
 </head>
 <body>
 
-	<div id="chart" style="width:95%;height:500px"></div>
+    <div id="chart" style="width:95%;height:500px"></div>
 
-	<script>
+    <script>
 
-		$(function () {
+        $(function () {
 
-			var year = new Date().getFullYear();
+            var year = new Date().getFullYear();
 
-			var data = [
-				{ High: 74, Low: 65, Date: new Date(year, 0, 1) },
-				{ High: 74, Low: 71, Date: new Date(year, 1, 1) },
-				{ High: 76, Low: 73, Date: new Date(year, 2, 1) },
-				{ High: 78, Low: 74, Date: new Date(year, 3, 1) },
-				{ High: 83, Low: 76, Date: new Date(year, 4, 1) },
-				{ High: 87, Low: 82, Date: new Date(year, 5, 1) },
-				{ High: 94, Low: 87, Date: new Date(year, 6, 1) },
-				{ High: 97, Low: 92, Date: new Date(year, 7, 1) },
-				{ High: 93, Low: 88, Date: new Date(year, 8, 1) },
-				{ High: 86, Low: 83, Date: new Date(year, 9, 1) },
-				{ High: 81, Low: 78, Date: new Date(year, 10, 1) },
-				{ High: 79, Low: 71, Date: new Date(year, 11, 1) }
-			];
+            var data = [
+                { High: 74, Low: 65, Date: new Date(year, 0, 1) },
+                { High: 74, Low: 71, Date: new Date(year, 1, 1) },
+                { High: 76, Low: 73, Date: new Date(year, 2, 1) },
+                { High: 78, Low: 74, Date: new Date(year, 3, 1) },
+                { High: 83, Low: 76, Date: new Date(year, 4, 1) },
+                { High: 87, Low: 82, Date: new Date(year, 5, 1) },
+                { High: 94, Low: 87, Date: new Date(year, 6, 1) },
+                { High: 97, Low: 92, Date: new Date(year, 7, 1) },
+                { High: 93, Low: 88, Date: new Date(year, 8, 1) },
+                { High: 86, Low: 83, Date: new Date(year, 9, 1) },
+                { High: 81, Low: 78, Date: new Date(year, 10, 1) },
+                { High: 79, Low: 71, Date: new Date(year, 11, 1) }
+            ];
 
             $("#chart").igCategoryChart({
-				dataSource: data,
-				chartType: "column",
-				title: "$$(AxisIntervals_ChartTitle)",
-                subtitle: "$$(AxisIntervals_ChartSubtitle)",
-                xAxisTitle: "$$(AxisIntervals_XAxisTitle)",
-                yAxisTitle: "$$(AxisIntervals_YAxisTitle)",
-				xAxisFormatLabel: formatDateLabel,
+                dataSource: data,
+                chartType: "column",
+                title: "$$(WeatherData_ChartTitle)",
+                subtitle: "$$(WeatherData_ChartSubtitle)",
+                xAxisTitle: "$$(WeatherData_XAxisTitle)",
+                yAxisTitle: "$$(WeatherData_YAxisTitle)",
+                xAxisFormatLabel: formatDateLabel,
 
-				toolTipType: "category"
+                toolTipType: "category"
             });
 
-			function formatDateLabel(item) {
-				return item.Date.toLocaleDateString();
-			}
+            function formatDateLabel(item) {
+                return item.Date.toLocaleDateString();
+            }
 
         });
-	</script>
+    </script>
 
 </body>
 </html>
