@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Component>
+  <TOC> 
+    <Sample>scale-settings</Sample>
+    <Sample>range-settings</Sample>
+    <Sample>mvc-initialization</Sample>
+    <Sample>grid-integration</Sample>
+    <Sample>animated-transitions</Sample>
+    <Sample>gauge-orientation</Sample>
+    <Sample>needle-dragging</Sample>
+    <Sample>needle-settings</Sample>    
+    <Sample>typescript</Sample>
+  </TOC>
   <LocalizedContent Language="en">
     <Name>Linear Gauge</Name>
     <Description></Description>
@@ -123,16 +134,4 @@
   <ForumNumber>813</ForumNumber>
   <IconImage>jquery-bullet-graph.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
-  <TOC>
-    <Sample>basic-configuration</Sample>
-    <Sample>scale-settings</Sample>
-    <Sample>range-settings</Sample>
-    <Sample>mvc-initialization</Sample>
-    <Sample>grid-integration</Sample>
-    <Sample>animated-transitions</Sample>
-    <Sample>needle-settings</Sample>    
-    <Sample>vertical-horizontal-orientation</Sample>
-    <Sample>needle-dragging</Sample>
-    <Sample>typescript</Sample>
-  </TOC>
 </Component>

@@ -809,7 +809,7 @@
     <Content Include="App_Data\metadata\linear-gauge\range-settings.xml" />
     <Content Include="App_Data\metadata\linear-gauge\scale-settings.xml" />
     <Content Include="App_Data\metadata\linear-gauge\typescript.xml" />
-    <Content Include="App_Data\metadata\linear-gauge\vertical-horizontal-orientation.xml" />
+    <Content Include="App_Data\metadata\linear-gauge\gauge-orientation.xml" />
     <Content Include="App_Data\metadata\loader\aspnet-mvc-helper.xml">
       <SubType>Designer</SubType>
     </Content>
@@ -1583,14 +1583,13 @@
     <Content Include="HtmlSamples\layout-manager\typescript.html" />
     <Content Include="HtmlSamples\layout-manager\vertical-layout.html" />
     <Content Include="HtmlSamples\linear-gauge\animated-transitions.html" />
-    <Content Include="HtmlSamples\linear-gauge\basic-configuration.html" />
     <Content Include="HtmlSamples\linear-gauge\grid-integration.html" />
     <Content Include="HtmlSamples\linear-gauge\needle-dragging.html" />
     <Content Include="HtmlSamples\linear-gauge\needle-settings.html" />
     <Content Include="HtmlSamples\linear-gauge\range-settings.html" />
     <Content Include="HtmlSamples\linear-gauge\scale-settings.html" />
     <Content Include="HtmlSamples\linear-gauge\typescript.html" />
-    <Content Include="HtmlSamples\linear-gauge\vertical-horizontal-orientation.html" />
+    <Content Include="HtmlSamples\linear-gauge\gauge-orientation.html" />
     <Content Include="HtmlSamples\loader\basic-usage.html" />
     <Content Include="HtmlSamples\loader\categorychart-systemjs.html" />
     <Content Include="HtmlSamples\loader\categorychart-systemjs.js" />
