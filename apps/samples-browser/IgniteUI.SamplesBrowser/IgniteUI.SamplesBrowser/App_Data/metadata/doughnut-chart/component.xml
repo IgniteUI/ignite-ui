@@ -55,9 +55,6 @@
     <Description>
       Express your data with multiple series using this rich Doughnut Chart. Similar to a Pie Chart, the Doughnut Chart is used to show categorical statistics expressed in percentages. Yet with its hollow center, it's best for displaying multiple series using concentric rings where each ring represents a data series. Bind easily to data, configure the inner radius, display exploded slices, customize themes, and more with this well-rounded control.
     </Description>
-    <ShortDescription>
-      Express your data with multiple series using this rich Doughnut Chart. Similar to a Pie Chart, the Doughnut Chart is used to show categorical statistics expressed in percentages. Yet with its hollow center, it's best for displaying multiple series using concentric rings where each ring represents a data series. Bind easily to data, configure the inner radius, display exploded slices, customize themes, and more with this well-rounded control.
-    </ShortDescription>
     <PageKeywords>igDoughnutChart</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -115,9 +112,6 @@
     <Description>
       このドーナツ型チャートは、データを複数のシリーズに表示できます。円チャートのように、ドーナツ型チャートはカテゴリ データをパーセンテージとして表示します。センターが中空の場合、各リングがデータ シリーズを表す同心リングを使用して複数のシリーズを表示するために使用されています。データにバインドして内部の半径を構成します。次に、展開されたスライスを表示してテーマをカスタマイズできます。
     </Description>
-    <ShortDescription>
-      このドーナツ型チャートは、データを複数のシリーズに表示できます。円チャートのように、ドーナツ型チャートはカテゴリ データをパーセンテージとして表示します。センターが中空の場合、各リングがデータ シリーズを表す同心リングを使用して複数のシリーズを表示するために使用されています。データにバインドして内部の半径を構成します。次に、展開されたスライスを表示してテーマをカスタマイズできます。
-    </ShortDescription>
     <PageKeywords>igDoughnutChart</PageKeywords>
   </LocalizedContent>
   <ClientApiUrl>ui.igdoughnutchart</ClientApiUrl>

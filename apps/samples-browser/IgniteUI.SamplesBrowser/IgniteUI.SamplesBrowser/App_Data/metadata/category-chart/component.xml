@@ -65,8 +65,8 @@
       <LocalizedSampleString Key="WeatherData_XAxisTitle" Value="Day in Study" />
       <LocalizedSampleString Key="WeatherData_YAxisTitle" Value="Temperature" />
     </SampleStrings>
-		<Description>The</Description>
-    <ShortDescription>The</ShortDescription>
+		<Description></Description>
+    <ShortDescription></ShortDescription>
 		<PageKeywords>igCategoryChart</PageKeywords>
 		<SampleGroups>
 			<SampleGroup ID="1">Data Visualization</SampleGroup>
