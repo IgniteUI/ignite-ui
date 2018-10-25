@@ -2,7 +2,7 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Using ASP.NET MVC</Title>
-    <Description>This is a basic example showing the pie chart created with the ASP.NET MVC helper.</Description>
+    <ShortDescription>This is a basic example showing the pie chart created with the ASP.NET MVC helper.</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="Overview" TopicName="igpiechart-overview" />
       <HelpTopic Title="MVC Helper API" TopicName="igpiechart-api-links" />
@@ -10,7 +10,7 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>Using ASP.NET MVC</Title>
-    <Description>このサンプルは、ASP.NET MVC ヘルパーによって作成された円チャートを表示します。</Description>
+    <ShortDescription>このサンプルは、ASP.NET MVC ヘルパーによって作成された円チャートを表示します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="概要" TopicName="igpiechart-overview" />
       <HelpTopic Title="MVC ヘルパー API" TopicName="igpiechart-api-links" />

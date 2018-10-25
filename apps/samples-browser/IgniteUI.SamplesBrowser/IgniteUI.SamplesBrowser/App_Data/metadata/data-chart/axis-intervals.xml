@@ -2,14 +2,14 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Axis Intervals</Title>
-    <Description>This sample demonstrates the use of Major and Minor Axis Intervals on numeric and category axes of the chart control.</Description>
+    <ShortDescription>This sample demonstrates the use of Major and Minor Axis Intervals on numeric and category axes of the chart control.</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>軸間隔</Title>
-    <Description>このサンプルは、チャート コントロールの数値とカテゴリ軸の主軸および副軸で間隔を設定する方法を紹介します。</Description>
+    <ShortDescription>このサンプルは、チャート コントロールの数値とカテゴリ軸の主軸および副軸で間隔を設定する方法を紹介します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ (igDataChart)" TopicName="igdatachart-series-types" />
     </HelpTopics>

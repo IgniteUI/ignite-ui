@@ -2,12 +2,10 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Binding to Multiple Sets</Title>
-    <Description></Description>
     <ShortDescription>This sample demonstrates binding the Financial Chart control to a datasource with multiple data sets.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>複数のデータ セットへのバインド</Title>
-    <Description></Description>
     <ShortDescription>このサンプルは、ファイナンシャル チャート コントロールを複数のデータ セットを含むデータ ソースにバインドする方法を紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>

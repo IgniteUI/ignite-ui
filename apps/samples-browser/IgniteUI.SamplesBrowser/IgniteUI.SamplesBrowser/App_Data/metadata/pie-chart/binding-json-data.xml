@@ -2,7 +2,7 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>JSON Binding</Title>
-    <Description>This is a basic example of the pie chart bound to JSON data.</Description>
+    <ShortDescription>This is a basic example of the pie chart bound to JSON data.</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="Overview" TopicName="igpiechart-overview" />
       <HelpTopic Title="Adding Pie Chart" TopicName="igpiechart-adding" />
@@ -11,7 +11,7 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>JSON のバインド</Title>
-    <Description>このサンプルは、JSON データにバインドされた円チャートを表示します。</Description>
+    <ShortDescription>このサンプルは、JSON データにバインドされた円チャートを表示します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="概要" TopicName="igpiechart-overview" />
       <HelpTopic Title="円チャートの追加" TopicName="igpiechart-adding" />
