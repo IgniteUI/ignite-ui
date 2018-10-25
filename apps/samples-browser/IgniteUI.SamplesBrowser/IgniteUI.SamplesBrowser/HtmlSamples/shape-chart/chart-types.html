@@ -38,14 +38,14 @@
 
     <script> 
         var scatterData = [
-            { "X": 30, "Y": 20, "R": 10, "Value": 10 },
-            { "X": 30, "Y": 80, "R": 30, "Value": 10 },
-            { "X": 70, "Y": 80, "R": 30, "Value": 90 },
-            { "X": 70, "Y": 20, "R": 10, "Value": 90 }
+            { "X": 20, "Y": 20, "R": 10, "Value": 10 },
+            { "X": 20, "Y": 80, "R": 30, "Value": 10 },
+            { "X": 80, "Y": 80, "R": 30, "Value": 90 },
+            { "X": 80, "Y": 20, "R": 10, "Value": 90 }
         ];  
-        var shapeData = [ [GetRectShapes(30, 20)] ];
+        var shapeData = [ [GetRectShapes(20, 20)] ];
 
-        var highDensityData = GetDensityData(30, 20);
+        var highDensityData = GetDensityData(20, 20);
 
         $(function () {
             // CODE SNIPPET
@@ -120,15 +120,15 @@
             y = y || 0;
             var shapes = [
                 { "value": 5, "radius": 5, "x": x + 10, "y": y + 10, "points": [GetRectPoints(x, y)] },
-                { "value": 50, "radius": 50, "x": x + 40, "y": y + 10, "points": [GetRectPoints(x, y + 40)] }];
+                { "value": 50, "radius": 50, "x": x + 60, "y": y + 10, "points": [GetRectPoints(x, y + 40)] }];
             return shapes;
         }
 
         function GetRectPoints(x, y) {
             return [
                 { "x": x, "y": y },
-                { "x": x + 40, "y": y },
-                { "x": x + 40, "y": y + 20 },
+                { "x": x + 60, "y": y },
+                { "x": x + 60, "y": y + 20 },
                 { "x": x, "y": y + 20 },
                 { "x": x, "y": y }];
         }
@@ -140,9 +140,9 @@
 
             var points = [
                 { "x": x, "y": y , },
-                { "x": x + 40, "y": y, },
+                { "x": x + 60, "y": y, },
                 { "x": x, "y": y + 60, },
-                { "x": x + 40, "y": y + 60 }];
+                { "x": x + 60, "y": y + 60 }];
 
             var range1 = 5;
             var range2 = 2.5;
