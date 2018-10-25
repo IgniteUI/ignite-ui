@@ -3,7 +3,6 @@
   <LocalizedContent Language="en">
     <Title>Binding JSON Data</Title>
     <ShortDescription>This is a basic example of the data chart bound to JSON data.</ShortDescription>
-    <ShortDescription>This is a basic example of the data chart bound to JSON data.</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
       <HelpTopic Title="Binding igDataChart to Data" TopicName="igdatachart-databinding" />
@@ -11,7 +10,6 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>JSON のバインド</Title>
-    <ShortDescription>このサンプルは、データ チャートを JSON データにバインドする方法を紹介します。</ShortDescription>
     <ShortDescription>このサンプルは、データ チャートを JSON データにバインドする方法を紹介します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />

@@ -2,7 +2,7 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Binding XML Data</Title>
-    <ShortDescription></ShortDescription>
+    <ShortDescription>This is a basic example of the data chart bound to XML data.</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
       <HelpTopic Title="Binding igDataChart to Data" TopicName="igdatachart-databinding" />
@@ -10,7 +10,7 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>XML のバインド</Title>
-    <ShortDescription></ShortDescription>
+    <ShortDescription>This is a basic example of the data chart bound to XML data.</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
       <HelpTopic Title="データ バインド (igDataChart)" TopicName="igdatachart-databinding" />

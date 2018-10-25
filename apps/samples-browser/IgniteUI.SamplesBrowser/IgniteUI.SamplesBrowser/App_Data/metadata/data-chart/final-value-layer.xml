@@ -2,12 +2,10 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Final Value Layer</Title>
-    <ShortDescription></ShortDescription>
     <ShortDescription>This sample demonstrates using the Final Value Layer with the Data Chart control.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>最終値レイヤー</Title>
-    <ShortDescription></ShortDescription>
     <ShortDescription>このサンプルは、Data Chart コントロールで Final Value Layer を使用しています。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
