@@ -2,12 +2,10 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Volume Types</Title>
-    <Description></Description>
     <ShortDescription>This sample demonstrates the different Volume Types of the Financial Chart.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>ボリューム タイプ</Title>
-    <Description></Description>
     <ShortDescription>このサンプルはファイナンシャル チャートの様々なボリューム タイプを紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>

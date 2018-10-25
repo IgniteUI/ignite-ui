@@ -20,7 +20,7 @@
 <body>
     
     <style type="text/css">
-        #chart2 {
+        #chart {
             position: relative;
             float: left;
             margin-right: 10px;
@@ -29,7 +29,7 @@
         
     </style>
 
-    <div id="chart2"></div>
+    <div id="chart"></div>
 
     <script>
 
@@ -64,10 +64,10 @@
                 schema: xmlSchema 
             });
 
-            $("#chart2").igPieChart({
+            $("#chart").igPieChart({
                 width: "435px",
                 height: "435px",
-                dataSource: ds, //$.ig.DataSource defined above
+                dataSource: ds,  
                 valueMemberPath: "Population",
                 labelMemberPath: "Name",
                 labelsPosition: "bestFit"

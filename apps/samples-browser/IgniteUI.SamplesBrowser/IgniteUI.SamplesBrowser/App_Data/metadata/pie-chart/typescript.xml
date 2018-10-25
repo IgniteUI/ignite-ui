@@ -1,16 +1,16 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>TypeScript</Title>
-    <Description>
+    <Title>Using TypeScript</Title>
+    <ShortDescription>
       This sample demonstrates the use of TypeScript for creating Pie Chart control with a legend and different options for the layout.
-    </Description>
+    </ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>TypeScript との連携</Title>
-    <Description>
+    <Title>Using TypeScript との連携</Title>
+    <ShortDescription>
       このサンプルでは、凡例および複数のレイアウト オプションを持つ円チャート コントロールを TypeScript で作成する方法を紹介します。
-    </Description>
+    </ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>

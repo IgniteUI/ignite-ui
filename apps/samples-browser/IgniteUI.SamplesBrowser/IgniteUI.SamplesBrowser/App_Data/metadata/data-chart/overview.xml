@@ -2,7 +2,7 @@
 <Sample>
   <RedirectToSample CopyTargetTitleAndDescription="none">data-chart/charts-category-series</RedirectToSample>
   <LocalizedContent Language="en">
-    <Description>
+    <ShortDescription>
       <![CDATA[
       The igDataChart is an HTML5 chart control built with performance in mind. It can 
        <a href="~/data-chart/binding-high-volume-data">render very large data sets</a> and includes 
@@ -12,39 +12,24 @@
        <a href="~/data-chart/series-highlighting-category">highlighting</a>, and        
        <a href="~/data-chart/transition-animation-category">animation</a> functionality. 
        The igDataChart renders over 50 chart types including the following:
-      <ul>
-        <li><a href="~/data-chart/charts-bar-series">Category Bar Series</a></li>
-        <li><a href="~/data-chart/charts-bar-series">Category Column Series</a></li>    
-        <li><a href="~/data-chart/charts-category-series">Category Line Series</a></li>
-        <li><a href="~/data-chart/charts-category-series">Category Area Series</a></li>
-        <li><a href="~/data-chart/charts-category-series">Category Spline Series</a></li>
-        <li><a href="~/data-chart/charts-category-series">Category Waterfall Series</a></li>
-        <li><a href="~/data-chart/charts-category-series">Category Point Series</a></li>
-        <li><a href="~/data-chart/charts-scatter-series">Scatter Bubble Series</a></li>           
-        <li><a href="~/data-chart/charts-scatter-series">Scatter Line Series</a></li>   
-        <li><a href="~/data-chart/charts-shape-series">Shape Polygon Series</a></li>   
-        <li><a href="~/data-chart/charts-shape-series">Shape Polyline Series</a></li>   
-        <li><a href="~/data-chart/charts-stacked-series">Stacked Spline Series</a></li> 
-        <li><a href="~/data-chart/charts-stacked-series">Stacked Bar Series</a></li>
-        <li><a href="~/data-chart/charts-stacked-series">Stacked Column Series</a></li>  
-        <li><a href="~/data-chart/charts-stacked-series">Stacked 100% Series</a></li>       
-        <li><a href="~/data-chart/charts-financial-series">Financial Candlestick Series</a></li>
-        <li><a href="~/data-chart/charts-financial-series">Financial OHLC Series</a></li>  
+      <ul>     
+        <li><a href="~/data-chart/charts-bar-series">Bar Series</a></li>
+        <li><a href="~/data-chart/charts-category-series">Category Series</a></li>
+        <li><a href="~/data-chart/charts-scatter-series">Scatter Series</a></li>           
+        <li><a href="~/data-chart/charts-shape-series">Shape Series</a></li>   
+        <li><a href="~/data-chart/charts-stacked-series">Stacked Series</a></li> 
+        <li><a href="~/data-chart/charts-financial-series">Financial Series</a></li>
         <li><a href="~/data-chart/charts-financial-indicators">Financial Indicators</a></li>  
-        <li><a href="~/data-chart/charts-polar-series">Polar Scatter Series</a></li>
-        <li><a href="~/data-chart/charts-polar-series">Polar Line Series</a></li>
-        <li><a href="~/data-chart/charts-polar-series">Polar Spline Series</a></li>        
-        <li><a href="~/data-chart/charts-radial-series">Radial Line Series</a></li>
-        <li><a href="~/data-chart/charts-radial-series">Radial Column Series</a></li>
-        <li><a href="~/data-chart/charts-radial-series">Radial Pie Series</a></li>             
-        <li><a href="~/data-chart/charts-range-series">Range Column Series</a></li>    
+        <li><a href="~/data-chart/charts-polar-series">Polar Series</a></li>       
+        <li><a href="~/data-chart/charts-radial-series">Radial Series</a></li>          
+        <li><a href="~/data-chart/charts-range-series">Range Series</a></li>    
       </ul>
-      And many more features listed in the menu!
+      And many more features listed in the menu! 
     ]]>
-    </Description>
+    </ShortDescription> 
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Description>
+    <ShortDescription>
       <![CDATA[
       igDataChart は HTML5 チャート コントロールです。
       <a href="~/data-chart/binding-high-volume-data">大きいデータ セットを描画</a>し、
@@ -55,34 +40,19 @@
       <a href="~/data-chart/transition-animation">アニメーション</a>などの機能を提供します。 
       igDataChart は 50 以上のチャート タイプを描画します:
       <ul>
-        <li><a href="~/data-chart/charts-bar-series">Category Bar Series</a></li>
-        <li><a href="~/data-chart/charts-bar-series">Category Column Series</a></li>    
-        <li><a href="~/data-chart/charts-category-series">Category Line Series</a></li>
-        <li><a href="~/data-chart/charts-category-series">Category Area Series</a></li>
-        <li><a href="~/data-chart/charts-category-series">Category Spline Series</a></li>
-        <li><a href="~/data-chart/charts-category-series">Category Waterfall Series</a></li>
-        <li><a href="~/data-chart/charts-category-series">Category Point Series</a></li>
-        <li><a href="~/data-chart/charts-scatter-series">Scatter Bubble Series</a></li>           
-        <li><a href="~/data-chart/charts-scatter-series">Scatter Line Series</a></li>   
-        <li><a href="~/data-chart/charts-shape-series">Shape Polygon Series</a></li>   
-        <li><a href="~/data-chart/charts-shape-series">Shape Polyline Series</a></li>   
-        <li><a href="~/data-chart/charts-stacked-series">Stacked Spline Series</a></li> 
-        <li><a href="~/data-chart/charts-stacked-series">Stacked Bar Series</a></li>
-        <li><a href="~/data-chart/charts-stacked-series">Stacked Column Series</a></li>  
-        <li><a href="~/data-chart/charts-stacked-series">Stacked 100% Series</a></li>       
-        <li><a href="~/data-chart/charts-financial-series">Financial Candlestick Series</a></li>
-        <li><a href="~/data-chart/charts-financial-series">Financial OHLC Series</a></li>  
+        <li><a href="~/data-chart/charts-bar-series">Bar Series</a></li>
+        <li><a href="~/data-chart/charts-category-series">Category Series</a></li>
+        <li><a href="~/data-chart/charts-scatter-series">Scatter Series</a></li>           
+        <li><a href="~/data-chart/charts-shape-series">Shape Series</a></li>   
+        <li><a href="~/data-chart/charts-stacked-series">Stacked Series</a></li> 
+        <li><a href="~/data-chart/charts-financial-series">Financial Series</a></li>
         <li><a href="~/data-chart/charts-financial-indicators">Financial Indicators</a></li>  
-        <li><a href="~/data-chart/charts-polar-series">Polar Scatter Series</a></li>
-        <li><a href="~/data-chart/charts-polar-series">Polar Line Series</a></li>
-        <li><a href="~/data-chart/charts-polar-series">Polar Spline Series</a></li>        
-        <li><a href="~/data-chart/charts-radial-series">Radial Line Series</a></li>
-        <li><a href="~/data-chart/charts-radial-series">Radial Column Series</a></li>
-        <li><a href="~/data-chart/charts-radial-series">Radial Pie Series</a></li>             
-        <li><a href="~/data-chart/charts-range-series">Range Column Series</a></li>    
+        <li><a href="~/data-chart/charts-polar-series">Polar Series</a></li>       
+        <li><a href="~/data-chart/charts-radial-series">Radial Series</a></li>          
+        <li><a href="~/data-chart/charts-range-series">Range Series</a></li>    
       </ul>
       すべてのサンプルを表示するには、メニューを参照してください。
     ]]>
-    </Description>
+    </ShortDescription>
   </LocalizedContent>
 </Sample>

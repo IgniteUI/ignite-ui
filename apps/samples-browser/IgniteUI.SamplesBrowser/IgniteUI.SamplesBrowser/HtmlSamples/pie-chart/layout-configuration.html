@@ -20,7 +20,7 @@
 <body>
 
     <style type="text/css">
-        #chart1 {
+        #chart {
             display:inline-block;
             position: relative;
             float: left;
@@ -43,7 +43,7 @@
     </style>
 
     <!-- Widget target elements -->    
-    <div id="chart1"></div>
+    <div id="chart"></div>
     <div id="legend"></div>
 
     <table class="options">
@@ -107,7 +107,7 @@
                 { "Budget": 60, "Label": "$$(IT)" }, { "Budget": 40, "Label": "$$(Marketing)" },
                 { "Budget": 60, "Label": "$$(Development)" }, { "Budget": 20, "Label": "$$(Support)" }];
 
-            $('#chart1').igPieChart({
+            $('#chart').igPieChart({
                 dataSource: data,
                 width: '430px',
                 height: '430px',
@@ -123,7 +123,7 @@
 
             $("#angle").slider({
                 slide: function (event, ui) {
-                    $("#chart1").igPieChart("option", "startAngle", ui.value);
+                    $("#chart").igPieChart("option", "startAngle", ui.value);
                 },
                 min: 0,
                 max: 360
@@ -131,7 +131,7 @@
 
             $("#radius").slider({
                 slide: function (event, ui) {
-                    $("#chart1").igPieChart("option", "radiusFactor", ui.value / 1000.0);
+                    $("#chart").igPieChart("option", "radiusFactor", ui.value / 1000.0);
                 },
                 min: 0,
                 max: 1000,
@@ -140,7 +140,7 @@
 
             $("#labelExtent").slider({
                 slide: function (event, ui) {
-                    $("#chart1").igPieChart("option", "labelExtent", ui.value);
+                    $("#chart").igPieChart("option", "labelExtent", ui.value);
                 },
                 min: 0,
                 max: 50,
@@ -149,7 +149,7 @@
             
             $("#explodedRadius").slider({
                 slide: function (event, ui) {
-                    $("#chart1").igPieChart("option", "explodedRadius", ui.value / 100);
+                    $("#chart").igPieChart("option", "explodedRadius", ui.value / 100);
                 },
                 min: 0,
                 max: 100,
@@ -161,7 +161,7 @@
                 mode: "dropdown",
                 selectionChanged: function (evt, ui) {
                     if ($.isArray(ui.items) && ui.items[0] != undefined) {
-                        $("#chart1").igPieChart("option", "labelsPosition", ui.items[0].data.value);
+                        $("#chart").igPieChart("option", "labelsPosition", ui.items[0].data.value);
 
                         $("#labelExtent").slider("option", "disabled", ui.items[0].data.value != "outsideEnd");
                         $("#leaderLine").igCombo("option", "disabled", ui.items[0].data.value != "outsideEnd" ? true : false);
@@ -174,7 +174,7 @@
                 mode: "dropdown",
                 selectionChanged: function (evt, ui) {
                     if ($.isArray(ui.items) && ui.items[0] != undefined) {
-                        $("#chart1").igPieChart("option", "leaderLineType", ui.items[0].data.value);
+                        $("#chart").igPieChart("option", "leaderLineType", ui.items[0].data.value);
                     }
                 }
             });

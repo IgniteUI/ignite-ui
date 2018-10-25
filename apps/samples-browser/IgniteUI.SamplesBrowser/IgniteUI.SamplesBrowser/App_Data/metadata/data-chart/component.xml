@@ -668,6 +668,7 @@
   <IsFeatureComponent>True</IsFeatureComponent>
   <Status>Updated</Status>
   <TOC>
+    <Sample>overview</Sample>
     <Sample>binding-real-time-data</Sample>
     <Sample>binding-high-volume-data</Sample>
     <Sample>binding-with-knockoutJS</Sample>    

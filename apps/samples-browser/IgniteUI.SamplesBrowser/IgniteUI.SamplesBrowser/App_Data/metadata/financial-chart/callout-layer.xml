@@ -2,12 +2,10 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Callouts Layer</Title>
-    <Description></Description>
     <ShortDescription>This sample demonstrates using the Callouts Layer with the Financial Chart control.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>コールアウト レイヤー</Title>
-    <Description></Description>
     <ShortDescription>このサンプルは、Financial Chart コントロールで Callouts Layer を使用しています。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>

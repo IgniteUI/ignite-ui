@@ -2,14 +2,14 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Series Drop Shadows</Title>
-    <Description>This sample demonstrates applying a drop-shadow effect to the data series in the Chart control.</Description>
+    <ShortDescription>This sample demonstrates applying a drop-shadow effect to the data series in the Chart control.</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>影付き</Title>
-    <Description>このサンプルでは、チャート コントロールで影付きの結果を適用する方法を紹介します。</Description>
+    <ShortDescription>このサンプルでは、チャート コントロールで影付きの結果を適用する方法を紹介します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
     </HelpTopics>
