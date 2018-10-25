@@ -5,7 +5,7 @@
     <ShortDescription>
       <![CDATA[
       The igBulletGraph is an HTML5, canvas-based bullet graph control. It displays a single primary measure and compares to one or more other measures to create a concise data visualization. 
-      This supports a 
+      The igBulletGraph supports a 
       <a href="~/bullet-graph/scale-labeling-settings">variety of configurations</a> and includes 
       <a href="~/bullet-graph/animated-transitions">animation</a> 
       and tooltip features. See the complete list of samples in the menu.
