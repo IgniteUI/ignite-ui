@@ -21,6 +21,10 @@
     <LocalizedSampleString Key="XFC_Label_ChartType" Value="Use the combo below to change the Financial Chart type." />
     <LocalizedSampleString Key="XFC_Label_VolumeType" Value="Use the combo below to change the Financial Volume type." />
 	  <LocalizedSampleString Key="XFC_CrosshairsLayer" Value="Crosshairs Layer" />
+	  <LocalizedSampleString Key="XFC_Callout_Min" Value="MIN PRICE" />
+	  <LocalizedSampleString Key="XFC_Callout_Max" Value="MAX PRICE" />
+	  <LocalizedSampleString Key="XFC_Callout_Split" Value="SPLIT" />
+	  <LocalizedSampleString Key="XFC_Callout_Div" Value="DIV" />
     </SampleStrings>
     <Description></Description>
     <PageKeywords>igFinancialChart</PageKeywords>

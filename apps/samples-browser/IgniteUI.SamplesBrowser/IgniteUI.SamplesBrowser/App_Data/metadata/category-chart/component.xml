@@ -64,6 +64,12 @@
       <LocalizedSampleString Key="WeatherData_ChartSubtitle" Value="(High, Low)" />
       <LocalizedSampleString Key="WeatherData_XAxisTitle" Value="Day in Study" />
       <LocalizedSampleString Key="WeatherData_YAxisTitle" Value="Temperature" />
+      <LocalizedSampleString Key="WeatherData_Callout_Hot" Value="HOTTEST" />
+      <LocalizedSampleString Key="WeatherData_Callout_Cold" Value="COLDEST" />
+      <LocalizedSampleString Key="WeatherData_Callout_Spring" Value="SPRING" />
+      <LocalizedSampleString Key="WeatherData_Callout_Summer" Value="SUMMER" />
+      <LocalizedSampleString Key="WeatherData_Callout_Fall" Value="FALL" />
+      <LocalizedSampleString Key="WeatherData_Callout_Winter" Value="WiNTER" />
     </SampleStrings>
 		<Description></Description>
     <ShortDescription></ShortDescription>
@@ -135,6 +141,12 @@
       <LocalizedSampleString Key="WeatherData_ChartSubtitle" Value="(High, Low)" />
       <LocalizedSampleString Key="WeatherData_XAxisTitle" Value="Day in Study" />
       <LocalizedSampleString Key="WeatherData_YAxisTitle" Value="Temperature" />
+      <LocalizedSampleString Key="WeatherData_Callout_Hot" Value="HOTTEST" />
+      <LocalizedSampleString Key="WeatherData_Callout_Cold" Value="COLDEST" />
+      <LocalizedSampleString Key="WeatherData_Callout_Spring" Value="SPRING" />
+      <LocalizedSampleString Key="WeatherData_Callout_Summer" Value="SUMMER" />
+      <LocalizedSampleString Key="WeatherData_Callout_Fall" Value="FALL" />
+      <LocalizedSampleString Key="WeatherData_Callout_Winter" Value="WiNTER" />
     </SampleStrings>
 		<Description></Description>
 		<PageKeywords>igCategoryChart</PageKeywords>
