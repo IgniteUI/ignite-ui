@@ -12,6 +12,7 @@
       See the complete list of samples in the menu.
     ]]>
     </ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <ShortDescription>
@@ -24,5 +25,6 @@
       サンプルをすべて表示するには、メニューを参照してください。
     ]]>
     </ShortDescription>
+    <Description></Description>
 	</LocalizedContent>
 </Sample>

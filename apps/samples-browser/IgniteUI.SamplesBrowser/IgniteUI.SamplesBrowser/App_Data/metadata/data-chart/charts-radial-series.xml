@@ -3,6 +3,7 @@
   <LocalizedContent Language="en">
     <Title>Charts - Radial Series</Title>
     <ShortDescription>This sample shows Radial Series of the igDataChart control.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
     </HelpTopics>
@@ -10,6 +11,7 @@
   <LocalizedContent Language="ja">
     <Title>ラジアル シリーズ</Title>
     <ShortDescription>このサンプルでは、igDataChart コントロールのラジアル シリーズを紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
     </HelpTopics>

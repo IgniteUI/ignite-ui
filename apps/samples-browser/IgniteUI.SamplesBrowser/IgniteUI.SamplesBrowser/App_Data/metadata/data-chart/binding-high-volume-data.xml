@@ -5,6 +5,7 @@
     <ShortDescription>
       This sample demonstrates how to efficiently bind a large number of data points to the igDataChart control.
     </ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Binding igDataChart to Data" TopicName="igdatachart-databinding" />
     </HelpTopics>
@@ -14,6 +15,7 @@
     <ShortDescription>
       このサンプルでは、多数のデータポイントを igDataChart コントロールへ効果的にバインドする方法を紹介します。
     </ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="データ バインド (igDataChart)" TopicName="igdatachart-databinding" />
     </HelpTopics>

@@ -3,6 +3,7 @@
   <LocalizedContent Language="en">
     <Title>Charts - Stacked Series</Title>
     <ShortDescription>This sample shows stacked series of the igDataChart control.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
     </HelpTopics>
@@ -10,6 +11,7 @@
   <LocalizedContent Language="ja">
     <Title>積層型シリーズ</Title>
     <ShortDescription>このサンプルでは、igDataChart コントロールの積層型シリーズを紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
     </HelpTopics>

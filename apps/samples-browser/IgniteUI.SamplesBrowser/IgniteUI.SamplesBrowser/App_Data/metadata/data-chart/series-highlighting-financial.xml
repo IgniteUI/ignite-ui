@@ -3,6 +3,7 @@
   <LocalizedContent Language="en">
     <Title>Series Highlighting (Financial)</Title>
     <ShortDescription>This sample demonstrates the series highlighting feature which allows you to highlight the financial series.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Series Highlighting" TopicName="igdatachart-series-highlighting" />
     </HelpTopics>
@@ -10,6 +11,7 @@
   <LocalizedContent Language="ja">
     <Title>系列の強調表示 (財務)</Title>
     <ShortDescription>このサンプルでは、財務系列で系列の強調表示機能を紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="系列の強調表示" TopicName="igdatachart-series-highlighting" />
     </HelpTopics>

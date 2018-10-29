@@ -3,6 +3,7 @@
   <LocalizedContent Language="en">
     <Title>Series Custom Highlighting</Title>
     <ShortDescription>This sample demonstrates how to use the assigningCategoryStyle event to change the highlighting to fade non highlighted columns instead of changing the highlighted column.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Series Highlighting" TopicName="igdatachart-series-highlighting" />
     </HelpTopics>
@@ -10,6 +11,7 @@
   <LocalizedContent Language="ja">
     <Title>カスタム系列の強調表示</Title>
     <ShortDescription>このサンプルでは、assigningCategoryStyle イベントを使用して、強調表示された列を変更する代わりに、強調表示されていない列をフェードするために変更する方法を紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="系列の強調表示の構成 (igDataChart)" TopicName="igdatachart-series-highlighting" />
     </HelpTopics>

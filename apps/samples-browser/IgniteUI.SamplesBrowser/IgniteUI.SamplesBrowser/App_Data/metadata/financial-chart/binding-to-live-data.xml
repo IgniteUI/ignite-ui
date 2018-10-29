@@ -3,10 +3,12 @@
   <LocalizedContent Language="en">
     <Title>Binding Data Service</Title>
     <ShortDescription>This sample demonstrates binding the Financial Chart control to a data service.</ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>データ サービスへのバインド</Title>
     <ShortDescription>このサンプルは、ファイナンシャル チャート コントロールをデータ サービスにバインドする方法を紹介します。</ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

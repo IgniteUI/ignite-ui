@@ -3,6 +3,7 @@
   <LocalizedContent Language="en">
     <Title>Category Highlight Layer</Title>
     <ShortDescription>This sample demonstrates the Category Highlight Layer that targets a category axis, or all category axes in the igChart control. The sample options pane allows you to edit the properties of the Category Highlight Layer, such as changing the color of the highlight, outline, thickness and more. </ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Category Highlight Layer" TopicName="hoverinteractions-category-highlight-layer" />
     </HelpTopics>
@@ -10,6 +11,7 @@
   <LocalizedContent Language="ja">
     <Title>カテゴリ強調表示レイヤー</Title>
     <ShortDescription>このサンプルは、igChart コントロールで単一/複数のカテゴリ軸をターゲットにしたカテゴリ強調表示レイヤーを紹介します。このサンプル オプション ペインでは、カテゴリ強調表示レイヤーのプロパティを変更できます。強調表示の色、アウトライン、太さなどの変更が可能です。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="カテゴリ強調表示レイヤー" TopicName="hoverinteractions-category-highlight-layer" />
     </HelpTopics>

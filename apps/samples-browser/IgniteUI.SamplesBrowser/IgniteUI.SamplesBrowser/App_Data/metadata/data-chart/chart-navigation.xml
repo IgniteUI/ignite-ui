@@ -7,6 +7,7 @@
     navigation (Arrows, Page Up/Down, Home key), built-in mouse navigation (Shift + mouse drag, mouse scroll, 
     mouse down + mouse drag), and the overview plus detail pane, as well as from code-behind using 
     the control's window position and scale properties.</ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>チャート ナビゲーション</Title>
@@ -14,6 +15,7 @@
       このサンプルでは、jQuery チャートのさまざまなナビゲーション方法を紹介します。
       コントロールのコンテンツを組み込みキーボード ナビゲーション (矢印キー、Page Up/Down、Home キー)、組み込みマウス ナビゲーション (Shift キー + マウス ドラッグ、マウス スクロール、マウス ダウン + マウス ドラッグ)、概要と詳細ペイン、またはコード ビハインドでコントロールのウィンドウ位置およびスケール プロパティによってパンやズームできます。
     </ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>

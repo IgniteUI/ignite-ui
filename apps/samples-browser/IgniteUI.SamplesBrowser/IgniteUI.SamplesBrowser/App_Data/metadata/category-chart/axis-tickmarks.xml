@@ -3,6 +3,7 @@
   <LocalizedContent Language="en">
     <Title>Axis Tickmarks</Title>
 <ShortDescription>This sample demonstrates how to use axis tickmarks and change their appearance in the category chart control.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Axis Tickmarks for igCategoryChart" TopicName="igcategorychart-axis-tickmarks" />
     </HelpTopics>
@@ -10,6 +11,7 @@
   <LocalizedContent Language="ja">
     <Title>軸目盛</Title>
 <ShortDescription>このサンプルでは、カテゴリ チャート コントロールで軸目盛を使用し、外観を変更する方法を紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="軸目盛" TopicName="igcategorychart-axis-tickmarks" />
     </HelpTopics>
