@@ -3,6 +3,7 @@
   <LocalizedContent Language="en">
     <Title>Using ASP.NET MVC</Title>
     <ShortDescription>This is a basic example showing the data chart created with the ASP.NET MVC helper.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Adding igDataChart" TopicName="igdatachart-adding" />
     </HelpTopics>
@@ -10,6 +11,7 @@
   <LocalizedContent Language="ja">
     <Title>Using ASP.NET MVC ヘルパー</Title>
     <ShortDescription>このサンプルは、ASP.NET MVC ヘルパーによって作成されたデータ チャートを表示します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="igDataChart の追加" TopicName="igdatachart-adding" />
     </HelpTopics>

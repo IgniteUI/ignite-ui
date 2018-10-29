@@ -5,12 +5,14 @@
     <ShortDescription>
       This sample demonstrates the use of TypeScript for creating Pie Chart control with a legend and different options for the layout.
     </ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>Using TypeScript との連携</Title>
     <ShortDescription>
       このサンプルでは、凡例および複数のレイアウト オプションを持つ円チャート コントロールを TypeScript で作成する方法を紹介します。
     </ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>

@@ -27,6 +27,7 @@
       And many more features listed in the menu! 
     ]]>
     </ShortDescription> 
+    <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <ShortDescription>
@@ -54,5 +55,6 @@
       すべてのサンプルを表示するには、メニューを参照してください。
     ]]>
     </ShortDescription>
+    <Description></Description>
   </LocalizedContent>
 </Sample>

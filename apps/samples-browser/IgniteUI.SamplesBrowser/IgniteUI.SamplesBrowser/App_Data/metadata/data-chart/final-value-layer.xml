@@ -3,10 +3,12 @@
   <LocalizedContent Language="en">
     <Title>Final Value Layer</Title>
     <ShortDescription>This sample demonstrates using the Final Value Layer with the Data Chart control.</ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>最終値レイヤー</Title>
     <ShortDescription>このサンプルは、Data Chart コントロールで Final Value Layer を使用しています。</ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

@@ -10,6 +10,7 @@
       You can add/remove days and move items along the chart and observe money flow on the market changing accordingly.
     ]]>
     </ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Configuring Knockout Support (igDataChart)" TopicName="igdatachart-knockoutjs-support" />
     </HelpTopics>
@@ -24,6 +25,7 @@
       チャートに日を追加/削除するか、項目を移動し、チャートを更新します。
         ]]>
     </ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Knockout サポートの構成 (igDataChart)" TopicName="igdatachart-knockoutjs-support" />
     </HelpTopics>

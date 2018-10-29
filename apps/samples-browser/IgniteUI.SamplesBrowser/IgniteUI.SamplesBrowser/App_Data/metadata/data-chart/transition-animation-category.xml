@@ -3,6 +3,7 @@
   <LocalizedContent Language="en">
     <Title>Transition Animation (Category)</Title>
     <ShortDescription>This sample demonstrates the animation feature that is displayed at the chart initialization.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Transition Animation" TopicName="igchart-transitions-in-animations" />
     </HelpTopics>
@@ -10,6 +11,7 @@
   <LocalizedContent Language="ja">
     <Title>移行アニメーション (Category)</Title>
     <ShortDescription>このサンプルは、チャートの初期化で再生するアニメーション機能を紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="移行アニメーション" TopicName="igchart-transitions-in-animations" />
     </HelpTopics>

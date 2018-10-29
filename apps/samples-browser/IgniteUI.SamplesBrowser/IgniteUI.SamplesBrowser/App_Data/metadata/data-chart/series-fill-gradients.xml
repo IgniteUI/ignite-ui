@@ -3,6 +3,7 @@
   <LocalizedContent Language="en">
     <Title>Series Fill Gradients</Title>
     <ShortDescription>This sample demonstrates using linear gradient colors in the Chart control.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
     </HelpTopics>
@@ -10,6 +11,7 @@
   <LocalizedContent Language="ja">
     <Title>チャート塗りつぶしのグラデーション</Title>
     <ShortDescription>このサンプルでは、チャート コントロールで線状グラデーション カラーを使用する方法を紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
     </HelpTopics>

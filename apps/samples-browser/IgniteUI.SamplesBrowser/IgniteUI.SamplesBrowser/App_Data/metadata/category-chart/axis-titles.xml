@@ -3,10 +3,12 @@
   <LocalizedContent Language="en">
     <Title>Axis Titles</Title>
 <ShortDescription>This is a basic example showing the category chart axis titles.</ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>軸タイトル</Title>
 <ShortDescription>このサンプルでは、カテゴリ チャートの軸タイトルを紹介します。</ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

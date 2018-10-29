@@ -3,10 +3,12 @@
   <LocalizedContent Language="en">
     <Title>Toolbar</Title>
     <ShortDescription>This sample demonstrates the toolbar for the Financial Chart.</ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>ツールバー</Title>
     <ShortDescription>このサンプルはファイナンシャル チャートのツールバーを紹介します。</ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

@@ -10,6 +10,7 @@
         Also this chart has many more features listed in the menu.
       ]]>
     </ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <ShortDescription>
@@ -20,6 +21,7 @@
         Also this chart has many more features listed in the menu.
       ]]>
     </ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

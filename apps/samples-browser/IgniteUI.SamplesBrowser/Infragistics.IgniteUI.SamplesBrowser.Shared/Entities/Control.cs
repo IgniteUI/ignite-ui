@@ -221,16 +221,17 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
 
         public bool HasOverviewSample()
         {
-            switch (this.PathID) {
-                case "data-chart":
-                case "category-chart":
-                case "doughnut-chart":
-                case "funnel-chart":
-                case "pie-chart":
-                case "financial-chart":
-                case "shapechart":
-                    return false;
-            }
+            // this controls already have overview page in their component.xml files
+            //switch (this.PathID) {
+            //    case "data-chart":
+            //    case "category-chart":
+            //    case "doughnut-chart":
+            //    case "funnel-chart":
+            //    case "pie-chart":
+            //    case "financial-chart":
+            //    case "shapechart":
+            //        return false;
+            //}
             return true;
         }
     }

@@ -3,10 +3,12 @@
   <LocalizedContent Language="en">
     <Title>Polygon</Title>
     <ShortDescription>This sample demonstrates the Polygon Series available in the chart control.</ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>多角形</Title>
     <ShortDescription>このサンプルでは、チャート コントロールの多角形シリーズを紹介します。</ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>

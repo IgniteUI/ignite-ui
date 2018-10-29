@@ -3,6 +3,7 @@
   <LocalizedContent Language="en">
     <Title>Axis Title</Title>
     <ShortDescription>The axis title feature of the igChart control allows you to add contextual information to the x and y axes of the igChart control. The slider allows you to determine the angle rotation of the axis title.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Configuring the Axis Title (igDataChart)" TopicName="igdatachart-axis-title" />
     </HelpTopics>
@@ -10,6 +11,7 @@
   <LocalizedContent Language="ja">
     <Title>軸タイトル</Title>
     <ShortDescription>igChart コントロールの軸タイトル機能は、igChart コントロールの x および y 軸に情報を追加できます。スライダーを使用すると、軸タイトルの回転角度を設定できます。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="軸のタイトルの構成 (igDataChart)" TopicName="igdatachart-axis-title" />
     </HelpTopics>

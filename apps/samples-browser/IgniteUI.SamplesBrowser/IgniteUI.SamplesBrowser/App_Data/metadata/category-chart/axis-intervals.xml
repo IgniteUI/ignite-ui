@@ -3,6 +3,7 @@
   <LocalizedContent Language="en">
     <Title>Axis Lines</Title>
 <ShortDescription>This sample demonstrates how to add and modify the appearance for major and minor grid lines of the category chart.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Axis Intervals for igCategoryChart" TopicName="igcategorychart-axis-intervals" />
     </HelpTopics>
@@ -10,6 +11,7 @@
   <LocalizedContent Language="ja">
     <Title>軸線</Title>
 <ShortDescription>このサンプルでは、カテゴリ チャートの主グリッド線および副グリッド線を追加し、外観を変更する方法を紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="軸間隔" TopicName="igcategorychart-axis-intervals" />
     </HelpTopics>
