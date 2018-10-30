@@ -161,21 +161,22 @@
 	<ClientRuntime>jQueryUI</ClientRuntime>
 	<IsFeatureComponent>True</IsFeatureComponent>
 	<TOC>
-    <Sample>overview</Sample>
-    <Sample>chart-types</Sample> 
+    <!--NOTE the overview page is auto-inserted by SB:
+    <Sample>overview</Sample>-->
     <Sample>axis-intervals</Sample>
     <Sample>axis-labels</Sample>
     <Sample>axis-tickmarks</Sample>
     <Sample>axis-titles</Sample>
     <Sample>databinding</Sample>
-    <Sample>marker-types</Sample>
+    <Sample>chart-types</Sample> 
     <Sample>callout-layer</Sample> 
     <Sample>category-highlight-layer</Sample> 
     <Sample>category-tooltip-layer</Sample> 
     <Sample>crosshairs-layer</Sample> 
     <Sample>final-value-layer</Sample> 
     <Sample>item-hightlight-layer</Sample> 
-    <Sample>item-tooltip-layer</Sample>  
+    <Sample>item-tooltip-layer</Sample> 
+    <Sample>marker-types</Sample> 
     <Sample>titles</Sample>
     <Sample>tooltips</Sample>
  	</TOC>

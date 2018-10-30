@@ -100,7 +100,8 @@
   <IconImage>jquery-pie-chart-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
-    <Sample>overview</Sample>
+    <!--NOTE the overview page is auto-inserted by SB:
+    <Sample>overview</Sample>-->
     <Sample>binding-xml-data</Sample>
     <Sample>binding-json-data</Sample>
     <Sample>layout-configuration</Sample>

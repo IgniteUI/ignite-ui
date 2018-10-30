@@ -71,7 +71,8 @@
   <ClientRuntime>jQueryUI</ClientRuntime>
   <IsFeatureComponent>True</IsFeatureComponent>
   <TOC>
-    <Sample>overview</Sample>
+    <!--NOTE the overview page is auto-inserted by SB:
+    <Sample>overview</Sample>-->
 	  <Sample>axis-settings</Sample>
     <Sample>binding-to-data</Sample>
     <Sample>binding-to-live-data</Sample> 
