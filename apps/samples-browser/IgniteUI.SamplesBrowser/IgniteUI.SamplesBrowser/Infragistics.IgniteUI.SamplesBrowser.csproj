@@ -450,7 +450,7 @@
     <Content Include="App_Data\metadata\data-chart\time-x-axis.xml" />
     <Content Include="App_Data\metadata\data-chart\transition-animation-category.xml" />
     <Content Include="App_Data\metadata\data-chart\transition-animation-financial.xml" />
-    <Content Include="App_Data\metadata\data-chart\using-typescript.xml" />
+    <Content Include="App_Data\metadata\data-chart\typescript.xml" />
     <Content Include="App_Data\metadata\data-chart\binding-xml-data.xml" />
     <Content Include="App_Data\metadata\data-grids\group-overview.xml" />
     <Content Include="App_Data\metadata\data-source\component.xml" />
@@ -1407,7 +1407,7 @@
     <Content Include="HtmlSamples\data-chart\time-x-axis.html" />
     <Content Include="HtmlSamples\data-chart\transition-animation-category.html" />
     <Content Include="HtmlSamples\data-chart\transition-animation-financial.html" />
-    <Content Include="HtmlSamples\data-chart\using-typescript.html" />
+    <Content Include="HtmlSamples\data-chart\typescript.html" />
     <Content Include="HtmlSamples\data-chart\binding-xml-data.html" />
     <Content Include="HtmlSamples\data-source\html-binding.html" />
     <Content Include="HtmlSamples\data-source\json-binding.html" />
