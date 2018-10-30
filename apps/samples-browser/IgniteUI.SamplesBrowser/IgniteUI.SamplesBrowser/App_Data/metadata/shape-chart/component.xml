@@ -105,6 +105,8 @@
   <ClientRuntime>jQueryUI</ClientRuntime>
   <IsFeatureComponent>True</IsFeatureComponent>
   <TOC>     
+    <!--NOTE the overview page is auto-inserted by SB:
+    <Sample>overview</Sample>-->
     <Sample>axis-intervals</Sample>
     <Sample>axis-labels</Sample>
     <Sample>axis-titles</Sample>    

@@ -120,7 +120,8 @@
   <IconImage>jquery-donought-chart.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
-    <Sample>overview</Sample>
+    <!--NOTE the overview page is auto-inserted by SB:
+    <Sample>overview</Sample>-->
     <Sample>bind-json</Sample>
     <Sample>bind-to-collection</Sample>
     <Sample>configure-legend</Sample>
