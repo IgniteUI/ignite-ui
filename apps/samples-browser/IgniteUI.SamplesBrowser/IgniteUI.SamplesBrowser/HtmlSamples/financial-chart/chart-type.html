@@ -23,19 +23,9 @@
     <script src="../../data-files/Data.js" type="text/javascript"></script>
 </head>
 <body>
-    <div style="font-size:17px;">$$(XFC_Label_ChartType)</div>
-    <select id="chartTypePicker"></select>
-    <br /><br />
-    <div id="chart" style="width:98%;height:500px"></div>
+    <div id="chart" style="width:98%;height:400px"></div>
 
     <script>
-        var comboData = [
-            { "ChartType": "bar" },
-            { "ChartType": "line" },
-            { "ChartType": "candle" },
-            { "ChartType": "column" }
-        ];
-
         $(function () {
 
             var data = PriceData.AMZN();
@@ -44,21 +34,6 @@
                 chartType: "candle",
                 zoomSliderType: "candle",
             });
-
-            $("#chartTypePicker").igCombo({
-                dataSource: comboData,
-                mode: "dropdown",
-                valueKey: "ChartType",
-                textKey: "ChartType",
-                dropDownOnFocus: true,
-                initialSelectedItems: [
-                    { index: 2 }
-                ],
-                selectionChanged: function (evt, ui) {
-                    $("#chart").igFinancialChart("option", "chartType", $("#chartTypePicker").igCombo("value"));
-                }
-            });
-
         });
     </script>
 </body>

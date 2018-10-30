@@ -4,26 +4,18 @@
   <LocalizedContent Language="en">
     <ShortDescription>
       <![CDATA[
-        The igFinancialChart is an HTML5 control that is a simplified version of the igDataChart and. This lightweight and highly performant chart can be easily configured to display financial data  using an extremely simple and intuitive API. All you need to do is bind your data (an array of data objects or an array of arrays of data objects) and the chart takes care of everything else. Also this chart has many more features listed in the menu.
+        The igFinancialChart is an HTML5 control that is a simplified version of the igDataChart and. This lightweight and highly performant chart can be easily configured to display financial data using an extremely simple and intuitive API. All you need to do is bind your data (an array of data objects or an array of arrays of data objects) and the chart takes care of everything else. Also, this chart has many more features listed in the menu.
       ]]>
     </ShortDescription>
-    <Description>
-      <![CDATA[     
-       The igFinancialChart renders data using the following chart types:
-    ]]>
-    </Description>
+    <Description> </Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <ShortDescription>
       <![CDATA[
-        The igFinancialChart is an HTML5 control that is a simplified version of the igDataChart and. This lightweight and highly performant chart can be easily configured to display financial data  using an extremely simple and intuitive API. All you need to do is bind your data (an array of data objects or an array of arrays of data objects) and the chart takes care of everything else. Also this chart has many more features listed in the menu.
+        The igFinancialChart is an HTML5 control that is a simplified version of the igDataChart and. This lightweight and highly performant chart can be easily configured to display financial data using an extremely simple and intuitive API. All you need to do is bind your data (an array of data objects or an array of arrays of data objects) and the chart takes care of everything else. Also, this chart has many more features listed in the menu.
       ]]>
     </ShortDescription>
-    <Description>
-      <![CDATA[     
-       The igFinancialChart renders data using the following chart types:
-    ]]>
-    </Description>
+    <Description></Description>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

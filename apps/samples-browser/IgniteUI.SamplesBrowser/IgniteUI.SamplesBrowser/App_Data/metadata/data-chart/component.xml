@@ -718,6 +718,6 @@
     <Sample>transition-animation-financial</Sample>
     <Sample>aspnet-mvc-helper</Sample>
     <Sample>using-angular</Sample>
-    <Sample>using-typescript</Sample>
+    <Sample>typescript</Sample>
   </TOC>
 </Component>
