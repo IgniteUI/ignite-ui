@@ -136,17 +136,17 @@
       <LocalizedSampleString Key="Data_PopulationUnits" Value="人口 (百万人単位)" />
       <LocalizedSampleString Key="Chart_subtitle_countries_1995_v_2005" Value="1995 年と 2005 年の人口の比較" />
       <LocalizedSampleString Key="Chart_title_countries_pop" Value="国別人口" />
-      <LocalizedSampleString Key="SampleOptionsHeader" Value="サンプル オプション" />
-      <LocalizedSampleString Key="WeatherData_ChartTitle" Value="天気のデータ" />
-      <LocalizedSampleString Key="WeatherData_ChartSubtitle" Value="(高, 低)" />
-      <LocalizedSampleString Key="WeatherData_XAxisTitle" Value="日付" />
-      <LocalizedSampleString Key="WeatherData_YAxisTitle" Value="気温" />
-      <LocalizedSampleString Key="WeatherData_Callout_Hot" Value="最高温度" />
-      <LocalizedSampleString Key="WeatherData_Callout_Cold" Value="最低温度" />
-      <LocalizedSampleString Key="WeatherData_Callout_Spring" Value="春" />
-      <LocalizedSampleString Key="WeatherData_Callout_Summer" Value="夏" />
-      <LocalizedSampleString Key="WeatherData_Callout_Fall" Value="秋" />
-      <LocalizedSampleString Key="WeatherData_Callout_Winter" Value="冬" />
+      <LocalizedSampleString Key="SampleOptionsHeader" Value="Sample Options" />
+      <LocalizedSampleString Key="WeatherData_ChartTitle" Value="Weather Data" />
+      <LocalizedSampleString Key="WeatherData_ChartSubtitle" Value="(High, Low)" />
+      <LocalizedSampleString Key="WeatherData_XAxisTitle" Value="Day in Study" />
+      <LocalizedSampleString Key="WeatherData_YAxisTitle" Value="Temperature" />
+      <LocalizedSampleString Key="WeatherData_Callout_Hot" Value="HOTTEST" />
+      <LocalizedSampleString Key="WeatherData_Callout_Cold" Value="COLDEST" />
+      <LocalizedSampleString Key="WeatherData_Callout_Spring" Value="SPRING" />
+      <LocalizedSampleString Key="WeatherData_Callout_Summer" Value="SUMMER" />
+      <LocalizedSampleString Key="WeatherData_Callout_Fall" Value="FALL" />
+      <LocalizedSampleString Key="WeatherData_Callout_Winter" Value="WiNTER" />
     </SampleStrings>
 		<Description></Description>
 		<PageKeywords>igCategoryChart</PageKeywords>

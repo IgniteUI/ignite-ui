@@ -529,10 +529,10 @@
       <LocalizedSampleString Key="Thickness" Value="ブラシの幅" />
       <LocalizedSampleString Key="Opacity" Value="不透明度" />
       <LocalizedSampleString Key="UseInterpolation" Value="補間の使用" />
-      <LocalizedSampleString Key="HighlightType" Value="ハイライト タイプ" />
-      <LocalizedSampleString Key="BandHighlightWidth" Value="バンド ハイライトの幅" />
+      <LocalizedSampleString Key="HighlightType" Value="強調表示タイプ" />
+      <LocalizedSampleString Key="BandHighlightWidth" Value="バンド強調表示の幅" />
       <LocalizedSampleString Key="TransitionDuration" Value="トランジション期間" />
-      <LocalizedSampleString Key="CategoryItemHighlightOptions" Value="カテゴリ項目ハイライト オプション" />
+      <LocalizedSampleString Key="CategoryItemHighlightOptions" Value="カテゴリ項目強調表示オプション" />
       <LocalizedSampleString Key="January" Value="1 月" />
       <LocalizedSampleString Key="February" Value="2 月" />
       <LocalizedSampleString Key="March" Value="3 月" />
@@ -641,8 +641,8 @@
  
       <LocalizedSampleString Key="ExportImage" Value="画像としてエクスポート" />
       <LocalizedSampleString Key="Chart_lbl_crosshair_layer" Value="十字線レイヤー" />
-      <LocalizedSampleString Key="Chart_lbl_highlight_layer" Value="ハイライト レイヤー" />
-      <LocalizedSampleString Key="Chart_lbl_highlight_item_layer" Value="ハイライト項目レイヤー" />
+      <LocalizedSampleString Key="Chart_lbl_highlight_layer" Value="強調表示レイヤー" />
+      <LocalizedSampleString Key="Chart_lbl_highlight_item_layer" Value="強調表示項目レイヤー" />
       <LocalizedSampleString Key="Chart_lbl_tooltip_layer" Value="ツールチップ レイヤー" />
       <LocalizedSampleString Key="Chart_lbl_tooltip_item_layer" Value="ツールチップ項目レイヤー" />
       <LocalizedSampleString Key="FloorPlanTitle" Value="家の間取り図"/>
