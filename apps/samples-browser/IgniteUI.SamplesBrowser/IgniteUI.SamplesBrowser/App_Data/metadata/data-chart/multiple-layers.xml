@@ -7,7 +7,7 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>複数レイヤー</Title>
-    <ShortDescription>このサンプルは igChart コントロールでインタラクティブな複数レイヤーを使用する方法を紹介します。このサンプルでは、カテゴリ ツールチップ レイヤー、十字ポインター レイヤー、およびカテゴリ強調表示レイヤーを表示します。</ShortDescription>
+    <ShortDescription>このサンプルは igChart コントロールでインタラクティブな複数レイヤーを使用する方法を紹介します。このサンプルでは、カテゴリ ツールチップ レイヤー、十字ポインター レイヤー、およびカテゴリ ハイライト レイヤーを表示します。</ShortDescription>
     <Description></Description>
     <HelpTopics>
       <HelpTopic />
