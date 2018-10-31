@@ -17,7 +17,7 @@
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
     <UseIISExpress>true</UseIISExpress>
-    <IISExpressSSLPort>44372</IISExpressSSLPort>
+    <IISExpressSSLPort>44351</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
     <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
     <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
@@ -300,8 +300,11 @@
     <Content Include="App_Data\metadata\barcode\component.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_Data\metadata\barcode\configuring-colors.xml" />
-    <Content Include="App_Data\metadata\barcode\configuring-the-qr-code-specific-settings.xml">
+    <Content Include="App_Data\metadata\barcode\qr-barcode-styling.xml" />
+    <Content Include="App_Data\metadata\barcode\binding-data.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\barcode\qr-barcode-settings.xml">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\barcode\mvc-initialization.xml" />
@@ -1314,9 +1317,9 @@
     <TypeScriptCompile Include="TypeScriptSamples\grid\typescript.ts">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </TypeScriptCompile>
-    <Content Include="HtmlSamples\barcode\basic-configuration.html" />
-    <Content Include="HtmlSamples\barcode\configuring-colors.html" />
-    <Content Include="HtmlSamples\barcode\configuring-the-qr-code-specific-settings.html" />
+    <Content Include="HtmlSamples\barcode\binding-data.html" />
+    <Content Include="HtmlSamples\barcode\qr-barcode-styling.html" />
+    <Content Include="HtmlSamples\barcode\qr-barcode-settings.html" />
     <Content Include="HtmlSamples\barcode\qr-barcode-dimensions.html" />
     <Content Include="HtmlSamples\barcode\typescript.html" />
     <Content Include="HtmlSamples\bullet-graph\animated-transitions.html" />
