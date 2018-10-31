@@ -20,8 +20,42 @@
 
 </head>
 <body>
+    <style type="text/css">
+        #sampleContainer fieldset.options label {
+            display: unset;
+        }
+        .options
+        {
+            display: inline-block;
+        }
+        .options > div
+        {
+            display: table;
+        }
+    </style>
 
     <div id="chart"></div>
+    <div>
+        <fieldset class="options">
+            <legend>finalValueSelectionMode</legend>
+            <div>
+                <input id="autoMode" type="radio" name="finalValueSelectionMode" value="auto" />
+                <label for="autoMode">auto</label>
+            </div>
+            <div>
+                <input id="finalVisibleMode" type="radio" name="finalValueSelectionMode" value="finalVisible" />
+                <label for="finalVisibleMode">finalVisible</label>
+            </div>
+            <div>
+                <input id="finalVisibleInterpolatedMode" type="radio" name="finalValueSelectionMode" value="finalVisibleInterpolated" checked="checked" />
+                <label for="finalVisibleInterpolatedMode">finalVisibleInterpolated</label>
+            </div>
+            <div>
+                <input id="finalMode" type="radio" name="finalValueSelectionMode" value="final" />
+                <label for="finalMode">final</label>
+            </div>
+    </fieldset>
+    </div>
 
     <script>
         $(function () {
@@ -111,9 +145,22 @@
                     },
                     {
                         name: "finalValueSeries",
-                        type: "finalValueLayer"
+                        type: "finalValueLayer",
+                        finalValueSelectionMode: "finalVisibleInterpolated"
                     }
                 ]
+            });
+			
+            $("input[name=finalValueSelectionMode]").change(function(evt, ui) {
+                var series = $("#chart").igDataChart("option", "series");
+                for (var i = 0; i < series.length; ++i) {
+                    if (series[i].name === "finalValueSeries") {
+                        series[i].finalValueSelectionMode = evt.currentTarget.value;
+
+                        $("#chart").igDataChart("option", "series", series);
+                        return;
+                    }
+                }
             });
             
         });
