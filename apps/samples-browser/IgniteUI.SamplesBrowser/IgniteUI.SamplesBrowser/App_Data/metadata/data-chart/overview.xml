@@ -41,18 +41,18 @@
       <a href="~/data-chart/transition-animation">アニメーション</a>などの機能を提供します。 
       igDataChart は 50 以上のチャート タイプを描画します:
       <ul>
-        <li><a href="~/data-chart/charts-bar-series">Bar Series</a></li>
-        <li><a href="~/data-chart/charts-category-series">Category Series</a></li>
-        <li><a href="~/data-chart/charts-scatter-series">Scatter Series</a></li>           
-        <li><a href="~/data-chart/charts-shape-series">Shape Series</a></li>   
-        <li><a href="~/data-chart/charts-stacked-series">Stacked Series</a></li> 
-        <li><a href="~/data-chart/charts-financial-series">Financial Series</a></li>
-        <li><a href="~/data-chart/charts-financial-indicators">Financial Indicators</a></li>  
-        <li><a href="~/data-chart/charts-polar-series">Polar Series</a></li>       
-        <li><a href="~/data-chart/charts-radial-series">Radial Series</a></li>          
-        <li><a href="~/data-chart/charts-range-series">Range Series</a></li>    
+        <li><a href="~/data-chart/charts-bar-series">棒シリーズ</a></li>
+        <li><a href="~/data-chart/charts-category-series">カテゴリ シリーズ</a></li>
+        <li><a href="~/data-chart/charts-scatter-series">散布型シリーズ</a></li>           
+        <li><a href="~/data-chart/charts-shape-series">シェイプ シリーズ</a></li>   
+        <li><a href="~/data-chart/charts-stacked-series">積層型シリーズ</a></li> 
+        <li><a href="~/data-chart/charts-financial-series">財務シリーズ</a></li>
+        <li><a href="~/data-chart/charts-financial-indicators">財務指標</a></li>  
+        <li><a href="~/data-chart/charts-polar-series">極座標シリーズ</a></li>       
+        <li><a href="~/data-chart/charts-radial-series">ラジアル シリーズ</a></li>          
+        <li><a href="~/data-chart/charts-range-series">範囲シリーズ</a></li>    
       </ul>
-      すべてのサンプルを表示するには、メニューを参照してください。
+      各サンプルは、左メニューから開いてください。
     ]]>
     </ShortDescription>
     <Description></Description>
