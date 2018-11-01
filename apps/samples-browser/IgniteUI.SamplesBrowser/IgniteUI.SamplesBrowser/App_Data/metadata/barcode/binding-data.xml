@@ -9,9 +9,9 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Binding Data</Title>
-    <Description>This sample demonstrates how to bind the QR-code to data.</Description>
-    <ShortDescription>This sample demonstrates how to bind the QR-code to data.</ShortDescription>
+    <Title>データのバインド</Title>
+    <Description>このサンプルは、QR コードをデータにバインドする方法を紹介します。</Description>
+    <ShortDescription>このサンプルは、QR コードをデータにバインドする方法を紹介します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="QR コード固有の設定の構成 (igQRCodeBarcode)" TopicName="igqrcodebarcode-configuring-the-qr-code-specific-settings"/>
     </HelpTopics>

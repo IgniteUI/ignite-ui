@@ -23,7 +23,7 @@
     <HelpTopics>
       <HelpTopic Title="概要" TopicName="overview-igmap" />
       <HelpTopic Title="各種マップの作成" TopicName="igmap-creating-different-kinds-maps" />
-      <HelpTopic Title="地理高密度散布系列の構成 (igMap)" TopicName="igmap-using-geographic-high-density-scatter-series" />
+      <HelpTopic Title="地理高密度散布シリーズの構成 (igMap)" TopicName="igmap-using-geographic-high-density-scatter-series" />
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>Hosted</ServerRuntime>

@@ -10,7 +10,7 @@
     </ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>TypeScript との連携</Title>
+    <Title>TypeScript</Title>
     <Description>
       このサンプルでは、TypeScript を使用してラジアル メニューを作成する方法を紹介します。ラジアル メニューにボタン項目、色項目、フォント項目、およびフォント サイズ項目が定義されます。
     </Description>

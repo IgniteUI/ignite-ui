@@ -9,7 +9,7 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>QR Styling</Title>
+    <Title>QR スタイル設定</Title>
     <Description>このサンプルは、色を構成して igQRCodeBarcode コントロールにスタイルを設定する方法を紹介します。</Description>
     <ShortDescription>このサンプルは、色を構成して igQRCodeBarcode コントロールにスタイルを設定する方法を紹介します。</ShortDescription>
     <HelpTopics>

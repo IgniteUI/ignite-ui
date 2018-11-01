@@ -340,9 +340,9 @@
       <LocalizedSampleString Key="Chart_lbl_AxisTitles" Value="軸のタイトル" />
       <LocalizedSampleString Key="Chart_lbl_AxisStripes" Value="軸のストライプ" />
       <LocalizedSampleString Key="Chart_lbl_AxisLabels" Value="軸のラベル" />
-      <LocalizedSampleString Key="Chart_lbl_PriceSeries" Value="価格系列" />
+      <LocalizedSampleString Key="Chart_lbl_PriceSeries" Value="価格シリーズ" />
       <LocalizedSampleString Key="Chart_lbl_PriceTrendLine" Value="価格トレンドライン" />
-      <LocalizedSampleString Key="Chart_lbl_LineSeries" Value="折れ線系列" />
+      <LocalizedSampleString Key="Chart_lbl_LineSeries" Value="折れ線シリーズ" />
       <LocalizedSampleString Key="Chart_lbl_LineMarkers" Value="折れ線マーカー" />
       <LocalizedSampleString Key="Chart_lbl_Legend" Value="チャートの凡例" />
       <LocalizedSampleString Key="Chart_lbl_Crosshairs" Value="チャートの十字線" />

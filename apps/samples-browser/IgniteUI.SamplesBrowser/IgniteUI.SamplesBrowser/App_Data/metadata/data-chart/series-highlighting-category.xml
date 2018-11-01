@@ -9,11 +9,11 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>系列の強調表示 (Category)</Title>
-    <ShortDescription>このサンプルは系列の強調表示機能を紹介します。系列全体または系列の項目を強調表示できます。</ShortDescription>
+    <Title>シリーズのハイライト (Category)</Title>
+    <ShortDescription>このサンプルはシリーズの機能を紹介します。シリーズ全体またはシリーズの項目をハイライトできます。</ShortDescription>
     <Description></Description>
     <HelpTopics>
-      <HelpTopic Title="系列の強調表示の構成 (igDataChart)" TopicName="igdatachart-series-highlighting" />
+      <HelpTopic Title="シリーズのハイライトの構成 (igDataChart)" TopicName="igdatachart-series-highlighting" />
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>

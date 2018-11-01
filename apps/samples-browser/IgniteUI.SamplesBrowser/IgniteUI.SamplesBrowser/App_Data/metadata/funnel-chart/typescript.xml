@@ -8,7 +8,7 @@
     </Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Using TypeScript との連携</Title>
+    <Title>TypeScript の使用</Title>
     <Description>
       このサンプルでは、TypeScript でウェイト スライス可能なファンネル チャートを作成する方法を紹介します。
       ファンネル チャートのスライス選択機能を有効にし、スライスの選択イベントを処理する方法を紹介します。

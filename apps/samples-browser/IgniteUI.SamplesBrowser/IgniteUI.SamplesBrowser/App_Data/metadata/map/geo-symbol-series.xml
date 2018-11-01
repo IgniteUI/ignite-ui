@@ -13,7 +13,7 @@
   <LocalizedContent Language="ja">
     <Title>シンボル シリーズ</Title>
     <Description>このマップは、市の人口に基づいて地理記号を塗りつぶすためにカスタム マーカー テンプレートを使用します。人口最小都市はグレーの丸で描画し、人口最大都市は緑、オレンジ、または赤の丸で描画されます。</Description>
-    <ShortDescription>このサンプルは、マップを作成し、主要な市の位置を地理記号系列で表示する方法を示します。</ShortDescription>
+    <ShortDescription>このサンプルは、マップを作成し、主要な市の位置を地理記号シリーズで表示する方法を示します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="概要" TopicName="overview-igmap" />
       <HelpTopic Title="マップ種類の作成" TopicName="igmap-creating-different-kinds-maps" />

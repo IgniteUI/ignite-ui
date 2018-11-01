@@ -12,8 +12,8 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>ポリライン シリーズ</Title>
-    <Description>このサンプルは、マップ コントロールで地理ポリライン系列を使用し、北アメリカの主要な空港の間のフライトを表示します。</Description>
-<ShortDescription>このサンプルは、マップ コントロールで地理ポリライン系列を使用し、北アメリカの主要な空港の間のフライトを表示します。</ShortDescription>
+    <Description>このサンプルは、マップ コントロールで地理ポリライン シリーズを使用し、北アメリカの主要な空港の間のフライトを表示します。</Description>
+<ShortDescription>このサンプルは、マップ コントロールで地理ポリライン シリーズを使用し、北アメリカの主要な空港の間のフライトを表示します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="概要" TopicName="overview-igmap" />
       <HelpTopic Title="マップ種類の作成" TopicName="igmap-creating-different-kinds-maps" />

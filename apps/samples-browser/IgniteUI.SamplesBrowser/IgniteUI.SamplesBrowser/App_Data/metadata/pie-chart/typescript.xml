@@ -8,7 +8,7 @@
     <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Using TypeScript との連携</Title>
+    <Title>TypeScript の使用</Title>
     <ShortDescription>
       このサンプルでは、凡例および複数のレイアウト オプションを持つ円チャート コントロールを TypeScript で作成する方法を紹介します。
     </ShortDescription>
