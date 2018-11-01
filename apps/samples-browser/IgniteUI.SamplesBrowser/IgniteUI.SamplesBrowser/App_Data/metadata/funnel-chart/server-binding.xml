@@ -10,7 +10,7 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Using ASP.NET MVC</Title>
+    <Title>ASP.NET MVC の使用</Title>
     <Description>
       このサンプルは、ASP.NET MVC で igFunnelChart を描画する方法を紹介します。2 つのファンネル チャートを表示します。1 つ目は厳密に型指定された Razor ビューに渡したモデル オブジェクトとサーバー側にバインドされます。2 つ目はリモート データ サービスにバインドされます。
     </Description>

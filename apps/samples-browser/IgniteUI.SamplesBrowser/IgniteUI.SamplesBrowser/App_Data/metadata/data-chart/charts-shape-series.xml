@@ -9,8 +9,8 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Charts - Shape Series</Title>
-    <ShortDescription>This sample demonstrates the various Shape Series available in Data Chart control.</ShortDescription>
+    <Title>チャート - シェイプ シリーズ</Title>
+    <ShortDescription>このサンプルでは、データ チャート コントロールのさまざまなシェイプ シリーズを紹介します。</ShortDescription>
     <Description></Description>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />

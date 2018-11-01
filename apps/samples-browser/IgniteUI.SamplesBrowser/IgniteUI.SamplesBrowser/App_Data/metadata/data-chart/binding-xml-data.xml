@@ -11,7 +11,7 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>XML のバインド</Title>
-    <ShortDescription>This is a basic example of the data chart bound to XML data.</ShortDescription>
+    <ShortDescription>このサンプルは、XML データにバインド`したデータ チャートを表示します。</ShortDescription>
     <Description></Description>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />

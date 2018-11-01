@@ -9,11 +9,11 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>カスタム系列の強調表示</Title>
-    <ShortDescription>このサンプルでは、assigningCategoryStyle イベントを使用して、強調表示された列を変更する代わりに、強調表示されていない列をフェードするために変更する方法を紹介します。</ShortDescription>
+    <Title>カスタムシリーズのハイライト</Title>
+    <ShortDescription>このサンプルでは、assigningCategoryStyle イベントを使用して、ハイライトされた列を変更する代わりに、ハイライトされていない列をフェードするために変更する方法を紹介します。</ShortDescription>
     <Description></Description>
     <HelpTopics>
-      <HelpTopic Title="系列の強調表示の構成 (igDataChart)" TopicName="igdatachart-series-highlighting" />
+      <HelpTopic Title="シリーズ ハイライトの構成 (igDataChart)" TopicName="igdatachart-series-highlighting" />
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>

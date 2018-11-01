@@ -33,7 +33,7 @@
     <ShortDescription>
       <![CDATA[
       igDataChart は HTML5 チャート コントロールです。
-      <a href="~/data-chart/binding-high-volume-data">大きいデータ セットを描画</a>し、
+      <a href="~/data-chart/binding-high-volume-data">大規模データ セットを描画</a>し、
       <a href="~/data-chart/series-tooltips">ツールチップ</a>、
       <a href="~/data-chart/crosshair-layer">十字線</a>、
       <a href="~/data-chart/series-fill-gradients">グラデーション</a>、

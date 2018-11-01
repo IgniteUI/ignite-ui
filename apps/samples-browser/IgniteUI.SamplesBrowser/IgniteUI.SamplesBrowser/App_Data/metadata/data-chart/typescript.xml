@@ -8,7 +8,7 @@
     <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>TypeScript との連携</Title>
+    <Title>TypeScript の使用</Title>
     <ShortDescription>
       このサンプルでは、データ構成のクラス ベースの方法を使用して TypeScript でデータ チャートを作成する方法を紹介します。
     </ShortDescription>

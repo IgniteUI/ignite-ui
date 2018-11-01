@@ -10,7 +10,7 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>シリーズ ツールチップ</Title>
-    <ShortDescription>このサンプルでは、igDataChart コントロールでデフォルト系列ツールチップを有効にし、カスタム ツールチップ テンプレートを構成する方法を紹介します。</ShortDescription>
+    <ShortDescription>このサンプルでは、igDataChart コントロールでデフォルトのシリーズ ツールチップを有効にし、カスタム ツールチップ テンプレートを構成する方法を紹介します。</ShortDescription>
     <Description></Description>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />

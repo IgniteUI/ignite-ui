@@ -7,7 +7,7 @@
     </Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Using TypeScript</Title>
+    <Title>TypeScript の使用</Title>
     <Description>
       このサンプルでは、TypeScript で凡例を持つドーナツ型チャートを作成する方法を紹介します。
     </Description>

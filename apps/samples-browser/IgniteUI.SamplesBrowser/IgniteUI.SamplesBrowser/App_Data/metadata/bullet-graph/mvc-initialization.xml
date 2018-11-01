@@ -9,7 +9,7 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Using ASP.NET MVC</Title>
+    <Title>ASP.NET MVC の使用</Title>
     <Description>このサンプルでは、ブレット グラフの ASP.NET MVC ヘルパーを使用する方法を紹介します。</Description>
 <ShortDescription>このサンプルでは、ブレット グラフの ASP.NET MVC ヘルパーを使用する方法を紹介します。</ShortDescription>
     <HelpTopics>

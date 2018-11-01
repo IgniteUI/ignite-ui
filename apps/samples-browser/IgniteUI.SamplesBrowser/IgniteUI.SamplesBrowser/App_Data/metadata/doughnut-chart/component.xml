@@ -103,8 +103,8 @@
       <LocalizedSampleString Key="Season20122013" Value="2012 年 - 2013 年"/>
       <LocalizedSampleString Key="Series" Value="シリーズ"/>
       <LocalizedSampleString Key="Spending" Value="支出"/>
-      <LocalizedSampleString Key="start_angle_budget_series" Value="予算系列の開始角度"/>
-      <LocalizedSampleString Key="start_angle_depsize_series" Value="部門サイズ系列の開始角度"/>
+      <LocalizedSampleString Key="start_angle_budget_series" Value="予算シリーズの開始角度"/>
+      <LocalizedSampleString Key="start_angle_depsize_series" Value="部門サイズシリーズの開始角度"/>
       <LocalizedSampleString Key="Support" Value="サポート"/>
       <LocalizedSampleString Key="TopScorers" Value="得点トップ 5 プレーヤー"/>
       <LocalizedSampleString Key="UnitedStates" Value="米国"/>

@@ -34,14 +34,14 @@
       <a href="~/map/geo-shapes-series">シェープ ファイル</a>を使用すると、地理的領域の周りに図形を描画できます。
       サンプルをすべて表示するには、メニューを参照してください。
       
-      <p>igMap は以下の地理マップ系列を使用してデータを描画できます:
+      <p>igMap は以下の地理マップ シリーズを使用してデータを描画できます:
         <ul>
-         <li><a href="~/map/geo-high-density-scatter-series">地理高密度散布系列</a></li>
-         <li><a href="~/map/geo-scatter-area">地理散布エリア系列</a></li>
-         <li><a href="~/map/geo-contour-line">地理等高線系列</a></li>
-         <li><a href="~/map/geo-polyline-series">地理的ポリライン系列</a></li>
-         <li><a href="~/map/geo-shapes-series">地理図形系列</a></li>
-         <li><a href="~/map/geo-symbol-series">地理記号系列</a></li>
+         <li><a href="~/map/geo-high-density-scatter-series">地理高密度散布シリーズ</a></li>
+         <li><a href="~/map/geo-scatter-area">地理散布エリア シリーズ</a></li>
+         <li><a href="~/map/geo-contour-line">地理等高線シリーズ</a></li>
+         <li><a href="~/map/geo-polyline-series">地理的ポリライン シリーズ</a></li>
+         <li><a href="~/map/geo-shapes-series">地理図形シリーズ</a></li>
+         <li><a href="~/map/geo-symbol-series">地理記号シリーズ</a></li>
         </ul>
       </p>
     ]]>

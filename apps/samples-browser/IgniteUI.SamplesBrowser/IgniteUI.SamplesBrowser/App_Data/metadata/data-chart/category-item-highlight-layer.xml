@@ -9,7 +9,7 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>カテゴリ項目のハイライト レイヤー</Title>
+    <Title>カテゴリ項目ハイライト レイヤー</Title>
     <ShortDescription>このサンプルは、カテゴリ項目ハイライト レイヤーでカテゴリ軸を使用、その場でバンド図形またはマーカーを描画してシリーズの項目を強調表示します。このサンプル オプション ペインでは、カテゴリ ハイライト レイヤーのプロパティを変更できます。ハイライトの色、アウトライン、太さなどの変更が可能です。</ShortDescription>
     <Description></Description>
     <HelpTopics>
