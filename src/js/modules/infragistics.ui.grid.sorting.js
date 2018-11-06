@@ -1972,7 +1972,8 @@
 			/* trigger DataBinding event on the grid*/
 			exprs = exprs || this.grid.dataSource.settings.sorting.expressions;
 			var self = this, noCancel,
-				exprsLen = exprs.length;
+				exprsLen = exprs.length,
+				oldExprsLen = this.grid.dataSource.settings.sorting.expressions.length;
 			noCancel = this.grid._trigger(this.grid.events.dataBinding, null,
 				{ owner: this.grid, dataSource: this.grid.dataSource });
 			if (noCancel) {
@@ -2006,7 +2007,12 @@
 					this.grid.dataSource.sort(exprs);
 					/* M.H. 19 Sep 2013 Fix for bug #139696: igGridSorting duplicated dataBound event when sorting through the mutliple sorting dialog
 					this.grid._trigger(this.grid.events.dataBound, null, {owner: this.grid});*/
-					this.grid._renderData();
+					if (this.grid.dataSource.settings.sorting.expressions.length === 0 && oldExprsLen > 0 &&
+						this.grid.dataSource.settings.sorting.defaultFields.length === 0) {
+						this.grid.dataSource.dataBind();
+					} else {
+						this.grid._renderData();
+					}
 				}
 			}
 		},

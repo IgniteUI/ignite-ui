@@ -1934,6 +1934,68 @@
 				grid.igGrid("destroy");
 			});
 
+			//bug #259068 - Sorting is not reset even if the sort column is excluded.
+			test("Test if multiple sorting is reset from the sorting dialog.", function () {
+				var grid = $("<table></table>").attr("id", "persistanceAndPaging").appendTo($("#testbed"));
+				grid.igGrid({
+					autoGenerateColumns: false,
+					width: "100%",
+					columns: [
+						{ headerText: "Employee ID", key: "EmployeeID", dataType: "number", width: "15%" },
+						{ headerText: "First Name", key: "FirstName", dataType: "string", width: "20%" },
+						{ headerText: "Last Name", key: "LastName", dataType: "string", width: "20%" },
+						{ headerText: "Birth Date", key: "BirthDate", dataType: "date", width: "15%" },
+						{ headerText: "City", key: "City", dataType: "string", width: "15%" },
+						{ headerText: "Postal Code", key: "PostalCode", dataType: "string", width: "15%" }
+					],
+					dataSource: northwind,
+					responseDataKey: "value",
+					features: [
+						{
+							name: "Sorting",
+							mode: "multi"
+						}, {
+							name: "Paging",
+							pageSize: 5
+						}
+					]
+				});
+
+				// Double click to sort descending by ID
+				$("#persistanceAndPaging_EmployeeID").click();
+				$("#persistanceAndPaging_EmployeeID").click();
+
+				var cells = $("#persistanceAndPaging td[aria-describedby='persistanceAndPaging_EmployeeID']");
+				equal(cells[0].innerText.trim(), "9", "");
+				equal(cells[1].innerText.trim(), "8", "");
+				equal(cells[2].innerText.trim(), "7", "");
+				equal(cells[3].innerText.trim(), "6", "");
+				equal(cells[4].innerText.trim(), "5", "");
+
+				stop();
+				$("#persistanceAndPaging").igGridSorting("openMultipleSortingDialog");
+				setTimeout(function () {
+					// Reset sortings
+					$("#persistanceAndPaging_sorting_modalDialog_reset_button").click();
+
+					// Apply changes
+					$("#persistanceAndPaging_multiplesorting_modalDialog_footer_buttonok").click();
+	
+					setTimeout(function () {
+						cells = $("#persistanceAndPaging td[aria-describedby='persistanceAndPaging_EmployeeID']");
+
+						equal(cells[0].innerText.trim(), "1", "");
+						equal(cells[1].innerText.trim(), "2", "");
+						equal(cells[2].innerText.trim(), "3", "");
+						equal(cells[3].innerText.trim(), "4", "");
+						equal(cells[4].innerText.trim(), "5", "");
+
+						grid.igGrid("destroy").remove();
+						start();
+					}, 300);
+				}, 300);
+			});
+
 			function CheckSorting(columnKey, isAsc) {
 				var classToCheck = ((isAsc || (isAsc === 'asc') || (isAsc === 'ascending')) ? "ui-icon-arrowthick-1-n" : "ui-icon-arrowthick-1-s");
 				ok($('#grid1_' + columnKey + '_multiplesorting_modalDialog_sortedcolumns_buttonascdesc span:eq(0)').hasClass(classToCheck), "Check column with key " + columnKey + " is properly sorted");
