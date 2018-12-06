@@ -221,7 +221,7 @@
 				```
 			*/
 			weekViewSettings: {
-				/* type="number" Gets/Sets the week view display mode (whether to show all days or just working days).
+				/* type="string" Gets/Sets the week view display mode (whether to show all days or just working days).
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -240,7 +240,7 @@
 					```
 				*/
 				weekViewDisplayMode: "workingDaysOnly",
-				/* type="number" Gets/Sets whether to display all hours or just working hours.
+				/* type="string" Gets/Sets whether to display all hours or just working hours.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -259,7 +259,7 @@
 					```
 				*/
 				workingHoursDisplayMode: "workingHoursOnly",
-				/* type="number" Gets/Sets the time slots duration. 5, 6, 10, 15, 30 and 60 minutes are supported.
+				/* type="string" Gets/Sets the time slots duration. 5, 6, 10, 15, 30 and 60 minutes are supported.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -300,7 +300,7 @@
 				```
 			*/
 			dayViewSettings: {
-				/* type="number" Gets/Sets the time slots duration. 5, 6, 10, 15, 30 and 60 minutes are supported.
+				/* type="string" Gets/Sets the time slots duration. 5, 6, 10, 15, 30 and 60 minutes are supported.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -338,7 +338,7 @@
 					```
 				*/
 				dayViewNumberOfDays: 1,
-				/* type="number" Gets/Sets whether to display all hours or just working hours.
+				/* type="string" Gets/Sets whether to display all hours or just working hours.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
