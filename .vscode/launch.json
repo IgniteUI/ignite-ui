@@ -11,7 +11,7 @@
 			"name": "Grunt",
 			"program": "${env:APPDATA}\\npm\\node_modules\\grunt-cli\\bin\\grunt",
 			"args": [
-				"build"
+				"watch"
 			]
 		}
 	]
