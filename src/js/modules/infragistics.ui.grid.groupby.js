@@ -286,7 +286,7 @@
 				});
 
 				//	Get
-				var defaultDireciton = $(".selector").igGridGroupBy("option", "defaultSortingDirection");
+				var defaultDirection = $(".selector").igGridGroupBy("option", "defaultSortingDirection");
 
 				//	Set
 				$(".selector").igGridGroupBy("option", "defaultSortingDirection", "desc");
