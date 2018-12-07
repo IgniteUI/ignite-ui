@@ -4277,19 +4277,10 @@
 			cond = colSetting.condition;
 			placeHolderText =  this._getNullTextByCondition(cond);
 			editorOptions = colSetting ? colSetting.editorOptions || {} : {};
-			editorType = colSetting ? colSetting.editorType : null;
+			editorType = colSetting ? this._getEditorProviderType(col.dataType,
+				colSetting.editorType) : null;
 			provider = colSetting ? colSetting.editorProvider : null;
 			if (!provider) {
-				if (!editorType && colType === "date") {
-					editorType = "datepicker";
-				}
-				if (colType === "time" && editorType !== "timepicker" && editorType !== "date") {
-					editorType = "timepicker";
-				}
-				if (!editorType && (colType === "bool" || colType === "boolean")) {
-					editorType = "text";
-				}
-
 				try {
 					provider = $.ig.GetEditorProvider(this.grid, col, editorType);
 				} catch (err) {
@@ -4346,7 +4337,7 @@
 					suppressNotifications: editorOptions.suppressNotifications || true,
 					readOnly: isReadOnly,
 					textAlign: editorOptions.textAlign || "left",
-					buttonType: "clear",
+					buttonType: buttonType,
 					displayTimeOffset: this.grid._calcOffsetForCol(null, col),
 					/*button: isDatePicker ? 'dropdown' : null, */
 					/* fix for bug #76266 */
@@ -6362,11 +6353,13 @@
 			var options, provider, oldInputProvider, isCustomProvider = true,
 				editorCallbacks = { keyDown: $.noop, textChanged: $.noop, valueChanged: $.noop },
 				colSetting = this._findColumnSetting(col.key),
-				editorOptions = colSetting ? colSetting.editorOptions || {} : {};
+				editorOptions = colSetting ? colSetting.editorOptions || {} : {},
+				editorType = colSetting ? this._getEditorProviderType(col.dataType,
+					colSetting.editorType) : null;
 
 			provider = colSetting ? colSetting.editorProvider : null;
 			if (!provider) {
-				provider = $.ig.GetEditorProvider(this.grid, col, colSetting);
+				provider = $.ig.GetEditorProvider(this.grid, col, editorType);
 				isCustomProvider = false;
 			}
 
@@ -6426,6 +6419,18 @@
 			if (condition) {
 				this._setFilterDialogInput(input, condition);
 			}
+		},
+		_getEditorProviderType: function(colType, editorType) {
+			if (!editorType && colType === "date") {
+				editorType = "datepicker";
+			}
+			if (colType === "time" && editorType !== "timepicker" && editorType !== "date") {
+				editorType = "timepicker";
+			}
+			if (!editorType && (colType === "bool" || colType === "boolean")) {
+				editorType = "text";
+			}
+			return editorType;
 		},
 		_populateConditionsList: function (selectedColKey, type) {
 			var conditions = [], i, j,
