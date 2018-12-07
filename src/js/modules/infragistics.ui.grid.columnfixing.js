@@ -968,7 +968,10 @@
 			$ufArea = grid.element;
 			/* M.H. 9 Jun 2016 Fix for bug 220512: Incorrect width of virtual grid in case of grid width is set in % and there is initially fixed column */
 			if (this._isVirtualGrid() && grid._gridHasWidthInPercent()) {
-				$ufArea.width("");
+			    $ufArea.width(this.grid.options.width);
+			    this._containers.header.unfixedTable.width(this.grid.options.width);
+			    this._containers.header.unfixedTable.css("max-width", width + this.grid._scrollbarWidth());
+			    $ufArea.css("max-width", width);
 			}
 			this._updateTblWidths($fArea, $ufArea, colWidth);
 			if (grid.options.fixedFooters && this._containers.footer) {
