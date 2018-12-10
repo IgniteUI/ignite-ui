@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Working-With-Sparklines</Title>
+    <Title>Working With Sparklines</Title>
     <Description>
       This sample demonstrates the Excel Engine's sparkline support.   
     </Description>
