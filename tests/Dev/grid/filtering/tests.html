@@ -548,7 +548,8 @@
 							headerText: "Category", key: "CategoryID1", unbound: true, dataType: "string", width: "34%", formula: function (data, grid) {
 								return northWindCategoriesJSON[data.ID].Name;
 							}
-						}
+						},
+						{ headerText: "DiscontinuedDate", key: "DiscontinuedDate", width: "100px", dataType: "date", width: "34%" }
 					],
 					features: [
 						{
@@ -1233,6 +1234,22 @@
 					ok(false, e.message);
 				}
 			});
+
+			//Bug 259816 and bug 259311
+			test("Test advanced filter dialog for date column", function () {
+				$("#grid8").igGridFiltering("filter", [])
+				try {
+					
+					var advFilteringIcon = $("#grid8_container span.ui-iggrid-filterbutton:eq(4)");
+					advFilteringIcon.click();
+					var filterRow = $("#grid8_container_dialog tr[data-af-row]");
+					equal(filterRow.children().eq(2).find('.ui-igedit-dropdown-button').attr('title'), "Show calendar", "the last column's filter editor must be of type igDatePicker");
+					equal(filterRow.children().eq(2).find('input[data-af-expr]').data("igDatePicker").widgetName, "igDatePicker", "Editor should be of type DatePicker");
+				} catch (e) {
+					ok(false, e.message);
+				}
+			});
+
 			//V.K Bug 252558: When showEmptyConditions and showNullConditions options are set to true "Empty", "Not Empty", "Null", "Not Null" labels are not displayed in conitions drop down list
 			test("Test if 'Empty', 'Not empty', 'Null', 'Not null' conditions has labels in filtering conditions drop down list", function(){
 				var grid = $("<table></table>").attr("id", "grid_252558").appendTo($("#testbed")), 
