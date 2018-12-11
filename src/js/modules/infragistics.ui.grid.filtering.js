@@ -4277,7 +4277,7 @@
 			cond = colSetting.condition;
 			placeHolderText =  this._getNullTextByCondition(cond);
 			editorOptions = colSetting ? colSetting.editorOptions || {} : {};
-			editorType = colSetting ? this._getEditorProviderType(col.dataType,
+			editorType = colSetting ? this._getEditorProviderType(colType,
 				colSetting.editorType) : null;
 			provider = colSetting ? colSetting.editorProvider : null;
 			if (!provider) {
@@ -4320,11 +4320,11 @@
 			}
 
 			if (editorType === "datepicker") {
-				buttonType = "dropdown";
+				buttonType = "dropdown,clear";
 			} else if (editorOptions.buttonType) {
 				buttonType = editorOptions.buttonType;
 			} else {
-				buttonType = editorType === "timepicker" || colType === "time" ? "spin" : "clear";
+				buttonType = editorType === "timepicker" || colType === "time" ? "spin,clear" : "clear";
 			}
 
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
