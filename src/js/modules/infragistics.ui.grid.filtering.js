@@ -3631,7 +3631,9 @@
 			var w, fCntnr, defExpr, expr, matches = 0, grid = this.grid,
 				summary = grid.container().find(".ui-iggrid-footer .ui-iggrid-results").eq(0),
 				footer = summary.parent(), shouldInitHeights = false, isInitiallyFiltered = false,
-				i, isFiltering = false, exprs, reInitHeights = false;
+				i, isFiltering = false, exprs, reInitHeights = false,
+				paging = grid.element.data("igGridPaging");
+			
 			if (!this._loadingIndicator) {
 				this._initLoadingIndicator();
 			}
@@ -3678,7 +3680,7 @@
 					}
 					summary = $("<span></span>").appendTo(footer).addClass("ui-iggrid-results");
 					/* M.H. 19 Jul 2013 Fix for bug #147233: cannot set default filtering expressions in ig.DataSource (they aren't taken into account , similar to sorting default expressions) */
-					if (isInitiallyFiltered && grid.element.data("igGridPaging")) {
+					if (isInitiallyFiltered && paging) {
 						footer.attr("id", grid.element[ 0 ].id + "_pager").addClass("ui-iggrid-pager");
 						summary
 							.attr("id", grid.element[ 0 ].id + "_pager_label")
@@ -3707,7 +3709,7 @@
 				/* M.H. 30 Jan 2014 Fix for bug #162407: Footer area remains after filter condition is removed */
 				/* if we have sorting + filtering in case we filter and then apply sorting twice we should check whether there are filtering expressions - and if there are we shouldn't hide footer/ footer info */
 				expr = grid.dataSource.settings.filtering.expressions || [];
-				if (summary.data("hideflag") !== false && expr.length === 0) {
+				if (summary.data("hideflag") !== false && expr.length === 0 && !(paging && paging._plabel())) {
 					isFiltering = true;
 					summary.hide();
 					/* M.H. 30 Jan 2014 Fix for bug #162407: Footer area remains after filter condition is removed */
