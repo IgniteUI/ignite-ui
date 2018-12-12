@@ -3633,6 +3633,10 @@
 				footer = summary.parent(), shouldInitHeights = false, isInitiallyFiltered = false,
 				i, isFiltering = false, exprs, reInitHeights = false,
 				paging = grid.element.data("igGridPaging");
+			
+			if (!this._loadingIndicator) {
+				this._initLoadingIndicator();
+			}
 			/* M.H. 6 Feb 2014 Fix for bug #160331: Hidden column is visible until the data is being fetched */
 			if (this._hiddenCells && this._hiddenCells.length > 0) {
 				for (i = 0; i < this._hiddenCells.length; i++) {
