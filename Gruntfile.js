@@ -715,7 +715,7 @@ module.exports = function (grunt) {
 		grunt.task.run("clean:build");
 		grunt.task.run("copyFiles");
 		grunt.task.run("concatFiles");
-		grunt.task.run("copyFiles:dvJsDebug"); // Fixing Bug 259869:Ignite-UI debug files are not debug
+		grunt.task.run("copy:dvJsDebug"); // Fixing Bug 259869:Ignite-UI debug files are not debug
 		grunt.task.run("uglify");
 		grunt.task.run("cssMinFiles");
 	});
