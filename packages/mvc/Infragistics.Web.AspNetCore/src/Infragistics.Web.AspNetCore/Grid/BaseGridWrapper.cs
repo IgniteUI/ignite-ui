@@ -286,6 +286,16 @@ namespace Infragistics.Web.Mvc
             return this as TOut;
         }
         /// <summary>
+        /// Specifies the HTTP verb to be used to issue the requests to a remote data source.
+        /// </summary>
+        /// <param name="requestType"></param>
+        /// <returns></returns>
+        public TOut RequestType(string requestType)
+        {
+            this.Model.RequestType = requestType;
+            return this as TOut;
+        }
+        /// <summary>
         /// <see cref="GridModel.ResponseDataKey"/>
         /// </summary>
         /// <param name="responseDataKey"></param>

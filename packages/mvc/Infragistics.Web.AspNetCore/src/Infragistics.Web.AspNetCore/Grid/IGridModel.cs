@@ -304,10 +304,14 @@ namespace Infragistics.Web.Mvc
 		/// enables/disables check for resizing grid container
 		/// </summary>
 		bool? EnableResizeContainerCheck { get; set; }
-		/// <summary>
-		/// Content Type of the response. See http://api.jquery.com/jQuery.ajax/ => contentType
-		/// </summary>
-		string ResponseContentType { get; set; }
+        /// <summary>
+        /// Specifies the HTTP verb to be used to issue the requests to a remote data source.
+        /// </summary>
+        string RequestType { get; set; }
+        /// <summary>
+        /// Content Type of the response. See http://api.jquery.com/jQuery.ajax/ => contentType
+        /// </summary>
+        string ResponseContentType { get; set; }
 		/// <summary>
 		/// Configures how the feature chooser icon should display on header cells - e.g. to display as gear icon or to not show gear icon but on click/tap the header cell to show the feature chooser
 		/// </summary>

@@ -591,10 +591,18 @@ namespace Infragistics.Web.Mvc
 			get { return GetBool("enableResizeContainerCheck"); }
 			set { SetBool("enableResizeContainerCheck", value); }
 		}
-		/// <summary>
-		/// Content type of the response. See http://api.jquery.com/jQuery.ajax/ => contentType
-		/// </summary>
-		public string ResponseContentType
+        /// <summary>
+        /// Specifies the HTTP verb to be used to issue the requests to a remote data source.
+        /// </summary>
+        public string RequestType
+        {
+            get { return GetString("requestType"); }
+            set { SetString("requestType", value); }
+        }
+        /// <summary>
+        /// Content type of the response. See http://api.jquery.com/jQuery.ajax/ => contentType
+        /// </summary>
+        public string ResponseContentType
 		{
 			get { return GetString("responseContentType"); }
 			set { SetString("responseContentType", value); }

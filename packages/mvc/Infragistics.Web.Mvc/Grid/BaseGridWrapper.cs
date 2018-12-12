@@ -654,12 +654,22 @@ namespace Infragistics.Web.Mvc
             this.Model.FeatureChooserIconDisplay = featureChooserIconDisplay;
             return this as TOut;
         }
-		/// <summary>
-		/// Content type of the response. See http://api.jquery.com/jQuery.ajax/ => contentType
-		/// </summary>
-		/// <param name="responseContentType"></param>
-		/// <returns></returns>
-		public TOut ResponseContentType(string responseContentType)
+        /// <summary>
+        /// Specifies the HTTP verb to be used to issue the requests to a remote data source.
+        /// </summary>
+        /// <param name="requestType"></param>
+        /// <returns></returns>
+        public TOut RequestType(string requestType)
+        {
+            this.Model.RequestType = requestType;
+            return this as TOut;
+        }
+        /// <summary>
+        /// Content type of the response. See http://api.jquery.com/jQuery.ajax/ => contentType
+        /// </summary>
+        /// <param name="responseContentType"></param>
+        /// <returns></returns>
+        public TOut ResponseContentType(string responseContentType)
 		{
 			this.Model.ResponseContentType = responseContentType;
 			return this as TOut;
