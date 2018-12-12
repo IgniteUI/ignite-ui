@@ -3595,6 +3595,47 @@
 			    equal(errorCount, 0, "Error was thrown:" + errMessage);
 			    grid.igGrid("destroy").remove();
 			});
+
+			//bug 259776
+			test("Bug 259776 Paging footer text disappears when a column is sorted.", 10, function () {
+				var grid = $("<table></table>").attr("id", "grid_259776").appendTo($("#testbed"));
+				grid.igGrid({
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "date" }
+					],
+					dataSource: [
+						{ "ProductID": 1, "Name": "Name 1" }
+					],
+					features: [
+						{
+							name: 'Paging',
+						}, {
+							name: 'Filtering'
+						}, {
+							name: 'Sorting'
+						}]
+				});
+
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").length === 1);
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").is(":visible"));
+				// apply filter
+				$("#grid_259776").igGridFiltering("filter", [{fieldName: "ProductID", expr: "2", cond: "equals", logic: "OR"}]);
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").length === 1);
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").is(":visible"));
+				//apply sorting
+				$("#grid_259776").igGridSorting("sortColumn", "ProductID");
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").length === 1);
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").is(":visible"));
+				// clear filter
+				$("#grid_259776").igGridFiltering("filter", []);
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").length === 1);
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").is(":visible"));
+				//apply sorting
+				$("#grid_259776").igGridSorting("sortColumn", "ProductID");
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").length === 1);
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").is(":visible"));
+			});			
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>
