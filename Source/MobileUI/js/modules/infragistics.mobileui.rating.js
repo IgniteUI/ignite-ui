@@ -343,7 +343,7 @@
 				/* DAY 8/15/12 113857- rating doesn't work in RTL in core of 1.7.1 */
 				if (offset <= 0 || isNaN(offset)) {
 					if (isNaN(offset)) {
-						offset = evt.clientX - $(targ.parentNode).offset().left;
+						offset = evt.clientX - $(targ.parentNode).igOffset().left;
 					} else {
 						offset = evt.clientX - this._size + 0.05;
 					}

@@ -477,7 +477,7 @@ function openGroupByDialog(gridId) {
 	}
 
 	function getElementDimensions($element) {
-		var offset = $element.offset(),
+		var offset = $element.igOffset(),
 			top = offset.top,
 			bottom = top + $element[0].offsetHeight,
 			left = offset.left,

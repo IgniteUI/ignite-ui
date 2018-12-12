@@ -2579,7 +2579,7 @@
 						this._aft = mo.after ? false : true;
 						targetPosition = this._cache.columns[ this._tKey ];
 						this._showIndicators(targetLeft - this._getAbsoluteScroll(this.grid.headersTable()),
-							targetPosition.element.offset().top,
+							targetPosition.element.igOffset().top,
 							targetPosition.dimensions,
 							mo.fixing ? "right" : null);
 					} else {
@@ -2587,7 +2587,7 @@
 						this._aft = mo.before ? true : false;
 						targetPosition = this._cache.columns[ this._tKey ];
 						this._showIndicators(targetLeft - this._getAbsoluteScroll(this.grid.headersTable()),
-							targetPosition.element.offset().top,
+							targetPosition.element.igOffset().top,
 							targetPosition.dimensions,
 							mo.fixing ? "left" : null);
 					}
@@ -2707,7 +2707,7 @@
 			this._cmit.css("left", newl);
 			if (fromParent) {
 				fhr = this.grid.headersTable().find("tr").first();
-				fhrt = fhr.offset().top;
+				fhrt = fhr.igOffset().top;
 				this._cmib.css("top", fhrt - 16 - $.ig.util.getRelativeOffset(this._cmib).top);
 				this._cmit.css("top", fhrt + fhr.height() - $.ig.util.getRelativeOffset(this._cmit).top);
 			}
@@ -2814,7 +2814,7 @@
 			for (i = 0; i < cols.length; i++) {
 				id = cols[ i ].key || cols[ i ].identifier;
 				$th = this._getThById(id);
-				os = $th.offset();
+				os = $th.igOffset();
 				if (!os || $.type(os.left) !== "number") {
 					/* jQuery's API docs state that offset of a hidden element is undefined
 					however it still returns 0, 0 in every tested case - this is just for safety */
@@ -2970,7 +2970,7 @@
 			}
 			/* we need to consider having a fixed area
 			the scroll area is not part of it */
-			dragX -= this._hscroller.offset().left;
+			dragX -= this._hscroller.igOffset().left;
 			if (scrollLeft > 0 &&
 				left === true &&
 				Math.abs(dragX - scrollLeft) < this.options.movingScrollTolerance) {
@@ -3046,9 +3046,9 @@
 			fdir = this.grid.fixingDirection();
 			sl = this._hscroller.scrollLeft();
 			sAdjLeft = mo.position - sl;
-			fbodyL = this.grid.fixedBodyContainer().offset().left;
+			fbodyL = this.grid.fixedBodyContainer().igOffset().left;
 			fbodyW = this.grid.fixedBodyContainer().outerWidth();
-			scL = this._hscroller.offset().left;
+			scL = this._hscroller.igOffset().left;
 			scW = this._hscroller.outerWidth();
 			return (fdir === "left" && (sAdjLeft - fbodyL < fbodyW || sAdjLeft > scW + scL)) ||
 				(fdir === "right" && (sAdjLeft < scL || sAdjLeft - scL > scW));

@@ -290,7 +290,7 @@
 		}
 
 		function getElementDimensions($element) {
-			var offset = $element.offset(),
+			var offset = $element.igOffset(),
 				top = offset.top,
 				bottom = top + $element[0].offsetHeight,
 				left = offset.left,
@@ -315,7 +315,7 @@
 			w = parseInt($col[0].style.width, 10);
 			ok(Math.abs(w - size) < 3, "Test resized column with key " + columnKey + ". " + testDescription);
 			containers = $.ig.testingCF.gridTHeads(gridId);
-			equal(containers.unfixed.offset().top, containers.fixed.offset().top, "Test offset top of fixed and unfixed containers after try to scroll to 1000px for fixed columns. " + testDescription);
+			equal(containers.unfixed.igOffset().top, containers.fixed.igOffset().top, "Test offset top of fixed and unfixed containers after try to scroll to 1000px for fixed columns. " + testDescription);
 			// test whether sum of widths in colgroup is equal to totalWidth of the table
 			$.ig.testingCF.testFixedColumns(gridId, testDescription);
 		}

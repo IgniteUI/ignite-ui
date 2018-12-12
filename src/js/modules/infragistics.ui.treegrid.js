@@ -1360,7 +1360,7 @@
 							return;
 						}
 						dataIdx = $firstRow.attr("data-row-idx");
-						offsetTop = $row.offset().top;
+						offsetTop = $row.igOffset().top;
 						this._renderVirtualRecordsContinuous(parseInt(dataIdx, 10));
 						/* this._avgRowHeight = null; */
 						this._updateVirtualScrollContainer();
@@ -1370,7 +1370,7 @@
 							$curRow = $("#" + this.id() + " > tbody > tr[data-row-idx=" +
 								$row.attr("data-row-idx") + "]");
 							/* if you try to collapse some of the last rows diff will be not 0 */
-							diff = ($curRow.offset().top - offsetTop);
+							diff = ($curRow.igOffset().top - offsetTop);
 							if (Math.abs(diff) > 1) {
 								callAsync = true;
 								setTimeout(function () {

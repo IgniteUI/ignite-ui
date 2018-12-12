@@ -12791,7 +12791,7 @@
 					this._virtualScrollToIndex + "]");
 				delta = 0;
 				if (targetRow.length === 1 && firstRowDataIndex !== this._virtualScrollToIndex) {
-					delta = targetRow.offset().top - firstRow.offset().top;
+					delta = targetRow.igOffset().top - firstRow.igOffset().top;
 				}
 				this._virtualScrollToIndex = null;
 				if (delta > 0) {

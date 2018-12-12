@@ -695,8 +695,8 @@
 			
 						//verify are row heights syncronized
 						treegrid.find("tbody tr").each(function (index, element) {
-							equal($(element).position().top,
-								$("#treegrid_container tbody tr:eq(" + index + ")").position().top,
+							equal($(element).igPosition().top,
+								$("#treegrid_container tbody tr:eq(" + index + ")").igPosition().top,
 								"The top position of the fixed and unfixed part is syncronized");
 							equal($(element).outerHeight(),
 								$("#treegrid_container tbody tr:eq(" + index + ")").outerHeight(),

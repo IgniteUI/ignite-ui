@@ -797,7 +797,7 @@
 			}
 			if (!check || ($fLastTr.length > 0 &&
 				(Math.abs($fTbl.outerHeight() - $ufTbl.outerHeight()) > 1 ||
-				Math.abs($fLastTr.offset().top - $ufLastTr.offset().top) > 1))) {
+				Math.abs($fLastTr.igOffset().top - $ufLastTr.igOffset().top) > 1))) {
 				this.syncRowsHeights($fTrs, $ufTrs);
 				fH = $fTbl.height();
 				ufH = $ufTbl.height();
@@ -2712,7 +2712,7 @@
 				$lastTr = $ufTRs.last();
 			if ($lastTr.length > 0 &&
 				(Math.abs($fixedTable.outerHeight() - $unfixedTable.outerHeight()) > 1 ||
-				Math.abs($lastTr.offset().top - $fTRs.last().offset().top) > 1)) {
+				Math.abs($lastTr.igOffset().top - $fTRs.last().igOffset().top) > 1)) {
 				this.syncRowsHeights($fTRs, $ufTRs);
 				fH = $fixedTable.height();
 				ufH = $unfixedTable.height();
