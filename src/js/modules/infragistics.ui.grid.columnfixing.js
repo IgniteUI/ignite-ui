@@ -2019,7 +2019,7 @@
 					break;
 				default: //case "body":
 					fixedContainerId = this.grid.id() + "_fixedBodyContainer";
-					html = "<tbody>" + this._getRowsHtml($table.children("tbody"), type) + "</tbody>";
+					html = "<tbody class=\"" + this.grid.css.recordClass +"\">" + this._getRowsHtml($table.children("tbody"), type) + "</tbody>";
 					break;
 			}
 			$fixedContainer = $("<div id=\"" + fixedContainerId +
