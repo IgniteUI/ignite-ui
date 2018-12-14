@@ -3392,6 +3392,9 @@
 			}
 			if (this._editorProviders && this._editorProviders.length > 0) {
 				for ( i = 0; i < this._editorProviders.length; i++) {
+					if (!this._hasEditor(this._editorProviders[ i ])) {
+						continue;
+					}
 					this._setEditorOption(this._editorProviders[ i ].getEditor(), "language",
 						this.grid.options.language);
 				}
@@ -3413,6 +3416,9 @@
 			var regional = this.grid.options.regional, colKey, i;
 			if (this._editorProviders && this._editorProviders.length > 0) {
 				for ( i = 0; i < this._editorProviders.length; i++) {
+					if (!this._hasEditor(this._editorProviders[ i ])) {
+						continue;
+					}
 					colKey = this._editorProviders[ i ].getEditor().element.data("colKey");
 					if (!this.grid.columnByKey(colKey).regional) {
 						this._setEditorOption(this._editorProviders[ i ].getEditor(),
@@ -4472,9 +4478,9 @@
 			this.grid._rearrangeArray(this._editorProviders, start, len, at);
 			for (i = 0; i < this._editorProviders.length; i++) {
 			    /* Add check in case column does not have filtering editor */
-			    if ($.type(this._editorProviders[ i ].getEditor) !== "function") {
-			        continue;
-			    }
+			    if (!this._hasEditor(this._editorProviders[ i ])) {
+					continue;
+				}
 				$edtr = $(this._editorProviders[ i ].getEditor().element);
 				$edtr.data("colIndex", i);
 				$edtr.closest("td").find("span.ui-iggrid-filterbutton").data("colIndex", i);
@@ -4496,6 +4502,9 @@
 			this.grid._rearrangeArray(this.options.columnSettings, start, len, idx);
 			this.grid._rearrangeArray(this._editorProviders, start, len, idx);
 			for (i = 0; i < this._editorProviders.length; i++) {
+				if (!this._hasEditor(this._editorProviders[ i ])) {
+					continue;
+				}
 				$(this._editorProviders[ i ].getEditor().element).data("colIndex", i);
 				$(this._editorProviders[ i ].getEditor().element)
 					.closest("td")
@@ -7127,6 +7136,9 @@
 				type = this.grid.columnByKey(colkey).dataType;
 			}
 			return type;
+		},
+		_hasEditor: function (editorProvider) {
+			return ($.type(editorProvider.getEditor) === "function");
 		},
 		_selectDropDownItem: function (event, nav, expr) {
 			var $target = $(event.currentTarget), filterCondition, colIndex, sel, parent, requiresEntry,
