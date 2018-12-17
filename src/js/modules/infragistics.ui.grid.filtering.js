@@ -6165,6 +6165,24 @@
 			var gti = this.grid.options.tabIndex;
 			return gti + 1;
 		},
+		_getIntialConditionForCol: function (colSettings, key) {
+			var colSetting = colSettings.filter(function(obj) { return obj.columnKey === key; })[ 0 ],
+			initCond, colSetCond = colSetting.condition, condList = colSetting.conditionList;
+
+			//check if there is conditions list set and if so check wether the intial condition belongs to this list
+			if (condList) {
+				initCond = condList.indexOf(colSetCond) > -1 ?
+				 condList[ condList.indexOf(colSetCond) ] : condList[ 0 ];
+			   } else {
+				initCond = colSetting.condition;
+			}
+			if (colSetting.customConditions && colSetting.customConditions.hasOwnProperty(initCond)) {
+
+				// this is custom condition and column key is prepended in the conditions`s drop down value for this condition
+				initCond = key + "_" + initCond;
+			}
+			return initCond;
+		},
 		/* //Advanced filter dialog element selectors by row */
 		_addFilterFromDialog: function (e, expression) {
 			var tableBody = this.grid._rootContainer()
@@ -6280,7 +6298,7 @@
 				});
 				/* 2. conditions for the respective column will be populated later dynamically, when the column is changed */
 				conds = this._populateConditionsList(col.key, this._getColType(col.key));
-				this._renderAdvancedConditionsDropDown(cnd, conds);
+				this._renderAdvancedConditionsDropDown(cnd, conds, this._getIntialConditionForCol(cs, col.key));
 				/* M.H. 2 Apr 2013 Fix for bug #138403: The condition of the applied expression in the advanced dialog is not persisted after you open the dialog for the second time. */
 				if (condition !== undefined && cnd.length > 0) {
 					cnd.igTextEditor("value", conds.filter(function (c) {
@@ -6296,7 +6314,8 @@
 				input.attr("disabled", shouldDisable);
 				/* M.H. 4 Dec 2015 Fix for bug 210323: When applying a boolean filter "true" from dialog in igGrid filtering expression returns null */
 				if (cnd.length && !this.requiresFilteringExpression(condition)) {
-					this._changeFilterCondition({ target: cnd[ 0 ] });
+					this._changeFilterCondition({ target: cnd[ 0 ],
+						initCond: this._getIntialConditionForCol(cs, col.key) });
 				}
 				/*3. remove button for the filter */
 				this._getDialogRmvBtnByRow(filterRow)
@@ -6328,7 +6347,8 @@
 		_polulateFilterConditionDropDown: function (e, args) {
 			var selectedColName = args.newValue, conditionListElem,
 				cols = this.grid.options.columns, type,
-				input, i, col, conds, $tr, $target = $(e.target);
+				input, i, col, conds, $tr, $target = $(e.target),
+				cs = this.options.columnSettings;
 			$tr = $target.closest("[data-af-row]");
 			if (!$tr.length) {
 				$tr = $target.closest("tr");
@@ -6354,7 +6374,8 @@
 				return;
 			}
 			conds = this._populateConditionsList(col.key, type);
-			this._renderAdvancedConditionsDropDown(conditionListElem, conds);
+			this._renderAdvancedConditionsDropDown(conditionListElem, conds,
+					this._getIntialConditionForCol(cs, col.key));
 			this._populateFilterDialogInput(input, type, undefined,
 											col, conds[ 0 ].condition);
 		},
@@ -6662,9 +6683,10 @@
 			}
 			return conditions;
 		},
-		_renderAdvancedConditionsDropDown: function (conditionListElem, conditions) {
+		_renderAdvancedConditionsDropDown: function (conditionListElem, conditions, initCond) {
 			var i, condList = [],
-			editorWidth = this.options.filterDialogFilterDropDownDefaultWidth || 120;
+			editorWidth = this.options.filterDialogFilterDropDownDefaultWidth || 120,
+			cond = conditions.filter(function(obj) { return obj.condition === initCond; })[ 0 ].text;
 
 			/* clear the list from existing conditions */
 			conditionListElem.empty();
@@ -6688,7 +6710,7 @@
 					buttonType: "dropdown",
 					width: editorWidth,
 					dropDownAttachedToBody: true,
-					value: condList[ 0 ],
+					value: cond,
 					validatorOptions: {
 						notificationOptions:
 							{
