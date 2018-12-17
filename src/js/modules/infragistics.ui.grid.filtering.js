@@ -6167,19 +6167,42 @@
 		},
 		_getIntialConditionForCol: function (colSettings, key) {
 			var colSetting = colSettings.filter(function(obj) { return obj.columnKey === key; })[ 0 ],
-			initCond, colSetCond = colSetting.condition, condList = colSetting.conditionList;
+			initCond = this._getDefaultCondition(this._getColType(key)),
+			colSetCond = colSetting.condition, condList = colSetting.conditionList,
+			deafaultConditionList = this._populateConditionsList(key, this._getColType(key));
 
 			//check if there is conditions list set and if so check wether the intial condition belongs to this list
 			if (condList) {
-				initCond = condList.indexOf(colSetCond) > -1 ?
-				 condList[ condList.indexOf(colSetCond) ] : condList[ 0 ];
-			   } else {
-				initCond = colSetting.condition;
-			}
-			if (colSetting.customConditions && colSetting.customConditions.hasOwnProperty(initCond)) {
+				if ( condList.indexOf(colSetCond) > -1) {
+					initCond =  condList[ condList.indexOf(colSetCond) ];
 
-				// this is custom condition and column key is prepended in the conditions`s drop down value for this condition
-				initCond = key + "_" + initCond;
+					 //check for custom condition in conditioList
+					 if (colSetting.customConditions && colSetting.customConditions.hasOwnProperty(initCond)) {
+						initCond = key + "_" + initCond;
+					}
+				} else {
+					if (deafaultConditionList.indexOf(colSetCond > -1)) {
+						initCond = condList[ 0 ];
+					} else {
+						throw new Error($.ig.util.stringFormat(
+							this._getLocaleValue("initialConditionIsNotInTheConditionsListArray"), key));
+					}
+
+				}
+			} else {
+				//check if there is a custom condition
+				if (colSetting.customConditions && colSetting.customConditions.hasOwnProperty(initCond)) {
+					// this is custom condition and column key is prepended in the conditions`s drop down value for this condition
+					initCond = key + "_" + initCond;
+				} else {
+					if ( deafaultConditionList.filter(function(obj)
+						{ return obj.condition === colSetCond; }).length > 0) {
+						initCond = colSetCond;
+					} else {
+						throw new Error($.ig.util.stringFormat(
+							this._getLocaleValue("initialConditionIsNotInTheDefaultConditions"), key));
+					}
+				}
 			}
 			return initCond;
 		},
