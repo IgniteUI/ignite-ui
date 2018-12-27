@@ -153,7 +153,7 @@ namespace Infragistics.Web.Mvc
 
                 // we need to construct the features based on query string
                 //model.Features = this.InferFeatures(HttpContext.Current.Request.QueryString);
-                IQueryCollection queryString = filterContext.HttpContext.Request.Query;
+                IQueryCollection queryString = DataUtils.GetQueryString(filterContext.HttpContext);
 				this.SetModelPropertiesFromQueryString(model, queryString);
                 /* L.A. 25 June 2012 Fixed bug #115415 Because of performance reason AutoGenerateLayouts is by default set to false
                  * However, we need to guess the grid Type - flat or hierarchical in case of Ajax call
