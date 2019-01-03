@@ -3639,7 +3639,7 @@
 				footer = summary.parent(), shouldInitHeights = false, isInitiallyFiltered = false,
 				i, isFiltering = false, exprs, reInitHeights = false,
 				paging = grid.element.data("igGridPaging");
-			
+
 			if (!this._loadingIndicator) {
 				this._initLoadingIndicator();
 			}
