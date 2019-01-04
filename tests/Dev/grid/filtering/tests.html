@@ -860,7 +860,14 @@
 			var testId_38 = "igGridFiltering test 38: Test filtering time column through UI";
 			var testId_39 = "igGridFiltering test 39: Test all filter conditions in time column.";
 			var testId_40 = "igGridFiltering test 40: Test time column filtering using customeditorprovider.";
-
+			
+			//testing bug 260010
+			var testId_41 = "igGridFiltering test 41: Test if intial filtering condition is correctly applied in advanced filtering dialog";
+			var testId_42 = "igGridFiltering test 42: Test if the first condition in the list is applied when an invalid condition is set";
+			var testId_43 = "igGridFiltering test 43: Test if the custom condition is set as initial in advanced filtering dialog";
+			var testId_44 = "igGridFiltering test 44: Test if the first condition in the conditionList is set as intial if the intial condition, condition set in the columnSettings, is custom and does not belong to the conditionsList.";
+			var testId_45 = "igGridFiltering tets 45: Test if intial condition is applied when there is a conditionList defined";
+			var testId_46 = "igGridFiltering tets 46: Test if intial condition is applied when there is a conditionList defined and the condition is not avaliable in the list";
 			// test if the filtering row is rendered
 			test(testId_1, function () {
 				var tr = $('#grid1').find('.ui-iggrid-filterrow');
