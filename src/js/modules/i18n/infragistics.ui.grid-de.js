@@ -155,8 +155,7 @@
 			conditionListLengthCannotBeZero: "Das Array für die conditionList in columnSettings ist leer. Ein passendes Array für die conditionList sollte zur Verfügung stehen.",
 			conditionNotValidForColumnType: "Die Bedingung '{0}' gilt nicht für die aktuelle Konfiguration. Sie sollte durch eine Bedingung ersetzt werden, die zum Spaltentyp {1} passt.",
 			defaultConditionContainsInvalidCondition: "defaultExpression für Spalte '{0}' enthält eine unerlaubte Bedingung. Sie sollte durch eine Bedingung ersetzt werden, die zum Spaltentyp {0} passt.",
-			initialConditionIsNotInTheConditionsListArray: "The initial condition set in the columnSettings for column '{0}' is not avaliable in the conditionList array set in columnSettins",
-			initialConditionIsNotInTheDefaultConditions: "The intial condition set in the columnSettings for column '{0}' is not from the default or custom conditions. Please apply a valid condition."
+			initialConditionIsNotInTheConditionsListArrayOrIsNotInTheDefaultConditions: "The initial condition set in the columnSettings for column '{0}' is not from the default(or custom conditions) or is not avaliable in the conditionList array set in columnSettins.Please apply a valid condition."
 	};
 
 	$.ig.GridGroupBy = $.ig.GridGroupBy || {};

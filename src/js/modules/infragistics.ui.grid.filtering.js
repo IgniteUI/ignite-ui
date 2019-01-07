@@ -6167,44 +6167,30 @@
 		},
 		_getIntialConditionForCol: function (colSettings, key) {
 			var colSetting = colSettings.filter(function(obj) { return obj.columnKey === key; })[ 0 ],
-			initCond = this._getDefaultCondition(this._getColType(key)),
-			colSetCond = colSetting.condition, condList = colSetting.conditionList,
-			deafaultConditionList = this._populateConditionsList(key, this._getColType(key));
+				cond = colSetting.condition,
+				condList = colSetting.conditionList || this._populateConditionsList(key, this._getColType(key)).
+						map(function(obj) {return obj.condition;});
 
-			//check if there is conditions list set and if so check wether the intial condition belongs to this list
+			//check for custom condition in conditionList
+			if (colSetting.customConditions && colSetting.customConditions.hasOwnProperty(cond)) {
+				cond = key + "_" + cond;
+			}
+
+			//check if there is conditionList set in the columnSettings and if so check wether the intial condition belongs to this list
 			if (condList) {
-				if ( condList.indexOf(colSetCond) > -1) {
-					initCond =  condList[ condList.indexOf(colSetCond) ];
-
-					 //check for custom condition in conditioList
-					 if (colSetting.customConditions && colSetting.customConditions.hasOwnProperty(initCond)) {
-						initCond = key + "_" + initCond;
-					}
+				if (condList.indexOf(cond) !== -1) {
+					return condList[ condList.indexOf(cond) ];
 				} else {
-					if (deafaultConditionList.indexOf(colSetCond > -1)) {
-						initCond = condList[ 0 ];
+					if ( cond === this._getDefaultCondition(this._getColType(key)) ) {
+						return condList[ 0 ];
 					} else {
-						throw new Error($.ig.util.stringFormat(
-							this._getLocaleValue("initialConditionIsNotInTheConditionsListArray"), key));
-					}
-
-				}
-			} else {
-				//check if there is a custom condition
-				if (colSetting.customConditions && colSetting.customConditions.hasOwnProperty(initCond)) {
-					// this is custom condition and column key is prepended in the conditions`s drop down value for this condition
-					initCond = key + "_" + initCond;
-				} else {
-					if ( deafaultConditionList.filter(function(obj)
-						{ return obj.condition === colSetCond; }).length > 0) {
-						initCond = colSetCond;
-					} else {
-						throw new Error($.ig.util.stringFormat(
-							this._getLocaleValue("initialConditionIsNotInTheDefaultConditions"), key));
+							throw new Error($.ig.util.stringFormat(
+											this._getLocaleValue
+											("initialConditionIsNotInTheConditionsListArrayOrIsNotInTheDefaultConditions"), key));
 					}
 				}
 			}
-			return initCond;
+			return this._getDefaultCondition(this._getColType(key));
 		},
 		/* //Advanced filter dialog element selectors by row */
 		_addFilterFromDialog: function (e, expression) {
@@ -6709,7 +6695,8 @@
 		_renderAdvancedConditionsDropDown: function (conditionListElem, conditions, initCond) {
 			var i, condList = [],
 			editorWidth = this.options.filterDialogFilterDropDownDefaultWidth || 120,
-			cond = conditions.filter(function(obj) { return obj.condition === initCond; })[ 0 ].text;
+			cond = conditions.filter(function(obj) { return obj.condition === initCond; });
+			if (cond.length !== 0) { cond = cond[ 0 ].text; } else { cond = conditions[ 0 ].text; }
 
 			/* clear the list from existing conditions */
 			conditionListElem.empty();

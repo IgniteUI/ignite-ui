@@ -153,8 +153,7 @@
 				conditionListLengthCannotBeZero: "columnSettings の conditionList 配列が空です。conditionList に適切な配列を使用してください。",
 				conditionNotValidForColumnType: "条件 '{0}' は現在の構成に有効ではありません。{1} 列タイプに適切な条件で置き換えてください。",
 				defaultConditionContainsInvalidCondition: "'{0}' 列の defaultExpression に無効な条件が含まれています。{0} 列タイプに適切な条件で置き換えてください。",
-				initialConditionIsNotInTheConditionsListArray: "The initial condition set in the columnSettings for column '{0}' is not avaliable in the conditionList array set in columnSettins",
-				initialConditionIsNotInTheDefaultConditions: "The intial condition set in the columnSettings for column '{0}' is not from the default or custom conditions. Please apply a valid condition."
+				initialConditionIsNotInTheConditionsListArrayOrIsNotInTheDefaultConditions: "The initial condition set in the columnSettings for column '{0}' is not from the default(or custom conditions) or is not avaliable in the conditionList array set in columnSettins.Please apply a valid condition."
 		};
 
 		$.ig.GridGroupBy = $.ig.GridGroupBy || {};
