@@ -7,6 +7,8 @@ using System.Web;
 using System.Web.Mvc;
 using System.Reflection;
 using System.Data;
+using System.IO;
+using Newtonsoft.Json;
 #endregion // usings
 
 namespace Infragistics.Web.Mvc
@@ -135,13 +137,25 @@ namespace Infragistics.Web.Mvc
                 // we need to construct the features based on query string
                 //model.Features = this.InferFeatures(HttpContext.Current.Request.QueryString);
                 NameValueCollection queryString = filterContext.HttpContext.Request.QueryString;
+				if (HttpContext.Current.Request.HttpMethod == "POST")
+				{
+					Stream req = filterContext.HttpContext.Request.InputStream;
+					req.Seek(0, SeekOrigin.Begin);
+					string json = new StreamReader(req).ReadToEnd();
+					Dictionary<string, string> query = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+					queryString = query.Aggregate(new NameValueCollection(),
+						(seed, current) => {
+							seed.Add(current.Key, current.Value);
+							return seed;
+						});
+				}
 				this.SetModelPropertiesFromQueryString(model, queryString);
-                /* L.A. 25 June 2012 Fixed bug #115415 Because of performance reason AutoGenerateLayouts is by default set to false
+				/* L.A. 25 June 2012 Fixed bug #115415 Because of performance reason AutoGenerateLayouts is by default set to false
                  * However, we need to guess the grid type - flat or hierarchical in case of Ajax call
                  * and set the AutoGenerateLayouts=TRUE for hierarchical grid
                  * dbdepth is a parameter used only in that case.
                 */
-                if (queryString.AllKeys.Contains("dbdepth"))
+				if (queryString.AllKeys.Contains("dbdepth"))
                 {
                     model.AutoGenerateLayouts = true;
                 }

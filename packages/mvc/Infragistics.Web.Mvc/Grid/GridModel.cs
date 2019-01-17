@@ -2322,15 +2322,11 @@ namespace Infragistics.Web.Mvc
 				req.Seek(0, SeekOrigin.Begin);
 				string json = new StreamReader(req).ReadToEnd();
 				var dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
-
-				if (dict != null)
-				{
-					queryString = new NameValueCollection(dict.Count);
-					foreach (var k in dict)
-					{
-						queryString.Add(k.Key, k.Value);
-					}
-				}
+				queryString = dict.Aggregate(new NameValueCollection(),
+					(seed, current) => {
+						seed.Add(current.Key, current.Value);
+						return seed;
+					});
 			}
 
 			this.GetDataColumns();
