@@ -7,7 +7,9 @@
       <LocalizedSampleString Key="KO_IG_Editors" Value="Ignite UI Editors"/>
       <LocalizedSampleString Key="KO_Plain_Editors" Value="Plain INPUTs" />
       <LocalizedSampleString Key="KO_Order_Date" Value="Order Date" />
+	  <LocalizedSampleString Key="KO_Order_Time" Value="Order Time" />
 	  <LocalizedSampleString Key="KO_Ship_Date" Value="Ship Date" />
+	  <LocalizedSampleString Key="KO_Ship_Time" Value="Ship Time" />
       <LocalizedSampleString Key="KO_Due_in_Days" Value="Due in Days" />
       <LocalizedSampleString Key="KO_Customer_Name" Value="Customer Name" />
       <LocalizedSampleString Key="KO_Contact_Phone" Value="Contact Phone" />
@@ -263,7 +265,9 @@
       <LocalizedSampleString Key="KO_IG_Editors" Value="Ignite UI エディター"/>
       <LocalizedSampleString Key="KO_Plain_Editors" Value="プレーン INPUT 要素" />
       <LocalizedSampleString Key="KO_Order_Date" Value="注文日" />
+	  <LocalizedSampleString Key="KO_Order_Time" Value="注文時間" />
 	  <LocalizedSampleString Key="KO_Ship_Date" Value="出荷日付" />
+	  <LocalizedSampleString Key="KO_Ship_Time" Value="出荷時期" />
       <LocalizedSampleString Key="KO_Due_in_Days" Value="期限 (日)" />
       <LocalizedSampleString Key="KO_Customer_Name" Value="顧客名" />
       <LocalizedSampleString Key="KO_Contact_Phone" Value="電話番号" />
