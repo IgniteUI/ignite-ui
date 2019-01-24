@@ -9,7 +9,7 @@
       <LocalizedSampleString Key="KO_Order_Date" Value="Order Date" />
 	  <LocalizedSampleString Key="KO_Order_Time" Value="Order Time" />
 	  <LocalizedSampleString Key="KO_Ship_Date" Value="Ship Date" />
-	  <LocalizedSampleString Key="KO_Ship_Time" Value="Ship Date" />
+	  <LocalizedSampleString Key="KO_Ship_Time" Value="Ship Time" />
       <LocalizedSampleString Key="KO_Due_in_Days" Value="Due in Days" />
       <LocalizedSampleString Key="KO_Customer_Name" Value="Customer Name" />
       <LocalizedSampleString Key="KO_Contact_Phone" Value="Contact Phone" />
