@@ -401,7 +401,7 @@
 						//expand last row
 						var lastRow = $("#grid").find("tr.ui-iggrid-groupedrow").last();
 						var rowID = lastRow.attr("data-id");
-						var pos = lastRow.position().top;
+						var pos = lastRow.igPosition().top;
 						lastRow.find("span.ui-iggrid-expandbutton").mousedown();
 
 						setTimeout(function () {
@@ -409,7 +409,7 @@
 							//row should be rendered 
 							var grRow = $("tr[data-id = '" + rowID + "']");
 							equal(grRow.length, 1, "Row should be rendered in the DOM.");
-							equal(pos, grRow.position().top, "ScrollTop should not change.");
+							equal(pos, grRow.igPosition().top, "ScrollTop should not change.");
 						}, 300);
 					},300);
 				}, 200);

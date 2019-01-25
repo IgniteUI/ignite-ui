@@ -4592,16 +4592,16 @@
 			} else {
 				contHeight = container.outerHeight();
 				scHeight = sc.outerHeight();
-				rowPos = row.last().position();
+				rowPos = row.last().igPosition();
 				top = rowPos.top + row.outerHeight();
 				if (top + contHeight > scHeight) {
-					top = row.first().position().top - contHeight;
+					top = row.first().igPosition().top - contHeight;
 				}
 				if (!hasHeight) {
 					v = go.virtualization || go.rowVirtualization || go.columnVirtualization;
 					scrContainer = v ? this.grid._vdisplaycontainer() : this.grid.scrollContainer();
 					if (scrContainer.length) {
-						top += scrContainer.position().top;
+						top += scrContainer.igPosition().top;
 					}
 				}
 				top += sc.scrollTop();
@@ -4664,13 +4664,13 @@
 					v = go.virtualization || go.rowVirtualization || go.columnVirtualization;
 					scrContainer = v ? this.grid._vdisplaycontainer() : this.grid.scrollContainer();
 					if (scrContainer.length) {
-						offset = scrContainer.position().top;
+						offset = scrContainer.igPosition().top;
 					}
 				}
-				totalHeight = rowGrp.last().position().top + rowGrp.last().outerHeight() -
-					rowGrp.first().position().top;
+				totalHeight = rowGrp.last().igPosition().top + rowGrp.last().outerHeight() -
+					rowGrp.first().igPosition().top;
 				left = sc.outerWidth() - db.outerWidth() - sbw + sc.scrollLeft() - 5 /* indentation from right edge */;
-				top = rowGrp.first().position().top + totalHeight / 2 - db.outerHeight() / 2 +
+				top = rowGrp.first().igPosition().top + totalHeight / 2 - db.outerHeight() / 2 +
 					sc.scrollTop() + offset;
 				db.css({
 					top: top,
@@ -5385,12 +5385,12 @@
 				cellPosition, ct, cl, paddingRight;
 			if (scrollContainer.length && scrollContainer.has(cell).length) {
 				/* we might need to adjust the scroll to make the whole cell visible */
-				cellPosition = cell.position();
+				cellPosition = cell.igPosition();
 				paddingRight = this.grid.element
 					.find("tbody > tr:first > :last-child").attr("data-vscr-padding-icrement");
 				paddingRight = paddingRight && !cell.is(":last-child") ? parseInt(paddingRight, 10) : 0;
 				ct = cellPosition.top + scrollContainer.scrollTop();
-				cl = cell.offset().left - cell.offsetParent().offset().left + scrollContainer.scrollLeft();
+				cl = cell.igOffset().left - cell.offsetParent().igOffset().left + scrollContainer.scrollLeft();
 				if (cellPosition.left < 0) {
 					/* cell is left of the view */
 					scrollContainer.scrollLeft(cl);
@@ -5421,7 +5421,7 @@
 				scrollVDir, nextActiveElement.closest("tr").index() + (this.grid._startRowIndex || 0));
 		},
 		_setScrollTop: function (parent, child, direction, index) {
-			var parentOffset = parent.offset(), childOffset = child.offset(), childh, isDown, isUp, v, c;
+			var parentOffset = parent.igOffset(), childOffset = child.igOffset(), childh, isDown, isUp, v, c;
 			if (!child || child.length === 0) {
 				return;
 			}

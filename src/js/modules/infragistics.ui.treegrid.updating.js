@@ -631,11 +631,11 @@
 						this.grid._vdisplaycontainer()
 						: this.grid.scrollContainer();
 					if (scrContainer.length) {
-						offset = scrContainer.position().top;
+						offset = scrContainer.igPosition().top;
 					}
 				}
 				left = sc.outerWidth() - acb.outerWidth() - sbw - dbw + sc.scrollLeft() - 5; /* indentation from right edge */
-				top = row.position().top +
+				top = row.igPosition().top +
 					row.outerHeight() / 2 -
 					acb.outerHeight() / 2 +
 					sc.scrollTop() +

@@ -562,8 +562,8 @@
                     var target = $($("#grid1 tbody tr")[2]).find("td")[1];
                     var pos = getAbsolutePosition(target);
 
-                    ok($('#grid1_tooltips').offset().left === pos.X + 13, "Tooltip X correct!");
-                    ok($('#grid1_tooltips').offset().top === pos.Y + 18, "Tooltip Y correct!");
+                    ok($('#grid1_tooltips').igOffset().left === pos.X + 13, "Tooltip X correct!");
+                    ok($('#grid1_tooltips').igOffset().top === pos.Y + 18, "Tooltip Y correct!");
 
                     var target = $($("#grid1 tbody tr")[3]).find("td")[1];
                     var event = jQuery.Event("mousemove");
@@ -578,8 +578,8 @@
                         var target = $($("#grid1 tbody tr")[3]).find("td")[1];
                         var pos = getAbsolutePosition(target);
 
-                        ok($('#grid1_tooltips').offset().left === pos.X + 13, "Tooltip X correct!");
-                        ok($('#grid1_tooltips').offset().top === pos.Y + 18, "Tooltip Y correct!");
+                        ok($('#grid1_tooltips').igOffset().left === pos.X + 13, "Tooltip X correct!");
+                        ok($('#grid1_tooltips').igOffset().top === pos.Y + 18, "Tooltip Y correct!");
 
                         var target = $($("#grid1 tbody tr")[3]).find("td")[0];
                         var event = jQuery.Event("mousemove");
@@ -594,8 +594,8 @@
                             start();
                             var target = $($("#grid1 tbody tr")[3]).find("td")[0];
                             var pos = getAbsolutePosition(target);
-                            ok($('#grid1_tooltips').offset().left === pos.X + 13, "Tooltip X correct!");
-                            ok($('#grid1_tooltips').offset().top === pos.Y + 18, "Tooltip Y correct!");
+                            ok($('#grid1_tooltips').igOffset().left === pos.X + 13, "Tooltip X correct!");
+                            ok($('#grid1_tooltips').igOffset().top === pos.Y + 18, "Tooltip Y correct!");
                         }, showTimeOut + 500);
                     }, showTimeOut + 500);
                 }, showTimeOut + 500);
@@ -753,8 +753,8 @@
                 setTimeout(function () {
                     start();
 
-                    var expectedPositionTop = $("#grid5_scroll").offset().top + $("#grid5_scroll").outerHeight();
-                    var positionTop = $("#grid5_tooltips_popover").position().top;
+                    var expectedPositionTop = $("#grid5_scroll").igOffset().top + $("#grid5_scroll").outerHeight();
+                    var positionTop = $("#grid5_tooltips_popover").igPosition().top;
                     ok(positionTop + 1 > expectedPositionTop && positionTop - 1 < expectedPositionTop, "The expected top position of the popover is:" + expectedPositionTop + ". Actual top position:" + positionTop);
 
                 }, showTimeOut + 500);
@@ -828,8 +828,8 @@
                         setTimeout(function () {
                             start();
 
-                            var expectedPositionTop = $("#grid5_scroll").offset().top - $("#grid5_tooltips_popover").height();
-                            var positionTop = $("#grid5_tooltips_popover").position().top;
+                            var expectedPositionTop = $("#grid5_scroll").igOffset().top - $("#grid5_tooltips_popover").height();
+                            var positionTop = $("#grid5_tooltips_popover").igPosition().top;
                             ok(positionTop + 1 > expectedPositionTop && positionTop - 1 < expectedPositionTop, "The expected top position of the popover is:" + expectedPositionTop + ". Actual top position:" + positionTop);
 
                         }, showTimeOut + 500);
@@ -885,7 +885,7 @@
                         start();
                     	// M.P.: Calculating the midpoint of the visible part of the second column to equals the midpoint of the tooltip.
                         var expectedPos = parseInt($("#grid5").igGrid("option", "columns")[0].width) + ((parseInt($("#grid5").igGrid("option", "width")) - parseInt($("#grid5").igGrid("option", "columns")[0].width)) / 2);
-                        var actualPos = $("#grid5_tooltips_popover").position().left + ($("#grid5_tooltips_popover").width() / 2) - $("#grid5").igGrid("container").offset().left;
+                        var actualPos = $("#grid5_tooltips_popover").igPosition().left + ($("#grid5_tooltips_popover").width() / 2) - $("#grid5").igGrid("container").igOffset().left;
                         ok(expectedPos + 1 > actualPos && expectedPos - 1 < actualPos, "The tooltip should be positioned over the visible part of the cell. Actual left:" + actualPos + ", Expected:" + expectedPos);
                     }, showTimeOut + 500);
                 }, 200);
@@ -1102,12 +1102,12 @@
 				stop();
 				setTimeout(function () {
 					popover = $("#grid_tooltips_popover");
-					popoverMidpoint = popover.position().top + popover.height() / 2;
-					delta = Math.abs(popover.position().left + popover.width() - $(target).position().left);
+					popoverMidpoint = popover.igPosition().top + popover.height() / 2;
+					delta = Math.abs(popover.igPosition().left + popover.width() - $(target).igPosition().left);
 					//popover should be shown to left
 					ok(delta <= 11, "Horizontal position is correct");
-					ok($(target).offset().top < popoverMidpoint, "Popover's midpoint should be bellow the top of the target.Actual top:" + $(target).offset().top + ", midpoint is:" + popoverMidpoint);
-					ok(popoverMidpoint < $(target).offset().top + $(target).height(), "Popover's midpoint should be bellow the bottom of the target.Actual bottom:" + ($(target).offset().top + $(target).height()) + ", midpoint is:" + popoverMidpoint);
+					ok($(target).igOffset().top < popoverMidpoint, "Popover's midpoint should be bellow the top of the target.Actual top:" + $(target).igOffset().top + ", midpoint is:" + popoverMidpoint);
+					ok(popoverMidpoint < $(target).igOffset().top + $(target).height(), "Popover's midpoint should be bellow the bottom of the target.Actual bottom:" + ($(target).igOffset().top + $(target).height()) + ", midpoint is:" + popoverMidpoint);
 					start();
 				}, showTimeOut + 200);
             });
@@ -1155,8 +1155,8 @@
 						//check position
 						var target = $($("#grid_window tbody tr")[2]).find("td")[2]; //3rd row 3rd cell
 						var pos = getAbsolutePosition(target);
-						var left = $('#grid_window_tooltips').offset().left;
-						var top = $('#grid_window_tooltips').offset().top;
+						var left = $('#grid_window_tooltips').igOffset().left;
+						var top = $('#grid_window_tooltips').igOffset().top;
 						ok(left <= pos.X + 13 && left >= pos.X - 13, "Tooltip X correct!");
 						ok(top <= pos.Y + 18 && top >= pos.Y - 18, "Tooltip Y correct!");
 

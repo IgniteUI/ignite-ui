@@ -2932,9 +2932,9 @@
 			}
 			if (!isVisible) {
 				/* M.H. 3 April 2012 Fix for bug #104645 */
-				top = $layoutsDDField.offset().top -
-					$modalDialogContent.offset().top + $layoutsDDField.height() + 1;
-				left = $layoutsDDField.offset().left - $modalDialogContent.offset().left;
+				top = $layoutsDDField.igOffset().top -
+					$modalDialogContent.igOffset().top + $layoutsDDField.height() + 1;
+				left = $layoutsDDField.igOffset().left - $modalDialogContent.igOffset().left;
 				$dropDown.css({ "top": top, "left": left });
 			}
 			$dropDown.data("isAnimating", true);

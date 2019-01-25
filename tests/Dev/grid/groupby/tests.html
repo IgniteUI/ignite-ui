@@ -4288,8 +4288,8 @@
 			}
 
 			//simulate draging to reorder the groups into the group label
-			var x = Math.floor($("#grid_container li[data-key='Name']").offset().left + $("#grid_container li[data-key='Name']").outerWidth() / 2),
-				y = Math.floor($("#grid_container li[data-key='Name']").offset().top + $("#grid_container li[data-key='Name']").outerHeight() / 2),
+			var x = Math.floor($("#grid_container li[data-key='Name']").igOffset().left + $("#grid_container li[data-key='Name']").outerWidth() / 2),
+				y = Math.floor($("#grid_container li[data-key='Name']").igOffset().top + $("#grid_container li[data-key='Name']").outerHeight() / 2),
 				coord = { clientX: x, clientY: y };
 			$("#grid_container li[data-key='Name']").simulate("mousedown", coord);
 			coord = { clientX: x + 50, clientY: y };
@@ -4681,7 +4681,7 @@
 			});
 			$("#grid").igGridGroupBy("groupByColumn", "InvoiceNumber");
 			equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-			equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+			equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
 			equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			$grid.remove();
 		});

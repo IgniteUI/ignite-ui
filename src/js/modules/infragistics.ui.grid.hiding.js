@@ -2554,7 +2554,7 @@
 					left = offset.left + th.outerWidth() - dropDown.outerWidth();
 				} else {
 					/* M.H. 30 May 2017 Fix for bug 237138: When the hiding indicator is next to the igSplitter showing the hiding dropdown moves the grid. */
-					left = (th.closest("div").outerWidth() - th.position().left < dropDown.outerWidth()) ?
+					left = (th.closest("div").outerWidth() - th.igPosition().left < dropDown.outerWidth()) ?
 							button.outerWidth() + offset.left - dropDown.outerWidth() : offset.left;
 				}
 				left = Math.max(0, left);
