@@ -3596,9 +3596,7 @@
 						newMaxMethods++;
 					}
 				}
-				 if (newMaxMethods < 1) {
-					newMaxMethods = 1;
-				 }
+				newMaxMethods = Math.max(newMaxMethods, 1);
 				if (newMaxMethods > maxMethods) {
 					maxMethods = newMaxMethods;
 					columnMaxMethods = cs[ i ];
