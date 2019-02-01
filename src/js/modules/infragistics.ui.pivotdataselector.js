@@ -1665,7 +1665,7 @@
 		},
 		_shouldAppendToTarget: function (target, dragged) {
 			/*  Calculate the top of the dragged element and the drop target.*/
-			return target.offset().top + target.height() / 2 <
+			return target.igOffset().top + target.height() / 2 <
 					dragged.offset.top + this._const.dragCursorAt.top;
 		},
 		update: function () {

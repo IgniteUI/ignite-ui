@@ -6933,7 +6933,7 @@
 				/*left = left + parseInt($('body').css('margin-left'), 10) + parseInt($('body').css('padding-left'), 10); */
 				/*top = top + parseInt($('body').css('margin-top'), 10) + parseInt($('body').css('padding-top'), 10); */
 				/* finally, show the dropdown, if it is hidden, or hide it alternatively */
-				if (dd.offset().left !== left || dd.offset().top !== top) {
+				if (dd.igOffset().left !== left && dd.igOffset().top !== top) {
 					rOffset = $.ig.util.getRelativeOffset(dd);
 					left -= rOffset.left;
 					top -= rOffset.top;

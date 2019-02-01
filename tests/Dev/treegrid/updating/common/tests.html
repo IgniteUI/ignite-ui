@@ -828,14 +828,14 @@
 			// show button for root level
 			row = updating.grid.rowById(0);
 			updating.showAddChildButtonFor(row);
-			ok(row.position().top < button.position().top, 'Top position of the button is not correct.');
-			ok(row.position().top + row.outerHeight() > button.position().top + button.outerHeight(), 'Bottom position of the button is not correct.');
+			ok(row.igPosition().top < button.igPosition().top, 'Top position of the button is not correct.');
+			ok(row.igPosition().top + row.outerHeight() > button.igPosition().top + button.outerHeight(), 'Bottom position of the button is not correct.');
 
 			// show button for child level
 			row = updating.grid.rowById(7);
 			updating.showAddChildButtonFor(row);
-			ok(row.position().top < button.position().top, 'Top position of the button is not correct.');
-			ok(row.position().top + row.outerHeight() > button.position().top + button.outerHeight(), 'Bottom position of the button is not correct.');
+			ok(row.igPosition().top < button.igPosition().top, 'Top position of the button is not correct.');
+			ok(row.igPosition().top + row.outerHeight() > button.igPosition().top + button.outerHeight(), 'Bottom position of the button is not correct.');
 		});
 
 		testId_17 = "test 17:Test hideAddChildButton method";
@@ -858,8 +858,8 @@
 			// show button for root level
 			row = updating.grid.rowById(0);
 			updating.showAddChildButtonFor(row);
-			ok(row.position().top < button.position().top, 'Top position of the button is not correct.');
-			ok(row.position().top + row.outerHeight() > button.position().top + button.outerHeight(), 'Bottom position of the button is not correct.');
+			ok(row.igPosition().top < button.igPosition().top, 'Top position of the button is not correct.');
+			ok(row.igPosition().top + row.outerHeight() > button.igPosition().top + button.outerHeight(), 'Bottom position of the button is not correct.');
 
 			updating.hideAddChildButton();
 			ok(!button.is(':visible'), 'The button should be hidden but it\'s not.');

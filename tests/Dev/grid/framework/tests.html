@@ -287,8 +287,8 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid_caption").outerWidth(), 500, "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), 500, "The caption and the grid do not have the same width.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
 			test("Grid with fixedHeaders: true and no width, smaller height", function () {
@@ -305,7 +305,7 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
 				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
@@ -324,8 +324,8 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid_caption").outerWidth(), 450, "The grid does not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), 450, "The grid does not have the same width.");
 				equal($("#grid_container").outerHeight(), 3400, "The grid does not have the correct height.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
@@ -343,8 +343,8 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid_caption").outerWidth(), 400, "The grid does not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), 400, "The grid does not have the same width.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
 			test("Grid with fixedHeaders: true and smaller width, smaller height", function () {
@@ -361,9 +361,9 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid_caption").outerWidth(), 400, "The grid does not have the same width.");
-				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), 400, "The grid does not have the same width.");
+				equal(Math.round($("#grid_container").outerHeight()), 400, "The grid does not have the correct height.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
 			test("Grid with fixedHeaders: false and width: null, height: null", function () {
@@ -381,8 +381,8 @@
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid_caption").outerWidth(), 450, "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), 450, "The caption and the grid do not have the same width.");
 			});
 			test("Grid with fixedHeaders: false and bigger width, height: null", function () {
 				var captionHtml = "<div>Products</div>";
@@ -398,8 +398,8 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid_caption").outerWidth(), 500, "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), 500, "The caption and the grid do not have the same width.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
 			test("Grid with fixedHeaders: false and no width, smaller height", function () {
@@ -416,7 +416,7 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
 				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
@@ -435,8 +435,8 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid_caption").outerWidth(), 450, "The grid does not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), 450, "The grid does not have the same width.");
 				equal($("#grid_container").outerHeight(), 3400, "The grid does not have the correct height.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
@@ -454,8 +454,8 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid_caption").outerWidth(), 400, "The grid does not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), 400, "The grid does not have the same width.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
 			test("Grid with fixedHeaders: false and smaller width, smaller height", function () {
@@ -472,8 +472,8 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid_caption").outerWidth(), 400, "The grid does not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), 400, "The grid does not have the same width.");
 				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
@@ -494,8 +494,8 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid_caption").outerWidth(), 300, "The grid does not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), 300, "The grid does not have the same width.");
 				equal($("#grid_container").outerHeight(), 300, "The grid does not have the correct height.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
@@ -516,8 +516,8 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid_caption").outerWidth(), 300, "The grid does not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), 300, "The grid does not have the same width.");
 				equal($("#grid_container").outerHeight(), 300, "The grid does not have the correct height.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
@@ -538,8 +538,8 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid_caption").outerWidth(), 300, "The grid does not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), 300, "The grid does not have the same width.");
 				equal($("#grid_container").outerHeight(), 300, "The grid does not have the correct height.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
@@ -560,8 +560,8 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid_caption").outerWidth(), 300, "The grid does not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), 300, "The grid does not have the same width.");
 				equal($("#grid_container").outerHeight(), 300, "The grid does not have the correct height.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
@@ -581,13 +581,13 @@
 				}, true);
 				$dialog = $("#dialog");
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), Math.round($("#grid_container").outerWidth()), "The caption and the grid do not have the same width.");
 				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 				$("#dialog").dialog("option", "width", 400);
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				ok($("#grid_caption").outerWidth() <= 400, "The grid does not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), Math.round($("#grid_container").outerWidth()), "The caption and the grid do not have the same width.");
+				ok(Math.round($("#grid_caption").outerWidth()) <= 400, "The grid does not have the same width.");
 				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
@@ -606,8 +606,8 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid_caption").outerWidth(), 400, "The grid does not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), 400, "The grid does not have the same width.");
 				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
@@ -642,14 +642,14 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid_caption").outerWidth(), 400, "The grid does not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), 400, "The grid does not have the same width.");
 				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 				$grid.igGrid("option", "width", "500px");
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid_caption").outerWidth(), 500, "The grid does not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal(Math.round($("#grid_caption").outerWidth()), 500, "The grid does not have the same width.");
 				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
@@ -3735,7 +3735,7 @@
 				equal($("#grid-bug-automation_headers colgroup").find("col").eq(1).width(), parseInt($("#grid-bug-automation").igGrid("option", "columns")[1].width), "Company Name column should have 200px width");
 				equal($("#grid-bug-automation_headers colgroup").find("col").eq(2).width(), parseInt($("#grid-bug-automation").igGrid("option", "columns")[2].width), "Contact Name column should have 100px width");
 				equal(colWidthSum, $("#grid-bug-automation").width(), "Sum of columns widths should equal to grid width");
-				equal($("#grid-bug-automation_displayContainer").width(), $("#grid-bug-automation_container").width() - $("#grid-bug-automation_scrollContainer").width(), "");
+				equal($("#grid-bug-automation_displayContainer").width(), $("#grid-bug-automation_container").width() - $("#grid-bug-automation_scrollContainer").outerWidth(), "");
 			});
 			//T.B. bug 214909("Horizontal scrollbar changes width when a column is fixed and commit API is called")
 			test("Horizontal scrollbar changes width when commit API is called", function () {
@@ -3766,7 +3766,7 @@
 				$("#grid-bug-automation").igGrid("commit");
 				equal($("#grid-bug-automation_hscroller").css("overflow"), "scroll", "Horizontal scrollbar should have overflow:scroll");
 				equal($("#grid-bug-automation_hscroller").find("div").width(), $("#grid-bug-automation").width() - 17, "Horizontal scrollbar width should be a substraction between grid table width and vertical scrollbar width");
-				equal($("#grid-bug-automation_headers").parent().offset().left, $("#grid-bug-automation_scroll").offset().left, "");
+				equal($("#grid-bug-automation_headers").parent().igOffset().left, $("#grid-bug-automation_scroll").igOffset().left, "");
 			});
 
 			var employees = [

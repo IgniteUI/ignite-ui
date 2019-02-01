@@ -3509,7 +3509,7 @@
 				measuresProps,
 				absoluteOffset;
 			/*  Get the position of the first column header.*/
-			firstColumnHeaderPosition = headersTable.find("th[data-axis]:first").position();
+			firstColumnHeaderPosition = headersTable.find("th[data-axis]:first").igPosition();
 			/*  Calculate the height of the column header rows.*/
 			columnHeadersHeight = 0;
 			if ($.ig.util.isFF) {
@@ -3529,7 +3529,7 @@
 								$("#" + containerId + "_container") :
 								$("#" + containerId + "_table_container");
 				containerParent = container.parent();
-				containerPosition = container.position();
+				containerPosition = container.igPosition();
 			}
 			if (this.options.height !== null) {
 				firstRowHeaderPosition = {
@@ -3562,15 +3562,15 @@
 				rowsOverlayLeft = firstRowHeaderPosition.left;
 			} else {
 				firstRowHeaderPosition = this.grid().headersTable()
-										.find("tbody tr:first").position();
+										.find("tbody tr:first").igPosition();
 				columnsOverlayTop = firstColumnHeaderPosition.top +
-									headersTable.parent().parent().position().top;
+									headersTable.parent().parent().igPosition().top;
 				columnsOverlayLeft = firstColumnHeaderPosition.left +
-									headersTable.parent().parent().position().left;
+									headersTable.parent().parent().igPosition().left;
 				rowsOverlayTop = firstRowHeaderPosition.top +
-									headersTable.parent().parent().position().top;
+									headersTable.parent().parent().igPosition().top;
 				rowsOverlayLeft = firstRowHeaderPosition.left +
-									headersTable.parent().parent().position().left;
+									headersTable.parent().parent().igPosition().left;
 			}
 			if (this.options.hideRowsDropArea && this.options.hideColumnsDropArea &&
 				this.options.hideMeasuresDropArea && this.options.hideFiltersDropArea) {
@@ -3641,7 +3641,7 @@
 			);
 		},
 		_calculateOffset: function(jQueryObj) {
-			var el = jQueryObj, offset = { top: 0, left: el.offset().left };
+			var el = jQueryObj, offset = { top: 0, left: el.igOffset().left };
 
 			while (el[ 0 ].tagName && el.scrollParent()[ 0 ].firstChild.name !== "html") {
 				offset.top += el.scrollParent().scrollTop();
@@ -3686,7 +3686,7 @@
 		},
 		_shouldAppendToTarget: function (target, dragged) {
 			/*  Calculate the top of the dragged element and the drop target.*/
-			return target.offset().left + target.width() / 2 <
+			return target.igOffset().left + target.width() / 2 <
 					dragged.offset.left + this._const.dragCursorAt.left;
 		},
 		_onToggleTupleMember: function (evt) {

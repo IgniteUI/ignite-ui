@@ -1959,7 +1959,7 @@
 			if (!$selItem.length) {
 				return;
 			}
-			$ddCont.scrollTop($selItem.position().top -
+			$ddCont.scrollTop($selItem.igPosition().top -
 					((this.dropDownVisibleItemsCount - 1) * $selItem.outerHeight()));
 		},
 		_onSelectDropDownPageIndex: function (event, args) {

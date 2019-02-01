@@ -2228,8 +2228,8 @@
 		},
 		_setScrollTop: function (nextActiveElement, parent, child, direction, index) {
 			var childh, isDown, isUp, v, c,
-				parentOffset = parent.offset(),
-				childOffset = child.offset();
+				parentOffset = parent.igOffset(),
+				childOffset = child.igOffset();
 			if (!child || child.length === 0) {
 				return;
 			}
@@ -2277,7 +2277,7 @@
 			}
 		},
 		_setScrollLeft: function (parent, child, direction, index) {
-			var parentOffset = parent.offset(), sc, childOffset = child.offset(), fullLeft;
+			var parentOffset = parent.igOffset(), sc, childOffset = child.igOffset(), fullLeft;
 			if (!child || !child.length || !parent.length) {
 				return;
 			}

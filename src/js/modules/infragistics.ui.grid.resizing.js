@@ -729,10 +729,10 @@
 			body.addClass(this.css.resizingHandleCursor);
 
 			if (this.grid._isMultiColumnGrid) {
-				heightOffset = th.offset().top - this._gridContainerPositioningOffset().top;
+				heightOffset = th.igOffset().top - this._gridContainerPositioningOffset().top;
 			}
 
-			resizeLineTop = th.offset().top + this._gridContainerPositioningOffset().top;
+			resizeLineTop = th.igOffset().top + this._gridContainerPositioningOffset().top;
 			/* A.Y. bug 84856. */
 			/* if we don't have fixed headers it is posible for the grid */
 			/* to be scrolled vertically so that part of the header is hidden */
@@ -775,11 +775,11 @@
 				childrenLength = children.length,
 				child = null,
 				cellToResize;
-			width = event.pageX - $th.offset().left;
+			width = event.pageX - $th.igOffset().left;
 			if (width < 0) {
 				width = 0;
 			}
-			offsetHeight = $th.offset().top - this.grid.headersTable().offset().top;
+			offsetHeight = $th.igOffset().top - this.grid.headersTable().igOffset().top;
 			if (!this.options.deferredResizing) {
 				for (i = childrenLength - 1; i >= 0; i--) {
 					if (children[ i ].allowResizing && !children[ i ].hidden) {
@@ -808,14 +808,14 @@
 					/* update resizeLine position to match header right */
 					this._resizeLine.css({
 						"left":
-							$th.offset().left +
+							$th.igOffset().left +
 							$th.outerWidth() +
 							this._gridContainerPositioningOffset().left,
 						"visibility": "visible"
 					});
 				}
 			} else {
-				offsetLeft = $th.offset().left;
+				offsetLeft = $th.igOffset().left;
 				range = { min: offsetLeft, max: offsetLeft };
 				for (i = 0; i < childrenLength; i++) {
 					child = children[ i ];
@@ -856,14 +856,14 @@
 				offsetLeft,
 				offsetHeight;
 			if (!this.options.deferredResizing) {
-				width = event.pageX - th.offset().left;
+				width = event.pageX - th.igOffset().left;
 
 				if (width < 0) {
 					width = 0;
 				}
 
 				if (this.grid._isMultiColumnGrid) {
-					offsetHeight = th.offset().top - this.grid.headersTable().offset().top;
+					offsetHeight = th.igOffset().top - this.grid.headersTable().igOffset().top;
 				}
 
 				resizeResult = this._resizeColumn(columnIndex, width, true, event);
@@ -874,7 +874,7 @@
 					/* update resizeLine position to match header right */
 					this._resizeLine.css({
 						"left":
-							th.offset().left +
+							th.igOffset().left +
 							th.outerWidth() +
 							this._gridContainerPositioningOffset().left,
 						"visibility": "visible"
@@ -883,7 +883,7 @@
 			} else {
 				/* update resizeLine position to the postion of the mouse after range coercion */
 				range = this._getRange(this.options.columnSettings[ columnIndex ]);
-				offsetLeft = th.offset().left;
+				offsetLeft = th.igOffset().left;
 				range.min += offsetLeft;
 				range.max += offsetLeft;
 
@@ -907,7 +907,7 @@
 
 			if (this.options.deferredResizing) {
 				/* M.H. 8 Nov 2012 Fix for bug #126554 */
-				width = event.pageX - th.offset().left;
+				width = event.pageX - th.igOffset().left;
 				children = column.children;
 				childrenLength = children.length;
 				childrenToResize = [];
@@ -986,7 +986,7 @@
 				columnIndex = $.inArray(column, this.grid._visibleColumns());
 
 			if (this.options.deferredResizing) {
-				width = event.pageX - th.offset().left;
+				width = event.pageX - th.igOffset().left;
 				width = this._coerceRange(this._getRange(this.options.columnSettings[ columnIndex ]), width);
 
 				this._resizeColumn(columnIndex, width, true, event);
@@ -1451,8 +1451,8 @@
 			var gridContainer = this.grid.container(),
 				containerPosition = gridContainer.css("position"),
 				gridContainerOffsetParent = gridContainer.offsetParent(),
-				gridContainerPosition = gridContainer.position(),
-				gridContainerOffset = gridContainer.offset(),
+				gridContainerPosition = gridContainer.igPosition(),
+				gridContainerOffset = gridContainer.igOffset(),
 				offsetParentScrollTop,
 				offsetParentScrollLeft;
 			/* M.H. 16 Jul 2014 Fix for bug #175900: Resizing columns in a virtual grid positions the seperation line offset to the left and above of the column border */

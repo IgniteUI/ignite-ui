@@ -1042,8 +1042,8 @@
 					/* parent of hTable is direct child to the container
 					use first thead height for cases of MCH or fixedHeaders: false */
 					"top": (this.grid.options.height || this.grid.options.width ?
-							hTable.parent().position().top :
-							hTable.position().top) +
+							hTable.parent().igPosition().top :
+							hTable.igPosition().top) +
 						hTable.find("thead:first").outerHeight()
 				});
 				overlay.children("div:first").css("padding-left", this.options.rowSelectorColumnWidth);
