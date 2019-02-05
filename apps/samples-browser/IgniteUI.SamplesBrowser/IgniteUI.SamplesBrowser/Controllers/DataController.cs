@@ -3,7 +3,6 @@ using IgniteUI.SamplesBrowser.Models.Repositories;
 using System.Linq;
 using System.Web.Http;
 using System.Web.Http.OData.Query;
-using System.Web.Http.OData;
 using IgniteUI.SamplesBrowser.Application.Model;
 using System.Collections.Generic;
 using System.Net;
@@ -13,11 +12,16 @@ using IgniteUI.SamplesBrowser.Models;
 using LinqToTwitter;
 using System.Configuration;
 using Infragistics.Web.Mvc;
+using System.Web.Http.Filters;
+using System.IO.Compression;
+using System.IO;
+using System.Threading.Tasks;
 
 namespace IgniteUI.SamplesBrowser.Controllers
 {
 	public class DataController : ApiController
 	{
+        [Compress]
 		[ActionName("gridperformance")]
 		public object GetGridPerformance(int rowsCount, bool databind, int colscount)
 		{
@@ -39,6 +43,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			return new { Records = data, TotalRecordsCount = totalRecCount };
 		}
 
+        [Compress]
 		[ActionName("gridperformance")]
 		public object GetGridPerformance(int rowsCount, bool databind, int colscount, int page, int pageSize)
 		{
@@ -212,4 +217,77 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			return perfModel;
 		}
 	}
+
+    public class Compress : ActionFilterAttribute
+    {
+        public override void OnActionExecuted(HttpActionExecutedContext actionExecutedContext)
+        {
+            HttpRequestMessage request = actionExecutedContext.Request;
+            HttpResponseMessage response = actionExecutedContext.Response;
+
+            string acceptEncoding = null;
+            if (request.Headers.AcceptEncoding != null && request.Headers.AcceptEncoding.Any())
+            {
+                acceptEncoding = request.Headers.AcceptEncoding.First().Value;
+                if (acceptEncoding.ToLower().Contains("gzip") || acceptEncoding.ToLower().Contains("deflate"))
+                {
+                    response.Content = new CompressedContent(response.Content, acceptEncoding);
+                    response.Headers.TryAddWithoutValidation("Content-Encoding", acceptEncoding);
+                }
+            }
+        }
+    }
+    public class CompressedContent : HttpContent
+    {
+        private HttpContent httpContent;
+        private string encodingType;
+
+        public CompressedContent(HttpContent content, string encodingType)
+        {
+            this.httpContent = content;
+            this.encodingType = encodingType.ToLowerInvariant();
+
+            if (this.encodingType != "gzip" && this.encodingType != "deflate")
+            {
+                throw new InvalidOperationException("Invalid encoding type. Valid types are 'gzip' and 'deflate'");
+            }
+
+            // copy the headers from the original content
+            foreach (KeyValuePair<string, IEnumerable<string>> header in httpContent.Headers)
+            {
+                this.Headers.TryAddWithoutValidation(header.Key, header.Value);
+            }
+
+            this.Headers.ContentEncoding.Add(encodingType);
+        }
+
+        protected override bool TryComputeLength(out long length)
+        {
+            length = -1;
+
+            return false;
+        }
+
+        protected override Task SerializeToStreamAsync(Stream stream, TransportContext context)
+        {
+            Stream compressedStream = null;
+
+            if (this.encodingType == "gzip")
+            {
+                compressedStream = new GZipStream(stream, CompressionMode.Compress, leaveOpen: true);
+            }
+            else if (this.encodingType == "deflate")
+            {
+                compressedStream = new DeflateStream(stream, CompressionMode.Compress, leaveOpen: true);
+            }
+
+            return httpContent.CopyToAsync(compressedStream).ContinueWith(tsk =>
+            {
+                if (compressedStream != null)
+                {
+                    compressedStream.Dispose();
+                }
+            });
+        }
+    }
 }

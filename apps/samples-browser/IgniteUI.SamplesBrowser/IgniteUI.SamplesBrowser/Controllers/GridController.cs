@@ -13,8 +13,6 @@ using System.Collections.Specialized;
 using System.Text.RegularExpressions;
 using System.Web;
 using LinqToTwitter;
-using IgniteUI.SamplesBrowser.Models;
-using System.IO.Compression;
 using System.Reflection;
 using System.Linq.Expressions;
 using System.Text;
@@ -592,34 +590,6 @@ namespace IgniteUI.SamplesBrowser.Controllers
 				}
 			}
 			return dt;
-		}
-
-	}
-
-	public class Compress : ActionFilterAttribute
-	{
-		public override void OnActionExecuting(ActionExecutingContext filterContext)
-		{
-			HttpRequestBase request = filterContext.HttpContext.Request;
-
-			string acceptEncoding = request.Headers["Accept-Encoding"];
-
-			if (string.IsNullOrEmpty(acceptEncoding)) return;
-
-			acceptEncoding = acceptEncoding.ToUpperInvariant();
-
-			HttpResponseBase response = filterContext.HttpContext.Response;
-
-			if (acceptEncoding.Contains("GZIP"))
-			{
-				response.AppendHeader("Content-encoding", "gzip");
-				response.Filter = new GZipStream(response.Filter, CompressionMode.Compress);
-			}
-			else if (acceptEncoding.Contains("DEFLATE"))
-			{
-				response.AppendHeader("Content-encoding", "deflate");
-				response.Filter = new DeflateStream(response.Filter, CompressionMode.Compress);
-			}
 		}
 	}
 }
