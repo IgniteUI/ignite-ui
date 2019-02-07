@@ -1086,6 +1086,40 @@
 					equal(events_dropDownCancelClickedColumnKey, 'ReorderPoint', 'Test Cancel clicked client side event - columnKey');
 				});
 
+				//bug #260155
+				test("Test if an empty summaries row is visible after operations that require re-rendering", function(){
+					var grid = $("<table id='grid_260155'></table>").appendTo("body");
+					grid.igGrid({
+						autoGenerateColumns: true,
+						width: "600px",
+						height: "200px",
+						defaultColumnWidth: "100px",
+						features: [
+							{
+								name: "Sorting"
+							},
+							{ 
+								name: "Summaries"
+							}
+						],
+						dataSource: [
+							{ "ProductID": 1, "ProductGroup": "9001", "Name": "Adjustable Race" },
+							{ "ProductID": 2, "ProductGroup": "9001", "Name": "Bearing Ball" },
+							{ "ProductID": 3, "ProductGroup": "8010", "Name": "BB Ball Bearing" }
+						]
+					});
+					ClickDropDownMethods("grid_260155", "ProductID", ['count', 'min', 'max', 'sum', 'avg'], true);
+					ClickDropDownMethods("grid_260155", "ProductGroup", ['count'], true);
+					ClickDropDownMethods("grid_260155", "Name", ['count'], true);
+					$("#grid_260155_ProductID").click();
+					$tfoot = GetFooterTable('grid_260155');
+					stop();
+					setTimeout(function(){
+						start();
+						equal($tfoot.find('tr').length, 1, 'Footer rows count should be 1');
+						$("#grid_260155").igGrid("destroy");
+					}, 500);
+				})
 				// bug #244927 - Summary setting is reset when a grouping is canceled.
 				test("test data binding is reverting the summaries to their original state", function () {
 					$("#grid1").igGridSummaries("option", "columnSettings", [{
