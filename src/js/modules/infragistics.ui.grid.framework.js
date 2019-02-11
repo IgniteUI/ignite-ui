@@ -9845,7 +9845,9 @@
 								if (hasFixedFooter) {
 									this._lastFooterCol.css("width", this._lastColPixelWidth + "px");
 								}
-								this._lastDataCol.css("width", this._lastColPixelWidth + "px");
+								if (this._lastDataCol) {
+									this._lastDataCol.css("width", this._lastColPixelWidth + "px");
+								}
 							} else {
 								gridWidth += specialColumnsWidth;
 							}
@@ -9862,7 +9864,7 @@
 							this._lastColPixelWidth -= this._scrollbarWidth();
 							this._lastDataCol.css("width", this._lastColPixelWidth + "px");
 						}
-					} else if (this._allColumnWidthsInPercentage) {
+					} else if (this._allColumnWidthsInPercentage && this._lastDataCol) {
 						gridWidth = this.container().width();
 						specialColumnsWidth = this._calculateSpecialColumnsWidth();
 						if (this._allSpecialColumnsInPercentage() === true && specialColumnsWidth > 0) {
@@ -10488,7 +10490,6 @@
 				this._calculateAutoResizableWidths(ufCols);
 				this._calculateAutoResizableWidths(fCols, true);
 				this._rerenderColgroups(false);
-				this._updateGridContentWidth();
 			}
 		},
 		_calculateAutoResizableWidths: function (columns, fixed) {

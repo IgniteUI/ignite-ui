@@ -3698,6 +3698,42 @@
 				var scrollContainer = $("#grid-bug-automation_scrollContainer");
 				ok(displayContainer.height() === scrollContainer.height() && scrollContainer.height() === 400, "Height of display container should be 400px");
 			});
+			
+			//V.K bug 260849
+			test("When defaultColumnWidth is set to '*', there is a non-data column and autoFitLastColumn is true a horizontal scrollbar is rendered.", function(){
+				var grid = $("<table></table>").attr("id", "grid_260849").appendTo($("#testbed"));
+				grid.igGrid({
+					width: "100%",
+					dataSource: [
+						{ "EmployeeID": 1, "LastName": "Davolio", "FirstName": "Nancy", "Title": "Sales Representative" },
+						{ "EmployeeID": 9, "LastName": "Dodsworth", "FirstName": "Anne", "Title": "Sales Representative" }
+					],
+					autoGenerateColumns: false,
+					autofitLastColumn: true,
+                	primaryKey: "EmployeeID",
+                	columns: [
+                	    { key: "EmployeeID", headerText: "Employee ID", dataType: "number", width: "*" },
+                	    { key: "LastName", headerText: "Last Name", dataType: "string", width: "*" },
+                	    { key: "FirstName", headerText: "First Name", dataType: "string", width: "*"},
+                	    { key: "Title", headerText: "Title", dataType: "string", width: "*"}
+                	],
+				features:[
+					{
+						name: "RowSelectors"
+					},
+					{
+						name: "Selection"
+					},
+					{
+						name: "GroupBy",
+						columnSettings: [
+							 { columnKey: "LastName", isGroupBy: true }
+						]
+					}
+				]
+				});
+				equal($("#grid_260849").height(), $("#grid_260849_scroll").height(), "There is no horizontal scrollbar rendered");
+			});
 
 			//T.B. bug 212105("Option autofitLastColumn:false is not working properly when rowVirtualization is enabled and total width of the columns is less than grid width")
 			test("Option autofitLastColumn:false is not working properly when rowVirtualization is enabled", function () {
@@ -4679,7 +4715,7 @@
 		<h2 id="qunit-userAgent"></h2>
 		<ol id="qunit-tests"></ol>
 	</div>
-	<div style="float: left;" id="testbed">
+	<div style="float: left;width:100%" id="testbed">
 		<table id="netflixGrid"></table>
 		<table id="northwindGrid1"></table>
 		<table id="northwindGrid2"></table>
