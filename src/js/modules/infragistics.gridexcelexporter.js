@@ -1096,7 +1096,8 @@
 
 			    // H.A. 10.07.2017 fix bug #238473 - Child grids' cell values on a exported excel file are different from those on the browser when exporting igHierarchicalGrid.
 			    if (!isHeader && gridColumn.dataType === "date" && $.type(cellValue) === "string") {
-			        cellValue = new Date(parseInt(cellValue.substr(6), 10));
+					// H.P. February 5th 2019 fix bug #260932 - IgGridExcelExporter does not properly parse ISo 8601 date string
+					cellValue = new Date(Date.parse(cellValue));
 			    }
 				args = {
 					columnKey: gridColumn.key,
