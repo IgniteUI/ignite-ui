@@ -1,8 +1,8 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 	<Target Name="CopyFiles" BeforeTargets="Build" Condition="Exists('$(MSBuildProjectDirectory)\wwwroot')">
 		<ItemGroup>  
-			<IgniteUIJSFiles Include="$(USERPROFILE)\.nuget\packages\igniteui\19.1.Revision\content\Scripts\Infragistics\js\**\*.*"/> 
-			<IgniteUICSSFiles Include="$(USERPROFILE)\.nuget\packages\igniteui\19.1.Revision\content\Content\Infragistics\css\**\*.*"/>
+			<IgniteUIJSFiles Include="$(USERPROFILE)\.nuget\packages\igniteui\(BuildNumber)\content\Scripts\Infragistics\js\**\*.*"/> 
+			<IgniteUICSSFiles Include="$(USERPROFILE)\.nuget\packages\igniteui\(BuildNumber)\content\Content\Infragistics\css\**\*.*"/>
 		</ItemGroup> 
 		
 		<Copy SourceFiles="@(IgniteUIJSFiles)" 
