@@ -925,16 +925,6 @@
 			}
 			upd = this.grid.element.data("igGridUpdating");
 			sel = this._getSelectionInstance();
-			if (sel && sel._suspend) {
-				if (upd) {
-					if (upd.findInvalid()) {
-						return;
-					}
-					upd._endEdit(null, true);
-				} else {
-					return;
-				}
-			}
 			offset = this._v ? this.grid._startRowIndex : 0;
 			row = checkbox.parent().parent();
 			if (this.grid.hasFixedColumns() && sel) {
@@ -956,6 +946,16 @@
 				this.grid._selection.select(rowId, true, { element: row, checkbox: checkbox });
 			} else {
 				this.grid._selection.deselect(rowId, { element: row, checkbox: checkbox });
+			}
+			if (sel && sel._suspend) {
+				if (upd) {
+					if (upd.findInvalid()) {
+						return;
+					}
+					upd._endEdit(null, true);
+				} else {
+					return;
+				}
 			}
 		},
 		_handleHeaderCheck: function (checkbox) {
