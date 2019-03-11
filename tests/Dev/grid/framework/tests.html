@@ -3882,6 +3882,19 @@
 				});
 
 			});
+			//260151 - When setting an igDataSource instance as dataSource of the igGrid some options set on the igDataSource are overwritten.
+			test("Test if ds settings are ovverwritten by igGrid", function(){
+				var ds = new $.ig.DataSource({ requestType: 'POST', responseContentType: 'text/plain'}),
+					grid =  $("<table></table>").attr("id", "grid_autoGenerate").appendTo($("#testbed"));
+					grid.igGrid({
+						dataSource: ds
+					});
+					
+				equal(ds.settings.responseContentType, "text/plain", "responseContentType is correctly set." );
+				equal( ds.settings.requestType, "POST", "requestType is correctly set.");
+				
+				grid.remove();
+			});
 
 			//Bug #219190 - Grid is thowing an error when the data source is empty
 			test("Test initializing a grid with empty data source", function () {

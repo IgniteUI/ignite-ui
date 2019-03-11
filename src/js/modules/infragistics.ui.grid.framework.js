@@ -4923,8 +4923,12 @@
 				responseDataKey: this.options.responseDataKey,
 				responseTotalRecCountKey: this.options.responseTotalRecCountKey,
 				dataSource: this.options.dataSource,
-				requestType: this.options.requestType,
-				responseContentType: this.options.responseContentType,
+				requestType: this.options.dataSource && this.options.dataSource.settings &&
+				this.options.dataSource.settings.requestType ?
+				this.options.dataSource.settings.requestType : this.options.requestType,
+				responseContentType: this.options.dataSource && this.options.dataSource.settings &&
+				this.options.dataSource.settings.responseContentType ?
+				this.options.dataSource.settings.responseContentType : this.options.responseContentType,
 				primaryKey: this.options.primaryKey,
 				localSchemaTransform: this.options.localSchemaTransform,
 				autoCommit: this.options.autoCommit,
