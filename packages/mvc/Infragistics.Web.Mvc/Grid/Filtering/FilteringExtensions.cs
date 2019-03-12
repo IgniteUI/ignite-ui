@@ -1437,7 +1437,7 @@ namespace Infragistics.Web.Mvc
             }
             else {
                 double d;
-                if (Double.TryParse(text, out d)) value = d;
+                if (Double.TryParse(text, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture.NumberFormat, out d)) value = d;
             }
             if (value == null) throw ParseError(SR.GetString("Grid_InvalidRealLiteral"), text);
             NextToken();
