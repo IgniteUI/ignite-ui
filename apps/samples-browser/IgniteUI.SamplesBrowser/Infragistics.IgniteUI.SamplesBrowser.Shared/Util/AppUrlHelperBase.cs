@@ -289,6 +289,22 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
             return url;
         }
 
+        public string ToCanonical(string lang = "")
+        {
+            var request = Config.GetHttpContext().Request;
+            int port = request.Url.Port;
+            string scheme = request.Url.Scheme;
+            string host = request.Url.DnsSafeHost;
+            string appPath = request.Url.AbsolutePath;
+
+            switch(lang)
+            {
+                case "en": return Config.CanonicalUrlEn + appPath;
+                case "ja": return Config.CanonicalUrlJa + appPath;
+                default: return request.Url.AbsoluteUri;
+            }
+        }
+
         #endregion //Public Methods
     }
 }

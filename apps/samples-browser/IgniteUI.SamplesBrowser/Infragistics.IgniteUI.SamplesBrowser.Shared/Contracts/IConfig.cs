@@ -42,6 +42,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         bool IsHttps { get; }
         bool EnableLocalInstallGen { get; }
         HttpContextBase GetHttpContext();
-        
+        string CanonicalUrlEn { get; }
+        string CanonicalUrlJa { get; }
     }
 }
