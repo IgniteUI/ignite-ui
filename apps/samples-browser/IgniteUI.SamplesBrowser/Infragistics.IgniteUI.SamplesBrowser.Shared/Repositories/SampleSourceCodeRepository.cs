@@ -224,7 +224,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             if (Config.ReplaceLocalizedStringsAtRuntime)
                 runtimeBodySource = ReplaceLocalizedStrings(runtimeBodySource);
 
-            if (this.Sample.ControlPathResolved == "map" && !string.IsNullOrEmpty(this.Config.BingMapsKey))
+            if ((this.Sample.ControlPathResolved == "map" || this.Sample.ControlPathResolved == "popover") && !string.IsNullOrEmpty(this.Config.BingMapsKey))
                 runtimeBodySource = ReplaceMapHelperUrl(runtimeBodySource);
 
             return runtimeBodySource;
