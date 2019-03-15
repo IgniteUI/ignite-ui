@@ -7375,16 +7375,29 @@
 			return true;
 		},
 		_editorValueForCondition: function (filterCondition, editorProvider) {
-			var date = new Date(), custConds = this._dsTransformedCustomConditions;
+		    var date = new Date(), custConds = this._dsTransformedCustomConditions, colKey, editorIndex;
 			if (filterCondition === "true") {
 				editorProvider.setValue(this._getLocaleValue("trueLabel"));
 			} else if (filterCondition === "false") {
 				editorProvider.setValue(this._getLocaleValue("falseLabel"));
 			} else if (filterCondition === "today") {
-				editorProvider.setValue(new Date());
+				editorIndex = this._editorProviders.indexOf(editorProvider);
+			    colKey = this.options.columnSettings[ editorIndex ].columnKey;
+
+				if (this.grid.columnByKey(colKey).dateDisplayType === "utc") {
+				    editorProvider.setValue(new Date(
+						Date.UTC(date.getFullYear(),
+								date.getMonth(),
+								date.getDate(),
+								0, 0, 0, 0)));
+				} else {
+				    editorProvider.setValue(date);
+				}
 			} else if (filterCondition === "yesterday") {
-				if (this.grid.options.enableUTCDates) {
-					editorProvider.setValue(new Date(
+				editorIndex = this._editorProviders.indexOf(editorProvider);
+			    colKey = this.options.columnSettings[ editorIndex ].columnKey;
+				if (this.grid.columnByKey(colKey).dateDisplayType === "utc") {
+				    editorProvider.setValue(new Date(
 										Date.UTC(date.getFullYear(),
 												date.getMonth(),
 												date.getDate() - 1,
