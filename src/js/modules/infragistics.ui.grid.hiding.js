@@ -1235,42 +1235,41 @@
 		},
 		showColumn: function (column, callback) {
 			/* Shows a hidden column. If the column is not hidden the method does nothing.
-			Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.
+			Note: This method is asynchronous, which means that it returns immediately, and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.
 			```
-				//Show column with columnIndex 0
+				//Show the column with columnIndex 0
 				$(".selector").%%WidgetName%%("showColumn", 0);
 
-				//Show multicolumnheader with key 'Root'
-				$(".selector").%%WidgetName%%("showColumn", 'Root', true);
+				//Show the column with a key 'Name'
+				$(".selector").%%WidgetName%%("showColumn", "Name");
 
-				//Show column with key 'Name' with a callback function which executes after the column is shown (showing column operation is asynchronous)
-				$(".selector").%%WidgetName%%("showColumn", 'Name', false, function () {
+				//Show the column with a key 'Name', with a callback function which executes after the column is shown (showing column operation is asynchronous)
+				$(".selector").%%WidgetName%%("showColumn", "Name", function () {
 					// Custom code which executes after the show column operation is complete.
 				});
 			```
-			paramType="number|string" An identifier for the column. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.
-			paramType="bool" optional="true" If it is true then the column is of type multicolumnheader. An identifier for the column should be of type string.
-			paramType="function" optional="true" Specifies a custom function to be called when the column(s) is shown(optional)
+			paramType="number|string" An identifier for the column. If a number is provided it will be used as a column index; else if a string is provided, it will be used as a column key.
+			paramType="function" optional="true" Specifies a custom function to be called after the column gets shown(optional)
 			*/
 			this.grid.showColumn(column, callback);
 		},
 		hideColumn: function (column, callback) {
 			/* Hides a visible column. If the column is hidden the method does nothing.
-			Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.
+			Note: This method is asynchronous, which means that it returns immediately, and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.
 			```
-				//Hide column with columnIndex 0
+				//Hide the column with columnIndex 0
 				$(".selector").%%WidgetName%%("hideColumn", 0);
 
-				//Hide multicolumnheader with key 'Root'
-				$(".selector").%%WidgetName%%("hideColumn", 'Root', true);
+				//Hide the column with a key 'Name'
+				$(".selector").%%WidgetName%%("hideColumn", "Name");
 
-				//Hide column with key 'Name' with a callback function which executes after the column is hidden (hiding column operation is asynchronous)
-				$(".selector").%%WidgetName%%("hideColumn", 'Name', false, function () {
+				//Hide the column with a key 'Name', with a callback function which executes after the column is hidden (hiding column operation is asynchronous)
+				$(".selector").%%WidgetName%%("hideColumn", "Name", function () {
 					// Custom code which executes after the hide column operation is complete.
 				});
 			```
-			paramType="number|string" An identifier for the column. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.
-			paramType="function" optional="true" Specifies a custom function to be called when the column is hidden(optional)
+			paramType="number|string" An identifier for the column. If a number is provided it will be used as a column index; else if a string is provided, it will be used as a column key.
+			paramType="function" optional="true" Specifies a custom function to be called after the column gets hidden(optional)
 			*/
 			this.grid.hideColumn(column, callback);
 		},
