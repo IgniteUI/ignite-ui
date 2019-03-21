@@ -64,7 +64,7 @@ export class AppComponent {
             maxHeight: null,
             maxWidth: 250,
             contentTemplate: function () {
-                var location = $(this)[0].value ? $(this)[0].value : "Sofia,Bulgaria";
+                var location = $(this)[0].value ? $(this)[0].value : "Cranbury, USA";
                 var imgTemplate = "<img class='map' alt='${value}' src='https://dev.virtualearth.net/REST/V1/Imagery/Map/AerialWithLabels/${value}?mapSize=250,250&format=jpeg&key=${bingKey}'>";
                 var data = [{ value: location, bingKey: mapHelper.bingData() }];
                 return $.ig.tmpl(imgTemplate, data);
