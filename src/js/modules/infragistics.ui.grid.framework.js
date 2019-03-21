@@ -4917,16 +4917,19 @@
 					*/
 				}
 			}
+			instanceOfDs = this.options.dataSource &&
+				typeof this.options.dataSource._xmlToArray === "function" &&
+				typeof this.options.dataSource._encodePkParams === "function";
 			dataOptions = {
 				callback: $.proxy(this._renderData, this),
 				callee: this,
 				responseDataKey: this.options.responseDataKey,
 				responseTotalRecCountKey: this.options.responseTotalRecCountKey,
 				dataSource: this.options.dataSource,
-				requestType: this.options.dataSource && this.options.dataSource.settings &&
+				requestType: instanceOfDs &&
 				this.options.dataSource.settings.requestType ?
 				this.options.dataSource.settings.requestType : this.options.requestType,
-				responseContentType: this.options.dataSource && this.options.dataSource.settings &&
+				responseContentType: instanceOfDs &&
 				this.options.dataSource.settings.responseContentType ?
 				this.options.dataSource.settings.responseContentType : this.options.responseContentType,
 				primaryKey: this.options.primaryKey,
@@ -4959,9 +4962,6 @@
 			/* M.H. 27 Mar 2014 Fix for bug #168313: Grid overrides the data source schema fields
 			and the localSchemaTransform option if DataSource schema is set in the DataSource(taken from options)
 			and is of type DataSchema then we use it otherwise we should generate it */
-			instanceOfDs = this.options.dataSource &&
-				typeof this.options.dataSource._xmlToArray === "function" &&
-				typeof this.options.dataSource._encodePkParams === "function";
 			if ((instanceOfDs && (this.options.dataSource.settings.schema === null ||
 				!this.options.dataSource.settings.schema.fields ||
 				(this.options.dataSource.settings.schema.fields &&
