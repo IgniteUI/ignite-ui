@@ -29,5 +29,6 @@
     <files>
 	  <file src="dist\$Config$\ja\js\" target="content\Scripts\Infragistics\js" />
 	  <file src="dist\$Config$\ja\css\" target="content\Content\Infragistics\css" />
+      <file src="IgniteUI.targets" target="build" />
     </files>
 </package>

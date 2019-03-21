@@ -1256,6 +1256,106 @@
 				grid.igGrid("destroy").remove();
 			});
 
+			//bug #261291
+			test("RowSelector's check box doesn't get unchecked if igGrid has virtualization and cell is in edit mode.", function () {
+				var grid = $("<table></table>").attr("id", "grid_261291").appendTo(".mainContainer"), row, cbox;
+				grid.igGrid({
+					autoGenerateColumns: false,
+					width: "500px",
+					height: "400px",
+					virtualization: true,
+					autoCommit: true,
+                	virtualizationMode: 'continuous',
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "200px" },
+						{ headerText: "Product Name", key: "Name", dataType: "string", width: "200px" }
+					],
+					primaryKey: "ProductID",
+					dataSource: [
+						{ "ProductID": 1, "Name": "Adjustable Race" },
+						{ "ProductID": 2, "Name": "Adjustable Race" },
+						{ "ProductID": 3, "Name": "BB Ball Bearing" },
+						{ "ProductID": 4, "Name": "BB Ball Bearing" }
+					],
+					features: [
+						{ name: "RowSelectors",	enableCheckBoxes: true },
+						{ name: "Selection", multipleSelection: true },
+						{
+							name: "Updating",
+							editMode: "cell"
+                    }
+					]
+				});
+				grid.igGridSelection("selectRow", 0);				
+				grid.igGridUpdating("startEdit", 1, 1);
+
+				var editor = grid.igGridUpdating("editorForKey", "Name");
+				editor.igTextEditor("value", "test");
+
+				var row = grid.igGrid("rowById", 1);
+				var cbox = row.find("[name='chk']");
+				cbox.click();
+				ok(!grid.igGridUpdating("isEditing"), "Cell should exit edit mode");
+				var rows = grid.igGrid("selectedRows");
+				equal(rows.length, 0, "Row should be deselected.");
+
+				// no cells should be selected
+				equal(grid.find("td.ui-iggrid-selectedcell").length, 0, "No cells selected.");
+				grid.igGrid("destroy").remove();
+			});
+
+			//bug #261290
+			test("Selected cell style is assigned to a cell in the last row if igGrid is configured with continuous virtualization, row selectors, a fixed column, summaries and updating.", function () {
+				var grid = $("<table></table>").attr("id", "grid_261290").appendTo(".mainContainer"), row, cbox;
+				grid.igGrid({
+					autoGenerateColumns: false,
+					width: "500px",
+					height: "400px",
+					virtualization: true,
+					autoCommit: true,
+                	virtualizationMode: 'continuous',
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "200px" },
+						{ headerText: "Product Name", key: "Name", dataType: "string", width: "200px" }
+					],
+					primaryKey: "ProductID",
+					dataSource: [
+						{ "ProductID": 1, "Name": "Adjustable Race" },
+						{ "ProductID": 2, "Name": "Adjustable Race" },
+						{ "ProductID": 3, "Name": "BB Ball Bearing" },
+						{ "ProductID": 4, "Name": "BB Ball Bearing" }
+					],
+					features: [
+						{ name: "RowSelectors",	enableCheckBoxes: true },
+						{ name: "Selection", multipleSelection: true },
+						{
+							name: "Updating",
+							editMode: "cell"
+						},
+						{
+                        name: "ColumnFixing",
+                        fixingDirection: "left",
+                        columnSettings: [
+                            { columnKey: "FirstName", allowFixing: true, isFixed: true },   // Must
+                        ]
+                    }
+					]
+				});
+				grid.igGridSelection("selectRow", 0);				
+				grid.igGridUpdating("startEdit", 1, 1);
+
+				var editor = grid.igGridUpdating("editorForKey", "Name");
+				editor.igTextEditor("value", "test");
+
+				var row = $(grid.igGrid("fixedRowAt", 0));
+				var cbox = row.find("[name='chk']");
+				cbox.click();
+				ok(!grid.igGridUpdating("isEditing"), "Cell should exit edit mode");
+				var rows = grid.igGrid("selectedRows");
+				equal(rows.length, 0, "Row should be deselected.");
+				grid.igGrid("destroy").remove();
+			});
+
 			function checkClass(cont, classToCheck) {
 				ok(cont.hasClass(classToCheck), 'The control with id: ' + cont[0].id + ' does not contain the class: ' + classToCheck);
 			}
