@@ -906,7 +906,8 @@
 		    }
 
 		    if ($.type(gridColumn.formatter) === "function") {
-		        dataCell = gridColumn.formatter(dataCell);
+				// H.P. 22.03.2019 Fix #260457 - igGrid column formatter function is called by the igGridExcelExporter without second argument
+		        dataCell = gridColumn.formatter(dataCell, dataRow);
 		    }
 		    return dataCell;
 		},
