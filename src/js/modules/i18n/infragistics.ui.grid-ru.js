@@ -154,7 +154,8 @@
 			featureChooserNotReferenced: "Скрипт модуля выбора опций отсутствует. Чтобы избежать этой ошибки, добавьте ссылку на файл ig.ui.grid.featurechooser.js, используйте загрузчик или ссылку на комбинированный скрипт.",
 			conditionListLengthCannotBeZero: "Массив conditionList в параметре columnSettings пуст. Нужно указать подходящий массив для conditionList.",
 			conditionNotValidForColumnType: "Условие '{0}' неприменимо для текущей конфигурации. Следует заменить его на условие, подходящее для столбца типа {1}.",
-			defaultConditionContainsInvalidCondition: "defaultExpression для столбца '{0}' содержит недопустимое условие. Следует заменить его на условие, подходящее для столбца типа {0}."
+			defaultConditionContainsInvalidCondition: "defaultExpression для столбца '{0}' содержит недопустимое условие. Следует заменить его на условие, подходящее для столбца типа {0}.",
+			initialConditionIsNotInTheConditionsListArrayOrIsNotInTheDefaultConditions: "The initial condition set in the columnSettings for column '{0}' is not from the default(or custom conditions) or is not avaliable in the conditionList array set in columnSettins.Please apply a valid condition."
 	};
 
 	$.ig.GridGroupBy = $.ig.GridGroupBy || {};

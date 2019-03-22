@@ -862,7 +862,15 @@
 			var testId_38 = "igGridFiltering test 38: Test filtering time column through UI";
 			var testId_39 = "igGridFiltering test 39: Test all filter conditions in time column.";
 			var testId_40 = "igGridFiltering test 40: Test time column filtering using customeditorprovider.";
-
+			
+			//testing bug 260010
+			var testId_41 = "igGridFiltering test 41: Test if intial filtering condition is correctly applied in advanced filtering dialog";
+			var testId_42 = "igGridFiltering test 42: Test if the first condition in the list is applied when an invalid condition is set";
+			var testId_43 = "igGridFiltering test 43: Test if the custom condition is set as initial in advanced filtering dialog";
+			var testId_44 = "igGridFiltering test 44: Test if the first condition in the conditionList is set as intial if the intial condition, condition set in the columnSettings, is custom and does not belong to the conditionsList.";
+			var testId_45 = "igGridFiltering tets 45: Test if intial condition is applied when there is a conditionList defined";
+			var testId_46 = "igGridFiltering tets 46: Test if intial condition is applied when there is a conditionList defined and the condition is not avaliable in the list";
+			var testId_47 = "igGridFiltering test 47: Test if there is a conditionList set and no intial condition (which means thet the grid will try to set the default condition as intial ) the first element from conditionList is going to be selected"
 			// test if the filtering row is rendered
 			test(testId_1, function () {
 				var tr = $('#grid1').find('.ui-iggrid-filterrow');
@@ -1136,6 +1144,264 @@
 				}, 500);
 			});
 
+			// bug 260010: Test if initally set condition is correctly applied in advanced filtring dialog
+			test(testId_41, function(){
+			 	var grid = $("<table></table>").attr("id", "grid_260010").appendTo($("#testbed"));
+				grid.igGrid({
+					width: "700px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: 200, dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: 200, dataType: "number" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: 200, dataType: "string" },
+						{ headerText: "Product Description", key: "ProductDescription", width: 200, dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: 200, dataType: "date" }
+					],
+					dataSource: namedData,
+					features: [
+						{
+							name: "Filtering",
+							type: "local",
+							mode: "advanced",
+							columnSettings: [
+								{
+									columnKey: "UnitPrice",
+									condition: "contains"
+								}
+							]
+						}
+					]
+				});
+			 	$('#grid_260010_dd_UnitPrice_button').click();
+			 	stop();
+			 	setTimeout(function () {
+			 		var conditionsTextEditorVal = $('#grid_260010_container .ui-igedit-input:eq(2)').igTextEditor("value");
+			 		equal(conditionsTextEditorVal, "Contains", "Selected condition matches  the intially set condition.");
+					grid.igGrid("destroy");
+			 		start();
+			 	},500);
+			 });
+
+			// bug 260010: Test if exception is thrown if an invalid condition is set as intial.
+			test(testId_42, function(){
+				var errMsg;
+				var grid =  $("<table></table>").attr("id", "grid_260010_invalid").appendTo($("#testbed"));
+				grid.igGrid({
+					width: "700px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: 200, dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: 200, dataType: "number" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: 200, dataType: "string" },
+						{ headerText: "Product Description", key: "ProductDescription", width: 200, dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: 200, dataType: "date" }
+					],
+					dataSource: namedData,
+					features: [
+						{
+							name: "Filtering",
+							type: "local",
+							mode: "advanced",
+							columnSettings: [
+								{
+									columnKey: "UnitPrice",
+									//set invalid intital condition
+									condition: "containssss"
+								}
+							]
+						}
+					]
+				});
+				try{
+					$('#grid_260010_invalid_dd_UnitPrice_button').click();
+				}
+				catch(e) {
+					errMsg = e.message;
+				}
+				equal(errMsg, "The initial condition set in the columnSettings for column 'UnitPrice' is not from the default(or custom conditions) or is not avaliable in the conditionList array set in columnSettins.Please apply a valid condition.","Invalid initial condition should throw exception.")
+				grid.igGrid("destroy");
+		});
+
+		// bug 260010: Test if inital custom condition is applied correctly
+		test(testId_43, function(){
+			var grid =  $("<table></table>").attr("id", "grid_260010_custCond").appendTo($("#testbed"));
+			grid.igGrid({
+				width: "700px",
+				autoGenerateColumns: false,
+				columns: [
+					{ headerText: "Product ID", key: "ProductID", width: 200, dataType: "number" },
+					
+					{ headerText: "Product Description", key: "ProductDescription", width: 200, dataType: "string" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", width: 200, dataType: "number" },
+					{ headerText: "Unit Price", key: "UnitPrice", width: 200, dataType: "string" },
+					{ headerText: "Date Added", key: "DateAdded", width: 200, dataType: "date" }
+				],
+				dataSource: namedData,
+				features: [
+					{
+						name: "Filtering",
+						type: "local",
+						mode: "advanced",
+						columnSettings: [
+							{
+								columnKey: "ProductDescription",
+								//set invalid intital condition
+								condition: "endsWithE",
+								customConditions: {
+						  			endsWithE: {
+						  							labelText: "endsWithE",
+						  							requireExpr: false,
+						  							filterFunc: filterByE
+									  }
+								}
+						  	},
+						]
+					}
+				]
+			});
+			function filterByE(value, expression, dataType, ignoreCase, preciseDateFormat) {
+				return value.endsWith("e");
+			}
+			$('#grid_260010_custCond_dd_ProductDescription_button').click();
+			stop();
+			setTimeout(function () {
+				var conditionsTextEditorVal = $('#grid_260010_custCond_container .ui-igedit-input:eq(2)').igTextEditor("value");
+				equal(conditionsTextEditorVal, "endsWithE", "Selected condition matches the intially set custom condition.");
+				grid.igGrid("destroy");
+				start();
+			},500);
+		});
+		
+		//bug 260010: Test if exception is thrown if the intial condition does not belong to conditionList (and is not the default condition)
+		test(testId_44, function(){
+				var errMsg, grid =  $("<table></table>").attr("id", "grid_260010_condList").appendTo($("#testbed"));
+				grid.igGrid({
+					width: "700px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: 200, dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: 200, dataType: "number" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: 200, dataType: "string" },
+						{ headerText: "Product Description", key: "ProductDescription", width: 200, dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: 200, dataType: "date" }
+					],
+					dataSource: namedData,
+					features: [
+						{
+							name: "Filtering",
+							type: "local",
+							mode: "advanced",
+							columnSettings: [
+								{
+									columnKey: "ProductDescription",
+									//set initial custom condition that is not in the list
+									condition: "endsWithE",
+									conditionList: ["equals", "startsWith", "contains" ],
+									customConditions: {
+							  			endsWithE: {
+							  							labelText: "endsWithE",
+							  							requireExpr: false,
+							  							filterFunc: filterByE
+										  }
+									}
+								}
+							]
+						}
+					]
+			});
+			function filterByE(value, expression, dataType, ignoreCase, preciseDateFormat) {
+				return value.endsWith("e");
+			}
+			try{
+				$('#grid_260010_condList_dd_ProductDescription_button').click();
+			} catch(e){
+				errMsg = e.message;
+			}
+			equal(errMsg, "The initial condition set in the columnSettings for column 'ProductDescription' is not from the default(or custom conditions) or is not avaliable in the conditionList array set in columnSettins.Please apply a valid condition.","Invalid initial condition should throw exception.")
+				grid.igGrid("destroy");
+			});
+
+			//bug 260010: Test if inital condition is applied correctly when there is a conditionList defined
+			test(testId_45, function(){
+			var grid =  $("<table></table>").attr("id", "grid_260010").appendTo($("#testbed"));
+			grid.igGrid({
+					width: "700px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: 200, dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: 200, dataType: "number" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: 200, dataType: "string" },
+						{ headerText: "Product Description", key: "ProductDescription", width: 200, dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: 200, dataType: "date" }
+					],
+					dataSource: namedData,
+					features: [
+						{
+							name: "Filtering",
+							type: "local",
+							mode: "advanced",
+							columnSettings: [
+								{
+									columnKey: "ProductDescription",
+									//set initial  condition from the conditionList
+									condition: "startsWith",
+									conditionList: ["equals", "startsWith", "contains" ]
+								}
+							]
+						}
+					]
+			});
+			$('#grid_260010_dd_ProductDescription_button').click();
+			stop();
+			setTimeout(function () {
+				var conditionsTextEditorVal = $('#grid_260010_container .ui-igedit-input:eq(2)').igTextEditor("value");
+				equal(conditionsTextEditorVal, "Starts with", "Selected condition matches  the intially set condition from //conditionList.");
+				grid.igGrid("destroy");
+				start();
+			},500);
+			});
+
+//bug 260010: Test if an excpetion is thrown if the intial condition (if no inital condition is set in the col settings we consider the default condition as intial) set is not avaliable in the ocnditionList
+test(testId_46, function(){
+				var grid =  $("<table></table>").attr("id", "grid_260010").appendTo($("#testbed"));
+				grid.igGrid({
+					width: "700px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: 200, dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: 200, dataType: "number" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: 200, dataType: "string" },
+						{ headerText: "Product Description", key: "ProductDescription", width: 200, dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: 200, dataType: "date" }
+					],
+					dataSource: namedData,
+					features: [
+						{
+							name: "Filtering",
+							type: "local",
+							mode: "advanced",
+							columnSettings: [
+								{
+									columnKey: "ProductDescription",
+									//set initial  condition from teh conditionList
+									condition: "startsWith",
+									conditionList: ["equals", "contains" ]
+								}
+							]
+						}
+					]
+				});
+			try{
+				$('#grid_260010_dd_ProductDescription_button').click();
+				}
+				catch(e) {
+					errMsg = e.message;
+				}
+				equal(errMsg, "The initial condition set in the columnSettings for column 'ProductDescription' is not from the default(or custom conditions) or is not avaliable in the conditionList array set in columnSettins.Please apply a valid condition.","Invalid initial condition should throw exception.")
+				//equal(errMsg, "","Invalid initial condition should throw exception.")
+				grid.igGrid("destroy");
+			});
+
 			//Bug 178259
 			test(testId_22, function () {
 				//set advance filterDialogHeight
@@ -1204,7 +1470,45 @@
 					}, 300);
 				}, 100);
 			});
-
+			//bug 260010: Test if there is a conditionList set and no intial condition (which means thet the grid will try to set the default condition as intial ) the first element from cond list is going to be selected
+			test(testId_47, function(){
+			var grid =  $("<table></table>").attr("id", "grid_260010").appendTo($("#testbed"));
+			grid.igGrid({
+					width: "700px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: 200, dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: 200, dataType: "number" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: 200, dataType: "string" },
+						{ headerText: "Product Description", key: "ProductDescription", width: 200, dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: 200, dataType: "date" }
+					],
+					dataSource: namedData,
+					features: [
+						{
+							name: "Filtering",
+							type: "local",
+							mode: "advanced",
+							columnSettings: [
+								{
+									columnKey: "ProductDescription",
+									//set initial  condition from the conditionList
+									condition: "startsWith",
+									conditionList: ["equals", "startsWith", "contains" ]
+								}
+							]
+						}
+					]
+			});
+			$('#grid_260010_dd_ProductDescription_button').click();
+			stop();
+			setTimeout(function () {
+				var conditionsTextEditorVal = $('#grid_260010_container .ui-igedit-input:eq(2)').igTextEditor("value");
+				equal(conditionsTextEditorVal, "Starts with", "Selected condition matches  the intially set condition from //conditionList.");
+				grid.igGrid("destroy");
+				start();
+			},500);
+			});
 			//Bug 187899
 			test(testId_24, function () {
 				$("#grid7_headers span.ui-iggrid-filterbutton:eq(4)").trigger("click");
@@ -1930,18 +2234,42 @@
 			});
 			//Bug 210323: When applying a boolean filter "true" from dialog in igGrid filtering expression returns null
 			test("Test filtering expression when its condition does not require filtering expression - e.g. condition is 'true', 'false'", function () {
+				var grid =  $("<table></table>").attr("id", "grid_210323").appendTo($("#testbed"));
+				grid.igGrid({
+					height: "340px",
+					width: "200px",
+					virtualization: true,
+					virtualizationMode: "continuous",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date" },
+						{ headerText: "Is Even", key: "IsEven", width: "100px", dataType: "bool" }
+					],
+					tabIndex: 1,
+					features: [
+						{
+							name: 'Filtering',
+							type: "local"
+						}
+					],
+					dataSource: namedDataBig
+				});
 				//set advance filterDialogHeight
 				stop();
 				//open filter dialog
-				$('#grid6_dd_IsEven_button').click();
+				$('#grid_210323_dd_IsEven_button').click();
 				setTimeout(function () {
-					var edtr = $("#grid6_container_dialog").find('tr:last-child').find("[data-af-expr]").data('igTextEditor'), exprs;
+					var edtr = $("#grid_210323_container_dialog").find('tr:last-child').find("[data-af-expr]").data('igTextEditor'), exprs;
 					ok(edtr.value(), "Default value of filtering editor expression should be TRUE");
 					ok(edtr.options.disabled || edtr.options.readOnly, "Editor should be disabled");
 					// apply filtering
-					$('#grid6_container_dialog_footer_buttonok').click();
-					$("#grid6").on("iggridfilteringdatafiltered", function (evt, ui) {
-						exprs = $("#grid6").data('igGrid').dataSource.settings.filtering.expressions;
+					$('#grid_210323_container_dialog_footer_buttonok').click();
+					grid.on("iggridfilteringdatafiltered", function (evt, ui) {
+						exprs = grid.data('igGrid').dataSource.settings.filtering.expressions;
 						ok(exprs[exprs.length - 1].expr === "True" || exprs[exprs.length - 1].expr === true,
 									"Check property expr of filtering expression of the datasource");
 						start();
