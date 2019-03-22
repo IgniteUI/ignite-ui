@@ -2,10 +2,13 @@
 /// <reference path="../../js/typings/jqueryui.d.ts" />
 /// <reference path="../../js/typings/igniteui.d.ts" />
 
+declare var mapHelper;
+
 $(function () {
     function contentFunction() {
-        var imgTemplate = "<img class='map' alt='${value}' src='https://maps.google.com/maps/api/staticmap?zoom=10&size=250x250&maptype=terrain&sensor=false&center=${value}'>";
-        var data = [{ value: (<HTMLLIElement>$(this)[0]).value }];
+        var location = (<HTMLLIElement>$(this)[0]) ? (<HTMLLIElement>$(this)[0]) : "Sofia,Bulgaria";
+        var imgTemplate = "<img class='map' alt='${value}' src='https://dev.virtualearth.net/REST/V1/Imagery/Map/AerialWithLabels/${value}?mapSize=250,250&format=jpeg&key=${bingKey}'>";
+        var data = [{ value: (<HTMLLIElement>$(this)[0]).value, bingKey: mapHelper.bingData() }];
         return $.ig.tmpl(imgTemplate, data);
     }
 
