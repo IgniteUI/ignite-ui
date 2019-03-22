@@ -5,8 +5,8 @@
     "url": "http://tfs3.infragistics.local:8080/tfs/Engineering/NetAdvantage/_git/ignite-ui-script-combiner"
   },
   "dependencies": {
-    "@infragistics/ignite-ui-full": "18.2.57",
-    "@infragistics/ignite-ui-trial": "18.2.57",
+    "@infragistics/ignite-ui-full": "18.2.72",
+    "@infragistics/ignite-ui-trial": "18.2.72",
     "@types/ignite-ui": "0.0.4",
     "npm": "^5.3.0"
   },
