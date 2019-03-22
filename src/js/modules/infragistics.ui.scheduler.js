@@ -3227,9 +3227,10 @@
 				ampm = "";
 
 			if (this._options.timeFormat.indexOf("tt") >= 0) {
+				// Z.K. Fixing 261708 - End date shown as AM instead of PM
+				ampm = hours >= 12 ? " PM" : " AM";
 				hours = hours % 12;
 				hours = hours ? hours : 12; // the hour '0' should be '12'
-				ampm = hours >= 12 ? " PM" : " AM";
 			}
 			minutes = minutes < 10 ? "0" + minutes : minutes;
 			time = hours + ":" + minutes + ampm;
