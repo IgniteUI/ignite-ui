@@ -12,8 +12,8 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>JSON のバインド</Title>
-    <Description>このサンプルでは地理シンボル系列を使用し、世界の国の位置データを含む JSON データを、マップ コントロールにバインドする方法を示します。</Description>
-<ShortDescription>このサンプルでは地理シンボル系列を使用し、世界の国の位置データを含む JSON データを、マップ コントロールにバインドする方法を示します。</ShortDescription>
+    <Description>このサンプルでは地理シンボル シリーズを使用し、世界の国の位置データを含む JSON データを、マップ コントロールにバインドする方法を示します。</Description>
+<ShortDescription>このサンプルでは地理シリーズを使用し、世界の国の位置データを含む JSON データを、マップ コントロールにバインドする方法を示します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="概要" TopicName="overview-igmap" />
       <HelpTopic Title="データ バインディング" TopicName="data-binding-igmap" />

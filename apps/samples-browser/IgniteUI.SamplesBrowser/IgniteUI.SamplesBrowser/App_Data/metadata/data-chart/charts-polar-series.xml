@@ -1,15 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Polar Series</Title>
-    <Description>This sample demonstrates how to use various Polar Series in the chart control.</Description>
+    <Title>Charts - Polar Series</Title>
+    <ShortDescription>This sample demonstrates how to use various Polar Series in the chart control.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>極座標シリーズ</Title>
-    <Description>このサンプルでは、チャート コントロールでさまざまな極座標シリーズを使用する方法を紹介します。</Description>
+    <ShortDescription>このサンプルでは、チャート コントロールでさまざまな極座標シリーズを使用する方法を紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
     </HelpTopics>

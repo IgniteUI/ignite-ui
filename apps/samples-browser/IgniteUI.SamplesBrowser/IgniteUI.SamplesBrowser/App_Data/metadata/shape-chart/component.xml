@@ -2,19 +2,27 @@
 <Component>
   <LocalizedContent Language="en">
     <Name>Shape Chart</Name>
-    <SampleStrings>
-      <LocalizedSampleString Key="AxisAxisMajorGridlinesVisible" Value="Axis Major Grid Lines Visible"/>
-      <LocalizedSampleString Key="AxisMajorGridlineThickness" Value="Axis Major Grid Line Thickness"/>
-      <LocalizedSampleString Key="AxisAxisMinorGridlinesVisible" Value="Axis Minor Grid Lines Visible"/>
-      <LocalizedSampleString Key="AxisMinorGridlineThickness" Value="Axis Minor Grid Line Thickness"/>
-      <LocalizedSampleString Key="AxisMinorGridlineInterval" Value="Axis Minor Grid Line Interval"/>
-      <LocalizedSampleString Key="AxisMajorGridlineInterval" Value="Axis Major Grid Line Interval"/>
-      <LocalizedSampleString Key="AxisLabelAngle" Value="Axis Label Angle"/>
+    <SampleStrings>      
+      <LocalizedSampleString Key="XAxisOptionsLbl" Value="X-Axis Options"/>
+      <LocalizedSampleString Key="YAxisOptionsLbl" Value="Y-Axis Options"/>
+
+      <LocalizedSampleString Key="AxisMajorGridlinesVisible" Value="Axis Major Grid Lines Visible"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesThickness" Value="Axis Major Grid Line Thickness"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesVisible" Value="Axis Minor Grid Lines Visible"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesThickness" Value="Axis Minor Grid Line Thickness"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="Axis Minor Grid Line Interval"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesInterval" Value="Axis Major Grid Line Interval"/>
+      <LocalizedSampleString Key="AxisLabelAngle" Value="Axis Labels Angle"/>
+      <LocalizedSampleString Key="AxisLabelVisible" Value="Axis Labels Visible:"/>
+      <LocalizedSampleString Key="AxisLabelMargin" Value="Axis Labels Margin:"/>
+      <LocalizedSampleString Key="AxisLabelTextColor" Value="Axis Labels Color:"/>
       <LocalizedSampleString Key="AxisLabelFontSize" Value="Axis Label Font Size"/>
       <LocalizedSampleString Key="AxisLabelExtent" Value="Axis Label Extent"/>
       <LocalizedSampleString Key="AxisTitleAngle" Value="Axis Title Angle"/>
       <LocalizedSampleString Key="AxisTitleFontSize" Value="Axis Title Font Size"/>
       <LocalizedSampleString Key="AxisTitleMargin" Value="Axis Title Margin"/>
+      <LocalizedSampleString Key="AxisTitleVisible" Value="Axis Title Visible:"/>
+      <LocalizedSampleString Key="AxisTitleTextColor" Value="Axis Title Color:"/>
       <LocalizedSampleString Key="XAxisTitle" Value="X AXIS TITLE"/>
       <LocalizedSampleString Key="YAxisTitle" Value="Y AXIS TITLE"/>
       <LocalizedSampleString Key="PriceTitle" Value="Price ($)"/>
@@ -44,18 +52,26 @@
   <LocalizedContent Language="ja">
     <Name>シェープ チャート</Name>
     <SampleStrings>
-      <LocalizedSampleString Key="AxisAxisMajorGridlinesVisible" Value="軸の主グリッド線の表示"/>
-      <LocalizedSampleString Key="AxisMajorGridlineThickness" Value="軸の主グリッド線の太さ"/>
-      <LocalizedSampleString Key="AxisAxisMinorGridlinesVisible" Value="軸の副グリッド線の表示"/>
-      <LocalizedSampleString Key="AxisMinorGridlineThickness" Value="軸の副グリッド線の太さ"/>
-      <LocalizedSampleString Key="AxisMinorGridlineInterval" Value="軸の副グリッド線の間隔"/>
-      <LocalizedSampleString Key="AxisMajorGridlineInterval" Value="軸の主グリッド線の間隔"/>  
-      <LocalizedSampleString Key="AxisLabelAngle" Value="X 軸ラベルの角度"/>
-      <LocalizedSampleString Key="AxisLabelFontSize" Value="X 軸ラベル フォント サイズ"/>
-      <LocalizedSampleString Key="AxisLabelExtent" Value="X 軸ラベルの範囲"/>    
-      <LocalizedSampleString Key="AxisTitleAngle" Value="X 軸タイトルの角度"/>
-      <LocalizedSampleString Key="AxisTitleFontSize" Value="X 軸タイトルのフォント サイズ"/>
-      <LocalizedSampleString Key="AxisTitleMargin" Value="X 軸タイトルのマージン"/>
+      <LocalizedSampleString Key="XAxisOptionsLbl" Value="X 軸オプション"/>
+      <LocalizedSampleString Key="YAxisOptionsLbl" Value="Y 軸オプション"/>
+      
+      <LocalizedSampleString Key="AxisMajorGridlinesVisible" Value="軸の主グリッド線の表示"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesThickness" Value="軸の主グリッド線の太さ"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesVisible" Value="軸の副グリッド線の表示"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesThickness" Value="軸の副グリッド線の太さ"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="軸の副グリッド線の間隔"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesInterval" Value="軸の主グリッド線の間隔"/>  
+      <LocalizedSampleString Key="AxisLabelAngle" Value="軸ラベルの角度"/>
+      <LocalizedSampleString Key="AxisLabelVisible" Value="Axis Labels Visible:"/>
+      <LocalizedSampleString Key="AxisLabelMargin" Value="Axis Labels Margin:"/>
+      <LocalizedSampleString Key="AxisLabelTextColor" Value="Axis Labels Color:"/>
+      <LocalizedSampleString Key="AxisLabelFontSize" Value="軸ラベル フォント サイズ"/>
+      <LocalizedSampleString Key="AxisLabelExtent" Value="軸ラベルの範囲"/>    
+      <LocalizedSampleString Key="AxisTitleAngle" Value="軸タイトルの角度"/>
+      <LocalizedSampleString Key="AxisTitleFontSize" Value="軸タイトルのフォント サイズ"/>
+      <LocalizedSampleString Key="AxisTitleMargin" Value="軸タイトルのマージン"/>
+      <LocalizedSampleString Key="AxisTitleVisible" Value="Axis Title Visible:"/>
+      <LocalizedSampleString Key="AxisTitleTextColor" Value="Axis Title Color:"/>
       <LocalizedSampleString Key="XAxisTitle" Value="X 軸タイトル"/> 
       <LocalizedSampleString Key="YAxisTitle" Value="Y 軸タイトル"/>
       <LocalizedSampleString Key="PriceTitle" Value="価格 ($)"/>
@@ -89,15 +105,18 @@
   <ClientRuntime>jQueryUI</ClientRuntime>
   <IsFeatureComponent>True</IsFeatureComponent>
   <TOC>     
-    <Sample>chart-types</Sample> 
-    <Sample>chart-type-polygon</Sample>
-    <Sample>chart-type-polyline</Sample>
-    <Sample>axis-labels</Sample>
+    <!--NOTE the overview page is auto-inserted by SB:
+    <Sample>overview</Sample>-->
     <Sample>axis-intervals</Sample>
+    <Sample>axis-labels</Sample>
     <Sample>axis-titles</Sample>    
-    <Sample>using-legend</Sample>    
     <Sample>binding-break-even-data</Sample>  
     <Sample>binding-shapefile-single</Sample>
     <Sample>binding-shapefile-multi</Sample>
+    <Sample>chart-types</Sample> 
+    <Sample>chart-type-polygon</Sample>
+    <Sample>chart-type-polyline</Sample>
+    <Sample>using-legend</Sample>    
+    
   </TOC>
 </Component>

@@ -1,15 +1,24 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
-  <RedirectToSample CopyTargetTitleAndDescription="none">category-chart/axis-titles</RedirectToSample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">category-chart/chart-types</RedirectToSample>
   <LocalizedContent Language="en">
-    <Title>Overview</Title>
-    <Description>This is a basic example showing the category chart axis titles.</Description>
-<ShortDescription>This is a basic example showing the category chart axis titles.</ShortDescription>
+    <ShortDescription>
+      <![CDATA[
+        The igCategoryChart is an HTML5 control that is a simplified version of the igDataChart and. 
+        This lightweight and highly performant chart can be easily configured to display category data using an extremely simple and intuitive API. 
+        All you need to do is bind your data (an array of data objects or an array of arrays of data objects) and the chart takes care of everything else. 
+        Also this chart has many more features listed in the menu.
+      ]]>
+    </ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>軸タイトル</Title>
-    <Description>このサンプルでは、カテゴリ チャートの軸タイトルを紹介します。</Description>
-<ShortDescription>このサンプルでは、カテゴリ チャートの軸タイトルを紹介します。</ShortDescription>
+    <ShortDescription>
+      <![CDATA[
+        igCategoryChart は、igDataChart を簡素化した HTML5 コントロールです。チャートは、シンプルで直感的な API を使用したカテゴリ データの表示を簡単に設定できます。データ (データ オブジェクトの配列またはデータ オブジェクトの配列の配列) をバインドすると後の処理はチャートがすべて行います。このチャートには多数の機能が含まれます。
+      ]]>
+    </ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

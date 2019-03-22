@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Polygon</Title>
+    <Title>Chart Types - Polygon</Title>
     <Description></Description>
     <ShortDescription>This sample demonstrates the Polygon chart type available in the ShapeChart control.</ShortDescription>
   </LocalizedContent>

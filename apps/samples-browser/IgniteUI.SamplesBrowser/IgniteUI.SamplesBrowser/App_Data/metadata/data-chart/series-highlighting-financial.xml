@@ -2,16 +2,18 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Series Highlighting (Financial)</Title>
-    <Description>This sample demonstrates the series highlighting feature which allows you to highlight the financial series.</Description>
+    <ShortDescription>This sample demonstrates the series highlighting feature which allows you to highlight the financial series.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Series Highlighting" TopicName="igdatachart-series-highlighting" />
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>系列の強調表示 (財務)</Title>
-    <Description>このサンプルでは、財務系列で系列の強調表示機能を紹介します。</Description>
+    <Title>シリーズのハイライト (財務)</Title>
+    <ShortDescription>このサンプルでは、財務シリーズでシリーズのハイライト機能を紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
-      <HelpTopic Title="系列の強調表示" TopicName="igdatachart-series-highlighting" />
+      <HelpTopic Title="シリーズのハイライト" TopicName="igdatachart-series-highlighting" />
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>

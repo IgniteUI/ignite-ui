@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>ASP.NET MVC</Title>
+    <Title>Using ASP.NET MVC</Title>
     <Description>This sample demonstrates how to use the ASP.NET MVC helper for the bullet graph.</Description>
 <ShortDescription>This sample demonstrates how to use the ASP.NET MVC helper for the bullet graph.</ShortDescription>
     <HelpTopics>
@@ -9,7 +9,7 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>ASP.NET MVC</Title>
+    <Title>ASP.NET MVC の使用</Title>
     <Description>このサンプルでは、ブレット グラフの ASP.NET MVC ヘルパーを使用する方法を紹介します。</Description>
 <ShortDescription>このサンプルでは、ブレット グラフの ASP.NET MVC ヘルパーを使用する方法を紹介します。</ShortDescription>
     <HelpTopics>

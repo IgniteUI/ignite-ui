@@ -6,7 +6,7 @@
     <!-- Ignite UI Required Combined CSS Files -->
     <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
     <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
-    
+
     <!--CSS file specific for chart styling -->
     <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
 
@@ -89,14 +89,14 @@
                     var usaItem = {};
                     usaItem.DataItem = usa[i];
                     usaItem.Content = "United States";
-					usaItem.Index = i;
-					usaItem.Value = usaItem.DataItem.ValueInMln;
+                    usaItem.Index = i;
+                    usaItem.Value = usaItem.DataItem.ValueInMln;
 
                     var rusItem = {};
                     rusItem.DataItem = rus[i];
                     rusItem.Content = "Russia";
                     rusItem.Index = i;
-					rusItem.Value = rusItem.DataItem.ValueInMln;
+                    rusItem.Value = rusItem.DataItem.ValueInMln;
 
                     if (i == 0) {
                         usaItem.Label = "";                    
@@ -122,51 +122,61 @@
                         name: "xAxis",
                         type: "categoryX",
                         label: "Year",
-						dataSource: usa
+                        dataSource: usa
                     },
                     {
                         name: "yAxis",
                         type: "numericY",
-						title: "$$(Population)",
+                        title: "$$(Population)",
                         minimumValue: 0
                     }
                 ],
                 series: [
                     {
-						name: "russiaPopulation",
+                        name: "russiaPopulation",
                         type: "line",
                         title: "Russia",
-						dataSource: rus,
+                        dataSource: rus,
                         xAxis: "xAxis",
                         yAxis: "yAxis",
-                        valueMemberPath: "ValueInMln"
+                        valueMemberPath: "ValueInMln",
+                        brush: "#9E40F1",
                     },
                     {
-						name: "usaPopulation",
+                        name: "usaPopulation",
                         type: "line",
                         title: "USA",
-						dataSource: usa,
+                        dataSource: usa,
                         xAxis: "xAxis",
                         yAxis: "yAxis",
-                        valueMemberPath: "ValueInMln"
+                        valueMemberPath: "ValueInMln",
+                        brush: "#16B013",
                     },
                     {
-						name: "calloutSeriesUsa",
+                        name: "calloutSeriesUsa",
                         type: "calloutLayer",
-						dataSource: usaCallouts,
-						xMemberPath: "Index",
-						yMemberPath: "Value",
-						labelMemberPath: "Label",
-						contentMemberPath: "Content"
+                        dataSource: usaCallouts,
+                        xMemberPath: "Index",
+                        yMemberPath: "Value",
+                        labelMemberPath: "Label",
+                        contentMemberPath: "Content",
+                        calloutBackground: "#16B013",
+                        calloutLeaderBrush: "#16B013",
+                        calloutOutline: "transparent",
+                        calloutStrokeThickness: 0,
                     },
                     {
-						name: "calloutSeriesRus",
+                        name: "calloutSeriesRus",
                         type: "calloutLayer",
-						dataSource: rusCallouts,
-						xMemberPath: "Index",
-						yMemberPath: "Value",
-						labelMemberPath: "Label",
-						contentMemberPath: "Content"
+                        dataSource: rusCallouts,
+                        xMemberPath: "Index",
+                        yMemberPath: "Value",
+                        labelMemberPath: "Label",
+                        contentMemberPath: "Content",
+                        calloutBackground: "#9E40F1",
+                        calloutLeaderBrush: "#9E40F1",
+                        calloutOutline: "transparent",
+                        calloutStrokeThickness: 0,
                     }
                 ]
             });

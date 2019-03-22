@@ -21,6 +21,10 @@
     <LocalizedSampleString Key="XFC_Label_ChartType" Value="Use the combo below to change the Financial Chart type." />
     <LocalizedSampleString Key="XFC_Label_VolumeType" Value="Use the combo below to change the Financial Volume type." />
 	  <LocalizedSampleString Key="XFC_CrosshairsLayer" Value="Crosshairs Layer" />
+	  <LocalizedSampleString Key="XFC_Callout_Min" Value="MIN PRICE" />
+	  <LocalizedSampleString Key="XFC_Callout_Max" Value="MAX PRICE" />
+	  <LocalizedSampleString Key="XFC_Callout_Split" Value="SPLIT" />
+	  <LocalizedSampleString Key="XFC_Callout_Div" Value="DIV" />
     </SampleStrings>
     <Description></Description>
     <PageKeywords>igFinancialChart</PageKeywords>
@@ -49,6 +53,10 @@
     <LocalizedSampleString Key="XFC_Label_ChartType" Value="以下のコンボを使用してファイナンシャル チャート タイプを変更します。" />
     <LocalizedSampleString Key="XFC_Label_VolumeType" Value="以下のコンボを使用してファイナンシャル ボリューム タイプを変更します。" />
 	  <LocalizedSampleString Key="XFC_CrosshairsLayer" Value="Crosshairs Layer" />
+	  <LocalizedSampleString Key="XFC_Callout_Min" Value="MIN PRICE" />
+	  <LocalizedSampleString Key="XFC_Callout_Max" Value="MAX PRICE" />
+	  <LocalizedSampleString Key="XFC_Callout_Split" Value="SPLIT" />
+	  <LocalizedSampleString Key="XFC_Callout_Div" Value="DIV" />
     </SampleStrings>
     <Description></Description>
     <PageKeywords>igFinancialChart</PageKeywords>
@@ -63,7 +71,9 @@
   <ClientRuntime>jQueryUI</ClientRuntime>
   <IsFeatureComponent>True</IsFeatureComponent>
   <TOC>
-	<Sample>axis-settings</Sample>
+    <!--NOTE the overview page is auto-inserted by SB:
+    <Sample>overview</Sample>-->
+	  <Sample>axis-settings</Sample>
     <Sample>binding-to-data</Sample>
     <Sample>binding-to-live-data</Sample> 
     <Sample>binding-to-multiple</Sample>
@@ -74,5 +84,10 @@
     <Sample>scale-breaks</Sample>
     <Sample>trendlines</Sample>
     <Sample>volume-type</Sample>
+    <Sample>callout-layer</Sample>
+    <Sample>category-tooltip-layer</Sample>
+    <Sample>crosshairs-layer</Sample>
+    <Sample>final-value-layer</Sample>
+    <Sample>item-tooltip-layer</Sample> 
   </TOC>
 </Component>

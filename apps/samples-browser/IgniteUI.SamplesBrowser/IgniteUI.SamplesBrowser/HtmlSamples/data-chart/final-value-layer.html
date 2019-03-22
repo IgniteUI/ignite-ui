@@ -6,7 +6,7 @@
     <!-- Ignite UI Required Combined CSS Files -->
     <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
     <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
-    
+
     <!--CSS file specific for chart styling -->
     <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
 
@@ -20,8 +20,42 @@
 
 </head>
 <body>
+    <style type="text/css">
+        #sampleContainer fieldset.options label {
+            display: unset;
+        }
+        .options
+        {
+            display: inline-block;
+        }
+        .options > div
+        {
+            display: table;
+        }
+    </style>
 
     <div id="chart"></div>
+    <div>
+        <fieldset class="options">
+            <legend>finalValueSelectionMode</legend>
+            <div>
+                <input id="autoMode" type="radio" name="finalValueSelectionMode" value="auto" />
+                <label for="autoMode">auto</label>
+            </div>
+            <div>
+                <input id="finalVisibleMode" type="radio" name="finalValueSelectionMode" value="finalVisible" />
+                <label for="finalVisibleMode">finalVisible</label>
+            </div>
+            <div>
+                <input id="finalVisibleInterpolatedMode" type="radio" name="finalValueSelectionMode" value="finalVisibleInterpolated" checked="checked" />
+                <label for="finalVisibleInterpolatedMode">finalVisibleInterpolated</label>
+            </div>
+            <div>
+                <input id="finalMode" type="radio" name="finalValueSelectionMode" value="final" />
+                <label for="finalMode">final</label>
+            </div>
+    </fieldset>
+    </div>
 
     <script>
         $(function () {
@@ -73,47 +107,60 @@
             $("#chart").igDataChart({
                 width: "100%",
                 height: "400px",
-				isHorizontalZoomEnabled: true,
-				isVerticalZoomEnabled: true,
+                isHorizontalZoomEnabled: true,
+                isVerticalZoomEnabled: true,
                 axes: [
                     {
                         name: "xAxis",
                         type: "categoryX",
                         label: "Year",
-						dataSource: usa
+                        dataSource: usa
                     },
                     {
                         name: "yAxis",
                         type: "numericY",
-						title: "$$(Population)",
-						labelLocation: "outsideRight",
+                        title: "$$(Population)",
+                        labelLocation: "outsideRight",
                         minimumValue: 0
                     }
                 ],
                 series: [
                     {
-						name: "russiaPopulation",
+                        name: "russiaPopulation",
                         type: "line",
                         title: "Russia",
-						dataSource: rus,
+                        dataSource: rus,
                         xAxis: "xAxis",
                         yAxis: "yAxis",
                         valueMemberPath: "ValueInMln"
                     },
                     {
-						name: "usaPopulation",
+                        name: "usaPopulation",
                         type: "line",
                         title: "USA",
-						dataSource: usa,
+                        dataSource: usa,
                         xAxis: "xAxis",
                         yAxis: "yAxis",
                         valueMemberPath: "ValueInMln"
                     },
                     {
-						name: "finalValueSeries",
-                        type: "finalValueLayer"
+                        name: "finalValueSeries",
+                        type: "finalValueLayer",
+                        finalValueSelectionMode: "finalVisibleInterpolated"
                     }
                 ]
+            });
+			
+            $("input[name=finalValueSelectionMode]").change(function(evt, ui) {
+                var series = $("#chart").igDataChart("option", "series");
+                for (var i = 0; i < series.length; ++i) {
+                    if (series[i].name === "finalValueSeries") {
+                        series[i].finalValueSelectionMode = evt.currentTarget.value;
+
+                        $("#chart").igDataChart("option", "series", series);
+                        return;
+                    }
+                }
             });
             
         });

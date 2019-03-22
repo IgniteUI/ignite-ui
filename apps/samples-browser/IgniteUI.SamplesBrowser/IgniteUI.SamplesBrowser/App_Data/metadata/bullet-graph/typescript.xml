@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>TypeScript</Title>
+    <Title>Using TypeScript</Title>
     <Description>
       This sample demonstrates how to configure the performance bar, the comparative measure marker, and the dimension of the scale of the the Bullet Graph control in TypeScript.
     </Description>
@@ -10,7 +10,7 @@
     </ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>TypeScript との連携</Title>
+    <Title>TypeScript の使用</Title>
     <Description>
       このサンプルでは、TypeScript でブレット グラフ コントロールのパフォーマンス バー、比較目盛マーカー、およびスケールのサイズを構成する方法を紹介します。
     </Description>

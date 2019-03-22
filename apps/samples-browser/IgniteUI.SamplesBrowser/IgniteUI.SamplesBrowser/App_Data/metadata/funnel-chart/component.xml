@@ -78,12 +78,14 @@
   <IconImage>jquery-funnel-chart.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
-    <Sample>funnel-chart</Sample>
-    <Sample>server-binding</Sample>
-    <Sample>xml-binding</Sample>
+    <!--NOTE the overview page is auto-inserted by SB:
+    <Sample>overview</Sample>-->
+    <Sample>binding-xml-data</Sample>
+    <Sample>bezier-curve-and-tooltips</Sample>
+    <Sample>slice-display</Sample>
     <Sample>slice-selection</Sample>
     <Sample>styling</Sample>
-    <Sample>bezier-curve-and-tooltips</Sample>
+    <Sample>server-binding</Sample>
     <Sample>typescript</Sample>
   </TOC>
 </Component>

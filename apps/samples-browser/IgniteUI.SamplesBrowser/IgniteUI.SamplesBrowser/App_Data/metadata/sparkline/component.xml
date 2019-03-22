@@ -58,6 +58,8 @@
   <IconImage>jquery-sparkline.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <!--NOTE the overview page is auto-inserted by SB:
+    <Sample>overview</Sample>-->
     <Sample>bind-json</Sample>
     <Sample>bind-collection</Sample>
     <Sample>bind-to-remote-data</Sample>

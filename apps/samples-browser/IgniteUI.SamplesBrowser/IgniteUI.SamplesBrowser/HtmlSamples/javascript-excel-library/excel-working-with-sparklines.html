@@ -46,11 +46,12 @@
 			<p>$$(Line)</p>        
 			<div id="lineSparkline"></div>
 			<p>$$(Column)</p>        
-			<div id="columnSparkline"></div>			
+			<div id="columnSparkline"></div>	
+			<p><div>
+			<input class="spreadsheet-sample-btn" id="createWorkbookBtn" type="button" value="$$(Generate_Workbook)" onclick="createWorkbook()">	
+			</p></div>
 		</div>
-		<div class="sl-layout-container">
-			<input class="spreadsheet-sample-btn" id="createWorkbookBtn" type="button" value="$$(Generate_Workbook)" onclick="createWorkbook()">
-   		</div>
+		
 	</div>
 
     <script>
@@ -64,14 +65,16 @@
                 dataSource: data,
                 displayType: "line",
                 height: "100px",
-                width: "100%",                
+                width: "100%", 
+				brush: "#376092",				
             });
 
             $("#columnSparkline").igSparkline({
                 dataSource: data,
                 displayType: "column",
                 height: "100px",
-                width: "100%",                
+                width: "100%",  
+				brush: "#376092",				
             });
 			
         });
@@ -81,10 +84,9 @@
             var workbook = new $.ig.excel.Workbook($.ig.excel.WorkbookFormat.excel2007);
             var sheet1 = workbook.worksheets().add('Sparklines');
 			var sheet2 = workbook.worksheets().add('Data');
-			sheet1.columns(0).width(10000);
-			sheet1.columns(1).width(10000);						
+			sheet1.columns(0).width(10000);							
 			sheet1.rows(0).height(3000);
-			
+			sheet1.rows(1).height(3000);
             var letters = ["A"]
             var headers = ["Data"]
             
@@ -107,7 +109,7 @@
             }			
 			
 			sheet1.sparklineGroups().add($.ig.excel.SparklineType.line, "Sparklines!A1:A1", "Data!A2:A11"); 
-			sheet1.sparklineGroups().add($.ig.excel.SparklineType.column, "Sparklines!B1:B1", "Data!A2:A11"); 
+			sheet1.sparklineGroups().add($.ig.excel.SparklineType.column, "Sparklines!A2:A2", "Data!A2:A11"); 
 			
 			saveWorkbook(workbook, "Sparklines.xlsx");			
 		}

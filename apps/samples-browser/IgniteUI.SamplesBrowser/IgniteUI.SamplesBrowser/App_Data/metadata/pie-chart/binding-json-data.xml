@@ -1,8 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>XML Binding</Title>
-    <Description>This is a basic example for binding the pie chart to an XML string.</Description>
+    <Title>JSON Binding</Title>
+    <ShortDescription>This is a basic example of the pie chart bound to JSON data.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Overview" TopicName="igpiechart-overview" />
       <HelpTopic Title="Adding Pie Chart" TopicName="igpiechart-adding" />
@@ -10,8 +11,9 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>XML のバインド</Title>
-    <Description>このサンプルは、XML 文字列にバインドされた円チャートを表示します。</Description>
+    <Title>JSON のバインド</Title>
+    <ShortDescription>このサンプルは、JSON データにバインドされた円チャートを表示します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="概要" TopicName="igpiechart-overview" />
       <HelpTopic Title="円チャートの追加" TopicName="igpiechart-adding" />
@@ -21,10 +23,11 @@
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>
   <MinSampleSize>PhoneLandscape</MinSampleSize>
-  <Tags>Data Binding,XML</Tags>
+  <Tags>Data Binding,JSON</Tags>
   <ApiLinks>
     <ApiLink Text="dataSource" LinkUrl="ui.igPieChart#options:dataSource" />
     <ApiLink Text="valueMemberPath" LinkUrl="ui.igPieChart#options:valueMemberPath" />
     <ApiLink Text="labelMemberPath" LinkUrl="ui.igPieChart#options:labelMemberPath" />
   </ApiLinks>
 </Sample>
+

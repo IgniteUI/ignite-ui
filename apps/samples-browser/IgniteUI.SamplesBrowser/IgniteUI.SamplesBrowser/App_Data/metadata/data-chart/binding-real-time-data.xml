@@ -2,7 +2,8 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Binding Real-Time Data</Title>
-    <Description>This sample demonstrates how to bind data with thousands of data points to the igDataChart and update it in real-time. </Description>
+    <ShortDescription>This sample demonstrates how to bind data with thousands of data points to the igDataChart and update it in real-time. </ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Binding igDataChart to Data" TopicName="igdatachart-databinding" />
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
@@ -10,7 +11,8 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>リアルタイムにデータをバインド</Title>
-    <Description>このサンプルは数千のデータ ポイントを持つバインド データを igDataChart へバインドし、リアルタイムで更新する方法を紹介します。 </Description>
+    <ShortDescription>このサンプルは数千のデータ ポイントを持つバインド データを igDataChart へバインドし、リアルタイムで更新する方法を紹介します。 </ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="データ バインド (igDataChart)" TopicName="igdatachart-databinding" />
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />

@@ -6,7 +6,7 @@
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="BackingBrush" Value="Backing Brush"/>
       <LocalizedSampleString Key="BackingOutline" Value="Backing Outline"/>
-      <LocalizedSampleString Key="BackingStrokeThickness" Value="Backing Stroke Thickness"/>
+      <LocalizedSampleString Key="BackingStrokeThickness" Value="Backing Thickness"/>
       <LocalizedSampleString Key="BarsFillMode" Value="Bars Fill Mode"/>
       <LocalizedSampleString Key="BarsBrush" Value="Bars Brush"/>
       <LocalizedSampleString Key="EccLevel" Value="ECC Level"/>
@@ -66,10 +66,11 @@
   <IconImage>jquery-barcode.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
-    <Sample>basic-configuration</Sample>
-    <Sample>configuring-the-qr-code-specific-settings</Sample>
+    <!--NOTE the overview page is auto-inserted by SB:
+    <Sample>overview</Sample>-->
     <Sample>qr-barcode-dimensions</Sample>
-    <Sample>configuring-colors</Sample>
+    <Sample>qr-barcode-settings</Sample>
+    <Sample>qr-barcode-styling</Sample>
     <Sample>mvc-initialization</Sample>
     <Sample>typescript</Sample>
   </TOC>

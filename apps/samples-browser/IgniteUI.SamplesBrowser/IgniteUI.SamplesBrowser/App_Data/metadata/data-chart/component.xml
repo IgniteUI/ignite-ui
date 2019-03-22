@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<Component>
+<Component> 
   <LocalizedContent Language="en">
     <Name>Data Chart</Name>
     <SampleStrings>
@@ -54,7 +54,9 @@
       <LocalizedSampleString Key="SeriesType_ScatterPoint" Value="Scatter Point" />
       <LocalizedSampleString Key="SeriesType_ScatterLine" Value="Scatter Line" />
       <LocalizedSampleString Key="SeriesType_ScatterSpline" Value="Scatter Spline" />
-      <LocalizedSampleString Key="SeriesType_ScatterBubble" Value="Bubble Chart" /> 
+      <LocalizedSampleString Key="SeriesType_ScatterBubble" Value="Scatter Bubble" /> 
+      <LocalizedSampleString Key="SeriesType_ScatterPolygon" Value="Scatter Polygon" />
+      <LocalizedSampleString Key="SeriesType_ScatterPolyline" Value="Scatter Polyline" /> 
       <LocalizedSampleString Key="Country_China" Value="China" />
       <LocalizedSampleString Key="Country_USA" Value="US" />
       <LocalizedSampleString Key="Country_Russia" Value="Russia" />
@@ -297,25 +299,16 @@
       <LocalizedSampleString Key="Population" Value="Population" />
       <LocalizedSampleString Key="YAxisRotate" Value="Rotate Y Axis" />
       <LocalizedSampleString Key="XAxisRotate" Value="Rotate X Axis" />
-      <LocalizedSampleString Key="ShowXAxisMajorInterval" Value="ShowXAxisMajorInterval:" />
-      <LocalizedSampleString Key="XMajorIntervalThickness" Value="XMajorIntervalThickness: 2" />
-      <LocalizedSampleString Key="ShowXAxisMinorInterval" Value="ShowXAxisMinorInterval:" />
-      <LocalizedSampleString Key="XMinorIntervalThickness" Value="XMinorIntervalThickness: 1" />
-      <LocalizedSampleString Key="XAxisMinorGridlinesInterval" Value="XAxisMinorGridlinesInterval: 2.5" />
-      <LocalizedSampleString Key="XAxisIntervalOptions" Value="XAxis IntervalOptions" />
-      <LocalizedSampleString Key="YAxisIntervalOptions" Value="YAxis IntervalOptions" />
-      <LocalizedSampleString Key="ShowYAxisMajorInterval" Value="ShowYAxisMajorInterval:" />
-      <LocalizedSampleString Key="YMajorIntervalThickness" Value="YMajorIntervalThickness: 2" />
-      <LocalizedSampleString Key="ShowYAxisMinorInterval" Value="ShowYAxisMinorInterval:" />
-      <LocalizedSampleString Key="YMinorIntervalThickness" Value="YMinorIntervalThickness: 1" />
-      <LocalizedSampleString Key="YAxisMinorGridlinesInterval" Value="YAxisMinorGridlinesInterval: 100" />
-      <LocalizedSampleString Key="XMajorIntervalThicknessSldr" Value="XMajorIntervalThickness: " />
-      <LocalizedSampleString Key="XMinorIntervalThicknessSldr" Value="XMinorIntervalThickness: " />
-      <LocalizedSampleString Key="YMajorIntervalThicknessSldr" Value="YMajorIntervalThickness: " />
-      <LocalizedSampleString Key="YMinorIntervalThicknessSldr" Value="YMinorIntervalThickness: " />
-      <LocalizedSampleString Key="XAxisMinorGridlinesIntervalSldr" Value="XAxisMinorGridlinesInterval: " />
-      <LocalizedSampleString Key="YAxisMinorGridlinesIntervalSldr" Value="YAxisMinorGridlinesInterval: " />
-      <LocalizedSampleString Key="YAxisMinorGridlinesIntervalNumeric" Value="YAxisMinorGridlinesInterval: 5000" />
+      
+      <LocalizedSampleString Key="XAxisOptions" Value="XAxis Options" />
+      <LocalizedSampleString Key="YAxisOptions" Value="YAxis Options" />
+      <LocalizedSampleString Key="AxisMajorGridlinesVisible" Value="Major Gridlines Visible:" />
+      <LocalizedSampleString Key="AxisMajorGridlinesThickness" Value="Major Gridlines Thickness:" />
+      <LocalizedSampleString Key="AxisMajorGridlinesInterval" Value="Major Gridlines Interval:" />
+      <LocalizedSampleString Key="AxisMinorGridlinesVisible" Value="Minor Gridlines Visible:" />
+      <LocalizedSampleString Key="AxisMinorGridlinesThickness" Value="Minor Gridlines Thickness:" />
+      <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="Minor Gridlines Interval:" />
+        
       <LocalizedSampleString Key="ExportImage" Value="Export as image" />
       <LocalizedSampleString Key="Chart_lbl_crosshair_layer" Value="Crosshair Layer" />
       <LocalizedSampleString Key="Chart_lbl_highlight_layer" Value="Highlight Layer" />
@@ -347,9 +340,9 @@
       <LocalizedSampleString Key="Chart_lbl_AxisTitles" Value="軸のタイトル" />
       <LocalizedSampleString Key="Chart_lbl_AxisStripes" Value="軸のストライプ" />
       <LocalizedSampleString Key="Chart_lbl_AxisLabels" Value="軸のラベル" />
-      <LocalizedSampleString Key="Chart_lbl_PriceSeries" Value="価格系列" />
+      <LocalizedSampleString Key="Chart_lbl_PriceSeries" Value="価格シリーズ" />
       <LocalizedSampleString Key="Chart_lbl_PriceTrendLine" Value="価格トレンドライン" />
-      <LocalizedSampleString Key="Chart_lbl_LineSeries" Value="折れ線系列" />
+      <LocalizedSampleString Key="Chart_lbl_LineSeries" Value="折れ線シリーズ" />
       <LocalizedSampleString Key="Chart_lbl_LineMarkers" Value="折れ線マーカー" />
       <LocalizedSampleString Key="Chart_lbl_Legend" Value="チャートの凡例" />
       <LocalizedSampleString Key="Chart_lbl_Crosshairs" Value="チャートの十字線" />
@@ -392,6 +385,8 @@
       <LocalizedSampleString Key="SeriesType_ScatterLine" Value="散布図 - 折れ線" />
       <LocalizedSampleString Key="SeriesType_ScatterSpline" Value="散布図 - スプライン" />
       <LocalizedSampleString Key="SeriesType_ScatterBubble" Value="バブル" />
+      <LocalizedSampleString Key="SeriesType_ScatterPolygon" Value="Scatter Polygon" />
+      <LocalizedSampleString Key="SeriesType_ScatterPolyline" Value="Scatter Polyline" /> 
       <LocalizedSampleString Key="Country_China" Value="中国" />
       <LocalizedSampleString Key="Country_USA" Value="アメリカ" />
       <LocalizedSampleString Key="Country_Russia" Value="ロシア" />
@@ -534,10 +529,10 @@
       <LocalizedSampleString Key="Thickness" Value="ブラシの幅" />
       <LocalizedSampleString Key="Opacity" Value="不透明度" />
       <LocalizedSampleString Key="UseInterpolation" Value="補間の使用" />
-      <LocalizedSampleString Key="HighlightType" Value="強調表示タイプ" />
-      <LocalizedSampleString Key="BandHighlightWidth" Value="バンド強調表示の幅" />
+      <LocalizedSampleString Key="HighlightType" Value="ハイライト タイプ" />
+      <LocalizedSampleString Key="BandHighlightWidth" Value="バンド ハイライトの幅" />
       <LocalizedSampleString Key="TransitionDuration" Value="トランジション期間" />
-      <LocalizedSampleString Key="CategoryItemHighlightOptions" Value="カテゴリ項目強調表示オプション" />
+      <LocalizedSampleString Key="CategoryItemHighlightOptions" Value="カテゴリ項目ハイライト オプション" />
       <LocalizedSampleString Key="January" Value="1 月" />
       <LocalizedSampleString Key="February" Value="2 月" />
       <LocalizedSampleString Key="March" Value="3 月" />
@@ -635,29 +630,19 @@
       <LocalizedSampleString Key="YAxisRotate" Value="Y 軸を回転" />
       <LocalizedSampleString Key="XAxisRotate" Value="X 軸を回転" />
       
-      <LocalizedSampleString Key="ShowXAxisMajorInterval" Value="ShowXAxisMajorInterval:" />
-      <LocalizedSampleString Key="XMajorIntervalThickness" Value="XMajorIntervalThickness: 2" />
-      <LocalizedSampleString Key="ShowXAxisMinorInterval" Value="ShowXAxisMinorInterval:" />
-      <LocalizedSampleString Key="XMinorIntervalThickness" Value="XMinorIntervalThickness: 1" />
-      <LocalizedSampleString Key="XAxisMinorGridlinesInterval" Value="XAxisMinorGridlinesInterval: 2.5" />
-      <LocalizedSampleString Key="XAxisIntervalOptions" Value="XAxis IntervalOptions" />
-      <LocalizedSampleString Key="YAxisIntervalOptions" Value="YAxis IntervalOptions" />
-      <LocalizedSampleString Key="ShowYAxisMajorInterval" Value="ShowYAxisMajorInterval:" />
-      <LocalizedSampleString Key="YMajorIntervalThickness" Value="YMajorIntervalThickness: 2" />
-      <LocalizedSampleString Key="ShowYAxisMinorInterval" Value="ShowYAxisMinorInterval:" />
-      <LocalizedSampleString Key="YMinorIntervalThickness" Value="YMinorIntervalThickness: 1" />
-      <LocalizedSampleString Key="YAxisMinorGridlinesInterval" Value="YAxisMinorGridlinesInterval: 100" />
-      <LocalizedSampleString Key="XMajorIntervalThicknessSldr" Value="XMajorIntervalThickness: " />
-      <LocalizedSampleString Key="XMinorIntervalThicknessSldr " Value="XMinorIntervalThickness: " />
-      <LocalizedSampleString Key="YMajorIntervalThicknessSldr" Value="YMajorIntervalThickness: " />
-      <LocalizedSampleString Key="YMinorIntervalThicknessSldr" Value="YMinorIntervalThickness: " />
-      <LocalizedSampleString Key="XAxisMinorGridlinesIntervalSldr" Value="XAxisMinorGridlinesInterval: " />
-      <LocalizedSampleString Key="YAxisMinorGridlinesIntervalSldr" Value="YAxisMinorGridlinesInterval: " />
-      <LocalizedSampleString Key="YAxisMinorGridlinesIntervalNumeric" Value="YAxisMinorGridlinesInterval: 5000" />
+      <LocalizedSampleString Key="XAxisOptions" Value="XAxis Options" />
+      <LocalizedSampleString Key="YAxisOptions" Value="YAxis Options" />
+      <LocalizedSampleString Key="AxisMajorGridlinesVisible" Value="Major Gridlines Visible:" />
+      <LocalizedSampleString Key="AxisMajorGridlinesThickness" Value="Major Gridlines Thickness:" />
+      <LocalizedSampleString Key="AxisMajorGridlinesInterval" Value="Major Gridlines Interval:" />
+      <LocalizedSampleString Key="AxisMinorGridlinesVisible" Value="Minor Gridlines Visible:" />
+      <LocalizedSampleString Key="AxisMinorGridlinesThickness" Value="Minor Gridlines Thickness:" />
+      <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="Minor Gridlines Interval:" />
+ 
       <LocalizedSampleString Key="ExportImage" Value="画像としてエクスポート" />
       <LocalizedSampleString Key="Chart_lbl_crosshair_layer" Value="十字線レイヤー" />
-      <LocalizedSampleString Key="Chart_lbl_highlight_layer" Value="強調表示レイヤー" />
-      <LocalizedSampleString Key="Chart_lbl_highlight_item_layer" Value="強調表示項目レイヤー" />
+      <LocalizedSampleString Key="Chart_lbl_highlight_layer" Value="ハイライト レイヤー" />
+      <LocalizedSampleString Key="Chart_lbl_highlight_item_layer" Value="ハイライト項目レイヤー" />
       <LocalizedSampleString Key="Chart_lbl_tooltip_layer" Value="ツールチップ レイヤー" />
       <LocalizedSampleString Key="Chart_lbl_tooltip_item_layer" Value="ツールチップ項目レイヤー" />
       <LocalizedSampleString Key="FloorPlanTitle" Value="家の間取り図"/>
@@ -683,54 +668,56 @@
   <IsFeatureComponent>True</IsFeatureComponent>
   <Status>Updated</Status>
   <TOC>
+    <!--NOTE the overview page is auto-inserted by SB:
+    <Sample>overview</Sample>-->
     <Sample>binding-real-time-data</Sample>
     <Sample>binding-high-volume-data</Sample>
     <Sample>binding-with-knockoutJS</Sample>    
     <Sample>binding-json-data</Sample>
-    <Sample>binding-xml-data</Sample>
-    
+    <Sample>binding-xml-data</Sample> 
     <Sample>editing-with-knockoutJS</Sample>
+    <Sample>export-image</Sample>
     
-    <Sample>aspnet-mvc-helper</Sample>
-    <Sample>axis-title</Sample>
-    <Sample>axis-intervals</Sample>
-    
-    <Sample>category-highlight-layer</Sample>
-    <Sample>category-item-highlight-layer</Sample>
-    <Sample>category-tooltip-layer</Sample>
-    <Sample>crosshair-layer</Sample>
-    <Sample>item-tooltip-layer</Sample>
-    <Sample>multiple-layers</Sample> 
-    <Sample>series-tooltips</Sample>
-    <Sample>series-highlighting</Sample>
-    <Sample>series-highlighting-financial</Sample>
-    <Sample>custom-series-highlighting</Sample>
-    
-	  <Sample>spline</Sample>
-    <Sample>spline-area</Sample>
-    
-    <Sample>charts-category-series</Sample>
-    <Sample>charts-step-series</Sample> 
     <Sample>charts-bar-series</Sample>
+    <Sample>charts-category-series</Sample> 
+    <Sample>charts-composite-series</Sample>
     <Sample>charts-financial-indicators</Sample>
     <Sample>charts-financial-series</Sample>    
     <Sample>charts-range-series</Sample>
     <Sample>charts-radial-series</Sample>
     <Sample>charts-polar-series</Sample>
     <Sample>charts-scatter-series</Sample>
+    <Sample>charts-shape-series</Sample> 
     <Sample>charts-stacked-series</Sample> 
-    <Sample>charts-composite-series</Sample>
-        
+    
     <Sample>chart-title</Sample>
     <Sample>chart-navigation</Sample>
     <Sample>chart-elements</Sample>
-    <Sample>chart-fill-gradients</Sample>
-    <Sample>drop-shadows</Sample>
+    
+    <Sample>axis-title</Sample>
+    <Sample>axis-intervals</Sample>
+    
+    <Sample>callout-layer</Sample> 
+    <Sample>category-highlight-layer</Sample>
+    <Sample>category-item-highlight-layer</Sample>
+    <Sample>category-tooltip-layer</Sample>
+    <Sample>crosshair-layer</Sample>
+    <Sample>item-tooltip-layer</Sample>
+    <Sample>final-value-layer</Sample> 
+    
+    <Sample>multiple-layers</Sample> 
     <Sample>motion-framework</Sample>
-    <Sample>transition-animation</Sample>
+    <Sample>series-tooltips</Sample>
+    <Sample>series-highlighting-category</Sample>
+    <Sample>series-highlighting-financial</Sample>
+    <Sample>series-custom-highlighting</Sample>
+    <Sample>series-drop-shadows</Sample>
+    <Sample>series-fill-gradients</Sample>
+     
+    <Sample>transition-animation-category</Sample>
     <Sample>transition-animation-financial</Sample>
-    <Sample>export-image</Sample>
+    <Sample>aspnet-mvc-helper</Sample>
+    <Sample>using-angular</Sample>
     <Sample>typescript</Sample>
-    <Sample>angular</Sample>
   </TOC>
 </Component>

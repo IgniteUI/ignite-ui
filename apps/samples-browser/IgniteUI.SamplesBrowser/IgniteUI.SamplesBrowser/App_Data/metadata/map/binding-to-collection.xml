@@ -13,8 +13,8 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>コレクションのバインド</Title>
-    <Description>このサンプルでは、マップを作成し、サーバー側の地理位置のコレクションへのバインドを使用して地理記号系列を視覚化する方法を紹介します。</Description>
-<ShortDescription>このサンプルでは、マップを作成し、サーバー側の地理位置のコレクションへのバインドを使用して地理記号系列を視覚化する方法を紹介します。</ShortDescription>
+    <Description>このサンプルでは、マップを作成し、サーバー側の地理位置のコレクションへのバインドを使用して地理記号シリーズを可視化する方法を紹介します。</Description>
+<ShortDescription>このサンプルでは、マップを作成し、サーバー側の地理位置のコレクションへのバインドを使用して地理記号シリーズを可視化する方法を紹介します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="概要" TopicName="overview-igmap" />
       <HelpTopic Title="マップの追加" TopicName="adding-igmap" />

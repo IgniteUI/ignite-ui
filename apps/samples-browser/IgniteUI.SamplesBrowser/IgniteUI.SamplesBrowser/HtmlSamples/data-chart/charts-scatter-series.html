@@ -21,12 +21,10 @@
 <body>
     <!--loading agricultural data for charts-->
     <script type="text/javascript" src="../../data-files/us-fao-gross-production.js"></script>
-    
+     
     <script type="text/javascript">
 
         $(function () {
-             
-
             function CreateSeries(seriesType) { 
 
                 var markerType = "none"; 
@@ -68,8 +66,8 @@
 
             function CreateChart(selector, seriesType, title) {
                 $(selector).igDataChart({
-                    width: "350px",
-                    height: "350px",
+                    width: "250px",
+                    height: "250px",
                     title: title, 
                     horizontalZoomable: true,
                     verticalZoomable: true,
@@ -93,7 +91,7 @@
                 });
             } 
 
-            CreateChart("#chartScatterPoint", "scatterPoint", "$$(SeriesType_Scatter)");
+            CreateChart("#chartScatterPoint", "scatterPoint", "$$(SeriesType_ScatterPoint)");
             CreateChart("#chartScatterBubble", "scatterBubble", "$$(SeriesType_ScatterSpline)");
             CreateChart("#chartScatterLine", "scatterLine", "$$(SeriesType_ScatterLine)");
             CreateChart("#chartScatterSpline", "scatterSpline", "$$(SeriesType_ScatterBubble)");

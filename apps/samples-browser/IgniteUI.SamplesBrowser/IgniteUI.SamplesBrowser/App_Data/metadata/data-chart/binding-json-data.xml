@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>JSON Binding</Title>
-    <Description>This is a basic example of the data chart bound to JSON data.</Description>
+    <Title>Binding JSON Data</Title>
     <ShortDescription>This is a basic example of the data chart bound to JSON data.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
       <HelpTopic Title="Binding igDataChart to Data" TopicName="igdatachart-databinding" />
@@ -11,8 +11,8 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>JSON のバインド</Title>
-    <Description>このサンプルは、データ チャートを JSON データにバインドする方法を紹介します。</Description>
     <ShortDescription>このサンプルは、データ チャートを JSON データにバインドする方法を紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
       <HelpTopic Title="データ バインド (igDataChart)" TopicName="igdatachart-databinding" />

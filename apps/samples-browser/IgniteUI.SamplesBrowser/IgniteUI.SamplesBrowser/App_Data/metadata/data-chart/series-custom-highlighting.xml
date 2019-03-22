@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Series Custom Highlighting</Title>
+    <ShortDescription>This sample demonstrates how to use the assigningCategoryStyle event to change the highlighting to fade non highlighted columns instead of changing the highlighted column.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Series Highlighting" TopicName="igdatachart-series-highlighting" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>カスタムシリーズのハイライト</Title>
+    <ShortDescription>このサンプルでは、assigningCategoryStyle イベントを使用して、ハイライトされた列を変更する代わりに、ハイライトされていない列をフェードするために変更する方法を紹介します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="シリーズ ハイライトの構成 (igDataChart)" TopicName="igdatachart-series-highlighting" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Highlighting</Tags>
+  <ApiLinks>    
+    <ApiLink Text="series.isCustomCategoryMarkerStyleAllowed" LinkUrl="ui.igDataChart#options:series.isCustomCategoryMarkerStyleAllowed" />
+  </ApiLinks>
+</Sample>

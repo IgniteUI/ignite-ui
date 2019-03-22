@@ -2,9 +2,10 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Export image</Title>
-    <Description>
+    <ShortDescription>
       This sample demonstrates how to export the chart as a JPG image by using exportImage method. 
-    </Description>
+    </ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
       <HelpTopic Title="Binding igDataChart to Data" TopicName="igdatachart-databinding" />
@@ -12,7 +13,8 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>画像のエクスポート</Title>
-    <Description>このサンプルは、exportImage メソッドを使用してチャートを JPG 画像としてエクスポートする方法を紹介します。</Description>
+    <ShortDescription>このサンプルは、exportImage メソッドを使用してチャートを JPG 画像としてエクスポートする方法を紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
       <HelpTopic Title="データ バインド (igDataChart)" TopicName="igdatachart-databinding" />

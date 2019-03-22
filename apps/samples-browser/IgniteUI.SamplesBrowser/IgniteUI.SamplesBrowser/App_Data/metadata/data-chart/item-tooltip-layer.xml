@@ -2,14 +2,16 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Item Tooltip Layer</Title>
-    <Description>This sample demonstrates the Item Tooltip Layer that displays tooltips for all target series individually. The sample options pane allows you to edit the properties of the layer, such as changing the transition duration.</Description>
+    <ShortDescription>This sample demonstrates the Item Tooltip Layer that displays tooltips for all target series individually. The sample options pane allows you to edit the properties of the layer, such as changing the transition duration.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Item Tooltip Layer" TopicName="hoverinteractions-item-tooltip-layer" />
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>項目ツールチップ レイヤー</Title>
-    <Description>このサンプルは、すべてのターゲット シリーズに項目ツールチップ レイヤーを表示するツールチップ レイヤーを紹介します。このサンプル オプション ペインでは、トランジション期間の変更など、レイヤー プロパティを編集できます。</Description>
+    <ShortDescription>このサンプルは、すべてのターゲット シリーズに項目ツールチップ レイヤーを表示するツールチップ レイヤーを紹介します。このサンプル オプション ペインでは、トランジション期間の変更など、レイヤー プロパティを編集できます。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="項目ツールチップ レイヤー" TopicName="hoverinteractions-item-tooltip-layer" />
     </HelpTopics>

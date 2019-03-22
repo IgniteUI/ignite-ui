@@ -66,6 +66,9 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string Host { get { return GetAppSetting("Host"); } }
         public string SamplesBrowserRoot { get { return GetAppSetting("SamplesBrowserRoot", false); } }
 
+        public string CanonicalUrlEn { get { return GetAppSetting("CanonicalUrlEn", false); } }
+        public string CanonicalUrlJa { get { return GetAppSetting("CanonicalUrlJa", false); } }
+
         public string GADomain 
         { 
             get 

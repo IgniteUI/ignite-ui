@@ -1,15 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Category Series</Title>
-    <Description>This sample demonstrates the various Category Series available in the chart control.</Description>
+    <Title>Charts - Category Series</Title>
+    <ShortDescription>This sample demonstrates the various Category Series available in the chart control.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>カテゴリ シリーズ</Title>
-    <Description>このサンプルでは、チャート コントロールのさまざまなカテゴリ シリーズを紹介します。</Description>
+    <ShortDescription>このサンプルでは、チャート コントロールのさまざまなカテゴリ シリーズを紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
     </HelpTopics>

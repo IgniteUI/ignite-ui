@@ -2,13 +2,13 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Binding to Data</Title>
-    <Description></Description>
     <ShortDescription>This sample demonstrates binding the Financial Chart control to a datasource.</ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>データ バインド</Title>
-    <Description></Description>
     <ShortDescription>このサンプルは、ファイナンシャル チャート コントロールをデータ ソースにバインドする方法を紹介します。</ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
