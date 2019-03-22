@@ -2,13 +2,13 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Category ToolTip Layer</Title>
-    <ShortDescription>This sample demonstrates using the Category ToolTip Layer with the Financial Chart control.</ShortDescription>
     <Description></Description>
+    <ShortDescription>This sample demonstrates using the Category ToolTip Layer with the Financial Chart control.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>カテゴリ ツールチップ レイヤー</Title>
-    <ShortDescription>このサンプルは、Financial Chart コントロールで Category ToolTip Layer を使用しています。</ShortDescription>
     <Description></Description>
+    <ShortDescription>このサンプルは、Financial Chart コントロールで Category ToolTip Layer を使用しています。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

@@ -2,13 +2,13 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Final Value Layer</Title>
-    <ShortDescription>This sample demonstrates using the Final Value Layer with the Financial Chart control.</ShortDescription>
     <Description></Description>
+    <ShortDescription>This sample demonstrates using the Final Value Layer with the Financial Chart control.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>最終値レイヤー</Title>
-    <ShortDescription>このサンプルは、Financial Chart コントロールで Final Value Layer を使用しています。</ShortDescription>
     <Description></Description>
+    <ShortDescription>このサンプルは、Financial Chart コントロールで Final Value Layer を使用しています。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
