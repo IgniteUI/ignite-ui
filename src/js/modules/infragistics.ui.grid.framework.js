@@ -9849,7 +9849,9 @@
 								if (hasFixedFooter) {
 									this._lastFooterCol.css("width", this._lastColPixelWidth + "px");
 								}
-								this._lastDataCol.css("width", this._lastColPixelWidth + "px");
+								if (this._lastDataCol) {
+									this._lastDataCol.css("width", this._lastColPixelWidth + "px");
+								}
 							} else {
 								gridWidth += specialColumnsWidth;
 							}

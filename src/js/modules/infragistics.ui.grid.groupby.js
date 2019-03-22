@@ -6278,6 +6278,7 @@
 			/* M.H. 1 Aug 2017 Fix for bug 239804: Autosizing is not working when there is an intially grouped column */
 			if (this.options.groupedColumns.length > 0) {
 				this._addOrUpdateDataSkipCol(this._indent);
+				this.grid._adjustLastColumnWidth(true);
 			}
 		},
 		_checkGridNotSupportedFeatures: function () {
