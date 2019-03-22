@@ -659,7 +659,7 @@
 		},
 		_recordsRendering: function (event, ui) {
 			var i, vs, ds = this.grid.dataSource,
-				data = ds._filteredData || ds.data(), gbData = ds._gbData;
+				data = ds._filteredData || ds.data(), gbIsApplied = ds.isGroupByApplied(), gbData = ds._gbData;
 			if (this.grid.id() !== ui.owner.id()) {
 				return;
 			}
@@ -668,7 +668,7 @@
 			vs = ui.vrtWnd.start && ui.vrtWnd.end ? ui.vrtWnd.start : 0;
 			/* add paging */
 			vs += this.grid.dataSource.pageIndex() * this.grid.dataSource.pageSize();
-			if (gbData && gbData.length && ds.settings.groupby.pagingMode === "allRecords") {
+			if (gbIsApplied && gbData && gbData.length && ds.settings.groupby.pagingMode === "allRecords") {
 				// there is a groupby data view we need to take into account when numbering
 				for (; vs < gbData.length; vs++) {
 					if (!gbData[ vs ].__gbRecord) {
