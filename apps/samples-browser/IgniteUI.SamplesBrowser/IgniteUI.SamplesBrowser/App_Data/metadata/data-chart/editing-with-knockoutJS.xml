@@ -1,29 +1,31 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Edit Chart Items with KnockoutJS</Title>
-    <Description>
+    <Title>Editing with KnockoutJS</Title>
+    <ShortDescription>
     <![CDATA[
       <b>Note: </b>The Knockout extensions do not work with the ASP.NET MVC Helpers.<br/>   
       The sample demonstrates the igDataChart control reacting to changes in the data source by the Knockout View-Model.
       Note that the chart is updated without having to re-bind the control. By default, the sample shows the market revenue and expenses for the first 10 days of the month.
       You can add/remove days and move items along the chart and observe money flow on the market changing accordingly.
     ]]>
-    </Description>
+    </ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Configuring Knockout Support (igDataChart)" TopicName="igdatachart-knockoutjs-support" />
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>KnockoutJS でチャート項目の編集</Title>
-    <Description>
+    <ShortDescription>
         <![CDATA[
       <b>注: </b>Knockout 拡張機能は ASP.NET MVC ヘルパーとは動作しません。<br/>
       このサンプルは、Knockout ビュー モデルのデータ ソースの変更を処理する igDataChart コントロールを紹介します。
       コントロールを再バインドせずにチャートが更新されます。デフォルトで、サンプルは月の最初の 10 日の売上および経費を表示します。
       チャートに日を追加/削除するか、項目を移動し、チャートを更新します。
         ]]>
-    </Description>
+    </ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Knockout サポートの構成 (igDataChart)" TopicName="igdatachart-knockoutjs-support" />
     </HelpTopics>

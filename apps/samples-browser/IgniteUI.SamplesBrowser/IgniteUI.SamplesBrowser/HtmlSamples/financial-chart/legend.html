@@ -29,20 +29,13 @@
             top: 0px;
             left: 0px;
         }
-        #chartLegend {
-            border: solid 1px gray;
-            position: absolute;
-            top: 50px;
-            left: 20px;
-        }
     </style>
 
 </head>
 <body>
 
     <div class="control-container" style="width:98%;height:600px">
-        <div id="chart" style="width:100%;height:100%"></div> 
-        <div id="chartLegend"></div>
+        <div id="chart" style="width:100%;height:100%"></div>         
     </div>
 
     <script>
@@ -52,12 +45,11 @@
             stocks.push(StockData.TGT());
 
             $("#chart").igFinancialChart({
-                legend: { element: "chartLegend" },
+                isLegendVisible: true,
                 dataSource: stocks,
                 volumeType: "line",
                 chartType: "bar",
                 zoomSliderType: "bar",
-
             });
         });
     </script>

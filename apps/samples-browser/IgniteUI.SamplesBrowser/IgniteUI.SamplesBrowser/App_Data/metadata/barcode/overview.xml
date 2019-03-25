@@ -1,6 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
-  <RedirectToSample CopyTargetTitleAndDescription="none">barcode/basic-configuration</RedirectToSample>
+    <!--NOTE RedirectToSample must point to a sample that has .xml and .html page
+    with the same name, otherwise it will not load in the browser-->
+  <RedirectToSample CopyTargetTitleAndDescription="none">barcode/binding-data</RedirectToSample>
   <LocalizedContent Language="en">
     <Description>
       <![CDATA[

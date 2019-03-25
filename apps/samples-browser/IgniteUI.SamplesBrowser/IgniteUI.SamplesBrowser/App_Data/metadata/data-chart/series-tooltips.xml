@@ -2,14 +2,16 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Series Tooltips</Title>
-    <Description>This sample demonstrates both enabling the default tooltip for the Chart’s series and configuring a custom tooltip template for the "United States" series.</Description>
+    <ShortDescription>This sample demonstrates both enabling the default tooltip for the Chart’s series and configuring a custom tooltip template for the "United States" series.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>シリーズ ツールチップ</Title>
-    <Description>このサンプルでは、igDataChart コントロールでデフォルト系列ツールチップを有効にし、カスタム ツールチップ テンプレートを構成する方法を紹介します。</Description>
+    <ShortDescription>このサンプルでは、igDataChart コントロールでデフォルトのシリーズ ツールチップを有効にし、カスタム ツールチップ テンプレートを構成する方法を紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
     </HelpTopics>

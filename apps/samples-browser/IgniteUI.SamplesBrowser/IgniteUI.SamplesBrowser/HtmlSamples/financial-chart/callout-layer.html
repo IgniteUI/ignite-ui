@@ -1,55 +1,55 @@
 ﻿<!DOCTYPE html>
 <html>
 <head>
-	<meta charset="utf-8" />
-	<title></title>
+    <meta charset="utf-8" />
+    <title></title>
 
-	<!-- Ignite UI Required Combined CSS Files -->
-	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
-	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
 
-	<link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
-	<link href="../../igniteui/css/structure/modules/infragistics.ui.financialchart.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.financialchart.css" rel="stylesheet" />
 
-	<script src="../../js/modernizr.min.js"></script>
-	<script src="../../js/jquery.min.js"></script>
-	<script src="../../js/jquery-ui.min.js"></script>
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
 
-	<!-- Ignite UI Required Combined JavaScript Files -->
-	<script src="../../igniteui/js/infragistics.core.js"></script>
-	<script src="../../igniteui/js/infragistics.dv.js"></script>
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
 
 
-	<script src="../../data-files/Data.js" type="text/javascript"></script>
+    <script src="../../data-files/Data.js" type="text/javascript"></script>
 
 </head>
 <body>
 
-	<div id="chart" style="width:95%;height:500px"></div>
+    <div id="chart" style="width:95%;height:500px"></div>
 
-	<script>
+    <script>
 
         $(function () {
-		
-			function CalloutItem(index, value, content) {
-				this.index = index;
-				this.value = value;
-				this.content = content;
-			}
+        
+            function CalloutItem(index, value, content) {
+                this.index = index;
+                this.value = value;
+                this.content = content;
+            }
 
             var data = PriceData.AMZN();
-			var calloutData = [];
-			
-			function generateCalloutData() {
-				var intervalSplit = Math.floor(Math.random() * 300) + 280;
+            var calloutData = [];
+            
+            function generateCalloutData() {
+                var intervalSplit = Math.floor(Math.random() * 300) + 280;
                 var intervalDiv = Math.floor(Math.random() * 400) + 360;
-				var index = 0;
-				var priceLowest = new CalloutItem(index, Number.MAX_SAFE_INTEGER, "MIN PRICE");
-				var priceHighest = new CalloutItem(index, Number.MIN_SAFE_INTEGER, "MAX PRICE");
-				calloutData.push(priceLowest);
-				calloutData.push(priceHighest);
+                var index = 0;
+                var priceLowest = new CalloutItem(index, Number.MAX_SAFE_INTEGER, "$$(XFC_Callout_Min)");
+                var priceHighest = new CalloutItem(index, Number.MIN_SAFE_INTEGER, "$$(XFC_Callout_Max)");
+                calloutData.push(priceLowest);
+                calloutData.push(priceHighest);
 
-				for (var item of data) {// finding item with lowest price
+                for (var item of data) {// finding item with lowest price
                     if (priceLowest.value > item.close)
                     {
                         priceLowest.value = item.close;
@@ -61,38 +61,38 @@
                         priceHighest.value = item.close;
                         priceHighest.index = index;
                     }
-					
-					// creating SPLIT/DIVIDEND events at specific intervals
+                    
+                    // creating SPLIT/DIVIDEND events at specific intervals
                     if (index % intervalSplit === 5)
                     {
-						var stockEvent = new CalloutItem(index, item.close, "SPLIT");
+                        var stockEvent = new CalloutItem(index, item.close, "$$(XFC_Callout_Split)");
                         calloutData.push(stockEvent);
                     }
                     else if (index % intervalDiv === 5)
                     {
-						var stockEvent = new CalloutItem(index, item.close, "DIV");
+                        var stockEvent = new CalloutItem(index, item.close, "$$(XFC_Callout_Div)");
                         calloutData.push(stockEvent);
                     }
-					
-					++index;
-				}
-			}
-			
-			generateCalloutData();
+                    
+                    ++index;
+                }
+            }
+            
+            generateCalloutData();
 
             $("#chart").igFinancialChart({
-				dataSource: data,
+                dataSource: data,
 
-				calloutsVisible: true,
-				calloutsItemsSource: calloutData,
-				calloutsXMemberPath: "index",
-				calloutsYMemberPath: "value",
-				calloutsLabelMemberPath: "content",
-				calloutsContentMemberPath: "content"
+                calloutsVisible: true,
+                calloutsItemsSource: calloutData,
+                calloutsXMemberPath: "index",
+                calloutsYMemberPath: "value",
+                calloutsLabelMemberPath: "content",
+                calloutsContentMemberPath: "content"
             });
 
         });
-	</script>
+    </script>
 
 </body>
 </html>

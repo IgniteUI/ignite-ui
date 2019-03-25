@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Funnel Chart</Title>
+    <Title>Slice Display</Title>
     <Description>This sample demonstrates how to use the Funnel Chart control to render data as slices from the largest value to the smallest value with the capability to invert the positions of the slices.</Description>
     <HelpTopics>
       <HelpTopic Title="Overview" TopicName="igfunnelchart-overview" />
@@ -9,7 +9,7 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>ファンネル チャート</Title>
+    <Title>Slice Display</Title>
     <Description>このサンプルは、ファンネル チャート コントロールでデータをスライスとして描画します。大きい値は上側、小さい値は下側に描画されます。スライスの位置を反転することもできます。</Description>
     <HelpTopics>
       <HelpTopic Title="概要" TopicName="igfunnelchart-overview" />

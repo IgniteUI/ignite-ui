@@ -38,20 +38,20 @@
 
     <script> 
         var scatterData = [
-            { "X": 30, "Y": 20, "R": 10, "Value": 10 },
-            { "X": 30, "Y": 80, "R": 30, "Value": 10 },
-            { "X": 70, "Y": 80, "R": 30, "Value": 90 },
-            { "X": 70, "Y": 20, "R": 10, "Value": 90 }
+            { "X": 20, "Y": 20, "R": 10, "Value": 10 },
+            { "X": 20, "Y": 80, "R": 30, "Value": 10 },
+            { "X": 80, "Y": 80, "R": 30, "Value": 90 },
+            { "X": 80, "Y": 20, "R": 10, "Value": 90 }
         ];  
-        var shapeData = [ [GetRectShapes(30, 20)] ];
+        var shapeData = [ [GetRectShapes(20, 20)] ];
 
-        var highDensityData = GetDensityData(30, 20);
+        var highDensityData = GetDensityData(20, 20);
 
         $(function () {
             // CODE SNIPPET
             $("#pointChart").igShapeChart({
                 chartType: "point",
-                dataSource: scatterData, 
+                dataSource: scatterData,
                 title: "$$(Point)", 
             });
 
@@ -104,31 +104,31 @@
             }); 
             // CODE SNIPPET
 
-            styleChart("#pointChart");
-            styleChart("#bubbleChart");
-            styleChart("#areaChart");
-            styleChart("#splineChart");
-            styleChart("#lineChart");
-            styleChart("#highDensityChart");
-            styleChart("#contourChart");
-            styleChart("#polylineChart");
-            styleChart("#polygonChart");
+            StyleChart("#pointChart");
+            StyleChart("#bubbleChart");
+            StyleChart("#areaChart");
+            StyleChart("#splineChart");
+            StyleChart("#lineChart");
+            StyleChart("#highDensityChart");
+            StyleChart("#contourChart");
+            StyleChart("#polylineChart");
+            StyleChart("#polygonChart");
         });
 
         function GetRectShapes(x, y) {
             x = x || 0;
             y = y || 0;
             var shapes = [
-                { "value": 5, "radius": 5, "x": x + 10, "y": y + 10, "points": [getRectPoints(x, y)] },
-                { "value": 50, "radius": 50, "x": x + 40, "y": y + 10, "points": [getRectPoints(x, y + 40)] }];
+                { "value": 5, "radius": 5, "x": x + 10, "y": y + 10, "points": [GetRectPoints(x, y)] },
+                { "value": 50, "radius": 50, "x": x + 60, "y": y + 10, "points": [GetRectPoints(x, y + 40)] }];
             return shapes;
         }
 
-        function getRectPoints(x, y) {
+        function GetRectPoints(x, y) {
             return [
                 { "x": x, "y": y },
-                { "x": x + 40, "y": y },
-                { "x": x + 40, "y": y + 20 },
+                { "x": x + 60, "y": y },
+                { "x": x + 60, "y": y + 20 },
                 { "x": x, "y": y + 20 },
                 { "x": x, "y": y }];
         }
@@ -140,38 +140,38 @@
 
             var points = [
                 { "x": x, "y": y , },
-                { "x": x + 40, "y": y, },
+                { "x": x + 60, "y": y, },
                 { "x": x, "y": y + 60, },
-                { "x": x + 40, "y": y + 60 }];
+                { "x": x + 60, "y": y + 60 }];
 
             var range1 = 5;
             var range2 = 2.5;
             for (i = 0; i < points.length; i++) {
                 for (p = 0; p < 500; p++) {
-                    var dx = points[i].x + (getRandom(-range1, range1) * Math.random());
-                    var dy = points[i].y + (getRandom(-range1, range1) * Math.random());
+                    var dx = points[i].x + (GetRandom(-range1, range1) * Math.random());
+                    var dy = points[i].y + (GetRandom(-range1, range1) * Math.random());
                     density.push({ "x": dx, "y": dy, });
                 }
                 for (p = 0; p < 100; p++) {
-                    var dx = points[i].x + (getRandom(-range2, range2) * Math.random());
-                    var dy = points[i].y + (getRandom(-range2, range2) * Math.random());
+                    var dx = points[i].x + (GetRandom(-range2, range2) * Math.random());
+                    var dy = points[i].y + (GetRandom(-range2, range2) * Math.random());
                     density.push({ "x": dx, "y": dy, });
                 }
             }
             return density;
         }
 
-        function getRandom(min, max) {
+        function GetRandom(min, max) {
             return Math.random() * (max - min) + min;
         }
 
 
-        function styleChart(chartID) {
+        function StyleChart(chartID) {
 
             $(chartID).igShapeChart({
                 width: "33%",
                 height: "200px",
-                xAxisInterval: 10,
+                xAxisInterval: 20,
                 yAxisInterval: 20,
                 xAxisMinimumValue: 0,
                 yAxisMinimumValue: 0,

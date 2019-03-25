@@ -130,15 +130,14 @@
   <IconImage>jquery-bullet-graph.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
-    <Sample>basic-configuration</Sample>
     <Sample>animated-transitions</Sample>
-    <Sample>scale-labeling-settings</Sample>
-    <Sample>tick-marks-settings</Sample>
-    <Sample>range-settings</Sample>
     <Sample>performance-bar-settings</Sample>
-    <Sample>vertical-orientation</Sample>
     <Sample>grid-integration</Sample>
+    <Sample>vertical-orientation</Sample>
+    <Sample>range-settings</Sample>
+    <Sample>scale-labeling-settings</Sample>
     <Sample>tooltip-settings</Sample>
+    <Sample>tick-marks-settings</Sample>
     <Sample>mvc-initialization</Sample>
     <Sample>typescript</Sample>
   </TOC>

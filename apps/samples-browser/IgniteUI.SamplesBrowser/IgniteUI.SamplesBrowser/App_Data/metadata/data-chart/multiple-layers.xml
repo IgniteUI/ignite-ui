@@ -2,11 +2,13 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Multiple Layers</Title>
-    <Description>This sample demonstrates how multiple layers interact within the igChart control. This sample displays the Category Tooltip Layer, the Crosshair layer and the Category Highlight Layer. </Description>
+    <ShortDescription>This sample demonstrates how multiple layers interact within the igChart control. This sample displays the Category Tooltip Layer, the Crosshair layer and the Category Highlight Layer. </ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>複数レイヤー</Title>
-    <Description>このサンプルは igChart コントロールでインタラクティブな複数レイヤーを使用する方法を紹介します。このサンプルでは、カテゴリ ツールチップ レイヤー、十字ポインター レイヤー、およびカテゴリ強調表示レイヤーを表示します。</Description>
+    <ShortDescription>このサンプルは igChart コントロールでインタラクティブな複数レイヤーを使用する方法を紹介します。このサンプルでは、カテゴリ ツールチップ レイヤー、十字ポインター レイヤー、およびカテゴリ ハイライト レイヤーを表示します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic />
     </HelpTopics>

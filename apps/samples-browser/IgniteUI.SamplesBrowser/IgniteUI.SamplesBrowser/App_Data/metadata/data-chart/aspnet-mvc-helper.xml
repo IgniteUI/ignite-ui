@@ -1,15 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>ASP.NET MVC Helper</Title>
-    <Description>This is a basic example showing the data chart created with the ASP.NET MVC helper.</Description>
+    <Title>Using ASP.NET MVC</Title>
+    <ShortDescription>This is a basic example showing the data chart created with the ASP.NET MVC helper.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Adding igDataChart" TopicName="igdatachart-adding" />
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>ASP.NET MVC ヘルパー</Title>
-    <Description>このサンプルは、ASP.NET MVC ヘルパーによって作成されたデータ チャートを表示します。</Description>
+    <Title>ASP.NET MVC の使用</Title>
+    <ShortDescription>このサンプルは、ASP.NET MVC ヘルパーによって作成されたデータ チャートを表示します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="igDataChart の追加" TopicName="igdatachart-adding" />
     </HelpTopics>

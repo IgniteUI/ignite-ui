@@ -1,27 +1,23 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
-  <RedirectToSample CopyTargetTitleAndDescription="none">bullet-graph/basic-configuration</RedirectToSample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">bullet-graph/performance-bar-settings</RedirectToSample>
   <LocalizedContent Language="en">
-    <Description>
+    <ShortDescription>
       <![CDATA[
-      The igBulletGraph is an HTML5, canvas-based bullet graph control. It displays a single primary measure and compares to one or more other measures to create a concise data visualization. <br /> 
-      The igBulletGraph supports a <a href="~/bullet-graph/scale-labeling-settings">variety of configurations</a> and includes <a href="~/bullet-graph/animated-transitions">animation</a> 
+      The igBulletGraph is an HTML5, canvas-based bullet graph control. It displays a single primary measure and compares to one or more other measures to create a concise data visualization. 
+      The igBulletGraph supports a 
+      <a href="~/bullet-graph/scale-labeling-settings">variety of configurations</a> and includes 
+      <a href="~/bullet-graph/animated-transitions">animation</a> 
       and tooltip features. See the complete list of samples in the menu.
     ]]>
-    </Description>
-    <ShortDescription>
-      This sample demonstrates the igBulletGraph control.
     </ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Description>
+    <ShortDescription>
       <![CDATA[
-      igBulletGraph は HTML5 キャンバス ベース ブレット グラフ コントロールです。単一のプライマリ メジャーを表示し、1 つ以上のその他のメジャーと比較し、簡潔なデータ ビジュアライゼーションを作成します。<br /> 
+      igBulletGraph は HTML5 キャンバス ベース ブレット グラフ コントロールです。単一のプライマリ メジャーを表示し、1 つ以上のその他のメジャーと比較し、簡潔なデータ ビジュアライゼーションを作成します。
       igBulletGraph は、<a href="~/bullet-graph/scale-labeling-settings">複数の構成</a>をサポートし、<a href="~/bullet-graph/animated-transitions">アニメーション</a>および ツールチップ 機能を提供します。サンプルをすべて表示するには、メニューを参照してください。
     ]]>
-    </Description>
-    <ShortDescription>
-      このサンプルでは igBulletGraph コントロールを紹介します。
     </ShortDescription>
   </LocalizedContent>
 </Sample>

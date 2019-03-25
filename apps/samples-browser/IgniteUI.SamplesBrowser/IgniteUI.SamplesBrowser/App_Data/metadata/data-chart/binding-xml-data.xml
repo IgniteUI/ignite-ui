@@ -1,7 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>XML Binding</Title>
+    <Title>Binding XML Data</Title>
+    <ShortDescription>This is a basic example of the data chart bound to XML data.</ShortDescription>
     <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
@@ -10,6 +11,7 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>XML のバインド</Title>
+    <ShortDescription>このサンプルは、XML データにバインド`したデータ チャートを表示します。</ShortDescription>
     <Description></Description>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />

@@ -2,18 +2,20 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Binding High Volume Data</Title>
-    <Description>
+    <ShortDescription>
       This sample demonstrates how to efficiently bind a large number of data points to the igDataChart control.
-    </Description>
+    </ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Binding igDataChart to Data" TopicName="igdatachart-databinding" />
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>大量のデータのバインド</Title>
-    <Description>
+    <Title>大規模データのバインド</Title>
+    <ShortDescription>
       このサンプルでは、多数のデータポイントを igDataChart コントロールへ効果的にバインドする方法を紹介します。
-    </Description>
+    </ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="データ バインド (igDataChart)" TopicName="igdatachart-databinding" />
     </HelpTopics>

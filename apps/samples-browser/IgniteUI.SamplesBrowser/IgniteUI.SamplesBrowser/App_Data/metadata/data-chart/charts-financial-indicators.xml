@@ -1,8 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Financial Indicators</Title>
-    <Description>This sample shows the variety of financial indicators that are supported by the chart control. Financial indicators are exposed as separate chart series types and they complement the financial chart series. Financial indicators provide additional information about stocks prices and trends.</Description>
+    <Title>Charts - Financial Indicators</Title>
+    <ShortDescription>This sample shows the variety of financial indicators that are supported by the chart control. Financial indicators are exposed as separate chart series types and they complement the financial chart series. Financial indicators provide additional information about stocks prices and trends.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
       <HelpTopic Title="Configurable Visual Elements (igDataChart)" TopicName="igdatachart-visual-elements" />
@@ -10,7 +11,8 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>財務指標</Title>
-    <Description>このサンプルでは、チャート コントロールの財務指標を紹介します。財務指標は別のチャート シリーズ タイプとして公開され、ファイナンシャル チャート シリーズで使用できます。財務指標は株価およびトレンドについての情報を提供します。</Description>
+    <ShortDescription>このサンプルでは、チャート コントロールの財務指標を紹介します。財務指標は別のチャート シリーズ タイプとして公開され、ファイナンシャル チャート シリーズで使用できます。財務指標は株価およびトレンドについての情報を提供します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
       <HelpTopic Title="構成可能な視覚要素 (igDataChart)" TopicName="igdatachart-visual-elements" />

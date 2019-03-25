@@ -1,16 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>AngularJS</Title>
-    <Description>
+    <Title>Using AngularJS</Title>
+    <ShortDescription>
       This sample demonstrates how to link together the Data Chart and Zoombar Controls using AngularJS directives.
-    </Description>
+    </ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>AngularJS との連携</Title>
-    <Description>
+    <ShortDescription>
       このサンプルは、データ チャートおよびズームバー コントロールを AngularJS ディレクティブを使用してリンクする方法を紹介します。
-    </Description>
+    </ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>

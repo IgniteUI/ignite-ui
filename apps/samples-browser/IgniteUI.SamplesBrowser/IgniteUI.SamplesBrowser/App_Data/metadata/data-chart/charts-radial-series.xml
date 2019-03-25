@@ -1,15 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Radial Series</Title>
-    <Description>This sample shows Radial Series of the igDataChart control.</Description>
+    <Title>Charts - Radial Series</Title>
+    <ShortDescription>This sample shows Radial Series of the igDataChart control.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>ラジアル シリーズ</Title>
-    <Description>このサンプルでは、igDataChart コントロールのラジアル シリーズを紹介します。</Description>
+    <ShortDescription>このサンプルでは、igDataChart コントロールのラジアル シリーズを紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
     </HelpTopics>

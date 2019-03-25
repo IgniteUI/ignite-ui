@@ -2,16 +2,16 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Time X-Axis with Axis Breaks</Title>
-    <Description>This sample demonstrates the axis break feature that is displayed using the Time X-Axis.</Description>
-<ShortDescription>This sample demonstrates the axis break feature that is displayed using the Time X-Axis.</ShortDescription>
+    <ShortDescription>This sample demonstrates the axis break feature that is displayed using the Time X-Axis.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Using Time X-Axis" TopicName="igdatachart-configuring-timexaxis" />
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>時間 X 軸</Title>
-    <Description>このサンプルは、時間 X 軸の軸ブレーク機能を紹介します。</Description>
-<ShortDescription>このサンプルは、時間 X 軸の軸ブレーク機能を紹介します。</ShortDescription>
+    <ShortDescription>このサンプルは、時間 X 軸の軸ブレーク機能を紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="時間 X 軸の使用" TopicName="igdatachart-configuring-timexaxis" />
     </HelpTopics>

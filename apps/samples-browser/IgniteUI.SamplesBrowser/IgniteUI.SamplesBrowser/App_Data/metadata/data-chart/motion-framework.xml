@@ -2,14 +2,16 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Motion Framework</Title>
-    <Description>This sample demonstrates how to use the Motion Framework™ with the jQuery chart to build highly engaging visualizations and provide smooth playback of changes in data over time.</Description>
+    <ShortDescription>This sample demonstrates how to use the Motion Framework™ with the jQuery chart to build highly engaging visualizations and provide smooth playback of changes in data over time.</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="Animating Charts" TopicName="igdatachart-animating-charts" />
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>Motion Framework</Title>
-    <Description>このサンプルでは、jQuery チャートで Motion Framework を使用し、データの推移を効果的に視覚化しています。</Description>
+    <ShortDescription>このサンプルでは、jQuery チャートで Motion Framework を使用し、データの推移を効果的に視覚化しています。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="チャートのアニメーション" TopicName="igdatachart-animating-charts" />
     </HelpTopics>

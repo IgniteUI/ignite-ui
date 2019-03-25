@@ -21,13 +21,16 @@
     <title>@Html.Raw(Model.PageTitle)</title>
     <meta name="description" content="@Model.PageDescription" />
     <meta name="keywords" content="@Model.PageKeywords" />
+    <link rel="canonical" href="@Model.Url.ToCanonical()" />
+    <link rel="alternate" href="@Model.Url.ToCanonical("en")" hreflang="en">
+    <link rel="alternate" href="@Model.Url.ToCanonical("en")" hreflang="en-us">
+    <link rel="alternate" href="@Model.Url.ToCanonical("ja")" hreflang="ja">
+    <link rel="alternate" href="@Model.Url.ToCanonical("ja")" hreflang="ja-jp">
+    <link rel="alternate" href="@Model.Url.ToCanonical()" hreflang="x-default">
     <link rel="shortcut icon" type="image/ico" href="@Model.Url.SamplesBrowserContent("~/images/favicon.ico", UrlScheme.Schemeless)" />
-    <link href="@Model.Url.SamplesBrowserContent(Model.ThemeCssUrl, UrlScheme.Schemeless)" rel="stylesheet" id="themeCssUrl"/>
-
+    <link href="@Model.Url.SamplesBrowserContent(Model.ThemeCssUrl, UrlScheme.Schemeless)" rel="stylesheet" id="themeCssUrl" />
     <link href="@Model.Url.SamplesBrowserContent("~/igniteui/css/structure/infragistics.css", UrlScheme.Schemeless)" rel="stylesheet" />
-
-   <link href="@Model.Url.SamplesBrowserContent("~/css/all.css", UrlScheme.Schemeless)" rel="stylesheet" />
-
+    <link href="@Model.Url.SamplesBrowserContent("~/css/all.css", UrlScheme.Schemeless)" rel="stylesheet" />
     @*
         <link href="@Model.Url.SamplesBrowserContent("~/css/prettify.css", UrlScheme.Schemeless)" rel="stylesheet" />
         <link href="@Model.Url.SamplesBrowserContent("~/css/apiviewer.css", UrlScheme.Schemeless)" rel="stylesheet" />
@@ -39,7 +42,9 @@
         <script src="@Model.Url.SamplesBrowserContent("~/js/json2.js", UrlScheme.Schemeless)"></script>
     <![endif]-->
 
+
     <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/all.js", UrlScheme.Schemeless)"></script>
+
     @*
         <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/modernizr.min.js", UrlScheme.Schemeless)"></script>
         <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/jquery.min.js", UrlScheme.Schemeless)"></script>
@@ -53,7 +58,6 @@
         <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/qr/jquery.qrcode.js", UrlScheme.Schemeless)"></script>
         <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/jquery.history.js", UrlScheme.Schemeless)" id="historyJS"></script>
     *@
-
     <script type="text/javascript">
         var MyAppUrlSettings = {
             SampleContentURL: '@Url.Action("Sample", "Home")',
@@ -62,7 +66,6 @@
     </script>
     @RenderSection("HeadContent", false)
     @Html.Partial("_GA", Model)
-
     <!-- New font -->
     <script src="https://use.typekit.net/hgp6gkf.js"></script>
     <script>try { Typekit.load({ async: true }); } catch (e) { }</script>

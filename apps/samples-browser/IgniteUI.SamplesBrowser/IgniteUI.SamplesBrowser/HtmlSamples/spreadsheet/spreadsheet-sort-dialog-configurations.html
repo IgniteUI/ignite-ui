@@ -1,7 +1,7 @@
 ﻿<!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-	<title>Spreadsheet Sort Dialog Configurations</title>
+	<title>Spreadsheet Custom Sort Dialog Configurations</title>
 
 	<!--<meta http-equiv="x-ua-compatible" content="IE=9">-->
 	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
@@ -43,7 +43,7 @@
 
 				var workbook = null;
 				var xhr = new XMLHttpRequest();
-				xhr.open('GET', 'https://www.igniteui.com/data-files/CustomSortData.xlsx', true);
+				xhr.open('GET', '../../data-files/CustomSortData.xlsx', true);
 				xhr.responseType = 'arraybuffer';
 
 				xhr.onload = function (e) {

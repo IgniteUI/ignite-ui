@@ -15,8 +15,8 @@
       <LocalizedSampleString Key="social_facebook" Value="Join us on Facebook"/>
       <LocalizedSampleString Key="social_twitter" Value="Follow us on Twitter"/>
       <LocalizedSampleString Key="social_youtube" Value="Watch our YouTube channel"/>
-      <LocalizedSampleString Key="map_helper" Value="Google maps input viewer"/>
-      <LocalizedSampleString Key="map_helper_title" Value="To display the location of the city is used Google maps"/>
+      <LocalizedSampleString Key="map_helper" Value="Bing maps input viewer"/>
+      <LocalizedSampleString Key="map_helper_title" Value="To display the location of the city is used Bing maps"/>
     </LocalizedSampleStrings>
     <PageKeywords>igPopover</PageKeywords>
   </LocalizedContent>
@@ -35,8 +35,8 @@
       <LocalizedSampleString Key="social_facebook" Value="Facebook"/>
       <LocalizedSampleString Key="social_twitter" Value="Twitter"/>
       <LocalizedSampleString Key="social_youtube" Value="YouTube チャネル"/>
-      <LocalizedSampleString Key="map_helper" Value="Google Maps の入力ビューアー"/>
-      <LocalizedSampleString Key="map_helper_title" Value="Google Maps を使用して市の位置を表示します。"/>
+      <LocalizedSampleString Key="map_helper" Value="Bing Maps の入力ビューアー"/>
+      <LocalizedSampleString Key="map_helper_title" Value="Bing Maps を使用して市の位置を表示します。"/>
     </LocalizedSampleStrings>
     <PageKeywords>igPopover</PageKeywords>
   </LocalizedContent>

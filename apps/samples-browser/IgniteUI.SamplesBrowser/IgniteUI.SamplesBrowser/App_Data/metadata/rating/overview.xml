@@ -4,7 +4,7 @@
   <LocalizedContent Language="en">
     <Description>
       <![CDATA[
-      The control supports <a href="~/rating/custom-items">various display</a> 
+      This control supports <a href="~/rating/custom-items">various display</a> 
       and <a href="~/rating/custom-styles">style options</a> along with continuous selection and <a href="~/rating/precision">precision options</a>. 
       See the complete list of samples in the menu.
     ]]>
@@ -18,6 +18,6 @@
       サンプルをすべて表示するには、メニューを参照してください。
     ]]>
     </Description>
-		<ShortDescription></ShortDescription>
+		<ShortDescription>The igRating control is an HTML 5 capable jQuery widget.</ShortDescription>
   </LocalizedContent>
 </Sample>
