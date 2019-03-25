@@ -4391,7 +4391,8 @@
 			```
 				paramType="string|number" optional="true" If specified, will commit only that transaction corresponding to the specified record key.
 			*/
-			var key = this._normalizedKey(rowId), row, idx, oldScrollTop = this._getIgScrollPositionTop();
+			var key = this._normalizedKey(rowId), row, idx, oldScrollTop = this._getIgScrollPositionTop(),
+			self = this;
 			/* commits all changes to the data source (delegates to igDataSource).
 			Note that there won't be anything to commit on the UI, since it is updated instantly !
 			in order to rollback the actual UI, a call to dataBind() is required ! */
@@ -4424,6 +4425,7 @@
 			} else {
 				this._renderData();
 			}
+
 			/* S.K. 5 Jan 2017 - Fix for bug 227168: There's empty space when deleting a row and scroll position is not persistent */
 			this._setIgScrollPositionTop(oldScrollTop);
 		},
