@@ -4425,14 +4425,9 @@
 			} else {
 				this._renderData();
 			}
-			if ($.ig.util.isIE) {
-				setTimeout(function () {
-					self._setIgScrollPositionTop(oldScrollTop);
-				}, 0);
-			} else {
-				/* S.K. 5 Jan 2017 - Fix for bug 227168: There's empty space when deleting a row and scroll position is not persistent */
-				this._setIgScrollPositionTop(oldScrollTop);
-			}
+
+			/* S.K. 5 Jan 2017 - Fix for bug 227168: There's empty space when deleting a row and scroll position is not persistent */
+			this._setIgScrollPositionTop(oldScrollTop);
 		},
 		rollback: function (rowId, updateUI) {
 			/* Clears the transaction log (delegates to igDataSource). Note that this does not update the UI. In case the UI must be updated, set the second parameter "updateUI" to true, which will trigger a call to dataBind() to re-render the contents.

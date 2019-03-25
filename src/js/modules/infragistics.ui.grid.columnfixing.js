@@ -3139,13 +3139,18 @@
 			if (ui === undefined || this.grid.id() !== ui.owner.id()) {
 				return;
 			}
-			var grid = this.grid;
+			var grid = this.grid, fixedContainer, scrollContainer;
 			if (grid.hasFixedColumns()) {
 				if (this.options.syncRowHeights) {
 					this.checkAndSyncHeights();
 					if (this._isVirtualGrid() &&
 						grid._virtualcontainer().outerHeight() > parseInt(grid.options.height)) {
 						grid._initializeHeights();
+					}
+					if ($.ig.util.isIE) {
+						scrollContainer = this._containers.body.unfixedContainer;
+						fixedContainer = this._containers.body.fixedContainer;
+						this._syncScrollTopContainers(fixedContainer, scrollContainer);
 					}
 				}
 			}
