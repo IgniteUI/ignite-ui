@@ -181,11 +181,11 @@
 			test(testId, function () {
 				var tbl = $('#grid1'),
 				cell = tbl.find("tbody tr:first td:last"),
-				cellHorizontalMiddle = cell.position().left + cell.outerWidth() / 2.0,
-				cellVerticalMiddle = cell.position().top + cell.outerHeight() / 2.0,
+				cellHorizontalMiddle = cell.igPosition().left + cell.outerWidth() / 2.0,
+				cellVerticalMiddle = cell.igPosition().top + cell.outerHeight() / 2.0,
 				checkbox = cell.find("span.ui-igcheckbox-container>span"),
 				checkboxHorizontalMiddle = checkbox.position().left + checkbox.outerWidth() / 2.0,
-				checkboxVerticalMiddle = checkbox.position().top + checkbox.outerHeight() / 2.0;
+				checkboxVerticalMiddle = checkbox.igPosition().top + checkbox.outerHeight() / 2.0;
 
 				//small delta of 2 pixels
 				ok(Math.abs(cellHorizontalMiddle - checkboxHorizontalMiddle) < 2,

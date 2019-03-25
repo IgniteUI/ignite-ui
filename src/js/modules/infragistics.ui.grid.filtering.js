@@ -783,10 +783,10 @@
 				// Set
 				$(".selector").%%WidgetName%%("option", "filterDialogWidth", 500);
 				```
-				string type="string" The dialog window width in pixels (370px).
-				number type="number" The dialog window width in pixels as a number (370).
+				string type="string" The dialog window width in pixels (500px).
+				number type="number" The dialog window width in pixels as a number (500).
 			*/
-			filterDialogWidth: 430,
+			filterDialogWidth: 500,
 			/* type="string|number" default filter dialog height (used for Advanced filtering [mode](ui.iggridfiltering#options:mode)).
 				```
 				// Initialize
@@ -808,7 +808,7 @@
 				string type="string" The dialog window height in pixels (350px).
 				number type="number" The dialog window height in pixels as a number (350).
 			*/
-			filterDialogHeight: "",
+			filterDialogHeight: 340,
 			/* type="string|number" Width of the filtering condition dropdowns in the advanced filter dialog.
 				```
 				// Initialize
@@ -830,7 +830,7 @@
 				string type="string" The filtering condition dropdowns width in pixels (80px).
 				number type="number" The filtering condition dropdowns width in pixels as a number (80).
 			*/
-			filterDialogFilterDropDownDefaultWidth: 80,
+			filterDialogFilterDropDownDefaultWidth: 150,
 			/* type="string|number" Width of the filtering expression input boxes in the advanced filter dialog.
 				```
 				// Initialize
@@ -852,7 +852,7 @@
 				string type="string" The filtering expression input boxes width in pixels (80px).
 				number type="number" The filtering expression input boxes width in pixels as a number (80).
 			*/
-			filterDialogExprInputDefaultWidth: 130,
+			filterDialogExprInputDefaultWidth: 100,
 			/* type="string|number" Width of the column chooser dropdowns in the advanced filter dialog.
 				```
 				// Initialize
@@ -2417,7 +2417,7 @@
 				*/
 				featureChooserTextAdvancedFilter: undefined
 			},
-			/* type="string" Custom template for add condition area in the filter dialog. The default template is "<div><span>${label1}</span><div><select></select></div><span>${label2}</span></div>".
+			/* type="string" Custom template for add condition area in the filter dialog. The default template is "<div><span>${label1}</span><div><input></input></div><span>${label2}</span></div>".
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -2439,7 +2439,8 @@
 			```
 			*/
 			filterDialogAddConditionTemplate: null,
-			/* type="string" Custom template for options in dropdown in add condition area in the filter dialog. The default template is "<option value='${value}'>${text}</option>".
+			/* type="string" Custom template for options in dropdown in add condition area in the filter dialog. The default template is "<option value='${value}'>${text}</option>"
+				and it is used when [filterDialogAddConditionTemplate](ui.iggridfiltering#options:filterDialogAddConditionTemplate) is applied
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -2465,7 +2466,7 @@
 				Each DOM element which is used for selecting filter conditions/columns/filter expressions has "data-*" attribute.
 				E.g.: DOM element used for selecting column has attribute "data-af-col", for selecting filter condition - "data-af-cond", for filter expression- "data-af-expr".
 				NOTE: The template is supported only with <tr />.
-				The default template is "<tr data-af-row><td><input data-af-col/></td><td><select data-af-cond></select></td><td><input data-af-expr /> </td><td><span data-af-rmv></span></td></tr>".
+				The default template is "<tr data-af-row><td><input data-af-col/></td><td><input data-af-cond/></td><td><input data-af-expr /> </td><td><span data-af-rmv></span></td></tr>".
 				```
 				// Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -2487,7 +2488,8 @@
 				```
 			*/
 			filterDialogFilterTemplate: null,
-			/* type="string" Custom template for options in condition list in filter dialog. The default template is "<option value='${condition}'>${text}</option>".
+			/* type="string" Custom template for options in condition list in filter dialog. The default template is "<option value='${condition}'>${text}</option>"
+				and it is used for custimizing DOM elemenent with attribute "data-af-cond".
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -2840,8 +2842,8 @@
 			eventArgument="ui.columnKey" argType="string" Gets the column key. Applicable only when filtering mode is "simple".
 			eventArgument="ui.newExpressions" argType="array" Gets the filtering expressions. Filtering expressions could be changed in this event handler and after that data binding is applied. In this way the user could control filtering more easily before applying data-binding.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%datafiltering", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%datafiltering", ".selector", function (evt, ui) {
                     //return column key
                     ui.columnKey;
                     //return column index
@@ -2874,8 +2876,8 @@
 			eventArgument="ui.columnKey" argType="string" Gets the column key. Applicable only when filtering mode is "simple".
 			eventArgument="ui.expressions" argType="array" Gets the filtered expressions.
             ```
-                //Delegate
-                 $(document).delegate(".selector", "%%WidgetNameLowered%%datafiltered", function (evt, ui) {
+                //Bind after initialization
+                 $(document).on("%%WidgetNameLowered%%datafiltered", ".selector", function (evt, ui) {
                      //return column key
                      ui.columnKey;
                      //return column index
@@ -2907,8 +2909,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dropDown" argType="$" Gets reference to dropdown DOM element.
 			            ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%dropdownopening", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%dropdownopening", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -2935,8 +2937,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dropDown" argType="$" Gets reference to the dropdown DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%dropdownopened", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%dropdownopened", ".selector", function (evt, ui) {
                     //return reference to %%ParentWidgetName%%Filtering
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -2964,8 +2966,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dropDown" argType="$" Gets reference to the dropdown DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%dropdownclosing", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%dropdownclosing", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -2992,8 +2994,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dropDown" argType="$" Gets reference to the dropdown DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%dropdownclosed", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%dropdownclosed", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3021,8 +3023,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dialog" argType="$" Gets reference to the filtering dialog DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogopening", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogopening", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3049,8 +3051,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dialog" argType="$" Gets reference to the filtering dialog DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogopened", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogopened", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3079,8 +3081,8 @@
 			eventArgument="ui.originalPosition" argType="object" Gets the original position of the groupby dialog div as { top, left } object, relative to the page.
 			eventArgument="ui.position" argType="object" Gets the current position of the groupby dialog div as { top, left } object, relative to the page.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogmoving", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogmoving", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3108,8 +3110,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.filtersTableBody" argType="$" Gets reference to filters table body DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogfilteradding", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogfilteradding", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3136,8 +3138,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.filter" argType="$" Gets reference to the filters table row DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogfilteradded", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogfilteradded", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3164,8 +3166,8 @@
 			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogclosing", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogclosing", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3189,8 +3191,8 @@
 			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogclosed", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogclosed", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3216,8 +3218,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dialogElement" argType="$" Gets reference to the filtering dialog DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogcontentsrendering", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogcontentsrendering", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3244,8 +3246,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dialogElement" argType="$" Gets reference to the filtering dialog DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogcontentsrendered", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogcontentsrendered", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3272,8 +3274,8 @@
 			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
 			eventArgument="ui.dialog" argType="$" Gets reference to filtering dialog DOM element.
             ```
-                //Delegate
-                $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogfiltering", function (evt, ui) {
+                //Bind after initialization
+                $(document).on("%%WidgetNameLowered%%filterdialogfiltering", ".selector", function (evt, ui) {
                     //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
@@ -3390,6 +3392,9 @@
 			}
 			if (this._editorProviders && this._editorProviders.length > 0) {
 				for ( i = 0; i < this._editorProviders.length; i++) {
+					if (!this._hasEditor(this._editorProviders[ i ])) {
+						continue;
+					}
 					this._setEditorOption(this._editorProviders[ i ].getEditor(), "language",
 						this.grid.options.language);
 				}
@@ -3411,6 +3416,9 @@
 			var regional = this.grid.options.regional, colKey, i;
 			if (this._editorProviders && this._editorProviders.length > 0) {
 				for ( i = 0; i < this._editorProviders.length; i++) {
+					if (!this._hasEditor(this._editorProviders[ i ])) {
+						continue;
+					}
 					colKey = this._editorProviders[ i ].getEditor().element.data("colKey");
 					if (!this.grid.columnByKey(colKey).regional) {
 						this._setEditorOption(this._editorProviders[ i ].getEditor(),
@@ -3449,6 +3457,9 @@
 				this._initDefaultSettings();
 			}
 		},
+		_isBool: function(val) {
+			return val === "bool" || val === "boolean" ? true : false;
+		},
 		_setEditorOption: function(editor, optionName, optionValue) {
 			if (editor._setOption) {
 				editor._setOption(optionName, optionValue);
@@ -3477,11 +3488,9 @@
 			this.grid.container().find(".ui-iggrid-filterrow, .ui-iggrid-filterdd").remove();
 			/* In case of hierarchical grid dropdown containers are rendered outside child grid container */
 			if (this.element.closest(".ui-iggrid-root").length) {
-				for (i = 0; i < cols.length; i++) {
 					rootContainer
-						.find("#" + gridId + "_dd_" + cols[ i ].key)
+						.find("#" + gridId + "filtering_dd")
 						.remove();
-				}
 			}
 			/* M.H. 1 Mar 2017 Fix for bug 229852: When igGridFiltering destroy method is called not all UI elements are destroyed. */
 			if (this.options.advancedModeEditorsVisible === false &&
@@ -3542,7 +3551,6 @@
 			for (key in this._editorProviders) {
 				if (this._editorProviders.hasOwnProperty(key) &&
 					this._editorProviders[ key ].destroy) {
-					this._editorProviders[ key ].destroy();
 					this._editorProviders[ key ].getEditor().element.remove();
 				}
 			}
@@ -3592,7 +3600,7 @@
 			/* clear selected items in the dropdowns: */
 			for (i = 0; i < cols.length; i++) {
 				this.grid._rootContainer()
-					.find("#" + this.grid.id() + "_dd_" + cols[ i ].key)
+					.find("#" + this.grid.id() + "filtering_dd")
 					.find("li")
 					.removeClass("ui-iggrid-filterddlistitemactive ui-state-active");
 			}
@@ -3629,7 +3637,9 @@
 			var w, fCntnr, defExpr, expr, matches = 0, grid = this.grid,
 				summary = grid.container().find(".ui-iggrid-footer .ui-iggrid-results").eq(0),
 				footer = summary.parent(), shouldInitHeights = false, isInitiallyFiltered = false,
-				i, isFiltering = false, exprs, reInitHeights = false;
+				i, isFiltering = false, exprs, reInitHeights = false,
+				paging = grid.element.data("igGridPaging");
+
 			if (!this._loadingIndicator) {
 				this._initLoadingIndicator();
 			}
@@ -3676,7 +3686,7 @@
 					}
 					summary = $("<span></span>").appendTo(footer).addClass("ui-iggrid-results");
 					/* M.H. 19 Jul 2013 Fix for bug #147233: cannot set default filtering expressions in ig.DataSource (they aren't taken into account , similar to sorting default expressions) */
-					if (isInitiallyFiltered && grid.element.data("igGridPaging")) {
+					if (isInitiallyFiltered && paging) {
 						footer.attr("id", grid.element[ 0 ].id + "_pager").addClass("ui-iggrid-pager");
 						summary
 							.attr("id", grid.element[ 0 ].id + "_pager_label")
@@ -3705,7 +3715,7 @@
 				/* M.H. 30 Jan 2014 Fix for bug #162407: Footer area remains after filter condition is removed */
 				/* if we have sorting + filtering in case we filter and then apply sorting twice we should check whether there are filtering expressions - and if there are we shouldn't hide footer/ footer info */
 				expr = grid.dataSource.settings.filtering.expressions || [];
-				if (summary.data("hideflag") !== false && expr.length === 0) {
+				if (summary.data("hideflag") !== false && expr.length === 0 && !(paging && paging._plabel())) {
 					isFiltering = true;
 					summary.hide();
 					/* M.H. 30 Jan 2014 Fix for bug #162407: Footer area remains after filter condition is removed */
@@ -3955,6 +3965,10 @@
 			}
 			/* find all cells marked with a data-skip attribute */
 			ci = i + filterrow.find("[data-skip=true]").length;
+			if (this.options.advancedModeEditorsVisible === true || this.options.mode !== "advanced") {
+				this._renderDropDownElement(this.grid.id() + "_filtering_dd", cols[ 0 ].key);
+			}
+
 			for (i = 0; i < cols.length; i++, ci++) {
 				cond = this._findColumnSetting(cols[ i ].key).condition;
 				this._findColumnSetting(cols[ i ].key).condition =
@@ -4037,10 +4051,6 @@
 				if ((this.options.renderFilterButton === true && !showAdvancedInHeader) ||
 						(showAdvancedInHeader && this._renderFCFor(cols[ i ].key) === false)) {
 					id = this.grid.element.attr("id") + "_dd_" + cols[ i ].key;
-					/* render the dropdown associated with that button */
-					if (this.options.advancedModeEditorsVisible === true || this.options.mode !== "advanced") {
-						this._renderDropDown(cols[ i ].dataType, id, cols[ i ].key);
-					}
 					buttonCss = this.options.mode === "advanced" ?
 									this.css.filterButtonAdvanced :
 									this.css.filterButton;
@@ -4103,9 +4113,9 @@
 						/* D.K. 20 Sep 2017 Fixing bug #237407 - Filtering dropdowns do not close when opening in sequence */
 						if ($.ig.util.isIE) {
 							button.parent().bind({
-									focusout: $.proxy(this._closeDropDown, this)
+									focusout: $.proxy(this._deactivateButton, this)
 							});
-					}
+						}
 					} else if (this._renderFCFor(cols[ i ].key) === false) {
 						button.parent().bind({
 								click: $.proxy(this._openFilterDialog, this),
@@ -4261,6 +4271,7 @@
 		_createEditor: function (parent, w, colIndex, col) {
 			var $editor, colType, colKey, self = this, editorType, buttonType,
 				colSetting, isReadOnly = false, cond, provider, editorOptions, editorContainer,
+				placeHolderText,
 				editorCallbacks = {
 					keyDown: $.noop,
 					textChanged: $.noop
@@ -4272,17 +4283,12 @@
 			}
 			colSetting = this._findColumnSetting(colKey);
 			cond = colSetting.condition;
+			placeHolderText =  this._getNullTextByCondition(cond);
 			editorOptions = colSetting ? colSetting.editorOptions || {} : {};
-			editorType = colSetting ? colSetting.editorType : null;
+			editorType = colSetting ? this._getEditorProviderType(colType,
+				colSetting.editorType) : null;
 			provider = colSetting ? colSetting.editorProvider : null;
 			if (!provider) {
-				if (!editorType && colType === "date") {
-					editorType = "datepicker";
-				}
-				if (colType === "time" && editorType !== "timepicker" && editorType !== "date") {
-					editorType = "timepicker";
-				}
-
 				try {
 					provider = $.ig.GetEditorProvider(this.grid, col, editorType);
 				} catch (err) {
@@ -4301,8 +4307,9 @@
 				}
 			}
 
-			if (colType === "bool" || colType === "boolean") {
+			if (this._isBool(colType)) {
 				isReadOnly = true;
+				placeHolderText = "";
 			}
 
 			/*check if there's a default condition to be applied and if so if it requires entry */
@@ -4311,19 +4318,21 @@
 					if (colSetting.customConditions && colSetting.customConditions.hasOwnProperty(this.cond)) {
 						/*if it's a custom condition */
 						cond = colKey + "_" + this.cond;
+						placeHolderText = this.cond;
 					} else {
 						cond = this.cond;
+						placeHolderText = self._getNullTextByCondition(cond);
 					}
 					isReadOnly = !self.requiresFilteringExpression(cond);
 				});
 			}
 
 			if (editorType === "datepicker") {
-				buttonType = "dropdown";
+				buttonType = "dropdown,clear";
 			} else if (editorOptions.buttonType) {
 				buttonType = editorOptions.buttonType;
 			} else {
-				buttonType = editorType === "timepicker" || colType === "time" ? "spin" : "clear";
+				buttonType = editorType === "timepicker" || colType === "time" ? "spin,clear" : "clear";
 			}
 
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
@@ -4336,14 +4345,14 @@
 					suppressNotifications: editorOptions.suppressNotifications || true,
 					readOnly: isReadOnly,
 					textAlign: editorOptions.textAlign || "left",
+					buttonType: buttonType,
 					displayTimeOffset: this.grid._calcOffsetForCol(null, col),
 					/*button: isDatePicker ? 'dropdown' : null, */
 					/* fix for bug #76266 */
 					/*maxDecimals: 6, */
 					/* M.H. 14 Sep 2015 Fix for bug 206312: The value of the editor is not removed when Clear Filter option is used for column of type number */
 					revertIfNotValid: editorOptions.revertIfNotValid || false,
-					placeHolder: this._getNullTextByCondition(cond),
-					buttonType: buttonType,
+					placeHolder: placeHolderText,
 					allowNullValue: editorOptions.allowNullValue || true,
 					tabIndex: this.grid.options.tabIndex,
 					rendered: function (e, args) {
@@ -4406,7 +4415,7 @@
 				});
 			}
 
-			if (colType === "bool" || colType === "boolean") {
+			if (this._isBool(colType)) {
 				/* In case of bool column the editor show allow null values */
 				editorOptions = $.extend({},
 					editorOptions, {
@@ -4419,16 +4428,11 @@
 				editorCallbacks,
 				colKey,
 				editorOptions,
-				this._getNextTabIndex(),
+				this.grid.options.tabIndex,
 				col.format,
 				$editor,
 				this.options.type === "remote" ? 0 : this.grid._calcOffsetForCol(null, col)
 			);
-
-			if (isReadOnly && this.options.renderFilterButton === false) {
-				this._renderDropDown(colType,
-					this.grid.element.attr("id") + "_dd_" + colKey, colKey);
-			}
 
 			if (!$editor) {
 				/* Wrap the editor from a custom editor provider in the same divs as the predefined editors */
@@ -4473,6 +4477,10 @@
 			this.grid._rearrangeArray(this.options.columnSettings, start, len, at);
 			this.grid._rearrangeArray(this._editorProviders, start, len, at);
 			for (i = 0; i < this._editorProviders.length; i++) {
+			    /* Add check in case column does not have filtering editor */
+			    if (!this._hasEditor(this._editorProviders[ i ])) {
+					continue;
+				}
 				$edtr = $(this._editorProviders[ i ].getEditor().element);
 				$edtr.data("colIndex", i);
 				$edtr.closest("td").find("span.ui-iggrid-filterbutton").data("colIndex", i);
@@ -4494,6 +4502,9 @@
 			this.grid._rearrangeArray(this.options.columnSettings, start, len, idx);
 			this.grid._rearrangeArray(this._editorProviders, start, len, idx);
 			for (i = 0; i < this._editorProviders.length; i++) {
+				if (!this._hasEditor(this._editorProviders[ i ])) {
+					continue;
+				}
 				$(this._editorProviders[ i ].getEditor().element).data("colIndex", i);
 				$(this._editorProviders[ i ].getEditor().element)
 					.closest("td")
@@ -4884,7 +4895,8 @@
 			}
 		},
 		_updateFiltersUI: function (expressions) {
-			var i, j, editorProvider, filterList, items, condName, $li, exprLen = expressions.length;
+			var i, editorProvider, condName, $li, exprLen = expressions.length,
+				clearButton;
 			/* L.A. 10 October 2012 - Fixing bug #124163 */
 			/* Filter method does not update the UI when empty array is used and updateUI=true */
 			/* M.H. 20 May 2013 Fix for bug #141618: When advancedModeEditorsVisible option is true, deleting an expression from the advanced filtering dialog does not change the value from the filtering editor. */
@@ -4908,7 +4920,7 @@
 						condName === "null" || condName === "notNull") {
 						/* we need to reset to default filter condition in this case - to work properly _selectDropDownItem it is necessary to pass LI from the proper dropdown(no matter which LI) */
 						$li = this.grid._rootContainer()
-							.find("#" + this.grid.element[ 0 ].id + "_dd_" + this.options.columnSettings[ i ].columnKey)
+							.find("#" + this.grid.element[ 0 ].id + "_filtering_dd")
 							.find("ul").children().first();
 						if ($li.length) {
 							this._selectDropDownItem({ currentTarget: $li }, null);
@@ -4916,23 +4928,9 @@
 					}
 				}
 			}
+			this._updateFilterSelectionUI(expressions);
 			for (i = 0; i < exprLen; i++) {
-				/*1.  update the selected item in the filter dropdown */
-				filterList = this.grid._rootContainer()
-					.find("#" + this.grid.element[ 0 ].id + "_dd_" + expressions[ i ].fieldName)
-					.find("ul");
-				items = filterList.children();
-				/*	M.W.H. Fix for bug #204763: When custom filter is set as default its text is not in the editor. */
-				condName = this._resolveConditionNameFromExpression(expressions[ i ]);
-				for (j = 0; j < items.length; j++) {
-					if ($(items[ j ]).attr("data-cond") === condName ||
-						($(items[ j ]).attr("data-cond") === "" && condName === undefined)) {
-						 /* update selection */
-						/* L.A. 29 October 2012 - Fixing bug #124166 - Filter client API method doesn't rebind the grid */
-						this._selectDropDownItem({ currentTarget: items[ j ] }, null, expressions[ i ]);
-						break;
-					}
-				}
+			    condName = this._resolveConditionNameFromExpression(expressions[ i ]);
 				/*2. update the editor text (and value) */
 				editorProvider = this._editorProviders[ this._columnIndexFromKey(expressions[ i ].fieldName) ];
 				/* L.A. 06 November 2012 - Fixing bug #126543 */
@@ -4942,11 +4940,40 @@
 						editorProvider.setValue(expressions[ i ].expr);
 					} else {
 						this._editorValueForCondition(condName, editorProvider);
+						if (editorProvider.renderFormat !== "checkbox") {
+							clearButton = editorProvider.editor.clearButton();
+							if (clearButton !== undefined && clearButton.attr("id") &&
+							clearButton.attr("id").indexOf("clearButton") !== -1) {
+								clearButton.hide();
+							}
+						}
 					}
 					editorProvider._addedFromAdvanced = true;
 				}
 			}
 			this._updateTooltips(expressions);
+		},
+		_updateFilterSelectionUI: function (expressions) {
+		    var exprLen = expressions.length, i, j, condName,
+                filterList, items;
+		    for (i = 0; i < exprLen; i++) {
+		        /*1.  update the selected item in the filter dropdown */
+		        filterList = this.grid._rootContainer()
+					.find("#" + this.grid.element[ 0 ].id + "_filtering_dd")
+					.find("ul");
+		        items = filterList.children();
+		        /*	M.W.H. Fix for bug #204763: When custom filter is set as default its text is not in the editor. */
+		        condName = this._resolveConditionNameFromExpression(expressions[ i ]);
+		        for (j = 0; j < items.length; j++) {
+		            if ($(items[ j ]).attr("data-cond") === condName ||
+						($(items[ j ]).attr("data-cond") === "" && condName === undefined)) {
+		                /* update selection */
+		                /* L.A. 29 October 2012 - Fixing bug #124166 - Filter client API method doesn't rebind the grid */
+		                this._selectDropDownItem({ currentTarget: items[ j ] }, null, expressions[ i ]);
+		                break;
+		            }
+		        }
+		    }
 		},
 		_updateTooltips: function (expressions) {
 			var button, title, found, titleText, tempTooltipExpr,
@@ -5135,16 +5162,17 @@
 						currentCondition !== "notEmpty" &&
 						currentCondition !== "null" && currentCondition !== "notNull") ||
 						(isDateObject && !this.requiresFilteringExpression(currentCondition))) {
-					if (expr !== "" && (dt !== "bool") && !this.options.filterExprUrlKey) {
+					if (expr !== "" && (!this._isBool(dt)) && !this.options.filterExprUrlKey) {
 						isExprAdded = true;
 						this._addExpressions(exprs, cols[ i ].key, currentCondition, expr);
-					} else if ((dt === "bool" && expr !== "" && expr !== null) || (dt !== "bool" &&
+					} else if ((this._isBool(dt) && expr !== "" && expr !== null) ||
+							((!this._isBool(dt)) &&
 							((this.options.filterExprUrlKey !== undefined &&
 								this.options.filterExprUrlKey !== null) ||
 									this.options.type === "local"))) {
 						isExprAdded = true;
 						this._addExpressions(exprs, cols[ i ].key, currentCondition, expr);
-					} else if (dt === "bool" && (expr === "" || expr === null) &&
+					} else if (this._isBool(dt) && (expr === "" || expr === null) &&
 								(currentCondition === "null" || currentCondition === "notNull" ||
 							currentCondition === "empty" || currentCondition === "notEmpty")) {
 						isExprAdded = true;
@@ -5190,7 +5218,7 @@
 				result = "on";
 			} else if (type === "time") {
 				result = "at";
-			} else if (type === "bool" || type === "boolean") {
+			} else if (this._isBool(type)) {
 				result = "true";
 			} else if (type === "object") {
 				result = "";
@@ -5381,9 +5409,14 @@
 			this.grid.dataSource.settings.filtering.customConditions = this._dsTransformedCustomConditions;
 		},
 		_renderDropDown: function (type, id, colName) {
-			var ul = this._renderDropDownElement(id, colName), i, item, obj, conds,
-				cs = this.options.columnSettings, cols = this.grid.options.columns,
-				self = this, liHtml = "";
+			var ul, i, item, obj, conds,
+			cs = this.options.columnSettings,
+			self = this, liHtml = "", dsExpr;
+			if ($("#" + this.grid.id() + "_filtering_dd").length) {
+				ul = $("#" + this.grid.id() + "_filtering_dd").find("ul");
+			} else {
+				ul = this._renderDropDownElement(id, colName);
+			}
 			conds = this._populateConditionsList(colName, this._getColType(colName));
 			if (this.options.filterDropDownItemIcons !== true && conds.length > 0 ) {
 				liHtml += "<li tabindex='" + this.grid.options.tabIndex + "' class='" +
@@ -5433,14 +5466,20 @@
 			if (this.options.mode === "advanced") {
 				this._renderAdvancedButton(ul);
 			}
+			for (i = 0; i < this.grid.dataSource.settings.filtering.expressions.length; i++) {
+				if (this.grid.dataSource.settings.filtering.expressions[ i ].fieldName === colName) {
+					dsExpr = this.grid.dataSource.settings.filtering.expressions[ i ];
+				}
+			}
 			/*A.T. 14 Feb 2011 - Fix for bug #65814 */
 			/* set initially selected value, if any */
 			for (i = 0; i < cs.length; i++) {
-				if (cs[ i ].columnKey === colName &&
-					cs[ i ].condition !== this._getDefaultCondition(this._getColType(cols[ i ].key))) {
+				if (cs[ i ].columnKey === colName) {
 					// find the item
 					if (cs[ i ].condition === "null") {
 						item = ul.find(":contains(\"" + this._getLabelTextByCondition("null") + "\")");
+					} else if (!this.requiresFilteringExpression(cs[ i ].condition) && !dsExpr) {
+						continue;
 					} else {
 						item = ul.find(":contains(\"" + this._getLabelTextByCondition(cs[ i ].condition) + "\")");
 					}
@@ -5449,6 +5488,9 @@
 						.parent()
 						.data("selectedItem", $("li", item.parent()).index(item));
 				}
+			}
+			if (dsExpr) {
+			    this._updateFilterSelectionUI(this.grid.dataSource.settings.filtering.expressions);
 			}
 		},
 		_renderAdvancedButton: function (ul) {
@@ -5662,12 +5704,12 @@
 		/* V.K. 31 October 2017 Fixing bug #244549 */
 		_setFilteringConditions: function(filtExpr, dialog) {
 			var boolLogicDropDown = dialog.find("div." +
-								    this.css.filterDialogAddConditionDropDown + " select:first");
+								    this.css.filterDialogAddConditionDropDown + " input:first");
 			if ( filtExpr.length > 0 ) {
 				if (filtExpr[ 0 ].logic === "AND") {
-					boolLogicDropDown.val("all");
+					boolLogicDropDown.val("ALL");
 				} else {
-					boolLogicDropDown.val("any");
+					boolLogicDropDown.val("ANY");
 				}
 			}
 		},
@@ -5687,8 +5729,15 @@
 				this._searchFilterDialog();
 			}
 		},
+		_getColumnCondByText: function (text, colKey) {
+			var conds = this._populateConditionsList(colKey, this._getColType(colKey));
+			var cond = conds.filter(function(cond) {
+				return cond.text === text;
+			});
+			return cond.length !== 0 ? cond[ 0 ].condition : "";
+		},
 		_searchFilterDialog: function () {
-			var expressions = [], rows, boolLogic, selectLogic, i, type, exprObj, $row, selectedCol,
+			var expressions = [], rows, boolLogic, filterLogic, i, type, exprObj, $row, selectedCol,
 				expr, noCancelFiltering = true, cond, col, $input, hrs, mins, sec, ms, provider;
 
 				/* construct filter expressions from table */
@@ -5698,13 +5747,13 @@
 					.find("#" + this.grid.container().attr("id") + "_dialog table tbody").children();
 			}
 				boolLogic = "and";
-				selectLogic = this.grid._rootContainer()
-					.find("#" + this.grid.container().attr("id") + "_dialog select:first");
-				if (selectLogic.length > 0) {
+				filterLogic = this.grid._rootContainer()
+					.find("#" + this.grid.container().attr("id") + "_dialog input:first");
+				if (filterLogic.length > 0) {
 					boolLogic =
 						this.grid._rootContainer()
 						.find("#" + this.grid.container().attr("id") +
-						"_dialog select:first")[ 0 ].value === "all" ?
+						"_dialog input:first")[ 0 ].value === this._getLocaleValue("filterDialogAllLabel") ?
 							"AND" : "OR";
 				}
 				for (i = 0; i < rows.length; i++) {
@@ -5726,7 +5775,7 @@
 				expr = provider.getValue();
 				/* M.H. 2 Mar 2016 Fix for bug 215135: Filtering by "Ends with" condition from the advanced filtering dialog  when there's no input throws an error */
 				expr = (!expr && type === "string") ? "" : expr;
-				cond = this._getDialogCondSelByRow($row)[ 0 ].value;
+				cond = this._getColumnCondByText(this._getDialogCondSelByRow($row)[ 0 ].value, col.key);
 					/* M.H. 1 Apr 2013 Fix for bug #137908: Date filter value is one day behind the selected date */
 					if ($.type(expr) === "date") {
 						/* M.H. 14 Jan 2014 Fix for bug #161067: Using the after filter condition will leave values from the selected date unfiltered. */
@@ -5898,12 +5947,12 @@
 				} else {
 					/* K.D. July 15, 2015 Bug #201576 Adding title to the select. */
 					condElement = $("<div><span data-localeid='filterDialogConditionLabel1'>" + condObj.label1 +
-									"</span><div><select tabindex='" + this._getNextTabIndex() + "' " +
+									"</span><div><input tabindex='" + this._getNextTabIndex() + "' " +
 									"data-localeattr='title' " +
 									"data-localeid='filterDialogConditionDropDownLabel' " +
 									" title='" +
 									this._getLocaleValue("filterDialogConditionDropDownLabel") +
-									"'></select></div><span data-localeid='filterDialogConditionLabel2'>" +
+									"'/></div><span data-localeid='filterDialogConditionLabel2'>" +
 									condObj.label2 + "</span></div>");
 				}
 				condElement.appendTo(dialogContent).addClass(this.css.filterDialogAddCondition);
@@ -5911,18 +5960,27 @@
 					typeof this.options.filterDialogAddConditionDropDownTemplate === "string") {
 					condDropDown = $(this._fTmplWrappers[ this.grid.id() +
 							"_filterDialogAddConditionDropDownTemplate" ](dropDownData));
+					condDropDown.appendTo(condElement.find("div")
+						.addClass(this.css.filterDialogAddConditionDropDown)
+						.find("select"));
 				} else {
-					condDropDown = $("<option value='" + dropDownData[ 0 ].value + "' " +
-										"data-localeid='" + dropDownData[ 0 ].dataLocale + "'>" +
-										dropDownData[ 0 ].text + "</option>" +
-										"<option value='" + dropDownData[ 1 ].value + "' " +
-										"data-localeid='" + dropDownData[ 1 ].dataLocale + "'>" +
-										dropDownData[ 1 ].text + "</option>"
-					);
+					condElement.find("div")
+					.addClass(this.css.filterDialogAddConditionDropDown)
+					.find("input").igTextEditor({
+						language: this.grid.options.language,
+						preventSubmitOnEnter: true,
+						listItems: [ dropDownData[ 0 ].text, dropDownData[ 1 ].text ],
+						button: "dropdown",
+						isLimitedToListValues: true,
+						allowNullValue: false,
+						buttonType: "dropdown",
+						height: 24,
+						width: "80px",
+						value: dropDownData[ 0 ].text,
+						dropDownAttachedToBody: true
+					});
 				}
-				condDropDown.appendTo(condElement.find("div")
-									.addClass(this.css.filterDialogAddConditionDropDown)
-									.find("select"));
+
 				addClearButtons = $("<div></div>").appendTo(dialogContent);
 				/* add filters table */
 				$(toStaticHTML("<input type=\"button\"></input>"))
@@ -5971,7 +6029,10 @@
 					.addClass("ui-widget ui-state-error ui-igvalidator-label");
 				$("<table><tbody></tbody></table>")
 					.appendTo(dialogContent)
-					.addClass(this.css.filterDialogFiltersTable);
+					.addClass(this.css.filterDialogFiltersTable)
+					.css("width", "100%")
+					.css("border-collapse", "collapse")
+					.css("border-spacing", 0);
 				/*A.T. 14 Feb 2011 - Fix for #64483 */
 				if (this._hc === true) {
 					limit = this.grid._rootContainer()
@@ -6059,7 +6120,7 @@
 			if (!$row.length) {
 				$row = $target.closest("tr");
 			}
-			condition = e.target.value;
+			condition = this._getColumnCondByText(e.target.value, this._dialogCurrentColumn);
 			editor = this._getDialogExprSelByRow($row);
 			this._setFilterDialogInput(editor, condition);
 		},
@@ -6089,7 +6150,7 @@
 			/* get filtering condition field(by default it is dropdown) */
 			var $elem = $frow.find("[data-af-cond]");
 			if (!$elem.length) {
-				$elem = $frow.find("td:nth-child(2)").find("select").first();
+				$elem = $frow.find("td:nth-child(2)").find("input").first();
 			}
 			return $elem;
 		},
@@ -6113,6 +6174,33 @@
 			var gti = this.grid.options.tabIndex;
 			return gti + 1;
 		},
+		_getIntialConditionForCol: function (colSettings, key) {
+			var colSetting = colSettings.filter(function(obj) { return obj.columnKey === key; })[ 0 ],
+				cond = colSetting.condition,
+				condList = colSetting.conditionList || this._populateConditionsList(key, this._getColType(key)).
+						map(function(obj) {return obj.condition;});
+
+			//check for custom condition in conditionList
+			if (colSetting.customConditions && colSetting.customConditions.hasOwnProperty(cond)) {
+				cond = key + "_" + cond;
+			}
+
+			//check if there is conditionList set in the columnSettings and if so check wether the intial condition belongs to this list
+			if (condList) {
+				if (condList.indexOf(cond) !== -1) {
+					return condList[ condList.indexOf(cond) ];
+				} else {
+					if ( cond === this._getDefaultCondition(this._getColType(key)) ) {
+						return condList[ 0 ];
+					} else {
+							throw new Error($.ig.util.stringFormat(
+											this._getLocaleValue
+											("initialConditionIsNotInTheConditionsListArrayOrIsNotInTheDefaultConditions"), key));
+					}
+				}
+			}
+			return this._getDefaultCondition(this._getColType(key));
+		},
 		/* //Advanced filter dialog element selectors by row */
 		_addFilterFromDialog: function (e, expression) {
 			var tableBody = this.grid._rootContainer()
@@ -6120,7 +6208,7 @@
 				cs = this.options.columnSettings, rows,
 				filterObj = {}, filterRow, colKeys, i, noCancel = true, field, type, cnd,
 				 defaultValue, condition, col, conds, shouldDisable = false, input,
-				 editorWidth = this.options.filterDialogColumnDropDownDefaultWidth || 120;
+				 editorWidth = this.options.filterDialogFilterDropDownDefaultWidth || 120;
 			noCancel = this._trigger(this.events.filterDialogFilterAdding, null,
 									{
 										filtersTableBody: tableBody,
@@ -6174,12 +6262,12 @@
 									"_filterDialogFilterTemplate" ](filterObj));
 				} else {
 					filterRow = $("<tr data-af-row><td><input data-af-col/></td>" +
-								"<td><select data-af-cond tabindex='" +
+								"<td><input data-af-cond tabindex='" +
 								this._getNextTabIndex() + "' title='" +
 								this._getLocaleValue("filterDialogConditionDropDownLabel") +
 								"' data-localeid='filterDialogConditionDropDownLabel' " +
 								"data-localeattr='title' " +
-								"></select></td><td><input data-af-expr /> " +
+								"/></td><td><input data-af-expr /> " +
 								"</td><td><span data-af-rmv></span></td></tr>");
 				}
 				filterRow.appendTo(tableBody);
@@ -6228,23 +6316,24 @@
 				});
 				/* 2. conditions for the respective column will be populated later dynamically, when the column is changed */
 				conds = this._populateConditionsList(col.key, this._getColType(col.key));
-				this._renderAdvancedConditionsDropDown(cnd, conds);
+				this._renderAdvancedConditionsDropDown(cnd, conds, this._getIntialConditionForCol(cs, col.key));
 				/* M.H. 2 Apr 2013 Fix for bug #138403: The condition of the applied expression in the advanced dialog is not persisted after you open the dialog for the second time. */
 				if (condition !== undefined && cnd.length > 0) {
-					cnd[ 0 ].value = condition;
+					cnd.igTextEditor("value", conds.filter(function (c) {
+						return c.condition === condition;
+					})[ 0 ].text);
 				}
 				cnd.attr("disabled", shouldDisable);
 				/* attach a handler to the conditions list for value change */
-				cnd.bind("change", $.proxy(this._changeFilterCondition, this));
-				this._getDialogCondSelByRow(filterRow)
-					.css("width", this.options.filterDialogFilterDropDownDefaultWidth);
+				cnd.bind("igtexteditordropdownitemselected", $.proxy(this._changeFilterCondition, this));
 				input = this._getDialogExprSelByRow(filterRow);
 				this._populateFilterDialogInput(input, type, defaultValue, col, condition,
 					shouldDisable);
 				input.attr("disabled", shouldDisable);
 				/* M.H. 4 Dec 2015 Fix for bug 210323: When applying a boolean filter "true" from dialog in igGrid filtering expression returns null */
 				if (cnd.length && !this.requiresFilteringExpression(condition)) {
-					this._changeFilterCondition({ target: cnd[ 0 ] });
+					this._changeFilterCondition({ target: cnd[ 0 ],
+						initCond: this._getIntialConditionForCol(cs, col.key) });
 				}
 				/*3. remove button for the filter */
 				this._getDialogRmvBtnByRow(filterRow)
@@ -6276,7 +6365,8 @@
 		_polulateFilterConditionDropDown: function (e, args) {
 			var selectedColName = args.newValue, conditionListElem,
 				cols = this.grid.options.columns, type,
-				input, i, col, conds, $tr, $target = $(e.target);
+				input, i, col, conds, $tr, $target = $(e.target),
+				cs = this.options.columnSettings;
 			$tr = $target.closest("[data-af-row]");
 			if (!$tr.length) {
 				$tr = $target.closest("tr");
@@ -6302,7 +6392,8 @@
 				return;
 			}
 			conds = this._populateConditionsList(col.key, type);
-			this._renderAdvancedConditionsDropDown(conditionListElem, conds);
+			this._renderAdvancedConditionsDropDown(conditionListElem, conds,
+					this._getIntialConditionForCol(cs, col.key));
 			this._populateFilterDialogInput(input, type, undefined,
 											col, conds[ 0 ].condition);
 		},
@@ -6310,11 +6401,13 @@
 			var options, provider, oldInputProvider, isCustomProvider = true,
 				editorCallbacks = { keyDown: $.noop, textChanged: $.noop, valueChanged: $.noop },
 				colSetting = this._findColumnSetting(col.key),
-				editorOptions = colSetting ? colSetting.editorOptions || {} : {};
+				editorOptions = colSetting ? colSetting.editorOptions || {} : {},
+				editorType = colSetting ? this._getEditorProviderType(col.dataType,
+					colSetting.editorType) : null;
 
 			provider = colSetting ? colSetting.editorProvider : null;
 			if (!provider) {
-				provider = $.ig.GetEditorProvider(this.grid, col, colSetting);
+				provider = $.ig.GetEditorProvider(this.grid, col, editorType);
 				isCustomProvider = false;
 			}
 
@@ -6326,7 +6419,7 @@
 				tabIndex: this._getNextTabIndex(),
 				buttonHidden: type !== "date",
 				button: "dropdown",
-				readOnly: type === "bool" || type === "boolean",
+				readOnly:this. _isBool(type),
 				maxDecimals: 12,
 				textAlign: (type === "number") ? "right" : "left",
 				width: this.options.filterDialogExprInputDefaultWidth,
@@ -6375,6 +6468,18 @@
 				this._setFilterDialogInput(input, condition);
 			}
 		},
+		_getEditorProviderType: function(colType, editorType) {
+			if (!editorType && colType === "date") {
+				editorType = "datepicker";
+			}
+			if (colType === "time" && editorType !== "timepicker" && editorType !== "date") {
+				editorType = "timepicker";
+			}
+			if (!editorType && (colType === "bool" || colType === "boolean")) {
+				editorType = "text";
+			}
+			return editorType;
+		},
 		_populateConditionsList: function (selectedColKey, type) {
 			var conditions = [], i, j,
 				cs = this.options.columnSettings, css = this.css, validConditions = [],
@@ -6410,7 +6515,7 @@
 					text: this._getLocaleValue("lessThanOrEqualToLabel"),
 					imgClass: css.filterItemIconLessThanOrEqualTo
 				});
-			} else if (type === "bool" || type === "boolean") {
+			} else if (this._isBool(type)) {
 				validConditions.push({
 					condition: "true",
 					text: this._getLocaleValue("trueLabel"),
@@ -6610,8 +6715,11 @@
 			}
 			return conditions;
 		},
-		_renderAdvancedConditionsDropDown: function (conditionListElem, conditions) {
-			var i, condList = "";
+		_renderAdvancedConditionsDropDown: function (conditionListElem, conditions, initCond) {
+			var i, condList = [],
+			editorWidth = this.options.filterDialogFilterDropDownDefaultWidth || 120,
+			cond = conditions.filter(function(obj) { return obj.condition === initCond; });
+			if (cond.length !== 0) { cond = cond[ 0 ].text; } else { cond = conditions[ 0 ].text; }
 
 			/* clear the list from existing conditions */
 			conditionListElem.empty();
@@ -6620,15 +6728,32 @@
 				typeof this.options.filterDialogFilterConditionTemplate === "string") {
 				condList = $(this._fTmplWrappers[ this.grid.id() +
 								"_filterDialogFilterConditionTemplate" ](conditions));
+				condList.appendTo(conditionListElem);
 			} else {
 				for (i = 0; i < conditions.length; i++) {
-					condList += "<option data-localeid='" + conditions[ i ].condition + "Label'" +
-								" value='" + conditions[ i ].condition + "'>" +
-								conditions[ i ].text + "</option>";
+					condList.push(conditions[ i ].text);
 				}
-				condList = $(condList);
+				conditionListElem.igTextEditor({
+					language: this.grid.options.language,
+					preventSubmitOnEnter: true,
+					listItems: condList,
+					button: "dropdown",
+					isLimitedToListValues: true,
+					allowNullValue: false,
+					buttonType: "dropdown",
+					width: editorWidth,
+					dropDownAttachedToBody: true,
+					value: cond,
+					validatorOptions: {
+						notificationOptions:
+							{
+								appendTo: "#" + this.grid.container().attr("id") + "_dialog",
+								maxWidth: editorWidth
+							}
+					}
+				});
 			}
-			condList.appendTo(conditionListElem);
+
 			/*$.tmpl(this.options.filterDialogFilterConditionTemplate, conditions).appendTo(conditionList); */
 			/* IE9 has a pretty obvious bug, we need this hack to handle that case */
 			if ($.ig.util.isIE) {
@@ -6673,10 +6798,9 @@
 				ul.append(liHtml);
 		},
 		_checkCloseDropDown: function (evt) {
-			var colKey = $(evt.target).closest("ul").parent()
-			.attr("id").split(this.grid.element[ 0 ].id + "_dd_")[ 1 ], colIndex;
+			var colKey =  $(evt.target).closest("ul").parent().attr("aria-describedby"),
+			colIndex;
 			if (!$(evt.target).closest("ul").data("focussed") && !this._cancelNextBlur && this.options) {
-
 				$.each(this.options.columnSettings, function (index, col) {
 					if (col.columnKey === colKey) {
 						colIndex = index;
@@ -6699,7 +6823,8 @@
 				.appendTo(this.grid._rootContainer())
 				.attr({
 					"id": id,
-					"data-filter-dropdown": true
+					"data-filter-dropdown": true,
+					"aria-describedBy": colName
 				})
 				.addClass(this.css.filterDropDown)
 				.css("overflow", "hidden")
@@ -6745,9 +6870,7 @@
 		},
 		_activateButton: function (event) {
 			var $target = $(event.currentTarget).find("span"),
-				id = $(event.currentTarget).attr("id"),
-				dd = this.grid._rootContainer()
-				.find("#" + id.substring(0, id.lastIndexOf("_button"))).find("ul");
+				 dd = this.grid._rootContainer().find("#" + this.grid.id() + "_filtering_dd");
 			dd.data("focussed", true);
 			if (this._dontApplyStyles) {
 				this._dontApplyStyles = false;
@@ -6761,26 +6884,32 @@
 		},
 		_deactivateButton: function (event) {
 			var target = $(event.target).find("span"), self = this,
-			id = $(event.target).attr("id"), ddId, dd, closeOnBlurTO;
+			id = $(event.target).attr("id") || $(event.currentTarget).attr("id"),
+			ddId, dd, closeOnBlurTO, colKey, index;
 			if (this.options.mode === "advanced" && !this.options.advancedModeEditorsVisible) {
 				target.removeClass(this.css.filterButtonAdvancedActive);
 			} else {
-				ddId = id.substring(0, id.lastIndexOf("_button"));
+				ddId =  this.grid.id() + "_filtering_dd";
 				dd = this.grid._rootContainer()
 				.find("#" + ddId).find("ul");
+				index = (this.grid.id() + "_dd_").length;
+				colKey = id.substring(index, id.lastIndexOf("_button"));
 				dd.data("focussed", false);
-				closeOnBlurTO = this._animating && ddId === this._animatingId ?
+				closeOnBlurTO = this._animating && colKey === this._animatingId ?
 					this.options.filterDropDownAnimationDuration : 0;
-				setTimeout(function () {
-					self._checkCloseDropDown({ target: dd, currentTarget: dd });
-				}, closeOnBlurTO);
+				if (colKey === this._animatingId) {
+					setTimeout(function () {
+						self._checkCloseDropDown({ target: dd, currentTarget: dd });
+
+					}, closeOnBlurTO);
+				}
 				target.removeClass(this.css.filterButtonActive);
 			}
 		},
 		_toggleDropDown: function (event, close, dontFocus) {
 			var $target = $(event.currentTarget),
 				colKey = this.grid.getColumnByTD($target.closest("td")).column.key,
-				id = this.grid.element[ 0 ].id + "_dd_" + colKey, maxZ,
+				id = this.grid.id() + "_filtering_dd", maxZ,
 				dd, left, top, noCancel = true, button = $target, rOffset,
 				block = this.grid._rootContainer().find("#" + this.grid.container().attr("id") + "_block"),
 				dialog = this._getFilterDialog();
@@ -6796,38 +6925,44 @@
 			dialog.css("zIndex", maxZ + 2);
 			/* find the dropdown */
 			dd = this.grid._rootContainer().find("#" + id);
-			if (dd.find("ul > li").length === 0) {
-				/*there are no conditions to show. */
-				return;
-			}
-			/* M.H. 1 Nov 2012 Fix for bug #123537 */
-			dd.css("zIndex", maxZ + 3);
-
-			if (!(!dd.is(":visible") && close === true)) {
-				this._animating = true;
-				this._animatingId = id;
-			}
-
-			if (this._openingAnimation !== true) {
-				this._dontFocus = dontFocus;
-			} else {
-				this._dontFocus = null;
-			}
 			this._isClosing = false;
-			/* trigger dropdown opening / closing */
-			if (dd.is(":visible")) {
-				/* trigger closing */
-				noCancel = this._trigger(this.events.dropDownClosing, null, {
-					dropDown: dd, owner: this
-				});
+
+			if (dd.attr("aria-describedby") === colKey && dd.is(":visible")) {
 				this._isClosing = true;
-			} else {
-				/* trigger opening */
+			}
+			dd.attr("aria-describedby", colKey);
+			/* trigger dropdown opening / closing */
+			/* trigger opening */
+			if (!this._isClosing && noCancel) {
+				$(dd.children()[ 0 ]).empty();
+				this._renderDropDown(this._getColType(colKey), this.grid.id() + "_dd_filtering", colKey);
 				if (!close) {
 					noCancel = this._trigger(this.events.dropDownOpening, null, {
 						dropDown: dd, owner: this
 					});
 				}
+			}
+
+			if (dd.is(":visible")) {
+				noCancel = this._trigger(this.events.dropDownClosing, null, {
+					dropDown: dd, owner: this
+				});
+			}
+			/* M.H. 1 Nov 2012 Fix for bug #123537 */
+			dd.css("zIndex", maxZ + 3);
+			if (!(!dd.is(":visible") && close === true)) {
+				this._animating = true;
+				this._animatingId = colKey;
+			}
+			if (this._openingAnimation !== true) {
+				this._dontFocus = dontFocus;
+			} else {
+				this._dontFocus = null;
+			}
+
+			if (dd.find("ul > li").length === 0) {
+				/*there are no conditions to show. */
+				return;
 			}
 			if (noCancel) {
 				/* looks like this issue is fixed in FF4, therefore i am not going to */
@@ -6841,7 +6976,7 @@
 				/*left = left + parseInt($('body').css('margin-left'), 10) + parseInt($('body').css('padding-left'), 10); */
 				/*top = top + parseInt($('body').css('margin-top'), 10) + parseInt($('body').css('padding-top'), 10); */
 				/* finally, show the dropdown, if it is hidden, or hide it alternatively */
-				if (dd.offset().left !== left && dd.offset().top !== top) {
+				if (dd.igOffset().left !== left && dd.igOffset().top !== top) {
 					rOffset = $.ig.util.getRelativeOffset(dd);
 					left -= rOffset.left;
 					top -= rOffset.top;
@@ -6873,12 +7008,20 @@
 					}
 				} else {
 					if (this.options.filterDropDownAnimations !== "none") {
-						if (dd.is(":visible")) {
-							this._closingTarget = this._currentTarget;
-						} else {
-							this._openingTarget = this._currentTarget;
-							this._openingAnimation = true;
+						if (dd.is(":visible") && !this._isClosing) {
+							if (noCancel) {
+								dd.hide();
+								this._trigger(this.events.dropDownClosed, null,
+									{
+										dropDown: dd,
+										owner: this
+									});
+							} else {
+								return;
+							}
 						}
+						this._openingTarget = this._currentTarget;
+						this._openingAnimation = true;
 						dd.toggle(this.options.filterDropDownAnimationDuration, $.proxy(this._animationEnd, this));
 					} else {
 						dd.toggle();
@@ -6887,6 +7030,7 @@
 							this._trigger(this.events.dropDownClosed, null, { dropDown: dd, owner: this });
 						} else {
 							this._trigger(this.events.dropDownOpened, null, { dropDown: dd, owner: this });
+							dd.scrollTop(0);
 						}
 						/* we need to focus the button manually */
 						if (dontFocus !== true) {
@@ -6910,6 +7054,7 @@
 			} else {
 				this._trigger(this.events.dropDownOpened, null, { dropDown: this._opendd, owner: this });
 				this._openingAnimation = false;
+				this._dd.scrollTop(0);
 			}
 			if (this._dd && $.ig.util.isIE) {
 				this._dd.css("overflow-y", "auto");
@@ -6923,10 +7068,7 @@
 		},
 		_toggleDropDownKeyboard: function (event) {
 			var parent, selectedItem, $target = $(event.target), ddVisible,
-			colKey = this.grid.getColumnByTD($target.closest("td")).column.key,
-			dd = this.grid._rootContainer()
-					.find("#" + this.grid.element[ 0 ].id + "_dd_" + colKey)
-					.find("ul");
+			dd = $("#" + this.grid.id() + "_filtering_dd").find("ul");
 			if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 				/*V.K fix for bug 248288: Empty space can not be entered in filtering input when renderFilterButton option is set to false
 					Prevent default behavior only when there is a filter button rendered */
@@ -6938,7 +7080,7 @@
 				if (parent.data("selectedItem") ||
 					parent.data("selectedItem") === 0) {
 					selectedItem = parent.find("li:nth-child(" + (parent.data("selectedItem") + 1) + ")");
-					ddVisible = this.grid._rootContainer().find("#" + this.grid.element[ 0 ].id + "_dd_" + colKey)
+					ddVisible = $("#" + this.grid.id() + "_filtering_dd").find("ul")
 									.is(":visible");
 					if ($(selectedItem).hasClass("ui-iggrid-filterddlistitemadvanced") && ddVisible) {
 						/* open advanced filter dialog */
@@ -6963,9 +7105,7 @@
 				var $target = $(event.target), dd, colKey;
 				if ($target.is("a") || $target.is("input")) {
 					colKey = this.grid.getColumnByTD($target.closest("td")).column.key;
-					dd = this.grid._rootContainer()
-					.find("#" + this.grid.element[ 0 ].id + "_dd_" + colKey)
-					.find("ul");
+					dd = $("#" + this.grid.id() + "_filtering_dd").find("ul");
 					$target = dd.find("li.ui-iggrid-filterddlistitemactive").length > 0 ?
 						 dd.find("li.ui-iggrid-filterddlistitemactive") : dd;
 				}
@@ -6988,7 +7128,8 @@
 			} else if (event.keyCode === $.ui.keyCode.TAB) {
 				event.stopPropagation();
 				event.preventDefault();
-				buttonId = $(event.target).closest("div").attr("id") + "_button";
+				buttonId = this.grid.id() + "_dd_" +
+				$(event.target).closest("div").attr("aria-describedby") + "_button";
 				$target = this.grid.container().find("#" + buttonId);
 				if (!event.shiftKey) {
 					//In all cases we can focus the input since even readOnly inputs are tabbable.
@@ -7005,9 +7146,7 @@
 		},
 		_closeDropDown: function (event) {
 			var curTarget = $(event.currentTarget),
-				colByTD = this.grid.getColumnByTD(curTarget.closest("td")),
-				colKey = colByTD && colByTD.column.key,
-				id = this.grid.element[ 0 ].id + "_dd_" + colKey,
+				id = this.grid.id() + "_filtering_dd",
 				closestUL = curTarget.closest("ul"),
 				$target = curTarget.find("span"), dd;
 			if (this._openingTarget &&
@@ -7041,10 +7180,13 @@
 			}
 			return type;
 		},
+		_hasEditor: function (editorProvider) {
+			return ($.type(editorProvider.getEditor) === "function");
+		},
 		_selectDropDownItem: function (event, nav, expr) {
 			var $target = $(event.currentTarget), filterCondition, colIndex, sel, parent, requiresEntry,
 				button, currentCond, targetParent, evtArgs, focT, type, colKey, colType,
-				currEditorProvider, editor;
+				currEditorProvider, editor, clearButton;
 			if ($target.find("input").length > 0 && this.options.mode === "advanced" &&
 				!this.options.advancedModeEditorsVisible) {
 				return;
@@ -7081,9 +7223,10 @@
 				}
 			}
 			filterCondition = $target.attr("data-cond");
+			colKey =  $target.closest("div").attr("aria-describedBy");
 			/* update tooltip */
 			/* M.H. 23 Mar 2015 Fix for bug 190769: Filter condition icon tooltip is misleading */
-			button = this.grid._rootContainer().find("#" + $target.closest("div").attr("id") + "_button");
+			button = this.grid._rootContainer().find("#" + this.grid.id() + "_dd_" + colKey + "_button");
 			button.attr("title",
 						this._getLocaleValue("tooltipTemplate")
 							.replace("${condition}", this._getLocaleValue("noFilterLabel")));
@@ -7092,7 +7235,6 @@
 						this._getLocaleValue("tooltipTemplate")
 							.replace("${condition}", this._getLocaleValue("noFilterLabel")));
 			}
-			colKey =  $target.closest("div").attr("id").split(this.grid.element[ 0 ].id + "_dd_")[ 1 ];
 
 			//index in col settings
 			$.each(this.options.columnSettings, function (index, col) {
@@ -7152,8 +7294,13 @@
 					/*if (this.grid.options.columns[colIndex].dataType !== "bool") {
 						this._editorProviders[colIndex].getEditor()._setOption("placeHolder", this._getDefaultCondition(this.grid.options.columns[colIndex].dataType));
 					} else { */
+					if (this._isBool(this.grid.options.columns[ colIndex ].dataType)) {
+						this._setEditorOption(this._editorProviders[ colIndex ].getEditor(), "placeHolder",
+						"");
+					}else {
 					this._setEditorOption(this._editorProviders[ colIndex ].getEditor(), "placeHolder",
 						this._getNullTextByCondition(this._getDefaultCondition(type)));
+					}
 					/*}*/
 				}
 				/* M.H. 11 Mar 2013 Fix for bug #134207: null condition label is misleading after clearing a Null filter */
@@ -7191,7 +7338,7 @@
 					if (!requiresEntry || filterCondition === undefined || filterCondition === "") {
 						colType = this._getColType(this.grid.options.columns[ colIndex ].key);
 						this._setEditorOption(editor, "readOnly",
-							colType === "boolean" || colType === "bool");
+						this._isBool(colType));
 					}
 
 					currEditorProvider.setValue(null);
@@ -7209,6 +7356,10 @@
 						this._setEditorOption(editor, "readOnly", true);
 						/* set correct input value if it doesn't require an entry */
 						this._editorValueForCondition(filterCondition, currEditorProvider);
+						clearButton = this._editorProviders[ colIndex ].editor.clearButton();
+								if (clearButton.attr("id") && clearButton.attr("id").indexOf("clearButton") !== -1 ) {
+										clearButton.hide();
+									}
 						/* M.H. 25 Jun 2013 Fix for bug #143295: Wrong data in ui.columnKey and ui.columnIndex for dataFiltering and dataFiltered events */
 						this._args = undefined;
 						this._filterInternal(colIndex, this.grid.options.columns[ colIndex ].key);

@@ -467,8 +467,8 @@
 			eventArgument="ui.columnIndex" argType="number" Gets the hidden column index. Has a value only if the column's key is a number.
 			eventArgument="ui.columnKey" argType="string" Gets the hidden column key. Has a value only if the column's key is a string.
 			```
-				//Delegate
-				$(document).delegate(".selector", "iggridresponsiveresponsivecolumnhiding", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("iggridresponsiveresponsivecolumnhiding", ".selector", function (evt, ui) {
 					//return reference to igGridResponsive object
 					ui.owner;
 					//return reference igGrid object
@@ -496,8 +496,8 @@
 			eventArgument="ui.columnIndex" argType="number" Gets the hidden column index. Has a value only if the column's key is a number.
 			eventArgument="ui.columnKey" argType="string" Gets the hidden column key. Has a value only if the column's key is a string.
 			```
-				//Delegate
-				$(document).delegate(".selector", "iggridresponsiveresponsivecolumnhidden", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("iggridresponsiveresponsivecolumnhidden", ".selector", function (evt, ui) {
 					//return reference to igGridResponsive object
 					ui.owner;
 					//return reference igGrid object
@@ -525,8 +525,8 @@
 			eventArgument="ui.columnIndex" argType="number" Gets the shown column index. Has a value only if the column's key is a number.
 			eventArgument="ui.columnKey" argType="string" Gets the shown column key. Has a value only if the column's key is a string.
 			```
-				//Delegate
-				$(document).delegate(".selector", "iggridresponsiveresponsivecolumnshowing", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("iggridresponsiveresponsivecolumnshowing", ".selector", function (evt, ui) {
 					//return reference to igGridResponsive object
 					ui.owner;
 					//return reference igGrid object
@@ -554,8 +554,8 @@
 			eventArgument="ui.columnIndex" argType="number" Gets the shown column index. Has a value only if the column's key is a number.
 			eventArgument="ui.columnKey" argType="string" Gets the shown column key. Has a value only if the column's key is a string.
 			```
-				//Delegate
-				$(document).delegate(".selector", "iggridresponsiveresponsivecolumnshown", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("iggridresponsiveresponsivecolumnshown", ".selector", function (evt, ui) {
 					//return reference to igGridResponsive object
 					ui.owner;
 					//return reference igGrid object
@@ -583,8 +583,8 @@
 			eventArgument="ui.previousMode" argType="string" Gets the previously assumed mode.
 			eventArgument="ui.mode" argType="string" Gets the newly assumed mode.
 			```
-				//Delegate
-				$(document).delegate(".selector", "iggridresponsiveresponsivemodechanged", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("iggridresponsiveresponsivemodechanged", ".selector", function (evt, ui) {
 					//return reference to igGridResponsive object
 					ui.owner;
 					//return reference igGrid object

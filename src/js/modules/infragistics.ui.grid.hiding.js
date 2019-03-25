@@ -513,7 +513,7 @@
 			/* type="bool" Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooserbuttonapplyclick", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchooserbuttonapplyclick", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -599,7 +599,7 @@
 			eventArgument="ui.columnKey" argType="string" Gets the hidden column key. Has a value only if the column's key is a string.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnhiding", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnhiding", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -633,7 +633,7 @@
 			eventArgument="ui.columnKeys" argType="array" Array of column keys. Has a value only if the column's key is a string.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnhidingrefused", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnhidingrefused", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -667,7 +667,7 @@
 			eventArgument="ui.columnKeys" argType="array" Array of column keys. Has a value only if the column's key is a string.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnshowingrefused", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnshowingrefused", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -701,7 +701,7 @@
 			eventArgument="ui.columnKeys" argType="array" Gets the array of the hidden column keys. Only when you click on Reset button in column chooser there is an array of column keys.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%multicolumnhiding", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%multicolumnhiding", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -735,7 +735,7 @@
 			eventArgument="ui.columnKey" argType="string" Gets the hidden column key. Has a value only if the column's key is a string.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnhidden", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnhidden", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -770,7 +770,7 @@
 			eventArgument="ui.columnKey" argType="string" Gets the shown column key.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnshowing", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnshowing", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -805,7 +805,7 @@
 			eventArgument="ui.columnKey" argType="string" Gets the shown column key.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnshown", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnshown", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -839,7 +839,7 @@
 			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooseropening", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchooseropening", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -870,7 +870,7 @@
 			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooseropened", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchooseropened", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -902,7 +902,7 @@
 			eventArgument="ui.position" argType="object" Gets the current position of the column chooser div as { top, left } object, relative to the page.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchoosermoving", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchoosermoving", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -939,7 +939,7 @@
 			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooserclosing", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchooserclosing", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -969,7 +969,7 @@
 			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooserclosed", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchooserclosed", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -999,7 +999,7 @@
 			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchoosercontentsrendering", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchoosercontentsrendering", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1030,7 +1030,7 @@
 			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchoosercontentsrendered", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchoosercontentsrendered", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1070,7 +1070,7 @@
 			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooserbuttonresetclick", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%columnchooserbuttonresetclick", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1235,42 +1235,41 @@
 		},
 		showColumn: function (column, callback) {
 			/* Shows a hidden column. If the column is not hidden the method does nothing.
-			Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.
+			Note: This method is asynchronous, which means that it returns immediately, and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.
 			```
-				//Show column with columnIndex 0
+				//Show the column with columnIndex 0
 				$(".selector").%%WidgetName%%("showColumn", 0);
 
-				//Show multicolumnheader with key 'Root'
-				$(".selector").%%WidgetName%%("showColumn", 'Root', true);
+				//Show the column with a key 'Name'
+				$(".selector").%%WidgetName%%("showColumn", "Name");
 
-				//Show column with key 'Name' with a callback function which executes after the column is shown (showing column operation is asynchronous)
-				$(".selector").%%WidgetName%%("showColumn", 'Name', false, function () {
+				//Show the column with a key 'Name', with a callback function which executes after the column is shown (showing column operation is asynchronous)
+				$(".selector").%%WidgetName%%("showColumn", "Name", function () {
 					// Custom code which executes after the show column operation is complete.
 				});
 			```
-			paramType="number|string" An identifier for the column. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.
-			paramType="bool" optional="true" If it is true then the column is of type multicolumnheader. An identifier for the column should be of type string.
-			paramType="function" optional="true" Specifies a custom function to be called when the column(s) is shown(optional)
+			paramType="number|string" An identifier for the column. If a number is provided it will be used as a column index; else if a string is provided, it will be used as a column key.
+			paramType="function" optional="true" Specifies a custom function to be called after the column gets shown(optional)
 			*/
 			this.grid.showColumn(column, callback);
 		},
 		hideColumn: function (column, callback) {
 			/* Hides a visible column. If the column is hidden the method does nothing.
-			Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.
+			Note: This method is asynchronous, which means that it returns immediately, and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.
 			```
-				//Hide column with columnIndex 0
+				//Hide the column with columnIndex 0
 				$(".selector").%%WidgetName%%("hideColumn", 0);
 
-				//Hide multicolumnheader with key 'Root'
-				$(".selector").%%WidgetName%%("hideColumn", 'Root', true);
+				//Hide the column with a key 'Name'
+				$(".selector").%%WidgetName%%("hideColumn", "Name");
 
-				//Hide column with key 'Name' with a callback function which executes after the column is hidden (hiding column operation is asynchronous)
-				$(".selector").%%WidgetName%%("hideColumn", 'Name', false, function () {
+				//Hide the column with a key 'Name', with a callback function which executes after the column is hidden (hiding column operation is asynchronous)
+				$(".selector").%%WidgetName%%("hideColumn", "Name", function () {
 					// Custom code which executes after the hide column operation is complete.
 				});
 			```
-			paramType="number|string" An identifier for the column. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.
-			paramType="function" optional="true" Specifies a custom function to be called when the column is hidden(optional)
+			paramType="number|string" An identifier for the column. If a number is provided it will be used as a column index; else if a string is provided, it will be used as a column key.
+			paramType="function" optional="true" Specifies a custom function to be called after the column gets hidden(optional)
 			*/
 			this.grid.hideColumn(column, callback);
 		},
@@ -2046,7 +2045,7 @@
 				/* M.H. 29 March 2012 Fix for bug #107039 */
 				self._columnsToHide[ columnIdentifier ] = isToHide;
 				self._renderColumnChooserHideButton(
-					self.grid.container()
+					self.grid._rootContainer()
 					.find("#" + self.grid.id() + "_" + columnIdentifier + "_columnchooser_li a:first"),
 					isToHide
 				);
@@ -2066,7 +2065,7 @@
 				modalDialog = this.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog"),
 				$captionButtonContainer,
 				$resetButton;
-			if (this.grid.container().find("#" + resetButtonId).length === 0) {
+			if (this.grid._rootContainer().find("#" + resetButtonId).length === 0) {
 				$captionButtonContainer = modalDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
 				$resetButton = $("<button type='button'></button>")
 					.attr("id", resetButtonId)
@@ -2088,7 +2087,8 @@
 				$(".selector").%%WidgetName%%("removeColumnChooserResetButton");
 			```
 			*/
-			this.grid.container().find("#" + this.grid.id() + "_hiding_modalDialog_reset_button").remove();
+			this.grid._rootContainer()
+				.find("#" + this.grid.id() + "_hiding_modalDialog_reset_button").remove();
 		},
 		_renderColumnChooserHideButton: function ($a, isHidden) {
 			var attrIsHidden, css = this.css, $li = $a.closest("li"), localeId;
@@ -2553,7 +2553,7 @@
 					left = offset.left + th.outerWidth() - dropDown.outerWidth();
 				} else {
 					/* M.H. 30 May 2017 Fix for bug 237138: When the hiding indicator is next to the igSplitter showing the hiding dropdown moves the grid. */
-					left = (th.closest("div").outerWidth() - th.position().left < dropDown.outerWidth()) ?
+					left = (th.closest("div").outerWidth() - th.igPosition().left < dropDown.outerWidth()) ?
 							button.outerWidth() + offset.left - dropDown.outerWidth() : offset.left;
 				}
 				left = Math.max(0, left);

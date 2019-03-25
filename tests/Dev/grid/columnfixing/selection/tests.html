@@ -270,7 +270,7 @@
 					//check if heights are synched
 					equal($("#grid_sync_fixed").height(), $("#grid_sync").height(), "Fixed and unfixed area should have the same height.");
 					var selectedRowElem = $("#grid_sync").igGridSelection("selectedRows")[0];
-					equal($(selectedRowElem.element[0]).position().top, $(selectedRowElem.element[0]).position().top, "Check if row in fixed and unfixed area have the same offset top.");
+					equal($(selectedRowElem.element[0]).igPosition().top, $(selectedRowElem.element[0]).igPosition().top, "Check if row in fixed and unfixed area have the same offset top.");
 				}, 2500);
 			}, 300);
 		});

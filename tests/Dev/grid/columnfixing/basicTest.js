@@ -265,7 +265,7 @@ var _fixedColumns = [], _unfixedColumns = [];
 				rowIndHeightCheck = index;
 				return false;
 			}
-			if (!$.ig.testingCF.testDiff($(this).offset().top, $(unfixedRows[index]).offset().top, HEIGHT_DIFF)) {
+			if (!$.ig.testingCF.testDiff($(this).igOffset().top, $(unfixedRows[index]).igOffset().top, HEIGHT_DIFF)) {
 				rowIndOffsetCheck = index;
 				return false; 
 			}
@@ -583,11 +583,11 @@ var _fixedColumns = [], _unfixedColumns = [];
 		if ($hScrollerContainer.length === 0) {
 			return;
 		}
-		offsetLeft = $("#" + gridId).offset().left;
+		offsetLeft = $("#" + gridId).igOffset().left;
 		if (_fixedColumns.length > 0) {
 			offsetLeft += $.ig.testingCF.gridTBodys(gridId).fixed.outerWidth();
 		}
-		ok($.ig.testingCF.testDiff($hScrollerContainer.offset().left, offsetLeft) <= 3, 'Test Horizontal Scroll container - offset left. ' + testDescription);
+		ok($.ig.testingCF.testDiff($hScrollerContainer.igOffset().left, offsetLeft) <= 3, 'Test Horizontal Scroll container - offset left. ' + testDescription);
 	};
 	$.ig.testingCF.testContainerHeights = function (gridId, testDescription) {
 		var gridInstance = $("#" + gridId).data("igGrid"),
@@ -659,13 +659,13 @@ var _fixedColumns = [], _unfixedColumns = [];
 		$fixedTBody = containers.fixed;
 		$unfixedTBody = containers.unfixed;
 		// because of IE
-		ok($.ig.testingCF.testDiff($fixedTBody.offset().top, $unfixedTBody.offset().top) < 1, 'Test offset top of the fixed and unfixed TBODY. ' + testDescription);
+		ok($.ig.testingCF.testDiff($fixedTBody.igOffset().top, $unfixedTBody.igOffset().top) < 1, 'Test offset top of the fixed and unfixed TBODY. ' + testDescription);
 		$fixedRow = $fixedTBody.find('tr:visible:first-child');
 		$unfixedRow = $unfixedTBody.find('tr:visible:first-child');
-		ok($.ig.testingCF.testDiff($fixedRow.offset().top, $unfixedRow.offset().top) < 1, 'Test offset top of the fixed and unfixed first row. ' + testDescription);
+		ok($.ig.testingCF.testDiff($fixedRow.igOffset().top, $unfixedRow.igOffset().top) < 1, 'Test offset top of the fixed and unfixed first row. ' + testDescription);
 		$fixedRow = $fixedTBody.find('tr:visible:last-child');
 		$unfixedRow = $unfixedTBody.find('tr:visible:last-child');
-		ok($.ig.testingCF.testDiff($fixedRow.offset().top, $unfixedRow.offset().top) < 1, 'Test offset top of the fixed and unfixed last row. ' + testDescription);
+		ok($.ig.testingCF.testDiff($fixedRow.igOffset().top, $unfixedRow.igOffset().top) < 1, 'Test offset top of the fixed and unfixed last row. ' + testDescription);
 	};
 	$.ig.testingCF.testPager = function (gridId, selectedPage, countPages, testDescription) {
 		var $pager = $.ig.testingCF.getPager(gridId),

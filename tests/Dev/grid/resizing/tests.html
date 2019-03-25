@@ -132,7 +132,7 @@
 		}
 
 		function getElementDimensions(element) {
-			var offset = element.offset(),
+			var offset = element.igOffset(),
 				top = offset.top,
 				bottom = top + element[0].offsetHeight,
 				left = offset.left,
@@ -784,7 +784,7 @@
 		test("Resizing via the options", function () {
 			$("#grid1").igGrid("option", "width", "500px");
 			//check scrollbar width
-			equal($("#grid1_horizontalScrollContainer").width(), 500, "The horizontal scrollbar width is properly updated. Expected:500px Actual:" + $("#grid1_horizontalScrollContainer").width());
+			equal($("#grid1_horizontalScrollContainer").outerWidth(), 500, "The horizontal scrollbar width is properly updated. Expected:500px Actual:" + $("#grid1_horizontalScrollContainer").width());
 		});
 
 		//task 208878 - T.B.
@@ -1290,15 +1290,15 @@
 			$("#gridCaption").igGridResizing("resize", "Name", 400);
 
 			equal($("#gridCaption_container").children().first().attr("id"), "gridCaption_caption", "First child of the grid container should be caption");
-			equal($("#gridCaption_caption").outerWidth(), $("#gridCaption_container").outerWidth(), "The caption and the grid do not have the same width.");
-			equal($("#gridCaption_caption").outerWidth(), 700, "The grid does not have the same width.");
+			equal(Math.round($("#gridCaption_caption").outerWidth()), $("#gridCaption_container").outerWidth(), "The caption and the grid do not have the same width.");
+			equal(Math.round($("#gridCaption_caption").outerWidth()), 700, "The grid does not have the same width.");
 			equal($("#gridCaption_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 
 			$("#gridCaption").igGridResizing("resize", "Name", 50);
 
-			equal($("#gridCaption_caption").outerWidth(), $("#gridCaption_container").outerWidth(), "The caption and the grid do not have the same width.");
-			equal($("#gridCaption_caption").outerWidth(), 350, "The grid does not have the same width.");
-			equal($("#gridCaption_container").outerHeight(), 400, "The grid does not have the correct height.");
+			equal(Math.round($("#gridCaption_caption").outerWidth()), $("#gridCaption_container").outerWidth(), "The caption and the grid do not have the same width.");
+			equal(Math.round($("#gridCaption_caption").outerWidth()), 350, "The grid does not have the same width.");
+			equal(Math.round($("#gridCaption_container").outerHeight()), 400, "The grid does not have the correct height.");
 		});
 
 		test("Test bug 246575 - The horizontal scrollbar does not have the correct width after column is resized and continuous virtualization is enabled.", function () {

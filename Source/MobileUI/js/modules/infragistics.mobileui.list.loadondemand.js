@@ -295,7 +295,7 @@
 				winHeight = $win.height(),
 				scrollTop = $win.scrollTop(),
 				lastItem = this.list.listElement.children().last(),
-				itemOffset = lastItem.offset(),
+				itemOffset = lastItem.igOffset(),
 				activePage = $.mobile.activePage,
 				listPage = this.list.element.closest(".ui-page");
 			this._docScrolledFired = true;

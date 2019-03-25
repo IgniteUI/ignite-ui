@@ -793,7 +793,7 @@
 			eventArgument="args.helper" argType="$" Gets a reference to cloned DOM element that's actually being dragged.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columndragstart", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columndragstart", ".selector", function (evt, args) {
 					//return the triggered event
 					evt;
 
@@ -837,7 +837,7 @@
 			eventArgument="args.helper" argType="$" Gets a reference to cloned DOM element that was actually being dragged.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columndragend", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columndragend", ".selector", function (evt, args) {
 					//return the triggered event
 					evt;
 
@@ -881,7 +881,7 @@
 			eventArgument="args.helper" argType="$" Gets a reference to cloned DOM element that was actually being dragged.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columndragcanceled", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columndragcanceled", ".selector", function (evt, args) {
 					//return the triggered event
 					evt;
 
@@ -924,7 +924,7 @@
 			eventArgument="args.owner" argType="$" Gets a reference to the widget.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnmoving", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columnmoving", ".selector", function (evt, args) {
 					//return the triggered event
 					evt;
 
@@ -964,7 +964,7 @@
 			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnmoved", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columnmoved", ".selector", function (evt, args) {
 					//return the triggered event
 					evt;
 
@@ -1003,7 +1003,7 @@
 			eventArgument="ui.movingDialogElement" argType="$" Gets a reference to the moving dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogopening", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%movingdialogopening", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1036,7 +1036,7 @@
 			eventArgument="ui.movingDialogElement" argType="$" Gets a reference to the moving dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogopened", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%movingdialogopened", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1071,7 +1071,7 @@
 			eventArgument="ui.position" argType="object" Gets the current position of the moving dialog div as { top, left } object, relative to the page.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%movingmovingdialogdragged", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%movingmovingdialogdragged", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1110,7 +1110,7 @@
 			eventArgument="ui.movingDialogElement" argType="$" Gets a reference to the moving dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogclosed", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%movingdialogclosed", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1143,7 +1143,7 @@
 			eventArgument="ui.movingDialogElement" argType="$" Gets a reference to the moving dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogclosed", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%movingdialogclosed", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1176,7 +1176,7 @@
 			eventArgument="ui.movingDialog" argType="$" Gets a reference to the Moving Dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogcontentsrendering", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%movingdialogcontentsrendering", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1209,7 +1209,7 @@
 			eventArgument="ui.movingDialog" argType="$" Gets a reference to the Moving Dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogcontentsrendered", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%movingdialogcontentsrendered", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1245,7 +1245,7 @@
 			eventArgument="ui.targetIndex" argType="number"Gets the new column index of the column that was being moved.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogmoveupbuttonpressed", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%movingdialogmoveupbuttonpressed", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1290,7 +1290,7 @@
 			eventArgument="ui.targetIndex" argType="number"Gets the new column index of the column that was being moved.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogmovedownbuttonpressed", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%movingdialogmovedownbuttonpressed", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1335,7 +1335,7 @@
 			eventArgument="ui.targetIndex" argType="number"Gets the new column index of the column that was being moved.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogdragcolumnmoving", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%movingdialogdragcolumnmoving", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1380,7 +1380,7 @@
 			eventArgument="ui.targetIndex" argType="number"Gets the new column index of the column that was being moved.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogdragcolumnmoved", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%movingdialogdragcolumnmoved", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -2579,7 +2579,7 @@
 						this._aft = mo.after ? false : true;
 						targetPosition = this._cache.columns[ this._tKey ];
 						this._showIndicators(targetLeft - this._getAbsoluteScroll(this.grid.headersTable()),
-							targetPosition.element.offset().top,
+							targetPosition.element.igOffset().top,
 							targetPosition.dimensions,
 							mo.fixing ? "right" : null);
 					} else {
@@ -2587,7 +2587,7 @@
 						this._aft = mo.before ? true : false;
 						targetPosition = this._cache.columns[ this._tKey ];
 						this._showIndicators(targetLeft - this._getAbsoluteScroll(this.grid.headersTable()),
-							targetPosition.element.offset().top,
+							targetPosition.element.igOffset().top,
 							targetPosition.dimensions,
 							mo.fixing ? "left" : null);
 					}
@@ -2707,7 +2707,7 @@
 			this._cmit.css("left", newl);
 			if (fromParent) {
 				fhr = this.grid.headersTable().find("tr").first();
-				fhrt = fhr.offset().top;
+				fhrt = fhr.igOffset().top;
 				this._cmib.css("top", fhrt - 16 - $.ig.util.getRelativeOffset(this._cmib).top);
 				this._cmit.css("top", fhrt + fhr.height() - $.ig.util.getRelativeOffset(this._cmit).top);
 			}
@@ -2814,7 +2814,7 @@
 			for (i = 0; i < cols.length; i++) {
 				id = cols[ i ].key || cols[ i ].identifier;
 				$th = this._getThById(id);
-				os = $th.offset();
+				os = $th.igOffset();
 				if (!os || $.type(os.left) !== "number") {
 					/* jQuery's API docs state that offset of a hidden element is undefined
 					however it still returns 0, 0 in every tested case - this is just for safety */
@@ -2970,7 +2970,7 @@
 			}
 			/* we need to consider having a fixed area
 			the scroll area is not part of it */
-			dragX -= this._hscroller.offset().left;
+			dragX -= this._hscroller.igOffset().left;
 			if (scrollLeft > 0 &&
 				left === true &&
 				Math.abs(dragX - scrollLeft) < this.options.movingScrollTolerance) {
@@ -3046,9 +3046,9 @@
 			fdir = this.grid.fixingDirection();
 			sl = this._hscroller.scrollLeft();
 			sAdjLeft = mo.position - sl;
-			fbodyL = this.grid.fixedBodyContainer().offset().left;
+			fbodyL = this.grid.fixedBodyContainer().igOffset().left;
 			fbodyW = this.grid.fixedBodyContainer().outerWidth();
-			scL = this._hscroller.offset().left;
+			scL = this._hscroller.igOffset().left;
 			scW = this._hscroller.outerWidth();
 			return (fdir === "left" && (sAdjLeft - fbodyL < fbodyW || sAdjLeft > scW + scL)) ||
 				(fdir === "right" && (sAdjLeft < scL || sAdjLeft - scL > scW));

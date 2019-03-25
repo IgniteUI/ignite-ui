@@ -139,8 +139,8 @@
 			/* M.H. 3 Oct 2013 Fix for bug #153973: When grid's width is 300px the feature chooser is not rendered correctly. */
 			if ($popover) {
 				/* M.H. 8 Nov 2013 Fix for bug #153482: Feature chooser is not properly rendered when widow is resized */
-				if ($containment.offset().left >= $window.scrollLeft()) {
-					availableWidth = $window.width() + $window.scrollLeft() - $containment.offset().left;
+				if ($containment.igOffset().left >= $window.scrollLeft()) {
+					availableWidth = $window.width() + $window.scrollLeft() - $containment.igOffset().left;
 				} else {
 					availableWidth = $window.width();
 				}
@@ -1148,11 +1148,11 @@
 			var rOffset, $li = $("#" + this._id("featurechooser_dd_li_" + columnKey, featureName)),
 				$innerDiv = $li.find("div:nth-child(1)"),
 				targetWidth = $innerDiv.outerWidth(),
-				targetLeft = $innerDiv.offset().left,
+				targetLeft = $innerDiv.igOffset().left,
 				submenuId = this._id("featurechooser_submenu_" + columnKey, featureName),
 				$submenu = $("#" + submenuId),
 				left = targetLeft - (Math.abs($submenu.outerWidth() - targetWidth) / 2),
-				top = $innerDiv.offset().top + $innerDiv.outerHeight();
+				top = $innerDiv.igOffset().top + $innerDiv.outerHeight();
 
 			/* we should position submenu */
 			rOffset = $.ig.util.getRelativeOffset($submenu);

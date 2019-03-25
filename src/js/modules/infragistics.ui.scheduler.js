@@ -221,7 +221,7 @@
 				```
 			*/
 			weekViewSettings: {
-				/* type="number" Gets/Sets the week view display mode (whether to show all days or just working days).
+				/* type="string" Gets/Sets the week view display mode (whether to show all days or just working days).
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -240,7 +240,7 @@
 					```
 				*/
 				weekViewDisplayMode: "workingDaysOnly",
-				/* type="number" Gets/Sets whether to display all hours or just working hours.
+				/* type="string" Gets/Sets whether to display all hours or just working hours.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -259,7 +259,7 @@
 					```
 				*/
 				workingHoursDisplayMode: "workingHoursOnly",
-				/* type="number" Gets/Sets the time slots duration. 5, 6, 10, 15, 30 and 60 minutes are supported.
+				/* type="string" Gets/Sets the time slots duration. 5, 6, 10, 15, 30 and 60 minutes are supported.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -300,7 +300,7 @@
 				```
 			*/
 			dayViewSettings: {
-				/* type="number" Gets/Sets the time slots duration. 5, 6, 10, 15, 30 and 60 minutes are supported.
+				/* type="string" Gets/Sets the time slots duration. 5, 6, 10, 15, 30 and 60 minutes are supported.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -338,7 +338,7 @@
 					```
 				*/
 				dayViewNumberOfDays: 1,
-				/* type="number" Gets/Sets whether to display all hours or just working hours.
+				/* type="string" Gets/Sets whether to display all hours or just working hours.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -760,8 +760,8 @@
 			/* igWidget events go here */
 			/*  cancel="true" Fired before agenda view range is changed when using previous and next buttons (fired only in Agenda View)
 			```
-				//Bind
-				$(document).delegate(".selector", "igscheduleragendarangechanging", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igscheduleragendarangechanging", ".selector", function (evt, ui) {
 					//return reference to the scheduler.
 					ui.owner;
 					//return reference to the days to be shown in AgendaView mode.
@@ -786,8 +786,8 @@
 			agendaRangeChanging: "agendaRangeChanging",
 			/*  cancel="false" Fired after agenda view range is changed when using previous and next buttons (fired only in Agenda View)
 			```
-				//Bind
-				$(document).delegate(".selector", "igscheduleragendarangechanged", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igscheduleragendarangechanged", ".selector", function (evt, ui) {
 					//return reference to the scheduler.
 					ui.owner;
 					//return reference to the days to be shown in AgendaView mode.
@@ -809,8 +809,8 @@
 			agendaRangeChanged: "agendaRangeChanged",
 			/* cancel="false" Fired when a day is selected from the datepicker calendar.
 			```
-				//Bind
-				$(document).delegate(".selector", "igschedulerdayselected", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerdayselected", ".selector", function (evt, ui) {
 					//return reference to the scheduler.
 					ui.owner;
 					//return reference to the selected date.
@@ -829,8 +829,8 @@
 			daySelected: "daySelected",
 			/* cancel="true" Fired before changing the month begins, when using previous and next buttons (fired only in Month View)
 			```
-				//Bind
-				$(document).delegate(".selector", "igschedulermonthchanging", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulermonthchanging", ".selector", function (evt, ui) {
 					//return reference to the scheduler.
 					ui.owner;
 					//return reference to the new selected date.
@@ -852,8 +852,8 @@
 			monthChanging: "monthChanging",
 			/* cancel="false" Fired after month is changed when using previous and next buttons (fired only in Month View)
 			```
-				//Bind
-				$(document).delegate(".selector", "igschedulermonthchanged", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulermonthchanged", ".selector", function (evt, ui) {
 					//return reference to the scheduler.
 					ui.owner;
 					//return reference to the selected date.
@@ -872,8 +872,8 @@
 			monthChanged: "monthChanged",
 			/* cancel="false" Fired before rendering of the scheduler begins.
 			```
-				//Bind
-				$(document).delegate(".selector", "igschedulerrendering", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerrendering", ".selector", function (evt, ui) {
 					//return reference to the scheduler.
 					ui.owner;
 				});
@@ -889,8 +889,8 @@
 			rendering: "rendering",
 			/* cancel="false" Fired after rendering of the scheduler has finished.
 			```
-				//Bind
-				$(document).delegate(".selector", "igschedulerrendered", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerrendered", ".selector", function (evt, ui) {
 					//return reference to the scheduler.
 					ui.owner;
 				});
@@ -906,8 +906,8 @@
 			rendered: "rendered",
 			/* cancel="true" Fired before changing the week begins, when using previous and next buttons (fired only in Week View)
 			```
-				//Bind
-				$(document).delegate(".selector", "igschedulerweekchanging", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerweekchanging", ".selector", function (evt, ui) {
 					//return reference to the scheduler.
 					ui.owner;
 					//return reference to the new selected date.
@@ -929,8 +929,8 @@
 			weekChanging: "weekChanging",
 			/* cancel="false" Fired after week is changed when using previous and next buttons (fired only in Week View)
 			```
-				//Bind
-				$(document).delegate(".selector", "igschedulerweekchanged", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerweekchanged", ".selector", function (evt, ui) {
 					//return reference to the scheduler.
 					ui.owner;
 					//return reference to the selected date.
@@ -949,8 +949,8 @@
 			weekChanged: "weekChanged",
 			/* cancel="true" Fired before changing the day begins, when using previous and next buttons (fired only in Day View)
 			```
-				//Bind
-				$(document).delegate(".selector", "igschedulerdaychanging", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerdaychanging", ".selector", function (evt, ui) {
 					//return reference to the scheduler.
 					ui.owner;
 					//return reference to the new selected date.
@@ -972,8 +972,8 @@
 			dayChanging: "dayChanging",
 			/* cancel="false" Fired after day is changed when using previous and next buttons (fired only in Day View)
 			```
-				//Bind
-				$(document).delegate(".selector", "igschedulerdaychanged", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerdaychanged", ".selector", function (evt, ui) {
 					//return reference to the scheduler.
 					ui.owner;
 					//return reference to the selected date.
@@ -992,8 +992,8 @@
 			dayChanged: "dayChanged",
 			/* cancel="true" Fired before the view is changed, when using the menu buttons.
 			```
-				//Bind
-				$(document).delegate(".selector", "igschedulerviewchanging", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerviewchanging", ".selector", function (evt, ui) {
 					//return reference to the scheduler.
 					ui.owner;
 					//return reference to the currently selected view.
@@ -1015,8 +1015,8 @@
 			viewChanging: "viewChanging",
 			/* cancel="false" Fired after the view is changed, when using the menu buttons.
 			```
-				//Bind
-				$(document).delegate(".selector", "igschedulerviewchanged", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerviewchanged", ".selector", function (evt, ui) {
 					//return reference to the scheduler.
 					ui.owner;
 					//return reference to the newly selected view.
@@ -1035,8 +1035,8 @@
 			viewChanged: "viewChanged",
 			/* cancel="true" Fired before opening the dialog for creating/editing appointment.
 			```
-				// Bind
-				$(document).delegate(".selector", "igschedulerappointmentdialogopening", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerappointmentdialogopening", ".selector", function (evt, ui) {
 					// returns a reference to the scheduler
 					ui.owner;
 					// returns a reference to the appointment dialog
@@ -1058,8 +1058,8 @@
 			appointmentDialogOpening: "appointmentDialogOpening",
 			/* cancel="false" Fired after opening the dialog for creating/editing appointment.
 			```
-				// Bind
-				$(document).delegate(".selector", "igschedulerappointmentdialogopened", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerappointmentdialogopened", ".selector", function (evt, ui) {
 					// returns a reference to the scheduler
 					ui.owner;
 					// returns a reference to the appointment dialog
@@ -1081,8 +1081,8 @@
 			appointmentDialogOpened: "appointmentDialogOpened",
 			/* cancel="true" Fired before closing the dialog for adding/editing appointment.
 			```
-				// Bind
-				$(document).delegate(".selector", "igschedulerappointmentdialogclosing", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerappointmentdialogclosing", ".selector", function (evt, ui) {
 					// returns a reference to the scheduler
 					ui.owner;
 					// returns a reference to the appointment dialog
@@ -1104,8 +1104,8 @@
 			appointmentDialogClosing: "appointmentDialogClosing",
 			/* cancel="false" Fired after closing the dialog window for adding/editing appointment.
 			```
-				// Bind
-				$(document).delegate(".selector", "igschedulerappointmentdialogclosed", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerappointmentdialogclosed", ".selector", function (evt, ui) {
 					// returns a reference to the scheduler
 					ui.owner;
 					// returns a reference to the appointment dialog
@@ -1127,8 +1127,8 @@
 			appointmentDialogClosed: "appointmentDialogClosed",
 			/* cancel="true" Fired before an appointment is created.
 			```
-				// Bind
-				$(document).delegate(".selector", "igschedulerappointmentcreating", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerappointmentcreating", ".selector", function (evt, ui) {
 					// returns a reference to the scheduler
 					ui.owner;
 					// returns a reference to the appointment which is going to be created
@@ -1147,8 +1147,8 @@
 			appointmentCreating: "appointmentCreating",
 			/* cancel="false" Fired after an appointment is created.
 			```
-				// Bind
-				$(document).delegate(".selector", "igschedulerappointmentcreated", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerappointmentcreated", ".selector", function (evt, ui) {
 					// returns a reference to the scheduler
 					ui.owner;
 					// returns a reference to the created appointment
@@ -1167,8 +1167,8 @@
 			appointmentCreated: "appointmentCreated",
 			/* cancel="true" Fired before an appointment is deleted.
 			```
-				// Bind
-				$(document).delegate(".selector", "igschedulerappointmentdeleting", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerappointmentdeleting", ".selector", function (evt, ui) {
 					// returns a reference to the scheduler
 					ui.owner;
 					// returns a reference to the appointment which is going to be deleted
@@ -1187,8 +1187,8 @@
 			appointmentDeleting: "appointmentDeleting",
 			/* cancel="false" Fired after an appointment is deleted.
 			```
-				// Bind
-				$(document).delegate(".selector", "igschedulerappointmentdeleted", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerappointmentdeleted", ".selector", function (evt, ui) {
 					// returns a reference to the scheduler
 					ui.owner;
 					// returns the id of the deleted appointment
@@ -1207,8 +1207,8 @@
 			appointmentDeleted: "appointmentDeleted",
 			/* cancel="true" Fired before an appointment is edited.
 			```
-				// Bind
-				$(document).delegate(".selector", "igschedulerappointmentediting", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerappointmentediting", ".selector", function (evt, ui) {
 					// returns a reference to the scheduler
 					ui.owner;
 					// returns a reference to the original appointment
@@ -1230,8 +1230,8 @@
 			appointmentEditing: "appointmentEditing",
 			/* cancel="false" Fired after an appointment is edited.
 			```
-				// Bind
-				$(document).delegate(".selector", "igschedulerappointmentedited", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igschedulerappointmentedited", ".selector", function (evt, ui) {
 					// returns a reference to the scheduler
 					ui.owner;
 					// returns a reference to the edited appointment

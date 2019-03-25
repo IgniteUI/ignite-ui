@@ -1333,6 +1333,34 @@
 				equal($("#grid1_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 				ok($(".caption").length === 1, "There are more than one caption rendered")
 			});
+
+			// Fix-257826
+			test("Fix style of fixed area", function() {
+				var $grid = $("#grid"),
+					className,
+					fixedTBody,
+					width = "800px",
+					opts = {
+						width: width,
+						features: [
+							{
+								name: 'ColumnFixing',
+								columnSettings: [
+									{
+										columnKey: "ProductID",
+										isFixed: true
+									}
+								]
+							}
+						]
+					};
+				opts = $.extend(true, {}, $.ig.testingCF.defaultGridOptions, opts);
+				// create grid with initially fixed column
+				$.ig.testingCF.createGrid($grid, opts);
+				fixedTBody = $("#grid_fixed tbody");
+				className = fixedTBody.attr('class');
+				equal(className, $.ui.igGrid.prototype.css.recordClass);
+			});
 		});
 	</script>
 </head>

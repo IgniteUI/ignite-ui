@@ -946,7 +946,7 @@
 			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridsummariesdropdownopening", function (evt, ui) {
+				$(document).on("iggridsummariesdropdownopening", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -976,7 +976,7 @@
 			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridsummariesdropdownopened", function (evt, ui) {
+				$(document).on("iggridsummariesdropdownopened", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1007,7 +1007,7 @@
 			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridsummariesdropdownclosing", function (evt, ui) {
+				$(document).on("iggridsummariesdropdownclosing", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1037,7 +1037,7 @@
 			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridsummariesdropdownclosed", function (evt, ui) {
+				$(document).on("iggridsummariesdropdownclosed", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1067,7 +1067,7 @@
 			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridsummariessummariescalculating", function (evt, ui) {
+				$(document).on("iggridsummariessummariescalculating", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1094,7 +1094,7 @@
 			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridsummariessummariescalculated", function (evt, ui) {
+				$(document).on("iggridsummariessummariescalculated", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1126,7 +1126,7 @@
 			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridsummariessummariesmethodselectionchanged", function (evt, ui) {
+				$(document).on("iggridsummariessummariesmethodselectionchanged", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1163,7 +1163,7 @@
 			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridsummariessummariestoggling", function (evt, ui) {
+				$(document).on("iggridsummariessummariestoggling", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1193,7 +1193,7 @@
 			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridsummariessummariestoggled", function (evt, ui) {
+				$(document).on("iggridsummariessummariestoggled", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1224,7 +1224,7 @@
 			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridsummariesdropdownokclicked", function (evt, ui) {
+				$(document).on("iggridsummariesdropdownokclicked", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1257,7 +1257,7 @@
 			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridsummariesdropdowncancelclicked", function (evt, ui) {
+				$(document).on("iggridsummariesdropdowncancelclicked", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -3596,6 +3596,7 @@
 						newMaxMethods++;
 					}
 				}
+				newMaxMethods = Math.max(newMaxMethods, 1);
 				if (newMaxMethods > maxMethods) {
 					maxMethods = newMaxMethods;
 					columnMaxMethods = cs[ i ];

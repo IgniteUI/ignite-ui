@@ -1,11 +1,11 @@
 {
   "name": "@infragistics/ignite-ui-full",
-  "version": "17.2.123",
+  "version": "18.2.100",
   "repository": {
     "url": "http://tfs3.infragistics.local:8080/tfs/Engineering/NetAdvantage/_git/ignite-ui"
   },
   "dependencies": {
-    "@infragistics/ignite-ui-xplatform": "^18.2.0-dev.545",
+    "@infragistics/ignite-ui-xplatform": "^19.1.0-dev.212",
     "@types/ignite-ui": "latest",
     "jquery": "^1.9.1",
     "jquery-ui": "^1.10.5",

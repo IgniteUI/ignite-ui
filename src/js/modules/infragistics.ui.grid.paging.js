@@ -911,7 +911,7 @@
 			eventArgument="ui.newPageIndex" argType="number" Gets new page index.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%pageindexchanging", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%pageindexchanging", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -945,7 +945,7 @@
 			eventArgument="ui.pageIndex" argType="number" Gets the current page index.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%pageindexchanged", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%pageindexchanged", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -978,7 +978,7 @@
 			eventArgument="ui.newPageSize" argType="number" Gets the new page size.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%pagesizechanging", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%pagesizechanging", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -1012,7 +1012,7 @@
 			eventArgument="ui.pageSize" argType="number" Gets the current page size.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%pagesizechanged", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%pagesizechanged", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -1044,7 +1044,7 @@
 			eventArgument="ui.dataSource" argType="object" Gets a reference to grid's data source.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%pagerrendering", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%pagerrendering", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -1075,7 +1075,7 @@
 			eventArgument="ui.dataSource" argType="object" Gets a reference to grid's data source.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%pagerrendered", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%pagerrendered", ".selector", function (evt, ui) {
 					//return browser event
 					evt.originalEvent;
 
@@ -1959,7 +1959,7 @@
 			if (!$selItem.length) {
 				return;
 			}
-			$ddCont.scrollTop($selItem.position().top -
+			$ddCont.scrollTop($selItem.igPosition().top -
 					((this.dropDownVisibleItemsCount - 1) * $selItem.outerHeight()));
 		},
 		_onSelectDropDownPageIndex: function (event, args) {

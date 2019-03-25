@@ -260,8 +260,8 @@
 			ok($tooltip.is(':visible'), description + "Test tooltip visibility!");
 		}
 		function testTooltipDimension($cell, $tooltip) {
-			var cellOffset = $cell.offset(),
-                tooltipOffset = $tooltip.offset();
+			var cellOffset = $cell.igOffset(),
+                tooltipOffset = $tooltip.igOffset();
 
 			return tooltipOffset.left >= cellOffset.left && tooltipOffset.left <= cellOffset.left + $cell.outerWidth();
 			//((tooltipOffset.top >= cellOffset.top && tooltipOffset.top <= cellOffset.top + $cell.outerHeight()) ||
@@ -277,8 +277,8 @@
 		}
 		function MoveToTarget($target) {
 			var event = jQuery.Event("mousemove");
-			event.pageX = $target.offset().left + ($target.outerWidth() / 2);
-			event.pageY = $target.offset().top + ($target.outerHeight() / 2);
+			event.pageX = $target.igOffset().left + ($target.outerWidth() / 2);
+			event.pageY = $target.igOffset().top + ($target.outerHeight() / 2);
 			event.target = $target[0];
 			$target.trigger(event);
 		}

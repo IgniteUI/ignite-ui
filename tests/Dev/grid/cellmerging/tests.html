@@ -41,6 +41,7 @@
 	<script type="text/javascript" src="../../../../bower_components/qunit/qunit/qunit.js"></script>
 
 	<script type="text/javascript" src="data.js"></script>
+	<script type="text/javascript" src="../../common/data/nw-invoices.js"></script>
 
 	<style>
 		body {
@@ -1232,10 +1233,50 @@
 					grid.igGrid("destroy").remove();
 				}
 			});
+			// bug 253293
+			test("Cell merging shouldn't happen when it is canceled", function () {
+				grid = $("<div id='grid3'></div>").appendTo($("#testContent")).igGrid({
+					height: "300px",
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: 100},
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: 150},
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: 150},
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: 150 }
+					],
+					dataSource: namedData,
+					features: [
+						{
+							name: "CellMerging",
+							mergeOn: "always",
+							mergeType: "physical",
+							mergeRows:true,
+							cellsMerging: function (evt, ui) {
+								if (ui.record.ProductID === 4 || ui.record.ProductID === 17) {
+									return false;
+								}
+							}
+						}
+					]
+				});
+				const lastColumnCells = grid.find('table td[aria-describedby="grid3_table_UnitPrice"]');
 
-			//bug 256133
+				const forthIdColumnCell = lastColumnCells[3];
+				equal(forthIdColumnCell.style.display, "");
+				equal(forthIdColumnCell.className, "ui-iggrid-physicalmergedcell");
+				const fifthIdColumnCell = lastColumnCells[4];
+				equal(fifthIdColumnCell.style.display, "none");
+				const seventeenIdColumnCell = lastColumnCells[16];
+				equal(seventeenIdColumnCell.style.display, "none");
+				const eighteenIdColumnCell = lastColumnCells[17];
+				equal(eighteenIdColumnCell.style.display, "none");
+
+				grid.igGrid("destroy").remove();
+			});
+			// bug 256133
 			test("Row merging after rebind", 2, function () {
-				var grid = $("<table></table").attr("id", "rm_rebind").appendTo("#testContent"),
+				var grid = $("<table></table>").attr("id", "rm_rebind").appendTo("#testContent"),
 					mergeAttempts = 0;
 				grid.igGrid({
 					width: "1000px",
@@ -1255,8 +1296,82 @@
 				grid.igGrid("option", "dataSource", [
 					{ "ProductID": 1, "UnitsInStock": 989, "UnitPrice": 989, "DateAdded": "2006-12-25T17:29:46.108" }
 				]);
-				equal(mergeAttempts, 4, "Adding a single row with 4 properties produces 3 merge attempts correctly");	
+				equal(mergeAttempts, 4, "Adding a single row with 4 properties produces 3 merge attempts correctly");
 				grid.igGrid("destroy").remove();
+			});
+
+			//bug 255101
+			test("Cell merging not being applied correctly when groupby with summaries and virtualization are enabled", 17, function () {
+				var grid = $("<table></table>").attr("id", "grpmerging").appendTo("#testContent"), gr;
+				grid.igGrid({
+					width: "800px",
+					height: "500px",
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					columns: [
+						{ headerText: "Order ID", key: "OrderID", dataType: "number", width: "0%", hidden: true },
+						{ headerText: "Ship Country", key: "ShipCountry", dataType: "string", width: "12%" },
+						{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "18%" },
+						{ headerText: "Ship Name", key: "ShipName", dataType: "string", width: "14%" },
+						{ headerText: "Ship City", key: "ShipCity", dataType: "string", width: "13%" },
+						{ headerText: "City", key: "City", dataType: "string", width: "13%" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", width: "17%" },
+						{ headerText: "Discount", key: "Discount", dataType: "number", width: "13%" },
+					],
+					dataSource: northwindInvoices,
+					features: [
+						{
+							name: 'GroupBy',
+							groupSummaries: [
+								{
+									summaryFunction: "Sum", label: "Sum = ", format: ".##"
+								}
+							],
+							columnSettings: [
+								{
+									columnKey: "ShipCountry",
+									isGroupBy: true
+								}
+							]
+						},
+						{
+							name: "CellMerging"
+						}
+					]
+				});
+
+				// Check initially loaded chunk to have correct merge groups
+				var mergedCellStopCSS = "ui-iggrid-mergedcellstop",
+					mergedCellCSS = "ui-iggrid-mergedcell",
+					mergedCellBottomCSS = "ui-iggrid-mergedcell ui-iggrid-mergedcellsbottom",
+					cellsUnitPrice = $("#grpmerging tr td[aria-describedby='grpmerging_ShipCountry']");
+				equal(cellsUnitPrice[0].className, mergedCellStopCSS, "");
+				equal(cellsUnitPrice[1].className, mergedCellCSS, "");
+				equal(cellsUnitPrice[2].className, mergedCellBottomCSS, "");
+
+				equal(cellsUnitPrice[4].className, mergedCellStopCSS, "");
+				equal(cellsUnitPrice[5].className, mergedCellCSS, "");
+				equal(cellsUnitPrice[6].className, mergedCellCSS, "");
+
+				grid.igGrid("option", "scrollSettings", { scrollTop: 9850 });
+				stop();
+				setTimeout(function () {
+					cellsUnitPrice = $("#grpmerging tr td[aria-describedby='grpmerging_ShipCountry']");
+					equal(cellsUnitPrice[1].className, mergedCellStopCSS, "");
+					equal(cellsUnitPrice[2].className, mergedCellCSS, "");
+					equal(cellsUnitPrice[3].className, mergedCellCSS, "");
+					equal(cellsUnitPrice[4].className, mergedCellCSS, "");
+					equal(cellsUnitPrice[5].className, mergedCellCSS, "");
+					equal(cellsUnitPrice[6].className, mergedCellBottomCSS, "");
+
+					equal(cellsUnitPrice[8].className, mergedCellStopCSS, "");
+					equal(cellsUnitPrice[9].className, mergedCellCSS, "");
+					equal(cellsUnitPrice[10].className, mergedCellCSS, "");
+					equal(cellsUnitPrice[11].className, mergedCellCSS, "");
+					equal(cellsUnitPrice[12].className, mergedCellCSS, "");
+					//grid.igGrid("destroy").remove();
+					start();
+				}, 0);
 			});
 		});
 	</script>

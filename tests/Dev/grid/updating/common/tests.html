@@ -353,9 +353,9 @@
 					]
 				});
 				$("#gridforbugs").igGridUpdating("startEdit", 2, "Units");
-				offsetBefore = $("#gridforbugs").igGridUpdating("editorForKey", "Units").offset().top;
+				offsetBefore = $("#gridforbugs").igGridUpdating("editorForKey", "Units").igOffset().top;
 				$("#scrollcontainer").scrollTop(10000);
-				offsetAfter = $("#gridforbugs").igGridUpdating("editorForKey", "Units").offset().top;
+				offsetAfter = $("#gridforbugs").igGridUpdating("editorForKey", "Units").igOffset().top;
 				//delta from 2 px
 				ok(Math.abs(offsetAfter) - Math.abs($("#scrollcontainer").scrollTop() - offsetBefore) <= 2, "offset of editor change depending on scroll position of container");
 				$("#gridforbugs").igGrid("destroy");
@@ -1196,7 +1196,7 @@
 				scrollContainer = grid.data("igGrid")._vdisplaycontainer();
 				editor = grid.igGridUpdating("editorForKey", "Name");
 				while (editor && editor.length) {
-					l = editor.closest("td").position().left + scrollContainer.scrollLeft();
+					l = editor.closest("td").igPosition().left + scrollContainer.scrollLeft();
 					w = editor.closest("td").outerWidth();
 					ok(l >= scrollContainer.scrollLeft() &&
 						l <= scrollContainer.scrollLeft() + scrollContainer.width(), "The left edge of the editor is visible");

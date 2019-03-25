@@ -333,7 +333,7 @@
 			*/
 			columns: [
 				{
-					/* type="string" Header text for the specified column.
+					/* type="string" Header text for the specified column. HTML and special characters should not be included as part of the header text content, because the browsers can interpret it and break the grid UI.
 					```
 						// Initialize
 						$(".selector").%%WidgetName%%({
@@ -1692,8 +1692,8 @@
 		events: {
 			/* Event fired when a cell is clicked.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%cellclick", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%cellclick", ".selector", function (evt, ui) {
 					//return cell html element in the DOM
 					ui.cellElement;
 					//return row index
@@ -1724,7 +1724,7 @@
 			cellClick: "cellClick",
 			/* Event fired when a cell is right clicked.
 			```
-				$(document).delegate(".selector", "%%WidgetNameLowered%%cellrightclick", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%cellrightclick", ".selector", function (evt, ui) {
 				//return cell html element in the DOM
 				ui.cellElement;
 				//return row index
@@ -1756,8 +1756,8 @@
 			cellRightClick: "cellRightClick",
 			/* cancel="true" Event fired before data binding takes place.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%databinding", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%databinding", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -1775,8 +1775,8 @@
 			dataBinding: "dataBinding",
 			/* Event fired after data binding is complete.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%databound", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%databound", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -1799,8 +1799,8 @@
 
 			Return false in order to cancel grid rendering.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rendering", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%rendering", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -1835,8 +1835,8 @@
 			/* cancel="true" Event fired before the TBODY holding the data records starts its rendering.
 			Return false in order to cancel data records rendering.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%datarendering", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%datarendering", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 					//return grid's table body DOM element
@@ -1854,8 +1854,8 @@
 			dataRendering: "dataRendering",
 			/* Event fired after all of the data records in the grid table body have been rendered.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%datarendered", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%datarendered", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -1988,8 +1988,8 @@
 			/* Event fired before actual data rows (TRs) are rendered.
 			Return false in order to cancel rows rendering.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowsrendering", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%rowsrendering", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 					//return grid's table body
@@ -2008,8 +2008,8 @@
 			rowsRendering: "rowsRendering",
 			/* Event fired after data rows are rendered.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowsrendered", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%rowsrendered", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 					//return grid's table body DOM element
@@ -2028,8 +2028,8 @@
 			rowsRendered: "rowsRendered",
 			/* Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%schemagenerated", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%schemagenerated", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 					//return data source schema
@@ -2051,8 +2051,8 @@
 			schemaGenerated: "schemaGenerated",
 			/* Event fired after the columns colection has been modified(e.g. a column is hidden)
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnscollectionmodified", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%columnscollectionmodified", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -2070,8 +2070,8 @@
 				event fired if there is an error in the request, when the grid is doing a remote operation,
 				such as data binding, paging, sorting, etc.
 				```
-					//Delegate
-					$(document).delegate(".selector", '%%WidgetNameLowered%%requesterror', function (evt, ui) {
+					//Bind after initialization
+					$(document).on("%%WidgetNameLowered%%requesterror", ".selector", function (evt, ui) {
 						//return reference to %%WidgetName%%
 						ui.owner
 						//return error message coming from the server
@@ -2092,8 +2092,8 @@
 			/*
 				fired when the grid is created and the initial structure is rendered (this doesn't necessarily imply the data will be there if the data source is remote)
 			```
-				//Delegate before the %%WidgetName%% initialization code
-				$(document).delegate(".selector", "igcontrolcreated", function (evt, ui) {
+				//Bind before the %%WidgetName%% initialization code
+				$(document).on("igcontrolcreated", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -2105,8 +2105,8 @@
 			/*
 				fired when the grid is destroyed
 			```
-				//Delegate
-				$(document).delegate(".selector", "igcontroldestroyed", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igcontroldestroyed", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -4917,14 +4917,21 @@
 					*/
 				}
 			}
+			instanceOfDs = this.options.dataSource &&
+				typeof this.options.dataSource._xmlToArray === "function" &&
+				typeof this.options.dataSource._encodePkParams === "function";
 			dataOptions = {
 				callback: $.proxy(this._renderData, this),
 				callee: this,
 				responseDataKey: this.options.responseDataKey,
 				responseTotalRecCountKey: this.options.responseTotalRecCountKey,
 				dataSource: this.options.dataSource,
-				requestType: this.options.requestType,
-				responseContentType: this.options.responseContentType,
+				requestType: instanceOfDs &&
+				this.options.dataSource.settings.requestType ?
+				this.options.dataSource.settings.requestType : this.options.requestType,
+				responseContentType: instanceOfDs &&
+				this.options.dataSource.settings.responseContentType ?
+				this.options.dataSource.settings.responseContentType : this.options.responseContentType,
 				primaryKey: this.options.primaryKey,
 				localSchemaTransform: this.options.localSchemaTransform,
 				autoCommit: this.options.autoCommit,
@@ -4955,9 +4962,6 @@
 			/* M.H. 27 Mar 2014 Fix for bug #168313: Grid overrides the data source schema fields
 			and the localSchemaTransform option if DataSource schema is set in the DataSource(taken from options)
 			and is of type DataSchema then we use it otherwise we should generate it */
-			instanceOfDs = this.options.dataSource &&
-				typeof this.options.dataSource._xmlToArray === "function" &&
-				typeof this.options.dataSource._encodePkParams === "function";
 			if ((instanceOfDs && (this.options.dataSource.settings.schema === null ||
 				!this.options.dataSource.settings.schema.fields ||
 				(this.options.dataSource.settings.schema.fields &&
@@ -5801,11 +5805,20 @@
 
 			/* In case we have fixed container align the horizontal scrollbar */
 			if (this.fixedBodyContainer().length) {
-				if ($(".igscroll-hcontainer", this.container()).length > 0) {
+				if ($(".igscroll-hcontainer", this.container()).length > 0 &&
+				this.fixingDirection() === "left") {
 					$(".igscroll-hcontainer", this.container()).css("left", this.fixedBodyContainer().width());
+				} else if ($(".igscroll-hcontainer", this.container()).length > 0 &&
+				this.fixingDirection() === "right")
+				{
+					$(".igscroll-hcontainer", this.container()).css("right", this.fixedBodyContainer().width());
 				}
-				if ($(".igscroll-hnative-outer", this.container()).length > 0) {
+				if ($(".igscroll-hnative-outer", this.container()).length > 0 &&
+				this.fixingDirection() === "left") {
 					$(".igscroll-hnative-outer", this.container()).css("left", this.fixedBodyContainer().width());
+				} else if ($(".igscroll-hnative-outer", this.container()).length > 0 &&
+				this.fixingDirection() === "right") {
+					$(".igscroll-hnative-outer", this.container()).css("right", this.fixedBodyContainer().width());
 				}
 			}
 		},
@@ -7726,9 +7739,11 @@
 			/* M.H. 31 Mar 2014 Fix for bug #167868: In Safari, IgniteUI grid header shifts right
 			when the Filtering is enabled and the first column is initially hidden */
 			if (columnNumberChanged && $.ig.util.isSafari && this.options.showHeader) {
-				self.headersTable().find("[data-header-row]").hide();
+			    self.headersTable().find("[data-header-row]").hide();
+			    self.fixedHeadersTable().find("[data-header-row]").hide();
 				setTimeout(function () {
-					self.headersTable().find("[data-header-row]").show();
+				    self.headersTable().find("[data-header-row]").show();
+				    self.fixedHeadersTable().find("[data-header-row]").show();
 					if (self.options.height) {
 						self._initializeHeights();
 					}
@@ -9516,6 +9531,10 @@
 			if (this._fixScrollY) {
 				this.scrollContainer().css("overflow-y", this.rows().length > 1 ? "hidden" : "visible");
 			}
+			/* S.K. Fix for bug 234064: Scrolling to the bottom of a grid and update the datasource to have less records on iPad leaves blank area.*/
+			if ($.ig.util.isTouchDevice()) {
+				this._setIgScrollPositionTop(scrollTop);
+			}
 			/* A.T. 2 March 2012 - fix for bug #99081 */
 			/* the grid doesn't have a width, but such has been set on the container, which means columns have widths */
 			/* M.H. 23 March 2012 Fix for bug #105213 */
@@ -9564,10 +9583,6 @@
 			a column is hidden through columnSettings the grid is misaligned in firefox */
 			if (isToRefreshUI) {
 				this._refreshUI();
-			}
-			/* S.K. Fix for bug 234064: Scrolling to the bottom of a grid and update the datasource to have less records on iPad leaves blank area.*/
-			if ($.ig.util.isTouchDevice()) {
-				this._setIgScrollPositionTop(scrollTop);
 			}
 		},
 		_updateContainersWidthOnGridWidthNull: function () {
@@ -9834,7 +9849,9 @@
 								if (hasFixedFooter) {
 									this._lastFooterCol.css("width", this._lastColPixelWidth + "px");
 								}
-								this._lastDataCol.css("width", this._lastColPixelWidth + "px");
+								if (this._lastDataCol) {
+									this._lastDataCol.css("width", this._lastColPixelWidth + "px");
+								}
 							} else {
 								gridWidth += specialColumnsWidth;
 							}
@@ -12780,7 +12797,7 @@
 					this._virtualScrollToIndex + "]");
 				delta = 0;
 				if (targetRow.length === 1 && firstRowDataIndex !== this._virtualScrollToIndex) {
-					delta = targetRow.offset().top - firstRow.offset().top;
+					delta = targetRow.igOffset().top - firstRow.igOffset().top;
 				}
 				this._virtualScrollToIndex = null;
 				if (delta > 0) {

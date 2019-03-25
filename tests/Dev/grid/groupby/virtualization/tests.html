@@ -1,4 +1,4 @@
-<!DOCTYPE html PUBLIC "//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+﻿<!DOCTYPE html PUBLIC "//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<title>Test GroupBy + Virtualization</title>
@@ -401,7 +401,7 @@
 						//expand last row
 						var lastRow = $("#grid").find("tr.ui-iggrid-groupedrow").last();
 						var rowID = lastRow.attr("data-id");
-						var pos = lastRow.position().top;
+						var pos = lastRow.igPosition().top;
 						lastRow.find("span.ui-iggrid-expandbutton").mousedown();
 
 						setTimeout(function () {
@@ -409,7 +409,7 @@
 							//row should be rendered 
 							var grRow = $("tr[data-id = '" + rowID + "']");
 							equal(grRow.length, 1, "Row should be rendered in the DOM.");
-							equal(pos, grRow.position().top, "ScrollTop should not change.");
+							equal(pos, grRow.igPosition().top, "ScrollTop should not change.");
 						}, 300);
 					},300);
 				}, 200);
@@ -641,6 +641,56 @@
 						}, 10);
 					}, 400);
 				}, 500);
+			});
+            // 259106
+			test("Test if virtual row count if calculated correctly when groupby is enabled but no columns are grouped and last column has long text.", function () {
+			    $("#grid").remove();
+			    var grid = $('<table id="grid"></table>').appendTo($('#testbed'));
+			    var dataTmp = [];
+			    for (var i = 0; i < 100; i++) {
+			        dataTmp.push(
+                      {
+                          "OrderID": i,
+                          "City": "LL001   増幅データ最大桁の外貨建外国債券返戻",
+                          "OrderDate": "1997-10-03T00:00:00Z",
+                      }
+                    );
+			    }
+			    grid.igGrid({
+			        autoGenerateColumns: false,
+			        width: "100%",
+			        height: "700px",
+			        rowVirtualization: true,
+			        virtualizationMode: "continuous",
+			        autoCommit: true,
+			        primaryKey: "OrderID",
+			        columns: [
+                      { headerText: "注文 ID", key: "OrderID", dataType: "number", width: "0%", hidden: true },
+                      { headerText: "配送先の国", key: "ShipCountry", dataType: "string", width: "150px" },
+                      { headerText: "注文日", key: "OrderDate", dataType: "date", width: "150px" },
+                      { headerText: "出荷名", key: "ShipName", dataType: "string", width: "150px" },
+                      { headerText: "配送先市町村", key: "ShipCity", dataType: "string", width: "150px" },
+                      { headerText: "単価", key: "UnitPrice", dataType: "number", width: "150px" },
+                      { headerText: "割引", key: "Discount", dataType: "number", width: "150px" },
+                      { headerText: "顧客住所", key: "City", dataType: "string", width: "200px" },
+			        ],
+			        dataSource: dataTmp,
+			        features: [
+                      {
+                          name: 'GroupBy',
+                      }
+			        ]
+			    });
+
+			    var rowCount = grid.find("tbody > tr").length;
+			    var sumHeight = 0;
+			    grid.find("tbody > tr").each(function () {
+			        sumHeight += $(this).height();
+			    });
+			    var avgHeight = sumHeight / rowCount;
+
+			    ok(rowCount > $("#grid_virtualContainer").height() / avgHeight, "There should be more rows than fit in the view.");
+			    $("#grid").remove();
 			});
 		});
 	</script>

@@ -177,7 +177,7 @@
 					state = $li.attr("idx");
 					noCancel = self._trigger(self.events.presetChanging, null, { state: state, owner: self });
 					if (noCancel) {
-						liLeft = $li.offset().left;
+						liLeft = $li.igOffset().left;
 						liWidth = $li.outerWidth();
 						$div = $li.parent().parent();
 						divWidth = $div.outerWidth();
@@ -592,9 +592,9 @@
 				}
 				$(parent).find("li").removeClass(css.presetHidden).each(function (i, val) {
 					var $div = $(val.parentNode.parentNode), $li = $(val),
-						liLeft = $li.offset().left, liWidth = $li.width(),
+						liLeft = $li.igOffset().left, liWidth = $li.width(),
 						divWidth = $div.outerWidth(),
-						divLeft = Math.min(0, $div.offset().left);
+						divLeft = Math.min(0, $div.igOffset().left);
 					if (liLeft + liWidth > divWidth + divLeft || liLeft < divLeft) {
 						$li.addClass(css.presetHidden);
 					}

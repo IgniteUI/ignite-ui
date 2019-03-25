@@ -93,9 +93,9 @@
 			*/
 			modalDialogMoving: "modalDialogMoving",
 			/* cancel="true" event fired before the modal dialog is closed.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.modalDialog to get the reference to the igGridModalDialog element
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the igGridModalDialog widget.
+			eventArgument="ui.modalDialog" argType="$" Gets a reference to the igGridModalDialog element.
 			*/
 			modalDialogClosing: "modalDialogClosing",
 			/* event fired after the modal dialog has been closed.
@@ -866,7 +866,9 @@
 		},
 		keyDown: function (evt, ui) {
 			// don't pass enter key if it comes from a dropdown
-			if (ui.key === $.ui.keyCode.ENTER && this.editor.dropDownVisible()) {
+			if (ui.key === $.ui.keyCode.ENTER &&
+				this.editor.dropDownContainer() &&
+				this.editor.dropDownVisible()) {
 				return;
 			}
 
@@ -1088,6 +1090,22 @@
 					element.igTextEditor(this.options);
 					this.editor = element.data("igTextEditor");
 					return this.editor.editorContainer();
+			}
+		},
+		keyDown: function (evt, ui) {
+			// don't pass enter key if it comes from a dropdown
+			if (ui.key === $.ui.keyCode.ENTER &&
+				this.editor.dropDownContainer() &&
+				this.editor.dropDownVisible()) {
+				return;
+			}
+
+			// notify Updating that a key has been pressed
+			if (this.callbacks && typeof this.callbacks.keyDown === "function") {
+				this.callbacks.keyDown(evt, ui, this.columnKey);
+			}
+			if (this.userHandlers.keyDown) {
+				this.userHandlers.keyDown.apply(this.editor, [ evt, ui ]);
 			}
 		},
 		valueChanged: function (evt, ui) {
@@ -1454,7 +1472,8 @@
 			dataType = column.dataType,
 			format = column.format,
 			value, ds;
-		if (editorType === "checkbox" || dataType === "bool") {
+		if (editorType === "checkbox" ||
+			(!editorType && (dataType === "bool" || dataType === "boolean"))) {
 			provider = new $.ig.EditorProviderBoolean();
 			/* use checkbox if the format of the column is checkbox or if the grid has
 			rendercheckboxes enabled or if the user specified the editorType as checkbox */
@@ -1493,7 +1512,7 @@
 			// determine the type by the value type of the first record's property value
 			ds = grid.dataSource;
 			if (ds && ds.data() && ds.data().length) {
-				value = ds.data()[ 0 ][ column.key ];
+			    value = ds.getCellValue(column.key, ds.data()[ 0 ]);
 				switch ($.type(value)) {
 					case "number":
 						return new $.ig.EditorProviderNumeric();

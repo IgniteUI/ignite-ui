@@ -786,7 +786,7 @@
 			var dragAndDropSettings = $(".selector").igPivotGrid("option", "dragAndDropSettings");
 
 			//Set
-			$(".selector").igPivotGrid("option", "dragAndDropSettings", settings )
+			$(".selector").igPivotGrid("option", "dragAndDropSettings", settings);
 			```
 			*/
 			dragAndDropSettings: {
@@ -959,8 +959,8 @@
 		events: {
 			/* cancel="false" Fired after the data source has initialized.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectordatasourceinitialized", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectordatasourceinitialized", ".selector", function (evt, ui) {
 				//return reference to the data source
 				ui.dataSource;
 				//return a bool idicating whether an error has occured during initialization
@@ -985,8 +985,8 @@
 			dataSourceInitialized: null,
 			/* cancel="false" Fired after the data source has updated.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectordatasourceupdated", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectordatasourceupdated", ".selector", function (evt, ui) {
 				//return reference to the data source
 				ui.dataSource;
 				//return a bool idicating whether an error has occured during initialization
@@ -1011,8 +1011,8 @@
 			dataSourceUpdated: null,
 			/* cancel="false" Event fired after the headers have been rendered.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridpivotgridheadersrendered", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridpivotgridheadersrendered", ".selector", function (evt, ui) {
 				//return a reference to the igGrid widget, which holds the headers
 				ui.grid;
 				//return a reference to the headers table DOM element
@@ -1034,8 +1034,8 @@
 			pivotGridHeadersRendered: null,
 			/* cancel="false" Event fired after the whole grid widget has been rendered (including headers, footers, etc.).
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridpivotgridrendered", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridpivotgridrendered", ".selector", function (evt, ui) {
 				//return a reference to the igGrid widget, which holds the headers
 				ui.grid;
 				//return a reference to the igPivotGrid
@@ -1054,8 +1054,8 @@
 			pivotGridRendered: null,
 			/* cancel="true" Fired before the expand of the tuple member. Return false to cancel the expanding.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridtuplememberexpanding", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridtuplememberexpanding", ".selector", function (evt, ui) {
 				//return the name of axis, which holds the member and the tuple
 				ui.axisName;
 				//return a reference to the data source
@@ -1083,8 +1083,8 @@
 			tupleMemberExpanding: null,
 			/* cancel="false" Fired after the expand of the tuple member.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridtuplememberexpanded", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridtuplememberexpanded", ".selector", function (evt, ui) {
 				//return the name of axis, which holds the member and the tuple
 				ui.axisName;
 				//return a reference to the data source
@@ -1112,8 +1112,8 @@
 			tupleMemberExpanded: null,
 			/* cancel="true" Fired before the collapse of the tuple member. Return false to cancel the collapsing.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridtuplemembercollapsing", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridtuplemembercollapsing", ".selector", function (evt, ui) {
 				//return the name of axis, which holds the member and the tuple
 				ui.axisName;
 				//return a reference to the data source
@@ -1141,8 +1141,8 @@
 			tupleMemberCollapsing: null,
 			/* cancel="false" Fired after the collapse of the tuple member.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridtuplemembercollapsed", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridtuplemembercollapsed", ".selector", function (evt, ui) {
 				//return the name of axis, which holds the member and the tuple
 				ui.axisName;
 				//return a reference to the data source
@@ -1170,8 +1170,8 @@
 			tupleMemberCollapsed: null,
 			/* cancel="true" Fired before the sorting of the columns. Return false to cancel the sorting.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridsorting", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridsorting", ".selector", function (evt, ui) {
 				//return an array of the tuple indices and sort directions that were passed to the table view
 				ui.sortDirections;
 				//return a reference to the igPivotGrid
@@ -1190,8 +1190,8 @@
 			sorting: null,
 			/* cancel="false" Fired after the sorting of the columns.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridsorted", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridsorted", ".selector", function (evt, ui) {
 				//return an array of the tuple indices and sort directions that were actually applied to the table view
 				ui.appliedSortDirections;
 				//return an array of the tuple indices and sort directions that were passed to the table view
@@ -1213,8 +1213,8 @@
 			sorted: null,
 			/* cancel="true" Fired before the sorting of the headers. Return false to cancel the sorting.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridheaderssorting", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridheaderssorting", ".selector", function (evt, ui) {
 				//return an array of the level names and sort directions that were used
 				ui.levelSortDirections;
 				//return the igPivotGrid
@@ -1233,8 +1233,8 @@
 			headersSorting: null,
 			/* cancel="false" Fired after the sorting of the headers.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridheaderssorted", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridheaderssorted", ".selector", function (evt, ui) {
 				//return an array of the level names and sort directions that were actually applied to the table view
 				ui.appliedLevelSortDirections;
 				//return an array of the level names and sort directions that were used
@@ -1256,8 +1256,8 @@
 			headersSorted: null,
 			/* cancel="true" Fired on drag start. Return false to cancel the dragging.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgriddragstart", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgriddragstart", ".selector", function (evt, ui) {
 				//return a reference to the data
 				ui.metadata;
 				//return a reference to the helper
@@ -1285,8 +1285,8 @@
 			dragStart: null,
 			/* cancel="true" Fired on drag. Return false to cancel the drag.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgriddrag", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgriddrag", ".selector", function (evt, ui) {
 				//return a reference to the helper
 				ui.helper;
 				//return a reference to the offset
@@ -1312,8 +1312,8 @@
 			drag: null,
 			/* cancel="false" Fired on drag stop.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgriddragstop", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgriddragstop", ".selector", function (evt, ui) {
 				//return a reference to the helper
 				ui.helper;
 				//return a reference to the offset
@@ -1338,8 +1338,8 @@
 			dragStop: null,
 			/* cancel="true" Fired before a metadata item drop. Return false to cancel the drop.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridmetadatadropping", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridmetadatadropping", ".selector", function (evt, ui) {
 				//return a reference to the dragged element
 				ui.draggedElement;
 				//return a reference to the drop target
@@ -1373,8 +1373,8 @@
 			metadataDropping: null,
 			/* cancel="false" Fired after a metadata item drop.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridmetadatadropped", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridmetadatadropped", ".selector", function (evt, ui) {
 				//return a reference to the dragged element
 				ui.draggedElement;
 				//return a reference to the drop target
@@ -1408,8 +1408,8 @@
 			metadataDropped: null,
 			/* cancel="true" Fired before a metadata item is removed when the user clicks the close icon. Return false to cancel the removing.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridmetadataremoving", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridmetadataremoving", ".selector", function (evt, ui) {
 				//return a reference to the drop target
 				ui.targetElement;
 				//return a reference to the data
@@ -1428,8 +1428,8 @@
 			metadataRemoving: null,
 			/* cancel="false" Fired after a metadata item is removed when the user clicks the close icon.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridmetadataremoved", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridmetadataremoved", ".selector", function (evt, ui) {
 				//return a reference to the data
 				ui.metadata;
 				});
@@ -1445,8 +1445,8 @@
 			metadataRemoved: null,
 			/* cancel="true" Fired before the filter members drop down opens. Return false to cancel the opening.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridfilterdropdownopening", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridfilterdropdownopening", ".selector", function (evt, ui) {
 				//return a reference to the hierarchy
 				ui.hierarchy;
 				});
@@ -1462,8 +1462,8 @@
 			filterDropDownOpening: null,
 			/* cancel="false" Fired after the filter members drop down opens.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridfilterdropdownopened", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridfilterdropdownopened", ".selector", function (evt, ui) {
 				//return a reference to the drop down
 				ui.dropDownElement;
 				//return a reference to the hierarchy
@@ -1482,8 +1482,8 @@
 			filterDropDownOpened: null,
 			/* cancel="false" Fired after the filter members are loaded.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridfiltermembersloaded", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridfiltermembersloaded", ".selector", function (evt, ui) {
 				//return the collection with the root filter members
 				ui.rootFilterMembers;
 				});
@@ -1501,8 +1501,8 @@
 			filterMembersLoaded: null,
 			/* cancel="true" Fired after the OK button in the filter members drop down is clicked. Return false to cancel the applying of the filters.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridfilterdropdownok", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridfilterdropdownok", ".selector", function (evt, ui) {
 				//return a reference to the drop down
 				ui.dropDownElement;
 				//return the collection with the selected filter members. If all filter members are selected, the collection will be empty.
@@ -1523,8 +1523,8 @@
 			filterDropDownOk: null,
 			/* cancel="true" Fired before the filter members drop down closes. Return false to cancel the closing.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridfilterdropdownclosing", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridfilterdropdownclosing", ".selector", function (evt, ui) {
 				//return a reference to the drop down
 				ui.dropDownElement;
 				//return a reference to the hierarchy
@@ -1543,8 +1543,8 @@
 			filterDropDownClosing: null,
 			/* cancel="false" Fired after the filter members drop down closes.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igpivotgridfilterdropdownclosed", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotgridfilterdropdownclosed", ".selector", function (evt, ui) {
 				//return a reference to the hierarchy
 				ui.hierarchy;
 				});
@@ -3509,7 +3509,7 @@
 				measuresProps,
 				absoluteOffset;
 			/*  Get the position of the first column header.*/
-			firstColumnHeaderPosition = headersTable.find("th[data-axis]:first").position();
+			firstColumnHeaderPosition = headersTable.find("th[data-axis]:first").igPosition();
 			/*  Calculate the height of the column header rows.*/
 			columnHeadersHeight = 0;
 			if ($.ig.util.isFF) {
@@ -3529,7 +3529,7 @@
 								$("#" + containerId + "_container") :
 								$("#" + containerId + "_table_container");
 				containerParent = container.parent();
-				containerPosition = container.position();
+				containerPosition = container.igPosition();
 			}
 			if (this.options.height !== null) {
 				firstRowHeaderPosition = {
@@ -3562,15 +3562,15 @@
 				rowsOverlayLeft = firstRowHeaderPosition.left;
 			} else {
 				firstRowHeaderPosition = this.grid().headersTable()
-										.find("tbody tr:first").position();
+										.find("tbody tr:first").igPosition();
 				columnsOverlayTop = firstColumnHeaderPosition.top +
-									headersTable.parent().parent().position().top;
+									headersTable.parent().parent().igPosition().top;
 				columnsOverlayLeft = firstColumnHeaderPosition.left +
-									headersTable.parent().parent().position().left;
+									headersTable.parent().parent().igPosition().left;
 				rowsOverlayTop = firstRowHeaderPosition.top +
-									headersTable.parent().parent().position().top;
+									headersTable.parent().parent().igPosition().top;
 				rowsOverlayLeft = firstRowHeaderPosition.left +
-									headersTable.parent().parent().position().left;
+									headersTable.parent().parent().igPosition().left;
 			}
 			if (this.options.hideRowsDropArea && this.options.hideColumnsDropArea &&
 				this.options.hideMeasuresDropArea && this.options.hideFiltersDropArea) {
@@ -3641,7 +3641,7 @@
 			);
 		},
 		_calculateOffset: function(jQueryObj) {
-			var el = jQueryObj, offset = { top: 0, left: el.offset().left };
+			var el = jQueryObj, offset = { top: 0, left: el.igOffset().left };
 
 			while (el[ 0 ].tagName && el.scrollParent()[ 0 ].firstChild.name !== "html") {
 				offset.top += el.scrollParent().scrollTop();
@@ -3686,7 +3686,7 @@
 		},
 		_shouldAppendToTarget: function (target, dragged) {
 			/*  Calculate the top of the dragged element and the drop target.*/
-			return target.offset().left + target.width() / 2 <
+			return target.igOffset().left + target.width() / 2 <
 					dragged.offset.left + this._const.dragCursorAt.left;
 		},
 		_onToggleTupleMember: function (evt) {

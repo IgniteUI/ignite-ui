@@ -1409,7 +1409,9 @@
 					valueKey: "uniqueName",
 					childDataProperty: "children"
 				},
-
+				rendered: function () {
+					$this._arrangeDropDown(false);
+				},
 				nodeCollapsed: function () {
 					$this._arrangeDropDown(false);
 				},

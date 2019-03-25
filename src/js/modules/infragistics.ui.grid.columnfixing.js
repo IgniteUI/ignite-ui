@@ -51,7 +51,7 @@
 			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnfixing", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columnfixing", ".selector", function (evt, args) {
 					//Get the column key of the fixed column
 					args.columnKey
 					//Get the column index of the fixed column
@@ -79,7 +79,7 @@
 			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnfixed", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columnfixed", ".selector", function (evt, args) {
 					//Get the column key of the fixed column
 					args.columnKey
 					//Get the column index of the fixed column
@@ -107,7 +107,7 @@
 			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnunfixing", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columnunfixing", ".selector", function (evt, args) {
 					//Get the column key of the column to be fixed
 					args.columnKey
 					//Get the column index of the unfixed column
@@ -135,7 +135,7 @@
 			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnunfixed", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columnunfixed", ".selector", function (evt, args) {
 					//Get the column key of the column to be fixed
 					args.columnKey
 					//Get the column index of the unfixed column
@@ -164,7 +164,7 @@
 			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnfixingrefused", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columnfixingrefused", ".selector", function (evt, args) {
 					//Get the column key of the column to be fixed
 					args.columnKey
 					//Get whether header cell is of type multi-column (when multi-column headers are defined)
@@ -195,7 +195,7 @@
 			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnunfixingrefused", function (evt, args) {
+				$(document).on("%%WidgetNameLowered%%columnunfixingrefused", ".selector", function (evt, args) {
 					//Get a reference to the grid widget
 					args.owner
 					//Get the columnKey or columnIndex
@@ -713,18 +713,36 @@
 			}
 			if ($(".igscroll-hnative-outer", this.grid.container()).length) {
 				if (this.grid.fixedBodyContainer().length) {
-					$(".igscroll-hnative-outer", this.grid.container())
-						.css("left", this.grid.fixedBodyContainer().width());
+					if (this.grid.fixingDirection() === "left") {
+						$(".igscroll-hnative-outer", this.grid.container()).css("left",
+						this.grid.fixedBodyContainer().width());
+					} else if (this.grid.fixingDirection() === "right") {
+						$(".igscroll-hnative-outer", this.grid.container()).css("right",
+						this.grid.fixedBodyContainer().width());
+					}
 				} else {
-					$(".igscroll-hnative-outer", this.grid.container()).css("left", "");
+					if (this.grid.fixingDirection() === "left") {
+						$(".igscroll-hnative-outer", this.grid.container()).css("left", "");
+					} else if (this.grid.fixingDirection() === "right") {
+						$(".igscroll-hnative-outer", this.grid.container()).css("right", "");
+					}
 				}
 			} else if ($(".igscroll-hcontainer", this.grid.container()).length &&
-				!this.grid._vdisplaycontainer().length) {
+			!this.grid._vdisplaycontainer().length) {
 				if (this.grid.fixedBodyContainer().length) {
-					$(".igscroll-hcontainer", this.grid.container())
-					.css("left", this.grid.fixedBodyContainer().width());
+					if (this.grid.fixingDirection("left")) {
+						$(".igscroll-hcontainer", this.grid.container()).css("left",
+						this.grid.fixedBodyContainer().width());
+					} else if (this.grid.fixingDirection("right")) {
+						$(".igscroll-hcontainer", this.grid.container()).css("right",
+						this.grid.fixedBodyContainer().width());
+					}
 				} else {
-					$(".igscroll-hcontainer", this.grid.container()).css("left", "");
+					if (this.grid.fixingDirection("left")) {
+						$(".igscroll-hcontainer", this.grid.container()).css("left", "");
+					} else if (this.grid.fixingDirection("right")) {
+						$(".igscroll-hcontainer", this.grid.container()).css("right", "");
+					}
 				}
 			}
 			return res;
@@ -779,7 +797,7 @@
 			}
 			if (!check || ($fLastTr.length > 0 &&
 				(Math.abs($fTbl.outerHeight() - $ufTbl.outerHeight()) > 1 ||
-				Math.abs($fLastTr.offset().top - $ufLastTr.offset().top) > 1))) {
+				Math.abs($fLastTr.igOffset().top - $ufLastTr.igOffset().top) > 1))) {
 				this.syncRowsHeights($fTrs, $ufTrs);
 				fH = $fTbl.height();
 				ufH = $ufTbl.height();
@@ -930,20 +948,30 @@
 		},
 		/******** Update containers width ********/
 		_updateWidths: function (colWidth) {
-			var $fArea, $ufArea, grid = this.grid,
+		    var $fArea, $ufArea, grid = this.grid,
 				v = this._isVirtualGrid(),
-				$fCntnr = this._mainFixedCntnr, w;
+				$fCntnr = this._mainFixedCntnr, w,  width = 0;
 			/* M.H. 28 Apr 2016 Fix for bug 218722: Error saying fixedTable is undefined occurs when showHeader is false and ColumnFixing is enabled. */
 			if (grid.options.fixedHeaders && grid.options.showHeader) {
 				$fArea = this._containers.header.fixedTable;
 				$ufArea = this._containers.header.unfixedTable;
 				this._updateTblWidths($fArea, $ufArea, colWidth);
+				if (this._isVirtualGrid()) {
+                    $ufArea.find(">colgroup>col").each(function (ind, col) {
+                        width += parseInt(col.style.width, 10) || 0;
+                    });
+                    width -= colWidth;
+				    $ufArea[ 0 ].style.width = width + this.grid._scrollbarWidth() + "px";
+				}
 			}
 			$fArea = this._containers.body.fixedTable;
 			$ufArea = grid.element;
 			/* M.H. 9 Jun 2016 Fix for bug 220512: Incorrect width of virtual grid in case of grid width is set in % and there is initially fixed column */
 			if (this._isVirtualGrid() && grid._gridHasWidthInPercent()) {
-				$ufArea.width("");
+			    $ufArea.width(this.grid.options.width);
+			    this._containers.header.unfixedTable.width(this.grid.options.width);
+			    this._containers.header.unfixedTable.css("max-width", width + this.grid._scrollbarWidth());
+			    $ufArea.css("max-width", width);
 			}
 			this._updateTblWidths($fArea, $ufArea, colWidth);
 			if (grid.options.fixedFooters && this._containers.footer) {
@@ -1534,18 +1562,18 @@
 									aObj.at.dMCHIndex); // at
 			}
 			this._setFixingStateByCol(aObj.from.colMCHObj || aObj.from.colObj, isToFix);
+			children = aObj.from.children.filter(function (col) {
+				return col.hidden === false;
+			});
 			if (isToFix) {
 				targetColInfo = !_aNull(targetKey) ? grid._getColumnInfo(targetKey, grid._fixedColumns) : null;
 				tInd = !_aNull(targetColInfo) ? targetColInfo.index : grid._fixedColumns.length;
-				children = aObj.from.children.filter(function (col) {
-				    return col.hidden === false;
-				});
 				grid._fixedColumns.insertRange(tInd, children);
 			} else {
 				/* remove from fixedColumns */
 				grid._fixedColumns.splice(
-					grid._getColumnInfo(aObj.from.children[ 0 ].key, grid._fixedColumns).index,
-					aObj.from.children.length);
+					grid._getColumnInfo(children[ 0 ].key, grid._fixedColumns).index,
+					children.length);
 			}
 			/*we should reset collections that are already cached - like grid._visibleColumnsArray, grid._virtualDom */
 			grid._columnMovingResets();
@@ -1676,10 +1704,19 @@
 					}
 
 					/* Updating igScroll's scrollbar in non virtualization scenarios */
-					if ($(".igscroll-hnative-outer", grid.container()).length) {
+					if ($(".igscroll-hnative-outer", grid.container()).length &&
+					grid.fixingDirection() === "left") {
 						$(".igscroll-hnative-outer", grid.container()).css("left", fixedContainer.width());
-					} else if ($(".igscroll-hcontainer", grid.container()).length) {
+					} else if ($(".igscroll-hcontainer", grid.container()).length &&
+					grid.fixingDirection() === "left") {
 						$(".igscroll-hcontainer", grid.container()).css("left", fixedContainer.width());
+					}
+					if ($(".igscroll-hnative-outer", grid.container()).length &&
+					grid.fixingDirection() === "right") {
+						$(".igscroll-hnative-outer", grid.container()).css("right", fixedContainer.width());
+					} else if ($(".igscroll-hcontainer", grid.container()).length &&
+					grid.fixingDirection() === "right") {
+						$(".igscroll-hcontainer", grid.container()).css("right", fixedContainer.width());
 					}
 				}
 			} else {
@@ -1982,7 +2019,8 @@
 					break;
 				default: //case "body":
 					fixedContainerId = this.grid.id() + "_fixedBodyContainer";
-					html = "<tbody>" + this._getRowsHtml($table.children("tbody"), type) + "</tbody>";
+					html = "<tbody class=\"" + this.grid.css.recordClass + "\">" +
+						this._getRowsHtml($table.children("tbody"), type) + "</tbody>";
 					break;
 			}
 			$fixedContainer = $("<div id=\"" + fixedContainerId +
@@ -2674,7 +2712,7 @@
 				$lastTr = $ufTRs.last();
 			if ($lastTr.length > 0 &&
 				(Math.abs($fixedTable.outerHeight() - $unfixedTable.outerHeight()) > 1 ||
-				Math.abs($lastTr.offset().top - $fTRs.last().offset().top) > 1)) {
+				Math.abs($lastTr.igOffset().top - $fTRs.last().igOffset().top) > 1)) {
 				this.syncRowsHeights($fTRs, $ufTRs);
 				fH = $fixedTable.height();
 				ufH = $unfixedTable.height();

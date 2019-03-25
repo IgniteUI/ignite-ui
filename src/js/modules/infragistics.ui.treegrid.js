@@ -364,8 +364,8 @@
 				eventArgument="args.fixedRow" argType="$" Gets the row element (as a jQuery wrapped object) in a fixed column that is about to be expanded. If there are no fixed columns then this property returns undefined.
 				eventArgument="args.dataLevel" argType="number" Gets the level in the hierarchy associated with the row.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igtreegridrowexpanding", function (evt, ui) {
+				//Bind after initializationate
+				$(document).on("igtreegridrowexpanding", ".selector", function (evt, ui) {
 					//return reference to igTreeGrid
 					ui.owner
 					//return row element that is expanded
@@ -391,8 +391,8 @@
 				eventArgument="args.dataLevel" argType="number" Gets the level in the hierarchy associated with the row.
 				eventArgument="args.dataRecord" argType="object" Gets the source data record.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igtreegridrowexpanded", function (evt, ui) {
+				//Bind after initializationate
+				$(document).on("igtreegridrowexpanded", ".selector", function (evt, ui) {
 					//return reference to igTreeGrid
 					ui.owner
 					//return row element that is expanded
@@ -417,8 +417,8 @@
 				eventArgument="args.fixedRow" argType="$" Gets the row element (as a jQuery wrapped object) in a fixed column that is about to be expanded. If there are no fixed columns then this property returns undefined.
 				eventArgument="args.dataLevel" argType="number" Gets the level in the hierarchy associated with the row.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igtreegridrowcollapsing", function (evt, ui) {
+				//Bind after initializationate
+				$(document).on("igtreegridrowcollapsing", ".selector", function (evt, ui) {
 					//return reference to igTreeGrid
 					ui.owner
 					//return row element that is expanded
@@ -444,8 +444,8 @@
 				eventArgument="args.dataLevel" argType="number" Gets the level in the hierarchy associated with the row.
 				eventArgument="args.dataRecord" argType="object" Gets the source data record.
 			```
-				//Delegate
-				$(document).delegate(".selector", "igtreegridrowcollapsed", function (evt, ui) {
+				//Bind after initializationate
+				$(document).on("igtreegridrowcollapsed", ".selector", function (evt, ui) {
 					//return reference to igTreeGrid
 					ui.owner
 					//return row element that is expanded
@@ -1360,7 +1360,7 @@
 							return;
 						}
 						dataIdx = $firstRow.attr("data-row-idx");
-						offsetTop = $row.offset().top;
+						offsetTop = $row.igOffset().top;
 						this._renderVirtualRecordsContinuous(parseInt(dataIdx, 10));
 						/* this._avgRowHeight = null; */
 						this._updateVirtualScrollContainer();
@@ -1370,7 +1370,7 @@
 							$curRow = $("#" + this.id() + " > tbody > tr[data-row-idx=" +
 								$row.attr("data-row-idx") + "]");
 							/* if you try to collapse some of the last rows diff will be not 0 */
-							diff = ($curRow.offset().top - offsetTop);
+							diff = ($curRow.igOffset().top - offsetTop);
 							if (Math.abs(diff) > 1) {
 								callAsync = true;
 								setTimeout(function () {

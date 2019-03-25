@@ -273,25 +273,26 @@
 			},
 
 			scrollTo: function (approximateStartIndex, approximatedEndIndex, factor1, factor2) {
-				var height = $('#' + this.scrollConainerId).children('div').height();
-				var dcHeight = $('#' + this.displayContainerId).height();
+				var height = $('#' + this.scrollConainerId).children('div').outerHeight();
+				var dcHeight = $('#' + this.displayContainerId).outerHeight();
 
 				var self = this;
 				$('#' + this.scrollConainerId).scroll(function () {
-					var scrollTop = $('#' + self.displayContainerId).scrollTop();
-					var firstVisibleTR = self._getFirstVisibleTR(self._getDisplayContainerVisibleArea());
-					var dataRowIdx = parseInt(firstVisibleTR.attr('data-row-idx'), 10);
-					// K.D. TODO: For some reason in headless this returns NaN
-					if (!isNaN(dataRowIdx)) {
-						ok(dataRowIdx >= approximateStartIndex && dataRowIdx <= approximatedEndIndex, 'approximated row to be visible first = ' + dataRowIdx);
-					}
-					ok((firstVisibleTR[0].offsetTop + firstVisibleTR.height()) <= (scrollTop + dcHeight), 'first row is entirely visible');
+					setTimeout(function () {
+						var scrollTop = $('#' + self.displayContainerId).scrollTop();
+						var firstVisibleTR = self._getFirstVisibleTR(self._getDisplayContainerVisibleArea());
+						var dataRowIdx = parseInt(firstVisibleTR.attr('data-row-idx'), 10);
+						// K.D. TODO: For some reason in headless this returns NaN
+						if (!isNaN(dataRowIdx)) {
+							ok(dataRowIdx >= approximateStartIndex && dataRowIdx <= approximatedEndIndex, 'approximated row to be visible first = ' + dataRowIdx);
+						}
+						ok((firstVisibleTR[0].offsetTop + firstVisibleTR.outerHeight()) <= (scrollTop + dcHeight), 'first row is entirely visible');
 
 					start();
+					},0);
 				});
-
 				stop();
-				$('#' + this.scrollConainerId).scrollTop((height * factor1) / factor2);
+				$('#' + this.scrollConainerId).scrollTop((height * factor1) / factor2);	
 			},
 
 			scrollToMiddle: function () {
@@ -971,7 +972,7 @@
 
 			function rowIsVisible(grid, row) {
 				var viewPort = grid.data("igGrid")._vdisplaycontainer();
-				return (viewPort.offset().top <= row.offset().top) && ((viewPort.offset().top + viewPort.height()) >= (row.offset().top + row.height()));
+				return (viewPort.igOffset().top <= row.igOffset().top) && ((viewPort.igOffset().top + viewPort.height()) >= (row.igOffset().top + row.height()));
 			}
 
 			//flat grid with 100% percent width and columns in pixels and fixed virtualization
@@ -1293,8 +1294,8 @@
 								//verify fixed and unfixed area are synced
 								var rowFixedAreaRows = $("#grid_colFixing_virt_fixedBodyContainer").find("tr");
 								var rowUnfixedArea = $("#grid_colFixing_virt_displayContainer").find("tr");
-								equal(rowFixedAreaRows.first().offset().top, rowUnfixedArea.first().offset().top, "Check if rows are alligned.");
-								equal(rowFixedAreaRows.last().offset().top, rowUnfixedArea.last().offset().top, "Check if rows are alligned.");
+								equal(rowFixedAreaRows.first().igOffset().top, rowUnfixedArea.first().igOffset().top, "Check if rows are alligned.");
+								equal(rowFixedAreaRows.last().igOffset().top, rowUnfixedArea.last().igOffset().top, "Check if rows are alligned.");
 							}, 400);
 						}, 200);
 					}, 300);

@@ -196,7 +196,7 @@
 			/* type="number" Specifies the expand column width
 			```
 			//Initialize
-			$(".selector").%%ParentWidgetName%%({
+			$(".selector").%%WidgetName%%({
 				expandColWidth: 50
 			});
 
@@ -1894,7 +1894,7 @@
 				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that's about to be expanded.
 				```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowexpanding", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%rowexpanding", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 					//pointer to the object that triggers the event, which in our case is igHierarchicalGrid
@@ -1916,7 +1916,7 @@
 				});
 
 				//Initialize
-				$(".selector").%%ParentWidgetName%%({
+				$(".selector").%%WidgetName%%({
 					rowExpanding : function(e, args) {...}
 				});
 				```
@@ -1928,7 +1928,7 @@
 				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that was expanded.
 				```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowexpanded", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%rowexpanded", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt
 					//pointer to the object that triggers the event, which in our case is igHierarchicalGrid
@@ -1950,7 +1950,7 @@
 				});
 
 				//Initialize
-				$(".selector").%%ParentWidgetName%%({
+				$(".selector").%%WidgetName%%({
 					rowExpanded : function(e, args) {...}
 				});
 				```
@@ -1962,7 +1962,7 @@
 				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that's about to be collapsed.
 				```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowcollapsing", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%rowcollapsing", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 					//pointer to the object that triggers the event, which in our case is igHierarchicalGrid
@@ -1984,7 +1984,7 @@
 				});
 
 				//Initialize
-				$(".selector").%%ParentWidgetName%%({
+				$(".selector").%%WidgetName%%({
 					rowCollapsing : function(e, args) {...}
 				});
 				```
@@ -1996,7 +1996,7 @@
 				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that was collapsed.
 				```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowcollapsed", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%rowcollapsed", ".selector", function (evt, ui) {
 				//return the triggered event
 				evt;
 
@@ -2019,7 +2019,7 @@
 				});
 
 				//Initialize
-				$(".selector").%%ParentWidgetName%%({
+				$(".selector").%%WidgetName%%({
 					rowCollapsed : function(e, args) {...}
 				});
 				```
@@ -2032,7 +2032,7 @@
 				eventArgument="args.id" argType="object" Gets the data ID of the row.
 				```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%childrenpopulating", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%childrenpopulating", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -2057,7 +2057,7 @@
 				});
 
 				//Initialize
-				$(".selector").%%ParentWidgetName%%({
+				$(".selector").%%WidgetName%%({
 					childrenPopulating : function(e, args) {...}
 				});
 				```
@@ -2070,7 +2070,7 @@
 				eventArgument="args.id" argType="object" Gets the data ID of the row.
 				```
 				//Bind after initialization
-				$(document).delegate(".selector","%%WidgetNameLowered%%childrenpopulated", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%childrenpopulated", ".selector", function (evt, ui) {
 
 					//return the triggered event
 					evt;
@@ -2096,7 +2096,7 @@
 				});
 
 				//Initialize
-				$(".selector").%%ParentWidgetName%%({
+				$(".selector").%%WidgetName%%({
 					childrenPopulated : function(e, args) {...}
 				});
 				```
@@ -2108,7 +2108,7 @@
 				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that's about to be populated.
 				eventArgument="args.childgrid" argType="object" Gets reference to the child grid.
 				```
-				$(document).delegate(".selector", "%%WidgetNameLowered%%childgridrendered", function (evt, ui) {
+				$(document).on("igchildgridrendered", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -2130,7 +2130,7 @@
 				eventArgument="evt" argType="event" jQuery event object.
 				```
 				 //Bind after initialization
-				$(document).delegate(".selector", "igchildgridcreating", function (evt, ui) {
+				$(document).on("igchildgridcreating", ".selector", function (evt, ui) {
 					//the triggered event
 					evt;
 					//reference to the DOM object on which the event is attached to (the one returned from the $(".selector"))
@@ -2163,7 +2163,7 @@
 				eventArgument="evt" argType="event" jQuery event object.
 			```
 			//Bind after initialization
-			$(document).delegate(".selector", "igchildgridcreated", function (evt, ui) {
+			$(document).on("igchildgridcreated", ".selector", function (evt, ui) {
 
 				//the triggered event
 				evt;
@@ -2184,8 +2184,8 @@
 			childGridCreated: "igchildgridcreated",
 			/* @Inherited@ Event fired when a cell is clicked.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%cellclick", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%cellclick", ".selector", function (evt, ui) {
 					//return cell html element in the DOM
 					ui.cellElement;
 					//return row index
@@ -2216,7 +2216,7 @@
 			cellClick: "cellClick",
 			/* @Inherited@ Event fired when a cell is right clicked.
 			```
-				$(document).delegate(".selector", "%%WidgetNameLowered%%cellrightclick", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%cellrightclick", ".selector", function (evt, ui) {
 				//return cell html element in the DOM
 				ui.cellElement;
 				//return row index
@@ -2248,8 +2248,8 @@
 			cellRightClick: "cellRightClick",
 			/* @Inherited@ cancel="true" Event fired before data binding takes place.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%databinding", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%databinding", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -2267,8 +2267,8 @@
 			dataBinding: "dataBinding",
 			/* @Inherited@ Event fired after data binding is complete.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%databound", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%databound", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -2291,8 +2291,8 @@
 
 			Return false in order to cancel grid rendering.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rendering", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%rendering", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -2327,8 +2327,8 @@
 			/* @Inherited@ cancel="true" Event fired before the TBODY holding the data records starts its rendering.
 			Return false in order to cancel data records rendering.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%datarendering", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%datarendering", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 					//return grid's table body DOM element
@@ -2346,8 +2346,8 @@
 			dataRendering: "dataRendering",
 			/* @Inherited@ Event fired after all of the data records in the grid table body have been rendered.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%datarendered", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%datarendered", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -2480,8 +2480,8 @@
 			/* @Inherited@ Event fired before actual data rows (TRs) are rendered.
 			Return false in order to cancel rows rendering.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowsrendering", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%rowsrendering", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 					//return grid's table body
@@ -2500,8 +2500,8 @@
 			rowsRendering: "rowsRendering",
 			/* @Inherited@ Event fired after data rows are rendered.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowsrendered", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%rowsrendered", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 					//return grid's table body DOM element
@@ -2520,8 +2520,8 @@
 			rowsRendered: "rowsRendered",
 			/* @Inherited@ Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%schemagenerated", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%schemagenerated", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 					//return data source schema
@@ -2543,8 +2543,8 @@
 			schemaGenerated: "schemaGenerated",
 			/* @Inherited@ Event fired after the columns colection has been modified(e.g. a column is hidden)
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%columnscollectionmodified", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%columnscollectionmodified", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -2562,8 +2562,8 @@
 				@Inherited@ event fired if there is an error in the request, when the grid is doing a remote operation,
 				such as data binding, paging, sorting, etc.
 				```
-					//Delegate
-					$(document).delegate(".selector", '%%WidgetNameLowered%%requesterror', function (evt, ui) {
+					//Bind after initialization
+					$(document).on("%%WidgetNameLowered%%requesterror", ".selector", function (evt, ui) {
 						//return reference to %%WidgetName%%
 						ui.owner
 						//return error message coming from the server
@@ -2584,8 +2584,8 @@
 			/*
 				@Inherited@ fired when the grid is created and the initial structure is rendered (this doesn't necessarily imply the data will be there if the data source is remote)
 			```
-				//Delegate before the %%WidgetName%% initialization code
-				$(document).delegate(".selector", "igcontrolcreated", function (evt, ui) {
+				//Bind before the %%WidgetName%% initialization code
+				$(document).on("igcontrolcreated", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});
@@ -2597,8 +2597,8 @@
 			/*
 				@Inherited@ fired when the grid is destroyed
 			```
-				//Delegate
-				$(document).delegate(".selector", "igcontroldestroyed", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igcontroldestroyed", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%%
 					ui.owner;
 				});

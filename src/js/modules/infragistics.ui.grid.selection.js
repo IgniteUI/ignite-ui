@@ -262,8 +262,8 @@
 			eventArgument="ui.startIndex" argType="number" Gets the start index for a range row selection.
 			eventArgument="ui.endIndex" argType="number" Gets the end index for a range row selection.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowselectionchanging", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%rowselectionchanging", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%% object
 					ui.owner;
 					//return reference to %%ParentWidgetName%% object
@@ -301,8 +301,8 @@
 			eventArgument="ui.row.id" argType="number" Gets the row id if primary key is defined or persistence is enabled.
 			eventArgument="ui.selectedRows" argType="array" Gets reference to rows object array.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowselectionchanged", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%rowselectionchanged", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%% object
 					ui.owner;
 					//return reference to %%ParentWidgetName%% object
@@ -348,8 +348,8 @@
 			eventArgument="ui.lastColumnIndex" argType="number" Gets the column index for the last cell in a range selection.
 			eventArgument="ui.lastRowIndex" argType="number" Gets the row index for the last cell in a range selection.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%cellselectionchanging", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%cellselectionchanging", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%% object
 					ui.owner;
 					//return reference to cell object
@@ -384,8 +384,8 @@
 			eventArgument="ui.cell.rowIndex" argType="number" Gets the row index.
 			eventArgument="ui.selectedCells" argType="array" Gets reference to selected cells object array.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%cellselectionchanged", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%cellselectionchanged", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%% object
 					ui.owner;
 					//return reference to cell object
@@ -420,8 +420,8 @@
 			eventArgument="ui.cell.row" argType="$" Gets reference to row DOM element.
 			eventArgument="ui.cell.rowIndex" argType="number" Gets the row index.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%activecellchanging", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%activecellchanging", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%% object
 					ui.owner;
 					//return reference to cell object
@@ -453,8 +453,8 @@
 			eventArgument="ui.cell.row" argType="$" Gets reference to row DOM element.
 			eventArgument="ui.cell.rowIndex" argType="number" Gets the row index.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%activecellchanged", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%activecellchanged", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%% object
 					ui.owner;
 					//return reference to cell object
@@ -484,8 +484,8 @@
 			eventArgument="ui.row.index" argType="number" Gets the active row index.
 			eventArgument="ui.row.id" argType="object" Gets the active row id if primary key is defined or persistence is enabled.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%activerowchanging", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%activerowchanging", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%% object
 					ui.owner;
 					//return reference to row object
@@ -514,8 +514,8 @@
 			eventArgument="ui.row.index" argType="number" Gets the active row index.
 			eventArgument="ui.row.id" argType="object" Gets the active row id if primary key is defined or persistence is enabled.
 			```
-				//Delegate
-				$(document).delegate(".selector", "%%WidgetNameLowered%%activerowchanged", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%activerowchanged", ".selector", function (evt, ui) {
 					//return reference to %%WidgetName%% object
 					ui.owner;
 					//return reference to row object
@@ -2228,8 +2228,8 @@
 		},
 		_setScrollTop: function (nextActiveElement, parent, child, direction, index) {
 			var childh, isDown, isUp, v, c,
-				parentOffset = parent.offset(),
-				childOffset = child.offset();
+				parentOffset = parent.igOffset(),
+				childOffset = child.igOffset();
 			if (!child || child.length === 0) {
 				return;
 			}
@@ -2277,7 +2277,7 @@
 			}
 		},
 		_setScrollLeft: function (parent, child, direction, index) {
-			var parentOffset = parent.offset(), sc, childOffset = child.offset(), fullLeft;
+			var parentOffset = parent.igOffset(), sc, childOffset = child.igOffset(), fullLeft;
 			if (!child || !child.length || !parent.length) {
 				return;
 			}

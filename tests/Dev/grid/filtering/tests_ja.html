@@ -116,7 +116,7 @@
 				stop();
 				setTimeout(function () {
 					var filterEditorProvider = $($("span[data-filter-editor='true']")[3]).data("provider");
-					equal(filterEditorProvider.getValue(), true,
+					equal(filterEditorProvider.getValue(), "True",
 						"The value of the filtering editor for bool column should be 'true'");
 					
 					start();

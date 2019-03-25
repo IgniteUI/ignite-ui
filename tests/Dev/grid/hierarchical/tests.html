@@ -1700,7 +1700,7 @@
 				}, 200);
 			});
 
-			//bug 229335
+			//bug 229335, bug 258192
 			test("Test if hiding modal dialog via Feature chooser works as expected in hierarchical grid.", function () {
 				$("<table id='hGrid_229335'></table>").appendTo(document.body).igHierarchicalGrid({
 					autoGenerateLayouts: true,
@@ -1762,6 +1762,14 @@
 						items.each(function (ind) {
 							equal($(this).find(".ui-iggrid-dialog-text").text(), cols[ind].headerText, "Rendered elements should correspond to the columns.");
 						});
+						items.eq(0).click();
+						items.eq(1).click();
+						
+						equal($("#hGrid_229335_1_CustomerAddresses_child_hiding_modalDialog_caption_button_container>button").length, 1,
+							"There should be only on reset button rendered");
+						$("#hGrid_229335_1_CustomerAddresses_child_hiding_modalDialog_reset_button").click();
+						equal($("#hGrid_229335_1_CustomerAddresses_child_hiding_modalDialog_caption_button_container>button").length, 0, 
+							"After clicked the reset button should disappear");
 					}, 200);
 				}, 400);
 			});
@@ -1912,7 +1920,7 @@
 				$("#" + id).igGridPaging("pageSize", 5);
 				$container = $('#' + id + '_container');
 				ok($container.find(".ui-dialog").length < 4 &&
-					$container.find(".ui-iggrid-filterdd").length === 1, "Test count of rendered filtering drop down containers");
+					$container.find(".ui-iggrid-filterdd").length === 2, "Test count of rendered filtering drop down containers");
 			});
 
 			//test for bug #230440

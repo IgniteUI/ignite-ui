@@ -157,16 +157,16 @@
 					firstCell.outerWidth(),
 					"First column header and cell are equally big");
 
-				equal(firstCell.position().left,
-					firstHeader.position().left,
+				equal(firstCell.igPosition().left,
+					firstHeader.igPosition().left,
 					"First column header and cell are equally big");
 
 				equal(lastHeader.outerWidth(),
 					lastCell.outerWidth(),
 					"Last column header and cell are equally big");
 
-				equal(lastCell.position().left,
-					lastHeader.position().left,
+				equal(lastCell.igPosition().left,
+					lastHeader.igPosition().left,
 					"Last column header and cell are equally big");
 
 				equal(firstHeader.attr("role"), "columnheader",
@@ -252,8 +252,8 @@
 					expandCell.outerWidth(),
 					"Expand column header and cell are equally big");
 
-				equal(expandCellHeader.position().left,
-					expandCell.position().left,
+				equal(expandCellHeader.igPosition().left,
+					expandCell.igPosition().left,
 					"Expand column header and cell are equally big");
 			});
 
@@ -280,8 +280,8 @@
 
 				//verify are row heights syncronized
 				treegrid.find("tbody tr").each(function (index, element) {
-					equal($(element).position().top,
-						$("#treegrid_fixed tbody tr:eq(" + index + ")").position().top,
+					equal($(element).igPosition().top,
+						$("#treegrid_fixed tbody tr:eq(" + index + ")").igPosition().top,
 						"The top position of the fixed and unfixed part is syncronized");
 					equal($(element).outerHeight(),
 						$("#treegrid_fixed tbody tr:eq(" + index + ")").outerHeight(),
@@ -348,8 +348,8 @@
 
 				//verify are row heights syncronized
 				treegrid.find("tbody tr").each(function (index, element) {
-					equal($(element).position().top,
-						$("#treegrid_fixed tbody tr:eq(" + index + ")").position().top,
+					equal($(element).igPosition().top,
+						$("#treegrid_fixed tbody tr:eq(" + index + ")").igPosition().top,
 						"The top position of the fixed and unfixed part is syncronized");
 					equal($(element).outerHeight(),
 						$("#treegrid_fixed tbody tr:eq(" + index + ")").outerHeight(),
@@ -400,8 +400,8 @@
 						ok($("#treegrid_fixed tbody tr[data-id='0'] span.ui-igtreegrid-expansion-indicator").hasClass("ui-icon-minus"), "First row is collapsed");
 						//verify are row heights syncronized
 						treegrid.find("tbody tr").each(function (index, element) {
-							equal($(element).position().top,
-								$("#treegrid_fixed tbody tr:eq(" + index + ")").position().top,
+							equal($(element).igPosition().top,
+								$("#treegrid_fixed tbody tr:eq(" + index + ")").igPosition().top,
 								"The top position of the fixed and unfixed part is syncronized");
 							equal($(element).outerHeight(),
 								$("#treegrid_fixed tbody tr:eq(" + index + ")").outerHeight(),
@@ -810,8 +810,8 @@
 
 				//verify are row heights syncronized
 				treegrid.find("tbody tr").each(function (index, element) {
-					equal($(element).position().top,
-						$("#treegrid_fixed tbody tr:eq(" + index + ")").position().top,
+					equal($(element).igPosition().top,
+						$("#treegrid_fixed tbody tr:eq(" + index + ")").igPosition().top,
 						"The top position of the fixed and unfixed part is syncronized");
 					equal($(element).outerHeight(),
 						$("#treegrid_fixed tbody tr:eq(" + index + ")").outerHeight(),

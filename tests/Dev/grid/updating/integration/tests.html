@@ -669,7 +669,7 @@
 
 		function rowIsVisible(grid, row) {
 			var viewPort = grid.data("igGrid")._vdisplaycontainer();
-			return (viewPort.offset().top <= row.offset().top) && ((viewPort.offset().top + viewPort.height()) >= (row.offset().top + row.height()));
+			return (viewPort.igOffset().top <= row.igOffset().top) && ((viewPort.igOffset().top + viewPort.height()) >= (row.igOffset().top + row.height()));
 		}
 
 		module("Updating and Summaries Integration Tests", {

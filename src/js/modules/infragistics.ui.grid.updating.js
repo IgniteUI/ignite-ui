@@ -1465,7 +1465,7 @@
 			eventArgument="ui.rowAdding" argType="bool" Checks if the edit mode is for adding a new row.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%editrowstarting", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%editrowstarting", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1499,7 +1499,7 @@
 			eventArgument="ui.rowAdding" argType="bool" Checks if the edit mode is for adding a new row.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%editrowstarted", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%editrowstarted", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1537,7 +1537,7 @@
 			eventArgument="ui.oldValues" argType="object" Gets the old value for the column with the specified key.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%editrowending", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%editrowending", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1583,7 +1583,7 @@
 			eventArgument="ui.oldValues" argType="object" Gets the old value for the column with the specified key.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%editrowended", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%editrowended", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1631,7 +1631,7 @@
 			eventArgument="ui.rowAdding" argType="bool" Checks if the edit mode is for adding a new row.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%editcellstarting", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%editcellstarting", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1680,7 +1680,8 @@
 			eventArgument="ui.value" argType="object" Gets or set the value of the editor.
 			eventArgument="ui.rowAdding" argType="bool" Checks if the edit mode is for adding a new row.
 			```
-				$(document).delegate(".selector", "%%WidgetNameLowered%%editcellstarted", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("%%WidgetNameLowered%%editcellstarted", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1733,7 +1734,7 @@
 			eventArgument="ui.rowAdding" argType="bool" Check if the edit mode is for adding a new row.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%editcellending", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%editcellending", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1791,7 +1792,7 @@
 			eventArgument="ui.rowAdding" argType="bool" Check if the edit mode is for adding a new row.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%editcellended", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%editcellended", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1841,7 +1842,7 @@
 			eventArgument="ui.oldValues" argType="object" Gets the default value (before editing) for the column with the specified key.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowadding", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%rowadding", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1875,7 +1876,7 @@
 			eventArgument="ui.oldValues" argType="object" Gets the default value (before editing) for the column with the specified key.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowadded", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%rowadded", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1910,7 +1911,7 @@
 			eventArgument="ui.rowID" argType="object" Gets the row's PK value.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowdeleting", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%rowdeleting", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1944,7 +1945,7 @@
 			eventArgument="ui.rowID" argType="object" Gets the row's PK value.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowdeleted", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%rowdeleted", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -1977,7 +1978,7 @@
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%datadirty", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%datadirty", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -2005,7 +2006,7 @@
 			eventArgument="ui.value" argType="object" Gets the auto-generated primary key (the number of records in the data source + 1) or set a custom unique primary key for the new row.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%generateprimarykeyvalue", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%generateprimarykeyvalue", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -2035,7 +2036,7 @@
 			eventArgument="ui.dialogElement" argType="object" Gets a reference to row edit dialog DOM element.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%roweditdialogbeforeopen", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%roweditdialogbeforeopen", ".selector", function (evt, ui) {
 					// get reference to %%WidgetName%% widget
 					ui.owner;
 
@@ -2063,7 +2064,7 @@
 			eventArgument="ui.dialogElement" argType="object" Gets a reference to row edit dialog DOM element.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%roweditdialogafteropen", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%roweditdialogafteropen", ".selector", function (evt, ui) {
 					// get reference to %%WidgetName%% widget
 					ui.owner;
 
@@ -2091,7 +2092,7 @@
 			eventArgument="ui.dialogElement" argType="object" Gets a reference to row edit dialog DOM element.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%roweditdialogbeforeclose", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%roweditdialogbeforeclose", ".selector", function (evt, ui) {
 					// get reference to %%WidgetName%% widget
 					ui.owner;
 
@@ -2119,7 +2120,7 @@
 			eventArgument="ui.dialogElement" argType="object" Gets a reference to row edit dialog DOM element.
 			```
 				//Bind after initialization
-					$(document).delegate(".selector", "%%WidgetNameLowered%%roweditdialogafterclose", function (evt, ui) {
+					$(document).on("%%WidgetNameLowered%%roweditdialogafterclose", ".selector", function (evt, ui) {
 					// get reference to %%WidgetName%% widget
 					ui.owner;
 
@@ -2147,7 +2148,7 @@
 			eventArgument="ui.dialogElement" argType="object" Gets a reference to row edit dialog DOM element.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%roweditdialogcontentsrendered", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%roweditdialogcontentsrendered", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -4591,16 +4592,16 @@
 			} else {
 				contHeight = container.outerHeight();
 				scHeight = sc.outerHeight();
-				rowPos = row.last().position();
+				rowPos = row.last().igPosition();
 				top = rowPos.top + row.outerHeight();
 				if (top + contHeight > scHeight) {
-					top = row.first().position().top - contHeight;
+					top = row.first().igPosition().top - contHeight;
 				}
 				if (!hasHeight) {
 					v = go.virtualization || go.rowVirtualization || go.columnVirtualization;
 					scrContainer = v ? this.grid._vdisplaycontainer() : this.grid.scrollContainer();
 					if (scrContainer.length) {
-						top += scrContainer.position().top;
+						top += scrContainer.igPosition().top;
 					}
 				}
 				top += sc.scrollTop();
@@ -4663,13 +4664,13 @@
 					v = go.virtualization || go.rowVirtualization || go.columnVirtualization;
 					scrContainer = v ? this.grid._vdisplaycontainer() : this.grid.scrollContainer();
 					if (scrContainer.length) {
-						offset = scrContainer.position().top;
+						offset = scrContainer.igPosition().top;
 					}
 				}
-				totalHeight = rowGrp.last().position().top + rowGrp.last().outerHeight() -
-					rowGrp.first().position().top;
+				totalHeight = rowGrp.last().igPosition().top + rowGrp.last().outerHeight() -
+					rowGrp.first().igPosition().top;
 				left = sc.outerWidth() - db.outerWidth() - sbw + sc.scrollLeft() - 5 /* indentation from right edge */;
-				top = rowGrp.first().position().top + totalHeight / 2 - db.outerHeight() / 2 +
+				top = rowGrp.first().igPosition().top + totalHeight / 2 - db.outerHeight() / 2 +
 					sc.scrollTop() + offset;
 				db.css({
 					top: top,
@@ -5384,12 +5385,12 @@
 				cellPosition, ct, cl, paddingRight;
 			if (scrollContainer.length && scrollContainer.has(cell).length) {
 				/* we might need to adjust the scroll to make the whole cell visible */
-				cellPosition = cell.position();
+				cellPosition = cell.igPosition();
 				paddingRight = this.grid.element
 					.find("tbody > tr:first > :last-child").attr("data-vscr-padding-icrement");
 				paddingRight = paddingRight && !cell.is(":last-child") ? parseInt(paddingRight, 10) : 0;
 				ct = cellPosition.top + scrollContainer.scrollTop();
-				cl = cell.offset().left - cell.offsetParent().offset().left + scrollContainer.scrollLeft();
+				cl = cell.igOffset().left - cell.offsetParent().igOffset().left + scrollContainer.scrollLeft();
 				if (cellPosition.left < 0) {
 					/* cell is left of the view */
 					scrollContainer.scrollLeft(cl);
@@ -5420,7 +5421,7 @@
 				scrollVDir, nextActiveElement.closest("tr").index() + (this.grid._startRowIndex || 0));
 		},
 		_setScrollTop: function (parent, child, direction, index) {
-			var parentOffset = parent.offset(), childOffset = child.offset(), childh, isDown, isUp, v, c;
+			var parentOffset = parent.igOffset(), childOffset = child.igOffset(), childh, isDown, isUp, v, c;
 			if (!child || child.length === 0) {
 				return;
 			}

@@ -314,30 +314,30 @@
 				ok(db1.is(":visible"), "After mouseover the delete button shows");
 				// position
 				rowGrp1 = $("#grid1").igGrid("rowById", 1);
-				y = rowGrp1.first().position().top +
-					((rowGrp1.last().position().top + rowGrp1.last().outerHeight() - rowGrp1.first().position().top) / 2) -
+				y = rowGrp1.first().igPosition().top +
+					((rowGrp1.last().igPosition().top + rowGrp1.last().outerHeight() - rowGrp1.first().igPosition().top) / 2) -
 					db1.outerHeight() / 2;
-				ok(Math.abs(db1.position().top - y) < 2, "The delete button is positioned correctly");
+				ok(Math.abs(db1.igPosition().top - y) < 2, "The delete button is positioned correctly");
 				// grid2
 				c2.mouseenter();
 				// visibility
 				ok(db2.is(":visible"), "After mouseover the delete button shows");
 				// position
 				rowGrp2 = $("#grid2").igGrid("rowById", 2);
-				y = rowGrp2.first().position().top +
-					((rowGrp2.last().position().top + rowGrp2.last().outerHeight() - rowGrp2.first().position().top) / 2) -
+				y = rowGrp2.first().igPosition().top +
+					((rowGrp2.last().igPosition().top + rowGrp2.last().outerHeight() - rowGrp2.first().igPosition().top) / 2) -
 					db2.outerHeight() / 2;
-				ok(Math.abs(db2.position().top - y) < 2, "The delete button is positioned correctly");
+				ok(Math.abs(db2.igPosition().top - y) < 2, "The delete button is positioned correctly");
 				// grid3
 				c3.mouseenter();
 				// visibility
 				ok(db3.is(":visible"), "After mouseover the delete button shows");
 				// position
 				rowGrp3 = $("#grid3").igGrid("rowById", 3);
-				y = rowGrp3.first().position().top +
-					((rowGrp3.last().position().top + rowGrp3.last().outerHeight() - rowGrp3.first().position().top) / 2) -
+				y = rowGrp3.first().igPosition().top +
+					((rowGrp3.last().igPosition().top + rowGrp3.last().outerHeight() - rowGrp3.first().igPosition().top) / 2) -
 					db3.outerHeight() / 2;
-				ok(Math.abs(db3.position().top - y) < 2, "The delete button is positioned correctly");
+				ok(Math.abs(db3.igPosition().top - y) < 2, "The delete button is positioned correctly");
 			});
 
 			// Test 4.1: Updating mode 'dialog' add row

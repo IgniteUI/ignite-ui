@@ -540,8 +540,8 @@
 		events: {
 			/* cancel="false" Fired after the data selector is rendered. Changing the data source instance will re-render the data selector.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectordataselectorrendered", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectordataselectorrendered", ".selector", function (evt, ui) {
 				//return reference to igPivotDataSelector
 				ui.owner;
 				});
@@ -557,8 +557,8 @@
 			dataSelectorRendered: null,
 			/* cancel="false" Fired after the data source has initialized.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectordatasourceinitialized", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectordatasourceinitialized", ".selector", function (evt, ui) {
 				//return reference to the data source
 				ui.dataSource;
 				//return a bool idicating whether an error has occured during initialization
@@ -583,8 +583,8 @@
 			dataSourceInitialized: null,
 			/* cancel="false" Fired after the data source has updated.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectordatasourceupdated", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectordatasourceupdated", ".selector", function (evt, ui) {
 				//return reference to the data source
 				ui.dataSource;
 				//return a bool idicating whether an error has occured during initialization
@@ -609,8 +609,8 @@
 			dataSourceUpdated: null,
 			/* cancel="false" Fired when the defer update checkbox changes.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectordeferupdatechanged", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectordeferupdatechanged", ".selector", function (evt, ui) {
 				//return the value of the deferUpdate option
 				ui.deferUpdate;
 				//return reference to igPivotDataSelector
@@ -629,8 +629,8 @@
 			deferUpdateChanged: null,
 			/* cancel="true" Fired on drag start. Return false to cancel the drag.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectordragstart", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectordragstart", ".selector", function (evt, ui) {
 				//return a reference to the data
 				ui.metadata;
 				//return a reference to the helper
@@ -657,8 +657,8 @@
 			dragStart: null,
 			/* cancel="true" Fired on drag. Return false to cancel the dragging.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectordrag", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectordrag", ".selector", function (evt, ui) {
 				//return a reference to the helper
 				ui.helper;
 				//return a reference to the offset
@@ -684,8 +684,8 @@
 			drag: null,
 			/* cancel="false" Fired on drag stop.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectordragstop", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectordragstop", ".selector", function (evt, ui) {
 				//return a reference to the helper
 				ui.helper;
 				//return a reference to the offset
@@ -710,8 +710,8 @@
 			dragStop: null,
 			/* cancel="true" Fired before a metadata item drop. Return false to cancel the drop.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectormetadatadropping", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectormetadatadropping", ".selector", function (evt, ui) {
 				//return a reference to the dragged element
 				ui.draggedElement;
 				//return a reference to the drop target
@@ -745,8 +745,8 @@
 			metadataDropping: null,
 			/* cancel="false" Fired after a metadata item drop.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectormetadatadropped", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectormetadatadropped", ".selector", function (evt, ui) {
 				//return a reference to the dragged element
 				ui.draggedElement;
 				//return a reference to the drop target
@@ -780,8 +780,8 @@
 			metadataDropped: null,
 			/* cancel="true" Fired before a metadata item is removed when the user clicks the close icon. Return false to cancel the removing.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectormetadataremoving", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectormetadataremoving", ".selector", function (evt, ui) {
 				//return a reference to the drop target
 				ui.targetElement;
 				//return a reference to the data
@@ -800,8 +800,8 @@
 			metadataRemoving: null,
 			/* cancel="false" Fired after a metadata item is removed when the user clicks the close icon.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectormetadataremoved", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectormetadataremoved", ".selector", function (evt, ui) {
 				//return a reference to the data
 				ui.metadata;
 				});
@@ -817,8 +817,8 @@
 			metadataRemoved: null,
 			/* cancel="true" Fired before the filter members drop down opens. Return false to cancel the opening.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectorfilterdropdownopening", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectorfilterdropdownopening", ".selector", function (evt, ui) {
 				//return a reference to the hierarchy
 				ui.hierarchy;
 				});
@@ -834,8 +834,8 @@
 			filterDropDownOpening: null,
 			/* cancel="false" Fired after the filter members drop down opens.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectorfilterdropdownopened", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectorfilterdropdownopened", ".selector", function (evt, ui) {
 				//return a reference to the drop down
 				ui.dropDownElement;
 				//return a reference to the hierarchy
@@ -854,8 +854,8 @@
 			filterDropDownOpened: null,
 			/* cancel="false" Fired after the filter members are loaded.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectorfiltermembersloaded", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectorfiltermembersloaded", ".selector", function (evt, ui) {
 				//return the collection with the root filter members
 				ui.parent;
 				//return the collection with the newly loaded filter members
@@ -875,8 +875,8 @@
 			filterMembersLoaded: null,
 			/* cancel="true" Fired after the OK button in the filter members drop down is clicked. Return false to cancel the applying of the filters.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectorfilterdropdownok", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectorfilterdropdownok", ".selector", function (evt, ui) {
 				//return a reference to the drop down
 				ui.dropDownElement;
 				//return the collection with the selected filter members. If all filter members are selected, the collection will be empty.
@@ -897,8 +897,8 @@
 			filterDropDownOk: null,
 			/* cancel="true" Fired before the filter members drop down closes. Return false to cancel the closing.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectorfilterdropdownclosing", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectorfilterdropdownclosing", ".selector", function (evt, ui) {
 				//return a reference to the drop down
 				ui.dropDownElement;
 				//return a reference to the hierarchy
@@ -917,8 +917,8 @@
 			filterDropDownClosing: null,
 			/* cancel="false" Fired after the filter members drop down closes.
 				```
-				//Delegate
-				$(document).delegate(".selector", "igpivotdataselectorfilterdropdownclosed", function (evt, ui) {
+				//Bind after initialization
+				$(document).on("igpivotdataselectorfilterdropdownclosed", ".selector", function (evt, ui) {
 				//return a reference to the hierarchy
 				ui.hierarchy;
 				});
@@ -1665,7 +1665,7 @@
 		},
 		_shouldAppendToTarget: function (target, dragged) {
 			/*  Calculate the top of the dragged element and the drop target.*/
-			return target.offset().top + target.height() / 2 <
+			return target.igOffset().top + target.height() / 2 <
 					dragged.offset.top + this._const.dragCursorAt.top;
 		},
 		update: function () {

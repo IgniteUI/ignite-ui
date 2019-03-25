@@ -153,7 +153,8 @@
 		featureChooserNotReferenced: "Липсва референция към FeatureChooser. Реферирайте infragistics.ui.grid.featurechooser.js във Вашия проект, използвайте зареждаща служебна програма (loader) или един от комбинираните скриптови файлове.",
 		conditionListLengthCannotBeZero: "Масивът conditionList в columnSettings е празен. Трябва да бъде подаден подходящ масив за conditionList.",
 		conditionNotValidForColumnType: "Условието '{0}' не е подходящо за конкретната конфигурация. Трябва да бъде заменено с условие подходящо за колона тип {1}.",
-		defaultConditionContainsInvalidCondition: "defaultExpression за колона '{0}' съдържа условие, което не е позволено. Трябва да бъде заменено с условие подходящо за колона тип {0}."
+		defaultConditionContainsInvalidCondition: "defaultExpression за колона '{0}' съдържа условие, което не е позволено. Трябва да бъде заменено с условие подходящо за колона тип {0}.",
+		initialConditionIsNotInTheConditionsListArrayOrIsNotInTheDefaultConditions: "The initial condition set in the columnSettings for column '{0}' is not from the default(or custom conditions) or is not avaliable in the conditionList array set in columnSettins.Please apply a valid condition."
 	};
 
 	$.ig.GridGroupBy = $.ig.GridGroupBy || {};

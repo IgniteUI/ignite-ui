@@ -378,7 +378,7 @@
 			eventArgument="ui.grid" argType="object" Gets a reference to the grid the RowSelectors are initialized for.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%rowselectorclicked", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%rowselectorclicked", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -423,7 +423,7 @@
 			eventArgument="ui.isHeader" argType="bool" Checks if the header check box is the one being clicked. In this case no row related args are passed.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%checkboxstatechanging", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%checkboxstatechanging", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -477,7 +477,7 @@
 			eventArgument="ui.isHeader" argType="bool" Checks if the header check box is the one being clicked. In this case no row related args are passed.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "%%WidgetNameLowered%%checkboxstatechanged", function (evt, ui) {
+				$(document).on("%%WidgetNameLowered%%checkboxstatechanged", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
@@ -659,7 +659,7 @@
 		},
 		_recordsRendering: function (event, ui) {
 			var i, vs, ds = this.grid.dataSource,
-				data = ds._filteredData || ds.data(), gbData = ds._gbData;
+				data = ds._filteredData || ds.data(), gbIsApplied = ds.isGroupByApplied(), gbData = ds._gbData;
 			if (this.grid.id() !== ui.owner.id()) {
 				return;
 			}
@@ -668,7 +668,7 @@
 			vs = ui.vrtWnd.start && ui.vrtWnd.end ? ui.vrtWnd.start : 0;
 			/* add paging */
 			vs += this.grid.dataSource.pageIndex() * this.grid.dataSource.pageSize();
-			if (gbData && gbData.length && ds.settings.groupby.pagingMode === "allRecords") {
+			if (gbIsApplied && gbData && gbData.length && ds.settings.groupby.pagingMode === "allRecords") {
 				// there is a groupby data view we need to take into account when numbering
 				for (; vs < gbData.length; vs++) {
 					if (!gbData[ vs ].__gbRecord) {
@@ -734,6 +734,7 @@
 				table = document.getElementById(id); // get table for which it should be rendered data-skip column
 			}
 			rs._rsRenderColgroupHelper(table);
+			rs.grid._adjustLastColumnWidth(true);
 		},
 		_rsRenderColgroupHelper: function (table) {
 			var cgrp;
@@ -925,16 +926,6 @@
 			}
 			upd = this.grid.element.data("igGridUpdating");
 			sel = this._getSelectionInstance();
-			if (sel && sel._suspend) {
-				if (upd) {
-					if (upd.findInvalid()) {
-						return;
-					}
-					upd._endEdit(null, true);
-				} else {
-					return;
-				}
-			}
 			offset = this._v ? this.grid._startRowIndex : 0;
 			row = checkbox.parent().parent();
 			if (this.grid.hasFixedColumns() && sel) {
@@ -956,6 +947,16 @@
 				this.grid._selection.select(rowId, true, { element: row, checkbox: checkbox });
 			} else {
 				this.grid._selection.deselect(rowId, { element: row, checkbox: checkbox });
+			}
+			if (sel && sel._suspend) {
+				if (upd) {
+					if (upd.findInvalid()) {
+						return;
+					}
+					upd._endEdit(null, true);
+				} else {
+					return;
+				}
 			}
 		},
 		_handleHeaderCheck: function (checkbox) {
@@ -1042,8 +1043,8 @@
 					/* parent of hTable is direct child to the container
 					use first thead height for cases of MCH or fixedHeaders: false */
 					"top": (this.grid.options.height || this.grid.options.width ?
-							hTable.parent().position().top :
-							hTable.position().top) +
+							hTable.parent().igPosition().top :
+							hTable.igPosition().top) +
 						hTable.find("thead:first").outerHeight()
 				});
 				overlay.children("div:first").css("padding-left", this.options.rowSelectorColumnWidth);

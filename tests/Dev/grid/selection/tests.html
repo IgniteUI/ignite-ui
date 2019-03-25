@@ -1511,12 +1511,12 @@
 				});
 				//scroll left
 				$("#vg_selection_horizontalScrollContainer").scrollLeft(10000);
-				var headerColPosition = $("#vg_selection_ProductID").position().left;
+				var headerColPosition = $("#vg_selection_ProductID").igPosition().left;
 				//click on a cell
 				var cell = $("#vg_selection").igGrid("cellAt", 5, 0);
 				clickElement(cell);
 				//check headers position
-				ok($("#vg_selection_ProductID").position().left === headerColPosition, "The first header postion should not change");
+				ok($("#vg_selection_ProductID").igPosition().left === headerColPosition, "The first header postion should not change");
 			});
 
 			// bug 185760
@@ -1655,7 +1655,7 @@
 				$("#mcs").igGridSelection("selectCell", 0, 0);
 				var cell = $("#mcs").igGrid("cellAt", 5, 998);
 				emulateKeyDown('left', false, false, $("#mcs").igGrid("cellAt", 0, 0));
-				equal($("#mcs_hscroller").scrollLeft(), $("#mcs").width() - $("#mcs_hscroller").width(), "The horizontal scrollbar should be scrolled to the right end");
+				equal($("#mcs_hscroller").scrollLeft(), $("#mcs").outerWidth() - $("#mcs_hscroller").outerWidth(), "The horizontal scrollbar should be scrolled to the right end");
 				equal($("#mcs_scroll").scrollTop(), $("#mcs").height() - $("#mcs_scroll").height(), "The vertical scrollbar should be scrolled to the bottom end");
 				equal($(cell).hasClass("ui-iggrid-activecell"), true, "The last cell has 'ui-iggrid-activecell' class applied");
 				equal($(cell).hasClass("ui-iggrid-selectedcell"), true, "The last cell has 'ui-iggrid-selectedcell' class applied");
@@ -2372,7 +2372,7 @@
 				for (var i = 0; i < 10; i++){
 					var activeCell = $("#grid_247302").igGrid("activeCell").element;
 					emulateKeyDown("right", false, false, activeCell[0]);
-					cellLeft = activeCell.offset().left - container.offset().left
+					cellLeft = activeCell.igOffset().left - container.igOffset().left
 					cellRight = cellLeft + activeCell.width();
 					if ( cellRight < 0 || cellLeft > containerRight) {
 						isVisible = false;

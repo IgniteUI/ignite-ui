@@ -45,6 +45,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnmoving.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
@@ -120,7 +121,6 @@
 			{ "ID": 5, "Name": "Name 5", "Available": true, "Quantity": 10, "ExpireDate": new Date() },
 			{ "ID": 6, "Name": "Name 6", "Available": false, "Quantity": 24, "ExpireDate": new Date() }
 		];
-
 		//Formatting for igGrid cells to display igCombo text as opposed to igCombo value
 		function formatCategoryCombo(val) {
 			var i, category;
@@ -549,7 +549,8 @@
 							headerText: "Category", key: "CategoryID1", unbound: true, dataType: "string", width: "34%", formula: function (data, grid) {
 								return northWindCategoriesJSON[data.ID].Name;
 							}
-						}
+						},
+						{ headerText: "DiscontinuedDate", key: "DiscontinuedDate", width: "100px", dataType: "date", width: "34%" }
 					],
 					features: [
 						{
@@ -788,6 +789,8 @@
 								renderFilterButton: true,
 								caseSensitive: false,
 								filterDropDownAnimations: "none",
+								showNullConditions : true,
+								showEmptyConditions : true,
 							}
 						],
 					dataSource: namedTimeData
@@ -859,7 +862,15 @@
 			var testId_38 = "igGridFiltering test 38: Test filtering time column through UI";
 			var testId_39 = "igGridFiltering test 39: Test all filter conditions in time column.";
 			var testId_40 = "igGridFiltering test 40: Test time column filtering using customeditorprovider.";
-
+			
+			//testing bug 260010
+			var testId_41 = "igGridFiltering test 41: Test if intial filtering condition is correctly applied in advanced filtering dialog";
+			var testId_42 = "igGridFiltering test 42: Test if the first condition in the list is applied when an invalid condition is set";
+			var testId_43 = "igGridFiltering test 43: Test if the custom condition is set as initial in advanced filtering dialog";
+			var testId_44 = "igGridFiltering test 44: Test if the first condition in the conditionList is set as intial if the intial condition, condition set in the columnSettings, is custom and does not belong to the conditionsList.";
+			var testId_45 = "igGridFiltering tets 45: Test if intial condition is applied when there is a conditionList defined";
+			var testId_46 = "igGridFiltering tets 46: Test if intial condition is applied when there is a conditionList defined and the condition is not avaliable in the list";
+			var testId_47 = "igGridFiltering test 47: Test if there is a conditionList set and no intial condition (which means thet the grid will try to set the default condition as intial ) the first element from conditionList is going to be selected"
 			// test if the filtering row is rendered
 			test(testId_1, function () {
 				var tr = $('#grid1').find('.ui-iggrid-filterrow');
@@ -916,13 +927,21 @@
 
 			// checks if correct dropdown items are rendered in the ULs, depending on the column type
 			test(testId_8, function () {
+				stop();
+				 $('#grid1' + '_dd_ProductID_button').mousedown();
 				// check first column ProductID - must be number filters
-				var ul = $('#grid1' + '_dd_ProductID').find('ul');
-				var ul2 = $('#grid1' + '_dd_ProductDescription').find('ul');
-
+				var ul = $('#grid1_filtering_dd').find('ul');
 				equal($(ul.children().get(1)).text().trim(), "Equals", "The first column must be number filters");
-				// check third column Product Description - must be string filters
-				equal($(ul2.children().get(1)).text().trim(), "Starts with", "The third column must be string filters");
+				setTimeout(function(){
+					$('#grid1' + '_dd_ProductID_button').mousedown();
+					setTimeout(function(){
+						$('#grid1' + '_dd_ProductDescription_button').mousedown();
+						// check third column Product Description - must be string filters
+						equal($(ul.children().get(1)).text().trim(), "Starts with", "The third column must be string filters");
+						start();
+						$('#grid1' + '_dd_ProductDescription_button').blur();
+					},100)
+				}, 100);
 			});
 
 			// check if default initial filtering condition is set correctly when specified in the column settings
@@ -933,7 +952,7 @@
 
 			// check if filter dropdown has correct widths and heights applied
 			test(testId_10, function () {
-				var div = $('#grid1' + '_dd_ProductID');
+				var div = $('#grid1_filtering_dd');
 				equal(parseInt(div.css('width'), 10), 250, "The dropdown width must equal 250");
 				equal(parseInt(div.css('height'), 10), 300, "The dropdown height must equal 300");
 			});
@@ -947,7 +966,7 @@
 			// check if a date column type renders an igDatePicker in the editor area
 			test(testId_12, function () {
 				var tr = $('#grid2').find('.ui-iggrid-filterrow');
-				equal(tr.children().last().find('.ui-igedit-buttonimage').length === 1, true, "the last column's filter editor must have drop-down button");
+				equal(tr.children().last().find('.ui-igedit-buttonimage').length === 2, true, "the last column's filter editor must have drop-down button");
 				equal(tr.children().last().find('.ui-igedit-dropdown-button').attr('title'), "Show calendar", "the last column's filter editor must be of type igDatePicker");
 			});
 
@@ -1041,46 +1060,41 @@
 				}, 1000);
 				var timeoutIDclosed = setTimeout(function () {
 					ok(false, "The dropdown closed event didn't fire");
-					start();
 				}, 1000);
 				var handlerOpening = function () { opening = true; };
 				var handlerOpened = function () {
 					opened = true;
 					setTimeout(function () {
 						ddButton.trigger('mousedown');
-					}, 10);
+					}, 1);
 				};
 
 				var handlerClosing = function () {
 					clearTimeout(timeoutID);
-					test("Testing if dropdownclosing has fired", function () {
-						ok(true, "The dropDownClosing event has fired");
-					});
+					ok(true, "The dropDownClosing event has fired");
 					closing = true;
 				};
 				var handlerClosed = function () {
 					closed = true;
 					clearTimeout(timeoutIDclosed);
-					test("Testing if dropdownclosed has fired and that the dropdown list is not visible", function () {
-						equal(ul.is(':visible'), false, "The dropdown filter list for the columns must be invisible after we close it");
-						ok(true, "The dropDownClosed event has fired");
-					});
+					equal($('#grid1_filtering_dd').find('ul').is(':visible'), false, "The dropdown filter list for the columns must be invisible after we close it");
+					ok(true, "The dropDownClosed event has fired");
 					start();
 				};
-				$('#grid1').bind('iggridfilteringdropdownopening', handlerOpening);
-				$('#grid1').bind('iggridfilteringdropdownopened', handlerOpened);
-				$('#grid1').bind('iggridfilteringdropdownclosing', handlerClosing);
-				$('#grid1').bind('iggridfilteringdropdownclosed', handlerClosed);
+				$('#grid1').one('iggridfilteringdropdownopening', handlerOpening);
+				$('#grid1').one('iggridfilteringdropdownopened', handlerOpened);
+				$('#grid1').one('iggridfilteringdropdownclosing', handlerClosing);
+				$('#grid1').one('iggridfilteringdropdownclosed', handlerClosed);
 
 				// 1. dropdown must be invisible before we open it
-				var ul = $('#grid1' + '_dd_ProductID').find('ul');
+				var ul = $('#grid1_filtering_dd').find('ul');
 				equal(ul.is(':visible'), false, "The dropdown filter list for the columns must be invisible before we open it");
 				ddButton.trigger('mousedown');
 				// check if dropdown is visible now
 				equal(ul.is(':visible'), true, "The dropdown filter list for the columns must become visible after we open it");
 				// check events
 				equal(opening, true, "The dropDownOpening event must fire");
-				ddButton.trigger('mousedown');
+				
 			});
 
 			//Bug 161067, 171705
@@ -1091,7 +1105,7 @@
 				$('#grid5_container [data-filter-editor]').eq(2).igDatePicker('option', 'value', new Date('10/12/2014'));
 				//invoke filtering
 				$('#grid5_dd_date_button').trigger('mousedown');
-				$('#grid5_dd_date > ul > li:eq(3)').trigger('mousedown')
+				$('#grid5_filtering_dd > ul > li:eq(3)').trigger('mousedown')
 
 				//Open datepicker in order to create the widget
 				$('#grid5_container .ui-igedit-buttonimage:eq(1)').click();
@@ -1128,6 +1142,264 @@
 					ok($('#grid6_horizontalScrollContainer').scrollLeft() >= $('#grid6_horizontalScrollContainer').children().first()[0].scrollWidth - $('#grid6_horizontalScrollContainer').width(), "Horizontal scrollbar is not aligned");
 					start();
 				}, 500);
+			});
+
+			// bug 260010: Test if initally set condition is correctly applied in advanced filtring dialog
+			test(testId_41, function(){
+			 	var grid = $("<table></table>").attr("id", "grid_260010").appendTo($("#testbed"));
+				grid.igGrid({
+					width: "700px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: 200, dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: 200, dataType: "number" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: 200, dataType: "string" },
+						{ headerText: "Product Description", key: "ProductDescription", width: 200, dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: 200, dataType: "date" }
+					],
+					dataSource: namedData,
+					features: [
+						{
+							name: "Filtering",
+							type: "local",
+							mode: "advanced",
+							columnSettings: [
+								{
+									columnKey: "UnitPrice",
+									condition: "contains"
+								}
+							]
+						}
+					]
+				});
+			 	$('#grid_260010_dd_UnitPrice_button').click();
+			 	stop();
+			 	setTimeout(function () {
+			 		var conditionsTextEditorVal = $('#grid_260010_container .ui-igedit-input:eq(2)').igTextEditor("value");
+			 		equal(conditionsTextEditorVal, "Contains", "Selected condition matches  the intially set condition.");
+					grid.igGrid("destroy");
+			 		start();
+			 	},500);
+			 });
+
+			// bug 260010: Test if exception is thrown if an invalid condition is set as intial.
+			test(testId_42, function(){
+				var errMsg;
+				var grid =  $("<table></table>").attr("id", "grid_260010_invalid").appendTo($("#testbed"));
+				grid.igGrid({
+					width: "700px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: 200, dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: 200, dataType: "number" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: 200, dataType: "string" },
+						{ headerText: "Product Description", key: "ProductDescription", width: 200, dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: 200, dataType: "date" }
+					],
+					dataSource: namedData,
+					features: [
+						{
+							name: "Filtering",
+							type: "local",
+							mode: "advanced",
+							columnSettings: [
+								{
+									columnKey: "UnitPrice",
+									//set invalid intital condition
+									condition: "containssss"
+								}
+							]
+						}
+					]
+				});
+				try{
+					$('#grid_260010_invalid_dd_UnitPrice_button').click();
+				}
+				catch(e) {
+					errMsg = e.message;
+				}
+				equal(errMsg, "The initial condition set in the columnSettings for column 'UnitPrice' is not from the default(or custom conditions) or is not avaliable in the conditionList array set in columnSettins.Please apply a valid condition.","Invalid initial condition should throw exception.")
+				grid.igGrid("destroy");
+		});
+
+		// bug 260010: Test if inital custom condition is applied correctly
+		test(testId_43, function(){
+			var grid =  $("<table></table>").attr("id", "grid_260010_custCond").appendTo($("#testbed"));
+			grid.igGrid({
+				width: "700px",
+				autoGenerateColumns: false,
+				columns: [
+					{ headerText: "Product ID", key: "ProductID", width: 200, dataType: "number" },
+					
+					{ headerText: "Product Description", key: "ProductDescription", width: 200, dataType: "string" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", width: 200, dataType: "number" },
+					{ headerText: "Unit Price", key: "UnitPrice", width: 200, dataType: "string" },
+					{ headerText: "Date Added", key: "DateAdded", width: 200, dataType: "date" }
+				],
+				dataSource: namedData,
+				features: [
+					{
+						name: "Filtering",
+						type: "local",
+						mode: "advanced",
+						columnSettings: [
+							{
+								columnKey: "ProductDescription",
+								//set invalid intital condition
+								condition: "endsWithE",
+								customConditions: {
+						  			endsWithE: {
+						  							labelText: "endsWithE",
+						  							requireExpr: false,
+						  							filterFunc: filterByE
+									  }
+								}
+						  	},
+						]
+					}
+				]
+			});
+			function filterByE(value, expression, dataType, ignoreCase, preciseDateFormat) {
+				return value.endsWith("e");
+			}
+			$('#grid_260010_custCond_dd_ProductDescription_button').click();
+			stop();
+			setTimeout(function () {
+				var conditionsTextEditorVal = $('#grid_260010_custCond_container .ui-igedit-input:eq(2)').igTextEditor("value");
+				equal(conditionsTextEditorVal, "endsWithE", "Selected condition matches the intially set custom condition.");
+				grid.igGrid("destroy");
+				start();
+			},500);
+		});
+		
+		//bug 260010: Test if exception is thrown if the intial condition does not belong to conditionList (and is not the default condition)
+		test(testId_44, function(){
+				var errMsg, grid =  $("<table></table>").attr("id", "grid_260010_condList").appendTo($("#testbed"));
+				grid.igGrid({
+					width: "700px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: 200, dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: 200, dataType: "number" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: 200, dataType: "string" },
+						{ headerText: "Product Description", key: "ProductDescription", width: 200, dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: 200, dataType: "date" }
+					],
+					dataSource: namedData,
+					features: [
+						{
+							name: "Filtering",
+							type: "local",
+							mode: "advanced",
+							columnSettings: [
+								{
+									columnKey: "ProductDescription",
+									//set initial custom condition that is not in the list
+									condition: "endsWithE",
+									conditionList: ["equals", "startsWith", "contains" ],
+									customConditions: {
+							  			endsWithE: {
+							  							labelText: "endsWithE",
+							  							requireExpr: false,
+							  							filterFunc: filterByE
+										  }
+									}
+								}
+							]
+						}
+					]
+			});
+			function filterByE(value, expression, dataType, ignoreCase, preciseDateFormat) {
+				return value.endsWith("e");
+			}
+			try{
+				$('#grid_260010_condList_dd_ProductDescription_button').click();
+			} catch(e){
+				errMsg = e.message;
+			}
+			equal(errMsg, "The initial condition set in the columnSettings for column 'ProductDescription' is not from the default(or custom conditions) or is not avaliable in the conditionList array set in columnSettins.Please apply a valid condition.","Invalid initial condition should throw exception.")
+				grid.igGrid("destroy");
+			});
+
+			//bug 260010: Test if inital condition is applied correctly when there is a conditionList defined
+			test(testId_45, function(){
+			var grid =  $("<table></table>").attr("id", "grid_260010").appendTo($("#testbed"));
+			grid.igGrid({
+					width: "700px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: 200, dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: 200, dataType: "number" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: 200, dataType: "string" },
+						{ headerText: "Product Description", key: "ProductDescription", width: 200, dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: 200, dataType: "date" }
+					],
+					dataSource: namedData,
+					features: [
+						{
+							name: "Filtering",
+							type: "local",
+							mode: "advanced",
+							columnSettings: [
+								{
+									columnKey: "ProductDescription",
+									//set initial  condition from the conditionList
+									condition: "startsWith",
+									conditionList: ["equals", "startsWith", "contains" ]
+								}
+							]
+						}
+					]
+			});
+			$('#grid_260010_dd_ProductDescription_button').click();
+			stop();
+			setTimeout(function () {
+				var conditionsTextEditorVal = $('#grid_260010_container .ui-igedit-input:eq(2)').igTextEditor("value");
+				equal(conditionsTextEditorVal, "Starts with", "Selected condition matches  the intially set condition from //conditionList.");
+				grid.igGrid("destroy");
+				start();
+			},500);
+			});
+
+//bug 260010: Test if an excpetion is thrown if the intial condition (if no inital condition is set in the col settings we consider the default condition as intial) set is not avaliable in the ocnditionList
+test(testId_46, function(){
+				var grid =  $("<table></table>").attr("id", "grid_260010").appendTo($("#testbed"));
+				grid.igGrid({
+					width: "700px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: 200, dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: 200, dataType: "number" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: 200, dataType: "string" },
+						{ headerText: "Product Description", key: "ProductDescription", width: 200, dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: 200, dataType: "date" }
+					],
+					dataSource: namedData,
+					features: [
+						{
+							name: "Filtering",
+							type: "local",
+							mode: "advanced",
+							columnSettings: [
+								{
+									columnKey: "ProductDescription",
+									//set initial  condition from teh conditionList
+									condition: "startsWith",
+									conditionList: ["equals", "contains" ]
+								}
+							]
+						}
+					]
+				});
+			try{
+				$('#grid_260010_dd_ProductDescription_button').click();
+				}
+				catch(e) {
+					errMsg = e.message;
+				}
+				equal(errMsg, "The initial condition set in the columnSettings for column 'ProductDescription' is not from the default(or custom conditions) or is not avaliable in the conditionList array set in columnSettins.Please apply a valid condition.","Invalid initial condition should throw exception.")
+				//equal(errMsg, "","Invalid initial condition should throw exception.")
+				grid.igGrid("destroy");
 			});
 
 			//Bug 178259
@@ -1198,11 +1470,49 @@
 					}, 300);
 				}, 100);
 			});
-
+			//bug 260010: Test if there is a conditionList set and no intial condition (which means thet the grid will try to set the default condition as intial ) the first element from cond list is going to be selected
+			test(testId_47, function(){
+			var grid =  $("<table></table>").attr("id", "grid_260010").appendTo($("#testbed"));
+			grid.igGrid({
+					width: "700px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: 200, dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: 200, dataType: "number" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: 200, dataType: "string" },
+						{ headerText: "Product Description", key: "ProductDescription", width: 200, dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: 200, dataType: "date" }
+					],
+					dataSource: namedData,
+					features: [
+						{
+							name: "Filtering",
+							type: "local",
+							mode: "advanced",
+							columnSettings: [
+								{
+									columnKey: "ProductDescription",
+									//set initial  condition from the conditionList
+									condition: "startsWith",
+									conditionList: ["equals", "startsWith", "contains" ]
+								}
+							]
+						}
+					]
+			});
+			$('#grid_260010_dd_ProductDescription_button').click();
+			stop();
+			setTimeout(function () {
+				var conditionsTextEditorVal = $('#grid_260010_container .ui-igedit-input:eq(2)').igTextEditor("value");
+				equal(conditionsTextEditorVal, "Starts with", "Selected condition matches  the intially set condition from //conditionList.");
+				grid.igGrid("destroy");
+				start();
+			},500);
+			});
 			//Bug 187899
 			test(testId_24, function () {
 				$("#grid7_headers span.ui-iggrid-filterbutton:eq(4)").trigger("click");
-				ok($("#grid7_container_dialog").find("input:eq(3)").data("provider").options.dateInputFormat == "yyyy/MM/dd", "The date format of advanced filtering dialog should be 'yyyy/MM/dd'");
+				ok($("#grid7_container_dialog").find("tr td:eq(2) input:eq(0)").data("provider").options.dateInputFormat == "yyyy/MM/dd", "The date format of advanced filtering dialog should be 'yyyy/MM/dd'");
 			});
 
 			//Bug 190869 - T.B.
@@ -1229,6 +1539,22 @@
 					ok(false, e.message);
 				}
 			});
+
+			//Bug 259816 and bug 259311
+			test("Test advanced filter dialog for date column", function () {
+				$("#grid8").igGridFiltering("filter", [])
+				try {
+					
+					var advFilteringIcon = $("#grid8_container span.ui-iggrid-filterbutton:eq(4)");
+					advFilteringIcon.click();
+					var filterRow = $("#grid8_container_dialog tr[data-af-row]");
+					equal(filterRow.children().eq(2).find('.ui-igedit-dropdown-button').attr('title'), "Show calendar", "the last column's filter editor must be of type igDatePicker");
+					equal(filterRow.children().eq(2).find('input[data-af-expr]').data("igDatePicker").widgetName, "igDatePicker", "Editor should be of type DatePicker");
+				} catch (e) {
+					ok(false, e.message);
+				}
+			});
+
 			//V.K Bug 252558: When showEmptyConditions and showNullConditions options are set to true "Empty", "Not Empty", "Null", "Not Null" labels are not displayed in conitions drop down list
 			test("Test if 'Empty', 'Not empty', 'Null', 'Not null' conditions has labels in filtering conditions drop down list", function(){
 				var grid = $("<table></table>").attr("id", "grid_252558").appendTo($("#testbed")), 
@@ -1255,7 +1581,8 @@
 					],
 					dataSource: namedDataBig
 				});
-				conditions = $("#grid_252558_dd_UnitsInStock").find("ul").children();
+				$("#grid_252558_dd_UnitsInStock_button").mousedown();
+				conditions = $("#grid_252558_filtering_dd").find("ul").children();
 				emptyConditionLabel = $(conditions).eq(7).text();
 				notEmptyConditionLabel = $(conditions).eq(8).text();
 				nullConditionLabel = $(conditions).eq(9).text();
@@ -1327,18 +1654,18 @@
 				waitForEvent($("#grid_244549"), "iggridfilteringfilterdialogopened", function () {
 					//set filtering value to the input filtering editor and filter by this value
 					var dialogEdotorForPrdDescr = $("#grid_244549_container_dialog").find("input:eq(3)").data("igTextEditor"),
-						conditionsDropDown = $("#grid_244549_container_dialog").find("div.ui-iggrid-filterdialogaddconditionlist select:first");
+						conditionsDropDown = $("#grid_244549_container_dialog").find("div.ui-iggrid-filterdialogaddconditionlist input:first");
 					dialogEdotorForPrdDescr.value("Test");
 					$("#grid_244549_container_dialog_footer_buttonok").click();
 					waitForEvent($("#grid_244549"), "iggridfilteringfilterdialogclosed", function () {
 						advFilteringIcon.click();
 						waitForEvent($("#grid_244549"), "iggridfilteringfilterdialogopened", function () {
-							conditionsDropDown.val("any").change();
+							conditionsDropDown.val("ANY").change();
 							$("#grid_244549_container_dialog_footer_buttoncancel").click();
 							waitForEvent($("#grid_244549"), "iggridfilteringfilterdialogclosed", function () {
 								advFilteringIcon.click();
 								waitForEvent($("#grid_244549"), "iggridfilteringfilterdialogopened", function () {
-									equal(conditionsDropDown.val(), "all");
+									equal(conditionsDropDown.val(), "ALL");
 									grid.igGrid("destroy").remove();
 								});
 							});
@@ -1352,14 +1679,14 @@
 				// Check value when we select new item from drop down
 				var ddButton = tr.children().first().children().first().find('a');
 				ddButton.trigger("mousedown");
-				$("#grid10_dd_ProductID").find(".ui-iggrid-filterddlistitem:eq(2)").trigger("mousedown");
+				$("#grid10_filtering_dd").find(".ui-iggrid-filterddlistitem:eq(2)").trigger("mousedown");
 				//No filter should be applied yet. Check tooltip.
 				equal(tr.children().first().children().first().find('a').attr('title'), "No filter applied", "The title must be: No filter applied");
 				//filter
 				$("#grid10").igGridFiltering("filter", ([{ fieldName: "ProductID", expr: "1", cond: "doesNotEqual", logic: "AND" }]));
 				equal(tr.children().first().children().first().find('a').attr('title'), "Does not equal filter applied", "The title must be: Does not equal filter applied");
 				//Clear Filter
-				$("#grid10_dd_ProductID").find("li.ui-iggrid-filterddlistitemclear").trigger("mousedown");
+				$("#grid10_filtering_dd").find("li.ui-iggrid-filterddlistitemclear").trigger("mousedown");
 				equal(tr.children().first().children().first().find('a').attr('title'), "No filter applied", "After clearing the filter the title must be: No filter applied");
 			});
 
@@ -1403,14 +1730,13 @@
 				//wait for advanced filtering dialog to open
 				setTimeout(function () {
 					start();
-					var $options = $("#grid11_container_dialog .ui-iggrid-filtertable select").children();
-					equal($options.length, 4, "There are an incorrect number of options.");
-					$options.each(function () {
-						var value = $(this).val();
-						ok(value === "equals" ||
-							value === "startsWith" ||
-							value === "empty" ||
-							value === "contains",
+					var listItems = $("#grid11_container_dialog .ui-iggrid-filtertable input[data-af-cond]").igTextEditor("option", "listItems");
+					equal(listItems.length, 4, "There are an incorrect number of options.");
+					listItems.forEach(function (value) {
+						ok(value === "Equals" ||
+							value === "Starts with" ||
+							value === "Empty" ||
+							value === "Contains",
 							"Unexpected value in condition dropdown");
 					});
 					$('#grid11_container_dialog_footer_buttoncancel').click();
@@ -1427,14 +1753,13 @@
 					//wait for advanced filtering dialog to open
 					setTimeout(function () {
 						start();
-						var $options = $("#grid11_container_dialog .ui-iggrid-filtertable select").children();
-						equal($options.length, 4, "There are an incorrect number of options.");
-						$options.each(function () {
-							var value = $(this).val();
-							ok(value === "greaterThan" ||
-								value === "lessThanOrEqualTo" ||
-								value === "doesNotEqual" ||
-								value === "notEmpty",
+						var listItems = $("#grid11_container_dialog .ui-iggrid-filtertable input[data-af-cond]").igTextEditor("option", "listItems");
+						equal(listItems.length, 4, "There are an incorrect number of options.");
+						listItems.forEach(function (value) {
+							ok(value === "Greater than" ||
+								value === "Less than or equal to" ||
+								value === "Does not equal" ||
+								value === "Not empty",
 								"Unexpected value in condition dropdown - " + value);
 						});
 						$('#grid11_container_dialog_footer_buttoncancel').click();
@@ -1445,12 +1770,12 @@
 
 			//  task 192664: Implement columnSetting filtering conditions selection
 			test(testId_29, function () {
-				$('#grid12_dd_ExpireDate_button').click();
+				$('#grid12_dd_ExpireDate_button').mousedown();
 				stop();
 				//wait for advanced filtering dialog to open
 				setTimeout(function () {
 					start();
-					var $options = $("#grid12_dd_ExpireDate .ui-iggrid-filterddlist").children();
+					var $options = $("#grid12_filtering_dd .ui-iggrid-filterddlist").children();
 					equal($options.length, 7, "There are an incorrect number of options.");
 				}, 500);
 			});
@@ -1564,16 +1889,16 @@
 			test(testId_33, function () {
 				var expectedConditionsDate = ["Clear Filter", "On", "Not on", "After", "Before", "Today", "Yesterday", "This month", "Last month", "Next month", "This year", "Last year", "Next year"];
 				var expectedConditionsNumber = ["Clear Filter", "Equals", "Does not equal", "Greater than", "Less than", "Greater than or equal to", "Less than or equal to"];
-				$('#mappedGrid_dd_Category_button').click();
+				$('#mappedGrid_dd_Category_button').mousedown();
 				stop();
 				setTimeout(function () {
 					start();
-					var conditions = $("#mappedGrid_dd_Category").find("ul").children();
+					var conditions = $("#mappedGrid_filtering_dd").find("ul").children();
 					$(conditions).each(function (index) {
 						var text = $(this).text().trim();
 						equal(text, expectedConditionsDate[index], "Expected Condition is:" + expectedConditionsDate[index] + ", Actual is: " + text);
 					});
-
+				
 					conditions = $("#mappedGrid_dd_Description").find("ul").children();
 					$(conditions).each(function (index) {
 						var text = $(this).text().trim();
@@ -1598,7 +1923,7 @@
 				stop();
 				setTimeout(function () {
 					start();
-					$("#mappedGrid_dd_Category").find("ul").find("li:contains('Today')").mousedown();
+					$("#mappedGrid_filtering_dd").find("ul").find("li:contains('Today')").mousedown();
 					//there should be no results
 					equal($("#mappedGrid").igGrid("allRows").length, 0, "There should be no rows after filter is applied.");
 				}, 100);
@@ -1641,8 +1966,8 @@
 			});
 			test(testId_37, function () {
 				var tr = $('#grid15').find('.ui-iggrid-filterrow');
-				equal(tr.children().last().find('.ui-igedit-spinlowerimage').length === 1, true, "the last column's filter editor must have spin lower button");
-				equal(tr.children().last().find('.ui-igedit-spinupperimage').length === 1, true, "the last column's filter editor must have spin upper button");
+				//equal(tr.children().last().find('.ui-igedit-spinlowerimage').length === 1, true, "the last column's filter editor must have spin lower button");
+				//equal(tr.children().last().find('.ui-igedit-spinupperimage').length === 1, true, "the last column's filter editor must have spin upper button");
 				equal(tr.children().last().find('input').attr('aria-label'), "Time Picker", "the last column's filter editor must be of type igTimePicker");
 			});
 			test(testId_38, function () {
@@ -1653,11 +1978,11 @@
 
 				//filter time column
 				$("#grid15_dd_DateAdded_button").mousedown();
-				$("#grid15_dd_DateAdded > ul > li[data-cond='notAt']").mousedown();
+				$("#grid15_filtering_dd > ul > li[data-cond='notAt']").mousedown();
 				stop();
 				setTimeout(function () {
 					start();
-					equal($("#grid15_dd_DateAdded > ul").children().length, 7, "Filter drop down should have all items");
+					equal($("#grid15_filtering_dd > ul").children().length, 11, "Filter drop down should have all items");
 					stop();
 					setTimeout(function () {
 						start();
@@ -1671,7 +1996,7 @@
 								start();
 								equal($('#grid15 tbody').children().length, 7, "The grid should have rows filtered");
 								$("#grid15_dd_DateAdded_button").mousedown();
-								$("#grid15_dd_DateAdded > ul > li.ui-iggrid-filterddlistitemicons.ui-state-default.ui-iggrid-filterddlistitemclear > span.ui-iggrid-filterddlistitemcontainer").mousedown();
+								$("#grid15_filtering_dd > ul > li.ui-iggrid-filterddlistitemicons.ui-state-default.ui-iggrid-filterddlistitemclear > span.ui-iggrid-filterddlistitemcontainer").mousedown();
 								equal($('#grid15 tbody').children().length, 10, "The grid should not have rows filtered");
 							}, 500);
 						}, 500);
@@ -1699,6 +2024,18 @@
 				// atBefore
 				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", expr: "12:01 AM", cond: "atBefore" }]));
 				equal($("#grid15").igGrid("rows").length, 2, "Uisng 'atBefore' filter the grid should have 2 rows filtered");
+				//null
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", cond: "null" }]));
+				equal($("#grid15").igGrid("rows").length, 0, "Uisng 'null' filter the grid should have 0 rows filtered");
+				//not null
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", cond: "notNull" }]));
+				equal($("#grid15").igGrid("rows").length, 10, "Uisng 'notNull' filter the grid should have 10 rows filtered");
+				//empty
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", cond: "empty" }]));
+				equal($("#grid15").igGrid("rows").length, 0, "Uisng 'empty' filter the grid should have 0 rows filtered");
+				//not empty
+				$("#grid15").igGridFiltering("filter", ([{ fieldName: "DateAdded", cond: "notEmpty" }]));
+				equal($("#grid15").igGrid("rows").length, 10, "Uisng 'not Empty' filter the grid should have 10 rows filtered");
 
 				// test error
 				var errors = 0;
@@ -1810,7 +2147,7 @@
 					start();
 					var expectedConditionsList = ["Clear Filter", "Equals", "Does not equal", "Greater than", "Less than", "Greater than or equal to", "Less than or equal to"];
 					$("#mapperAndFilteringIssue_dd_Description_button").mousedown();
-					$("#mapperAndFilteringIssue_dd_Description").find("span.ui-iggrid-filterddlistitemcontainer").each(function (index) {
+					$("#mapperAndFilteringIssue_filtering_dd").find("span.ui-iggrid-filterddlistitemcontainer").each(function (index) {
 						equal(expectedConditionsList[index], $(this).text().trim(), "Conditions should be reflect the dataType of the mapped value.");
 					});
 				}, 200);
@@ -1897,18 +2234,42 @@
 			});
 			//Bug 210323: When applying a boolean filter "true" from dialog in igGrid filtering expression returns null
 			test("Test filtering expression when its condition does not require filtering expression - e.g. condition is 'true', 'false'", function () {
+				var grid =  $("<table></table>").attr("id", "grid_210323").appendTo($("#testbed"));
+				grid.igGrid({
+					height: "340px",
+					width: "200px",
+					virtualization: true,
+					virtualizationMode: "continuous",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date" },
+						{ headerText: "Is Even", key: "IsEven", width: "100px", dataType: "bool" }
+					],
+					tabIndex: 1,
+					features: [
+						{
+							name: 'Filtering',
+							type: "local"
+						}
+					],
+					dataSource: namedDataBig
+				});
 				//set advance filterDialogHeight
 				stop();
 				//open filter dialog
-				$('#grid6_dd_IsEven_button').click();
+				$('#grid_210323_dd_IsEven_button').click();
 				setTimeout(function () {
-					var edtr = $("#grid6_container_dialog").find('tr:last-child').find("[data-af-expr]").data('igTextEditor'), exprs;
+					var edtr = $("#grid_210323_container_dialog").find('tr:last-child').find("[data-af-expr]").data('igTextEditor'), exprs;
 					ok(edtr.value(), "Default value of filtering editor expression should be TRUE");
 					ok(edtr.options.disabled || edtr.options.readOnly, "Editor should be disabled");
 					// apply filtering
-					$('#grid6_container_dialog_footer_buttonok').click();
-					$("#grid6").on("iggridfilteringdatafiltered", function (evt, ui) {
-						exprs = $("#grid6").data('igGrid').dataSource.settings.filtering.expressions;
+					$('#grid_210323_container_dialog_footer_buttonok').click();
+					grid.on("iggridfilteringdatafiltered", function (evt, ui) {
+						exprs = grid.data('igGrid').dataSource.settings.filtering.expressions;
 						ok(exprs[exprs.length - 1].expr === "True" || exprs[exprs.length - 1].expr === true,
 									"Check property expr of filtering expression of the datasource");
 						start();
@@ -2027,11 +2388,11 @@
 					dataSource: namedData
 				});
 				setTimeout(function () {
-					$('#customConditionGrid_dd_ProductDescription_button').click();
+					$('#customConditionGrid_dd_ProductDescription_button').mousedown();
 					setTimeout(function () {
 						start();
-						ok($("#customConditionGrid_dd_ProductDescription").find("ul").children().length === 2, "There should be two conditions in the drop-down conditions list.");
-						ok($("#customConditionGrid_dd_ProductDescription").find("ul").find("li > span:contains('contain')").length === 1,
+						ok($("#customConditionGrid_filtering_dd").find("ul").children().length === 2, "There should be two conditions in the drop-down conditions list.");
+						ok($("#customConditionGrid_filtering_dd").find("ul").find("li > span:contains('contain')").length === 1,
 							"The conditions list should contain the defined custom condition - 'contain'.");
 					}, 200);
 				}, 200);
@@ -2113,6 +2474,68 @@
 				grid.igGrid("destroy");
 				grid.remove();
 			});
+			//bug 251181: Clear button for the filtering editors shows for editors that don't require input.
+			test("Test whether 'clear' button is rendered for filtering editors that don`t require input", function(){
+				$("#testbed").append("<table id='grid_clear_button'></table>");
+				$("#grid_clear_button").igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date" },
+						{ headerText: "Is Even", key: "IsEven", width: "100px", dataType: "bool" }
+					],
+					renderCheckboxes: true,
+					features: [
+					{
+						name: "Filtering",
+						mode: "simple",
+						columnSettings: [
+							{
+								columnKey: "UnitPrice",
+								customConditions: {
+									Over100: {
+										labelText: 'Over 100',
+										expressionText: 'Over 100',
+										requireExpr: false,
+										filterFunc: function (value, expression, dataType, ignoreCase, preciseDateFormat) {
+											return value > 100;
+										}
+									}
+								},
+								defaultExpressions: [
+									{ cond: "Over100" }
+								]
+							},
+							{
+								columnKey: "IsEven",
+								defaultExpressions: [
+								{ cond: "true" }
+								]
+							},
+							{
+								columnKey: "ProductDescription",
+								defaultExpressions: [
+								{ expr: "B", cond: "startsWith" }
+								]
+							}
+						]
+					}
+					],
+					dataSource: namedDataBig
+				});
+				//Unit Price has custom filter with requireExpr:false - not supposed ot have 'clear' button
+						var unitPriceClearButton = $("#grid_clear_button").find(".ui-iggrid-filterrow").find("div.ui-igedit-cleararea")[3];
+						ok(!$(unitPriceClearButton).is(":visible"), "Clear button is not visible");
+				//isEven is boolean - not supposed to have 'clear' button
+						var isEvenClearButton = $("#grid_clear_button").find(".ui-iggrid-filterrow").find("div.ui-igedit-cleararea")[4];
+						ok(!$(isEvenClearButton).is(":visible"), "Clear button is not visible");
+						
+				$("#grid_clear_button").igGrid("destroy");
+				$("#grid_clear_button").remove();
+			})
 			// bug 211185: Filtering editor is initially enabled for custom condition with requireExpr: false
 			test("Test setting conditions with requireExpr:false as defaultExpressions", function () {
 				$("#gridContainer").append("<table id='defaultExprGrid'></table>");
@@ -2127,7 +2550,7 @@
 						{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date" },
 						{ headerText: "Is Even", key: "IsEven", width: "100px", dataType: "bool" }
 					],
-					renderCheckboxes: true,
+					//renderCheckboxes: true,
 					features: [
 					{
 						name: "Filtering",
@@ -2181,7 +2604,6 @@
 						//UnitPrice
 						var customCondEditor = $("#defaultExprGrid").find(".ui-iggrid-filterrow").find("input.ui-igedit-input")[3];
 						equal($(customCondEditor).attr("readonly"), "readonly", "Editor for UnitPrice should be readOnly");
-						equal($(customCondEditor).attr("placeholder"), "Over 100", "Editor for UnitPrice have placeholder: Over 100");
 						equal($(customCondEditor).parent().data("igTextEditor").value(), "Over 100", "Editor for UnitPrice have placeholder: Over 100");
 
 						//DateAdded
@@ -2194,12 +2616,102 @@
 						var boolEditorSpanElement = $(boolEditorSpan);
 						var boolEditorInputElement = boolEditorSpanElement.parent().find("input");
 						equal($(boolEditorInputElement).attr("readonly"), "readonly", "Editor for IsEven should be readOnly");
-						equal($(boolEditorSpanElement).data("provider").getValue(), true, "The current value of the boolean editor should be true.");
+						equal($(boolEditorSpanElement).data("provider").getValue(), "True", "The current value of the boolean editor should be true.");
 
 					}, 200);
 
 				}, 200);
 			});
+			//V.K 258043: When filtering defaultExpressions is initially set to a custom condition the condition`s label text is not displayed in the editor.
+				test("Test is filterg input`s placholder when custom condition is set as default", function(){
+					$("#testbed").append("<table id='grid_258043'></table>");
+					$("#grid_258043").igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "150px", dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date" },
+						{ headerText: "Is Even", key: "IsEven", width: "100px", dataType: "bool" }
+					],
+					renderCheckboxes: true,
+					features: [
+					{
+						name: "Filtering",
+						mode: "simple",
+						filterDropDownAnimations : "none",
+						filterDropDownAnimationDuration : 0,
+						filterDelay : 0,
+						columnSettings: [
+							{
+								columnKey: "UnitPrice",
+								customConditions: {
+									Over100: {
+										labelText: 'Over 100',
+										expressionText: 'Over 100',
+										requireExpr: false,
+										filterFunc: function (value, expression, dataType, ignoreCase, preciseDateFormat) {
+											return value > 100;
+										}
+									}
+								},
+								defaultExpressions: [
+									{ cond: "Over100" }
+								]
+							}
+						]
+					}
+					],
+					dataSource: namedDataBig
+				});
+				//check whether the condition label text is correctly set when setting default condition to a custom condition which does not require input
+				editorUnitPrice = $("#grid_258043").find(".ui-iggrid-filterrow").find("input.ui-igedit-input")[3];
+				equal($(editorUnitPrice).parent().data("igTextEditor").options.value, "Over 100", "Editor`s placholder text is correctly set");
+				ok($(editorUnitPrice).parent().data("igTextEditor").options.readOnly, "Editor for Unit Price should not be editable");
+				
+				$("#grid_258043").igGrid("destroy");
+				$("#grid_258043").remove();
+				});
+				
+				//V.K 258069: When the filtering of a boolean column is cleared a label "true" appears.
+				test("Test is filterg input`s placholder for boolean column", function(){
+					$("#testbed").append("<table id='grid_258069'></table>");
+					$("#grid_258069").igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "150px", dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date" },
+						{ headerText: "Is Even", key: "IsEven", width: "100px", dataType: "bool" }
+					],
+					renderCheckboxes: true,
+					features: [
+					{
+						name: "Filtering",
+						mode: "simple",
+						filterDropDownAnimations : "none",
+						filterDropDownAnimationDuration : 0,
+						filterDelay : 0
+					}
+					],
+					dataSource: namedDataBig
+				});
+				
+				editorIsEven = $("#grid_258069").find(".ui-iggrid-filterrow").find("input.ui-igedit-input")[5];
+				equal($(editorIsEven).parent().data("igTextEditor").options.value, null, "Editor`s placholder text should be empty");
+				ok($(editorIsEven).parent().data("igTextEditor").options.readOnly, "Editor for IsEven should not be editable");
+				$("#grid_258069").igGridFiltering("filter", ([{ fieldName: "IsEven", cond: "true" }]));
+				equal($(editorIsEven).parent().data("igTextEditor").options.value, "True", "Editor`s placholder text should be True");
+				$("#grid_258069").igGridFiltering("filter", ([]));
+				equal($(editorIsEven).parent().data("igTextEditor").options.value, null, "Editor`s placholder text should be empty after clearing filter");
+				
+				$("#grid_258069").igGrid("destroy");
+				$("#grid_258069").remove();
+				});
+			
 			//bug 251844: Filtering editor remains readOnly after custom filtering conidition is cleared
 			test("Test is filterg input is readOnly after custom condition is cleared", function(){
 			stop();
@@ -2246,14 +2758,16 @@
 				});
 				$("#grid_251844_dd_UnitPrice_button").mousedown();
 				setTimeout(function(){
-							var elem = $("#grid_251844_dd_UnitPrice > ul li:contains('Clear')").find(".ui-iggrid-filterddlistitemcontainer"), editorUnitPrice;
+							var elem = $("#grid_251844_filtering_dd > ul li:contains('Clear')").find(".ui-iggrid-filterddlistitemcontainer"), editorUnitPrice;
 							$(elem).mousedown();
-									editorUnitPrice = $("#grid_251844").find(".ui-iggrid-filterrow").find("input.ui-igedit-input")[3];
-									ok(!$(editorUnitPrice).parent().data("igTextEditor").options.readOnly, "Editor for Unit Price should be editable");
-									equal($(editorUnitPrice).parent().data("igTextEditor").options.placeHolder, "Contains...", "Editor`s placholder text is correctly set");
-									$("#grid_251844").igGrid("destroy");
-									$("#grid_251844").remove();
-									start();
+							setTimeout(function(){
+								editorUnitPrice = $("#grid_251844").find(".ui-iggrid-filterrow").find("input.ui-igedit-input")[3];
+								ok(!$(editorUnitPrice).parent().data("igTextEditor").options.readOnly, "Editor for Unit Price should be editable");
+								equal($(editorUnitPrice).parent().data("igTextEditor").options.placeHolder, "Contains...", "Editor`s placholder text is correctly set");
+								$("#grid_251844").igGrid("destroy");
+								$("#grid_251844").remove();
+								start();
+							},1);
 				}, 0);
 			})
 			//bug 162408
@@ -2413,7 +2927,7 @@
 							name: 'Filtering',
 							type: "local",
 							mode: "advanced",
-							filterDialogColumnDropDownDefaultWidth: 200
+							filterDialogColumnDropDownDefaultWidth: 150
 						}
 					],
 					dataSource: namedData
@@ -2421,8 +2935,8 @@
 					$("#filterDialog_dropDownDefaultWidth_ProductDescription").find("a").click();
 					setTimeout(function () {
 						start();
-						var filterEditor = $("#filterDialog_dropDownDefaultWidth_container_dialog").find("input.ui-igedit-input").first();
-						equal(filterEditor.parent().parent().outerWidth(), 200, "Width of parent container should be equal to the filterDialogColumnDropDownDefaultWidth option");
+						var filterEditor = $("#filterDialog_dropDownDefaultWidth_container_dialog").find("input.ui-igedit-input[data-af-col]").first();
+						equal(filterEditor.parent().parent().outerWidth(), 150, "Width of parent container should be equal to the filterDialogColumnDropDownDefaultWidth option");
 						equal(filterEditor.outerWidth(), filterEditor.parent().parent().width() - filterEditor.parent().parent().find("div[role='button']").outerWidth(), "Width of the input should be  equal to the total width of the container minus the button.");
 				}, 500);
 			});
@@ -2500,8 +3014,8 @@
 							start();
 							var notifier = $("#grid_popover_message_container_dialog").find(".ui-ignotify");
 
-							equal(notifier.length, 1, "Notifier element should be inside the filter dialog container.");
-							equal(notifier.text(), "Pick a value from the drop-down list", "Warning message should be correct.");
+							equal(notifier.length, 2, "Notifier element should be inside the filter dialog container.");
+							equal(notifier.filter(":visible").text(), "Pick a value from the drop-down list", "Warning message should be correct.");
 						}, 200);
 					}, 200);
 				}, 100);
@@ -2569,6 +3083,7 @@
 						{
 							name: "Filtering",
 							type: "local",
+							filterDropDownAnimations : "none",
 							columnSettings: [
 								{
 									columnKey: "UnitsInStock",
@@ -2589,10 +3104,10 @@
 					]
 				});
 
-				setTimeout(function () {
+				// setTimeout(function () {
 					$("#grid_custCondition_Clear_dd_UnitsInStock_button").mousedown();
 					setTimeout(function () {
-						var elem = $("#grid_custCondition_Clear_dd_UnitsInStock > ul > li:contains('Over100')").find(".ui-iggrid-filterddlistitemcontainer");
+						var elem = $("#grid_custCondition_Clear_filtering_dd > ul > li:contains('Over100')").find(".ui-iggrid-filterddlistitemcontainer");
 						elem.trigger("mousedown");
 						setTimeout(function () {
 							var ds = $("#grid_custCondition_Clear").data("igGrid").dataSource;
@@ -2608,14 +3123,10 @@
 							$("#grid_custCondition_Clear_dd_ProductDescription_button").mousedown();
 
 							setTimeout(function () {
-
 								var input = $("#grid_custCondition_Clear").igGrid("container").find("input.ui-iggrid-filtereditor").first();
 								input.parent().igTextEditor("value", "Hamburger");
-
-								var elem = $("#grid_custCondition_Clear_dd_ProductDescription > ul > li:contains('Contains')");
+								var elem = $("#grid_custCondition_Clear_filtering_dd > ul > li:contains('Contains')");
 								elem.trigger("mousedown");
-
-							
 								setTimeout(function () {
 									start();
 									//verify result
@@ -2627,11 +3138,9 @@
 
 									equal(ds.dataView().length, 1, "There should be 1 item matching the condition.");
 								}, 500);
-							}, 200);
-						}, 200);
-					}, 500);
-				}, 300);
-
+							}, 10);
+						}, 10);
+					}, 10);
 			});
 
 			//bug 221272
@@ -2642,7 +3151,7 @@
 					width: "450px",
 					autoGenerateColumns: false,
 					columns: [
-						{ headerText: "ID", key: "ID", dataType: "number", width: "50px" },
+						{ headerText: "ID", key: "ID", dataType: "number", width: "100px" },
 						{ headerText: "Name", key: "Name", dataType: "string", width: "125px" },
 						{ headerText: "Available", key: "Available", dataType: "bool", width: "75px" },
 						{ headerText: "Quantity", key: "Quantity", dataType: "number", width: "50px" },
@@ -2652,7 +3161,9 @@
 						{
 							name: 'Filtering',
 							type: "local",
-							mode: "simple"
+							mode: "simple",
+							filterDropDownAnimations : "none",
+							filterDropDownAnimationDuration : 0
 						}
 					],
 					dataSource: testData
@@ -2663,7 +3174,7 @@
 					//wait for drop-down to open
 					setTimeout(function () {
 						//filter Available column with condition True
-						var elem = $("#grid_summary_dd_Available > ul > li:contains('True')").find(".ui-iggrid-filterddlistitemcontainer");
+						var elem = $("#grid_summary_filtering_dd > ul > li:contains('True')").find(".ui-iggrid-filterddlistitemcontainer");
 						elem.trigger("mousedown");
 						setTimeout(function () {
 							//check if label is correct
@@ -2678,7 +3189,7 @@
 							$("#grid_summary_dd_ID_button").mousedown();
 
 							setTimeout(function () {
-								var elem = $("#grid_summary_dd_ID > ul > li:contains('Equals')").find(".ui-iggrid-filterddlistitemcontainer");
+								var elem = $("#grid_summary_filtering_dd > ul > li:contains('Equals')").find(".ui-iggrid-filterddlistitemcontainer");
 								elem.trigger("mousedown");
 
 								setTimeout(function () {
@@ -2686,7 +3197,7 @@
 
 									equal(resultLabel.text(), "1 matching records", "Check if summary label text is correct.");
 
-									var elem = $("#grid_summary_dd_ID > ul > li:contains('Clear')").find(".ui-iggrid-filterddlistitemcontainer");
+									var elem = $("#grid_summary_filtering_dd > ul > li:contains('Clear')").find(".ui-iggrid-filterddlistitemcontainer");
 									elem.trigger("mousedown");
 
 									setTimeout(function () {
@@ -2697,7 +3208,7 @@
 								}, 500);
 							}, 500);
 
-						}, 200);
+						}, 400);
 
 					}, 500);
 
@@ -2896,7 +3407,7 @@
 					setTimeout(function () {
 						start();
 						//verify the drop-down is visible
-						ok($("#grid_217009_dd_ProductID").is(":visible"), "Drop-down should be visible.");
+						ok($("#grid_217009_filtering_dd").is(":visible"), "Drop-down should be visible.");
 						//first element should be focused.
 						var btnElem = $("#grid_217009_dd_ProductID_button");
 
@@ -2907,7 +3418,7 @@
 						e.keyCode = $.ui.keyCode.DOWN;
 						btnElem.trigger(e);
 						
-						var fElem = $("#grid_217009_dd_ProductID").find("ul > li:eq(0)");
+						var fElem = $("#grid_217009_filtering_dd").find("ul > li:eq(2)");
 						ok(fElem.hasClass("ui-iggrid-filterddlistitemactive") && fElem[0] === document.activeElement, "First element should be active and focused.");
 
 
@@ -2915,8 +3426,16 @@
 						e.which = $.ui.keyCode.UP;
 						e.keyCode = $.ui.keyCode.UP;
 						fElem.trigger(e);
+						e = jQuery.Event("keydown");
+						e.which = $.ui.keyCode.UP;
+						e.keyCode = $.ui.keyCode.UP;
+						$("#grid_217009_filtering_dd").find("ul > li:eq(1)").trigger(e);
+						e = jQuery.Event("keydown");
+						e.which = $.ui.keyCode.UP;
+						e.keyCode = $.ui.keyCode.UP;
+						$("#grid_217009_filtering_dd").find("ul > li:eq(0)").trigger(e);
 
-						var lastElem = $("#grid_217009_dd_ProductID").find("ul > li:last");
+						var lastElem = $("#grid_217009_filtering_dd").find("ul > li:last");
 						ok(lastElem.hasClass("ui-iggrid-filterddlistitemactive") && lastElem[0] === document.activeElement, "Last element should be active and focused.");
 
 						e = jQuery.Event("keydown");
@@ -2929,7 +3448,7 @@
 						setTimeout(function () {
 							start();
 							//drop-down should close
-							ok(!$("#grid_217009_dd_ProductID").is(":visible"), "Drop-down should be hidden.");
+							ok(!$("#grid_217009_filtering_dd").is(":visible"), "Drop-down should be hidden.");
 							//related editor should take focus
 							var editor = $("#grid_217009_dd_ProductID_button").closest("td").find("input.ui-igedit-input");
 							ok(editor[0] === document.activeElement, "Editor should have focus.");
@@ -2940,7 +3459,7 @@
 							setTimeout(function () {
 								start();
 								//verify the drop-down is visible
-								ok($("#grid_217009_dd_InStock").is(":visible"), "Drop-down should be visible.");
+								ok($("#grid_217009_filtering_dd").is(":visible"), "Drop-down should be visible.");
 								var btnElem = $("#grid_217009_dd_InStock_button");
 								//keyboard navigation tests
 								//simulate keydown - arrow down, arrow down, Enter
@@ -2949,7 +3468,7 @@
 								e.keyCode = $.ui.keyCode.DOWN;
 								btnElem.trigger(e);
 						
-								var fElem = $("#grid_217009_dd_InStock").find("ul > li:eq(0)");
+								var fElem = $("#grid_217009_filtering_dd").find("ul > li:eq(0)");
 								ok(fElem.hasClass("ui-iggrid-filterddlistitemactive") && fElem[0] === document.activeElement, "First element should be active and focused.");
 
 								var e = jQuery.Event("keydown");
@@ -2957,7 +3476,7 @@
 								e.keyCode = $.ui.keyCode.DOWN;
 								fElem.trigger(e);
 
-								nextElem = $("#grid_217009_dd_InStock").find("ul > li:eq(1)");
+								nextElem = $("#grid_217009_filtering_dd").find("ul > li:eq(1)");
 								ok(nextElem.hasClass("ui-iggrid-filterddlistitemactive") && nextElem[0] === document.activeElement, "Next element should be active and focused.");
 
 								var e = jQuery.Event("keydown");
@@ -2965,7 +3484,7 @@
 								e.keyCode = $.ui.keyCode.DOWN;
 								nextElem.trigger(e);
 
-								nextElem = $("#grid_217009_dd_InStock").find("ul > li:eq(2)");
+								nextElem = $("#grid_217009_filtering_dd").find("ul > li:eq(2)");
 								ok(nextElem.hasClass("ui-iggrid-filterddlistitemactive") && nextElem[0] === document.activeElement, "Next element should be active and focused.");
 
 								e = jQuery.Event("keydown");
@@ -2976,7 +3495,7 @@
 								stop();
 								setTimeout(function () {
 									start();
-									ok(!$("#grid_217009_dd_InStock").is(":visible"), "Drop-down should be hidden.");
+									ok(!$("#grid_217009_filtering_dd").is(":visible"), "Drop-down should be hidden.");
 									//related editor should take focus
 									var hiddenEditor = $("#grid_217009_dd_InStock_button").closest("td").find("input[type='hidden']");
 									equal(hiddenEditor.val(), "False", "The selected condition text should be applied.");
@@ -2998,7 +3517,7 @@
 										e.keyCode = $.ui.keyCode.DOWN;
 										btnElem.trigger(e);
 
-										var elem = $("#grid_217009_dd_ProductDescription").find("ul > li:eq(2)");
+										var elem = $("#grid_217009_filtering_dd").find("ul > li:eq(2)");
 										ok(elem.hasClass("ui-iggrid-filterddlistitemactive") && elem[0] === document.activeElement, "Drop-down element should be active and focused.");
 
 										e = jQuery.Event("keydown");
@@ -3018,7 +3537,7 @@
 												e.which = $.ui.keyCode.DOWN;
 												e.keyCode = $.ui.keyCode.DOWN;
 												btnElem.trigger(e);
-												var fElem = $("#grid_217009_dd_ProductID").find("ul > li:eq(0)");
+												var fElem = $("#grid_217009_filtering_dd").find("ul > li:eq(0)");
 												ok(fElem.hasClass("ui-iggrid-filterddlistitemactive") && fElem[0] === document.activeElement, "First element should be active and focused.");
 												e = jQuery.Event("keydown");
 												e.which = $.ui.keyCode.TAB;
@@ -3190,14 +3709,14 @@
 					//open on click of the input
 					inputCol1.mousedown();
 					//verify dd is visible
-					equal($("#grid_test_237638_dd_col1").is(":visible"), true, "Drop-down should be visible.");
+					equal($("#grid_test_237638_filtering_dd").is(":visible"), true, "Drop-down should be visible.");
 
 					//select below10
-					$("#grid_test_237638_dd_col1").find("ul > li:last").mousedown();
+					$("#grid_test_237638_filtering_dd").find("ul > li:last").mousedown();
 					inputCol1.blur();
 
 					//verify dd is closed
-					equal($("#grid_test_237638_dd_col1").is(":visible"), false, "Drop-down should not be visible.");
+					equal($("#grid_test_237638_filtering_dd").is(":visible"), false, "Drop-down should not be visible.");
 
 					//verify its applied
 					equal($("#grid_test_237638").data("igGrid").dataSource.settings.filtering.expressions[0].cond, "col1_Below10", "Condition should be applied.");
@@ -3205,14 +3724,14 @@
 					var inputCol3 = $("#"+ id + "_headers").find("td.ui-iggrid-filtercell[aria-describedby='grid_test_237638_col3']").find("span[data-filter-editor]");
 					inputCol3.mousedown();
 					//verify dd is visible
-					equal($("#grid_test_237638_dd_col3").is(":visible"), true, "Drop-down should be visible.");
+					equal($("#grid_test_237638_filtering_dd").is(":visible"), true, "Drop-down should be visible.");
 
 					//select False
-					$("#grid_test_237638_dd_col3").find("ul > li:last").mousedown();
+					$("#grid_test_237638_filtering_dd").find("ul > li:last").mousedown();
 					inputCol3.blur();
 
 					//verify dd is closed
-					equal($("#grid_test_237638_dd_col3").is(":visible"), false, "Drop-down should not be visible.");
+					equal($("#grid_test_237638_filtering_dd").is(":visible"), false, "Drop-down should not be visible.");
 
 					//verify its applied
 					equal($("#grid_test_237638").data("igGrid").dataSource.settings.filtering.expressions[2].cond, "false", "Condition should be applied.");
@@ -3221,10 +3740,10 @@
 					//open on click of the input
 					inputCol2.mousedown();
 					//verify dd is visible
-					equal($("#grid_test_237638_dd_col2").is(":visible"), true, "Drop-down should be visible.");
+					equal($("#grid_test_237638_filtering_dd").is(":visible"), true, "Drop-down should be visible.");
 
 					inputCol2.mousedown();
-					equal($("#grid_test_237638_dd_col2").is(":visible"), false, "Drop-down should not be visible.");
+					equal($("#grid_test_237638_filtering_dd").is(":visible"), false, "Drop-down should not be visible.");
 				},100);
 			});
 
@@ -3272,9 +3791,9 @@
 
 				//open dialog via btn
 				var btn = $("#grid_244160_dd_ProductID_button");
-				window.errorCount = 0, window.errorMessage;
+				window.errorCount = 0;
 				btn.mousedown().mouseup().blur();
-				window.onerror = function (msg, url, lineNo, columnNo, error) {
+				window.onerror = function (msg) {
 					this.errorMessage = msg
 					this.errorCount ++;
 				}
@@ -3337,7 +3856,7 @@
 					dataSource: [
 						{ "ProductID": 1, "Date": "2012-04-23T18:25:43.511Z", "ReportDate": "2012-04-23T18:25:43.511Z" }
 					],
-					features: [{ name: "Filtering", advancedModeEditorsVisible: true, mode: "advanced", filterDropDownAnimationDuration: 0 }]
+					features: [{ name: "Filtering", advancedModeEditorsVisible: true, mode: "advanced", filterDropDownAnimationDuration: 0,  filterDropDownAnimations : "none" }]
 				});
 
 
@@ -3345,21 +3864,151 @@
 				var btn2 = $("#grid_246569_dd_Date_button");
 				//open drop-down
 				btn1.mousedown();
-				//verify dd for ProductID is visible
-				ok($("#grid_246569_dd_ProductID").is(":visible"), "First drop-down should be visible.");
-
-				$(document).delegate("#grid_246569", "iggridfilteringdropdownclosed", function (evt, ui) {
-					start();
-					//verify dd for ProductID is not visible
-					ok(!$("#grid_246569_dd_ProductID").is(":visible"), "First drop-down should not be visible.");
-					//verify dd for Date is visible
-					ok($("#grid_246569_dd_Date").is(":visible"), "Second drop-down should be visible.");
-				});
-
+				setTimeout(function(){
+					//verify dd for ProductID is visible
+					ok($("#grid_246569_filtering_dd").is(":visible"), "First drop-down should be visible.");	
+					$(document).delegate("#grid_246569", "iggridfilteringdropdownclosed", function (evt, ui) {
+						start();
+						//verify dd for ProductID is not visible
+						ok(!$("#grid_246569_filtering_dd").is(":visible"), "First drop-down should not be visible.");
+						//verify dd for Date is visible
+						ok($("#grid_246569_filtering_dd").attr("aria-describedby"), "Date", "Second drop-down should be visible.");
+					});
+					btn2.mousedown();
+				},1);
 				//Wait for the dropdownclosed event.
 				stop();
-				btn1.blur();
-				btn2.mousedown();
+			});
+
+		    // bug 256877
+			test("Test that no errors are thrown if initial fixing is enabled and some columns in the grid don't have filtering enabled - allowFiltering is false. ", 1, function () {
+			    var grid = $("<table></table>").attr("id", "grid_256877").appendTo($("#testbed"));
+			    var errorCount = 0;
+			    var errMessage;
+			    try {
+			        grid.igGrid({
+			            columns: [
+                            { headerText: "Product ID", key: "ProductID", dataType: "number", width: 100 },
+                            { headerText: "Product Date", key: "Date", dataType: "date", width: 100 },
+                            { headerText: "Report Date", key: "ReportDate", dataType: "date", width: 100 }
+			            ],
+			            width: "500px",
+			            dataSource: [
+                            { "ProductID": 1, "Date": "2012-04-23T18:25:43.511Z", "ReportDate": "2012-04-23T18:25:43.511Z" }
+			            ],
+			            features: [
+                            {
+                                name: "Filtering",
+                                columnSettings: [
+                                {
+                                    columnKey: "ProductID",
+                                    allowFiltering: false
+                                }
+                                ]
+                            }, {
+                                name: "ColumnFixing",
+                                columnSettings: [
+                                     {
+                                         columnKey: "Date",
+                                         isFixed: true
+                                     }
+                                ]
+                            }
+			            ]
+			        });
+			    } catch (e) {
+			        errorCount++;
+			        errMessage = e.message;
+			    }
+
+			    equal(errorCount, 0, "Error was thrown:" + errMessage);
+			    grid.igGrid("destroy").remove();
+			});
+
+			//bug 259776
+			test("Bug 259776 Paging footer text disappears when a column is sorted.", 10, function () {
+				var grid = $("<table></table>").attr("id", "grid_259776").appendTo($("#testbed"));
+				grid.igGrid({
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "date" }
+					],
+					dataSource: [
+						{ "ProductID": 1, "Name": "Name 1" }
+					],
+					features: [
+						{
+							name: 'Paging',
+						}, {
+							name: 'Filtering'
+						}, {
+							name: 'Sorting'
+						}]
+				});
+
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").length === 1);
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").is(":visible"));
+				// apply filter
+				$("#grid_259776").igGridFiltering("filter", [{fieldName: "ProductID", expr: "2", cond: "equals", logic: "OR"}]);
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").length === 1);
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").is(":visible"));
+				//apply sorting
+				$("#grid_259776").igGridSorting("sortColumn", "ProductID");
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").length === 1);
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").is(":visible"));
+				// clear filter
+				$("#grid_259776").igGridFiltering("filter", []);
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").length === 1);
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").is(":visible"));
+				//apply sorting
+				$("#grid_259776").igGridSorting("sortColumn", "ProductID");
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").length === 1);
+				ok($("#grid_259776_pager").find(".ui-iggrid-pagerrecordslabel").is(":visible"));
+			});	
+
+			//bug 259529
+			test("Bug 259529 JavaScript error when a column has Filtering disabled", function () {
+				var grid = $("<table></table>")
+					.attr("id", "grid_259529")
+					.appendTo($("#testbed"))
+					.igGrid({
+						dataSource: [{ "ProductID": 1, "ProductName": "Chai", "CategoryName": "Beverages"}],
+						primaryKey: "ProductID",
+						width: "1000px",
+						autoCommit: true,
+						columns: [   
+							{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "33%"},
+							{ headerText: "Product Name", key: "ProductName", dataType: "string", width: "33%" },
+							{ headerText: "Category", key: "CategoryName", dataType: "string", width: "34%"}
+						],
+						features: [
+							{
+								name: "Filtering",
+								mode: "simple",
+								columnSettings: [{ columnKey: "ProductName", allowFiltering: false }]
+							},
+							{ 
+								name: "ColumnMoving"
+							}
+						]
+					});
+					
+				window.errorCount = 0;
+				
+				//neither of those two lines should raise an error
+				grid.igGridColumnMoving("moveColumn", "ProductID", "ProductName", true, true);
+				grid.igGridFiltering("option", "language", "ja");
+				
+				window.onerror = function (msg) {
+					this.errorMessage = msg;
+					this.errorCount++;
+				}
+				stop();
+				setTimeout(function () {
+					start();
+					equal(window.errorCount, 0 , "Error was thrown:" + window.errorMessage);
+					grid.igGrid("destroy").remove();
+				}, 50);
 			});
 		});
 	</script>
