@@ -172,7 +172,7 @@
                         	name: "Resizing",
                             columnResizing: function (e, args) {
                                 var originalWidth = args.owner.element.find("> thead > tr[data-header-row]").first().children("th").not("[data-skip=true]").get(args.columnIndex).offsetWidth;
-                        		addUndoState("resize", args.columnKey, false, originalWidth);
+                                addUndoState("resize", args.columnKey, false, originalWidth);
                         	},
                         	columnResized: function (e, args) {
                         		var columnKey = args.columnKey,
@@ -271,7 +271,7 @@
     				case "resize": loadResizingStateArray(key, value); break;
     				default: break;
     			}
-    		}
+            }
             function loadPagingState(key, value) {
                 if (gridHistoryJS.data("igGrid")) {
                     gridHistoryJS.igGridPaging("pageIndex", value - 1);
