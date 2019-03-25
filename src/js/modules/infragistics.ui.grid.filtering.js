@@ -5443,6 +5443,13 @@
 				}], ul);
 				this._renderDropDownToList(obj, conds, ul);
 			}
+			ul.parent().bind({
+
+			//bind mousedown of the div element containing the scrollbar
+			mousedown: function() {
+					self._cancelNextBlur = true;
+				}
+			});
 			ul.children().bind({
 				focus: function (evt) {
 					$(evt.target).parent().data("focussed", true);
@@ -6793,7 +6800,7 @@
 		_checkCloseDropDown: function (evt) {
 			var colKey =  $(evt.target).closest("ul").parent().attr("aria-describedby"),
 			colIndex;
-			if (!$(evt.target).closest("ul").data("focussed") && this.options) {
+			if (!$(evt.target).closest("ul").data("focussed") && !this._cancelNextBlur && this.options) {
 				$.each(this.options.columnSettings, function (index, col) {
 					if (col.columnKey === colKey) {
 						colIndex = index;
@@ -6802,6 +6809,10 @@
 				});
 				this._closeDropDown({ target: this._editorProviders[ colIndex ].getEditor().element,
 					currentTarget: this._editorProviders[ colIndex ].getEditor().element });
+			}else if (this._cancelNextBlur) {
+				this.grid._rootContainer()
+					.find("#" + this.grid.id() + "_dd_" + colKey + "_button").focus();
+				this._cancelNextBlur = false;
 			}
 		},
 		/* append dropdowns as children of the grid container */
