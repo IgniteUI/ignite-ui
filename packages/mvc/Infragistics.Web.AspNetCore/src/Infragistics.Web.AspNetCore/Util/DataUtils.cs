@@ -1,6 +1,11 @@
 ﻿#region usings
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Internal;
+using Microsoft.Extensions.Primitives;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 
@@ -203,5 +208,45 @@ namespace Infragistics.Web.Mvc
 				return "object";
 			}
 		}
+
+        /// <summary>
+        /// Builds the query string depending on the request type
+        /// </summary>
+        /// <param name="context"></param>
+        /// <returns></returns>
+        public static IQueryCollection GetQueryString(HttpContext context)
+        {
+            IQueryCollection queryString = context != null ? context.Request.Query : new Microsoft.AspNetCore.Http.Internal.QueryCollection();
+
+            context.Request.EnableRewind();
+
+            // extracting parameters for POST requests
+            if (context.Request.Method == "POST")
+            {
+
+                var request = context.Request;
+                request.EnableRewind();
+                var body = request.Body;
+
+                var buffer = new byte[Convert.ToInt32(request.ContentLength)];
+                request.Body.Read(buffer, 0, buffer.Length);
+                request.Body.Seek(0, SeekOrigin.Begin);
+                string bodyAsText = System.Text.Encoding.UTF8.GetString(buffer);
+                request.Body = body;
+
+                var dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(bodyAsText);
+                if (dict != null)
+                {
+                    var dictStringVals = new Dictionary<string, StringValues>(dict.Count);
+                    foreach (var k in dict)
+                    {
+                        dictStringVals.Add(k.Key, (StringValues)k.Value);
+                    }
+                    queryString = new Microsoft.AspNetCore.Http.Internal.QueryCollection(dictStringVals);
+                }
+            }
+
+            return queryString;
+        }
     }
 }

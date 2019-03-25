@@ -1,4 +1,4 @@
-﻿#region usings
+﻿﻿#region usings
 using System;
 using System.Collections.Generic;
 using System.Collections;
@@ -591,10 +591,18 @@ namespace Infragistics.Web.Mvc
 			get { return GetBool("enableResizeContainerCheck"); }
 			set { SetBool("enableResizeContainerCheck", value); }
 		}
-		/// <summary>
-		/// Content type of the response. See http://api.jquery.com/jQuery.ajax/ => contentType
-		/// </summary>
-		public string ResponseContentType
+        /// <summary>
+        /// Specifies the HTTP verb to be used to issue the requests to a remote data source.
+        /// </summary>
+        public string RequestType
+        {
+            get { return GetString("requestType"); }
+            set { SetString("requestType", value); }
+        }
+        /// <summary>
+        /// Content type of the response. See http://api.jquery.com/jQuery.ajax/ => contentType
+        /// </summary>
+        public string ResponseContentType
 		{
 			get { return GetString("responseContentType"); }
 			set { SetString("responseContentType", value); }
@@ -2306,6 +2314,20 @@ namespace Infragistics.Web.Mvc
 			NameValueCollection queryString = this.HtmlHelper != null ? this.HtmlHelper.ViewContext.HttpContext.Request.QueryString :
 				(HttpContext.Current == null) ? new NameValueCollection() : HttpContext.Current.Request.QueryString;
 
+			// extracting parameters for POST requests
+			if (HttpContext.Current.Request.HttpMethod == "POST")
+			{
+				Stream req = this.HtmlHelper != null ? this.HtmlHelper.ViewContext.HttpContext.Request.InputStream :
+					HttpContext.Current.Request.InputStream;
+				req.Seek(0, SeekOrigin.Begin);
+				string json = new StreamReader(req).ReadToEnd();
+				var dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+				queryString = dict.Aggregate(new NameValueCollection(),
+					(seed, current) => {
+						seed.Add(current.Key, current.Value);
+						return seed;
+					});
+			}
 
 			this.GetDataColumns();
 

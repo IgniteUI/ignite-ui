@@ -669,10 +669,18 @@ namespace Infragistics.Web.Mvc
 			get { return GetBool("enableResizeContainerCheck"); }
 			set { SetBool("enableResizeContainerCheck", value); }
 		}
-		/// <summary>
-		/// Content Type of the response. See http://api.jquery.com/jQuery.ajax/ => contentType
-		/// </summary>
-		public string ResponseContentType
+        /// <summary>
+        /// Specifies the HTTP verb to be used to issue the requests to a remote data source.
+        /// </summary>
+        public string RequestType
+        {
+            get { return GetString("requestType"); }
+            set { SetString("requestType", value); }
+        }
+        /// <summary>
+        /// Content Type of the response. See http://api.jquery.com/jQuery.ajax/ => contentType
+        /// </summary>
+        public string ResponseContentType
 		{
 			get { return GetString("responseContentType"); }
 			set { SetString("responseContentType", value); }
@@ -2409,7 +2417,7 @@ namespace Infragistics.Web.Mvc
             // 0. Apply Paging, Sorting and Filtering (the grid doesn't do that actually, the logic is delegated to the feature)
             // IQueryCollection queryString = HttpContext.Current.Request.QueryString;
             HttpContext context = this.HtmlHelper != null ? this.HtmlHelper.ViewContext.HttpContext : this._context;
-            IQueryCollection queryString = context != null ? context.Request.Query : new Microsoft.AspNetCore.Http.Internal.QueryCollection();
+            IQueryCollection queryString = DataUtils.GetQueryString(context);
 
             this.GetDataColumns();
 
