@@ -6914,7 +6914,7 @@
 				block = this.grid._rootContainer().find("#" + this.grid.container().attr("id") + "_block"),
 				dialog = this._getFilterDialog();
 			/* M.H. 19 Sep 2016 Fix for bug 225655: When renderFilterButton is false clicking on the input element of a boolen column throws an error */
-			if (this._animating && id === this._animatingId) {
+			if (this._animating && (id === this._animatingId || colKey === this._animatingId)) {
 				return;
 			}
 			/* L.A. 18 October 2012 - Fixing bug #123537 */
