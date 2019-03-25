@@ -6421,7 +6421,7 @@
 				this.options.type === "remote" ? 0 : this.grid._calcOffsetForCol(null, col)
 			);
 			input.data("provider", provider);
-
+			input.data("colKey", col.key);
 			if (isCustomProvider) {
 				provider.setValue(defaultValue);
 			}
@@ -7375,15 +7375,13 @@
 			return true;
 		},
 		_editorValueForCondition: function (filterCondition, editorProvider) {
-		    var date = new Date(), custConds = this._dsTransformedCustomConditions, colKey, editorIndex;
+		    var date = new Date(), custConds = this._dsTransformedCustomConditions, colKey;
 			if (filterCondition === "true") {
 				editorProvider.setValue(this._getLocaleValue("trueLabel"));
 			} else if (filterCondition === "false") {
 				editorProvider.setValue(this._getLocaleValue("falseLabel"));
 			} else if (filterCondition === "today") {
-				editorIndex = this._editorProviders.indexOf(editorProvider);
-			    colKey = this.options.columnSettings[ editorIndex ].columnKey;
-
+			    colKey = editorProvider.getEditor().element.data("colKey");
 				if (this.grid.columnByKey(colKey).dateDisplayType === "utc") {
 				    editorProvider.setValue(new Date(
 						Date.UTC(date.getFullYear(),
@@ -7394,8 +7392,7 @@
 				    editorProvider.setValue(date);
 				}
 			} else if (filterCondition === "yesterday") {
-				editorIndex = this._editorProviders.indexOf(editorProvider);
-			    colKey = this.options.columnSettings[ editorIndex ].columnKey;
+			    colKey = editorProvider.getEditor().element.data("colKey");
 				if (this.grid.columnByKey(colKey).dateDisplayType === "utc") {
 				    editorProvider.setValue(new Date(
 										Date.UTC(date.getFullYear(),
