@@ -3925,6 +3925,57 @@ test(testId_46, function(){
 			    grid.igGrid("destroy").remove();
 			});
 
+			// bug 244433
+			test("Check filtering editor text when column's dateDisplayType is 'utc'", 6, function() {
+				var grid = $("<table></table>").attr("id", "grid_244433").appendTo($("#testbed"));
+				var date = new Date();
+				var todayUTC =new Date(
+										Date.UTC(date.getFullYear(),
+										date.getMonth(),
+										date.getDate(),
+										0, 0, 0, 0));
+				var yesterdayUTC = new Date(
+										Date.UTC(date.getFullYear(),
+										date.getMonth(),
+										date.getDate() - 1,
+										0, 0, 0, 0));
+				grid.igGrid({
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Date", key: "Date", dataType: "date", dateDisplayType: "utc", format: "dd-MMM-yyyy" }
+					],
+					width: "500px",
+					dataSource: [
+						{ "ProductID": 1, "Date": todayUTC.toUTCString() },
+						{ "ProductID": 2, "Date": yesterdayUTC.toUTCString() }
+					],
+					features: [{ name: "Filtering" }]
+				});
+
+				// filter by Today
+				grid.igGridFiltering("filter", [{ fieldName: "Date", cond: "today" }]);
+				var res = grid.data('igGrid').dataSource.dataView();
+				equal(res.length, 1, "There should be 1 result for Today.");
+				equal(res[0].ProductID, 1, "Record with today value should be in filter result.");
+				
+				// check value in filter editor
+				var todayFormattedDate = $.ig.formatDate("dd-MMM-yyyy", todayUTC);
+				var editorDisplayValue = $(grid.find("span[data-filter-editor]")[1]).data("igDatePicker").displayValue();
+				equal(editorDisplayValue, todayFormattedDate, "Display date in filter editor should be in UTC.");
+
+				// filter by Yesterday
+				grid.igGridFiltering("filter", [{ fieldName: "Date", cond: "yesterday" }]);
+				res = grid.data('igGrid').dataSource.dataView();
+				equal(res.length, 1, "There should be 1 result for Today.");
+				equal(res[0].ProductID, 2, "Record with yesterday value should be in filter result.");
+				
+				// check value in filter editor
+				var yesterdayFormattedDate = $.ig.formatDate("dd-MMM-yyyy", yesterdayUTC);
+				editorDisplayValue = $(grid.find("span[data-filter-editor]")[1]).data("igDatePicker").displayValue();
+				equal(editorDisplayValue, yesterdayFormattedDate, "Display date in filter editor should be in UTC.");
+				grid.igGrid("destroy").remove();
+			});
+
 			//bug 259776
 			test("Bug 259776 Paging footer text disappears when a column is sorted.", 10, function () {
 				var grid = $("<table></table>").attr("id", "grid_259776").appendTo($("#testbed"));
