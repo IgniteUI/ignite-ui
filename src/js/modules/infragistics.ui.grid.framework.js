@@ -9868,7 +9868,9 @@
 						if (!hasFixedHeader && this._gridWidthGTColWidth && this._hasVerticalScrollbar) {
 							gridWidth -= this._scrollbarWidth();
 							this._lastColPixelWidth -= this._scrollbarWidth();
-							this._lastDataCol.css("width", this._lastColPixelWidth + "px");
+							if (this._lastDataCol) {
+								this._lastDataCol.css("width", this._lastColPixelWidth + "px");
+							}
 						}
 					} else if (this._allColumnWidthsInPercentage) {
 						gridWidth = this.container().width();
@@ -9876,7 +9878,9 @@
 						if (this._allSpecialColumnsInPercentage() === true && specialColumnsWidth > 0) {
 							this._lastColPercentWidth = this._lastColPercentWidth - specialColumnsWidth;
 						}
-						this._lastDataCol.css("width", this._lastColPercentWidth + "%");
+						if (this._lastDataCol) {
+							this._lastDataCol.css("width", this._lastColPercentWidth + "%");
+						}
 						if (hasFixedHeader) {
 							this._lastHeaderCol.css("width", this._lastColPercentWidth + "%");
 						}
