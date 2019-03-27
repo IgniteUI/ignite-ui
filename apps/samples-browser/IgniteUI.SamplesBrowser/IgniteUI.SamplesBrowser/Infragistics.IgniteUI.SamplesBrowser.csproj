@@ -17,7 +17,7 @@
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
     <UseIISExpress>true</UseIISExpress>
-    <IISExpressSSLPort>44351</IISExpressSSLPort>
+    <IISExpressSSLPort>44372</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
     <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
     <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
@@ -65,26 +65,26 @@
     <Reference Include="EntityFramework, Version=4.4.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.5.0.0\lib\net40\EntityFramework.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=4.18.2.34, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc4.18.2.307\lib\net40\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
+    <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=4.19.1.8, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc4.19.1.139\lib\net40\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc, Version=4.18.2.37, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Mvc.4.18.2.37\lib\Infragistics.Web.Mvc.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc, Version=4.19.1.9, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Mvc.4.19.1.9\lib\Infragistics.Web.Mvc.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.Core, Version=18.2.20182.307, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.Core.18.2.307\lib\net40\Infragistics.Web.Mvc.Documents.Core.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Core, Version=19.1.20191.139, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Core.19.1.139\lib\net40\Infragistics.Web.Mvc.Documents.Core.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.Excel, Version=18.2.20182.307, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.Excel.18.2.307\lib\net40\Infragistics.Web.Mvc.Documents.Excel.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Excel, Version=19.1.20191.139, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Excel.19.1.139\lib\net40\Infragistics.Web.Mvc.Documents.Excel.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.IO, Version=18.2.20182.307, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.IO.18.2.307\lib\net40\Infragistics.Web.Mvc.Documents.IO.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc.Documents.IO, Version=19.1.20191.139, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.IO.19.1.139\lib\net40\Infragistics.Web.Mvc.Documents.IO.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.Reports, Version=18.2.20182.307, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.Reports.18.2.307\lib\net40\Infragistics.Web.Mvc.Documents.Reports.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Reports, Version=19.1.20191.139, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Reports.19.1.139\lib\net40\Infragistics.Web.Mvc.Documents.Reports.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc.Documents.Word, Version=18.2.20182.307, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.jQuery.Documents.Word.18.2.307\lib\net40\Infragistics.Web.Mvc.Documents.Word.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc.Documents.Word, Version=19.1.20191.139, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.jQuery.Documents.Word.19.1.139\lib\net40\Infragistics.Web.Mvc.Documents.Word.dll</HintPath>
     </Reference>
     <Reference Include="Ionic.Zip, Version=1.9.1.8, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
       <HintPath>..\packages\Unofficial.Ionic.Zip.1.9.1.8\lib\Ionic.Zip.dll</HintPath>
