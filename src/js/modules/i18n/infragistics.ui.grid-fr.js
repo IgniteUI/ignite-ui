@@ -155,7 +155,7 @@
 			conditionListLengthCannotBeZero: "Le tableau conditionList dans columnSettings est vide. Un tableau adapté pour conditionList doit être fourni.",
 			conditionNotValidForColumnType: "La condition ’{0}’ n’est pas valide pour la configuration actuelle. Elle doit être remplacée par une condition adaptée au type de colonne {1}.",
 			defaultConditionContainsInvalidCondition: "defaultExpression pour la colonne ’{0}’ contient une condition qui n’est pas autorisée. Remplacez-la par une condition adaptée au type de colonne {0}.",
-			initialConditionIsNotInTheConditionsListArrayOrIsNotInTheDefaultConditions: "The initial condition set in the columnSettings for column '{0}' is not from the default(or custom conditions) or is not avaliable in the conditionList array set in columnSettins.Please apply a valid condition."
+			initialConditionIsNotInTheConditionsListArrayOrIsNotInTheDefaultConditions: "La condition initiale définie dans columnSettings de la colonne '{0}' ne provient pas des conditions par défaut (ni des conditions personnalisées) ou n’est pas disponible dans le tableau conditionList défini dans columnSettings. Veuillez appliquer une condition valide."
 		
 	};
 
