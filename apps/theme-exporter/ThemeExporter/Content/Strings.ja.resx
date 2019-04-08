@@ -233,7 +233,7 @@
 &lt;pre style="color: gray"&gt;
 &amp;lt;link href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" rel="stylesheet" type="text/css" /&amp;gt;
 &amp;lt;link href="css/themes/cyborg/infragistics.theme.css" rel="stylesheet" type="text/css" /&amp;gt;
-&amp;lt;link href="//cdn-na.infragistics.com/igniteui/2018.2/latest/css/structure/infragistics.css"  rel="stylesheet" type="text/css" /&amp;gt;
+&amp;lt;link href="//cdn-na.infragistics.com/igniteui/latest/css/structure/infragistics.css"  rel="stylesheet" type="text/css" /&amp;gt;
 &lt;/pre&gt;
 &lt;p&gt;&lt;strong&gt;注:&lt;/strong&gt; この例は、Bootstrap への CDN リンクおよび Ignite UI 構造ファイルについて説明します。アプリケーションで CDN を使用するかどうかは任意です。&lt;/p&gt;
 &lt;p&gt;Cyborg テーマ スタイルの Ignite UI および jQuery UI ウィジェットのページを実行できます。&lt;/p&gt;</value>
