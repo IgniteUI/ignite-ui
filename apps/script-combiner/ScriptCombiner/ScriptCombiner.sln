@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2013
-VisualStudioVersion = 12.0.40629.0
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.329
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{88E88ECF-399D-4300-80B6-5C65A97CD087}"
 	ProjectSection(SolutionItems) = preProject
@@ -32,5 +32,23 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {AEC1DF00-4580-42A2-A122-DAE693FF4192}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 2
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://tfs3.infragistics.local:8080/tfs/engineering
+		SccProjectUniqueName0 = ..\\modules\\samples-browser\\IgniteUI.SamplesBrowser\\Infragistics.IgniteUI.SamplesBrowser.Shared\\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj
+		SccProjectName0 = ../modules/samples-browser/IgniteUI.SamplesBrowser/Infragistics.IgniteUI.SamplesBrowser.Shared
+		SccAuxPath0 = http://tfs3.infragistics.local:8080/tfs/engineering
+		SccLocalPath0 = ..\\modules\\samples-browser\\IgniteUI.SamplesBrowser\\Infragistics.IgniteUI.SamplesBrowser.Shared
+		SccProvider0 = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccProjectUniqueName1 = ScriptCombiner.csproj
+		SccProjectName1 = .
+		SccAuxPath1 = http://tfs3.infragistics.local:8080/tfs/engineering
+		SccLocalPath1 = .
+		SccProvider1 = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 	EndGlobalSection
 EndGlobal
