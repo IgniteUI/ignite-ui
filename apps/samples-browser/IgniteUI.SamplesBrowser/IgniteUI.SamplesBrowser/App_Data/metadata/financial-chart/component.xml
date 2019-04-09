@@ -52,7 +52,7 @@
 	  <LocalizedSampleString Key="XFC_ToolbarVisible" Value="ツールバーの表示" />
     <LocalizedSampleString Key="XFC_Label_ChartType" Value="以下のコンボを使用してファイナンシャル チャート タイプを変更します。" />
     <LocalizedSampleString Key="XFC_Label_VolumeType" Value="以下のコンボを使用してファイナンシャル ボリューム タイプを変更します。" />
-	  <LocalizedSampleString Key="XFC_CrosshairsLayer" Value="Crosshairs Layer" />
+	  <LocalizedSampleString Key="XFC_CrosshairsLayer" Value="十字線レイヤー" />
 	  <LocalizedSampleString Key="XFC_Callout_Min" Value="MIN PRICE" />
 	  <LocalizedSampleString Key="XFC_Callout_Max" Value="MAX PRICE" />
 	  <LocalizedSampleString Key="XFC_Callout_Split" Value="SPLIT" />

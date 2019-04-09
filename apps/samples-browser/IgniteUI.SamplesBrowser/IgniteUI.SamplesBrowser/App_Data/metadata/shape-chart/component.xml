@@ -62,16 +62,16 @@
       <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="軸の副グリッド線の間隔"/>
       <LocalizedSampleString Key="AxisMajorGridlinesInterval" Value="軸の主グリッド線の間隔"/>  
       <LocalizedSampleString Key="AxisLabelAngle" Value="軸ラベルの角度"/>
-      <LocalizedSampleString Key="AxisLabelVisible" Value="Axis Labels Visible:"/>
-      <LocalizedSampleString Key="AxisLabelMargin" Value="Axis Labels Margin:"/>
-      <LocalizedSampleString Key="AxisLabelTextColor" Value="Axis Labels Color:"/>
+      <LocalizedSampleString Key="AxisLabelVisible" Value="軸ラベルの表示:"/>
+      <LocalizedSampleString Key="AxisLabelMargin" Value="軸ラベルのマージン:"/>
+      <LocalizedSampleString Key="AxisLabelTextColor" Value="軸ラベルの色:"/>
       <LocalizedSampleString Key="AxisLabelFontSize" Value="軸ラベル フォント サイズ"/>
       <LocalizedSampleString Key="AxisLabelExtent" Value="軸ラベルの範囲"/>    
       <LocalizedSampleString Key="AxisTitleAngle" Value="軸タイトルの角度"/>
       <LocalizedSampleString Key="AxisTitleFontSize" Value="軸タイトルのフォント サイズ"/>
       <LocalizedSampleString Key="AxisTitleMargin" Value="軸タイトルのマージン"/>
-      <LocalizedSampleString Key="AxisTitleVisible" Value="Axis Title Visible:"/>
-      <LocalizedSampleString Key="AxisTitleTextColor" Value="Axis Title Color:"/>
+      <LocalizedSampleString Key="AxisTitleVisible" Value="軸タイトルの表示:"/>
+      <LocalizedSampleString Key="AxisTitleTextColor" Value="軸タイトルの色:"/>
       <LocalizedSampleString Key="XAxisTitle" Value="X 軸タイトル"/> 
       <LocalizedSampleString Key="YAxisTitle" Value="Y 軸タイトル"/>
       <LocalizedSampleString Key="PriceTitle" Value="価格 ($)"/>
