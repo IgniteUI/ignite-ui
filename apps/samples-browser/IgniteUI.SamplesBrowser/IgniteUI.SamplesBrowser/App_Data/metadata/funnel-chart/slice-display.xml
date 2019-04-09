@@ -9,7 +9,7 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Slice Display</Title>
+    <Title>スライスの表示</Title>
     <Description>このサンプルは、ファンネル チャート コントロールでデータをスライスとして描画します。大きい値は上側、小さい値は下側に描画されます。スライスの位置を反転することもできます。</Description>
     <HelpTopics>
       <HelpTopic Title="概要" TopicName="igfunnelchart-overview" />

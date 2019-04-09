@@ -632,12 +632,12 @@
       
       <LocalizedSampleString Key="XAxisOptions" Value="XAxis Options" />
       <LocalizedSampleString Key="YAxisOptions" Value="YAxis Options" />
-      <LocalizedSampleString Key="AxisMajorGridlinesVisible" Value="Major Gridlines Visible:" />
-      <LocalizedSampleString Key="AxisMajorGridlinesThickness" Value="Major Gridlines Thickness:" />
-      <LocalizedSampleString Key="AxisMajorGridlinesInterval" Value="Major Gridlines Interval:" />
-      <LocalizedSampleString Key="AxisMinorGridlinesVisible" Value="Minor Gridlines Visible:" />
-      <LocalizedSampleString Key="AxisMinorGridlinesThickness" Value="Minor Gridlines Thickness:" />
-      <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="Minor Gridlines Interval:" />
+      <LocalizedSampleString Key="AxisMajorGridlinesVisible" Value="主グリッド線の表示:" />
+      <LocalizedSampleString Key="AxisMajorGridlinesThickness" Value="主グリッド線の太さ:" />
+      <LocalizedSampleString Key="AxisMajorGridlinesInterval" Value="主グリッド線の間隔:" />
+      <LocalizedSampleString Key="AxisMinorGridlinesVisible" Value="副グリッド線の表示:" />
+      <LocalizedSampleString Key="AxisMinorGridlinesThickness" Value="副グリッド線間隔の太さ:" />
+      <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="副グリッド線間隔:" />
  
       <LocalizedSampleString Key="ExportImage" Value="画像としてエクスポート" />
       <LocalizedSampleString Key="Chart_lbl_crosshair_layer" Value="十字線レイヤー" />

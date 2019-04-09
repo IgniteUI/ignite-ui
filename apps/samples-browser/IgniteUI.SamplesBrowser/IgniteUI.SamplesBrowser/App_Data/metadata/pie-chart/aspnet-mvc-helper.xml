@@ -10,7 +10,7 @@
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Using ASP.NET MVC</Title>
+    <Title>ASP.NET MVC の使用</Title>
     <ShortDescription>このサンプルは、ASP.NET MVC ヘルパーによって作成された円チャートを表示します。</ShortDescription>
     <Description></Description>
     <HelpTopics>
