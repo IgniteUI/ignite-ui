@@ -255,13 +255,13 @@ namespace IgniteUI.SamplesBrowser.Controllers
 						this.CreateSamplePage(outDir, control.PathID, samplePath);
 
 
-					//foreach (SampleGroup sampleGrp in control.SampleGroups)
-					//{
-					//	foreach (string samplePath in sampleGrp.SamplePathIDs)
-					//	{
-					//		this.CreateSamplePage(outDir, control.PathID, samplePath);
-					//	}
-					//}
+					foreach (SampleGroup sampleGrp in control.SampleGroups)
+					{
+						foreach (string samplePath in sampleGrp.SamplePathIDs)
+						{
+							this.CreateSamplePage(outDir, control.PathID, samplePath);
+						}
+					}
 
 				}
 			}
