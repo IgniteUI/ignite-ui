@@ -3,6 +3,9 @@
   <RedirectToSample CopyTargetTitleAndDescription="none">linear-gauge/scale-settings</RedirectToSample>
   <LocalizedContent Language="en">
     <ShortDescription>
+      This sample demonstrates the supported scale configurations of the igLinearGauge control.
+    </ShortDescription>
+    <Description>
       <![CDATA[
       The igLinearGauge is useful for showing a single measure on a linear range. This control supports various configurations including 
       <a href="~/linear-gauge/gauge-orientation">vertical orientation</a>, 
@@ -10,22 +13,19 @@
       <a href="~/linear-gauge/animated-transitions">animations</a>. 
       See the complete list of samples in the menu.
     ]]>
-    </ShortDescription>
-    <Description>
-      This sample demonstrates the supported scale configurations of the igLinearGauge control.
     </Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <ShortDescription>
+      このサンプルでは、igLinearGauge コントロールのサポートされるスケール構成を紹介します。
+    </ShortDescription>
+    <Description>
       <![CDATA[
       ゲージはリニア範囲に単一のメジャーを表示する場合に便利です。このコントロールは、
       <a href="~/linear-gauge/gauge-orientation">垂直方向</a>、
       <a href="~/linear-gauge/needle-settings">針のカスタマイズ</a>、および
       <a href="~/linear-gauge/animated-transitions">アニメーション</a>などの構成をサポートします。サンプルをすべて表示するには、メニューを参照してください。
     ]]>
-    </ShortDescription>
-    <Description>
-      このサンプルでは、igLinearGauge コントロールのサポートされるスケール構成を紹介します。
     </Description>
   </LocalizedContent>
 </Sample>

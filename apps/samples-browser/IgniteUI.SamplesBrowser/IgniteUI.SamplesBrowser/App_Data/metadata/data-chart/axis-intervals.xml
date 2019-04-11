@@ -10,7 +10,7 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>軸間隔</Title>
-    <Description>このサンプルは、チャート コントロールの数値とカテゴリ軸の主軸および副軸で間隔を設定する方法を紹介します。</Description>
+    <ShortDescription>このサンプルは、チャート コントロールの数値とカテゴリ軸の主軸および副軸で間隔を設定する方法を紹介します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="シリーズ タイプ (igDataChart)" TopicName="igdatachart-series-types" />
     </HelpTopics>
