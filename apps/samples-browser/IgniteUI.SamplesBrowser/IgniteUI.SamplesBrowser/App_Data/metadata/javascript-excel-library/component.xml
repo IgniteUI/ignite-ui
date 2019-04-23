@@ -173,6 +173,9 @@
       <LocalizedSampleString Key="Select_excel_file" Value="[ファイルを選択]/[参照...] ボタンをクリックして、サンプル Excel ファイルを選択します。"/>
       <LocalizedSampleString Key="Invalid_file" Value="選択のファイル形式がサポートされていません。有効な Excel ファイルを選択してください ('.xls, *.xlsx')。"/>
       <LocalizedSampleString Key="Corrupted_file" Value="Excel ファイルは破損しています。"/>
+      <LocalizedSampleString Key="Line" Value="折れ線"/>
+      <LocalizedSampleString Key="Column" Value="柱状"/>
+      <LocalizedSampleString Key="Generate_Workbook" Value="ワークブックを生成"/>
     </LocalizedSampleStrings>
   </LocalizedContent>
   
