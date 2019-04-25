@@ -15,7 +15,7 @@
     </style>
 
     <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet"/>
-    <link href="../../igniteui/css/themes/infragistics/infragistics.css" rel="stylesheet"/>
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet"/>
 
     <!--Required scripts-->    
     <script src="https://igniteui.com/js/modernizr.min.js"></script>
@@ -156,10 +156,6 @@
             chart.setSourceData('Sheet1!B3:M8', true);
 
             saveWorkbook(workbook, "Table.xlsx");
-        }
-
-        function getRandomBetween(min, max) {
-            return Math.floor(Math.random() * (max - min + 1)) + min;
         }
 
         function saveWorkbook(workbook, name) {
