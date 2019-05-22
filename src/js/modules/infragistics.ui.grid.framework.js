@@ -9770,7 +9770,7 @@
 				tbody.innerHeight() < parseInt(this.options.height, 10));
 			return !hasVScrollbar;
 		},
-		_adjustLastColumnWidth: function (colgroupsRerendered) {
+		_adjustLastColumnWidth: function (colgroupsRerendered, specialWidth) {
 			// if fixed headers is enabled, we need to make sure the last column's width is adjusted appropriately
 			// we have to do this here, because we don't know if we need a scroll bar or not, before data is actually rendered
 			// if colgroupsRerendered is true this function should always be called
@@ -9830,7 +9830,7 @@
 							});
 						}
 						/* take the special columns widths into account */
-						specialColumnsWidth = this._calculateSpecialColumnsWidth();
+						specialColumnsWidth = specialWidth || this._calculateSpecialColumnsWidth();
 						if (specialColumnsWidth > 0) {
 							if (this._autoadjustedColumn && this._lastColPixelWidth) {
 								//if the last column was autofited we should substract the
@@ -9874,7 +9874,7 @@
 						}
 					} else if (this._allColumnWidthsInPercentage) {
 						gridWidth = this.container().width();
-						specialColumnsWidth = this._calculateSpecialColumnsWidth();
+						specialColumnsWidth = specialWidth || this._calculateSpecialColumnsWidth();
 						if (this._allSpecialColumnsInPercentage() === true && specialColumnsWidth > 0) {
 							this._lastColPercentWidth = this._lastColPercentWidth - specialColumnsWidth;
 						}
