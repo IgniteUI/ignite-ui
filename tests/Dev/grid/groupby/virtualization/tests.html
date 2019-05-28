@@ -56,7 +56,6 @@
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>
-	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
 
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.tree.js"></script>
 	<script type="text/javascript" src="../common.js"></script>
@@ -528,48 +527,6 @@
 					}, 500);
 				}, 500);
 			});
-			//bug 262631: Grouped row's colspan is wrong when virtualization is enabled
-			test("Test if group row has correct span if virtualization and MCH are enabled.", function () {
-                var grid = $('<table id="grid_262631"></table>').appendTo($('#testbed'));
-                grid.igGrid({
-                    autoGenerateColumns: false,
-                    renderCheckboxes: true,
-                    width: "100%",
-                    height: "400px",
-                    rowVirtualization: true,
-                    virtualizationMode: "continuous",
-                    columns: [
-                        { headerText: "ProductName", key: "ProductName", dataType: "string", width: "15%" },
-                        { headerText: "ShipName", key: "ShipName", dataType: "string", width: "20%" },
-                        { headerText: "OrderDate", key: "OrderDate", dataType: "date", width: "10%" },
-                        { headerText: "ExtendedPrice", key: "ExtendedPrice", dataType: "number", format: "currency", width: "10%" },
-                        {    
-                            headerText: "Ship Info",
-                            group: [
-                                { headerText: "ShipAddress", key: "ShipAddress", dataType: "string", width: "15%" },
-                                { headerText: "ShipCity", key: "ShipCity", dataType: "string", width: "10%" },
-                                { headerText: "ShipCountry", key: "ShipCountry", dataType: "string", width: "10%" },
-                                { headerText: "ShipPostalCode", key: "ShipPostalCode", dataType: "string", width: "10%" }
-                            ]
-                        }
-                    ],
-                    dataSource: northwindInvoices,
-                    features:
-                    [
-                        {
-                            name: 'MultiColumnHeaders'
-                        },
-                        {
-                            name: "GroupBy"
-                        },
-
-                    ]
-                });
-                    $("#grid_262631").igGridGroupBy("groupByColumn", "ProductName");
-					equal($($("#grid_262631").children("tbody").children().first().children()[1]).attr('colspan'), 8, "the cell must have a colspan of 8");
-					$("#grid_262631").igGrid("destroy");
-            });
-
 			//229291
 			test("Test if when groupBy and continuous virtualization are enabled and you expand/collapse a row via the keyboard the focus remains on the expansion cell indicator.", function () {
 				stop();

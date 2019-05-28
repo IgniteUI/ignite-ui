@@ -5876,17 +5876,17 @@
 			}
 		},
 		_renderRecordsForVirtRowCount: function (ds, rowNumber, rrFunc) {
-            var data = ds.slice(0, rowNumber), html;
-            if (this.options.groupedColumns.length > 0) {
-                if (this._colspan === undefined || this._colspan === null) {
-                    this._determineColspan();
-				}
-				html = this._generateGroupByRowsMarkup(data, 0, data.length - 1);
-            } else {
-                html = this._renderRecordsForVirtRowCountHandler.call(this, ds, rowNumber, rrFunc);
-            }
-            return html;
-        },
+		    var data = ds.slice(0, rowNumber), html;
+		    if (this._colspan === undefined || this._colspan === null) {
+		        this._determineColspan();
+		    }
+		    if (this.options.groupedColumns.length > 0) {
+		        html = this._generateGroupByRowsMarkup(data, 0, data.length - 1);
+		    } else {
+		        html = this._renderRecordsForVirtRowCountHandler.call(this, ds, rowNumber, rrFunc);
+		    }
+		    return html;
+		},
 		_getDataView: function () {
 			if (this.options.groupedColumns.length > 0) {
 				return this.grid.dataSource.groupByDataView();
