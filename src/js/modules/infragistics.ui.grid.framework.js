@@ -6166,8 +6166,11 @@
 							scrolledY = grid._onVirtualVerticalScroll(event, step, dir); // define this # of pixels automatically
 						}
 						oldScrollX = grid._vdisplaycontainer().scrollLeft();
+						var deltaX = event.originalEvent.wheelDeltaX === undefined ?
+						0 :
+						event.originalEvent.wheelDeltaX;
 						grid._vdisplaycontainer()
-							.scrollLeft(grid._vdisplaycontainer().scrollLeft() - event.originalEvent.wheelDeltaX);
+							.scrollLeft(grid._vdisplaycontainer().scrollLeft() - deltaX);
 						scrolledX = grid._vdisplaycontainer().scrollLeft() - oldScrollX;
 						if (scrolledY !== 0 || scrolledX !== 0) {
 							event.preventDefault();
@@ -8411,11 +8414,9 @@
 					/* M.H. 16 Sep 2015 Fix for bug 206647: Width of horizontal
 					scrollbar is not properly calculated when rowVirtualization is enabled */
 					/* when rowVirtualization is enabled - there is verticalScrollbar AND this._hasVerticalScrollbar is not set */
-					w = ((this._hasVerticalScrollbar ||
-						this.options.rowVirtualization ||
-						(this.options.virtualizationMode === "continuous" &&
-						this.options.virtualization)) &&
-						!v &&// M.H. 25 Apr 2016 Fix for bug 215385: After showing an initially hidden column the header table's right end is not fully visible in FireFox
+					w = ((this._hasVerticalScrollbar || this.options.rowVirtualization ||
+							(this.options.virtualizationMode === "continuous" && this.options.virtualization)) &&
+						!($.ig.util.isFF && v) &&// M.H. 25 Apr 2016 Fix for bug 215385: After showing an initially hidden column the header table's right end is not fully visible in FireFox
 						!(fixedCols && fixedDirRight) && /* M.H. 8 Jun 2016 Fix for bug 220495: Setting dynamically width of the grid in percentage when fixing direction is right and there is at least one fixed column causes width of the horizontal bar to be incorrect */
 						this.options.fixedHeaders ?
 						this._gridContentWidth - this._scrollbarWidth() : this._gridContentWidth);
