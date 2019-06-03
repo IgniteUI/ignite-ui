@@ -6166,10 +6166,8 @@
 							scrolledY = grid._onVirtualVerticalScroll(event, step, dir); // define this # of pixels automatically
 						}
 						oldScrollX = grid._vdisplaycontainer().scrollLeft();
-						var deltaX = event.originalEvent.wheelDeltaX === undefined ?
-						0 : event.originalEvent.wheelDeltaX;
 						grid._vdisplaycontainer()
-							.scrollLeft(grid._vdisplaycontainer().scrollLeft() - deltaX);
+							.scrollLeft(grid._vdisplaycontainer().scrollLeft() - (event.originalEvent.wheelDeltaX || 0));
 						scrolledX = grid._vdisplaycontainer().scrollLeft() - oldScrollX;
 						if (scrolledY !== 0 || scrolledX !== 0) {
 							event.preventDefault();
