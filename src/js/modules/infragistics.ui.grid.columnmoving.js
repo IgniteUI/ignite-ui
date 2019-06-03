@@ -2062,6 +2062,7 @@
 				.appendTo(content)
 				.igTree({
 					dataSourceType: "json",
+					pathSeparator: "/",
 					dataSource: this._getClonedDataSource(this.grid._visibleMchColumns() ||
 						this.grid._visibleColumns()),
 					bindings: {
