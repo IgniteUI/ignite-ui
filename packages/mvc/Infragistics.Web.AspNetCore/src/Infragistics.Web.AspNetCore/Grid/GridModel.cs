@@ -2417,7 +2417,9 @@ namespace Infragistics.Web.Mvc
             // 0. Apply Paging, Sorting and Filtering (the grid doesn't do that actually, the logic is delegated to the feature)
             // IQueryCollection queryString = HttpContext.Current.Request.QueryString;
             HttpContext context = this.HtmlHelper != null ? this.HtmlHelper.ViewContext.HttpContext : this._context;
-            IQueryCollection queryString = DataUtils.GetQueryString(context);
+            IQueryCollection queryString = this.RequestType == "POST" ?
+                DataUtils.GetQueryString(context) :
+                new Microsoft.AspNetCore.Http.Internal.QueryCollection();
 
             this.GetDataColumns();
 
