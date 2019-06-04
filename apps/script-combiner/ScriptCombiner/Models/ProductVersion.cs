@@ -77,8 +77,9 @@ namespace Infragistics.ScriptCombiner.Models
             _versionLookup.Add("28", "18.1");
             _versionLookup.Add("29", "18.2");
             _versionLookup.Add("30", "19.1");
-            _versionLookup.Add("31", "20.1");
-            _versionLookup.Add("32", "20.2");
+            _versionLookup.Add("31", "19.2");
+            _versionLookup.Add("32", "20.1");
+            _versionLookup.Add("33", "20.2");
 
             /* VS 11/13/2013 157448 skip versions prior to 13.2 */
             //_versionLookupJa.Add("11", "11.1");
@@ -86,7 +87,7 @@ namespace Infragistics.ScriptCombiner.Models
             //_versionLookupJa.Add("13", "12.1");
             //_versionLookupJa.Add("14", "12.2");
             //_versionLookupJa.Add("15", "13.1");
-			//M.K. 3/24/2015 Fix for bug 190985: Script combiner contains older version that needs to be removed.
+            //M.K. 3/24/2015 Fix for bug 190985: Script combiner contains older version that needs to be removed.
             //_versionLookupJa.Add("16", "13.2");
             _versionLookupJa.Add("17", "14.1");
             _versionLookupJa.Add("18", "14.2");
@@ -98,7 +99,8 @@ namespace Infragistics.ScriptCombiner.Models
             _versionLookupJa.Add("24", "17.2");
             _versionLookupJa.Add("25", "18.1");
             _versionLookupJa.Add("26", "18.2");
-            _versionLookupJa.Add("28", "19.1");
+            _versionLookupJa.Add("27", "19.1");
+            _versionLookupJa.Add("28", "19.2");
             _versionLookupJa.Add("29", "20.1");
             _versionLookupJa.Add("30", "20.2");
 
