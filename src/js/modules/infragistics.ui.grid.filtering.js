@@ -6186,7 +6186,7 @@
 			}
 
 			//check if there is conditionList set in the columnSettings and if so check wether the intial condition belongs to this list
-			if (condList) {
+			if (condList && cond) {
 				if (condList.indexOf(cond) !== -1) {
 					return condList[ condList.indexOf(cond) ];
 				} else {
