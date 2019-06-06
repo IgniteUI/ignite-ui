@@ -5760,7 +5760,7 @@
 				$row = $(rows[ i ]);
 					/* M.H. 3 June 2015 Fix for bug 192909: Advanced filtering mode in igGrid builds wrong filtering expression */
 				$input = this._getDialogColSelByRow($row);
-				selectedCol = $input.val();
+				selectedCol = $input.data("igTextEditor").getSelectedListItem().data("colKey");
 				if (selectedCol !== undefined) {
 					col = this.grid.columnByKey(selectedCol);
 				}
@@ -6206,7 +6206,7 @@
 			var tableBody = this.grid._rootContainer()
 				.find("#" + this.grid.container().attr("id") + "_dialog table tbody"),
 				cs = this.options.columnSettings, rows,
-				filterObj = {}, filterRow, colKeys, i, noCancel = true, field, type, cnd,
+				filterObj = {}, filterRow, colKeys, colTexts, i, noCancel = true, field, type, cnd,
 				 defaultValue, condition, col, conds, shouldDisable = false, input,
 				 editorWidth = this.options.filterDialogFilterDropDownDefaultWidth || 120;
 			noCancel = this._trigger(this.events.filterDialogFilterAdding, null,
@@ -6275,6 +6275,7 @@
 				/* instantiate editors and fill in values */
 				/* 1. list of columns */
 				colKeys = [];
+				colTexts = [];
 
 				for (i = 0; i < cs.length; i++) {
 					if (cs[ i ].columnKey === col.key &&
@@ -6282,7 +6283,8 @@
 						/*if current filtering column does not allow filtering, disable all editors for it. */
 						shouldDisable = true;
 					} else if (cs[ i ].allowFiltering === true) {
-						colKeys.push(this.grid.columnByKey(cs[ i ].columnKey).headerText);
+						colTexts.push(this.grid.columnByKey(cs[ i ].columnKey).headerText);
+						colKeys.push(cs[ i ].columnKey);
 					}
 
 				}
@@ -6293,7 +6295,7 @@
 				this._getDialogColSelByRow(filterRow).igTextEditor({
 					language: this.grid.options.language,
 					preventSubmitOnEnter: true,
-					listItems: colKeys,
+					listItems: colTexts,
 					disabled: shouldDisable,
 					button: "dropdown",
 					isLimitedToListValues: true,
@@ -6312,6 +6314,14 @@
 								appendTo: "#" + this.grid.container().attr("id") + "_dialog",
 								maxWidth: editorWidth
 							}
+					},
+					rendered: function(evt, ui) {
+						$.each(ui.owner._listItems(), function (index, item) {
+							$(item).data("colKey", colKeys[ index ]);
+							if (colKeys[ index ] === col.key) {
+								ui.owner._setSelectedItemByIndex(index);
+							}
+						});
 					}
 				});
 				/* 2. conditions for the respective column will be populated later dynamically, when the column is changed */
