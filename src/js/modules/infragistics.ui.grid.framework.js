@@ -12326,6 +12326,9 @@
 			return ret;
 		},
 		_getScrollContainerHeight: function () {
+			if ($.ig.util.isIE) {
+				return this._scrollContainer().children(":first-child")[ 0 ].clientHeight;
+			}
 			return this._scrollContainer().children(":first-child").height();
 		},
 		_getDisplayContainerHeight: function () {
