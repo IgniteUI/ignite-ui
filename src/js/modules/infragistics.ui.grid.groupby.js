@@ -2768,6 +2768,7 @@
 
 				$tree.igTree({
 					dataSourceType: "json",
+					pathSeparator: "/",
 					dataSource: columnLayoutsData,
 					initialExpandDepth: 1000000,
 					bindings: {
