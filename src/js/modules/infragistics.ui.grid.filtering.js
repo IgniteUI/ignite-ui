@@ -6207,7 +6207,7 @@
 				.find("#" + this.grid.container().attr("id") + "_dialog table tbody"),
 				cs = this.options.columnSettings, rows,
 				filterObj = {}, filterRow, colKeys, colTexts, i, noCancel = true, field, type, cnd,
-				 defaultValue, condition, col, conds, shouldDisable = false, input,
+				 defaultValue, condition, col, conds, shouldDisable = false, input, owner = this,
 				 editorWidth = this.options.filterDialogFilterDropDownDefaultWidth || 120;
 			noCancel = this._trigger(this.events.filterDialogFilterAdding, null,
 									{
@@ -6315,6 +6315,10 @@
 								maxWidth: editorWidth
 							}
 					},
+					rendering: function (evt, ui) {
+						ui.owner._updateDropdownSelection =
+						$.proxy(owner._updateDropdownSelection, ui.owner, ui.owner._updateDropdownSelection);
+					},
 					rendered: function(evt, ui) {
 						$.each(ui.owner._listItems(), function (index, item) {
 							$(item).data("colKey", colKeys[ index ]);
@@ -6357,6 +6361,12 @@
 					filter: filterRow,
 					owner: this
 				});
+			}
+		},
+		_updateDropdownSelection: function (origHandler, value) {
+			var current = this.getSelectedListItem(), currentValue = current.text();
+			if (currentValue !== "" && currentValue !== value) {
+				origHandler.call(this, value);
 			}
 		},
 		_filterDialogClearAll: function (e) {
