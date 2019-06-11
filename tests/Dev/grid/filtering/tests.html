@@ -4061,6 +4061,62 @@ test(testId_46, function(){
 					grid.igGrid("destroy").remove();
 				}, 50);
 			});
+
+			// 263650
+			test("Test advanced filtering with columns that have duplicate headerText.", 4, function () {
+				stop();
+				var grid = $("<table></table>")
+					.attr("id", "grid_263650")
+					.appendTo($("#testbed"))
+					.igGrid({
+						dataSource: [{
+							"EmployeeID": "56250fa57ab1535722e564a6",
+							"FirstName": "Downs",
+							"LastName": "Holcomb"
+						},
+						{
+							"EmployeeID": "56250fa5c0fd04f12555d44d",
+							"FirstName": "Holcomb",
+							"LastName": "Calderon"
+						}],
+						primaryKey: "EmployeeID",
+						width: "1000px",
+						autoCommit: true,
+						columns: [
+							{ headerText: 'Employee ID', key: 'EmployeeID', dataType: 'string' },
+							{ headerText: 'Name', key: 'FirstName', dataType: 'string' },
+							{ headerText: 'Name', key: 'LastName', dataType: 'string' }
+						],
+						features: [
+							{
+								name: "Filtering",
+								mode: "advanced"
+							}
+						]
+				});
+				$("#grid_263650_dd_LastName_button").click();
+				setTimeout(function () {
+					start();
+					var colSelectorEditor = $("#grid_263650_container_dialog").find('[data-af-col]');
+					var colExprEditor = $("#grid_263650_container_dialog").find('[data-af-expr]');
+					var okButton = $("#grid_263650_container_dialog_footer_buttonok");
+					// check selected value
+					var selectedItem = colSelectorEditor.igTextEditor('getSelectedListItem');
+					equal(selectedItem.data("colKey"), "LastName" , "Incorrect element in dropdown is selected");
+					colExprEditor.igTextEditor('value', "Holcomb");
+					okButton.click();
+					stop();
+					setTimeout(function () {
+						start();
+						var res = grid.data('igGrid').dataSource.dataView();
+						equal(res.length, 1, "There should be 1 result.");
+						equal(res[0].FirstName, "Downs", "Correct record should be filtered.");
+						equal(res[0].LastName, "Holcomb", "Correct record should be filtered.");
+						grid.igGrid('destroy').remove();
+					}, 500);
+				}, 500);
+			});
+
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>
