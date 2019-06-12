@@ -218,11 +218,10 @@ namespace Infragistics.Web.Mvc
         {
             IQueryCollection queryString = context != null ? context.Request.Query : new Microsoft.AspNetCore.Http.Internal.QueryCollection();
 
-            context.Request.EnableRewind();
-
             // extracting parameters for POST requests
-            if (context.Request.Method == "POST")
+            if (context != null && context.Request.Method == "POST")
             {
+                context.Request.EnableRewind();
 
                 var request = context.Request;
                 request.EnableRewind();
