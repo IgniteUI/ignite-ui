@@ -137,7 +137,7 @@ namespace Infragistics.Web.Mvc
                 // we need to construct the features based on query string
                 //model.Features = this.InferFeatures(HttpContext.Current.Request.QueryString);
                 NameValueCollection queryString = filterContext.HttpContext.Request.QueryString;
-				if (HttpContext.Current.Request.HttpMethod == "POST" && model.RequestType == "POST")
+				if (HttpContext.Current.Request.HttpMethod == "POST")
 				{
 					Stream req = filterContext.HttpContext.Request.InputStream;
 					req.Seek(0, SeekOrigin.Begin);
@@ -145,7 +145,7 @@ namespace Infragistics.Web.Mvc
 					Dictionary<string, string> query = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
 					if (query != null)
 					{
-						queryString = query.Aggregate(new NameValueCollection(),
+						queryString = query.Aggregate(new NameValueCollection(queryString),
 						(seed, current) => {
 							seed.Add(current.Key, current.Value);
 							return seed;

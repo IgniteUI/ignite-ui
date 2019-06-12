@@ -237,12 +237,13 @@ namespace Infragistics.Web.Mvc
                 var dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(bodyAsText);
                 if (dict != null)
                 {
-                    var dictStringVals = new Dictionary<string, StringValues>(dict.Count);
+                    var dictStringVals = new Dictionary<string, StringValues>(dict.Count + queryString.Count);
                     foreach (var k in dict)
                     {
                         dictStringVals.Add(k.Key, (StringValues)k.Value);
                     }
-                    queryString = new Microsoft.AspNetCore.Http.Internal.QueryCollection(dictStringVals);
+                    var mergedParameters = queryString.Concat(dictStringVals).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+                    queryString = new QueryCollection(mergedParameters);
                 }
             }
 

@@ -2315,7 +2315,7 @@ namespace Infragistics.Web.Mvc
 				(HttpContext.Current == null) ? new NameValueCollection() : HttpContext.Current.Request.QueryString;
 
 			// extracting parameters for POST requests
-			if (HttpContext.Current.Request.HttpMethod == "POST" && this.RequestType == "POST")
+			if (HttpContext.Current.Request.HttpMethod == "POST")
 			{
 				Stream req = this.HtmlHelper != null ? this.HtmlHelper.ViewContext.HttpContext.Request.InputStream :
 					HttpContext.Current.Request.InputStream;
@@ -2324,7 +2324,7 @@ namespace Infragistics.Web.Mvc
 				var dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
 				if (dict != null)
 				{
-				queryString = dict.Aggregate(new NameValueCollection(),
+					queryString = dict.Aggregate(new NameValueCollection(queryString),
 						(seed, current) => {
 							seed.Add(current.Key, current.Value);
 							return seed;
