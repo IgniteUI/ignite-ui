@@ -2711,7 +2711,54 @@ test(testId_46, function(){
 				$("#grid_258069").igGrid("destroy");
 				$("#grid_258069").remove();
 				});
-			
+				//bug 262977: When more than one filter is applied the filtering conition in the drop down is not correctly set
+				test("Test if filterg drop down cnditions are correctly selected if there are more than one filters are applied", function(){
+				    stop();
+				    $("#testbed").append("<table id='grid_262977'></table>");
+				    $("#grid_262977").igGrid({
+				    	autoGenerateColumns: false,
+				    	columns: [
+				    		{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+				    		{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+				    		{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+				    		{ headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" },
+				    		{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date" },
+				    		{ headerText: "Is Even", key: "IsEven", width: "100px", dataType: "bool" }
+				    	],
+				    	renderCheckboxes: true,
+				    	features: [
+				    	{
+				    		name: "Filtering",
+				    		mode: "simple",
+				    		filterDropDownAnimations : "none",
+				    		filterDropDownAnimationDuration : 0,
+				    		filterDelay : 0,
+				    		columnSettings: [
+				    			{
+				    					columnKey: "ProductDescription",
+				    					defaultExpressions: [
+				    						{ expr: "S", cond: "endsWith", logic: 'AND' },
+				    					]								
+				    			},
+				    			{
+				    				columnKey: "UnitPrice",
+				    				defaultExpressions: [
+				    					{ expr: "1", cond: "doesNotContain", logic: 'AND' },
+				    				]	
+				    			}
+				    		]
+				    	}
+				    	],
+				    	dataSource: namedDataBig
+				    });
+				    $("#grid_262977_dd_ProductDescription_button").mousedown();
+				    setTimeout(function(){
+				    	equal($("#grid_262977_filtering_dd > ul li.ui-state-active").text(), "Ends with", "Correct condition is selected in the conditions drop down list");
+				    	$("#grid_262977").igGrid("destroy");
+				    	$("#grid_262977").remove();
+				    	start();
+				    },1);
+			});
 			//bug 251844: Filtering editor remains readOnly after custom filtering conidition is cleared
 			test("Test is filterg input is readOnly after custom condition is cleared", function(){
 			stop();
