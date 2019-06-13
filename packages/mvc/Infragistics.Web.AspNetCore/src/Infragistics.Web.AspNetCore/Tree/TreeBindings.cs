@@ -57,6 +57,40 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
+        /// Gets the name of the data source property the value of which would hold the node's expanded state.
+        /// The expanded state is represented by a boolean.
+        /// </summary>
+        /// <value>The expanded key.</value>
+        public string ExpandedKey
+        {
+            get
+            {
+                return GetString("expandedKey");
+            }
+            set
+            {
+                SetString("expandedKey", value);
+            }
+        }
+
+        /// <summary>
+        /// Gets the name of the data source property the value of which would hold the node's check state.
+        /// The check state itself is represented by a string enumeration with the checked|partially checked|unchecked states being respectively "on|partial|off".
+        /// </summary>
+        /// <value>The checked key.</value>
+        public string CheckedKey
+        {
+            get
+            {
+                return GetString("checkedKey");
+            }
+            set
+            {
+                SetString("checkedKey", value);
+            }
+        }
+
+        /// <summary>
         /// Gets or sets the value key in the data source bindings.
         /// </summary>
         /// <value>The value key.</value>

@@ -599,6 +599,10 @@ namespace Infragistics.Web.Mvc
 				keys.Add(binding.TextKey);
 			if (binding.ValueKey != null)
 				keys.Add(binding.ValueKey);
+			if (binding.CheckedKey != null)
+				keys.Add(binding.CheckedKey);
+			if (binding.ExpandedKey != null)
+				keys.Add(binding.ExpandedKey);
 			if (binding.ImageUrlKey != null)
 				keys.Add(binding.ImageUrlKey);
 			if (binding.NavigateUrlKey != null)
@@ -685,6 +689,12 @@ namespace Infragistics.Web.Mvc
 						break;
 					case "valueKey":
 						this.Bindings.ValueKey = pair[1];
+						break;
+					case "checkedKey":
+						this.Bindings.CheckedKey = pair[1];
+						break;
+					case "expandedKey":
+						this.Bindings.ExpandedKey = pair[1];
 						break;
 					case "imageUrlKey":
 						this.Bindings.ImageUrlKey = pair[1];
