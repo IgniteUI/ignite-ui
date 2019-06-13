@@ -120,11 +120,11 @@
 				equal($(".ui-igtree-collection").find("li").length,
 					6,
 					"Test count of rendered LI for hierarchical layouts");
-				$("[data-path='0_0']").find("a").first().click();
+				$("[data-path='0/0']").find("a").first().click();
 				$(".ui-iggrid-dialog-list-ungroupedcolumns")
 					.find("li")
 					.eq(0).click();
-				$("[data-path='0_0_0']").find("a").click();
+				$("[data-path='0/0/0']").find("a").click();
 				$(".ui-iggrid-dialog-list-ungroupedcolumns")
 					.find("li")
 					.eq(0).click();
