@@ -79,7 +79,7 @@ namespace Infragistics.Web.Mvc
         /// </summary>
         public const string NodeCheckstateChanged = "nodeCheckstateChanged";
 
-        
+
         /// <summary>
         /// Fired prior to the children of a node being populated in the case of load on demand 
         /// Use ui.path to get a reference to the path of the node being populated.
@@ -144,6 +144,7 @@ namespace Infragistics.Web.Mvc
 
         /// <summary>
         /// Fired on node drag start
+        /// Use ui.owner to get a reference to the tree.
         /// Use ui.binding to gets a reference to the binding.
 		/// Use ui.data	to get a reference to the data.
         /// Use ui.element to get a reference to the element.
@@ -157,6 +158,7 @@ namespace Infragistics.Web.Mvc
 
         /// <summary>
         /// Fired on node drag
+        /// Use ui.owner to get a reference to the tree.
         /// Use ui.binding to gets a reference to the binding.
         /// Use ui.data	to get a reference to the data.
         /// Use ui.element to get a reference to the element.
@@ -170,6 +172,7 @@ namespace Infragistics.Web.Mvc
 
         /// <summary>
         /// Fired after a drag operation has completed
+        /// Use ui.owner to get a reference to the tree.
         /// Use ui.helper to get a reference to the helper.
         /// Use ui.offset to get a reference to the offset.
         /// Use ui.orginalPosition to get a reference to the original position of the draggable element (the node).
@@ -179,6 +182,7 @@ namespace Infragistics.Web.Mvc
 
         /// <summary>
         /// Fired before a node drop
+        /// Use ui.owner to get a reference to the tree.
         /// Use ui.binding to gets a reference to the binding.
         /// Use ui.data	to get a reference to the data.
         /// Use ui.draggable to get a reference to the draggable element (the node).
@@ -187,11 +191,13 @@ namespace Infragistics.Web.Mvc
         /// Use ui.offset to get a reference to the offset.
         /// Use ui.path	to get a reference to the node path.
         /// Use ui.position to get a reference to the current position of the draggable element.
+        /// Use ui.sourceNode to get a reference to the source node object about to be dropped.
         /// </summary>
         public const string NodeDropping = "nodeDropping";
 
         /// <summary>
         /// Fired after a node drop
+        /// Use ui.owner to get a reference to the tree.
         /// Use ui.binding to gets a reference to the binding.
         /// Use ui.data	to get a reference to the data.
         /// Use ui.draggable to get a reference to the draggable element (the node).
@@ -200,6 +206,7 @@ namespace Infragistics.Web.Mvc
         /// Use ui.offset to get a reference to the offset.
         /// Use ui.path	to get a reference to the node path.
         /// Use ui.position to get a reference to the current position of the draggable element.
+        /// Use ui.sourceNode to get a reference to the dropped source node object.
         /// </summary>
         public const string NodeDropped = "nodeDropped";
     }

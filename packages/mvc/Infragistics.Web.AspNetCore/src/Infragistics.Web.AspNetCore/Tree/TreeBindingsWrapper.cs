@@ -58,6 +58,28 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
+        /// Sets the bindings model <see cref="TreeBindings.ExpandedKey"/>.
+        /// </summary>
+        /// <param name="expandedKey">The expanded key.</param>
+        /// <returns>self</returns>
+        public TreeBindingsWrapper ExpandedKey(string expandedKey)
+        {
+            this.Model.ExpandedKey = expandedKey;
+            return this;
+        }
+
+        /// <summary>
+        /// Sets the bindings model <see cref="TreeBindings.CheckedKey"/>.
+        /// </summary>
+        /// <param name="checkedKey">The checked key.</param>
+        /// <returns>self</returns>
+        public TreeBindingsWrapper CheckedKey(string checkedKey)
+        {
+            this.Model.CheckedKey = checkedKey;
+            return this;
+        }
+
+        /// <summary>
         /// Sets the tree bindings model <see cref="TreeBindings.ValueKey"/>.
         /// </summary>
         /// <param name="valueKey">The value key.</param>
