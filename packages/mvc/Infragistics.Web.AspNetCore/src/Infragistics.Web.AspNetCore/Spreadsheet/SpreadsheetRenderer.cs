@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using System;
 using System.Text;
+using System.IO;
 
 namespace Infragistics.Web.Mvc
 {
@@ -67,8 +68,8 @@ namespace Infragistics.Web.Mvc
 				tagBuilder.MergeAttribute("id", this._model.ID);
 				tagBuilder.MergeAttributes(this._model.HtmlAttributes);
 				StringWriter writer = new StringWriter();
-                tagBuilder.WriteTo(writer, System.Text.Encodings.Web.HtmlEncoder.Default);
-                builder.Append(writer);
+				tagBuilder.WriteTo(writer, System.Text.Encodings.Web.HtmlEncoder.Default);
+				builder.Append(writer);
 			}
 
 			builder.Append("\r\n");
