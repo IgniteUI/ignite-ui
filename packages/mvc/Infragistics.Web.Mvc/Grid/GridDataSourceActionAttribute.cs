@@ -143,11 +143,14 @@ namespace Infragistics.Web.Mvc
 					req.Seek(0, SeekOrigin.Begin);
 					string json = new StreamReader(req).ReadToEnd();
 					Dictionary<string, string> query = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
-					queryString = query.Aggregate(new NameValueCollection(),
+					if (query != null)
+					{
+						queryString = query.Aggregate(new NameValueCollection(queryString),
 						(seed, current) => {
 							seed.Add(current.Key, current.Value);
 							return seed;
 						});
+					}
 				}
 				this.SetModelPropertiesFromQueryString(model, queryString);
 				/* L.A. 25 June 2012 Fixed bug #115415 Because of performance reason AutoGenerateLayouts is by default set to false
