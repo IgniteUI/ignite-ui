@@ -6773,13 +6773,6 @@
 					}
 				});
 			}
-
-			/*$.tmpl(this.options.filterDialogFilterConditionTemplate, conditions).appendTo(conditionList); */
-			/* IE9 has a pretty obvious bug, we need this hack to handle that case */
-			if ($.ig.util.isIE) {
-				conditionListElem.parent().append(conditionListElem);
-				conditionListElem.width(conditionListElem.width());
-			}
 		},
 		_removeFilterFromDialog: function (e) {
 			/* remove filter row */
