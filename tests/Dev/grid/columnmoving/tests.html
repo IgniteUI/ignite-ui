@@ -751,7 +751,7 @@
 
 			// test pluggable modal dialog (16.2 feature)
 			asyncTest("Test if modal dialog widget is settable and working", 2, function () {
-				var grid = $("<table id='mdp'></table>").appendTo("body>div:last"), button, dialog;
+				var grid = $("<table id='mdp'></table>").appendTo("body>div#container"), button, dialog;
 				$.widget("ui.CustomDialog", $.ui.igGridModalDialog, {});
 				grid.igGrid({
 					autoGenerateColumns: false,
