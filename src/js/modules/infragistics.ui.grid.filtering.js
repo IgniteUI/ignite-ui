@@ -3970,8 +3970,10 @@
 			}
 
 			for (i = 0; i < cols.length; i++, ci++) {
-				cond = this._findColumnSetting(cols[ i ].key).condition;
-				this._findColumnSetting(cols[ i ].key).condition =
+				var colSettings = this._findColumnSetting(cols[ i ].key);
+				cond = colSettings.defaultExpressions ? colSettings.defaultExpressions[ 0 ].cond :
+					colSettings.condition;
+					colSettings.condition =
 					cond ? cond : this._getDefaultCondition(this._getColType(cols[ i ].key));
 				/* A.T. V1 */
 				if (isSimpleMode === true) {
@@ -4930,7 +4932,7 @@
 			}
 			this._updateFilterSelectionUI(expressions);
 			for (i = 0; i < exprLen; i++) {
-			    condName = this._resolveConditionNameFromExpression(expressions[ i ]);
+				condName = this._resolveConditionNameFromExpression(expressions[ i ]);
 				/*2. update the editor text (and value) */
 				editorProvider = this._editorProviders[ this._columnIndexFromKey(expressions[ i ].fieldName) ];
 				/* L.A. 06 November 2012 - Fixing bug #126543 */
@@ -4953,27 +4955,25 @@
 			}
 			this._updateTooltips(expressions);
 		},
-		_updateFilterSelectionUI: function (expressions) {
-		    var exprLen = expressions.length, i, j, condName,
-                filterList, items;
-		    for (i = 0; i < exprLen; i++) {
-		        /*1.  update the selected item in the filter dropdown */
-		        filterList = this.grid._rootContainer()
-					.find("#" + this.grid.element[ 0 ].id + "_filtering_dd")
-					.find("ul");
-		        items = filterList.children();
-		        /*	M.W.H. Fix for bug #204763: When custom filter is set as default its text is not in the editor. */
-		        condName = this._resolveConditionNameFromExpression(expressions[ i ]);
-		        for (j = 0; j < items.length; j++) {
-		            if ($(items[ j ]).attr("data-cond") === condName ||
-						($(items[ j ]).attr("data-cond") === "" && condName === undefined)) {
-		                /* update selection */
-		                /* L.A. 29 October 2012 - Fixing bug #124166 - Filter client API method doesn't rebind the grid */
-		                this._selectDropDownItem({ currentTarget: items[ j ] }, null, expressions[ i ]);
-		                break;
-		            }
-		        }
-		    }
+		_updateFilterSelectionUI: function (expression) {
+			var j, condName,
+				filterList, items;
+			/*1.  update the selected item in the filter dropdown */
+			filterList = this.grid._rootContainer()
+				.find("#" + this.grid.element[ 0 ].id + "_filtering_dd")
+				.find("ul");
+			items = filterList.children();
+			/*	M.W.H. Fix for bug #204763: When custom filter is set as default its text is not in the editor. */
+			condName = this._resolveConditionNameFromExpression(expression);
+			for (j = 0; j < items.length; j++) {
+				if ($(items[ j ]).attr("data-cond") === condName ||
+					($(items[ j ]).attr("data-cond") === "" && condName === undefined)) {
+					/* update selection */
+					/* L.A. 29 October 2012 - Fixing bug #124166 - Filter client API method doesn't rebind the grid */
+					this._selectDropDownItem({ currentTarget: items[ j ] }, null, expression);
+					break;
+				}
+			}
 		},
 		_updateTooltips: function (expressions) {
 			var button, title, found, titleText, tempTooltipExpr,
@@ -5490,7 +5490,7 @@
 				}
 			}
 			if (dsExpr) {
-			    this._updateFilterSelectionUI(this.grid.dataSource.settings.filtering.expressions);
+			    this._updateFilterSelectionUI(dsExpr);
 			}
 		},
 		_renderAdvancedButton: function (ul) {
