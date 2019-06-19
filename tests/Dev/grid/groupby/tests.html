@@ -1710,7 +1710,7 @@
 				$('#grid1_CustomerID_groupbydialog_groupedcolumns_buttonungroup').trigger('click');
 				$('#grid1_TerritoryID_groupbydialog_groupedcolumns_buttonungroup').trigger('click');
 				$('#grid1_groupby_modalDialog_layoutsDDField').trigger('mousedown');
-				$('#grid1_groupby_modal_treeLayouts ul li[data-path=0_0] a:eq(0)').trigger('click');
+				$('#grid1_groupby_modal_treeLayouts ul li[data-path="0/0"] a:eq(0)').trigger('click');
 			});
 
 			test("Test whether dropdown of child layouts is removed and columns are properly rendered for the selected child layout", function () {
@@ -1736,7 +1736,7 @@
 				$('#grid1_groupbydialog_reset_button').trigger('click');
 				//$('#grid1_groupby_modalDialog_footer_buttonok').trigger('click');
 				$('#grid1_groupby_modalDialog_layoutsDDField').trigger('mousedown');
-				$('#grid1_groupby_modal_treeLayouts ul li[data-path=0_0] a:eq(0)').trigger('click');
+				$('#grid1_groupby_modal_treeLayouts ul li[data-path="0/0"] a:eq(0)').trigger('click');
 			});
 
 			test('Test whether clear all has properly removed all grouped columns in modal dialog and whether ungroup action is properly applied in igGrid', function () {
