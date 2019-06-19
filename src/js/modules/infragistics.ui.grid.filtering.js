@@ -3970,8 +3970,10 @@
 			}
 
 			for (i = 0; i < cols.length; i++, ci++) {
-				cond = this._findColumnSetting(cols[ i ].key).condition;
-				this._findColumnSetting(cols[ i ].key).condition =
+				var colSettings = this._findColumnSetting(cols[ i ].key);
+				cond = colSettings.defaultExpressions ? colSettings.defaultExpressions[ 0 ].cond :
+					colSettings.condition;
+					colSettings.condition =
 					cond ? cond : this._getDefaultCondition(this._getColType(cols[ i ].key));
 				/* A.T. V1 */
 				if (isSimpleMode === true) {
