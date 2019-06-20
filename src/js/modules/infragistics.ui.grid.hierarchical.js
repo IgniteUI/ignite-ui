@@ -4712,8 +4712,11 @@
 			rowHeight = rowExpansion.outerHeight();
 			/* I.I. bug fix for 105446 */
 			parentGrid = args.parentrow.closest(".ui-iggrid-table").data("igGrid");
-			currentHeight = parentGrid._getScrollContainerHeight();
-			parentGrid._setScrollContainerHeight(currentHeight + rowHeight);
+			if ((parentGrid.options.virtualization || parentGrid.options.rowVirtualization) &&
+					parentGrid.options.virtualizationMode === "continuous") {
+				currentHeight = parentGrid._getScrollContainerHeight();
+				parentGrid._setScrollContainerHeight(currentHeight + rowHeight);
+			}
 			/* M.H. 16 Oct 2014 Fix for bug #182885: When continuous virtualization is enabled and all levels are expanded teh scrollbar cannot reach the bottom */
 			rootGrid = this.element.closest(".ui-iggrid-root").data("igGrid");
 			if (rootGrid.options.rowVirtualization &&
@@ -4734,8 +4737,11 @@
 			rowHeight = rowExpansion.outerHeight();
 			/* I.I. bug fix for 105446 */
 			parentGrid = args.parentrow.closest(".ui-iggrid-table").data("igGrid");
-			currentHeight = parentGrid._getScrollContainerHeight();
-			parentGrid._setScrollContainerHeight(currentHeight - rowHeight);
+			if ((parentGrid.options.virtualization || parentGrid.options.rowVirtualization) &&
+					parentGrid.options.virtualizationMode === "continuous") {
+				currentHeight = parentGrid._getScrollContainerHeight();
+				parentGrid._setScrollContainerHeight(currentHeight - rowHeight);
+			}
 			/* M.H. 16 Oct 2014 Fix for bug #182885: When continuous virtualization is enabled and all levels are expanded teh scrollbar cannot reach the bottom */
 			rootGrid = this.element.closest(".ui-iggrid-root").data("igGrid");
 			if (rootGrid.options.rowVirtualization &&
