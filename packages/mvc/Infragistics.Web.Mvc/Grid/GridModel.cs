@@ -2321,14 +2321,18 @@ namespace Infragistics.Web.Mvc
 					HttpContext.Current.Request.InputStream;
 				req.Seek(0, SeekOrigin.Begin);
 				string json = new StreamReader(req).ReadToEnd();
-				var dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
-				if (dict != null)
+				if ((json.StartsWith("{") && json.EndsWith("}")) ||
+					(json.StartsWith("[") && json.EndsWith("]")))
 				{
-					queryString = dict.Aggregate(new NameValueCollection(queryString),
-						(seed, current) => {
-							seed.Add(current.Key, current.Value);
-							return seed;
-						});
+					var dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+					if (dict != null)
+					{
+						queryString = dict.Aggregate(new NameValueCollection(queryString),
+							(seed, current) => {
+								seed.Add(current.Key, current.Value);
+								return seed;
+							});
+					}
 				}
 			}
 
