@@ -218,12 +218,18 @@ $(document).ready(function () {
        $("form").submit();
     }
     $(document).on("submit", '#formDownload', function () {
-    	var version = $("#version option:selected").text().trim();
-    	var label = version.length > 6 ? "Download Custom Build Trial" : "Download Custom Build Licensed";
-    	label += " " + version;
-    	if (typeof ga !== "undefined") {
-			ga('send', 'event', 'IgniteUI.com - Download custom build.', 'Download', label);
-		}
+        var version = $("#version option:selected").text().trim();
+        var label = "IgniteUI Custom Build | ";
+    	label += version.length > 6 ? "Trial" : "Licensed";
+    	label += " | " + version;
+        /* GTM code */
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            "event": "trackGoal",
+            "goalType": "Completed Download",
+            "goalLabel": label + " | https://www.igniteui.com/download"
+        });
+
     });
     $("#submit").click(function (evt) {
     	updateUserValue();
