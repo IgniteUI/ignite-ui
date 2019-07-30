@@ -1852,6 +1852,7 @@
 					/* render igEditor now */
 					kbrdNavEvents = this._getEditorKeyboardNavigation();
 					edtrOpts = {
+						language: this.grid.options.language,
 						listItems: pagesArray,
 						dropDownAttachedToBody: true,
 						visibleItemsCount: this.dropDownVisibleItemsCount,
