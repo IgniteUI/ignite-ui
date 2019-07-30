@@ -1938,26 +1938,25 @@
 			test("Test if multiple sorting is reset from the sorting dialog.", function () {
 				var grid = $("<table></table>").attr("id", "persistanceAndPaging").appendTo($("#testbed"));
 				grid.igGrid({
-					autoGenerateColumns: false,
-					width: "100%",
-					columns: [
-						{ headerText: "Employee ID", key: "EmployeeID", dataType: "number", width: "15%" },
-						{ headerText: "First Name", key: "FirstName", dataType: "string", width: "20%" },
-						{ headerText: "Last Name", key: "LastName", dataType: "string", width: "20%" },
-						{ headerText: "Birth Date", key: "BirthDate", dataType: "date", width: "15%" },
-						{ headerText: "City", key: "City", dataType: "string", width: "15%" },
-						{ headerText: "Postal Code", key: "PostalCode", dataType: "string", width: "15%" }
+					autoGenerateColumns:false,
+					autoCommit:true,
+					height:"500px",
+					primaryKey:"id",
+					columns:[
+						{key:"id", headerText:"id", dataType:"number", width:"100px"},
+						{key:"col1", headerText:"col1", dataType:"string", width:"200px"},
+						{key:"col2", headerText:"col2", dataType:"string", width:"200px"}
 					],
-					dataSource: northwind,
-					responseDataKey: "value",
-					features: [
-						{
-							name: "Sorting",
-							mode: "multi"
-						}, {
-							name: "Paging",
-							pageSize: 5
-						}
+					dataSource: data,
+					features:[
+							{
+								name: "Filtering",
+								mode : "advanced"
+							},
+							{
+								name: "Sorting",
+								type: "local"
+							}
 					]
 				});
 
@@ -1996,6 +1995,57 @@
 				}, 300);
 			});
 
+			// Bug 264562 - When sorting is reset, filtering disappears as well
+			test("Test if filtering persists after sorting is reset", function() {
+				var data = [];
+				for(var i = 0; i < 50; i++) {
+					data.push({"id": i, "col1": "Test" + (i%3), "col2": "test" + (i%5)});
+				}
+				
+				var grid = $("<table></table>").attr("id", "grid-264562").appendTo($("#testbed"));
+				grid.igGrid({
+					autoGenerateColumns:false,
+					autoCommit:true,
+					height:"500px",
+					primaryKey:"id",
+					columns:[
+						{key:"id", headerText:"id", dataType:"number", width:"100px"},
+						{key:"col1", headerText:"col1", dataType:"string", width:"200px", columnCssClass: "col1Sample"},
+						{key:"col2", headerText:"col2", dataType:"string", width:"200px"}
+					],
+					dataSource: data,
+					features:[
+							{
+								name: "Filtering",
+								mode : "advanced"
+							},
+							{
+								name: "Sorting",
+								type: "local"
+							},
+							{
+								name: "Selection",
+								mode: 'row',
+								multipleSelection: true
+							}
+					]
+				});
+				$("#grid-264562").igGridFiltering("filter", ([{fieldName: 'col1', expr: '0', cond: 'contains'}]));
+				$("#grid-264562").igGridSorting("sortColumn", 0, "descending");
+				$("#grid-264562").igGridSorting("clearSorting");
+
+				var otherText = 0;
+
+				$(".col1Sample").each((idx, item) => {
+					if ($(item).text() !== "Test0") {
+						otherText += 1;
+					}
+				});
+
+				ok(otherText === 0, "Count of text items that have different value from 'test0' should be 0.");
+
+			});
+			
 			function CheckSorting(columnKey, isAsc) {
 				var classToCheck = ((isAsc || (isAsc === 'asc') || (isAsc === 'ascending')) ? "ui-icon-arrowthick-1-n" : "ui-icon-arrowthick-1-s");
 				ok($('#grid1_' + columnKey + '_multiplesorting_modalDialog_sortedcolumns_buttonascdesc span:eq(0)').hasClass(classToCheck), "Check column with key " + columnKey + " is properly sorted");
