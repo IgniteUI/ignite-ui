@@ -227,7 +227,7 @@ $(document).ready(function () {
         window.dataLayer.push({
             "event": "trackGoal",
             "goalType": "Completed Download",
-            "goalLabel": label + " | https://www.igniteui.com/download"
+            "goalLabel": label + " | " + location.href
         });
 
     });
