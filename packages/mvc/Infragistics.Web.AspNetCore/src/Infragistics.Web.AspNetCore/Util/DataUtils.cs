@@ -233,16 +233,20 @@ namespace Infragistics.Web.Mvc
                 string bodyAsText = System.Text.Encoding.UTF8.GetString(buffer);
                 request.Body = body;
 
-                var dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(bodyAsText);
-                if (dict != null)
+                if ((bodyAsText.StartsWith("{") && bodyAsText.EndsWith("}")) ||
+                    (bodyAsText.StartsWith("[") && bodyAsText.EndsWith("]")))
                 {
-                    var dictStringVals = new Dictionary<string, StringValues>(dict.Count + queryString.Count);
-                    foreach (var k in dict)
+                    var dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(bodyAsText);
+                    if (dict != null)
                     {
-                        dictStringVals.Add(k.Key, (StringValues)k.Value);
+                        var dictStringVals = new Dictionary<string, StringValues>(dict.Count + queryString.Count);
+                        foreach (var k in dict)
+                        {
+                            dictStringVals.Add(k.Key, (StringValues)k.Value);
+                        }
+                        var mergedParameters = queryString.Concat(dictStringVals).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+                        queryString = new QueryCollection(mergedParameters);
                     }
-                    var mergedParameters = queryString.Concat(dictStringVals).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
-                    queryString = new QueryCollection(mergedParameters);
                 }
             }
 
