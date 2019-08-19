@@ -10399,6 +10399,7 @@
 			for (i = start; i <= end; i++) {
 				d += rrFunc.apply(this, [ ds[ i ], i, isFixed ]);
 			}
+			this._cleanupTBody();
 			if (!this._canreplaceinner) {
 				tbody.unbind();
 				ph = document.createElement("div");
