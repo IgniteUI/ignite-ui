@@ -4109,6 +4109,65 @@ test(testId_46, function(){
 				}, 50);
 			});
 
+			//bug 264783
+			test("Test calling filter api when filter dialog is not yet created.", 2, function () {
+				var errMsg;
+				var grid = $("<table></table>")
+					.attr("id", "grid_264783")
+					.appendTo($("#testbed"))
+					.igGrid({
+						dataSource: [{ "ProductID": 1, "ProductName": "Chai", "CategoryName": "Beverages"}],
+						primaryKey: "ProductID",
+						width: "1000px",
+						autoCommit: true,
+						columns: [   
+							{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "33%"},
+							{ headerText: "Product Name", key: "ProductName", dataType: "string", width: "33%" },
+							{ headerText: "Category", key: "CategoryName", dataType: "string", width: "34%"}
+						],
+						features: [
+							{
+								name: "Filtering",
+								mode: "advanced",
+								columnSettings: [
+									{
+										columnKey: "ProductName",
+										conditionList: ["ProductName_BE"],
+										customConditions: {
+											BE: {
+											labelText: "BE",
+											expressionText: "BE-####",
+											requireExpr: false,
+											filterFunc: function (value) { return value.startsWith("BE");}
+											}
+										}
+									}
+								]
+							}
+						]
+					});
+					try {
+						grid.igGridFiltering(
+						"filter",
+						[{fieldName: "ProductName", cond: "ProductName_BE", expr: "BE-####", logic: "OR", type: "string" }]
+						);
+					}  catch (e) {
+						errMsg = e.message;
+					}
+					equal(errMsg, undefined, "No error should be thrown.");
+					errMsg = undefined;
+					try {
+						grid.igGridFiltering(
+						"filter",
+						[{fieldName: "ProductName", cond: "contains", expr: "B", logic: "OR", type: "string" }]
+						);
+					}  catch (e) {
+						errMsg = e.message;
+					}
+					equal(errMsg, undefined, "No error should be thrown.");
+					grid.igGrid("destroy").remove();
+			});
+
 			// 263650
 			test("Test advanced filtering with columns that have duplicate headerText.", 4, function () {
 				stop();
