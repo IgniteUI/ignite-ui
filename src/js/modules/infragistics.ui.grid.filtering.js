@@ -6054,11 +6054,11 @@
 						first = tabElems.first();
 						last = tabElems.last();
 						if (e.target === last[ 0 ] && !e.shiftKey) {
-							first.focus(1);
+							first.focus();
 							return false;
 						}
 						if (e.target === first[ 0 ] && e.shiftKey) {
-							last.focus(1);
+							last.focus();
 							return false;
 						}
 					},
@@ -7214,7 +7214,7 @@
 				} else {
 					$target = parent.find("li:nth-child(" + (parent.data("selectedItem") + 1) + ")");
 					if ($target.next().length === 0) {
-					/* last, get the first */
+						/* last, get the first */
 						$target = parent.find("li:first");
 					} else {
 						$target = $target.next();
@@ -7236,17 +7236,17 @@
 				}
 			}
 			filterCondition = $target.attr("data-cond");
-			colKey =  $target.closest("div").attr("aria-describedBy");
+			colKey = $target.closest("div").attr("aria-describedBy");
 			/* update tooltip */
 			/* M.H. 23 Mar 2015 Fix for bug 190769: Filter condition icon tooltip is misleading */
 			button = this.grid._rootContainer().find("#" + this.grid.id() + "_dd_" + colKey + "_button");
 			button.attr("title",
-						this._getLocaleValue("tooltipTemplate")
-							.replace("${condition}", this._getLocaleValue("noFilterLabel")));
+				this._getLocaleValue("tooltipTemplate")
+					.replace("${condition}", this._getLocaleValue("noFilterLabel")));
 			if ($target.attr("data-cond") === "") {
 				button.attr("title",
-						this._getLocaleValue("tooltipTemplate")
-							.replace("${condition}", this._getLocaleValue("noFilterLabel")));
+					this._getLocaleValue("tooltipTemplate")
+						.replace("${condition}", this._getLocaleValue("noFilterLabel")));
 			}
 
 			//index in col settings
@@ -7272,8 +7272,8 @@
 			type = this._getColType(this.grid.options.columns[ colIndex ].key);
 			requiresEntry = this.requiresFilteringExpression(filterCondition);
 			if ($target[ 0 ] !== document.activeElement) {
-					$target.parent().data("focussed", true);
-					$target.focus();
+				$target.parent().data("focussed", true);
+				$target.focus();
 			}
 			if (filterCondition !== undefined && filterCondition !== "") {
 				/* change the editor condition */
@@ -7290,13 +7290,13 @@
 				this._setEditorOption(this._editorProviders[ colIndex ].getEditor(),
 					"placeHolder", this._getNullTextByCondition(filterCondition));
 			} else if (currentCond === "empty" ||
-						currentCond === "notEmpty" ||
-						currentCond === "null" ||
-						currentCond === "notNull" ||
-						!this.requiresFilteringExpression(currentCond)) {
+				currentCond === "notEmpty" ||
+				currentCond === "null" ||
+				currentCond === "notNull" ||
+				!this.requiresFilteringExpression(currentCond)) {
 				/* should not be null but the default condition ! */
 				this.options.columnSettings[ parseInt(colIndex, 10) ].condition =
-						this._getDefaultCondition(type);
+					this._getDefaultCondition(type);
 				/*clear selection */
 				if (sel !== undefined) {
 					targetParent
@@ -7309,10 +7309,10 @@
 					} else { */
 					if (this._isBool(this.grid.options.columns[ colIndex ].dataType)) {
 						this._setEditorOption(this._editorProviders[ colIndex ].getEditor(), "placeHolder",
-						"");
-					}else {
-					this._setEditorOption(this._editorProviders[ colIndex ].getEditor(), "placeHolder",
-						this._getNullTextByCondition(this._getDefaultCondition(type)));
+							"");
+					} else {
+						this._setEditorOption(this._editorProviders[ colIndex ].getEditor(), "placeHolder",
+							this._getNullTextByCondition(this._getDefaultCondition(type)));
 					}
 					/*}*/
 				}
@@ -7351,15 +7351,14 @@
 					if (!requiresEntry || filterCondition === undefined || filterCondition === "") {
 						colType = this._getColType(this.grid.options.columns[ colIndex ].key);
 						this._setEditorOption(editor, "readOnly",
-						this._isBool(colType));
+							this._isBool(colType));
 					}
 
 					currEditorProvider.setValue(null);
 
 					this._filterDataSourceClear(this.grid.options.columns[ colIndex ].key, colIndex);
 					/*close drop-down when Clear filter is selected. */
-					this._toggleDropDown({ currentTarget: editor.element },
-										 true);
+					this._toggleDropDown({ currentTarget: editor.element }, true);
 					button.focus();
 				} else {
 					/* determine if the condition requires entry */
@@ -7370,9 +7369,9 @@
 						/* set correct input value if it doesn't require an entry */
 						this._editorValueForCondition(filterCondition, currEditorProvider);
 						clearButton = this._editorProviders[ colIndex ].editor.clearButton();
-								if (clearButton.attr("id") && clearButton.attr("id").indexOf("clearButton") !== -1 ) {
-										clearButton.hide();
-									}
+						if (clearButton.attr("id") && clearButton.attr("id").indexOf("clearButton") !== -1) {
+							clearButton.hide();
+						}
 						/* M.H. 25 Jun 2013 Fix for bug #143295: Wrong data in ui.columnKey and ui.columnIndex for dataFiltering and dataFiltered events */
 						this._args = undefined;
 						this._filterInternal(colIndex, this.grid.options.columns[ colIndex ].key);
@@ -7388,7 +7387,7 @@
 								editor.element.focus();
 							}
 							var editorDisplayValue = editor.displayValue ?
-							editor.displayValue() :
+								editor.displayValue() :
 								editorValue;
 							evtArgs = {
 								owner: editor,
@@ -7399,16 +7398,22 @@
 					}
 					if (requiresEntry) {
 						this._setEditorOption(editor, "readOnly", false);
-					if (nav === undefined && filterCondition !== undefined) {
-						focT = $.ig.util.isTouchDevice() ? this.options.filterDropDownAnimationDuration : -1;
-						if (editor.setFocus) {
-							editor.setFocus(focT);
-						} else if (editor.element.focus) {
-							editor.element.focus(focT);
+						if (nav === undefined && filterCondition !== undefined) {
+							focT = $.ig.util.isTouchDevice() ? this.options.filterDropDownAnimationDuration : -1;
+							if (editor.setFocus) {
+								editor.setFocus(focT);
+							} else if (editor.element.focus) {
+								if (focT > 0) {
+									setTimeout(function () {
+										editor.element.focus();
+									}, focT);
+								} else {
+									editor.element.focus();
+								}
+							}
 						}
 					}
 				}
-			}
 				this._toggleDropDown({ currentTarget: editor.element }, true);
 				$target.parent().data("focussed", false);
 			}
