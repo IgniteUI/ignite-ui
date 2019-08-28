@@ -57,18 +57,12 @@ module.exports = function (grunt) {
 			options: {
 				timeout: 360000,
 				"--web-security": "no",
-				coverage: {
-					src: grunt.file.readJSON('config/all/instrument.json').config,
-					instrumentedFiles: "instrumentedFiles",
-					disposeCollector: false,
-					reportOnFail: false,
-					linesThresholdPct: 0,
-					statementsThresholdPct: 0,
-					functionsThresholdPct: 0,
-					branchesThresholdPct: 0
-				},
-				page: {
-					viewportSize: { width: 1600, height: 800 }
+				puppeteer: {
+					headless: false,
+					defaultViewport: {
+						width: 1600,
+						height: 800
+					}
 				}
 			}
 		},
