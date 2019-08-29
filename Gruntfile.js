@@ -55,20 +55,15 @@ module.exports = function (grunt) {
 		qunit: {
 			all: ["<%= config.devTests %>"],
 			options: {
-				timeout: 360000,
+				timeout: 10000,
 				"--web-security": "no",
-				coverage: {
-					src: grunt.file.readJSON('config/all/instrument.json').config,
-					instrumentedFiles: "instrumentedFiles",
-					disposeCollector: false,
-					reportOnFail: false,
-					linesThresholdPct: 0,
-					statementsThresholdPct: 0,
-					functionsThresholdPct: 0,
-					branchesThresholdPct: 0
-				},
-				page: {
-					viewportSize: { width: 1600, height: 800 }
+				puppeteer: {
+					headless: true,
+					defaultViewport: {
+						width: 1600,
+						height: 800
+					},
+					ignoreDefaultArgs: ["--hide-scrollbars"]
 				}
 			}
 		},
@@ -96,7 +91,7 @@ module.exports = function (grunt) {
 					// '!js/modules/*.util.*.js',
 					// '!js/modules/infragistcs.datasource.js',
 					// '!js/modules/infragistcs.templating.js'
-				 ],
+				],
 				dest: './dist/RELEASE/debug/',
 				options: {
 					process: function (content, srcpath) {
@@ -304,16 +299,16 @@ module.exports = function (grunt) {
 				},
 				recipients: [
 					{
-					  email: "PwnJS@infragistics.com",
-					  name: "PwnJS"
+						email: "PwnJS@infragistics.com",
+						name: "PwnJS"
 					},
 					{
-					  email: "Phoenix@infragistics.com",
-					  name: "Phoenix"
+						email: "Phoenix@infragistics.com",
+						name: "Phoenix"
 					},
 					{
-					  email: "Grinders@infragistics.com",
-					  name: "Grinders"
+						email: "Grinders@infragistics.com",
+						name: "Grinders"
 					},
 					{
 						email: "Nova@infragistics.com",
@@ -482,12 +477,12 @@ module.exports = function (grunt) {
 				path: 'tests/coverageReport/index.html'
 			}
 		},
-	    shell: {
-	        startServer: {
-	            command: 'powershell %CD%/startServer.ps1'
-	        },
-	        stopServer: {
-	            command: 'powershell %CD%/stopServer.ps1'
+		shell: {
+			startServer: {
+				command: 'powershell %CD%/startServer.ps1'
+			},
+			stopServer: {
+				command: 'powershell %CD%/stopServer.ps1'
 			}
 		},
 		uglify: {
@@ -590,7 +585,6 @@ module.exports = function (grunt) {
 	grunt.loadNpmTasks("grunt-contrib-jshint");
 	grunt.loadNpmTasks("grunt-contrib-qunit");
 	grunt.loadNpmTasks("grunt-jscs");
-	grunt.loadNpmTasks("grunt-qunit-istanbul");
 	grunt.loadNpmTasks("grunt-nodemailer");
 	grunt.loadNpmTasks("grunt-contrib-clean");
 	grunt.loadNpmTasks('grunt-contrib-watch');
@@ -656,14 +650,14 @@ module.exports = function (grunt) {
 		}
 		grunt.task.run("clean:tests");
 		grunt.config("qunit.all", config);
-		grunt.config("qunit.options.coverage.htmlReport", report !== undefined ? "coverage/reportHTML" : undefined);
-		if (report !== undefined) {
-			grunt.task.run("qunitReport:init");
-		}
+		// grunt.config("qunit.options.coverage.htmlReport", report !== undefined ? "coverage/reportHTML" : undefined);
+		// if (report !== undefined) {
+		//	grunt.task.run("qunitReport:init");
+		// }
 		grunt.task.run("qunit:all");
-		if (report !== undefined) {
-			grunt.task.run("qunitReport:finalize");
-		}
+		// if (report !== undefined) {
+		//	grunt.task.run("qunitReport:finalize");
+		// }
 	});
 	// grunt.task.registerTask("qunitReport", "Write Qunit report to file", function(phase) {
 	// 	var done;
@@ -674,7 +668,7 @@ module.exports = function (grunt) {
 	// });
 	grunt.registerTask("coverage", ["test"]);
 	grunt.task.registerTask("sendmail", "Send mail with jshint and tests results.", function () {
-	    if (grunt.config("nodemailer.reportJSHint.options.subject").indexOf(config.currentBuildNumberPrefix) < 0 && grunt.config("nodemailer.reportJSHint.options.subject").indexOf(config.currentBuildNumberPrefixCI) < 0) {
+		if (grunt.config("nodemailer.reportJSHint.options.subject").indexOf(config.currentBuildNumberPrefix) < 0 && grunt.config("nodemailer.reportJSHint.options.subject").indexOf(config.currentBuildNumberPrefixCI) < 0) {
 			return;
 		}
 		if(grunt.file.exists("jshint/err")) {
@@ -690,10 +684,10 @@ module.exports = function (grunt) {
 		}
 	});
 	grunt.task.registerTask("verify", "A sample task to run jshint, jscs, instrument files, run dev tests and produce coverage report.", function(control) {
-	    if (!!control) {
-	        grunt.task.run("hint:" + control, "cs:" + control, "test:" + control);
-	    } else {
-	    	grunt.task.run("hint", "jscs", "test");
+		if (!!control) {
+			grunt.task.run("hint:" + control, "cs:" + control, "test:" + control);
+		} else {
+			grunt.task.run("hint", "jscs", "test");
 		}
 	});
 
