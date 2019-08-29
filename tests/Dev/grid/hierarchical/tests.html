@@ -3067,6 +3067,7 @@
 						tr = JSON.parse(str);
 						strictEqual(tr[0].type, "newrow", "The first transaction should be a newrow one.");
 						strictEqual(tr[1].type, "cell", "The second transaction should be a cell one.");
+						jqXHR.abort();
 					}
 				});
 				grid.igHierarchicalGrid({

@@ -31,7 +31,6 @@
 	<!--JS Debug-->
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
-	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.util.jquerydeferred.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
@@ -100,7 +99,8 @@
 				gb = $grid.data("igGridGroupBy");
 				gb.groupByColumn("ProductID");
 				$gbRows = $grid.find("[data-grouprow]");
-				ok($gbRows.length && $gbRows[0].innerText === "ID: 0 (1)", "Test first grouped record");
+				equal($gbRows.length, 25, "Correct amount of group records.");
+				equal($gbRows[0].innerText.trim(), "ID: 0 (1)", "Test first grouped record");
 				$("#grid_scrollContainer").scrollTop(2000000); // scroll to bottom
 				stop();
 				setTimeout(function () {

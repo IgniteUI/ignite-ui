@@ -55,14 +55,15 @@ module.exports = function (grunt) {
 		qunit: {
 			all: ["<%= config.devTests %>"],
 			options: {
-				timeout: 360000,
+				timeout: 10000,
 				"--web-security": "no",
 				puppeteer: {
-					headless: false,
+					headless: true,
 					defaultViewport: {
 						width: 1600,
 						height: 800
-					}
+					},
+					ignoreDefaultArgs: ["--hide-scrollbars"]
 				}
 			}
 		},

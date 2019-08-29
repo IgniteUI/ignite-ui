@@ -991,6 +991,7 @@
 
 				filterGrid('grid1', colKey, 1);
 				var checkresults = function () {
+					start();
 					// check number of rows in grid
 					equal(filtering && filtered, true, "Events dataFiltering and dataFiltered should be triggered");
 					equal($('#grid1').igGrid('rows').length, 1, "The grid must contain only 1 row(Grid1)");
@@ -999,7 +1000,6 @@
 					equal(expr.length, 1, 'Test expressions length in arguments of dataFiltered event.');
 					ok((expr[0].fieldName === colKey) && (expr[0].cond === 'equals') && (expr[0].expr === 1),
 						'Test expression object in arguments of dataFiltered event.');
-					start();
 				};
 				setTimeout(checkresults, 1000);
 				stop();
