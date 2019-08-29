@@ -23,7 +23,7 @@
     "grunt-contrib-copy": "^1.0.0",
     "grunt-contrib-cssmin": "^1.0.1",
     "grunt-contrib-jshint": "^1.0.0",
-    "grunt-contrib-qunit": "1.2.0",
+    "grunt-contrib-qunit": "^3.1.0",
     "grunt-contrib-uglify": "^1.0.2",
     "grunt-contrib-watch": "^1.0.0",
     "grunt-coveralls": "^1.0.1",
@@ -31,7 +31,6 @@
     "grunt-jscs": "^2.8.0",
     "grunt-nodemailer": "0.3.0",
     "grunt-open": "0.2.3",
-    "grunt-qunit-istanbul": "^0.6.0",
     "grunt-shell": "1.1.2",
     "grunt-text-replace": "0.4.0"
   }
