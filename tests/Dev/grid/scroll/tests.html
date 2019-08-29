@@ -561,7 +561,7 @@
 			stop();
 			$grid.igGridSelection("selectRow", 60);
 			setTimeout(function () {
-				equal($("#grid").css("transform").match(/-?[\d\.]+/g)[5], -1521, "The grid scrolled to the activated row using transformations");
+				equal($("#grid").css("transform").match(/-?[\d\.]+/g)[5], -1399, "The grid scrolled to the activated row using transformations");
 				$.ig.util.isTouchDevice = function () { return false; };
 				table.remove();
 				start();
