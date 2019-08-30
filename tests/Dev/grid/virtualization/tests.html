@@ -173,13 +173,12 @@
 					if (!isNaN(dataRowIdx)) {
 						equal(dataRowIdx, self.expectedEndIndex, 'last row is bound to last dataset row');
 					}
-					ok((lastTR[0].offsetTop + lastTR.height()) <= (scrollTop + dcHeight), 'last row is entirely visible');
-
-					start();
+					ok(Math.ceil(lastTR[0].offsetTop + lastTR.height()) <= 
+						Math.ceil(scrollTop + dcHeight), 'last row is entirely visible');
 				});
-
 				stop();
 				$('#' + this.scrollConainerId).scrollTop(height);
+				setTimeout(function () { start(); }, 500);
 			},
 
 			//this action is posible with IE when clicking context menu on the scrollbar and select Top
@@ -233,7 +232,8 @@
 					var dcHeight = $('#' + self.displayContainerId).height();
 
 					equal(dataRowIdx, self.expectedEndIndex, 'last row is bound to last dataset row');
-					ok((lastTR[0].offsetTop + lastTR.height()) <= (scrollTop + dcHeight), 'last row is entirely visible');
+					ok(Math.ceil(lastTR[0].offsetTop + lastTR.height()) <=
+						Math.ceil(scrollTop + dcHeight), 'last row is entirely visible');
 				}, 100);
 			},
 
@@ -286,13 +286,14 @@
 						if (!isNaN(dataRowIdx)) {
 							ok(dataRowIdx >= approximateStartIndex && dataRowIdx <= approximatedEndIndex, 'approximated row to be visible first = ' + dataRowIdx);
 						}
-						ok((firstVisibleTR[0].offsetTop + firstVisibleTR.outerHeight()) <= (scrollTop + dcHeight), 'first row is entirely visible');
+						ok(Math.ceil(firstVisibleTR[0].offsetTop + firstVisibleTR.outerHeight()) <=
+							Math.ceil(scrollTop + dcHeight), 'first row is entirely visible');
 
-					start();
-					},0);
+						start();
+					}, 0);
 				});
 				stop();
-				$('#' + this.scrollConainerId).scrollTop((height * factor1) / factor2);	
+				$('#' + this.scrollConainerId).scrollTop((height * factor1) / factor2);
 			},
 
 			scrollToMiddle: function () {
@@ -305,7 +306,7 @@
 
 			scrollToThreeQuarters: function () {
 				//M.K. GroupBy with initialExpand=true. Here we have 109 rows in total (grouped rows + data rows). So the first visible row should be around 81.
-				this.scrollTo(71, 91, 3, 4);
+				this.scrollTo(66, 91, 3, 4);
 			},
 
 			expandAndScrollToBottomSlowly: function () {

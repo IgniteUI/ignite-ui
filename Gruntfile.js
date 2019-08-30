@@ -55,20 +55,15 @@ module.exports = function (grunt) {
 		qunit: {
 			all: ["<%= config.devTests %>"],
 			options: {
-				timeout: 360000,
+				timeout: 10000,
 				"--web-security": "no",
-				coverage: {
-					src: grunt.file.readJSON('config/all/instrument.json').config,
-					instrumentedFiles: "instrumentedFiles",
-					disposeCollector: false,
-					reportOnFail: false,
-					linesThresholdPct: 0,
-					statementsThresholdPct: 0,
-					functionsThresholdPct: 0,
-					branchesThresholdPct: 0
-				},
-				page: {
-					viewportSize: { width: 1600, height: 800 }
+				puppeteer: {
+					headless: true,
+					defaultViewport: {
+						width: 1600,
+						height: 800
+					},
+					ignoreDefaultArgs: ["--hide-scrollbars"]
 				}
 			}
 		},

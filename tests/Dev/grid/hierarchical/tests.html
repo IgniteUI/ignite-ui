@@ -2875,7 +2875,7 @@
 					var childGrids = $("#hGrid_232316").igHierarchicalGrid("allChildrenWidgets");
 					equal(childGrids.length, 4, "There should be 4 child grid.");
 					equal($("#hGrid_232316").find(".ui-iggrid-childgridseparator").length, 1, "There should be one separator.");
-				}, 200);
+				}, 500);
 			});
 			//bug 235314
 			test("Test adding new child row after parent grid is updated.", function () {
@@ -3067,6 +3067,7 @@
 						tr = JSON.parse(str);
 						strictEqual(tr[0].type, "newrow", "The first transaction should be a newrow one.");
 						strictEqual(tr[1].type, "cell", "The second transaction should be a cell one.");
+						jqXHR.abort();
 					}
 				});
 				grid.igHierarchicalGrid({
