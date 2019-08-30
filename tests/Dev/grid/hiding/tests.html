@@ -1149,6 +1149,55 @@
 			});
 		});
 
+		// bug 264863
+		test("Test showMultiColumns/hideMultiColumns on multi column header.", 10, function () {
+			var table = $("<table></table>").attr("id", "grid_264863").appendTo("body");
+			table.igGrid({
+            	columns: [
+                { headerText: 'ID', key: 'ID', dataType: 'string', width: '100px' },
+                { headerText: 'CompanyName', key: 'CompanyName', dataType: 'string', width: '250px' },
+                { headerText: 'ContactName', key: 'ContactName', dataType: 'string', width: '200px' },
+                { headerText: 'ContactTitle', key: 'ContactTitle', dataType: 'string', width: '200px' },
+                {
+                    headerText: 'location', key: 'location', width: '500px', group: [
+                        { headerText: 'Address', key: 'Address', dataType: 'string', width: '200px' },
+                        { headerText: 'City', key: 'City', dataType: 'string', width: '150px' },
+                        { headerText: 'Country', key: 'Country', dataType: 'string', width: '150px' }
+                    ]
+                }],
+				dataSource: [],
+				width: '1000px',
+				height: '400px',
+				primaryKey: 'ID',
+				features: [
+					{
+						name: 'MultiColumnHeaders'
+					},
+					{
+						name: 'Hiding'
+					}
+				]
+			});
+			var columns = ['ContactTitle', 'location'];
+			stop();
+			table.igGridHiding('hideMultiColumns', columns, function() {
+				ok(!$("#grid_264863_ContactTitle").is(":visible"), 'Hidden columns should not be visible');
+				ok(!$("#grid_264863_location").is(":visible"), 'Hidden columns should not be visible');
+				ok(!$("#grid_264863_Address").is(":visible"), 'Hidden columns should not be visible');
+				ok(!$("#grid_264863_City").is(":visible"), 'Hidden columns should not be visible');
+				ok(!$("#grid_264863_Country").is(":visible"), 'Hidden columns should not be visible');
+				table.igGridHiding('showMultiColumns', columns, function() {
+					start();
+					ok($("#grid_264863_ContactTitle").is(":visible"), 'Shown columns should be visible');
+					ok($("#grid_264863_location").is(":visible"), 'Shown columns should be visible');
+					ok($("#grid_264863_Address").is(":visible"), 'Shown columns should be visible');
+					ok($("#grid_264863_City").is(":visible"), 'Shown columns should be visible');
+					ok($("#grid_264863_Country").is(":visible"), 'Shown columns should be visible');
+					table.igGrid("destroy").remove();
+				});
+			});
+		});
+
 		module("Test Hiding with caption", {
 			teardown: function () {
 				//$("#grid").igGrid("destroy").remove();
