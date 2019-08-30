@@ -9849,9 +9849,7 @@
 								if (hasFixedFooter) {
 									this._lastFooterCol.css("width", this._lastColPixelWidth + "px");
 								}
-								if (this._lastDataCol) {
-									this._lastDataCol.css("width", this._lastColPixelWidth + "px");
-								}
+								this._lastDataCol.css("width", this._lastColPixelWidth + "px");
 							} else {
 								gridWidth += specialColumnsWidth;
 							}
@@ -10498,6 +10496,7 @@
 				this._calculateAutoResizableWidths(ufCols);
 				this._calculateAutoResizableWidths(fCols, true);
 				this._rerenderColgroups(false);
+				this._adjustLastColumnWidth(true);
 				this._updateGridContentWidth();
 			}
 		},

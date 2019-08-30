@@ -600,7 +600,9 @@
 			} else {
 				scrollTop = this.grid.scrollContainer().scrollTop();
 			}
-			delta = (scrollTop + this.grid.scrollContainer().height()) / $(this.grid.element).height();
+			delta = Math.ceil(scrollTop + this.grid.scrollContainer().height()) /
+				$(this.grid.element).height();
+
 			if ((delta >= 1) && !this._requestPending) {
 				this._nextChunk();
 			} else {

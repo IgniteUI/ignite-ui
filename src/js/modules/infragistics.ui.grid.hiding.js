@@ -1291,6 +1291,7 @@
 			paramType="array" An array of identifiers for the columns. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.
 			paramType="function" optional="true" Specifies a custom function to be called when all columns are hidden(optional)
 			*/
+			columns = this._getDataColumns(columns);
 			this.grid._setHiddenMultipleColumns([], columns, callback);
 		},
 		showMultiColumns: function (columns, callback) {
@@ -1311,7 +1312,28 @@
 			paramType="array" An array of identifiers for the columns. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.
 			paramType="function" optional="true" Specifies a custom function to be called when all columns are shown(optional)
 			*/
+			columns = this._getDataColumns(columns);
 			this.grid._setHiddenMultipleColumns(columns, [], callback);
+		},
+		_getDataColumns: function (columns) {
+			var cols = [], col, i, currColumn, len, grid = this.grid;
+			for (i = 0; i < columns.length; i++) {
+				col = columns[ i ];
+				if (grid.isGroupHeader(col)) {
+					// MCH
+					currColumn = grid._getMultiHeaderColumnById(col);
+					if (currColumn === null) {
+						return;
+					}
+					len = currColumn.children.length;
+					for (i = 0; i < len; i++) {
+						cols.push(currColumn.children[ i ].key);
+					}
+				} else {
+					cols.push(col);
+				}
+			}
+			return cols;
 		},
 		_showColumnFromUI: function (column) {
 			var columnKey,

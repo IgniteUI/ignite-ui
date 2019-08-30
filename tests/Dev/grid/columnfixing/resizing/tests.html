@@ -130,9 +130,9 @@
 					$('#' + gridId).igGridResizing('resize', 'ProductDescription', 800);
 					$.ig.testingCF.fixColumns(gridId, ['ProductID']);
 					$.ig.testingCF.unfixColumns(gridId, ['ProductID']);
-					equal($('#' + gridId + '_horizontalScrollContainer')[0].style.display != "none", true, "There should be horizontal scrollbar");
-					equal($('#' + gridId + '_horizontalScrollContainer')[0].style.height == "17px", true, "Height of horizontal scrollbar is 17px");
-					equal($('#' + gridId + '_horizontalScrollContainer')[0].style.overflow == "scroll", true, "Overflow style property of horizontal scrollbar is set to 'scroll'");
+					notEqual($('#' + gridId + '_horizontalScrollContainer')[0].style.display, "none", "There should be horizontal scrollbar");
+					equal($('#' + gridId + '_horizontalScrollContainer')[0].style.height, "17px", "Height of horizontal scrollbar is 17px");
+					equal($('#' + gridId + '_horizontalScrollContainer')[0].style.overflow, "scroll", "Overflow style property of horizontal scrollbar is set to 'scroll'");
 				});
 
 			var initialized = false;

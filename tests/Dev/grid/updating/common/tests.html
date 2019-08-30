@@ -74,6 +74,8 @@
 			]
 		};
 
+		$.mockjaxSettings.logging = 0;
+
 		$.ajaxPrefilter(function (options, originalOptions, jqXHR) {
 			//Setting the dataType manually to overcome the $.mockjax problem in overriding the response headers
 			if (options.url === "/url") {
