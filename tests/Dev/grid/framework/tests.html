@@ -3710,13 +3710,13 @@
 					],
 					autoGenerateColumns: false,
 					autofitLastColumn: true,
-                	primaryKey: "EmployeeID",
-                	columns: [
-                	    { key: "EmployeeID", headerText: "Employee ID", dataType: "number", width: "*" },
-                	    { key: "LastName", headerText: "Last Name", dataType: "string", width: "*" },
-                	    { key: "FirstName", headerText: "First Name", dataType: "string", width: "*"},
-                	    { key: "Title", headerText: "Title", dataType: "string", width: "*"}
-                	],
+					primaryKey: "EmployeeID",
+					columns: [
+						{ key: "EmployeeID", headerText: "Employee ID", dataType: "number", width: "*" },
+						{ key: "LastName", headerText: "Last Name", dataType: "string", width: "*" },
+						{ key: "FirstName", headerText: "First Name", dataType: "string", width: "*"},
+						{ key: "Title", headerText: "Title", dataType: "string", width: "*"}
+					],
 				features:[
 					{
 						name: "RowSelectors"
@@ -3733,6 +3733,34 @@
 				]
 				});
 				equal($("#grid_260849").height(), $("#grid_260849_scroll").height(), "There is no horizontal scrollbar rendered");
+			});
+
+			test("Test for bug #265038 Ensure virtualized row selectors don't misalign the grid", function () {
+				var grid = $("<table></table>").attr("id", "grid_265038").appendTo($("#testbed")),
+					data = [];
+				for (var i = 0; i < 5; i++) {
+					data.push({ "ProductID": i, "Name": "Name" + i, "ProductNumber": "ProductNumber" + i, "ListPrice": 100 });
+				}
+				grid.igGrid({
+					width: "1024px",
+					height: "200px",
+					dataSource: data,
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "100" },
+						{ headerText: "Name", key: "Name", dataType: "string", width: "200" },
+						{ headerText: "ProductNumber", key: "ProductNumber", dataType: "string", width: "250" },
+						{ headerText: "ListPrice", key: "ListPrice", dataType: "number", width: "150" }
+					],
+					features: [
+						{ name: "Selection" },
+						{ name: "RowSelectors", rowSelectorColumnWidth: 42 },
+						{ name: "ColumnFixing" }
+					]
+				});
+				equal(grid.igGrid("headersTable").find("tr").children().last().outerWidth(),
+					grid.igGrid("rows").first().children().last().outerWidth());
 			});
 
 			//T.B. bug 212105("Option autofitLastColumn:false is not working properly when rowVirtualization is enabled and total width of the columns is less than grid width")

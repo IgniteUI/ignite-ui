@@ -734,7 +734,6 @@
 				table = document.getElementById(id); // get table for which it should be rendered data-skip column
 			}
 			rs._rsRenderColgroupHelper(table);
-			rs.grid._adjustLastColumnWidth(true);
 		},
 		_rsRenderColgroupHelper: function (table) {
 			var cgrp;
