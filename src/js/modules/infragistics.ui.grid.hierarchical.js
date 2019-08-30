@@ -4253,7 +4253,6 @@
 				.css("width", hierarchicalGrid.options.expandColWidth)
 				.attr("data-skip", "true")
 				.attr("data-expander", true);
-			this._adjustLastColumnWidth(true, hierarchicalGrid.options.expandColWidth);
 		},
 		_schemaGenerated: function (event, args) {
 			// check the initialDataBindDepth of the root grid, if it is greater than -1 (load on demand), do nothing
