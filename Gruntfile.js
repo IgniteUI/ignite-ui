@@ -55,7 +55,7 @@ module.exports = function (grunt) {
 		qunit: {
 			all: ["<%= config.devTests %>"],
 			options: {
-				timeout: 10000,
+				timeout: 180000,
 				"--web-security": "no",
 				puppeteer: {
 					headless: true,
