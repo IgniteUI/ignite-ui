@@ -7922,8 +7922,7 @@
 			}
 			/* take the special columns widths into account */
 			/* M.H. 6 Jun 2016 Fix for bug 220191: When rowselectors are enabled and grid width is greater than sum of column widths and autofitLastColumn is true horizontal scrollbar is shown */
-			gridWidth += this.hasFixedColumns() && this.fixingDirection() === "left" ? 0 :
-												this._calculateSpecialColumnsWidth();
+			gridWidth += this._calculateSpecialColumnsWidth();
 			/* L.A. 05 June 2012. Fixing bug #113545 When grid's width is bigger than the sum of column widths
 			and fixedHeaders=false the hidding icon of the last column is not visible. */
 			/* M.H. 27 Oct 2014 Fix for bug #183041: After showing a hidden
@@ -8432,7 +8431,9 @@
 						$hscrlbar = this._getHScrollContainerInner();
 					}
 					/* M.H. 3 Jun 2016 Fix for bug 220182: Resizing is not working properly when fixing direction is right and grid width is set in %(rowVirtualization should be enabled) */
-					w = v && !$.ig.util.isIE ? this.element.width() || w : w;
+
+                    w = v && !$.ig.util.isIE && !this.hasFixedColumns() ?
+                        this.element.width() || w : w;
 					$hscrlbar.css("width", w);
 				}
 				this._updateHScrollbarVisibility();
