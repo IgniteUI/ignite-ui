@@ -668,7 +668,9 @@
 			vs = ui.vrtWnd.start && ui.vrtWnd.end ? ui.vrtWnd.start : 0;
 			/* add paging */
 			vs += this.grid.dataSource.pageIndex() * this.grid.dataSource.pageSize();
-			if (gbIsApplied && gbData && gbData.length && ds.settings.groupby.pagingMode === "allRecords") {
+			if (gbIsApplied && gbData && gbData.length && (ds.settings.groupby.pagingMode === "allRecords" ||
+			(ds.settings.groupby.pagingMode === "dataRecordsOnly" &&
+			!this.grid.element.data("igGridPaging")))) {
 				// there is a groupby data view we need to take into account when numbering
 				for (; vs < gbData.length; vs++) {
 					if (!gbData[ vs ].__gbRecord) {
