@@ -6207,7 +6207,8 @@
 				.find("#" + this.grid.container().attr("id") + "_dialog table tbody"),
 				cs = this.options.columnSettings, rows,
 				filterObj = {}, filterRow, colKeys, colTexts, i, noCancel = true, field, type, cnd,
-				 defaultValue, condition, col, conds, shouldDisable = false, input, matchingConditions, owner = this,
+				 defaultValue, condition, col, conds, shouldDisable = false,
+				 input, matchingConditions, owner = this,
 				 editorWidth = this.options.filterDialogFilterDropDownDefaultWidth || 120;
 			noCancel = this._trigger(this.events.filterDialogFilterAdding, null,
 									{
@@ -6348,7 +6349,7 @@
 				input.attr("disabled", shouldDisable);
 				/* M.H. 4 Dec 2015 Fix for bug 210323: When applying a boolean filter "true" from dialog in igGrid filtering expression returns null */
 				if (cnd.length && !this.requiresFilteringExpression(condition)) {
-					this._dialogCurrentColumn = col.key;
+					this._dialogCurrentColumn = this._dialogCurrentColumn || col.key;
 					this._changeFilterCondition({ target: cnd[ 0 ],
 						initCond: this._getIntialConditionForCol(cs, col.key) });
 				}
