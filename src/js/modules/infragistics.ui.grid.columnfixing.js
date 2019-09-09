@@ -3266,6 +3266,7 @@
 				this.unfixNonDataColumns();
 			}
 			this.grid._hasFixedDataSkippedColumns = false;
+			this.grid._hasFixedColumns = false;
 			this.element.data("fixingApplied", false);
 			/* M.H. 27 Feb 2013 Fix for bug #134339: The destroy method of columnFixing does not work. */
 			this.grid.headersTable()
@@ -3764,7 +3765,7 @@
 			},
 			_renderColgroup: function (table, isHeader, isFooter, autofitLastColumn) {
 				var fc = this.grid.hasFixedColumns();
-				if (fc) {
+				if (fc && table) {
 					this._gridRenderColgroupHandler(document.getElementById(table.id + "_fixed"),
 						isHeader,
 						isFooter,
