@@ -5706,10 +5706,10 @@
 			var boolLogicDropDown = dialog.find("div." +
 								    this.css.filterDialogAddConditionDropDown + " input:first");
 			if ( filtExpr.length > 0 ) {
-				if (filtExpr[ 0 ].logic === "AND") {
-					boolLogicDropDown.val("ALL");
-				} else {
-					boolLogicDropDown.val("ANY");
+                if (filtExpr[ 0 ].logic === "AND") {
+                    boolLogicDropDown.val(this._getLocaleValue("filterDialogAllLabel"));
+                } else {
+                    boolLogicDropDown.val(this._getLocaleValue("filterDialogAnyLabel"));
 				}
 			}
 		},
