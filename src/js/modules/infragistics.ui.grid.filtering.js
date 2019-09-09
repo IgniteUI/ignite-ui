@@ -6207,7 +6207,8 @@
 				.find("#" + this.grid.container().attr("id") + "_dialog table tbody"),
 				cs = this.options.columnSettings, rows,
 				filterObj = {}, filterRow, colKeys, colTexts, i, noCancel = true, field, type, cnd,
-				 defaultValue, condition, col, conds, shouldDisable = false, input, owner = this,
+				 defaultValue, condition, col, conds, shouldDisable = false,
+				 input, matchingConditions, owner = this,
 				 editorWidth = this.options.filterDialogFilterDropDownDefaultWidth || 120;
 			noCancel = this._trigger(this.events.filterDialogFilterAdding, null,
 									{
@@ -6333,9 +6334,11 @@
 				this._renderAdvancedConditionsDropDown(cnd, conds, this._getIntialConditionForCol(cs, col.key));
 				/* M.H. 2 Apr 2013 Fix for bug #138403: The condition of the applied expression in the advanced dialog is not persisted after you open the dialog for the second time. */
 				if (condition !== undefined && cnd.length > 0) {
-					cnd.igTextEditor("value", conds.filter(function (c) {
+					matchingConditions = conds.filter(function (c) {
 						return c.condition === condition;
-					})[ 0 ].text);
+					});
+					cnd.igTextEditor("value", matchingConditions.length > 0 ?
+						matchingConditions[ 0 ].text : condition);
 				}
 				cnd.attr("disabled", shouldDisable);
 				/* attach a handler to the conditions list for value change */
@@ -6346,6 +6349,7 @@
 				input.attr("disabled", shouldDisable);
 				/* M.H. 4 Dec 2015 Fix for bug 210323: When applying a boolean filter "true" from dialog in igGrid filtering expression returns null */
 				if (cnd.length && !this.requiresFilteringExpression(condition)) {
+					this._dialogCurrentColumn = this._dialogCurrentColumn || col.key;
 					this._changeFilterCondition({ target: cnd[ 0 ],
 						initCond: this._getIntialConditionForCol(cs, col.key) });
 				}
