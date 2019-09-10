@@ -694,6 +694,9 @@
 		_virtRowCountDetermined: function () {
 			this._cIdx = this._pIdx;
 		},
+		_virtRowCountDetermining: function() {
+			this._redirectFunctions();
+		},
 		_redirectFunctions: function () {
 			if (this._functionsRedirected === false) {
 				/* render record */

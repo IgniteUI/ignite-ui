@@ -1356,6 +1356,47 @@
 				grid.igGrid("destroy").remove();
 			});
 
+			//bug #265660
+			test("Test if virtual row count is calculated correctly when row selectors are enabled and the first column is wide.", 2, function() {
+				var ds = [
+					{ 'ID': 'c1', 'LongText': 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean', 'LastName': 'Holcomb', 'RegistererDate': '07/25/2015', 'Country': 'Italy', 'Age': 35 },
+					{ 'ID': 'c2', 'LongText': 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean', 'LastName': 'Calderon', 'RegistererDate': '09/22/2014', 'Country': 'USA', 'Age': 26 },
+					{ 'ID': 'c3', 'LongText': 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean', 'LastName': 'Hawkins', 'RegistererDate': '08/08/2015', 'Country': 'Canada', 'Age': 25 },
+					{ 'ID': 'c4', 'LongText': 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean', 'LastName': 'Nicholson', 'RegistererDate': '06/28/2014', 'Country': 'Italy', 'Age': 49 },
+					{ 'ID': 'c5', 'LongText': 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean', 'LastName': 'Trujillo', 'RegistererDate': '04/19/2015', 'Country': 'Canada', 'Age': 37 },
+					{ 'ID': 'c6', 'LongText': 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean', 'LastName': 'Vaughan', 'RegistererDate': '04/24/2014', 'Country': 'USA', 'Age': 48 },
+					{ 'ID': 'c7', 'LongText': 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean', 'LastName': 'Kim', 'RegistererDate': '11/21/2014', 'Country': 'USA', 'Age': 22 },
+					{ 'ID': 'c8', 'LongText': 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean', 'LastName': 'Short', 'RegistererDate': '06/04/2015', 'Country': 'USA', 'Age': 26 },
+					{ 'ID': 'c9', 'LongText': 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean', 'LastName': 'Campos', 'RegistererDate': '08/25/2014', 'Country': 'Canada', 'Age': 51 }
+				];
+				var grid = $("<table></table>").attr("id", "grid_265660").appendTo(".mainContainer");
+				grid.igGrid({
+					height: '300px',
+					width: '900px',
+					virtualization : true,
+					virtualizationMode : "continuous",
+					columns: [
+						{ key: 'LongText', dataType: 'string', width: '600px' },
+						{ key: 'Country', dataType: 'string' },
+						{ key: 'Age', dataType: 'number' }
+					],
+					dataSource: ds,
+					features: [
+						{
+							name: "RowSelectors"
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+				var rows = grid.igGrid("allRows");
+
+				equal(grid.data("igGrid")._virtualRowCount, 9, "Virtual row count should be 9.");
+				equal(rows.length, 9, "9 rows should be rendered.");
+				grid.igGrid("destroy").remove();
+			});
+
 			function checkClass(cont, classToCheck) {
 				ok(cont.hasClass(classToCheck), 'The control with id: ' + cont[0].id + ' does not contain the class: ' + classToCheck);
 			}
