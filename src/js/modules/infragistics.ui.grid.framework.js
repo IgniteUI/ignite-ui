@@ -8729,8 +8729,7 @@
 				parent, colspan, $th, currentOrder, order,
 				headerCellsLength = this._headerCells.length,
 				headersTable = this.headersTable().find("thead > tr"), isHidden,
-				targetIndex, indexInParent, after, visibleChildren,
-				filterFunc = function(col) { return !col.hidden;};
+				targetIndex, indexInParent, after, visibleChildren;
 			if (currentCell === null || currentCell === undefined) {
 				return;
 			}
@@ -8765,7 +8764,7 @@
 					if (!isHidden) {
 						$th.attr("colspan", ++colspan);
 						parent.colspan = colspan;
-						visibleChildren = parent.children.filter(filterFunc);
+						visibleChildren = parent.children.filter(this._columnVisible);
 						indexInParent = visibleChildren.indexOf(this.columnByKey(key));
 						targetIndex = indexInParent === 0 ? 1 : indexInParent - 1;
 						after = indexInParent > targetIndex;
