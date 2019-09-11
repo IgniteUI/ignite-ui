@@ -1775,7 +1775,9 @@
 					!this.element.data("fixingApplied")) {
 					this._renderMainFixedContainer();
 				}
-				grid._hasFixedDataSkippedColumns = true;
+                grid._hasFixedDataSkippedColumns = true;
+                grid._hasFixedColumns = !!grid._fixedColumns.length ||
+                    grid.hasFixedDataSkippedColumns();
 				this._performDomColumnMoveByIndexes({ start: 0, length: len, width: w, nonData: true },
 													{ start: -1, length: 0 },
 													false,
@@ -2842,7 +2844,7 @@
 				/*fW = parseFloat(grid._virtualcontainer().children('colgroup').children('col[data-fixed-col]').css('width')); */
 				if (grid._gridHasWidthInPercent()) {
 					grid._updateGridContentWidth();
-					grid._updateVirtualHorizontalScrollbar();
+                    grid._updateVirtualHorizontalScrollbar();
 				} else {
 					grid._getHScrollContainerInner()
 						.css("width", grid.element.width());
