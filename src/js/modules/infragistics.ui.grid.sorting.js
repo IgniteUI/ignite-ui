@@ -2097,7 +2097,7 @@
 				} else {
 					if (this.grid.dataSource.settings.sorting.expressions.length === 0 && exprLen > 0 &&
 						this.grid.dataSource.settings.sorting.defaultFields.length === 0) {
-							this.grid.dataSource.dataBind();
+							this.grid.dataBind();
 					} else {
 						this.grid.dataSource.sort(this.grid.dataSource.settings.sorting.expressions);
 						this.grid._renderData();
