@@ -6673,7 +6673,7 @@
 					constructive recursion logic.
 					To avoid possible sync issues we are going to build the array on each run (as opposed to using a cached version)
 					A cached version would need to get updated everytime this method is called anyway.	*/
-				nColArray = this._buildColumnLayoutArray(cCols, movingParams.columnFixed);
+					nColArray = this._buildColumnLayoutArray(cCols, movingParams.columnFixed);
 			} else {
 				// if the column and target are in different grids we'll return the
 				// moving params so that the caller can handle the situation
@@ -8728,7 +8728,8 @@
 				parents = this._getParentsMultiHeader(key),
 				parent, colspan, $th, currentOrder, order,
 				headerCellsLength = this._headerCells.length,
-				headersTable = this.headersTable().find("thead > tr"), isHidden;
+				headersTable = this.headersTable().find("thead > tr"), isHidden,
+				targetIndex, indexInParent, after, visibleChildren;
 			if (currentCell === null || currentCell === undefined) {
 				return;
 			}
@@ -8763,6 +8764,11 @@
 					if (!isHidden) {
 						$th.attr("colspan", ++colspan);
 						parent.colspan = colspan;
+						visibleChildren = parent.children.filter(this._columnVisible);
+						indexInParent = visibleChildren.indexOf(this.columnByKey(key));
+						targetIndex = indexInParent === 0 ? 1 : indexInParent - 1;
+						after = indexInParent > targetIndex;
+						this._moveThs({ from: headersTable }, key, visibleChildren[ targetIndex ].key, after);
 					} else {
 						$th.removeAttr("ishidden");
 						$th.css("display", "");
