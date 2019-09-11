@@ -552,8 +552,12 @@
 			this._unregisterRowSelectorEvents();
 			this._unregisterSelectAllEvents();
 			if (this._gridRenderRecordHandler !== undefined) {
-				this.grid._renderColgroup = this._flatRenderColgroup;
 				this.grid._renderRecord = this._gridRenderRecordHandler;
+			}
+
+			if (this._gridRenderColgroupHandler &&
+				this.grid._renderColgroup === this._renderColgroupHandler) {
+				this.grid._renderColgroup = this._gridRenderColgroupHandler;
 			}
 			this._cleanInterface(false);
 			if (this.grid._selection) {
@@ -736,6 +740,11 @@
 				table = document.getElementById(id); // get table for which it should be rendered data-skip column
 			}
 			rs._rsRenderColgroupHelper(table);
+		},
+		rsRenderColgroup: function () {
+			this._rsRenderColgroup.apply(
+				this.grid, $.merge([ this._gridRenderColgroupHandler, this ], arguments)
+			);
 		},
 		_rsRenderColgroupHelper: function (table) {
 			var cgrp;
@@ -1861,12 +1870,12 @@
 				this._cleanInterface(true);
 				return;
 			}
-			var self = this;
 			this.grid = gridInstance;
 			/* this._bindToSelectionCollection(isRebind); */
 			this._v = this.grid.options.virtualization === true ||
 				this.grid.options.rowVirtualization === true;
-			this._flatRenderColgroup = this.grid._renderColgroup;
+			this._gridRenderColgroupHandler = $.proxy(this.grid._renderColgroup, this.grid);
+			this._renderColgroupHandler = $.proxy(this.rsRenderColgroup, this);
 			this._createHandlers();
 			/* adds cells rendering logic for other features */
 			this.grid._headerInitCallbacks.push(
@@ -1877,13 +1886,7 @@
 			);
 			this._registerEvents();
 			/* register for colgroup creation */
-			this.grid._renderColgroup = function () {
-				if (self._flatRenderColgroup !== undefined) {
-					self._rsRenderColgroup.apply(
-						self.grid, $.merge([ self._flatRenderColgroup, self ], arguments)
-					);
-				}
-			};
+			this.grid._renderColgroup = this._renderColgroupHandler;
 			this._checkForSelection();
 			if (this._checkForColumnVirtualization()) {
 			    throw new Error(this._getLocaleValue("columnVirtualizationEnabled"));

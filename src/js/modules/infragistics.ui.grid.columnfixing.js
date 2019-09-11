@@ -3765,7 +3765,7 @@
 			},
 			_renderColgroup: function (table, isHeader, isFooter, autofitLastColumn) {
 				var fc = this.grid.hasFixedColumns();
-				if (fc && table) {
+				if (fc) {
 					this._gridRenderColgroupHandler(document.getElementById(table.id + "_fixed"),
 						isHeader,
 						isFooter,
