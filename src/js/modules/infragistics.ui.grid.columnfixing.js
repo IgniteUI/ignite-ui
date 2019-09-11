@@ -1060,11 +1060,12 @@
 			return area;
 		},
 		_analyzeFixingObjects: function (colObj, target) {
-			var grid = this.grid, tObj,
+			var grid = this.grid, tObj, j,
 				movedCol  = { start: -1, length: colObj.children.length },
 				targetCol = { start: -1, length: 1 },
 				vIndFrom, // visible index FROM - including data-skip(non-data) columns
-				vIndTo;// visible index TO - including data-skip(non-data) columns;
+                vIndTo;// visible index TO - including data-skip(non-data) columns;
+
 			vIndFrom = this.grid.getVisibleIndexByKey(colObj.children[ 0 ].key, true);
 			if ($.type(target) === "string") { // it is passed key
 				tObj = grid._analyzeColumnByKey(target);
@@ -1072,8 +1073,15 @@
 			if (_aNull(target)) {
 				vIndTo = -1;
 			} else {
-				targetCol.length = tObj.children.length;
-				vIndTo = grid.getVisibleIndexByKey(tObj.children[ 0 ].key, true);
+                targetCol.length = tObj.children.length;
+
+                //find the first visible index TO
+                for (j = 0; j < tObj.children.length; ++j) {
+                    if (!(tObj.children[ j ].hidden)) {
+                        vIndTo = grid.getVisibleIndexByKey(tObj.children[ j ].key, true);
+                        break;
+                    }
+                }
 			}
 			movedCol.start = vIndFrom;
 			targetCol.start = vIndTo;
