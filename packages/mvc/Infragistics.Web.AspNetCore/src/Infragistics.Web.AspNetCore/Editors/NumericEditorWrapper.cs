@@ -209,6 +209,17 @@ namespace Infragistics.Web.Mvc
 			this.Model.Groups = groups;
 			return this as TOut;
 		}
+
+		/// <summary>
+		/// <see cref="NumericEditorModel.RoundDecimals"/>
+		/// </summary>
+		/// <param name="roundDecimals"></param>
+		/// <returns></returns>
+		public virtual TOut RoundDecimals(bool roundDecimals)
+		{
+			this.Model.RoundDecimals = roundDecimals;
+			return this as TOut;
+		}
 		#endregion //Setters (Chaining)
 
         #region Methods

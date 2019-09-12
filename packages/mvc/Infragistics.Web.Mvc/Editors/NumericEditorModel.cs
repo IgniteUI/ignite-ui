@@ -198,6 +198,15 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
+        /// Sets whether the last decimal place will be rounded, when the maxDecimal option is defined and applied.
+        /// </summary>
+        public new bool RoundDecimals
+        {
+            get { return this.GetValue<bool>("roundDecimals"); }
+            set { this.SetValue<bool>("roundDecimals", value); }
+        }
+
+        /// <summary>
         /// The name of the widget this model will instantiate.
         /// </summary>
         public override string WidgetName
