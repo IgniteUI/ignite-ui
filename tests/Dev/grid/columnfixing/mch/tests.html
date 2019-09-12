@@ -29,6 +29,7 @@
     <script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
 
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
@@ -340,7 +341,67 @@
 					$("#hiddenContainer").remove();
 				}, 300);
 			});
+			//test for bug 264865: Column data appear under wrong column header when a column under MultiColumnHeaders is hidden and fixed column is unfixed
+			test("Column data appear under wrong column header when a column under MultiColumnHeaders is hidden and fixed column is unfixed",function () {
+				var data=[
+					{"ID":"ALFKI","Address":"Obere Str.57","City":"Berlin","Country":"Germany","CompanyName":"Alfreds Futterkiste","ContactName":"Maria Anders","ContactTitle":"Sales Representative"},
+					{"ID":"ANATR","Address":"Avda. de la Constitucion 2222","City":"Mexico D.F.","Country":"Mexico","CompanyName":"Ana Trujillo Emparedados y helados","ContactName":"Ana Trujillo","ContactTitle":"Owner"},
+					{"ID":"ANTON","Address":"Mataderos 2312","City":"Mexico D.F.","Country":"Mexico","CompanyName":"Antonio Moreno Taqueria","ContactName":"Antonio Moreno","ContactTitle":"Owner"}
+				];
+				var opts={
+					columns: [
+          			{ headerText: "ID", key: "ID", dataType: "string", width: "100px" },
+          			{ headerText: "Address", key: "Address", dataType: "string", width: "200px" },
+          			{ headerText: "City", key: "City", dataType: "string", width: "150px" },
+          			{ headerText: "Country", key: "Country", dataType: "string", width: "150px" },
+          			{
+            			headerText: "Company Information",
+            			group: [
+              			{ headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px" },
+              			{ headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px" },
+              			{ headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+            			]
+          			},
+        			],
+        			autoGenerateColumns: false,
+        			dataSource: data,
+        			width: "100%",
+        			height: "400px",
+        			primaryKey: "ID",
+        			features: [{
+            			name: 'MultiColumnHeaders'
+          			},
+          			{
+            			name: "ColumnFixing",
+          			},
+          			{
+            			name: "Hiding"
+          			}]
+				}
+				
+				var grid=$("#grid1");
+
+				$.ig.testingCF.createGrid(grid, opts);
+				
+				//fix columns with key "ID", "Address", "City", "Country"
+				grid.igGridColumnFixing('fixColumn', 'ID');
+				grid.igGridColumnFixing('fixColumn', 'Address');
+				grid.igGridColumnFixing('fixColumn', 'City');
+				grid.igGridColumnFixing('fixColumn', 'Country');
+
+				stop();
+				grid.igGridHiding('hideColumn','CompanyName',function(){
+					start();
+					grid.igGridColumnFixing('unfixColumn', 'ID');
+					var cell=grid.igGrid("cellById","ALFKI","ID");
+					var row=grid.igGrid("rowById","ALFKI",false);
+					equal(cell[0],row[0].firstChild);
+				});
+
+			});
+
 		});
+
 	</script>
 </head>
 <body>
@@ -359,3 +420,4 @@
 </body>
 </html>
 
+	
