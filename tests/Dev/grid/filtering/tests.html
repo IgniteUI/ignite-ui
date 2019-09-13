@@ -4164,7 +4164,51 @@ test(testId_46, function(){
 				}, 500);
 			});
 
-		});
+			//bug 263285
+			test("Filter tooltip says “No filer applied” even if there is a filter applied for the column.",function(){
+				stop();
+
+				var renderedCallback = function (event, ui) {
+					start();
+					var tr=$("#grid_263285").find(".ui-iggrid-filterrow");
+					var ddButton=tr.children().first().children().first().find('a');
+					//filter and check if tooltip is correct
+					$("#grid_263285").igGridFiltering("filter",([{ fieldName: "id", expr: "1", cond: "equals", logic: "AND" }]));
+					equal(tr.children().first().children().first().find('a').attr('title'), "Equals filter applied", "The title must be: Equals filter applied");
+					//trigger dropdown and check if the tooltip is correct
+					ddButton.trigger("mousedown");
+					equal(tr.children().first().children().first().find('a').attr('title'), "Equals filter applied", "The title must be: Equals filter applied");
+				};
+
+				var data = [];
+				for(var i = 0; i < 20; i++)
+				{
+					data.push({"id":i, "col1":i, "col2":"test" + i});
+				}
+				
+				var grid = $("<table></table>")
+					.attr("id", "grid_263285")
+					.appendTo($("#testbed"))
+					.igGrid({
+						rendered: renderedCallback,
+						autoGenerateColumns:false,
+						autoCommit:true,
+						primaryKey:"id",
+						columns:[
+							{key:"id", headerText:"id", dataType:"number", width:"100px"},
+							{key:"col1", headerText:"col1", dataType:"number", width:"100px"},
+							{key:"col2", headerText:"col2", dataType:"string", width:"200px"}
+						],
+						dataSource: data,
+						features:[
+            			{
+                			name: "Filtering",
+                			type: "local"
+            			},
+						]
+					});	
+				});
+			});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>
 </head>
