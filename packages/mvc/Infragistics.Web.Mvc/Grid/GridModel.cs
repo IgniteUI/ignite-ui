@@ -2315,7 +2315,7 @@ namespace Infragistics.Web.Mvc
 				(HttpContext.Current == null) ? new NameValueCollection() : HttpContext.Current.Request.QueryString;
 
 			// extracting parameters for POST requests
-			if (HttpContext.Current.Request.HttpMethod == "POST")
+			if (HttpContext.Current != null && HttpContext.Current.Request.HttpMethod == "POST")
 			{
 				Stream req = this.HtmlHelper != null ? this.HtmlHelper.ViewContext.HttpContext.Request.InputStream :
 					HttpContext.Current.Request.InputStream;

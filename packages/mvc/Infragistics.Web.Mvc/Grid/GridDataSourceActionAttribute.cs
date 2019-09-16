@@ -137,7 +137,7 @@ namespace Infragistics.Web.Mvc
                 // we need to construct the features based on query string
                 //model.Features = this.InferFeatures(HttpContext.Current.Request.QueryString);
                 NameValueCollection queryString = filterContext.HttpContext.Request.QueryString;
-				if (HttpContext.Current.Request.HttpMethod == "POST")
+				if (HttpContext.Current != null && HttpContext.Current.Request.HttpMethod == "POST")
 				{
 					Stream req = filterContext.HttpContext.Request.InputStream;
 					req.Seek(0, SeekOrigin.Begin);
