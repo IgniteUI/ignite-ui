@@ -791,12 +791,6 @@
 					gridColumn = this._columnsToExport[ columnIndex ];
 					dataCell = dataRow[ gridColumn.key ];
 
-					if (this.settings.gridStyling === "applied") {
-						xlRow.getCellFormat(columnIndex).fill(this._cellFill[ xlRow.index() % 2 ]);
-						xlRow.getCellFormat(columnIndex).font().
-                            colorInfo(new $.ig.excel.WorkbookColorInfo(this._rowForeColor));
-					}
-
 				    // H.A. 11.07.2017 fix bug #238477 - formatter option is not applied to child grids' cell values when exporting igHierarchicalGrid.
 
 					dataCell = this._handleColumnsFormatting(gridColumn, dataRow);
