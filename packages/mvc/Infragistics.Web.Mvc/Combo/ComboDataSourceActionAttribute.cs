@@ -12,6 +12,7 @@ using System.Globalization;
 using System.IO;
 using Microsoft.CSharp;
 using System.CodeDom;
+using System.Text.RegularExpressions;
 #endregion
 
 namespace Infragistics.Web.Mvc
@@ -151,28 +152,28 @@ namespace Infragistics.Web.Mvc
         }
         #endregion
 
-        #region TransformDataSource
-        // Implementation for filtering on the data source level. When transformDataSource is called, the filtering feature
-        // analyzes the query string and then applies a LINQ Where clause on the IQueryable data source, also translating 
-        // filtering expression objects to a LINQ where predicate
-        private IQueryable TransformDataSource(string[] filters, ComboModel combo, IQueryable queryable)
-        {
-            List<FilterExpression> expressions = new List<FilterExpression>();
-            // Handle multiple filters for the same column 
-            for (int i = 0; i < filters.Length; i++)
-            {
+		#region TransformDataSource
+		// Implementation for filtering on the data source level. When transformDataSource is called, the filtering feature
+		// analyzes the query string and then applies a LINQ Where clause on the IQueryable data source, also translating 
+		// filtering expression objects to a LINQ where predicate
+		private IQueryable TransformDataSource(string[] filters, ComboModel combo, IQueryable queryable)
+		{
+			List<FilterExpression> expressions = new List<FilterExpression>();
+			// Handle multiple filters for the same column 
+			for (int i = 0; i < filters.Length; i++)
+			{
                 int end = filters[i].IndexOf("(");
                 if (end < 0)
                     break;
-                FilterExpression e = new FilterExpression();
-                e.Logic = "OR";
-                e.Key = this.ColumnKey;
-                e.Column = new GridColumn();
-                string cond = e.Condition = filters[i].Substring(0, end);
-                if (!this.IsString && (cond.Equals("contains") || cond.Equals("equals") || cond.Equals("startsWith") ||
-                    cond.Equals("endsWith") || cond.Equals("doesNotContain") || cond.Equals("doesNotEqual")))
-                    return queryable;
-                string tmp = filters[i].Substring(filters[i].IndexOf("("));
+				FilterExpression e = new FilterExpression();
+				e.Logic = "OR";
+				e.Key = this.ColumnKey;
+				e.Column = new GridColumn();
+				string cond = e.Condition = filters[i].Substring(0, end);
+				if (!this.IsString && (cond.Equals("contains") || cond.Equals("equals") || cond.Equals("startsWith") ||
+					cond.Equals("endsWith") || cond.Equals("doesNotContain") || cond.Equals("doesNotEqual")))
+					return queryable;
+				string tmp = filters[i].Substring(filters[i].IndexOf("("));
                 int index = tmp.IndexOf("(");
                 if (index >= 0)
                 {
@@ -182,17 +183,17 @@ namespace Infragistics.Web.Mvc
                         tmp = tmp.Remove(index, 1);
                 }
                 e.Expr = tmp;
-                expressions.Add(e);
-            }
-            if (expressions.Count > 0)
-            {
-                string predicate = this.BuildPredicate(expressions);
-                if (!string.IsNullOrEmpty(predicate))
-                    queryable = queryable.Where(predicate, new object[0]);
-            }
-            return queryable;
-        }
-        #endregion
+				expressions.Add(e);
+			}
+			if (expressions.Count > 0)
+			{
+				string predicate = this.BuildPredicate(expressions);
+				if (!string.IsNullOrEmpty(predicate))
+					queryable = queryable.Where(predicate, new object[0]);
+			}
+			return queryable;
+		}
+		#endregion
 
         #region BuildPredicate
         /// <summary>
@@ -534,25 +535,39 @@ namespace Infragistics.Web.Mvc
         }
         #endregion
 
-        #region GetFilters
-        private string[] GetFilters(NameValueCollection queryString)
-        {
-            foreach (string key in queryString.Keys)
-            {
-                if (key.StartsWith("filter("))
-                {
-                    string[] filters = queryString[key].Split(',');
-                    if (filters.Length == 0 || (filters.Length == 1 && filters[0].Length == 0))
-                        return null;
-                    this.ColumnKey = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "");
-                    return filters;
-                }
-            }
-            return null;
-        }
-        #endregion
-    }
-    #endregion
+		#region GetFilters
+		private string[] GetFilters(NameValueCollection queryString)
+		{
+
+			foreach (string key in queryString.Keys)
+			{
+				if (!string.IsNullOrEmpty(key) && key.StartsWith("filter("))
+				{
+                    string columnDescription = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "");
+                    int colonIndex = columnDescription.IndexOf(":", StringComparison.Ordinal);
+			        this.ColumnKey = colonIndex > -1 ? columnDescription.Substring(0, colonIndex) : columnDescription;
+
+					// string[] filters = queryString[key].Split(',');
+					Regex filtersRegex = new Regex(@"[a-z]+\(.*?\)", RegexOptions.IgnoreCase);
+					MatchCollection m = filtersRegex.Matches(queryString[key]);
+					string[] filters = new string[m.Count];
+					int i = 0;
+					foreach (Match capture in m)
+					{
+						filters[i] = capture.Value;
+						i++;
+					}
+
+					if (filters.Length == 0 || (filters.Length == 1 && filters[0].Length == 0))
+						return null;
+					return filters;
+				}
+			}
+			return null;
+		}
+		#endregion
+	}
+	#endregion
 
     #region ComboPrimitiveFilterItem
     // class used to replace primitive items in data by this object
