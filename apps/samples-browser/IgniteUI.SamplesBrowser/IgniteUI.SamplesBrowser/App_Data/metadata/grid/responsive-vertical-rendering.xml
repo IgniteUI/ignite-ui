@@ -4,7 +4,7 @@
     <Title>Responsive Vertical Rendering</Title>
     <Description>
         Responsive vertical rendering mode renders the grid data in two columns. The left column holds the columns captions and the right column holds the data. 
-        This sample demonstrates the responsive vertical rendering mode in combination with Paging, Sorting and Selection features. The Sorting feature is supported through the API, that's why you should use a custom sorting interface like the one above the grid.
+        This sample demonstrates the responsive vertical rendering mode in combination with Paging and Sorting features. The Sorting feature is supported through the API, that's why you should use a custom sorting interface like the one above the grid.
     </Description>
     <HelpTopics>
       <HelpTopic Title="Responsive Web Design (RWD) Mode Overview (igGrid)" TopicName="iggrid-responsive-web-design-mode-overview"/>
