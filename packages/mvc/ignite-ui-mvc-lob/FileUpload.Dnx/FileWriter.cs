@@ -1,7 +1,6 @@
 ﻿using System;
 using System.IO;
 using System.Diagnostics;
-using Microsoft.Extensions.PlatformAbstractions;
 
 #if JQUERY
 namespace Infragistics.Web.UI.EditorControls
@@ -22,7 +21,6 @@ namespace Infragistics.Web.Mvc
         FileSaveType _fileTypeSaveStream = FileSaveType.FileStream;
         bool _isDisposed = false;
         string _key;
-        private ApplicationEnvironment _appEnvironment;
         #endregion
 
         #region Properties
@@ -119,12 +117,6 @@ namespace Infragistics.Web.Mvc
             this._key = key;
         }
 
-
-        public FileWriter(string key, ApplicationEnvironment appEnvironment)
-        {
-            this._key = key;
-            this._appEnvironment = appEnvironment;          
-        }
         #endregion
 
         #region Internal Methods For Manipulating Files - Editing/Saving/Deleting

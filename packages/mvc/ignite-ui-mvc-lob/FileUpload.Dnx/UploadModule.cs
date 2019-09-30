@@ -5,7 +5,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
 using System.Text;
-using Microsoft.Extensions.PlatformAbstractions;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
 
@@ -25,14 +24,12 @@ namespace Infragistics.Web.Mvc.MiddleWare
         const string C_MARKER = "multipart/form-data; boundary=";
         const string B_MARKER = "boundary=";
         const string QUERY_STRING_GET_FILE_SIZE = "command=fileSize";
-        private ApplicationEnvironment _appEnvironment;
         private IOptions<UploadAppSettings> _appSettings;
         #endregion
 
         public UploadModuleMiddleware(RequestDelegate next, IOptions<UploadAppSettings> appSettings)
         {
             _next = next;
-            _appEnvironment = PlatformServices.Default.Application;
     
             _appSettings = appSettings;
         }
@@ -120,7 +117,7 @@ namespace Infragistics.Web.Mvc.MiddleWare
                                 // Read the first portion of data from the client
                                 data = ReadFully(request.Body);
 
-                                rp.ProcessData(data, data.Length, _appEnvironment); //(data, 0, data.Length);
+                                rp.ProcessData(data, data.Length); //(data, 0, data.Length);
                                 bytesRead = data.Length;
                                 //}
 
@@ -147,7 +144,7 @@ namespace Infragistics.Web.Mvc.MiddleWare
                                     if (read > 0)
                                     {
                                         bytesRead += read;
-                                        rp.ProcessData(data, read, _appEnvironment);
+                                        rp.ProcessData(data, read);
                                     }
                                     else
                                     {
