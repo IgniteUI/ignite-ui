@@ -5699,7 +5699,8 @@
 		_closeFilterDialog: function (event) {
 			var dialog = this._getFilterDialog();
 			dialog[ this.options.dialogWidget ]("closeModalDialog", false, event);
-			event.preventDefault();
+            event.preventDefault();
+            event.stopPropagation();
 		},
 		/* V.K. 31 October 2017 Fixing bug #244549 */
 		_setFilteringConditions: function(filtExpr, dialog) {
@@ -5899,23 +5900,23 @@
 				buttonOKClick: $.proxy(this._filterDialogOkClicked, this),
 				tabIndex: this._getNextTabIndex()
 			});
-			captionsContainer = dialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
-			closeButton = $("<span></span>")
-							.appendTo($("<a></a>")
-							.appendTo(captionsContainer)
-							.attr({
-								"href": "#",
-								"role": "button",
-								"data-localeid": "filterDialogCloseLabel",
-								"data-localeattr": "title",
-								"title": this._getLocaleValue("filterDialogCloseLabel"),
-								"tabindex": this._getNextTabIndex()
-							})
-							.addClass("ui-dialog-titlebar-close ui-corner-all"))
-							.bind({
-					click: $.proxy(this._closeFilterDialog, this)
-							})
-							.addClass("ui-icon ui-icon-closethick");
+            captionsContainer = dialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
+            closeButton = $("<span></span>")
+                .appendTo($("<a></a>")
+                    .appendTo(captionsContainer)
+                    .attr({
+                        "href": "#",
+                        "role": "button",
+                        "data-localeid": "filterDialogCloseLabel",
+                        "data-localeattr": "title",
+                        "title": this._getLocaleValue("filterDialogCloseLabel"),
+                        "tabindex": this._getNextTabIndex()
+                    })
+                    .bind({
+                        click: $.proxy(this._closeFilterDialog, this)
+                    })
+                    .addClass("ui-dialog-titlebar-close ui-corner-all"))
+                    .addClass("ui-icon ui-icon-closethick");
 			noCancel = this._trigger(this.events.filterDialogContentsRendering, null,
 										{
 											dialogElement: dialog,
