@@ -2273,10 +2273,10 @@ namespace Infragistics.Web.Mvc
 						}
                         HttpContext context = this.HtmlHelper != null ? this.HtmlHelper.ViewContext.HttpContext : this._context;
 
-                        IQueryCollection queryString = context != null ? context.Request.Query : QueryCollection.Empty;
-						// apply IQueryable transformations (features)
-						// now process the child layout
-						WrappedGridResponse childResponse = new WrappedGridResponse(children, cl);
+                        IQueryCollection queryString = context != null ? context.Request.Query : new QueryCollection();
+                        // apply IQueryable transformations (features)
+                        // now process the child layout
+                        WrappedGridResponse childResponse = new WrappedGridResponse(children, cl);
 						foreach (GridFeature feature in cl.Features)
 						{
 							cl.DataSource = q;

@@ -8,6 +8,10 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 
+#if !NETCOREAPP3_0
+using Microsoft.AspNetCore.Http.Internal;
+#endif
+
 #if CLR2
 using System.Runtime.Serialization.Json;
 #endif
@@ -215,15 +219,11 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public static IQueryCollection GetQueryString(HttpContext context)
         {
-            IQueryCollection queryString = context.Request.Query;
-
+            IQueryCollection queryString = context != null ? context.Request.Query : new QueryCollection();
             // extracting parameters for POST requests
             if (context != null && context.Request.Method == "POST")
             {
-                //context.Request.EnableRewind();
-
                 var request = context.Request;
-                //request.EnableRewind();
                 var body = request.Body;
 
                 var buffer = new byte[Convert.ToInt32(request.ContentLength)];
@@ -244,7 +244,8 @@ namespace Infragistics.Web.Mvc
                             dictStringVals.Add(k.Key, (StringValues)k.Value);
                         }
                         queryString = queryString.Concat(dictStringVals) as IQueryCollection;
-                        //queryString = new QueryCollection(mergedParameters);
+                        var mergedParameters = queryString.Concat(dictStringVals).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+                        queryString = new QueryCollection(mergedParameters);
                     }
                 }
             }
