@@ -155,5 +155,8 @@
     <file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\netcoreapp1.1\ja" /> 
 	<file src="bin\release\netcoreapp2.0\**\Infragistics.Web.AspNetCore.*" target="lib\netcoreapp2.0"  exclude="**\*.pdb;**\*.json"/> 
     <file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\netcoreapp2.0\ja" />
+    <file src="bin\release\netcoreapp3.0\**\Infragistics.Web.AspNetCore.*" target="lib\netcoreapp3.0"  exclude="**\*.pdb;**\*.json"/>
+    <file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\netcoreapp3.0\ja" />
+
   </files>
 </package>

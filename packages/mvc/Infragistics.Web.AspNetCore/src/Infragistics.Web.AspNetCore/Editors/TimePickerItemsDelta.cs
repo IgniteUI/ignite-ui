@@ -9,7 +9,6 @@ using System.IO;
 using Microsoft.Extensions.WebEncoders;
 using System.Reflection;
 using System.Text;
-using Microsoft.AspNetCore.Mvc.ViewFeatures.Internal;
 using Microsoft.AspNetCore.Html;
 
 namespace Infragistics.Web.Mvc

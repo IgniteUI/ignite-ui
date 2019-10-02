@@ -1,6 +1,5 @@
 ﻿#region usings
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.Internal;
 using Microsoft.Extensions.Primitives;
 using Newtonsoft.Json;
 using System;
@@ -216,15 +215,15 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public static IQueryCollection GetQueryString(HttpContext context)
         {
-            IQueryCollection queryString = context != null ? context.Request.Query : new Microsoft.AspNetCore.Http.Internal.QueryCollection();
+            IQueryCollection queryString = context.Request.Query;
 
             // extracting parameters for POST requests
             if (context != null && context.Request.Method == "POST")
             {
-                context.Request.EnableRewind();
+                //context.Request.EnableRewind();
 
                 var request = context.Request;
-                request.EnableRewind();
+                //request.EnableRewind();
                 var body = request.Body;
 
                 var buffer = new byte[Convert.ToInt32(request.ContentLength)];
@@ -244,8 +243,8 @@ namespace Infragistics.Web.Mvc
                         {
                             dictStringVals.Add(k.Key, (StringValues)k.Value);
                         }
-                        var mergedParameters = queryString.Concat(dictStringVals).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
-                        queryString = new QueryCollection(mergedParameters);
+                        queryString = queryString.Concat(dictStringVals) as IQueryCollection;
+                        //queryString = new QueryCollection(mergedParameters);
                     }
                 }
             }

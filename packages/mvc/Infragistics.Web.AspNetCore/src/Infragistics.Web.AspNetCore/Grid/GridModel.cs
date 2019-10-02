@@ -24,6 +24,11 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 
 using Constants = Infragistics.Web.Mvc.TagHelpers.Grids.Grid.Constants.GridTagHelper;
 using Infragistics.Web.Mvc.Framework;
+
+#if !NETCOREAPP3_0
+using Microsoft.AspNetCore.Http.Internal;
+#endif
+
 #if NETCOREAPP2_0 || NET46
 using System.Data;
 #endif
@@ -31,7 +36,7 @@ using System.Data;
 
 namespace Infragistics.Web.Mvc
 {
-	#region GridModel
+#region GridModel
 	/// <summary>
 	/// model class describing all options of the grid, including data binding logic, etc. 
 	/// </summary>
@@ -40,7 +45,7 @@ namespace Infragistics.Web.Mvc
 #endif
 	public class GridModel : LocalizationBaseModel, IGridModel
 	{
-		#region Constants
+#region Constants
 		/// <summary>
 		/// after this value is exceeded, that is, after this number of rows have to be loaded at the same time, virtualization is automatically enabled
 		/// </summary>
@@ -53,9 +58,9 @@ namespace Infragistics.Web.Mvc
 		/// default property name holding the data records in the response JSON
 		/// </summary>
 		public const string DEFAULT_RESPONSE_KEY = "Records";
-		#endregion
+#endregion
 
-		#region Members
+#region Members
 		private IQueryable _originalDataSource = null;
 		private bool _isMultiColumnHeader = false;
 		private bool _isMultiColumnHeaderCheck = false;
@@ -63,9 +68,9 @@ namespace Infragistics.Web.Mvc
 		private Dictionary<string, List<object>> _unboundValues;
 		private Dictionary<string, Dictionary<object, object>> _unboundValuesKeys;
 		private HttpContext _context;
-		#endregion
+#endregion
 
-		#region Constructor
+#region Constructor
 		/// <summary>
 		/// constructor - initializes all values to their defaults, if the default value differs from the default for the Type 
 		/// </summary>
@@ -166,9 +171,9 @@ namespace Infragistics.Web.Mvc
 			this.Features = new List<GridFeature>();
 			//this.UpdateUrl = null;
 		}
-		#endregion
+#endregion
 
-		#region Public properties
+#region Public properties
 		/// <summary>
 		/// a list of configurable and localized labels. 
 		/// </summary>
@@ -799,7 +804,7 @@ namespace Infragistics.Web.Mvc
 		[HtmlAttributeNotBound]
 		public LargeJsonResult DataView { get; set; }
 
-		#region Features
+#region Features
 		/// <summary>
 		/// a list of grid features
 		/// </summary>
@@ -809,9 +814,9 @@ namespace Infragistics.Web.Mvc
 			get { return GetIEnumerable<List<GridFeature>>("features"); }
 			set { SetIEnumerable("features", value); }
 		}
-		#endregion //Features
+#endregion //Features
 
-		#region Columns
+#region Columns
 		/// <summary>
 		/// the grid columns
 		/// </summary>
@@ -858,7 +863,7 @@ namespace Infragistics.Web.Mvc
 			return gridColumns;
 		}
 		internal List<string> ColumnKeys { get; set; }
-		#endregion //Columns
+#endregion //Columns
 
 		/// <summary>
 		/// Sets custom attributes of the div on which the Grid widget will be created.
@@ -866,7 +871,7 @@ namespace Infragistics.Web.Mvc
 		[HtmlAttributeNotBound]
 		public IDictionary<string, object> HtmlAttributes { get; set; }
 
-		#region ColumnLayouts
+#region ColumnLayouts
 		/// <summary>
 		/// 
 		/// </summary>
@@ -877,9 +882,9 @@ namespace Infragistics.Web.Mvc
 			set { SetIEnumerable("columnLayouts", value); }
 
 		}
-		#endregion
+#endregion
 
-		#region ExpandCollapseAnimations
+#region ExpandCollapseAnimations
 		/// <summary>
 		/// expand/collapse animations
 		/// </summary>
@@ -894,9 +899,9 @@ namespace Infragistics.Web.Mvc
 				SetBool("expandCollapseAnimations", value);
 			}
 		}
-		#endregion // ExpandCollapseAnimations
+#endregion // ExpandCollapseAnimations
 
-		#region AnimationDuration
+#region AnimationDuration
 		/// <summary>
 		/// expand / collapse animation duration
 		/// </summary>
@@ -911,9 +916,9 @@ namespace Infragistics.Web.Mvc
 				SetInt("animationDuration", value);
 			}
 		}
-		#endregion // AnimationDuration
+#endregion // AnimationDuration
 
-		#region ExpandTooltip
+#region ExpandTooltip
 		/// <summary>
 		/// expand tooltip
 		/// </summary>
@@ -928,9 +933,9 @@ namespace Infragistics.Web.Mvc
 				SetString("expandTooltip", value);
 			}
 		}
-		#endregion // ExpandTooltip
+#endregion // ExpandTooltip
 
-		#region CollapseTooltip
+#region CollapseTooltip
 		/// <summary>
 		/// collapse tooltip
 		/// </summary>
@@ -945,9 +950,9 @@ namespace Infragistics.Web.Mvc
 				SetString("collapseTooltip", value);
 			}
 		}
-		#endregion // CollapseTooltip
+#endregion // CollapseTooltip
 
-		#region ExpandColWidth
+#region ExpandColWidth
 		/// <summary>
 		/// expand column width
 		/// </summary>
@@ -962,9 +967,9 @@ namespace Infragistics.Web.Mvc
 				SetString("expandColWidth", value);
 			}
 		}
-		#endregion // ExpandColWidth
+#endregion // ExpandColWidth
 
-		#region LoadOnDemand
+#region LoadOnDemand
 		/// <summary>
 		/// load on demand support
 		/// </summary>
@@ -987,9 +992,9 @@ namespace Infragistics.Web.Mvc
 
 			}
 		}
-		#endregion
+#endregion
 
-		#region InitialExpandDepth
+#region InitialExpandDepth
 		/// <summary>
 		///  initial expansion of rows
 		/// </summary>
@@ -1004,9 +1009,9 @@ namespace Infragistics.Web.Mvc
 				SetInt("initialExpandDepth", value);
 			}
 		}
-		#endregion
+#endregion
 
-		#region OData
+#region OData
 		/// <summary>
 		/// <see cref="IGridModel.OData"/>
 		/// </summary>
@@ -1015,9 +1020,9 @@ namespace Infragistics.Web.Mvc
 			get { return GetBool("odata"); }
 			set { SetBool("odata", value); }
 		}
-		#endregion
+#endregion
 
-		#region Rest
+#region Rest
 		/// <summary>
 		/// <see cref="IGridModel.Rest"/>
 		/// </summary>
@@ -1032,9 +1037,9 @@ namespace Infragistics.Web.Mvc
 				SetBool("rest", value);
 			}
 		}
-		#endregion
+#endregion
 
-		#region AutoGenerateLayouts
+#region AutoGenerateLayouts
 		/// <summary>
 		/// auto generates layouts from the Model's dataSource that's passed
 		/// </summary>
@@ -1049,11 +1054,11 @@ namespace Infragistics.Web.Mvc
 				SetBool("autoGenerateLayouts", value);
 			}
 		}
-		#endregion
+#endregion
 
-		#endregion
+#endregion
 
-		#region Unbound Columns methods
+#region Unbound Columns methods
 		/// <summary>
 		/// Returns whether the grid has unbound columns
 		/// </summary>
@@ -1501,9 +1506,9 @@ namespace Infragistics.Web.Mvc
 			}
 			return queryable;
 		}
-		#endregion
+#endregion
 
-		#region DataBind
+#region DataBind
 		private void FillColumnKeys(List<string> keys, List<GridColumn> columns)
 		{
 			foreach (GridColumn col in columns)
@@ -2267,7 +2272,8 @@ namespace Infragistics.Web.Mvc
 							throw new Exception("The supplied DataSource for layout: " + cl.Key + " must be of Type IEnumerable or IQueryable");
 						}
                         HttpContext context = this.HtmlHelper != null ? this.HtmlHelper.ViewContext.HttpContext : this._context;
-                        IQueryCollection queryString = context != null ? context.Request.Query :  new Microsoft.AspNetCore.Http.Internal.QueryCollection();
+
+                        IQueryCollection queryString = context != null ? context.Request.Query : QueryCollection.Empty;
 						// apply IQueryable transformations (features)
 						// now process the child layout
 						WrappedGridResponse childResponse = new WrappedGridResponse(children, cl);
@@ -2297,7 +2303,7 @@ namespace Infragistics.Web.Mvc
 			response.ProcessMetadata();
 		}
 
-		#region Feature inheritance when AutoGenerateLayouts = false
+#region Feature inheritance when AutoGenerateLayouts = false
 		private void InheritFeatures()
 		{
 			foreach (GridFeature f in this.Features)
@@ -2333,7 +2339,7 @@ namespace Infragistics.Web.Mvc
 				this.InheritFeaturesRecursive(f, childModel);
 			}
 		}
-		#endregion
+#endregion
 
 		private Func<object, object> getPropertyValue = null;
 		private Dictionary<string, Func<object, object>> getPropertyValueDictionary = new Dictionary<string, Func<object, object>>();
@@ -2495,9 +2501,9 @@ namespace Infragistics.Web.Mvc
             }
         }
          */
-		#endregion //DataBind
+#endregion //DataBind
 
-		#region Generate Columns
+#region Generate Columns
 		/// <summary>
 		/// AutoGenerateColumns
 		/// </summary>
@@ -2561,9 +2567,9 @@ namespace Infragistics.Web.Mvc
 			}
 			this.DidGenerateColumns = true;
 		}
-		#endregion //GenerateColumns
+#endregion //GenerateColumns
 
-		#region UpdateColumnTypes
+#region UpdateColumnTypes
 
 		private void UpdateColumnTypes(IQueryCollection queryString)
 		{
@@ -2595,9 +2601,9 @@ namespace Infragistics.Web.Mvc
 				}
 			}
 		}
-		#endregion
+#endregion
 
-		#region ShouldAutoGenerate
+#region ShouldAutoGenerate
 		private bool ShouldAutoGenerate(PropertyInfo prop)
 		{
 			if (!(prop.CanRead && prop.GetGetMethod() != null && prop.GetGetMethod().IsPublic))
@@ -2617,9 +2623,9 @@ namespace Infragistics.Web.Mvc
 #endif
 			return true;
 		}
-		#endregion // ShouldAutoGenerate
+#endregion // ShouldAutoGenerate
 
-		#region CheckNullables
+#region CheckNullables
 		/// <summary>
 		/// 
 		/// </summary>
@@ -2663,9 +2669,9 @@ namespace Infragistics.Web.Mvc
 				}
 			}
 		}
-		#endregion // CheckNullables
+#endregion // CheckNullables
 
-		#region Generate Layouts
+#region Generate Layouts
 		/// <summary>
 		/// 
 		/// </summary>
@@ -2801,9 +2807,9 @@ namespace Infragistics.Web.Mvc
 				}
 			}
 		}
-		#endregion
+#endregion
 
-		#region GenerateLayoutColumns
+#region GenerateLayoutColumns
 		private void GenerateLayoutColumnsRecursive(GridModel parent)
 		{
 			// assume layouts are already provided / auto generated
@@ -2912,9 +2918,9 @@ namespace Infragistics.Web.Mvc
 				}
 			}
 		}
-		#endregion
+#endregion
 
-		#region AllChildrenGenerated
+#region AllChildrenGenerated
 		private void AllChildrenGenerated(GridModel model, ref bool allChildrenGenerated)
 		{
 			if (model.DidGenerateColumns == false && model.AutoGenerateColumns == true)
@@ -2931,9 +2937,9 @@ namespace Infragistics.Web.Mvc
 				}
 			}
 		}
-		#endregion // AllChildrenGenerated
+#endregion // AllChildrenGenerated
 
-		#region GetDataSourceType
+#region GetDataSourceType
 		private string GetDataSourceType(ClientDataSourceType Type)
 		{
 			switch (Type)
@@ -2958,9 +2964,9 @@ namespace Infragistics.Web.Mvc
 					return "unknown";
 			}
 		}
-		#endregion
+#endregion
 
-		#region GetData
+#region GetData
 		/// <summary>
 		/// first performs data binding and generates the JsonResult object 
 		/// </summary>
@@ -2986,9 +2992,9 @@ namespace Infragistics.Web.Mvc
 			this.DataBind(path, layout);
 			return this.DataView;
 		}
-		#endregion //GetData
+#endregion //GetData
 
-		#region PersistChanges
+#region PersistChanges
 		/// <summary>
 		/// loads a list of transactions from the POST data, in case saveChanges() is invoked in the client side and UpdateUrl is set
 		/// to a valid controller action (GridUpdating)
@@ -3044,9 +3050,9 @@ namespace Infragistics.Web.Mvc
 #pragma warning restore 0649
 		}
 
-		#endregion // PersistChanges
+#endregion // PersistChanges
 
-		#region ToArrays
+#region ToArrays
 		/// <summary>
 		/// converts an IQueryable to a list of object arrays, taking into account the defined columns
 		/// </summary>
@@ -3084,9 +3090,9 @@ namespace Infragistics.Web.Mvc
 			}
 			return result;
 		}
-		#endregion //ToArrays
+#endregion //ToArrays
 
-		#region ToJSONSerialization
+#region ToJSONSerialization
 		/// <summary>
 		/// Serializes an arbitrary object in json using the typed serialization methods.
 		/// </summary>
@@ -3113,10 +3119,10 @@ namespace Infragistics.Web.Mvc
 		{
 			return "'" + date.ToUniversalTime().ToString("o") + "'";
 		}
-        #endregion
+#endregion
 
 #if NETCOREAPP2_0 || NET46
-        #region CreateDataTable
+#region CreateDataTable
         /// <summary>
         /// 
         /// </summary>
@@ -3178,8 +3184,8 @@ namespace Infragistics.Web.Mvc
             return dt;
         }
 
-        #endregion //CreateDataTable
+#endregion //CreateDataTable
 #endif
     }
-    #endregion //GridModel
+#endregion //GridModel
 }

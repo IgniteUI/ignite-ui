@@ -5,8 +5,8 @@
     <VersionPrefix>6.17.2.1</VersionPrefix>
     <Authors>Infragistics</Authors>
     <lang></lang>
-	<ConfigName></ConfigName>
-    <TargetFrameworks>netcoreapp1.0;netcoreapp1.1;netcoreapp2.0;net46</TargetFrameworks>
+    <ConfigName></ConfigName>
+    <TargetFrameworks>netcoreapp1.0;netcoreapp1.1;netcoreapp2.0;netcoreapp3.0;net46</TargetFrameworks>
     <DelaySign>true</DelaySign>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <AssemblyName>Infragistics.Web.AspNetCore</AssemblyName>
@@ -18,22 +18,22 @@
   </PropertyGroup>
 
   <PropertyGroup>
-	<NuspecFile>Infragistics.Web.AspNetCore.nuspec</NuspecFile>
+    <NuspecFile>Infragistics.Web.AspNetCore.nuspec</NuspecFile>
   </PropertyGroup>
-  
-  <Target Name="SetNuspecProperties" BeforeTargets="GenerateNuspec">	
-	<PropertyGroup Condition="'$(lang)' == '' AND '$(ConfigName)' == ''">
-        <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors)</NuspecProperties>
-	</PropertyGroup>
-	<PropertyGroup Condition="'$(lang)' != '' AND '$(ConfigName)' != ''">
-        <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);lang=$(lang);ConfigName=$(ConfigName)</NuspecProperties>
-	</PropertyGroup>
-	<PropertyGroup Condition="'$(lang)' == '' AND '$(ConfigName)' != ''">
-        <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);ConfigName=$(ConfigName)</NuspecProperties>
-	</PropertyGroup>
-	<PropertyGroup Condition="'$(lang)' != '' AND '$(ConfigName)' == ''">
-        <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);lang=$(lang)</NuspecProperties>
-	</PropertyGroup>
+
+  <Target Name="SetNuspecProperties" BeforeTargets="GenerateNuspec">
+    <PropertyGroup Condition="'$(lang)' == '' AND '$(ConfigName)' == ''">
+      <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors)</NuspecProperties>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(lang)' != '' AND '$(ConfigName)' != ''">
+      <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);lang=$(lang);ConfigName=$(ConfigName)</NuspecProperties>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(lang)' == '' AND '$(ConfigName)' != ''">
+      <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);ConfigName=$(ConfigName)</NuspecProperties>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(lang)' != '' AND '$(ConfigName)' == ''">
+      <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);lang=$(lang)</NuspecProperties>
+    </PropertyGroup>
     <Message Importance="high" Text="NuspecProperties: $(NuspecProperties)" />
   </Target>
 
@@ -47,43 +47,34 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="1.0.3" />
-    <PackageReference Include="Microsoft.CSharp" Version="4.4.0" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.TagHelpers" Version="1.0.3" />
     <PackageReference Include="Microsoft.AspNetCore.Http.Extensions" Version="1.0.2" />
-    <PackageReference Include="Newtonsoft.Json" Version="9.0.1" />
-    <PackageReference Include="System.Runtime" Version="4.3.0" />
-    <PackageReference Include="System.Threading.Tasks" Version="4.3.0" />
-    <PackageReference Include="System.Threading.Tasks.Dataflow" Version="4.8.0" />
-    <PackageReference Include="System.Threading.Tasks.Parallel" Version="4.3.0" />
-    <PackageReference Include="System.Threading.Timer" Version="4.3.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="1.0.2" />
-    <PackageReference Include="System.IO" Version="4.3.0" />
-    <PackageReference Include="System.Collections.NonGeneric" Version="4.3.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Mvc.Abstractions" Version="1.0.3" />
     <PackageReference Include="System.Collections" Version="4.3.0" />
-    <PackageReference Include="System.IO.FileSystem" Version="4.3.0" />
+
+  </ItemGroup>
+
+  <ItemGroup Condition=" '$(TargetFramework)' == 'netcoreapp1.0' OR '$(TargetFramework)' == 'netcoreapp1.1' ">
+    <PackageReference Include="Newtonsoft.Json" Version="9.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="1.0.3" />
+    <PackageReference Include="System.Net.Http" Version="4.3.3" />
     <PackageReference Include="System.Reflection.Emit" Version="4.3.0" />
-    <PackageReference Include="System.Runtime.Serialization.Primitives" Version="4.3.0" />
-    <PackageReference Include="System.Text.Encoding.Extensions" Version="4.3.0" />
-    <PackageReference Include="System.Linq" Version="4.3.0" />
-    <PackageReference Include="System.Linq.Queryable" Version="4.3.0" />
     <PackageReference Include="System.Reflection.Extensions" Version="4.3.0" />
     <PackageReference Include="System.Reflection" Version="4.3.0" />
     <PackageReference Include="System.Reflection.TypeExtensions" Version="4.4.0" />
     <PackageReference Include="System.Reflection.Primitives" Version="4.3.0" />
     <PackageReference Include="System.Reflection.Metadata" Version="1.5.0" />
     <PackageReference Include="System.Reflection.Emit.ILGeneration" Version="4.3.0" />
-    <PackageReference Include="System.Data.Common" Version="4.3.0" />
     <PackageReference Include="System.ComponentModel.EventBasedAsync" Version="4.3.0" />
     <PackageReference Include="System.Diagnostics.TraceSource" Version="4.3.0" />
+    <PackageReference Include="System.Data.Common" Version="4.3.0" />
   </ItemGroup>
-  
-  <ItemGroup Condition=" '$(TargetFramework)' == 'netcoreapp1.1' ">
-    <PackageReference Include="System.Net.Http" Version="4.3.3" />
+
+  <ItemGroup Condition=" '$(TargetFramework)' == 'netcoreapp3.0' ">
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="3.0.0" />
   </ItemGroup>
 
   <ItemGroup Condition=" '$(TargetFramework)' == 'net46' ">
+    <PackageReference Include="Newtonsoft.Json" Version="9.0.1" />
     <PackageReference Include="System.Net.Http" Version="4.3.3" />
     <Reference Include="System" />
     <Reference Include="Microsoft.CSharp" />
@@ -98,6 +89,7 @@
 
   <PropertyGroup>
     <DefineConstants Condition="'$(TargetFramework)'=='netcoreapp2.0'">NETCOREAPP2_0</DefineConstants>
+    <DefineConstants Condition="'$(TargetFramework)'=='netcoreapp3.0'">NETCOREAPP3_0</DefineConstants>
     <DefineConstants Condition="'$(TargetFramework)'=='net46'">NET46</DefineConstants>
     <DefineConstants>TRACE;DEBUG;MVC5;MVC;CLR5;DNX451;DNX;NETCOREAPP1_0;</DefineConstants>
   </PropertyGroup>

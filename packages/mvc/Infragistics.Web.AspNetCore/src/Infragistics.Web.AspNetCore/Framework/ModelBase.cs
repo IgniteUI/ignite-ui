@@ -10,7 +10,6 @@ using Infragistics.Web.Mvc.TagHelpers;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
-using Microsoft.AspNetCore.Mvc.ViewFeatures.Internal;
 
 #if MOBILE
 namespace Infragistics.Web.Mvc.Mobile
