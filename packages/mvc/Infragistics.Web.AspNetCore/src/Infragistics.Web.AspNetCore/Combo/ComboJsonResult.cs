@@ -59,7 +59,7 @@ namespace Infragistics.Web.Mvc
                         str = str.Substring(0, len - 1) + ",{\":totals:\":\"" + totalCount + ":" + this._combo.totalCountAll + "\"}]";
                 }
                 var bytes = System.Text.Encoding.UTF8.GetBytes(str);
-                response.Body.Write(bytes, 0, bytes.Length);
+                response.Body.WriteAsync(bytes, 0, bytes.Length);
 
             }
             return Task.FromResult(true);

@@ -54,7 +54,7 @@ namespace Infragistics.Web.Mvc
                 string data = JsonConvert.SerializeObject(Value);
 
                 var bytes = System.Text.Encoding.UTF8.GetBytes(data);
-                response.Body.Write(bytes,0, bytes.Length);
+                response.Body.WriteAsync(bytes,0, bytes.Length);
                 //(serializer.Serialize(Value));
             }
 
