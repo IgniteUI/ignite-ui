@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Text;
 using System.IO;
 using System.Diagnostics;
-using Microsoft.Extensions.PlatformAbstractions;
 
 #if JQUERY
 namespace Infragistics.Web.UI.EditorControls
@@ -145,7 +144,7 @@ namespace Infragistics.Web.Mvc
         /// <param name="bytes">byte array which should be processed</param>
         /// <param name="count"></param>
         /// <returns></returns>
-        internal bool ProcessData(byte[] bytes, int count, ApplicationEnvironment appEnvironment)
+        internal bool ProcessData(byte[] bytes, int count)
         {
             byte[] input;
             int offset = 0, i = 0;
@@ -329,7 +328,7 @@ namespace Infragistics.Web.Mvc
 								}
 								this._contentType = dictHeader["Content-Type"];
 								// M.H. 30 May 2014 Fix for bug #172467: Wrong server error is thrown when there is no valid upload path under IE 8/9
-								if (!this.StartFile(fileName, appEnvironment))
+								if (!this.StartFile(fileName))
 								{
 									this.IsError = true;
 									break;
@@ -445,7 +444,7 @@ namespace Infragistics.Web.Mvc
         /// </summary>
         /// <param name="fileName"></param>
         /// <returns></returns>
-        private bool StartFile(string fileName, ApplicationEnvironment appEnvironment)
+        private bool StartFile(string fileName)
         {
             string tmpFileName = string.Empty;
             long fl;
@@ -454,7 +453,7 @@ namespace Infragistics.Web.Mvc
             if (!string.IsNullOrEmpty(fileName))
             {
                 this._isInFile = true;
-                this._fw = new FileWriter(_key, appEnvironment);
+                this._fw = new FileWriter(_key);
                 fl = this._fileLength;
                 this._fileLength = fl - (this._sizeRequestHeader + EOF.Length + CRLF.Length);
                 if (this._fileLength < 0)
