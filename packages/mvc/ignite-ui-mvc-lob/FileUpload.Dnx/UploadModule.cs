@@ -239,10 +239,10 @@ namespace Infragistics.Web.Mvc.MiddleWare
             byte[] buffer = new byte[16 * 1024];
             using (MemoryStream ms = new MemoryStream())
             {
-                int read;
-                while ((read = input.Read(buffer, 0, buffer.Length)) > 0)
+                Task<int> read;
+                while ((read = input.ReadAsync(buffer, 0, buffer.Length)).Result > 0)
                 {
-                    ms.Write(buffer, 0, read);
+                    ms.WriteAsync(buffer, 0, read.Result);
                 }
                 return ms.ToArray();
             }
