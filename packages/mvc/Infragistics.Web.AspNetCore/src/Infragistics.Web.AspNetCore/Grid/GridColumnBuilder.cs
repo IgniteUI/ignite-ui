@@ -9,7 +9,6 @@ using System.Reflection;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
-using Microsoft.AspNetCore.Mvc.ViewFeatures.Internal;
 #endregion // usings
 
 namespace Infragistics.Web.Mvc
@@ -69,6 +68,7 @@ namespace Infragistics.Web.Mvc
 
             EmptyModelMetadataProvider provider = new EmptyModelMetadataProvider();
             ModelStateDictionary dict = new ModelStateDictionary();
+            
             ModelMetadata metadata = ExpressionMetadataProvider.FromLambdaExpression<T, TProperty>(propSpec, new ViewDataDictionary<T>(provider, dict), new EmptyModelMetadataProvider()).Metadata;
             if (metadata != null && !string.IsNullOrEmpty(metadata.DisplayName))
             {
