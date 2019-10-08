@@ -1,17 +1,13 @@
 ﻿@using Infragistics.IgniteUI.SamplesBrowser.Shared.Enums
-
 @{
     string path = System.Configuration.ConfigurationSettings.AppSettings["NavigationAssetsPath"];
 }
-
 <link href="@Model.Url.SamplesBrowserContent("~/Resources/assets/modern/css/layout.css")" type="text/css" rel="stylesheet" />
 <link href="@Model.Url.SamplesBrowserContent("~/Resources/assets/modern/css/animate-custom.css")" type="text/css" rel="stylesheet" />
 <link href="@Model.Url.SamplesBrowserContent("~/Resources/assets/modern/css/fontello.css")" type="text/css" rel="stylesheet" />
-
 <link href="@Model.Url.SamplesBrowserContent("~/Resources/css/footer.css")" type="text/css" rel="stylesheet" />
 <link href="@Model.Url.SamplesBrowserContent("~/Resources/css/navigation.css")" type="text/css" rel="stylesheet" />
-
-<script src="@Model.Url.SamplesBrowserContent("~/Resources/assets/modern/scripts/searchUtility.js")" type="text/javascript"></script>
+@*<script src="@Model.Url.SamplesBrowserContent("~/Resources/assets/modern/scripts/searchUtility.js")" type="text/javascript"></script>*@
 <script src="@Model.Url.SamplesBrowserContent("~/Resources/assets/modern/scripts/plugins.nav.js")" type="text/javascript"></script>
 <script src="@Model.Url.SamplesBrowserContent("~/Resources/assets/modern/scripts/navigation.js")" type="text/javascript"></script>
 <script>
@@ -21,226 +17,284 @@
 </script>
 @if (System.Threading.Thread.CurrentThread.CurrentUICulture.Name.ToLower() == "en")
 {
-    <div id="header" class="globalnav" data-nav-auto-init="false">
+    <header id="header" class="globalnav" data-nav-auto-init="true" data-mega-menu="true">
         <div class="sticky-wrapper" style="height: 77px;">
-            <section id="header-wrap" class="globalnav__container stuck no-transparent top-animate" data-default-height="175" data-sticky-height="175">
+            <div id="header-wrap" class="globalnav__container stuck no-transparent top-animate" data-default-height="175" data-sticky-height="175">
                 <!-- CSE Container -->
                 <div class="globalnav__search">
                     <div class="globalnav__search-container globalnav__wrapper">
-                        <div class="search search__container search--support" data-cse-resultsurl="https://www.infragistics.com/search">
-                            <!-- <input id="q" class="search__input" type="text" name="q" value="" placeholder="Search Infragistics.com" /> -->
+                        <div class="search search__container search--support" data-cse-resultsurl="/search">
                             <input id="q" class="search__input" type="text" name="q" value="" placeholder="Search Infragistics.com">
                             <button type="submit" value="search">
-                                <svg enable-background="new 0 0 512 512" id="search" version="1.1" viewBox="0 0 512 512" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M497.913,497.913c-18.782,18.782-49.225,18.782-68.008,0l-84.862-84.863c-34.889,22.382-76.13,35.717-120.659,35.717  C100.469,448.767,0,348.312,0,224.383S100.469,0,224.384,0c123.931,0,224.384,100.452,224.384,224.383  c0,44.514-13.352,85.771-35.718,120.676l84.863,84.863C516.695,448.704,516.695,479.131,497.913,497.913z M224.384,64.109  c-88.511,0-160.274,71.747-160.274,160.273c0,88.526,71.764,160.274,160.274,160.274c88.525,0,160.273-71.748,160.273-160.274  C384.657,135.856,312.909,64.109,224.384,64.109z"></path></svg>
+                                <svg enable-background="new 0 0 512 512" id="search" version="1.1" viewBox="0 0 512 512" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <path d="M497.913,497.913c-18.782,18.782-49.225,18.782-68.008,0l-84.862-84.863c-34.889,22.382-76.13,35.717-120.659,35.717  C100.469,448.767,0,348.312,0,224.383S100.469,0,224.384,0c123.931,0,224.384,100.452,224.384,224.383  c0,44.514-13.352,85.771-35.718,120.676l84.863,84.863C516.695,448.704,516.695,479.131,497.913,497.913z M224.384,64.109  c-88.511,0-160.274,71.747-160.274,160.273c0,88.526,71.764,160.274,160.274,160.274c88.525,0,160.273-71.748,160.273-160.274  C384.657,135.856,312.909,64.109,224.384,64.109z"></path>
+                            </svg>
                             </button>
                         </div>
                     </div>
                 </div>
                 <!-- Primary Nav -->
-                <section class="globalnav__primary clearfix">
+                <div class="globalnav__primary clearfix">
                     <div class="globalnav__wrapper">
                         <!-- My Account -->
                         <div class="globalnav__section clearfix">
                             <nav class="globalnav__menu-container">
                                 <ul class="navigation navigation--xs navigation--hpad-0">
                                     <li class="navigation__text deemphasize" style="width: auto;">North American Sales: 1-800-231-8588</li>
-                                    <li><a title="Contact Us" data-id="9668" href="http://www.infragistics.com/about-us/contact-us">Global Contacts</a></li>
+                                    <li><a title="Contact Us" data-id="9668" href="https://www.infragistics.com/about-us/contact-us" class="mchNoDecorate">Global Contacts</a></li>
                                     <li class="navigation__account">
-                                        <a class="signInLink" href="https://www.infragistics.com/login.aspx?ReturnUrl=%2fmy-account%2fkeys-and-downloads">My Account</a>
+                                        <a class="signInLink mchNoDecorate" href="https://www.infragistics.com/my-account/keys-and-downloads">My Account</a>
                                     </li>
                                 </ul>
                             </nav>
                         </div>
-                        <!-- <br /><br /><br /> --> <!-- Brand -->
-                        <h1 class="globalnav__brand"><a href="/"><!--<span class="hidden--visual">Infragistics</span>--><img class="globalnav__logo" src="https://static.infragistics.com/marketing/Website/General/Infragistics-horizontal.svg" alt=""> <img class="globalnav__logo_abbr" src="https://static.infragistics.com/marketing/Website/General/IG-icon.svg" alt=""> </a></h1>
+                        <!-- <br /><br /><br /> -->
+                        <!-- Brand -->
+                        <h1 class="globalnav__brand"><a href="https://www.infragistics.com" class="mchNoDecorate"><!--<span class="hidden--visual">Infragistics</span>--><img class="globalnav__logo" src="https://static.infragistics.com/marketing/Website/General/Infragistics-horizontal.svg" alt=""> <img class="globalnav__logo_abbr" src="https://static.infragistics.com/marketing/Website/General/IG-icon.svg" alt=""> </a></h1>
                         <!-- Mobile Menu Toggle -->
-                        <div class="globalnav__mobile-menu"><a class="globalnav__menu-toggle" href="#"> <span>Menu</span> </a></div>
+                        <div class="globalnav__mobile-menu">
+                            <a class="globalnav__menu-toggle mchNoDecorate" href="#"> <span>Menu</span> </a>
+                        </div>
                         <!-- Global Search Toggle -->
                         <div class="globalnav__search-toggle">
                             <div class="globalnav__search-close"><i> </i></div>
                         </div>
-                        <!-- Menu --><nav class="globalnav__menu-container" style="margin-right: 40px;">
-                            <ul class="navigation navigation--navbar navigation--hpad-0 sf-menu sf-js-enabled sf-arrows">
+                        <!-- Menu -->
+                        <nav class="globalnav__menu-container">
+                            <ul class="navigation navigation--navbar navigation--hpad-0 sf-menu">
                                 <li class="navigation__mobile-link">
                                     <div class="globalnav__callout-text">North American Sales: 1-800-321-8588</div>
                                 </li>
                                 <li class="navigation__mobile-link">
-                                    <a class="navigation__sub-menu sf-with-ul" href="#">My Account</a>
-                                    <ul class="sub-menu clearfix" style="display: none;"><li><a class="signInLink" href="https://staging.infragistics.local/login.aspx?ReturnUrl=%2fmy-account%2fkeys-and-downloads">Sign In/Register</a></li></ul>
+                                    <a class="navigation__sub-menu mchNoDecorate sf-with-ul" href="#">My Account</a>
+                                    <ul class="sub-menu clearfix" style="display: none;">
+                                        <li><a class="signInLink mchNoDecorate" href="https://www.infragistics.com/my-account/keys-and-downloads">Sign In/Register</a></li>
+                                    </ul>
                                 </li>
-                                <li class="">
-                                    <a class="navigation__sub-menu sf-with-ul" title="For Developers" href="https://www.infragistics.com/products/ultimate">Design &amp; Development</a>
-                                    <ul class="navigation_sub-menu-featured" style="display: none;">
-                                        <li><a class="navigation__callout-link" title="Infragistics Ultimate" href="https://www.infragistics.com/products/ultimate"> <span class="navigation__callout-title">Infragistics Ultimate</span> <span class="deemphasize">The complete toolkit for building high performing web, mobile, and desktop apps</span> </a></li>
-                                        <li><a title="Indigo.Design" href="https://www.infragistics.com/products/indigo-design">Indigo.Design <span class="deemphasize">A Unified Platform for Visual Design, UX Prototyping, Code Generation, and App Development</span></a></li>
-                                        <li><a title="IgniteUI: Angular" href="https://www.infragistics.com/products/ignite-ui-angular">Ignite UI for Angular <span class="deemphasize">50+ Material-based UI components designed and built on Google’s Angular framework</span></a></li>
-                                        <li><a title="IgniteUI: React" href="https://www.infragistics.com/products/ignite-ui-react">Ignite UI for React <span class="deemphasize">Features our high-performance data grid and real-time high-volume data charts</span></a></li>
-                                        <li><a title="IgniteUI: JavaScript / HTML 5" href="https://www.infragistics.com/products/ignite-ui">Ignite UI for JavaScript<span class="deemphasize">100+ HTML5 / JavaScript jQuery components with extensions for React, Angular &amp; ASP.NET MVC</span></a></li>
-                                        <li><a title="ASP.NET" href="https://www.infragistics.com/products/aspnet">Ultimate UI for ASP.NET <span class="deemphasize">Versatile ASP.NET AJAX UI controls</span></a></li>
-                                        <li><a title="Windows Forms" href="https://www.infragistics.com/products/windows-forms">Ultimate UI for Windows Forms <span class="deemphasize">100+ fully featured, Microsoft Office-style UI controls</span></a></li>
-                                        <li><a title="WPF" href="https://www.infragistics.com/products/wpf">Ultimate UI for WPF <span class="deemphasize">UI controls &amp; productivity tools</span></a></li>
-                                        <li><a title="Xamarin" href="https://www.infragistics.com/products/xamarin">Ultimate UI for Xamarin&nbsp;<span class="deemphasize">UI controls &amp; productivity tools</span></a></li>
+                                <li class="menu-full-width">
+                                    <a class="navigation__sub-menu mchNoDecorate sf-with-ul" title="Design and Development" href="https://www.infragistics.com/products/ultimate"><span class="hidden-md">Design &amp; Development</span><span class="visible-md hidden-lg hidden-sm hidden-xs hidden-xxs">Design &amp; Develop</span></a>
+                                    <ul style="display: none; opacity: 0;">
                                         <li>
-                                            <a href="https://www.infragistics.com/products/all" class="navigation__feature-link">
-                                                All Products<span class="navigation__feature-icon">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-                                                        <path d="M256 480h224v-224h-224v224zM544 256v224h224v-224h-224zM544 768h224v-224h-224v224zM256 768h224v-224h-224v224z"></path>
-                                                    </svg>
-                                                </span>
-                                            </a>
+                                            <div class="mar-bottom--sm">
+                                                <div class="navigation__sub-menu-header">Best Value</div>
+                                                <div class="emphasize"><a href="https://www.infragistics.com/products/ultimate" class="mchNoDecorate">Infragistics Ultimate <span class="deemphasize">The complete toolkit for building high performing web, mobile and desktop apps.</span> </a></div>
+                                            </div>
+                                            <div>
+                                                <div class="emphasize"><a href="https://www.infragistics.com/products/indigo-design" class="mchNoDecorate">Indigo.Design <span class="deemphasize">Use a unified platform for visual design, UX prototyping, code generation and application development.</span> </a></div>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="navigation__sub-menu-header">Web</div>
+                                            <a class="deemphasize mchNoDecorate" href="https://www.infragistics.com/products/ignite-ui-angular">Ignite UI for Angular</a>
+                                            <a class="deemphasize mchNoDecorate" href="https://www.infragistics.com/products/ignite-ui">Ignite UI for JavaScript</a>
+                                            <a class="deemphasize mchNoDecorate" href="https://www.infragistics.com/products/ignite-ui-react">Ignite UI for React</a>
+                                            <a class="deemphasize mchNoDecorate" href="https://www.infragistics.com/products/aspnet">Ultimate UI for ASP.NET</a>
+                                            <a class="deemphasize mchNoDecorate" href="https://www.infragistics.com/products/indigo-design">Indigo.Design</a>
+                                        </li>
+                                        <li>
+                                            <div class="navigation__sub-menu-header">Desktop</div>
+                                            <a href="https://www.infragistics.com/products/windows-forms" class="mchNoDecorate">Ultimate UI for Windows Forms</a>
+                                            <a href="https://www.infragistics.com/products/wpf" class="mchNoDecorate">Ultimate UI for WPF</a>
+                                            <div class="navigation__sub-menu-header">Prototyping</div>
+                                            <a href="https://www.infragistics.com/products/indigo-design" class="mchNoDecorate">Indigo.Design</a>
+                                        </li>
+                                        <li>
+                                            <div class="navigation__sub-menu-header">Mobile</div>
+                                            <a href="https://www.infragistics.com/products/xamarin" class="mchNoDecorate">Ultimate UI for Xamarin</a>
+                                            <a href="https://www.infragistics.com/products/ios" class="mchNoDecorate">Ultimate UI for iOS</a>
+                                            <a href="https://www.infragistics.com/products/android" class="mchNoDecorate">Ultimate UI for Android</a>
+                                        </li>
+                                        <li>
+                                            <div class="navigation__sub-menu-header">Automated Testing Tools</div>
+                                            <a href="https://www.infragistics.com/products/test-automation-micro-focus-uft" class="mchNoDecorate">Test automation for Micro Focus UFT: Windows Forms</a>
+                                            <a href="https://www.infragistics.com/products/test-automation-micro-focus-uft" class="mchNoDecorate">Test automation for Micro Focus UFT: WPF</a>
+                                            <a href="https://www.infragistics.com/products/test-automation-ibm-rft" class="mchNoDecorate">Test automation for IBM RFT: Windows Forms</a>
                                         </li>
                                     </ul>
                                 </li>
-                                <li class="">
-                                    <a class="navigation__sub-menu sf-with-ul" title="UX" href="https://www.infragistics.com/products/indigo-design/desktop">UX</a>
+                                <li>
+                                    <a class="navigation__sub-menu mchNoDecorate sf-with-ul" title="UX" href="https://www.infragistics.com/products/indigo-design/desktop">UX</a>
                                     <ul style="display: none;">
-                                        <li><a title="Indigo.Design Desktop" href="https://www.infragistics.com/products/indigo-design/desktop">Indigo.Design Desktop <span class="deemphasize">Collaborative prototyping and remote usability testing for UX &amp; usability professionals</span></a></li>
-                                        <li><a title="Indigo.Design" href="https://www.infragistics.com/products/indigo-design">Indigo.Design <span class="deemphasize">A Unified Platform for Visual Design, UX Prototyping, Code Generation, and App Development</span></a></li>
+                                        <li><a title="Indigo.Design Desktop" href="https://www.infragistics.com/products/indigo-design/desktop" class="mchNoDecorate">Indigo.Design Desktop <span class="deemphasize">Collaborative prototyping and remote usability testing for UX &amp; usability professionals</span></a></li>
+                                        <li><a title="Indigo.Design" href="https://www.infragistics.com/products/indigo-design" class="mchNoDecorate">Indigo.Design <span class="deemphasize">A Unified Platform for Visual Design, UX Prototyping, Code Generation, and App Development</span></a></li>
                                     </ul>
                                 </li>
                                 <li class="">
-                                    <a class="navigation__sub-menu sf-with-ul" title="For Business Teams" href="https://www.infragistics.com/business-teams">Business Teams</a>
+                                    <a class="navigation__sub-menu mchNoDecorate sf-with-ul" title="Business Intelligence" href="https://revealbi.io">Business Intelligence</a>
                                     <ul style="display: none;">
-                                        <li class="navigation__mobile-link"><a title="For Business Teams" href="https://www.infragistics.com/business-teams">For Business Teams</a></li>
-                                        <li><a title="SharePlus Enterprise" href="https://www.infragistics.com/products/shareplus-enterprise">SharePlus Enterprise <span class="deemphasize">Mobile workspaces with business processes, collaboration, and data visualization for teams</span></a></li>
-                                        <li><a title="ReportPlus" href="https://www.infragistics.com/enterprise-solutions/enterprise-mobility/reportplus">ReportPlus <span class="deemphasize">Exceptional analytics on any device</span></a></li>
-                                        <li><a title="ReportPlus Embedded" href="https://www.infragistics.com/products/reportplus-embedded">ReportPlus Embedded <span class="deemphasize">Deliver embedded reports and dashboards in your apps</span></a></li>
+                                        <li><a title="Reveal Embedded" href="https://revealbi.io" class="mchNoDecorate">Reveal Embedded <span class="deemphasize">Accelerate your time to market with powerful, beautiful dashboards into your apps</span></a></li>
+                                        <li><a title="Reveal" href="https://revealbi.io/app" class="mchNoDecorate">Reveal App <span class="deemphasize">Empower everyone in your organization to use data to make smarter business decisions</span></a></li>
                                     </ul>
                                 </li>
-                                <li class="">
-                                    <a class="navigation__sub-menu sf-with-ul" title="Learn and Support" href="https://www.infragistics.com/support">Learn &amp; Support</a>
+                                <li><a title="Team Productivity" href="https://www.infragistics.com/products/shareplus-enterprise" class="mchNoDecorate">Team Productivity</a></li>
+                                <li>
+                                    <a class="navigation__sub-menu mchNoDecorate sf-with-ul" title="Learn and Support" href="https://www.infragistics.com/support"><span class="hidden-md">Learn &amp; Support</span><span class="visible-md hidden-lg hidden-sm hidden-xs hidden-xxs">Support</span></a>
                                     <ul style="display: none;">
-                                        <li><a title="Help and Support Documents" href="https://www.infragistics.com/support">Help &amp; Support Documents</a></li>
-                                        <li><a title="Blogs" href="https://www.infragistics.com/community/blogs">Blogs</a></li>
-                                        <li><a title="Forums" href="https://www.infragistics.com/community/forums">Forums</a></li>
-                                        <li><a title="Product Ideas" href="https://www.infragistics.com/community/ideas">Product Ideas</a></li>
-                                        <li><a title="Reference Applications" href="https://www.infragistics.com/resources/sample-applications">Reference Applications</a></li>
-                                        <li><a title="Customer Stories" href="https://www.infragistics.com/resources/case-studies">Customer Stories</a></li>
-                                        <li><a title="Webinars" href="https://www.infragistics.com/webinars">Webinars</a></li>
-                                        <li><a title="eBooks and Whitepapers" href="https://www.infragistics.com/resources/whitepapers">eBook &amp; Whitepapers</a></li>
-                                        <li><a title="Events" href="https://www.infragistics.com/events">Events</a></li>
+                                        <li><a title="Help and Support Documents" href="https://www.infragistics.com/support" class="mchNoDecorate">Help &amp; Support Documents</a></li>
+                                        <li><a title="Blogs" href="https://www.infragistics.com/community/blogs" class="mchNoDecorate">Blogs</a></li>
+                                        <li><a title="Forums" href="https://www.infragistics.com/community/forums" class="mchNoDecorate">Forums</a></li>
+                                        <li><a title="Product Ideas" href="https://www.infragistics.com/community/ideas" class="mchNoDecorate">Product Ideas</a></li>
+                                        <li><a title="Reference Applications" href="https://www.infragistics.com/resources/sample-applications" class="mchNoDecorate">Reference Applications</a></li>
+                                        <li><a title="Customer Stories" href="https://www.infragistics.com/resources/case-studies" class="mchNoDecorate">Customer Stories</a></li>
+                                        <li><a title="Webinars" href="https://www.infragistics.com/webinars" class="mchNoDecorate">Webinars</a></li>
+                                        <li><a title="eBooks and Whitepapers" href="https://www.infragistics.com/resources/whitepapers" class="mchNoDecorate">eBook &amp; Whitepapers</a></li>
+                                        <li><a title="Events" href="https://www.infragistics.com/events" class="mchNoDecorate">Events</a></li>
                                     </ul>
                                 </li>
-                                <li><a title="Free Trials" href="https://www.infragistics.com/free-downloads">Free Trials</a></li>
-                                <li class="">
-                                    <a class="navigation__sub-menu sf-with-ul" title="Pricing" href="https://www.infragistics.com/how-to-buy/product-pricing">Pricing</a>
+                                <li><a title="Free Trials" href="https://www.infragistics.com/free-downloads" class="mchNoDecorate">Free Trials</a></li>
+                                <li>
+                                    <a class="navigation__sub-menu mchNoDecorate sf-with-ul" title="Pricing" href="https://www.infragistics.com/how-to-buy/product-pricing">Pricing</a>
                                     <ul style="display: none;">
-                                        <li><a title="Pricing" href="https://www.infragistics.com/how-to-buy/product-pricing">Product Pricing / Buy Online</a></li>
-                                        <li><a title="Renew Existing License" href="https://www.infragistics.com/how-to-buy/renewal">Renew Existing License</a></li>
-                                        <li><a title="Contact Us" href="https://www.infragistics.com/about-us/contact-us">Contact Us</a></li>
+                                        <li><a title="Pricing" href="https://www.infragistics.com/how-to-buy/product-pricing" class="mchNoDecorate">Product Pricing / Buy Online</a></li>
+                                        <li><a title="Renew Existing License" href="https://www.infragistics.com/how-to-buy/renewal" class="mchNoDecorate">Renew Existing License</a></li>
+                                        <li><a title="Contact Us" href="https://www.infragistics.com/about-us/contact-us" class="mchNoDecorate">Contact Us</a></li>
                                     </ul>
                                 </li>
                             </ul>
                         </nav>
                         <div class="globalnav__overlay">&nbsp;</div>
                     </div>
-                </section>
-            </section>
+                </div>
+                <!-- SECONDARY NAV -->
+            </div>
         </div>
-    </div>
+    </header>
 }
 else
 {
-    <header id="header" class="globalnav">
-        <section id="header-wrap" class="globalnav__container" data-default-height="175" data-sticky-height="175">
-            <!-- CSE Container -->
-            <div class="globalnav__search">
-                <div class="globalnav__search-container globalnav__wrapper">
-                    <div class="search search__container search--support" data-cse-resultsurl="https://jp.infragistics.com/search">
-                        <input id="q" class="search__input" type="text" name="q" value="" placeholder="Infragistics.comを検索">
-                        <button type="submit" value="search">
-                            <svg enable-background="new 0 0 512 512" id="search" version="1.1" viewBox="0 0 512 512" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M497.913,497.913c-18.782,18.782-49.225,18.782-68.008,0l-84.862-84.863c-34.889,22.382-76.13,35.717-120.659,35.717  C100.469,448.767,0,348.312,0,224.383S100.469,0,224.384,0c123.931,0,224.384,100.452,224.384,224.383  c0,44.514-13.352,85.771-35.718,120.676l84.863,84.863C516.695,448.704,516.695,479.131,497.913,497.913z M224.384,64.109  c-88.511,0-160.274,71.747-160.274,160.273c0,88.526,71.764,160.274,160.274,160.274c88.525,0,160.273-71.748,160.273-160.274  C384.657,135.856,312.909,64.109,224.384,64.109z"></path></svg>
-                        </button>
+    <header id="header" class="globalnav" data-nav-auto-init="true" data-mega-menu="true">
+        <div class="sticky-wrapper" style="height: 77px;">
+            <div id="header-wrap" class="globalnav__container stuck no-transparent top-animate" data-default-height="175" data-sticky-height="175">
+                <!-- CSE Container -->
+                <div class="globalnav__search">
+                    <div class="globalnav__search-container globalnav__wrapper">
+                        <form class="search search__container search--support" data-cse-resultsurl="https://jp.infragistics.com/search">
+                            <input id="q" class="search__input" type="text" name="q" value="" placeholder="Infragistics.comを検索">
+                            <button type="submit" value="search">
+                                <svg enable-background="new 0 0 512 512" id="search" version="1.1" viewBox="0 0 512 512" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <path d="M497.913,497.913c-18.782,18.782-49.225,18.782-68.008,0l-84.862-84.863c-34.889,22.382-76.13,35.717-120.659,35.717  C100.469,448.767,0,348.312,0,224.383S100.469,0,224.384,0c123.931,0,224.384,100.452,224.384,224.383  c0,44.514-13.352,85.771-35.718,120.676l84.863,84.863C516.695,448.704,516.695,479.131,497.913,497.913z M224.384,64.109  c-88.511,0-160.274,71.747-160.274,160.273c0,88.526,71.764,160.274,160.274,160.274c88.525,0,160.273-71.748,160.273-160.274  C384.657,135.856,312.909,64.109,224.384,64.109z"></path>
+                            </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <!-- Primary Nav -->
+                <div class="globalnav__primary clearfix">
+                    <div class="globalnav__wrapper">
+                        <!-- My Account -->
+                        <div class="globalnav__section clearfix">
+                            <nav class="globalnav__menu-container">
+                                <ul class="navigation navigation--xs navigation--hpad-0">
+                                    <li class="navigation__text deemphasize" style="width: auto;">インフラジスティックス・ジャパン株式会社: 050 (1745) 6258</li>
+                                    <li><a data-id="12408" href="https://jp.infragistics.com/about-us/contact-us" class="mchNoDecorate">お問い合わせ先</a></li>
+                                    <li class="navigation__account">
+                                        <a class="signInLink mchNoDecorate" href="https://jp.staging.infragistics.com/my-account/keys-and-downloads">アカウント</a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                        <!-- <br /><br /><br /> -->
+                        <!-- Brand -->
+                        <div class="globalnav__brand">
+                            <a href="https://jp.infragistics.com" class="mchNoDecorate"> <img class="globalnav__logo" src="https://static.infragistics.com/marketing/Website/General/Infragistics-horizontal.svg" alt="Infragistics"> <img class="globalnav__logo_abbr" src="https://static.infragistics.com/marketing/Website/General/IG-icon.svg" alt="Infragistics"> </a>
+                        </div>
+                        <!-- Mobile Menu Toggle -->
+                        <div class="globalnav__mobile-menu"><a class="globalnav__menu-toggle mchNoDecorate" href="#"><span>メニュー</span></a></div>
+                        <!-- Global Search Toggle -->
+                        <div class="globalnav__search-toggle">
+                            <div class="globalnav__search-close"><i> </i></div>
+                        </div>
+                        <!-- Menu -->
+                        <nav class="globalnav__menu-container">
+                            <ul class="navigation navigation--navbar navigation--hpad-0 sf-menu">
+                                <li class="navigation__mobile-link">
+                                    <a class="navigation__sub-menu sf-with-ul mchNoDecorate" href="#">マイ アカウント</a>
+                                    <ul class="sub-menu clearfix" style="display: none;">
+                                        <li><a class="signInLink mchNoDecorate" href="https://jp.staging.infragistics.com/my-account/keys-and-downloads">ログイン</a></li>
+                                    </ul>
+                                </li>
+                                <li class="menu-full-width">
+                                    <a class="navigation__sub-menu sf-with-ul mchNoDecorate" title="開発" href="https://jp.infragistics.com/products/all"><span>開発</span></a>
+                                    <ul style="display: none; opacity: 0;">
+                                        <li>
+                                            <div class="mar-bottom--sm">
+                                                <div class="navigation__sub-menu-header">お買い得</div>
+                                                <div class="emphasize"><a href="https://jp.infragistics.com/products/ultimate" class="mchNoDecorate">Infragistics Ultimate <span class="deemphasize">Web、モバイル、デスクトップ アプリケーション開発をサポート</span> </a></div>
+                                            </div>
+                                            <div>
+                                                <div class="emphasize"><a href="https://jp.infragistics.com/products/indigo-design" class="mchNoDecorate">Indigo.Design <span class="deemphasize">3ステップでデザインから画面コードを生成できるアプリケーションデザインプラットフォーム</span> </a></div>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="navigation__sub-menu-header">WEB向け</div>
+                                            <a class="deemphasize mchNoDecorate" href="https://jp.infragistics.com/products/ignite-ui-angular">Ignite UI for Angular</a>
+                                            <a class="deemphasize mchNoDecorate" href="https://jp.infragistics.com/products/ignite-ui">Ignite UI for JavaScript</a>
+                                            <a class="deemphasize mchNoDecorate" href="https://jp.infragistics.com/products/ignite-ui-react">Ignite UI for React</a>
+                                            <a class="deemphasize mchNoDecorate" href="https://jp.infragistics.com/products/aspnet">Ultimate UI for ASP.NET</a>
+                                            <a class="deemphasize mchNoDecorate" href="https://jp.infragistics.com/products/indigo-design">Indigo.Design</a>
+                                        </li>
+                                        <li>
+                                            <div class="navigation__sub-menu-header">デスクトップ向け</div>
+                                            <a href="https://jp.infragistics.com/products/windows-forms" class="mchNoDecorate">Ultimate UI for Windows Forms</a>
+                                            <a href="https://jp.infragistics.com/products/wpf" class="mchNoDecorate">Ultimate UI for WPF</a>
+                                            <div class="navigation__sub-menu-header">プロトタイピング</div>
+                                            <a href="https://jp.infragistics.com/products/indigo-design" class="mchNoDecorate">Indigo.Design</a>
+                                        </li>
+                                        <li>
+                                            <div class="navigation__sub-menu-header">モバイル向け</div>
+                                            <a href="https://jp.infragistics.com/products/xamarin" class="mchNoDecorate">Ultimate UI for Xamarin</a>
+                                            <a href="https://jp.infragistics.com/products/ios" class="mchNoDecorate">Ultimate UI for iOS</a>
+                                            <a href="https://jp.infragistics.com/products/android" class="mchNoDecorate">Ultimate UI for Android</a>
+                                        </li>
+                                        <li>
+                                            <div class="navigation__sub-menu-header">自動テスト ツール</div>
+                                            <a href="https://jp.infragistics.com/products/test-automation-micro-focus-uft" class="mchNoDecorate">Test Automation for Micro Focus UFT: Windows Forms</a>
+                                            <a href="https://jp.infragistics.com/products/test-automation-micro-focus-uft" class="mchNoDecorate">Test Automation for Micro Focus UFT: WPF</a>
+                                            <a href="https://jp.infragistics.com/products/test-automation-ibm-rft" class="mchNoDecorate">Test Automation for IBM RFT: Windows Forms</a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a class="navigation__sub-menu sf-with-ul mchNoDecorate" title="UX" href="https://jp.infragistics.com/products/indigo-design">UX</a>
+                                    <ul style="display: none;">
+                                        <li><a title="Indigo.Design" href="https://jp.infragistics.com/products/indigo-design" class="mchNoDecorate">Indigo.Design <span class="deemphasize">3ステップでデザインから画面コードを生成できるアプリケーションデザインプラットフォーム</span></a></li>
+                                        <li><a title="Indigo.Design Desktop" href="https://jp.infragistics.com/products/indigo-design/desktop" class="mchNoDecorate">Indigo.Design Desktop <span class="deemphasize">プロトタイプの迅速な構築、コラボレーションの実現、ユーザビリティ テストの実施を可能にする UX デザイン ツール</span></a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="https://www.revealbi.io/jp" class="mchNoDecorate">データ可視化</a></li>
+                                <li><a data-id="12491" href="https://jp.infragistics.com/consulting" class="mchNoDecorate">サービス</a></li>
+                                <li>
+                                    <a class="navigation__sub-menu sf-with-ul mchNoDecorate" title="リソース" href="https://jp.infragistics.com/support/product-help-downloads">リソース</a>
+                                    <ul style="display: none;">
+                                        <li><a data-id="12501" href="https://jp.infragistics.com/support/product-help-downloads" class="mchNoDecorate">製品ヘルプ</a></li>
+                                        <li><a data-id="12865" href="https://jp.infragistics.com/events" class="mchNoDecorate">イベント/セミナー情報</a></li>
+                                        <li><a data-id="12562" href="https://jp.infragistics.com/resources/sample-applications" class="mchNoDecorate">サンプルアプリケーション</a></li>
+                                        <li><a data-id="23364" href="https://jp.infragistics.com/resources/case-studies" class="mchNoDecorate">お客様導入事例</a></li>
+                                        <li><a href="https://kb.jp.infragistics.com/" class="mchNoDecorate">ナレッジベース</a></li>
+                                        <li><a href="https://blogs.jp.infragistics.com" class="mchNoDecorate">Blog</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="/free-downloads" class="mchNoDecorate">ダウンロード</a></li>
+                                <li>
+                                    <a class="navigation__sub-menu sf-with-ul mchNoDecorate" data-id="12495" href="https://jp.infragistics.com/how-to-buy">ご購入</a>
+                                    <ul style="display: none;">
+                                        <li><a data-id="20940" href="https://jp.infragistics.com/how-to-buy/product-pricing" class="mchNoDecorate">製品のご購入方法</a></li>
+                                        <li><a data-id="20940" href="https://jp.infragistics.com/how-to-buy/product-pricing" class="mchNoDecorate">製品価格</a></li>
+                                        <li><a data-id="12531" href="https://jp.infragistics.com/support/supported-environments" class="mchNoDecorate">サポート環境</a></li>
+                                        <li><a data-id="12547" href="https://jp.infragistics.com/support/support-policies" class="mchNoDecorate">サポートポリシー</a></li>
+                                        <li><a data-id="20966" href="https://jp.infragistics.com/how-to-buy/renewal" class="mchNoDecorate">サブスクリプション更新</a></li>
+                                        <li><a data-id="12387" href="https://jp.infragistics.com/about-us/resellers" class="mchNoDecorate">販売パートナー</a></li>
+                                        <li><a data-id="12601" href="https://jp.infragistics.com/legal/terms-of-use" class="mchNoDecorate">法的情報</a></li>
+                                        <li><a data-id="13374" href="https://jp.infragistics.com/support/faq" class="mchNoDecorate">FAQ</a></li>
+                                    </ul>
+                                </li>
+                                <li><a data-id="21367" href="https://jp.infragistics.com/support/faq" class="mchNoDecorate">お問い合わせ</a></li>
+                            </ul>
+                        </nav>
+                        <div class="globalnav__overlay">&nbsp;</div>
                     </div>
                 </div>
             </div>
-            <section class="globalnav__primary clearfix">
-                <div class="globalnav__wrapper">
-                    <!-- My Account -->
-                    <div class="globalnav__section clearfix">
-                        <nav class="globalnav__menu-container" style="margin-right: 40px;">
-                            <ul class="navigation navigation--xs navigation--hpad-0">
-                                <li class="navigation__text deemphasize" style="width: auto;">インフラジスティックス・ジャパン株式会社: 050 (1745) 6258</li>
-                                <li><a title="お問い合わせ" data-id="12408" href="https://jp.infragistics.com/about-us/contact-us">お問い合わせ先</a></li>
-                                <li class="navigation__account">
-                                    <a class="signInLink" href="https://jp.infragistics.com/login.aspx?ReturnUrl=%2fmy-account%2fkeys-and-downloads">アカウント</a>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-                    <!-- <br /><br /><br /> --> <!-- Brand -->
-                    <div class="globalnav__brand"><a href="/"><img class="globalnav__logo" src="https://jp.infragistics.com/media/441501/horz_logo.png" alt="Infragistics"> <img class="globalnav__logo_abbr" src="https://jp.infragistics.com/media/441663/infragistics-logo-small-no-text.jpg" alt="Infragistics"> </a></div>
-                    <!-- Mobile Menu Toggle -->
-                    <div class="globalnav__mobile-menu"><a class="globalnav__menu-toggle" href="#"><span>メニュー</span></a></div>
-                    <!-- Global Search Toggle -->
-                    <div class="globalnav__search-toggle">
-                        <div class="globalnav__search-close"><i> </i></div>
-                    </div>
-                    <!-- Menu --><nav class="globalnav__menu-container" style="margin-right: 40px;">
-                        <ul class="navigation navigation--navbar navigation--hpad-0 sf-menu sf-js-enabled sf-arrows">
-                            <li class="navigation__mobile-link">
-                                <a class="navigation__sub-menu sf-with-ul" href="#">マイ アカウント</a>
-                                <ul class="sub-menu clearfix" style="display: none;"><li><a class="signInLink" href="https://jp.infragistics.com/login.aspx?ReturnUrl=%2fmy-account%2fkeys-and-downloads">ログイン</a></li></ul>
-                            </li>
-                            <li>
-                                <a class="navigation__sub-menu sf-with-ul" title="開発ツール" data-id="12487" href="https://jp.infragistics.com/products/ultimate">開発</a>
-                                <ul class="navigation_sub-menu-featured" style="display: none;">
-                                    <li class="navigation__mobile-link"><a title="Ultimate" data-id="12487" href="https://jp.infragistics.com/products/ultimate">開発者向け製品</a></li>
-                                    <li><a class="navigation__callout-link" title="Infragistics Ultimate" data-id="12487" href="https://jp.infragistics.com/products/ultimate"> <span class="navigation__callout-title">Infragistics Ultimate</span> <span class="deemphasize">Web、モバイル、デスクトップ アプリケーション開発をサポート</span></a></li>
-                                    <li><a title="Indigo.Design Desktop" data-id="24095" href="https://jp.infragistics.com/products/indigo-design">Indigo.Design<span class="deemphasize">3ステップでデザインから画面コードを生成できるアプリケーションデザインプラットフォーム</span></a></li>
-                                    <li><a title="Angular" data-id="23639" href="https://jp.infragistics.com/products/ignite-ui-angular">Ignite UI for Angular&nbsp;<span class="deemphasize">Angular 対応コントロール</span></a></li>
-                                    <li><a title="React" href="https://jp.infragistics.com/products/ignite-ui-react">Ignite UI for React <span class="deemphasize">React 対応コントロール</span></a></li>
-                                    <li><a title="jQuery/HTML 5" data-id="12446" href="https://jp.infragistics.com/products/ignite-ui">Ignite UI for JavaScript&nbsp;<span class="deemphasize">Javascript/ HTML5、ASP.NET MVC 対応コントロール</span></a></li>
-                                    <li><a title="Windows Forms" data-id="12032" href="https://jp.infragistics.com/products/windows-forms">Ultimate UI for Windows Forms <span class="deemphasize">デスクトップ コントロール</span></a></li>
-                                    <li><a title="WPF" data-id="12152" href="https://jp.infragistics.com/products/wpf">Ultimate UI for WPF <span class="deemphasize">デスクトップ コントロール</span></a></li>
-                                    <li><a title="ASPNET" data-id="12095" href="https://jp.infragistics.com/products/aspnet">Ultimate UI for ASP.NET <span class="deemphasize">ASP.NET Webフォーム コントロール&nbsp;</span></a></li>
-                                    <li><a title="Xamarin" data-id="14348" href="https://jp.infragistics.com/products/xamarin">Ultimate UI for Xamarin&nbsp;<span class="deemphasize">クロスプラットフォーム モバイル コントロール</span></a></li>
-                                    <li><a title="全ての製品" data-id="20939" href="https://jp.infragistics.com/products/all">全ての開発ツール製品</a></li>
-                                    <!--<li><a href="https://www.infragistics.com/products/universal-windows-platform" title="Universal Windows Platform">UWP <span class="deemphasize">モバイル コントロール</span></a></li>-->
-                                </ul>
-                            </li>
-                            <li>
-                                <a title="UX" data-id="24095" href="https://jp.infragistics.com/products/indigo-design" class="sf-with-ul">UX</a>
-                                <ul style="display: none;">
-                                    <li><a title="Indigo.Design Desktop" data-id="24095" href="https://jp.infragistics.com/products/indigo-design">Indigo.Design<span class="deemphasize">3ステップでデザインから画面コードを生成できるアプリケーションデザインプラットフォーム</span></a></li>
-                                    <li><a title="Indigo.Design Desktop" data-id="24143" href="https://jp.infragistics.com/products/indigo-design/desktop">Indigo.Design Desktop<span class="deemphasize">プロトタイプの迅速な構築、コラボレーションの実現、ユーザビリティ テストの実施を可能にする UX デザイン ツール</span></a></li>
-                                </ul>
-                            </li>
-                            <li>
-                                <a class="navigation__sub-menu sf-with-ul" title="ビジネス ユーザー向け" href="#">ビジネス ユーザー</a>
-                                <ul style="display: none;">
-                                    <li class="navigation__mobile-link"><a title="ビジネス ユーザー向け製品" href="#">ビジネス ユーザー向け製品</a></li>
-                                    <li><a title="SharePlus" data-id="14505" href="https://jp.infragistics.com/enterprise-solutions/enterprise-mobility/shareplus">SharePlus <span class="deemphasize">SharePoint 対応モバイル ワークスペース、ワークフロー、データ可視化ソリューション</span></a></li>
-                                    <li><a title="ReportPlus" data-id="18305" href="https://jp.infragistics.com/enterprise-solutions/enterprise-mobility/reportplus">ReportPlus <span class="deemphasize">データ可視化ソリューション</span></a></li>
-                                </ul>
-                            </li>
-                            <li><a title="コンサルティング サービス" data-id="12491" href="https://jp.infragistics.com/consulting">サービス</a></li>
-                            <li>
-                                <a class="navigation__sub-menu sf-with-ul" title="ヘルプおよびリソース" data-id="12501" href="https://jp.infragistics.com/support/product-help-downloads">ヘルプとリソース</a>
-                                <ul class="navigation_sub-menu-featured" style="display: none;">
-                                    <li><a title="製品のヘルプ &amp; ダウンロード" data-id="12501" href="https://jp.infragistics.com/support/product-help-downloads">製品ヘルプ &amp; ダウンロード</a></li>
-                                    <li><a title="Events" data-id="12865" href="https://jp.infragistics.com/events">セミナー情報</a></li>
-                                    <li><a title="サンプル アプリケーション" data-id="12562" href="https://jp.infragistics.com/resources/sample-applications">サンプル アプリケーション</a></li>
-                                    <li><a title="お客様導入事例" data-id="23364" href="https://jp.infragistics.com/resources/case-studies">お客様導入事例</a></li>
-                                    <li><a title="ブログ" href="https://blogs.jp.infragistics.com">Blog</a></li>
-                                </ul>
-                            </li>
-                            <li><a title="無料ダウンロード" data-id="21367" href="https://jp.infragistics.com/free-downloads">無料トライアル</a></li>
-                            <li>
-                                <a class="navigation__sub-menu sf-with-ul" title="購入" data-id="12495" href="https://jp.infragistics.com/how-to-buy">購入</a>
-                                <ul style="display: none;">
-                                    <li><a title="製品価格" data-id="20940" href="https://jp.infragistics.com/how-to-buy/product-pricing">製品価格</a></li>
-                                    <li><a title="サブスクリプションの更新について" data-id="20966" href="https://jp.infragistics.com/how-to-buy/renewal">サブスクリプション更新</a></li>
-                                    <li><a title="販売パートナー" data-id="12387" href="https://jp.infragistics.com/about-us/resellers">販売パートナー</a></li>
-                                    <li><a title="お問合せ" data-id="12408" href="https://jp.infragistics.com/about-us/contact-us">お問い合わせ</a></li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </nav>
-                    <div class="globalnav__overlay">&nbsp;</div>
-                </div>
-            </section>
-        </section>
+        </div>
     </header>
-
 }

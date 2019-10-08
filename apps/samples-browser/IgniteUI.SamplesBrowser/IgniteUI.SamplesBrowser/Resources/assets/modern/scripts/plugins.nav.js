@@ -1,4 +1,4 @@
-/******************************************************
+﻿/******************************************************
         Jquery Hover Intent
 *******************************************************/
 /**
@@ -114,124 +114,124 @@
             anchorClass: 'sf-with-ul',
             menuArrowClass: 'sf-arrows'
         },
-			ios = (function () {
-			    var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-			    if (ios) {
-			        // iOS clicks only bubble as far as body children
-			        $(window).load(function () {
-			            $('body').children().on('click', $.noop);
-			        });
-			    }
-			    return ios;
-			})(),
-			wp7 = (function () {
-			    var style = document.documentElement.style;
-			    return ('behavior' in style && 'fill' in style && /iemobile/i.test(navigator.userAgent));
-			})(),
-			toggleMenuClasses = function ($menu, o) {
-			    var classes = c.menuClass;
-			    if (o.cssArrows) {
-			        classes += ' ' + c.menuArrowClass;
-			    }
-			    $menu.toggleClass(classes);
-			},
-			setPathToCurrent = function ($menu, o) {
-			    return $menu.find('li.' + o.pathClass).slice(0, o.pathLevels)
-					.addClass(o.hoverClass + ' ' + c.bcClass)
-						.filter(function () {
-						    return ($(this).children(o.popUpSelector).hide().show().length);
-						}).removeClass(o.pathClass);
-			},
-			toggleAnchorClass = function ($li) {
-			    $li.children('a').toggleClass(c.anchorClass);
-			},
-			toggleTouchAction = function ($menu) {
-			    var touchAction = $menu.css('ms-touch-action');
-			    touchAction = (touchAction === 'pan-y') ? 'auto' : 'pan-y';
-			    $menu.css('ms-touch-action', touchAction);
-			},
-			applyHandlers = function ($menu, o) {
-			    var targets = 'li:has(' + o.popUpSelector + ')';
-			    if ($.fn.hoverIntent && !o.disableHI) {
-			        $menu.hoverIntent(over, out, targets);
-			    }
-			    else {
-			        $menu
-						.on('mouseenter.superfish', targets, over)
-						.on('mouseleave.superfish', targets, out);
-			    }
-			    var touchevent = 'MSPointerDown.superfish';
-			    if (!ios) {
-			        touchevent += ' touchend.superfish';
-			    }
-			    if (wp7) {
-			        touchevent += ' mousedown.superfish';
-			    }
-			    $menu
-					.on('focusin.superfish', 'li', over)
-					.on('focusout.superfish', 'li', out)
-					.on(touchevent, 'a', o, touchHandler);
-			},
-			touchHandler = function (e) {
-			    var $this = $(this),
-					$ul = $this.siblings(e.data.popUpSelector);
+            ios = (function () {
+                var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+                if (ios) {
+                    // iOS clicks only bubble as far as body children
+                    $(window).on('load', function () {
+                        $('body').children().on('click', $.noop);
+                    });
+                }
+                return ios;
+            })(),
+            wp7 = (function () {
+                var style = document.documentElement.style;
+                return ('behavior' in style && 'fill' in style && /iemobile/i.test(navigator.userAgent));
+            })(),
+            toggleMenuClasses = function ($menu, o) {
+                var classes = c.menuClass;
+                if (o.cssArrows) {
+                    classes += ' ' + c.menuArrowClass;
+                }
+                $menu.toggleClass(classes);
+            },
+            setPathToCurrent = function ($menu, o) {
+                return $menu.find('li.' + o.pathClass).slice(0, o.pathLevels)
+                    .addClass(o.hoverClass + ' ' + c.bcClass)
+                    .filter(function () {
+                        return ($(this).children(o.popUpSelector).hide().show().length);
+                    }).removeClass(o.pathClass);
+            },
+            toggleAnchorClass = function ($li) {
+                $li.children('a').toggleClass(c.anchorClass);
+            },
+            toggleTouchAction = function ($menu) {
+                var touchAction = $menu.css('ms-touch-action');
+                touchAction = (touchAction === 'pan-y') ? 'auto' : 'pan-y';
+                $menu.css('ms-touch-action', touchAction);
+            },
+            applyHandlers = function ($menu, o) {
+                var targets = 'li:has(' + o.popUpSelector + ')';
+                if ($.fn.hoverIntent && !o.disableHI) {
+                    $menu.hoverIntent(over, out, targets);
+                }
+                else {
+                    $menu
+                        .on('mouseenter.superfish', targets, over)
+                        .on('mouseleave.superfish', targets, out);
+                }
+                var touchevent = 'MSPointerDown.superfish';
+                if (!ios) {
+                    touchevent += ' touchend.superfish';
+                }
+                if (wp7) {
+                    touchevent += ' mousedown.superfish';
+                }
+                $menu
+                    .on('focusin.superfish', 'li', over)
+                    .on('focusout.superfish', 'li', out)
+                    .on(touchevent, 'a', o, touchHandler);
+            },
+            touchHandler = function (e) {
+                var $this = $(this),
+                    $ul = $this.siblings(e.data.popUpSelector);
 
-			    if ($ul.length > 0 && $ul.is(':hidden')) {
-			        $this.one('click.superfish', false);
-			        if (e.type === 'MSPointerDown') {
-			            $this.trigger('focus');
-			        } else {
-			            $.proxy(over, $this.parent('li'))();
-			        }
-			    }
-			},
-			over = function () {
-			    var $this = $(this),
-					o = getOptions($this);
-			    clearTimeout(o.sfTimer);
-			    $this.siblings().superfish('hide').end().superfish('show');
-			},
-			out = function () {
-			    var $this = $(this),
-					o = getOptions($this);
-			    if (ios) {
-			        $.proxy(close, $this, o)();
-			    }
-			    else {
-			        clearTimeout(o.sfTimer);
-			        o.sfTimer = setTimeout($.proxy(close, $this, o), o.delay);
-			    }
-			},
-			close = function (o) {
-			    o.retainPath = ($.inArray(this[0], o.$path) > -1);
-			    this.superfish('hide');
+                if ($ul.length > 0 && $ul.is(':hidden')) {
+                    $this.one('click.superfish', false);
+                    if (e.type === 'MSPointerDown') {
+                        $this.trigger('focus');
+                    } else {
+                        $.proxy(over, $this.parent('li'))();
+                    }
+                }
+            },
+            over = function () {
+                var $this = $(this),
+                    o = getOptions($this);
+                clearTimeout(o.sfTimer);
+                $this.siblings().superfish('hide').end().superfish('show');
+            },
+            out = function () {
+                var $this = $(this),
+                    o = getOptions($this);
+                if (ios) {
+                    $.proxy(close, $this, o)();
+                }
+                else {
+                    clearTimeout(o.sfTimer);
+                    o.sfTimer = setTimeout($.proxy(close, $this, o), o.delay);
+                }
+            },
+            close = function (o) {
+                o.retainPath = ($.inArray(this[0], o.$path) > -1);
+                this.superfish('hide');
 
-			    if (!this.parents('.' + o.hoverClass).length) {
-			        o.onIdle.call(getMenu(this));
-			        if (o.$path.length) {
-			            $.proxy(over, o.$path)();
-			        }
-			    }
-			},
-			getMenu = function ($el) {
-			    return $el.parent();
-			},
-			getOptions = function ($el) {
-			    return getMenu($el).data('sf-options');
-			};
+                if (!this.parents('.' + o.hoverClass).length) {
+                    o.onIdle.call(getMenu(this));
+                    if (o.$path.length) {
+                        $.proxy(over, o.$path)();
+                    }
+                }
+            },
+            getMenu = function ($el) {
+                return $el.closest('.' + c.menuClass);
+            },
+            getOptions = function ($el) {
+                return getMenu($el).data('sf-options');
+            };
 
         return {
             // public methods
             hide: function (instant) {
                 if (this.length) {
                     var $this = this,
-						o = getOptions($this);
+                        o = getOptions($this);
                     if (!o) {
                         return this;
                     }
                     var not = (o.retainPath === true) ? o.$path : '',
-						$ul = $this.find('li.' + o.hoverClass).add(this).not(not).removeClass(o.hoverClass).children(o.popUpSelector),
-						speed = o.speedOut;
+                        $ul = $this.find('li.' + o.hoverClass).add(this).not(not).removeClass(o.hoverClass).children(o.popUpSelector),
+                        speed = o.speedOut;
 
                     if (instant) {
                         $ul.show();
@@ -252,7 +252,7 @@
                     return this;
                 }
                 var $this = this.addClass(o.hoverClass),
-					$ul = $this.children(o.popUpSelector);
+                    $ul = $this.children(o.popUpSelector);
 
                 o.onBeforeShow.call($ul);
                 $ul.stop(true, true).animate(o.animation, o.speed, function () {
@@ -263,8 +263,8 @@
             destroy: function () {
                 return this.each(function () {
                     var $this = $(this),
-						o = $this.data('sf-options'),
-						$hasPopUp;
+                        o = $this.data('sf-options'),
+                        $hasPopUp;
                     if (!o) {
                         return false;
                     }
@@ -293,7 +293,7 @@
                         return false;
                     }
                     var o = $.extend({}, $.fn.superfish.defaults, op),
-						$hasPopUp = $this.find(o.popUpSelector).parent('li');
+                        $hasPopUp = $this.find(o.popUpSelector).parent('li');
                     o.$path = setPathToCurrent($this, o);
 
                     $this.data('sf-options', o);
@@ -354,588 +354,1333 @@
 /****************************************************
                 Waypoints Plugin
 ****************************************************/
-/*
-jQuery Waypoints - v1.1.7
-Copyright (c) 2011-2012 Caleb Troughton
-Dual licensed under the MIT license and GPL license.
-https://github.com/imakewebthings/jquery-waypoints/blob/master/MIT-license.txt
-https://github.com/imakewebthings/jquery-waypoints/blob/master/GPL-license.txt
+/*!
+Waypoints - 4.0.1
+Copyright © 2011-2016 Caleb Troughton
+Licensed under the MIT license.
+https://github.com/imakewebthings/waypoints/blob/master/licenses.txt
 */
-//; (function ($, k, m, i, d) { var e = $(i), g = "waypoint.reached", b = function (o, n) { o.element.trigger(g, n); if (o.options.triggerOnce) { o.element[k]("destroy") } }, h = function (p, o) { if (!o) { return -1 } var n = o.waypoints.length - 1; while (n >= 0 && o.waypoints[n].element[0] !== p[0]) { n -= 1 } return n }, f = [], l = function (n) { $.extend(this, { element: $(n), oldScroll: 0, waypoints: [], didScroll: false, didResize: false, doScroll: $.proxy(function () { var q = this.element.scrollTop(), p = q > this.oldScroll, s = this, r = $.grep(this.waypoints, function (u, t) { return p ? (u.offset > s.oldScroll && u.offset <= q) : (u.offset <= s.oldScroll && u.offset > q) }), o = r.length; if (!this.oldScroll || !q) { $[m]("refresh") } this.oldScroll = q; if (!o) { return } if (!p) { r.reverse() } $.each(r, function (u, t) { if (t.options.continuous || u === o - 1) { b(t, [p ? "down" : "up"]) } }) }, this) }); $(n).bind("scroll.waypoints", $.proxy(function () { if (!this.didScroll) { this.didScroll = true; i.setTimeout($.proxy(function () { this.doScroll(); this.didScroll = false }, this), $[m].settings.scrollThrottle) } }, this)).bind("resize.waypoints", $.proxy(function () { if (!this.didResize) { this.didResize = true; i.setTimeout($.proxy(function () { $[m]("refresh"); this.didResize = false }, this), $[m].settings.resizeThrottle) } }, this)); e.load($.proxy(function () { this.doScroll() }, this)) }, j = function (n) { var o = null; $.each(f, function (p, q) { if (q.element[0] === n) { o = q; return false } }); return o }, c = { init: function (o, n) { this.each(function () { var u = $.fn[k].defaults.context, q, t = $(this); if (n && n.context) { u = n.context } if (!$.isWindow(u)) { u = t.closest(u)[0] } q = j(u); if (!q) { q = new l(u); f.push(q) } var p = h(t, q), s = p < 0 ? $.fn[k].defaults : q.waypoints[p].options, r = $.extend({}, s, n); r.offset = r.offset === "bottom-in-view" ? function () { var v = $.isWindow(u) ? $[m]("viewportHeight") : $(u).height(); return v - $(this).outerHeight() } : r.offset; if (p < 0) { q.waypoints.push({ element: t, offset: null, options: r }) } else { q.waypoints[p].options = r } if (o) { t.bind(g, o) } if (n && n.handler) { t.bind(g, n.handler) } }); $[m]("refresh"); return this }, remove: function () { return this.each(function (o, p) { var n = $(p); $.each(f, function (r, s) { var q = h(n, s); if (q >= 0) { s.waypoints.splice(q, 1); if (!s.waypoints.length) { s.element.unbind("scroll.waypoints resize.waypoints"); f.splice(r, 1) } } }) }) }, destroy: function () { return this.unbind(g)[k]("remove") } }, a = { refresh: function () { $.each(f, function (r, s) { var q = $.isWindow(s.element[0]), n = q ? 0 : s.element.offset().top, p = q ? $[m]("viewportHeight") : s.element.height(), o = q ? 0 : s.element.scrollTop(); $.each(s.waypoints, function (u, x) { if (!x) { return } var t = x.options.offset, w = x.offset; if (typeof x.options.offset === "function") { t = x.options.offset.apply(x.element) } else { if (typeof x.options.offset === "string") { var v = parseFloat(x.options.offset); t = x.options.offset.indexOf("%") ? Math.ceil(p * (v / 100)) : v } } x.offset = x.element.offset().top - n + o - t; if (x.options.onlyOnScroll) { return } if (w !== null && s.oldScroll > w && s.oldScroll <= x.offset) { b(x, ["up"]) } else { if (w !== null && s.oldScroll < w && s.oldScroll >= x.offset) { b(x, ["down"]) } else { if (!w && s.element.scrollTop() > x.offset) { b(x, ["down"]) } } } }); s.waypoints.sort(function (u, t) { return u.offset - t.offset }) }) }, viewportHeight: function () { return (i.innerHeight ? i.innerHeight : e.height()) }, aggregate: function () { var n = $(); $.each(f, function (o, p) { $.each(p.waypoints, function (q, r) { n = n.add(r.element) }) }); return n } }; $.fn[k] = function (n) { if (c[n]) { return c[n].apply(this, Array.prototype.slice.call(arguments, 1)) } else { if (typeof n === "function" || !n) { return c.init.apply(this, arguments) } else { if (typeof n === "object") { return c.init.apply(this, [null, n]) } else { $.error("Method " + n + " does not exist on jQuery " + k) } } } }; $.fn[k].defaults = { continuous: true, offset: 0, triggerOnce: false, context: i }; $[m] = function (n) { if (a[n]) { return a[n].apply(this) } else { return a.aggregate() } }; $[m].settings = { resizeThrottle: 200, scrollThrottle: 100 }; e.load(function () { $[m]("refresh") }) })(jQuery, "waypoint", "waypoints", window);
+(function () {
+    'use strict'
 
-// Generated by CoffeeScript 1.6.2
-/*
-jQuery Waypoints - v2.0.3
-Copyright (c) 2011-2013 Caleb Troughton
-Dual licensed under the MIT license and GPL license.
-https://github.com/imakewebthings/jquery-waypoints/blob/master/licenses.txt
+    var keyCounter = 0
+    var allWaypoints = {}
+
+    /* http://imakewebthings.com/waypoints/api/waypoint */
+    function Waypoint(options) {
+        if (!options) {
+            throw new Error('No options passed to Waypoint constructor')
+        }
+        if (!options.element) {
+            throw new Error('No element option passed to Waypoint constructor')
+        }
+        if (!options.handler) {
+            throw new Error('No handler option passed to Waypoint constructor')
+        }
+
+        this.key = 'waypoint-' + keyCounter
+        this.options = Waypoint.Adapter.extend({}, Waypoint.defaults, options)
+        this.element = this.options.element
+        this.adapter = new Waypoint.Adapter(this.element)
+        this.callback = options.handler
+        this.axis = this.options.horizontal ? 'horizontal' : 'vertical'
+        this.enabled = this.options.enabled
+        this.triggerPoint = null
+        this.group = Waypoint.Group.findOrCreate({
+            name: this.options.group,
+            axis: this.axis
+        })
+        this.context = Waypoint.Context.findOrCreateByElement(this.options.context)
+
+        if (Waypoint.offsetAliases[this.options.offset]) {
+            this.options.offset = Waypoint.offsetAliases[this.options.offset]
+        }
+        this.group.add(this)
+        this.context.add(this)
+        allWaypoints[this.key] = this
+        keyCounter += 1
+    }
+
+    /* Private */
+    Waypoint.prototype.queueTrigger = function (direction) {
+        this.group.queueTrigger(this, direction)
+    }
+
+    /* Private */
+    Waypoint.prototype.trigger = function (args) {
+        if (!this.enabled) {
+            return
+        }
+        if (this.callback) {
+            this.callback.apply(this, args)
+        }
+    }
+
+    /* Public */
+    /* http://imakewebthings.com/waypoints/api/destroy */
+    Waypoint.prototype.destroy = function () {
+        this.context.remove(this)
+        this.group.remove(this)
+        delete allWaypoints[this.key]
+    }
+
+    /* Public */
+    /* http://imakewebthings.com/waypoints/api/disable */
+    Waypoint.prototype.disable = function () {
+        this.enabled = false
+        return this
+    }
+
+    /* Public */
+    /* http://imakewebthings.com/waypoints/api/enable */
+    Waypoint.prototype.enable = function () {
+        this.context.refresh()
+        this.enabled = true
+        return this
+    }
+
+    /* Public */
+    /* http://imakewebthings.com/waypoints/api/next */
+    Waypoint.prototype.next = function () {
+        return this.group.next(this)
+    }
+
+    /* Public */
+    /* http://imakewebthings.com/waypoints/api/previous */
+    Waypoint.prototype.previous = function () {
+        return this.group.previous(this)
+    }
+
+    /* Private */
+    Waypoint.invokeAll = function (method) {
+        var allWaypointsArray = []
+        for (var waypointKey in allWaypoints) {
+            allWaypointsArray.push(allWaypoints[waypointKey])
+        }
+        for (var i = 0, end = allWaypointsArray.length; i < end; i++) {
+            allWaypointsArray[i][method]()
+        }
+    }
+
+    /* Public */
+    /* http://imakewebthings.com/waypoints/api/destroy-all */
+    Waypoint.destroyAll = function () {
+        Waypoint.invokeAll('destroy')
+    }
+
+    /* Public */
+    /* http://imakewebthings.com/waypoints/api/disable-all */
+    Waypoint.disableAll = function () {
+        Waypoint.invokeAll('disable')
+    }
+
+    /* Public */
+    /* http://imakewebthings.com/waypoints/api/enable-all */
+    Waypoint.enableAll = function () {
+        Waypoint.Context.refreshAll()
+        for (var waypointKey in allWaypoints) {
+            allWaypoints[waypointKey].enabled = true
+        }
+        return this
+    }
+
+    /* Public */
+    /* http://imakewebthings.com/waypoints/api/refresh-all */
+    Waypoint.refreshAll = function () {
+        Waypoint.Context.refreshAll()
+    }
+
+    /* Public */
+    /* http://imakewebthings.com/waypoints/api/viewport-height */
+    Waypoint.viewportHeight = function () {
+        return window.innerHeight || document.documentElement.clientHeight
+    }
+
+    /* Public */
+    /* http://imakewebthings.com/waypoints/api/viewport-width */
+    Waypoint.viewportWidth = function () {
+        return document.documentElement.clientWidth
+    }
+
+    Waypoint.adapters = []
+
+    Waypoint.defaults = {
+        context: window,
+        continuous: true,
+        enabled: true,
+        group: 'default',
+        horizontal: false,
+        offset: 0
+    }
+
+    Waypoint.offsetAliases = {
+        'bottom-in-view': function () {
+            return this.context.innerHeight() - this.adapter.outerHeight()
+        },
+        'right-in-view': function () {
+            return this.context.innerWidth() - this.adapter.outerWidth()
+        }
+    }
+
+    window.Waypoint = Waypoint
+}())
+    ; (function () {
+        'use strict'
+
+        function requestAnimationFrameShim(callback) {
+            window.setTimeout(callback, 1000 / 60)
+        }
+
+        var keyCounter = 0
+        var contexts = {}
+        var Waypoint = window.Waypoint
+        var oldWindowLoad = window.onload
+
+        /* http://imakewebthings.com/waypoints/api/context */
+        function Context(element) {
+            this.element = element
+            this.Adapter = Waypoint.Adapter
+            this.adapter = new this.Adapter(element)
+            this.key = 'waypoint-context-' + keyCounter
+            this.didScroll = false
+            this.didResize = false
+            this.oldScroll = {
+                x: this.adapter.scrollLeft(),
+                y: this.adapter.scrollTop()
+            }
+            this.waypoints = {
+                vertical: {},
+                horizontal: {}
+            }
+
+            element.waypointContextKey = this.key
+            contexts[element.waypointContextKey] = this
+            keyCounter += 1
+            if (!Waypoint.windowContext) {
+                Waypoint.windowContext = true
+                Waypoint.windowContext = new Context(window)
+            }
+
+            this.createThrottledScrollHandler()
+            this.createThrottledResizeHandler()
+        }
+
+        /* Private */
+        Context.prototype.add = function (waypoint) {
+            var axis = waypoint.options.horizontal ? 'horizontal' : 'vertical'
+            this.waypoints[axis][waypoint.key] = waypoint
+            this.refresh()
+        }
+
+        /* Private */
+        Context.prototype.checkEmpty = function () {
+            var horizontalEmpty = this.Adapter.isEmptyObject(this.waypoints.horizontal)
+            var verticalEmpty = this.Adapter.isEmptyObject(this.waypoints.vertical)
+            var isWindow = this.element == this.element.window
+            if (horizontalEmpty && verticalEmpty && !isWindow) {
+                this.adapter.off('.waypoints')
+                delete contexts[this.key]
+            }
+        }
+
+        /* Private */
+        Context.prototype.createThrottledResizeHandler = function () {
+            var self = this
+
+            function resizeHandler() {
+                self.handleResize()
+                self.didResize = false
+            }
+
+            this.adapter.on('resize.waypoints', function () {
+                if (!self.didResize) {
+                    self.didResize = true
+                    Waypoint.requestAnimationFrame(resizeHandler)
+                }
+            })
+        }
+
+        /* Private */
+        Context.prototype.createThrottledScrollHandler = function () {
+            var self = this
+            function scrollHandler() {
+                self.handleScroll()
+                self.didScroll = false
+            }
+
+            this.adapter.on('scroll.waypoints', function () {
+                if (!self.didScroll || Waypoint.isTouch) {
+                    self.didScroll = true
+                    Waypoint.requestAnimationFrame(scrollHandler)
+                }
+            })
+        }
+
+        /* Private */
+        Context.prototype.handleResize = function () {
+            Waypoint.Context.refreshAll()
+        }
+
+        /* Private */
+        Context.prototype.handleScroll = function () {
+            var triggeredGroups = {}
+            var axes = {
+                horizontal: {
+                    newScroll: this.adapter.scrollLeft(),
+                    oldScroll: this.oldScroll.x,
+                    forward: 'right',
+                    backward: 'left'
+                },
+                vertical: {
+                    newScroll: this.adapter.scrollTop(),
+                    oldScroll: this.oldScroll.y,
+                    forward: 'down',
+                    backward: 'up'
+                }
+            }
+
+            for (var axisKey in axes) {
+                var axis = axes[axisKey]
+                var isForward = axis.newScroll > axis.oldScroll
+                var direction = isForward ? axis.forward : axis.backward
+
+                for (var waypointKey in this.waypoints[axisKey]) {
+                    var waypoint = this.waypoints[axisKey][waypointKey]
+                    if (waypoint.triggerPoint === null) {
+                        continue
+                    }
+                    var wasBeforeTriggerPoint = axis.oldScroll < waypoint.triggerPoint
+                    var nowAfterTriggerPoint = axis.newScroll >= waypoint.triggerPoint
+                    var crossedForward = wasBeforeTriggerPoint && nowAfterTriggerPoint
+                    var crossedBackward = !wasBeforeTriggerPoint && !nowAfterTriggerPoint
+                    if (crossedForward || crossedBackward) {
+                        waypoint.queueTrigger(direction)
+                        triggeredGroups[waypoint.group.id] = waypoint.group
+                    }
+                }
+            }
+
+            for (var groupKey in triggeredGroups) {
+                triggeredGroups[groupKey].flushTriggers()
+            }
+
+            this.oldScroll = {
+                x: axes.horizontal.newScroll,
+                y: axes.vertical.newScroll
+            }
+        }
+
+        /* Private */
+        Context.prototype.innerHeight = function () {
+            /*eslint-disable eqeqeq */
+            if (this.element == this.element.window) {
+                return Waypoint.viewportHeight()
+            }
+            /*eslint-enable eqeqeq */
+            return this.adapter.innerHeight()
+        }
+
+        /* Private */
+        Context.prototype.remove = function (waypoint) {
+            delete this.waypoints[waypoint.axis][waypoint.key]
+            this.checkEmpty()
+        }
+
+        /* Private */
+        Context.prototype.innerWidth = function () {
+            /*eslint-disable eqeqeq */
+            if (this.element == this.element.window) {
+                return Waypoint.viewportWidth()
+            }
+            /*eslint-enable eqeqeq */
+            return this.adapter.innerWidth()
+        }
+
+        /* Public */
+        /* http://imakewebthings.com/waypoints/api/context-destroy */
+        Context.prototype.destroy = function () {
+            var allWaypoints = []
+            for (var axis in this.waypoints) {
+                for (var waypointKey in this.waypoints[axis]) {
+                    allWaypoints.push(this.waypoints[axis][waypointKey])
+                }
+            }
+            for (var i = 0, end = allWaypoints.length; i < end; i++) {
+                allWaypoints[i].destroy()
+            }
+        }
+
+        /* Public */
+        /* http://imakewebthings.com/waypoints/api/context-refresh */
+        Context.prototype.refresh = function () {
+            /*eslint-disable eqeqeq */
+            var isWindow = this.element == this.element.window
+            /*eslint-enable eqeqeq */
+            var contextOffset = isWindow ? undefined : this.adapter.offset()
+            var triggeredGroups = {}
+            var axes
+
+            this.handleScroll()
+            axes = {
+                horizontal: {
+                    contextOffset: isWindow ? 0 : contextOffset.left,
+                    contextScroll: isWindow ? 0 : this.oldScroll.x,
+                    contextDimension: this.innerWidth(),
+                    oldScroll: this.oldScroll.x,
+                    forward: 'right',
+                    backward: 'left',
+                    offsetProp: 'left'
+                },
+                vertical: {
+                    contextOffset: isWindow ? 0 : contextOffset.top,
+                    contextScroll: isWindow ? 0 : this.oldScroll.y,
+                    contextDimension: this.innerHeight(),
+                    oldScroll: this.oldScroll.y,
+                    forward: 'down',
+                    backward: 'up',
+                    offsetProp: 'top'
+                }
+            }
+
+            for (var axisKey in axes) {
+                var axis = axes[axisKey]
+                for (var waypointKey in this.waypoints[axisKey]) {
+                    var waypoint = this.waypoints[axisKey][waypointKey]
+                    var adjustment = waypoint.options.offset
+                    var oldTriggerPoint = waypoint.triggerPoint
+                    var elementOffset = 0
+                    var freshWaypoint = oldTriggerPoint == null
+                    var contextModifier, wasBeforeScroll, nowAfterScroll
+                    var triggeredBackward, triggeredForward
+
+                    if (waypoint.element !== waypoint.element.window) {
+                        elementOffset = waypoint.adapter.offset()[axis.offsetProp]
+                    }
+
+                    if (typeof adjustment === 'function') {
+                        adjustment = adjustment.apply(waypoint)
+                    }
+                    else if (typeof adjustment === 'string') {
+                        adjustment = parseFloat(adjustment)
+                        if (waypoint.options.offset.indexOf('%') > -1) {
+                            adjustment = Math.ceil(axis.contextDimension * adjustment / 100)
+                        }
+                    }
+
+                    contextModifier = axis.contextScroll - axis.contextOffset
+                    waypoint.triggerPoint = Math.floor(elementOffset + contextModifier - adjustment)
+                    wasBeforeScroll = oldTriggerPoint < axis.oldScroll
+                    nowAfterScroll = waypoint.triggerPoint >= axis.oldScroll
+                    triggeredBackward = wasBeforeScroll && nowAfterScroll
+                    triggeredForward = !wasBeforeScroll && !nowAfterScroll
+
+                    if (!freshWaypoint && triggeredBackward) {
+                        waypoint.queueTrigger(axis.backward)
+                        triggeredGroups[waypoint.group.id] = waypoint.group
+                    }
+                    else if (!freshWaypoint && triggeredForward) {
+                        waypoint.queueTrigger(axis.forward)
+                        triggeredGroups[waypoint.group.id] = waypoint.group
+                    }
+                    else if (freshWaypoint && axis.oldScroll >= waypoint.triggerPoint) {
+                        waypoint.queueTrigger(axis.forward)
+                        triggeredGroups[waypoint.group.id] = waypoint.group
+                    }
+                }
+            }
+
+            Waypoint.requestAnimationFrame(function () {
+                for (var groupKey in triggeredGroups) {
+                    triggeredGroups[groupKey].flushTriggers()
+                }
+            })
+
+            return this
+        }
+
+        /* Private */
+        Context.findOrCreateByElement = function (element) {
+            return Context.findByElement(element) || new Context(element)
+        }
+
+        /* Private */
+        Context.refreshAll = function () {
+            for (var contextId in contexts) {
+                contexts[contextId].refresh()
+            }
+        }
+
+        /* Public */
+        /* http://imakewebthings.com/waypoints/api/context-find-by-element */
+        Context.findByElement = function (element) {
+            return contexts[element.waypointContextKey]
+        }
+
+        window.onload = function () {
+            if (oldWindowLoad) {
+                oldWindowLoad()
+            }
+            Context.refreshAll()
+        }
+
+
+        Waypoint.requestAnimationFrame = function (callback) {
+            var requestFn = window.requestAnimationFrame ||
+                window.mozRequestAnimationFrame ||
+                window.webkitRequestAnimationFrame ||
+                requestAnimationFrameShim
+            requestFn.call(window, callback)
+        }
+        Waypoint.Context = Context
+    }())
+    ; (function () {
+        'use strict'
+
+        function byTriggerPoint(a, b) {
+            return a.triggerPoint - b.triggerPoint
+        }
+
+        function byReverseTriggerPoint(a, b) {
+            return b.triggerPoint - a.triggerPoint
+        }
+
+        var groups = {
+            vertical: {},
+            horizontal: {}
+        }
+        var Waypoint = window.Waypoint
+
+        /* http://imakewebthings.com/waypoints/api/group */
+        function Group(options) {
+            this.name = options.name
+            this.axis = options.axis
+            this.id = this.name + '-' + this.axis
+            this.waypoints = []
+            this.clearTriggerQueues()
+            groups[this.axis][this.name] = this
+        }
+
+        /* Private */
+        Group.prototype.add = function (waypoint) {
+            this.waypoints.push(waypoint)
+        }
+
+        /* Private */
+        Group.prototype.clearTriggerQueues = function () {
+            this.triggerQueues = {
+                up: [],
+                down: [],
+                left: [],
+                right: []
+            }
+        }
+
+        /* Private */
+        Group.prototype.flushTriggers = function () {
+            for (var direction in this.triggerQueues) {
+                var waypoints = this.triggerQueues[direction]
+                var reverse = direction === 'up' || direction === 'left'
+                waypoints.sort(reverse ? byReverseTriggerPoint : byTriggerPoint)
+                for (var i = 0, end = waypoints.length; i < end; i += 1) {
+                    var waypoint = waypoints[i]
+                    if (waypoint.options.continuous || i === waypoints.length - 1) {
+                        waypoint.trigger([direction])
+                    }
+                }
+            }
+            this.clearTriggerQueues()
+        }
+
+        /* Private */
+        Group.prototype.next = function (waypoint) {
+            this.waypoints.sort(byTriggerPoint)
+            var index = Waypoint.Adapter.inArray(waypoint, this.waypoints)
+            var isLast = index === this.waypoints.length - 1
+            return isLast ? null : this.waypoints[index + 1]
+        }
+
+        /* Private */
+        Group.prototype.previous = function (waypoint) {
+            this.waypoints.sort(byTriggerPoint)
+            var index = Waypoint.Adapter.inArray(waypoint, this.waypoints)
+            return index ? this.waypoints[index - 1] : null
+        }
+
+        /* Private */
+        Group.prototype.queueTrigger = function (waypoint, direction) {
+            this.triggerQueues[direction].push(waypoint)
+        }
+
+        /* Private */
+        Group.prototype.remove = function (waypoint) {
+            var index = Waypoint.Adapter.inArray(waypoint, this.waypoints)
+            if (index > -1) {
+                this.waypoints.splice(index, 1)
+            }
+        }
+
+        /* Public */
+        /* http://imakewebthings.com/waypoints/api/first */
+        Group.prototype.first = function () {
+            return this.waypoints[0]
+        }
+
+        /* Public */
+        /* http://imakewebthings.com/waypoints/api/last */
+        Group.prototype.last = function () {
+            return this.waypoints[this.waypoints.length - 1]
+        }
+
+        /* Private */
+        Group.findOrCreate = function (options) {
+            return groups[options.axis][options.name] || new Group(options)
+        }
+
+        Waypoint.Group = Group
+    }())
+    ; (function () {
+        'use strict'
+
+        var $ = window.jQuery
+        var Waypoint = window.Waypoint
+
+        function JQueryAdapter(element) {
+            this.$element = $(element)
+        }
+
+        $.each([
+            'innerHeight',
+            'innerWidth',
+            'off',
+            'offset',
+            'on',
+            'outerHeight',
+            'outerWidth',
+            'scrollLeft',
+            'scrollTop'
+        ], function (i, method) {
+            JQueryAdapter.prototype[method] = function () {
+                var args = Array.prototype.slice.call(arguments)
+                return this.$element[method].apply(this.$element, args)
+            }
+        })
+
+        $.each([
+            'extend',
+            'inArray',
+            'isEmptyObject'
+        ], function (i, method) {
+            JQueryAdapter[method] = $[method]
+        })
+
+        Waypoint.adapters.push({
+            name: 'jquery',
+            Adapter: JQueryAdapter
+        })
+        Waypoint.Adapter = JQueryAdapter
+    }())
+    ; (function () {
+        'use strict'
+
+        var Waypoint = window.Waypoint
+
+        function createExtension(framework) {
+            return function () {
+                var waypoints = []
+                var overrides = arguments[0]
+
+                if (framework.isFunction(arguments[0])) {
+                    overrides = framework.extend({}, arguments[1])
+                    overrides.handler = arguments[0]
+                }
+
+                this.each(function () {
+                    var options = framework.extend({}, overrides, {
+                        element: this
+                    })
+                    if (typeof options.context === 'string') {
+                        options.context = framework(this).closest(options.context)[0]
+                    }
+                    waypoints.push(new Waypoint(options))
+                })
+
+                return waypoints
+            }
+        }
+
+        if (window.jQuery) {
+            window.jQuery.fn.waypoint = createExtension(window.jQuery)
+        }
+        if (window.Zepto) {
+            window.Zepto.fn.waypoint = createExtension(window.Zepto)
+        }
+    }());
+
+/*!
+Waypoints Sticky Element Shortcut - 4.0.1
+Copyright © 2011-2016 Caleb Troughton
+Licensed under the MIT license.
+https://github.com/imakewebthings/waypoints/blob/master/licenses.txt
 */
+(function () {
+    'use strict'
+
+    var $ = window.jQuery
+    var Waypoint = window.Waypoint
+
+    /* http://imakewebthings.com/waypoints/shortcuts/sticky-elements */
+    function Sticky(options) {
+        this.options = $.extend({}, Waypoint.defaults, Sticky.defaults, options)
+        this.element = this.options.element
+        this.$element = $(this.element)
+        this.createWrapper()
+        this.createWaypoint()
+    }
+
+    /* Private */
+    Sticky.prototype.createWaypoint = function () {
+        var originalHandler = this.options.handler
+
+        this.waypoint = new Waypoint($.extend({}, this.options, {
+            element: this.wrapper,
+            handler: $.proxy(function (direction) {
+                var shouldBeStuck = this.options.direction.indexOf(direction) > -1
+                var wrapperHeight = shouldBeStuck ? this.$element.outerHeight(true) : ''
+
+                this.$wrapper.height(wrapperHeight)
+                this.$element.toggleClass(this.options.stuckClass, shouldBeStuck)
+
+                if (originalHandler) {
+                    originalHandler.call(this, direction)
+                }
+            }, this)
+        }))
+    }
+
+    /* Private */
+    Sticky.prototype.createWrapper = function () {
+        if (this.options.wrapper) {
+            this.$element.wrap(this.options.wrapper)
+        }
+        this.$wrapper = this.$element.parent()
+        this.wrapper = this.$wrapper[0]
+    }
+
+    /* Public */
+    Sticky.prototype.destroy = function () {
+        if (this.$element.parent()[0] === this.wrapper) {
+            this.waypoint.destroy()
+            this.$element.removeClass(this.options.stuckClass)
+            if (this.options.wrapper) {
+                this.$element.unwrap()
+            }
+        }
+    }
+
+    Sticky.defaults = {
+        wrapper: '<div class="sticky-wrapper" />',
+        stuckClass: 'stuck',
+        direction: 'down right'
+    }
+
+    Waypoint.Sticky = Sticky
+}());
 
 
-; (function () {
-    var __indexOf = [].indexOf || function (item) { for (var i = 0, l = this.length; i < l; i++) { if (i in this && this[i] === item) return i; } return -1; },
-      __slice = [].slice;
+/****************************************************
+                Search Widget
+****************************************************/
+var searchUtility = (function ($) {
+    // 'use strict';
 
-    (function (root, factory) {
-        if (typeof define === 'function' && define.amd) {
-            return define('waypoints', ['jquery'], function ($) {
-                return factory($, root);
+    var isInit = true,
+        $resultsContainer,
+        searchEvents = {}, config = {}, cxFacets = [];
+
+    /****
+      Utility Functions
+    ****/
+    // Retrieve URL Query String Variables
+    function getParameterByName(name, url) {
+        if (!url) {
+            url = window.location.href;
+        }
+        name = name.replace(/[\[\]]/g, "\\$&");
+        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+            results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, " "));
+    }
+
+    /****
+      Private Functions
+    ****/
+    // Function _unloadResults
+    // Removes results from other non-active facets and sets their facet-loaded status to false
+    var _unloadResults = function () {
+        $resultsContainer.find('.search__facet:not(.active)').attr('data-cse-facet-loaded', false);
+        $resultsContainer.find('.search__facet:not(.active)').data('cse-facet-loaded', false);
+        $resultsContainer.find('.search__results-facet:not(.active)').html('<ul class="search__results" />');
+    };
+
+    // Function _getConfiguration
+    // Initializes configuration by returning JSON object of config options
+    var _getConfiguration = function () {
+        return {
+            lang: $resultsContainer.data('cse-lang') || "en",
+            key: "***REMOVED***",
+            fields: 'queries(previousPage/startIndex,previousPage/searchTerms,nextPage/startIndex,nextPage/searchTerms,request/startIndex,request/searchTerms),items(htmlTitle,htmlFormattedUrl,link,htmlSnippet),kind,searchInformation(formattedSearchTime,formattedTotalResults,searchTime,totalResults)',
+            fieldsFacet: 'context(facets)',
+            locale: {
+                en: {
+                    cx: $resultsContainer.data('cse-cx') || "008615130266203034153%3Aoleanbjsfso",
+                    facets: {
+                        all: "All"
+                    },
+                    searchMetaData: "About <b class=\"search__totalresults\">{{total}}</b> results (<b class=\"search__totaltime\">{{time}}</b> seconds)",
+                    sortByLabel: "Sort by",
+                    noQueryMessage: "No search query has been provided. Please use the input above to begin your search.",
+                    pagination: {
+                        next: "Next Page",
+                        prev: "Previous Page"
+                    },
+                    errors: {
+                        ajaxRetrieval: "Sorry, we've encountered an error.",
+                        noResults: {
+                            regExp: "^(blog|ideas|forums)$",
+                            all: "<div class=\"ui-alert font-size--sm\">Sorry, no search results were found. Please try searching again.</div>",
+                            forums: "<span class=\"search__results-title\"><a href=\"/community/forums\" target=\"_blank\">Infragistics' Forums</a></span><span class=\"search__results-link\">https://www.infragistics.com/community/forums</span><div class=\"ui-alert font-size--sm\">We’re sorry; no search results were found. Please visit <a href=\"/community/forums\" target=\"_blank\">www.infragistics.com/community/forums</a> to look through product help topics or to ask your own questions with our experts.</div>",
+                            ideas: "<span class=\"search__results-title\"><a href=\"/community/ideas\" target=\"_blank\">Infragistics' Product Ideas</a></span><span class=\"search__results-link\">https://www.infragistics.com/community/ideas</span><div class=\"ui-alert font-size--sm\">We’re sorry; no search results were found. Please visit <a href=\"/community/ideas\" target=\"_blank\">www.infragistics.com/community/ideas</a> to search existing product ideas or to create a new one.</div>",
+                            blog: "<span class=\"search__results-title\"><a href=\"/community/blogs\" target=\"_blank\">Infragistics' Blogs</a></span><span class=\"search__results-link\">https://www.infragistics.com/community/blogs</span><div class=\"ui-alert font-size--sm\">We’re sorry; no search results were found. Please visit <a href=\"/community/blogs\" target=\"_blank\">www.infragistics.com/community/blogs</a> to look through all of our articles.</div>"
+                        }
+                    }
+                },
+                jp: {
+                    cx: $resultsContainer.data('cse-cx') || "008615130266203034153:ybezveax0n4",
+                    facets: {
+                        all: "すべて"
+                    },
+                    searchMetaData: "約 <b class=\"search__totalresults\">{{total}}</b> 件 (<b class=\"search__totaltime\">{{time}}</b> 秒)",
+                    sortByLabel: "表示順",
+                    noQueryMessage: "検索クエリは提供されていません。上記の入力を使用して検索を開始してください",
+                    pagination: {
+                        next: "次のページ",
+                        prev: "前のページ"
+                    },
+                    errors: {
+                        ajaxRetrieval: "申し訳ありませんが、エラーが発生しました。",
+                        noResults: {
+                            regExp: "^(ブログ)$",
+                            all: "<div class=\"ui-alert font-size--sm\">申し訳ありませんが、検索結果は見つかりませんでした。もう一度検索してみてください</div>",
+                            ブログ: "<span class=\"search__results-title\"><a href=\"http://blogs.jp.infragistics.com/blogs/\" target=\"_blank\">Infragisticsのブログ</a></span><span class=\"search__results-link\">http://blogs.jp.infragistics.com/blogs/</span><div class=\"ui-alert font-size--sm\">申し訳ございません;検索結果は見つかりませんでした。すべての記事を見るには<a href=\"http://blogs.jp.infragistics.com/blogs/\"> http://blogs.jp.infragistics.com/blogs/ </a>をご覧ください。</div>" // Blogs
+                        }
+                    }
+                }
+            }
+        }
+    };
+
+    // Function _updateClientSessionHistoryParams
+    // Updates client's Url with Query string provided by input
+    var _updateClientSessionHistoryParams = function (param, val) {
+        if (window.history && window.history.replaceState) {
+            var regex = '([?|&]' + param + '=)[^\&]+',
+                urlSearch = window.location.search,
+                queryParams = urlSearch;
+
+            // If Query Doesn't Exist in Url
+            if (param === "q" && getParameterByName("q") === null) {
+                queryParams = urlSearch + ((urlSearch === "") ? "?" : "&") + "q=" + val;
+            }
+            else {
+                // Replace Query String
+                strReplace = urlSearch.match(new RegExp(regex, 'g'));
+
+                if (strReplace) {
+                    strReplace = strReplace[0].replace(/[\?|\&]/g, "");
+                    queryParams = urlSearch.replace(strReplace, param + "=" + val);
+                }
+            }
+
+            // Update Client History
+            window.history.replaceState({}, null, window.location.protocol + "//" + window.location.hostname + window.location.pathname + queryParams);
+        }
+    }
+
+    // Event Binding for Sort Order
+    var _bindOrderBy = function () {
+        var _hideMenu = function () {
+            $('.search__orderby-menu').hide(250, function () {
+                $('.search__orderby-menu li').attr('tabindex', "-1");
             });
-        } else {
-            return factory(root.jQuery, root);
-        }
-    })(this, function ($, window) {
-        var $w, Context, Waypoint, allWaypoints, contextCounter, contextKey, contexts, isTouch, jQMethods, methods, resizeEvent, scrollEvent, waypointCounter, waypointKey, wp, wps;
-
-        $w = $(window);
-        isTouch = __indexOf.call(window, 'ontouchstart') >= 0;
-        allWaypoints = {
-            horizontal: {},
-            vertical: {}
         };
-        contextCounter = 1;
-        contexts = {};
-        contextKey = 'waypoints-context-id';
-        resizeEvent = 'resize.waypoints';
-        scrollEvent = 'scroll.waypoints';
-        waypointCounter = 1;
-        waypointKey = 'waypoints-waypoint-ids';
-        wp = 'waypoint';
-        wps = 'waypoints';
-        Context = (function () {
-            function Context($element) {
-                var _this = this;
+        var _showMenu = function (el) {
+            $(el).attr('aria-expanded', true);
+            $('.search__orderby-menu').show(250, function () {
+                $('.search__orderby-menu li').attr('tabindex', 0);
+            });
+        };
 
-                this.$element = $element;
-                this.element = $element[0];
-                this.didResize = false;
-                this.didScroll = false;
-                this.id = 'context' + contextCounter++;
-                this.oldScroll = {
-                    x: $element.scrollLeft(),
-                    y: $element.scrollTop()
-                };
-                this.waypoints = {
-                    horizontal: {},
-                    vertical: {}
-                };
-                $element.data(contextKey, this.id);
-                contexts[this.id] = this;
-                $element.bind(scrollEvent, function () {
-                    var scrollHandler;
+        // Event Bindings
+        $('body').on('click', function (e) {
+            var $clicked = $(e.target);
+            if (!$clicked.parents().hasClass("search__orderby")) {
+                _hideMenu();
+            }
+        });
+        $('.search__orderby .search__orderby-button').on('click', function (e) {
+            _showMenu(this);
+        });
+        $('.search__orderby .search__orderby-menu li').on('click', function (e) {
+            var val = $(this).data('val'),
+                label = $(this).text();
 
-                    if (!(_this.didScroll || isTouch)) {
-                        _this.didScroll = true;
-                        scrollHandler = function () {
-                            _this.doScroll();
-                            return _this.didScroll = false;
-                        };
-                        return window.setTimeout(scrollHandler, $[wps].settings.scrollThrottle);
-                    }
+            if (val !== $('.search__orderby .search__orderby-button').text().toLowerCase()) {
+                $('.search__orderby .search__orderby-menu li').removeClass('active');
+                $(this).addClass('active');
+                $(this).parents('.search__orderby').find('.search__orderby-button').text(label);
+
+                var q = $('.search__input').val(),
+                    facetLabel = $(this).parents('.search__results-container').find('.search__facet.active').data('cse-facet-label');
+
+                // Clear Results from other tabs
+                _unloadResults();
+
+                // Populate Search Results
+                var query = _generateQuery({
+                    q: _generateQueryTerm(q, facetLabel),
+                    start: 1
                 });
-                $element.bind(resizeEvent, function () {
-                    var resizeHandler;
-
-                    if (!_this.didResize) {
-                        _this.didResize = true;
-                        resizeHandler = function () {
-                            $[wps]('refresh');
-                            return _this.didResize = false;
-                        };
-                        return window.setTimeout(resizeHandler, $[wps].settings.resizeThrottle);
-                    }
-                });
+                var results = searchUtility.search(query);
+                $('.search__results-facet').animate({ 'opacity': '0.45' }, 150);
+                _renderSearchResults(results, facetLabel);
             }
 
-            Context.prototype.doScroll = function () {
-                var axes,
-                  _this = this;
+            _hideMenu();
+        });
+    };
 
-                axes = {
-                    horizontal: {
-                        newScroll: this.$element.scrollLeft(),
-                        oldScroll: this.oldScroll.x,
-                        forward: 'right',
-                        backward: 'left'
-                    },
-                    vertical: {
-                        newScroll: this.$element.scrollTop(),
-                        oldScroll: this.oldScroll.y,
-                        forward: 'down',
-                        backward: 'up'
-                    }
-                };
-                if (isTouch && (!axes.vertical.oldScroll || !axes.vertical.newScroll)) {
-                    $[wps]('refresh');
-                }
-                $.each(axes, function (aKey, axis) {
-                    var direction, isForward, triggered;
+    // Event Binding for Search Input
+    var _bindSearch = function () {
+        var resultsUrl;
 
-                    triggered = [];
-                    isForward = axis.newScroll > axis.oldScroll;
-                    direction = isForward ? axis.forward : axis.backward;
-                    $.each(_this.waypoints[aKey], function (wKey, waypoint) {
-                        var _ref, _ref1;
+        var _triggerGlobalSearch = function (e, $input) {
+            var q = $input.val();
 
-                        if ((axis.oldScroll < (_ref = waypoint.offset) && _ref <= axis.newScroll)) {
-                            return triggered.push(waypoint);
-                        } else if ((axis.newScroll < (_ref1 = waypoint.offset) && _ref1 <= axis.oldScroll)) {
-                            return triggered.push(waypoint);
-                        }
-                    });
-                    triggered.sort(function (a, b) {
-                        return a.offset - b.offset;
-                    });
-                    if (!isForward) {
-                        triggered.reverse();
-                    }
-                    return $.each(triggered, function (i, waypoint) {
-                        if (waypoint.options.continuous || i === triggered.length - 1) {
-                            return waypoint.trigger([direction]);
-                        }
-                    });
+            if (q) location.href = resultsUrl + "?q=" + q;
+        };
+        var _triggerInlineSearch = function (e, $input) {
+            var q = $input.val(),
+                facetLabel = $resultsContainer.find('.search__results-facet.active').data('facet') || $resultsContainer.data("cse-facet-default") || getParameterByName("facet") || "all";
+
+            if (q) {
+                $('.search__input[name="q"]').prop('value', q);
+
+                // Clear Results from other tabs
+                _unloadResults();
+
+                // Query, Search and Render Results
+                var query = _generateQuery({
+                    q: _generateQueryTerm(q, facetLabel),
+                    start: 1
                 });
-                return this.oldScroll = {
-                    x: axes.horizontal.newScroll,
-                    y: axes.vertical.newScroll
-                };
-            };
-
-            Context.prototype.refresh = function () {
-                var axes, cOffset, isWin,
-                  _this = this;
-
-                isWin = $.isWindow(this.element);
-                cOffset = this.$element.offset();
-                this.doScroll();
-                axes = {
-                    horizontal: {
-                        contextOffset: isWin ? 0 : cOffset.left,
-                        contextScroll: isWin ? 0 : this.oldScroll.x,
-                        contextDimension: this.$element.width(),
-                        oldScroll: this.oldScroll.x,
-                        forward: 'right',
-                        backward: 'left',
-                        offsetProp: 'left'
-                    },
-                    vertical: {
-                        contextOffset: isWin ? 0 : cOffset.top,
-                        contextScroll: isWin ? 0 : this.oldScroll.y,
-                        contextDimension: isWin ? $[wps]('viewportHeight') : this.$element.height(),
-                        oldScroll: this.oldScroll.y,
-                        forward: 'down',
-                        backward: 'up',
-                        offsetProp: 'top'
-                    }
-                };
-                return $.each(axes, function (aKey, axis) {
-                    return $.each(_this.waypoints[aKey], function (i, waypoint) {
-                        var adjustment, elementOffset, oldOffset, _ref, _ref1;
-
-                        adjustment = waypoint.options.offset;
-                        oldOffset = waypoint.offset;
-                        elementOffset = $.isWindow(waypoint.element) ? 0 : waypoint.$element.offset()[axis.offsetProp];
-                        if ($.isFunction(adjustment)) {
-                            adjustment = adjustment.apply(waypoint.element);
-                        } else if (typeof adjustment === 'string') {
-                            adjustment = parseFloat(adjustment);
-                            if (waypoint.options.offset.indexOf('%') > -1) {
-                                adjustment = Math.ceil(axis.contextDimension * adjustment / 100);
-                            }
-                        }
-                        waypoint.offset = elementOffset - axis.contextOffset + axis.contextScroll - adjustment;
-                        if ((waypoint.options.onlyOnScroll && (oldOffset != null)) || !waypoint.enabled) {
-                            return;
-                        }
-                        if (oldOffset !== null && (oldOffset < (_ref = axis.oldScroll) && _ref <= waypoint.offset)) {
-                            return waypoint.trigger([axis.backward]);
-                        } else if (oldOffset !== null && (oldOffset > (_ref1 = axis.oldScroll) && _ref1 >= waypoint.offset)) {
-                            return waypoint.trigger([axis.forward]);
-                        } else if (oldOffset === null && axis.oldScroll >= waypoint.offset) {
-                            return waypoint.trigger([axis.forward]);
-                        }
-                    });
-                });
-            };
-
-            Context.prototype.checkEmpty = function () {
-                if ($.isEmptyObject(this.waypoints.horizontal) && $.isEmptyObject(this.waypoints.vertical)) {
-                    this.$element.unbind([resizeEvent, scrollEvent].join(' '));
-                    return delete contexts[this.id];
-                }
-            };
-
-            return Context;
-
-        })();
-        Waypoint = (function () {
-            function Waypoint($element, context, options) {
-                var idList, _ref;
-
-                options = $.extend({}, $.fn[wp].defaults, options);
-                if (options.offset === 'bottom-in-view') {
-                    options.offset = function () {
-                        var contextHeight;
-
-                        contextHeight = $[wps]('viewportHeight');
-                        if (!$.isWindow(context.element)) {
-                            contextHeight = context.$element.height();
-                        }
-                        return contextHeight - $(this).outerHeight();
-                    };
-                }
-                this.$element = $element;
-                this.element = $element[0];
-                this.axis = options.horizontal ? 'horizontal' : 'vertical';
-                this.callback = options.handler;
-                this.context = context;
-                this.enabled = options.enabled;
-                this.id = 'waypoints' + waypointCounter++;
-                this.offset = null;
-                this.options = options;
-                context.waypoints[this.axis][this.id] = this;
-                allWaypoints[this.axis][this.id] = this;
-                idList = (_ref = $element.data(waypointKey)) != null ? _ref : [];
-                idList.push(this.id);
-                $element.data(waypointKey, idList);
-            }
-
-            Waypoint.prototype.trigger = function (args) {
-                if (!this.enabled) {
-                    return;
-                }
-                if (this.callback != null) {
-                    this.callback.apply(this.element, args);
-                }
-                if (this.options.triggerOnce) {
-                    return this.destroy();
-                }
-            };
-
-            Waypoint.prototype.disable = function () {
-                return this.enabled = false;
-            };
-
-            Waypoint.prototype.enable = function () {
-                this.context.refresh();
-                return this.enabled = true;
-            };
-
-            Waypoint.prototype.destroy = function () {
-                delete allWaypoints[this.axis][this.id];
-                delete this.context.waypoints[this.axis][this.id];
-                return this.context.checkEmpty();
-            };
-
-            Waypoint.getWaypointsByElement = function (element) {
-                var all, ids;
-
-                ids = $(element).data(waypointKey);
-                if (!ids) {
-                    return [];
-                }
-                all = $.extend({}, allWaypoints.horizontal, allWaypoints.vertical);
-                return $.map(ids, function (id) {
-                    return all[id];
-                });
-            };
-
-            return Waypoint;
-
-        })();
-        methods = {
-            init: function (f, options) {
-                var _ref;
-
-                if (options == null) {
-                    options = {};
-                }
-                if ((_ref = options.handler) == null) {
-                    options.handler = f;
-                }
-                this.each(function () {
-                    var $this, context, contextElement, _ref1;
-
-                    $this = $(this);
-                    contextElement = (_ref1 = options.context) != null ? _ref1 : $.fn[wp].defaults.context;
-                    if (!$.isWindow(contextElement)) {
-                        contextElement = $this.closest(contextElement);
-                    }
-                    contextElement = $(contextElement);
-                    context = contexts[contextElement.data(contextKey)];
-                    if (!context) {
-                        context = new Context(contextElement);
-                    }
-                    return new Waypoint($this, context, options);
-                });
-                $[wps]('refresh');
-                return this;
-            },
-            disable: function () {
-                return methods._invoke(this, 'disable');
-            },
-            enable: function () {
-                return methods._invoke(this, 'enable');
-            },
-            destroy: function () {
-                return methods._invoke(this, 'destroy');
-            },
-            prev: function (axis, selector) {
-                return methods._traverse.call(this, axis, selector, function (stack, index, waypoints) {
-                    if (index > 0) {
-                        return stack.push(waypoints[index - 1]);
-                    }
-                });
-            },
-            next: function (axis, selector) {
-                return methods._traverse.call(this, axis, selector, function (stack, index, waypoints) {
-                    if (index < waypoints.length - 1) {
-                        return stack.push(waypoints[index + 1]);
-                    }
-                });
-            },
-            _traverse: function (axis, selector, push) {
-                var stack, waypoints;
-
-                if (axis == null) {
-                    axis = 'vertical';
-                }
-                if (selector == null) {
-                    selector = window;
-                }
-                waypoints = jQMethods.aggregate(selector);
-                stack = [];
-                this.each(function () {
-                    var index;
-
-                    index = $.inArray(this, waypoints[axis]);
-                    return push(stack, index, waypoints[axis]);
-                });
-                return this.pushStack(stack);
-            },
-            _invoke: function ($elements, method) {
-                $elements.each(function () {
-                    var waypoints;
-
-                    waypoints = Waypoint.getWaypointsByElement(this);
-                    return $.each(waypoints, function (i, waypoint) {
-                        waypoint[method]();
-                        return true;
-                    });
-                });
-                return this;
+                var results = searchUtility.search(query);
+                $('.search__results-facet').animate({ 'opacity': '0.45' }, 150);
+                _renderSearchResults(results, facetLabel);
             }
         };
-        $.fn[wp] = function () {
-            var args, method;
 
-            method = arguments[0], args = 2 <= arguments.length ? __slice.call(arguments, 1) : [];
-            if (methods[method]) {
-                return methods[method].apply(this, args);
-            } else if ($.isFunction(method)) {
-                return methods.init.apply(this, arguments);
-            } else if ($.isPlainObject(method)) {
-                return methods.init.apply(this, [null, method]);
-            } else if (!method) {
-                return $.error("jQuery Waypoints needs a callback function or handler option.");
+        $('.search button[type="submit"]').on('click', function (e) {
+            e.preventDefault();
+            resultsUrl = $(this).parents('.search').data('cse-resultsurl') || '/search';
+            if ($resultsContainer.length && resultsUrl === "inline") {
+                _triggerInlineSearch(e, $(this).siblings('.search__input'));
             } else {
-                return $.error("The " + method + " method does not exist in jQuery Waypoints.");
+                _triggerGlobalSearch(e, $(this).siblings('.search__input'));
             }
+        });
+        $('.search .search__input').on('keyup', function (e) {
+            e.preventDefault();
+            if (e.keyCode == 13) {
+                resultsUrl = $(this).parents('.search').data('cse-resultsurl') || '/search';
+                if ($resultsContainer.length && resultsUrl === "inline") {
+                    _triggerInlineSearch(e, $(this));
+                } else {
+                    _triggerGlobalSearch(e, $(this));
+                }
+            }
+        });
+    };
+
+    // Event Binding for Pagination
+    var _bindPagination = function () {
+        $('.search__results-facet.active .cse-pagination li a').on('click', function (e) {
+            e.preventDefault();
+
+            var start = $(this).data('cse-startindex'),
+                queryTerm = $('.search__input').val(),
+                facetLabel = $(this).parents('.search__results-facet').data('facet');
+
+            // Query, Search and Render Results
+            var query = _generateQuery({
+                q: _generateQueryTerm(queryTerm, facetLabel),
+                start: start
+            });
+            var results = searchUtility.search(query);
+            $('.search__results-facet').animate({ 'opacity': '0.45' }, 150);
+            _renderSearchResults(results, facetLabel);
+
+        });
+    };
+
+    // Event Binding for Facets
+    var _bindFacets = function () {
+        $('.search__facets button.search__facet').on('click', function (e) {
+            e.preventDefault();
+
+            var q = $('.search__input').val(),
+                facetLabel = $(this).attr('data-cse-facet-label'),
+                paginationStart = $('.search__results-facet[data-facet="' + facetLabel + '"] .cse-pagination .active a').data('cse-startindex') || 1,
+                isLoaded = $(this).data('cse-facet-loaded'),
+                totalResults = $resultsContainer.find('.search__results-facet[data-facet="' + facetLabel + '"]').data("totalresults") || 0,
+                formattedSearchTime = $resultsContainer.find('.search__results-facet[data-facet="' + facetLabel + '"]').data("searchtime") || 0;
+
+            $('.search__facets .search__facet, .search__results-facet').removeClass('active');
+            if (!isLoaded) {
+                // Search Options
+                $(this).attr('data-cse-facet-loaded', true).data('cse-facet-loaded', true);
+                // Populate Search Results
+                var query = _generateQuery({
+                    q: _generateQueryTerm(q, facetLabel),
+                    // start: 1
+                    start: 1
+                });
+                var results = searchUtility.search(query);
+                $('.search__results-facet').animate({ 'opacity': '0.45' }, 150);
+                _renderSearchResults(results, facetLabel);
+            } else {
+                // Since Facet was loaded, toggle display of panels
+                $('.search__results-facet').animate({ 'opacity': '0.45' }, 150, function () {
+                    _renderSearchMeta(totalResults, formattedSearchTime);
+                    $('.search__results-facet').hide();
+                    $('.search__results-facet[data-facet="' + facetLabel + '"]').show().animate({ 'opacity': '1' }, 150);
+                    _updateClientSessionHistoryParams("facet", facetLabel);
+                    _updateClientSessionHistoryParams("start", paginationStart);
+                });
+            }
+
+            $(this).addClass('active');
+            $('.search__results-facet[data-facet="' + facetLabel + '"]').addClass('active');
+        });
+    };
+
+
+    // Function _generateQueryTerm
+    // Determine whether to append faceted search to query terms
+    var _generateQueryTerm = function (q, f) {
+        _updateClientSessionHistoryParams("q", q);
+        _updateClientSessionHistoryParams("facet", f);
+        return q + ((f !== "all") ? ":more:" + f : "");
+    };
+    // Function _generateQuery
+    // Generate Query Url with Options to pass to Google API
+    var _generateQuery = function (options) {
+        var baseUrl = "https://www.googleapis.com/customsearch/v1?",
+            searchEngine = "cx=" + config.locale[config.lang].cx,
+            apiKey = "key=" + config.key;
+
+        //Generate URL
+        var searchParams = [apiKey, searchEngine];
+        var url = baseUrl + searchParams.join("&");
+
+        // Set Extra options
+        var sort = ($(".search__orderby .search__orderby-button").text().toLowerCase() !== "relevance") ? $(".search__orderby .search__orderby-button").text().toLowerCase() : undefined,
+            queryAdditon = $resultsContainer.data('cse-webqueryaddition') || getParameterByName("hq") || undefined;
+
+        // Update Client History
+        _updateClientSessionHistoryParams("start", options.start);
+        _updateClientSessionHistoryParams("hq", queryAdditon);
+
+        options = $.extend(options, {
+            fields: config.fields,
+            sort: sort,
+            hq: queryAdditon,
+            hl: config.lang
+        });
+
+        // Return Query
+        return {
+            url: url,
+            method: 'GET',
+            dataType: 'jsonp',
+            data: options
         };
-        $.fn[wp].defaults = {
-            context: window,
-            continuous: true,
-            enabled: true,
-            horizontal: false,
-            offset: 0,
-            triggerOnce: false
+    };
+
+    // Generate Facets
+    // Build Facets Navigation
+    var _renderFacets = function (facets, current) {
+        var tabs = '', f, panels = '';
+
+        $resultsContainer.prepend('<nav class="search__facets"><button class="search__facet ' + ((current == "all") ? "active" : "") + '" data-cse-facet-label="all" data-cse-facet-filter="all" data-cse-facet-loaded="' + ((current == "all") ? "true" : "false") + '">' + config.locale[config.lang].facets.all + '</button></nav>');
+        panels += '<div class="search__results-facet ' + ((current == "all") ? "active" : "") + '" data-facet="all" style="display: none;"><ul class="search__results" /></div>';
+        for (f = 0; f < facets.length; f++) {
+            tabs += '<button class="search__facet ' + ((current == facets[f][0].label) ? "active" : "") + '" data-cse-facet-label="' + facets[f][0].label + '" data-cse-facet-filter="' + facets[f][0].label_with_op + '" data-cse-facet-loaded="' + ((current == facets[f][0].label) ? "true" : "false") + '">' + facets[f][0].anchor + '</button>';
+            panels += '<div class="search__results-facet ' + ((current == facets[f][0].label) ? "active" : "") + '" data-facet="' + facets[f][0].label + '" style="display: none;"><ul class="search__results" /></div>';
+        }
+        $resultsContainer.append(panels).find('.search__facets').append(tabs);
+
+        _bindFacets();
+    };
+
+    // Generate Pagination
+    var _renderPagination = function (totalResults, startIndex, nextQuery, previousQuery) {
+        var $searchResults = $('.search__results-facet.active');
+
+        if (totalResults > 10) {
+            var pagination = '',
+                next = '', prev = '',
+                current = Math.round(startIndex / 10) + 1,
+                totalPgs = Math.ceil(Math.min(10, totalResults / 10));
+
+            // If Pagination doesn't exist, add into search container
+            if (!$searchResults.find('.cse-pagination').length) {
+                $searchResults.append('<ul class="cse-pagination" />')
+            }
+            // Build Pagination if true
+            if ($('.search__results-container').data('cse-pagination-numeric')) {
+                for (var p = 1; p <= totalPgs; p++) {
+                    pagination += '<li' + ((p === current) ? ' class="active"' : '') + '><a href="#" data-cse-startIndex="' + (p == 1 ? p : ((p - 1) * 10) + 1) + '">' + p + '</a></li>';
+                }
+            }
+            // Build Next/Prev
+            if ($('.search__results-container').data('cse-pagination')) {
+                next = ((nextQuery.length && nextQuery[0].startIndex < 101) ? "<li><a href=\"#\" class=\"cse-pagination__next\" aria-label=\"" + config.locale[config.lang].pagination.next + "\" data-cse-startindex=\"" + nextQuery[0].startIndex + "\">&raquo;</a></li>" : "<li><span class=\"cse-pagination__next disabled\">&raquo;</span></li>");
+                prev = ((previousQuery.length) ? "<li><a href=\"#\" class=\"cse-pagination__prev\" aria-label=\"" + config.locale[config.lang].pagination.prev + "\" data-cse-startindex=\"" + previousQuery[0].startIndex + "\">&laquo;</a></li>" : "<li><span class=\"cse-pagination__prev disabled\">&laquo;</span></li>");
+            }
+
+            $searchResults.find('.cse-pagination').html(prev + pagination + next);
+
+            _bindPagination();
+        }
+        else {
+            // If no pages are needed, remove pagination
+            if ($searchResults.find('.cse-pagination').length) {
+                $searchResults.find('.cse-pagination').empty();
+            }
+        }
+    };
+
+    // Metadata
+    var _renderSearchMeta = function (totalResults, searchTime) {
+        var searchMetaHtml,
+            displayTotal = Math.min(totalResults, 100),
+            $searchMeta = $resultsContainer.find('.search__metadata'),
+            searchMeta = "",
+            searchSort = "";
+
+        if (!$searchMeta.length) {
+            // Render HTML
+            searchMeta = [
+                '<div class="search__metadata-qresults">',
+                '<span>' + config.locale[config.lang].searchMetaData.replace("{{total}}", displayTotal).replace("{{time}}", searchTime) + '</span>',
+                '</div>',
+            ].join("\n");
+            if ($resultsContainer.data('cse-sort')) {
+                searchSort = [
+                    '<div class="search__orderby">',
+                    '<span id="">' + config.locale[config.lang].sortByLabel + ':</span>',
+                    '<button id="gcse__button" class="search__orderby-button" type="button" name="button" aria-haspopup="listbox" aria-labelledby="gcse__button" aria-expanded="false">Relevance</button>',
+                    '<ul id="gcse__menu" class="search__orderby-menu" tabindex="-1" role="listbox" aria-labelledby="" aria-activedescendant="gcse__relevance" style="display: none;">',
+                    '<li id="gcse__relevance" class="active" role="option" data-val="relevance" tabindex="-1">Relevance</li>',
+                    '<li id="gcse__date" role="option" data-val="date" tabindex="-1">Date</li>',
+                    '</ul>',
+                    '</div>'
+                ].join("\n");
+            }
+            searchMeta = '<div class="search__metadata">' + searchMeta + searchSort + '</div>'
+
+            if ($resultsContainer.data('cse-facets')) {
+                $resultsContainer.find('.search__facets').after(searchMeta);
+            } else {
+                $resultsContainer.prepend(searchMeta);
+            }
+
+            _bindOrderBy();
+        } else {
+            // Update Text
+            $searchMeta.find('.search__totalresults').text(displayTotal);
+            $searchMeta.find('.search__totaltime').text(searchTime);
+        }
+    };
+
+    // Function _renderSearchResults
+    // Renders the Retrieve results to the user
+    var _renderSearchResults = function (results, facet) {
+        facet = facet || "all";
+
+        var _generateResults = function (content, totalResults, searchTime, facets, queryTerm) {
+
+            // Generate Facet
+            if (isInit && $resultsContainer.data('cse-facets') && facets.length) {
+                var currentFacet = queryTerm.split(':more:');
+                isInit = false;
+                _renderFacets(facets, (currentFacet.length > 1) ? currentFacet[1] : "all");
+            } else if (isInit) {
+                isInit = false;
+                var defaultFacet = $resultsContainer.data("cse-facet-default") || getParameterByName("facet") || "all";
+                $('.search__results-container').append('<div class="search__results-facet active" data-facet="' + defaultFacet + '"><ul class="search__results" /></div>');
+            }
+
+            if ($resultsContainer.data('cse-facets')) {
+                $('.search__results-facet').hide();
+                $resultsContainer.find('[data-facet="' + facet + '"] .search__results').html(content);
+                $resultsContainer.find('[data-facet="' + facet + '"]').show().animate({ 'opacity': '1' }, 200);
+            } else {
+                $('.search__results-container').find('.search__results').html(content);
+                $resultsContainer.find('[data-facet="' + facet + '"]').animate({ 'opacity': '1' }, 200);
+            }
+
+            $resultsContainer.find('[data-facet="' + facet + '"]')
+                .data("totalresults", totalResults)
+                .data("searchtime", searchTime);
         };
-        jQMethods = {
-            refresh: function () {
-                return $.each(contexts, function (i, context) {
-                    return context.refresh();
-                });
-            },
-            viewportHeight: function () {
-                var _ref;
 
-                return (_ref = window.innerHeight) != null ? _ref : $w.height();
-            },
-            aggregate: function (contextSelector) {
-                var collection, waypoints, _ref;
+        $.when(results).then(function (data) {
+            data.facets = cxFacets;
 
-                collection = allWaypoints;
-                if (contextSelector) {
-                    collection = (_ref = contexts[$(contextSelector).data(contextKey)]) != null ? _ref.waypoints : void 0;
-                }
-                if (!collection) {
-                    return [];
-                }
-                waypoints = {
-                    horizontal: [],
-                    vertical: []
-                };
-                $.each(waypoints, function (axis, arr) {
-                    $.each(collection[axis], function (key, waypoint) {
-                        return arr.push(waypoint);
-                    });
-                    arr.sort(function (a, b) {
-                        return a.offset - b.offset;
-                    });
-                    waypoints[axis] = $.map(arr, function (waypoint) {
-                        return waypoint.element;
-                    });
-                    return waypoints[axis] = $.unique(waypoints[axis]);
-                });
-                return waypoints;
-            },
-            above: function (contextSelector) {
-                if (contextSelector == null) {
-                    contextSelector = window;
-                }
-                return jQMethods._filter(contextSelector, 'vertical', function (context, waypoint) {
-                    return waypoint.offset <= context.oldScroll.y;
-                });
-            },
-            below: function (contextSelector) {
-                if (contextSelector == null) {
-                    contextSelector = window;
-                }
-                return jQMethods._filter(contextSelector, 'vertical', function (context, waypoint) {
-                    return waypoint.offset > context.oldScroll.y;
-                });
-            },
-            left: function (contextSelector) {
-                if (contextSelector == null) {
-                    contextSelector = window;
-                }
-                return jQMethods._filter(contextSelector, 'horizontal', function (context, waypoint) {
-                    return waypoint.offset <= context.oldScroll.x;
-                });
-            },
-            right: function (contextSelector) {
-                if (contextSelector == null) {
-                    contextSelector = window;
-                }
-                return jQMethods._filter(contextSelector, 'horizontal', function (context, waypoint) {
-                    return waypoint.offset > context.oldScroll.x;
-                });
-            },
-            enable: function () {
-                return jQMethods._invoke('enable');
-            },
-            disable: function () {
-                return jQMethods._invoke('disable');
-            },
-            destroy: function () {
-                return jQMethods._invoke('destroy');
-            },
-            extendFn: function (methodName, f) {
-                return methods[methodName] = f;
-            },
-            _invoke: function (method) {
-                var waypoints;
+            if (data.content) {
+                _generateResults(data.content, data.totalResults, data.formattedSearchTime, data.facets, data.queryTerm);
+            } else {
+                // Back up Message
+                console.log("No Results");
+                var activeFacet = $resultsContainer.find('.search__results-facet.active').data('facet') || "all",
+                    facetMsg = (activeFacet.match(new RegExp(config.locale[config.lang].errors.noResults.regExp, ""))) ? activeFacet : "all";
 
-                waypoints = $.extend({}, allWaypoints.vertical, allWaypoints.horizontal);
-                return $.each(waypoints, function (key, waypoint) {
-                    waypoint[method]();
+                data.totalResults = 0, data.formattedSearchTime = "0.0";
+                _generateResults('<li>' + config.locale[config.lang].errors.noResults[facetMsg] + '</li>', data.totalResults, data.formattedSearchTime, data.facets, data.queryTerm);
+            }
+
+            // Render Search Results Metadata
+            _renderSearchMeta(data.totalResults, data.formattedSearchTime);
+
+            if ($('.search__results-container').data('cse-pagination') || $('.search__results-container').data('cse-pagination-numeric')) {
+                // Render Pagination
+                _renderPagination(data.totalResults, data.startIndex, data.nextQuery, data.previousQuery);
+            }
+        }, function () {
+            // Ajax Failure
+            _generateResults('<li>' + config.locale[config.lang].errors.ajaxRetrieval + '</li>', 0, "0.0", [], "");
+        });
+    };
+
+    /****
+      Public Functions
+    ****/
+    // Function getFacets
+    // Retrieve List of Faceted Search Filters for current Search Engine
+    var getFacets = function (results, defaultFacet, isQueryProvided) {
+        $.ajax({
+            url: "https://www.googleapis.com/customsearch/v1?key=" + config.key + "&cx=" + config.locale[config.lang].cx,
+            method: 'GET',
+            dataType: 'jsonp',
+            data: {
+                q: "infragistics",
+                fields: config.fieldsFacet
+            }
+        })
+            .then(
+                function (data) {
+                    cxFacets = ((data.context) ? data.context.facets : []);
+                    if (isQueryProvided) _renderSearchResults(results, defaultFacet);
                     return true;
-                });
-            },
-            _filter: function (selector, axis, test) {
-                var context, waypoints;
-
-                context = contexts[$(selector).data(contextKey)];
-                if (!context) {
-                    return [];
+                },
+                // XMLHttpRequest, textStatus, errorThrown
+                function (xhr, status, errorThrown) {
+                    if (isQueryProvided) _renderSearchResults(results, defaultFacet);
+                    return false;
                 }
-                waypoints = [];
-                $.each(context.waypoints[axis], function (i, waypoint) {
-                    if (test(context, waypoint)) {
-                        return waypoints.push(waypoint);
+            );
+    };
+
+    // Function invokeSearch
+    // Retrieve Search results based on a given query
+    var invokeSearch = function (query) {
+        var results, result = '', context;
+
+        // Retrieve and Return Results
+        return $.ajax(query)
+            .then(
+                function (data) {
+                    if (!data.error) {
+                        results = data.items;
+                        facets = cxFacets;
+
+                        var totalResults = data.searchInformation.totalResults || 0,
+                            formattedSearchTime = data.searchInformation.formattedSearchTime || "0.0",
+                            startIndex = data.queries.request[0].startIndex || 1,
+                            nextPage = data.queries.nextPage || [],
+                            previousPage = data.queries.previousPage || [],
+                            r = 0;
+
+                        for (r in results) {
+                            result += '<li>';
+                            result += '<span class="search__results-title"><a href="' + results[r].link + '">' + results[r].htmlTitle + '</a></span>';
+                            result += '<span class="search__results-link">' + results[r].htmlFormattedUrl + '</span>';
+                            result += '<span class="search__results-description">' + results[r].htmlSnippet.replace(/<br>|<br \/>/g, "") + '</span>';
+                            result += '</li>';
+                        }
+
+                        return { success: true, queryTerm: query.data.q, content: result, facets: facets, totalResults: totalResults, formattedSearchTime: formattedSearchTime, startIndex: startIndex, nextQuery: nextPage, previousQuery: previousPage };
+                    } else {
+                        var error = data.error;
+                        console.log(error);
+                        console.error(error.code + ' error: (' + error.errors[0].reason + ') ' + error.errors[0].message);
+                        return { success: false, queryTerm: query.data.q, content: null, facets: [], totalResults: 0, formattedSearchTime: "0.0", startIndex: 1, nextQuery: [], previousQuery: [] };
                     }
-                });
-                waypoints.sort(function (a, b) {
-                    return a.offset - b.offset;
-                });
-                return $.map(waypoints, function (waypoint) {
-                    return waypoint.element;
-                });
-            }
-        };
-        $[wps] = function () {
-            var args, method;
 
-            method = arguments[0], args = 2 <= arguments.length ? __slice.call(arguments, 1) : [];
-            if (jQMethods[method]) {
-                return jQMethods[method].apply(null, args);
-            } else {
-                return jQMethods.aggregate.call(null, method);
-            }
-        };
-        $[wps].settings = {
-            resizeThrottle: 100,
-            scrollThrottle: 30
-        };
-        return $w.load(function () {
-            return $[wps]('refresh');
-        });
-    });
-
-}).call(this);
-
-// Generated by CoffeeScript 1.6.2
-/*
-Sticky Elements Shortcut for jQuery Waypoints - v2.0.3
-Copyright (c) 2011-2013 Caleb Troughton
-Dual licensed under the MIT license and GPL license.
-https://github.com/imakewebthings/jquery-waypoints/blob/master/licenses.txt
-*/
-
-
-; (function () {
-    (function (root, factory) {
-        if (typeof define === 'function' && define.amd) {
-            return define(['jquery', 'waypoints'], factory);
-        } else {
-            return factory(root.jQuery);
-        }
-    })(this, function ($) {
-        var defaults, wrap;
-
-        defaults = {
-            wrapper: '<div class="sticky-wrapper" />',
-            stuckClass: 'stuck'
-        };
-        wrap = function ($elements, options) {
-            $elements.wrap(options.wrapper);
-            return $elements.parent();
-        };
-        $.waypoints('extendFn', 'sticky', function (opt) {
-            var $wrap, options, originalHandler;
-
-            options = $.extend({}, $.fn.waypoint.defaults, defaults, opt);
-            $wrap = wrap(this, options);
-            originalHandler = options.handler;
-            options.handler = function (direction) {
-                var $sticky, shouldBeStuck;
-
-                $sticky = $(this).children(':first');
-                shouldBeStuck = direction === 'down' || direction === 'right';
-                $sticky.toggleClass(options.stuckClass, shouldBeStuck);
-                $wrap.height(shouldBeStuck ? $sticky.outerHeight() : '');
-                if (originalHandler != null) {
-                    return originalHandler.call(this, direction);
+                },
+                // XMLHttpRequest, textStatus, errorThrown
+                function (xhr, status, errorThrown) {
+                    console.error('Error Retrieving Results during AJAX Request');
+                    console.error(errorThrown + '\n' + status + '\n' + xhr);
+                    return false;
                 }
-            };
-            $wrap.waypoint(options);
-            return this.data('stuckClass', options.stuckClass);
-        });
-        return $.waypoints('extendFn', 'unsticky', function () {
-            this.parent().waypoint('destroy');
-            this.unwrap();
-            return this.removeClass(this.data('stuckClass'));
-        });
-    });
+            );
+    };
 
-}).call(this);
+    // On Initial
+    var init = function () {
+        $resultsContainer = $('.search__results-container');
+        config = _getConfiguration();
+
+        var q = getParameterByName("q");
+        defaultFacet = $resultsContainer.data("cse-facet-default") || getParameterByName("facet") || "all",
+            start = getParameterByName("start") || 1;
+
+        _bindSearch();
+
+        // Get Search Results if query exists on load
+        if (q && $resultsContainer.length) {
+            //Populate Search Input with search query
+            $('.search__input[name="q"]').prop('value', q);
+
+            var query = _generateQuery({
+                q: _generateQueryTerm(q, defaultFacet),
+                start: start
+            });
+            var results = searchUtility.search(query);
+
+            searchUtility.getFacets(results, defaultFacet, true);
+        } else if ($resultsContainer.length && $resultsContainer.data("cse-facets")) {
+            searchUtility.getFacets(results, defaultFacet, false);
+        }
+    };
+
+    return {
+        init: init,
+        search: invokeSearch,
+        getFacets: getFacets
+    }
+})(jQuery);
