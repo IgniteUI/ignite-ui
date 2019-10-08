@@ -7,9 +7,8 @@
         <authors>Infragistics</authors>
         <owners>Infragistics, Inc</owners>
         <projectUrl>http://jp.igniteui.com/</projectUrl>
-        <iconUrl>http://www.infragistics.com/favicon.ico</iconUrl>
         <requireLicenseAcceptance>false</requireLicenseAcceptance>
-        <licenseUrl>http://jp.infragistics.com/legal/license/ultimate/</licenseUrl>
+        <license type="file">LicenseJA.txt</license>
         <description>
           応答の速い Web アプリケーションをあらゆるデバイスで
         </description>
@@ -30,5 +29,6 @@
 	  <file src="dist\$Config$\ja\js\" target="content\Scripts\Infragistics\js" />
 	  <file src="dist\$Config$\ja\css\" target="content\Content\Infragistics\css" />
       <file src="IgniteUI.targets" target="build" />
+       <file src="LicenseJA.txt" target="" />
     </files>
 </package>
