@@ -54,8 +54,50 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.appendrowsondemand.js"></script>
 
 	<script type="text/javascript" src="../../common/data/AdventureWorks.js"></script>
-	
+	<script type="text/javascript" src="data.js"></script>
+
 	<script type="text/javascript">
+
+	var localFilteringExpression;
+
+		$.mockjax({
+			url: 'myUrl/products',
+			contentType: 'application/json',
+			dataType: 'json',
+			urlParams:["$skip","$top","$filter","$orderby"],
+			response:function(settings){
+					let _ds= new $.ig.DataSource({
+						type:"json",
+						dataSource:ds.d.results,
+						schema:{
+							fields:[{
+								name: "ID"
+							},{
+								name: "ProductName"
+							},{
+								name: "QuantityPerUnit"
+							},{
+								name: "UnitsInStock",
+							},{
+								name: "UnitPrice"
+							},{
+								name: "Discontinued"
+							}]
+						}
+						});
+					_ds.dataBind();
+					if(settings.data.$filter){
+						_ds.filter(localFilteringExpression);
+					}
+					if(settings.data.$orderby){
+						var sortSettings=settings.data.$orderby.split(" ");
+						_ds.sort([{fieldName:sortSettings[0]}],sortSettings[1]);
+					}
+					var newDS=_ds.dataView().slice(settings.data.$skip,settings.data.$skip+settings.data.$top);
+					this.responseText={d:{Count:ds.d.Count, results:newDS}}
+				} 
+			});
+
 		function runBasicAppendRowsOnDemandTests() {
 			test("testLoadMoreDataButtonLocal", function () {
 				// load more data button is rendered
@@ -376,94 +418,16 @@
 
 			//bug 253462 - Select all button selects rows on the first chunk only if AppendRowsOnDemand feature is used with remote datasource.
 			test("testNewDataChunkSelectAll", function () {
-				var ds= ({ "d" : { "results": [
-					{
-						"ID": 1,
-						"ProductName": "Chai",
-						"QuantityPerUnit": "10 boxes x 20 bags",
-						"UnitPrice": 18.0000,
-						"UnitsInStock": 39
-					},
-					{
-						"ID": 2,
-						"ProductName": "Chang",
-						"QuantityPerUnit": "24 - 12 oz bottles",
-						"UnitPrice": 19.0000,
-						"UnitsInStock": 17
-					},
-					{
-						"ID": 3,
-						"ProductName": "Aniseed Syrup",
-						"QuantityPerUnit": "12 - 550 ml bottles",
-						"UnitPrice": 10.0000,
-						"UnitsInStock": 13
-					},
-					{
-						"ID": 4,
-						"ProductName": "Chef Anton's Cajun Seasoning",
-						"QuantityPerUnit": "48 - 6 oz jars",
-						"UnitPrice": 22.0000,
-						"UnitsInStock": 53
-					},
-					{
-						"ID": 5,
-						"ProductName": "Chef Anton's Gumbo Mix",
-						"QuantityPerUnit": "36 boxes",
-						"UnitPrice": 21.3500,
-						"UnitsInStock": 0
-					},
-					{
-						"ID": 6,
-						"ProductName": "Grandma's Boysenberry Spread",
-						"QuantityPerUnit": "12 - 8 oz jars",
-						"UnitPrice": 25.0000,
-						"UnitsInStock": 120
-					},
-					{
-						"ID": 7,
-						"ProductName": "Uncle Bob's Organic Dried Pears",
-						"QuantityPerUnit": "12 - 1 lb pkgs.",
-						"UnitPrice": 30.0000,
-						"UnitsInStock": 15
-					},
-					{
-						"ID": 8,
-						"ProductName": "Northwoods Cranberry Sauce",
-						"QuantityPerUnit": "12 - 12 oz jars",
-						"UnitPrice": 40.0000,
-						"UnitsInStock": 6
-					},
-					{
-						"ID": 9,
-						"ProductName": "Mishi Kobe Niku",
-						"QuantityPerUnit": "18 - 500 g pkgs.",
-						"UnitPrice": 97.0000,
-						"UnitsInStock": 29
-					},
-					{
-						"ID": 10,
-						"ProductName": "Ikura",
-						"QuantityPerUnit": "12 - 200 ml jars",
-						"UnitPrice": 31.0000,
-						"UnitsInStock": 31
-					}],
-					"Count": 10
-				}});
-				$.mockjax({
-					url: 'myUrl/products',
-					contentType: 'application/json',
-					dataType: 'json',
-					responseText: ds
-				});
+				
+				
 				stop();
 				$('<table id="grid_253462"></table>').appendTo(document.body).igGrid({
-					//dataSource: 'myUrl/products',
-					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					dataSource: 'myUrl/products',
 					width: 600,
 					height: 500,
 					autoGenerateColumns: false,
-					responseDataKey: "d.results.Results",
-					responseTotalRecCountKey: "d.results.Count",
+					responseDataKey: "d.results",
+					responseTotalRecCountKey: "d.Count",
 					columns: [
 						{ headerText: "Product ID", key: "ID", dataType: "number" },
 						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
@@ -475,8 +439,8 @@
 						{
 							name: "AppendRowsOnDemand",
 							type: "remote",
-							loadTrigger: "button",
-							chunkSize: 5
+							chunkSize: 5,
+							loadTrigger: "button"
 						},
 						{
 							name: "Selection",
@@ -569,6 +533,7 @@
 						equal($("#grid2 > tbody > tr:eq(6) > td:eq(0)").hasClass("ui-state-highlight"), true, "Row does have sorting style applied");
 						equal($("#grid2 > tbody > tr:eq(6) > td:eq(0)").hasClass("ui-iggrid-colasc"), true, "Row does have colasc style applied");
 						$(document).undelegate("#grid2", "iggridappendrowsondemandrowsrequested");
+						
 						$(document).delegate("#grid2", "iggridsortingcolumnsorted", function check3(evt, ui) {
 							equal($("#grid2").find("tr").length, 10);
 							equal($("#grid2").igGrid("allRows").length, 10);
@@ -684,7 +649,8 @@
 			test("testFilteringBasicRemote", function () {
 				var pageCount = $("#grid2").data("igGrid").dataSource.pageCount(), allRows, interval;
 				equal(pageCount, 16);
-				$("#grid2").igGridFiltering("filter", [{ fieldName: "Discontinued", expr: false, cond: "false" }]);
+				localFilteringExpression=[{ fieldName: "Discontinued", expr: false, cond: "false" }];
+				$("#grid2").igGridFiltering("filter", localFilteringExpression);
 				stop();
 				interval = setInterval(function () {
 					if ($("#grid2").data("igGridFiltering")._loadingIndicator._indicator.css("visibility") === "hidden") {
@@ -706,7 +672,8 @@
 								allRows = $("#grid2").igGrid("allRows");
 								checkColumnValues(allRows, 5, "false");
 								$(document).undelegate("#grid2", "iggridappendrowsondemandrowsrequested");
-								$("#grid2").igGridFiltering("filter", [{ fieldName: "Discontinued", expr: true, cond: "true" }]);
+								localFilteringExpression=[{ fieldName: "Discontinued", expr: true, cond: "true" }];
+								$("#grid2").igGridFiltering("filter",localFilteringExpression);
 								interval = setInterval(function () {
 									if ($("#grid2").data("igGridFiltering")._loadingIndicator._indicator.css("visibility") === "hidden") {
 										clearInterval(interval);
@@ -728,7 +695,7 @@
 										});
 										$("#grid2_loadMoreButton").click();
 									}
-								}, 500);
+								}, 5000);
 							});
 							$("#grid2_loadMoreButton").click();
 						});
@@ -1076,7 +1043,8 @@
 			// bug 185524 - Changing the filter after sorting cause the AppendRowsOnDemand to stop functioning.
 			test("testSortingAndFilteringBasicRemoteLoadTriggerButton", function () {
 				var interval, timeout;
-				$("#grid2").igGridFiltering("filter", [{ fieldName: "Discontinued", expr: false, cond: "false" }]);
+				localFilteringExpression= [{ fieldName: "Discontinued", expr: false, cond: "false" }];
+				$("#grid2").igGridFiltering("filter",localFilteringExpression);
 				stop();
 				interval = setInterval(function () {
 					if ($("#grid2").data("igGridFiltering")._loadingIndicator._indicator.css("visibility") === "hidden") {
@@ -1354,12 +1322,12 @@
 					}
 				});
 				$('<table id="grid2"></table>').appendTo(document.body).igGrid({
-					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					dataSource: 'myUrl/products',
 					width: 600,
 					height: 500,
 					autoGenerateColumns: false,
-					responseDataKey: "d.results.Results",
-					responseTotalRecCountKey: "d.results.Count",
+					responseDataKey: "d.results",
+					responseTotalRecCountKey: "d.Count",
 					columns: [
 						{ headerText: "Product ID", key: "ID", dataType: "number" },
 						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
@@ -1420,12 +1388,12 @@
 			setup: function () {
 				stop();
 				$('<table id="grid4"></table>').appendTo(document.body).igGrid({
-					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					dataSource: 'myUrl/products',
 					width: 600,
 					height: 800,
 					autoGenerateColumns: false,
-					responseDataKey: "d.results.Results",
-					responseTotalRecCountKey: "d.results.Count",
+					responseDataKey: "d.results",
+					responseTotalRecCountKey: "d.Count",
 					columns: [
 						{ headerText: "Product ID", key: "ID", dataType: "number" },
 						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
@@ -1573,12 +1541,12 @@
 					}
 				});
 				$('<table id="grid2"></table>').appendTo(document.body).igGrid({
-					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					dataSource: 'myUrl/products',
 					width: 600,
 					height: 500,
 					autoGenerateColumns: false,
-					responseDataKey: "d.results.Results",
-					responseTotalRecCountKey: "d.results.Count",
+					responseDataKey: "d.results",
+					responseTotalRecCountKey: "d.Count",
 					columns: [
 						{ headerText: "Product ID", key: "ID", dataType: "number" },
 						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
@@ -1603,12 +1571,12 @@
 					}
 				});
 				$('<table id="grid3"></table>').appendTo(document.body).igGrid({
-					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					dataSource: 'myUrl/products',
 					width: 600,
 					height: 500,
 					autoGenerateColumns: false,
-					responseDataKey: "d.results.Results",
-					responseTotalRecCountKey: "d.results.Count",
+					responseDataKey: "d.results",
+					responseTotalRecCountKey: "d.Count",
 					columns: [
 						{ headerText: "Product ID", key: "ID", dataType: "number" },
 						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
@@ -1683,13 +1651,13 @@
 					}
 				});
 				$('<table id="grid2"></table>').appendTo(document.body).igGrid({
-					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					dataSource: 'myUrl/products',
 					width: 600,
 					height: 500,
 					autoGenerateColumns: false,
-					responseDataKey: "d.results.Results",
+					responseDataKey: "d.results",
 					// M.P.: Server doesn't return correct count
-					responseTotalRecCountKey: "d.results.Count",
+					responseTotalRecCountKey: "d.Count",
 					columns: [
 						{ headerText: "Product ID", key: "ID", dataType: "number" },
 						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
@@ -1706,7 +1674,7 @@
 							chunkSize: 5
 						},
 						{
-							name: "Filtering"
+							name: "Filtering"	
 						}
 					],
 					rendered: function () {
@@ -1715,13 +1683,13 @@
 					}
 				});
 				$('<table id="grid3"></table>').appendTo(document.body).igGrid({
-					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					dataSource: 'myUrl/products',
 					width: 600,
 					height: 500,
 					autoGenerateColumns: false,
-					responseDataKey: "d.results.Results",
+					responseDataKey: "d.results",
 					// M.P.: Server doesn't return correct count
-					responseTotalRecCountKey: "d.results.Count",
+					responseTotalRecCountKey: "d.Count",
 					columns: [
 						{ headerText: "Product ID", key: "ID", dataType: "number" },
 						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
@@ -1788,12 +1756,12 @@
 					}
 				});
 				$('<table id="grid2"></table>').appendTo(document.body).igGrid({
-					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					dataSource: 'myUrl/products',
 					width: 600,
 					height: 500,
 					autoGenerateColumns: false,
-					responseDataKey: "d.results.Results",
-					responseTotalRecCountKey: "d.results.Count",
+					responseDataKey: "d.results",
+					responseTotalRecCountKey: "d.Count",
 					columns: [
 						{ headerText: "Product ID", key: "ID", dataType: "number" },
 						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
@@ -1946,12 +1914,12 @@
 				//pause testing until grid is rendered
 				stop();
 				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
-					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					dataSource: 'myUrl/products',
 					width: 600,
 					height: 500,
 					autoGenerateColumns: false,
-					responseDataKey: "d.results.Results",
-					responseTotalRecCountKey: "d.results.Count",
+					responseDataKey: "d.results",
+					responseTotalRecCountKey: "d.Count",
 					columns: [
 						{ headerText: "Product ID", key: "ID", dataType: "number" },
 						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
@@ -2022,12 +1990,12 @@
 					}
 				});
 				$('<table id="grid2"></table>').appendTo(document.body).igGrid({
-					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					dataSource: 'myUrl/products',
 					width: 600,
 					height: 500,
 					autoGenerateColumns: false,
-					responseDataKey: "d.results.Results",
-					responseTotalRecCountKey: "d.results.Count",
+					responseDataKey: "d.results",
+					responseTotalRecCountKey: "d.Count",
 					columns: [
 						{ headerText: "Product ID", key: "ID", dataType: "number" },
 						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
@@ -2050,6 +2018,7 @@
 						{
 							name: "Filtering",
 							type: "remote"
+							
 						}
 					],
 					rendered: function () {
@@ -2102,12 +2071,12 @@
 				//pause testing until grid is rendered
 				stop();
 				$('<table id="grid3"></table>').appendTo(document.body).igGrid({
-					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					dataSource: 'myUrl/products',
 					width: 600,
 					height: 900,
 					autoGenerateColumns: false,
-					responseDataKey: "d.results.Results",
-					responseTotalRecCountKey: "d.results.Count",
+					responseDataKey: "d.results",
+					responseTotalRecCountKey: "d.Count",
 					columns: [
 						{ headerText: "Product ID", key: "ID", dataType: "number" },
 						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
@@ -2129,7 +2098,8 @@
 						},
 						{
 							name: "Filtering",
-							type: "local"
+							type: "local",
+							
 						}
 					],
 					rendered: function () {
@@ -2274,10 +2244,10 @@
 			$grid = table.igGrid({
 				//height: 500,
 				width: "700px",
-				dataSource: "http://www.igniteui.com/api/products?callback=?",
+				dataSource: 'myUrl/products',
 				autoGenerateColumns: false,
-				responseDataKey: "d.results.Results",
-				responseTotalRecCountKey: "d.results.Count",
+				responseDataKey: "d.results",
+				responseTotalRecCountKey: "d.Count",
 				columns: [
 					{ headerText: "Product ID", key: "ID", dataType: "number" },
 					{ headerText: "Product Name", key: "ProductName", dataType: "string" },
@@ -2297,7 +2267,7 @@
 				ok(true, "Grid initialized successfully without errors");
 				start();
 				$grid.igGrid("destroy").remove();
-			}, 300);
+			}, 3000);
 		});
 		
 	</script>
