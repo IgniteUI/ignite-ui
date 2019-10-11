@@ -28,7 +28,7 @@ namespace Infragistics.Web.Mvc.TagHelpers.Loader
             }
 
             this.ContextualizeViewContext();
-
+            this.HtmlHelper.ViewContext.HttpContext.Items["useLoader"] = true;
             var renderer = new LoaderRenderer(this.HtmlHelper, this);
 
             output.TagName = string.Empty;
