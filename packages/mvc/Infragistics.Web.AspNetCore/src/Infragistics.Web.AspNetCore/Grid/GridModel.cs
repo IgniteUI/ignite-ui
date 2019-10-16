@@ -133,7 +133,7 @@ namespace Infragistics.Web.Mvc
 			this.ColumnKeys = new List<string>();
 			this.Features = new List<GridFeature>();
 		}
-		public GridModel(IHtmlHelper helper)
+		public GridModel(IHtmlHelper helper) : base(helper)
 		{
 			// initialize default values (just the necessary ones)
 			this.AutoGenerateColumns = true; // if no columns collection is specified, tries to auto-generate anyway 
