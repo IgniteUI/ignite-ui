@@ -3006,12 +3006,6 @@
 				$captionButtonContainer = modalDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
 
 				$("<span></span>")
-					.bind("click.hiding", function (event) {
-						modalDialog[ self.options.dialogWidget ]("closeModalDialog", true);
-						event.preventDefault();
-						event.stopPropagation();
-						return false;
-					})
 					.addClass("ui-icon ui-icon-closethick")
 					.appendTo(
 						$("<a></a>")
@@ -3020,6 +3014,12 @@
 							.attr("href", "#")
 							.attr("role", "button")
 							.addClass("ui-dialog-titlebar-close ui-corner-all")
+							.bind("click.hiding", function (event) {
+								modalDialog[ self.options.dialogWidget ]("closeModalDialog", true);
+								event.preventDefault();
+								event.stopPropagation();
+								return false;
+							})
 					);
 			} else {
 				$captionButtonContainer = modalDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");

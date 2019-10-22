@@ -2553,12 +2553,6 @@
 				/* show close button */
 				$captionButtonContainer = modalDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
 				$("<span></span>")
-					.bind("click.hiding", function (event) {
-						modalDialog[ o.dialogWidget ]("closeModalDialog", true, event);
-						event.preventDefault();
-						event.stopPropagation();
-						return false;
-					})
 					.addClass("ui-icon ui-icon-closethick")
 					.appendTo(
 						$("<a></a>")
@@ -2569,6 +2563,12 @@
 								"role": "button",
 								"data-localeid": "columnChooserCloseButtonTooltip",
 								"data-localeattr": "title"
+							})
+							.bind("click.hiding", function (event) {
+								modalDialog[ o.dialogWidget ]("closeModalDialog", true, event);
+								event.preventDefault();
+								event.stopPropagation();
+								return false;
 							})
 							.addClass("ui-dialog-titlebar-close ui-corner-all")
 					);
