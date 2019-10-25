@@ -4223,6 +4223,34 @@ test(testId_46, function(){
 				}, 500);
 			});
 
+			//bug 266349
+			test("Test if fragment is added when around the advanced filter dialog's close button is clicked",function(){
+					$("#grid16").igGrid({
+						dataSource: [{ "ProductID": 1, "ProductName": "Chai", "CategoryName": "Beverages"}],
+						primaryKey: "ProductID",
+						width: "1000px",
+						renderCheckboxes: true,
+						autoGenerateColumns: false,
+						responseDataKey: "results",
+						columns: [   
+							{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "33%"},
+							{ headerText: "Product Name", key: "ProductName", dataType: "string", width: "33%" },
+							{ headerText: "Category", key: "CategoryName", dataType: "string", width: "34%"}
+						],
+						features: [
+							{
+								name: "Filtering",
+                        		type: "local",
+                        		mode: "advanced",
+                        		filterDialogContainment: "window"
+							}
+						]
+					});
+					var url=document.URL;
+					$("#grid_266349_dd_ProductID_button").click();
+					$("#grid16_container_dialog_caption_button_container").children()[0].click();
+					equal(url,document.URL,"There is no fragment identifier in the URL");
+			});
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>
@@ -4266,6 +4294,7 @@ test(testId_46, function(){
 		<table id="grid13"></table>
 		<table id="mappedGrid"></table>
 		<table id="grid15"></table>
+		<table id="grid16"></table>
 	</div>
 	<table id="grid14"></table>
 </body>
