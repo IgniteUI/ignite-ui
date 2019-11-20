@@ -24,14 +24,14 @@ var sfOptions = {
         isMobileDevice = false,
         dragging = false;
     function toggleMobileSubMenu(e) {
-        if ($(window).width() < settings.screenSize && !dragging) {
+        if (window.innerWidth < settings.screenSize && !dragging) {
             e.preventDefault();
             $(this).toggleClass('opened');
             $(this).siblings('ul').slideToggle('slow');
         }
     }
     function isMobile() {
-        return ($(window).width() <= settings.screenSize);
+        return (window.innerWidth <= settings.screenSize);
     }
     function run($menu) {
         if (isMobile() && !$($menu).hasClass('responsive') && !isMobileDevice) {
