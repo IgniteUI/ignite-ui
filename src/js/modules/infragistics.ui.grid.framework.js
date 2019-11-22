@@ -2941,7 +2941,7 @@
 		},
 		_analyzeColumnMovingObjects: function (colKey, targetKey, after, isToFix) {
 			var isMCH = this._isMultiColumnGrid, i, fCols,
-				cols = this.options.columns,
+				cols = this.options.columns, hiddenAndFixedColumns,
 				at = {
 					dIndex: -1,
 					dMCHIndex: -1,
@@ -2967,10 +2967,13 @@
 						target.dMCHIndex;
 				}
 			} else {
+				hiddenAndFixedColumns = cols.filter( col => {
+					return col.hidden && col.fixed;
+				}) || [];
 				fCols = this._fixedColumns || [];
 				if (isToFix) {
 					at.dIndex = fdLeft ?
-						fCols.length :
+						fCols.length + hiddenAndFixedColumns.length :
 						cols.length;
 					at.vIndex = this.getVisibleIndexByKey(cols[ at.dIndex ], true);
 					if (isMCH) {
