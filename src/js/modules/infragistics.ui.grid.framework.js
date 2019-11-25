@@ -2967,7 +2967,7 @@
 						target.dMCHIndex;
 				}
 			} else {
-				hiddenAndFixedColumns = cols.filter( col => {
+				hiddenAndFixedColumns = cols.filter( function (col) {
 					return col.hidden && col.fixed;
 				}) || [];
 				fCols = this._fixedColumns || [];
