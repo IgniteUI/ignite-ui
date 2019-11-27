@@ -578,6 +578,43 @@
 					}
 				}
 			});
+			test("Test if column is fixed in the correct position when a hidden column exists in the fixed column area", function () {
+				$('<table id="grid_267167"></table>').appendTo($("#gridContainer")).igGrid({
+					columns: [
+					{ headerText: "ID", key: "ID", dataType: "string", width: "200px" },
+					{ headerText: "City", key: "City", dataType: "string", width: "200px" },
+					{ headerText: "Address", key: "Address", dataType: "string", width: "200px" },
+					{ headerText: "Country", key: "Country", dataType: "string", width: "200px", columnCssClass: "right" },
+					],
+					autoGenerateColumns: false,
+					dataSource: namedData,
+					width: "100%",
+					height: "400px",
+					virtualization: true,
+					virtualizationMode: "continuous",
+					features: [
+					{
+						name: "Hiding",
+					},
+					{
+						name: "ColumnFixing",
+					}
+					]
+				});
+				$("#grid_267167").igGridColumnFixing("fixColumn","City");
+				$("#grid_267167").igGridColumnFixing("fixColumn","Address");
+				$("#grid_267167").igGridHiding("hideColumn","City",function () {
+				$("#grid_267167").igGridColumnFixing("fixColumn","ID");
+				$("#grid_267167").igGridHiding("showColumn","City",function () {
+						start();
+						var rows = $("#grid_267167_fixed > .ui-ig-record").children();
+						var cell = rows.children().eq(1);
+						var describedBy = cell.attr("aria-describedby");
+						equal(describedBy,"grid_267167_Address", "The second cell should be described by Address");
+					});
+				});
+				stop();
+			});
 		});
 	</script>
 </head>
