@@ -2344,7 +2344,6 @@ namespace Infragistics.Web.Mvc
 		private Func<object, object> getPropertyValue = null;
 		private Dictionary<string, Func<object, object>> getPropertyValueDictionary = new Dictionary<string, Func<object, object>>();
 		private string currentKey = null;
-		private IQueryCollection _queryString;
 
 		private UnaryExpression GetConversion(Type Type, Expression expression)
 		{
@@ -2751,16 +2750,9 @@ namespace Infragistics.Web.Mvc
 						if (add)
 						{
 							parent.ColumnLayouts.Add(model);
-							// check if the request has any features related to the current layout
-							IQueryCollection req;
-							if (this.HtmlHelper != null)
-							{
-								req = this.HtmlHelper.ViewContext.HttpContext.Request.Query;
-							}
-							else
-							{
-								req = _queryString;
-							}
+                            // check if the request has any features related to the current layout
+                            HttpContext context = this.HtmlHelper != null ? this.HtmlHelper.ViewContext.HttpContext : this._context;
+                            IQueryCollection req = context.Request.Query;
 							//HttpContext.Request.QueryString;
 							if (req["layout"].ToString() != null && req["layout"].ToString() == model.Key)
 							{
