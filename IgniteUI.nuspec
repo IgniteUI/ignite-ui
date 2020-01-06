@@ -7,9 +7,8 @@
         <authors>Infragistics</authors>
         <owners>Infragistics, Inc</owners>
         <projectUrl>http://igniteui.com/</projectUrl>
-        <iconUrl>http://www.infragistics.com/favicon.ico</iconUrl>
         <requireLicenseAcceptance>false</requireLicenseAcceptance>
-        <licenseUrl>http://www.infragistics.com/legal/license/ultimate/</licenseUrl>
+        <license type="file">License.txt</license>
         <description>
           Responsive Web Design on Any Browser, Any Platform, and Any Device
         </description>
@@ -30,5 +29,6 @@
 	  <file src="dist\$Config$\en\js\" target="content\Scripts\Infragistics\js" />
 	  <file src="dist\$Config$\en\css\" target="content\Content\Infragistics\css" />
       <file src="IgniteUI.targets" target="build" />
+      <file src="License.txt" target="" />
     </files>
 </package>

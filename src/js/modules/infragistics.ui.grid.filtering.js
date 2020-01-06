@@ -5699,17 +5699,18 @@
 		_closeFilterDialog: function (event) {
 			var dialog = this._getFilterDialog();
 			dialog[ this.options.dialogWidget ]("closeModalDialog", false, event);
-			event.preventDefault();
+            event.preventDefault();
+            event.stopPropagation();
 		},
 		/* V.K. 31 October 2017 Fixing bug #244549 */
 		_setFilteringConditions: function(filtExpr, dialog) {
 			var boolLogicDropDown = dialog.find("div." +
 								    this.css.filterDialogAddConditionDropDown + " input:first");
 			if ( filtExpr.length > 0 ) {
-				if (filtExpr[ 0 ].logic === "AND") {
-					boolLogicDropDown.val("ALL");
-				} else {
-					boolLogicDropDown.val("ANY");
+                if (filtExpr[ 0 ].logic === "AND") {
+                    boolLogicDropDown.val(this._getLocaleValue("filterDialogAllLabel"));
+                } else {
+                    boolLogicDropDown.val(this._getLocaleValue("filterDialogAnyLabel"));
 				}
 			}
 		},
@@ -5899,23 +5900,23 @@
 				buttonOKClick: $.proxy(this._filterDialogOkClicked, this),
 				tabIndex: this._getNextTabIndex()
 			});
-			captionsContainer = dialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
-			closeButton = $("<span></span>")
-							.appendTo($("<a></a>")
-							.appendTo(captionsContainer)
-							.attr({
-								"href": "#",
-								"role": "button",
-								"data-localeid": "filterDialogCloseLabel",
-								"data-localeattr": "title",
-								"title": this._getLocaleValue("filterDialogCloseLabel"),
-								"tabindex": this._getNextTabIndex()
-							})
-							.addClass("ui-dialog-titlebar-close ui-corner-all"))
-							.bind({
-					click: $.proxy(this._closeFilterDialog, this)
-							})
-							.addClass("ui-icon ui-icon-closethick");
+            captionsContainer = dialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
+            closeButton = $("<span></span>")
+                .appendTo($("<a></a>")
+                    .appendTo(captionsContainer)
+                    .attr({
+                        "href": "#",
+                        "role": "button",
+                        "data-localeid": "filterDialogCloseLabel",
+                        "data-localeattr": "title",
+                        "title": this._getLocaleValue("filterDialogCloseLabel"),
+                        "tabindex": this._getNextTabIndex()
+                    })
+                    .bind({
+                        click: $.proxy(this._closeFilterDialog, this)
+                    })
+                    .addClass("ui-dialog-titlebar-close ui-corner-all"))
+                    .addClass("ui-icon ui-icon-closethick");
 			noCancel = this._trigger(this.events.filterDialogContentsRendering, null,
 										{
 											dialogElement: dialog,
@@ -6207,7 +6208,8 @@
 				.find("#" + this.grid.container().attr("id") + "_dialog table tbody"),
 				cs = this.options.columnSettings, rows,
 				filterObj = {}, filterRow, colKeys, colTexts, i, noCancel = true, field, type, cnd,
-				 defaultValue, condition, col, conds, shouldDisable = false, input, owner = this,
+				 defaultValue, condition, col, conds, shouldDisable = false,
+				 input, matchingConditions, owner = this,
 				 editorWidth = this.options.filterDialogFilterDropDownDefaultWidth || 120;
 			noCancel = this._trigger(this.events.filterDialogFilterAdding, null,
 									{
@@ -6333,9 +6335,11 @@
 				this._renderAdvancedConditionsDropDown(cnd, conds, this._getIntialConditionForCol(cs, col.key));
 				/* M.H. 2 Apr 2013 Fix for bug #138403: The condition of the applied expression in the advanced dialog is not persisted after you open the dialog for the second time. */
 				if (condition !== undefined && cnd.length > 0) {
-					cnd.igTextEditor("value", conds.filter(function (c) {
+					matchingConditions = conds.filter(function (c) {
 						return c.condition === condition;
-					})[ 0 ].text);
+					});
+					cnd.igTextEditor("value", matchingConditions.length > 0 ?
+						matchingConditions[ 0 ].text : condition);
 				}
 				cnd.attr("disabled", shouldDisable);
 				/* attach a handler to the conditions list for value change */
@@ -6346,6 +6350,7 @@
 				input.attr("disabled", shouldDisable);
 				/* M.H. 4 Dec 2015 Fix for bug 210323: When applying a boolean filter "true" from dialog in igGrid filtering expression returns null */
 				if (cnd.length && !this.requiresFilteringExpression(condition)) {
+					this._dialogCurrentColumn = this._dialogCurrentColumn || col.key;
 					this._changeFilterCondition({ target: cnd[ 0 ],
 						initCond: this._getIntialConditionForCol(cs, col.key) });
 				}

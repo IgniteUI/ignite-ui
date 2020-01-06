@@ -26,7 +26,7 @@
 
     <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
+    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.datasource.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
     <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
@@ -36,6 +36,7 @@
     <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.notifier.js"></script>
     <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
     <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
     <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.summaries.js"></script>
     <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
     <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
@@ -77,6 +78,7 @@
         var testId_8 = "igGridMultiColumnHeaders test 8: Test expand, collapse and toggle methods as well as expanding, expanded, collapsing and collapsed events.";
         var testId_9 = "igGridMultiColumnHeaders test 9: Test canceling expanding and collapsing.";
         var testId_10 = "igGridMultiColumnHeaders test 10: Headers UI test on group expanding and collapsing.";
+        var testId_11 = "igGridMultiColumnHeaders test 11: Test if hidden columns are positioned correctly after moving a group of columns.";
 
         module("Bug Automation Tests", {
             setup: function () {
@@ -683,6 +685,57 @@
                         $("#grid10").igGrid("destroy");
                     }
                 }]
+            });
+        });
+
+        // bug #265476
+        asyncTest(testId_11, function () {
+            $("#grid10").igGrid({
+                dataSource: [],
+                dataSourceType: 'json',
+                autoGenerateColumns: false,
+                generateCompactJSONResponse: false,
+                columns: [
+                {
+                    headerText: 'QUESTION I',
+                    key: 'Group1',
+                    group: [{
+                        headerText: 'A',
+                        key: 'Q1',
+                    }, {
+                        headerText: 'B',
+                        key: 'Q4'
+                    }]
+                }, {
+                    headerText: 'QUESTION II',
+                    key: 'Group2',
+                    group: [{
+                        headerText: '1',
+                        key: 'Q2',
+                        hidden: true
+                    }, {
+                        headerText: '2',
+                        key: 'Q3'
+                    }]
+                }],
+                features: [{
+                    name: 'MultiColumnHeaders'
+                }, {
+                    name: 'Hiding'
+                }, {
+                    name: 'ColumnMoving'
+                }]
+            });
+
+            $("#grid10").igGridColumnMoving('moveColumn', 1, 0, true, false, function () {
+                $("#grid10").igGridHiding('showColumn', 'Q2', function () {
+                    equal($("#grid10_container thead tr[data-mch-level='0']").find('th').length, 4, "There are 3 headers from the first level");
+                    equal($("#grid10_container thead tr[data-mch-level='0']").find('th:first')[0].id, "grid10_Q2", "The hidden header is positioned correctly");
+                    equal($("#grid10_container thead tr[data-mch-level='0']").find('th:first').text(), "1", "The header text of the header is correct");
+                    start();
+
+                    $("#grid10").igGrid("destroy");
+                });
             });
         });
     </script>

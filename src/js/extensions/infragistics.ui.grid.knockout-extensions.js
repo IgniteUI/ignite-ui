@@ -122,7 +122,9 @@
 	};
 	ko.bindingHandlers.igCell = {
 		update: function (element, valueAccessor, allBindingsAccessor, viewModel) {
-			var cell = $(element), grid = cell.closest(".ui-iggrid-table");
+			var cell = $(element),
+			grid = cell.closest(".ui-iggrid-table-mrl").length !== 0 ?
+				cell.closest(".ui-iggrid-table-mrl") : cell.closest(".ui-iggrid-table");
 			if (grid.attr("id").endsWith("_fixed")) {
 				grid = grid.closest(".ui-iggrid").find("[data-bind]:first");
 			}
@@ -256,8 +258,11 @@
 					}
 				}
 				if (rec) {
-					cells = $(this)
-						.children("td[data-parent!=true][data-parent!=false][data-skip!=true]");
+					cells = $(this).closest(".ui-iggrid-table-mrl").length !== 0 ?
+						$(this).closest(".ui-iggrid-table-mrl")
+							.find("tbody>tr[data-id='" + trId + "']")
+							.children("td[data-parent!=true][data-parent!=false][data-skip!=true]") :
+						$(this).children("td[data-parent!=true][data-parent!=false][data-skip!=true]");
 					fcells = $(this)
 						.closest(".ui-iggrid")
 						.find(".ui-iggrid-fixedcontainer tbody>tr[data-id='" + trId + "']")
@@ -402,7 +407,7 @@
 		cellUpdated: function (cell, valueAccessor, viewModel) {
 			var grid = this.options.parent,
 				key, tmpldata, newFormattedVal, tr, rec, keyVal, col, editor, curCol,
-				origDs, origRec;
+				origDs, origRec, oldDataId;
 			key = valueAccessor.value.key;
 			/*first we'll update the grid's dataSource and obtain the record
 			get the closest row */
@@ -433,8 +438,12 @@
 				}
 				/* L.A. 08 February 2013 - 132519 - Knockout - repeated external update is causing js errors */
 				if (key === grid.options.primaryKey) {
+					oldDataId = tr.attr("data-id");
 					tr.attr("data-id", viewModel);
 					tr.data().id = viewModel;
+					if (grid._isMultiRowGrid()) {
+						tr.siblings("tr[data-id='" + oldDataId + "']").attr("data-id", viewModel);
+					}
 				}
 				rec[ key ] = viewModel;
 				if (origRec) {

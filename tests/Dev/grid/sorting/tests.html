@@ -1729,96 +1729,7 @@
 
 				$(grid).igGrid("destroy").remove();
 			});
-
-			//bug 243305
-			test("Test if feature chooser state for sorted column is correct after the column is sorted, unsorted, sorted again and then another column is sorted.", function () {
-				var grid = $("<table></table>").attr("id", "grid_234305").appendTo(document.body);
-				grid.igGrid({
-					autoGenerateColumns: false,
-					featureChooserIconDisplay: "none",
-					columns: [{
-
-						headerText: "Employee ID",
-						key: "EmployeeID",
-						dataType: "number",
-						width: "35px"
-
-					}, {
-
-						headerText: "Custom",
-						key: "Custom",
-						dataType: "bool",
-						headerText: "Custom",
-						width: "135px"
-
-					}, {
-
-						headerText: "Enum",
-						key: "Enum",
-						dataType: "string",
-						width: "135px"
-					}, {
-
-						headerText: "SomeDate",
-						key: "SomeDate",
-						dataType: "date",
-						format: "dd MMM yyyy",
-						width: "135px"
-
-					}, {
-
-						headerText: "Title",
-						key: "Title",
-						dataType: "bool",
-						width: "135px"
-					}],
-					dataSouce: [],
-					features: [{
-						name: 'Sorting'
-					},
-						{
-							name: "Filtering",
-							type: "local",
-							mode: "advanced",
-						},
-						{
-							name: 'Hiding'
-						}]
-				});
-				//sort via FC
-				var col1 = $("#grid_234305_Custom");
-				col1.click();
-				var col1FCSortAsc = $("#grid_234305_featurechooser_dd_li_Custom_SortingAscending");
-				col1FCSortAsc.mousedown();
-
-				//unsort via FC
-				col1.click();
-				col1FCSortAsc.mousedown();
-
-				//sort again
-				col1.click();
-				col1FCSortAsc.mousedown();
-
-				//sort another column via FC
-				var col2 = $("#grid_234305_Enum");
-				col2.click();
-				var col2CSortAsc = $("#grid_234305_featurechooser_dd_li_Enum_SortingAscending");
-				col2CSortAsc.mousedown();
-
-				//verify state
-				ok(col2CSortAsc.attr("data-fc-selected") === "true" && col2CSortAsc.hasClass("item-selected"), "Feature Chooser element for newly sorted column should be selected.");
-
-				//open FC for first column
-				col1.click();
-
-				//verify state
-				ok(col1FCSortAsc.attr("data-fc-selected") === "false" && !col1FCSortAsc.hasClass("item-selected"), "Feature Chooser element for previously sorted column should not be selected.");
-				setTimeout(function () {
-					//there is a timeout before the drop-down closes/opens so wait before destroying the grid.
-					grid.igGrid("destroy").remove();
-				}, 200);
-			});
-
+            
 			//242941
 			test("Test if multi-sort icon is rendered in FeatureChooser.", function () {
 				var grid = $("<table></table>").attr("id", "grid_242941").appendTo(document.body);
@@ -1996,6 +1907,59 @@
 				}, 300);
 			});
 
+			// Bug 264562 - When sorting is reset, filtering disappears as well
+			test("Test if filtering persists after sorting is reset", function() {
+				var data = [];
+				for(var i = 0; i < 50; i++) {
+					data.push({"id": i, "col1": "Test" + (i%3), "col2": "test" + (i%5)});
+				}
+				
+				var grid = $("<table></table>").attr("id", "grid-264562").appendTo($("#testbed"));
+				grid.igGrid({
+					autoGenerateColumns:false,
+					autoCommit:true,
+					height:"500px",
+					primaryKey:"id",
+					columns:[
+						{key:"id", headerText:"id", dataType:"number", width:"100px"},
+						{key:"col1", headerText:"col1", dataType:"string", width:"200px"},
+						{key:"col2", headerText:"col2", dataType:"string", width:"200px"}
+					],
+					dataSource: data,
+					features:[
+							{
+								name: "Filtering",
+								mode : "advanced"
+							},
+							{
+								name: "Sorting",
+								type: "local"
+							},
+							{
+								name: "Selection",
+								mode: 'row',
+								multipleSelection: true
+							}
+					]
+				});
+				grid.igGridFiltering("filter", ([{fieldName: 'col1', expr: '0', cond: 'contains'}]));
+				grid.igGridSorting("sortColumn", 0, "descending");
+				grid.igGridSorting("clearSorting");
+
+				var otherText = 0;
+
+				grid.data("igGrid").dataSource.dataView().forEach(x => {  
+					if (x.col1 !== "Test0") {
+						otherText += 1;
+					}
+				})
+
+				ok(otherText === 0, "Count of text items that have different value from 'test0' should be 0.");
+
+				grid.igGrid("destroy").remove();
+
+			});
+			
 			function CheckSorting(columnKey, isAsc) {
 				var classToCheck = ((isAsc || (isAsc === 'asc') || (isAsc === 'ascending')) ? "ui-icon-arrowthick-1-n" : "ui-icon-arrowthick-1-s");
 				ok($('#grid1_' + columnKey + '_multiplesorting_modalDialog_sortedcolumns_buttonascdesc span:eq(0)').hasClass(classToCheck), "Check column with key " + columnKey + " is properly sorted");

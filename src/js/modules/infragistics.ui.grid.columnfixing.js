@@ -1060,11 +1060,12 @@
 			return area;
 		},
 		_analyzeFixingObjects: function (colObj, target) {
-			var grid = this.grid, tObj,
+			var grid = this.grid, tObj, j,
 				movedCol  = { start: -1, length: colObj.children.length },
 				targetCol = { start: -1, length: 1 },
 				vIndFrom, // visible index FROM - including data-skip(non-data) columns
-				vIndTo;// visible index TO - including data-skip(non-data) columns;
+                vIndTo;// visible index TO - including data-skip(non-data) columns;
+
 			vIndFrom = this.grid.getVisibleIndexByKey(colObj.children[ 0 ].key, true);
 			if ($.type(target) === "string") { // it is passed key
 				tObj = grid._analyzeColumnByKey(target);
@@ -1072,8 +1073,15 @@
 			if (_aNull(target)) {
 				vIndTo = -1;
 			} else {
-				targetCol.length = tObj.children.length;
-				vIndTo = grid.getVisibleIndexByKey(tObj.children[ 0 ].key, true);
+                targetCol.length = tObj.children.length;
+
+                //find the first visible index TO
+                for (j = 0; j < tObj.children.length; ++j) {
+                    if (!(tObj.children[ j ].hidden)) {
+                        vIndTo = grid.getVisibleIndexByKey(tObj.children[ j ].key, true);
+                        break;
+                    }
+                }
 			}
 			movedCol.start = vIndFrom;
 			targetCol.start = vIndTo;
@@ -1775,7 +1783,9 @@
 					!this.element.data("fixingApplied")) {
 					this._renderMainFixedContainer();
 				}
-				grid._hasFixedDataSkippedColumns = true;
+                grid._hasFixedDataSkippedColumns = true;
+                grid._hasFixedColumns = !!grid._fixedColumns.length ||
+                    grid.hasFixedDataSkippedColumns();
 				this._performDomColumnMoveByIndexes({ start: 0, length: len, width: w, nonData: true },
 													{ start: -1, length: 0 },
 													false,
@@ -2842,7 +2852,7 @@
 				/*fW = parseFloat(grid._virtualcontainer().children('colgroup').children('col[data-fixed-col]').css('width')); */
 				if (grid._gridHasWidthInPercent()) {
 					grid._updateGridContentWidth();
-					grid._updateVirtualHorizontalScrollbar();
+                    grid._updateVirtualHorizontalScrollbar();
 				} else {
 					grid._getHScrollContainerInner()
 						.css("width", grid.element.width());
@@ -3266,6 +3276,7 @@
 				this.unfixNonDataColumns();
 			}
 			this.grid._hasFixedDataSkippedColumns = false;
+			this.grid._hasFixedColumns = false;
 			this.element.data("fixingApplied", false);
 			/* M.H. 27 Feb 2013 Fix for bug #134339: The destroy method of columnFixing does not work. */
 			this.grid.headersTable()

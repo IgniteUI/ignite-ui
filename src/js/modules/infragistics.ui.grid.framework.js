@@ -2941,7 +2941,7 @@
 		},
 		_analyzeColumnMovingObjects: function (colKey, targetKey, after, isToFix) {
 			var isMCH = this._isMultiColumnGrid, i, fCols,
-				cols = this.options.columns,
+				cols = this.options.columns, hiddenAndFixedColumns,
 				at = {
 					dIndex: -1,
 					dMCHIndex: -1,
@@ -2967,10 +2967,13 @@
 						target.dMCHIndex;
 				}
 			} else {
+				hiddenAndFixedColumns = cols.filter( function (col) {
+					return col.hidden && col.fixed;
+				}) || [];
 				fCols = this._fixedColumns || [];
 				if (isToFix) {
 					at.dIndex = fdLeft ?
-						fCols.length :
+						fCols.length + hiddenAndFixedColumns.length :
 						cols.length;
 					at.vIndex = this.getVisibleIndexByKey(cols[ at.dIndex ], true);
 					if (isMCH) {
@@ -6673,7 +6676,7 @@
 					constructive recursion logic.
 					To avoid possible sync issues we are going to build the array on each run (as opposed to using a cached version)
 					A cached version would need to get updated everytime this method is called anyway.	*/
-				nColArray = this._buildColumnLayoutArray(cCols, movingParams.columnFixed);
+					nColArray = this._buildColumnLayoutArray(cCols, movingParams.columnFixed);
 			} else {
 				// if the column and target are in different grids we'll return the
 				// moving params so that the caller can handle the situation
@@ -7922,8 +7925,7 @@
 			}
 			/* take the special columns widths into account */
 			/* M.H. 6 Jun 2016 Fix for bug 220191: When rowselectors are enabled and grid width is greater than sum of column widths and autofitLastColumn is true horizontal scrollbar is shown */
-			gridWidth += this.hasFixedColumns() && this.fixingDirection() === "left" ? 0 :
-												this._calculateSpecialColumnsWidth();
+			gridWidth += this._calculateSpecialColumnsWidth();
 			/* L.A. 05 June 2012. Fixing bug #113545 When grid's width is bigger than the sum of column widths
 			and fixedHeaders=false the hidding icon of the last column is not visible. */
 			/* M.H. 27 Oct 2014 Fix for bug #183041: After showing a hidden
@@ -8432,7 +8434,9 @@
 						$hscrlbar = this._getHScrollContainerInner();
 					}
 					/* M.H. 3 Jun 2016 Fix for bug 220182: Resizing is not working properly when fixing direction is right and grid width is set in %(rowVirtualization should be enabled) */
-					w = v && !$.ig.util.isIE ? this.element.width() || w : w;
+
+                    w = v && !$.ig.util.isIE && !this.hasFixedColumns() ?
+                        this.element.width() || w : w;
 					$hscrlbar.css("width", w);
 				}
 				this._updateHScrollbarVisibility();
@@ -8728,7 +8732,8 @@
 				parents = this._getParentsMultiHeader(key),
 				parent, colspan, $th, currentOrder, order,
 				headerCellsLength = this._headerCells.length,
-				headersTable = this.headersTable().find("thead > tr"), isHidden;
+				headersTable = this.headersTable().find("thead > tr"), isHidden,
+				targetIndex, indexInParent, after, visibleChildren;
 			if (currentCell === null || currentCell === undefined) {
 				return;
 			}
@@ -8763,6 +8768,11 @@
 					if (!isHidden) {
 						$th.attr("colspan", ++colspan);
 						parent.colspan = colspan;
+						visibleChildren = parent.children.filter(this._columnVisible);
+						indexInParent = visibleChildren.indexOf(this.columnByKey(key));
+						targetIndex = indexInParent === 0 ? 1 : indexInParent - 1;
+						after = indexInParent > targetIndex;
+						this._moveThs({ from: headersTable }, key, visibleChildren[ targetIndex ].key, after);
 					} else {
 						$th.removeAttr("ishidden");
 						$th.css("display", "");
@@ -10397,6 +10407,7 @@
 			for (i = start; i <= end; i++) {
 				d += rrFunc.apply(this, [ ds[ i ], i, isFixed ]);
 			}
+			tbody.empty();
 			if (!this._canreplaceinner) {
 				tbody.unbind();
 				ph = document.createElement("div");

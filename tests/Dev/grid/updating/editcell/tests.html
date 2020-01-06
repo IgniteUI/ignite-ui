@@ -1326,6 +1326,50 @@
 				$(grid).igGrid('destroy').remove();
 			});
 
+			// Bug 265389:Uncaught TypeError is thrown when checkbox editor ends editing with Enter key
+			test("Test checkbox editor end editing with Enter key", 1, function () {
+				var table = $('<table id="grid_265389"></table>').appendTo(document.body);
+				table.igGrid({
+					primaryKey: "ProductID",
+					width: '200px',
+					renderCheckboxes: true,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "100"},
+						{ headerText: "Is Present", key: "isPresent", dataType: "bool", width: "100"}
+					],
+					autoGenerateColumns: false,
+					dataSource: [
+						{ "ProductID": 1, "isPresent" : true,"isPresent2" : false, "ProductName": "Chai", "CategoryName": "Beverages", "InStock": 39 },
+                    	{ "ProductID": 2, "isPresent" : true,"isPresent2" : false, "ProductName": "Chang", "CategoryName": "Beverages", "InStock": 17 },
+                    	{ "ProductID": 3, "isPresent" : true,"isPresent2" : false, "ProductName": "Aniseed Syrup", "CategoryName": "Condiments", "InStock": 13 },
+                    	{ "ProductID": 4, "isPresent" : true,"isPresent2" : false, "ProductName": "Chef Anton\u0027s Cajun Seasoning", "CategoryName": "Condiments", "InStock": 53 },
+                    	{ "ProductID": 5, "isPresent" : true,"isPresent2" : false, "ProductName": "Chef Anton\u0027s Gumbo Mix", "CategoryName": "Condiments", "InStock": 0 },,
+					],
+					autoCommit: true,
+					features: [
+						{
+							name: "Updating",
+                            editMode: "cell"
+						}
+					]
+				});
+
+				table.igGridUpdating("startEdit", 1, "isPresent");
+
+				var editor = table.igGridUpdating("editorForKey", "isPresent");
+				var keyDown = jQuery.Event("keydown");
+				keyDown.keyCode = 13;
+				try {
+					editor.trigger(keyDown);
+				} catch (e) {
+					ok(false, 'Error was thrown:' + e.message);
+				}
+
+				editor = table.igGridUpdating("editorForKey", "isPresent");
+				equal(editor.closest('tr').attr('data-id'), 2, "Next row should enter edit mode.");
+				table.igGrid('destroy').remove();
+			});
+
 			function clickOn(element) {
 				var event = document.createEvent('MouseEvents');
 
