@@ -4928,7 +4928,7 @@
 							this._selectDropDownItem({ currentTarget: $li }, null);
 						}
 					}
-				}
+                }
 			}
 			this._updateFilterSelectionUI(expressions);
 			for (i = 0; i < exprLen; i++) {
@@ -7245,10 +7245,10 @@
 			/* update tooltip */
 			/* M.H. 23 Mar 2015 Fix for bug 190769: Filter condition icon tooltip is misleading */
 			button = this.grid._rootContainer().find("#" + this.grid.id() + "_dd_" + colKey + "_button");
-			button.attr("title",
+			/*button.attr("title",
 				this._getLocaleValue("tooltipTemplate")
-					.replace("${condition}", this._getLocaleValue("noFilterLabel")));
-			if ($target.attr("data-cond") === "") {
+					.replace("${condition}", this._getLocaleValue("noFilterLabel")));*/
+            if ($target.attr("data-cond") === "" || $target.attr("data-cond") === undefined) {
 				button.attr("title",
 					this._getLocaleValue("tooltipTemplate")
 						.replace("${condition}", this._getLocaleValue("noFilterLabel")));
