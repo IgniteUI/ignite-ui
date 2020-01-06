@@ -935,6 +935,40 @@
 				cell2 = grid.igGrid("cellById", 100, "name");
 				equal(cell2.text(), "CustomName", "Value should be updated.");
 				equal(cell.text(), "222", "Value should be updated.");
+
+			});
+			
+			//Bug #267599
+			test("Test KO integration with MRL grid", function () {
+				var errorCount = 0, cell, cell2;
+				resetGrid({
+					primaryKey: "ID",
+					//dataSource: "model.data",
+					columns: [
+						{ headerText: "ID", key: "ID", dataType: "number", rowIndex: 0, columnIndex: 0, colSpan: 2 },
+						{ headerText: "Name", key: "Name", dataType: "string", rowIndex: 1, columnIndex: 0  },
+						{ headerText: "Age", key: "Age", dataType: "number", rowIndex: 1, columnIndex: 1 },
+						{ headerText: "Title", key: "Title", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 2 }
+					],
+					features: [{ name: "Updating"}]
+				});
+
+				//update a row
+				try {
+					grid.igGridUpdating("updateRow", 1, { ID: 100, Name: "CustomName", Age: 222, Title: "Title" });
+				} catch (e) {
+					errorCount++;
+				}
+
+				equal(errorCount, 0, "There should be no errors on the page.");
+				cell = grid.igGrid("cellById", 100, "Age");
+				cell2 = grid.igGrid("cellById", 100, "Name");
+				equal(cell2.text(), "CustomName", "Value should be updated.");
+				equal(cell.text(), "222", "Value should be updated.");
+
+				model.data()[0].Age(23);
+				cell = grid.igGrid("cellById", 100, "Age");
+				equal(cell.text(), "23", "Value should be updated.");
 			})
 		});
 
