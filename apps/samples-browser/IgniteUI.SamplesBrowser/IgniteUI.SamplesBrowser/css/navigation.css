@@ -354,7 +354,7 @@ NAVIGATION
 .navigation[data-nav-theme="indigo-studio"] a:focus,
 [data-nav-theme="indigo-studio"] .globalnav__breadcrumb a:hover,
 [data-nav-theme="indigo-studio"] .globalnav__breadcrumb a:focus {
-  color: #7186fd;
+  color: #06c69c;
 }
 .navigation[data-nav-theme="indigo-studio"] .navigation__cta {
   background: #00AE88;
@@ -377,7 +377,7 @@ NAVIGATION
 .navigation[data-nav-theme="indigo-studio"] .navigation__cta.navigation__cta--secondary:hover,
 .navigation[data-nav-theme="indigo-studio"] .navigation__cta.navigation__cta--secondary:focus {
   background: #fff;
-  color: #3f51b5;
+  color: #06c69c;
   border-color: #fff;
 }
 
@@ -1108,7 +1108,7 @@ NAVIGATION
     -webkit-transform: translateX(0);
     -ms-transform: translateX(0);
     transform: translateX(0);
-  }
+  }	
 
   [data-mega-menu="true"] .navigation--navbar .menu-full-width.sfHover ul {
     display: -webkit-box !important;
@@ -1232,6 +1232,32 @@ NAVIGATION
     -ms-transform: none;
     transform: none;
   }
+}
+	
+/* Ipad Air 2 touch issue fix - disabling the main link */
+@media only screen 
+    and (min-device-width: 768px) 
+    and (max-device-width: 1024px) 
+    and (-webkit-min-device-pixel-ratio: 2) 
+    and (orientation: landscape)
+    and (hover: none) {
+		.menu-full-width:before {
+			content: "";
+			display: block;
+			position: absolute;
+			background: transparent;
+			z-index: 1;
+			width: 130px;
+			height: 45px;
+			-webkit-transition: height 0.01s  ease 0.3s, z-index 0.01s ease 0.3s;
+			transition: height 0.01s  ease 0.3s, z-index 0.01s ease 0.3s;
+		}
+		
+		.menu-full-width.sfHover:before {
+			height: 0;
+			z-index: 0;
+		}
+		
 }
 
 @media only screen and (max-width: 960px){
