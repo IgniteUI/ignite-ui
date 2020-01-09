@@ -228,6 +228,7 @@ namespace IgniteUI.SamplesBrowser.BuildHelper
                     string samplesBrowserWebSite = this.GetAppSetting("SamplesBrowserWebSite");
                     UriBuilder _samplesBrowserServerURLBuilder = new UriBuilder(samplesBrowserWebSite);
                     _samplesBrowserServerURLBuilder.Port = -1;
+                    _samplesBrowserServerURLBuilder.Scheme = "https";
 
                     this._samplesBrowserServerURL = _samplesBrowserServerURLBuilder.ToString();
                 }
