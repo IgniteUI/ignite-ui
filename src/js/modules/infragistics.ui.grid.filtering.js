@@ -4259,7 +4259,11 @@
 				}
 			}
 		},
-		_getEditorVal: function (editorProvider) {
+        _getEditorVal: function (editorProvider) {
+            /* checks if the editor is empty */
+            if (Object.keys(editorProvider).length === 0) {
+                return null;
+            }
 			var editor = editorProvider.getEditor();
 			if (editor._focused && editor.widgetName !== "igDatePicker") {
 				var newValue = editor._editorInput.val();
