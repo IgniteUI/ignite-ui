@@ -1,6 +1,6 @@
 Legal Information
 Software License Agreement � Ultimate
-Software License Agreement - For products in the Infragistics Ultimate toolset, including ASP.NET, Windows Forms, WPF, Silverlight, jQuery (Ignite UI for jQuery for jQuery), Angular (Ignite UI for jQuery for Angular), React (Ignite UI for jQuery for React), Web Components (Ignite UI for jQuery for Web Components), Blazor (Ignite UI for jQuery for Blazor), Reporting, Windows Phone, LightSwitch, UWP, Xamarin, iOS (NucliOS) and Android. This Software License Agreement DOES NOT cover the SharePoint, SharePlus, ReportPlus, Indigo Studio, Icons or Automated Testing products.
+Software License Agreement - For products in the Infragistics Ultimate toolset, including ASP.NET, Windows Forms, WPF, Silverlight, jQuery (Ignite UI for jQuery), Angular (Ignite UI for Angular), React (Ignite UI for React), Web Components (Ignite UI for Web Components), Blazor (Ignite UI for Blazor), Reporting, Windows Phone, LightSwitch, UWP, Xamarin, iOS (NucliOS) and Android. This Software License Agreement DOES NOT cover the SharePoint, SharePlus, ReportPlus, Indigo Studio, Icons or Automated Testing products.
 
 (March 2019)
 
