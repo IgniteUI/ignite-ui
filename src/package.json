@@ -1,11 +1,11 @@
 {
   "name": "ignite-ui-full",
   "version": "0.0.0",
-  "description": "Ignite UI by Infragistics",
+  "description": "Ignite UI for jQuery by Infragistics",
   "homepage": "http://www.igniteui.com/",
   "keywords": [
     "igniteui",
-    "ignite ui",
+    "Ignite UI for jQuery",
     "infragistics",
     "jquery controls",
     "jquery widgets"

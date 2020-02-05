@@ -124,43 +124,43 @@
 		// bug: 160587
 		test(testId_1, function () {
 			// update row on the current page
-			$("#grid1").igGridUpdating("updateRow", 4, { "Name": "Ignite UI" });
+			$("#grid1").igGridUpdating("updateRow", 4, { "Name": "Ignite UI for jQuery" });
 
-			equal($("#grid1 > tbody > tr[data-id='4'] > td:eq(1)").text(), "Ignite UI");
-			equal($("#grid1").igGrid("dataSourceObject")[3]["Name"], "Ignite UI");
+			equal($("#grid1 > tbody > tr[data-id='4'] > td:eq(1)").text(), "Ignite UI for jQuery");
+			equal($("#grid1").igGrid("dataSourceObject")[3]["Name"], "Ignite UI for jQuery");
 			equal($("#grid1").igGrid("pendingTransactions").length, 0);
 			equal($("#grid1").igGrid("allTransactions").length, 1);
-			equal($("#grid1").igGrid("allTransactions")[0].row["Name"], "Ignite UI");
+			equal($("#grid1").igGrid("allTransactions")[0].row["Name"], "Ignite UI for jQuery");
 
 			// update invisible row on different page
-			$("#grid1").igGridUpdating("updateRow", 323, { "Name": "Ignite UI" });
+			$("#grid1").igGridUpdating("updateRow", 323, { "Name": "Ignite UI for jQuery" });
 			$("#grid1").igGridPaging("pageIndex", 1);
-			equal($("#grid1 > tbody > tr[data-id='323'] > td:eq(1)").text(), "Ignite UI");
-			equal($("#grid1").igGrid("dataSourceObject")[11]["Name"], "Ignite UI");
+			equal($("#grid1 > tbody > tr[data-id='323'] > td:eq(1)").text(), "Ignite UI for jQuery");
+			equal($("#grid1").igGrid("dataSourceObject")[11]["Name"], "Ignite UI for jQuery");
 			equal($("#grid1").igGrid("pendingTransactions").length, 0);
 			equal($("#grid1").igGrid("allTransactions").length, 2);
-			equal($("#grid1").igGrid("allTransactions")[1].row["Name"], "Ignite UI");
+			equal($("#grid1").igGrid("allTransactions")[1].row["Name"], "Ignite UI for jQuery");
 		});
 		test(testId_2, function () {
 			// update row on the current page
-			$("#grid2").igGridUpdating("updateRow", 4, { "Name": "Ignite UI" });
+			$("#grid2").igGridUpdating("updateRow", 4, { "Name": "Ignite UI for jQuery" });
 
-			equal($("#grid2 > tbody > tr[data-id='4'] > td:eq(1)").text(), "Ignite UI");
+			equal($("#grid2 > tbody > tr[data-id='4'] > td:eq(1)").text(), "Ignite UI for jQuery");
 			// This code fails randomly
 			//equal($("#grid2").igGrid("dataSourceObject")[3]["Name"], "Headset Ball Bearings");
 			equal($("#grid2").igGrid("pendingTransactions").length, 1);
 			equal($("#grid2").igGrid("allTransactions").length, 1);
-			equal($("#grid2").igGrid("allTransactions")[0].row["Name"], "Ignite UI");
+			equal($("#grid2").igGrid("allTransactions")[0].row["Name"], "Ignite UI for jQuery");
 
 			// update invisible row on different page
-			$("#grid2").igGridUpdating("updateRow", 323, { "Name": "Ignite UI" });
+			$("#grid2").igGridUpdating("updateRow", 323, { "Name": "Ignite UI for jQuery" });
 			$("#grid2").igGrid("commit");
 			$("#grid2").igGridPaging("pageIndex", 1);
-			equal($("#grid2 > tbody > tr[data-id='323'] > td:eq(1)").text(), "Ignite UI");
-			equal($("#grid2").igGrid("dataSourceObject")[11]["Name"], "Ignite UI");
+			equal($("#grid2 > tbody > tr[data-id='323'] > td:eq(1)").text(), "Ignite UI for jQuery");
+			equal($("#grid2").igGrid("dataSourceObject")[11]["Name"], "Ignite UI for jQuery");
 			equal($("#grid2").igGrid("pendingTransactions").length, 0);
 			equal($("#grid2").igGrid("allTransactions").length, 2);
-			equal($("#grid2").igGrid("allTransactions")[1].row["Name"], "Ignite UI");
+			equal($("#grid2").igGrid("allTransactions")[1].row["Name"], "Ignite UI for jQuery");
 		});
 		//task 203287 QUnit automation for aria-readonly attribute
 		test(testId_3, function () {

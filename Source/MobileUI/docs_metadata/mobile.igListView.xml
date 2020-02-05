@@ -87,7 +87,7 @@
         <p>igListView コントロールは、標準 jQuery 初期化とともにマークアップ ベース初期化と構成を使用する jQuery Mobile アプローチを順守します。igListView コントロールの HTML data-* 属性の詳細については、igListView データ属性リファレンスを参照してください。</p>
 <p>以下のコードは、igListView コントロールの初期化方法を示します。</p>
 この API を使用した作業方法の詳細については<a href="http://jp.igniteui.com/help/iglistview-overview" target="_blank">ここ</a>をクリックしてください。igListView コントロールに必要なスクリプトおよびテーマの参照方法については、 
-        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>を参照してください。
+        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI for jQuery での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI for jQuery のスタイルとテーマの設定</a>を参照してください。
         ]]></description>
       <screenshot src="images/igListView.jpg" />
       <codeSamples><![CDATA[ 

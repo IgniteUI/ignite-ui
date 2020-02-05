@@ -1,5 +1,5 @@
 ﻿Software 使用許諾 - Infragistics Ultimate
-ソフトウェア・ライセンス契約 - このソフトウェア・ライセンス契約は、Infragistics Ultimate ツールセット内の製品が対象となっており、これには、ASP.NET、Windows Forms、WPF、Silverlight、jQuery (Ignite UI)、Ignite UI for Angular、Reporting、Windows Phone、LightSwitch, UWP, Xamarin, iOS (NucliOS)および Android が含まれます。なお、SharePoint、SharePlus、ReportPlus、Indigo Studio、Icons および自動テスト製品は、このソフトウェア使用許諾契約の対象ではありません。
+ソフトウェア・ライセンス契約 - このソフトウェア・ライセンス契約は、Infragistics Ultimate ツールセット内の製品が対象となっており、これには、ASP.NET、Windows Forms、WPF、Silverlight、jQuery (Ignite UI for jQuery)、Ignite UI for jQuery for Angular、Reporting、Windows Phone、LightSwitch, UWP, Xamarin, iOS (NucliOS)および Android が含まれます。なお、SharePoint、SharePlus、ReportPlus、Indigo Studio、Icons および自動テスト製品は、このソフトウェア使用許諾契約の対象ではありません。
 
 第1条　所有権の帰属／ライセンスの許諾
 A.　このコンピュータ・ソフトウェア並びに付属する媒体及び資料に関する権利、権限及び利益は、この契約の当事者間においては、すべて、インフラジスティックスが所有するものとします。これには、機械読み取り可能な形式で提供されるか、またはインフラジスティックスのウェブサイト上からオンラインで提供される標準的なトレーニングマニュアル、ユーザーマニュアル、又は参考マニュアルなどの関連文書を含みます（これらを併せて「本ソフトウェア」といいます）。また、本ソフトウェア内に含まれ又はそこに具現化されているあらゆる特許権、著作権、人格権、商標権、営業秘密、その他、いずれかの法域において認められるあらゆる形態の知的財産権（以下「知的財産権」といいます）は、それらの登録出願申請及び登録されたものを含め、すべて、インフラジスティックスが所有するものとします。本ソフトウェアは、インフラジスティックスからお客様に使用許諾されるものであり、販売されるものではありません。お客様に対し黙示的な使用許諾がなされることはなく、本ライセンス契約でお客様に明示的に許諾されている権利を除くすべての権利は、インフラジスティックスに留保されるものとします。インフラジスティックスによりまたはインフラジスティックスを代理してなされ、本ソフトウェアの一部としてお客様に提供されるすべての訂正、バグ修正、改善、更新、追加、または新しいリリース版（以下、併せて「アップデート」といいます。）及びそれらに関連するあらゆる知的財産権は、すべて、インフラジスティックスが所有するものとし、当該アップデートは、本ソフトウェアの一部として、本契約に基づきお客様に許諾されるライセンスの対象となるものとします。
@@ -47,7 +47,7 @@ C. 第5条に定められているその他の要件に加えて、お客様は�
 第6条　米国輸出規制
 インフラジスティックス、そのライセンシー及びリセラーは、米国法により、その製品を所定の国に輸出し、または所定の国の顧客若しくはリセラーにサポートを行うことが禁止されています。輸出規制に関する具体的な質問については、商務省産業安全保障局の Web サイト (http://www.bis.doc.gov) を参照してください。
 本ソフトウェアおよびそれに含まれている情報や技術は、以下のいずれかの国や人に向けて、ダウンロードしまたはその他の方法で輸出若しくは再輸出することはできません：(i) キューバ、イラク、リビア、北朝鮮、イラン、シリア、及び米国が商品の通商を禁止しているその他の国（並びにその国民及び居住者）、及び (ii) 米国財務省の特定国籍業者リスト、または米国商務省の輸出禁止対象表に記載されている者。お客様は、本ソフトウェアをダウンロードまたは使用することにより、上記に同意したとみなされ、また、お客様は、それらの国に所在しないこと、それらの国の支配下にないこと、及びそれらの国の又はそれらのリストに記載された国の国籍を持つ者ではなくまたその住民ではないことを、表明し保証します。
-Infragistics Ultimate、Infragistics Professional、Infragistics for Windows Forms, Infragistics for WPF、Infragistics for ASP.NET及びバージョン14.1以上のIgnite UIは、米国輸出規制740.17(b)(1)における輸出規制分類番号（ECCN）5D992.c、許可分類MMKT（マスマーケット）、及び輸出登録番号（ERN）R112092に分類されると当社は判断しております。これらの製品は、「2.3.4ECMA（欧州電子計算機工業会）376ドキュメント暗号化」に規定された.NET Framework Cryptography APIsを用いてマイクロソフト・エクセルファイルを暗号化しています。この方法は、[MS-OFFIRYPTO]（オフィスドキュメント暗号化構造）として知られており、https://msdn.microsoft.com/en-us/library/vs/alm/cc313071(v=office.12).aspxに掲載されています。インフラジスティックスのその他の製品は、EAR（米国輸出規制）99という輸出規制分類番号（ECCN）が付与されています。
+Infragistics Ultimate、Infragistics Professional、Infragistics for Windows Forms, Infragistics for WPF、Infragistics for ASP.NET及びバージョン14.1以上のIgnite UI for jQueryは、米国輸出規制740.17(b)(1)における輸出規制分類番号（ECCN）5D992.c、許可分類MMKT（マスマーケット）、及び輸出登録番号（ERN）R112092に分類されると当社は判断しております。これらの製品は、「2.3.4ECMA（欧州電子計算機工業会）376ドキュメント暗号化」に規定された.NET Framework Cryptography APIsを用いてマイクロソフト・エクセルファイルを暗号化しています。この方法は、[MS-OFFIRYPTO]（オフィスドキュメント暗号化構造）として知られており、https://msdn.microsoft.com/en-us/library/vs/alm/cc313071(v=office.12).aspxに掲載されています。インフラジスティックスのその他の製品は、EAR（米国輸出規制）99という輸出規制分類番号（ECCN）が付与されています。
 
 第７条　オン・ストリート・マップの使用
 すべてのオン・ストリート・マップ（OSM）データについては、Creative Commons Attribution 2.0 ライセンス（以下「CC-BY-SA 2.0 ライセンス」といいます）の条件に基づきそれに服することを条件として、その使用が許諾されます。これは、http://creativecommons.org/licenses/by/2.0/ に掲載されています。お客様は、あらかじめ、CC-BY-SA 2.0 ライセンスをよく読み理解してから、お客様のアプリケーションに関連して OSM データを使用してください。
@@ -92,5 +92,5 @@ C. 注: 当社の知る得る限りにおいて、Microsoft®は、第三者企�
 第15条　その他
 本ライセンス契約は、全面的にニュージャージー州内で締結され履行される契約と同じものとして、ニュージャージー州法に準拠し、同法に従って解釈されるものとします。本ライセンス契約は、本契約の主題に関するお客様とインフラジスティックスの間の完全な合意であり、口頭か書面によるかを問わず、本ライセンス契約の主題に関する両当事者間の他のすべての合意に優先するものです。インフラジスティックスのウェブサイト上に掲載されたサービスの条件その他の情報と、本契約との間に相違があるときは、本契約の定めが優先するものとします。お客様は、本ライセンス契約に基づくお客様の権利を、いかなる第三者にも譲渡することはできません。本ライセンス契約のいずれかの定めが、法の原則または公の秩序に基づき無効、違法、または執行不能となった場合であっても、本ライセンス契約のその他の規定は、すべて有効に維持されるものとします。
 出願中特許。以下の製品は １つ又は複数の出願中の特許によって保護されています：
-Infragistics® Ultimate、Infragistics® Professional、AppStylist® for ASP.NET、AppStylist® for Windows Forms、NucliOS、Ignite UI、Indigo Studio、Quince Pro、ReportPlusおよびSharePlus。
+Infragistics® Ultimate、Infragistics® Professional、AppStylist® for ASP.NET、AppStylist® for Windows Forms、NucliOS、Ignite UI for jQuery、Indigo Studio、Quince Pro、ReportPlusおよびSharePlus。
 本ソフトウェアは米国著作権法および国際条約の規定により保護されています。すべての権利は、全世界で保護されています。

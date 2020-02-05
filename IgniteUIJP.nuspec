@@ -12,10 +12,10 @@
         <description>
           応答の速い Web アプリケーションをあらゆるデバイスで
         </description>
-        <summary>最高の HTML5 アプリケーションは、優れたデータ ビジュアライゼーションと高パフォーマンスを必要とします。 Ignite UI $TitleConfig$ はあらゆるブラウザー、プラットフォーム、デバイス間で統一した UI、パフォーマンスを実現します。最小限のコードで高機能なアプリケーションの作成が可能なため、開発工数の大幅な削減が可能となります。</summary>
+        <summary>最高の HTML5 アプリケーションは、優れたデータ ビジュアライゼーションと高パフォーマンスを必要とします。 Ignite UI for jQuery $TitleConfig$ はあらゆるブラウザー、プラットフォーム、デバイス間で統一した UI、パフォーマンスを実現します。最小限のコードで高機能なアプリケーションの作成が可能なため、開発工数の大幅な削減が可能となります。</summary>
         <releaseNotes>http://jp.infragistics.com/community/blogs/engineering/archive/tags/Release+Notes/jQuery/17.2/default.aspx</releaseNotes>
         <references></references>
-        <tags>Infragistics IgniteUI Ignite UI asp.net mvc controls components html 5 javascript jquery web applications mobile hybrid NetAdvantage jQuery client-side JavaScript HTML5 grid GroupBy rich HTML editor charts</tags>
+        <tags>Infragistics IgniteUI Ignite UI for jQuery asp.net mvc controls components html 5 javascript jquery web applications mobile hybrid NetAdvantage jQuery client-side JavaScript HTML5 grid GroupBy rich HTML editor charts</tags>
         <copyright>Copyright Infragistics 2017</copyright>
         <dependencies>
           <group targetFramework=".NETFramework4.0">

@@ -12,10 +12,10 @@
         <description>
           Responsive Web Design on Any Browser, Any Platform, and Any Device
         </description>
-        <summary>The best HTML5 applications call for stellar Data Visualization and rocket-fast performance, and nobody else gives you the tools to deliver across every browser, platform and device better than Ignite UI $TitleConfig$(formerly NetAdvantage for jQuery). Prepare to launch modern UIs that deliver the flair for HTML5 without sacrificing resources, time, or money. With Ignite UI, your apps will boldly go where no app has gone before.</summary>
+        <summary>The best HTML5 applications call for stellar Data Visualization and rocket-fast performance, and nobody else gives you the tools to deliver across every browser, platform and device better than Ignite UI for jQuery $TitleConfig$(formerly NetAdvantage for jQuery). Prepare to launch modern UIs that deliver the flair for HTML5 without sacrificing resources, time, or money. With Ignite UI for jQuery, your apps will boldly go where no app has gone before.</summary>
         <releaseNotes>http://www.infragistics.com/community/blogs/engineering/archive/tags/Release+Notes/jQuery/17.2/default.aspx</releaseNotes>
         <references></references>
-        <tags>Infragistics IgniteUI Ignite UI asp.net mvc controls components html 5 javascript jquery web applications mobile hybrid NetAdvantage jQuery client-side JavaScript HTML5 grid GroupBy rich HTML editor charts</tags>
+        <tags>Infragistics IgniteUI Ignite UI for jQuery asp.net mvc controls components html 5 javascript jquery web applications mobile hybrid NetAdvantage jQuery client-side JavaScript HTML5 grid GroupBy rich HTML editor charts</tags>
         <copyright>Copyright Infragistics 2017</copyright>
         <dependencies>
           <group targetFramework=".NETFramework4.0">

@@ -1,5 +1,5 @@
 # Overview  
-Ignite UI Full version accepts contributions, as long as they follow the guidelines explained below. When contributing you would have to follow these steps:
+Ignite UI for jQuery Full version accepts contributions, as long as they follow the guidelines explained below. When contributing you would have to follow these steps:
 
 1. Fork the repository
 2. Perform the changes in your fork
@@ -13,7 +13,7 @@ In order to perform all the necessary checks before pulling your changes in, you
     grunt verify
 
 # Workflow
-When working on an issue for the Ignite UI repository, you need to be aware of and to follow a correct status workflow. Since there's no labels like we have on GitHub, please follow these guidelines.
+When working on an issue for the Ignite UI for jQuery repository, you need to be aware of and to follow a correct status workflow. Since there's no labels like we have on GitHub, please follow these guidelines.
 
 ## Development - applicable to pull requests
 1. Set the review status of the PR to `Wait for author`
