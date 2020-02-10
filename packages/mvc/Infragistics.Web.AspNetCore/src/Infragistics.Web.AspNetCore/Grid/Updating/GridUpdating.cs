@@ -56,8 +56,8 @@ namespace Infragistics.Web.Mvc
 		/// </summary>
 		public GridEditMode? EditMode
 		{
-			get { return (GridEditMode?)Enum.Parse(typeof(GridEditMode?), this.GetString("editMode"), true); }
-			set { this.SetString("editMode", value == null ? null : value.ToString().ToLower()); }
+            get { return GetString("editMode") == null ? null : (GridEditMode?)Enum.Parse(typeof(GridEditMode), GetString("editMode"), true); }
+            set { this.SetString("editMode", value == null ? null : value.ToString().ToLower()); }
 		}
 
 		/// <summary>
