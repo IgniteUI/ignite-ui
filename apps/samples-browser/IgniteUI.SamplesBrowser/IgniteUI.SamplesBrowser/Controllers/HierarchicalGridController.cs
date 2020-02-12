@@ -132,7 +132,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
             gridModel.Columns.Add(new GridColumn() { HeaderText = "$$(Northwind_Category_ProductsCount)", Key = "ProductCount", DataType = "number", Width = "15%" });
         
             gridModel.DataSourceUrl = this.Url.Action("GetCategoriesData");
-            gridModel.DataSource = RepositoryFactory.GetCategoryRepository(IncludeChildren.Products).Get().AsQueryable();
+            gridModel.DataSource = RepositoryFactory.GetCategoryRepository().Get().AsQueryable();
 
             GridColumnLayoutModel productsModel = GetProductsLayout();
             productsModel.AutoFormat = GridAutoFormat.DateAndNumber;

@@ -1,15 +1,11 @@
 ﻿using AutoMapper;
 using IgniteUI.SamplesBrowser.Application.Data;
-using IgniteUI.SamplesBrowser.Application.Model;
 using IgniteUI.SamplesBrowser.Models.Northwind;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters;
 using System.Web;
 
 namespace IgniteUI.SamplesBrowser.Models.Repositories
@@ -28,73 +24,76 @@ namespace IgniteUI.SamplesBrowser.Models.Repositories
 			if (session != null)
 				products = session as IEnumerable<Product>;
 			else
-				products = Mapper.Map<IEnumerable<ProductEntity>, IEnumerable<Product>>(
+			{
+				var mapper = GetRepositoryMapping().MapProducts().CreateMapper();
+				products = mapper.Map<IEnumerable<ProductEntity>, IEnumerable<Product>>(
 					new NorthwindContext().Products.AsEnumerable());
+			}
 
 			return new ItemRepository<Product>(products, sessionKey);
 		}
 
-		public static ItemRepository<Employee> GetEmployeeRepository(IncludeChildren includeChildren = new IncludeChildren())
+		public static ItemRepository<Employee> GetEmployeeRepository()
 		{
-			GetRepositoryMapping().MapEmployees(includeChildren);
+			var mapper = GetRepositoryMapping().MapEmployees().CreateMapper();
 
 			IEnumerable<Employee> employees;
-			string sessionKey = GetSessionKey(typeof(Employee), includeChildren);
+			string sessionKey = GetSessionKey(typeof(Employee));
 			var session = HttpContext.Current.Session[sessionKey];
 
 			if (session != null)
 				employees = session as IEnumerable<Employee>;
 			else
-				employees = Mapper.Map<IEnumerable<EmployeeEntity>, IEnumerable<Employee>>(
+				employees = mapper.Map<IEnumerable<EmployeeEntity>, IEnumerable<Employee>>(
 					new NorthwindContext().Employees.AsEnumerable());
 
 			return new ItemRepository<Employee>(employees, sessionKey);
 		}
 
-		public static ItemRepository<Customer> GetCustomerRepository(IncludeChildren includeChildren = new IncludeChildren())
+		public static ItemRepository<Customer> GetCustomerRepository()
 		{
-			GetRepositoryMapping().MapCustomers(includeChildren);
+			var mapper = GetRepositoryMapping().MapCustomers().CreateMapper();
 
 			IEnumerable<Customer> customers;
-			string sessionKey = GetSessionKey(typeof(Customer), includeChildren);
+			string sessionKey = GetSessionKey(typeof(Customer));
 			var session = HttpContext.Current.Session[sessionKey];
 
 			if (session != null)
 				customers = session as IEnumerable<Customer>;
 			else
-				customers = Mapper.Map<IEnumerable<CustomerEntity>, IEnumerable<Customer>>(
+				customers = mapper.Map<IEnumerable<CustomerEntity>, IEnumerable<Customer>>(
 					new NorthwindContext().Customers.AsEnumerable());
 
 			return new ItemRepository<Customer>(customers, sessionKey);
 		}
-		public static ItemRepository<Category> GetCategoryRepository(int count, IncludeChildren includeChildren = new IncludeChildren())
+		public static ItemRepository<Category> GetCategoryRepository(int count)
 		{
-			GetRepositoryMapping().MapCategories(includeChildren);
+			var mapper = GetRepositoryMapping().MapCategories().CreateMapper();
 
 			IEnumerable<Category> categories;
-			string sessionKey = GetSessionKey(typeof(Category), includeChildren);
+			string sessionKey = GetSessionKey(typeof(Category));
 			var session = HttpContext.Current.Session[sessionKey];
 
 			if (session != null)
 				categories = session as IEnumerable<Category>;
 			else
-				categories = Mapper.Map<IEnumerable<CategoryEntity>, IEnumerable<Category>>(
+				categories = mapper.Map<IEnumerable<CategoryEntity>, IEnumerable<Category>>(
 				new NorthwindContext().Categories.Take(count).AsEnumerable());
 
 			return new ItemRepository<Category>(categories, sessionKey);
 		}
-		public static ItemRepository<Category> GetCategoryRepository(IncludeChildren includeChildren = new IncludeChildren())
+		public static ItemRepository<Category> GetCategoryRepository()
 		{
-			GetRepositoryMapping().MapCategories(includeChildren);
+			var mapper = GetRepositoryMapping().MapCategories().CreateMapper();
 
 			IEnumerable<Category> categories;
-			string sessionKey = GetSessionKey(typeof(Category), includeChildren);
+			string sessionKey = GetSessionKey(typeof(Category));
 			var session = HttpContext.Current.Session[sessionKey];
 
 			if (session != null)
 				categories = session as IEnumerable<Category>;
 			else
-				categories = Mapper.Map<IEnumerable<CategoryEntity>, IEnumerable<Category>>(
+				categories = mapper.Map<IEnumerable<CategoryEntity>, IEnumerable<Category>>(
 				new NorthwindContext().Categories.AsEnumerable());
 
 			return new ItemRepository<Category>(categories, sessionKey);
@@ -102,7 +101,7 @@ namespace IgniteUI.SamplesBrowser.Models.Repositories
 
 		public static ItemRepository<Invoice> GetInvoiceRepository()
 		{
-			GetRepositoryMapping().MapInvoices();
+			var mapper = GetRepositoryMapping().MapInvoices().CreateMapper();
 
 			IEnumerable<Invoice> invoices;
 			string sessionKey = GetSessionKey(typeof(Invoice));
@@ -111,7 +110,7 @@ namespace IgniteUI.SamplesBrowser.Models.Repositories
 			if (session != null)
 				invoices = session as IEnumerable<Invoice>;
 			else
-				invoices = Mapper.Map<IEnumerable<InvoiceEntity>, IEnumerable<Invoice>>(
+				invoices = mapper.Map<IEnumerable<InvoiceEntity>, IEnumerable<Invoice>>(
 				   new NorthwindContext().Invoices.AsEnumerable());
 
 			return new ItemRepository<Invoice>(invoices, sessionKey);
@@ -119,7 +118,7 @@ namespace IgniteUI.SamplesBrowser.Models.Repositories
 
 		public static ItemRepository<Order> GetOrderRepository()
 		{
-			GetRepositoryMapping().MapOrders();
+			var mapper = GetRepositoryMapping().MapOrders().CreateMapper();
 			var session = HttpContext.Current.Session;
 			string sessionKey = session.SessionID + "orders";
 			IEnumerable<Order> orders;
@@ -131,7 +130,7 @@ namespace IgniteUI.SamplesBrowser.Models.Repositories
 			}
 			else
 			{
-				orders = Mapper.Map<IEnumerable<OrderEntity>, IEnumerable<Order>>(
+				orders = mapper.Map<IEnumerable<OrderEntity>, IEnumerable<Order>>(
 					new NorthwindContext().Orders.AsEnumerable());
 				session.Add(sessionKey, orders);
 			}
@@ -170,7 +169,7 @@ namespace IgniteUI.SamplesBrowser.Models.Repositories
 				   new JsonSerializerSettings
 					{
 						TypeNameHandling = TypeNameHandling.Objects,
-						TypeNameAssemblyFormat = FormatterAssemblyStyle.Full
+						TypeNameAssemblyFormatHandling = TypeNameAssemblyFormatHandling.Full
 					});
 			}
 			return employees;

@@ -433,14 +433,8 @@ namespace IgniteUI.SamplesBrowser.Controllers
 					{
 						order.OrderDate = t.row.OrderDate;
 					}
-					if (t.row.TotalPrice != null)
-					{
-						order.TotalPrice = t.row.TotalPrice;
-					}
-					if (t.row.TotalItems != null)
-					{
-						order.TotalItems = t.row.TotalItems;
-					}
+					order.TotalPrice = t.row.TotalPrice;
+					order.TotalItems = t.row.TotalItems;
 					if (t.row.CustomerID != null)
 					{
 						order.CustomerID = t.row.CustomerID;

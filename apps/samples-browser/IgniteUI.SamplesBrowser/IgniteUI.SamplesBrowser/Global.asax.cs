@@ -1,10 +1,7 @@
-﻿using IgniteUI.SamplesBrowser.Application.Data;
-using IgniteUI.SamplesBrowser.Application.Model;
+﻿using IgniteUI.SamplesBrowser.Application.Model;
 using SolrNet;
 using System;
-using System.Collections.Generic;
 using System.Configuration;
-using System.Linq;
 using System.Net;
 using System.Web;
 using System.Web.Http;
@@ -23,7 +20,6 @@ namespace IgniteUI.SamplesBrowser
 
         protected void Application_Start()
         {
-			RouteTable.Routes.MapHubs();
             GlobalConfiguration.Configuration.Formatters.Insert(0,
                 new IgniteUI.SamplesBrowser.Application.Model.JsonpFormatter());
             AreaRegistration.RegisterAllAreas();

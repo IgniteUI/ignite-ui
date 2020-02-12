@@ -88,7 +88,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 		}
 
 		[ActionName("customers")]
-		[Queryable(AllowedArithmeticOperators = AllowedArithmeticOperators.None)]
+		[EnableQuery(AllowedArithmeticOperators = AllowedArithmeticOperators.None)]
 		public IQueryable<Customer> GetCustomers()
 		{
 			var customers = RepositoryFactory.GetCustomerRepository().Get();
@@ -99,7 +99,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 		[CustomQueryable(AllowedArithmeticOperators = AllowedArithmeticOperators.None, AllowedQueryOptions = AllowedQueryOptions.All, AllowedFunctions = AllowedFunctions.All)]
 		public IQueryable<IgniteUI.SamplesBrowser.Models.Northwind.Category> GetCategories()
 		{
-			var data = RepositoryFactory.GetCategoryRepository(IncludeChildren.Products);
+			var data = RepositoryFactory.GetCategoryRepository();
 			return data.Get().OrderBy(category => category.CategoryName).AsQueryable();
 		}
 
@@ -112,10 +112,10 @@ namespace IgniteUI.SamplesBrowser.Controllers
 		}
 
 		[ActionName("customers-with-orders")]
-		[Queryable(AllowedArithmeticOperators = AllowedArithmeticOperators.None)]
+		[EnableQuery(AllowedArithmeticOperators = AllowedArithmeticOperators.None)]
 		public IQueryable<Customer> GetCustomersAndOrders()
 		{
-			var customers = RepositoryFactory.GetCustomerRepository(IncludeChildren.Orders).Get();
+			var customers = RepositoryFactory.GetCustomerRepository().Get();
 			return customers.AsQueryable();
 		}
 

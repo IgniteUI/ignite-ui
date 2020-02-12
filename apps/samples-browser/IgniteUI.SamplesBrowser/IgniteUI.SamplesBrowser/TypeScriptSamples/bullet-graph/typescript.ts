@@ -70,8 +70,8 @@ $(function () {
         valueOuterExtent: 0.8,
         targetValue: 400,
         showToolTip: true,
-        formatLabel: function (evt, ui) {
-            (<HTMLOptGroupElement>ui).label += "K";
+        formatLabel: function (evt, ui: HTMLOptGroupElement) {
+            ui.label += "K";
         }
     });
 
@@ -105,8 +105,8 @@ $(function () {
         targetValueBrush: "#B3E0F7",
         targetValueOutline: "#B3E0F7",
         showToolTip: true,
-        formatLabel: function (evt, ui) {
-            (<HTMLOptGroupElement>ui).label = (<HTMLOptGroupElement>ui).value + "%";
+        formatLabel: function (evt, ui: HTMLOptGroupElement) {
+            ui.label = ui.textContent || ui.innerText + "%";
         }
     });
 });

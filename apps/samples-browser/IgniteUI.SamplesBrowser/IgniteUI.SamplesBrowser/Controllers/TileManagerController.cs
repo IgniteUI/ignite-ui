@@ -10,7 +10,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
         [ActionName("aspnet-mvc-helper")]
         public ActionResult BasicMvcHelper()
         {
-            IEnumerable<Category> categories = RepositoryFactory.GetCategoryRepository(IncludeChildren.Products).Get();
+            IEnumerable<Category> categories = RepositoryFactory.GetCategoryRepository().Get();
             return View("aspnet-mvc-helper", categories);
         }     
     }

@@ -161,9 +161,9 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			//string showcase = this.ShowcaseLocalInstall().Replace(rootHref, "href=\"./").Replace(rootSrc, "src=\"./");
 			//string showcaseFileName = Path.Combine(outDir, "application-samples.html");
 			//parser.ChangeNavLinks(showcase, showcaseFileName);
-			string appRoot = new Uri(System.Configuration.ConfigurationSettings.AppSettings["AppSampleUrlRoot"]).AbsolutePath;
+			string appRoot = new Uri(System.Configuration.ConfigurationManager.AppSettings["AppSampleUrlRoot"]).AbsolutePath;
 
-			string path = System.Configuration.ConfigurationSettings.AppSettings["NavigationAssetsPath"];
+			string path = System.Configuration.ConfigurationManager.AppSettings["NavigationAssetsPath"];
 			string gettingStarted = this.GettingStartedLocalInstall("getting-started")
 				.Replace("href=\"~/", rootHref).Replace(rootHref, "href=\"./")
 				.Replace(rootSrc, "src=\"./")
@@ -273,8 +273,8 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			string samplePage = sampleData["samplePage"];
 			if (!string.IsNullOrEmpty(samplePage))
 			{
-				string path = System.Configuration.ConfigurationSettings.AppSettings["NavigationAssetsPath"];
-				string appRoot = new Uri(System.Configuration.ConfigurationSettings.AppSettings["AppSampleUrlRoot"]).AbsolutePath;
+				string path = System.Configuration.ConfigurationManager.AppSettings["NavigationAssetsPath"];
+				string appRoot = new Uri(System.Configuration.ConfigurationManager.AppSettings["AppSampleUrlRoot"]).AbsolutePath;
 				samplePage = samplePage.Replace("href=\"~/", rootHref).Replace(rootHref, "href=\"./../")
 					.Replace(rootSrc, "src=\"./../")
 					.Replace(path, "/Resources")

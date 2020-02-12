@@ -1,8 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Web;
 using Infragistics.Web.Mvc;
 using IgniteUI.SamplesBrowser.Controllers;
 
@@ -13,11 +10,11 @@ namespace IgniteUI.SamplesBrowser
         public static void RegisterHandlers()
         {
             UploadProgressManager upm = UploadProgressManager.Instance;
-            upm.AddFinishingUploadEventHandler("serverID1", UploadConfig.DeleteFile);
-            upm.AddFinishingUploadEventHandler("serverID2", UploadConfig.DeleteFile);
+            upm.AddFinishingUploadEventHandler("serverID1", DeleteFile);
+            upm.AddFinishingUploadEventHandler("serverID2", DeleteFile);
             upm.AddStartingUploadEventHandler("serverID3", FileUploadController.HandlerUploadStarting);
             upm.AddFinishingUploadEventHandler("serverID3", FileUploadController.HandlerUploadFinishing);
-            upm.AddFinishingUploadEventHandler("serverID4", UploadConfig.CopyFile);
+            upm.AddFinishingUploadEventHandler("serverID4", CopyFile);
         }
 
         internal static void DeleteFile(object sender, UploadFinishingEventArgs e)
