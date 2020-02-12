@@ -2,13 +2,13 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Polyline</Title>
-    <Description></Description>
     <ShortDescription>This sample demonstrates the Polyline Series available in the chart control.</ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>ポリライン</Title>
-    <Description></Description>
     <ShortDescription>このサンプルでは、チャート コントロールのポリライン シリーズを紹介します。</ShortDescription>
+    <Description></Description>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>

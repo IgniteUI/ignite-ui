@@ -3,27 +3,27 @@
 <head>
     <title>Category Chart Tooltips</title>
 
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
     <!-- Ignite UI Required Combined CSS Files -->
     <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
     <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
 
-    <!--CSS file specific for chart styling -->
+    <!-- CSS file specific for chart styling -->
     <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
 
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+    
     <style type="text/css">
         .chart {
             position: relative;
             float: left;
         }
     </style>
-
-    <script src="../../js/modernizr.min.js"></script>
-    <script src="../../js/jquery.min.js"></script>
-    <script src="../../js/jquery-ui.min.js"></script>
-
-    <!-- Ignite UI Required Combined JavaScript Files -->
-    <script src="../../igniteui/js/infragistics.core.js"></script>
-    <script src="../../igniteui/js/infragistics.dv.js"></script>
 </head>
 <body>
     <script id="tooltipTemplate" type="text/x-jquery-tmpl">
@@ -38,19 +38,19 @@
 
     <script type="text/javascript">
         var data = [
-                 { "CountryName": "India", "Pop2025": 1396 },
-                 { "CountryName": "China", "Pop2025": 1394 },
-                 { "CountryName": "United States", "Pop2025": 351 },
-                 { "CountryName": "Indonesia", "Pop2025": 277 },
-                 { "CountryName": "Brazil", "Pop2025": 218 }
+                 { "Country": "India", "Pop2025": 1416 },
+                 { "Country": "China", "Pop2025": 1394 },
+                 { "Country": "United States", "Pop2025": 351 },
+                 { "Country": "Indonesia", "Pop2025": 277 },
+                 { "Country": "Brazil", "Pop2025": 218 }
         ];
 
         $(function () {
             $("#chart").igCategoryChart({
                 title: "$$(CategoryChartTooltips_PopulationPerCountry)",
                 subtitle: "$$(CategoryChartTooltips_PopulationProjection)",
-                xAxisTitle: "$$(AxisIntervals_XAxisTitle)",
-                yAxisTitle: "$$(AxisIntervals_YAxisTitle)",
+                xAxisTitle: "$$(DataInfo_Country)",
+                yAxisTitle: "$$(DataInfo_PopulationInMln)",
                 dataSource: data,
                 chartType: "column",
                 tooltipTemplate: "tooltipTemplate"

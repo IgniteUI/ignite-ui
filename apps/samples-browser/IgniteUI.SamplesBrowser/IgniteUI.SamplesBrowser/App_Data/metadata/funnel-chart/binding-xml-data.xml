@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Binding XML Data</Title>
+    <Description>This sample shows how to bind an igFunnelChart to data available in XML structure. For that purpose the XML data is passed to an igDataSource which provides the data to the funnel chart.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Binding to Data" TopicName="igfunnelchart-binding-to-data" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>XML のバインド</Title>
+    <Description>このサンプルは igFunnelChart を XML 構造のデータにバインドする方法を紹介します。そのために、XML データはデータをファンネル チャートに提供する igDataSource に渡されます。</Description>
+    <HelpTopics>
+      <HelpTopic Title="データ バインド" TopicName="igfunnelchart-binding-to-data" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Data Binding,XML</Tags>
+  <ApiLinks>
+    <ApiLink Text="valueMemberPath" LinkUrl="ui.igfunnelchart#options:valueMemberPath" />
+    <ApiLink Text="outerLabelMemberPath" LinkUrl="ui.igfunnelchart#options:outerLabelMemberPath" />
+    <ApiLink Text="innerLabelMemberPath" LinkUrl="ui.igfunnelchart#options:innerLabelMemberPath" />
+  </ApiLinks>
+</Sample>

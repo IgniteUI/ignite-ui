@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>JSON Binding</Title>
+    <ShortDescription>This is a basic example of the pie chart bound to JSON data.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igpiechart-overview" />
+      <HelpTopic Title="Adding Pie Chart" TopicName="igpiechart-adding" />
+      <HelpTopic Title="Data Binding" TopicName="igpiechart-databinding" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>JSON のバインド</Title>
+    <ShortDescription>このサンプルは、JSON データにバインドされた円チャートを表示します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igpiechart-overview" />
+      <HelpTopic Title="円チャートの追加" TopicName="igpiechart-adding" />
+      <HelpTopic Title="データ バインディング" TopicName="igpiechart-databinding" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Data Binding,JSON</Tags>
+  <ApiLinks>
+    <ApiLink Text="dataSource" LinkUrl="ui.igPieChart#options:dataSource" />
+    <ApiLink Text="valueMemberPath" LinkUrl="ui.igPieChart#options:valueMemberPath" />
+    <ApiLink Text="labelMemberPath" LinkUrl="ui.igPieChart#options:labelMemberPath" />
+  </ApiLinks>
+</Sample>
+

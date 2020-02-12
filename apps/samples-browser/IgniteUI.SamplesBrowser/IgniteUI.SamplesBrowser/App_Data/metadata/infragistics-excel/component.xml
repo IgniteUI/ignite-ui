@@ -2,8 +2,7 @@
 <Component>
   <LocalizedContent Language="en">
     <Name>ASP.NET MVC Excel Library</Name>
-    <Description>Import and export Microsoft® Excel® workbooks in high-fidelity with the compiled assembly that reads and writes in the widely-interoperable XLS/XLSX/ExcelML file formats. With absolutely no Excel dependency, your jQuery application can run completely independent of Excel, and Excel does not have to be installed alongside your application.</Description>
-<ShortDescription>Import and export Microsoft® Excel® workbooks in high-fidelity with the compiled assembly that reads and writes in the widely-interoperable XLS/XLSX/ExcelML file formats. With absolutely no Excel dependency, your jQuery application can run completely independent of Excel, and Excel does not have to be installed alongside your application.</ShortDescription>    
+    <Description>Import and export Microsoft® Excel® workbooks in high-fidelity with the compiled assembly that reads and writes in the widely-interoperable XLS/XLSX/ExcelML file formats. With absolutely no Excel dependency, your jQuery application can run completely independent of Excel, and Excel does not have to be installed alongside your application.</Description>    
     <PageKeywords></PageKeywords>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="Order_ID" Value="Order ID" />
@@ -25,7 +24,6 @@
   <LocalizedContent Language="ja">
     <Name>ASP.NET MVC Excel ライブラリ</Name>
     <Description>Microsoft® Excel® ワークブックをインポートまたはエクスポートします。XLS/XLSX/ExcelML ファイル形式をサポートします。Excel 依存がないため、jQuery アプリケーションをスタンドアロンで実行でき、Excel をローカルにインストールする必要はありません。</Description>
-<ShortDescription>Microsoft® Excel® ワークブックをインポートまたはエクスポートします。XLS/XLSX/ExcelML ファイル形式をサポートします。Excel 依存がないため、jQuery アプリケーションをスタンドアロンで実行でき、Excel をローカルにインストールする必要はありません。</ShortDescription>
     <PageKeywords></PageKeywords>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="Order_ID" Value="注文 ID" />
@@ -49,4 +47,7 @@
   <HelpPageName>win-infragistics-excel-engine</HelpPageName>
   <IconImage></IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
+  <TOC>
+    <Sample>create-excel-worksheet</Sample>
+  </TOC>
 </Component>

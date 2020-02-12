@@ -696,6 +696,13 @@ img[id*='scSampleQRZone_Image']
     position:relative
 }
 
+.hamburgerMenu .navSampleGroupTitle {
+    cursor: pointer;
+    font-size: 13px;
+    padding-left: 30px;
+    font-weight: 500;
+}
+
 .igsb-expanded .nav-icon
 {
 	float               : right;

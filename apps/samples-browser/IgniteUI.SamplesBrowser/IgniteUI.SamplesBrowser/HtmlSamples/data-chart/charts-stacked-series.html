@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Charts - Stacked Series</title>
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <!--CSS file specific for chart styling -->
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body> 
+    <script type="text/javascript" src="../../data-files/world-energy-production.js"></script>
+
+    <script>
+
+        $(function () {
+              
+            function CreateChart(seriesType, chartTitle) {
+
+                var xAxis = {};
+                var yAxis = {};
+                if (seriesType.contains("Bar"))
+                {
+                    // stack bar series require numeric xAxis and category yAxis
+                    xAxis = { name: "xAxis", type: "numericX", title: "$$(Data_EnergyUnits)" };
+                    yAxis = { name: "yAxis", type: "categoryY", label: "Year", gap: 0.5, };
+                }
+                else
+                {
+                    // other stack series require category xAxis and numeric yAxis
+                    xAxis = { name: "xAxis", type: "categoryX", label: "Year", gap: 0.5,  };
+                    yAxis = { name: "yAxis", type: "numericY", title: "$$(Data_EnergyUnits)" };
+                }
+
+                var selector = "#" + seriesType;
+                $(selector).igDataChart({
+                    dataSource: lastFiveYears,
+                    height: "250px",
+                    width: "250px",
+                    title: chartTitle,
+                    horizontalZoomable: true,
+                    verticalZoomable: true,
+                    windowResponse: "immediate",
+                    axes: [ xAxis, yAxis ],
+                    series: [
+                        CreateStackedSeries(seriesType), 
+                    ], 
+                });
+            };
+
+            function CreateStackedSeries(seriesType) {
+                var series = {
+                    name: seriesType + "Series",
+                    type: seriesType,
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    outline: "transparent",
+                    series: [
+                        CreateStackedFragment("Canada"),
+                        CreateStackedFragment("Russia"),
+                        CreateStackedFragment("China"),
+                        CreateStackedFragment("UnitedStates"),
+                        CreateStackedFragment("SaudiArabia"),
+                    ]
+                }
+
+                if (seriesType.contains("Column")) {
+                    series.radius = 0;
+                }
+
+                return series;
+            }
+
+            function CreateStackedFragment(memberPath) {
+
+                var stackFragment = {
+                    name: memberPath + "Fragment",
+                    title: memberPath,
+                    valueMemberPath: memberPath,
+                    type: "stackedFragment",
+                    showTooltip: true,
+                    tooltipTemplate: memberPath,
+                };
+                return stackFragment;
+            }
+
+            CreateChart("stackedBar",           "$$(SeriesType_Stacked_Bar)");
+            CreateChart("stacked100Bar",        "$$(SeriesType_Stacked_100_Bar)");
+
+            CreateChart("stackedArea",          "$$(SeriesType_Stacked_Area)");
+            CreateChart("stackedColumn",        "$$(SeriesType_Stacked_Column)");
+            CreateChart("stackedLine",          "$$(SeriesType_Stacked_Line)");
+            CreateChart("stackedSpline",        "$$(SeriesType_Stacked_Spline)");
+            CreateChart("stackedSplineArea",    "$$(SeriesType_Stacked_Spline_Area)");
+            CreateChart("stacked100Area",       "$$(SeriesType_Stacked_100_Area)");
+            CreateChart("stacked100Column",     "$$(SeriesType_Stacked_100_Column)");
+            CreateChart("stacked100Line",       "$$(SeriesType_Stacked_100_Line)");
+            CreateChart("stacked100Spline",     "$$(SeriesType_Stacked_100_Spline)");
+            CreateChart("stacked100SplineArea", "$$(SeriesType_Stacked_100_Spline_Area)");
+        });
+
+    </script>
+
+    <style>
+        .chart {
+            display: inline-block;
+            margin: 0 10px 10px 0;
+        }
+
+        .chart h4 {
+            margin-bottom: 5px;
+        }
+    </style>
+    <div>
+        <div>
+            <div class="chart" id="stackedBar"></div>
+            <div class="chart" id="stacked100Bar"></div>
+            <div class="chart" id="stackedArea"></div>
+
+            <div class="chart" id="stackedColumn"></div>
+            <div class="chart" id="stacked100Column"></div>
+            <div class="chart" id="stacked100Area"></div>
+
+            <div class="chart" id="stackedLine"></div>
+            <div class="chart" id="stacked100Line"></div>
+            <div class="chart" id="stackedSplineArea"></div>
+
+            <div class="chart" id="stackedSpline"></div>
+            <div class="chart" id="stacked100Spline"></div>
+            <div class="chart" id="stacked100SplineArea"></div>
+        </div>
+
+        <div class="EIAdata-attribution">
+            $$(Chart_lbl_energyDataFrom):<br />
+            <a href="http://www.eia.gov/" target="_blank">U.S. Energy Information Administration (2012)</a>
+        </div>
+
+    </div>
+</body>
+</html>

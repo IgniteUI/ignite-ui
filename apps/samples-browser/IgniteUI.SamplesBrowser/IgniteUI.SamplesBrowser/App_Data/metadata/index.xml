@@ -19,21 +19,21 @@
         <Component>tree</Component>
       </ControlGroup>
       <ControlGroup ID="2" Class="data-visualization" LinkUrl="data-visualization" Status="None">
-        <Component>business-charts</Component>
-        <Component>polar-charts</Component>
-        <Component>radial-charts</Component>
-        <Component>range-charts</Component>
-        <Component>spline-charts</Component>
-        <Component>stacked-charts</Component>
-        <Component>step-charts</Component>
-        <Component>shapechart</Component>
+        <Component>data-chart</Component>
+        <Component>financial-chart</Component>
+        <Component>category-chart</Component>
+        <Component>doughnut-chart</Component>
+        <Component>pie-chart</Component>
+        <Component>funnel-chart</Component>
+        <Component>shape-chart</Component>
+		    <Component>sparkline</Component>		
       </ControlGroup>
       <ControlGroup ID="3" Class="gauges" LinkUrl="gauges" Status="None">
         <Component>radial-gauge</Component>
         <Component>bullet-graph</Component>
         <Component>linear-gauge</Component>
       </ControlGroup>
-      <ControlGroup ID="4" Class="data-visualizations" LinkUrl="data-visualizations" Status="None">
+      <ControlGroup ID="4" Class="data-visualizations" LinkUrl="data-visualizations" Status="None">       
         <Component>map</Component>
         <Component>zoombar</Component>
       </ControlGroup>
@@ -67,7 +67,7 @@
       <ControlGroup ID="10" Class="themes" LinkUrl="themes-overview" Status="None">
         <Component>themes</Component>
       </ControlGroup>
-      <ControlGroup ID="11" Class="scheduling" LinkUrl="scheduler-overview" Status="New">
+      <ControlGroup ID="11" Class="scheduling" LinkUrl="scheduler-overview" Status="None">
         <Component>scheduler</Component>
       </ControlGroup>
       <ControlGroup ID="12" Class="frameworks" LinkUrl="frameworks" Status="None">

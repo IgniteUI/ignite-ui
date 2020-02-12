@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Proportional Symbol Series</Title>
+    <Description>This map uses a scatter series with data-driven symbol sizes.</Description>
+<ShortDescription>This sample demonstrates how to create maps and visualize locations of the earthquake magnitudes around the world using a geographic proportional symbol series.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="overview-igmap" />
+      <HelpTopic Title="Creating Different Kinds of Maps" TopicName="igmap-creating-different-kinds-maps" />
+      <HelpTopic Title="Symbol Series" TopicName="igmap-configuring-geographic-proportional-symbol-series" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>比例シンボル シリーズ</Title>
+    <Description>マップはデータ駆動型の記号サイズを持つ散布シリーズを使用します。</Description>
+    <ShortDescription>このサンプルは、マップを作成し、世界で発生した地震のマグニチュードを地理比例シンボル シリーズで表示する方法を示します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="overview-igmap" />
+      <HelpTopic Title="マップ種類の作成" TopicName="igmap-creating-different-kinds-maps" />
+      <HelpTopic Title="シンボル シリーズ" TopicName="igmap-configuring-geographic-proportional-symbol-series" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>Hosted</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>TabletLandscape</MinSampleSize>
+  <ExcludeFromZip>True</ExcludeFromZip>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.type" LinkUrl="ui.igMap#options:series.type" />
+    <ApiLink Text="series.markerType" LinkUrl="ui.igMap#options:series.markerType" />
+    <ApiLink Text="series.markerTemplate" LinkUrl="ui.igMap#options:series.markerTemplate" />
+  </ApiLinks>
+</Sample>

@@ -15,11 +15,6 @@
     <script src="../../igniteui/js/infragistics.core.js"></script>
     <script src="../../igniteui/js/infragistics.dv.js"></script>
 
-    <script id="populationTooltipTemplate" type="text/x-ig-tmpl">
-        <div class="ui-chart-tooltip">
-            <div>$$(1990Population): <label style="font-weight:500">${item.CountryName}</label> - <label style="font-weight:500">${item.Pop1990}0 000 000</label></div>
-        </div>
-    </script>
 </head>
     <body>
         <div style="text-align: center; width: 100%; font:16px Arial, Helvetica, sans-serif;">$$(1990Population)</div>
@@ -51,10 +46,7 @@
                         labelsPosition: "bestFit",
                         formatLabel: function (context) {
                             return context.itemLabel + " (" + context.item.Pop1990 + ")";
-                        },
-                        showTooltip: true,
-                        tooltipTemplate: "populationTooltipTemplate",
-                        brushes: ["#B284BE", "#5D8AA8", "#C9FFE5", "#7CB9E8", "#F19CBB"]
+                        }
                     }]
                 });
             });

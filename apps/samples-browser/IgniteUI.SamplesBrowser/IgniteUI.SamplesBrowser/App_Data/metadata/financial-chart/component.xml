@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+  <LocalizedContent Language="en">
+    <Name>Financial Chart</Name>
+    <SampleStrings>
+      <LocalizedSampleString Key="XFC_OptionsPanelHeader" Value="Axis Settings" />
+	  <LocalizedSampleString Key="XFC_XAxisModeLabel" Value="X-Axis Mode" />
+	  <LocalizedSampleString Key="XFC_YAxisModeLabel" Value="Y-Axis Mode" />
+	  <LocalizedSampleString Key="XFC_XAxisLabelVisibility" Value="X-Axis Label Visibility" />
+	  <LocalizedSampleString Key="XFC_YAxisLabelVisibility" Value="Y-Axis Label Visibility" />
+	  <LocalizedSampleString Key="XFC_XAxisLabelAngle" Value="X-Axis Label Angle" />
+	  <LocalizedSampleString Key="XFC_YAxisLabelAngle" Value="Y-Axis Label Angle" />
+
+	  <LocalizedSampleString Key="XFC_XAxisMode_Ordinal" Value="Ordinal" />
+	  <LocalizedSampleString Key="XFC_XAxisMode_Time" Value="Time" />
+	  <LocalizedSampleString Key="XFC_YAxisMode_Numeric" Value="Numeric" />
+	  <LocalizedSampleString Key="XFC_YAxisMode_Percent" Value="Percent Change" />
+	  <LocalizedSampleString Key="XFC_Visibility_Visible" Value="Visible" />
+	  <LocalizedSampleString Key="XFC_Visibility_Collapsed" Value="Collapsed" />
+    <LocalizedSampleString Key="XFC_ToolbarVisible" Value="Toolbar is Visible" />
+    <LocalizedSampleString Key="XFC_Label_ChartType" Value="Use the combo below to change the Financial Chart type." />
+    <LocalizedSampleString Key="XFC_Label_VolumeType" Value="Use the combo below to change the Financial Volume type." />
+	  <LocalizedSampleString Key="XFC_CrosshairsLayer" Value="Crosshairs Layer" />
+	  <LocalizedSampleString Key="XFC_Callout_Min" Value="MIN PRICE" />
+	  <LocalizedSampleString Key="XFC_Callout_Max" Value="MAX PRICE" />
+	  <LocalizedSampleString Key="XFC_Callout_Split" Value="SPLIT" />
+	  <LocalizedSampleString Key="XFC_Callout_Div" Value="DIV" />
+    </SampleStrings>
+    <Description></Description>
+    <PageKeywords>igFinancialChart</PageKeywords>
+    <SampleGroups>
+      <SampleGroup ID="1">Data Visualization</SampleGroup>
+    </SampleGroups>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Name>ファイナンシャル チャート</Name>
+    <SampleStrings>
+	  <LocalizedSampleString Key="XFC_OptionsPanelHeader" Value="軸設定" />
+	  <LocalizedSampleString Key="XFC_XAxisModeLabel" Value="X 軸モード" />
+	  <LocalizedSampleString Key="XFC_YAxisModeLabel" Value="Y 軸モード" />
+	  <LocalizedSampleString Key="XFC_XAxisLabelVisibility" Value="X 軸ラベルの表示状態" />
+	  <LocalizedSampleString Key="XFC_YAxisLabelVisibility" Value="Y 軸ラベルの表示状態" />
+	  <LocalizedSampleString Key="XFC_XAxisLabelAngle" Value="X 軸のラベル角度" />
+	  <LocalizedSampleString Key="XFC_YAxisLabelAngle" Value="Y 軸のラベル角度" />
+
+	  <LocalizedSampleString Key="XFC_XAxisMode_Ordinal" Value="順序" />
+	  <LocalizedSampleString Key="XFC_XAxisMode_Time" Value="時刻" />
+	  <LocalizedSampleString Key="XFC_YAxisMode_Numeric" Value="数値" />
+	  <LocalizedSampleString Key="XFC_YAxisMode_Percent" Value="増減率" />
+	  <LocalizedSampleString Key="XFC_Visibility_Visible" Value="表示" />
+	  <LocalizedSampleString Key="XFC_Visibility_Collapsed" Value="縮小" />
+	  <LocalizedSampleString Key="XFC_ToolbarVisible" Value="ツールバーの表示" />
+    <LocalizedSampleString Key="XFC_Label_ChartType" Value="以下のコンボを使用してファイナンシャル チャート タイプを変更します。" />
+    <LocalizedSampleString Key="XFC_Label_VolumeType" Value="以下のコンボを使用してファイナンシャル ボリューム タイプを変更します。" />
+	  <LocalizedSampleString Key="XFC_CrosshairsLayer" Value="十字線レイヤー" />
+	  <LocalizedSampleString Key="XFC_Callout_Min" Value="MIN PRICE" />
+	  <LocalizedSampleString Key="XFC_Callout_Max" Value="MAX PRICE" />
+	  <LocalizedSampleString Key="XFC_Callout_Split" Value="SPLIT" />
+	  <LocalizedSampleString Key="XFC_Callout_Div" Value="DIV" />
+    </SampleStrings>
+    <Description></Description>
+    <PageKeywords>igFinancialChart</PageKeywords>
+    <SampleGroups>
+      <SampleGroup ID="1">Data Visualization</SampleGroup>
+    </SampleGroups>
+  </LocalizedContent>
+  <ClientApiUrl>ui.igfinancialchart</ClientApiUrl>
+  <HelpPageName>financial-chart-overview</HelpPageName>
+  <ForumNumber>592</ForumNumber>
+  <IconImage>jquery-bar-chart-logo.png</IconImage>
+  <ClientRuntime>jQueryUI</ClientRuntime>
+  <IsFeatureComponent>True</IsFeatureComponent>
+  <TOC>
+    <!--NOTE the overview page is auto-inserted by SB:
+    <Sample>overview</Sample>-->
+	  <Sample>axis-settings</Sample>
+    <Sample>binding-to-data</Sample>
+    <Sample>binding-to-live-data</Sample> 
+    <Sample>binding-to-multiple</Sample>
+    <!--<Sample>chart-toolbar</Sample> removed due to bug# 252111 -->
+    <Sample>chart-type</Sample>
+    <Sample>indicator-type</Sample>
+    <Sample>legend</Sample>
+    <Sample>scale-breaks</Sample>
+    <Sample>trendlines</Sample>
+    <Sample>volume-type</Sample>
+    <Sample>callout-layer</Sample>
+    <Sample>category-tooltip-layer</Sample>
+    <Sample>crosshairs-layer</Sample>
+    <Sample>final-value-layer</Sample>
+    <Sample>item-tooltip-layer</Sample> 
+  </TOC>
+</Component>

@@ -106,7 +106,7 @@ $(function () {
         targetValueOutline: "#B3E0F7",
         showToolTip: true,
         formatLabel: function (evt, ui: HTMLOptGroupElement) {
-            ui.label = ui.textContent || ui.innerText + "%";
+            ui.label = ui.label + "%";
         }
     });
 });

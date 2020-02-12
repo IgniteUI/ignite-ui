@@ -3,9 +3,18 @@
 <head>
     <title>Category Chart Axis Labels</title>
 
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
     <!-- Ignite UI Required Combined CSS Files -->
     <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
     <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
 
     <style type="text/css">
         .chart {
@@ -14,171 +23,247 @@
             margin-right: 10px;
         }
 
-        .slider {
-            width: 100px;
-            margin: 0px 3px -1px 6px;
-            padding-right: 3px;
-            display: inline-block;
-            float: right;
-        }
-
         .optionsPane {
             position: relative;
             float: initial;
-            width: 350px;
+            width: 270px;
             margin: 6px 3px 6px 6px;
             display: inline-block;
             padding-top: 18px;
         }
 
-        .selector {
-            float: right;
-        }
-
-        .optionContainer {
+        .optionsColumn {
             float: left;
-            position: relative;
-            width: 265px;
+            position: relative; 
             margin: 2px;
             padding: 2px;
             display: inline-block;
-            border: 1px solid #e0e0e0;
             -moz-border-radius: 4px;
             -webkit-border-radius: 4px;
             border-radius: 4px;
+            border: 1px solid #e0e0e0;
         }
 
-        .labels {
+        .slider {
+            width: 250px;
+            margin: 10px 10px 4px 6px;
+            padding-right: 3px;
+            padding-left: 3px;
+            display: inline-block;
+            float: left;
+        }
+
+        .selector {
+            width: 250px;
+            margin: 10px 10px 4px 6px;
+            padding-right: 3px;
+            padding-left: 3px;
+            display: inline-block;
+            float: left;
+        }
+
+        .values {
             padding-left: 7px;
-            padding-right: 7px;
-            width: 15px;
+            padding-right: 0px;
+            width: 30px;
         }
     </style>
-
-    <script src="../../js/modernizr.min.js"></script>
-    <script src="../../js/jquery.min.js"></script>
-    <script src="../../js/jquery-ui.min.js"></script>
-
-    <!-- Ignite UI Required Combined JavaScript Files -->
-    <script src="../../igniteui/js/infragistics.core.js"></script>
-    <script src="../../igniteui/js/infragistics.dv.js"></script>
 
 </head>
 <body>
     <div id="chart" class="chart" style="width:600px;height:400px"></div>
 
-    <div class="optionsPane">
-        <div><b>$$(AxisLabelOptionsLbl)</b></div>
-
-        <div class="optionContainer">
-            <div><b>$$(XAxisLabelOptionsLbl)</b></div>
-            <div>
+    <div>
+        <div class="optionsPane">
+            <div><b>$$(XAxisOptionsLbl)</b></div>
+            <div class="optionsColumn">
+                
                 <div>
-                    <label id="XAxisLabelMarginLbl">$$(AxisLabelMarginLbl)</label>
-                    <div id="XAxisLabelMarginSlider" class="slider"></div>
-                    <label id="XAxisLabelMarginValueLbl" class="labels">5</label>
+                    <label>$$(AxisLabelMargin)</label>
+                    <label id="xAxisLabelMargin" class="values">5</label>
+                    <div id="xAxisLabelMarginSlider" class="slider"></div>
                 </div>
 
                 <div>
-                    <label id="ForegroundLbl" class="labels">$$(ForegroundLbl)</label>
+                    <label>$$(AxisLabelFontSize)</label>
+                    <label id="xAxisLabelFontSize" class="values">10</label>
+                    <div id="xAxisLabelFontSizeSlider" class="slider"></div>
+                </div>
 
-                    <select class="selector" id="XAxisLabelColorPicker">
-                        <option value="lightgray">lightgray</option>
+                <div>
+                    <label>$$(AxisLabelAngle)</label>
+                    <label id="xAxisLabelAngle" class="values">0</label>
+                    <div id="xAxisLabelAngleSlider" class="slider"></div>
+                </div>
+
+                <label>$$(AxisLabelTextColor)</label>
+                <div>
+                    <select class="selector" id="xAxisLabelColorPicker">
+                        <option value="gray">gray</option>
                         <option value="blue">blue</option>
                         <option value="red">red</option>
                         <option value="green">green</option>
                         <option value="orange">orange</option>
-                        <option value="cyan">cyan</option>
-                        <option value="yellow">yellow</option>
                         <option value="violet">violet</option>
-                        <option value="black">black</option>
                         <option value="indigo">indigo</option>
-                        <option value="rgba(0,0,0,0)">transparent</option>
+                        <option value="black">black</option>
+                        <option value="white">white</option>
                     </select>
                 </div>
             </div>
         </div>
-
-        <div class="optionContainer">
-            <div><b>$$(YAxisLabelOptionsLbl)</b></div>
-            <div>
+        <div class="optionsPane">
+            <div><b>$$(YAxisOptionsLbl)</b></div>
+            <div class="optionsColumn">
                 <div>
-                    <label id="YAxisLabelMarginLbl">$$(AxisLabelMarginLbl)</label>
-                    <div id="YAxisLabelMarginSlider" class="slider"></div>
-                    <label id="YAxisLabelMarginValueLbl" class="labels">5</label>
+                    <label>$$(AxisLabelMargin)</label>
+                    <label id="yAxisLabelMargin" class="values">5</label>
+                    <div id="yAxisLabelMarginSlider" class="slider"></div>
                 </div>
 
                 <div>
-                    <label id="ForegroundLbl" class="labels">$$(ForegroundLbl)</label>
+                    <label>$$(AxisLabelFontSize)</label>
+                    <label id="yAxisLabelFontSize" class="values">10</label>
+                    <div id="yAxisLabelFontSizeSlider" class="slider"></div>
+                </div>
 
-                    <select class="selector" id="YAxisLabelColorPicker">
-                        <option value="lightgray">lightgray</option>
-                        <option value="blue">blue</option>
-                        <option value="red">red</option>
-                        <option value="green">green</option>
-                        <option value="orange">orange</option>
-                        <option value="cyan">cyan</option>
-                        <option value="yellow">yellow</option>
-                        <option value="violet">violet</option>
-                        <option value="black">black</option>
-                        <option value="indigo">indigo</option>
-                        <option value="rgba(0,0,0,0)">transparent</option>
-                    </select>
+                <div>
+                    <label>$$(AxisLabelAngle)</label>
+                    <label id="yAxisLabelAngle" class="values">0</label>
+                    <div id="yAxisLabelAngleSlider" class="slider"></div>
+                </div>
+
+                <div>
+                    <label>$$(AxisLabelTextColor)</label>
+                    <div>
+                        <select class="selector" id="yAxisLabelColorPicker">
+                            <option value="gray">gray</option>
+                            <option value="blue">blue</option>
+                            <option value="red">red</option>
+                            <option value="green">green</option>
+                            <option value="orange">orange</option>
+                            <option value="violet">violet</option>
+                            <option value="indigo">indigo</option>
+                            <option value="black">black</option>
+                            <option value="white">white</option>
+                        </select>
+                    </div>
                 </div>
             </div>
         </div>
 
     </div>
-
+   
     <script type="text/javascript">
         var data = [
-                 { "CountryName": "China", "Pop1995": 1216, "Pop2005": 1297, "Pop2015": 1361, "Pop2025": 1394 },
-                 { "CountryName": "India", "Pop1995": 920, "Pop2005": 1090, "Pop2015": 1251, "Pop2025": 1396 },
-                 { "CountryName": "United States", "Pop1995": 266, "Pop2005": 295, "Pop2015": 322, "Pop2025": 351 },
-                 { "CountryName": "Indonesia", "Pop1995": 197, "Pop2005": 229, "Pop2015": 256, "Pop2025": 277 },
-                 { "CountryName": "Brazil", "Pop1995": 161, "Pop2005": 186, "Pop2015": 204, "Pop2025": 218 }
-        ];
+            { "Country": "CHN", "Population 1995": 1216, "Population 2005": 1297, "Population 2015": 1361, "Population 2025": 1394 },
+            { "Country": "IND", "Population 1995": 920,  "Population 2005": 1090, "Population 2015": 1251, "Population 2025": 1396 },
+            { "Country": "USA", "Population 1995": 266,  "Population 2005": 295,  "Population 2015": 322,  "Population 2025": 351 },
+            { "Country": "BRA", "Population 1995": 161,  "Population 2005": 186,  "Population 2015": 204,  "Population 2025": 218 }
+        ]; 
 
+        // CODE SNIPPET
         $(function () {
-            $("#chart").igCategoryChart({
-                title: "$$(AxisIntervals_ChartTitle)",
-                subtitle: "$$(AxisIntervals_ChartSubtitle)",
-                xAxisTitle: "$$(AxisIntervals_XAxisTitle)",
-                yAxisTitle: "$$(AxisIntervals_YAxisTitle)",
+            $("#chart").igCategoryChart({ 
+                xAxisLabelTopMargin: 5,
+                xAxisLabelBottomMargin: 5,
+                yAxisLabelRightMargin: 5,
+                yAxisLabelLeftMargin: 5,
+                xAxisLabelAngle: 0,
+                yAxisLabelAngle: 0,
+                xAxisLabelTextColor: "gray",
+                yAxisLabelTextColor: "gray",
+                xAxisLabelTextStyle: "10pt Verdana",
+                yAxisLabelTextStyle: "10pt Verdana",
+                yAxisLabelLocation: "outsideRight",
+                yAxisLabelHorizontalAlignment: "left",
                 dataSource: data,
-                chartType: "auto"
+                chartType: "column",
+                yAxisInterval: 500,
+                yAxisMinimumValue: 0,
+                yAxisMaximumValue: 1500,
             });
         });
+        $("#chart").igCategoryChart({
+            yAxisFormatLabel: function (value) {
+                return value + " M";
+            }
+        });
+        $("#chart").igCategoryChart({
+            xAxisFormatLabel: function (item) {
+                var code = item["Country"];
+                if (code == "CHN") return "CHINA";
+                if (code == "IND") return "INDIA"; 
+                if (code == "BRA") return "BRAZIL"; 
+                return code;
+            }
+        });
+        // CODE SNIPPET
 
-        $("#XAxisLabelColorPicker").change(function (e) {
+        $("#chart").igCategoryChart({ title: "$$(DataInfo_PopulationPerCountry)" });
+
+        // event handlers
+        $("#xAxisLabelColorPicker").change(function (e) {
             var xbrush = $(this).val();
             $("#chart").igCategoryChart("option", "xAxisLabelTextColor", xbrush);
         });
 
-        $("#XAxisLabelMarginSlider").slider({
-            min: 0,
-            max: 25,
-            value: 5,
+        $("#xAxisLabelMarginSlider").slider({
+            min: 0, max: 25, value: 5,
             slide: function (e, ui) {
                 $("#chart").igCategoryChart("option", "xAxisLabelTopMargin", ui.value);
                 $("#chart").igCategoryChart("option", "xAxisLabelBottomMargin", ui.value);
-                $("#XAxisLabelMarginValueLbl").text(ui.value);
+                $("#xAxisLabelMargin").text(ui.value);
             }
         });
 
-        $("#YAxisLabelColorPicker").change(function (e) {
+        $("#xAxisLabelFontSizeSlider").slider({
+            min: 5, max: 15, value: 10,
+            slide: function (e, ui) {
+                var size = ui.value + "pt";
+                var style = size + " " + "Verdona";
+                $("#chart").igCategoryChart("option", "xAxisLabelTextStyle", style);
+                $("#xAxisLabelFontSize").text(ui.value);
+            }
+        });
+
+        $("#xAxisLabelAngleSlider").slider({
+            min: -180, max: 180, value: 0,
+            slide: function (e, ui) {
+                $("#chart").igCategoryChart("option", "xAxisLabelAngle", ui.value);
+                $("#xAxisLabelAngle").text(ui.value);
+            }
+        });
+
+        $("#yAxisLabelColorPicker").change(function (e) {
             var xbrush = $(this).val();
             $("#chart").igCategoryChart("option", "yAxisLabelTextColor", xbrush);
         });
 
-        $("#YAxisLabelMarginSlider").slider({
-            min: 0,
-            max: 25,
-            value: 5,
+        $("#yAxisLabelMarginSlider").slider({
+            min: 0, max: 25,  value: 5,
             slide: function (e, ui) {
                 $("#chart").igCategoryChart("option", "yAxisLabelLeftMargin", ui.value);
                 $("#chart").igCategoryChart("option", "yAxisLabelRightMargin", ui.value);
-                $("#YAxisLabelMarginValueLbl").text(ui.value);
+                $("#yAxisLabelMargin").text(ui.value);
+            }
+        });
+        
+        $("#yAxisLabelFontSizeSlider").slider({
+            min: 5, max: 15, value: 10,
+            slide: function (e, ui) {
+                var size = ui.value + "pt";
+                var style = size + " " + "Verdona";
+                $("#chart").igCategoryChart("option", "yAxisLabelTextStyle", style);
+                $("#yAxisLabelFontSize").text(ui.value);
+            }
+        });
+
+        $("#yAxisLabelAngleSlider").slider({
+            min: -90, max: 90, value: 0,
+            slide: function (e, ui) {
+                $("#chart").igCategoryChart("option", "yAxisLabelAngle", ui.value);
+                $("#yAxisLabelAngle").text(ui.value);
             }
         });
     </script>

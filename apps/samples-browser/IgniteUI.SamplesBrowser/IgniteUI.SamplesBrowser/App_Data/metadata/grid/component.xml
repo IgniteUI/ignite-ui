@@ -28,7 +28,7 @@
       <LocalizedSampleString Key="lbl_addProduct" Value="Add Product"/>
       <LocalizedSampleString Key="legend_lbl_filterSettings" Value="Filtering settings"/>
       <LocalizedSampleString Key="legend_lbl_selectSettings" Value="Selection settings"/>
-      <LocalizedSampleString Key="legend_lbl_editMode" Value="In order to change igGrid`s edit mode please select a value from the drop down menu below."/>
+			<LocalizedSampleString Key="legend_lbl_editMode" Value="In order to change igGrid`s edit mode please select a value from the drop down menu below."/>
       <LocalizedSampleString Key="lbl_editMode" Value="Grid edit mode:"/>
       <LocalizedSampleString Key="lbl_selectRowIndex_colon" Value="Select Row Index: "/>
       <LocalizedSampleString Key="legend_lbl_pagingSettings" Value="Paging settings"/>
@@ -132,6 +132,7 @@
       <LocalizedSampleString Key="table_lbl_team" Value="Team"/>
       <LocalizedSampleString Key="table_lbl_age" Value="Age"/>
       <LocalizedSampleString Key="table_lbl_register_date" Value="Register Date"/>
+      <LocalizedSampleString Key="table_lbl_register_time" Value="Time"/>
       <LocalizedSampleString Key="table_lbl_number_no" Value="No."/>
       <LocalizedSampleString Key="table_lbl_position" Value="Pos."/>
       <LocalizedSampleString Key="table_lbl_goals" Value="Goals"/>
@@ -291,7 +292,6 @@
       <LocalizedSampleString Key="GroupAPI_ExpandAll" Value="Expand All" />
       <LocalizedSampleString Key="GroupAPI_CollapseAll" Value="Collapse All" /> 
       <LocalizedSampleString Key="ColumnFixing_ConfigureDirection" Value="Configure Grid's fixing direction" />
-			<LocalizedSampleString Key="ColumnFixing_DeleteRowTemplateButton" Value="Delete row" />
       <LocalizedSampleString Key="ColumnFixing_LeftDirection" Value="set 'fixingDirection' to 'left'" />
       <LocalizedSampleString Key="Positive" Value="Positive" />
       <LocalizedSampleString Key="Negative" Value="Negative" />
@@ -311,7 +311,6 @@
       <LocalizedSampleString Key="filtering_search_label" Value="Search..." />
     </SampleStrings>
     <Description>Use the fastest jQuery grid on the market to get more interactivity out of your static HTML tables and data. Our latest iteration offers more line of business features and Touch support, along with our unrivalled quality and performance.</Description>
-<ShortDescription>Use the fastest jQuery grid on the market to get more interactivity out of your static HTML tables and data. Our latest iteration offers more line of business features and Touch support, along with our unrivalled quality and performance.</ShortDescription>
     <PageKeywords>igGrid</PageKeywords>
     <SampleGroups>
       <SampleGroup ID="1">Data Binding</SampleGroup>
@@ -353,7 +352,7 @@
       <LocalizedSampleString Key="lbl_addProduct" Value="製品の追加"/>
       <LocalizedSampleString Key="legend_lbl_filterSettings" Value="フィルター設定"/>
       <LocalizedSampleString Key="legend_lbl_selectSettings" Value="選択の設定"/>
-      <LocalizedSampleString Key="legend_lbl_editMode" Value="igGrid の編集モードを変更するには、以下のドロップダウン メニューから値を選択してください。"/>
+			<LocalizedSampleString Key="legend_lbl_editMode" Value="igGrid の編集モードを変更するには、以下のドロップダウン メニューから値を選択してください。"/>
       <LocalizedSampleString Key="lbl_editMode" Value="グリッド編集モード:"/>
       <LocalizedSampleString Key="lbl_selectRowIndex_colon" Value="行インデックスの選択: "/>
       <LocalizedSampleString Key="legend_lbl_pagingSettings" Value="ページング設定"/>
@@ -456,6 +455,7 @@
       <LocalizedSampleString Key="column_fixing_columnFixingRefused_event" Value="columnFixingRefused イベントが次の列キーのために発生しました: "/>
       <LocalizedSampleString Key="table_lbl_team" Value="チーム"/>
       <LocalizedSampleString Key="table_lbl_register_date" Value="登録日付"/>
+	  <LocalizedSampleString Key="table_lbl_register_time" Value="時刻"/>
       <LocalizedSampleString Key="table_lbl_age" Value="年齢"/>
       <LocalizedSampleString Key="table_lbl_number_no" Value="番号"/>
       <LocalizedSampleString Key="table_lbl_position" Value="ポジション"/>
@@ -616,7 +616,6 @@
       <LocalizedSampleString Key="GroupAPI_ExpandAll" Value="すべて展開" />
       <LocalizedSampleString Key="GroupAPI_CollapseAll" Value="すべて縮小" /> 
       <LocalizedSampleString Key="ColumnFixing_ConfigureDirection" Value="グリッドの固定方向を構成" />
-			<LocalizedSampleString Key="ColumnFixing_DeleteRowTemplateButton" Value="行の削除" />
       <LocalizedSampleString Key="ColumnFixing_LeftDirection" Value="'fixingDirection' を 'left' に設定" />
       <LocalizedSampleString Key="Positive" Value="正数" />
       <LocalizedSampleString Key="Negative" Value="負数" />
@@ -630,13 +629,12 @@
       <LocalizedSampleString Key="Columns_to_skip" Value="スキップする列" />
       <LocalizedSampleString Key="Options" Value="オプション" />
       <LocalizedSampleString Key="DeliveryDate" Value="出荷日付" />
-      <LocalizedSampleString Key="filtering_simple_filtering" Value="簡易なフィルタリング" />
-      <LocalizedSampleString Key="filtering_search_by_text" Value="テキストで検索する" />
+      <LocalizedSampleString Key="filtering_simple_filtering" Value="簡易フィルタリング" />
+      <LocalizedSampleString Key="filtering_search_by_text" Value="テキスト検索" />
       <LocalizedSampleString Key="filtering_switch_mode" Value="フィルタリング モードの切り替え:" />
       <LocalizedSampleString Key="filtering_search_label" Value="検索..." />
     </SampleStrings>
     <Description>インタラクティブな操作が可能な HTML テーブルやデータなど、高いパフォーマンスを提供する jQuery データ グリッドは、スタイルのカスタマイズ、ページング、並べ替え、フィルタリング機能をサポートします。 </Description>
-<ShortDescription>インタラクティブな操作が可能な HTML テーブルやデータなど、高いパフォーマンスを提供する jQuery データ グリッドは、スタイルのカスタマイズ、ページング、並べ替え、フィルタリング機能をサポートします。 </ShortDescription>
     <PageKeywords>igGrid</PageKeywords>
     <SampleGroups>
       <SampleGroup ID="1">データ バインディング</SampleGroup>
@@ -658,19 +656,90 @@
   <IsFeatureComponent>True</IsFeatureComponent>
   <Status>Updated</Status>
   <TOC>
-		<Sample>binding-real-time-data</Sample>
-		<Sample>simple-filtering</Sample>
-		<Sample>column-fixing</Sample>
-		<Sample>grid-performance</Sample>
-		<Sample>export-feature-rich-grid</Sample>
-		<Sample>grouping</Sample>
-		<Sample>summaries-remote</Sample>
-		<Sample>column-management</Sample>
-		<Sample>multi-row-layout-editing</Sample>
-		<Sample>collapsible-column-groups</Sample>
-		<Sample>customize-updating</Sample>
-		<Sample>basic-editing</Sample>
-		<Sample>selection</Sample>
+    <SampleGroup ID="1">
+      <Sample>json-binding</Sample>
+      <Sample>html-binding</Sample>
+   
+      <!--<Sample>xml-binding</Sample>-->
+      <Sample>datatable-binding</Sample>
+      <Sample>bind-grid-with-ko</Sample>
+      <Sample>aspnet-mvc-helper</Sample>
+      <Sample>append-rows-on-demand</Sample>
+      <Sample>bind-web-api</Sample>
+      <Sample>typescript</Sample>
+      <Sample>angular</Sample>
+			<Sample>binding-real-time-data</Sample>
+    </SampleGroup>
+    <SampleGroup ID="2">
+      <Sample>feature-chooser</Sample>
+      <Sample>feature-persistence</Sample>
+      <Sample>history</Sample>
+      <Sample>cell-merging</Sample>
+      <Sample>unbound-column</Sample>
+      <Sample>selection</Sample>
+      <Sample>row-selectors</Sample>
+      <Sample>simple-filtering</Sample>
+      <Sample>advanced-filtering</Sample>
+      <Sample>custom-conditions-filtering</Sample>
+      <Sample>column-fixing</Sample>
+      <Sample>sorting-remote</Sample>
+      <Sample>sorting-local</Sample>
+      <Sample>paging</Sample>
+      <Sample>grouping</Sample>
+      <Sample>grouping-api</Sample>
+      <Sample>grouping-customization</Sample>
+      <Sample>summaries</Sample>
+      <Sample>summaries-remote</Sample>
+      <Sample>summaries-custom</Sample>
+      <Sample>tooltips</Sample>
+      <Sample>column-hiding</Sample>
+      <Sample>column-resizing</Sample>
+      <Sample>column-moving</Sample>
+      <Sample>column-management</Sample>
+      <Sample>multi-column-headers</Sample>
+      <Sample>multi-row-layout-editing</Sample>
+      <Sample>handling-complex-objects</Sample>
+      <Sample>multi-row-layout</Sample>   
+			<Sample>manual-remote-features-handling</Sample>
+      <Sample>collapsible-column-groups</Sample>
+      <Sample>responsive-web-design-mode</Sample>
+      <Sample>responsive-vertical-rendering</Sample>
+      <Sample>twitter-bootstrap</Sample>
+      <Sample>responsive-single-column-template</Sample>
+      <Sample>filtering-combo-editor-provider</Sample>
+    </SampleGroup>
+    <SampleGroup ID="4">
+      <Sample>export-basic-grid</Sample>
+      <Sample>export-feature-rich-grid</Sample>
+      <Sample>export-client-events</Sample>
+      <Sample>export-grid-loading-indicator</Sample>
+    </SampleGroup>
+    <SampleGroup ID="5">
+      <Sample>row-edit-dialog</Sample>
+			<Sample>customize-updating</Sample>
+      <Sample>jsrender-integration</Sample>
+        <Sample>auto-generate-columns</Sample>
+        <Sample>checkbox-column</Sample>
+        <Sample>column-template</Sample>
+        <Sample>configure-text-alignment</Sample>
+        <Sample>grid-layout</Sample>
+        <Sample>column-format-function</Sample>
+        <Sample>column-formats</Sample>
+    </SampleGroup>
+    <SampleGroup ID="6">
+      <Sample>editing-api-events</Sample>
+      <Sample>grid-api-events</Sample>
+    </SampleGroup>
+    <SampleGroup ID="7">
+      <Sample>virtualization-fixed</Sample>
+      <Sample>virtualization-continuous</Sample>
+      <Sample>grid-performance</Sample>
+    </SampleGroup>
+    <SampleGroup ID="8">
+      <Sample>basic-editing</Sample>
+      <Sample>rest-editing</Sample>
+      <Sample>paste-from-excel</Sample>
+    </SampleGroup>
     <!--
       <SampleGroup ID="8">
           <Sample>windows-ui-theme</Sample>

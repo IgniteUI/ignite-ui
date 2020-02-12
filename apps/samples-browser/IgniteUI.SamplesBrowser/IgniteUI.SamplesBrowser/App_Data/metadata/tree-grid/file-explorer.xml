@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>File Explorer</Title>
+    <Description>This sample demonstrates how to create a file explorer with the igTreeGrid control by customizing the collapse and expand icons.</Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ファイル エクスプローラー</Title>
+    <Description>このサンプルでは、igTreeGrid コントロールを使用してファイル エクスプローラーを作成します。縮小および展開アイコンはカスタマイズされます。</Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>File explorer</Tags>
+  <ApiLinks>
+    <ApiLink Text="childDataKey" LinkUrl="ui.igtreegrid#options:childDataKey" />
+    <ApiLink Text="initialExpandDepth" LinkUrl="ui.igtreegrid#options:initialExpandDepth" />
+    <ApiLink Text="renderExpansionIndicatorColumn" LinkUrl="ui.igtreegrid#options:renderExpansionIndicatorColumn" />
+  </ApiLinks>
+</Sample>

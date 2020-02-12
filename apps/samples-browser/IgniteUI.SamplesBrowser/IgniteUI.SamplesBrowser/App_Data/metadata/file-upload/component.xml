@@ -23,13 +23,11 @@
       <LocalizedSampleString Key="cannot_upload" Value="You cannot upload files larger than 1 MB"/>
       <LocalizedSampleString Key="file_exists" Value="File already exists on server:"/>
       <LocalizedSampleString Key="Drag_And_Drop_Files" Value="Drag and Drop Files Here &lt;br/&gt; or Click to Select From a Dialog"/>
+      <LocalizedSampleString Key="Perf_Use_One_Request" Value="Use a Single Request for Uploading Multiple Files"/>
     </SampleStrings>
     <Description>
       Accept user-submitted file uploads in your Web applications with our jQuery file upload control, and accompanying controls for ASP.NET MVC. Configurable single- and multi-file AJAX uploads take place in the background, so your users can continue working uninterrupted.
     </Description>
-<ShortDescription>
-      Accept user-submitted file uploads in your Web applications with our jQuery file upload control, and accompanying controls for ASP.NET MVC. Configurable single- and multi-file AJAX uploads take place in the background, so your users can continue working uninterrupted.
-    </ShortDescription>
     <PageKeywords>igFileUpload</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -55,13 +53,11 @@
       <LocalizedSampleString Key="cannot_upload" Value="1 MB より大きいファイルはアップロードできません。"/>
       <LocalizedSampleString Key="file_exists" Value="ファイルはサーバーに既に存在します:"/>
       <LocalizedSampleString Key="Drag_And_Drop_Files" Value="ここにファイルをドラッグ アンド ドロップまたは&lt;br/&gt;クリックしてダイアログから選択"/>
+      <LocalizedSampleString Key="Perf_Use_One_Request" Value="複数ファイルのアップロードで単一の要求を使用"/>
     </SampleStrings>
     <Description>
       jQuery ファイル アップロード コントロールとその ASP.NET MVC 用のラッパーでユーザーが Web サイトにファイルをアップロードすることができるようになります。単一または複数の AJAX アップロードを背後で処理する間、ユーザーは快適にその他の操作を実行することが可能です。
     </Description>
-<ShortDescription>
-      jQuery ファイル アップロード コントロールとその ASP.NET MVC 用のラッパーでユーザーが Web サイトにファイルをアップロードすることができるようになります。単一または複数の AJAX アップロードを背後で処理する間、ユーザーは快適にその他の操作を実行することが可能です。
-    </ShortDescription>
     <PageKeywords>igFileUpload</PageKeywords>
   </LocalizedContent>
   <ClientApiUrl>ui.igupload</ClientApiUrl>
@@ -70,9 +66,11 @@
   <IconImage>jquery-file-upload-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <Sample>basic-usage</Sample>
     <Sample>aspnet-mvc-helper</Sample>
     <Sample>multiple-upload</Sample>
     <Sample>progress-information</Sample>
+    <Sample>api-events</Sample>
     <Sample>upload-progress-manager</Sample>
     <Sample>typescript</Sample>
     <Sample>angular</Sample>

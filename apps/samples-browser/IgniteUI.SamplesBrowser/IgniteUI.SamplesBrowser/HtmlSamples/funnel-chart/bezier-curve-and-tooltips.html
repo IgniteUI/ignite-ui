@@ -12,8 +12,9 @@
     <script src="../../js/jquery-ui.min.js" type="text/javascript"></script>
 	
     <!-- Ignite UI Required Combined JavaScript Files -->
-    <script src="../../igniteui/js/infragistics.core.js"></script>
-    <script src="../../igniteui/js/infragistics.dv.js"></script>
+    <script src="../../igniteui/js/infragistics.core.js" type="text/javascript"></script>
+    <script src="../../igniteui/js/infragistics.dv.js" type="text/javascript"></script>
+    <script src="../../igniteui/js/infragistics.lob.js" type="text/javascript"></script>
 
 </head>
 <body>
@@ -37,7 +38,7 @@
                 valueMemberPath: "Budget",
                 innerLabelMemberPath: "Budget",
                 innerLabelVisibility: "visible",
-                tooltipTemplate: "<span>$$(ID): ${Id}<br>$$(Dept): ${Department}</span>"
+                tooltipTemplate: "<span>$$(ID):${Id}<br>$$(Dept):${Department}</span>"
             });
 
             //  Create a funnel chart with Bezier curved shape. You can control the exact shape of 
@@ -50,7 +51,7 @@
                 valueMemberPath: "Budget",
                 innerLabelMemberPath: "Budget",
                 innerLabelVisibility: "visible",
-                tooltipTemplate: "<span>$$(ID): ${Id}<br>$$(Dept): ${Department}</span>",
+                tooltipTemplate: "<span>$$(ID):${Id}<br>$$(Dept):${Department}</span>",
                 useBezierCurve: true,
                 bezierPoints: "0.1 0.1 0.7 1"
             });

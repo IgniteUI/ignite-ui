@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+    <style>
+        #grid_container
+        {
+            width: 100%;
+            max-width: 600px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <table id="grid">
+        <thead>
+            <tr>
+                <th>
+                    $$(table_lbl_id)
+                </th>
+                <th>
+                    $$(table_lbl_name)
+                </th>
+                <th>
+                    $$(table_lbl_number)
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td>Adjustable Race</td><td>AR-5381</td></tr>
+            <tr><td>2</td><td>Bearing Ball</td><td>BA-8327</td></tr>
+            <tr><td>3</td><td>BB Ball Bearing</td><td>BE-2349</td></tr>
+            <tr><td>4</td><td>Headset Ball Bearings</td><td>BE-2908</td></tr>
+            <tr><td>316</td><td>Blade</td><td>BL-2036</td></tr>
+            <tr><td>317</td><td>LL Crankarm</td><td>CA-5965</td></tr>
+            <tr><td>318</td><td>ML Crankarm</td><td>CA-6738</td></tr>
+            <tr><td>319</td><td>HL Crankarm</td><td>CA-7457</td></tr>
+            <tr><td>320</td><td>Chainring Bolts</td><td>CB-2903</td></tr>
+            <tr><td>321</td><td>Chainring Nut</td><td>CN-6137</td></tr>
+        </tbody>
+    </table>
+    <br />
+
+    <script>
+        $(function () {
+            $("#grid").igGrid({                
+            });
+        });
+
+    </script>
+
+</body>
+</html>

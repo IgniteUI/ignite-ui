@@ -3,12 +3,10 @@
   <LocalizedContent Language="en">
     <Title>Labels and Tooltips</Title>
     <Description>Shows how labels, tooltips and other options can be configured in a doughnut chart.</Description>
-<ShortDescription>Shows how labels, tooltips and other options can be configured in a doughnut chart.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>ラベルおよびツールチップ</Title>
     <Description>ドーナツ型チャートにラベル、ツールチップ、および他のオプションを構成する方法を紹介します。</Description>
-<ShortDescription>ドーナツ型チャートにラベル、ツールチップ、および他のオプションを構成する方法を紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>

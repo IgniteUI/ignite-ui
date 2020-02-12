@@ -5,9 +5,6 @@
     <Description>
       Harvest crowd opinion with our jQuery rating control (and accompanying controls for ASP.NET MVC) for collecting ratings from end users. You've frequently seen these ratings on today's collaborative, social media-oriented and Web 2.0 applications, and now you can add this capability into your own solutions!
     </Description>
-<ShortDescription>
-      Harvest crowd opinion with our jQuery rating control (and accompanying controls for ASP.NET MVC) for collecting ratings from end users. You've frequently seen these ratings on today's collaborative, social media-oriented and Web 2.0 applications, and now you can add this capability into your own solutions!
-    </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="no_hover" Value="Customized igRating control, which doesn't have hover effect"/>
       <LocalizedSampleString Key="default" Value="Customized igRating control with default behavior"/>
@@ -35,9 +32,6 @@
     <Description>
       jQuery レーティング コントロールおよび ASP.NET MVC 用のコントロールでは、エンド ユーザーのレーティングを取得します。 ソーシャル メディア サイトや Web 2.0 アプリケーションなどでレーティング機能はよく使用されています。igRating はレーティング機能を簡単に追加できます。
     </Description>
-<ShortDescription>
-      jQuery レーティング コントロールおよび ASP.NET MVC 用のコントロールでは、エンド ユーザーのレーティングを取得します。 ソーシャル メディア サイトや Web 2.0 アプリケーションなどでレーティング機能はよく使用されています。igRating はレーティング機能を簡単に追加できます。
-    </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="no_hover" Value="ホバー エフェクトがないカスタム igRating コントロール"/>
       <LocalizedSampleString Key="default" Value="デフォルト動作がカスタマイズされた igRating コントロール"/>
@@ -65,9 +59,6 @@
     <Description>
       jQuery レーティング コントロールおよび ASP.NET MVC 用のコントロールでは、エンド ユーザーのレーティングを取得します。 ソーシャル メディア サイトや Web 2.0 アプリケーションなどでレーティング機能はよく使用されています。igRating はレーティング機能を簡単に追加できます。
     </Description>
-<ShortDescription>
-      jQuery レーティング コントロールおよび ASP.NET MVC 用のコントロールでは、エンド ユーザーのレーティングを取得します。 ソーシャル メディア サイトや Web 2.0 アプリケーションなどでレーティング機能はよく使用されています。igRating はレーティング機能を簡単に追加できます。
-    </ShortDescription>
   </LocalizedContent>
   <ClientApiUrl>ui.igrating</ClientApiUrl>
   <HelpPageName>igrating-igrating</HelpPageName>
@@ -75,6 +66,7 @@
   <IconImage>jquery-rating-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <!--<Sample>basic-usage</Sample>-->
     <Sample>aspnet-mvc-helper</Sample>.
     <Sample>precision</Sample>
     <Sample>custom-items</Sample>

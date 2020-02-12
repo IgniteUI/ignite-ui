@@ -17,7 +17,7 @@
     <Description>
       Our jQuery data source is the brain behind all data operations and manipulations that take place for our data bound views, and can be used to manage your own application's data access scenarios for mash-ups, hierarchical data, paging, sorting and filtering.
     </Description>
-<ShortDescription>
+    <ShortDescription>
       Our jQuery data source is the brain behind all data operations and manipulations that take place for our data bound views, and can be used to manage your own application's data access scenarios for mash-ups, hierarchical data, paging, sorting and filtering.
     </ShortDescription>
     <PageKeywords>ig.DataSource</PageKeywords>
@@ -50,9 +50,11 @@
   <IconImage>jquery-data-source-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <Sample>json-binding</Sample>
     <Sample>html-binding</Sample>
     <Sample>mashup</Sample>
     <Sample>odata</Sample>
     <Sample>xml-binding</Sample>
+    <Sample>typescript</Sample>
   </TOC>
 </Component>

@@ -1,17 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Data Binding</Title>
+    <Title>Bind to JSON</Title>
     <Description>This is a basic example of the doughnut chart bound to JSON data.</Description>
-<ShortDescription>This is a basic example of the doughnut chart bound to JSON data.</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="Adding igDoughnutChart to an HTML Page" TopicName="igdoughnutchart-adding-to-an-html-page"/>
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>データ バインディング</Title>
+    <Title>JSON へのバインド</Title>
     <Description>このサンプルは、JSON データにバインドされたドーナツ型チャートを表示します。</Description>
-<ShortDescription>このサンプルは、JSON データにバインドされたドーナツ型チャートを表示します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="HTML ページへの igDoughnutChart の追加" TopicName="igdoughnutchart-adding-to-an-html-page"/>
     </HelpTopics>
@@ -21,6 +19,6 @@
   <MinSampleSize>PhoneLandscape</MinSampleSize>
   <Tags>Data Binding,JSON</Tags>
   <ApiLinks>
-    <ApiLink Text="dataSource" LinkUrl="ui.igDoughnutChart#options:dataSource" />
+    <ApiLink Text="dataSource" LinkUrl="ui.igBaseChart#options:dataSource" />
   </ApiLinks>
 </Sample>

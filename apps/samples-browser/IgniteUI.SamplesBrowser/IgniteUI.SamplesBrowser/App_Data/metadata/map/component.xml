@@ -5,9 +5,6 @@
     <Description>
       Create highly detailed, thematic geographical maps using an innovative feature set that includes custom shape template, the ability to render points, polylines, polygons, interactive bitmaps, an intuitive Overview Pane and much more. Touch support makes it easy to zoom in, zoom out and pan on mobile devices.
     </Description>
-<ShortDescription>
-      Create highly detailed, thematic geographical maps using an innovative feature set that includes custom shape template, the ability to render points, polylines, polygons, interactive bitmaps, an intuitive Overview Pane and much more. Touch support makes it easy to zoom in, zoom out and pan on mobile devices.
-    </ShortDescription>
     <SampleStrings>
       <LocalizedSampleString Key="Map_IGOffices_Title" Value="Infragistics Offices around the World"/>
       <LocalizedSampleString Key="Map_IGOffice_Type" Value="Office Type"/>
@@ -37,9 +34,6 @@
     <Description>
       詳細な地理マップを作成できます。カスタム図形テンプレート、ポリラインおよびポリ図形の描画、マップの移動、散布図エリア プロット、概要ペインなどの機能を提供します。
     </Description>
-<ShortDescription>
-      詳細な地理マップを作成できます。カスタム図形テンプレート、ポリラインおよびポリ図形の描画、マップの移動、散布図エリア プロット、概要ペインなどの機能を提供します。
-    </ShortDescription>
     <SampleStrings>
       <LocalizedSampleString Key="Map_IGOffices_Title" Value="Infragistics 海外拠点"/>
       <LocalizedSampleString Key="Map_IGOffice_Type" Value="オフィス タイプ"/>
@@ -64,15 +58,6 @@
     </SampleStrings>
     <PageKeywords>igMap</PageKeywords>
   </LocalizedContent>
-  <LocalizedContent Language="ja">
-    <Name>Map</Name>
-    <Description>
-      詳細な地理マップを作成できます。カスタム図形テンプレート、ポリラインおよびポリ図形の描画、マップの移動、散布図エリア プロット、概要ペインなどの機能を提供します。
-    </Description>
-<ShortDescription>
-      詳細な地理マップを作成できます。カスタム図形テンプレート、ポリラインおよびポリ図形の描画、マップの移動、散布図エリア プロット、概要ペインなどの機能を提供します。
-    </ShortDescription>
-  </LocalizedContent>
   <ClientApiUrl>ui.igmap</ClientApiUrl>
   <HelpPageName>igmap-landing-page</HelpPageName>
   <ForumNumber>650</ForumNumber>
@@ -84,13 +69,18 @@
     <Sample>bing-maps</Sample>
     <!--<Sample>cloudmade-maps</Sample>-->
     <Sample>openstreet-maps</Sample>
+    <Sample>json-binding</Sample>
     <Sample>binding-to-collection</Sample>
     <Sample>geo-high-density-scatter-series</Sample>
     <Sample>geo-symbol-series</Sample>
+    <Sample>geo-proportional-symbol-series</Sample>
     <Sample>geo-shapes-series</Sample>
     <Sample>geo-polyline-series</Sample>
     <Sample>geo-scatter-area</Sample>
     <Sample>geo-contour-line</Sample>
+    <Sample>map-tooltips</Sample>
     <Sample>marker-template</Sample>
+    <Sample>typescript</Sample>
+    <Sample>angular</Sample>
   </TOC>
 </Component>

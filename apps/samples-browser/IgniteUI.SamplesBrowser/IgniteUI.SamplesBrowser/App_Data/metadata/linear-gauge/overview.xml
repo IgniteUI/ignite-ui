@@ -1,27 +1,31 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
-  <RedirectToSample CopyTargetTitleAndDescription="none">linear-gauge/basic-configuration</RedirectToSample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">linear-gauge/scale-settings</RedirectToSample>
   <LocalizedContent Language="en">
+    <ShortDescription>
+      This sample demonstrates the supported scale configurations of the igLinearGauge control.
+    </ShortDescription>
     <Description>
       <![CDATA[
-      The gauge is useful for showing a single measure on a linear range. This control supports various configurations including 
-      <a href="~/linear-gauge/vertical-horizontal-orientation">vertical orientation</a>, <a href="~/linear-gauge/needle-settings">needle customization</a>, 
-      and <a href="~/linear-gauge/animated-transitions">animations</a>. 
+      The igLinearGauge is useful for showing a single measure on a linear range. This control supports various configurations including 
+      <a href="~/linear-gauge/gauge-orientation">vertical orientation</a>, 
+      <a href="~/linear-gauge/needle-settings">needle customization</a>, and 
+      <a href="~/linear-gauge/animated-transitions">animations</a>. 
       See the complete list of samples in the menu.
     ]]>
     </Description>
-    <ShortDescription>
-      The igLinearGauge is a HTML5, canvas-based linear gauge control.
-    </ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
+    <ShortDescription>
+      このサンプルでは、igLinearGauge コントロールのサポートされるスケール構成を紹介します。
+    </ShortDescription>
     <Description>
       <![CDATA[
-      ゲージはリニア範囲に単一のメジャーを表示する場合に便利です。このコントロールは、<a href="~/linear-gauge/vertical-horizontal-orientation">垂直方向</a>、<a href="~/linear-gauge/needle-settings">針のカスタマイズ</a>、および<a href="~/linear-gauge/animated-transitions">アニメーション</a>などの構成をサポートします。サンプルをすべて表示するには、メニューを参照してください。
+      ゲージはリニア範囲に単一のメジャーを表示する場合に便利です。このコントロールは、
+      <a href="~/linear-gauge/gauge-orientation">垂直方向</a>、
+      <a href="~/linear-gauge/needle-settings">針のカスタマイズ</a>、および
+      <a href="~/linear-gauge/animated-transitions">アニメーション</a>などの構成をサポートします。サンプルをすべて表示するには、メニューを参照してください。
     ]]>
     </Description>
-    <ShortDescription>
-      igLinearGauge は HTML5 キャンバス ベース リニア ゲージ コントロールです。
-    </ShortDescription>
   </LocalizedContent>
 </Sample>

@@ -35,6 +35,38 @@ namespace IgniteUI.SamplesBrowser.Controllers
             return View("data-annotation-validation", model);
         }
 
+        [ActionName("load-and-save-form-values")]
+        public ActionResult EditProduct()
+        {
+            Product product = RepositoryFactory.GetProductRepository().Get().First();
+            ViewData["message"] = String.Empty;
+            return View("load-and-save-form-values", product);
+        }
+
+        [ActionName("text-editor-mvc")]
+        public ActionResult TextEditor()
+        {
+            return View();
+        }
+
+        [ActionName("date-editor-mvc")]
+        public ActionResult DateEditor()
+        {
+            return View();
+        }
+
+        [ActionName("numeric-editor-mvc")]
+        public ActionResult NumericEditor()
+        {
+            return View();
+        }
+
+        [ActionName("mask-editor-mvc")]
+        public ActionResult MaskEditor()
+        {
+            return View();
+        }
+
         public List<SelectListItem> GetShipMethods()
         {
             List<SelectListItem> selectList = new List<SelectListItem>()

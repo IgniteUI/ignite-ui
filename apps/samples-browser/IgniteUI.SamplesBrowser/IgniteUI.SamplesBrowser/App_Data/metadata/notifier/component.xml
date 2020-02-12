@@ -5,9 +5,6 @@
     <Description>
       Shows Notifier widget functionality.
     </Description>
-<ShortDescription>
-      Shows Notifier widget functionality.
-    </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="focus_me" Value="focus me" />
       <LocalizedSampleString Key="info_msg" Value="Information message." />
@@ -51,9 +48,6 @@
     <Description>
       Notifier ウィジェットの機能を紹介します。
     </Description>
-<ShortDescription>
-      Notifier ウィジェットの機能を紹介します。
-    </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="focus_me" Value="この要素をフォーカスします" />
       <LocalizedSampleString Key="info_msg" Value="情報メッセージ。" />
@@ -100,6 +94,7 @@
   <IsFeatureComponent>True</IsFeatureComponent>
   <Status>Updated</Status>
   <TOC>
+    <!--<Sample>basic-usage</Sample>-->
     <Sample>inline-messages</Sample>   
   </TOC>
 </Component>

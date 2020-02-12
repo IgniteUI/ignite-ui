@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <!-- Used to style the API Viewer and Explorer UI -->
+    <link href="../../css/apiviewer.css" rel="stylesheet" type="text/css" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+            
+    <!-- Used to add markup and provide logging 
+        functionality for the API Explorer and API Viewer UI -->
+    <script src="../../js/apiviewer.js"></script>   
+</head>
+<body>
+
+    <div id="igUpload1"></div>
+
+    <!-- Begin: API UI -->
+    <div class="api-viewer"></div>
+    <!-- End: API UI -->
+    
+    <script>
+
+        $(function () {
+
+            // Used to show output in the API Viewer at runtime, 
+            // defined in external script 'apiviewer.js'           
+            var apiViewer = new $.ig.apiViewer();
+
+            /*----------------- Event Examples -------------------------*/
+
+            $("#igUpload1").on("iguploadfileselecting", function (e, ui) {                
+                apiViewer.log("iguploadfileselecting");
+            });
+
+            $("#igUpload1").on("iguploadfileselected", function (e, ui) {
+                apiViewer.log("iguploadfileselected: [ " + "$$(File_Path): " + ui.filePath + "]");
+            });
+
+            $("#igUpload1").on("iguploadfileuploading", function (e, ui) {
+                apiViewer.log("iguploadfileuploading: [ " + "$$(File_Path): " + ui.filePath + "]");
+            });
+
+            $("#igUpload1").on("iguploadfileuploaded", function (e, ui) {
+                apiViewer.log("iguploadfileuploaded: [ " + "$$(File_Size): " + ui.totalSize + "]");
+            });
+
+            $("#igUpload1").on("iguploadfileuploadaborted", function (e, ui) {
+                apiViewer.log("iguploadfileuploadaborted: [ " + "$$(upload_aborted): " + ui.filePath + "]");
+            });
+
+            $("#igUpload1").on("iguploadcancelallclicked", function (e, ui) {
+                apiViewer.log("iguploadcancelallclicked");
+            });
+
+            $("#igUpload1").on("iguploadonerror", function (e, ui) {
+                apiViewer.log("iguploadonerror: [ " + "$$(error_message): " + ui.errorMessage + "]");
+            });
+
+            /*----------------- Instantiation -------------------------*/
+
+            $("#igUpload1").igUpload({
+                mode: 'multiple',
+                progressUrl: "../../IGUploadStatusHandler.ashx",
+                controlId: "serverID1"
+            });
+
+
+        });
+
+    </script>  
+</body>
+</html>

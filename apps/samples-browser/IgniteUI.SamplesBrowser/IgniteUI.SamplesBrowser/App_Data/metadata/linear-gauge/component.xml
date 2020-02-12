@@ -123,15 +123,15 @@
   <ForumNumber>813</ForumNumber>
   <IconImage>jquery-bullet-graph.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
-  <TOC>
+  <TOC> 
     <Sample>scale-settings</Sample>
     <Sample>range-settings</Sample>
     <Sample>mvc-initialization</Sample>
     <Sample>grid-integration</Sample>
     <Sample>animated-transitions</Sample>
-    <Sample>needle-settings</Sample>    
-    <Sample>vertical-horizontal-orientation</Sample>
+    <Sample>gauge-orientation</Sample>
     <Sample>needle-dragging</Sample>
+    <Sample>needle-settings</Sample>    
     <Sample>typescript</Sample>
   </TOC>
 </Component>

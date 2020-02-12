@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample> 
+  <LocalizedContent Language="en">
+    <Title>Binding Break-Even Data</Title>
+    <Description></Description>
+    <ShortDescription>This is a basic example showing the shape chart binding to break-even data.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>損益分岐点データのバインド</Title>
+    <Description></Description>
+    <ShortDescription>このサンプルは、損益分岐点データにバインドされたシェープ チャートを表示します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>

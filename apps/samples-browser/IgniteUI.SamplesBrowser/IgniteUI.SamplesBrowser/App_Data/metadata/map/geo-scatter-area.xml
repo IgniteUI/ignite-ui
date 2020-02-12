@@ -12,8 +12,8 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>エリア シリーズ</Title>
-    <Description>このサンプルでは、地理散布エリア系列で三角形分割済ファイル (.ITF) をマップ コントロールにバインドする方法を紹介します。</Description>
-<ShortDescription>このサンプルでは、地理散布エリア系列で三角形分割済ファイル (.ITF) をマップ コントロールにバインドする方法を紹介します。</ShortDescription>
+    <Description>このサンプルでは、地理散布エリア シリーズで三角形分割済ファイル (.ITF) をマップ コントロールにバインドする方法を紹介します。</Description>
+<ShortDescription>このサンプルでは、地理散布エリア シリーズで三角形分割済ファイル (.ITF) をマップ コントロールにバインドする方法を紹介します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="概要" TopicName="overview-igmap" />
       <HelpTopic Title="マップ種類の作成" TopicName="igmap-creating-different-kinds-maps" />

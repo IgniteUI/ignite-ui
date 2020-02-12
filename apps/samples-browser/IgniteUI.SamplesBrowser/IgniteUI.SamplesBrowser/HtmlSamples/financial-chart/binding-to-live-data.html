@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.financialchart.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+
+    <div id="chart" style="width:98%;height:500px"></div>
+
+    <script>
+        function StockDataService() {
+            this.ApiKey = "apikey=***REMOVED***";
+            this.QueryFunction = "/query?function=TIME_SERIES_DAILY";
+            this.QueryOutput = "outputsize={1}";
+            this.Querysymbol = "symbol={0}";
+            this.ServiceAddress = "https://www.alphavantage.co";
+            this.ServiceUrl = this.ServiceAddress + this.QueryFunction + "&" + this.Querysymbol + "&" + this.QueryOutput + "&" + this.ApiKey;
+        }
+        StockDataService.prototype.requestDataFor = function (symbol, truncate, callback) {
+            var outputSize = truncate ? "compact" : "full";
+            var url = this.ServiceUrl.replace("{0}", symbol).replace("{1}", outputSize);
+            console.log("getting data from: \n" + url)
+            $.ajax({
+                type: "Get",
+                url: url,
+                //async: false,
+                dataType: "json",
+                success: function (data) {
+                    var items = data["Time Series (Daily)"];
+                    var result = [];
+                    for (ii in items) {
+                        var item = items[ii];
+                        result.push({
+                            time: new Date(ii),
+                            open: +item["1. open"],
+                            high: +item["2. high"],
+                            low: +item["3. low"],
+                            close: +item["4. close"],
+                            volume: +item["5. volume"]
+                        });
+                    }
+                    result.title = data["Meta Data"]["2. Symbol"];
+                    callback(result);
+                }
+            });
+        }
+
+        $(function () {
+            
+            var service = new StockDataService();
+            service.requestDataFor("MSFT", true, createChart);
+
+            function createChart(data) {
+                $("#chart").igFinancialChart({
+                    dataSource: data
+                });
+
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -5,9 +5,6 @@
     <Description>
       Create dynamic layouts with resizable and collapsible panels. This unique control can be horizontal or vertical, can include buttons for Left, Right, or Collapse, and can be dragged accordingly to resize a containers widget. It is designed with programmable events for Collapse, Expand and Resize, and has full keyboard support for interactions.
     </Description>
-<ShortDescription>
-      Create dynamic layouts with resizable and collapsible panels. This unique control can be horizontal or vertical, can include buttons for Left, Right, or Collapse, and can be dragged accordingly to resize a containers widget. It is designed with programmable events for Collapse, Expand and Resize, and has full keyboard support for interactions.
-    </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="hint" Value="Select a destination from tree." />
       <LocalizedSampleString Key="notFound" Value="No information found." />
@@ -39,9 +36,6 @@
     <Description>
       サイズ変更可能で縮小可能なパネルを使用した動的なレイアウトを作成します。このユニークなコントロールは、水平または垂直の表示、Left、 Right、または Collapse のボタンを使用できます。また、コンテナー ウィジェットのサイズ変更に応じたドラッグが可能です。Collapse、Expand、および Resize のプログラム可能なイベントでデザインされており、キーボード操作が完全にサポートされます。
     </Description>
-<ShortDescription>
-      サイズ変更可能で縮小可能なパネルを使用した動的なレイアウトを作成します。このユニークなコントロールは、水平または垂直の表示、Left、 Right、または Collapse のボタンを使用できます。また、コンテナー ウィジェットのサイズ変更に応じたドラッグが可能です。Collapse、Expand、および Resize のプログラム可能なイベントでデザインされており、キーボード操作が完全にサポートされます。
-    </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="hint" Value="ツリーから場所を選択します。" />
       <LocalizedSampleString Key="notFound" Value="情報は見つかりませんでした。" />
@@ -77,5 +71,8 @@
     <Sample>basic-vertical-splitter</Sample>
     <Sample>basic-horizontal-splitter</Sample>
     <Sample>nested-splitters</Sample>
+    <Sample>aspnet-mvc-helper-splitter</Sample>
+    <Sample>api-events-splitter</Sample>
+    <Sample>typescript</Sample>
   </TOC>
 </Component>

@@ -82,7 +82,7 @@
         $(function () {
             $("#grid").igGrid({
                 columns: [
-                    { headerText: "", key: "ID", dataType: "string", width: "100px", template: "<input type='button' onclick='deleteRow(\"${ID}\")' value='$$(ColumnFixing_DeleteRowTemplateButton)' class='delete-button'/>" },
+                    { headerText: "", key: "ID", dataType: "string", width: "100px", template: "<input type='button' onclick='deleteRow(\"${ID}\")' value='$$(button_lbl_delRow)' class='delete-button'/>" },
                     { headerText: "$$(Northwind_Customers_CompanyName)", key: "CompanyName", dataType: "string", width: "250px" },
                     { headerText: "$$(Northwind_Customers_ContactName)", key: "ContactName", dataType: "string", width: "200px" },
                     { headerText: "$$(Northwind_Customers_ContactTitle)", key: "ContactTitle", dataType: "string", width: "200px" },

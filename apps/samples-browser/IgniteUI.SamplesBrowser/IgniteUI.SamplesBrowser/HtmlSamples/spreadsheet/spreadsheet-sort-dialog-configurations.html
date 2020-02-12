@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Spreadsheet Custom Sort Dialog Configurations</title>
+
+	<!--<meta http-equiv="x-ua-compatible" content="IE=9">-->
+	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script src="../../js/modernizr.min.js"></script>
+	<script src="../../js/jquery.min.js"></script>
+	<script src="../../js/jquery-ui.min.js"></script>
+
+	<!-- Ignite UI Required Combined JavaScript Files -->
+	<script src="../../igniteui/js/infragistics.core.js"></script>
+	<script src="../../igniteui/js/infragistics.lob.js"></script>
+	<script src="../../igniteui/js/infragistics.excel-bundled.js"></script>
+	<script src="../../igniteui/js/infragistics.spreadsheet-bundled.js"></script>
+
+    <style>
+        .ui-igspreadsheet .ui-menu-item {
+            white-space: nowrap;
+        }
+    </style>
+
+</head>
+<body>
+	<div id="spreadsheet1"></div>
+	<script type="text/javascript">
+		$( function () {
+			if ($("#spreadsheet1").length !== 0) {
+				$("#spreadsheet1").igSpreadsheet({
+					height: "600",
+					width: "100%",
+					activeWorksheetChanged: function (evt, ui) {
+						if (ui.newActiveWorksheetName == "Statistics") {
+							$("#spreadsheet1").igSpreadsheet("option", "activeCell", "E7");
+						} else {
+							$("#spreadsheet1").igSpreadsheet("option", "activeCell", "J15");
+						}
+					}
+				});
+
+				var workbook = null;
+				var xhr = new XMLHttpRequest();
+				xhr.open('GET', '../../data-files/CustomSortData.xlsx', true);
+				xhr.responseType = 'arraybuffer';
+
+				xhr.onload = function (e) {
+					// response is unsigned 8 bit integer
+					var responseArray = new Uint8Array(this.response);
+					$.ig.excel.Workbook.load(responseArray, function () {
+						workbook = arguments[0];
+						setInitialSettings();
+					}, function () {
+						console.log("fail");
+					})
+				};
+				xhr.send();
+
+				function setInitialSettings() {
+					$("#spreadsheet1").igSpreadsheet("option", "workbook", workbook);
+					var ws = workbook.worksheets("Table data");
+					$("#spreadsheet1").igSpreadsheet("option", "activeWorksheet", ws);
+					$("#spreadsheet1").igSpreadsheet("option", "activeCell", "J15");
+					$("#spreadsheet1").igSpreadsheet("option", "zoomLevel", "95");
+				}
+			}
+		});
+	</script>
+</body>
+</html>

@@ -17,11 +17,11 @@ $(function () {
                 name: "xAxis",
                 type: "categoryX",
                 label: "Year",
-                title: "$$(CategoryAxis_title_energy_production)"
+                title: "$$(Data_Year)"
             }, {
                 name: "EnergyAxis",
                 type: "numericY",
-                title: "$$(NumericAxis_title_energy_production)"
+                title: "$$(Data_EnergyUnits)"
             }],
         series: [{
                 name: "series1",

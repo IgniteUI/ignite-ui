@@ -5,9 +5,6 @@
     <Description>
       Shows Validator widget functionality.
     </Description>
-<ShortDescription>
-      Shows Validator widget functionality.
-    </ShortDescription>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="submit" Value="Sign Up" />
       <LocalizedSampleString Key="validator_first_name" Value="First name*" />
@@ -41,9 +38,6 @@
     <Description>
       Validator ウィジェットの機能を紹介します。
     </Description>
-<ShortDescription>
-      Validator ウィジェットの機能を紹介します。
-    </ShortDescription>
     <LocalizedSampleStrings> 
       <LocalizedSampleString Key="submit" Value="サインアップ" />
       <LocalizedSampleString Key="validator_first_name" Value="名前*" />
@@ -78,5 +72,6 @@
   <IconImage></IconImage>
   <ClientRuntime></ClientRuntime>
   <TOC>
+    <!--<Sample>basic-usage</Sample>-->
   </TOC>
 </Component>

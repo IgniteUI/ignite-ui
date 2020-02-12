@@ -14,45 +14,52 @@
             margin-right: 10px;
         }
 
-        .slider {
-            width: 100px;
-            margin: 0px 3px -1px 6px;
-            padding-right: 3px;
-            display: inline-block;
-            float: right;
-        }
-
         .optionsPane {
             position: relative;
             float: initial;
-            width: 350px;
+            width: 270px;
             margin: 6px 3px 6px 6px;
             display: inline-block;
             padding-top: 18px;
         }
 
-        .selector {
-            float: right;
-        }
-
-        .optionContainer {
+        .optionsColumn {
             float: left;
             position: relative;
-            width: 300px;
+            /*width: 300px;*/
             margin: 2px;
             padding: 2px;
             display: inline-block;
-            border: 1px solid #e0e0e0;
             -moz-border-radius: 4px;
             -webkit-border-radius: 4px;
             border-radius: 4px;
+            border: 1px solid #e0e0e0;
         }
 
-        .labels {
-            padding-left: 7px;
-            padding-right: 7px;
-            width: 15px;
+        .slider {
+            width: 250px;
+            margin: 10px 10px 4px 6px;
+            padding-right: 3px;
+            padding-left: 3px;
+            display: inline-block;
+            float: left;
         }
+
+        .values {
+            padding-left: 7px;
+            padding-right: 0px;
+            width: 30px;
+        }
+         
+        .selector {
+            width: 250px;
+            margin: 10px 10px 4px 6px;
+            padding-right: 3px;
+            padding-left: 3px;
+            display: inline-block;
+            float: left;
+        }
+
     </style>
 
     <script src="../../js/modernizr.min.js"></script>
@@ -67,144 +74,136 @@
     <div id="chart" class="chart" style="width:600px;height:400px"></div>
 
     <div class="optionsPane">
-        <div><b>$$(AxisTickmarkOptionsLbl)</b></div>
+        <div><b>$$(XAxisOptionsLbl)</b></div>
 
-        <div class="optionContainer">
-            <div><b>$$(XAxisTickmarksLbl)</b></div>
+        <div class="optionsColumn">
             <div>
-                <label id="XAxisTickmarkLengthLbl">$$(AxisTickmarkLengthLbl)</label>
-                <label id="XAxisTickmarkLengthValueLbl" class="labels">5</label>
+                <label>$$(AxisTickmarkLength)</label>
+                <label id="XAxisTickmarkLength" class="values">5</label>
                 <div id="XAxisTickmarkLengthSlider" class="slider"></div>
             </div>
 
             <div>
-                <label id="XAxisTickmarkThicknessLbl">$$(AxisTickmarkThicknessLbl)</label>
-                <label id="XAxisTickmarkThicknessValueLbl" class="labels">3</label>
+                <label>$$(AxisTickmarkThickness)</label>
+                <label id="XAxisTickmarkThickness" class="values">3</label>
                 <div id="XAxisTickmarkThicknessSlider" class="slider"></div>
             </div>
 
             <div>
-                <label id="XAxisTickMarkStrokeLbl">$$(AxisTickMarkStrokeLbl)</label>
-            
+                <label>$$(AxisTickmarkStroke)</label>
                 <select class="selector" id="XAxixTickmarkColorPicker">
-                    <option value="lightgray">lightgray</option>
+                    <option value="gray">gray</option>
                     <option value="blue">blue</option>
                     <option value="red">red</option>
                     <option value="green">green</option>
                     <option value="orange">orange</option>
-                    <option value="cyan">cyan</option>
-                    <option value="yellow">yellow</option>
                     <option value="violet">violet</option>
                     <option value="indigo">indigo</option>
-                    <option value="rgba(0,0,0,0)">transparent</option>
+                    <option value="black">black</option>
+                    <option value="white">white</option>
                 </select>
             </div>
-       </div>
-       <div class="optionContainer">
-           <div><b>$$(YAxisTickmarksLbl)</b></div>
-           <div>
-               <label id="YAxisTickmarkLengthLbl">$$(AxisTickmarkLengthLbl)</label>
-               <label id="YAxisTickmarkLengthValueLbl" class="labels">5</label>
-               <div id="YAxisTickmarkLengthSlider" class="slider"></div>
-           </div>
+        </div>
 
-           <div>
-               <label id="YAxisTickmarkThicknessLbl">$$(AxisTickmarkThicknessLbl)</label>
-               <label id="YAxisTickmarkThicknessValueLbl" class="labels">3</label>
-               <div id="YAxisTickmarkThicknessSlider" class="slider"></div>
-           </div>
+    </div>
+    <div class="optionsPane">
+        <div><b>$$(YAxisOptionsLbl)</b></div>
 
-           <div>
-               <label id="YAxisTickMarkStrokeLbl">$$(AxisTickMarkStrokeLbl)</label>
+        <div class="optionsColumn">  
+            <div>
+                <label>$$(AxisTickmarkLength)</label>
+                <label id="YAxisTickmarkLength" class="values">5</label>
+                <div id="YAxisTickmarkLengthSlider" class="slider"></div>
+            </div>
 
-               <select class="selector" id="YAxixTickmarkColorPicker">
-                   <option value="lightgray">lightgray</option>
-                   <option value="blue">blue</option>
-                   <option value="red">red</option>
-                   <option value="green">green</option>
-                   <option value="orange">orange</option>
-                   <option value="cyan">cyan</option>
-                   <option value="yellow">yellow</option>
-                   <option value="violet">violet</option>
-                   <option value="indigo">indigo</option>
-                   <option value="transparent">transparent</option>
-               </select>
-           </div>
-       </div>
-     </div>
+            <div>
+                <label>$$(AxisTickmarkThickness)</label>
+                <label id="YAxisTickmarkThickness" class="values">3</label>
+                <div id="YAxisTickmarkThicknessSlider" class="slider"></div>
+            </div>
+
+            <div>
+                <label>$$(AxisTickmarkStroke)</label>
+                <select class="selector" id="YAxixTickmarkColorPicker">
+                    <option value="gray">gray</option>
+                    <option value="blue">blue</option>
+                    <option value="red">red</option>
+                    <option value="green">green</option>
+                    <option value="orange">orange</option>
+                    <option value="violet">violet</option>
+                    <option value="indigo">indigo</option>
+                    <option value="black">black</option>
+                    <option value="white">white</option>
+                </select>
+            </div>
+        </div>
+    </div>
 
     <script type="text/javascript">
 
         var data = [
-                 { "CountryName": "China", "Pop1995": 1216, "Pop2005": 1297, "Pop2015": 1361, "Pop2025": 1394 },
-                 { "CountryName": "India", "Pop1995": 920, "Pop2005": 1090, "Pop2015": 1251, "Pop2025": 1396 },
-                 { "CountryName": "United States", "Pop1995": 266, "Pop2005": 295, "Pop2015": 322, "Pop2025": 351 },
-                 { "CountryName": "Indonesia", "Pop1995": 197, "Pop2005": 229, "Pop2015": 256, "Pop2025": 277 },
-                 { "CountryName": "Brazil", "Pop1995": 161, "Pop2005": 186, "Pop2015": 204, "Pop2025": 218 }
+                 { "CountryName": "CHN", "Population 1995": 1216, "Population 2005": 1297, "Population 2015": 1361, "Population 2025": 1394 },
+                 { "CountryName": "IND", "Population 1995": 920, "Population 2005": 1090, "Population 2015": 1251, "Population 2025": 1396 },
+                 { "CountryName": "USA", "Population 1995": 266, "Population 2005": 295, "Population 2015": 322, "Population 2025": 351 },
+                 { "CountryName": "BRA", "Population 1995": 161, "Population 2005": 186, "Population 2015": 204, "Population 2025": 218 }
         ];
 
+        // CODE SNIPPET
         $(function () {
             $("#chart").igCategoryChart({
-                title: "$$(AxisIntervals_ChartTitle)",
-                subtitle: "$$(AxisIntervals_ChartSubtitle)",
-                xAxisTitle: "$$(AxisIntervals_XAxisTitle)",
-                yAxisTitle: "$$(AxisIntervals_YAxisTitle)",
                 dataSource: data,
                 chartType: "auto",
-                xAxisTickLength: 5,
-                yAxisTickLength: 5,
-                xAxisTickStrokeThickness: 3,
-                yAxisTickStrokeThickness: 3,
+                xAxisTickLength: 10,
+                yAxisTickLength: 10,
+                xAxisTickStrokeThickness: 1,
+                yAxisTickStrokeThickness: 1,
+                xAxisTickStroke: "gray",
+                yAxisTickStroke: "gray",
             });
         });
+        // CODE SNIPPET
+
+        $("#chart").igCategoryChart({ title: "$$(DataInfo_PopulationPerCountry)" });
 
         $("#YAxixTickmarkColorPicker").change(function (e) {
-            var ybrush = $(this).val();
-            $("#chart").igCategoryChart("option", "yAxisTickStroke", ybrush);
+            var brush = $(this).val();
+            $("#chart").igCategoryChart("option", "yAxisTickStroke", brush);
         });
 
         $("#XAxixTickmarkColorPicker").change(function (e) {
-            var xbrush = $(this).val();
-            $("#chart").igCategoryChart("option", "xAxisTickStroke", xbrush);
+            var brush = $(this).val();
+            $("#chart").igCategoryChart("option", "xAxisTickStroke", brush);
         });
 
         $("#XAxisTickmarkLengthSlider").slider({
-            min: 1,
-            max: 50,
-            value: 5,
+            min: 1, max: 50, value: 10,
             slide: function (e, ui) {
                 $("#chart").igCategoryChart("option", "xAxisTickLength", ui.value);
-                $("#XAxisTickmarkLengthValueLbl").text(ui.value);
-            }
-        });
-
-        $("#XAxisTickmarkThicknessSlider").slider({
-            min: 1,
-            max: 20,
-            value: 3,
-            slide: function (e, ui) {
-                $("#chart").igCategoryChart("option", "xAxisTickStrokeThickness", ui.value);
-                $("#XAxisTickmarkThicknessValueLbl").text(ui.value);
+                $("#XAxisTickmarkLength").text(ui.value);
             }
         });
 
         $("#YAxisTickmarkLengthSlider").slider({
-            min: 1,
-            max: 50,
-            value: 5,
+            min: 1, max: 50, value: 10,
             slide: function (e, ui) {
                 $("#chart").igCategoryChart("option", "yAxisTickLength", ui.value);
-                $("#YAxisTickmarkLengthValueLbl").text(ui.value);
+                $("#YAxisTickmarkLength").text(ui.value);
             }
-        }); 
+        });
+
+        $("#XAxisTickmarkThicknessSlider").slider({
+            min: 1, max: 20, value: 2,
+            slide: function (e, ui) {
+                $("#chart").igCategoryChart("option", "xAxisTickStrokeThickness", ui.value);
+                $("#XAxisTickmarkThickness").text(ui.value);
+            }
+        });
 
         $("#YAxisTickmarkThicknessSlider").slider({
-            min: 1,
-            max: 20,
-            value: 3,
+            min: 1, max: 20, value: 2,
             slide: function (e, ui) {
                 $("#chart").igCategoryChart("option", "yAxisTickStrokeThickness", ui.value);
-                $("#YAxisTickmarkThicknessValueLbl").text(ui.value);
+                $("#YAxisTickmarkThickness").text(ui.value);
             }
         });
 

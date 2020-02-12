@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Selection</Title>
+    <Description>
+        <![CDATA[
+        This sample demonstrates the Selection feature of the igHierarchicalGrid. Selection operates in two distinct modes: cell and row. Cell mode allows you to select individual cells. Row mode allows you to select individual rows. Each of the two modes can be configure in either single or multiple selection by setting the multipleSelection to true.<br/>
+        The grid on the top is configured in single cell selection mode.<br/>
+        The grid on the bottom is configured in the multiple row selection mode.
+        ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Feature Inheritance (igHierarchicalGrid)" TopicName="ighierarchicalgrid-feature-inheritance"/>
+      <HelpTopic Title="Selection Overview (igHierarchicalGrid)" TopicName="jquery-ighierarchical-grid-selection-overview"/>
+      <HelpTopic Title="Enabling Selection (igHierarchicalGrid)" TopicName="jquery-ighierarchical-grid-features-selection-enabling-ighierarchical-grid-selection"/>
+      <HelpTopic Title="Selecting and Deselecting Rows and Cells Programmatically (igHierarchicalGrid)" TopicName="jquery-ighierarchical-grid-selecting-and-deselecting-rows-and-cell-programmatically-in-ighierarchicalgrid"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>選択</Title>
+    <Description>
+    <![CDATA[
+        このサンプルでは、igHierarchicalGrid の選択機能を紹介します。選択はセルおよび行モードがあります。セル モードでは特定のセルを選択できます。行モードでは特定の行を選択できます。2 つのモードを単一選択または複数選択に設定できます。multipleSelection を true に設定すると、複数選択が有効になります。<br/>
+        上のグリッドは単一セル選択モードに構成されます。<br/>
+        下のグリッドは複数行選択モードに構成されます。
+     ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igHierarchicalGrid 機能の継承" TopicName="ighierarchicalgrid-feature-inheritance"/>
+      <HelpTopic Title="選択の概要 (igHierarchicalGrid)" TopicName="jquery-ighierarchical-grid-selection-overview"/>
+      <HelpTopic Title="選択の有効化 (igHierarchicalGrid)" TopicName="jquery-ighierarchical-grid-features-selection-enabling-ighierarchical-grid-selection"/>
+      <HelpTopic Title="igHierarchicalGrid の行とセルのプログラムによる選択および選択解除" TopicName="jquery-ighierarchical-grid-selecting-and-deselecting-rows-and-cell-programmatically-in-ighierarchicalgrid"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridSelection" LinkUrl="ui.igGridSelection_hg" />
+  </ApiLinks>
+  <Tags>Selection</Tags>  
+</Sample>

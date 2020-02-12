@@ -1,14 +1,28 @@
 /********************************
     Menu
 ********************************/
+var sfOptions = {
+    animation: { opacity: 'show' },
+    animationOut: { opacity: 'hide' },
+    speed: 300,
+    delay: 600,
+    onShow: function () {
+        if (this.parent('.menu-full-width').length) {
+            this.animate({ opacity: 1 }, 300);
+        }
+    },
+    onHide: function () {
+        if (this.parent('.menu-full-width').length) {
+            this.animate({ opacity: 0 }, 300);
+        }
+    }
+};
 // jQuery Functions
-
 (function ($) {
     'use strict';
     var settings = { screenSize: 960 },
         isMobileDevice = false,
-        dragging = false,
-        $navigation = $('.navigation--navbar.sf-menu');
+        dragging = false;
     function toggleMobileSubMenu(e) {
         if ($(window).width() < settings.screenSize && !dragging) {
             e.preventDefault();
@@ -27,9 +41,9 @@
             $('.globalnav__mobile-menu').addClass('responsive');
             $menu.superfish('destroy');
 
-            $navigation.off('touchstart').on('touchstart', '.navigation__sub-menu', function (e) { dragging = false; });
-            $navigation.off('touchmove').on('touchmove', '.navigation__sub-menu', function (e) { dragging = true; });
-            $navigation.off('touchend click').on('touchend click', '.navigation__sub-menu', { dragging: dragging }, toggleMobileSubMenu);
+            $menu.off('touchstart').on('touchstart', '.navigation__sub-menu', function (e) { dragging = false; });
+            $menu.off('touchmove').on('touchmove', '.navigation__sub-menu', function (e) { dragging = true; });
+            $menu.off('touchend click').on('touchend click', '.navigation__sub-menu', { dragging: dragging }, toggleMobileSubMenu);
 
             $('.globalnav__overlay').off('click').on('click', function (e) {
                 e.preventDefault();
@@ -43,12 +57,12 @@
             isMobileDevice = false;
 
             if ($menu.hasClass('responsive')) {
-                $navigation.off('touchstart touchend touchmove', '.navigation__sub-menu');
-                $navigation.removeAttr('style').find('ul').removeAttr('style');
+                $menu.off('touchstart touchend touchmove', '.navigation__sub-menu');
+                $menu.removeAttr('style').find('ul').removeAttr('style');
                 $('.globalnav__menu-toggle, .navigation__sub-menu, .globalnav__overlay').removeClass('opened');
                 $menu.removeClass('responsive');
                 $('.globalnav__mobile-menu').removeClass('responsive');
-                $menu.superfish('init');
+                $menu.superfish(sfOptions);
             }
         }
     }
@@ -86,22 +100,17 @@ var igNavigation = (function ($) {
     'use strict';
     // Get link by section or article id
     function getRelatedNavigation(el) {
-        return $('.globalnav__secondary a[href=#' + $(el).attr('id') + ']');
+        return $('.globalnav__secondary a[href="#' + $(el).attr('id') + '"]');
     }
 
     var init = function () {
 
         var $menu = $('.navigation.navigation--navbar');
         // Instantiate Superfish Menu
-        $menu.superfish({
-            animation: { opacity: 'show' },
-            animationOut: { opacity: 'hide' },
-            speed: 400,
-            delay: 600
-        }).responsiveSF();
+        $menu.superfish(sfOptions).responsiveSF();
 
         if ($('.globalnav__secondary').length > 0 && !$('.globalnav').hasClass('globalnav--with-second-nav')) {
-           $('.globalnav').addClass('globalnav--with-second-nav');
+            $('.globalnav').addClass('globalnav--with-second-nav');
         }
 
         // Toggle Mobile Menu Display
@@ -137,35 +146,19 @@ var igNavigation = (function ($) {
                     $('.globalnav__search .gsc-input-box .gsc-input').blur();
                 }
             });
+            searchUtility.init();
 
-            // Google CSE Script
-            var gcsePlaceholder = $('.globalnav__search').data('placeholder') || "Search Infragistics.com";
-            var cx = $('.globalnav__search').data('cx') || '008615130266203034153:oleanbjsfso';
-            var gcse = document.createElement('script');
-            gcse.type = 'text/javascript';
-            gcse.async = true;
-            gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
-            var s = document.getElementsByTagName('script')[0];
-            s.parentNode.insertBefore(gcse, s);
-            // Set Interval to add placeholder
-            var gcseInterval = setInterval(function () {
-                $("input.gsc-input").attr('placeholder', gcsePlaceholder);
-                // Clear the interval when placeholder has been applied
-                if ($("input.gsc-input").attr('placeholder') === gcsePlaceholder) {
-                    clearInterval(gcseInterval);
-                }
-            }, 1000);
-            
         }
-        
+
 
         // Enable Sticky Header Behavior
         if ($('body').hasClass('sticky-header')) {
-            var $navbarContainer = $('.globalnav__container');
-            var navHeightOffset = parseInt(jQuery('#header-wrap').attr('data-default-height'), 10);
+            var $navbarContainer = $('.globalnav__container'),
+                navHeightOffset = parseInt(jQuery('#header-wrap').attr('data-default-height'), 10);
 
             // Make Navigation Sticky
-            $navbarContainer.waypoint('sticky', {
+            var stickyNav = new Waypoint.Sticky({
+                element: $navbarContainer,
                 handler: function (direction) {
                     if (direction === 'down') {
                         $('.globalnav__container').addClass('no-transparent').removeClass('transparent');
@@ -180,26 +173,26 @@ var igNavigation = (function ($) {
 
             // Highlight Anchor links in Secondary Navigation when content matches
             if ($('.globalnav__secondary').length > 0) {
-                $('.be-section').waypoint(function (direction) {
-                    if (direction == 'down') {
+                var highlightNavDown = $('.be-section').waypoint(function (direction) {
+                    if (direction === "down") {
                         $('.globalnav__secondary a').removeClass('active');
-                        getRelatedNavigation(this).toggleClass('active');
+                        getRelatedNavigation(this.element).toggleClass('active');
                     }
                 }, {
-                    offset: navHeightOffset
-                })
-                .waypoint(function (direction) {
-                    if (direction == 'up') {
+                        offset: navHeightOffset
+                    });
+                var highlightNavUp = $('.be-section').waypoint(function (direction) {
+                    if (direction === "up") {
                         $('.globalnav__secondary a').removeClass('active');
-                        getRelatedNavigation(this).toggleClass('active');
+                        getRelatedNavigation(this.element).toggleClass('active');
                     }
                 }, {
-                    offset: function () { return -$(this).height() + navHeightOffset; }
-                });
+                        offset: function () { return -$(this.element).height() + navHeightOffset; }
+                    });
             }
         }
     }
-    
+
     return { init: init };
 })(jQuery);
 

@@ -1,25 +1,20 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>ASP.NET MVC</Title>
+    <Title>Bind to Collection</Title>
     <Description>
-      The helper binds to a collection of objects on the server and serializes the collection to JSON objects and renders the required igDoughnutChart HTML and JavaScript.
+      This is an example of rendering the igDoughnutChart using the ASP.NET MVC helper. The helper binds to a
+      collection of objects on the server and serializes the collection to JSON objects and renders the required igDoughnutChart HTML and JavaScript.
     </Description>
-    <ShortDescription>
-      This is an example of rendering the igDoughnutChart using the ASP.NET MVC helper. 
-    </ShortDescription>
     <HelpTopics>
       <HelpTopic Title="Adding igDoughnutChart to an ASP.NET MVC Application" TopicName="igdoughnutchart-adding-using-the-mvc-helper"/>
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>ASP.NET MVC</Title>
+    <Title>コレクションにバインド</Title>
     <Description>
-      ヘルパーはサーバーのオブジェクトのコレクションにバインドし、コレクションを JSON オブジェクトにシリアル化し、必要な igDoughnutChart HTML および JavaScript を描画します。
+      このサンプルでは、ASP.NET MVC ヘルパーを使用して igDoughnutChart を描画する方法を紹介します。ヘルパーはサーバーのオブジェクトのコレクションにバインドし、コレクションを JSON オブジェクトにシリアル化し、必要な igDoughnutChart HTML および JavaScript を描画します。
     </Description>
-    <ShortDescription>
-      このサンプルでは、ASP.NET MVC ヘルパーを使用して igDoughnutChart を描画する方法を紹介します。
-    </ShortDescription>
     <HelpTopics>
       <HelpTopic Title="ASP.NET MVC アプリケーションへの igDoughnutChart の追加" TopicName="igdoughnutchart-adding-using-the-mvc-helper"/>
     </HelpTopics>

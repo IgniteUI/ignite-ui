@@ -517,6 +517,11 @@ window.sbSideNav = {
 		$("#contentLayer").on("click", function () {
 			self.setMenuClosed();
 		});
+
+	    // Open/Close the navSamples menu of navSampleGroup
+		$(".navSampleGroupTitle").click(function () {
+		    self.openCloseMenuItem($(this), ".navSamplesList", ".hamburgerMenu");
+		});
 	},
 	refreshScroll: function () {
 		this.navContainer.igScroll("refresh");

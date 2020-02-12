@@ -45,7 +45,6 @@
       <LocalizedSampleString Key="Quarter" Value="Quarter"/>
       <LocalizedSampleString Key="RemoteXmlaAccess" Value="Remote XMLA Access"/>
       <LocalizedSampleString Key="RequiredDate" Value="Required Date"/>
-      <LocalizedSampleString Key="RevenuePerUnitsSold" Value="Revenue per Units Sold"/>
       <LocalizedSampleString Key="Sales" Value="Sales"/>
       <LocalizedSampleString Key="Salespeople" Value="Salespeople"/>
       <LocalizedSampleString Key="Salesperson" Value="Salesperson"/>
@@ -66,13 +65,11 @@
       <LocalizedSampleString Key="Bikes" Value="Bikes"/>
       <LocalizedSampleString Key="Clothing" Value="Clothing"/>
       <LocalizedSampleString Key="Components" Value="Components"/>
+      <LocalizedSampleString Key="RevenuePerUnitsSold" Value="Revenue per Units Sold"/>      
     </LocalizedSampleStrings>
     <Description>
       Get the facts straight with an HTML jQuery-based pivot grid that lets your end-users perform complex analysis on supplied data. Using the Online Analytical Processing (OLAP) approach to present the result of multi-dimensional queries in an easy to comprehend manner.
     </Description>
-<ShortDescription>
-      Get the facts straight with an HTML jQuery-based pivot grid that lets your end-users perform complex analysis on supplied data. Using the Online Analytical Processing (OLAP) approach to present the result of multi-dimensional queries in an easy to comprehend manner.
-    </ShortDescription>
     <PageKeywords>igPivotGrid</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -100,7 +97,7 @@
       <LocalizedSampleString Key="Date" Value="日付"/>
       <LocalizedSampleString Key="Dates" Value="日付"/>
       <LocalizedSampleString Key="Day" Value="日"/>
-      <LocalizedSampleString Key="DirectXmlaAccess" Value="直接 XMLA アクセス"/>
+      <LocalizedSampleString Key="DirectXmlaAccess" Value="ダイレクト XMLA アクセス"/>
       <LocalizedSampleString Key="Discount" Value="割引"/>
       <LocalizedSampleString Key="Downloaded" Value="ダウンロード完了"/>
       <LocalizedSampleString Key="Freight" Value="発送"/>
@@ -118,7 +115,6 @@
       <LocalizedSampleString Key="Quarter" Value="四半期"/>
       <LocalizedSampleString Key="RemoteXmlaAccess" Value="リモート XMLA アクセス"/>
       <LocalizedSampleString Key="RequiredDate" Value="配達日"/>
-      <LocalizedSampleString Key="RevenuePerUnitsSold" Value="販売単位ごとの売上"/>
       <LocalizedSampleString Key="Sales" Value="セールス"/>
       <LocalizedSampleString Key="Salespeople" Value="営業担当者"/>
       <LocalizedSampleString Key="Salesperson" Value="営業担当者"/>
@@ -139,13 +135,11 @@
       <LocalizedSampleString Key="Bikes" Value="自転車"/>
       <LocalizedSampleString Key="Clothing" Value="衣類"/>
       <LocalizedSampleString Key="Components" Value="部品"/>
+      <LocalizedSampleString Key="RevenuePerUnitsSold" Value="販売単位ごとの売上"/>
     </LocalizedSampleStrings>
     <Description>
       HTML jQuery ベース ピボット グリッドでデータを分かりやすく表示できるため、エンドユーザーは複雑なデータを簡単に分析することができます。オンライン解析処理 (OLAP) を使用して多次元クエリの結果を分かりやすく表示します。
     </Description>
-<ShortDescription>
-      HTML jQuery ベース ピボット グリッドでデータを分かりやすく表示できるため、エンドユーザーは複雑なデータを簡単に分析することができます。オンライン解析処理 (OLAP) を使用して多次元クエリの結果を分かりやすく表示します。
-    </ShortDescription>
     <PageKeywords>igPivotGrid</PageKeywords>
   </LocalizedContent>
   <ClientApiUrl>ui.igPivotGrid</ClientApiUrl>
@@ -155,10 +149,15 @@
   <ClientRuntime>jQueryUI</ClientRuntime>
   <Status>Updated</Status>
   <TOC>
+    <Sample>binding-to-flat-data-source</Sample>
     <Sample>binding-to-xmla-data-source</Sample>
+    <Sample>custom-drag-drop-validation</Sample>
+    <Sample>drag-drop-custom-elements</Sample>
+    <Sample>expand-members</Sample>
     <Sample>chart-integration</Sample>
     <Sample>layout-modes</Sample>
     <Sample>sorting</Sample>
+    <Sample>all-grid-features</Sample>
     <Sample>remote-adomd-provider</Sample>
     <Sample>remote-xmla-provider</Sample>
     <Sample>using-the-asp-net-mvc-helper-with-flat-data-source</Sample>

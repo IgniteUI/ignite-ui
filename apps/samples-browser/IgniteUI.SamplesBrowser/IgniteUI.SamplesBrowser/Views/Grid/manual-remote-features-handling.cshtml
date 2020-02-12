@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+	<title></title>
+
+	<!-- Ignite UI Required Combined CSS Files -->
+	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script src="../../js/modernizr.min.js"></script>
+	<script src="../../js/jquery.min.js"></script>
+	<script src="../../js/jquery-ui.min.js"></script>
+
+	<!-- Ignite UI Required Combined JavaScript Files -->
+	<script src="../../igniteui/js/infragistics.core.js"></script>
+	<script src="../../igniteui/js/infragistics.lob.js"></script>
+</head>
+<body>
+	<script>
+		$(function () {
+			$("#grid").igGrid({
+				autogenerateColumns: false,
+				responseDataKey: "Records",
+				height: 500,
+				width: "100%",
+				dataSource: "@(Url.Action("GridRemoteData"))",
+				columns: [{
+					key: 'OrderID',
+					dataType: 'number',
+					headerText: 'Order ID',
+					width: '10%'
+				}, {
+					key: 'OrderDate',
+					dataType: 'date',
+					headerText: 'Order Date',
+					width: '15%'
+				}, {
+					key: 'ShipName',
+					dataType: 'string',
+					headerText: 'Ship Name',
+					width: '20%'
+				}, {
+					key: 'ShipAddress',
+					dataType: 'string',
+					headerText: 'Ship Address',
+					width: '25%'
+				}, {
+					key: 'TotalItems',
+					dataType: 'number',
+					headerText: 'Total Items',
+					width: '10%'
+				}, {
+					key: 'TotalPrice',
+					dataType: 'number',
+					headerText: 'Total Price',
+					width: '15%'
+				}],
+				features: [
+					{ name: "Paging", type: "remote", recordCountKey: "TotalRecordsCount" },
+					{
+						name: "Sorting", type: "remote",
+						sortUrlKey: 'sort',
+						sortUrlKeyAscValue: 'asc',
+						sortUrlKeyDescValue: 'desc'
+					},
+					{ name: "Filtering", type: "remote", filterExprUrlKey: "filter" }
+				]
+			});
+		});
+	</script>
+	<table id="grid"></table>
+</body>
+</html>

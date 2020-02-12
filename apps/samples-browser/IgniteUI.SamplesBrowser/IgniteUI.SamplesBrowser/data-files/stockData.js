@@ -4,7 +4,7 @@
  	"CompanyName": "Baxalta Incorporated",
  	"Price": 46.02,
  	"Change": -0.39,
- 	"Volume": "228,648,358",
+ 	"Volume": 228648358,
  	"ValueChangesList": [
 		{
 			"Price": 45.84
@@ -36,7 +36,7 @@
  	"CompanyName": "Weatherford International plc",
  	"Price": 5.89,
  	"Change": 6.51,
- 	"Volume": "119,148,961",
+ 	"Volume": 119148961,
  	"ValueChangesList": [{
  		"Price": 5.96
  	}, {
@@ -67,7 +67,7 @@
  	"CompanyName": "Bank of America Corporation",
  	"Price": 14.94,
  	"Change": 0.54,
- 	"Volume": "64,328,265",
+ 	"Volume": 64328265,
  	"ValueChangesList": [{
  		"Price": 14.81
  	}, {
@@ -97,7 +97,7 @@
  	"CompanyName": "Oracle Corporation",
  	"Price": 38.66,
  	"Change": -3.97,
- 	"Volume": "51,063,430",
+ 	"Volume": 51063430,
  	"ValueChangesList": [{
  		"Price": 39.06
  	}, {
@@ -127,7 +127,6 @@
  	"CompanyName": "Alibaba Group Holding Limited",
  	"Price": 77.3,
  	"Change": 0.8,
- 	"Volume": "--",
  	"ValueChangesList": [{
  		"Price": 78.83
  	}, {
@@ -157,7 +156,7 @@
  	"CompanyName": "Ford Motor Co.",
  	"Price": 13.21,
  	"Change": 0.76,
- 	"Volume": "41,614,650",
+ 	"Volume": 41614650,
  	"ValueChangesList": [{
  		"Price": 13.27
  	}, {
@@ -187,7 +186,6 @@
  	"CompanyName": "Apple Inc.",
  	"Price": 97.72,
  	"Change": -0.75,
- 	"Volume": "--",
  	"ValueChangesList": [{
  		"Price": 97.03
  	}, {
@@ -217,7 +215,7 @@
  	"CompanyName": "Advanced Micro Devices, Inc.",
  	"Price": 4.24,
  	"Change": -4.29,
- 	"Volume": "35,335,545",
+ 	"Volume": 35335545,
  	"ValueChangesList": [{
  		"Price": 4.25
  	}, {
@@ -247,7 +245,7 @@
  	"CompanyName": "Micron Technology, Inc.",
  	"Price": 13.11,
  	"Change": 0.15,
- 	"Volume": "31,941,886",
+ 	"Volume": 31941886,
  	"ValueChangesList": [{
  		"Price": 13.03
  	}, {
@@ -277,7 +275,7 @@
  	"CompanyName": "Pfizer Inc.",
  	"Price": 34.87,
  	"Change": 0.35,
- 	"Volume": "30,178,076",
+ 	"Volume": 30178076,
  	"ValueChangesList": [{
  		"Price": 34.63
  	}, {
@@ -307,7 +305,7 @@
  	"CompanyName": "Chesapeake Energy Corporation",
  	"Price": 4.25,
  	"Change": -2.75,
- 	"Volume": "30,103,494",
+ 	"Volume": 30103494,
  	"ValueChangesList": [{
  		"Price": 4.32
  	}, {
@@ -337,7 +335,6 @@
  	"CompanyName": "Valeant Pharmaceuticals International, Inc.",
  	"Price": 29.41,
  	"Change": -1.28,
- 	"Volume": "--",
  	"ValueChangesList": [{
  		"Price": 29.33
  	}, {
@@ -367,7 +364,7 @@
  	"CompanyName": "Freeport-McMoRan Inc.",
  	"Price": 10.66,
  	"Change": 0.57,
- 	"Volume": "29,646,485",
+ 	"Volume": 29646485,
  	"ValueChangesList": [{
  		"Price": 10.74
  	}, {
@@ -397,7 +394,7 @@
  	"CompanyName": "The Chemours Company",
  	"Price": 8.86,
  	"Change": 0.68,
- 	"Volume": "25,409,002",
+ 	"Volume": 25409002,
  	"ValueChangesList": [{
  		"Price": 9.03
  	}, {
@@ -427,7 +424,7 @@
  	"CompanyName": "Petróleo Brasileiro S.A. - Petrobras",
  	"Price": 5.92,
  	"Change": 1.89,
- 	"Volume": "24,770,182",
+ 	"Volume": 24770182,
  	"ValueChangesList": [{
  		"Price": 5.83
  	}, {
@@ -457,7 +454,7 @@
   	"CompanyName": "Aurinia Pharmaceuticals Inc",
   	"Price": 4.09,
   	"Change": "-0.17",
-  	"Volume": "77,265",
+  	"Volume": 77265,
  	"ValueChangesList": [{
  		"Price": 5.83
  	}, {
@@ -487,7 +484,7 @@
  	"CompanyName": "Sysco Corporation",
  	"Price": 52.21,
  	"Change": "0.45",
- 	"Volume": "3.594M",
+ 	"Volume": 3594000,
  	"ValueChangesList": [{
  		"Price": 52.83
  	}, {
@@ -517,7 +514,7 @@
  	"CompanyName": "Vipshop Holdings Limited",
  	"Price": 15.52,
  	"Change": "0.59",
- 	"Volume": "8M",
+ 	"Volume": 8000000,
  	"ValueChangesList": [{
  		"Price": 15.83
  	}, {
@@ -547,7 +544,7 @@
  	"CompanyName": "Mid-America Apartment Communities Inc.",
  	"Price": 102.15,
  	"Change": "0.73",
- 	"Volume": "525,042",
+ 	"Volume": 525042,
  	"ValueChangesList": [{
  		"Price": 102.83
  	}, {
@@ -577,7 +574,7 @@
  	"CompanyName": "Q BioMed Inc",
  	"Price": 3.21,
  	"Change": "0.39",
- 	"Volume": "22,036",
+ 	"Volume": 22036,
  	"ValueChangesList": [{
  		"Price": 3.83
  	}, {
@@ -607,7 +604,7 @@
  	"CompanyName": "Activision Blizzard, Inc",
  	"Price": 41.14,
  	"Change": "-0.17",
- 	"Volume": "9.42M",
+ 	"Volume": 9420000,
  	"ValueChangesList": [{
  		"Price": 42.83
  	}, {
@@ -637,7 +634,7 @@
  	"CompanyName": "Yahoo! Inc.",
  	"Price": 42.94,
  	"Change": "1.67",
- 	"Volume": "25.18M",
+ 	"Volume": 25180000,
  	"ValueChangesList": [{
  		"Price": 42.83
  	}, {
@@ -667,7 +664,7 @@
  	"CompanyName": "Repros Therapeutics Inc",
  	"Price": 2.21,
  	"Change": "0.09",
- 	"Volume": "471,765",
+ 	"Volume": 471765,
  	"ValueChangesList": [{
  		"Price": 2.83
  	}, {
@@ -697,7 +694,6 @@
  	"CompanyName": "Xylem Inc",
  	"Price": 48.45,
  	"Change": "0.3",
- 	"Volume": "",
  	"ValueChangesList": [{
  		"Price": 48.83
  	}, {
@@ -727,7 +723,7 @@
  	"CompanyName": "MGT Capital Investments, Inc",
  	"Price": 3.18,
  	"Change": "2.91",
- 	"Volume": "10.669M",
+ 	"Volume": 10669000,
  	"ValueChangesList": [{
  		"Price": 3.83
  	}, {
@@ -757,7 +753,7 @@
  	"CompanyName": "Nintendo Co. Ltd",
  	"Price": 27.43,
  	"Change": "-0.9",
- 	"Volume": "1.68M",
+ 	"Volume": 1680000,
  	"ValueChangesList": [{
  		"Price": 27.83
  	}, {
@@ -787,7 +783,7 @@
  	"CompanyName": "Approach Resources, Inc.",
  	"Price": 2.45,
  	"Change": "0.54",
- 	"Volume": "4.37M",
+ 	"Volume": 4370000,
  	"ValueChangesList": [{
  		"Price": 2.83
  	}, {
@@ -817,7 +813,7 @@
  	"CompanyName": "Rennova Health, Inc",
  	"Price": 0.31,
  	"Change": "-0.01",
- 	"Volume": "2.29M",
+ 	"Volume": 2290000,
  	"ValueChangesList": [{
  		"Price": 0.83
  	}, {
@@ -847,7 +843,7 @@
  	"CompanyName": "Eleven Biotherapeutics, Inc",
  	"Price": 4.71,
  	"Change": "0.68",
- 	"Volume": "8.16M",
+ 	"Volume": 8160000,
  	"ValueChangesList": [{
  		"Price": 5.83
  	}, {
@@ -877,7 +873,7 @@
  	"CompanyName": "Honeywell International Inc.",
  	"Price": 116.1,
  	"Change": "-0.27",
- 	"Volume": "2.633M",
+ 	"Volume": 2633000,
  	"ValueChangesList": [{
  		"Price": 115.83
  	}, {
@@ -907,7 +903,7 @@
  	"CompanyName": "Applied Materials, Inc",
  	"Price": 115.18,
  	"Change": "0.36",
- 	"Volume": "12.784M"	,
+ 	"Volume": 12784000,
  	"ValueChangesList": [{
  		"Price": 115.83
  	}, {
@@ -937,7 +933,7 @@
  	"CompanyName": "Vuzix Corporation",
  	"Price": 7.87,
  	"Change": "0.12",
- 	"Volume": "549,141",
+ 	"Volume": 549141,
  	"ValueChangesList": [{
  		"Price": 7.83
  	}, {
@@ -967,7 +963,7 @@
  	"CompanyName": "iShares MSCI Emerging Markets",
  	"Price": 37.5,
  	"Change": "0.12",
- 	"Volume": "48,410,528",
+ 	"Volume": 48410528,
  	"ValueChangesList": [{
  		"Price": 37.83
  	}, {
@@ -997,7 +993,7 @@
  	"CompanyName": "Direxion Daily Gold Miners Bear",
  	"Price": 4.92,
  	"Change": "0.01",
- 	"Volume": "47,010,171",
+ 	"Volume": 47010171,
  	"ValueChangesList": [{
  		"Price": 4.83
  	}, {
@@ -1027,7 +1023,7 @@
  	"CompanyName": "VanEck Vectors Gold Miners",
  	"Price": 31.04,
  	"Change": "0",
- 	"Volume": "41,345,348",
+ 	"Volume": 41345348,
  	"ValueChangesList": [{
  		"Price": 34.83
  	}, {
@@ -1057,7 +1053,7 @@
  	"CompanyName": "iShares MSCI Japan",
  	"Price": 12.33,
  	"Change": "0.06",
- 	"Volume": "36,790,117",
+ 	"Volume": 36790117,
  	"ValueChangesList": [{
  		"Price": 12.83
  	}, {
@@ -1087,7 +1083,7 @@
  	"CompanyName": "United States Oil",
  	"Price": 10.5,
  	"Change": "0.29",
- 	"Volume": "30,638,098",
+ 	"Volume": 30638098,
  	"ValueChangesList": [{
  		"Price": 12.83
  	}, {
@@ -1117,7 +1113,7 @@
  	"CompanyName": "iPath® S&P 500 VIX ST Futures™ ",
  	"Price": 36.95,
  	"Change": "0.33",
- 	"Volume": "28,336,540",
+ 	"Volume": 28336540,
  	"ValueChangesList": [{
  		"Price": 36.83
  	}, {
@@ -1147,7 +1143,7 @@
  	"CompanyName": "VelocityShares 3x Long Crude Oil",
  	"Price": 22.66,
  	"Change": "1.76",
- 	"Volume": "25,286,238",
+ 	"Volume": 25286238,
  	"ValueChangesList": [{
  		"Price": 22.83
  	}, {
@@ -1177,7 +1173,7 @@
  	"CompanyName": "ProShares Ultra VIX Short-Term Futures",
  	"Price": 20.72,
  	"Change": "0.38",
- 	"Volume": "23,433,916",
+ 	"Volume": 23433916,
  	"ValueChangesList": [{
  		"Price": 22.83
  	}, {
@@ -1207,7 +1203,7 @@
  	"CompanyName": "Financial Select Sector SPDR",
  	"Price": 23.87,
  	"Change": "0.05",
- 	"Volume": "21,202,311",
+ 	"Volume": 21202311,
  	"ValueChangesList": [{
  		"Price": 22.83
  	}, {
@@ -1237,7 +1233,7 @@
  	"CompanyName": "iShares MSCI Brazil Capped",
  	"Price": 34.46,
  	"Change": "0.41",
- 	"Volume": "18,497,970",
+ 	"Volume": 18497970,
  	"ValueChangesList": [{
  		"Price": 34.83
  	}, {
@@ -1267,7 +1263,7 @@
   	"CompanyName": "B2Gold Corp",
   	"Price": 3.45,
   	"Change": 0.04,
-  	"Volume": "11,413,520",
+  	"Volume": 11413520,
   	"ValueChangesList": [{
   		"Price": 3.93
   	}, {
@@ -1297,7 +1293,7 @@
  	"CompanyName": "New Concept Energy Inc",
  	"Price": 3.93,
  	"Change": 0.53,
- 	"Volume": "8,648,291",
+ 	"Volume": 8648291,
  	"ValueChangesList": [{
  		"Price": 3.93
  	}, {
@@ -1327,7 +1323,7 @@
  	"CompanyName": "Gold Standard Ventures Corp",
  	"Price": 2.74,
  	"Change": 0.15,
- 	"Volume": "5,155,806",
+ 	"Volume": 5155806,
  	"ValueChangesList": [{
  		"Price": 2.93
  	}, {
@@ -1357,7 +1353,7 @@
  	"CompanyName": "New Gold Inc",
  	"Price": 5.69,
  	"Change": 0.02,
- 	"Volume": "4,614,039",
+ 	"Volume": 4614039,
  	"ValueChangesList": [{
  		"Price": 5.93
  	}, {
@@ -1387,7 +1383,7 @@
  	"CompanyName": "Synergy Resources Corp",
  	"Price": 6.88,
  	"Change": 0,
- 	"Volume": "2,892,933",
+ 	"Volume": 2892933,
  	"ValueChangesList": [{
  		"Price": 5.93
  	}, {
@@ -1417,7 +1413,7 @@
  	"CompanyName": "NovaBay Pharmaceuticals Inc",
  	"Price": 3.8,
  	"Change": 1.34,
- 	"Volume": "1,876,720",
+ 	"Volume": 1876720,
  	"ValueChangesList": [{
  		"Price": 4.93
  	}, {
@@ -1447,7 +1443,7 @@
  	"CompanyName": "Great Panther Silver Ltd",
  	"Price": 1.45,
  	"Change": 0.01,
- 	"Volume": "1,873,072",
+ 	"Volume": 1873072,
  	"ValueChangesList": [{
  		"Price": 1.93
  	}, {
@@ -1477,7 +1473,7 @@
  	"CompanyName": "Vista Gold Corp",
  	"Price": 1.08,
  	"Change": 0.05,
- 	"Volume": "1,803,532",
+ 	"Volume": 1803532,
  	"ValueChangesList": [{
  		"Price": 1.93
  	}, {
@@ -1507,7 +1503,7 @@
  	"CompanyName": "Sandstorm Gold Ltd",
  	"Price": 6.51,
  	"Change": 0.07,
- 	"Volume": "1,711,944",
+ 	"Volume": 1711944,
  	"ValueChangesList": [{
  		"Price": 6.93
  	}, {
@@ -1537,7 +1533,7 @@
  	"CompanyName": "Uranium Energy Corp",
  	"Price": 1.1,
  	"Change": 0.1,
- 	"Volume": "1,655,793",
+ 	"Volume": 1655793,
  	"ValueChangesList": [{
  		"Price": 1.93
  	}, {

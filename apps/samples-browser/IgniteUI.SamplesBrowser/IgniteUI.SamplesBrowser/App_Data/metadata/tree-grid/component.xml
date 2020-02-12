@@ -51,13 +51,17 @@
       <LocalizedSampleString Key="Northwind_Employees_Languages" Value="Languages"/>
       <LocalizedSampleString Key="Northwind_Employees_Notes" Value="Notes"/>
       <LocalizedSampleString Key="Employees_HireDate" Value="Hire Date"/>
+      <LocalizedSampleString Key="TreeGridRowSelectorNumberingMode_label" Value="rowSelectorNumberingMode: hierarchical"/>
+      <LocalizedSampleString Key="TreeGridCheckboxMode_label" Value="Configure TreeGrid's RowSelectors feature"/>
+      <LocalizedSampleString Key="TreeGridCheckboxMode_selection_settings" Value="Selecting settings"/>
+      <LocalizedSampleString Key="TreeGridCheckboxMode_rs_settings" Value="Row Selectors settings"/>
+      <LocalizedSampleString Key="TreeGridCheckboxMode_rschkbox_settings" Value="Row Selectors Checkbox settings"/>
       <LocalizedSampleString Key="Export_FlatDS_Button" Value="Export Flat Data"/>
       <LocalizedSampleString Key="Export_HierarchicalDS_Button" Value="Export Hierarchical Data"/>
 			<LocalizedSampleString Key="Updating_SaveChanges" Value="Save Changes"/>
 			<LocalizedSampleString Key="Updating_Undo" Value="Undo"/>
 			<LocalizedSampleString Key="Updating_Redo" Value="Redo"/>
     </SampleStrings>
-    <ShortDescription>The igTreeGrid control represents data in a hierarchical grid view and it is designed to handle large amount of data.The main difference with igHierarchicalGrid control is that the igTreeGrid control has one columns collection for all the hierarchical layouts. </ShortDescription>
     <Description>The igTreeGrid control represents data in a hierarchical grid view and it is designed to handle large amount of data.The main difference with igHierarchicalGrid control is that the igTreeGrid control has one columns collection for all the hierarchical layouts. </Description>
     <PageKeywords>igTreeGrid</PageKeywords>
   </LocalizedContent>
@@ -112,13 +116,17 @@
       <LocalizedSampleString Key="Northwind_Employees_Languages" Value="言語"/>
       <LocalizedSampleString Key="Northwind_Employees_Notes" Value="メモ"/>
       <LocalizedSampleString Key="Employees_HireDate" Value="雇用日"/>
+      <LocalizedSampleString Key="TreeGridRowSelectorNumberingMode_label" Value="rowSelectorNumberingMode: hierarchical"/>
+      <LocalizedSampleString Key="TreeGridCheckboxMode_label" Value="TreeGrid の RowSelectors 機能の構成"/>
+      <LocalizedSampleString Key="TreeGridCheckboxMode_selection_settings" Value="選択設定"/>
+      <LocalizedSampleString Key="TreeGridCheckboxMode_rs_settings" Value="行セレクターの設定"/>
+      <LocalizedSampleString Key="TreeGridCheckboxMode_rschkbox_settings" Value="行セレクターのチェックボックス設定"/>
       <LocalizedSampleString Key="Export_FlatDS_Button" Value="フラット データのエクスポート"/>
       <LocalizedSampleString Key="Export_HierarchicalDS_Button" Value="階層データのエクスポート"/>
 			<LocalizedSampleString Key="Updating_SaveChanges" Value="変更の保存"/>
 			<LocalizedSampleString Key="Updating_Undo" Value="元に戻す"/>
 			<LocalizedSampleString Key="Updating_Redo" Value="やり直し"/>
     </SampleStrings>
-    <ShortDescription>igTreeGrid コントロールはデータを階層グリッド ビューで表示し、データを大量に処理できます。igHierarchicalGrid コントロールと異なり、igTreeGrid コントロールですべての階層レイアウトは 1 つの列コレクションを使用します。 </ShortDescription>
     <Description>igTreeGrid コントロールはデータを階層グリッド ビューで表示し、データを大量に処理できます。igHierarchicalGrid コントロールと異なり、igTreeGrid コントロールですべての階層レイアウトは 1 つの列コレクションを使用します。 </Description>
     <PageKeywords>igTreeGrid</PageKeywords>
   </LocalizedContent>
@@ -128,9 +136,13 @@
   <IconImage>jquery-treegrid-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <Sample>json-binding</Sample>
+    <Sample>file-explorer</Sample>
     <Sample>balance-sheet</Sample>
+    <Sample>row-selectors</Sample>
     <Sample>load-on-demand</Sample>
     <Sample>updating</Sample>
+    <Sample>aspnet-mvc-helper</Sample>
     <Sample>remote-features</Sample>
     <Sample>paging</Sample>
     <Sample>export-to-excel</Sample>

@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+</head>
+<body>
+    <table id="grid"></table>
+    <script src="../../data-files/adventureworks.min.js"></script>
+    <script>
+        $(function () {
+            $("#grid").igGrid({
+                autoGenerateColumns: false,
+                width: "100%",
+                height: "400px",
+                columns: [
+                    { headerText: "$$(AdventureWorks_Products_ProductID)", key: "ProductID", dataType: "number", width: "20%" },
+                    { headerText: "$$(AdventureWorks_Products_Name)", key: "Name", dataType: "string", width: "30%" },
+                    { headerText: "$$(AdventureWorks_Products_ProductNumber)", key: "ProductNumber", dataType: "string", width: "20%" },
+                    { headerText: "$$(AdventureWorks_Products_MakeFlag)", key: "MakeFlag", dataType: "bool", width: "25%" }
+                ],
+                dataSource: adventureWorks,
+                features: [
+                    {
+                        name: 'GroupBy',
+                        columnSettings: [
+                            {
+                                columnKey: "Name",
+                                isGroupBy: true,
+                                compareFunc: groupByFirstLetter,
+								groupLabelFormatter: function (val) {
+									val = val || "";
+									return val.substring(0, 1);
+								}
+                            }
+                        ]
+                    }
+                ]
+            });
+        });
+        function groupByFirstLetter(val1, val2) {
+        	val1 = val1 || "";
+        	val2 = val2 || "";
+        	val1 = val1.substring(0, 1);
+        	val2 = val2.substring(0, 1);
+        	return val1 > val2 ? 1 : val1 < val2 ? -1 : 0;
+        }
+    </script>
+</body>
+</html>

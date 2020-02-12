@@ -13,6 +13,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         private const string _jqueryMobileStructureLocal = "../../css/jqm/jquery.mobile.structure.min.css";
         private const string _igniteLocal = "../../igniteui/";
         private const string _sbRef = "../../";
+        private const string _prismJS = "../js/external/prism.js";
 
         public string ReplaceDependenciessWithCdn(string code, bool localinstall = false)
         {
@@ -22,7 +23,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
                 .Replace(_jqueryUILocal, _config.jQueryUiCdnUrl)
                 .Replace(_jqueryMobileJsLocal, _config.jQueryMobileJsCdnUrl)
                 .Replace(_jqueryMobileStructureLocal, _config.jQueryMobileStructureCdnUrl)
-                .Replace(_igniteLocal, _config.IgCdnRoot);
+                .Replace(_igniteLocal, _config.IgCdnRoot)
+                .Replace(_prismJS, _config.PrismJS);
             if (!localinstall)
                 code = code.Replace(_sbRef, _config.GetApplicationRootUrl() + "/");
              return code;

@@ -94,6 +94,7 @@ new Dictionary<string, Dictionary<string, object>>();
 				var newValues = GenerateNewPrice(currData.Price);
 				currData.Price = newValues["Price"];
 				currData.Change = newValues["ChangePercent"];
+				currData.ValueChangesList.RemoveAt(0);
 				currData.ValueChangesList.Add(new StockData() { Price = newValues["Price"] });
 				newData.Add(currData);
 			}

@@ -120,11 +120,13 @@ namespace IgniteUI.SamplesBrowser.BuildHelper
 
         public Dictionary<string, string> ParseLocalizedSampleStrings(string culture)
         {
-            Dictionary<string, string> localizedStrings = new Dictionary<string, string>();
+            var localizedStrings = new Dictionary<string, string>();
 
             var nodes = GetLocalizedContentNodes(BuildHelperConfig.LocalizedSampleString, culture);
             XAttribute key;
             XAttribute value;
+
+            var duplicatedStrings = new Dictionary<string, string>(); 
 
             foreach (var node in nodes)
             {
@@ -132,7 +134,30 @@ namespace IgniteUI.SamplesBrowser.BuildHelper
                 value = node.Attribute(BuildHelperConfig.Value);
 
                 if (key != null && value != null)
-                    localizedStrings.Add(key.Value, value.Value);
+                {
+                    var strKey = key.Value;
+                    var strValue = value.Value;
+                     
+                    if (localizedStrings.ContainsKey(key.Value))
+                    {
+                        duplicatedStrings.Add(strKey, strValue);
+                    }
+                    else
+                    { 
+                        localizedStrings.Add(strKey, strValue);
+                    }
+                }
+            }
+
+            if (duplicatedStrings.Count > 0)
+            {
+                var msg = "Cannot add duplicated localization strings: \n";
+                foreach (var str in duplicatedStrings)
+                {
+                    msg += "- " + str.Key + " = " + str.Value + "\n";
+                } 
+                Log.Error(msg);
+                throw new Exception("Remove duplicated strings in LocalizedSampleStrings element of above file.");
             }
 
             return localizedStrings;

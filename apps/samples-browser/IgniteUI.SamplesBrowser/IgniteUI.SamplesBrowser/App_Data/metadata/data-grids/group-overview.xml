@@ -1,0 +1,282 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Grids - jQuery / HTML5 Grid Widgets – Ignite UI</Title>
+    <Description>
+      <![CDATA[
+      <link href="css/sp-redesign.css" rel="stylesheet">
+<div class="FeaturesGroup">
+   <div class="hero-section" style="background: #333333 url(~/images/marketing/Features-pages/FeaturePage_Header_Background.jpg) no-repeat scroll top !important; height:500px;">
+      <div class="hero-image foreground-image" style="background: url(~/images/marketing/Features-pages/Data-Grids/FeaturePage_Header_Foreground_DataGrids.png) no-repeat scroll 44px bottom; height:500px;">
+         <div class="hero-section-inner-wrap container">
+            <div class="hero-section-inner">
+               <h1 class="heroImageTitle"><span class="bold">IgniteUI</span> jQuery and ASP.NET MVC Controls</span></h1>
+               <a class="be-button orange-bg white-text be-button-mobile" href="https://www.igniteui.com/download">Download</a>
+            </div>
+         </div>
+      </div>
+   </div>
+   <div class="be-section gray-background">
+      <div class="container">
+         <h2 class="text-transform-uppercase orange-text group-title bold">Data Grids</h2>
+         <div class="largeTitle">Overview</div>
+         <div class="largeDesc">
+            <p class="padding-top-bottom-20">Designed for the modern web – high-performance, touch-friendly and responsive design – our HTML5 JavaScript data grids deliver on your enterprise business needs.</p>
+            <a href="~/grid/overview" class="orange-text align-center">Check out the samples</a> 
+         </div>
+         <img src="~/images/marketing/Features-pages/Data-Grids/Grid_Overview.png" />
+      </div>
+   </div>
+   <div class="be-section white-background">
+      <div class="container">
+         <div class="mdTitle">Data Grids for Every Scenario</div>
+         <div class="medDesc">We don’t lock you in to a single data display – Ignite UI includes a grid for flat data display, hierarchical master-detail, hierarchical tree-lists and even support for multi-dimensional OLAP data.</div>
+         <img src="~/images/marketing/Features-pages/Data-Grids/Grid_EveryScenario.png" />
+      </div>
+   </div>
+   <div class="be-section white-background">
+      <div class="container">
+         <div class="one-half clearfix column-block">
+            <div class="smTitle bold">Flat Data</div>
+            <img src="~/images/marketing/Features-pages/Data-Grids/Grid_FlatData.jpg" />
+            <div class="medDesc">
+               <p class="padding-top-bottom-20">Ignite UI includes the fastest HTML5 JavaScript grid on the market.  Bind to a variety of data sources including JSON, XML, HTML tables, .NET collections, and even .NET DataTables. The HTML5 grid works with popular open source libraries including AngularJS, KnockoutJS, History.js, JsRender, and Bootstrap. It includes the features you expect – data editing, sorting, filtering, grouping, column pinning, column resizing, column summaries, data templates, paging, load-on-demand, and a lot more.</p>
+               <a href="~/grid/overview" class="orange-text">Check out the samples</a>
+            </div>
+            <div class="smTitle bold">Hierarchical / Master Detail Data</div>
+            <img src="~/images/marketing/Features-pages/Data-Grids/Grid_Hierarchical.png" />
+            <div class="medDesc">
+               <p class="padding-top-bottom-20">Built on top of the flat data grid, the HTML5 hierarchical grid delivers on master-detail displays with no compromises.  Bind the hierarchical grid to a variety of data sources including JSON, XML, .NET collections, and even .NET DataSets. Use load-on-demand to deliver any amount of data to client.  Included are interactions that you need for your enterprise apps – data editing, sorting, filtering, column resizing, column summaries, paging, and more.</p>
+               <a href="~/hierarchical-grid/overview" class="orange-text">Check out the samples</a>
+            </div>
+         </div>
+         <div class="one-half clearfix column-block">
+            <div class="smTitle bold">Tree Grid Data</div>
+            <img src="~/images/marketing/Features-pages/Data-Grids/Grid_TreeData.png" />
+            <div class="medDesc">
+               <p class="padding-top-bottom-20">The HTML5 TreeGrid presents hierarchical data by combining the principles of a tree and tabular data into a single control – with rollup summaries, sorting, filtering, grouping, paging, column-fixing and hiding, and more. The Tree Grid presents hierarchical data similar to the Ignite UI HTML5 hierarchical grid control - but the tree grid displays data all in the same columns.  Perfect for financial applications like balance sheets, or any data scenario that requires roll-up columns or hierarchical data displayed in fixed columns.  The Tree Grid supports line of business features like data editing, sorting, filtering, paging, column fixing, column hiding, multi-column headers and more.</p>
+               <a href="~/tree-grid/overview" class="orange-text">Check out the samples</a>
+            </div>
+      </div>
+   </div>
+</div>
+<div class="be-section gray-background"	style="background: #ededed url(~/images/marketing/Features-pages/Data-Grids/Grid_ModernWeb_Background.jpg) no-repeat scroll center !important;">
+   <div class="container">
+      <div class="one-half clearfix column-block">
+         <div class="mdTitle">Designed for the <span class="orange-text bold">Modern Web</span></div>
+         <div class="medDesc">Deliver mobile-first and touch-first experience to your customers out of the box. Designed for modern touch and responsive web, feel safe building apps that run on any device size.   Use the Ignite UI Layout Manager, Tile Manager, Splitter or even Bootstrap to build responsive, beautiful applications with a wide variety of built-in customizable themes.</div>
+      </div>
+      <div class="one-half clearfix column-block padding-top-bottom-20">
+         <img src="~/images/marketing/Features-pages/Data-Grids/Grid_ModernWeb.png"/>
+      </div>
+   </div>
+</div>
+<div class="be-section padding-top-bottom-50 white-background">
+   <div class="container">
+      <div class="mdTitle">Databinding with AngularJS, KnockoutJS or Microsoft MVC</div>
+      <img style="max-width: 147px" src="~/images/marketing/Homepage/Homepage_AngularJS2_Logo.png" />
+      <div class="medDesc padding-top-bottom-20">Ignite UI delivers inherent Angular 2 support. All Ignite UI controls have component definitions with Angular 2 and are <a href="https://github.com/IgniteUI/igniteui-angular2" target="_blank">hosted on GitHub</a>.</div>
+      <img  style="max-width: 147px" src="~/images/marketing/Features-pages/Data-Grids/Grid_AngularJS_Logo.png" />
+      <div class="medDesc padding-top-bottom-20">Use our AngularJS directives to declaratively build your next JavaScript and HTML based MVC app.  Our directives housed on github give you full two-way databinding and clean Angular integration.</div>
+      <img class="logo" src="~/images/marketing/Features-pages/Data-Grids/Grid_Knockout_Logo.png" />
+         <div class="medDesc padding-top-bottom-20">Our KnockoutJS support delivers dependency tracking, templating and automatic UI refresh using Knockout’s easy mapping of DOM elements to your data model.</div>
+         <img class="logo" src="~/images/marketing/Features-pages/Data-Grids/Grid_VS_Logo.png" />
+         <div class="medDesc padding-top-bottom-20">Get the full power of Visual Studio with our MVC components.  Use the most powerful IDE in the world and your C# expertise to build complete, modern web experiences.</div>
+      </div>
+   </div>
+   <div class="be-section gray-background"	style="background: #ededed url(~/images/marketing/Features-pages/Data-Grids/Grid_Interactions_Background.jpg) no-repeat scroll center !important;">
+      <div class="container">
+         <div class="mdTitle">Rich Data <span class="orange-text bold">Interactions</span></div>
+         <div class="medDesc">Give your users the interaction experience they expect – features like data entry, grouping, sorting, paging, filtering, column templates, column pinning, and more are available in the grid controls.</div>
+         <img src="~/images/marketing/Features-pages/Data-Grids/Grid_Interactions.png" />
+      </div>
+   </div>
+   <div class="be-section white-background">
+      <div class="container">
+         <div class="one-half clearfix column-block">
+            <div class="mdTitle">Flexible Layout for Responsive Design </div>
+            <div class="medDesc">
+               <p class="padding-top-bottom-20">Customize column layout based on screen size with our built-in responsive design features.  This features let you hide columns, template columns, and change the entire data display based on the device screen size.</p>
+               <a href="~/grid/responsive-web-design-mode" class="orange-text align-center">Check out the samples</a>
+            </div>
+            <img src="~/images/marketing/Features-pages/Data-Grids/Grid_Responsive.jpg" />
+         </div>
+         <div class="one-half clearfix column-block">
+            <div class="mdTitle">High-Performance, High-Volume Data</div>
+            <div class="medDesc">
+               <p class="padding-top-bottom-20">Built-in DOM virtualization and paging features allow you to expose a million records in no time. Load your data on demand from your backend services to minimize loading time for your applications and to bring premium user experience to your customers.</p>
+               <a href="~/grid/virtualization-continuous" class="orange-text align-center">Check out the samples</a>
+            </div>
+            <img src="~/images/marketing/Features-pages/Data-Grids/Grid_Performance_Smaller.jpg" />
+            <div class="mdTitle">Local and Remote Data Access</div>
+            <div class="medDesc">Work with any data source – local XML, JSON, HTML table or remote web service. Utilize client and server side sorting, filtering, paging, summaries and grouping for your data. Allow your customers to easily find what they are looking for.</div>
+         </div>
+      </div>
+   </div>
+   <div class="be-section gray-background"	style="background: #ededed url(~/images/marketing/Features-pages/Data-Grids/Grid_DataEntry_Background.jpg) no-repeat scroll center !important;">
+      <div class="container">
+         <div class="one-half clearfix column-block">
+            <div class="mdTitle">Efficient <span class="orange-text bold">Data Entry</span></div>
+            <div class="medDesc">
+               <p class="padding-top-bottom-20">Edit multiple records and save them all at once with the batch editing feature or edit data inline within the cell, using templates with custom editors that match the column’s data type. This allows for adding new rows and deleting rows within the grid. Validations can also be done real-time within the grid cell – and many more functionalities created to enrich the performance of your applications.</p>
+               <a href="~/grid/basic-editing" class="orange-text padding-top-bottom-20 align-center">Check out the samples</a>
+            </div>
+            <img src="~/images/marketing/Features-pages/Data-Grids/Grid_DataEntry_2.png" />
+         </div>
+         <div class="one-half clearfix column-block">
+            <div class="mdTitle">The Power of <span class="orange-text bold">Excel without Excel</span></div>
+            <div class="medDesc">
+               <p class="padding-top-bottom-20">Use our full-featured JavaScript Excel library to dynamically create spreadsheets on the client and export grid to Excel without roundtrips to the server.  You can even export your grids with features like sorting, filtering, summaries, hidden columns and more.</p>
+               <a href="~/grid/export-feature-rich-grid" class="orange-text padding-top-bottom-20 align-center">Check out the samples</a>
+            </div>
+            <img src="~/images/marketing/Features-pages/Data-Grids/Grid_Excel_2.png" />
+         </div>
+      </div>
+   </div>
+</div>
+    ]]>
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>グリッド - jQuery / HTML5 グリッド コントロール – Ignite UI</Title>
+    <Description>
+      <![CDATA[
+<link href="css/sp-redesign.css" rel="stylesheet">
+      <div class="FeaturesGroup">
+          <div class="hero-section" style="background: #333333 url(~/images/marketing/Features-pages/FeaturePage_Header_Background.jpg) no-repeat scroll top !important; height:500px;">
+              <div class="hero-image foreground-image" style="background: url(~/images/marketing/Features-pages/Data-Grids/FeaturePage_Header_Foreground_DataGrids.png) no-repeat scroll 44px bottom; height:500px;">
+	      	      <div class="hero-section-inner-wrap container">
+		              <div class="hero-section-inner">
+			      	      <h1 class="heroImageTitle"><span class="bold">Ignite UI</span> jQuery および ASP.NET MVC コントロール</span></h1>
+	          		      <a class="be-button orange-bg white-text be-button-mobile" href="https://jp.igniteui.com/download">ダウンロード</a>
+		              </div>
+		          </div>
+		      </div>
+          </div>
+	      <div class="be-section gray-background">
+	          <div class="container">
+		          <h2 class="text-transform-uppercase orange-text group-title bold">データ グリッド</h2>
+		          <div class="largeTitle">概要</div>
+		          <div class="largeDesc">
+                <p class="padding-top-bottom-20">高パフォーマンス、タッチ サポート、レスポンシブ デザインを提供数する最新の web のためにデザインされた HTML 5 JavaScript データ グリッドは、業務用アプリケーションに必要な機能をすばやく実現できます。</p>
+                <a href="~/grid/overview" class="orange-text align-center">サンプルを見る</a> 
+              </div>
+              <img src="~/images/marketing/Features-pages/Data-Grids/Grid_Overview.png" />
+    	      </div>
+	      </div>
+          <div class="be-section white-background">
+            <div class="container">
+              <div class="mdTitle">データ グリッドの用途</div>
+              <div class="medDesc">Ignite UI グリッドは、フラット データ表示、階層マスターと詳細、階層ツリー リスト、マルチ ディメンション OLAP データをサポートします。</div>
+              <img src="~/images/marketing/Features-pages/Data-Grids/Grid_EveryScenario.png" />
+            </div>
+          </div>
+	      <div class="be-section white-background">
+    	      <div class="container">
+	    	      <div class="one-half clearfix column-block">
+		  		      <div class="smTitle bold">フラット データ</div>
+      			      <img src="~/images/marketing/Features-pages/Data-Grids/Grid_FlatData.jpg" />
+		  		      <div class="medDesc">
+				          <p class="padding-top-bottom-20">Ignite UI は、業界最速の HTML5 JavaScript グリッドです。igGrid を JSON、XML、HTML テーブル、.NET コレクション、.NET DataTable などのデータ ソースにバインドできます。HTML5 グリッドは、AngularJS、KnockoutJS、History.js、JsRender、および Bootstrap などの人気のあるオープン ソース ライブラリと操作します。データ編集、並べ替え、フィルタリング、グループ化、列ピン固定、列サイズ変更、列集計、データ テンプレート、ページング、ロードオンデマンドなど、さまざまな機能が含まれます。</p>
+				          <a href="~/grid/overview" class="orange-text">サンプルを見る</a>
+				      </div>
+				      <div class="smTitle bold">階層 / マスターと詳細</div>
+	      		      <img src="~/images/marketing/Features-pages/Data-Grids/Grid_Hierarchical.png" />
+		  		      <div class="medDesc">
+	      			      <p class="padding-top-bottom-20">フラット データ グリッド上にビルドされた HTML 5 階層グリッドは、マスターと詳細表示を実現します。</p>
+	      		      </div>
+	    	      </div>
+	    	      <div class="one-half clearfix column-block">
+  				      <div class="medDesc">
+		        	      <p class="padding-top-bottom-20">階層グリッドを JSON、XML、.NET コレクション、.NET DataSet などさまざまなデータ ソースにバインドできます。ロードオンデマンドは、クライアントに任意のデータを送信できます。データ、編集、並べ替え、フィルタリング、列サイズ変更、列集計、ページングなど、業務アプリケーションに必要なインタラクション機能が含まれます。</p>
+				          <a href="~/hierarchical-grid/overview" class="orange-text">サンプルを見る</a>
+		      	      </div>
+		      	      <div class="smTitle bold">ツリー グリッド</div>
+		              <img src="~/images/marketing/Features-pages/Data-Grids/Grid_TreeData.png" />
+				      <div class="medDesc">
+		          	      <p class="padding-top-bottom-20">HTML5 TreeGrid は、ツリーと表形式を組み合わせて階層データを表示します。ロールアップ集計、並べ替え、フィルタリング、グループ化、ページング、列固定と非表示などが含まれます。ツリー グリッドは、Ignite UI HTML 5 階層グリッドコントロール同様の階層データを表します。ただしツリー グリッドは、データを同じ列に表示します。貸借対照表やロールアップ列や固定列に階層データを表示などが含まれ、財務系アプリケーションに最適です。ツリー グリッドは、データ編集、並べ替え、フィルタリング、ページング、列固定、列非表示、複数列ヘッダーなど、業務アプリケーションに必須とされる機能をサポートします。</p>
+				          <a href="~/tree-grid/overview" class="orange-text">サンプルを見る</a>
+		       	      </div>
+			      </div>
+		      </div>
+	      </div>
+	      <div class="be-section gray-background"	style="background: #ededed url(~/images/marketing/Features-pages/Data-Grids/Grid_ModernWeb_Background.jpg) no-repeat scroll center !important;">
+	  	      <div class="container">
+		 	      <div class="one-half clearfix column-block">
+			  	      <div class="mdTitle">最新 Web のためのデザイン</div>
+			  	      <div class="medDesc">モバイルおよびタッチ エクスペリエンスが定義済みのため、すばやくユーザーに提供できます。最新のタッチおよびレスポンシブ Web を念頭にデザインされており、あらゆるサイズのデバイスで実行できます。Ignite UI レイアウト マネージャー、タイル マネージャー、スプリッター、ブートストラップ、レスポンシブなどの機能、多数のカスタマイズ可能なビルトイン テーマできれいなアプリケーションが実現できます。</div>
+		  	      </div>
+	    	      <div class="one-half clearfix column-block padding-top-bottom-20">
+	      		      <img src="~/images/marketing/Features-pages/Data-Grids/Grid_ModernWeb.png"/>
+	    	      </div>
+		      </div>
+  	      </div>
+	      <div class="be-section padding-top-bottom-50 white-background">
+		      <div class="container">
+			      <div class="mdTitle">AngularJS、KnockoutJS、または Microsoft MVC でデータ バインド</div>
+            <img style="max-width: 147px" src="~/images/marketing/Homepage/Homepage_AngularJS2_Logo.png" />
+            <div class="medDesc padding-top-bottom-20">Ignite UI は Angular 2 をサポートします。 すべての Ignite UI コントロールに Angular 2 のコンポーネント定義があり、<a href="https://github.com/IgniteUI/igniteui-angular2" target="_blank">GitHub</a>でホストされます。</div>
+			      <img class="logo" src="~/images/marketing/Features-pages/Data-Grids/Grid_AngularJS_Logo.png" />
+	              <div class="medDesc">AngularJS ディレクティブを使用して次世代 JavaScript and HTML ベースの MVC アプリを作成できます。github のディレクティブは、双方向データバインドやクリーンな Angular インテグレーションが可能です。</div>
+                <img  style="max-width: 147px" src="~/images/marketing/Features-pages/Data-Grids/Grid_AngularJS_Logo.png" />
+                <div class="medDesc padding-top-bottom-20">AngularJS ディレクティブを使用して JavaScript および HTML ベースの MVC アプリケーションを宣言的に開発できます。このディレクティブは GitHub に保存され、双方向データバインディングおよび Angular 統合を提供します。</div>
+			          <img class="logo" src="~/images/marketing/Features-pages/Data-Grids/Grid_Knockout_Logo.png" />
+	              <div class="medDesc padding-top-bottom-20">KnockoutJS は、DOM 要素をデータモデルにマッピングした依存トラッキング、テンプレート、自動 UI 更新が可能です。</div>
+	              <img class="logo" src="~/images/marketing/Features-pages/Data-Grids/Grid_VS_Logo.png" />
+			      <div class="medDesc padding-top-bottom-20">Visual Studio の MVC コンポーネントを最大限に活用します。 最もパワフルな IDE と C# で完璧なウェブ エクスペリエンスを提供できます。</div>
+		      </div>
+	      </div>
+	      <div class="be-section gray-background"	style="background: #ededed url(~/images/marketing/Features-pages/Data-Grids/Grid_Interactions_Background.jpg) no-repeat scroll center !important;">
+		      <div class="container">
+			      <div class="mdTitle">リッチ データ インタラクション</div>
+			      <div class="medDesc">ユーザーが満足するインタラクション エクスペリエンス - データ入力、グループ化、並べ替え、ページング、フィルタリング、列テンプレート、列固定など、さまざまな機能が提供されます。</div>
+    		      <img src="~/images/marketing/Features-pages/Data-Grids/Grid_Interactions.png" />
+		      </div>
+	      </div>
+	      <div class="be-section white-background">
+		      <div class="container">
+			      <div class="one-half clearfix column-block">
+				      <div class="mdTitle">レスポンシブ デザインのフレキシブル レイアウト</div>
+				      <div class="medDesc">
+                <p class="padding-top-bottom-20">ビルトイン レスポンシブ デザイン機能は、画面サイズに合わせた列レイアウトのカスタマイズが可能です。デバイス画面サイズに合わせた列の非表示、テンプレート列、データ全体の表示変更機能が含まれます。</p>
+			          <a href="~/grid/responsive-web-design-mode" class="orange-text align-center">サンプルを見る</a>
+              </div>
+              <img src="~/images/marketing/Features-pages/Data-Grids/Grid_Responsive.jpg" />
+	      	  </div>
+			      <div class="one-half clearfix column-block">
+				      <div class="mdTitle">高パフォーマンス、大量のデータ</div>
+				      <div class="medDesc">
+                <p class="padding-top-bottom-20">ビルトイン DOM 視覚化とページング機能により、数百のレコードを瞬時に表示できます。バックエンド サービスからデータをオンデマンドで読み込み、アプリケーションでの読み込み時間を最小限におさえることにより、ユーザー エクスペリエンスを向上できます。</p>
+			          <a href="~/grid/virtualization-continuous" class="orange-text align-center">サンプルを見る</a>
+              </div>
+              <img src="~/images/marketing/Features-pages/Data-Grids/Grid_Performance_Smaller.jpg" />
+	        	  <div class="mdTitle">ローカルとリモート データ アクセス</div>
+				      <div class="medDesc">データ ソース (XML、JSON、HTML テーブル) またはリモート ウェブ サービスを使用できます。クライアントやサーバー サイドでの並べ替え、フィルタリング、ページング、集計、グループ化が可能です。簡単に探しているデータを探すことができます。</div>
+	         </div>
+      	</div>
+	      </div>
+	      <div class="be-section gray-background"	style="background: #ededed url(~/images/marketing/Features-pages/Data-Grids/Grid_DataEntry_Background.jpg) no-repeat scroll center !important;">
+		      <div class="container">
+         	  <div class="one-half clearfix column-block">
+			          <div class="mdTitle">効果的なデータ入力</div>
+			          <div class="medDesc">
+                  <p class="padding-top-bottom-20">複数レコードを編集し一括編集機能ですべてのレコードを一度に保存、あるいは列データ タイプに一致するカスタム エディター テンプレートを使用したセル内のデータ インライン編集が可能です。これにより、新しい行を追加したり、グリッド内の行を削除できます。グリッド セルでリアルタイムな検証が可能です。またアプリケーションにその他さまざまな機能を追加し、パフォーマンスを向上できます。</p>
+          		    <a href="~/grid/basic-editing" class="orange-text padding-top-bottom-20 align-center">サンプルを見る</a>
+                </div>
+                <img src="~/images/marketing/Features-pages/Data-Grids/Grid_DataEntry_2.png" />
+        	  </div>
+		        <div class="one-half clearfix column-block">
+		    	      <div class="mdTitle">Excel なしで Excel 機能を使用</div>
+			          <div class="medDesc">
+                  <p class="padding-top-bottom-20">JavaScript Excel library はクライアントでスプレッドシートを動的に作成し、サーバーへのラウンドトリップなしにグリッドを Excel にエクスポートします。グリッドは、並べ替え、フィルタリング、集計、列の非表示などの機能とととにエクスポートできます。</p>
+          		    <a href="~/grid/export-feature-rich-grid" class="orange-text padding-top-bottom-20 align-center">サンプルを見る</a>
+                </div>
+                <img src="~/images/marketing/Features-pages/Data-Grids/Grid_Excel_2.png" />
+		        </div>
+      	   </div>
+          </div>
+      </div>
+    ]]>
+    </Description>
+  </LocalizedContent>
+</Sample>

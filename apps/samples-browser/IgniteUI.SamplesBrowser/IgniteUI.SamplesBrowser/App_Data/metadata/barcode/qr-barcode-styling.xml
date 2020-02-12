@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>QR Styling</Title>
+    <Description>This sample demonstrates styling the igQRCodeBarcode control by configuring its colors.</Description>
+    <ShortDescription>This sample demonstrates styling the igQRCodeBarcode control by configuring its colors.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Styling igQRCodeBarcode" TopicName="igqrcodebarcode-styling"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>QR スタイル設定</Title>
+    <Description>このサンプルは、色を構成して igQRCodeBarcode コントロールにスタイルを設定する方法を紹介します。</Description>
+    <ShortDescription>このサンプルは、色を構成して igQRCodeBarcode コントロールにスタイルを設定する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igQRCodeBarcode のスタイル設定" TopicName="igqrcodebarcode-styling"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Styling</Tags>
+  <ApiLinks>
+    <ApiLink Text="backingBrush" LinkUrl="ui.igqrcodebarcode#options:backingBrush" />
+    <ApiLink Text="backingOutline" LinkUrl="ui.igqrcodebarcode#options:backingOutline" />
+    <ApiLink Text="barBrush" LinkUrl="ui.igqrcodebarcode#options:barBrush" />
+  </ApiLinks>
+</Sample>

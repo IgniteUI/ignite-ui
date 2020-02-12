@@ -67,7 +67,7 @@ actors.push(new Actor("Julia", "Roberts", { key: "USA", value: "USA" }, moviesJR
 
 $(function () {
     var i = 0, currentValue, limit,
-        imagesRoot = "http://www.igniteui.com/images/samples/templating-engine/multiConditionalColTemplate";
+        imagesRoot = "https://www.igniteui.com/images/samples/templating-engine/multiConditionalColTemplate";
 
     $("#resultGrid").igGrid({
         dataSource: actors,

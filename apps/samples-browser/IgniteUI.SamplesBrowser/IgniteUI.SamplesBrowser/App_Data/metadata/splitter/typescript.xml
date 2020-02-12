@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>TypeScript</Title>
+    <Description>
+      This sample demonstrates how to use the vertical Splitter control to manage page's layout in TypeScript.
+      The first container contains a Tree control with countries and continents defined as TypeScript classes. When a node is clicked, the description for the selected item is shown in the right panel.
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>TypeScript との連携</Title>
+    <Description>
+      このサンプルでは、垂直スプリッター コントロールを使用してページのレイアウトを TypeScript で管理する方法を紹介します。
+      最初のコンテナーは TypeScript クラスとして定義される国および大陸を含むツリー コントロールを表示します。ノードをクリックすると、選択した項目の説明が右パネルに表示されます。
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  
+    <!-- Excluding from jsFiddle because it cannot parse the TypeScript input. -->
+  <JsFiddle Exclude="true"></JsFiddle>
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>TypeScript</Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title> Handling Remote Features Manually </Title>
+    <Description>
+			<![CDATA[
+			This sample demonstrates how to handle remote features manually without relying on the IgniteUI MVC wrappers. <br/>
+			The remote features are handled on the server side in the GridRemoteData Action in the Controller. <br/>
+			When a specific action is applied to the grid (paging, filtering or sorting) a remote request will be send to the server with additional information stored in the Query String.
+			On the server side, the feature specific parameters are extracted from the Query String and the related data operations are applied to the data.
+			Once the data is fully proccessed the result is returned in JSON format to the client.
+	  ]]>
+		</Description>
+    <HelpTopics>
+			<HelpTopic Title="Sorting Overview (igGrid)" TopicName="iggrid-sorting-overview"/>
+			<HelpTopic Title="Paging (igGrid)" TopicName="iggrid-paging"/>
+			<HelpTopic Title="Filtering (igGrid)" TopicName="iggrid-filtering"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+		<Title> リモート機能を手動的に処理 </Title>
+				<Description>
+          このサンプルは、Ignite UI MVC ラッパーを使用せずにリモート機能を手動的に処理する方法を紹介します。 <br/>
+          リモート機能は、コントローラーの GridRemoteData 操作でサーバーサイドで処理されます。 <br/>
+          特定の操作がグリッドに適用された場合、リモート要求はクエリ文字列に保存された追加情報とともにサーバーへ送信されます。
+          サーバーサイドで機能固有のパラメーターがクエリ文字列から抽出され、関連データの処理がデータに適用されます。
+          データが完全に処理されると結果が JSON 形式でクライアントへ返されます。
+        </Description>
+    <HelpTopics>
+			<HelpTopic Title="並べ替えの概要 (igGrid)" TopicName="iggrid-sorting-overview"/>
+			<HelpTopic Title="ページング (igGrid)" TopicName="iggrid-paging"/>
+			<HelpTopic Title="フィルタリング (igGrid)" TopicName="iggrid-filtering"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status>New</Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>
+

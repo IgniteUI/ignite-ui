@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Charts  - Bar and Column</title>
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <!--CSS file specific for chart styling -->
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+    
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+    <script type="text/javascript" src="../../data-files/world-energy-production.js">    </script>
+
+    <script type="text/javascript">
+        $(function () {
+            
+            $("#columnChart").igDataChart({
+                width: "320px",
+                height: "350px",
+                dataSource: lastFiveYears,
+                legend: { element: "legend" },
+                title: "$$(Chart_title_energy_production)",
+                subtitle: "$$(SeriesType_CategoryColumn)",
+                // note that bar chart has category x-axis and numeric y-axis
+                axes: [{
+                    name: "xAxis", type: "categoryX", label: "Year", labelTopMargin: 5
+                }, {
+                    name: "yAxis", type: "numericY", minimumValue: 0,
+                    title: "$$(Data_EnergyUnits)",
+                }],
+                series: [
+                    CreateSeries("column", "China"),
+                    CreateSeries("column", "UnitedStates"),
+                    CreateSeries("column", "Russia"), 
+                ]
+            });
+
+            $("#barChart").igDataChart({
+                width: "320px",
+                height: "350px",
+                dataSource: lastFiveYears,
+                title: "$$(Chart_title_energy_production)", 
+                subtitle: "$$(SeriesType_CategoryBar)",
+                // note that bar chart has category y-axis and numeric x-axis
+                axes: [{
+                    name: "xAxis", type: "numericX", minimumValue: 0,
+                    title: "$$(Data_EnergyUnits)"
+                }, {
+                    name: "yAxis", type: "categoryY", label: "Year"
+                }],
+                series: [
+                    CreateSeries("bar", "China"),
+                    CreateSeries("bar", "UnitedStates"),
+                    CreateSeries("bar", "Russia"),
+                ]
+            });
+            
+            function CreateSeries(seriesType, seriesMemberPath) {                
+                var series = {
+                    type: seriesType,
+                    markerType: "none",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    name: seriesMemberPath + "series",
+                    title: seriesMemberPath,
+                    valueMemberPath: seriesMemberPath,
+                    isTransitionInEnabled: true,
+                    isHighlightingEnabled: true,
+                    showTooltip: true,
+                    thickness: 0
+                }
+                return series;
+            }
+        });
+    </script>
+
+    <style type="text/css"> 
+        .chart {
+            display: inline-block;
+        }
+        .legend {
+            display: inline-block;
+        }
+    </style>
+        
+    <div>
+        <div>
+            <div id="barChart" class="chart"></div>
+            <div id="columnChart" class="chart"></div>
+        </div>
+        <div id="legend" class="legend"></div>
+        <div class="EIA-attribution">
+            $$(Chart_lbl_energyDataFrom):<br />
+            <a href="http://www.eia.gov" target="_blank">U.S. Energy Information Administration (September 2012) </a>
+        </div>
+    </div>
+
+
+</body>
+</html>

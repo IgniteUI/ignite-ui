@@ -1,0 +1,23 @@
+﻿@using IgniteUI.SamplesBrowser.Application.Model
+@using Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
+@using Infragistics.IgniteUI.SamplesBrowser.Shared.Enums
+@using Infragistics.IgniteUI.SamplesBrowser.Shared.HtmlHelperExtensions
+@using Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
+@model IndexViewModel
+@{
+    Layout = "~/Views/Shared/_CoverLayout.cshtml";   
+}
+
+<div class="homepage FeaturesGroup" style="text-align:center;">
+	@Html.Raw(@Model.PageContentBlock)
+	<div class="be-section white-background controls-section padding-top-bottom-50" id="controls-section">
+		<div class="container">
+			<div class="one-col clearfix column-block">
+				<h1 class="pageTitle">@Html.Raw(Model.ControlListTitleHtml)</h1>
+			</div>
+			<div class="one-col clearfix column-block margin-left-0 padding-top-bottom-20">
+				@Html.IndexControlList(Model.IndexControlList, Url, Model.Resources)
+			</div>
+		</div>
+	</div>
+</div>

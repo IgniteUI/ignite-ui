@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.financialchart.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+    <script src="../../data-files/Data.js" type="text/javascript"></script>
+</head>
+<body>
+    <div id="chart" style="width:98%;height:400px"></div>
+
+    <script>
+        $(function () {
+
+            var data = PriceData.AMZN();
+            $("#chart").igFinancialChart({
+                dataSource: data,
+                chartType: "candle",
+                zoomSliderType: "candle",
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+    <style type="text/css">
+        .clear {
+            clear: both;
+        }
+
+        .ui-igrating {
+            float: left;
+        }
+
+        .ratingLabel {
+            float: left;
+            margin-left: 3px;
+            margin-right: 5px;
+        }
+        .delete-button
+        {
+            width: 100%;
+            font-size: 1em;
+            border: solid 1px #777;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #444;
+        }
+        .delete-button:hover
+        {
+            background-color: #d0edfa;
+        }
+    </style>
+
+</head>
+<body>
+    <script id="colTmpl" type="text/template">
+        <div class='tree'>
+            <ul>
+                {{each ${movies} }}
+                <li>
+                    ${movies.name}
+                    <ul>
+                        <li>Genre: ${movies.genre}</li>
+                        <li>Year: ${movies.year}</li>
+                        <li>
+                            <a>
+                                <span class='ratingLabel' style='float:left'>Rating:</span>
+                                <span class='rating'>${movies.rating}</span>
+                            </a>
+                        </li>
+                        <li class='clear'>Languages: ${movies.languages}</li>
+                        <li>Subtitles: ${movies.subtitles}</li>
+                    </ul>
+                    {{/each}}
+            </ul>
+        </div>
+    </script>
+
+    <div id="resultGrid"></div>
+    <script src="../../TypeScriptSamples/templating-engine/typescript.js"></script>
+</body>
+</html>

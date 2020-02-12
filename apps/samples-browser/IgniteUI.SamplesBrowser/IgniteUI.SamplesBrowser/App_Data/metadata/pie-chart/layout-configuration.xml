@@ -1,27 +1,19 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Layouts</Title>
-    <Description>
-      This sample demonstrates how the different options can change the layout of the pie chart control.
-    </Description>
-    <ShortDescription>
-      This sample demonstrates how the different options can change the layout of the pie chart control.
-    </ShortDescription>
-    <HelpTopics>
+    <Title>Layout Configuration</Title>
+    <ShortDescription>In this sample, you can see how the different options can change the layout of the pie chart control.</ShortDescription>
+     <Description></Description>
+   <HelpTopics>
       <HelpTopic Title="Overview" TopicName="igpiechart-overview" />
       <HelpTopic Title="Adding Pie Chart" TopicName="igpiechart-adding" />
       <HelpTopic Title="Styling Themes" TopicName="igpiechart-styling-themes" />
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>レイアウト</Title>
-    <Description>
-      このサンプルでは、円チャート コントロールのレイアウトを変更するオプションを紹介します。
-    </Description>
-    <ShortDescription>
-      このサンプルでは、円チャート コントロールのレイアウトを変更するオプションを紹介します。
-    </ShortDescription>
+    <Title>レイアウトの構成</Title>
+    <ShortDescription>このサンプルでは、円チャート コントロールのレイアウトを変更するオプションを紹介します。</ShortDescription>
+    <Description></Description>
     <HelpTopics>
       <HelpTopic Title="概要" TopicName="igpiechart-overview" />
       <HelpTopic Title="円チャートの追加" TopicName="igpiechart-adding" />

@@ -24,10 +24,9 @@
         <LocalizedSampleString Key="footerText" Value="This is my footer text." />
         <LocalizedSampleString Key="igwebsite" Value="https://www.infragistics.com" />
     </LocalizedSampleStrings>  
-    <Description></Description>
-    <ShortDescription>
+    <Description>
       Designed to replicate the functionality of a standard Windows Forms dialog box, the dialog window control allows you to popup both modal and non-modal dialogs in-browser that show all common dialog behaviors.
-    </ShortDescription>
+    </Description>
     <PageKeywords>igDialog</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -54,10 +53,9 @@
       <LocalizedSampleString Key="footerText" Value="これはフッター テキストです。" />
       <LocalizedSampleString Key="igwebsite" Value="https://jp.infragistics.com" />
     </LocalizedSampleStrings>
-    <Description></Description>
-    <ShortDescription>
+    <Description>
       標準 Windows Forms ダイアロ グボックスの機能を再現します。ASP.NET AJAX ダイアログ ウィンドウ コントロールのポップアップ機能では、モーダルおよび非モーダルでダイアログを表示できます。
-    </ShortDescription>
+    </Description>
     <PageKeywords>igDialog</PageKeywords>
   </LocalizedContent>
   <ClientApiUrl>ui.igdialog</ClientApiUrl>
@@ -66,9 +64,13 @@
   <IconImage>jquery-dialog-window-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <Sample>basic-usage</Sample>
     <Sample>icons</Sample>
     <Sample>loading-external-page</Sample>
     <Sample>modal-dialog</Sample>
     <Sample>aspnet-mvc-helper</Sample>
+    <Sample>api-and-events</Sample>
+    <Sample>typescript</Sample>
+    <Sample>angular</Sample>
   </TOC>
 </Component>

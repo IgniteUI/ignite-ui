@@ -2,10 +2,9 @@
 <Component>  
   <LocalizedContent Language="en">
     <Name>Video Player</Name>
-    <Description></Description>
-    <ShortDescription>
+    <Description>
       Add online streaming video playback with an HTML 5 video tag in many different standard formats, and in any modern browser or device. Our jQuery video player control and accompanying controls for ASP.NET MVC video players lets your users interact with and control the online streaming of your video content
-    </ShortDescription>
+    </Description>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="ig_pres" Value="Infragistics Presentation" />
       <LocalizedSampleString Key="Design" Value="Design" />
@@ -40,10 +39,9 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Name>ビデオ プレーヤー</Name>
-    <Description></Description>
-    <ShortDescription>
+    <Description>
       さまざまな表示形式に対応する HTML 5 ビデオ タグでオンライン ストリーミング ビデオ再生の追加、また、最新ブラウザーおよびデバイスでの再生が可能です。jQuery ビデオ プレーヤーおよび ASP.NET MVC ビデオ プレーヤーでは、ビデオ コンテンツのオンライン ストリーミングを制御することができます。
-    </ShortDescription>
+    </Description>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="ig_pres" Value="Infragistics プレゼンテーション" />
       <LocalizedSampleString Key="Design" Value="デザイン" />
@@ -82,6 +80,7 @@
   <IconImage>jquery-video-player-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <Sample>basic-usage</Sample>
     <Sample>aspnet-mvc-helper</Sample>
     <Sample>common-features</Sample>
     <Sample>related-videos</Sample>

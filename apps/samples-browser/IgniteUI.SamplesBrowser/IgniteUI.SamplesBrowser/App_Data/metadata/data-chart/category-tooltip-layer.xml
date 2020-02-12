@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Category Tooltip Layer</Title>
+    <ShortDescription>This sample demonstrates the Category Tooltip Layer that displays grouped tooltips for series that use a category axis. The sample options pane allows you to edit the properties of the layer, such as changing the position of the tooltip.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Category Tooltip Layer" TopicName="hoverinteractions-category-tooltip-layer" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>カテゴリ ツールチップ レイヤー</Title>
+    <ShortDescription>このサンプルは、カテゴリ軸を使用してグループ化されたツールチップを表示するカテゴリ ツール チップ レイヤーを紹介します。このサンプル オプション ペインでは、ツールチップの位置の変更など、レイヤーのプロパティを編集できます。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="カテゴリ ツールチップ レイヤー" TopicName="hoverinteractions-category-tooltip-layer" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.type" LinkUrl="ui.igDataChart#options:series.type" />
+  </ApiLinks>
+</Sample>

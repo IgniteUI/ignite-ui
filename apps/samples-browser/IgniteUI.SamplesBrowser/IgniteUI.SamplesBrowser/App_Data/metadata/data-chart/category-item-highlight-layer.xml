@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Category Item Highlight Layer</Title>
+    <ShortDescription>This sample demonstrates the Category Item Highlight Layer that highlights items in a series that use a category axis either by drawing a banded shape at their position or by rendering a marker at their position.The sample options pane allows you to edit the properties of the Category Item Highlight Layer, such as changing the color of the highlight, outline, thickness and more.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Category Item Highlight Layer" TopicName="hoverinteractions-category-item-highlight-layer" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>カテゴリ項目ハイライト レイヤー</Title>
+    <ShortDescription>このサンプルは、カテゴリ項目ハイライト レイヤーでカテゴリ軸を使用、その場でバンド図形またはマーカーを描画してシリーズの項目を強調表示します。このサンプル オプション ペインでは、カテゴリ ハイライト レイヤーのプロパティを変更できます。ハイライトの色、アウトライン、太さなどの変更が可能です。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="カテゴリ項目のハイライト レイヤー" TopicName="hoverinteractions-category-item-highlight-layer" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.type" LinkUrl="ui.igDataChart#options:series.type" />
+  </ApiLinks>
+</Sample>

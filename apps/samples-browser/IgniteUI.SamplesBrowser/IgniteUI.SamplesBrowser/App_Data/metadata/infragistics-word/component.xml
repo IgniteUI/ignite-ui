@@ -2,8 +2,7 @@
 <Component>
   <LocalizedContent Language="en">
     <Name>ASP.NET MVC Word Library</Name>
-    <Description>Create Microsoft® Word® documents in high-fidelity with the compiled assembly that writes in the widely-interoperable DOC/DOCX/WordML file format. With absolutely no Word dependency, your application can run independently of Word, and Word does not have to be installed alongside your application.</Description>
-<ShortDescription>Create Microsoft® Word® documents in high-fidelity with the compiled assembly that writes in the widely-interoperable DOC/DOCX/WordML file format. With absolutely no Word dependency, your application can run independently of Word, and Word does not have to be installed alongside your application.</ShortDescription>    
+    <Description>Create Microsoft® Word® documents in high-fidelity with the compiled assembly that writes in the widely-interoperable DOC/DOCX/WordML file format. With absolutely no Word dependency, your application can run independently of Word, and Word does not have to be installed alongside your application.</Description>    
     <PageKeywords></PageKeywords>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="Congratulation_Word" Value="Congratulations! You have successfully exported igGrid data to Word!" />
@@ -22,7 +21,6 @@
   <LocalizedContent Language="ja">
     <Name>ASP.NET MVC Word ライブラリ</Name>
     <Description>コンパイル アセンブリで Microsoft® Word® 文書を作成します。DOC、DOCX、WordML ファイル形式がサポートされています。Word に依存しないため、アプリケーションをスタンドアロンで実行でき、Word をローカルにインストールする必要はありません。</Description>
-<ShortDescription>コンパイル アセンブリで Microsoft® Word® 文書を作成します。DOC、DOCX、WordML ファイル形式がサポートされています。Word に依存しないため、アプリケーションをスタンドアロンで実行でき、Word をローカルにインストールする必要はありません。</ShortDescription>
     <PageKeywords></PageKeywords>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="Congratulation_Word" Value="エクスポートが完了しました。igGrid データの Word へのエクスポートが完了しました。" />
@@ -43,4 +41,7 @@
   <HelpPageName>infragistics.web.mvc.documents.word~infragistics.documents.word_namespace</HelpPageName>
   <IconImage></IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
+  <TOC>
+    <Sample>create-word-table</Sample>
+  </TOC>
 </Component>

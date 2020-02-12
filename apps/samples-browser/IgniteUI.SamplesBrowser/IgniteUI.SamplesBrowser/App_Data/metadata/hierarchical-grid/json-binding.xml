@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>JSON Binding</Title>
+    <Description>
+        <![CDATA[
+        The sample demonstrates how to bind igHierarchicalGrid to JSON data source.
+        ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igGrid/igDataSource Architecture Overview" TopicName="iggrid-igdatasource-architecture-overview"/>
+      <HelpTopic Title="Binding igGrid to a JavaScript array and JSON array (igGrid)" TopicName="iggrid-binding-to-javascript-array-and-json-array"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>JSON のバインド</Title>
+    <Description>
+        <![CDATA[
+        このサンプルでは、igHierarchicalGrid コントロールを JSON データ ソースにバインドする方法を紹介します。
+        ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igGrid/igDataSource アーキテクチャの概要" TopicName="iggrid-igdatasource-architecture-overview"/>
+      <HelpTopic Title="igGrid を JavaScript 配列および JSON 配列にバインディング (igGrid)" TopicName="iggrid-binding-to-javascript-array-and-json-array"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>JSON,Data Binding</Tags>
+</Sample>

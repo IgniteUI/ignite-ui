@@ -41,7 +41,8 @@
 					},
 					{ name: "Country", type: "string" },
 					{ name: "Age", type: "number" },
-					{ name: "IsActive", type: "bool" }
+                    { name: "IsActive", type: "bool" },
+                    { name: "RegistererTime" }
 				],
 			});
 			ds = new $.ig.DataSource({
@@ -134,14 +135,16 @@
 			}
 			$("#gridSimpleFiltering").igGrid({
 				autoGenerateColumns: false,
-				height: "400px",
+                height: "400px",
+                width: "100%",
 				columns: [
-					{ headerText: "$$(table_lbl_firstName)", key: "FirstName", dataType: "string" },
-					{ headerText: "$$(table_lbl_lastName)", key: "LastName", dataType: "string" },
-					{ headerText: "$$(table_lbl_register_date)", key: "RegistererDate", dataType: "date" },
-					{ headerText: "$$(table_lbl_country)", key: "Country", dataType: "string" },
-					{ headerText: "$$(table_lbl_age)", key: "Age", dataType: "number" },
-					{ headerText: "$$(table_lbl_isActive)", key: "IsActive", dataType: "bool" }
+                    { headerText: "$$(table_lbl_firstName)", key: "FirstName", dataType: "string", width: "110px" },
+                    { headerText: "$$(table_lbl_lastName)", key: "LastName", dataType: "string", width: "110px" },
+                    { headerText: "$$(table_lbl_register_date)", key: "RegistererDate", dataType: "date", width: "150px" },
+                    { headerText: "$$(table_lbl_country)", key: "Country", dataType: "string", width: "100px" },
+                    { headerText: "$$(table_lbl_age)", key: "Age", dataType: "number", width: "80px" },
+                    { headerText: "$$(table_lbl_isActive)", key: "IsActive", dataType: "bool", width: "80px" },
+                    { headerText: "$$(table_lbl_register_time)", key: "RegistererTime", dataType: "time", width: "170px" }
 				],
 				dataSource: ds.dataView(),
 				responseDataKey: "results",

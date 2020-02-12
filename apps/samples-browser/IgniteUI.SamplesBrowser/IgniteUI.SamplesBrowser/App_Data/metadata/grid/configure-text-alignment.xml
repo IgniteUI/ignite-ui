@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Configure Text Alignment</Title>
+    <Description>
+        This sample demonstrates how to customize the grid column text alignment.
+        The grid's "Product ID" and "Reorder Point" numeric columns text is aligned to the right. This is done by applying a custom CSS class to the column cells. The CSS class is configured in the grid column's columnCssClass property.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Columns and Layout (igGrid)" TopicName="iggrid-columns-and-layout"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+      <Title>テキスト配置の構成</Title>
+    <Description>
+      このサンプルでは、グリッド列のテキスト配置をカスタマイズする方法を紹介します。
+      グリッドの「製品 ID」および「再注文」の数値列のテキストが右側に配置されます。列のセルにカスタム CSS クラスが適用されています。CSS クラスはグリッド列の columnCssClass プロパティに設定されます。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="列とレイアウト" TopicName="iggrid-columns-and-layout"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Layouts,Text Alignment</Tags>
+  <ApiLinks>
+    <ApiLink Text="columnCssClass" LinkUrl="ui.iggrid#options:columns.columnCssClass" />
+  </ApiLinks>
+</Sample>
+

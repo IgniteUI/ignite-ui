@@ -18,13 +18,12 @@
       <LocalizedSampleString Key="Order_History" Value="Order History" />
       <LocalizedSampleString Key="Low" Value="Low" />
       <LocalizedSampleString Key="High" Value="High" />
+      <LocalizedSampleString Key="API_Viewer" Value="API Viewer" />
+      <LocalizedSampleString Key="API_Explorer" Value="API Explorer" />
     </LocalizedSampleStrings>
     <Description>
       The Sparkline control is a data-intense, design-simple graphic that allows end users to spot trends, variations and patterns in data in a clear and compact representation.
     </Description>
-<ShortDescription>
-      The Sparkline control is a data-intense, design-simple graphic that allows end users to spot trends, variations and patterns in data in a clear and compact representation.
-    </ShortDescription>
     <PageKeywords>igSparkline</PageKeywords>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -45,13 +44,12 @@
       <LocalizedSampleString Key="Order_History" Value="注文履歴" />
       <LocalizedSampleString Key="Low" Value="安値" />
       <LocalizedSampleString Key="High" Value="高値" />
+      <LocalizedSampleString Key="API_Viewer" Value="API ビューアー" />
+      <LocalizedSampleString Key="API_Explorer" Value="API エクスプローラー" />
     </LocalizedSampleStrings>
     <Description>
       スパークライン チャート コントロールは、データのトレンド、変更、パターンをコンパクトで分かりやすいチャートで表示します。
     </Description>
-<ShortDescription>
-      スパークライン チャート コントロールは、データのトレンド、変更、パターンをコンパクトで分かりやすいチャートで表示します。
-    </ShortDescription>
     <PageKeywords>igSparkline</PageKeywords>
   </LocalizedContent>
   <ClientApiUrl>ui.igSparkline</ClientApiUrl>
@@ -60,7 +58,11 @@
   <IconImage>jquery-sparkline.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
+    <!--NOTE the overview page is auto-inserted by SB:
+    <Sample>overview</Sample>-->
+    <Sample>bind-json</Sample>
     <Sample>bind-collection</Sample>
+    <Sample>bind-to-remote-data</Sample>
     <Sample>chart-types</Sample>
     <Sample>sparkline-in-grid</Sample>
     <Sample>normal-range-and-trend-lines</Sample>

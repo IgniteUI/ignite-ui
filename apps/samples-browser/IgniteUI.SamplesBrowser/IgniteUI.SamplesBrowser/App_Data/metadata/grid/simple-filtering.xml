@@ -4,12 +4,12 @@
     <Title>Filtering</Title>
     <ShortDescription>
       <![CDATA[
-      This sample demonstrates the simple filtering mode of the igGrid Filtering feature.
+      This sample demonstrates the local simple filtering mode of the igGrid Filtering feature.
       ]]>
     </ShortDescription>
     <Description>
       <![CDATA[
-      By default, simple filtering mode is inline, which means that all filters are rendered for every column header, below the respective column header cell.
+      By default, simple Filtering mode is inline, which means that all filters are rendered for every column header, below the respective column header cell. From the drop down menu, located above the igGrid, users may also select "Search By Text" option which implies Filter by Text feature. In this scenario, the search is spanned across the entire grid, according to the specific word or phrase entered in the search input.  In addition to Filtering feature, local Paging feature is also enabled in this sample.
       ]]>
     </Description>
   </LocalizedContent>
@@ -17,12 +17,12 @@
     <Title>フィルタリング</Title>
     <ShortDescription>
       <![CDATA[
-      このサンプルは、igGrid フィルター機能の簡易フィルター モードを紹介します。
+      このサンプルは、igGrid フィルター機能のローカル簡易フィルター モードを紹介します。
       ]]>
     </ShortDescription>
     <Description>
       <![CDATA[
-      デフォルトで簡易フィルタリング モードは、すべてのフィルターが列ヘッダーごとにヘッダー セルの下にインラインで描画されます。
+      簡易フィルタリング モードは、デフォルトで各列ヘッダーのヘッダー セルの下にすべてのフィルターがインライン描画されます。igGrid 上部に配置されるドロップダウン メニューからテキストでフィルターする「テキスト検索」オプションを選択できます。その場合、検索が入力された検索単語に基づいてグリッド全体で実行されます。このサンプルはローカル ページング機能も有効です。
       ]]>
     </Description>
   </LocalizedContent>

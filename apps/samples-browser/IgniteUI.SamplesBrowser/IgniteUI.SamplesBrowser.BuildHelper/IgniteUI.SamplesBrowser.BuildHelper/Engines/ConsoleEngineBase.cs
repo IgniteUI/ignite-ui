@@ -31,7 +31,7 @@ namespace IgniteUI.SamplesBrowser.BuildHelper.Engines
             }
             else
                 this.Error.Write(string.Format(
-                    "\n--------------------------------------------------------------\nUsage:\n{0}\n--------------------------------------------------------------\n", 
+                    "\n--------------------------------------------------------------\nUsage:\n{0}\n--------------------------------------------------------------\n",
                     this.Usage()));
         }
 
@@ -71,7 +71,7 @@ namespace IgniteUI.SamplesBrowser.BuildHelper.Engines
             //override this to add custom logic that 
             //executes just after standard in is processed
             Console.WriteLine("Processing Complete!");
-            Environment.Exit(0);            
+            Environment.Exit(0);
             return;
         }
 
@@ -82,22 +82,43 @@ namespace IgniteUI.SamplesBrowser.BuildHelper.Engines
 
         protected void WriteError(string error)
         {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine(error);
-            Console.ForegroundColor = ConsoleColor.Gray;
+            Log.Error(error);
         }
 
         protected void WriteSuccess(string message)
+        {
+            Log.Success(message);
+        }
+
+        protected void WriteWarning(string message)
+        {
+            Log.Warning(message);
+        }
+    }
+}
+
+namespace IgniteUI.SamplesBrowser.BuildHelper
+{
+    internal static class Log
+    { 
+        public static void Error(string error)
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("ERROR " + error);
+            Console.ForegroundColor = ConsoleColor.Gray;
+        }
+
+        public static void Success(string message)
         {
             Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine(message);
             Console.ForegroundColor = ConsoleColor.Gray;
         }
 
-        protected void WriteWarning(string message)
+        public static void Warning(string message)
         {
             Console.ForegroundColor = ConsoleColor.DarkYellow;
-            Console.WriteLine(message);
+            Console.WriteLine("WARNING " + message);
             Console.ForegroundColor = ConsoleColor.Gray;
         }
     }

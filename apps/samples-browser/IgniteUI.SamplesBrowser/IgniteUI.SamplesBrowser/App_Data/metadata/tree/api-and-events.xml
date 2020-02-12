@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>API and Events</Title>
+    <Description>This sample demonstrates how to handle events in the Tree control and API usage.</Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>API およびイベント</Title>
+    <Description>このサンプルでは、ツリー コントロールのイベントを処理および API を使用する方法を紹介します。</Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/tree/api-and-events.html</OSSSampleUrl>
+  <Tags>API</Tags>
+  <ApiLinks>
+    <ApiLink Text="selectedNode" LinkUrl="ui.igtree#methods:selectedNode" />
+    <ApiLink Text="removeAt" LinkUrl="ui.igtree#methods:removeAt" />
+    <ApiLink Text="clearSelection" LinkUrl="ui.igtree#methods:clearSelection" />
+    <ApiLink Text="findNodesByText" LinkUrl="ui.igtree#methods:findNodesByText" />
+    <ApiLink Text="addNode" LinkUrl="ui.igtree#methods:addNode" />
+    <ApiLink Text="expand" LinkUrl="ui.igtree#methods:expand" />
+    <ApiLink Text="selectionChanged" LinkUrl="ui.igtree#events:selectionChanged" />
+    <ApiLink Text="nodeClick" LinkUrl="ui.igtree#events:nodeClick" />
+    <ApiLink Text="dragStart" LinkUrl="ui.igtree#events:dragStart" />
+    <ApiLink Text="dragStop" LinkUrl="ui.igtree#events:dragStop" />
+    <ApiLink Text="nodeDropped" LinkUrl="ui.igtree#events:nodeDropped" />
+  </ApiLinks>
+</Sample>

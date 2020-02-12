@@ -1,75 +1,60 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
-  <RedirectToSample CopyTargetTitleAndDescription="none">data-chart/json-binding</RedirectToSample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">data-chart/charts-category-series</RedirectToSample>
   <LocalizedContent Language="en">
-    <Description>
-      <![CDATA[
-      The chart control can <a href="~/data-chart/binding-high-volume-data">render very large data sets</a> 
-      and includes tooltips, crosshairs, gradients, highlighting, 
-      and <a href="~/data-chart/transition-animation">animation</a> functionality. The igDataChart renders more than 50 chart types including the following:
-      <ul>
-        <li><a href="~/data-chart/bar-and-column-series">Bar</a></li>
-        <li><a href="~/data-chart/bar-and-column-series">Column</a></li>
-        <li><a href="~/data-chart/stacked-series">Stacked Bar</a></li>
-        <li><a href="~/data-chart/stacked-series">Stacked 100 Column</a></li>
-        <li><a href="~/data-chart/scatter-series">Bubble</a></li>        
-        <li><a href="~/data-chart/category-series">Line</a></li>
-        <li><a href="~/data-chart/category-series">Area</a></li>
-        <li><a href="~/data-chart/category-series">Spline</a></li>
-        <li><a href="~/data-chart/category-series">Waterfall</a></li>
-        <li><a href="~/data-chart/category-series">Point</a></li>
-        <li><a href="~/data-chart/stacked-series">Stacked Spline</a></li>        
-        <li><a href="~/data-chart/financial-series">Candlestick</a></li>
-        <li><a href="~/data-chart/financial-series">OHLC</a></li>  
-        <li><a href="~/data-chart/financial-indicators">Financial Indicators</a></li>  
-        <li><a href="~/data-chart/polar-series">Polar Scatter</a></li>
-        <li><a href="~/data-chart/polar-series">Polar Line</a></li>
-        <li><a href="~/data-chart/polar-series">Polar Spline</a></li>        
-        <li><a href="~/data-chart/radial-series">Radial Line</a></li>
-        <li><a href="~/data-chart/radial-series">Radial Column</a></li>
-        <li><a href="~/data-chart/radial-series">Radial Pie</a></li>             
-        <li><a href="~/data-chart/range-category-series">Range Column</a></li>        
-        <li><a href="~/data-chart/scatter-series">Scatter</a></li>      
-      </ul>
-    ]]>
-    </Description>
     <ShortDescription>
-      The igDataChart is an HTML5 chart control built with performance in mind.
-    </ShortDescription>
+      <![CDATA[
+      The igDataChart is an HTML5 chart control built with performance in mind. It can 
+       <a href="~/data-chart/binding-high-volume-data">render very large data sets</a> and includes 
+       <a href="~/data-chart/series-tooltips">tooltips</a>, 
+       <a href="~/data-chart/crosshair-layer">crosshairs</a>, 
+       <a href="~/data-chart/series-fill-gradients">gradients</a>,
+       <a href="~/data-chart/series-highlighting-category">highlighting</a>, and        
+       <a href="~/data-chart/transition-animation-category">animation</a> functionality. 
+       The igDataChart renders over 50 chart types including the following:
+      <ul>     
+        <li><a href="~/data-chart/charts-bar-series">Bar Series</a></li>
+        <li><a href="~/data-chart/charts-category-series">Category Series</a></li>
+        <li><a href="~/data-chart/charts-scatter-series">Scatter Series</a></li>           
+        <li><a href="~/data-chart/charts-shape-series">Shape Series</a></li>   
+        <li><a href="~/data-chart/charts-stacked-series">Stacked Series</a></li> 
+        <li><a href="~/data-chart/charts-financial-series">Financial Series</a></li>
+        <li><a href="~/data-chart/charts-financial-indicators">Financial Indicators</a></li>  
+        <li><a href="~/data-chart/charts-polar-series">Polar Series</a></li>       
+        <li><a href="~/data-chart/charts-radial-series">Radial Series</a></li>          
+        <li><a href="~/data-chart/charts-range-series">Range Series</a></li>    
+      </ul>
+      And many more features listed in the menu! 
+    ]]>
+    </ShortDescription> 
+    <Description></Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Description>
-      <![CDATA[
-      チャート コントロールは、<a href="~/data-chart/binding-high-volume-data">大きいデータセットを描画し</a>、ツールチップ、十字線、グラデーション、強調表示、<a href="~/data-chart/transition-animation">アニメーション</a>などの機能を提供します。
-      igDataChart は 50 タイプ以上のチャートを描画します。
-      <ul>
-        <li><a href="~/data-chart/bar-and-column-series">棒</a></li>
-        <li><a href="~/data-chart/bar-and-column-series">柱状</a></li>
-        <li><a href="~/data-chart/stacked-series">積層型棒</a></li>
-        <li><a href="~/data-chart/stacked-series">積層型 100 柱状</a></li>
-        <li><a href="~/data-chart/scatter-series">バブル</a></li>        
-        <li><a href="~/data-chart/category-series">折れ線</a></li>
-        <li><a href="~/data-chart/category-series">エリア</a></li>
-        <li><a href="~/data-chart/category-series">スプライン</a></li>
-        <li><a href="~/data-chart/category-series">ウォーターフォール</a></li>
-        <li><a href="~/data-chart/category-series">ポイント</a></li>
-        <li><a href="~/data-chart/stacked-series">積層型スプライン</a></li>        
-        <li><a href="~/data-chart/financial-series">ロウソク足</a></li>
-        <li><a href="~/data-chart/financial-series">OHLC</a></li>
-        <li><a href="~/data-chart/financial-indicators">財務指標</a></li> 
-        <li><a href="~/data-chart/polar-series">極座標散布図</a></li>
-        <li><a href="~/data-chart/polar-series">極座標折れ線</a></li>
-        <li><a href="~/data-chart/polar-series">極座標スプライン</a></li>        
-        <li><a href="~/data-chart/radial-series">ラジアル折れ線</a></li>
-        <li><a href="~/data-chart/radial-series">ラジアル柱状</a></li>
-        <li><a href="~/data-chart/radial-series">ラジアル円</a></li>             
-        <li><a href="~/data-chart/range-category-series">範囲柱状</a></li>        
-        <li><a href="~/data-chart/scatter-series">散布図</a></li>      
-      </ul>
-    ]]>
-    </Description>
     <ShortDescription>
+      <![CDATA[
       igDataChart は HTML5 チャート コントロールです。
+      <a href="~/data-chart/binding-high-volume-data">大規模データ セットを描画</a>し、
+      <a href="~/data-chart/series-tooltips">ツールチップ</a>、
+      <a href="~/data-chart/crosshair-layer">十字線</a>、
+      <a href="~/data-chart/series-fill-gradients">グラデーション</a>、
+      <a href="~/data-chart/series-highlighting-category">強調表示</a>、
+      <a href="~/data-chart/transition-animation">アニメーション</a>などの機能を提供します。 
+      igDataChart は 50 以上のチャート タイプを描画します:
+      <ul>
+        <li><a href="~/data-chart/charts-bar-series">棒シリーズ</a></li>
+        <li><a href="~/data-chart/charts-category-series">カテゴリ シリーズ</a></li>
+        <li><a href="~/data-chart/charts-scatter-series">散布型シリーズ</a></li>           
+        <li><a href="~/data-chart/charts-shape-series">シェイプ シリーズ</a></li>   
+        <li><a href="~/data-chart/charts-stacked-series">積層型シリーズ</a></li> 
+        <li><a href="~/data-chart/charts-financial-series">財務シリーズ</a></li>
+        <li><a href="~/data-chart/charts-financial-indicators">財務指標</a></li>  
+        <li><a href="~/data-chart/charts-polar-series">極座標シリーズ</a></li>       
+        <li><a href="~/data-chart/charts-radial-series">ラジアル シリーズ</a></li>          
+        <li><a href="~/data-chart/charts-range-series">範囲シリーズ</a></li>    
+      </ul>
+      各サンプルは、左メニューから開いてください。
+    ]]>
     </ShortDescription>
+    <Description></Description>
   </LocalizedContent>
 </Sample>

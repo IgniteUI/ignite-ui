@@ -259,3 +259,5 @@ paket-files/
 
 # Ugnite UI install path
 /IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/igniteui
+/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/Content
+/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/Scripts

@@ -42,10 +42,7 @@
       <LocalizedSampleString Key="selection_manual" Value="Manual"/>
       <LocalizedSampleString Key="lbl_selection_mode" Value="Selection mode"/>
     </LocalizedSampleStrings>
-    <Description>
-      Create simple or exploded pie charts, with a customizable threshold for inclusion in an "Others" category, and text labels and images that can be displayed within or outside of the pie in a manner that avoids overlapping. Users can click or drill down to view underlying data, explode out a section of the pie, and get information via tooltips.
-    </Description>
-<ShortDescription>
+    <ShortDescription>
       Create simple or exploded pie charts, with a customizable threshold for inclusion in an "Others" category, and text labels and images that can be displayed within or outside of the pie in a manner that avoids overlapping. Users can click or drill down to view underlying data, explode out a section of the pie, and get information via tooltips.
     </ShortDescription>
     <PageKeywords>igPieChart</PageKeywords>
@@ -92,10 +89,7 @@
       <LocalizedSampleString Key="selection_manual" Value="手動"/>
       <LocalizedSampleString Key="lbl_selection_mode" Value="選択モード"/>
     </LocalizedSampleStrings>
-    <Description>
-      簡易チャートまたは分割円チャートを作成できます。カスタマイズ可能なしきい値、および重ならないよう円の内側または外側に表示できるテキスト ラベルと画像を使用できます。基本データを表示するには、スライスをクリックまたはドリルダウンします。あるいは、円チャートのセクションを切り離してツールチップを表示できます。
-    </Description>
-<ShortDescription>
+    <ShortDescription>
       簡易チャートまたは分割円チャートを作成できます。カスタマイズ可能なしきい値、および重ならないよう円の内側または外側に表示できるテキスト ラベルと画像を使用できます。基本データを表示するには、スライスをクリックまたはドリルダウンします。あるいは、円チャートのセクションを切り離してツールチップを表示できます。
     </ShortDescription>
     <PageKeywords>igPieChart</PageKeywords>
@@ -106,8 +100,13 @@
   <IconImage>jquery-pie-chart-logo.png</IconImage>
   <ClientRuntime>jQueryUI</ClientRuntime>
   <TOC>
-    <Sample>aspnet-mvc-helper</Sample>
-    <Sample>slice-selection</Sample>
+    <!--NOTE the overview page is auto-inserted by SB:
+    <Sample>overview</Sample>-->
+    <Sample>binding-xml-data</Sample>
+    <Sample>binding-json-data</Sample>
     <Sample>layout-configuration</Sample>
+    <Sample>slice-selection</Sample>
+    <Sample>aspnet-mvc-helper</Sample>
+    <Sample>typescript</Sample>
   </TOC>
 </Component>

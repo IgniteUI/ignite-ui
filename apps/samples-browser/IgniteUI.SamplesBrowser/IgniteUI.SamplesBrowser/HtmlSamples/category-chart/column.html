@@ -3,13 +3,13 @@
 <head>
     <title>Bar and Column Series</title>
 
-    <!-- Ignite UI Required Combined CSS Files -->
-    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
-    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
-
     <script src="../../js/modernizr.min.js"></script>
     <script src="../../js/jquery.min.js"></script>
     <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
 
     <!-- Ignite UI Required Combined JavaScript Files -->
     <script src="../../igniteui/js/infragistics.core.js"></script>
@@ -22,14 +22,14 @@
     <script type="text/javascript">
         $(function () {
             $("#columnChart").igCategoryChart({
-                width: "98%",
+                width: "99%",
                 height: "350px",
                 dataSource: lastFiveYears,
                 chartType: "column",
                 legend: { element: "columnLegend" },
                 title: "$$(Chart_title_energy_production)",
                 subtitle: "$$(Chart_subtitle_energy_production)",
-                yAxisTitle: "$$(NumericAxis_title_energy_production)",
+                yAxisTitle: "$$(Data_EnergyUnits)",
                 isTransitionInEnabled: true,
                 transitionInDuration: 500
             });
@@ -42,13 +42,13 @@
         }
 
         .chartElement {
-            padding-bottom: 20px;
+            padding-bottom: 10px;
         }
     </style>
 
     <div style="display: table">
 
-        <div id="columnChart" class="chartElement" style="display: table-cell; width: auto; padding-right: 50px"></div>
+        <div id="columnChart" class="chartElement" style="display: table-cell; width: auto; padding-right: 10px"></div>
         <div id="columnLegend" style="width: 100px; display: table-cell;"></div>
 
     </div>

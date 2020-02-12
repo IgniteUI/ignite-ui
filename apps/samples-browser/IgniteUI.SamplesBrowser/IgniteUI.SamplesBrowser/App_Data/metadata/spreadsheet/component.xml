@@ -20,7 +20,7 @@
 			<LocalizedSampleString Key="Select_excel_file" Value="Click Choose File/Browse button below and pick the sample Excel file or another excel file."/>
 			<LocalizedSampleString Key="Invalid_file" Value="The format of the file you have selected is not supported. Please select a valid Excel file ('.xls, *.xlsx')."/>
 			<LocalizedSampleString Key="Corrupted_file" Value="The excel file is corrupted."/>
-			<LocalizedSampleString Key="Save_Workbook" Value="Save Workbook"/>
+			<LocalizedSampleString Key="Save_Workbook" Value="Save Workbook"/>   
 			<LocalizedSampleString Key="Generate_Workbook" Value="Generate Workbook"/>
 			<LocalizedSampleString Key="Show" Value="Show"/>
 			<LocalizedSampleString Key="Zoom_Level" Value="Zoom Level"/>
@@ -44,6 +44,9 @@
 			<LocalizedSampleString Key="Enable_decimal_places" Value="Enable decimal places formatting"></LocalizedSampleString>
 			<LocalizedSampleString Key="isFixedDecimalEnabled_Message" Value="Indicates whether a fixed decimal place is automatically added when a whole number is entered while in edit mode."></LocalizedSampleString>
 			<LocalizedSampleString Key="fixedDecimalCount_Message" Value="Number of decimal places by which a whole number typed in during edit mode should be adjusted."></LocalizedSampleString>
+			<LocalizedSampleString Key="Sort_Worksheet" Value="Sort Worksheet"/>
+			<LocalizedSampleString Key="Dialog_Table" Value="Show Filter Dialog for Table"></LocalizedSampleString>
+			<LocalizedSampleString Key="Dialog_Region" Value="Show Filter Dialog for Region"></LocalizedSampleString>
 		</SampleStrings>
 		<Description>
 		</Description>
@@ -95,6 +98,9 @@
 			<LocalizedSampleString Key="Enable_decimal_places" Value="小数位の書式設定を有効にする"></LocalizedSampleString>
 			<LocalizedSampleString Key="isFixedDecimalEnabled_Message" Value="編集モードで整数が入力されたときに固定小数位が自動的に追加されるかどうかを示します。"></LocalizedSampleString>
 			<LocalizedSampleString Key="fixedDecimalCount_Message" Value="編集モードで入力された整数に使用される小数位。"></LocalizedSampleString>
+			<LocalizedSampleString Key="Sort_Worksheet" Value="ワークシートを並べ替える"/>
+			<LocalizedSampleString Key="Dialog_Table" Value="テーブルのフィルター ダイアログを表示"></LocalizedSampleString>
+			<LocalizedSampleString Key="Dialog_Region" Value="領域のフィルター ダイアログを表示"></LocalizedSampleString>
 		</SampleStrings>
 		<Description>
 		</Description>
@@ -106,12 +112,15 @@
 	<HelpPageName></HelpPageName>
 	<ForumNumber>982</ForumNumber>
 	<IconImage></IconImage>
-	<ClientRuntime>jQueryUI</ClientRuntime>
-	<Status>New</Status>
+	<ClientRuntime>jQueryUI</ClientRuntime>	
 	<TOC>
 		<Sample>aspnet-mvc</Sample>
 		<Sample>view-configuration</Sample>
 		<Sample>loading-data</Sample>
+		<Sample>spreadsheet-conditional-formats</Sample>
 		<Sample>create-view-save</Sample>
+		<Sample>spreadsheet-worksheet-sorting</Sample>
+		<Sample>spreadsheet-sort-dialog-configurations</Sample>
+		<Sample>filter-dialog-configurations</Sample>	
 	</TOC>
 </Component>
