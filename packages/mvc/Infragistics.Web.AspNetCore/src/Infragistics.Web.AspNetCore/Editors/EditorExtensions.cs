@@ -342,7 +342,7 @@ namespace Infragistics.Web.Mvc
             }
             if (string.IsNullOrEmpty(fullName))
             {
-                wrapper.ID(fullName);
+                wrapper.InputName(fullName);
             }
 
             if (htmlAttributes != null)
@@ -515,7 +515,7 @@ namespace Infragistics.Web.Mvc
             }
             if (string.IsNullOrEmpty(fullName))
             {
-                wrapper.ID(fullName);
+                wrapper.InputName(fullName);
             }
 
             if (htmlAttributes != null)
@@ -684,7 +684,7 @@ namespace Infragistics.Web.Mvc
             }
             if (string.IsNullOrEmpty(fullName))
             {
-                wrapper.ID(fullName);
+                wrapper.InputName(fullName);
             }
 
             if (htmlAttributes != null)
@@ -853,7 +853,7 @@ namespace Infragistics.Web.Mvc
             }
             if (string.IsNullOrEmpty(fullName))
             {
-                wrapper.ID(fullName);
+                wrapper.InputName(fullName);
             }
 
             if (htmlAttributes != null)
@@ -1021,7 +1021,7 @@ namespace Infragistics.Web.Mvc
             }
             if (string.IsNullOrEmpty(fullName))
             {
-                wrapper.ID(fullName);
+                wrapper.InputName(fullName);
             }
 
             if (htmlAttributes != null)
@@ -1194,7 +1194,7 @@ namespace Infragistics.Web.Mvc
             }
             if (string.IsNullOrEmpty(fullName))
             {
-                wrapper.ID(fullName);
+                wrapper.InputName(fullName);
             }
 
             if (htmlAttributes != null)
