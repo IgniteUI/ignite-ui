@@ -16,6 +16,7 @@ using System.Web.Http.Filters;
 using System.IO.Compression;
 using System.IO;
 using System.Threading.Tasks;
+using System.Web.Http.OData;
 
 namespace IgniteUI.SamplesBrowser.Controllers
 {
