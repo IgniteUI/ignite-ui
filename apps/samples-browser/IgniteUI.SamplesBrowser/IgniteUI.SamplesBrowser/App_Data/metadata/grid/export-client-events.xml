@@ -3,7 +3,7 @@
   <LocalizedContent Language="en">
     <Title>Customizing Grid Excel Export</Title>
     <Description>
-      This sample show how you can customize how the Infragistics Ignite UI data grid is exported to Excel using the various exporting events supplied.
+      This sample show how you can customize how the Infragistics Ignite UI for jQuery data grid is exported to Excel using the various exporting events supplied.
       Here we show customizing text, formatting, and adding a hyperlink.
     </Description>
     <HelpTopics>
@@ -15,7 +15,7 @@
   <LocalizedContent Language="ja">
     <Title>グリッド Excel エクスポートのカスタマイズ化</Title>
     <Description>
-      このサンプルでは、Ignite UI グリッドを Excel へエクスポートする方法をエクスポート イベントでカスタマイズする方法を紹介します。
+      このサンプルでは、Ignite UI for jQuery グリッドを Excel へエクスポートする方法をエクスポート イベントでカスタマイズする方法を紹介します。
       テキストのカスタマイズ化、書式設定、ハイパーリンクの追加を紹介します。
     </Description>
     <HelpTopics>

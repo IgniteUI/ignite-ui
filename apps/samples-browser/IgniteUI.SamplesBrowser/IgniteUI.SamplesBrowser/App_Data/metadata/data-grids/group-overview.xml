@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-    <Title>Grids - jQuery / HTML5 Grid Widgets – Ignite UI</Title>
+    <Title>Grids - jQuery / HTML5 Grid Widgets – Ignite UI for jQuery</Title>
     <Description>
       <![CDATA[
       <link href="css/sp-redesign.css" rel="stylesheet">
@@ -30,7 +30,7 @@
    <div class="be-section white-background">
       <div class="container">
          <div class="mdTitle">Data Grids for Every Scenario</div>
-         <div class="medDesc">We don’t lock you in to a single data display – Ignite UI includes a grid for flat data display, hierarchical master-detail, hierarchical tree-lists and even support for multi-dimensional OLAP data.</div>
+         <div class="medDesc">We don’t lock you in to a single data display – Ignite UI for jQuery includes a grid for flat data display, hierarchical master-detail, hierarchical tree-lists and even support for multi-dimensional OLAP data.</div>
          <img src="~/images/marketing/Features-pages/Data-Grids/Grid_EveryScenario.png" />
       </div>
    </div>
@@ -40,7 +40,7 @@
             <div class="smTitle bold">Flat Data</div>
             <img src="~/images/marketing/Features-pages/Data-Grids/Grid_FlatData.jpg" />
             <div class="medDesc">
-               <p class="padding-top-bottom-20">Ignite UI includes the fastest HTML5 JavaScript grid on the market.  Bind to a variety of data sources including JSON, XML, HTML tables, .NET collections, and even .NET DataTables. The HTML5 grid works with popular open source libraries including AngularJS, KnockoutJS, History.js, JsRender, and Bootstrap. It includes the features you expect – data editing, sorting, filtering, grouping, column pinning, column resizing, column summaries, data templates, paging, load-on-demand, and a lot more.</p>
+               <p class="padding-top-bottom-20">Ignite UI for jQuery includes the fastest HTML5 JavaScript grid on the market.  Bind to a variety of data sources including JSON, XML, HTML tables, .NET collections, and even .NET DataTables. The HTML5 grid works with popular open source libraries including AngularJS, KnockoutJS, History.js, JsRender, and Bootstrap. It includes the features you expect – data editing, sorting, filtering, grouping, column pinning, column resizing, column summaries, data templates, paging, load-on-demand, and a lot more.</p>
                <a href="~/grid/overview" class="orange-text">Check out the samples</a>
             </div>
             <div class="smTitle bold">Hierarchical / Master Detail Data</div>
@@ -54,7 +54,7 @@
             <div class="smTitle bold">Tree Grid Data</div>
             <img src="~/images/marketing/Features-pages/Data-Grids/Grid_TreeData.png" />
             <div class="medDesc">
-               <p class="padding-top-bottom-20">The HTML5 TreeGrid presents hierarchical data by combining the principles of a tree and tabular data into a single control – with rollup summaries, sorting, filtering, grouping, paging, column-fixing and hiding, and more. The Tree Grid presents hierarchical data similar to the Ignite UI HTML5 hierarchical grid control - but the tree grid displays data all in the same columns.  Perfect for financial applications like balance sheets, or any data scenario that requires roll-up columns or hierarchical data displayed in fixed columns.  The Tree Grid supports line of business features like data editing, sorting, filtering, paging, column fixing, column hiding, multi-column headers and more.</p>
+               <p class="padding-top-bottom-20">The HTML5 TreeGrid presents hierarchical data by combining the principles of a tree and tabular data into a single control – with rollup summaries, sorting, filtering, grouping, paging, column-fixing and hiding, and more. The Tree Grid presents hierarchical data similar to the Ignite UI for jQuery HTML5 hierarchical grid control - but the tree grid displays data all in the same columns.  Perfect for financial applications like balance sheets, or any data scenario that requires roll-up columns or hierarchical data displayed in fixed columns.  The Tree Grid supports line of business features like data editing, sorting, filtering, paging, column fixing, column hiding, multi-column headers and more.</p>
                <a href="~/tree-grid/overview" class="orange-text">Check out the samples</a>
             </div>
       </div>
@@ -64,7 +64,7 @@
    <div class="container">
       <div class="one-half clearfix column-block">
          <div class="mdTitle">Designed for the <span class="orange-text bold">Modern Web</span></div>
-         <div class="medDesc">Deliver mobile-first and touch-first experience to your customers out of the box. Designed for modern touch and responsive web, feel safe building apps that run on any device size.   Use the Ignite UI Layout Manager, Tile Manager, Splitter or even Bootstrap to build responsive, beautiful applications with a wide variety of built-in customizable themes.</div>
+         <div class="medDesc">Deliver mobile-first and touch-first experience to your customers out of the box. Designed for modern touch and responsive web, feel safe building apps that run on any device size.   Use the Ignite UI for jQuery Layout Manager, Tile Manager, Splitter or even Bootstrap to build responsive, beautiful applications with a wide variety of built-in customizable themes.</div>
       </div>
       <div class="one-half clearfix column-block padding-top-bottom-20">
          <img src="~/images/marketing/Features-pages/Data-Grids/Grid_ModernWeb.png"/>
@@ -75,7 +75,7 @@
    <div class="container">
       <div class="mdTitle">Databinding with AngularJS, KnockoutJS or Microsoft MVC</div>
       <img style="max-width: 147px" src="~/images/marketing/Homepage/Homepage_AngularJS2_Logo.png" />
-      <div class="medDesc padding-top-bottom-20">Ignite UI delivers inherent Angular 2 support. All Ignite UI controls have component definitions with Angular 2 and are <a href="https://github.com/IgniteUI/igniteui-angular2" target="_blank">hosted on GitHub</a>.</div>
+      <div class="medDesc padding-top-bottom-20">Ignite UI for jQuery delivers inherent Angular 2 support. All Ignite UI for jQuery controls have component definitions with Angular 2 and are <a href="https://github.com/IgniteUI/igniteui-angular2" target="_blank">hosted on GitHub</a>.</div>
       <img  style="max-width: 147px" src="~/images/marketing/Features-pages/Data-Grids/Grid_AngularJS_Logo.png" />
       <div class="medDesc padding-top-bottom-20">Use our AngularJS directives to declaratively build your next JavaScript and HTML based MVC app.  Our directives housed on github give you full two-way databinding and clean Angular integration.</div>
       <img class="logo" src="~/images/marketing/Features-pages/Data-Grids/Grid_Knockout_Logo.png" />
@@ -138,7 +138,7 @@
     </Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>グリッド - jQuery / HTML5 グリッド コントロール – Ignite UI</Title>
+    <Title>グリッド - jQuery / HTML5 グリッド コントロール – Ignite UI for jQuery</Title>
     <Description>
       <![CDATA[
 <link href="css/sp-redesign.css" rel="stylesheet">
@@ -147,7 +147,7 @@
               <div class="hero-image foreground-image" style="background: url(~/images/marketing/Features-pages/Data-Grids/FeaturePage_Header_Foreground_DataGrids.png) no-repeat scroll 44px bottom; height:500px;">
 	      	      <div class="hero-section-inner-wrap container">
 		              <div class="hero-section-inner">
-			      	      <h1 class="heroImageTitle"><span class="bold">Ignite UI</span> jQuery および ASP.NET MVC コントロール</span></h1>
+			      	      <h1 class="heroImageTitle"><span class="bold">Ignite UI for jQuery</span> jQuery および ASP.NET MVC コントロール</span></h1>
 	          		      <a class="be-button orange-bg white-text be-button-mobile" href="https://jp.igniteui.com/download">ダウンロード</a>
 		              </div>
 		          </div>
@@ -167,7 +167,7 @@
           <div class="be-section white-background">
             <div class="container">
               <div class="mdTitle">データ グリッドの用途</div>
-              <div class="medDesc">Ignite UI グリッドは、フラット データ表示、階層マスターと詳細、階層ツリー リスト、マルチ ディメンション OLAP データをサポートします。</div>
+              <div class="medDesc">Ignite UI for jQuery グリッドは、フラット データ表示、階層マスターと詳細、階層ツリー リスト、マルチ ディメンション OLAP データをサポートします。</div>
               <img src="~/images/marketing/Features-pages/Data-Grids/Grid_EveryScenario.png" />
             </div>
           </div>
@@ -177,7 +177,7 @@
 		  		      <div class="smTitle bold">フラット データ</div>
       			      <img src="~/images/marketing/Features-pages/Data-Grids/Grid_FlatData.jpg" />
 		  		      <div class="medDesc">
-				          <p class="padding-top-bottom-20">Ignite UI は、業界最速の HTML5 JavaScript グリッドです。igGrid を JSON、XML、HTML テーブル、.NET コレクション、.NET DataTable などのデータ ソースにバインドできます。HTML5 グリッドは、AngularJS、KnockoutJS、History.js、JsRender、および Bootstrap などの人気のあるオープン ソース ライブラリと操作します。データ編集、並べ替え、フィルタリング、グループ化、列ピン固定、列サイズ変更、列集計、データ テンプレート、ページング、ロードオンデマンドなど、さまざまな機能が含まれます。</p>
+				          <p class="padding-top-bottom-20">Ignite UI for jQuery は、業界最速の HTML5 JavaScript グリッドです。igGrid を JSON、XML、HTML テーブル、.NET コレクション、.NET DataTable などのデータ ソースにバインドできます。HTML5 グリッドは、AngularJS、KnockoutJS、History.js、JsRender、および Bootstrap などの人気のあるオープン ソース ライブラリと操作します。データ編集、並べ替え、フィルタリング、グループ化、列ピン固定、列サイズ変更、列集計、データ テンプレート、ページング、ロードオンデマンドなど、さまざまな機能が含まれます。</p>
 				          <a href="~/grid/overview" class="orange-text">サンプルを見る</a>
 				      </div>
 				      <div class="smTitle bold">階層 / マスターと詳細</div>
@@ -194,7 +194,7 @@
 		      	      <div class="smTitle bold">ツリー グリッド</div>
 		              <img src="~/images/marketing/Features-pages/Data-Grids/Grid_TreeData.png" />
 				      <div class="medDesc">
-		          	      <p class="padding-top-bottom-20">HTML5 TreeGrid は、ツリーと表形式を組み合わせて階層データを表示します。ロールアップ集計、並べ替え、フィルタリング、グループ化、ページング、列固定と非表示などが含まれます。ツリー グリッドは、Ignite UI HTML 5 階層グリッドコントロール同様の階層データを表します。ただしツリー グリッドは、データを同じ列に表示します。貸借対照表やロールアップ列や固定列に階層データを表示などが含まれ、財務系アプリケーションに最適です。ツリー グリッドは、データ編集、並べ替え、フィルタリング、ページング、列固定、列非表示、複数列ヘッダーなど、業務アプリケーションに必須とされる機能をサポートします。</p>
+		          	      <p class="padding-top-bottom-20">HTML5 TreeGrid は、ツリーと表形式を組み合わせて階層データを表示します。ロールアップ集計、並べ替え、フィルタリング、グループ化、ページング、列固定と非表示などが含まれます。ツリー グリッドは、Ignite UI for jQuery HTML 5 階層グリッドコントロール同様の階層データを表します。ただしツリー グリッドは、データを同じ列に表示します。貸借対照表やロールアップ列や固定列に階層データを表示などが含まれ、財務系アプリケーションに最適です。ツリー グリッドは、データ編集、並べ替え、フィルタリング、ページング、列固定、列非表示、複数列ヘッダーなど、業務アプリケーションに必須とされる機能をサポートします。</p>
 				          <a href="~/tree-grid/overview" class="orange-text">サンプルを見る</a>
 		       	      </div>
 			      </div>
@@ -204,7 +204,7 @@
 	  	      <div class="container">
 		 	      <div class="one-half clearfix column-block">
 			  	      <div class="mdTitle">最新 Web のためのデザイン</div>
-			  	      <div class="medDesc">モバイルおよびタッチ エクスペリエンスが定義済みのため、すばやくユーザーに提供できます。最新のタッチおよびレスポンシブ Web を念頭にデザインされており、あらゆるサイズのデバイスで実行できます。Ignite UI レイアウト マネージャー、タイル マネージャー、スプリッター、ブートストラップ、レスポンシブなどの機能、多数のカスタマイズ可能なビルトイン テーマできれいなアプリケーションが実現できます。</div>
+			  	      <div class="medDesc">モバイルおよびタッチ エクスペリエンスが定義済みのため、すばやくユーザーに提供できます。最新のタッチおよびレスポンシブ Web を念頭にデザインされており、あらゆるサイズのデバイスで実行できます。Ignite UI for jQuery レイアウト マネージャー、タイル マネージャー、スプリッター、ブートストラップ、レスポンシブなどの機能、多数のカスタマイズ可能なビルトイン テーマできれいなアプリケーションが実現できます。</div>
 		  	      </div>
 	    	      <div class="one-half clearfix column-block padding-top-bottom-20">
 	      		      <img src="~/images/marketing/Features-pages/Data-Grids/Grid_ModernWeb.png"/>
@@ -215,7 +215,7 @@
 		      <div class="container">
 			      <div class="mdTitle">AngularJS、KnockoutJS、または Microsoft MVC でデータ バインド</div>
             <img style="max-width: 147px" src="~/images/marketing/Homepage/Homepage_AngularJS2_Logo.png" />
-            <div class="medDesc padding-top-bottom-20">Ignite UI は Angular 2 をサポートします。 すべての Ignite UI コントロールに Angular 2 のコンポーネント定義があり、<a href="https://github.com/IgniteUI/igniteui-angular2" target="_blank">GitHub</a>でホストされます。</div>
+            <div class="medDesc padding-top-bottom-20">Ignite UI for jQuery は Angular 2 をサポートします。 すべての Ignite UI for jQuery コントロールに Angular 2 のコンポーネント定義があり、<a href="https://github.com/IgniteUI/igniteui-angular2" target="_blank">GitHub</a>でホストされます。</div>
 			      <img class="logo" src="~/images/marketing/Features-pages/Data-Grids/Grid_AngularJS_Logo.png" />
 	              <div class="medDesc">AngularJS ディレクティブを使用して次世代 JavaScript and HTML ベースの MVC アプリを作成できます。github のディレクティブは、双方向データバインドやクリーンな Angular インテグレーションが可能です。</div>
                 <img  style="max-width: 147px" src="~/images/marketing/Features-pages/Data-Grids/Grid_AngularJS_Logo.png" />

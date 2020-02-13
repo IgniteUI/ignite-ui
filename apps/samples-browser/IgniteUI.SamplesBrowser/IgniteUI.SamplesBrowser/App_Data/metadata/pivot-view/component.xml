@@ -56,7 +56,7 @@
       <LocalizedSampleString Key="Components" Value="Components"/>
     </LocalizedSampleStrings>
     <Description>
-      Using the Ignite UI Pivot Grid, Pivot Data Selector, and Splitter controls assembled in one two-panel control, The Pivot View gives you every tool you need for manipulating multidimensional (OLAP) data in on feature-rich pivot grid.
+      Using the Ignite UI for jQuery Pivot Grid, Pivot Data Selector, and Splitter controls assembled in one two-panel control, The Pivot View gives you every tool you need for manipulating multidimensional (OLAP) data in on feature-rich pivot grid.
     </Description>
     <PageKeywords>igPivotView</PageKeywords>
   </LocalizedContent>
@@ -116,7 +116,7 @@
       <LocalizedSampleString Key="Components" Value="部品"/>
     </LocalizedSampleStrings>
     <Description>
-      Ignite UI Pivot Grid、Pivot Data Selector、および Splitter コントロールは、単一の ２-パネル コントロールで アセンブリできます。Pivot View は、ピボット グリッドでの多次元 (OLAP) データの管理に必要なすべてのツールを備えています。
+      Ignite UI for jQuery Pivot Grid、Pivot Data Selector、および Splitter コントロールは、単一の ２-パネル コントロールで アセンブリできます。Pivot View は、ピボット グリッドでの多次元 (OLAP) データの管理に必要なすべてのツールを備えています。
     </Description>
     <PageKeywords>igPivotView</PageKeywords>
   </LocalizedContent>

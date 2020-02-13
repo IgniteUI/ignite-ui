@@ -7,7 +7,7 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>CategoryChart - System.js</Title>
-    <ShortDescription>このサンプルでは、Ignite UI モジュールを読み込むために System.js を使用する方法を紹介します。必要な CSS と JavaScript ディレクトリへのパスを提供し、ローダーがページにフェッチするリソースを宣言する必要があります。このサンプルは igCategoryChart コントロールを読み込みます。</ShortDescription>
+    <ShortDescription>このサンプルでは、Ignite UI for jQuery モジュールを読み込むために System.js を使用する方法を紹介します。必要な CSS と JavaScript ディレクトリへのパスを提供し、ローダーがページにフェッチするリソースを宣言する必要があります。このサンプルは igCategoryChart コントロールを読み込みます。</ShortDescription>
     <Description></Description>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>

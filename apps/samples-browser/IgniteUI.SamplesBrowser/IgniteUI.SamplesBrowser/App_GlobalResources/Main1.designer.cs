@@ -160,7 +160,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Looking for a specific API member or CSS class? They are all detailed in the  Ignite UI documentation..
+        ///   Looks up a localized string similar to Looking for a specific API member or CSS class? They are all detailed in the  Ignite UI for jQuery documentation..
         /// </summary>
         internal static string API_Desc {
             get {
@@ -268,7 +268,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Read the Blogs to get the latest Ignite UI info.
+        ///   Looks up a localized string similar to Read the Blogs to get the latest Ignite UI for jQuery info.
         /// </summary>
         internal static string Blogs_Desc {
             get {
@@ -763,7 +763,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use a few lines of boilerplate code to build your first Ignite UI experience.
+        ///   Looks up a localized string similar to Use a few lines of boilerplate code to build your first Ignite UI for jQuery experience.
         /// </summary>
         internal static string footer_getting_started_desc {
             get {
@@ -772,7 +772,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to download Ignite Ui.
+        ///   Looks up a localized string similar to download Ignite UI for jQuery.
         /// </summary>
         internal static string footer_getting_started_download_caption {
             get {
@@ -790,7 +790,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Getting Started with Ignite UI is simple! You’ll have your first app built in minutes and on your way to digging into our set of comprehensive samples that will
+        ///   Looks up a localized string similar to Getting Started with Ignite UI for jQuery is simple! You’ll have your first app built in minutes and on your way to digging into our set of comprehensive samples that will
         ///                    help you learn how to build your next great app..
         /// </summary>
         internal static string footer_getting_started_medium_description {
@@ -966,7 +966,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The boilerplate is a template which includes all of the required dependencies for Ignite UI jQuery Mobile-based controls. Simply copy this boilerplate to a blank HTML file. All of the required JavaScript and CSS is referenced from CDNs making it easy for you to get started with Ignite UI..
+        ///   Looks up a localized string similar to The boilerplate is a template which includes all of the required dependencies for Ignite UI for jQuery jQuery Mobile-based controls. Simply copy this boilerplate to a blank HTML file. All of the required JavaScript and CSS is referenced from CDNs making it easy for you to get started with Ignite UI for jQuery..
         /// </summary>
         internal static string GettingStarted_Mobile_PageDescription {
             get {
@@ -975,7 +975,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Get Started with Ignite UI Mobile – Boilerplate jQuery Mobile Template – Get started with Ignite UI.
+        ///   Looks up a localized string similar to Get Started with Ignite UI for jQuery Mobile – Boilerplate jQuery Mobile Template – Get started with Ignite UI for jQuery.
         /// </summary>
         internal static string GettingStarted_Mobile_PageTitle {
             get {
@@ -984,7 +984,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The boilerplate is a template which includes all of the required dependencies for Ignite UI jQuery UI-based controls. Simply copy this boilerplate to a blank HTML file. All of the required JavaScript and CSS is referenced from CDNs making it easy for you to get started with Ignite UI..
+        ///   Looks up a localized string similar to The boilerplate is a template which includes all of the required dependencies for Ignite UI for jQuery jQuery UI-based controls. Simply copy this boilerplate to a blank HTML file. All of the required JavaScript and CSS is referenced from CDNs making it easy for you to get started with Ignite UI for jQuery..
         /// </summary>
         internal static string GettingStarted_PageDescription {
             get {
@@ -993,7 +993,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Get Started with Ignite UI – Boilerplate jQuery Template – Get started with Ignite UI.
+        ///   Looks up a localized string similar to Get Started with Ignite UI for jQuery – Boilerplate jQuery Template – Get started with Ignite UI for jQuery.
         /// </summary>
         internal static string GettingStarted_PageTitle {
             get {
@@ -1011,7 +1011,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You can start with any one of the controls or application samples above, or &lt;a href=&quot;{0}&quot;&gt;start here&lt;/a&gt; to get a quick introduction to coding with Ignite UI..
+        ///   Looks up a localized string similar to You can start with any one of the controls or application samples above, or &lt;a href=&quot;{0}&quot;&gt;start here&lt;/a&gt; to get a quick introduction to coding with Ignite UI for jQuery..
         /// </summary>
         internal static string Getting_Started_Description_Format {
             get {
@@ -1191,7 +1191,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;span&gt;Ignite UI&lt;/span&gt; &amp;ndash; HTML5 and jQuery Controls for Web Developers.
+        ///   Looks up a localized string similar to &lt;span&gt;Ignite UI for jQuery&lt;/span&gt; &amp;ndash; HTML5 and jQuery Controls for Web Developers.
         /// </summary>
         internal static string Index_Marketing_Title {
             get {
@@ -1344,7 +1344,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HTML5, html 5, javascript, Infragistics, user experience, user interface, presentation layer, asp.net mvc controls, web applications, NetAdvantage jQuery controls, IgniteUI, Ignite UI, client-side JavaScript, data visualization, ui components, ui controls, user interface, jQuery Controls.
+        ///   Looks up a localized string similar to HTML5, html 5, javascript, Infragistics, user experience, user interface, presentation layer, asp.net mvc controls, web applications, NetAdvantage jQuery controls, IgniteUI, Ignite UI, Ignite UI for jQuery, client-side JavaScript, data visualization, ui components, ui controls, user interface, jQuery Controls.
         /// </summary>
         internal static string Meta_Keywords {
             get {
@@ -1434,7 +1434,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to These applications showcase Ignite UI controls working together to create compelling web experiences with HTML5 and jQuery..
+        ///   Looks up a localized string similar to These applications showcase Ignite UI for jQuery controls working together to create compelling web experiences with HTML5 and jQuery..
         /// </summary>
         internal static string PageDescripton_sclbl {
             get {
@@ -1524,7 +1524,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ignite UI™.
+        ///   Looks up a localized string similar to Ignite UI for jQuery™.
         /// </summary>
         internal static string Product_Title {
             get {
@@ -1812,7 +1812,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to These applications showcase Ignite UI controls working together to create compelling web experiences with HTML5 and jQuery..
+        ///   Looks up a localized string similar to These applications showcase Ignite UI for jQuery controls working together to create compelling web experiences with HTML5 and jQuery..
         /// </summary>
         internal static string Showcase_PageDescription {
             get {
@@ -1821,7 +1821,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to jQuery Application Samples – HTML5 UI Controls – Ignite UI Showcase.
+        ///   Looks up a localized string similar to jQuery Application Samples – HTML5 UI Controls – Ignite UI for jQuery Showcase.
         /// </summary>
         internal static string Showcase_PageTitle {
             get {
@@ -1866,7 +1866,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ignite UI.
+        ///   Looks up a localized string similar to Ignite UI for jQuery.
         /// </summary>
         internal static string Site_Name {
             get {

@@ -4,14 +4,14 @@
     <Title>Bootstrap 4 Default</Title>
     <Description></Description>
     <HelpTopics>
-      <HelpTopic Title="Using Ignite UI with Bootstrap" TopicName="using-ignite-ui-with-bootstrap"/>
+      <HelpTopic Title="Using Ignite UI for jQuery with Bootstrap" TopicName="using-ignite-ui-with-bootstrap"/>
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>Bootstrap 4 Default</Title>
     <Description></Description>
     <HelpTopics>
-      <HelpTopic Title="Bootstrap と Ignite UI の使用" TopicName="using-ignite-ui-with-bootstrap"/>
+      <HelpTopic Title="Bootstrap と Ignite UI for jQuery の使用" TopicName="using-ignite-ui-with-bootstrap"/>
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>

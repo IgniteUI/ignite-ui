@@ -4,7 +4,7 @@
     <Title>Remote Features</Title>
     <Description>
       <![CDATA[
-      Requests are handled by the Ignite UI TreeGrid MVC Helper Wrapper, which automatically adds the sorting, filtering, and paging parameters to the request and returns the data in the appropriate format for the igTreeGrid. For this to work, the controller action method responsible for sorting, paging, and filtering should be decorated with TreeGridDataSourceAction attribute. Finally, IQuerable data provider should be passed as a view model.
+      Requests are handled by the Ignite UI for jQuery TreeGrid MVC Helper Wrapper, which automatically adds the sorting, filtering, and paging parameters to the request and returns the data in the appropriate format for the igTreeGrid. For this to work, the controller action method responsible for sorting, paging, and filtering should be decorated with TreeGridDataSourceAction attribute. Finally, IQuerable data provider should be passed as a view model.
       ]]>
     </Description>
     <ShortDescription>
@@ -17,7 +17,7 @@
     <Title>リモート機能</Title>
     <Description>
       <![CDATA[
-      要求は Ignite UI TreeGrid MVC ヘルパー ラッパーによって処理されます。自動的に並べ替え、フィルター、ページング パラメーターを要求に追加し、igTreeGrid に適切な書式でデータを返します。並べ替え、ページング、およびフィルターを実行するコントローラー操作メソッドに TreeGridDataSourceAction 属性を含む必要があります。最後に IQueryable データ プロバイダーはビュー モデルとして渡される必要があります。
+      要求は Ignite UI for jQuery TreeGrid MVC ヘルパー ラッパーによって処理されます。自動的に並べ替え、フィルター、ページング パラメーターを要求に追加し、igTreeGrid に適切な書式でデータを返します。並べ替え、ページング、およびフィルターを実行するコントローラー操作メソッドに TreeGridDataSourceAction 属性を含む必要があります。最後に IQueryable データ プロバイダーはビュー モデルとして渡される必要があります。
       ]]>
     </Description>
     <ShortDescription>

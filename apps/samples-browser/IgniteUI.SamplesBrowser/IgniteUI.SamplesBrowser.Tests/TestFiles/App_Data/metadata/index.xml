@@ -98,17 +98,17 @@
     </Videos>
     <YouTubeVideos>
       <Video Title="Downloading and Installing Infragistics Products"
-        Description="Learn how easy it is to download and install Infragistics Products. If you plan on doing pure client development using Javascript, then you can pick the IDE of your choice to write HTML and Javascript and just use jQuery script extensions with CSS styles to build your application interface with IGNITE UI."
+        Description="Learn how easy it is to download and install Infragistics Products. If you plan on doing pure client development using Javascript, then you can pick the IDE of your choice to write HTML and Javascript and just use jQuery script extensions with CSS styles to build your application interface with Ignite UI for jQuery."
         VideoUrl="http://www.youtube.com/embed/DYJ0wdc0bf4" />
       <Video Title="Bind the igGrid to OData"
         Description="Get started with the basics of data binding. Learn how to bind the Infragistics grid to OData using igDataSource."
         VideoUrl="http://www.youtube.com/embed/wht84sOS8hg" />
       <Video Title="Downloading and Installing Infragistics Products2"
-        Description="Learn how easy it is to download and install Infragistics Products. If you plan on doing pure client development using Javascript, then you can pick the IDE of your choice to write HTML and Javascript and just use jQuery script extensions with CSS styles to build your application interface with IGNITE UI."
+        Description="Learn how easy it is to download and install Infragistics Products. If you plan on doing pure client development using Javascript, then you can pick the IDE of your choice to write HTML and Javascript and just use jQuery script extensions with CSS styles to build your application interface with Ignite UI for jQuery."
         VideoUrl="http://www.youtube.com/embed/DYJ0wdc0bf4" />
     </YouTubeVideos>
     <HelpTopics>
-      <HelpTopic Title="Ignite UI Overview" TopicName="NetAdvantage_for_jQuery_Overview" />
+      <HelpTopic Title="Ignite UI for jQuery Overview" TopicName="NetAdvantage_for_jQuery_Overview" />
       <HelpTopic Title="Using JavaScript Resources" TopicName="Deployment_Guide_JavaScript_Resouces" />
       <HelpTopic Title="Styling and Theming" TopicName="Deployment_Guide_Styling_and_Theming" />
       <HelpTopic Title="Using the Infragistics Loader" TopicName="Using_Infragistics_Loader" />
@@ -140,13 +140,13 @@
     </Videos>
     <YouTubeVideos>
       <Video Title="Infragistics 製品のダウンロードとインストール (英語)"
-        Description="Infragistics 製品のダウンロードおよびインストール方法を紹介します。JavaScript を使用してクライアント側で開発する場合、任意の IDE で HTML、Javascript、CSS スタイル、および IGNITE UI の jQuery スクリプトの拡張を使用できます。"
+        Description="Infragistics 製品のダウンロードおよびインストール方法を紹介します。JavaScript を使用してクライアント側で開発する場合、任意の IDE で HTML、Javascript、CSS スタイル、および Ignite UI for jQuery の jQuery スクリプトの拡張を使用できます。"
         VideoUrl="http://www.youtube.com/embed/DYJ0wdc0bf4" />
       <Video Title="igGrid を OData にバインド (英語)"
         Description="データ バインディングの基本機能を使用した作業を開始します。igDataSource を使用して Infragistics グリッドを OData にバインドする方法を紹介します。"
         VideoUrl="http://www.youtube.com/embed/wht84sOS8hg" />
       <Video Title="Infragistics 製品のダウンロードとインストール 2 (英語)"
-        Description="Infragistics 製品のダウンロードおよびインストール方法を紹介します。JavaScript を使用してクライアント側で開発する場合、任意の IDE で HTML、Javascript、CSS スタイル、および IGNITE UI の jQuery スクリプトの拡張を使用できます。"
+        Description="Infragistics 製品のダウンロードおよびインストール方法を紹介します。JavaScript を使用してクライアント側で開発する場合、任意の IDE で HTML、Javascript、CSS スタイル、および Ignite UI for jQuery の jQuery スクリプトの拡張を使用できます。"
         VideoUrl="http://www.youtube.com/embed/DYJ0wdc0bf4" />
     </YouTubeVideos>
     <HelpTopics>

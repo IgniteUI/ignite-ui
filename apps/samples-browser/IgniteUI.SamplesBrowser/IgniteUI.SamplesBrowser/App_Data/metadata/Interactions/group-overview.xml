@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-		<Title>Interactions- jQuery / HTML5 interaction widgets – Ignite UI</Title>
+		<Title>Interactions- jQuery / HTML5 interaction widgets – Ignite UI for jQuery</Title>
     <Description>
       <![CDATA[
       <link href="css/sp-redesign.css" rel="stylesheet">
@@ -40,7 +40,7 @@
                 <div class="one-half clearfix column-block">
                     <div class="mdTitle bold">Dialog Window</div>
                     <div class="medDesc">
-                        <p class="padding-top-bottom-20">Retrieve user input or show a modal content using Ignite UI Dialog Window control. Supports standard window interaction like move, close, minimize, maximize, pin.</p>
+                        <p class="padding-top-bottom-20">Retrieve user input or show a modal content using Ignite UI for jQuery Dialog Window control. Supports standard window interaction like move, close, minimize, maximize, pin.</p>
                         <a href="~/dialog-window/overview" class="orange-text align-center">Check out the samples</a>
                     </div>
                     <img src="images/marketing/Features-pages/interactions/Interactions_DialogWindow.jpg" />
@@ -81,7 +81,7 @@
             <div class="container">
                 <div class="mdTitle">Full-featured <span class="orange-text bold">Media Experience</span></div>
                 <div class="medDesc">
-                  <p class="padding-top-bottom-20">Video and banner ads, full playback API, related videos and bookmarks support – build immersive multimedia experience with Ignite UI player. Display HTML 5 video without the need for browser plugins.</p>
+                  <p class="padding-top-bottom-20">Video and banner ads, full playback API, related videos and bookmarks support – build immersive multimedia experience with Ignite UI for jQuery player. Display HTML 5 video without the need for browser plugins.</p>
                   <a href="~/video-player/overview" class="orange-text align-center">Check out the samples</a> 
                 </div>
                 <img src="images/marketing/Features-pages/interactions/Interactions_Media_Foreground.png" />
@@ -92,7 +92,7 @@
     </Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-		<Title>インタラクション - jQuery / HTML5 インタラクション コントロール – Ignite UI</Title>
+		<Title>インタラクション - jQuery / HTML5 インタラクション コントロール – Ignite UI for jQuery</Title>
     <Description>
       <![CDATA[
 <link href="css/sp-redesign.css" rel="stylesheet">
@@ -102,7 +102,7 @@
                 <div class="hero-section-inner-wrap container">
                     <div class="hero-section-inner">
                         <h1 class="heroImageTitle">
-                          <span class="bold">Ignite UI</span> jQuery および ASP.NET MVC コントロール
+                          <span class="bold">Ignite UI for jQuery</span> jQuery および ASP.NET MVC コントロール
                         </h1>
                         <a class="be-button orange-bg white-text be-button-mobile" href="https://jp.igniteui.com/download">ダウンロード</a>
                     </div>
@@ -169,7 +169,7 @@
             <div class="container">
                 <div class="mdTitle">フル機能の<span class="orange-text bold">メディア エクスペリエンス</span></div>
                 <div class="medDesc">
-                  <p class="padding-top-bottom-20">Ignite UI プレーヤーで、ビデオおよびバナー広告、完全再生可能 APIおよびブックマーク サポートなどの豊富なマルチメディア エクスペリエンスを作成できます。ブラウザーのプラグインを使用せず、HTML 5 ビデオを表示できます。</p>
+                  <p class="padding-top-bottom-20">Ignite UI for jQuery プレーヤーで、ビデオおよびバナー広告、完全再生可能 APIおよびブックマーク サポートなどの豊富なマルチメディア エクスペリエンスを作成できます。ブラウザーのプラグインを使用せず、HTML 5 ビデオを表示できます。</p>
                   <a href="~/video-player/overview" class="orange-text align-center">サンプルを見る</a> 
                 </div>
                 <img src="images/marketing/Features-pages/interactions/Interactions_Media_Foreground.png" />
