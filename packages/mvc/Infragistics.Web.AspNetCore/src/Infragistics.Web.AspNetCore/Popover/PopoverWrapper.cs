@@ -45,7 +45,8 @@ namespace Infragistics.Web.Mvc
 		internal PopoverWrapperBase(IHtmlHelper helper)
 		{
 			this.h = helper;
-		}
+            this.Model = new T();
+        }
 		#endregion Constructors
 
 		#region Chained Methods
