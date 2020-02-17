@@ -57,7 +57,8 @@ namespace Infragistics.Web.Mvc
         /// <returns>New instance of TextEditorWrapper</returns>
         public TextEditorWrapper TextEditor(string id)
         {
-            return this.TextEditor(id, null, null);
+            object value = Helper.ViewData.Eval(id);
+            return this.TextEditor(id, id, value);
         }
 
         /// <summary>
@@ -70,7 +71,8 @@ namespace Infragistics.Web.Mvc
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            return this.InternalTextEditor(Helper.GetFullName(name), id, null, null, null);
+            object value = Helper.ViewData.Eval(id);
+            return this.InternalTextEditor(Helper.GetFullName(name), id, value, null, null);
         }
 
         /// <summary>
