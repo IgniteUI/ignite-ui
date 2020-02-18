@@ -270,7 +270,7 @@ namespace Infragistics.Web.Mvc
 
                 //PlaceHolder is equivalent for NullText
                 if (!string.IsNullOrEmpty(nullTextLabel))
-                    wrapper.PlaceHolder(nullTextLabel);
+                    wrapper.Locale(localeWrapper => localeWrapper.PlaceHolder(nullTextLabel));
                 if (htmlAttributes != null)
                     wrapper.HtmlAttributes(htmlAttributes);
                 if (dataSource != null)
