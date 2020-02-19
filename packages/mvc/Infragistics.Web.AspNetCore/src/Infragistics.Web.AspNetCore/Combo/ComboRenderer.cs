@@ -48,9 +48,10 @@ namespace Infragistics.Web.Mvc
             // if it is, then use it instead of InputName
             else if (!string.IsNullOrEmpty(customID))
             {
-                int i = id.LastIndexOf(customID);
-                if (i < 0 || id.Length != i + customID.Length || (i > 0 && char.IsLetterOrDigit(id[i - 1])))
-                    id = customID;
+                // H.P. 19 February 2020 #261357: Combo MVC wrapper generates wrong ID when using ComboFor method
+                //int i = id.LastIndexOf(customID);
+                //if (i < 0 || id.Length != i + customID.Length || (i > 0 && char.IsLetterOrDigit(id[i - 1])))
+                id = customID;
             }
             if (string.IsNullOrEmpty(id))
             {
