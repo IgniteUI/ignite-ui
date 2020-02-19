@@ -9,7 +9,7 @@
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
 
 	<script type="text/javascript" src="../../../../bower_components/jquery/dist/jquery.js"></script>
 	<script type="text/javascript" src="../../../../bower_components/jquery-tmpl/jquery.tmpl.js"></script>
@@ -19,7 +19,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
 
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
@@ -34,7 +34,7 @@
 	
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
 	
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
@@ -1296,9 +1296,9 @@
 					]
 				});
 				equal($("#grid1_container").children().first().attr("id"), "grid1_caption", "First child of the grid container should be caption");
-				equal($("#grid1_caption").outerWidth(), $("#grid1_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid1_caption").outerWidth(), 360, "The grid does not have the same width.");
-				equal($("#grid1_container").outerHeight(), 400, "The grid does not have the correct height.");
+				equal(Math.floor($("#grid1_caption").outerWidth()), Math.floor($("#grid1_container").outerWidth()), "The caption and the grid do not have the same width.");
+				equal(Math.floor($("#grid1_caption").outerWidth()), 360, "The grid does not have the same width.");
+				equal(Math.floor($("#grid1_container").outerHeight()), 400, "The grid does not have the correct height.");
 				equal($("#grid1_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 				ok($(".caption").length === 1, "There are more than one caption rendered")
 			});
@@ -1327,9 +1327,9 @@
 					]
 				});
 				equal($("#grid1_container").children().first().attr("id"), "grid1_caption", "First child of the grid container should be caption");
-				equal($("#grid1_caption").outerWidth(), $("#grid1_container").outerWidth(), "The caption and the grid do not have the same width.");
-				equal($("#grid1_caption").outerWidth(), 360, "The grid does not have the same width.");
-				equal($("#grid1_container").outerHeight(), 400, "The grid does not have the correct height.");
+				equal(Math.floor($("#grid1_caption").outerWidth()), Math.floor($("#grid1_container").outerWidth()), "The caption and the grid do not have the same width.");
+				equal(Math.floor($("#grid1_caption").outerWidth()), 360, "The grid does not have the same width.");
+				equal(Math.floor($("#grid1_container").outerHeight()), 400, "The grid does not have the correct height.");
 				equal($("#grid1_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 				ok($(".caption").length === 1, "There are more than one caption rendered")
 			});
