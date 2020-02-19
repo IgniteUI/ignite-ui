@@ -93,7 +93,7 @@
     <p>igList コントロールはフラット リストを表示し、igListView コントロールのベースとして使用されます。</p>
 <p>以下のコードは、igList コントロールの初期化方法を示します。</p>
 <a href="http://jp.igniteui.com/help/iglistview-overview" target="_blank">この API を使用した作業方法の詳細については、ここをクリックしてください</a>。igList コントロールに必要なスクリプトおよびテーマの参照方法については、 
-        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>を参照してください。
+        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI for jQuery での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI for jQuery のスタイルとテーマの設定</a>を参照してください。
     ]]></description>
       <screenshot src="images/igList.jpg" />
       <codeSamples><![CDATA[ 

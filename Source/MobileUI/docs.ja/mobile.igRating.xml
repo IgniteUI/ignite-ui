@@ -5,7 +5,7 @@
         <p>モバイル igRating コントロールを使用すると、指定された値の範囲から項目を選択し評価できます。このコントロールはモバイル デバイスのためにデザインされます。評価は整数です。コントロールは読み取り専用モードの場合、値は半値に四捨五入されます。</p>
 <p>以下のコードは、igRating コントロールの初期化方法を示します。</p>
 <a href="http://jp.igniteui.com/help/igrating(mobile)-overview" target="_blank">この API を使用した作業方法の詳細については、ここをクリックしてください</a>。igRating コントロールに必要なスクリプトおよびテーマの参照方法については、 
-        <a href="http://jp.igniteui.com/help/referencing-mobile-resources-in-netadvantage-for-jquery" target="_blank">Ignite UI でモバイル リソースの使用</a>を参照してください。
+        <a href="http://jp.igniteui.com/help/referencing-mobile-resources-in-netadvantage-for-jquery" target="_blank">Ignite UI for jQuery でモバイル リソースの使用</a>を参照してください。
     ]]></description>
     <screenshot src="images/igRatingMobile.jpg" />
     <codeSamples><![CDATA[ 
