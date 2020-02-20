@@ -353,25 +353,6 @@ namespace Infragistics.Web.Mvc
         public string InputName { get; set; }
 
         /// <summary>
-        /// Gets sets text of list item for condition when "filteringType" option is enabled and no match was found. That is an override for the $.ig.Combo.locale.noMatchFoundText.
-        /// </summary>
-        public string NoMatchFoundText
-        {
-            get { return GetStringWithEscapeFilter("noMatchFoundText"); }
-            set { SetStringWithEscapeFilter("noMatchFoundText", value); }
-        }
-
-        /// <summary>
-        /// Gets sets value that is displayed when input field is empty.
-        /// Default value is 'select...'.
-        /// </summary>
-        public string PlaceHolder
-        {
-            get { return GetString("placeHolder"); }
-            set { SetString("placeHolder", value); }
-        }
-
-        /// <summary>
         /// Sets the ID of the Combo.
         /// </summary>
         public string ID { get; set; }
@@ -406,23 +387,13 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
-        /// Gets sets title for html element which represend drop-down button. 
-        /// That is an override for the $.ig.Combo.locale.dropDownButtonTitle.
+        /// Sets strings used for combo button titles and placeholders.
+        /// Note: Locale properties take priority over those defined in $.ig.Combo.locale in localization script files.
         /// </summary>
-        public string DropDownButtonTitle
+        public ComboLocaleOptions Locale
         {
-            get { return GetString("dropDownButtonTitle"); }
-            set { SetString("dropDownButtonTitle", value); }
-        }
-
-        /// <summary>
-        /// Gets sets title for html element which represend clear button. 
-        /// That is an override for the $.ig.Combo.locale.clearButtonTitle.
-        /// </summary>
-        public string ClearButtonTitle
-        {
-            get { return GetString("clearButtonTitle"); }
-            set { SetString("clearButtonTitle", value); }
+            get { return GetModel<ComboLocaleOptions>("locale"); }
+            set { SetModel("locale", value); }
         }
         #endregion
 

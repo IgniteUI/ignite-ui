@@ -598,6 +598,8 @@
     <Compile Include="ColorPicker\ColorPickerModel.cs" />
     <Compile Include="ColorPicker\ColorPickerRenderer.cs" />
     <Compile Include="ColorPicker\ColorPickerWrapper.cs" />
+    <Compile Include="Combo\ComboLocaleOptions.cs" />
+    <Compile Include="Combo\ComboLocaleOptionsWrapper.cs" />
     <Compile Include="Editors\TimePickerItemsDelta.cs" />
     <Compile Include="Editors\TimePickerItemsDeltaWrapper.cs" />
     <Compile Include="Editors\TimePickerModel.cs" />
