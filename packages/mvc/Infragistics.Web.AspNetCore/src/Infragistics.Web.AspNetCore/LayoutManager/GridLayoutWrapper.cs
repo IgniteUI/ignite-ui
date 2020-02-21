@@ -81,12 +81,34 @@ namespace Infragistics.Web.Mvc
             return this;
         }
 
-        /// <summary>
-        /// Sets the <see cref="Infragistics.Web.Mvc.GridLayoutModel.MarginTop"/>.
-        /// </summary>
-        /// <param name="marginTop">The margin top.</param>
-        /// <returns>self</returns>
-        public GridLayoutWrapper MarginTop(int? marginTop)
+		/// <summary>
+		/// See the <see cref="Infragistics.Web.Mvc.GridLayoutModel.ColumnWidth"/>
+		/// </summary>
+		/// <param name="columnsWidth">A list of strings representing the columns widths.</param>
+		/// <returns>self</returns>
+		public GridLayoutWrapper ColumnWidth(List<string> columnsWidth)
+		{
+			this.Model.AddOption("columnWidth", columnsWidth);
+			return this;
+		}
+
+		/// <summary>
+		/// See the <see cref="Infragistics.Web.Mvc.GridLayoutModel.ColumnHeight"/>
+		/// </summary>
+		/// <param name="columnsHeight">A list of strings representing the columns heights.</param>
+		/// <returns>self</returns>
+		public GridLayoutWrapper ColumnHeight(List<string> columnsHeight)
+		{
+			this.Model.AddOption("columnHeight", columnsHeight);
+			return this;
+		}
+
+		/// <summary>
+		/// Sets the <see cref="Infragistics.Web.Mvc.GridLayoutModel.MarginTop"/>.
+		/// </summary>
+		/// <param name="marginTop">The margin top.</param>
+		/// <returns>self</returns>
+		public GridLayoutWrapper MarginTop(int? marginTop)
         {
             this.Model.MarginTop = marginTop;
             return this;

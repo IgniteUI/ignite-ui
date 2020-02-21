@@ -1,14 +1,14 @@
 ﻿#region usings
 using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.Collections;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.Extensions.Primitives;
 #endregion
 
@@ -539,19 +539,30 @@ namespace Infragistics.Web.Mvc
         #region GetFilters
         private string[] GetFilters(IQueryCollection queryString)
         {
-            foreach (KeyValuePair<string,StringValues> keyValPair in queryString.AsQueryable())
-            {
-                if (keyValPair.Key.Contains("filter("))
-                {                  
-                    string[] filters = keyValPair.Value[0].Split(',');
-                    if (filters.Length == 0 || (filters.Length == 1 && filters[0].Length == 0))
-                        return null;
-                    this.ColumnKey = keyValPair.Key.Substring(keyValPair.Key.IndexOf("(")).Replace("(", "").Replace(")", "");
-                    return filters;
-                }
-            }
-            return null;
-        }
+			foreach (string key in queryString.Keys)
+			{
+				if (!string.IsNullOrEmpty(key) && key.StartsWith("filter("))
+				{
+					string columnDescription = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "");
+					int colonIndex = columnDescription.IndexOf(":", StringComparison.Ordinal);
+					this.ColumnKey = colonIndex > -1 ? columnDescription.Substring(0, colonIndex) : columnDescription;
+					// string[] filters = queryString[key].Split(',');
+					Regex filtersRegex = new Regex(@"[a-z]+\(.*?\)", RegexOptions.IgnoreCase);
+					MatchCollection m = filtersRegex.Matches(queryString[key]);
+					string[] filters = new string[m.Count];
+					int i = 0;
+					foreach (Match capture in m)
+					{
+						filters[i] = capture.Value;
+						i++;
+					}
+					if (filters.Length == 0 || (filters.Length == 1 && filters[0].Length == 0))
+						return null;
+					return filters;
+				}
+			}
+			return null;
+		}
         #endregion
     }
     #endregion

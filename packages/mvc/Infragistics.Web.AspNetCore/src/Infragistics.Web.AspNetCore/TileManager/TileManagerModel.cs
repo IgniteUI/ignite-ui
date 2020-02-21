@@ -126,13 +126,13 @@ namespace Infragistics.Web.Mvc
             }
         }
 
-        /// <summary>
-        /// Gets or sets the number of columns.
-        /// </summary>
-        /// <value>
-        /// The number of columns.
-        /// </value>
-        public int? Cols
+		/// <summary>
+		/// Gets or sets the number of columns.
+		/// </summary>
+		/// <value>
+		/// The number of columns.
+		/// </value>
+		public int? Cols
         {
             get
             {
@@ -573,14 +573,19 @@ namespace Infragistics.Web.Mvc
         [HtmlAttributeNotBound]
         public LargeJsonResult DataView { get; set; }
 
-        #endregion
+		#endregion
 
-        #region Public Methods
+		internal void AddOption(string key, object value)
+		{
+			this.SetValue(key, value);
+		}
 
-        /// <summary>
-        /// Databinds the Tile Manager model to an IQueriable
-        /// </summary>
-        public void DataBind()
+		#region Public Methods
+
+		/// <summary>
+		/// Databinds the Tile Manager model to an IQueriable
+		/// </summary>
+		public void DataBind()
         {
             IQueryable queriableDS;
             if (this.DataSource is IQueryable)
