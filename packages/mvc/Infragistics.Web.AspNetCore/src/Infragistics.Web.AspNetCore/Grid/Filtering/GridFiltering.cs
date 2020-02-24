@@ -608,9 +608,6 @@ namespace Infragistics.Web.Mvc
 							//  e.Expr = filters[i].Substring(filters[i].IndexOf("(")).Replace("(", "").Replace(")", "");
 							e.Expr = StringExtensions.ReplaceFirst(tmp, "(", "");
 							e.Expr = StringExtensions.ReplaceLast(e.Expr, ")", "");
-                            #if NETCOREAPP2_0
-                            e.Expr = System.Web.HttpUtility.UrlDecode(e.Expr);
-                            #endif
                         }
                         expressions.Add(e);
 					}
