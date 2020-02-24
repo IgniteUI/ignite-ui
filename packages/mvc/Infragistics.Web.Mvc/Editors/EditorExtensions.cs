@@ -71,7 +71,7 @@ namespace Infragistics.Web.Mvc
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            object value = Helper.ViewData.Eval(id);
+            object value = Helper.ViewData.Eval(name);
             return this.InternalTextEditor(Helper.GetFullName(name), id, value, null, null);
         }
 
@@ -244,7 +244,7 @@ namespace Infragistics.Web.Mvc
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            object value = Helper.ViewData.Eval(id);
+            object value = Helper.ViewData.Eval(name);
             return this.InternalMaskEditor(Helper.GetFullName(name), id, value, null, null);
         }
 
@@ -417,7 +417,7 @@ namespace Infragistics.Web.Mvc
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            object value = Helper.ViewData.Eval(id);
+            object value = Helper.ViewData.Eval(name);
             return this.InternalNumericEditor(Helper.GetFullName(name), id, value, null, null);
         }
 
@@ -588,7 +588,7 @@ namespace Infragistics.Web.Mvc
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            object value = Helper.ViewData.Eval(id);
+            object value = Helper.ViewData.Eval(name);
             return this.InternalPercentEditor(Helper.GetFullName(name), id, value, null, null);
         }
 
@@ -757,7 +757,7 @@ namespace Infragistics.Web.Mvc
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            object value = Helper.ViewData.Eval(id);
+            object value = Helper.ViewData.Eval(name);
             return this.InternalCurrencyEditor(Helper.GetFullName(name), id, value, null, null);
         }
 
@@ -926,7 +926,7 @@ namespace Infragistics.Web.Mvc
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            object value = Helper.ViewData.Eval(id);
+            object value = Helper.ViewData.Eval(name);
             return this.InternalDateEditor(Helper.GetFullName(name), id, value, null, null);
         }
 
@@ -1099,7 +1099,7 @@ namespace Infragistics.Web.Mvc
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            object value = Helper.ViewData.Eval(id);
+            object value = Helper.ViewData.Eval(name);
             return this.InternalDatePicker(Helper.GetFullName(name), id, value, null, null);
         }
 
@@ -1490,7 +1490,7 @@ namespace Infragistics.Web.Mvc
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            object value = Helper.ViewData.Eval(id);
+            object value = Helper.ViewData.Eval(name);
             return this.InternalTimePicker(Helper.GetFullName(name), id, value, null, null);
         }
 
