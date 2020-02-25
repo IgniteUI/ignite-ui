@@ -1273,7 +1273,12 @@ namespace Infragistics.Web.Mvc
         /// <returns>New instance of CheckBoxEditorWrapper</returns>
         public CheckBoxEditorWrapper CheckBoxEditor(string id)
         {
-            return this.InternalCheckBoxEditor(id, Helper.GetFullName(id), null, null, null);
+            object value = Helper.ViewData.Eval(id);
+            if (!(value is bool))
+            {
+                value = null;
+            }
+            return this.InternalCheckBoxEditor(id, Helper.GetFullName(id), (bool?)value, null, null);
         }
 
         /// <summary>
