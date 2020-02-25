@@ -336,13 +336,13 @@ namespace Infragistics.Web.Mvc
         private MaskEditorWrapper InternalMaskEditor(string fullName, string id, object value, IDictionary<string, object> htmlAttributes, ModelMetadata metadata)
         {
             MaskEditorWrapper wrapper = new MaskEditorWrapper(this.Helper);
-            if (string.IsNullOrEmpty(id))
+            if (!string.IsNullOrEmpty(id))
             {
                 wrapper.ID(id);
             }
-            if (string.IsNullOrEmpty(fullName))
+            if (!string.IsNullOrEmpty(fullName))
             {
-                wrapper.ID(fullName);
+                wrapper.InputName(fullName);
             }
 
             if (htmlAttributes != null)
@@ -509,13 +509,13 @@ namespace Infragistics.Web.Mvc
         private NumericEditorWrapper InternalNumericEditor(string fullName, string id, object value, IDictionary<string, object> htmlAttributes, ModelMetadata metadata)
         {
             NumericEditorWrapper wrapper = new NumericEditorWrapper(this.Helper);
-            if (string.IsNullOrEmpty(id))
+            if (!string.IsNullOrEmpty(id))
             {
                 wrapper.ID(id);
             }
-            if (string.IsNullOrEmpty(fullName))
+            if (!string.IsNullOrEmpty(fullName))
             {
-                wrapper.ID(fullName);
+                wrapper.InputName(fullName);
             }
 
             if (htmlAttributes != null)
@@ -678,13 +678,13 @@ namespace Infragistics.Web.Mvc
         private PercentEditorWrapper InternalPercentEditor(string fullName, string id, object value, IDictionary<string, object> htmlAttributes, ModelMetadata metadata)
         {
             PercentEditorWrapper wrapper = new PercentEditorWrapper(this.Helper);
-            if (string.IsNullOrEmpty(id))
+            if (!string.IsNullOrEmpty(id))
             {
                 wrapper.ID(id);
             }
-            if (string.IsNullOrEmpty(fullName))
+            if (!string.IsNullOrEmpty(fullName))
             {
-                wrapper.ID(fullName);
+                wrapper.InputName(fullName);
             }
 
             if (htmlAttributes != null)
@@ -847,13 +847,13 @@ namespace Infragistics.Web.Mvc
         private CurrencyEditorWrapper InternalCurrencyEditor(string fullName, string id, object value, IDictionary<string, object> htmlAttributes, ModelMetadata metadata)
         {
             CurrencyEditorWrapper wrapper = new CurrencyEditorWrapper(this.Helper);
-            if (string.IsNullOrEmpty(id))
+            if (!string.IsNullOrEmpty(id))
             {
                 wrapper.ID(id);
             }
-            if (string.IsNullOrEmpty(fullName))
+            if (!string.IsNullOrEmpty(fullName))
             {
-                wrapper.ID(fullName);
+                wrapper.InputName(fullName);
             }
 
             if (htmlAttributes != null)
@@ -1015,13 +1015,13 @@ namespace Infragistics.Web.Mvc
         private DateEditorWrapper InternalDateEditor(string fullName, string id, object value, IDictionary<string, object> htmlAttributes, ModelMetadata metadata)
         {
             DateEditorWrapper wrapper = new DateEditorWrapper(this.Helper);
-            if (string.IsNullOrEmpty(id))
+            if (!string.IsNullOrEmpty(id))
             {
                 wrapper.ID(id);
             }
-            if (string.IsNullOrEmpty(fullName))
+            if (!string.IsNullOrEmpty(fullName))
             {
-                wrapper.ID(fullName);
+                wrapper.InputName(fullName);
             }
 
             if (htmlAttributes != null)
@@ -1188,13 +1188,13 @@ namespace Infragistics.Web.Mvc
         private DatePickerWrapper InternalDatePicker(string fullName, string id, object value, IDictionary<string, object> htmlAttributes, ModelMetadata metadata)
         {
             DatePickerWrapper wrapper = new DatePickerWrapper(this.Helper);
-            if (string.IsNullOrEmpty(id))
+            if (!string.IsNullOrEmpty(id))
             {
                 wrapper.ID(id);
             }
-            if (string.IsNullOrEmpty(fullName))
+            if (!string.IsNullOrEmpty(fullName))
             {
-                wrapper.ID(fullName);
+                wrapper.InputName(fullName);
             }
 
             if (htmlAttributes != null)
