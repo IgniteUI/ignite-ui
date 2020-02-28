@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <doc>
     <assembly>
-        <name>Infragistics.Web.Mvc.Documents.IO</name>
+        <name>Infragistics.Web.Documents.IO</name>
     </assembly>
     <members>
         <member name="T:Infragistics.Documents.Core.Packaging.ContentTypeSaveHandler">
