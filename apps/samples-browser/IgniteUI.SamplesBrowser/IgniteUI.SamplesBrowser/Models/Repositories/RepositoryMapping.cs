@@ -67,6 +67,7 @@ namespace IgniteUI.SamplesBrowser.Models.Repositories
                 cfg.CreateMap<CustomerEntity, Customer>()
                     .ForMember(d => d.ID, m => m.MapFrom(s => s.CustomerID))
                     .ForMember(d => d.Orders, m => m.MapFrom(s => s.Orders));
+                cfg.CreateMap<OrderEntity, Order>();
             });
             return configuration;
         }

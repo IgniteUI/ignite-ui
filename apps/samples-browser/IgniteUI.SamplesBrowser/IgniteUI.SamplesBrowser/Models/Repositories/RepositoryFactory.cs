@@ -58,11 +58,13 @@ namespace IgniteUI.SamplesBrowser.Models.Repositories
 			string sessionKey = GetSessionKey(typeof(Customer));
 			var session = HttpContext.Current.Session[sessionKey];
 
-			if (session != null)
-				customers = session as IEnumerable<Customer>;
-			else
-				customers = mapper.Map<IEnumerable<CustomerEntity>, IEnumerable<Customer>>(
-					new NorthwindContext().Customers.AsEnumerable());
+            if (session != null)
+            {
+                customers = session as IEnumerable<Customer>;
+            } else {
+                var data = new NorthwindContext().Customers.ToList();
+                customers = mapper.Map<IEnumerable<CustomerEntity>, IEnumerable<Customer>>(data);
+            }
 
 			return new ItemRepository<Customer>(customers, sessionKey);
 		}
@@ -130,8 +132,8 @@ namespace IgniteUI.SamplesBrowser.Models.Repositories
 			}
 			else
 			{
-				orders = mapper.Map<IEnumerable<OrderEntity>, IEnumerable<Order>>(
-					new NorthwindContext().Orders.AsEnumerable());
+                var data = new NorthwindContext().Orders.ToList();
+                orders = mapper.Map<IEnumerable<OrderEntity>, IEnumerable<Order>>(data);
 				session.Add(sessionKey, orders);
 			}
 
