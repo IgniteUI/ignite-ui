@@ -26,8 +26,8 @@ namespace IgniteUI.SamplesBrowser.Models.Repositories
 			else
 			{
 				var mapper = GetRepositoryMapping().MapProducts().CreateMapper();
-				products = mapper.Map<IEnumerable<ProductEntity>, IEnumerable<Product>>(
-					new NorthwindContext().Products.AsEnumerable());
+                var data = new NorthwindContext().Products.ToList();
+                products = mapper.Map<IEnumerable<ProductEntity>, IEnumerable<Product>>(data);
 			}
 
 			return new ItemRepository<Product>(products, sessionKey);
@@ -90,12 +90,12 @@ namespace IgniteUI.SamplesBrowser.Models.Repositories
 			string sessionKey = GetSessionKey(typeof(Category));
 			var session = HttpContext.Current.Session[sessionKey];
 
-			if (session != null)
-				categories = session as IEnumerable<Category>;
-			else
-				categories = mapper.Map<IEnumerable<CategoryEntity>, IEnumerable<Category>>(
-				new NorthwindContext().Categories.AsEnumerable());
-
+            if (session != null) {
+                categories = session as IEnumerable<Category>;
+            } else {
+                List<CategoryEntity> data = new NorthwindContext().Categories.ToList();
+                categories = mapper.Map<IEnumerable<CategoryEntity>, IEnumerable<Category>>(data);
+            }
 			return new ItemRepository<Category>(categories, sessionKey);
 		}
 

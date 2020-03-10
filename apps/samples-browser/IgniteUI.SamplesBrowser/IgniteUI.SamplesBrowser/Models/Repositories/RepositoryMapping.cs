@@ -36,6 +36,7 @@ namespace IgniteUI.SamplesBrowser.Models.Repositories
                     .ForMember(d => d.ProductCount, m => m.MapFrom(s => s.Products.Count))
                     .ForMember(d => d.ImageUrl, m => m.MapFrom(s => PathHelper.FullCategoryImagePath(s.CategoryID)))
                     .ForMember(d => d.Products, m => m.MapFrom(s => s.Products));
+                cfg.CreateMap<ProductEntity, Product>();
             });
             return configuration;
         }
