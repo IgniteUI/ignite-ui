@@ -8,7 +8,7 @@
         Use the Paging, Sorting and Filtering features to experience the remote igGrid capabilities.
     </Description>
     <HelpTopics>
-      <HelpTopic Title="Using Ignite UI for jQuery as MVC Controls" TopicName="adding-netadvantage-controls-to-an-mvc-project"/>
+      <HelpTopic Title="Using Ignite UI for jQuery as MVC Controls" TopicName="adding-igniteui-controls-to-an-mvc-project"/>
       <HelpTopic Title="Developing ASP.NET MVC Applications with igGrid" TopicName="iggrid-developing-asp-net-mvc-applications-with-iggrid"/>
     </HelpTopics>
   </LocalizedContent>
