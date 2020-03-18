@@ -6,7 +6,7 @@
   <LocalizedContent Language="en">
     <Description>
       <![CDATA[
-      As with all Ignite UI controls, you can use the igQRBarcode ASP.NET MVC helper in your ASP.NET MVC views. You can customize the following:
+      As with all Ignite UI for jQuery controls, you can use the igQRBarcode ASP.NET MVC helper in your ASP.NET MVC views. You can customize the following:
       <ul>
         <li><a href="~/barcode/configuring-the-qr-code-specific-settings">Encoding</a></li>
         <li><a href="~/barcode/qr-barcode-dimensions">Size</a></li>
@@ -22,7 +22,7 @@
   <LocalizedContent Language="ja">
     <Description>
       <![CDATA[
-      すべての Ignite UI コントロールと同じように、igQRBarcode ASP.NET MVC ヘルパー を ASP.NET MVC ビューで使用できます。以下の機能をカスタマイズできます:
+      すべての Ignite UI for jQuery コントロールと同じように、igQRBarcode ASP.NET MVC ヘルパー を ASP.NET MVC ビューで使用できます。以下の機能をカスタマイズできます:
       <ul>
         <li><a href="~/barcode/configuring-the-qr-code-specific-settings">エンコード</a></li>
         <li><a href="~/barcode/qr-barcode-dimensions">サイズ</a></li>

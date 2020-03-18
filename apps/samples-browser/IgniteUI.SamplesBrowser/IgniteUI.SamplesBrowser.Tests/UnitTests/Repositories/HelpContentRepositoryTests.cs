@@ -60,7 +60,7 @@ namespace IgniteUI.SamplesBrowser.Tests.UnitTests.Metadata
     //        HelpContent helpContent = repository.Get();
 
     //        HelpSection helpSectionFirstChild = helpContent.ChildHelpElements.ElementAt(0) as HelpSection;
-    //        string helpSectionFirstChildTitle = "Ignite UI Boilerplate - jQuery UI";
+    //        string helpSectionFirstChildTitle = "Ignite UI for jQuery Boilerplate - jQuery UI";
 
     //        Assert.IsNotNull(helpSectionFirstChild);
     //        Assert.AreEqual(2, helpSectionFirstChild.ChildHelpElements.Count());
@@ -76,7 +76,7 @@ namespace IgniteUI.SamplesBrowser.Tests.UnitTests.Metadata
 
             
     //        string codeExampleControlPathID = "help-jqui-code-examples";
-    //        string codeExample1Desc = "\n      \nThe boilerplate is a template which includes all of the required dependencies for Ignite UI jQuery UI-based controls. \nAll of the required JavaScript and CSS is referenced from CDNs making it easy for you to get started with Ignite UI.\n      \n    ";
+    //        string codeExample1Desc = "\n      \nThe boilerplate is a template which includes all of the required dependencies for Ignite UI for jQuery jQuery UI-based controls. \nAll of the required JavaScript and CSS is referenced from CDNs making it easy for you to get started with Ignite UI for jQuery.\n      \n    ";
     //        string codeExample1SamplePathID = "ignite-ui-boilerplate-jquery-ui";
     //        string codeExample2SamplePathID = "getting-started-grid-and-chart";
 

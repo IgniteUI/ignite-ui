@@ -46,7 +46,7 @@ $(function () {
         showToolTip: true,
     });
 
-    var lastPointX = 0, lastPointY = 0, lastValue = 0, isDragging = false;
+    var lastPointX = 0, lastPointY = 0, isDragging = false;
 
     // Start the needle drag only on a mousedown on the needle
     document.getElementById("linearGauge").addEventListener("mousedown", function (e) {
@@ -73,20 +73,21 @@ $(function () {
         e.preventDefault();
         var pointX = e.pageX - $("#linearGauge").offset().left;
         var pointY = e.pageY - $("#linearGauge").offset().top;
-        if (isMouseDown) {
-            var isClickPointValid = $("#linearGauge").igLinearGauge("needleContainsPoint", pointX, pointY);
-            if (isClickPointValid) {
-                lastPointX = pointX;
-                lastPointY = pointY;
-            } else {
-                isClickPointValid = $("#linearGauge").igLinearGauge("needleContainsPoint", (pointX + 4 * lastPointX) / 5, (pointY + 4 * lastPointY) / 5);
-            }
-            isDragging = true;
-            if (!isClickPointValid) {
-                isDragging = false;
-                return;
-            }
-        }
+        // TODO: Uncomment below when needleContainsPoint return type is fixed
+        //if (isMouseDown) {
+        //    var isClickPointValid = $("#linearGauge").igLinearGauge("needleContainsPoint", pointX, pointY);
+        //    if (isClickPointValid) {
+        //        lastPointX = pointX;
+        //        lastPointY = pointY;
+        //    } else {
+        //        isClickPointValid = $("#linearGauge").igLinearGauge("needleContainsPoint", (pointX + 4 * lastPointX) / 5, (pointY + 4 * lastPointY) / 5);
+        //    }
+        //    isDragging = true;
+        //    if (!isClickPointValid) {
+        //        isDragging = false;
+        //        return;
+        //    }
+        //}
 
         var value = $("#linearGauge").igLinearGauge("getValueForPoint", pointX, pointY);
         if (isNaN(value))

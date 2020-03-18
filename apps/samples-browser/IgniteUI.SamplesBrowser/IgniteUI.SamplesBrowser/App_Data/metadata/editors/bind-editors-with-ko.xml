@@ -5,7 +5,7 @@
     <Description>
        <![CDATA[
       <b>Note: </b>The Knockout extensions do not work with the ASP.NET MVC Helpers.<br/>      
-      This sample demonstrates how to instantiate and bind Ignite UI editor controls to data using KnockoutJS data bindings.
+      This sample demonstrates how to instantiate and bind Ignite UI for jQuery editor controls to data using KnockoutJS data bindings.
       ]]>
     </Description>
     <HelpTopics>

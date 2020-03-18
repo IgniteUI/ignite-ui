@@ -31,10 +31,10 @@ new Dictionary<string, Dictionary<string, object>>();
 			return base.OnConnected();
 		}
 
-		public override System.Threading.Tasks.Task OnDisconnected()
+		public override System.Threading.Tasks.Task OnDisconnected(bool stopCalled)
 		{
 			_connectionToTimerMapping.Remove(Context.ConnectionId);
-			return base.OnDisconnected();
+			return base.OnDisconnected(stopCalled);
 		}
 
 		public void InitData()

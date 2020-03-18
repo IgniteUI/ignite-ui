@@ -11,7 +11,7 @@
 	</Description>
 		<ShortDescription>
 		<![CDATA[
-			Ignite UI includes a set of editors including
+			Ignite UI for jQuery includes a set of editors including
 			<a href="~/editors/text-editor">igTextEditor</a>, 
 			<a href="~/editors/numeric-editor">igNumericEditor</a>, 
 			<a href="~/editors/date-editor">igDateEditor</a>, 
@@ -31,7 +31,7 @@
     ]]>
     </Description>
     <ShortDescription>
-      <![CDATA[Ignite UI はエディターを提供します: 
+      <![CDATA[Ignite UI for jQuery はエディターを提供します: 
       <a href="~/editors/text-editor">igTextEditor</a>、
 			<a href="~/editors/numeric-editor">igNumericEditor</a>、
 			<a href="~/editors/date-editor">igDateEditor</a>、

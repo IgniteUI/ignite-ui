@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-		<Title>Data viz- jQuery / HTML5 data charts, maps, graphs, sparklines, trend lines – Ignite UI</Title>
+		<Title>Data viz- jQuery / HTML5 data charts, maps, graphs, sparklines, trend lines – Ignite UI for jQuery</Title>
     <Description>
       <![CDATA[
       <link href="css/sp-redesign.css" rel="stylesheet">
@@ -28,7 +28,7 @@
 		    <div class="container">
 			    <div class="one-half clearfix column-block">
 				    <div class="mdTitle">Any chart you need</div>
-				    <div class="medDesc">Build with performance and various enterprise needs in mind, Ignite UI charts render large sets of data with over 75 visualization options:
+				    <div class="medDesc">Build with performance and various enterprise needs in mind, Ignite UI for jQuery charts render large sets of data with over 75 visualization options:
               <ul style="padding-left:25px;" class="padding-top-bottom-20">
                 <li>Bar, Column and Stacked to compare data points in one or more data series</li>
                 <li>Scatter and Bubble to display values for two or three dimensions for a set of experiment data</li>
@@ -63,13 +63,13 @@
       <div class="be-section white-background">
         <div class="container">
 		      <div class="one-half clearfix column-block">
-			      <div class="mdTitle">Create in depth analysis with Ignite UI’s Zoombar</div>
+			      <div class="mdTitle">Create in depth analysis with Ignite UI for jQuery’s Zoombar</div>
 			      <div class="medDesc">The Zoombar further enhances the capabilities of our charts and timelines and can also be plugged into other controls. It allows users to focus on the details currently important to their financial analysis or stock tracking report for example, and display the data in a clear way for faster and well-informed decisions.</div>
 		        <img src="images/marketing/Features-pages/Data-viz/DataViz_Zoombar.jpg" />
           </div>
 		      <div class="one-half clearfix column-block">
 			      <div class="mdTitle">Trend Lines - Calculate trends of financial data automatically</div>
-			      <div class="medDesc">Ignite UI trend lines enable users to evaluate the tendencies in their data and mentally extrapolate past, future, or unknown values. Extremely useful in financial scenarios, the trend lines allows choosing among several formulas for generating a trending directional line.</div>
+			      <div class="medDesc">Ignite UI for jQuery trend lines enable users to evaluate the tendencies in their data and mentally extrapolate past, future, or unknown values. Extremely useful in financial scenarios, the trend lines allows choosing among several formulas for generating a trending directional line.</div>
 		        <img src="images/marketing/Features-pages/Data-viz/DataViz_Trendlines.jpg" />
           </div>
         </div>
@@ -99,7 +99,7 @@
 		    <div class="container">
           <div class="one-half clearfix column-block">
 			      <div class="mdTitle"><span class="orange-text bold">Bulletgraph</span></div>
-			      <div class="medDesc">Ignite UI Bulletgraph provides a rich display of data in a small space, which is essential key value for a dashboard. The control displays a single primary measure and compares to one or more other measures to create a concise data visualization.</div>
+			      <div class="medDesc">Ignite UI for jQuery Bulletgraph provides a rich display of data in a small space, which is essential key value for a dashboard. The control displays a single primary measure and compares to one or more other measures to create a concise data visualization.</div>
           </div>
           <div class="one-half clearfix column-block padding-top-bottom-50">
             <img src="images/marketing/Features-pages/Data-viz/DataViz_Bulletgraph_Foreground.png" />
@@ -110,12 +110,12 @@
         <div class="container">
 		      <div class="one-half clearfix column-block">
 			      <div class="mdTitle">Sparkline</div>
-			      <div class="medDesc">Ignite UI Sparkline control is a data-intense, design-simple graphic that allows end users to spot trends, variations and patterns in data in a clear and compact representation.</div>
+			      <div class="medDesc">Ignite UI for jQuery Sparkline control is a data-intense, design-simple graphic that allows end users to spot trends, variations and patterns in data in a clear and compact representation.</div>
 		        <img src="images/marketing/Features-pages/Data-viz/DataViz_Sparklines.jpg" />
           </div>
 		      <div class="one-half clearfix column-block">
 			      <div class="mdTitle">Animations</div>
-			      <div class="medDesc">The Infragistics Motion Framework allows developers using the Ignite UI chart controls, to increase the visual appeal of, and imply trends or other meaning behind the data.  Tell the story of your data in a way that allows the end users to experience a fully customizable immersive and animated user experience. End users can move step-by-step through time to see the relationship between data points change with each transition.</div>
+			      <div class="medDesc">The Infragistics Motion Framework allows developers using the Ignite UI for jQuery chart controls, to increase the visual appeal of, and imply trends or other meaning behind the data.  Tell the story of your data in a way that allows the end users to experience a fully customizable immersive and animated user experience. End users can move step-by-step through time to see the relationship between data points change with each transition.</div>
             <div class="mdTitle">Customize look and feel</div>
 			      <div class="medDesc">Customize chart axis, legend, tooltip, title in our data visualization controls in a way that best addresses your business and development needs.</div>
           </div>
@@ -133,7 +133,7 @@
     </Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-		<Title>データ ビジュアライゼーション - jQuery / HTML5 データ チャート、マップ、グラフ、スパークライン、トレンドライン – Ignite UI</Title>
+		<Title>データ ビジュアライゼーション - jQuery / HTML5 データ チャート、マップ、グラフ、スパークライン、トレンドライン – Ignite UI for jQuery</Title>
     <Description>
       <![CDATA[
 <link href="css/sp-redesign.css" rel="stylesheet">
@@ -142,7 +142,7 @@
           <div class="hero-image foreground-image" style="background: url(images/marketing/Features-pages/Data-viz/FeaturePage_Header_Foreground_DataViz.png) no-repeat scroll 65px bottom; height:500px;">
 	        <div class="hero-section-inner-wrap container">
 	          <div class="hero-section-inner">
-		        <h1 class="heroImageTitle"><span class="bold">Ignite UI</span> jQuery および ASP.NET MVC コントロール</h1>
+		        <h1 class="heroImageTitle"><span class="bold">Ignite UI for jQuery</span> jQuery および ASP.NET MVC コントロール</h1>
             <a class="be-button orange-bg white-text be-button-mobile" href="https://jp.igniteui.com/download">ダウンロード</a>
 	          </div>
 	        </div>
@@ -160,7 +160,7 @@
 		    <div class="container">
 			    <div class="one-half clearfix column-block">
 				    <div class="mdTitle">チャート</div>
-				    <div class="medDesc">さまざまな業務用機能と高パフォーマンスを念頭に作成された Ignite UI では、75 種類を超えるデータ可視化オプションがあります。
+				    <div class="medDesc">さまざまな業務用機能と高パフォーマンスを念頭に作成された Ignite UI for jQuery では、75 種類を超えるデータ可視化オプションがあります。
               <ul style="padding-left:25px;" class="padding-top-bottom-20">
                 <li>棒、列、積層チャートで単一または複数のデータ シリーズを使用しデータ ポイントを比較します。</li>
                 <li>散布とバブルでは、データ セット 2 ディメンションまたは 3 ディメンションでデータを表示します。</li>
@@ -195,13 +195,13 @@
       <div class="be-section white-background">
         <div class="container">
 		      <div class="one-half clearfix column-block">
-			      <div class="mdTitle">Ignite UI ズームバーで詳細な分析</div>
+			      <div class="mdTitle">Ignite UI for jQuery ズームバーで詳細な分析</div>
 			      <div class="medDesc">ズームバーはチャートやタイムラインの機能を向上し、他のコントロールでも使用できます。ファイナンシャルの分析で現在重要な点の詳細にフォーカスすることができます。あるいは株トラッキング レポートなどですばやい意思決定をサポートします。</div>
 		        <img src="images/marketing/Features-pages/Data-viz/DataViz_Zoombar.jpg" />
           </div>
 		      <div class="one-half clearfix column-block">
 			      <div class="mdTitle">トレンド ライン - 財務データを自動的に計算</div>
-			      <div class="medDesc">Ignite UI トレンド ラインは、データの傾向を分析し、過去や未来の値を推定します。財務シナリオで大変便利な指標です。トレンド ラインは複数の数式の中から選択でき、トレンド方向線を生成できます。</div>
+			      <div class="medDesc">Ignite UI for jQuery トレンド ラインは、データの傾向を分析し、過去や未来の値を推定します。財務シナリオで大変便利な指標です。トレンド ラインは複数の数式の中から選択でき、トレンド方向線を生成できます。</div>
 		        <img src="images/marketing/Features-pages/Data-viz/DataViz_Trendlines.jpg" />
           </div>
         </div>
@@ -231,7 +231,7 @@
 		    <div class="container">
           <div class="one-half clearfix column-block">
 			      <div class="mdTitle"><span class="orange-text bold">ブレット グラフ</span></div>
-			      <div class="medDesc">Ignite UI ブレットグラフは、限られたスペースにダッシュボードで重要なデータを表示できます。単一のプライマリ メジャーを表示し、1 つ以上のその他のメジャーと比較し、簡潔なデータ ビジュアライゼーションを作成します。</div>
+			      <div class="medDesc">Ignite UI for jQuery ブレットグラフは、限られたスペースにダッシュボードで重要なデータを表示できます。単一のプライマリ メジャーを表示し、1 つ以上のその他のメジャーと比較し、簡潔なデータ ビジュアライゼーションを作成します。</div>
           </div>
           <div class="one-half clearfix column-block padding-top-bottom-50">
             <img src="images/marketing/Features-pages/Data-viz/DataViz_Bulletgraph_Foreground.png" />
@@ -242,12 +242,12 @@
         <div class="container">
 		      <div class="one-half clearfix column-block">
 			      <div class="mdTitle">スパークライン</div>
-			      <div class="medDesc">Ignite UI スパークライン チャート コントロールは、データのトレンド、変更、パターンをコンパクトで分かりやすいチャートで表示します。</div>
+			      <div class="medDesc">Ignite UI for jQuery スパークライン チャート コントロールは、データのトレンド、変更、パターンをコンパクトで分かりやすいチャートで表示します。</div>
 		        <img src="images/marketing/Features-pages/Data-viz/DataViz_Sparklines.jpg" />
           </div>
 		      <div class="one-half clearfix column-block">
 			      <div class="mdTitle">アニメーション</div>
-			      <div class="medDesc">デベロッパーは、Motion Framework を Ignite UI チャート コントロールと併用することによって、ビジュアルを向上させ、データの背後にある傾向や意味をあますところなく表現することができます。Infragistics Motion Framework はまるでデータについてのストーリーを語りかけているかのような感覚を提供し、その中でエンドユーザーは目的に合わせたカスタマイズが可能となり、アニメーション化されたユーザー エクスペリエンスを体現することができます。エンドユーザーは、時間の流れとともに推移するデータ ポイントの動向を容易に確認できます。</div>
+			      <div class="medDesc">デベロッパーは、Motion Framework を Ignite UI for jQuery チャート コントロールと併用することによって、ビジュアルを向上させ、データの背後にある傾向や意味をあますところなく表現することができます。Infragistics Motion Framework はまるでデータについてのストーリーを語りかけているかのような感覚を提供し、その中でエンドユーザーは目的に合わせたカスタマイズが可能となり、アニメーション化されたユーザー エクスペリエンスを体現することができます。エンドユーザーは、時間の流れとともに推移するデータ ポイントの動向を容易に確認できます。</div>
             <div class="mdTitle">ルックアンドフィールのカスタマイズ</div>
 			      <div class="medDesc">Infragistics データ ビジュアライゼーション コントロールでは、チャート軸、凡例、ツールチップ、タイトルのカスタマイズが可能です。</div>
           </div>

@@ -1,16 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using System.Web;
-using System.Web.Http;
 using System.Web.Http.Filters;
 using System.Net.Http;
 using System.Net;
 using System.Web.Http.OData.Query;
+using System.Web.Http.OData;
 
 namespace IgniteUI.SamplesBrowser.Application.Model
 {
-    public class CustomQueryableAttribute : QueryableAttribute
+    public class CustomQueryableAttribute : EnableQueryAttribute
     {
         public override void OnActionExecuted(HttpActionExecutedContext actionExecutedContext)
         {

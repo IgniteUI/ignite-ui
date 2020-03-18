@@ -1,12 +1,12 @@
 ﻿==============================================================
-====              Ignite UI® 2017 Volume 1                ====
+====              Ignite UI for jQuery® 2017 Volume 1                ====
 ==============================================================
 
 ==============================================================
 ====  Distributed under Infragistics® Ultimate license     ====
 ====  agreement. You have to fully read, understand,      ====
 ====  and agree with the following license prior to       ====
-====  using this copy of the Ignite UI product:           ====
+====  using this copy of the Ignite UI for jQuery product:           ====
 ====  http://www.infragistics.com/legal/ultimate/license/ ====
 ==============================================================
 
@@ -21,10 +21,10 @@
 
 
 --------------------------------------------------------------
-    About the Ignite UI Samples Browser
+    About the Ignite UI for jQuery Samples Browser
 --------------------------------------------------------------
 This application is designed to make it easy for you to learn about
-Ignite UI controls and features. Here are tips for finding samples in
+Ignite UI for jQuery controls and features. Here are tips for finding samples in
 the solution:
 
 - HTML5-based samples are found in the \HtmlSamples folder

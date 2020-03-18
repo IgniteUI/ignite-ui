@@ -210,13 +210,13 @@
     <value>Create the best Web experiences on any browser, and any device with our UI controls designed expressly for HTML5 and jQuery. No&amp;nbsp;Plug-ins. No Extensions. No Sacrifices. Just a solid foundation of awesome Web technology to build on.</value>
   </data>
   <data name="Index_Marketing_Title" xml:space="preserve">
-    <value>&lt;span&gt;Ignite UI&lt;/span&gt; &amp;ndash; HTML5 and jQuery Controls for Web Developers</value>
+    <value>&lt;span&gt;Ignite UI for jQuery&lt;/span&gt; &amp;ndash; HTML5 and jQuery Controls for Web Developers</value>
   </data>
   <data name="More_Details" xml:space="preserve">
     <value>More Details</value>
   </data>
   <data name="Product_Title" xml:space="preserve">
-    <value>Ignite UI™</value>
+    <value>Ignite UI for jQuery™</value>
   </data>
   <data name="IndexPage_Title" xml:space="preserve">
     <value>jQuery Widgets and Controls - ASP.NET MVC Controls – IgniteUI</value>
@@ -231,7 +231,7 @@
     <value>IgniteUI controls are your complete toolset for creating the application user interface of your high performance Web applications</value>
   </data>
   <data name="Meta_Keywords" xml:space="preserve">
-    <value>HTML5, html 5, javascript, Infragistics, user experience, user interface, presentation layer, asp.net mvc controls, web applications, NetAdvantage jQuery controls, IgniteUI, Ignite UI, client-side JavaScript, data visualization, ui components, ui controls, user interface, jQuery Controls</value>
+    <value>HTML5, html 5, javascript, Infragistics, user experience, user interface, presentation layer, asp.net mvc controls, web applications, NetAdvantage jQuery controls, IgniteUI, Ignite UI, Ignite UI for jQuery, client-side JavaScript, data visualization, ui components, ui controls, user interface, jQuery Controls</value>
   </data>
   <data name="IndexPage_Keywords" xml:space="preserve">
     <value>jQuery grid, GroupBy, rich HTML editor, HTML5 charts, jquery editors, mobile jquery controls</value>
@@ -345,7 +345,7 @@
     <value>Launch</value>
   </data>
   <data name="PageDescripton_sclbl" xml:space="preserve">
-    <value>These applications showcase Ignite UI controls working together to create compelling web experiences with HTML5 and jQuery.</value>
+    <value>These applications showcase Ignite UI for jQuery controls working together to create compelling web experiences with HTML5 and jQuery.</value>
   </data>
   <data name="Sample_sclbl" xml:space="preserve">
     <value>Samples</value>
@@ -411,7 +411,7 @@
     <value>light</value>
   </data>
   <data name="Blogs_Desc" xml:space="preserve">
-    <value>Read the Blogs to get the latest Ignite UI info</value>
+    <value>Read the Blogs to get the latest Ignite UI for jQuery info</value>
   </data>
   <data name="Blogs_Url" xml:space="preserve">
     <value>http://www.infragistics.com/community/blogs/jquery/</value>
@@ -453,10 +453,10 @@
     <value>API</value>
   </data>
   <data name="API_Desc" xml:space="preserve">
-    <value>Looking for a specific API member or CSS class? They are all detailed in the  Ignite UI documentation.</value>
+    <value>Looking for a specific API member or CSS class? They are all detailed in the  Ignite UI for jQuery documentation.</value>
   </data>
   <data name="Getting_Started_Description_Format" xml:space="preserve">
-    <value>You can start with any one of the controls or application samples above, or &lt;a href="{0}"&gt;start here&lt;/a&gt; to get a quick introduction to coding with Ignite UI.</value>
+    <value>You can start with any one of the controls or application samples above, or &lt;a href="{0}"&gt;start here&lt;/a&gt; to get a quick introduction to coding with Ignite UI for jQuery.</value>
   </data>
   <data name="More" xml:space="preserve">
     <value>More...</value>
@@ -556,22 +556,22 @@
     <value>View Online</value>
   </data>
   <data name="GettingStarted_PageTitle" xml:space="preserve">
-    <value>Get Started with Ignite UI – Boilerplate jQuery Template – Get started with Ignite UI</value>
+    <value>Get Started with Ignite UI for jQuery – Boilerplate jQuery Template – Get started with Ignite UI for jQuery</value>
   </data>
   <data name="GettingStarted_PageDescription" xml:space="preserve">
-    <value>The boilerplate is a template which includes all of the required dependencies for Ignite UI jQuery UI-based controls. Simply copy this boilerplate to a blank HTML file. All of the required JavaScript and CSS is referenced from CDNs making it easy for you to get started with Ignite UI.</value>
+    <value>The boilerplate is a template which includes all of the required dependencies for Ignite UI for jQuery jQuery UI-based controls. Simply copy this boilerplate to a blank HTML file. All of the required JavaScript and CSS is referenced from CDNs making it easy for you to get started with Ignite UI for jQuery.</value>
   </data>
   <data name="GettingStarted_Mobile_PageTitle" xml:space="preserve">
-    <value>Get Started with Ignite UI Mobile – Boilerplate jQuery Mobile Template – Get started with Ignite UI</value>
+    <value>Get Started with Ignite UI for jQuery Mobile – Boilerplate jQuery Mobile Template – Get started with Ignite UI for jQuery</value>
   </data>
   <data name="GettingStarted_Mobile_PageDescription" xml:space="preserve">
-    <value>The boilerplate is a template which includes all of the required dependencies for Ignite UI jQuery Mobile-based controls. Simply copy this boilerplate to a blank HTML file. All of the required JavaScript and CSS is referenced from CDNs making it easy for you to get started with Ignite UI.</value>
+    <value>The boilerplate is a template which includes all of the required dependencies for Ignite UI for jQuery jQuery Mobile-based controls. Simply copy this boilerplate to a blank HTML file. All of the required JavaScript and CSS is referenced from CDNs making it easy for you to get started with Ignite UI for jQuery.</value>
   </data>
   <data name="Showcase_PageTitle" xml:space="preserve">
-    <value>jQuery Application Samples – HTML5 UI Controls – Ignite UI Showcase</value>
+    <value>jQuery Application Samples – HTML5 UI Controls – Ignite UI for jQuery Showcase</value>
   </data>
   <data name="Showcase_PageDescription" xml:space="preserve">
-    <value>These applications showcase Ignite UI controls working together to create compelling web experiences with HTML5 and jQuery.</value>
+    <value>These applications showcase Ignite UI for jQuery controls working together to create compelling web experiences with HTML5 and jQuery.</value>
   </data>
   <data name="Error_404_Heading" xml:space="preserve">
     <value>Sorry, the page you requested was not found.</value>
@@ -613,7 +613,7 @@
     <value>Getting Started</value>
   </data>
   <data name="footer_getting_started_desc" xml:space="preserve">
-    <value>Use a few lines of boilerplate code to build your first Ignite UI experience</value>
+    <value>Use a few lines of boilerplate code to build your first Ignite UI for jQuery experience</value>
   </data>
   <data name="footer_getting_started_url" xml:space="preserve">
     <value>http://www.igniteui.com/getting-started</value>
@@ -643,13 +643,13 @@
     <value>TypeScript</value>
   </data>
   <data name="footer_getting_started_download_caption" xml:space="preserve">
-    <value>download Ignite Ui</value>
+    <value>download Ignite UI for jQuery</value>
   </data>
   <data name="footer_getting_started_large_title" xml:space="preserve">
     <value>Getting Started with IgniteUI &lt;span class="purple-text bold"&gt;is simple&lt;/span&gt;</value>
   </data>
   <data name="footer_getting_started_medium_description" xml:space="preserve">
-    <value>Getting Started with Ignite UI is simple! You’ll have your first app built in minutes and on your way to digging into our set of comprehensive samples that will
+    <value>Getting Started with Ignite UI for jQuery is simple! You’ll have your first app built in minutes and on your way to digging into our set of comprehensive samples that will
                     help you learn how to build your next great app.</value>
   </data>
   <data name="footer_getting_started_or" xml:space="preserve">
@@ -713,7 +713,7 @@
     <value>Customer Stories</value>
   </data>
   <data name="Site_Name" xml:space="preserve">
-    <value>Ignite UI</value>
+    <value>Ignite UI for jQuery</value>
   </data>
   <data name="Theme_Generator" xml:space="preserve">
     <value>Themе Generator</value>

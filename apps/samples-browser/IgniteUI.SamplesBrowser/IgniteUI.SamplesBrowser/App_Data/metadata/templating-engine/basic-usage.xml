@@ -6,7 +6,7 @@
       This sample demonstrates the templating syntax in context when customizing the igCombo control's header, items, and footer.
     </Description>
     <ShortDescription>
-      The Infragistics Templating Engine provides a consistent templating syntax for all of the Ignite UI controls.
+      The Infragistics Templating Engine provides a consistent templating syntax for all of the Ignite UI for jQuery controls.
     </ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -14,7 +14,7 @@
     <Description>
       このサンプルでは、igCombo コントロールのヘッダー、項目、およびフッターをカスタマイズするテンプレート化構文を紹介します。
     </Description>
-    <ShortDescription>Infragistics テンプレート エンジンは、すべての Ignite UI コントロールの一貫性のあるテンプレート構文を提供します。</ShortDescription>
+    <ShortDescription>Infragistics テンプレート エンジンは、すべての Ignite UI for jQuery コントロールの一貫性のあるテンプレート構文を提供します。</ShortDescription>
   </LocalizedContent>
   <RedirectToSample CopyTargetTitleAndDescription="none">combo/templates</RedirectToSample>
   <ServerRuntime></ServerRuntime>

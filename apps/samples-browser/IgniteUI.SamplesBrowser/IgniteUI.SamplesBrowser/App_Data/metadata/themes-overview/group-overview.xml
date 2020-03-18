@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-		<Title>Theming - Theming – Ignite UI</Title>
+		<Title>Theming - Theming – Ignite UI for jQuery</Title>
     <Description>
       <![CDATA[
       <link href="css/sp-redesign.css" rel="stylesheet">
@@ -21,7 +21,7 @@
             <h2 class="text-transform-uppercase orange-text group-title bold">Theming</h2>
             <div class="largeTitle">Overview</div>
             <div class="largeDesc">
-              <p class="padding-top-bottom-20">Ignite UI comes with 9 built-in customizable jQuery UI and Bootstrap themes. With Bootstrap 4 moving from LESS to SASS, so have our new theme, which fully supports the latest version of the framework. Mobile-friendly and responsive, these themes help you build modern enterprise Web applications right out of the box. You can easily customize a theme with our Bootstrap theme generator or use the popular jQuery UI Theme Roller. Pre-built Bootstrap themes are ready to be incorporated in your application directly and you can change them dynamically in the browser.</p>
+              <p class="padding-top-bottom-20">Ignite UI for jQuery comes with 9 built-in customizable jQuery UI and Bootstrap themes. With Bootstrap 4 moving from LESS to SASS, so have our new theme, which fully supports the latest version of the framework. Mobile-friendly and responsive, these themes help you build modern enterprise Web applications right out of the box. You can easily customize a theme with our Bootstrap theme generator or use the popular jQuery UI Theme Roller. Pre-built Bootstrap themes are ready to be incorporated in your application directly and you can change them dynamically in the browser.</p>
              
               <a href="~/themes/overview" class="orange-text align-center">Check out the samples</a>
             </div>
@@ -31,7 +31,7 @@
         <div class="be-section" style="background: #ededed url(images/marketing/Features-pages/Theming/Theming_Bootstrap_Background.jpg) no-repeat scroll center !important;">
             <div class="container">
                 <div  class="mdTitle">Enterprise branding and full theming support with <span class="orange-text bold">Bootstrap</span></div>
-                <div class="medDesc">Beautiful, easy to install, modular, customizable, working on any device Bootstrap Themes. Use one with Ignite UI directly or customize it to get the look you want. With our Bootstrap Theme Generator you can export any Bootstrap theme and use it without additional customization.</div>
+                <div class="medDesc">Beautiful, easy to install, modular, customizable, working on any device Bootstrap Themes. Use one with Ignite UI for jQuery directly or customize it to get the look you want. With our Bootstrap Theme Generator you can export any Bootstrap theme and use it without additional customization.</div>
                 <img src="images/marketing/Features-pages/Theming/Theming_Bootstrap_Foreground.png" />
             </div>
         </div>
@@ -40,7 +40,7 @@
             <div class="one-half clearfix column-block">
               <div class="mdTitle">Use jQuery UI ThemeRoller Themes</div>
               <div class="medDesc">
-                <p class="padding-top-bottom-20">Ignite UI widgets support the use of ThemeRoller themes out of the box. Save time and get distinct appearance using a pre-rolled theme or customize one yourself in the ThemeRoller.</p>
+                <p class="padding-top-bottom-20">Ignite UI for jQuery widgets support the use of ThemeRoller themes out of the box. Save time and get distinct appearance using a pre-rolled theme or customize one yourself in the ThemeRoller.</p>
                 <a href="~/bootstrap-theme-generator" class="orange-text align-center">Check out the samples</a>
               </div>
               <img src="images/marketing/Features-pages/Theming/Theming_ThemeRoller.jpg" />
@@ -57,7 +57,7 @@
     </Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-		<Title>テーマ - テーマ – Ignite UI</Title>
+		<Title>テーマ - テーマ – Ignite UI for jQuery</Title>
     <Description>
       <![CDATA[
 <link href="css/sp-redesign.css" rel="stylesheet">
@@ -66,7 +66,7 @@
           <div class="hero-image foreground-image" style="background: url(images/marketing/Features-pages/Theming/FeaturePage_Header_Foreground_Theming.png) no-repeat scroll 25px bottom; height:500px;">
 	          <div class="hero-section-inner-wrap container">
 	            <div class="hero-section-inner">
-		          <h1 class="heroImageTitle"><span class="bold">Ignite UI</span> jQuery および ASP.NET MVC コントロール</h1>
+		          <h1 class="heroImageTitle"><span class="bold">Ignite UI for jQuery</span> jQuery および ASP.NET MVC コントロール</h1>
               <a class="be-button orange-bg white-text be-button-mobile" href="https://jp.igniteui.com/download">ダウンロード</a>
 	            </div>
 	          </div>
@@ -77,7 +77,7 @@
             <h2 class="text-transform-uppercase orange-text group-title bold">テーマ</h2>
             <div class="largeTitle">概要</div>
             <div class="largeDesc">
-              <p class="padding-top-bottom-20">Ignite UI は 9 つのカスタマイズ可能な jQuery UI および Bootstrap テーマを提供します。Bootstrap 4 が LESS から SASS に移動しているため、新しいテーマでフレームワークの最新バージョンをサポートします。このテーマはモバイル フレンドリおよびレスポンシブで、モダン Web アプリケーションで使用できます。テーマをカスタマイズするには、Bootstrap テーマ ジェネレーターまたは jQuery UI テーマ ローラーを使用します。定義済みの Bootstrap テーマをアプリケーションで使用し、ブラウザーで動的にテーマを変更できます。</p>
+              <p class="padding-top-bottom-20">Ignite UI for jQuery は 9 つのカスタマイズ可能な jQuery UI および Bootstrap テーマを提供します。Bootstrap 4 が LESS から SASS に移動しているため、新しいテーマでフレームワークの最新バージョンをサポートします。このテーマはモバイル フレンドリおよびレスポンシブで、モダン Web アプリケーションで使用できます。テーマをカスタマイズするには、Bootstrap テーマ ジェネレーターまたは jQuery UI テーマ ローラーを使用します。定義済みの Bootstrap テーマをアプリケーションで使用し、ブラウザーで動的にテーマを変更できます。</p>
               <a href="~/themes/overview" class="orange-text align-center">サンプルを見る</a>
             </div>
             <img src="images/marketing/Features-pages/Theming/Theming_Overview.png" />
@@ -86,7 +86,7 @@
         <div class="be-section" style="background: #ededed url(images/marketing/Features-pages/Theming/Theming_Bootstrap_Background.jpg) no-repeat scroll center !important;">
             <div class="container">
                 <div  class="mdTitle">Bootstrap では、企業ブランディングや完全なテーマ化がサポートされます。</div>
-                <div class="medDesc">Bootstrap テーマは、カスタマイズ可能で簡単にインストールできます。Ignite UI ディレクトリを使用またはカスタマイズできます。Bootstrap テーマ ジェネレーターでは、Bootstrap テーマのエクスポートおよびカスタマイズなしにそのまま使用できます。</div>
+                <div class="medDesc">Bootstrap テーマは、カスタマイズ可能で簡単にインストールできます。Ignite UI for jQuery ディレクトリを使用またはカスタマイズできます。Bootstrap テーマ ジェネレーターでは、Bootstrap テーマのエクスポートおよびカスタマイズなしにそのまま使用できます。</div>
                 <img src="images/marketing/Features-pages/Theming/Theming_Bootstrap_Foreground.png" />
             </div>
         </div>
@@ -95,7 +95,7 @@
             <div class="one-half clearfix column-block">
               <div class="mdTitle">jQuery UI ThemeRoller テーマを使用</div>
               <div class="medDesc">
-                <p class="padding-top-bottom-20">Ignite UI ウィジェットは、ThemeRoller テーマがサポートされます。定義済みテーマを使用することにより工数を削減しながらきれいな外観を実現できます。または ThemeRoller でカスタマイズすることも可能です。</p>
+                <p class="padding-top-bottom-20">Ignite UI for jQuery ウィジェットは、ThemeRoller テーマがサポートされます。定義済みテーマを使用することにより工数を削減しながらきれいな外観を実現できます。または ThemeRoller でカスタマイズすることも可能です。</p>
                 <a href="~/bootstrap-theme-generator" class="orange-text align-center">サンプルを見る</a>
               </div>
               <img src="images/marketing/Features-pages/Theming/Theming_ThemeRoller.jpg" />

@@ -9,7 +9,7 @@
     This sample demonstrates the Windows UI design for the igGrid.
     </Description>
     <HelpTopics>
-      <HelpTopic Title="Styling and Theming in Ignite UI" TopicName="deployment-guide-styling-and-theming"/>
+      <HelpTopic Title="Styling and Theming in Ignite UI for jQuery" TopicName="deployment-guide-styling-and-theming"/>
     </HelpTopics>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -21,7 +21,7 @@
       このサンプルは、igGrid で Windows UI デザインを紹介します。
     </Description>
     <HelpTopics>
-      <HelpTopic Title="Ignite UI のスタイルとテーマの設定" TopicName="deployment-guide-styling-and-theming"/>
+      <HelpTopic Title="Ignite UI for jQuery のスタイルとテーマの設定" TopicName="deployment-guide-styling-and-theming"/>
     </HelpTopics>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
