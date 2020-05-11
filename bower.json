@@ -11,7 +11,7 @@
 		"package.json"
 	],
 	"dependencies": {
-		"jquery": "3.4.1",
+		"jquery": "3.5.1",
 		"jquery-ui": "^1.12.1",
 		"modernizr": "~2.8.3",
 		"jsrender": "1.0.0-beta",
