@@ -5156,6 +5156,9 @@
 				$target.focus();
 			}
 		},
+		_hidingFinishing: function () {
+			this._colspan = null;
+		},
 		_expandCollapseRow: function (rowId, exp, grid, $row) {
 			grid = grid || this.grid;
 			var $scrCntnr, scrTop, avgRowHeight;
