@@ -20,6 +20,7 @@ namespace IgniteUI.SamplesBrowser
 
         protected void Application_Start()
         {
+            RouteTable.Routes.MapHubs();
             GlobalConfiguration.Configuration.Formatters.Insert(0,
                 new IgniteUI.SamplesBrowser.Application.Model.JsonpFormatter());
             AreaRegistration.RegisterAllAreas();
