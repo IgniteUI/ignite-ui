@@ -129,7 +129,7 @@
 			onLabel: "On",
 			notOnLabel: "Not on",
 			advancedButtonLabel: "Advanced",
-			filterDialogCaptionLabel: "ADVANCED FILTER",
+			filterDialogCaptionLabel: "Advanced Filter",
 			filterDialogConditionLabel1: "Show records matching ",
 			filterDialogConditionLabel2: " of the following criteria",
 			filterDialogConditionDropDownLabel: "Filtering condition",

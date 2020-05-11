@@ -129,7 +129,7 @@
 			onLabel: "En",
 			notOnLabel: "No en",
 			advancedButtonLabel: "Avanzado",
-			filterDialogCaptionLabel: "FILTRO AVANZADO",
+			filterDialogCaptionLabel: "Filtro Avanzado",
 			filterDialogConditionLabel1: "Mostrar registros coincidentes ",
 			filterDialogConditionLabel2: " de los siguientes criterios",
 			filterDialogConditionDropDownLabel: "Condición de filtrado",
