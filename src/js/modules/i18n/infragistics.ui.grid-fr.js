@@ -129,7 +129,7 @@
 			onLabel: "Le",
 			notOnLabel: "Pas le",
 			advancedButtonLabel: "Avancé",
-			filterDialogCaptionLabel: "FILTRE AVANCÉ",
+			filterDialogCaptionLabel: "Filtre Avancé",
 			filterDialogConditionLabel1: "Afficher les rangées concordantes ",
 			filterDialogConditionLabel2: " avec les critères suivants",
 			filterDialogConditionDropDownLabel: "Condition de filtre",

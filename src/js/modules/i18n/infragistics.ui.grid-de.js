@@ -129,7 +129,7 @@
 			onLabel: "Am",
 			notOnLabel: "Nicht am",
 			advancedButtonLabel: "Erweitert",
-			filterDialogCaptionLabel: "ERWEITERTER FILTER",
+			filterDialogCaptionLabel: "Erweiterter Filter",
 			filterDialogConditionLabel1: "Datensätze anzeigen, die übereinstimmen mit ",
 			filterDialogConditionLabel2: " der folgenden Kriterien",
 			filterDialogConditionDropDownLabel: "Filterbedingung",
