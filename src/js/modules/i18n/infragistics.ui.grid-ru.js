@@ -129,7 +129,7 @@
 			onLabel: "На",
 			notOnLabel: "Не на",
 			advancedButtonLabel: "Дополнительно",
-			filterDialogCaptionLabel: "РАСШИРЕННЫЙ ФИЛЬТР",
+			filterDialogCaptionLabel: "Расширенный Фильтр",
 			filterDialogConditionLabel1: "Показать записи соответствующие ",
 			filterDialogConditionLabel2: " из следующих условий",
 			filterDialogConditionDropDownLabel: "Условие фильтрации",
