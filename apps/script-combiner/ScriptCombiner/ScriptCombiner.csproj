@@ -208,17 +208,29 @@
       <Link>Views\Shared\_MasterLayout.cshtml</Link>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>-->
-    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HamburgerMenu.cshtml">
-      <Link>Views\Shared\_HamburgerMenu.cshtml</Link>
-    </Content>
-    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_MasterLayout.cshtml">
-      <Link>Views\Shared\_MasterLayout.cshtml</Link>
-    </Content>
-    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_CodeViewer.cshtml">
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_CodeViewer.cshtml">
       <Link>Views\Shared\_CodeViewer.cshtml</Link>
     </Content>
-    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_GA.cshtml">
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Footer.cshtml">
+      <Link>Views\Shared\_Footer.cshtml</Link>
+    </Content>
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_GA.cshtml">
       <Link>Views\Shared\_GA.cshtml</Link>
+    </Content>
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HamburgerMenu.cshtml">
+      <Link>Views\Shared\_HamburgerMenu.cshtml</Link>
+    </Content>
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Header.cshtml">
+      <Link>Views\Shared\_Header.cshtml</Link>
+    </Content>
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HeaderSecondary.cshtml">
+      <Link>Views\Shared\_HeaderSecondary.cshtml</Link>
+    </Content>
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_MasterLayout.cshtml">
+      <Link>Views\Shared\_MasterLayout.cshtml</Link>
+    </Content>
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_TopMenu.cshtml">
+      <Link>Views\Shared\_TopMenu.cshtml</Link>
     </Content>
     <Content Include="Content\Fonts\OpenSans-Bold.ttf" />
     <Content Include="Content\Fonts\OpenSans-BoldItalic.ttf" />
@@ -236,18 +248,6 @@
     <Content Include="Content\Fonts\web-fonts\icon2.eot" />
     <Content Include="Content\Fonts\web-fonts\icon2.ttf" />
     <Content Include="Content\Fonts\web-fonts\icon2.woff" />
-    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Footer.cshtml">
-      <Link>Views\Shared\_Footer.cshtml</Link>
-    </Content>
-    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Header.cshtml">
-      <Link>Views\Shared\_Header.cshtml</Link>
-    </Content>
-    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_TopMenu.cshtml">
-      <Link>Views\Shared\_TopMenu.cshtml</Link>
-    </Content>
-    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HeaderSecondary.cshtml">
-      <Link>Views\Shared\_HeaderSecondary.cshtml</Link>
-    </Content>
     <Content Include="package.json" />
     <None Include="Service References\CustomerService\CustomerService.disco" />
     <None Include="Service References\CustomerService\configuration91.svcinfo" />
