@@ -59,6 +59,9 @@ Animations
 /****
 NAVBAR
 ****/
+.bgColor--ultimate {background:#4991c5;}
+.bgColor--pro {background:#004677;}
+.bgColor--ignite {background:#f59122;}
 .globalnav {
   font-size: 16px;
   height: auto;
@@ -362,6 +365,7 @@ NAVIGATION
   border-radius: 2em;
   color: #fff;
   padding: 0.75em 1.5em;
+  text-transform: initial;
 }
 .navigation[data-nav-theme="indigo-studio"] .navigation__cta:hover,
 .navigation[data-nav-theme="indigo-studio"] .navigation__cta:focus {
@@ -1003,6 +1007,10 @@ NAVIGATION
   [data-mega-menu="true"] .globalnav__primary .globalnav__wrapper {
     position: static;
   }
+  
+  [data-mega-menu="true"] .globalnav__primary .globalnav__wrapper .small-pad-left{
+    padding-left: 7px;
+  }
 
   [data-mega-menu="true"] .globalnav__search-toggle {
     position: relative;
@@ -1095,6 +1103,10 @@ NAVIGATION
   [data-mega-menu="true"] .navigation--navbar > li.menu-full-width {
     position: static;
   }
+  
+  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width .small-mar-left {
+    margin-left: 8px;
+  }
 
  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width > ul {
     position: absolute;
@@ -1108,7 +1120,7 @@ NAVIGATION
     -webkit-transform: translateX(0);
     -ms-transform: translateX(0);
     transform: translateX(0);
-  }	
+  }
 
   [data-mega-menu="true"] .navigation--navbar .menu-full-width.sfHover ul {
     display: -webkit-box !important;
@@ -1125,9 +1137,11 @@ NAVIGATION
       left: auto;
       width: calc(50% - 585px);
       height: auto;
+
       -webkit-box-flex: 1;
       -ms-flex: 1;
       flex: 1;
+
       border: none !important;
       -webkit-transform: translateX(0);
       -ms-transform: translateX(0);
@@ -1135,7 +1149,7 @@ NAVIGATION
   }
 
   [data-mega-menu="true"] .navigation--navbar > li.menu-full-width > ul:before {
-    background: #f9fafa;
+    background: #f1f1f1;
   }
 
   [data-mega-menu="true"] .navigation--navbar > li.menu-full-width > ul > li {
@@ -1145,19 +1159,20 @@ NAVIGATION
       flex: 1;
       max-width: 320px;
       vertical-align: top;
-      padding: 25px 15px;
+      padding: 25px 50px;
       box-sizing: border-box;
       font-size: 12px;
   }
 
   [data-mega-menu="true"] .navigation--navbar > li.menu-full-width > ul > li:first-child {
-    flex: 2;
-	padding: 25px 15px 25px 0;
-    background: #f9fafa;
+	flex: 2;
+	padding: 25px 37px 25px 0;
+    max-width: 360px;
+    background: #f1f1f1;
   }
 
   [data-mega-menu="true"] .navigation--navbar > li.menu-full-width > ul > li:last-child {
-    padding: 25px 0 25px 15px;
+    padding: 25px 0 25px 50px;
   }
 
   [data-mega-menu="true"] .navigation--navbar > li.menu-full-width > ul > li:after {
@@ -1173,6 +1188,64 @@ NAVIGATION
   [data-mega-menu="true"] .navigation--navbar > li.menu-full-width > ul > li:last-child:after {
     border-right: none;
   }
+  
+  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width .navigation__sub-menu--left {
+    border: 1px solid #d8d8d8;
+/*    padding: 15px 20px;*/
+    margin: 20px 0 0 0;
+    position: relative;
+	background: #fff;
+  }
+  
+  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width .navigation__sub-menu--left > .navigation__sub-menu--left-item {
+    padding: 10px 20px 10px 20px;
+    border-bottom: 1px solid #d8d8d8;
+	min-height: 100px;
+  }
+  
+  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width .navigation__sub-menu--left > .navigation__sub-menu--left-item:last-child {
+    border: none;
+  }
+  
+  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width .navigation__sub-menu--left .navigation__sub-menu-header {
+    position: absolute;
+    top: 0;
+    right: 50%;
+    transform: translate3d(50%, -50%, 0);
+    margin: 0;
+    padding: 3px 7px;
+    font-size: 0.85rem;
+    background: #969696;
+    color: #fff;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  
+  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width .navigation__sub-menu--left .emphasize {
+    position: relative;
+  }
+  
+  [data-mega-menu="true"] .navigation--navbar li.menu-full-width .navigation__sub-menu--left .deemphasize {
+    min-width: auto;
+    padding: 0 60px 0 0;
+  }
+  
+  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width .navigation__sub-menu--left .navigation__sub-menu-title {
+    font-size: 1.25rem;
+    font-weight: normal;
+  }
+  
+  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width .navigation__sub-menu--left .navigation__sub-menu-price {
+    position: absolute;
+	box-sizing: content-box;
+    color: #fff;
+    padding: 10px 8px;
+    font-size: 1.425em;
+    right: -21px;
+    width: 56px;
+    text-align: center;
+    top: 1.25rem;
+  }
 
   .navigation__sub-menu-header {
     color: #333;
@@ -1183,7 +1256,7 @@ NAVIGATION
   }
 
   [data-mega-menu="true"] .navigation--navbar li.menu-full-width ul li .navigation__sub-menu-header:not(:first-of-type) {
-    margin: 8px 0;
+    margin: 30px 0 8px 0;
   }
 
   [data-mega-menu="true"] .navigation--navbar li.menu-full-width ul li a {
@@ -1232,32 +1305,33 @@ NAVIGATION
     -ms-transform: none;
     transform: none;
   }
-}
+
+  /*Full width Mega Menu - start*/
+  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width > ul:after,
+  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width > ul:before {
+      width: calc(50% - 490px);
+  }
 	
-/* Ipad Air 2 touch issue fix - disabling the main link */
-@media only screen 
-    and (min-device-width: 768px) 
-    and (max-device-width: 1024px) 
-    and (-webkit-min-device-pixel-ratio: 2) 
-    and (orientation: landscape)
-    and (hover: none) {
-		.menu-full-width:before {
-			content: "";
-			display: block;
-			position: absolute;
-			background: transparent;
-			z-index: 1;
-			width: 130px;
-			height: 45px;
-			-webkit-transition: height 0.01s  ease 0.3s, z-index 0.01s ease 0.3s;
-			transition: height 0.01s  ease 0.3s, z-index 0.01s ease 0.3s;
-		}
-		
-		.menu-full-width.sfHover:before {
-			height: 0;
-			z-index: 0;
-		}
-		
+  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width > ul:after,
+  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width > ul:before {
+      -webkit-box-flex: none;
+      -ms-flex: none;
+      flex: none;
+  }
+  
+  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width > ul > li {
+    padding: 25px 30px;
+  }
+
+  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width > ul > li:first-child {
+    padding: 25px 30px 25px 0;
+  }
+  
+  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width > ul > li:last-child {
+    padding: 25px 0 25px 30px;
+  }
+  
+  /*Full width Mega Menu - end*/
 }
 
 @media only screen and (max-width: 960px){
@@ -1272,8 +1346,13 @@ NAVIGATION
     opacity: 1 !important;
   }
   [data-mega-menu="true"] .navigation--navbar li.menu-full-width ul li .navigation__sub-menu-header { display: none !important; }
+
+  [data-mega-menu="true"] .navigation--navbar > li.menu-full-width .navigation__sub-menu--left .navigation__sub-menu-price {
+    display: none;
+  }
 }
 /* Mega Menu - end*/
+
 .globalnav .hidden, .globalnav .visible-lg, .globalnav .visible-md,.globalnav .visible-sm,.globalnav .visible-xs,.globalnav .visible-xxs {display:none!important;}
 @media only screen and (min-width: 1280px) {
   .globalnav .hidden-lg {display: none !important;}
