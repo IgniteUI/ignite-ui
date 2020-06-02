@@ -1745,7 +1745,7 @@
 				$("#treegrid thead th.ui-iggrid-rowselector-header span[data-role='checkbox']").click();
 				overlay = $("#treegrid_container #paging_overlay");
 				tbody = $("#treegrid tbody");
-				ok(Math.abs(overlay.igPosition().top - tbody.position().top) <= 1);
+				ok(Math.abs(overlay.igPosition().top - tbody.igPosition().top) <= 1);
 				equal(overlay.igPosition().left, tbody.igPosition().left);
 			});
 

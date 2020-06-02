@@ -148,7 +148,7 @@
 							"Row with id = 2 is collapsed");
 						
 						//row with data-id 3 should be the first one
-						equal($("#treegrid tbody tr[data-id='3']").position().top, 0, "The grid is scrolled to the row with id 3");
+						equal($("#treegrid tbody tr[data-id='3']").igPosition().top, 0, "The grid is scrolled to the row with id 3");
 
 						$("#treegrid_scrollContainer").off("igtreegridvirtualrecordsrender");
 						start();
