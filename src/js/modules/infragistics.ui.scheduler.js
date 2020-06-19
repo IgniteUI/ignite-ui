@@ -2289,6 +2289,14 @@
 				valueChanged: function () {
 					self._triggerValidationForToDate();
 				},
+				itemSelected: function(evt, ui) {
+					var args = {
+						owner: ui.owner,
+						element: ui.calendar,
+						date: ui.dateFromPicker
+					};
+					self._trigger(self.events.daySelected, null, args);
+				},
 				language: this.options.language,
 				regional: this.options.language
 			}, this._options.appointmentDialogDatePickersOptions);
@@ -2335,6 +2343,14 @@
 					.append($toTimeContainer));
 
 			toDateOptions = $.extend({}, {
+				itemSelected: function(evt, ui) {
+					var args = {
+						owner: ui.owner,
+						element: ui.calendar,
+						date: ui.dateFromPicker
+					};
+					self._trigger(self.events.daySelected, null, args);
+				},
 				language: this.options.language,
 				regional: this.options.language
 			}, this._options.appointmentDialogDatePickersOptions);
