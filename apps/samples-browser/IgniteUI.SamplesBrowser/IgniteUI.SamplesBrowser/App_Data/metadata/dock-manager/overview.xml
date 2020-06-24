@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">dock-manager/typescript</RedirectToSample>
+  <LocalizedContent Language="en">
+    <ShortDescription>
+    </ShortDescription>
+  </LocalizedContent>
+</Sample>

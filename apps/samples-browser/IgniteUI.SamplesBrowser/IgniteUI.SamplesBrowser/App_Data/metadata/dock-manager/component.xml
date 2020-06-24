@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+  <LocalizedContent Language="en">
+    <Name>Dock Manager</Name>
+    <Description>Dock Manager</Description>
+    <PageKeywords>igDockManager</PageKeywords>
+  </LocalizedContent>
+  <ClientRuntime>jQueryUI</ClientRuntime>
+  <IsFeatureComponent>True</IsFeatureComponent>
+  <Status></Status>
+  <TOC>
+    <Sample>typescript</Sample>
+    <Sample>dock-manager</Sample>
+  </TOC>
+</Component>
