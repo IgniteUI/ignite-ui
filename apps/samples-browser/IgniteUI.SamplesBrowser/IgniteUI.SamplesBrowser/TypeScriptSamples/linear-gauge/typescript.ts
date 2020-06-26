@@ -74,7 +74,7 @@ $(function () {
         var pointX = e.pageX - $("#linearGauge").offset().left;
         var pointY = e.pageY - $("#linearGauge").offset().top;
         if (isMouseDown) {
-            var isClickPointValid = $("#linearGauge").igLinearGauge("needleContainsPoint", pointX, pointY);
+         /*   var isClickPointValid: boolean = $("#linearGauge").igLinearGauge("needleContainsPoint", pointX, pointY);
             if (isClickPointValid) {
                 lastPointX = pointX;
                 lastPointY = pointY;
@@ -85,7 +85,7 @@ $(function () {
             if (!isClickPointValid) {
                 isDragging = false;
                 return;
-            }
+            }*/
         }
 
         var value = $("#linearGauge").igLinearGauge("getValueForPoint", pointX, pointY);

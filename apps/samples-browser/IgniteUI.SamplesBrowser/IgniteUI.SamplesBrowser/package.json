@@ -5,7 +5,7 @@
     "url": "http://tfs3.infragistics.local:8080/tfs/Engineering/NetAdvantage/_git/ignite-ui-samples-browser"
   },
   "dependencies": {
-    "igniteui-dockmanager": "1.0.0",
+    "@infragistics/igniteui-dockmanager": "1.0.0",
     "@infragistics/ignite-ui-full": "20.1.8",
     "igniteui-angularjs": "latest",
     "npm": "^5.3.0"

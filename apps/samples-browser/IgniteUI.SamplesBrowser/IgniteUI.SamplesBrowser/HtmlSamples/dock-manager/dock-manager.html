@@ -3,33 +3,142 @@
 <head>
     <meta charset="utf-8" />
     <title></title>
-    <!-- Ignite UI Required Combined CSS Files -->
-    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
-    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
-
-
     <script src="../../js/modernizr.min.js"></script>
     <script src="../../js/jquery.min.js"></script>
     <script src="../../js/jquery-ui.min.js"></script>
-
-    <!-- Ignite UI Required Combined JavaScript Files -->
-    <script src="../../igniteui/js/infragistics.core.js"></script>
-    <script src="../../igniteui/js/infragistics.lob.js"></script>
-
-    <script src="../../TypeScriptSamples/dock-manager/typescript.js"></script>
+    <script type="module">
+        import { defineCustomElements } from '../../node_modules/@infragistics/igniteui-dockmanager/loader/index.mjs';
+        defineCustomElements();
+    </script>
 
     <style>
         .dockManagerContent {
             padding: 0.5rem;
         }
-
     </style>
 </head>
 <body>
-    
     <igc-dockmanager id="dockManager">
-        <div slot="content1" style="width: 100%; height: 100%;">Content 1</div>
+        <div slot="content1" class="dockManagerContent">Content 1</div>
+        <div slot="content2" class="dockManagerContent">Content 2</div>
+        <div slot="content3" class="dockManagerContent">Content 3</div>
+        <div slot="content4" class="dockManagerContent">Content 4</div>
+        <div slot="content5" class="dockManagerContent">Content 5</div>
+        <div slot="content6" class="dockManagerContent">Content 6</div>
+        <div slot="content7" class="dockManagerContent">Content 7</div>
+        <div slot="content8" class="dockManagerContent">Content 8</div>
+        <div slot="content9" class="dockManagerContent">Content 9</div>
     </igc-dockmanager>
-    
+    <script>
+        document.getElementById("dockManager").layout = {
+            rootPane: {
+                type: "splitPane",
+                orientation: "horizontal",
+                panes: [
+                    {
+                        type: "splitPane",
+                        orientation: "vertical",
+                        panes: [
+                            {
+                                type: "contentPane",
+                                contentId: "content1",
+                                header: "Content Pane 1"
+                            },
+                            {
+                                type: "contentPane",
+                                contentId: "content2",
+                                header: "Unpinned Pane 1",
+                                isPinned: false
+                            }
+                        ]
+                    },
+                    {
+                        type: "splitPane",
+                        orientation: "vertical",
+                        size: 200,
+                        panes: [
+                            {
+                                type: "documentHost",
+                                size: 200,
+                                rootPane: {
+                                    type: "splitPane",
+                                    orientation: "horizontal",
+                                    panes: [
+                                        {
+                                            type: "tabGroupPane",
+                                            panes: [
+                                                {
+                                                    type: "contentPane",
+                                                    header: "Document 1",
+                                                    contentId: "content3"
+                                                },
+                                                {
+                                                    type: "contentPane",
+                                                    header: "Document 2",
+                                                    contentId: "content4"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                type: "contentPane",
+                                contentId: "content5",
+                                header: "Unpinned Pane 2",
+                                isPinned: false
+                            }
+                        ]
+                    },
+                    {
+                        type: "splitPane",
+                        orientation: "vertical",
+                        panes: [
+                            {
+                                type: "tabGroupPane",
+                                size: 200,
+                                panes: [
+                                    {
+                                        type: "contentPane",
+                                        contentId: "content6",
+                                        header: "Tab 1"
+                                    },
+                                    {
+                                        type: "contentPane",
+                                        contentId: "content7",
+                                        header: "Tab 2"
+                                    }
+                                ]
+                            },
+                            {
+                                type: "contentPane",
+                                contentId: "content8",
+                                header: "Content Pane 2"
+                            }
+                        ]
+                    }
+                ]
+            },
+            floatingPanes: [
+                {
+                    type: "splitPane",
+                    orientation: "horizontal",
+                    floatingHeight: 150,
+                    floatingWidth: 250,
+                    floatingLocation: { x: 300, y: 200 },
+                    panes: [
+                        {
+                            type: "contentPane",
+                            contentId: "content9",
+                            header: "Floating Pane"
+                        }
+                    ]
+                }
+            ]
+        };
+    </script>
+
+
+
 </body>
 </html>
