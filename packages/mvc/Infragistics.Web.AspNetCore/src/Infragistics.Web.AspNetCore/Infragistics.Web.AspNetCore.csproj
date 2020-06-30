@@ -88,10 +88,12 @@
   </PropertyGroup>
 
   <PropertyGroup>
+    <DefineConstants Condition="'$(TargetFramework)' == 'netcoreapp1.0'">NETCOREAPP1_0</DefineConstants>
+    <DefineConstants Condition="'$(TargetFramework)' == 'netcoreapp1.1'">NETCOREAPP1_1</DefineConstants>
     <DefineConstants Condition="'$(TargetFramework)'=='netcoreapp2.0'">NETCOREAPP2_0</DefineConstants>
     <DefineConstants Condition="'$(TargetFramework)'=='netcoreapp3.0'">NETCOREAPP3_0</DefineConstants>
     <DefineConstants Condition="'$(TargetFramework)'=='net46'">NET46</DefineConstants>
-    <DefineConstants>TRACE;DEBUG;MVC5;MVC;CLR5;DNX451;DNX;NETCOREAPP1_0;</DefineConstants>
+    <DefineConstants>TRACE;DEBUG;MVC5;MVC;CLR5;DNX451;DNX;</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
