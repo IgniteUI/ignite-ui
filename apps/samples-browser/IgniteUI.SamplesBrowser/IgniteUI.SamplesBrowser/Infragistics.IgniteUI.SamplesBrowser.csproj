@@ -487,6 +487,12 @@
     </Content>
     <Content Include="App_Data\metadata\dialog-window\overview.xml" />
     <Content Include="App_Data\metadata\dialog-window\typescript.xml" />
+    <Content Include="App_Data\metadata\dock-manager\component.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\metadata\dock-manager\dock-manager.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_Data\metadata\doughnut-chart\bind-json.xml" />
     <Content Include="App_Data\metadata\doughnut-chart\bind-to-collection.xml" />
     <Content Include="App_Data\metadata\doughnut-chart\component.xml" />
@@ -1312,7 +1318,6 @@
     <TypeScriptCompile Include="TypeScriptSamples\data-source\typescript.ts" />
     <TypeScriptCompile Include="TypeScriptSamples\date-picker\typescript.ts" />
     <TypeScriptCompile Include="TypeScriptSamples\dialog-window\typescript.ts" />
-    <TypeScriptCompile Include="TypeScriptSamples\dock-manager\typescript.ts" />
     <TypeScriptCompile Include="TypeScriptSamples\doughnut-chart\typescript.ts" />
     <TypeScriptCompile Include="TypeScriptSamples\editors\typescript.ts" />
     <TypeScriptCompile Include="TypeScriptSamples\file-upload\typescript.ts" />
