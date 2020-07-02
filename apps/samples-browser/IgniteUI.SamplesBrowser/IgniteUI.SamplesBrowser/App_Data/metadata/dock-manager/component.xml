@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Component>
+  <!-- Content omitted -->
   <LocalizedContent Language="en">
     <Name>Dock Manager</Name>
     <Description>Dock Manager</Description>
@@ -9,7 +10,8 @@
   <IsFeatureComponent>True</IsFeatureComponent>
   <Status></Status>
   <TOC>
-    <Sample>typescript</Sample>
-    <Sample>dock-manager</Sample>
+    <SampleGroup ID="1">
+      <Sample>dock-manager</Sample>
+    </SampleGroup>
   </TOC>
 </Component>

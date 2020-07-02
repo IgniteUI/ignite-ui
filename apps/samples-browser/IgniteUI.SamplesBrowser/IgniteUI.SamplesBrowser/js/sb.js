@@ -523,8 +523,9 @@ window.sbSideNav = {
 		    self.openCloseMenuItem($(this), ".navSamplesList", ".hamburgerMenu");
 		});
 	},
-	refreshScroll: function () {
-		this.navContainer.igScroll("refresh");
+    refreshScroll: function () {
+        if (this.navContainer.igScroll)
+		    this.navContainer.igScroll("refresh");
 	},
 	/**
 	 * Get the sample menu node matching the current URL

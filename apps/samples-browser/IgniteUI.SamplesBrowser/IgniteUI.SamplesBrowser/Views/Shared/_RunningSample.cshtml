@@ -5,12 +5,20 @@
 <div class="igsb-running-sample @Model.MinSampleSizeCssClass">
     @if (Model.Sample.Control.IsJQueryUI)
     {
-        @Html.Raw(Model.Sample.Code.RunningSampleBody)
+        if (Model.Sample.Control.PathID == "dock-manager")
+        {
+            <iframe id="dock-manager" style="width:100%;height:360px" src="../../HtmlSamples/dock-manager/dock-manager.html"></iframe>
+        }
+        else
+        {
+            @Html.Raw(Model.Sample.Code.RunningSampleBody)
+        }
+
     }
     @if (Model.Sample.Control.IsJQueryMobile)
-    {            
-        if(Model.ShowMobileSampleUI)
-        {           
+    {
+        if (Model.ShowMobileSampleUI)
+        {
             @Html.Partial("_MobileThemes");
         }
         <div class="mobileMainContainer">
@@ -20,20 +28,20 @@
                     <input type="hidden" name="_themeCombo" />
                 </div>
             </div>
-        </div>                
-        if(Model.ShowMobileSampleUI)
-        {                                         
-        <div id="rightElements" class="info-area">
-            <div class="popout-container">
-                <a id="popoutLink" href="@Url.Content(Model.Sample.NativeMobileUrl)" target="_blank">
-                    <div class="popout-sample">@Resources.Main.Popout_Sample</div>
-                </a>
-                <div id="qrZone" class="qr-code">
-                    <p>@Resources.Main.Popout_Description</p>
-                    <div id="qrCodeZone"></div>
+        </div>
+        if (Model.ShowMobileSampleUI)
+        {
+            <div id="rightElements" class="info-area">
+                <div class="popout-container">
+                    <a id="popoutLink" href="@Url.Content(Model.Sample.NativeMobileUrl)" target="_blank">
+                        <div class="popout-sample">@Resources.Main.Popout_Sample</div>
+                    </a>
+                    <div id="qrZone" class="qr-code">
+                        <p>@Resources.Main.Popout_Description</p>
+                        <div id="qrCodeZone"></div>
+                    </div>
                 </div>
             </div>
-        </div>
         }
     }
 </div>
@@ -45,7 +53,7 @@
             <p>@Html.Raw(string.Format(Resources.Main.Other_Viewing_Options_Format, Url.Content(Model.NativeSampleRelativeUrl), Model.EmailSampleUrl))</p>
         </div>
     </div>
-    
+
     if (Model.Sample.Control.PathID == "dialog-window")
     {
         <script>

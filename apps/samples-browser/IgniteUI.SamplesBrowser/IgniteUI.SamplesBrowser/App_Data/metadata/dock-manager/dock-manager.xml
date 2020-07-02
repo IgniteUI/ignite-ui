@@ -2,17 +2,19 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>Dock Manager</Title>
-    <Description>The first container contains a Tree control with continents and countries. The left vertical panel has maximum and minimum ranges that a user can resize the panel. When a node is clicked, the description for the selected item is in the right panel.</Description>
-    <ShortDescription>This sample demonstrates how to use the Splitter control to manage a page's vertical layout. </ShortDescription>
-    <HelpTopics>
-      <HelpTopic Title="Adding igSplitter" TopicName="adding-igsplitter"/>
-    </HelpTopics>
+    <Description>
+      <![CDATA[
+      For further information on the usage of the Dock Manager component, you can check out 
+      <a href="https://www.infragistics.com/products/ignite-ui-web-components/web-components/components/dock-manager.html">this topic</a>
+    ]]>
+    </Description>
+    <ShortDescription>
+        The Ignite UI Dock Manager component provides means to manage the layout of your application through panes, allowing your end-users to customize it further by pinning, resizing, moving and hiding panes.
+    </ShortDescription>
   </LocalizedContent>
+
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>
-  <IsOSS>True</IsOSS>
-  <OSSSampleUrl>/tree/master/demos/dock-manager/dock-manager.html</OSSSampleUrl>
-  <MinSampleSize>PhonePortrait</MinSampleSize>
-  <Tags>Layouts</Tags>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Dock Manager</Tags>
 </Sample>
-
