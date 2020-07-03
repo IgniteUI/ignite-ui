@@ -26,15 +26,15 @@
       <LocalizedSampleString Key="Chart_subtitle_countries_pop" Value="Five largest projected populations for 2015" />
       <LocalizedSampleString Key="CategoryAxis_title_countries_pop" Value="Country" />
       <LocalizedSampleString Key="Data_PopulationUnits" Value="Millions of People" />
-      <LocalizedSampleString Key="Bootstrap_Default_Theme_Name" Value="This is the Ignite UI Bootstrap default theme. " />
-      <LocalizedSampleString Key="Bootstrap4_Default_Theme_Name" Value="This is the Ignite UI Bootstrap 4 default theme. " />
-      <LocalizedSampleString Key="Bootstrap_Theme_Description" Value="You can use this independently of Bootstrap for Ignite UI, but it is based on this Bootstrap theme so that you can use it along with other Bootstrap-themed elements." />
-      <LocalizedSampleString Key="Bootstrap4_Theme_Description" Value="You can use this independently of Bootstrap for Ignite UI, but it is based on this Bootstrap 4 theme so that you can use it along with other Bootstrap-themed elements." />
-      <LocalizedSampleString Key="Bootstrap_Theme_Generator_Description" Value="You can also generate your own Bootstrap-based themes for Ignite UI using our Ignite UI Bootstrap Theme Generator!" />
+      <LocalizedSampleString Key="Bootstrap_Default_Theme_Name" Value="This is the Ignite UI for jQuery Bootstrap default theme. " />
+      <LocalizedSampleString Key="Bootstrap4_Default_Theme_Name" Value="This is the Ignite UI for jQuery Bootstrap 4 default theme. " />
+      <LocalizedSampleString Key="Bootstrap_Theme_Description" Value="You can use this independently of Bootstrap for Ignite UI for jQuery, but it is based on this Bootstrap theme so that you can use it along with other Bootstrap-themed elements." />
+      <LocalizedSampleString Key="Bootstrap4_Theme_Description" Value="You can use this independently of Bootstrap for Ignite UI for jQuery, but it is based on this Bootstrap 4 theme so that you can use it along with other Bootstrap-themed elements." />
+      <LocalizedSampleString Key="Bootstrap_Theme_Generator_Description" Value="You can also generate your own Bootstrap-based themes for Ignite UI for jQuery using our Ignite UI for jQuery Bootstrap Theme Generator!" />
       <LocalizedSampleString Key="Generate_Own_Theme_Button" Value="Generate Your Own Custom Bootstrap Theme" />
-      <LocalizedSampleString Key="Bootstrap_Superhero_Theme_Name" Value="This is the Ignite UI Bootstrap Superhero theme. " />
-      <LocalizedSampleString Key="Bootstrap_Flatly_Theme_Name" Value="This is the Ignite UI Bootstrap Flatly theme. " />
-      <LocalizedSampleString Key="Bootstrap_Yeti_Theme_Name" Value="This is the Ignite UI Bootstrap Yeti theme. " />
+      <LocalizedSampleString Key="Bootstrap_Superhero_Theme_Name" Value="This is the Ignite UI for jQuery Bootstrap Superhero theme. " />
+      <LocalizedSampleString Key="Bootstrap_Flatly_Theme_Name" Value="This is the Ignite UI for jQuery Bootstrap Flatly theme. " />
+      <LocalizedSampleString Key="Bootstrap_Yeti_Theme_Name" Value="This is the Ignite UI for jQuery Bootstrap Yeti theme. " />
       <LocalizedSampleString Key="Bootstrap_Theme_Generator_Url" Value="http://www.igniteui.com/bootstrap-theme-generator" />
       <LocalizedSampleString Key="Theme_Editors_Date" Value="07/07/2012"/>
     </LocalizedSampleStrings>
@@ -66,15 +66,15 @@
       <LocalizedSampleString Key="Chart_subtitle_countries_pop" Value="2015 年推計人口トップ 5" />
       <LocalizedSampleString Key="CategoryAxis_title_countries_pop" Value="国" />
       <LocalizedSampleString Key="Data_PopulationUnits" Value="予期人口 (百万人単位)" />
-      <LocalizedSampleString Key="Bootstrap_Default_Theme_Name" Value="これは Ignite UI Bootstrap のデフォルト テーマです。" />
-      <LocalizedSampleString Key="Bootstrap4_Default_Theme_Name" Value="これは Ignite UI Bootstrap 4 のデフォルト テーマです。" />
-      <LocalizedSampleString Key="Bootstrap_Theme_Description" Value="このテーマは Ignite UI に依存せずに使用できますが、Bootstrap テーマに基づいているため、その他の Bootstrap テーマを持つ要素と共に使用できます。" />
-      <LocalizedSampleString Key="Bootstrap4_Theme_Description" Value="このテーマは Ignite UI に依存せずに使用できますが、Bootstrap 4 テーマに基づいているため、その他の Bootstrap テーマを持つ要素と共に使用できます。" />
-      <LocalizedSampleString Key="Bootstrap_Theme_Generator_Description" Value="また、Ignite UI Bootstrap テーマ ジェネレーターを使用すると、Ignite UI のカスタム Bootstrap に基づくテーマを生成できます。" />
+      <LocalizedSampleString Key="Bootstrap_Default_Theme_Name" Value="これは Ignite UI for jQuery Bootstrap のデフォルト テーマです。" />
+      <LocalizedSampleString Key="Bootstrap4_Default_Theme_Name" Value="これは Ignite UI for jQuery Bootstrap 4 のデフォルト テーマです。" />
+      <LocalizedSampleString Key="Bootstrap_Theme_Description" Value="このテーマは Ignite UI for jQuery に依存せずに使用できますが、Bootstrap テーマに基づいているため、その他の Bootstrap テーマを持つ要素と共に使用できます。" />
+      <LocalizedSampleString Key="Bootstrap4_Theme_Description" Value="このテーマは Ignite UI for jQuery に依存せずに使用できますが、Bootstrap 4 テーマに基づいているため、その他の Bootstrap テーマを持つ要素と共に使用できます。" />
+      <LocalizedSampleString Key="Bootstrap_Theme_Generator_Description" Value="また、Ignite UI for jQuery Bootstrap テーマ ジェネレーターを使用すると、Ignite UI for jQuery のカスタム Bootstrap に基づくテーマを生成できます。" />
       <LocalizedSampleString Key="Generate_Own_Theme_Button" Value="カスタム Bootstrap テーマを生成する" />
-      <LocalizedSampleString Key="Bootstrap_Superhero_Theme_Name" Value="これは Ignite UI Bootstrap の Superhero テーマです。 " />
-      <LocalizedSampleString Key="Bootstrap_Flatly_Theme_Name" Value="これは Ignite UI Bootstrap の Flatly テーマです。 " />
-      <LocalizedSampleString Key="Bootstrap_Yeti_Theme_Name" Value="これは Ignite UI Bootstrap の Yeti テーマです。" />
+      <LocalizedSampleString Key="Bootstrap_Superhero_Theme_Name" Value="これは Ignite UI for jQuery Bootstrap の Superhero テーマです。 " />
+      <LocalizedSampleString Key="Bootstrap_Flatly_Theme_Name" Value="これは Ignite UI for jQuery Bootstrap の Flatly テーマです。 " />
+      <LocalizedSampleString Key="Bootstrap_Yeti_Theme_Name" Value="これは Ignite UI for jQuery Bootstrap の Yeti テーマです。" />
       <LocalizedSampleString Key="Bootstrap_Theme_Generator_Url" Value="http://jp.igniteui.com/bootstrap-theme-generator" />
       <LocalizedSampleString Key="Theme_Editors_Date" Value="2012/07/07"/>
     </LocalizedSampleStrings>

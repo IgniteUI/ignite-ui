@@ -8,7 +8,7 @@
         Use the Paging, Sorting and Filtering features to experience the remote igGrid capabilities.
     </Description>
     <HelpTopics>
-      <HelpTopic Title="Using Ignite UI as MVC Controls" TopicName="adding-netadvantage-controls-to-an-mvc-project"/>
+      <HelpTopic Title="Using Ignite UI for jQuery as MVC Controls" TopicName="adding-igniteui-controls-to-an-mvc-project"/>
       <HelpTopic Title="Developing ASP.NET MVC Applications with igGrid" TopicName="iggrid-developing-asp-net-mvc-applications-with-iggrid"/>
     </HelpTopics>
   </LocalizedContent>
@@ -20,7 +20,7 @@
       igGrid はリモートのページング、並べ替え、およびフィルタリング機能を提供します。
     </Description>
     <HelpTopics>
-      <HelpTopic Title="Ignite UI コントロールの MVC プロジェクトへの追加" TopicName="adding-netadvantage-controls-to-an-mvc-project"/>
+      <HelpTopic Title="Ignite UI for jQuery コントロールの MVC プロジェクトへの追加" TopicName="adding-netadvantage-controls-to-an-mvc-project"/>
       <HelpTopic Title="igGrid を使用する ASP.NET MVC アプリケーションの開発" TopicName="iggrid-developing-asp-net-mvc-applications-with-iggrid"/>
     </HelpTopics>
   </LocalizedContent>

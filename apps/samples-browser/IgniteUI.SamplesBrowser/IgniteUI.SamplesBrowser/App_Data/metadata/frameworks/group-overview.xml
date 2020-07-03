@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-		<Title>Frameworks - jQuery / HTML5 frameworks – Ignite UI</Title>
+		<Title>Frameworks - jQuery / HTML5 frameworks – Ignite UI for jQuery</Title>
     <Description>
       <![CDATA[
       <link href="css/sp-redesign.css" rel="stylesheet">
@@ -21,7 +21,7 @@
 		        <h2 class="text-transform-uppercase orange-text group-title bold">Frameworks</h2>
 		        <div class="largeTitle">Overview</div>
 		        <div class="largeDesc">
-            <p class="padding-top-bottom-20">Ignite UI includes a number of lightweight frameworks to increase your productivity and performance of enterprise mobile and cross-browsers applications. 
+            <p class="padding-top-bottom-20">Ignite UI for jQuery includes a number of lightweight frameworks to increase your productivity and performance of enterprise mobile and cross-browsers applications. 
             Minimize the initial page load, use a powerful templating engine or work natively with Microsoft Excel and Word documents are only a few of the suite’s rich functionalities.</p>
             <a href="~/loader/overview" class="orange-text align-center">Check out the samples</a>
             </div>
@@ -29,7 +29,7 @@
          <div class="container">
             <div class="one-half clearfix column-block">
               <div class="mdTitle">Loader</div>
-              <div class="medDesc">Enhance your page performance by reducing load times with Ignite UI Loader. We defer resource loading of JavaScript and CSS files until the moment they are actually needed. We also help you load all resources required by a widget feature and with the right regional settings.</div>
+              <div class="medDesc">Enhance your page performance by reducing load times with Ignite UI for jQuery Loader. We defer resource loading of JavaScript and CSS files until the moment they are actually needed. We also help you load all resources required by a widget feature and with the right regional settings.</div>
               <div class="mdTitle">PDF & XPS Documents</div>
               <div class="medDesc">Need to create a report in PDF or XPS directly from your .NET application? Using our Document Engine you can handle every report scenario. Add personality to your reports using graphics, table of contents, index and bookmarks.</div>
               <img src="images/marketing/Features-pages/Frameworks/Frameworks_PDFXPS.jpg" />
@@ -57,7 +57,7 @@
             </div>
             <div class="one-half clearfix column-block">
               <div class="mdTitle">Templating Engine</div>
-              <div class="medDesc">All Ignite UI controls support consistent templating syntax with the support of conditional logic and nested templates.</div>
+              <div class="medDesc">All Ignite UI for jQuery controls support consistent templating syntax with the support of conditional logic and nested templates.</div>
               <img src="images/marketing/Features-pages/Frameworks/Frameworks_Templating_Foreground.png" />
             </div>
           </div>
@@ -67,7 +67,7 @@
     </Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-		<Title>フレームワーク - jQuery / HTML5 フレームワーク – Ignite UI</Title>
+		<Title>フレームワーク - jQuery / HTML5 フレームワーク – Ignite UI for jQuery</Title>
     <Description>
       <![CDATA[
 <link href="css/sp-redesign.css" rel="stylesheet">
@@ -76,7 +76,7 @@
           <div class="hero-image foreground-image" style="background: url(images/marketing/Features-pages/Frameworks/FeaturePage_Header_Foreground_Frameworks.png) no-repeat scroll 65px bottom; height:500px;">
 	          <div class="hero-section-inner-wrap container">
 	            <div class="hero-section-inner">
-		            <h1 class="heroImageTitle"><span class="bold">Ignite UI</span> jQuery および ASP.NET MVC コントロール</h1>
+		            <h1 class="heroImageTitle"><span class="bold">Ignite UI for jQuery</span> jQuery および ASP.NET MVC コントロール</h1>
                 <a class="be-button orange-bg white-text be-button-mobile" href="https://jp.igniteui.com/download">ダウンロード</a>
 	            </div>
 	          </div>
@@ -87,12 +87,12 @@
 		        <h2 class="text-transform-uppercase orange-text group-title bold">フレームワーク</h2>
 		        <div class="largeTitle">概要</div>
 		        <div class="largeDesc">
-            <p class="padding-top-bottom-20">Ignite UI には軽量なフレームワークが複数あり、業務用モバイルやクロス ブラウザー アプリケーションの生産性とパフォーマンスを強力にサポートします。初期ページ ロードを最小化し、</p></div>
+            <p class="padding-top-bottom-20">Ignite UI for jQuery には軽量なフレームワークが複数あり、業務用モバイルやクロス ブラウザー アプリケーションの生産性とパフォーマンスを強力にサポートします。初期ページ ロードを最小化し、</p></div>
          </div>
          <div class="container">
             <div class="one-half clearfix column-block">
               <div class="mdTitle">Loader</div>
-              <div class="medDesc">Ignite UI ローダーは、読み込み時間を削減し、ページ パフォーマンスを向上します。JavaScript および CSS ファイルを読み込みリソースは含まれません。ウィジェット機能に必要なすべてのリソースの読み込みと地域設定がサポートされます。</div>
+              <div class="medDesc">Ignite UI for jQuery ローダーは、読み込み時間を削減し、ページ パフォーマンスを向上します。JavaScript および CSS ファイルを読み込みリソースは含まれません。ウィジェット機能に必要なすべてのリソースの読み込みと地域設定がサポートされます。</div>
               <div class="mdTitle">PDF & XPS ドキュメント</div>
               <div class="medDesc">.NET アプリケーションから PDF または XPS 形式のレポートを直接作成できます。Document Engine はあらゆるしなりををサポートします。グラフィックス、目次、インデックス、ブックマークなどが含まれます。</div>
               <img src="images/marketing/Features-pages/Frameworks/Frameworks_PDFXPS.jpg" />
@@ -120,7 +120,7 @@
             </div>
             <div class="one-half clearfix column-block">
               <div class="mdTitle">テンプレート エンジン</div>
-              <div class="medDesc">すべての Ignite UI コントロールには、条件付きロジックやネスト テンプレートを含む統一したテンプレート構文がサポートされます。</div>
+              <div class="medDesc">すべての Ignite UI for jQuery コントロールには、条件付きロジックやネスト テンプレートを含む統一したテンプレート構文がサポートされます。</div>
               <img src="images/marketing/Features-pages/Frameworks/Frameworks_Templating_Foreground.png" />
             </div>
           </div>

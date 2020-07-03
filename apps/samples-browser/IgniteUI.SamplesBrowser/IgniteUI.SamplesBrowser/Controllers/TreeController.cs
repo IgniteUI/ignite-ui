@@ -1,10 +1,7 @@
 ﻿using IgniteUI.SamplesBrowser.Models.Northwind;
 using IgniteUI.SamplesBrowser.Models.Repositories;
 using Infragistics.Web.Mvc;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace IgniteUI.SamplesBrowser.Controllers
@@ -17,7 +14,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
         [ActionName("aspnet-mvc-helper")]
         public ActionResult AspNetMvcHelper()
         {
-            IEnumerable<Category> categories = RepositoryFactory.GetCategoryRepository(IncludeChildren.Products).Get();
+            IEnumerable<Category> categories = RepositoryFactory.GetCategoryRepository().Get();
             return View("aspnet-mvc-helper", categories);
         }
 
@@ -36,7 +33,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
             switch (depth)
             {
                 case 0:
-                    model.DataSource = RepositoryFactory.GetCategoryRepository(IncludeChildren.Products).Get();
+                    model.DataSource = RepositoryFactory.GetCategoryRepository().Get();
                     break;
                 default:
                     model.DataSource = RepositoryFactory.GetCategoryRepository().Get();

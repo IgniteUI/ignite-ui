@@ -8,7 +8,7 @@
       ]]>
     </Description>
     <ShortDescription>
-      The Infragistics Ignite UI JavaScript Excel library provides the same extensive Excel document object model found in our rich client and server Excel engines right there in the browser (or any JS runtime, like Node).
+      The Infragistics Ignite UI for jQuery JavaScript Excel library provides the same extensive Excel document object model found in our rich client and server Excel engines right there in the browser (or any JS runtime, like Node).
     </ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -18,7 +18,7 @@
       ]]>
     </Description>
     <ShortDescription>
-      Infragistics Ignite UI JavaScript Excel ライブラリは、弊社サーバー側 Excel エンジンと同様の拡張可能な Excel 文書オブジェクト モデルをブラウザーまたは Node.js などの JS ランタイムで提供します。
+      Infragistics Ignite UI for jQuery JavaScript Excel ライブラリは、弊社サーバー側 Excel エンジンと同様の拡張可能な Excel 文書オブジェクト モデルをブラウザーまたは Node.js などの JS ランタイムで提供します。
     </ShortDescription>
   </LocalizedContent>
 </Sample>

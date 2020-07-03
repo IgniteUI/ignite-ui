@@ -2,13 +2,13 @@
 <Sample>
   <LocalizedContent Language="en">
     <Title>iOS theme</Title>
-    <Description>This sample demonstrates the Ignite UI iOS theme inspired by Apple iOS design.</Description>
-<ShortDescription>This sample demonstrates the Ignite UI iOS theme inspired by Apple iOS design.</ShortDescription>
+    <Description>This sample demonstrates the Ignite UI for jQuery iOS theme inspired by Apple iOS design.</Description>
+<ShortDescription>This sample demonstrates the Ignite UI for jQuery iOS theme inspired by Apple iOS design.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Title>iOS テーマ</Title>
-    <Description>このサンプルは、Apple iOS デザイン スタイルを持つ Ignite UI iOS テーマを紹介します。</Description>
-<ShortDescription>このサンプルは、Apple iOS デザイン スタイルを持つ Ignite UI iOS テーマを紹介します。</ShortDescription>
+    <Description>このサンプルは、Apple iOS デザイン スタイルを持つ Ignite UI for jQuery iOS テーマを紹介します。</Description>
+<ShortDescription>このサンプルは、Apple iOS デザイン スタイルを持つ Ignite UI for jQuery iOS テーマを紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>

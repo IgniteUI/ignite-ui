@@ -4,7 +4,7 @@
     <Name>Editors</Name>
     <SampleStrings>
       <LocalizedSampleString Key="Basic_Editors_Date" Value="07/07/2012"/>
-      <LocalizedSampleString Key="KO_IG_Editors" Value="Ignite UI Editors"/>
+      <LocalizedSampleString Key="KO_IG_Editors" Value="Ignite UI for jQuery Editors"/>
       <LocalizedSampleString Key="KO_Plain_Editors" Value="Plain INPUTs" />
       <LocalizedSampleString Key="KO_Order_Date" Value="Order Date" />
 	  <LocalizedSampleString Key="KO_Order_Time" Value="Order Time" />
@@ -159,7 +159,7 @@
       <LocalizedSampleString Key="lang" Value="en" />
       <LocalizedSampleString Key="Control_Name" Value="Control Name" />
       <LocalizedSampleString Key="HTML_Element" Value="HTML Element" />
-      <LocalizedSampleString Key="IgniteUI_Controls" Value="Ignite UI Controls" />
+      <LocalizedSampleString Key="IgniteUI_Controls" Value="Ignite UI for jQuery Controls" />
       <LocalizedSampleString Key="Measurement_Units" Value="Measurement units" />
       <LocalizedSampleString Key="metric" Value="metric" />
       <LocalizedSampleString Key="imperial" Value="imperial" />
@@ -262,7 +262,7 @@
     <Name>エディター</Name>
     <SampleStrings>
       <LocalizedSampleString Key="Basic_Editors_Date" Value="2012/07/07"/>
-      <LocalizedSampleString Key="KO_IG_Editors" Value="Ignite UI エディター"/>
+      <LocalizedSampleString Key="KO_IG_Editors" Value="Ignite UI for jQuery エディター"/>
       <LocalizedSampleString Key="KO_Plain_Editors" Value="プレーン INPUT 要素" />
       <LocalizedSampleString Key="KO_Order_Date" Value="注文日" />
 	  <LocalizedSampleString Key="KO_Order_Time" Value="注文時間" />
@@ -416,7 +416,7 @@
       <LocalizedSampleString Key="lang" Value="ja" />
       <LocalizedSampleString Key="Control_Name" Value="コントロール名" />
       <LocalizedSampleString Key="HTML_Element" Value="HTML 要素" />
-      <LocalizedSampleString Key="IgniteUI_Controls" Value="Ignite UI コントロール" />
+      <LocalizedSampleString Key="IgniteUI_Controls" Value="Ignite UI for jQuery コントロール" />
       <LocalizedSampleString Key="Measurement_Units" Value="測定単位" />
       <LocalizedSampleString Key="metric" Value="メトリック" />
       <LocalizedSampleString Key="imperial" Value="インペリアル" />

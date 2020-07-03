@@ -2,7 +2,7 @@
 <Component>
   <LocalizedContent Language="en">
     <Name>Radial Gauge</Name>
-    <Description>Make your data visualizations and dashboards more engaging with Radial Gauges that show off KPIs with rich style and interactivity. The round and semi-round gauges are powerful, easy to use, and highly configurable to present dashboards capable of displaying clocks, industrial panels, automotive dashboards, and even aircraft cockpits. The Ignite UI Radial Gauges are compatible with the NucliOS (for native iOS) and XAML (WPF and Silverlight) versions of the Gauge, offering visual and functional parity on multiple platforms.</Description>
+    <Description>Make your data visualizations and dashboards more engaging with Radial Gauges that show off KPIs with rich style and interactivity. The round and semi-round gauges are powerful, easy to use, and highly configurable to present dashboards capable of displaying clocks, industrial panels, automotive dashboards, and even aircraft cockpits. The Ignite UI for jQuery Radial Gauges are compatible with the NucliOS (for native iOS) and XAML (WPF and Silverlight) versions of the Gauge, offering visual and functional parity on multiple platforms.</Description>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="RadialGauge_CircularCounterclockwise" Value="Circular counterclockwise RadialGauge"/>
       <LocalizedSampleString Key="RadialGauge_CircularCustomStyle" Value="Circular RadialGauge with custom colors and extents"/>
@@ -68,7 +68,7 @@
   </LocalizedContent>
   <LocalizedContent Language="ja">
     <Name>ラジアル ゲージ</Name>
-    <Description>データの視覚化やダッシュボードにラジアルゲージを使用し、リッチなスタイルと対話機能を KPI で実現できます。パワフルな円形および半円形のゲージは、時計を使用したダッシュボード、自動車ダッシュボード、航空機コックピットなどを表示することが可能です。Ignite UI ラジアル ゲージは、NucliOS (ネイティブ iOS) および XAML (WPF and Silverlight) のゲージと互換性があり、複数プラットフォームでのビジュアルおよび機能のパリティを提供します。</Description>
+    <Description>データの視覚化やダッシュボードにラジアルゲージを使用し、リッチなスタイルと対話機能を KPI で実現できます。パワフルな円形および半円形のゲージは、時計を使用したダッシュボード、自動車ダッシュボード、航空機コックピットなどを表示することが可能です。Ignite UI for jQuery ラジアル ゲージは、NucliOS (ネイティブ iOS) および XAML (WPF and Silverlight) のゲージと互換性があり、複数プラットフォームでのビジュアルおよび機能のパリティを提供します。</Description>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="RadialGauge_CircularCounterclockwise" Value="円形反時計回り RadialGauge"/>
       <LocalizedSampleString Key="RadialGauge_CircularCustomStyle" Value="カスタム色と範囲付き円形 RadialGauge"/>

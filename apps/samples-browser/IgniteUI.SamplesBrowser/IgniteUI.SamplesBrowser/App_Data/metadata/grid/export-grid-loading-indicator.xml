@@ -3,7 +3,7 @@
   <LocalizedContent Language="en">
     <Title>Exporting Grid to Excel with Progress Indicator</Title>
     <Description>
-      This sample shows how to show and hide a progress indicator while exporting the Infragistics Ignite UI data grid to Excel.
+      This sample shows how to show and hide a progress indicator while exporting the Infragistics Ignite UI for jQuery data grid to Excel.
     </Description>
     <HelpTopics>
       <HelpTopic Title="igGridExcelExporter Overview" TopicName="iggridexcelexporter-overview"/>
@@ -14,7 +14,7 @@
   <LocalizedContent Language="ja">
     <Title>進行状況インジケーターとグリッドを Excel へエクスポート</Title>
     <Description>
-      このサンプルでは、Infragistics Ignite UI グリッドを Excel へエクスポートするときに進行状況インジケーターを表示/非表示にする方法を紹介します。
+      このサンプルでは、Infragistics Ignite UI for jQuery グリッドを Excel へエクスポートするときに進行状況インジケーターを表示/非表示にする方法を紹介します。
     </Description>
     <HelpTopics>
       <HelpTopic Title="igGridExcelExporter の概要" TopicName="iggridexcelexporter-overview"/>

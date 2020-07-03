@@ -3,7 +3,7 @@
 	<LocalizedContent Language="en">
 		<Title>Generate View and Save Data</Title>
 		<Description>This sample shows how to generate an Excel table with custom data and formatting in the browser. Once the workbook is constructed, it is passed as an option to the igSpreadsheet control for visualization. When loaded, it can be saved locally via the exposed save method.</Description>
-		<ShortDescription>This sample demonstrates how to generate a worksheet using Infragistics Ignite UI JavaScript Excel library, display it via igSpreadsheet control, edit it and save the changes into a file.</ShortDescription>
+		<ShortDescription>This sample demonstrates how to generate a worksheet using Infragistics Ignite UI for jQuery JavaScript Excel library, display it via igSpreadsheet control, edit it and save the changes into a file.</ShortDescription>
 		<HelpTopics>
 			<HelpTopic Title="igSpreadsheet Overview" TopicName="igspreadsheet-overview" />
 			<HelpTopic Title="igSpreadsheet Contex Menu" TopicName="igspreadsheet-context-menu" />
@@ -12,7 +12,7 @@
 	<LocalizedContent Language="ja">
 		<Title>ビューの生成とデータの保存</Title>
 		<Description>このサンプルは、カスタム データおよび書式設定を持つ Excel の表をブラウザーで生成する方法を紹介します。ワークブックを作成した後、可視化のために igSpreadsheet コントロールにオプションとして渡されます。読み込んだ後、公開された save メソッドによってローカルに保存できます。</Description>
-		<ShortDescription>このサンプルは、Infragistics Ignite UI JavaScript Excel ライブラリを使用してワークシートを生成し、igSpreadsheet コントロールで表示、編集、変更をファイルに保存する方法を紹介します。</ShortDescription>
+		<ShortDescription>このサンプルは、Infragistics Ignite UI for jQuery JavaScript Excel ライブラリを使用してワークシートを生成し、igSpreadsheet コントロールで表示、編集、変更をファイルに保存する方法を紹介します。</ShortDescription>
     <HelpTopics>
       <HelpTopic Title="igSpreadsheet の概要" TopicName="igspreadsheet-overview" />
       <HelpTopic Title="igSpreadsheet のコンテキスト メニュー" TopicName="igspreadsheet-context-menu" />

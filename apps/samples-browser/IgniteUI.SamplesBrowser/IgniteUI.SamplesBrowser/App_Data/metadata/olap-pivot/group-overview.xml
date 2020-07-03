@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Sample>
   <LocalizedContent Language="en">
-		<Title>OLAP Pivots - jQuery / HTML5 OLAP Pivot widgets – Ignite UI</Title>
+		<Title>OLAP Pivots - jQuery / HTML5 OLAP Pivot widgets – Ignite UI for jQuery</Title>
     <Description>
       <![CDATA[
       <link href="css/sp-redesign.css" rel="stylesheet">
@@ -73,7 +73,7 @@
               <div class="one-half clearfix column-block">
                 <div class="medDesc">
                   <p>Interactively analyze your data by visualizing it in our full featured charts for easier understanding of the data. Use the Pivot Grid to drill up and down through the data and feed the chart.</p>
-                  <p>Ignite UI rich chart functionality - including over 50 chart types in our Data chart alone - offers support for a full range of business, scientific and financial charting scenarios, as well as animations and trend line capabilities right out of the box.</p>
+                  <p>Ignite UI for jQuery rich chart functionality - including over 50 chart types in our Data chart alone - offers support for a full range of business, scientific and financial charting scenarios, as well as animations and trend line capabilities right out of the box.</p>
                 </div>
               </div>
               <div class="one-half clearfix column-block">
@@ -88,7 +88,7 @@
     </Description>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-		<Title>OLAP ピボット グリッド - jQuery / HTML5 OLAP ピボット グリッド コントロール – Ignite UI</Title>
+		<Title>OLAP ピボット グリッド - jQuery / HTML5 OLAP ピボット グリッド コントロール – Ignite UI for jQuery</Title>
     <Description>
       <![CDATA[
 <link href="css/sp-redesign.css" rel="stylesheet">
@@ -98,7 +98,7 @@
             <div class="hero-section-inner-wrap container">
               <div class="hero-section-inner">
                 <h1 class="heroImageTitle">
-                  <span class="bold">Ignite UI</span> jQuery および ASP.NET MVC コントロール
+                  <span class="bold">Ignite UI for jQuery</span> jQuery および ASP.NET MVC コントロール
                 </h1>
                 <a class="be-button orange-bg white-text be-button-mobile" href="https://jp.igniteui.com/download">ダウンロード</a>
               </div>
@@ -160,7 +160,7 @@
               <div class="one-half clearfix column-block">
                 <div class="medDesc">
                   <p>データを簡単に理解するために機能豊かなチャートに視覚化し、解析できます。ピボット グリッドを使用し、チャートに提供されるデータに移動します。</p>
-                  <p>Ignite UI の豊かなチャート機能は、ビジネス、科学、ファイナンシャル チャートなど幅広いシナリオに対応する 50 以上のチャート タイプと同時に、<b>そのまますぐに使用できる</b>アニメーション機能や近似曲線機能を実現しています。</p>
+                  <p>Ignite UI for jQuery の豊かなチャート機能は、ビジネス、科学、ファイナンシャル チャートなど幅広いシナリオに対応する 50 以上のチャート タイプと同時に、<b>そのまますぐに使用できる</b>アニメーション機能や近似曲線機能を実現しています。</p>
                 </div>
               </div>
               <div class="one-half clearfix column-block">

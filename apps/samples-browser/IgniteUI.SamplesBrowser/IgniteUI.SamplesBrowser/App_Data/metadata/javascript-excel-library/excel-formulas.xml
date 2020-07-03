@@ -6,7 +6,7 @@
       This example uses the AVERAGE function to display the average values for a column of numbers. You can use the Excel library in browsers and in other JavaScript runtimes such as Node.js.
     </Description>
     <ShortDescription>
-      This sample shows how to create an Excel worksheet with custom formulas using the Infragistics Ignite UI JavaScript Excel library.
+      This sample shows how to create an Excel worksheet with custom formulas using the Infragistics Ignite UI for jQuery JavaScript Excel library.
     </ShortDescription>
     <HelpTopics>
       <HelpTopic Title="Javascript Excel Library Overview" TopicName="javascript-excel-library-overview"/>
@@ -19,7 +19,7 @@
       この例では、AVERAGE 関数を使用して数値の列に平均値を表示します。Excel ライブラリをブラウザー、あるいは Node.js などの JavaScript ランタイムでも使用できます。
     </Description>
     <ShortDescription>
-      このサンプルでは、Infragistics Ignite UI JavaScript Excel ライブラリを使用してカスタム数式を持つ Excel ワークシートを作成する方法を紹介します。
+      このサンプルでは、Infragistics Ignite UI for jQuery JavaScript Excel ライブラリを使用してカスタム数式を持つ Excel ワークシートを作成する方法を紹介します。
     </ShortDescription>
     <HelpTopics>
       <HelpTopic Title="JavaScript Excel ライブラリの概要" TopicName="javascript-excel-library-overview"/>

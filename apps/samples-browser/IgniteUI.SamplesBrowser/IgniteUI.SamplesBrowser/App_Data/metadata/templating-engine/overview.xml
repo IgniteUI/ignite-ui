@@ -9,7 +9,7 @@
     ]]>
     </Description>
     <ShortDescription>
-      The Ignite UI® Templating Engine is a JavaScript library used to apply a content template to a set of HTML elements.
+      The Ignite UI for jQuery® Templating Engine is a JavaScript library used to apply a content template to a set of HTML elements.
     </ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
@@ -19,6 +19,6 @@
       サンプルをすべて表示するには、メニューを参照してください。
     ]]>
     </Description>
-    <ShortDescription>Ignite UI® Templating Engine は、HTML 要素のセットにコンテンツ テンプレートを適用するための JavaScript ライブラリです。</ShortDescription>
+    <ShortDescription>Ignite UI for jQuery® Templating Engine は、HTML 要素のセットにコンテンツ テンプレートを適用するための JavaScript ライブラリです。</ShortDescription>
   </LocalizedContent>
 </Sample>
