@@ -75,26 +75,26 @@
     <Reference Include="HtmlAgilityPack, Version=1.11.18.0, Culture=neutral, PublicKeyToken=bd319b19eaf3b43a, processorArchitecture=MSIL">
       <HintPath>..\packages\HtmlAgilityPack.1.11.18\lib\Net45\HtmlAgilityPack.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=5.20.1.9, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc5.20.1.50\lib\net45\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
+    <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=5.20.1.11, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc5.20.1.11\lib\net45\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Documents.Core, Version=20.1.20201.50, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Documents.Core.20.1.50\lib\net40\Infragistics.Web.Documents.Core.dll</HintPath>
+    <Reference Include="Infragistics.Web.Documents.Core, Version=20.1.20201.123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Documents.Core.20.1.123\lib\net40\Infragistics.Web.Documents.Core.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Documents.Excel, Version=20.1.20201.50, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Documents.Excel.20.1.50\lib\net40\Infragistics.Web.Documents.Excel.dll</HintPath>
+    <Reference Include="Infragistics.Web.Documents.Excel, Version=20.1.20201.123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Documents.Excel.20.1.123\lib\net40\Infragistics.Web.Documents.Excel.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Documents.IO, Version=20.1.20201.50, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Documents.IO.20.1.50\lib\net40\Infragistics.Web.Documents.IO.dll</HintPath>
+    <Reference Include="Infragistics.Web.Documents.IO, Version=20.1.20201.123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Documents.IO.20.1.123\lib\net40\Infragistics.Web.Documents.IO.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Documents.Reports, Version=20.1.20201.50, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+    <Reference Include="Infragistics.Web.Documents.Reports, Version=20.1.20201.123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <HintPath>..\packages\Infragistics.Web.Documents.Reports.20.1.50\lib\net40\Infragistics.Web.Documents.Reports.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Documents.Word, Version=20.1.20201.50, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Documents.Word.20.1.50\lib\net40\Infragistics.Web.Documents.Word.dll</HintPath>
+    <Reference Include="Infragistics.Web.Documents.Word, Version=20.1.20201.123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Documents.Word.20.1.123\lib\net40\Infragistics.Web.Documents.Word.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc, Version=5.20.1.9, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Mvc.5.20.1.9\lib\Infragistics.Web.Mvc.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc, Version=5.20.1.11, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Mvc.5.20.1.11\lib\Infragistics.Web.Mvc.dll</HintPath>
     </Reference>
     <Reference Include="Ionic.Zip, Version=1.9.1.8, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
       <HintPath>..\packages\Unofficial.Ionic.Zip.1.9.1.8\lib\Ionic.Zip.dll</HintPath>
