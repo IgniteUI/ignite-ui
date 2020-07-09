@@ -88,7 +88,7 @@
       <HintPath>..\packages\Infragistics.Web.Documents.IO.20.1.123\lib\net40\Infragistics.Web.Documents.IO.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics.Web.Documents.Reports, Version=20.1.20201.123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Documents.Reports.20.1.50\lib\net40\Infragistics.Web.Documents.Reports.dll</HintPath>
+      <HintPath>..\packages\Infragistics.Web.Documents.Reports.20.1.123\lib\net40\Infragistics.Web.Documents.Reports.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics.Web.Documents.Word, Version=20.1.20201.123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <HintPath>..\packages\Infragistics.Web.Documents.Word.20.1.123\lib\net40\Infragistics.Web.Documents.Word.dll</HintPath>
