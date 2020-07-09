@@ -515,6 +515,9 @@
     </Content>
     <Content Include="App_Data\metadata\dialog-window\overview.xml" />
     <Content Include="App_Data\metadata\dialog-window\typescript.xml" />
+    <Content Include="App_Data\metadata\dock-manager\component.xml" />
+    <Content Include="App_Data\metadata\dock-manager\dock-manager.xml" />
+    <Content Include="App_Data\metadata\dock-manager\overview.xml" />
     <Content Include="App_Data\metadata\doughnut-chart\bind-json.xml" />
     <Content Include="App_Data\metadata\doughnut-chart\bind-to-collection.xml" />
     <Content Include="App_Data\metadata\doughnut-chart\component.xml" />
@@ -1447,6 +1450,7 @@
     <Content Include="HtmlSamples\dialog-window\loading-external-page.html" />
     <Content Include="HtmlSamples\dialog-window\modal-dialog.html" />
     <Content Include="HtmlSamples\dialog-window\typescript.html" />
+    <Content Include="HtmlSamples\dock-manager\dock-manager.html" />
     <Content Include="HtmlSamples\doughnut-chart\bind-json.html" />
     <Content Include="HtmlSamples\doughnut-chart\configure-legend.html" />
     <Content Include="HtmlSamples\doughnut-chart\labels-tooltips.html" />
