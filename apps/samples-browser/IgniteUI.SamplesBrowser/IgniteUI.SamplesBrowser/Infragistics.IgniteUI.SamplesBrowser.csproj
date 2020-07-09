@@ -76,7 +76,7 @@
       <HintPath>..\packages\HtmlAgilityPack.1.11.18\lib\Net45\HtmlAgilityPack.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=5.20.1.11, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc5.20.1.11\lib\net45\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
+      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc5.20.1.123\lib\net45\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics.Web.Documents.Core, Version=20.1.20201.123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <HintPath>..\packages\Infragistics.Web.Documents.Core.20.1.123\lib\net40\Infragistics.Web.Documents.Core.dll</HintPath>
