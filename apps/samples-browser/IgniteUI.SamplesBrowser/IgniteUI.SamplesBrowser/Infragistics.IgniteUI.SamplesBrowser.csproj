@@ -76,7 +76,7 @@
       <HintPath>..\packages\HtmlAgilityPack.1.11.18\lib\Net45\HtmlAgilityPack.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=5.20.1.11, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc5.20.1.11\lib\net45\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
+      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc5.20.1.123\lib\net45\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics.Web.Documents.Core, Version=20.1.20201.123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <HintPath>..\packages\Infragistics.Web.Documents.Core.20.1.123\lib\net40\Infragistics.Web.Documents.Core.dll</HintPath>
@@ -88,7 +88,7 @@
       <HintPath>..\packages\Infragistics.Web.Documents.IO.20.1.123\lib\net40\Infragistics.Web.Documents.IO.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics.Web.Documents.Reports, Version=20.1.20201.123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Documents.Reports.20.1.50\lib\net40\Infragistics.Web.Documents.Reports.dll</HintPath>
+      <HintPath>..\packages\Infragistics.Web.Documents.Reports.20.1.123\lib\net40\Infragistics.Web.Documents.Reports.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics.Web.Documents.Word, Version=20.1.20201.123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <HintPath>..\packages\Infragistics.Web.Documents.Word.20.1.123\lib\net40\Infragistics.Web.Documents.Word.dll</HintPath>
@@ -515,6 +515,9 @@
     </Content>
     <Content Include="App_Data\metadata\dialog-window\overview.xml" />
     <Content Include="App_Data\metadata\dialog-window\typescript.xml" />
+    <Content Include="App_Data\metadata\dock-manager\component.xml" />
+    <Content Include="App_Data\metadata\dock-manager\dock-manager.xml" />
+    <Content Include="App_Data\metadata\dock-manager\overview.xml" />
     <Content Include="App_Data\metadata\doughnut-chart\bind-json.xml" />
     <Content Include="App_Data\metadata\doughnut-chart\bind-to-collection.xml" />
     <Content Include="App_Data\metadata\doughnut-chart\component.xml" />
@@ -1447,6 +1450,7 @@
     <Content Include="HtmlSamples\dialog-window\loading-external-page.html" />
     <Content Include="HtmlSamples\dialog-window\modal-dialog.html" />
     <Content Include="HtmlSamples\dialog-window\typescript.html" />
+    <Content Include="HtmlSamples\dock-manager\dock-manager.html" />
     <Content Include="HtmlSamples\doughnut-chart\bind-json.html" />
     <Content Include="HtmlSamples\doughnut-chart\configure-legend.html" />
     <Content Include="HtmlSamples\doughnut-chart\labels-tooltips.html" />
@@ -2689,11 +2693,11 @@
     <Error Condition="!Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.0\build\EntityFramework.props'))" />
     <Error Condition="!Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.0\build\EntityFramework.targets'))" />
     <Error Condition="!Exists('..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets'))" />
-    <Error Condition="!Exists('..\packages\IgniteUI.20.1.8\build\IgniteUI.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\IgniteUI.20.1.8\build\IgniteUI.targets'))" />
+    <Error Condition="!Exists('..\packages\IgniteUI.20.1.14\build\IgniteUI.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\IgniteUI.20.1.14\build\IgniteUI.targets'))" />
     <Error Condition="!Exists('..\packages\OctoPack.3.6.4\build\OctoPack.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\OctoPack.3.6.4\build\OctoPack.targets'))" />
   </Target>
   <Import Project="..\packages\EntityFramework.6.4.0\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.targets')" />
   <Import Project="..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets" Condition="Exists('..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets')" />
-  <Import Project="..\packages\IgniteUI.20.1.8\build\IgniteUI.targets" Condition="Exists('..\packages\IgniteUI.20.1.8\build\IgniteUI.targets')" />
+  <Import Project="..\packages\IgniteUI.20.1.14\build\IgniteUI.targets" Condition="Exists('..\packages\IgniteUI.20.1.14\build\IgniteUI.targets')" />
   <Import Project="..\packages\OctoPack.3.6.4\build\OctoPack.targets" Condition="Exists('..\packages\OctoPack.3.6.4\build\OctoPack.targets')" />
 </Project>

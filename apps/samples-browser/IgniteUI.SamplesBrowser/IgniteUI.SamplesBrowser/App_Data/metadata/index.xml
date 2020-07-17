@@ -63,6 +63,7 @@
         <Component>layout-manager</Component>
         <Component>splitter</Component>
         <Component>tile-manager</Component>
+        <Component>dock-manager</Component>
       </ControlGroup>
       <ControlGroup ID="10" Class="themes" LinkUrl="themes-overview" Status="None">
         <Component>themes</Component>
