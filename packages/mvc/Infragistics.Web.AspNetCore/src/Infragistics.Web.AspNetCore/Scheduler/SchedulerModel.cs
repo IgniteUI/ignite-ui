@@ -7,7 +7,6 @@ using System.Linq;
 using Infragistics.Web.Mvc.Framework;
 using Infragistics.Web.Mvc.Scheduler;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.AspNetCore.Razor.TagHelpers;
 #endregion
 
 namespace Infragistics.Web.Mvc
@@ -35,7 +34,6 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// Gets and sets the data source of the Scheduler.
         /// </summary>
-        [HtmlAttributeName("ig-data-source")]
         public object DataSource
         {
             get { return GetValue<object>("dataSource"); }

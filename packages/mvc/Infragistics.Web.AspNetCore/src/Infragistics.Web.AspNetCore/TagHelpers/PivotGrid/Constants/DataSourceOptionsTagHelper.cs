@@ -2,6 +2,6 @@
 {
     internal class DataSourceOptionsTagHelper
     {
-        internal const string ElementName = "ig-data-source-options";
+        internal const string ElementName = "data-source-options";
     }
 }

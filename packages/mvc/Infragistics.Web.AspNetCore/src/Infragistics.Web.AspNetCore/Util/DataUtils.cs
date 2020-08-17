@@ -7,7 +7,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Threading.Tasks;
 
 #if !NETCOREAPP3_0
 using Microsoft.AspNetCore.Http.Internal;
@@ -218,7 +217,7 @@ namespace Infragistics.Web.Mvc
         /// </summary>
         /// <param name="context"></param>
         /// <returns></returns>
-        public static async Task<IQueryCollection> GetQueryString(HttpContext context)
+        public static IQueryCollection GetQueryString(HttpContext context)
         {
             IQueryCollection queryString = context != null ? context.Request.Query : new QueryCollection();
             // extracting parameters for POST requests
@@ -227,7 +226,11 @@ namespace Infragistics.Web.Mvc
                 var request = context.Request;
                 var body = request.Body;
 
-                string bodyAsText = await new StreamReader(request.Body).ReadToEndAsync();
+                var buffer = new byte[Convert.ToInt32(request.ContentLength)];
+                request.Body.Read(buffer, 0, buffer.Length);
+                request.Body.Seek(0, SeekOrigin.Begin);
+                string bodyAsText = System.Text.Encoding.UTF8.GetString(buffer);
+                request.Body = body;
 
                 if ((bodyAsText.StartsWith("{") && bodyAsText.EndsWith("}")) ||
                     (bodyAsText.StartsWith("[") && bodyAsText.EndsWith("]")))

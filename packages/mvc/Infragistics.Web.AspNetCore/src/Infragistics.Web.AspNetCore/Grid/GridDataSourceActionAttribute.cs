@@ -12,7 +12,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Filters;
-using System.Threading.Tasks;
 #endregion // usings
 
 namespace Infragistics.Web.Mvc
@@ -117,19 +116,17 @@ namespace Infragistics.Web.Mvc
         #endregion
         #region Implementation of the MVC Filter
         /// <summary>
-        /// intercepts the controller call, and transforms the action result into a json result.
+        /// intercepts the controller call, and transforms the action result into a json result. 
         /// </summary>
         /// <param name="filterContext"></param>
-        /// <param name="next"></param>
-        /// <returns></returns>
-        public override async Task OnActionExecutionAsync(ActionExecutingContext filterContext, ActionExecutionDelegate next)
-		{
+        public override void OnActionExecuted(ActionExecutedContext filterContext)
+        {
             var result = filterContext.Result as ViewResult;
-
+           
             if (AjaxRequestExtensions.IsAjaxRequest(filterContext.HttpContext.Request))
             {
-
-                GridModel model = this.InstantiateGridModel(filterContext.HttpContext);
+               
+                   GridModel model = this.InstantiateGridModel(filterContext.HttpContext);
                 // since this is MVC and we don't have any info about the View, we are going to assume everything is passed in the request
                 // such as paging, sorting, filtering information
 
@@ -154,10 +151,10 @@ namespace Infragistics.Web.Mvc
                 }
 #endif
 
-                // we need to construct the features based on query string
-                //model.Features = this.InferFeatures(HttpContext.Current.Request.QueryString);
-                IQueryCollection queryString = await DataUtils.GetQueryString(filterContext.HttpContext);
-                this.SetModelPropertiesFromQueryString(model, queryString);
+				// we need to construct the features based on query string
+				//model.Features = this.InferFeatures(HttpContext.Current.Request.QueryString);
+				IQueryCollection queryString = DataUtils.GetQueryString(filterContext.HttpContext);
+				this.SetModelPropertiesFromQueryString(model, queryString);
                 /* L.A. 25 June 2012 Fixed bug #115415 Because of performance reason AutoGenerateLayouts is by default set to false
                  * However, we need to guess the grid Type - flat or hierarchical in case of Ajax call
                  * and set the AutoGenerateLayouts=TRUE for hierarchical grid
@@ -171,22 +168,21 @@ namespace Infragistics.Web.Mvc
                 {
                     model.Features = this.GetFeaturesFromQueryString(queryString);
                 } // otherwise it will be processed later when layout are generated in the grid internally 
-                  // L.A. 10 August 2012 Fixing bugs #118643, #117764
-                if (queryString["pk"].ToString() != null)
-                {
-                    model.PrimaryKey = queryString["pk"];
-                }
+				// L.A. 10 August 2012 Fixing bugs #118643, #117764
+				if (queryString["pk"].ToString() != null)
+				{
+					model.PrimaryKey = queryString["pk"];
+				}
                 Controller controller = (Controller)filterContext.Controller;
                 if (controller.ViewData["GenerateCompactJSONResponse"] != null && ((bool)controller.ViewData["GenerateCompactJSONResponse"]) == false)
                 {
                     model.GenerateCompactJSONResponse = false;
                 }
-                // model.DataBind();
+               // model.DataBind();
                 // create JSON, assuming that all records from the IQueryable Type will be included as columns
                 filterContext.Result = model.GetData(filterContext.HttpContext);
             }
         }
-
         /// <summary>
         /// implementation of the ActionExecuting event 
         /// </summary>
@@ -275,7 +271,7 @@ namespace Infragistics.Web.Mvc
     }
 #endregion //GridDataSourceActionAttribute
 
-    #region InternalGridModel
+#region InternalGridModel
     /// <summary>
     /// extension of the GridModel which overrides the ToArrays implementation so that it accepts iqueryable and 
     /// assumes all record properties will be serialized
