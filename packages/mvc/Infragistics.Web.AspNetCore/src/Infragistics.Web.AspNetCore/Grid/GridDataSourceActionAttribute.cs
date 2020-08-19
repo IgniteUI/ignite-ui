@@ -124,7 +124,8 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public override async Task OnActionExecutionAsync(ActionExecutingContext filterContext, ActionExecutionDelegate next)
 		{
-            var result = filterContext.Result as ViewResult;
+            var resultContext = await next();
+            var result = resultContext.Result as ViewResult;
 
             if (AjaxRequestExtensions.IsAjaxRequest(filterContext.HttpContext.Request))
             {
@@ -183,7 +184,7 @@ namespace Infragistics.Web.Mvc
                 }
                 // model.DataBind();
                 // create JSON, assuming that all records from the IQueryable Type will be included as columns
-                filterContext.Result = model.GetData(filterContext.HttpContext);
+                resultContext.Result = model.GetData(filterContext.HttpContext);
             }
         }
 
