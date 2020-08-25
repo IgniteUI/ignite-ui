@@ -2324,15 +2324,22 @@ namespace Infragistics.Web.Mvc
 				if ((json.StartsWith("{") && json.EndsWith("}")) ||
 					(json.StartsWith("[") && json.EndsWith("]")))
 				{
-					var dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
-					if (dict != null)
+					try
 					{
-						queryString = dict.Aggregate(new NameValueCollection(queryString),
-							(seed, current) => {
-								seed.Add(current.Key, current.Value);
-								return seed;
-							});
+						var dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+						if (dict != null)
+						{
+							queryString = dict.Aggregate(new NameValueCollection(queryString),
+								(seed, current) => {
+									seed.Add(current.Key, current.Value);
+									return seed;
+								});
+						}
 					}
+					catch(Exception e)
+                    {
+
+                    }					
 				}
 			}
 
