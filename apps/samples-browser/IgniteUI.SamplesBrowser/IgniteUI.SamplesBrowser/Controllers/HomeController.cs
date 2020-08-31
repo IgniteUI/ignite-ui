@@ -67,7 +67,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			//return View("GettingStarted", model);
         }
 
-        [RequireHttpsForProduction]
+        //[RequireHttpsForProduction]
         public ActionResult Sample(string samplePath, string controlPath)
         {
             Control control = this.ControlRepository.GetControl(controlPath);
