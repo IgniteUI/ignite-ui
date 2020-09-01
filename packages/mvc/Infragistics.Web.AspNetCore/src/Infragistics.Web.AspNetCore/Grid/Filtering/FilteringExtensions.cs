@@ -1284,7 +1284,11 @@ namespace Infragistics.Web.Mvc
                         }
                         else if (right.Type.IsAssignableFrom(left.Type))
                         {
-                            left = Expression.Convert(left, right.Type);
+                            // Skip conversion if right type is Object.
+                            if (right.Type.Name != "Object")
+                            {
+                                left = Expression.Convert(left, right.Type);
+                            }
                         }
                         else
                         {
