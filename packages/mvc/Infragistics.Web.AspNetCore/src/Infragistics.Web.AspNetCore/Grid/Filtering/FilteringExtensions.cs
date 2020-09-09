@@ -3082,7 +3082,10 @@ namespace Infragistics.Web.Mvc
                             right = Expression.Convert(right, left.Type);
                         }
                         else if (right.Type.IsAssignableFrom(left.Type)) {
-                            left = Expression.Convert(left, right.Type);
+                            if (right.Type.Name != "Object")
+                            {
+                                left = Expression.Convert(left, right.Type);
+                            }
                         }
                         else {
                             throw IncompatibleOperandsError(op.text, left, right, op.pos);
