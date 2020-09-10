@@ -11,10 +11,19 @@ using IgniteUI.SamplesBrowser.Application.Model;
 using Infragistics.ScriptCombiner.Content;
 using System.Globalization;
 using System.Configuration;
+using System.Net.Http;
+using System.Threading.Tasks;
+using System.Security.Claims;
+using IdentityModel.Client;
+using System.IdentityModel.Claims;
+using System.IdentityModel.Tokens.Jwt;
+using IdentityModel;
+using System.IO;
 #endregion
 
 namespace Infragistics.ScriptCombiner.Controllers
 {
+	[Authorize]
 	public class ScriptCombinerController : Controller
 	{
 		#region Members
@@ -23,16 +32,34 @@ namespace Infragistics.ScriptCombiner.Controllers
 
 		#region ActionResult
 		// raised on initial load
-		public ActionResult ScriptCombiner()
+		public async Task<ActionResult> ScriptCombiner()
 		{
 			string requestUrl = Request.Url.ToString().Replace(Request.Url.Scheme + ":", "").TrimEnd('/');
 			string mainPageUrl = ConfigurationManager.AppSettings["MainScriptCombinerUrl"];
+			string[] allVersions = new string[] { };
 			if (mainPageUrl == "" ||
 				(mainPageUrl == requestUrl))
 			{
 				ScriptCombinerModel model = ObjectFactory.CreateScriptCombinerModel();
 				model.InitModel(this.HttpContext);
 				this._model = model;
+				IList<EligibleProduct> allEligibleProducts = await GetEligibleProductsAsync(model);
+				IList<EligibleProduct> igniteUIEligibleProducts = GetEligibleIgniteUIProducts(allEligibleProducts);
+				string resourcesPath = Utils.GetResourcesPath();
+				resourcesPath = System.IO.Path.Combine(resourcesPath, "Release");
+				allVersions = Directory.GetDirectories(resourcesPath)
+							.Select(Path.GetFileName)
+							.ToArray();
+				if (igniteUIEligibleProducts.Count > 0) {
+					foreach(string version in allVersions)
+                    {
+						ProductVersion newVersion = new ProductVersion();
+						newVersion.VersionNumber = version;
+						newVersion.Description = "20" + version;
+						model.productVersions.Add(newVersion);
+					}
+					model.productVersions = model.productVersions.OrderByDescending(x => x.VersionNumber).ToList();
+				}
 				return View(model);
 			}
 			else
@@ -105,5 +132,83 @@ namespace Infragistics.ScriptCombiner.Controllers
 			base.Dispose(disposing);
 		}
 		#endregion
+
+		//Client Factory
+		public static class APIClientFactory
+		{
+			static string ApiBaseAddress => ConfigurationManager.AppSettings.Get("ApiBaseAddress");
+			static string IdsTokenEndpoint => ConfigurationManager.AppSettings.Get("IdsTokenEndpoint");
+			static string IdsClientId => ConfigurationManager.AppSettings.Get("IdsApiClientId");
+			static string IdsClientSecret => ConfigurationManager.AppSettings.Get("IdsApiClientSecret");
+			static string IdsScope => ConfigurationManager.AppSettings.Get("IdsApiScopes");
+
+			public static async Task<HttpClient> CreateApiClientAsync()
+			{
+				using (var idsClient = new HttpClient())
+				{
+					//Request access token
+					var tokenResponse = await idsClient.RequestClientCredentialsTokenAsync(
+						new ClientCredentialsTokenRequest()
+						{
+							Address = IdsTokenEndpoint,
+							ClientId = IdsClientId,
+							ClientSecret = IdsClientSecret,
+							Scope = IdsScope
+						});
+					if (tokenResponse.IsError)
+					{
+						return null;
+					}
+
+					//Create api client
+					var apiClient = new HttpClient();
+					apiClient.SetBearerToken(tokenResponse.AccessToken);
+					apiClient.Timeout = TimeSpan.FromMinutes(1);
+					apiClient.BaseAddress = new Uri(ApiBaseAddress);
+
+					return apiClient;
+				}
+			}
+		}
+
+		//Customer's Product Eligibility Retrieval
+		public async Task<IList<EligibleProduct>> GetEligibleProductsAsync(ScriptCombinerModel model)
+		{
+			var identity = Request.GetOwinContext().Authentication.User.Identity;
+			string userAccountId = ((ClaimsIdentity)identity).Claims.FirstOrDefault(c => c.Type == JwtClaimTypes.Subject)?.Value;
+
+			using (var client = await APIClientFactory.CreateApiClientAsync())
+			{
+				if (client == null)
+					return null;
+				using (var apiResponse = await client.GetAsync($"api/v1/UserAccounts/{userAccountId}/EligibleProducts?excludeExpired=true"))
+				{
+					if (!apiResponse.IsSuccessStatusCode)
+						return null;
+					var json = await apiResponse.Content.ReadAsStringAsync();
+					var eligibleProducts = Newtonsoft.Json.JsonConvert.DeserializeObject<IList<EligibleProduct>>(json);
+					//Return only products with User role
+					return eligibleProducts?.Where(p => p.UserRoles?.Contains("User") ?? false).ToList();
+				}
+			}
+		}
+
+		public IList<EligibleProduct> GetEligibleIgniteUIProducts(IList<EligibleProduct> allProducts)
+		{
+			List<EligibleProduct> igniteUIProducts = new List<EligibleProduct>();
+			string[] validProductCodes = new string[] { "40", "B1", "B2", "B3" };
+			foreach (EligibleProduct product in allProducts)
+            {
+				string productCode = product.Product.Number.Substring(0, 2);
+				foreach(string code in validProductCodes)
+                {
+					if(code == productCode)
+                    {
+						igniteUIProducts.Add(product);
+                    }
+                }
+            }
+			return igniteUIProducts;
+		}
 	}
 }
