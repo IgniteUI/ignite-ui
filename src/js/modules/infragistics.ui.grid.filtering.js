@@ -6182,7 +6182,7 @@
 		_getIntialConditionForCol: function (colSettings, key) {
 			var colSetting = colSettings.filter(function(obj) { return obj.columnKey === key; })[ 0 ],
 				cond = colSetting.condition,
-				condList = colSetting.conditionList || this._populateConditionsList(key, this._getColType(key)).
+				condList = this._populateConditionsList(key, this._getColType(key)).
 						map(function(obj) {return obj.condition;});
 
 			//check for custom condition in conditionList
