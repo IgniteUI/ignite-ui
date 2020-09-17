@@ -60,7 +60,9 @@ namespace Infragistics.ScriptCombiner
 				PostLogoutRedirectUri = System.Configuration.ConfigurationManager.AppSettings["IdsAuthPostLogoutRedirectUri"],
 				UseTokenLifetime = false,
 				CookieManager = new Microsoft.Owin.Host.SystemWeb.SystemWebChunkingCookieManager(),
-				//RequireHttpsMetadata = false,
+#if DEBUG
+				RequireHttpsMetadata = false,
+#endif
 				TokenValidationParameters =
 		{
 			//Username mapping for IIdentity.Name
