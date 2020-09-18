@@ -147,7 +147,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			//this.DirectoryCopy(this.FileSystem.IgniteUIDirectory, Path.Combine(outDir, "igniteui"), true);
 			this.DirectoryCopy(this.FileSystem.ImagesDirectory, Path.Combine(outDir, "images"), true);
 			this.DirectoryCopy(this.FileSystem.DataDirectory, Path.Combine(outDir, "js-data"), true, true);
-			this.DirectoryCopy(this.FileSystem.ResourcesDir, Path.Combine(outDir, "Resources"), true);
+			this.DirectoryCopy(this.FileSystem.ResourcesDir, Path.Combine(outDir, "common"), true);
 
 
 			IndexViewModel model = ViewModelFactory.CreateIndexViewModel(this.PathHelper, this.TableOfContentsRepository,
@@ -168,7 +168,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 				.Replace("href=\"~/", rootHref).Replace(rootHref, "href=\"./")
 				.Replace(rootSrc, "src=\"./")
 				.Replace("src=\"./../igniteui/", "src=\"./igniteui/")
-				.Replace(path, "/Resources")
+				.Replace(path, "/common")
 				.Replace(appRoot, "/")
 				.Replace(".//www.infragistics.com", "http://www.infragistics.com")
 				.Replace("hostname: '/'", "hostname: 'https://www.igniteui.com/'")
@@ -279,7 +279,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 				string appRoot = new Uri(System.Configuration.ConfigurationManager.AppSettings["AppSampleUrlRoot"]).AbsolutePath;
 				samplePage = samplePage.Replace("href=\"~/", rootHref).Replace(rootHref, "href=\"./../")
 					.Replace(rootSrc, "src=\"./../")
-					.Replace(path, "/Resources")
+					.Replace(path, "/common")
 					.Replace(appRoot, "/")
 					.Replace("./..//www.infragistics.com", "http://www.infragistics.com")
 					.Replace("hostname: '/'", "hostname: 'https://www.igniteui.com/'")
