@@ -14,11 +14,11 @@ namespace IgniteUI.SamplesBrowser.Application.Model
         public string ReplaceResourceUrls(string jsFileName)
         {
             string source = GetSource(jsFileName);
-            string samplesBrowserServerURL = this.Config.GetApplicationRootUrl();
-            if (!samplesBrowserServerURL.EndsWith("/"))
-                samplesBrowserServerURL += "/";
-            source = source.Replace("../../", samplesBrowserServerURL);
-            return source;
+            //string samplesBrowserServerURL = this.Config.GetApplicationRootUrl();
+            //if (!samplesBrowserServerURL.EndsWith("/"))
+            //    samplesBrowserServerURL += "/";
+            //source = source.Replace("../../", samplesBrowserServerURL);
+            return source.Replace("../../", "~/");
         }
 
         public string ProcessJavaScriptFile(string jsFile, IDictionary<string, string> localizedSampleStrings)

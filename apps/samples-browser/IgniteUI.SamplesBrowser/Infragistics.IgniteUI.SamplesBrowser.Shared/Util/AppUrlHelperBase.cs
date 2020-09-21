@@ -68,7 +68,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
 
             switch (scheme)
             {
-                case UrlScheme.Http:                   
+                case UrlScheme.Http:
 
                     outputUrl = !string.IsNullOrEmpty(schemelessUrl) ? http + schemelessUrl : url;
 
@@ -91,13 +91,13 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
             return outputUrl;
         }
 
-        public IConfig Config {get; protected set; }
+        public IConfig Config { get; protected set; }
         public IFileSystem FileSystem { get; protected set; }
         public IResourceStrings Resources { get; protected set; }
 
 
         public readonly string ForumsImageUrl = "~/images/helpnav/forums.png";
-        public readonly string RelativeSampleImagePath = "~/images/samples";        
+        public readonly string RelativeSampleImagePath = "~/images/samples";
         public readonly string VirtualProductSourcePath = "http://localhost/ig_ui";
         public readonly string VirtualProductMobileSourcePath = "http://localhost/ig_mobileui";
         public readonly string VideoUrlRoot = "http://www.infragistics.com/products/jquery/grid/videos/";
@@ -254,7 +254,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
 
         public string SamplesBrowserContent(string relativeUrl, UrlScheme scheme = UrlScheme.Default)
         {
-            string url;           
+            string url;
             string sbRoot = this.Config.SamplesBrowserRoot;
 
             if (string.IsNullOrEmpty(sbRoot))
@@ -294,7 +294,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
             var request = Config.GetHttpContext().Request;
             string appPath = request.Url.AbsolutePath;
 
-            switch(lang)
+            switch (lang)
             {
                 case "en": return Config.CanonicalUrlEn + appPath;
                 case "ja": return Config.CanonicalUrlJa + appPath;
