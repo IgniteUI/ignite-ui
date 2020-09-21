@@ -69,17 +69,18 @@ namespace Infragistics.ScriptCombiner
 			RegisterRoutes(RouteTable.Routes);
 		}
 
-        // Force all requests to download app to HTTPS
-        void Application_BeginRequest(object sender, EventArgs e)
-        {
-            string hostName = HttpContext.Current.Request.ServerVariables["SERVER_Name"].ToLower();
-            bool isHttpsOn = HttpContext.Current.Request.ServerVariables["HTTPS"] == "on";
+        //// Sep 21, 2020 - The nginx environment doesn't require this
+        //// Force all requests to download app to HTTPS
+        //void Application_BeginRequest(object sender, EventArgs e)
+        //{
+        //    string hostName = HttpContext.Current.Request.ServerVariables["SERVER_Name"].ToLower();
+        //    bool isHttpsOn = HttpContext.Current.Request.ServerVariables["HTTPS"] == "on";
 
-            // Redirects to HTTPS when not on localhost
-            if (hostName != "localhost" && !isHttpsOn)
-            {
-                HttpContext.Current.Response.Redirect(HttpContext.Current.Request.Url.AbsoluteUri.Replace("http://", "https://"));
-            }
-        }
+        //    // Redirects to HTTPS when not on localhost
+        //    if (hostName != "localhost" && !isHttpsOn)
+        //    {
+        //        HttpContext.Current.Response.Redirect(HttpContext.Current.Request.Url.AbsoluteUri.Replace("http://", "https://"));
+        //    }
+        //}
 	}
 }
