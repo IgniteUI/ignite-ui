@@ -297,11 +297,10 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             foreach (Match match in Regex.Matches(runtimeSource, regex, RegexOptions.IgnoreCase))
             {
                 string fileName = match.Groups["file"].Value;
-                string dataFilePath = string.Format("{0}{1}/{2}", directoryRout, Config.DataFileRoutePath, fileName);
+                string dataFilePath = string.Format("{0}{1}/{2}", PathHelper.GetBaseUrl(), Config.DataFileRoutePath, fileName);
                 if (localinstall && !dataFilePath.EndsWith(".js"))
                     dataFilePath += ".js";
-                runtimeSource = runtimeSource.Replace(match.ToString(),
-                    (localinstall ? dataFilePath : PathHelper.ToAbsoluteUrl(dataFilePath)));
+                runtimeSource = runtimeSource.Replace(match.ToString(), dataFilePath);
             }
 
             return runtimeSource;
