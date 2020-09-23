@@ -5,10 +5,12 @@ using System;
 using System.Collections;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Web;
+using System.Web.Mvc;
 
 namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
 {
-    public class AppUrlHelperBase : IAppUrlHelper
+	public class AppUrlHelperBase : IAppUrlHelper
     {
         private const string ComponentImageUrlFormatString = "~/images/marketing/components/{0}";
         private const string _relativeUrlRegex = "href *= *[\"']~/";
@@ -287,6 +289,14 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
             }
 
             return url;
+        }
+
+        public string GetBaseUrl()
+        {
+            var request = HttpContext.Current.Request;
+            var urlHelper = new UrlHelper(request.RequestContext);
+            var baseUrl = urlHelper.Content("~");
+            return baseUrl;
         }
 
         public string ToCanonical(string lang = "")

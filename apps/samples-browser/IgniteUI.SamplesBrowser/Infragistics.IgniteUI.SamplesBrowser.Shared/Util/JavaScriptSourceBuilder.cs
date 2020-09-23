@@ -10,6 +10,7 @@ namespace IgniteUI.SamplesBrowser.Application.Model
     public class JavaScriptSourceBuilder
     {
         public IConfig Config { get; private set; }
+        public IAppUrlHelper PathHelper { get; private set; }
 
         public string ReplaceResourceUrls(string jsFileName)
         {
@@ -18,7 +19,7 @@ namespace IgniteUI.SamplesBrowser.Application.Model
             //if (!samplesBrowserServerURL.EndsWith("/"))
             //    samplesBrowserServerURL += "/";
             //source = source.Replace("../../", samplesBrowserServerURL);
-            return source.Replace("../../", "~/");
+            return source.Replace("../../", this.PathHelper.GetBaseUrl());
         }
 
         public string ProcessJavaScriptFile(string jsFile, IDictionary<string, string> localizedSampleStrings)
@@ -56,9 +57,10 @@ namespace IgniteUI.SamplesBrowser.Application.Model
             return sb.ToString();
         }
 
-        public JavaScriptSourceBuilder(IConfig config)
+        public JavaScriptSourceBuilder(IConfig config, IAppUrlHelper pathHelper)
         {
             this.Config = config;
+            this.PathHelper = pathHelper;
         }
     }
 }

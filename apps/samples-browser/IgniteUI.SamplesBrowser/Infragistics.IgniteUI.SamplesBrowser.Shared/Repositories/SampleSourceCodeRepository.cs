@@ -8,14 +8,12 @@ using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
 using System.Net;
-using System.Security.Policy;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Xml.Linq;
 
 namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 {
-    public class SampleSourceCodeRepository
+	public class SampleSourceCodeRepository
     {
         #region Private Members
 
@@ -312,7 +310,15 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         private string ReplaceFileResourcePaths(string runtimeSource, bool localinstall = false)
         {
             runtimeSource = this.ReplaceDataFileResourcePaths(runtimeSource, (localinstall ? "./../" : "~/"), localinstall);
-            runtimeSource = runtimeSource.Replace("../../", (localinstall ? "./../" : "/"));
+            if (localinstall)
+            {
+                runtimeSource = runtimeSource.Replace("../../", "./../");
+            }
+            else
+            {
+                runtimeSource =  runtimeSource.Replace("../../", PathHelper.GetBaseUrl());
+            }
+
 
             return runtimeSource;
         }

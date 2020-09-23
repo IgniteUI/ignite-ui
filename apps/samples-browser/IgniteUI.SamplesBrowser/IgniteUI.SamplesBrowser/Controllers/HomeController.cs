@@ -153,7 +153,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
         {
             string fullName = string.Format("{0}.js", fileName);
             string file = FileSystem.DataFileSourcePath(fullName, Resources.Culture);
-            JavaScriptSourceBuilder jsBuilder = new JavaScriptSourceBuilder(this.Config);
+            JavaScriptSourceBuilder jsBuilder = new JavaScriptSourceBuilder(this.Config, PathHelper);
             return JavaScript(jsBuilder.ReplaceResourceUrls(file));
         }
 
@@ -163,7 +163,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
             string file = string.Format("{0}/{1}", FileSystem.JsDirectory, fullName);
             string culture = this.Resources.Culture;
             IDictionary<string, string> localizedStrings = this.LocalizedSampleStringRepository.GetLocalizedSampleStrings(this.FileSystem.JsMetadataFile);
-            JavaScriptSourceBuilder jsBuilder = new JavaScriptSourceBuilder(this.Config);
+            JavaScriptSourceBuilder jsBuilder = new JavaScriptSourceBuilder(this.Config, PathHelper);
 
             return JavaScript(jsBuilder.ProcessJavaScriptFile(file, localizedStrings));
         }

@@ -19,6 +19,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         string SupportedEnvironmentsImageUrl { get;}
         string ReplaceRelativeUrls(string content, string root = null);
         string SamplesBrowserContent(string relativeUrl, UrlScheme scheme = UrlScheme.Default);
+        string GetBaseUrl();
         string ToCanonical(string lang = "");
     }
 }
