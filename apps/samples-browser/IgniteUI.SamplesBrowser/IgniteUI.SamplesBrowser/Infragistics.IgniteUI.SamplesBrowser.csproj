@@ -2035,14 +2035,14 @@
     <TypeScriptCompile Include="TypeScriptSamples\data-source\json-binding.ts">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </TypeScriptCompile>
-    <Content Include="Resources\assets\modern\css\animate-custom.css" />
-    <Content Include="Resources\assets\modern\css\fontello.css" />
-    <Content Include="Resources\assets\modern\css\layout.css" />
-    <Content Include="Resources\assets\modern\scripts\navigation.js" />
-    <Content Include="Resources\assets\modern\scripts\plugins.nav.js" />
-    <Content Include="Resources\assets\modern\scripts\searchUtility.js" />
-    <Content Include="Resources\css\footer.css" />
-    <Content Include="Resources\css\navigation.css" />
+    <Content Include="common\assets\modern\css\animate-custom.css" />
+    <Content Include="common\assets\modern\css\fontello.css" />
+    <Content Include="common\assets\modern\css\layout.css" />
+    <Content Include="common\assets\modern\scripts\navigation.js" />
+    <Content Include="common\assets\modern\scripts\plugins.nav.js" />
+    <Content Include="common\assets\modern\scripts\searchUtility.js" />
+    <Content Include="common\css\footer.css" />
+    <Content Include="common\css\navigation.css" />
     <None Include="Scripts\jquery-3.4.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.4.1.js" />
     <Content Include="Scripts\jquery-3.4.1.min.js" />
@@ -2601,10 +2601,10 @@
     <Content Include="package.json" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Resources\assets\modern\fonts\icon2\icon2.ttf" />
+    <Content Include="common\assets\modern\fonts\icon2\icon2.ttf" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Resources\assets\modern\fonts\icon2\icon2.woff" />
+    <Content Include="common\assets\modern\fonts\icon2\icon2.woff" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Views\Editors\date-editor-mvc.cshtml" />

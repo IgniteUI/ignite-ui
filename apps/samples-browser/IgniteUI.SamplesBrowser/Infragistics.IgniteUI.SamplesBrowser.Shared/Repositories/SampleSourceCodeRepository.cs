@@ -10,11 +10,10 @@ using System.Linq;
 using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Xml.Linq;
 
 namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 {
-    public class SampleSourceCodeRepository
+	public class SampleSourceCodeRepository
     {
         #region Private Members
 
@@ -298,11 +297,10 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             foreach (Match match in Regex.Matches(runtimeSource, regex, RegexOptions.IgnoreCase))
             {
                 string fileName = match.Groups["file"].Value;
-                string dataFilePath = string.Format("{0}{1}/{2}", directoryRout, Config.DataFileRoutePath, fileName);
+                string dataFilePath = string.Format("{0}{1}/{2}", PathHelper.GetBaseUrl(), Config.DataFileRoutePath, fileName);
                 if (localinstall && !dataFilePath.EndsWith(".js"))
                     dataFilePath += ".js";
-                runtimeSource = runtimeSource.Replace(match.ToString(),
-                    (localinstall ? dataFilePath : PathHelper.ToAbsoluteUrl(dataFilePath)));
+                runtimeSource = runtimeSource.Replace(match.ToString(), dataFilePath);
             }
 
             return runtimeSource;
@@ -311,7 +309,15 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         private string ReplaceFileResourcePaths(string runtimeSource, bool localinstall = false)
         {
             runtimeSource = this.ReplaceDataFileResourcePaths(runtimeSource, (localinstall ? "./../" : "~/"), localinstall);
-            runtimeSource = runtimeSource.Replace("../../", (localinstall ? "./../" :  PathHelper.ToAbsoluteUrl("~/")));
+            if (localinstall)
+            {
+                runtimeSource = runtimeSource.Replace("../../", "./../");
+            }
+            else
+            {
+                runtimeSource =  runtimeSource.Replace("../../", PathHelper.GetBaseUrl());
+            }
+
 
             return runtimeSource;
         }
