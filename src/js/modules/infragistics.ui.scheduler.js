@@ -1255,34 +1255,38 @@
 		_initDataSource: function(ds) {
 			var schema, dataSource, scheduleListDataSource;
 
-			schema = new $.ig.DataSchema("array",
-				{
-					fields: [
-						{ name: "id", type: "string" },
-						{ name: "resourceId", type: "string" },
-						{ name: "subject", type: "string" },
-						{ name: "location", type: "string" },
-						{ name: "description", type: "string" },
-						{ name: "recurrence", type: "string" },
-						{ name: "start", type: "date" },
-						{ name: "end", type: "date" }
-					]
+			if(ds instanceof $.ig.scheduler.ScheduleListDataSource){
+				scheduleListDataSource = ds;
+			} else {
+				schema = new $.ig.DataSchema("array",
+					{
+						fields: [
+							{ name: "id", type: "string" },
+							{ name: "resourceId", type: "string" },
+							{ name: "subject", type: "string" },
+							{ name: "location", type: "string" },
+							{ name: "description", type: "string" },
+							{ name: "recurrence", type: "string" },
+							{ name: "start", type: "date" },
+							{ name: "end", type: "date" }
+						]
+					}
+				);
+
+				// Check and set an empty array in case of no data source passed
+				ds = ds || [];
+
+				ds = schema.transform(ds);
+				dataSource = new $.ig.DataSource({ dataSource: ds }).dataBind();
+
+				scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
+				scheduleListDataSource.appointmentItemsSource(dataSource);
+
+				if (this.options.resources !== null) {
+					scheduleListDataSource.resourceItemsSource(this.options.resources);
 				}
-			);
 
-			// Check and set an empty array in case of no data source passed
-			ds = ds || [];
-
-			ds = schema.transform(ds);
-			dataSource = new $.ig.DataSource({ dataSource: ds }).dataBind();
-
-			scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
-			scheduleListDataSource.appointmentItemsSource(dataSource);
-
-			if (this.options.resources !== null) {
-				scheduleListDataSource.resourceItemsSource(this.options.resources);
 			}
-
 			this.options.dataSource = scheduleListDataSource;
 			this.options.dataSource
 				.createAppointmentDataObjectCallback = $.proxy(this._createAppointmentCallback, this);
