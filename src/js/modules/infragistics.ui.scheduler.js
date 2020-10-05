@@ -1255,7 +1255,7 @@
 		_initDataSource: function(ds) {
 			var schema, dataSource, scheduleListDataSource;
 
-			if (ds instanceof $.ig.scheduler.ScheduleListDataSource){
+			if (ds instanceof $.ig.scheduler.ScheduleListDataSource) {
 				scheduleListDataSource = ds;
 			} else {
 				schema = new $.ig.DataSchema("array",
