@@ -121,6 +121,23 @@ namespace Infragistics.ScriptCombiner.Controllers
             //    return View("ScriptCombiner", model);
             //}
 		}
+
+		//Mapped to route http(s)://{domain}/signout-oidc
+		[HttpGet]
+		[AllowAnonymous]
+		public ActionResult LogoutFrontChannel(string sid)
+		{
+			//Verify session id matches current session
+			var cp = (ClaimsPrincipal)User;
+			if (cp.HasClaim("sid", sid))
+			{
+				//Any additional cleanup before removing cookie
+
+				//Remove Site Cookie
+				Request.GetOwinContext().Authentication.SignOut("Cookies");
+			}
+			return new EmptyResult();
+		}
 		#endregion
 
 		#region Dispose

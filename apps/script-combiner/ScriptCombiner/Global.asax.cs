@@ -52,6 +52,12 @@ namespace Infragistics.ScriptCombiner
                 defaults: new { controller = "FileList", action = "Get" }
             );
 
+            GlobalConfiguration.Configuration.Routes.MapHttpRoute(
+                name: "LogoutFrontChannel",
+                routeTemplate: "signout-oidc",
+                defaults: new { controller = "ScriptCombiner", action = "LogoutFrontChannel" }
+            );
+
             routes.MapRoute(
 				 "Default", // Route name
 				 "{controller}/{action}/{id}", // URL with parameters
