@@ -129,7 +129,7 @@ namespace Infragistics.ScriptCombiner.Controllers
 		{
 			//Verify session id matches current session
 			var cp = (ClaimsPrincipal)User;
-			if (cp.HasClaim("sid", sid))
+			if (sid != null && cp.HasClaim("sid", sid))
 			{
 				//Any additional cleanup before removing cookie
 

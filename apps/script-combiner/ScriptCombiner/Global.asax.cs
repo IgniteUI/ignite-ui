@@ -24,9 +24,15 @@ namespace Infragistics.ScriptCombiner
 		{
 			routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
+            routes.MapRoute(
+                name: "LogoutFrontChannel",
+                url: "signout-oidc",
+                defaults: new { controller = "ScriptCombiner", action = "LogoutFrontChannel", sid = UrlParameter.Optional }
+            );
+
             // set up to handle requests for licensed versions
             // /api/licensedversions/getforuser/test/pass
-            GlobalConfiguration.Configuration.Routes.MapHttpRoute(
+            routes.MapHttpRoute(
                 name: "LicensedVersions",
                 routeTemplate: "api/licensedversions/getforuser",
                 defaults: new { controller = "LicensedVersions", action = "GetForUser" }
@@ -34,28 +40,22 @@ namespace Infragistics.ScriptCombiner
 
             // set up to handle requests for file lists
             // /api/filelist
-            GlobalConfiguration.Configuration.Routes.MapHttpRoute(
+            routes.MapHttpRoute(
                 name: "FileList",
                 routeTemplate: "api/filelist",
                 defaults: new { controller = "FileList", action = "Get" }
             );
 
-            GlobalConfiguration.Configuration.Routes.MapHttpRoute(
+            routes.MapHttpRoute(
                 name: "FileListWithVersion",
                 routeTemplate: "{version}/download/api/filelist",
                 defaults: new { version = UrlParameter.Optional, controller = "FileList", action = "Get" }
             );
 
-            GlobalConfiguration.Configuration.Routes.MapHttpRoute(
+            routes.MapHttpRoute(
                 name: "FileListWithDownload",
                 routeTemplate: "download/api/filelist",
                 defaults: new { controller = "FileList", action = "Get" }
-            );
-
-            GlobalConfiguration.Configuration.Routes.MapHttpRoute(
-                name: "LogoutFrontChannel",
-                routeTemplate: "signout-oidc",
-                defaults: new { controller = "ScriptCombiner", action = "LogoutFrontChannel" }
             );
 
             routes.MapRoute(
