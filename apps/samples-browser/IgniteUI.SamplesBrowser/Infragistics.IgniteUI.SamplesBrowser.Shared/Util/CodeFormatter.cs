@@ -15,8 +15,11 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         private const string _sbRef = "../../";
         private const string _prismJS = "../js/external/prism.js";
 
-        public string ReplaceDependenciessWithCdn(string code, bool localinstall = false)
+        public string ReplaceDependenciessWithCdn(string code, bool localinstall = false, string baseUrl = "")
         {
+            if (baseUrl == "") {
+                baseUrl = _config.GetApplicationRootUrl() + "/";
+            }
              code = code.Replace(_modernizrLocal, _config.ModernizrCdnUrl)
                 .Replace(_jqueryLocal, _config.jQueryCdnUrl)
                 .Replace(_jqueryForMobileLocal, _config.jQueryCdnUrlForMobile)
@@ -26,7 +29,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
                 .Replace(_igniteLocal, _config.IgCdnRoot)
                 .Replace(_prismJS, _config.PrismJS);
             if (!localinstall)
-                code = code.Replace(_sbRef, _config.GetApplicationRootUrl() + "/");
+                code = code.Replace(_sbRef, baseUrl);
              return code;
         }
 
