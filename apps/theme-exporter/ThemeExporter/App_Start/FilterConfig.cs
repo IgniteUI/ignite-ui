@@ -7,10 +7,10 @@ namespace ThemeExporter
 	{
 		public static void RegisterGlobalFilters(GlobalFilterCollection filters)
 		{
-			if (!HttpContext.Current.IsDebuggingEnabled)
-			{
-				filters.Add(new RequireHttpsAttribute());
-			}
+			//if (!HttpContext.Current.IsDebuggingEnabled)
+			//{
+				//filters.Add(new RequireHttpsAttribute());
+			//}
 			filters.Add(new HandleErrorAttribute());
 		}
 	}
