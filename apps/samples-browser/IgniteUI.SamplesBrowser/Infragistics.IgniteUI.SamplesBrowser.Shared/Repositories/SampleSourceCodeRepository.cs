@@ -51,7 +51,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
                 html += cleanNode.OuterHtml;
             }
 
-            html = CodeFormatter.ReplaceDependenciessWithCdn(html, localinstall);
+            html = CodeFormatter.ReplaceDependenciessWithCdn(html, localinstall, this.PathHelper.GetBaseUrl());
             if (this.Sample.Control.IsJQueryMobile)
             {
                 html = RemoveMobilePageDiv(html);
@@ -384,8 +384,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 
             if (Sample.ServerRuntime != XmlSchema.Values.ServerRuntime.ASPNETMVC)
                 codeViewSource = _rawSource;
-
-            codeViewSource = CodeFormatter.ReplaceDependenciessWithCdn(codeViewSource, localinstall);
+            var baseUrl = PathHelper.GetBaseUrl();
+            codeViewSource = CodeFormatter.ReplaceDependenciessWithCdn(codeViewSource, localinstall, baseUrl);
 
             return codeViewSource;
         }
