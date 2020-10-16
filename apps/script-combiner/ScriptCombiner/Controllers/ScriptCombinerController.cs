@@ -124,7 +124,6 @@ namespace Infragistics.ScriptCombiner.Controllers
 
 		//Mapped to route http(s)://{domain}/signout-oidc
 		[HttpGet]
-		[AllowAnonymous]
 		public ActionResult LogoutFrontChannel(string sid)
 		{
 			//Verify session id matches current session
