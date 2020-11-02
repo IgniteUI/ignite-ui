@@ -8,7 +8,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 
-#if !NETCOREAPP3_0
+#if NETCOREAPP2_0 || NETCOREAPP1_0 || NETCOREAPP1_1 || NET46
 using Microsoft.AspNetCore.Http.Internal;
 #endif
 
