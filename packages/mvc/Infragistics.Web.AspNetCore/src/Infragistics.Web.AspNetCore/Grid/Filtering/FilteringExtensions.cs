@@ -1941,7 +1941,7 @@ namespace Infragistics.Web.Mvc
         static int GetNumericTypeKind(Type type)
         {
             type = GetNonNullableType(type);
-            if (type .GetTypeInfo().IsEnum) return 0;                    
+            if (type.GetTypeInfo().IsEnum) return 0;
             switch (type.GetType().Name)
             {
                 case "System.Char":
@@ -2002,7 +2002,7 @@ namespace Infragistics.Web.Mvc
             foreach (Type t in SelfAndBaseTypes(type))
             {
                 //Todo
-                IEnumerable<MemberInfo> members = t.GetTypeInfo().DeclaredMembers.Where(x=>x.Name== memberName);
+                IEnumerable<MemberInfo> members = t.GetTypeInfo().DeclaredMembers.Where(x => x.Name == memberName);
                 //MemberInfo[] members = t.FindMembers(MemberTypes.Property | MemberTypes.Field,
                 //    flags, Type.FilterNameIgnoreCase, memberName);
                 if (members.Count() != 0) return members.FirstOrDefault();
@@ -2016,12 +2016,13 @@ namespace Infragistics.Web.Mvc
                 (staticAccess ? BindingFlags.Static : BindingFlags.Instance);
             foreach (Type t in SelfAndBaseTypes(type))
             {
-               
-               List<MemberInfo> results = new List<MemberInfo>() ;
+
+                List<MemberInfo> results = new List<MemberInfo>();
                 MemberInfo[] members = t.GetMembers(flags);
                 foreach (var m in members)
                 {
-                    if (m.Name.ToLower() == methodName.ToLower()) {                       
+                    if (m.Name.ToLower() == methodName.ToLower())
+                    {
                         results.Add(m);
                     }
 
@@ -2146,7 +2147,7 @@ namespace Infragistics.Web.Mvc
                     if (literals.TryGetValue(ce, out text))
                     {
                         Type target = GetNonNullableType(type);
-                      
+
                         Object value = null;
                         //switch (Type.GetSystem(ce.Type))
                         switch (ce.Type.Name)
@@ -2179,9 +2180,9 @@ namespace Infragistics.Web.Mvc
 
         static object ParseNumber(string text, Type type)
         {
-            
+
             //switch (Type.GetSystem(GetNonNullableType(type)))
-            switch(GetNonNullableType(type).Name)
+            switch (GetNonNullableType(type).Name)
             {
                 case "System.SByte":
                     sbyte sb;
@@ -2751,11 +2752,10 @@ namespace Infragistics.Web.Mvc
             return d;
         }
     }
-}
 #endif
 
 
-#if NETCOREAPP2_0 || NETCOREAPP3_0 || NET46
+#if !NETCOREAPP1_0 && !NETCOREAPP1_1
     internal class ExpressionParser
     {
         struct Token
@@ -4346,5 +4346,6 @@ namespace Infragistics.Web.Mvc
             return d;
         }
     }
-}
 #endif
+
+}
