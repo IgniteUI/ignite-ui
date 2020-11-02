@@ -1,8 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Html;
 using Infragistics.Web.Mvc.Framework;
@@ -57,56 +54,78 @@ namespace Infragistics.Web.Mvc
             return this;
         }
 
-        /// <summary>
-        /// Sets <see cref="Infragistics.Web.Mvc.TileManagerModel.Width"/>
-        /// </summary>
-        /// <param name="width">The width of the container.</param>
-        /// <returns>self</returns>
-        public TileManagerWrapper Width(int? width)
-        {
-            this.Model.Width = width;
-            return this;
-        }
+		/// <summary>
+		/// Sets <see cref="Infragistics.Web.Mvc.TileManagerModel.Width"/>
+		/// </summary>
+		/// <param name="width">The width of the container.</param>
+		/// <returns>self</returns>
+		public TileManagerWrapper Width(int? width)
+		{
+			this.Model.Width = width;
+			return this;
+		}
 
-        /// <summary>
-        /// Sets <see cref="Infragistics.Web.Mvc.TileManagerModel.Height"/>
-        /// </summary>
-        /// <param name="height">The height of the container.</param>
-        /// <returns>self</returns>
-        public TileManagerWrapper Height(int? height)
-        {
-            this.Model.Height = height;
-            return this;
-        }
+		/// <summary>
+		/// Sets <see cref="Infragistics.Web.Mvc.TileManagerModel.Height"/>
+		/// </summary>
+		/// <param name="height">The height of the container.</param>
+		/// <returns>self</returns>
+		public TileManagerWrapper Height(int? height)
+		{
+			this.Model.Height = height;
+			return this;
+		}
 
-        /// <summary>
-        /// Sets <see cref="Infragistics.Web.Mvc.TileManagerModel.ColumnWidth"/>
-        /// </summary>
-        /// <param name="columnWidth">The width of each column.</param>
-        /// <returns>self</returns>
-        public TileManagerWrapper ColumnWidth(int? columnWidth)
-        {
-            this.Model.ColumnWidth = columnWidth;
-            return this;
-        }
+		/// <summary>
+		/// Sets <see cref="Infragistics.Web.Mvc.TileManagerModel.ColumnWidth"/>
+		/// </summary>
+		/// <param name="columnWidth">The width of each column.</param>
+		/// <returns>self</returns>
+		public TileManagerWrapper ColumnWidth(int? columnWidth)
+		{
+			this.Model.ColumnWidth = columnWidth;
+			return this;
+		}
 
-        /// <summary>
-        /// Sets <see cref="Infragistics.Web.Mvc.TileManagerModel.ColumnHeight"/>
-        /// </summary>
-        /// <param name="columnHeight">The height of each column.</param>
-        /// <returns>self</returns>
-        public TileManagerWrapper ColumnHeight(int? columnHeight)
-        {
-            this.Model.ColumnHeight = columnHeight;
-            return this;
-        }
+		/// <summary>
+		/// Sets <see cref="Infragistics.Web.Mvc.TileManagerModel.ColumnHeight"/>
+		/// </summary>
+		/// <param name="columnHeight">The height of each column.</param>
+		/// <returns>self</returns>
+		public TileManagerWrapper ColumnHeight(int? columnHeight)
+		{
+			this.Model.ColumnHeight = columnHeight;
+			return this;
+		}
 
-        /// <summary>
-        /// Sets <see cref="Infragistics.Web.Mvc.TileManagerModel.Cols"/>
-        /// </summary>
-        /// <param name="cols">The number of columns.</param>
-        /// <returns>self</returns>
-        public TileManagerWrapper Cols(int? cols)
+		/// <summary>
+		/// See the <see cref="Infragistics.Web.Mvc.TileManagerModel.ColumnWidth"/>
+		/// </summary>
+		/// <param name="columnsWidth">A list of strings representing the columns widths.</param>
+		/// <returns>self</returns>
+		public TileManagerWrapper ColumnWidth(List<string> columnsWidth)
+		{
+			this.Model.AddOption("columnWidth", columnsWidth);
+			return this;
+		}
+
+		/// <summary>
+		/// See the <see cref="Infragistics.Web.Mvc.TileManagerModel.ColumnHeight"/>
+		/// </summary>
+		/// <param name="columnsHeight">A list of strings representing the columns heights.</param>
+		/// <returns>self</returns>
+		public TileManagerWrapper ColumnHeight(List<string> columnsHeight)
+		{
+			this.Model.AddOption("columnHeight", columnsHeight);
+			return this;
+		}
+
+		/// <summary>
+		/// Sets <see cref="Infragistics.Web.Mvc.TileManagerModel.Cols"/>
+		/// </summary>
+		/// <param name="cols">The number of columns.</param>
+		/// <returns>self</returns>
+		public TileManagerWrapper Cols(int? cols)
         {
             this.Model.Cols = cols;
             return this;

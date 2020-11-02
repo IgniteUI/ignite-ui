@@ -276,28 +276,6 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
-        /// <see cref="ComboModel.NoMatchFoundText"/>
-        /// </summary>
-        /// <param name="text"></param>
-        /// <returns></returns>
-        public ComboWrapper NoMatchFoundText(string text)
-        {
-            this.Model.NoMatchFoundText = text;
-            return this;
-        }
-
-        /// <summary>
-        /// <see cref="ComboModel.PlaceHolder"/>
-        /// </summary>
-        /// <param name="name"></param>
-        /// <returns></returns>
-        public ComboWrapper PlaceHolder(string name)
-        {
-            this.Model.PlaceHolder = name;
-            return this;
-        }
-
-        /// <summary>
         /// <see cref="ComboModel.Format"/>
         /// </summary>
         /// <param name="format"></param>
@@ -331,24 +309,27 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
-        /// <see cref="ComboModel.DropDownButtonTitle"/>
+        /// <see cref="ComboModel.Locale"/>
         /// </summary>
-        /// <param name="dropDownButtonTitle"></param>
+        /// <param name="wrapperAction"></param>
+        /// <example>
+        /// Example usage:
+        /// <code>
+        /// @(Html.Infragistics().Combo()
+        ///     .Locale(x => x.PlaceHolder("Insert Text")
+        ///                   .NoMatchFoundText("No Match")
+        ///                   .ClearButtonTitle("Clear")
+        ///                   .DropDownButtonTitle("Open")
+        ///     ).Render())
+        /// </code>
+        /// </example>
         /// <returns></returns>
-        public ComboWrapper DropDownButtonTitle(string dropDownButtonTitle)
+        public ComboWrapper Locale(Action<ComboLocaleOptionsWrapper> wrapperAction)
         {
-            this.Model.DropDownButtonTitle = dropDownButtonTitle;
-            return this;
-        }
+            ComboLocaleOptionsWrapper wrapper = new ComboLocaleOptionsWrapper();
+            wrapperAction(wrapper);
 
-        /// <summary>
-        /// <see cref="ComboModel.ClearButtonTitle"/>
-        /// </summary>
-        /// <param name="clearButtonTitle"></param>
-        /// <returns></returns>
-        public ComboWrapper ClearButtonTitle(string clearButtonTitle)
-        {
-            this.Model.ClearButtonTitle = clearButtonTitle;
+            this.Model.Locale = wrapper.Locale;
             return this;
         }
         #endregion

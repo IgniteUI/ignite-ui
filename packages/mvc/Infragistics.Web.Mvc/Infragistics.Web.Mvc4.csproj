@@ -629,6 +629,8 @@
     <Compile Include="Combo\ComboGroupingWrapper.cs" />
     <Compile Include="Combo\ComboInitialSelectedItemsSettingsBuilder.cs" />
     <Compile Include="Combo\ComboJsonResult.cs" />
+    <Compile Include="Combo\ComboLocaleOptions.cs" />
+    <Compile Include="Combo\ComboLocaleOptionsWrapper.cs" />
     <Compile Include="Combo\ComboLoadOnDemandSettings.cs" />
     <Compile Include="Combo\ComboLoadOnDemandSettingsWrapper.cs" />
     <Compile Include="Combo\ComboModel.cs" />

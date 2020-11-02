@@ -53,24 +53,26 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// Helper to configure a TextEditor.
         /// </summary>
-        /// <param name="id">ID of control.</param>
+        /// <param name="id">ID of control and name of field.</param>
         /// <returns>New instance of TextEditorWrapper</returns>
         public TextEditorWrapper TextEditor(string id)
         {
-            return this.TextEditor(id, null, null);
+            object value = Helper.ViewData.Eval(id);
+            return this.InternalTextEditor(Helper.GetFullName(id), id, value, null, null);
         }
 
         /// <summary>
         /// Helper to configure a TextEditor.
         /// </summary>
-        /// <param name="id">ID of control and name of field.</param>
+        /// <param name="id">ID of control.</param>
         /// <param name="name">Name of the filed input.</param>
         /// <returns>New instance of TextEditorWrapper</returns>
         public TextEditorWrapper TextEditor(string id, string name)
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            return this.InternalTextEditor(Helper.GetFullName(name), id, null, null, null);
+            object value = Helper.ViewData.Eval(name);
+            return this.InternalTextEditor(Helper.GetFullName(name), id, value, null, null);
         }
 
         /// <summary>
@@ -224,24 +226,26 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// Helper to configure a MaskEditor.
         /// </summary>
-        /// <param name="id">ID of control.</param>
+        /// <param name="id">ID of control and name of field.</param>
         /// <returns>New instance of MaskEditorWrapper</returns>
         public MaskEditorWrapper MaskEditor(string id)
         {
-            return this.MaskEditor(id, null, null);
+            object value = Helper.ViewData.Eval(id);
+            return this.InternalMaskEditor(Helper.GetFullName(id), id, value, null, null);
         }
 
         /// <summary>
         /// Helper to configure a MaskEditor.
         /// </summary>
-        /// <param name="id">ID of control and name of field.</param>
+        /// <param name="id">ID of control.</param>
         /// <param name="name">Name of the filed input.</param>
         /// <returns>New instance of MaskEditorWrapper</returns>
         public MaskEditorWrapper MaskEditor(string id, string name)
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            return this.InternalMaskEditor(Helper.GetFullName(name), id, null, null, null);
+            object value = Helper.ViewData.Eval(name);
+            return this.InternalMaskEditor(Helper.GetFullName(name), id, value, null, null);
         }
 
         /// <summary>
@@ -395,24 +399,26 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// Helper to configure a NumericEditor.
         /// </summary>
-        /// <param name="id">ID of control.</param>
+        /// <param name="id">ID of control and name of field.</param>
         /// <returns>New instance of NumericEditorWrapper</returns>
         public NumericEditorWrapper NumericEditor(string id)
         {
-            return this.NumericEditor(id, null, null);
+            object value = Helper.ViewData.Eval(id);
+            return this.InternalNumericEditor(Helper.GetFullName(id), id, value, null, null);
         }
 
         /// <summary>
         /// Helper to configure a NumericEditor.
         /// </summary>
-        /// <param name="id">ID of control and name of field.</param>
+        /// <param name="id">ID of control.</param>
         /// <param name="name">Name of the filed input.</param>
         /// <returns>New instance of NumericEditorWrapper</returns>
         public NumericEditorWrapper NumericEditor(string id, string name)
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            return this.InternalNumericEditor(Helper.GetFullName(name), id, null, null, null);
+            object value = Helper.ViewData.Eval(name);
+            return this.InternalNumericEditor(Helper.GetFullName(name), id, value, null, null);
         }
 
         /// <summary>
@@ -564,24 +570,26 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// Helper to configure a PercentEditor.
         /// </summary>
-        /// <param name="id">ID of control.</param>
+        /// <param name="id">ID of control and name of field.</param>
         /// <returns>New instance of PercentEditorWrapper</returns>
         public PercentEditorWrapper PercentEditor(string id)
         {
-            return this.PercentEditor(id, null, null);
+            object value = Helper.ViewData.Eval(id);
+            return this.InternalPercentEditor(Helper.GetFullName(id), id, value, null, null);
         }
 
         /// <summary>
         /// Helper to configure a PercentEditor.
         /// </summary>
-        /// <param name="id">ID of control and name of field.</param>
+        /// <param name="id">ID of control.</param>
         /// <param name="name">Name of the filed input.</param>
         /// <returns>New instance of PercentEditorWrapper</returns>
         public PercentEditorWrapper PercentEditor(string id, string name)
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            return this.InternalPercentEditor(Helper.GetFullName(name), id, null, null, null);
+            object value = Helper.ViewData.Eval(name);
+            return this.InternalPercentEditor(Helper.GetFullName(name), id, value, null, null);
         }
 
         /// <summary>
@@ -731,24 +739,26 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// Helper to configure a CurrencyEditor.
         /// </summary>
-        /// <param name="id">ID of control.</param>
+        /// <param name="id">ID of control and name of field.</param>
         /// <returns>New instance of CurrencyEditorWrapper</returns>
         public CurrencyEditorWrapper CurrencyEditor(string id)
         {
-            return this.CurrencyEditor(id, null, null);
+            object value = Helper.ViewData.Eval(id);
+            return this.InternalCurrencyEditor(Helper.GetFullName(id), id, value, null, null);
         }
 
         /// <summary>
         /// Helper to configure a CurrencyEditor.
         /// </summary>
-        /// <param name="id">ID of control and name of field.</param>
+        /// <param name="id">ID of control.</param>
         /// <param name="name">Name of the filed input.</param>
         /// <returns>New instance of CurrencyEditorWrapper</returns>
         public CurrencyEditorWrapper CurrencyEditor(string id, string name)
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            return this.InternalCurrencyEditor(Helper.GetFullName(name), id, null, null, null);
+            object value = Helper.ViewData.Eval(name);
+            return this.InternalCurrencyEditor(Helper.GetFullName(name), id, value, null, null);
         }
 
         /// <summary>
@@ -898,24 +908,26 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// Helper to configure a Date Editor.
         /// </summary>
-        /// <param name="id">ID of control.</param>
+        /// <param name="id">ID of control and name of field.</param>
         /// <returns>New instance of DateEditorWrapper</returns>
         public DateEditorWrapper DateEditor(string id)
         {
-            return this.DateEditor(id, null, null);
+            object value = Helper.ViewData.Eval(id);
+            return this.InternalDateEditor(Helper.GetFullName(id), id, value, null, null);
         }
 
         /// <summary>
         /// Helper to configure a Date Editor.
         /// </summary>
-        /// <param name="id">ID of control and name of field.</param>
+        /// <param name="id">ID of control.</param>
         /// <param name="name">Name of the filed input.</param>
         /// <returns>New instance of DateEditorWrapper</returns>
         public DateEditorWrapper DateEditor(string id, string name)
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            return this.InternalDateEditor(Helper.GetFullName(name), id, null, null, null);
+            object value = Helper.ViewData.Eval(name);
+            return this.InternalDateEditor(Helper.GetFullName(name), id, value, null, null);
         }
 
         /// <summary>
@@ -1059,7 +1071,7 @@ namespace Infragistics.Web.Mvc
 
         #region DatePicker
         /// <summary>
-        /// Helper to configure a Date Editor.
+        /// Helper to configure a Date Picker.
         /// </summary>
         /// <returns>New instance of DatePickerWrapper</returns>
         public DatePickerWrapper DatePicker()
@@ -1067,30 +1079,32 @@ namespace Infragistics.Web.Mvc
             return new DatePickerWrapper(this.Helper);
         }
         /// <summary>
-        /// Helper to configure a Date Editor.
+        /// Helper to configure a Date Picker.
         /// </summary>
-        /// <param name="id">ID of control.</param>
+        /// <param name="id">ID of control and name of field.</param>
         /// <returns>New instance of DatePickerWrapper</returns>
         public DatePickerWrapper DatePicker(string id)
         {
-            return this.DatePicker(id, null, null);
+            object value = Helper.ViewData.Eval(id);
+            return this.InternalDatePicker(Helper.GetFullName(id), id, value, null, null);
         }
 
         /// <summary>
-        /// Helper to configure a Date Editor.
+        /// Helper to configure a Date Picker.
         /// </summary>
-        /// <param name="id">ID of control and name of field.</param>
+        /// <param name="id">ID of control.</param>
         /// <param name="name">Name of the filed input.</param>
         /// <returns>New instance of DatePickerWrapper</returns>
         public DatePickerWrapper DatePicker(string id, string name)
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            return this.InternalDatePicker(Helper.GetFullName(name), id, null, null, null);
+            object value = Helper.ViewData.Eval(name);
+            return this.InternalDatePicker(Helper.GetFullName(name), id, value, null, null);
         }
 
         /// <summary>
-        /// Helper to configure a Date Editor.
+        /// Helper to configure a Date Picker.
         /// </summary>
         /// <param name="id">ID of control and name of field.</param>
         /// <param name="name">Name of the filed input.</param>
@@ -1104,7 +1118,7 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
-        /// Helper to configure a Date Editor.
+        /// Helper to configure a Date Picker.
         /// </summary>
         /// <param name="id">ID of control and name of field.</param>
         /// <param name="name">Name of the filed input.</param>
@@ -1119,7 +1133,7 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
-        /// Helper to configure a Date Editor.
+        /// Helper to configure a Date Picker.
         /// </summary>
         /// <param name="id">ID of control and name of field.</param>
         /// <param name="name">Name of the filed input.</param>
@@ -1240,11 +1254,16 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// Helper to configure a CheckBoxEditor with ID.
         /// </summary>
-        /// <param name="id">ID of control.</param>
+        /// <param name="id">ID of control and name of field.</param>
         /// <returns>New instance of CheckBoxEditorWrapper</returns>
         public CheckBoxEditorWrapper CheckBoxEditor(string id)
         {
-            return this.InternalCheckBoxEditor(id, null, null, null, null);
+            object value = Helper.ViewData.Eval(id);
+            if (!(value is bool))
+            {
+                value = null;
+            }
+            return this.InternalCheckBoxEditor(id, Helper.GetFullName(id), (bool?)value, null, null);
         }
 
         /// <summary>
@@ -1458,24 +1477,26 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// Helper to configure a TimePicker.
         /// </summary>
-        /// <param name="id">ID of control.</param>
+        /// <param name="id">ID of control and name of field.</param>
         /// <returns>New instance of TimePickerWrapper</returns>
         public TimePickerWrapper TimePicker(string id)
         {
-            return this.TimePicker(id, null, null);
+            object value = Helper.ViewData.Eval(id);
+            return this.InternalTimePicker(Helper.GetFullName(id), id, value, null, null);
         }
 
         /// <summary>
         /// Helper to configure a TimePicker.
         /// </summary>
-        /// <param name="id">ID of control and name of field.</param>
+        /// <param name="id">ID of control.</param>
         /// <param name="name">Name of the filed input.</param>
         /// <returns>New instance of TimePickerWrapper</returns>
         public TimePickerWrapper TimePicker(string id, string name)
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentNullException("id");
-            return this.InternalTimePicker(Helper.GetFullName(name), id, null, null, null);
+            object value = Helper.ViewData.Eval(name);
+            return this.InternalTimePicker(Helper.GetFullName(name), id, value, null, null);
         }
 
         /// <summary>

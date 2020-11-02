@@ -67,7 +67,19 @@ namespace Infragistics.Web.Mvc
             }
             set
             {
-                this.SetValue<object>("value", value is string ? this.FilterEscapeInValue((string)value, true) : value);
+                if (value is string)
+                {
+                    value = this.FilterEscapeInValue((string)value, true);
+                   if (value.ToString().Contains("script>"))
+                    {
+                        // https://html.spec.whatwg.org/multipage/scripting.html#restrictions-for-contents-of-script-elements
+                        value = value.ToString().Replace("</script", "<\\/script")
+                            .Replace("<!--", "<\\!--")
+                            .Replace("<script", "<\\script");
+                    }
+                }
+
+                this.SetValue<object>("value", value);
             }
         }
 

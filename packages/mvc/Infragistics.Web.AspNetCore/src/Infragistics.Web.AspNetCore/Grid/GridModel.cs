@@ -24,6 +24,7 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 
 using Constants = Infragistics.Web.Mvc.TagHelpers.Grids.Grid.Constants.GridTagHelper;
 using Infragistics.Web.Mvc.Framework;
+using System.Threading.Tasks;
 #if NETCOREAPP2_0 || NETCOREAPP1_0 || NETCOREAPP1_1 || NET46
 using Microsoft.AspNetCore.Http.Internal;
 #endif
@@ -2402,7 +2403,7 @@ namespace Infragistics.Web.Mvc
 		/// <summary>
 		/// internal data bind logic, which does everything but renders the response 
 		/// </summary>
-		internal void DataBindInternal()
+		internal async Task DataBindInternal()
 		{
 			if (this.DataSource == null)
 			{
@@ -2422,7 +2423,7 @@ namespace Infragistics.Web.Mvc
             // 0. Apply Paging, Sorting and Filtering (the grid doesn't do that actually, the logic is delegated to the feature)
             // IQueryCollection queryString = HttpContext.Current.Request.QueryString;
             HttpContext context = this.HtmlHelper != null ? this.HtmlHelper.ViewContext.HttpContext : this._context;
-            IQueryCollection queryString = DataUtils.GetQueryString(context);
+            IQueryCollection queryString = await DataUtils.GetQueryString(context);
 
             this.GetDataColumns();
 
