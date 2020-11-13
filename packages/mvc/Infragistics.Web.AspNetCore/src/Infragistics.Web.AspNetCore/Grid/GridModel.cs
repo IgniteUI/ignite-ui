@@ -25,12 +25,12 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 using Constants = Infragistics.Web.Mvc.TagHelpers.Grids.Grid.Constants.GridTagHelper;
 using Infragistics.Web.Mvc.Framework;
 using System.Threading.Tasks;
-
-#if !NETCOREAPP3_0
+#if NETCOREAPP2_0 || NETCOREAPP1_0 || NETCOREAPP1_1 || NET46
 using Microsoft.AspNetCore.Http.Internal;
 #endif
 
-#if NETCOREAPP2_0 || NET46
+
+#if NETCOREAPP2_0 || NET46 || NETCOREAPP5_0
 using System.Data;
 #endif
 #endregion //usings

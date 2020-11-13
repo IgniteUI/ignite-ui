@@ -9,7 +9,7 @@ using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 
-#if !NETCOREAPP3_0
+#if NETCOREAPP2_0 || NETCOREAPP1_0 || NETCOREAPP1_1 || NET46
 using Microsoft.AspNetCore.Http.Internal;
 #endif
 
