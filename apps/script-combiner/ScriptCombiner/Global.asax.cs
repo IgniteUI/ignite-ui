@@ -24,6 +24,12 @@ namespace Infragistics.ScriptCombiner
 		{
 			routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
+            routes.MapRoute(
+                name: "LogoutFrontChannel",
+                url: "signout-oidc",
+                defaults: new { controller = "ScriptCombiner", action = "LogoutFrontChannel", sid = UrlParameter.Optional }
+            );
+
             // set up to handle requests for licensed versions
             // /api/licensedversions/getforuser/test/pass
             routes.MapHttpRoute(
