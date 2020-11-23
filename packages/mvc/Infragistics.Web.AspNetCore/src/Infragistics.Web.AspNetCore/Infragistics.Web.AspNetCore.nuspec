@@ -31,6 +31,10 @@
         <dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="3.0.0" exclude="Build,Analyzers" />
         <dependency id="IgniteUI$lang$" version="18.1.88" />
       </group>
+      <group targetFramework=".NETCoreApp5.0">
+        <dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="5.0.0" exclude="Build,Analyzers" />
+        <dependency id="IgniteUI$lang$" version="18.1.88" />
+      </group>
     </dependencies>
   </metadata>
   <files>
@@ -44,6 +48,8 @@
     <file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\netcoreapp2.0\ja" />
     <file src="bin\release\netcoreapp3.0\**\Infragistics.Web.AspNetCore.*" target="lib\netcoreapp3.0"  exclude="**\*.pdb;**\*.json"/>
     <file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\netcoreapp3.0\ja" />
+    <file src="bin\release\netcoreapp5.0\**\Infragistics.Web.AspNetCore.*" target="lib\netcoreapp5.0"  exclude="**\*.pdb;**\*.json"/>
+    <file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\netcoreapp5.0\ja" />
 
   </files>
 </package>
