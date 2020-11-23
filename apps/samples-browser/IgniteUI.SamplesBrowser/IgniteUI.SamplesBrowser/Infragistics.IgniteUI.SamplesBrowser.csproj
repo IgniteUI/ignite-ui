@@ -77,6 +77,7 @@
     </Reference>
     <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=5.20.2.28, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc5.20.2.28\lib\net45\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
     </Reference>
     <Reference Include="Infragistics.Web.Documents.Core, Version=20.2.20202.28, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
       <HintPath>..\packages\Infragistics.Web.Documents.Core.20.2.28\lib\net40\Infragistics.Web.Documents.Core.dll</HintPath>
