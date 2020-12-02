@@ -66,7 +66,7 @@
                 $(this).text("$$(Getting_Data_Error)");
             });
             //  Get all the Categories and their related Products from the Northwind database
-               $.getJSON("http://igniteui.com/apicategories?callback=?", function (data) {
+               $.getJSON("https://www.igniteui.com/api/categories?callback=?", function (data) {
                 viewModel = new ViewModel(ko.mapping.fromJS(data.d.results));
 
                 viewModel.Category.subscribe(function (item) {
