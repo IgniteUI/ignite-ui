@@ -3782,7 +3782,8 @@
 				serializeTransactionLog: this.options.serializeTransactionLog,
 				updateUrl: this.options.updateUrl,
 				restSettings: this.options.restSettings,
-				initialDataBindDepth: this.options.initialDataBindDepth
+				initialDataBindDepth: this.options.initialDataBindDepth,
+				requestType: this.options.requestType
 			};
 			if (this.options.dataSourceType !== null) {
 				opts.type = this.options.dataSourceType;
