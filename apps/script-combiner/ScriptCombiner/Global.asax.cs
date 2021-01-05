@@ -75,8 +75,8 @@ namespace Infragistics.ScriptCombiner
 			RegisterRoutes(RouteTable.Routes);
 		}
 
-        //// Sep 21, 2020 - The nginx environment doesn't require this
-        //// Force all requests to download app to HTTPS
+        // Sep 21, 2020 - The nginx environment doesn't require this
+        // Force all requests to download app to HTTPS
         //void Application_BeginRequest(object sender, EventArgs e)
         //{
         //    string hostName = HttpContext.Current.Request.ServerVariables["SERVER_Name"].ToLower();
