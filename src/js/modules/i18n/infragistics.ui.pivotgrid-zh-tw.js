@@ -22,15 +22,15 @@
 	$.ig.locale['zh-tw'] = $.ig.locale['zh-tw'] || {};
 
     $.ig.locale['zh-tw'].PivotGrid = {
-		filtersHeader: "Drop Filter Fields Here",
-		measuresHeader: "Drop Data Items Here",
-		rowsHeader: "Drop Row Fields Here",
-		columnsHeader: "Drop Column Fields Here",
-		disabledFiltersHeader: "Filter Fields",
-		disabledMeasuresHeader: "Data Items",
-		disabledRowsHeader: "Row Fields",
-		disabledColumnsHeader: "Column Fields",
-		noSuchAxis: "No such axis"
+		filtersHeader: "將篩選器欄位拖放至此處",
+		measuresHeader: "將資料項目拖放至此處",
+		rowsHeader: "將行欄位拖放到此處",
+		columnsHeader: "將列欄位拖至此處",
+		disabledFiltersHeader: "篩選條件欄位",
+		disabledMeasuresHeader: "資料項目",
+		disabledRowsHeader: "行欄位",
+		disabledColumnsHeader: "列欄位",
+		noSuchAxis: "無此軸"
      }
  
     $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale['zh-tw'].PivotGrid;

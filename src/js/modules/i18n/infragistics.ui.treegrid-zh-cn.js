@@ -46,29 +46,29 @@
 
 	$.ig.TreeGrid = $.ig.TreeGrid || {};
 	$.ig.locale['zh-cn'].TreeGrid = $.extend({}, $.ig.locale['zh-cn'].Grid, {
-		fixedVirtualizationNotSupported: "Row Virtualization requires a different virtualizationMode setting. The virtualizationMode should be set to 'continuous'."
+		fixedVirtualizationNotSupported: "行虚拟化要求使用不同的 virtualizationMode 设置。虚拟化模式应设置为 'continuous'。"
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
 	$.ig.locale['zh-cn'].TreeGridPaging =$.extend({}, $.ig.locale['zh-cn'].GridPaging, {
-		contextRowLoadingText: "Loading...",
-		contextRowRootText: "Root",
-		columnFixingWithContextRowNotSupported: "Column Fixing requires a different contextRowMode setting. contextRowMode should be set to 'none' in order to enable column fixing."
+		contextRowLoadingText: "正在调用...",
+		contextRowRootText: "根",
+		columnFixingWithContextRowNotSupported: "列固定需要不同的 contextRowMode 设置。 contextRowMode 应该设置为 'none' 以启用列固定。"
 	});
 
 	$.ig.TreeGridFiltering = $.ig.TreeGridFiltering || {};
 	$.ig.locale['zh-cn'].TreeGridFiltering = $.extend({}, $.ig.locale['zh-cn'].GridFiltering, {
-		filterSummaryInPagerTemplate: "${currentPageMatches} of ${totalMatches} matching records"
+		filterSummaryInPagerTemplate: "${totalMatches} 个匹配记录中的 ${currentPageMatches} 个"
 	});
 
 	$.ig.TreeGridRowSelectors = $.ig.TreeGridRowSelectors || {};
 	$.ig.locale['zh-cn'].TreeGridRowSelectors = $.extend({}, $.ig.locale['zh-cn'].GridRowSelectors, {
-		multipleSelectionWithTriStateCheckboxesNotSupported: "Multiple selection requires a different checkBoxMode setting. checkBoxMode should be set to biState in order to enable multiple selection."
+		multipleSelectionWithTriStateCheckboxesNotSupported: "多项选择需要不同的 checkBoxMode 设置。 checkBoxMode 应该设置为 biState 以启用多重选择。"
 	});
 
 	$.ig.TreeGridUpdating = $.ig.TreeGridUpdating || {};
 	$.ig.locale['zh-cn'].TreeGridUpdating = $.extend({}, $.ig.locale['zh-cn'].GridUpdating, {
-		addChildButtonLabel: "Add a child row"
+		addChildButtonLabel: "添加子行"
 	});
 
 	$.ig.TreeGrid.locale = $.ig.TreeGrid.locale || $.ig.locale['zh-cn'].TreeGrid;

@@ -22,15 +22,15 @@
 	$.ig.locale.it = $.ig.locale.it || {};
 
     $.ig.locale.it.PivotGrid = {
-		filtersHeader: "Drop Filter Fields Here",
-		measuresHeader: "Drop Data Items Here",
-		rowsHeader: "Drop Row Fields Here",
-		columnsHeader: "Drop Column Fields Here",
-		disabledFiltersHeader: "Filter Fields",
-		disabledMeasuresHeader: "Data Items",
-		disabledRowsHeader: "Row Fields",
-		disabledColumnsHeader: "Column Fields",
-		noSuchAxis: "No such axis"
+		filtersHeader: "Trascinare qui i campi filtro",
+		measuresHeader: "Rilascia elementi dati qui",
+		rowsHeader: "Trascinare qui i campi delle righe",
+		columnsHeader: "Trascinare qui i campi delle colonne",
+		disabledFiltersHeader: "Campi filtro",
+		disabledMeasuresHeader: "Elementi dati",
+		disabledRowsHeader: "Campi riga",
+		disabledColumnsHeader: "Campi colonna",
+		noSuchAxis: "Nessun asse di questo tipo"
      }
  
     $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.it.PivotGrid;

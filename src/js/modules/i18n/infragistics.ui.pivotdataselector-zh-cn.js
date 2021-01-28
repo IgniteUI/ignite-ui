@@ -22,18 +22,18 @@
 	$.ig.locale['zh-cn'] = $.ig.locale['zh-cn'] || {};
 
     $.ig.locale['zh-cn'].PivotDataSelector = {
-                invalidBaseElement: " is not supported as base element. Use DIV instead.",
-                catalog: "Catalog",
-                cube: "Cube",
-                measureGroup: "Measure Group",
-                measureGroupAll: "(All)",
-                rows: "Rows",
-                columns: "Columns",
-                measuren: "Measuren",
-                filters: "Filters",
-                deferUpdate: "Defer Update",
-                updateLayout: "Update Layout",
-                selectAll: "Select All"
+                invalidBaseElement: " 不支持作为基础元素。请改用 DIV。",
+                catalog: "目录",
+                cube: "多维数据集",
+                measureGroup: "度量值组",
+                measureGroupAll: "(全部)",
+                rows: "行",
+                columns: "列",
+                measuren: "度量",
+                filters: "筛选器",
+                deferUpdate: "推迟更新",
+                updateLayout: "更新布局",
+                selectAll: "全部选择"
      }
  
     $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale['zh-cn'].PivotDataSelector;

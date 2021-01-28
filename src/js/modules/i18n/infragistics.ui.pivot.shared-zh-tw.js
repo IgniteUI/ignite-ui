@@ -22,14 +22,14 @@
 	
 	$.ig.PivotShared = $.ig.PivotShared || {}
 	$.ig.locale['zh-tw'].PivotShared = {
-            invalidDataSource: "The passed data source either null or not supported.",
-            measureList: "Measures",
-            ok: "OK",
-            cancel: "Cancel",
-            addToMeasures: "Add to Measures",
-            addToFilters: "Add to Filters",
-            addToColumns: "Add to Columns",
-            addToRows: "Add to Rows"
+            invalidDataSource: "傳遞的資料來源為 null 或不支援。",
+            measureList: "量值",
+            ok: "確定",
+            cancel: "取消",
+            addToMeasures: "新增至量度",
+            addToFilters: "新增至篩選條件",
+            addToColumns: "新增至列",
+            addToRows: "新增至行"
     };
 
     $.ig.PivotShared.locale = $.ig.PivotShared.locale || $.ig.locale['zh-tw'].PivotShared;
