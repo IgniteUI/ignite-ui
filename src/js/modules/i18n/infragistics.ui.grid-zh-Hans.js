@@ -18,10 +18,10 @@
 (function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-cn'] = $.ig.locale['zh-cn'] || {};
+	$.ig.locale['zh-Hans'] = $.ig.locale['zh-Hans'] || {};
 
 	$.ig.Grid = $.ig.Grid || {};
-	$.ig.locale['zh-cn'].Grid = {
+	$.ig.locale['zh-Hans'].Grid = {
 			noSuchWidget: "无法识别 {featureName}。确认存在这样的功能并且拼写正确。",
 			autoGenerateColumnsNoRecords: "已启用 autoGenerateColumns，但数据源中无记录。加载带有记录的数据源，以便确定列。",
 			optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
@@ -57,20 +57,20 @@
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
-	$.ig.locale['zh-cn'].HierarchicalGrid = {
+	$.ig.locale['zh-Hans'].HierarchicalGrid = {
 		noPrimaryKey: "igHierarchicalGrid 需要定义主键。应提供主键。",
 		expandTooltip: "展开行",
 		collapseTooltip: "折叠行"
 	};
 
 	$.ig.GridFeatureChooser = $.ig.GridFeatureChooser || {};
-	$.ig.locale['zh-cn'].GridFeatureChooser = {
+	$.ig.locale['zh-Hans'].GridFeatureChooser = {
 		featureChooserTooltip: "功能选择器"
 	};
 
 	$.ig.GridFiltering = $.ig.GridFiltering || {};
 
-	$.ig.locale['zh-cn'].GridFiltering = {
+	$.ig.locale['zh-Hans'].GridFiltering = {
 		    optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
 			startsWithNullText: "开始条件...",
 			endsWithNullText: "结束条件...",
@@ -160,7 +160,7 @@
 
 	$.ig.GridGroupBy = $.ig.GridGroupBy || {};
 
-	$.ig.locale['zh-cn'].GridGroupBy = {
+	$.ig.locale['zh-Hans'].GridGroupBy = {
 			optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
 			emptyGroupByAreaContent: "将列拖到此处或 {0} 以分组",
 			emptyGroupByAreaContentSelectColumns: "选择列",
@@ -186,7 +186,7 @@
 
 	$.ig.GridHiding = $.ig.GridHiding || {};
 
-	$.ig.locale['zh-cn'].GridHiding = {
+	$.ig.locale['zh-Hans'].GridHiding = {
 			optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
 			columnChooserDisplayText: "列选择器",
 			hiddenColumnIndicatorTooltipText: "隐藏列",
@@ -206,7 +206,7 @@
 
 	$.ig.GridResizing = $.ig.GridResizing || {};
 
-	$.ig.locale['zh-cn'].GridResizing = {
+	$.ig.locale['zh-Hans'].GridResizing = {
 			optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
 			noSuchVisibleColumn: "指定的键没有可见的列。在尝试调整列大小之前，应在列上使用 showColumn() 方法。",
 			resizingAndFixedVirtualizationNotSupported: "调整列大小需要不同的虚拟化设置。使用 rowVirtualization 并将虚拟化模式设置为 'continuous'。"
@@ -214,7 +214,7 @@
 
 	$.ig.GridPaging = $.ig.GridPaging || {};
 
-	$.ig.locale['zh-cn'].GridPaging = {
+	$.ig.locale['zh-Hans'].GridPaging = {
 			optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
 			pageSizeDropDownLabel: "显示 ",
 			pageSizeDropDownTrailingLabel: "记录",
@@ -240,14 +240,14 @@
 
 	$.ig.GridSelection = $.ig.GridSelection || {};
 
-	$.ig.locale['zh-cn'].GridSelection = {
+	$.ig.locale['zh-Hans'].GridSelection = {
 			optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
 			persistenceImpossible: "持续选择需要不同的配置。应配置网格的主键选项。"
 	};
 
 	$.ig.GridRowSelectors = $.ig.GridRowSelectors || {};
 
-	$.ig.locale['zh-cn'].GridRowSelectors = {
+	$.ig.locale['zh-Hans'].GridRowSelectors = {
 			optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
 			selectionNotLoaded: "igGridSelection 尚未初始化。应该为网格启用选择。",
 			columnVirtualizationEnabled: "行选择器要求不同的虚拟化设置。使用 rowVirtualization 或将 virtualizationMode 设置为 'continuous'。",
@@ -260,7 +260,7 @@
 
 	$.ig.GridSorting = $.ig.GridSorting || {};
 
-	$.ig.locale['zh-cn'].GridSorting = {
+	$.ig.locale['zh-Hans'].GridSorting = {
 			optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
 			sortedColumnTooltip: '已 ${direction} 排序',
 			unsortedColumnTooltip: '排序列',
@@ -283,7 +283,7 @@
 
 	$.ig.GridSummaries = $.ig.GridSummaries || {};
 
-	$.ig.locale['zh-cn'].GridSummaries = {
+	$.ig.locale['zh-Hans'].GridSummaries = {
 			optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
 			featureChooserText: "隐藏摘要",
 			featureChooserTextHide: "显示摘要",
@@ -304,7 +304,7 @@
 
 	$.ig.GridUpdating = $.ig.GridUpdating || {};
 
-	$.ig.locale['zh-cn'].GridUpdating = {
+	$.ig.locale['zh-Hans'].GridUpdating = {
 			optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
 			doneLabel: '完成',
 			doneTooltip: '停止编辑和更新',
@@ -343,14 +343,14 @@
 
 	$.ig.CellMerging = $.ig.CellMerging || {};
 
-	$.ig.locale['zh-cn'].CellMerging = {
+	$.ig.locale['zh-Hans'].CellMerging = {
 		optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
 		mergeStrategyNotAFunction: "指定的 mergeStrategy 无法识别为有效的预定义值，或未找到具有该名称的函数。"
 	};
 
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
 	
-	$.ig.locale['zh-cn'].ColumnMoving = {
+	$.ig.locale['zh-Hans'].ColumnMoving = {
 			optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
 			movingDialogButtonApplyText: '应用',
 			movingDialogButtonCancelText: '取消',
@@ -372,7 +372,7 @@
 
 	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
 	
-	$.ig.locale['zh-cn'].ColumnFixing = {
+	$.ig.locale['zh-Hans'].ColumnFixing = {
 			optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
 			headerFixButtonText: '固定此列',
 			headerUnfixButtonText: '取消固定此列',
@@ -406,7 +406,7 @@
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
-	$.ig.locale['zh-cn'].GridAppendRowsOnDemand = {
+	$.ig.locale['zh-Hans'].GridAppendRowsOnDemand = {
 			optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
 			loadMoreDataButtonText: '加载更多数据',
 			appendRowsOnDemandRequiresHeight: 'AppendRowsOnDemand 需要不同的配置。应设置网格高度。',
@@ -418,14 +418,14 @@
 
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
 
-	$.ig.locale['zh-cn'].igGridResponsive = {
+	$.ig.locale['zh-Hans'].igGridResponsive = {
 			optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
 			fixedVirualizationNotSupported: '响应功能需要不同的虚拟化设置。虚拟化模式应设置为 "continuous"。'
 	};
 
 	$.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
-	$.ig.locale['zh-cn'].igGridMultiColumnHeaders = {
+	$.ig.locale['zh-Hans'].igGridMultiColumnHeaders = {
 			optionChangeNotSupported: "初始化后无法编辑 {optionName}。其值应在初始化期间设置。",
 			multiColumnHeadersNotSupportedWithColumnVirtualization: '多列标题要求不同的配置。应该禁用 columnVirtualization。',
 			cannotExpandMultiColumnHeader: "多列标题超出了允许的最大固定区域宽度，因此无法扩展",
@@ -435,23 +435,23 @@
 	};
 	
 	
-	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale['zh-cn'].Grid;
-	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale['zh-cn'].GridFiltering;
-	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale['zh-cn'].GridGroupBy;
-	$.ig.GridHiding.locale = $.ig.GridHiding.locale || $.ig.locale['zh-cn'].GridHiding;
-	$.ig.GridResizing.locale = $.ig.GridResizing.locale || $.ig.locale['zh-cn'].GridResizing;
-	$.ig.GridPaging.locale = $.ig.GridPaging.locale || $.ig.locale['zh-cn'].GridPaging;
-	$.ig.GridSelection.locale = $.ig.GridSelection.locale || $.ig.locale['zh-cn'].GridSelection;
-	$.ig.GridRowSelectors.locale = $.ig.GridRowSelectors.locale || $.ig.locale['zh-cn'].GridRowSelectors;
-	$.ig.GridSorting.locale = $.ig.GridSorting.locale || $.ig.locale['zh-cn'].GridSorting;
-	$.ig.GridSummaries.locale = $.ig.GridSummaries.locale || $.ig.locale['zh-cn'].GridSummaries;
-	$.ig.GridUpdating.locale = $.ig.GridUpdating.locale || $.ig.locale['zh-cn'].GridUpdating;
-	$.ig.CellMerging.locale = $.ig.CellMerging.locale || $.ig.locale['zh-cn'].CellMerging;
-	$.ig.ColumnMoving.locale = $.ig.ColumnMoving.locale || $.ig.locale['zh-cn'].ColumnMoving;
-	$.ig.ColumnFixing.locale = $.ig.ColumnFixing.locale || $.ig.locale['zh-cn'].ColumnFixing;
-	$.ig.GridAppendRowsOnDemand.locale = $.ig.GridAppendRowsOnDemand.locale || $.ig.locale['zh-cn'].GridAppendRowsOnDemand;
-	$.ig.igGridResponsive.locale = $.ig.igGridResponsive.locale || $.ig.locale['zh-cn'].igGridResponsive;
-	$.ig.igGridMultiColumnHeaders.locale = $.ig.igGridMultiColumnHeaders.locale || $.ig.locale['zh-cn'].igGridMultiColumnHeaders;
-	$.ig.HierarchicalGrid.locale = $.ig.HierarchicalGrid.locale || $.ig.locale['zh-cn'].HierarchicalGrid;
-	return $.ig.locale['zh-cn'];
+	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale['zh-Hans'].Grid;
+	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale['zh-Hans'].GridFiltering;
+	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale['zh-Hans'].GridGroupBy;
+	$.ig.GridHiding.locale = $.ig.GridHiding.locale || $.ig.locale['zh-Hans'].GridHiding;
+	$.ig.GridResizing.locale = $.ig.GridResizing.locale || $.ig.locale['zh-Hans'].GridResizing;
+	$.ig.GridPaging.locale = $.ig.GridPaging.locale || $.ig.locale['zh-Hans'].GridPaging;
+	$.ig.GridSelection.locale = $.ig.GridSelection.locale || $.ig.locale['zh-Hans'].GridSelection;
+	$.ig.GridRowSelectors.locale = $.ig.GridRowSelectors.locale || $.ig.locale['zh-Hans'].GridRowSelectors;
+	$.ig.GridSorting.locale = $.ig.GridSorting.locale || $.ig.locale['zh-Hans'].GridSorting;
+	$.ig.GridSummaries.locale = $.ig.GridSummaries.locale || $.ig.locale['zh-Hans'].GridSummaries;
+	$.ig.GridUpdating.locale = $.ig.GridUpdating.locale || $.ig.locale['zh-Hans'].GridUpdating;
+	$.ig.CellMerging.locale = $.ig.CellMerging.locale || $.ig.locale['zh-Hans'].CellMerging;
+	$.ig.ColumnMoving.locale = $.ig.ColumnMoving.locale || $.ig.locale['zh-Hans'].ColumnMoving;
+	$.ig.ColumnFixing.locale = $.ig.ColumnFixing.locale || $.ig.locale['zh-Hans'].ColumnFixing;
+	$.ig.GridAppendRowsOnDemand.locale = $.ig.GridAppendRowsOnDemand.locale || $.ig.locale['zh-Hans'].GridAppendRowsOnDemand;
+	$.ig.igGridResponsive.locale = $.ig.igGridResponsive.locale || $.ig.locale['zh-Hans'].igGridResponsive;
+	$.ig.igGridMultiColumnHeaders.locale = $.ig.igGridMultiColumnHeaders.locale || $.ig.locale['zh-Hans'].igGridMultiColumnHeaders;
+	$.ig.HierarchicalGrid.locale = $.ig.HierarchicalGrid.locale || $.ig.locale['zh-Hans'].HierarchicalGrid;
+	return $.ig.locale['zh-Hans'];
 }));// REMOVE_FROM_COMBINED_FILES

@@ -17,11 +17,11 @@
 (function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-cn'] = $.ig.locale['zh-cn'] || {};
+	$.ig.locale['zh-Hans'] = $.ig.locale['zh-Hans'] || {};
 
 	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
-	$.ig.locale['zh-cn'].SchedulerLocale = {
-		tag: "en-US", // DO NOT TRANSLATE
+	$.ig.locale['zh-Hans'].SchedulerLocale = {
+		tag: "zh-Hans", // DO NOT TRANSLATE
 		agenda: "议程",
 		month: "月",
 		week: "周",
@@ -72,6 +72,6 @@
 		editSeriesDialogTitle: "编辑系列",
 		editSeriesButtonText: "编辑重复项目"
 	};
-	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale['zh-cn'].SchedulerLocale;
-	return $.ig.locale['zh-cn'];
+	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale['zh-Hans'].SchedulerLocale;
+	return $.ig.locale['zh-Hans'];
 }));// REMOVE_FROM_COMBINED_FILES

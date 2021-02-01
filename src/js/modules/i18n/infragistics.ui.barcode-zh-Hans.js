@@ -18,10 +18,10 @@
 (function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-cn'] = $.ig.locale['zh-cn'] || {};
+	$.ig.locale['zh-Hans'] = $.ig.locale['zh-Hans'] || {};
 	
 	$.ig.Barcode = $.ig.Barcode || {}
-	$.ig.locale.en.Barcode = {
+	$.ig.locale['zh-Hans'].Barcode = {
 			aILength: "AI 必须至少有 2 位数字。",
 			badFormedUCCValue: "UCC 条形码的数据属性值格式不正确。它看起来应该像 (AI)GTIN。",
 			code39_NonNumericError: "字符 '{0}' 对于 CODE39 数据属性值无效。有效值为: {1}",
@@ -59,6 +59,6 @@
 			notLoadedEncoding: "未加载 {0} 编码。"
 	};
 
-	$.ig.Barcode.locale = $.ig.Barcode.locale || $.ig.locale['zh-cn'].Barcode;
-	return $.ig.locale['zh-cn'].Barcode;
+	$.ig.Barcode.locale = $.ig.Barcode.locale || $.ig.locale['zh-Hans'].Barcode;
+	return $.ig.locale['zh-Hans'].Barcode;
 }));// REMOVE_FROM_COMBINED_FILES

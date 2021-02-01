@@ -19,9 +19,9 @@
 	$.ig = $.ig || {};
 	$.ig.PivotDataSelector = $.ig.PivotDataSelector || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-tw'] = $.ig.locale['zh-tw'] || {};
+	$.ig.locale['zh-Hant'] = $.ig.locale['zh-Hant'] || {};
 
-    $.ig.locale['zh-tw'].PivotDataSelector = {
+    $.ig.locale['zh-Hant'].PivotDataSelector = {
                 invalidBaseElement: " 不支援作為基礎元素。請改用 DIV。",
                 catalog: "目錄",
                 cube: "立方體",
@@ -36,6 +36,6 @@
                 selectAll: "全部選擇"
      }
  
-    $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale['zh-tw'].PivotDataSelector;
-	return $.ig.locale['zh-tw'].PivotDataSelector;
+    $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale['zh-Hant'].PivotDataSelector;
+	return $.ig.locale['zh-Hant'].PivotDataSelector;
 }));// REMOVE_FROM_COMBINED_FILES

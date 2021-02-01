@@ -19,9 +19,9 @@
 	$.ig = $.ig || {};
 	$.ig.PivotDataSelector = $.ig.PivotDataSelector || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-cn'] = $.ig.locale['zh-cn'] || {};
+	$.ig.locale['zh-Hans'] = $.ig.locale['zh-Hans'] || {};
 
-    $.ig.locale['zh-cn'].PivotDataSelector = {
+    $.ig.locale['zh-Hans'].PivotDataSelector = {
                 invalidBaseElement: " 不支持作为基础元素。请改用 DIV。",
                 catalog: "目录",
                 cube: "多维数据集",
@@ -36,6 +36,6 @@
                 selectAll: "全部选择"
      }
  
-    $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale['zh-cn'].PivotDataSelector;
-	return $.ig.locale['zh-cn'].PivotDataSelector;
+    $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale['zh-Hans'].PivotDataSelector;
+	return $.ig.locale['zh-Hans'].PivotDataSelector;
 }));// REMOVE_FROM_COMBINED_FILES

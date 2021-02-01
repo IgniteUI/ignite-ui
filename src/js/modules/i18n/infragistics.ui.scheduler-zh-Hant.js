@@ -17,11 +17,11 @@
 (function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-tw'] = $.ig.locale['zh-tw'] || {};
+	$.ig.locale['zh-Hant'] = $.ig.locale['zh-Hant'] || {};
 
 	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
-	$.ig.locale['zh-tw'].SchedulerLocale = {
-		tag: "zh-TW", // DO NOT TRANSLATE
+	$.ig.locale['zh-Hant'].SchedulerLocale = {
+		tag: "zh-Hant", // DO NOT TRANSLATE
 		agenda: "議程",
 		month: "月",
 		week: "週",
@@ -72,6 +72,6 @@
 		editSeriesDialogTitle: "編輯系列",
 		editSeriesButtonText: "編輯重複項目"
 	};
-	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale['zh-tw'].SchedulerLocale;
-	return $.ig.locale['zh-tw'];
+	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale['zh-Hant'].SchedulerLocale;
+	return $.ig.locale['zh-Hant'];
 }));// REMOVE_FROM_COMBINED_FILES
