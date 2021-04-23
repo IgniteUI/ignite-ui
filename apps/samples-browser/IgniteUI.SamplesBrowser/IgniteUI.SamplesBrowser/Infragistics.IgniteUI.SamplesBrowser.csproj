@@ -2694,11 +2694,11 @@
     <Error Condition="!Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.0\build\EntityFramework.props'))" />
     <Error Condition="!Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.0\build\EntityFramework.targets'))" />
     <Error Condition="!Exists('..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets'))" />
-    <Error Condition="!Exists('..\packages\IgniteUI.21.1.2\build\IgniteUI.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\IgniteUI.21.1.2\build\IgniteUI.targets'))" />
+    <Error Condition="!Exists('..\packages\IgniteUI.21.1.4\build\IgniteUI.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\IgniteUI.21.1.4\build\IgniteUI.targets'))" />
     <Error Condition="!Exists('..\packages\OctoPack.3.6.4\build\OctoPack.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\OctoPack.3.6.4\build\OctoPack.targets'))" />
   </Target>
   <Import Project="..\packages\EntityFramework.6.4.0\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.targets')" />
   <Import Project="..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets" Condition="Exists('..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets')" />
-  <Import Project="..\packages\IgniteUI.21.1.2\build\IgniteUI.targets" Condition="Exists('..\packages\IgniteUI.21.1.2\build\IgniteUI.targets')" />
+  <Import Project="..\packages\IgniteUI.21.1.4\build\IgniteUI.targets" Condition="Exists('..\packages\IgniteUI.21.1.4\build\IgniteUI.targets')" />
   <Import Project="..\packages\OctoPack.3.6.4\build\OctoPack.targets" Condition="Exists('..\packages\OctoPack.3.6.4\build\OctoPack.targets')" />
 </Project>
