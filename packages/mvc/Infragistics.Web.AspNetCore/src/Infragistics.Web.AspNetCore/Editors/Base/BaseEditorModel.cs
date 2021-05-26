@@ -79,6 +79,11 @@ namespace Infragistics.Web.Mvc
                     }
                 }
 
+                if (value is long || value is ulong)
+                {
+                    value = value.ToString();
+                }
+
                 this.SetValue<object>("value", value);
             }
         }
