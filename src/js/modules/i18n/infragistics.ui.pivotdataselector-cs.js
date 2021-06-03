@@ -22,18 +22,18 @@
 	$.ig.locale.cs = $.ig.locale.cs || {};
 
     $.ig.locale.cs.PivotDataSelector = {
-                invalidBaseElement: " is not supported as base element. Use DIV instead.",
-                catalog: "Catalog",
-                cube: "Cube",
-                measureGroup: "Measure Group",
-                measureGroupAll: "(All)",
-                rows: "Rows",
-                columns: "Columns",
-                measuren: "Measuren",
-                filters: "Filters",
-                deferUpdate: "Defer Update",
-                updateLayout: "Update Layout",
-                selectAll: "Select All"
+                invalidBaseElement: " není podporován jako základní prvek. Místo toho použijte DIV.",
+                catalog: "Katalog",
+                cube: "Krychle",
+                measureGroup: "Skupina opatření",
+                measureGroupAll: "(Všechno)",
+                rows: "Řádky",
+                columns: "Sloupce",
+                measuren: "Měřeno",
+                filters: "Filtry",
+                deferUpdate: "Odložit aktualizaci",
+                updateLayout: "Aktualizovat rozložení",
+                selectAll: "Vybrat vše"
      }
  
     $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale.cs.PivotDataSelector;

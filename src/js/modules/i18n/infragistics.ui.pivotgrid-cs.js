@@ -22,15 +22,15 @@
 	$.ig.locale.cs = $.ig.locale.cs || {};
 
     $.ig.locale.cs.PivotGrid = {
-		filtersHeader: "Drop Filter Fields Here",
-		measuresHeader: "Drop Data Items Here",
-		rowsHeader: "Drop Row Fields Here",
-		columnsHeader: "Drop Column Fields Here",
-		disabledFiltersHeader: "Filter Fields",
-		disabledMeasuresHeader: "Data Items",
-		disabledRowsHeader: "Row Fields",
-		disabledColumnsHeader: "Column Fields",
-		noSuchAxis: "No such axis"
+		filtersHeader: "Sem přetáhněte pole filtru",
+		measuresHeader: "Sem přetáhněte datové položky",
+		rowsHeader: "Sem přetáhněte pole řádků",
+		columnsHeader: "Sem přetáhněte pole sloupců",
+		disabledFiltersHeader: "Filtrování polí",
+		disabledMeasuresHeader: "Datové položky",
+		disabledRowsHeader: "Pole řádků",
+		disabledColumnsHeader: "Sloupcová pole",
+		noSuchAxis: "Žádná taková osa"
      }
  
     $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.cs.PivotGrid;

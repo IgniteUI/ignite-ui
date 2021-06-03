@@ -46,29 +46,29 @@
 
 	$.ig.TreeGrid = $.ig.TreeGrid || {};
 	$.ig.locale.cs.TreeGrid = $.extend({}, $.ig.locale.cs.Grid, {
-		fixedVirtualizationNotSupported: "Row Virtualization requires a different virtualizationMode setting. The virtualizationMode should be set to 'continuous'."
+		fixedVirtualizationNotSupported: "Virtualizace řádků vyžaduje jiné nastavení virtualizationMode. virtualizationMode by měl být nastaven na 'continuous'."
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
 	$.ig.locale.cs.TreeGridPaging =$.extend({}, $.ig.locale.cs.GridPaging, {
-		contextRowLoadingText: "Loading...",
-		contextRowRootText: "Root",
-		columnFixingWithContextRowNotSupported: "Column Fixing requires a different contextRowMode setting. contextRowMode should be set to 'none' in order to enable column fixing."
+		contextRowLoadingText: "Načítání...",
+		contextRowRootText: "Vykořenit",
+		columnFixingWithContextRowNotSupported: "Oprava sloupce vyžaduje jiné nastavení contextRowMode. contextRowMode by měl být nastaven na 'žádný', aby bylo možné povolit opravu sloupců."
 	});
 
 	$.ig.TreeGridFiltering = $.ig.TreeGridFiltering || {};
 	$.ig.locale.cs.TreeGridFiltering = $.extend({}, $.ig.locale.cs.GridFiltering, {
-		filterSummaryInPagerTemplate: "${currentPageMatches} of ${totalMatches} matching records"
+		filterSummaryInPagerTemplate: "${currentPageMatches} z ${totalMatches} odpovídajících záznamů"
 	});
 
 	$.ig.TreeGridRowSelectors = $.ig.TreeGridRowSelectors || {};
 	$.ig.locale.cs.TreeGridRowSelectors = $.extend({}, $.ig.locale.cs.GridRowSelectors, {
-		multipleSelectionWithTriStateCheckboxesNotSupported: "Multiple selection requires a different checkBoxMode setting. checkBoxMode should be set to biState in order to enable multiple selection."
+		multipleSelectionWithTriStateCheckboxesNotSupported: "Vícenásobný výběr vyžaduje jiné nastavení checkBoxMode. checkBoxMode by měl být nastaven na biState, aby bylo možné povolit vícenásobný výběr."
 	});
 
 	$.ig.TreeGridUpdating = $.ig.TreeGridUpdating || {};
 	$.ig.locale.cs.TreeGridUpdating = $.extend({}, $.ig.locale.cs.GridUpdating, {
-		addChildButtonLabel: "Add a child row"
+		addChildButtonLabel: "Přidejte podřízený řádek"
 	});
 
 	$.ig.TreeGrid.locale = $.ig.TreeGrid.locale || $.ig.locale.cs.TreeGrid;

@@ -22,14 +22,14 @@
 	
 	$.ig.PivotShared = $.ig.PivotShared || {}
 	$.ig.locale.cs.PivotShared = {
-            invalidDataSource: "The passed data source either null or not supported.",
-            measureList: "Measures",
+            invalidDataSource: "Předaný zdroj dat buď null, nebo není podporován.",
+            measureList: "Opatření",
             ok: "OK",
-            cancel: "Cancel",
-            addToMeasures: "Add to Measures",
-            addToFilters: "Add to Filters",
-            addToColumns: "Add to Columns",
-            addToRows: "Add to Rows"
+            cancel: "Zrušení",
+            addToMeasures: "Přidat k opatřením",
+            addToFilters: "Přidat do filtrů",
+            addToColumns: "Přidat do sloupců",
+            addToRows: "Přidat do řádků"
     };
 
     $.ig.PivotShared.locale = $.ig.PivotShared.locale || $.ig.locale.cs.PivotShared;
