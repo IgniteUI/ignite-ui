@@ -46,29 +46,29 @@
 
 	$.ig.TreeGrid = $.ig.TreeGrid || {};
 	$.ig.locale.nl.TreeGrid = $.extend({}, $.ig.locale.nl.Grid, {
-		fixedVirtualizationNotSupported: "Row Virtualization requires a different virtualizationMode setting. The virtualizationMode should be set to 'continuous'."
+		fixedVirtualizationNotSupported: "Rijvirtualisatie vereist een andere instelling voor virtualizationMode. De virtualizationMode moet worden ingesteld op 'continuous'."
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
 	$.ig.locale.nl.TreeGridPaging =$.extend({}, $.ig.locale.nl.GridPaging, {
-		contextRowLoadingText: "Loading...",
-		contextRowRootText: "Root",
-		columnFixingWithContextRowNotSupported: "Column Fixing requires a different contextRowMode setting. contextRowMode should be set to 'none' in order to enable column fixing."
+		contextRowLoadingText: "Laden...",
+		contextRowRootText: "Hoofdmap",
+		columnFixingWithContextRowNotSupported: "Kolommen vastmaken vereist een andere instelling voor contextRowMode. contextRowMode moet worden ingesteld op 'none' om het vastmaken van kolommen mogelijk te maken."
 	});
 
 	$.ig.TreeGridFiltering = $.ig.TreeGridFiltering || {};
 	$.ig.locale.nl.TreeGridFiltering = $.extend({}, $.ig.locale.nl.GridFiltering, {
-		filterSummaryInPagerTemplate: "${currentPageMatches} of ${totalMatches} matching records"
+		filterSummaryInPagerTemplate: "${currentPageMatches} van ${totalMatches} overeenkomende records"
 	});
 
 	$.ig.TreeGridRowSelectors = $.ig.TreeGridRowSelectors || {};
 	$.ig.locale.nl.TreeGridRowSelectors = $.extend({}, $.ig.locale.nl.GridRowSelectors, {
-		multipleSelectionWithTriStateCheckboxesNotSupported: "Multiple selection requires a different checkBoxMode setting. checkBoxMode should be set to biState in order to enable multiple selection."
+		multipleSelectionWithTriStateCheckboxesNotSupported: "Voor meervoudige selectie is een andere checkBoxMode-instelling vereist. checkBoxMode moet worden ingesteld op biState om meervoudige selectie mogelijk te maken."
 	});
 
 	$.ig.TreeGridUpdating = $.ig.TreeGridUpdating || {};
 	$.ig.locale.nl.TreeGridUpdating = $.extend({}, $.ig.locale.nl.GridUpdating, {
-		addChildButtonLabel: "Add a child row"
+		addChildButtonLabel: "Een onderliggende rij toevoegen"
 	});
 
 	$.ig.TreeGrid.locale = $.ig.TreeGrid.locale || $.ig.locale.nl.TreeGrid;

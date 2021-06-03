@@ -22,18 +22,18 @@
 	$.ig.locale.hu = $.ig.locale.hu || {};
 
     $.ig.locale.hu.PivotDataSelector = {
-                invalidBaseElement: " is not supported as base element. Use DIV instead.",
-                catalog: "Catalog",
-                cube: "Cube",
-                measureGroup: "Measure Group",
-                measureGroupAll: "(All)",
-                rows: "Rows",
-                columns: "Columns",
-                measuren: "Measuren",
-                filters: "Filters",
-                deferUpdate: "Defer Update",
-                updateLayout: "Update Layout",
-                selectAll: "Select All"
+                invalidBaseElement: " nem támogatott alapelemként. Használja helyette a DIV-et.",
+                catalog: "Katalógus",
+                cube: "Kocka",
+                measureGroup: "Mértékcsoport",
+                measureGroupAll: "(Összes)",
+                rows: "Sorok",
+                columns: "Oszlopok",
+                measuren: "Mértékek",
+                filters: "Szűrők",
+                deferUpdate: "Frissítés később",
+                updateLayout: "Elrendezés frissítése",
+                selectAll: "Összes kijelölése"
      }
  
     $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale.hu.PivotDataSelector;

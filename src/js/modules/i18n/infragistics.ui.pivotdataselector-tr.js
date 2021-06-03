@@ -22,18 +22,18 @@
 	$.ig.locale.tr = $.ig.locale.tr || {};
 
     $.ig.locale.tr.PivotDataSelector = {
-                invalidBaseElement: " is not supported as base element. Use DIV instead.",
-                catalog: "Catalog",
-                cube: "Cube",
-                measureGroup: "Measure Group",
-                measureGroupAll: "(All)",
-                rows: "Rows",
-                columns: "Columns",
-                measuren: "Measuren",
-                filters: "Filters",
-                deferUpdate: "Defer Update",
-                updateLayout: "Update Layout",
-                selectAll: "Select All"
+                invalidBaseElement: " temel öğe olarak desteklenmez. Bunun yerine DIV kullanın.",
+                catalog: "Katalog",
+                cube: "Küp",
+                measureGroup: "Ölçü Grubu",
+                measureGroupAll: "(Tümü)",
+                rows: "Satırlar",
+                columns: "Sütunlar",
+                measuren: "Ölçü",
+                filters: "Filtreler",
+                deferUpdate: "Güncellemeyi Ertele",
+                updateLayout: "Düzeni Güncelle",
+                selectAll: "Tümünü Seç"
      }
  
     $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale.tr.PivotDataSelector;

@@ -22,18 +22,18 @@
 	$.ig.locale.da = $.ig.locale.da || {};
 
     $.ig.locale.da.PivotDataSelector = {
-                invalidBaseElement: " is not supported as base element. Use DIV instead.",
-                catalog: "Catalog",
-                cube: "Cube",
-                measureGroup: "Measure Group",
-                measureGroupAll: "(All)",
-                rows: "Rows",
-                columns: "Columns",
-                measuren: "Measuren",
-                filters: "Filters",
-                deferUpdate: "Defer Update",
-                updateLayout: "Update Layout",
-                selectAll: "Select All"
+                invalidBaseElement: " understøttes ikke som basiselement. Brug DIV i stedet.",
+                catalog: "Katalog",
+                cube: "Terning",
+                measureGroup: "Målgruppe",
+                measureGroupAll: "(Alle)",
+                rows: "Rækker",
+                columns: "Kolonner",
+                measuren: "Mål",
+                filters: "Filtre",
+                deferUpdate: "Udskyd opdatering",
+                updateLayout: "Opdater layout",
+                selectAll: "Vælg alle"
      }
  
     $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale.da.PivotDataSelector;

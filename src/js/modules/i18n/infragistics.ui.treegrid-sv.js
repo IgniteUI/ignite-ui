@@ -46,29 +46,29 @@
 
 	$.ig.TreeGrid = $.ig.TreeGrid || {};
 	$.ig.locale.sv.TreeGrid = $.extend({}, $.ig.locale.sv.Grid, {
-		fixedVirtualizationNotSupported: "Row Virtualization requires a different virtualizationMode setting. The virtualizationMode should be set to 'continuous'."
+		fixedVirtualizationNotSupported: "Radvirtualisering kräver en annan virtualizationMode-inställning. virtualizationMode bör ställas in på 'kontinuerlig'."
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
 	$.ig.locale.sv.TreeGridPaging =$.extend({}, $.ig.locale.sv.GridPaging, {
-		contextRowLoadingText: "Loading...",
-		contextRowRootText: "Root",
-		columnFixingWithContextRowNotSupported: "Column Fixing requires a different contextRowMode setting. contextRowMode should be set to 'none' in order to enable column fixing."
+		contextRowLoadingText: "Läser in...",
+		contextRowRootText: "Rot",
+		columnFixingWithContextRowNotSupported: "Kolumnfixering kräver en annan contextRowMode-inställning. contextRowMode bör ställas in på 'none' för att möjliggöra kolumnfixering."
 	});
 
 	$.ig.TreeGridFiltering = $.ig.TreeGridFiltering || {};
 	$.ig.locale.sv.TreeGridFiltering = $.extend({}, $.ig.locale.sv.GridFiltering, {
-		filterSummaryInPagerTemplate: "${currentPageMatches} of ${totalMatches} matching records"
+		filterSummaryInPagerTemplate: "$ {currentPageMatches} av $ {totalMatches} matchande poster"
 	});
 
 	$.ig.TreeGridRowSelectors = $.ig.TreeGridRowSelectors || {};
 	$.ig.locale.sv.TreeGridRowSelectors = $.extend({}, $.ig.locale.sv.GridRowSelectors, {
-		multipleSelectionWithTriStateCheckboxesNotSupported: "Multiple selection requires a different checkBoxMode setting. checkBoxMode should be set to biState in order to enable multiple selection."
+		multipleSelectionWithTriStateCheckboxesNotSupported: "Flera val kräver en annan checkBoxMode-inställning. checkBoxMode ska ställas in på biState för att möjliggöra flera val."
 	});
 
 	$.ig.TreeGridUpdating = $.ig.TreeGridUpdating || {};
 	$.ig.locale.sv.TreeGridUpdating = $.extend({}, $.ig.locale.sv.GridUpdating, {
-		addChildButtonLabel: "Add a child row"
+		addChildButtonLabel: "Lägg till en underordnad rad"
 	});
 
 	$.ig.TreeGrid.locale = $.ig.TreeGrid.locale || $.ig.locale.sv.TreeGrid;

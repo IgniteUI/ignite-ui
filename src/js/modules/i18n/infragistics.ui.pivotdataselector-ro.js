@@ -22,18 +22,18 @@
 	$.ig.locale.ro = $.ig.locale.ro || {};
 
     $.ig.locale.ro.PivotDataSelector = {
-                invalidBaseElement: " is not supported as base element. Use DIV instead.",
+                invalidBaseElement: " nu este acceptat ca element de bază. Folosiți în schimb DIV.",
                 catalog: "Catalog",
-                cube: "Cube",
-                measureGroup: "Measure Group",
-                measureGroupAll: "(All)",
-                rows: "Rows",
-                columns: "Columns",
+                cube: "Cub",
+                measureGroup: "Grup de măsuri",
+                measureGroupAll: "(Toate)",
+                rows: "Rânduri",
+                columns: "Coloane",
                 measuren: "Measuren",
-                filters: "Filters",
-                deferUpdate: "Defer Update",
-                updateLayout: "Update Layout",
-                selectAll: "Select All"
+                filters: "Filtre",
+                deferUpdate: "Amânați actualizarea",
+                updateLayout: "Actualizați aspectul",
+                selectAll: "Selectează tot"
      }
  
     $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale.ro.PivotDataSelector;

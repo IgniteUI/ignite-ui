@@ -46,29 +46,29 @@
 
 	$.ig.TreeGrid = $.ig.TreeGrid || {};
 	$.ig.locale.hu.TreeGrid = $.extend({}, $.ig.locale.hu.Grid, {
-		fixedVirtualizationNotSupported: "Row Virtualization requires a different virtualizationMode setting. The virtualizationMode should be set to 'continuous'."
+		fixedVirtualizationNotSupported: "A sor virtualizálásához egy másik virtualizationMode beállítása szükséges. A virtualizationMode értékét 'continuous' értékre kell beállítani."
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
 	$.ig.locale.hu.TreeGridPaging =$.extend({}, $.ig.locale.hu.GridPaging, {
-		contextRowLoadingText: "Loading...",
-		contextRowRootText: "Root",
-		columnFixingWithContextRowNotSupported: "Column Fixing requires a different contextRowMode setting. contextRowMode should be set to 'none' in order to enable column fixing."
+		contextRowLoadingText: "Betöltés...",
+		contextRowRootText: "Gyökér",
+		columnFixingWithContextRowNotSupported: "Az oszlopok rögzítéséhez más contextRowMode beállítás szükséges. Az contextRowMode értékét 'none' értékre kell állítani ahhoz, hogy az oszlopok rögzítése engedélyezve legyen."
 	});
 
 	$.ig.TreeGridFiltering = $.ig.TreeGridFiltering || {};
 	$.ig.locale.hu.TreeGridFiltering = $.extend({}, $.ig.locale.hu.GridFiltering, {
-		filterSummaryInPagerTemplate: "${currentPageMatches} of ${totalMatches} matching records"
+		filterSummaryInPagerTemplate: "${currentPageMatches}. találat, összesen: ${totalMatches}"
 	});
 
 	$.ig.TreeGridRowSelectors = $.ig.TreeGridRowSelectors || {};
 	$.ig.locale.hu.TreeGridRowSelectors = $.extend({}, $.ig.locale.hu.GridRowSelectors, {
-		multipleSelectionWithTriStateCheckboxesNotSupported: "Multiple selection requires a different checkBoxMode setting. checkBoxMode should be set to biState in order to enable multiple selection."
+		multipleSelectionWithTriStateCheckboxesNotSupported: "A többszörös kijelöléshez más checkBoxMode beállítás szükséges. A checkBoxMode értékét 'biState' értékre kell állítani ahhoz, hogy a többszörös kijelölés engedélyezve legyen."
 	});
 
 	$.ig.TreeGridUpdating = $.ig.TreeGridUpdating || {};
 	$.ig.locale.hu.TreeGridUpdating = $.extend({}, $.ig.locale.hu.GridUpdating, {
-		addChildButtonLabel: "Add a child row"
+		addChildButtonLabel: "Gyermeksor hozzáadása"
 	});
 
 	$.ig.TreeGrid.locale = $.ig.TreeGrid.locale || $.ig.locale.hu.TreeGrid;

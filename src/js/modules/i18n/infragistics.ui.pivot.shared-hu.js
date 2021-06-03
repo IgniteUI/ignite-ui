@@ -22,14 +22,14 @@
 	
 	$.ig.PivotShared = $.ig.PivotShared || {}
 	$.ig.locale.hu.PivotShared = {
-            invalidDataSource: "The passed data source either null or not supported.",
-            measureList: "Measures",
+            invalidDataSource: "Az átadott adatforrás nullértékű vagy nem támogatott.",
+            measureList: "Mértékek",
             ok: "OK",
-            cancel: "Cancel",
-            addToMeasures: "Add to Measures",
-            addToFilters: "Add to Filters",
-            addToColumns: "Add to Columns",
-            addToRows: "Add to Rows"
+            cancel: "Mégse",
+            addToMeasures: "Hozzáadás a mértékekhez",
+            addToFilters: "Hozzáadás a Szűrőkhöz",
+            addToColumns: "Hozzáadás az Oszlopokhoz",
+            addToRows: "Hozzáadás a sorokhoz"
     };
 
     $.ig.PivotShared.locale = $.ig.PivotShared.locale || $.ig.locale.hu.PivotShared;

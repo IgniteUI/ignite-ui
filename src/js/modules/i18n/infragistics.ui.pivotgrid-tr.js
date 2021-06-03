@@ -22,15 +22,15 @@
 	$.ig.locale.tr = $.ig.locale.tr || {};
 
     $.ig.locale.tr.PivotGrid = {
-		filtersHeader: "Drop Filter Fields Here",
-		measuresHeader: "Drop Data Items Here",
-		rowsHeader: "Drop Row Fields Here",
-		columnsHeader: "Drop Column Fields Here",
-		disabledFiltersHeader: "Filter Fields",
-		disabledMeasuresHeader: "Data Items",
-		disabledRowsHeader: "Row Fields",
-		disabledColumnsHeader: "Column Fields",
-		noSuchAxis: "No such axis"
+		filtersHeader: "Filtre Alanlarını Buraya Bırakın",
+		measuresHeader: "Veri Öğelerini Buraya Bırakın",
+		rowsHeader: "Satır Alanlarını Buraya Bırakın",
+		columnsHeader: "Sütun Alanlarını Buraya Bırakın",
+		disabledFiltersHeader: "Alanları Filtrele",
+		disabledMeasuresHeader: "Veri Öğeleri",
+		disabledRowsHeader: "Satır Alanları",
+		disabledColumnsHeader: "Sütun Alanları",
+		noSuchAxis: "Böyle bir eksen yok"
      }
  
     $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.tr.PivotGrid;

@@ -391,7 +391,7 @@
 			columnsWidthShouldBeSetInPixels: 'Oprava sloupce vyžaduje jiné nastavení šířky sloupce. Šířka sloupce s klíčem {key} by měla být nastavena v pixelech.',
 			unboundColumnsNotSupported: 'Oprava sloupce vyžaduje jinou konfiguraci. Nevázané sloupce by měly být zakázány.',
 			excelNavigationNotSupportedWithCurrentEditMode: "Navigace v Excelu vyžaduje jinou konfiguraci. editMode by měl být nastaven na 'cell' nebo 'row'.",
-			initialFixingNotApplied: 'Initial fixing could not be applied for column with key: {0}. Reason: {1}', // {0} is placeholder for columnKey, {1} error message
+			initialFixingNotApplied: 'Počáteční opravu nebylo možné použít pro sloupec s klíčem: {0}. Důvod: {1}', // {0} is placeholder for columnKey, {1} error message
 			setOptionGridWidthException: 'Nesprávná hodnota pro šířku mřížky možnosti. Pokud existují pevné sloupce, šířka viditelné oblasti nefixovaných sloupců by měla být větší nebo rovna hodnotě minimalVisibleAreaWidth.',
 			noneError: 'Vaše konfigurace mřížky je úspěšná!',
 			notValidIdentifierError: 'Zadaný klíč sloupce je neplatný. Zadejte klíč sloupce, který odpovídá klíči jednoho z definovaných sloupců mřížky.',

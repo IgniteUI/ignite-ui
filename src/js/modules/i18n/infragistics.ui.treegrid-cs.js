@@ -53,7 +53,7 @@
 	$.ig.locale.cs.TreeGridPaging =$.extend({}, $.ig.locale.cs.GridPaging, {
 		contextRowLoadingText: "Načítání...",
 		contextRowRootText: "Vykořenit",
-		columnFixingWithContextRowNotSupported: "Oprava sloupce vyžaduje jiné nastavení contextRowMode. contextRowMode by měl být nastaven na 'žádný', aby bylo možné povolit opravu sloupců."
+		columnFixingWithContextRowNotSupported: "Oprava sloupce vyžaduje jiné nastavení contextRowMode. contextRowMode by měl být nastaven na 'none', aby bylo možné povolit opravu sloupců."
 	});
 
 	$.ig.TreeGridFiltering = $.ig.TreeGridFiltering || {};

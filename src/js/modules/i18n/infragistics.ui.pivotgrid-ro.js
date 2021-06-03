@@ -22,15 +22,15 @@
 	$.ig.locale.ro = $.ig.locale.ro || {};
 
     $.ig.locale.ro.PivotGrid = {
-		filtersHeader: "Drop Filter Fields Here",
-		measuresHeader: "Drop Data Items Here",
-		rowsHeader: "Drop Row Fields Here",
-		columnsHeader: "Drop Column Fields Here",
-		disabledFiltersHeader: "Filter Fields",
-		disabledMeasuresHeader: "Data Items",
-		disabledRowsHeader: "Row Fields",
-		disabledColumnsHeader: "Column Fields",
-		noSuchAxis: "No such axis"
+		filtersHeader: "Aruncați câmpurile de filtrare aici",
+		measuresHeader: "Aruncați elemente de date aici",
+		rowsHeader: "Aruncați câmpurile rândului aici",
+		columnsHeader: "Aruncați câmpurile de coloană aici",
+		disabledFiltersHeader: "Câmpuri de filtrare",
+		disabledMeasuresHeader: "Elemente de date",
+		disabledRowsHeader: "Câmpuri de rând",
+		disabledColumnsHeader: "Câmpuri de coloană",
+		noSuchAxis: "Nu există o astfel de axă"
      }
  
     $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.ro.PivotGrid;

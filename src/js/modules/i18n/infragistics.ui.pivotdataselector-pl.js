@@ -22,18 +22,18 @@
 	$.ig.locale.pl = $.ig.locale.pl || {};
 
     $.ig.locale.pl.PivotDataSelector = {
-                invalidBaseElement: " is not supported as base element. Use DIV instead.",
-                catalog: "Catalog",
-                cube: "Cube",
-                measureGroup: "Measure Group",
-                measureGroupAll: "(All)",
-                rows: "Rows",
-                columns: "Columns",
-                measuren: "Measuren",
-                filters: "Filters",
-                deferUpdate: "Defer Update",
-                updateLayout: "Update Layout",
-                selectAll: "Select All"
+                invalidBaseElement: " nie jest obsługiwany jako element podstawowy. Zamiast tego użyj elementu DIV.",
+                catalog: "Katalog",
+                cube: "Sześcian",
+                measureGroup: "Grupa miar",
+                measureGroupAll: "(Wszystko)",
+                rows: "Wiersze",
+                columns: "Kolumny",
+                measuren: "Miary",
+                filters: "Filtry",
+                deferUpdate: "Odrocz aktualizację",
+                updateLayout: "Zaktualizuj układ",
+                selectAll: "Zaznacz wszystko"
      }
  
     $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale.pl.PivotDataSelector;

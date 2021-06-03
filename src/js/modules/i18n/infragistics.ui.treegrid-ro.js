@@ -46,29 +46,29 @@
 
 	$.ig.TreeGrid = $.ig.TreeGrid || {};
 	$.ig.locale.ro.TreeGrid = $.extend({}, $.ig.locale.ro.Grid, {
-		fixedVirtualizationNotSupported: "Row Virtualization requires a different virtualizationMode setting. The virtualizationMode should be set to 'continuous'."
+		fixedVirtualizationNotSupported: "Virtualizarea pe rând necesită o setare diferită a modului de virtualizare. VirtualizationMode trebuie setat la 'continuous'."
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
 	$.ig.locale.ro.TreeGridPaging =$.extend({}, $.ig.locale.ro.GridPaging, {
-		contextRowLoadingText: "Loading...",
-		contextRowRootText: "Root",
-		columnFixingWithContextRowNotSupported: "Column Fixing requires a different contextRowMode setting. contextRowMode should be set to 'none' in order to enable column fixing."
+		contextRowLoadingText: "Se încarcă...",
+		contextRowRootText: "Rădăcină",
+		columnFixingWithContextRowNotSupported: "Fixarea coloanei necesită o altă setare contextRowMode. contextRowMode trebuie setat la 'none' pentru a permite fixarea coloanei."
 	});
 
 	$.ig.TreeGridFiltering = $.ig.TreeGridFiltering || {};
 	$.ig.locale.ro.TreeGridFiltering = $.extend({}, $.ig.locale.ro.GridFiltering, {
-		filterSummaryInPagerTemplate: "${currentPageMatches} of ${totalMatches} matching records"
+		filterSummaryInPagerTemplate: "$ {currentPageMatches} din $ {totalMatches} înregistrări de potrivire"
 	});
 
 	$.ig.TreeGridRowSelectors = $.ig.TreeGridRowSelectors || {};
 	$.ig.locale.ro.TreeGridRowSelectors = $.extend({}, $.ig.locale.ro.GridRowSelectors, {
-		multipleSelectionWithTriStateCheckboxesNotSupported: "Multiple selection requires a different checkBoxMode setting. checkBoxMode should be set to biState in order to enable multiple selection."
+		multipleSelectionWithTriStateCheckboxesNotSupported: "Selecția multiplă necesită o setare de checkBoxMode diferită. checkBoxMode trebuie setat la biState pentru a permite selectarea multiplă."
 	});
 
 	$.ig.TreeGridUpdating = $.ig.TreeGridUpdating || {};
 	$.ig.locale.ro.TreeGridUpdating = $.extend({}, $.ig.locale.ro.GridUpdating, {
-		addChildButtonLabel: "Add a child row"
+		addChildButtonLabel: "Adăugați un rând copil"
 	});
 
 	$.ig.TreeGrid.locale = $.ig.TreeGrid.locale || $.ig.locale.ro.TreeGrid;

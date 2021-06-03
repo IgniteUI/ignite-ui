@@ -46,29 +46,29 @@
 
 	$.ig.TreeGrid = $.ig.TreeGrid || {};
 	$.ig.locale.pl.TreeGrid = $.extend({}, $.ig.locale.pl.Grid, {
-		fixedVirtualizationNotSupported: "Row Virtualization requires a different virtualizationMode setting. The virtualizationMode should be set to 'continuous'."
+		fixedVirtualizationNotSupported: "Wirtualizacja wierszy wymaga innego ustawienia virtualizationMode. Element virtualizationMode powinien być ustawiony na 'continuous'."
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
 	$.ig.locale.pl.TreeGridPaging =$.extend({}, $.ig.locale.pl.GridPaging, {
-		contextRowLoadingText: "Loading...",
-		contextRowRootText: "Root",
-		columnFixingWithContextRowNotSupported: "Column Fixing requires a different contextRowMode setting. contextRowMode should be set to 'none' in order to enable column fixing."
+		contextRowLoadingText: "Ładowanie...",
+		contextRowRootText: "Katalog główny",
+		columnFixingWithContextRowNotSupported: "Blokowanie kolumn wymaga innego ustawienia contextRowMode. Aby umożliwić blokowanie kolumn, tryb ContextRowMode należy ustawić na 'none'."
 	});
 
 	$.ig.TreeGridFiltering = $.ig.TreeGridFiltering || {};
 	$.ig.locale.pl.TreeGridFiltering = $.extend({}, $.ig.locale.pl.GridFiltering, {
-		filterSummaryInPagerTemplate: "${currentPageMatches} of ${totalMatches} matching records"
+		filterSummaryInPagerTemplate: "Pasujące rekordy: ${currentPageMatches} z ${totalMatches}"
 	});
 
 	$.ig.TreeGridRowSelectors = $.ig.TreeGridRowSelectors || {};
 	$.ig.locale.pl.TreeGridRowSelectors = $.extend({}, $.ig.locale.pl.GridRowSelectors, {
-		multipleSelectionWithTriStateCheckboxesNotSupported: "Multiple selection requires a different checkBoxMode setting. checkBoxMode should be set to biState in order to enable multiple selection."
+		multipleSelectionWithTriStateCheckboxesNotSupported: "Wybór wielokrotny wybór wymaga innego ustawienia checkBoxMode. Aby umożliwić wielokrotny wybór, checkBoxMode należy ustawić na 'biState'."
 	});
 
 	$.ig.TreeGridUpdating = $.ig.TreeGridUpdating || {};
 	$.ig.locale.pl.TreeGridUpdating = $.extend({}, $.ig.locale.pl.GridUpdating, {
-		addChildButtonLabel: "Add a child row"
+		addChildButtonLabel: "Dodaj wiersz podrzędny"
 	});
 
 	$.ig.TreeGrid.locale = $.ig.TreeGrid.locale || $.ig.locale.pl.TreeGrid;

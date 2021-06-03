@@ -46,29 +46,29 @@
 
 	$.ig.TreeGrid = $.ig.TreeGrid || {};
 	$.ig.locale.tr.TreeGrid = $.extend({}, $.ig.locale.tr.Grid, {
-		fixedVirtualizationNotSupported: "Row Virtualization requires a different virtualizationMode setting. The virtualizationMode should be set to 'continuous'."
+		fixedVirtualizationNotSupported: "Satır Sanallaştırma, farklı bir sanallaştırma modu ayarı gerektirir. VirtualizationMode, 'sürekli' olarak ayarlanmalıdır."
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
 	$.ig.locale.tr.TreeGridPaging =$.extend({}, $.ig.locale.tr.GridPaging, {
-		contextRowLoadingText: "Loading...",
-		contextRowRootText: "Root",
-		columnFixingWithContextRowNotSupported: "Column Fixing requires a different contextRowMode setting. contextRowMode should be set to 'none' in order to enable column fixing."
+		contextRowLoadingText: "Yükleniyor...",
+		contextRowRootText: "Kök",
+		columnFixingWithContextRowNotSupported: "Sütun Sabitleme, farklı bir contextRowMode ayarı gerektirir. Sütun sabitlemeyi etkinleştirmek için contextRowMode 'none' olarak ayarlanmalıdır."
 	});
 
 	$.ig.TreeGridFiltering = $.ig.TreeGridFiltering || {};
 	$.ig.locale.tr.TreeGridFiltering = $.extend({}, $.ig.locale.tr.GridFiltering, {
-		filterSummaryInPagerTemplate: "${currentPageMatches} of ${totalMatches} matching records"
+		filterSummaryInPagerTemplate: "${currentPageMatches}/${totalMatches} eşleşen kayıt"
 	});
 
 	$.ig.TreeGridRowSelectors = $.ig.TreeGridRowSelectors || {};
 	$.ig.locale.tr.TreeGridRowSelectors = $.extend({}, $.ig.locale.tr.GridRowSelectors, {
-		multipleSelectionWithTriStateCheckboxesNotSupported: "Multiple selection requires a different checkBoxMode setting. checkBoxMode should be set to biState in order to enable multiple selection."
+		multipleSelectionWithTriStateCheckboxesNotSupported: "Çoklu seçim, farklı bir checkBoxMode ayarı gerektirir. CheckBoxMode, çoklu seçimi etkinleştirmek için biState olarak ayarlanmalıdır."
 	});
 
 	$.ig.TreeGridUpdating = $.ig.TreeGridUpdating || {};
 	$.ig.locale.tr.TreeGridUpdating = $.extend({}, $.ig.locale.tr.GridUpdating, {
-		addChildButtonLabel: "Add a child row"
+		addChildButtonLabel: "Alt satır ekle"
 	});
 
 	$.ig.TreeGrid.locale = $.ig.TreeGrid.locale || $.ig.locale.tr.TreeGrid;

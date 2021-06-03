@@ -22,15 +22,15 @@
 	$.ig.locale.hu = $.ig.locale.hu || {};
 
     $.ig.locale.hu.PivotGrid = {
-		filtersHeader: "Drop Filter Fields Here",
-		measuresHeader: "Drop Data Items Here",
-		rowsHeader: "Drop Row Fields Here",
-		columnsHeader: "Drop Column Fields Here",
-		disabledFiltersHeader: "Filter Fields",
-		disabledMeasuresHeader: "Data Items",
-		disabledRowsHeader: "Row Fields",
-		disabledColumnsHeader: "Column Fields",
-		noSuchAxis: "No such axis"
+		filtersHeader: "Szűrőmezők ejtése ide",
+		measuresHeader: "Adatelemek ejtése ide",
+		rowsHeader: "Sormezők ejtése ide",
+		columnsHeader: "Oszlopmezők ejtése ide",
+		disabledFiltersHeader: "Szűrőmezők",
+		disabledMeasuresHeader: "Adatelemek",
+		disabledRowsHeader: "Sormezők",
+		disabledColumnsHeader: "Oszlopmezők",
+		noSuchAxis: "Nincs ilyen tengely"
      }
  
     $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.hu.PivotGrid;

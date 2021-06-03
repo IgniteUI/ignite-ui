@@ -22,18 +22,18 @@
 	$.ig.locale.nl = $.ig.locale.nl || {};
 
     $.ig.locale.nl.PivotDataSelector = {
-                invalidBaseElement: " is not supported as base element. Use DIV instead.",
-                catalog: "Catalog",
-                cube: "Cube",
-                measureGroup: "Measure Group",
-                measureGroupAll: "(All)",
-                rows: "Rows",
-                columns: "Columns",
-                measuren: "Measuren",
+                invalidBaseElement: " wordt niet ondersteund als basiselement. Gebruik in plaats daarvan DIV.",
+                catalog: "Catalogus",
+                cube: "Kubus",
+                measureGroup: "Meetgroep",
+                measureGroupAll: "(Alle)",
+                rows: "Rijen",
+                columns: "Kolommen",
+                measuren: "Meetwaarden",
                 filters: "Filters",
-                deferUpdate: "Defer Update",
-                updateLayout: "Update Layout",
-                selectAll: "Select All"
+                deferUpdate: "Update uitstellen",
+                updateLayout: "Lay-out bijwerken",
+                selectAll: "Alles selecteren"
      }
  
     $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale.nl.PivotDataSelector;

@@ -22,14 +22,14 @@
 	
 	$.ig.PivotShared = $.ig.PivotShared || {}
 	$.ig.locale.ro.PivotShared = {
-            invalidDataSource: "The passed data source either null or not supported.",
-            measureList: "Measures",
+            invalidDataSource: "Sursa de date transmisă este nulă sau nu este acceptată.",
+            measureList: "Măsuri",
             ok: "OK",
-            cancel: "Cancel",
-            addToMeasures: "Add to Measures",
-            addToFilters: "Add to Filters",
-            addToColumns: "Add to Columns",
-            addToRows: "Add to Rows"
+            cancel: "Anulare",
+            addToMeasures: "Adăugați la Măsuri",
+            addToFilters: "Adăugați la filtre",
+            addToColumns: "Adăugați la Coloane",
+            addToRows: "Adăugați la rânduri"
     };
 
     $.ig.PivotShared.locale = $.ig.PivotShared.locale || $.ig.locale.ro.PivotShared;
