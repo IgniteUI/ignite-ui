@@ -141,9 +141,9 @@
 			filterDialogErrorLabel: "Du nådde det maximala antalet filter som stöds.",
 			filterDialogCloseLabel: "Stäng filtreringsdialogrutan",
 			filterSummaryTitleLabel: "Sökresultat",
-			filterSummaryTemplate: "$ {matches} matchande uppgifter",
+			filterSummaryTemplate: "${matches} matchande uppgifter",
 			filterDialogClearAllLabel: "Rensa alla",
-			tooltipTemplate: "$ {condition} -filter tillämpat",
+			tooltipTemplate: "${condition} -filter tillämpat",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Dölj filter",
 			featureChooserTextHide: "Visa filter",
@@ -218,14 +218,14 @@
 			optionChangeNotSupported: "{optionName} kan inte redigeras efter initialisering. Dess värde bör ställas in under initialiseringen.",
 			pageSizeDropDownLabel: "Visa ",
 			pageSizeDropDownTrailingLabel: "uppgifter",
-			//pageSizeDropDownTemplate: "Visa $ {dropdown} uppgifter",
+			//pageSizeDropDownTemplate: "Visa ${dropdown} uppgifter",
 			nextPageLabelText: "Nästa",
 			prevPageLabelText: "Föregående",
 			firstPageLabelText: "",
 			lastPageLabelText: "",
 			currentPageDropDownLeadingLabel: "Sid",
-			currentPageDropDownTrailingLabel: "av $ {count}",
-			//currentPageDropDownTemplate: "Sid $ {dropdown} av $ {count}",
+			currentPageDropDownTrailingLabel: "av ${count}",
+			//currentPageDropDownTemplate: "Sid ${dropdown} av ${count}",
 			currentPageDropDownTooltip: "Välj sidindex",
 			pageSizeDropDownTooltip: "Välj antal poster per sida",
 			pagerRecordsLabelTooltip: "Nuvarande registerintervall",
@@ -233,8 +233,8 @@
 			nextPageTooltip: "Nästa sida",
 			firstPageTooltip: "Första sidan",
 			lastPageTooltip: "Sista sidan",
-			pageTooltipFormat: "Sida $ {index}",
-			pagerRecordsLabelTemplate: "$ {startRecord} - $ {endRecord} av $ {recordCount} uppgifter",
+			pageTooltipFormat: "Sida ${index}",
+			pagerRecordsLabelTemplate: "${startRecord} - ${endRecord} av ${recordCount} uppgifter",
 			invalidPageIndex: "Det angivna sidindexet är inte giltigt. Ange ett sidindex som är större än eller lika med 0 och mindre än det totala antalet sidor."
 	};
 
@@ -251,10 +251,10 @@
 			optionChangeNotSupported: "{optionName} kan inte redigeras efter initialisering. Dess värde bör ställas in under initialiseringen.",
 			selectionNotLoaded: "igGridSelection har inte initierats. Val bör vara aktiverat för rutnätet.",
 			columnVirtualizationEnabled: "Radväljare kräver en annan virtualiseringsinställning. Använd rowVirtualization eller ställ virtualizationMode till 'continuous'.",
-			selectedRecordsText: "Du har valt $ {kontrollerat} poster.",
-			deselectedRecordsText: "Du har avmarkerat $ {unchecked} poster.",
-			selectAllText: "Välj alla $ {totalRecordsCount} -poster",
-			deselectAllText: "Avmarkera alla $ {totalRecordsCount} -poster",
+			selectedRecordsText: "Du har valt ${kontrollerat} poster.",
+			deselectedRecordsText: "Du har avmarkerat ${unchecked} poster.",
+			selectAllText: "Välj alla ${totalRecordsCount} -poster",
+			deselectAllText: "Avmarkera alla ${totalRecordsCount} -poster",
 			requireSelectionWithCheckboxes: "Markering krävs när det finns kryssrutor aktiverade"
 	};
 
@@ -262,7 +262,7 @@
 
 	$.ig.locale.sv.GridSorting = {
 			optionChangeNotSupported: "{optionName} kan inte redigeras efter initialisering. Dess värde bör ställas in under initialiseringen.",
-			sortedColumnTooltip: 'Sorterat $ {riktning}',
+			sortedColumnTooltip: 'Sorterat ${riktning}',
 			unsortedColumnTooltip: 'Sortera kolumn',
 			ascending: 'stigande',
 			descending: 'fallande',

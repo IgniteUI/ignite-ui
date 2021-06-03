@@ -253,8 +253,8 @@
 			columnVirtualizationEnabled: "Selectorii de rânduri necesită o setare de virtualizare diferită. Utilizați rândulVirtualizare sau setați modul de virtualizare la 'continuous'",
 			selectedRecordsText: "Ați selectat ${checked} înregistrări.",
 			deselectedRecordsText: "Ați deselectat înregistrările de ${unchecked}.",
-			selectAllText: "Selectați toate înregistrările $ {totalRecordsCount}",
-			deselectAllText: "Deselectați toate înregistrările $ {totalRecordsCount}",
+			selectAllText: "Selectați toate înregistrările ${totalRecordsCount}",
+			deselectAllText: "Deselectați toate înregistrările ${totalRecordsCount}",
 			requireSelectionWithCheckboxes: "Selectarea este necesară atunci când sunt activate casetele de selectare"
 	};
 

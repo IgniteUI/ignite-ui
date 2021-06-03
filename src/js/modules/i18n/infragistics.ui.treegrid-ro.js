@@ -58,7 +58,7 @@
 
 	$.ig.TreeGridFiltering = $.ig.TreeGridFiltering || {};
 	$.ig.locale.ro.TreeGridFiltering = $.extend({}, $.ig.locale.ro.GridFiltering, {
-		filterSummaryInPagerTemplate: "$ {currentPageMatches} din $ {totalMatches} înregistrări de potrivire"
+		filterSummaryInPagerTemplate: "${currentPageMatches} din ${totalMatches} înregistrări de potrivire"
 	});
 
 	$.ig.TreeGridRowSelectors = $.ig.TreeGridRowSelectors || {};

@@ -224,7 +224,7 @@
 			firstPageLabelText: "",
 			lastPageLabelText: "",
 			currentPageDropDownLeadingLabel: "Sf",
-			currentPageDropDownTrailingLabel: "/ $ {count}",
+			currentPageDropDownTrailingLabel: "/ ${count}",
 			//currentPageDropDownTemplate: "Sf ${dropdown}/${count}",
 			currentPageDropDownTooltip: "Sayfa dizini seçin",
 			pageSizeDropDownTooltip: "Sayfa başına kayıt sayısını seçin",

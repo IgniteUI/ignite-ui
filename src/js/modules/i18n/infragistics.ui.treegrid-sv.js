@@ -46,7 +46,7 @@
 
 	$.ig.TreeGrid = $.ig.TreeGrid || {};
 	$.ig.locale.sv.TreeGrid = $.extend({}, $.ig.locale.sv.Grid, {
-		fixedVirtualizationNotSupported: "Radvirtualisering kräver en annan virtualizationMode-inställning. virtualizationMode bör ställas in på 'kontinuerlig'."
+		fixedVirtualizationNotSupported: "Radvirtualisering kräver en annan virtualizationMode-inställning. virtualizationMode bör ställas in på 'continuous'."
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
@@ -58,7 +58,7 @@
 
 	$.ig.TreeGridFiltering = $.ig.TreeGridFiltering || {};
 	$.ig.locale.sv.TreeGridFiltering = $.extend({}, $.ig.locale.sv.GridFiltering, {
-		filterSummaryInPagerTemplate: "$ {currentPageMatches} av $ {totalMatches} matchande poster"
+		filterSummaryInPagerTemplate: "${currentPageMatches} av ${totalMatches} matchande poster"
 	});
 
 	$.ig.TreeGridRowSelectors = $.ig.TreeGridRowSelectors || {};
