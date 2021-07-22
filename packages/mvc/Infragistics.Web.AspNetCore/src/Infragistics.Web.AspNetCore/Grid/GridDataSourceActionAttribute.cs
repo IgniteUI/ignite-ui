@@ -138,7 +138,7 @@ namespace Infragistics.Web.Mvc
                 // return "Type" should be JSON
                 // the line below will invoke DataBind, and then create the JSON result 
                 //filterContext.Result = model.GetData();
-#if NETCOREAPP2_0 || NETCOREAPP3_0 || NETCOREAPP5_0 || NET46
+#if NETCOREAPP2_0 || NETCOREAPP3_0 || NET5_0 || NET46
 				if (typeof(System.Data.DataTable).IsAssignableFrom(result.ViewData.Model.GetType()))
                 {
                     model.DataSource = result.ViewData.Model as System.Data.DataTable;
@@ -151,7 +151,7 @@ namespace Infragistics.Web.Mvc
                 {
 #endif
                 model.DataSource = result.ViewData.Model as IQueryable;
-#if NETCOREAPP2_0 || NETCOREAPP3_0 || NETCOREAPP5_0 || NET46
+#if NETCOREAPP2_0 || NETCOREAPP3_0 || NET5_0 || NET46
                 }
 #endif
 

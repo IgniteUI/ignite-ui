@@ -30,7 +30,7 @@ using Microsoft.AspNetCore.Http.Internal;
 #endif
 
 
-#if NETCOREAPP2_0 || NET46 || NETCOREAPP5_0 || NETCOREAPP3_0
+#if NETCOREAPP2_0 || NET46 || NET5_0 || NETCOREAPP3_0
 using System.Data;
 #endif
 #endregion //usings
@@ -1525,7 +1525,7 @@ namespace Infragistics.Web.Mvc
 			{
 				searchVal = 0;
 			}
-#if NETCOREAPP2_0 || NETCOREAPP3_0 || NETCOREAPP5_0 || NET46
+#if NETCOREAPP2_0 || NETCOREAPP3_0 || NET5_0 || NET46
             if (this.DataSource != null && (typeof(System.Data.DataTable).IsAssignableFrom(this.DataSource.GetType())
 				|| typeof(System.Data.DataSet).IsAssignableFrom(this.DataSource.GetType())))
             {
@@ -1594,14 +1594,14 @@ namespace Infragistics.Web.Mvc
             {
 #endif
             this.OriginalDataSource = this.DataSource as IQueryable;
-#if NETCOREAPP2_0 || NETCOREAPP3_0 || NETCOREAPP5_0 || NET46
+#if NETCOREAPP2_0 || NETCOREAPP3_0 || NET5_0 || NET46
 
             }
 #endif
         }
 
 
-#if NETCOREAPP2_0 || NETCOREAPP3_0 || NETCOREAPP5_0 || NET46
+#if NETCOREAPP2_0 || NETCOREAPP3_0 || NET5_0 || NET46
         private void SetPrimaryKeyFromTable(GridModel model, DataTable dataTable)
         {
             if (dataTable.PrimaryKey.Length > 0)
@@ -1778,7 +1778,7 @@ namespace Infragistics.Web.Mvc
 			object pkval = null;
 			int pkValInt = 0;
 			bool isDataSetDataTable = false;
-#if NETCOREAPP2_0 || NETCOREAPP3_0 || NETCOREAPP5_0 || NET46
+#if NETCOREAPP2_0 || NETCOREAPP3_0 || NET5_0 || NET46
             isDataSetDataTable = (this.DataSource != null
 				&& (typeof(System.Data.DataTable).IsAssignableFrom(this.DataSource.GetType())
 				|| typeof(System.Data.DataSet).IsAssignableFrom(this.DataSource.GetType())));
@@ -3114,7 +3114,7 @@ namespace Infragistics.Web.Mvc
 		}
 #endregion
 
-#if NETCOREAPP2_0 || NETCOREAPP3_0 || NETCOREAPP5_0 || NET46
+#if NETCOREAPP2_0 || NETCOREAPP3_0 || NET5_0 || NET46
 #region CreateDataTable
         /// <summary>
         /// 

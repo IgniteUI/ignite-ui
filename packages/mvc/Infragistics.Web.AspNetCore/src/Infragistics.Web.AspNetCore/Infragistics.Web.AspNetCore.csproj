@@ -6,7 +6,7 @@
     <Authors>Infragistics</Authors>
     <lang></lang>
     <ConfigName></ConfigName>
-    <TargetFrameworks>netcoreapp1.0;netcoreapp1.1;netcoreapp2.0;netcoreapp3.0;netcoreapp5.0;net46</TargetFrameworks>
+    <TargetFrameworks>netcoreapp1.0;netcoreapp1.1;netcoreapp2.0;netcoreapp3.0;net5.0;net46</TargetFrameworks>
     <DelaySign>true</DelaySign>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <AssemblyName>Infragistics.Web.AspNetCore</AssemblyName>
@@ -80,7 +80,7 @@
     <Reference Include="Microsoft.CSharp" />
   </ItemGroup>
 
-   <ItemGroup Condition=" '$(TargetFramework)' == 'netcoreapp5.0' OR '$(TargetFramework)' == 'net5.0' ">
+   <ItemGroup Condition=" '$(TargetFramework)' == 'net5.0' ">
 	   <PackageReference Include="Microsoft.AspNetCore.Mvc.TagHelpers" Version="2.2.0" />
 	   <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="5.0.0" />
    </ItemGroup>
@@ -97,7 +97,7 @@
 	<DefineConstants Condition="'$(TargetFramework)'=='netcoreapp1.1'">NETCOREAPP1_1</DefineConstants>
     <DefineConstants Condition="'$(TargetFramework)'=='netcoreapp2.0'">NETCOREAPP2_0</DefineConstants>
     <DefineConstants Condition="'$(TargetFramework)'=='netcoreapp3.0'">NETCOREAPP3_0</DefineConstants>
-	<DefineConstants Condition="'$(TargetFramework)'=='netcoreapp5.0' OR '$(TargetFramework)'=='net5.0'">NETCOREAPP5_0</DefineConstants>
+	<DefineConstants Condition="'$(TargetFramework)'=='net5.0'">NET5_0</DefineConstants>
 	<DefineConstants Condition="'$(TargetFramework)'=='net46'">NET46</DefineConstants>
     <DefineConstants>TRACE;DEBUG;MVC5;MVC;CLR5;DNX451;DNX;</DefineConstants>
     <OutputType>Library</OutputType>
