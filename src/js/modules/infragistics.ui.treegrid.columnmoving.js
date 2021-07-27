@@ -39,6 +39,7 @@
 		the columnmoving widget just attaches its functionality to the treegrid
 		igTreeGridColumnMoving is extending igGrid ColumnMoving
 	*/
+	"use strict";
     $.widget("ui.igTreeGridColumnMoving", $.ui.igGridColumnMoving, {
         /* parentWidgetName="igTreeGrid"*/
 		options: {

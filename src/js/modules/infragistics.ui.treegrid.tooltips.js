@@ -37,6 +37,7 @@
 		The treegrid tooltips widget just attaches its functionality to the treegrid
 		igTreeGridTooltips is extending the igGridTooltips
 	*/
+	"use strict";
     $.widget("ui.igTreeGridTooltips", $.ui.igGridTooltips, {
         /* parentWidgetName="igTreeGrid"*/
 		options: {

@@ -37,6 +37,7 @@
 		the filtering widget just attaches its functionality to the treegrid
 		igTreeGridHiding is extending igGrid Hiding
 	*/
+	"use strict";
     $.widget("ui.igTreeGridHiding", $.ui.igGridHiding, {
         /* parentWidgetName="igTreeGrid"*/
 		css: {},

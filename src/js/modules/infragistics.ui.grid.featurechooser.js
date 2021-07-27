@@ -38,6 +38,7 @@
 }
 (function ($) {
 
+	"use strict";
 	$.widget("ui.igGridFeatureChooserPopover", $.ui.igPopover, {
 		options: {
 			gridId: "",

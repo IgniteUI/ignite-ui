@@ -41,6 +41,7 @@
 	}
 }
 (function ($) {
+	"use strict";
 	function Matrix() {
 		this[ 0 ] = [  ];
 	}

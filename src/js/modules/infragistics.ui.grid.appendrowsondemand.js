@@ -28,6 +28,7 @@
 	}
 }
 (function ($) {
+	"use strict";
     $.widget("ui.igGridAppendRowsOnDemand", $.ui.igWidget, {
 		options: {
 			/* type="remote|local" Defines local or remote type of appending rows on demand in igGrid

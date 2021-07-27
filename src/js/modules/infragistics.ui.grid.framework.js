@@ -36,6 +36,7 @@
 }
 }
 (function ($) {
+	"use strict";
 	var _hovTR, _aNull = function (val) { return val === null || val === undefined; };
 	/*
 		igGrid is a widget based on jQuery UI that provides Excel like functionality by rendering data in tabular form

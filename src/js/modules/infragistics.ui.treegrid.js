@@ -31,6 +31,7 @@
 }
 (function ($) {
 	var _aNull = function (val) { return val === null || val === undefined; };
+	"use strict";
 	$.widget("ui.igTreeGrid", $.ui.igGrid, {
 		css: {
 			/* class applied to root DOM element container for the grid */

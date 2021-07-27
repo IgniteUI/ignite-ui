@@ -45,6 +45,7 @@
 	}
 }
 (function ($) {
+	"use strict";
 	var _igPivotGrid = $.ui.igPivotGrid.prototype.widgetFullName || $.ui.igPivotGrid.prototype.widgetName,
 		_igPivotDataSelector = $.ui.igPivotDataSelector.prototype.widgetFullName || $.ui.igPivotDataSelector.prototype.widgetName,
 		_igSplitter = $.ui.igSplitter.prototype.widgetFullName || $.ui.igSplitter.prototype.widgetName;

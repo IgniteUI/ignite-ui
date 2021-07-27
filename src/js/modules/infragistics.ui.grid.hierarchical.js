@@ -46,7 +46,7 @@
 	}
 }
 (function ($) {
-
+	"use strict";
 	$.widget("ui.igHierarchicalGrid", $.ui.igWidget, {
 		// check the parent path. the path has the following format PrimaryKeyID/ChildKeyID1/childKeyID2[band_name]. for example an empty key gives the root grid
 		// a key of "1[0]" specifies the first child band of the second root row, a key of "1[0]/2[0]" specifies the first child band of the third child row of the

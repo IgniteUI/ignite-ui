@@ -37,6 +37,7 @@
 		The treegrid updating widget just attaches its functionality to the treegrid
 		igTreeGridUpdating is extending the igGridUpdating
 	*/
+	"use strict";
     $.widget("ui.igTreeGridUpdating", $.ui.igGridUpdating, {
         /* parentWidgetName="igTreeGrid"*/
 		options: {
