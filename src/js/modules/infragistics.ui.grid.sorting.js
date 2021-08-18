@@ -34,9 +34,10 @@
 }
 (function ($) {
 	"use strict";
-	// We will define a new widget for sorting. That kind of widget is completely independent one and doesn't subclass the grid
-	// it subscribes to grid events such as BodyRendering/BodyRendered, and has the grid instance (igGrid) injected into it
-	// for sorting the this.element[0] will be the TR hosting the <TH>s
+	/* We will define a new widget for sorting. That kind of widget is completely independent one and doesn't subclass the grid
+	it subscribes to grid events such as BodyRendering/BodyRendered, and has the grid instance (igGrid) injected into it
+	for sorting the this.element[0] will be the TR hosting the <TH>s
+	*/
 	$.widget("ui.igGridSorting", $.ui.igWidget, {
 		/* parentWidgetName="igGrid"*/
 		/* igGridSorting widget -  The widget is pluggable to the element where the grid is instantiated and the actual igGrid object doesn't know about this
