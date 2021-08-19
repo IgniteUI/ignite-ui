@@ -41,6 +41,7 @@
 	}
 }
 (function ($) {
+	"use strict";
 	var _droppable = $.ui.droppable.prototype.widgetFullName || $.ui.droppable.prototype.widgetName;
 
 	$.widget("ui.igPivotDataSelector", $.ui.igWidget, {

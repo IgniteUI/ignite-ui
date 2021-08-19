@@ -32,6 +32,7 @@
 	}
 }
 (function ($) {
+	"use strict";
 	var _aNull = function (val) { return val === null || val === undefined; };
 	/*
 		igTreeGridFiltering widget. The widget is pluggable to the element where the treegrid is instantiated and the actual igTreeGrid object doesn"t know about this

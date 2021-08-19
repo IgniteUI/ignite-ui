@@ -35,6 +35,7 @@
 		igGridModalDialog summary
 		Modal dialog will show content for advanced group by, column chooser and multiple sorting
 	*/
+	"use strict";
 	$.widget("ui.igGridModalDialog", $.ui.igWidget, {
 		options: {
 			/* type="number" The default modal dialog width in pixels. */

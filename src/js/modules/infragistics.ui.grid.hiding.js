@@ -33,6 +33,8 @@
 	}
 }
 (function ($) {
+	"use strict";
+
 	/*
 		igGridHiding summary
 	*/
