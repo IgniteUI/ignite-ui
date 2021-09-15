@@ -4,7 +4,7 @@ var grunt = require('grunt');
  * Prepare bundles for each localization
  */
 function buildLocaleBundles() {
-    var locales = ["bg", "cs", "da", "de", "en", "es", "fr", "hu", "it", "ja", "nl", "pl", "pt", "ro", "ru", "sv", "tr", "zh-Hans", "zh-Hant"],
+    var locales = ["bg", "cs", "da", "de", "en", "es", "fr", "hu", "it", "ja", "nb", "nl", "pl", "pt", "ro", "ru", "sv", "tr", "zh-Hans", "zh-Hant"],
         newFiles = {}, i;
 
     for (i = 0; i < locales.length; i++) {
