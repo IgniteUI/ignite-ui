@@ -22,15 +22,15 @@
 	$.ig.locale.nb = $.ig.locale.nb || {};
 
     $.ig.locale.nb.PivotGrid = {
-		filtersHeader: "Drop Filter Fields Here",
-		measuresHeader: "Drop Data Items Here",
-		rowsHeader: "Drop Row Fields Here",
-		columnsHeader: "Drop Column Fields Here",
-		disabledFiltersHeader: "Filter Fields",
-		disabledMeasuresHeader: "Data Items",
-		disabledRowsHeader: "Row Fields",
-		disabledColumnsHeader: "Column Fields",
-		noSuchAxis: "No such axis"
+		filtersHeader: "Slipp filterfelt her",
+		measuresHeader: "Slipp dataelementer her",
+		rowsHeader: "Slipp radfelt her",
+		columnsHeader: "Slipp kolonnefelt her",
+		disabledFiltersHeader: "Filtrer felt",
+		disabledMeasuresHeader: "Dataelementer",
+		disabledRowsHeader: "Radfelt",
+		disabledColumnsHeader: "Kolonnefelt",
+		noSuchAxis: "Ingen slik akse"
      }
  
     $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.nb.PivotGrid;

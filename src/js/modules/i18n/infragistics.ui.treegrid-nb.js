@@ -46,29 +46,29 @@
 
 	$.ig.TreeGrid = $.ig.TreeGrid || {};
 	$.ig.locale.nb.TreeGrid = $.extend({}, $.ig.locale.nb.Grid, {
-		fixedVirtualizationNotSupported: "Row Virtualization requires a different virtualizationMode setting. The virtualizationMode should be set to 'continuous'."
+		fixedVirtualizationNotSupported: "Radvirtualisering krever en annen virtualizationMode-innstilling. VirtualizationMode bør settes til 'continuous'."
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
 	$.ig.locale.nb.TreeGridPaging =$.extend({}, $.ig.locale.nb.GridPaging, {
-		contextRowLoadingText: "Loading...",
-		contextRowRootText: "Root",
-		columnFixingWithContextRowNotSupported: "Column Fixing requires a different contextRowMode setting. contextRowMode should be set to 'none' in order to enable column fixing."
+		contextRowLoadingText: "Laster inn...",
+		contextRowRootText: "Rot",
+		columnFixingWithContextRowNotSupported: "Kolonnefiksering krever en annen contextRowMode-innstilling. contextRowMode bør settes til 'none' for å aktivere kolonnefiksering."
 	});
 
 	$.ig.TreeGridFiltering = $.ig.TreeGridFiltering || {};
 	$.ig.locale.nb.TreeGridFiltering = $.extend({}, $.ig.locale.nb.GridFiltering, {
-		filterSummaryInPagerTemplate: "${currentPageMatches} of ${totalMatches} matching records"
+		filterSummaryInPagerTemplate: "${currentPageMatches} av ${totalMatches} matchende poster"
 	});
 
 	$.ig.TreeGridRowSelectors = $.ig.TreeGridRowSelectors || {};
 	$.ig.locale.nb.TreeGridRowSelectors = $.extend({}, $.ig.locale.nb.GridRowSelectors, {
-		multipleSelectionWithTriStateCheckboxesNotSupported: "Multiple selection requires a different checkBoxMode setting. checkBoxMode should be set to biState in order to enable multiple selection."
+		multipleSelectionWithTriStateCheckboxesNotSupported: "Flere valg krever en annen checkBoxMode-innstilling. checkBoxMode bør settes til biState for å muliggjøre flere valg."
 	});
 
 	$.ig.TreeGridUpdating = $.ig.TreeGridUpdating || {};
 	$.ig.locale.nb.TreeGridUpdating = $.extend({}, $.ig.locale.nb.GridUpdating, {
-		addChildButtonLabel: "Add a child row"
+		addChildButtonLabel: "Legg til en barnerad"
 	});
 
 	$.ig.TreeGrid.locale = $.ig.TreeGrid.locale || $.ig.locale.nb.TreeGrid;

@@ -22,14 +22,14 @@
 	
 	$.ig.PivotShared = $.ig.PivotShared || {}
 	$.ig.locale.nb.PivotShared = {
-            invalidDataSource: "The passed data source either null or not supported.",
-            measureList: "Measures",
+            invalidDataSource: "Den passerte datakilden er null eller ikke støttet.",
+            measureList: "Målinger",
             ok: "OK",
-            cancel: "Cancel",
-            addToMeasures: "Add to Measures",
-            addToFilters: "Add to Filters",
-            addToColumns: "Add to Columns",
-            addToRows: "Add to Rows"
+            cancel: "Avbryt",
+            addToMeasures: "Legg til tiltak",
+            addToFilters: "Legg til i filtre",
+            addToColumns: "Legg til i kolonner",
+            addToRows: "Legg til i rader"
     };
 
     $.ig.PivotShared.locale = $.ig.PivotShared.locale || $.ig.locale.nb.PivotShared;
