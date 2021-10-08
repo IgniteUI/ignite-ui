@@ -1,12 +1,12 @@
 {
   "name": "@infragistics/ignite-ui-script-combiner",
-  "version": "20.2.1",
+  "version": "21.2.1",
   "repository": {
     "url": "http://tfs3.infragistics.local:8080/tfs/Engineering/NetAdvantage/_git/ignite-ui-script-combiner"
   },
   "dependencies": {
-    "@infragistics/ignite-ui-full": "20.2.6",
-    "@infragistics/ignite-ui-trial": "20.2.6",
+    "@infragistics/ignite-ui-full": "21.2.2",
+    "@infragistics/ignite-ui-trial": "21.2.2",
     "@types/ignite-ui": "19.1.1",
     "npm": "^6.12.0"
   },
