@@ -30,7 +30,7 @@ using Microsoft.AspNetCore.Http.Internal;
 #endif
 
 
-#if NETCOREAPP2_0 || NET46 || NET5_0 || NETCOREAPP3_0
+#if !NETCOREAPP1_0 && !NETCOREAPP1_1
 using System.Data;
 #endif
 #endregion //usings
@@ -1525,8 +1525,8 @@ namespace Infragistics.Web.Mvc
 			{
 				searchVal = 0;
 			}
-#if NETCOREAPP2_0 || NETCOREAPP3_0 || NET5_0 || NET46
-            if (this.DataSource != null && (typeof(System.Data.DataTable).IsAssignableFrom(this.DataSource.GetType())
+#if !NETCOREAPP1_0 && !NETCOREAPP1_1
+			if (this.DataSource != null && (typeof(System.Data.DataTable).IsAssignableFrom(this.DataSource.GetType())
 				|| typeof(System.Data.DataSet).IsAssignableFrom(this.DataSource.GetType())))
             {
 				this.IsDataSetTableSource = true;
@@ -1594,15 +1594,15 @@ namespace Infragistics.Web.Mvc
             {
 #endif
             this.OriginalDataSource = this.DataSource as IQueryable;
-#if NETCOREAPP2_0 || NETCOREAPP3_0 || NET5_0 || NET46
+#if !NETCOREAPP1_0 && !NETCOREAPP1_1
 
-            }
+			}
 #endif
-        }
+		}
 
 
-#if NETCOREAPP2_0 || NETCOREAPP3_0 || NET5_0 || NET46
-        private void SetPrimaryKeyFromTable(GridModel model, DataTable dataTable)
+#if !NETCOREAPP1_0 && !NETCOREAPP1_1
+		private void SetPrimaryKeyFromTable(GridModel model, DataTable dataTable)
         {
             if (dataTable.PrimaryKey.Length > 0)
             {
@@ -1778,8 +1778,8 @@ namespace Infragistics.Web.Mvc
 			object pkval = null;
 			int pkValInt = 0;
 			bool isDataSetDataTable = false;
-#if NETCOREAPP2_0 || NETCOREAPP3_0 || NET5_0 || NET46
-            isDataSetDataTable = (this.DataSource != null
+#if !NETCOREAPP1_0 && !NETCOREAPP1_1
+			isDataSetDataTable = (this.DataSource != null
 				&& (typeof(System.Data.DataTable).IsAssignableFrom(this.DataSource.GetType())
 				|| typeof(System.Data.DataSet).IsAssignableFrom(this.DataSource.GetType())));
 #endif
@@ -3112,16 +3112,16 @@ namespace Infragistics.Web.Mvc
 		{
 			return "'" + date.ToUniversalTime().ToString("o") + "'";
 		}
-#endregion
+		#endregion
 
-#if NETCOREAPP2_0 || NETCOREAPP3_0 || NET5_0 || NET46
-#region CreateDataTable
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="queryable"></param>
-        /// <returns></returns>
-        private DataTable ToDataTable(IQueryable queryable)
+#if !NETCOREAPP1_0 && !NETCOREAPP1_1
+		#region CreateDataTable
+		/// <summary>
+		/// 
+		/// </summary>
+		/// <param name="queryable"></param>
+		/// <returns></returns>
+		private DataTable ToDataTable(IQueryable queryable)
         {
             this.ColumnKeys = new List<string>();
             foreach (GridColumn c in this.Columns)
