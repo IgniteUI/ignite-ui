@@ -17,60 +17,60 @@ using System.Threading.Tasks;
 
 namespace Infragistics.Web.Mvc
 {
-	#region BaseGridFeatureFactory
-	/// <summary>
-	/// Base Grid feature factory class - exposes a method which instantiates grid feature by feature name(like "filtering", "sorting", "paging", etc.)
-	/// </summary>
-	public abstract class BaseGridFeatureFactory
-	{
-		/// <summary>
-		/// Creates the grid feature instance by featureName
-		/// </summary>
-		/// <param name="featureName">Name of the feature.</param>
-		/// <returns></returns>
-		public abstract GridFeature CreateGridFeatureInstance(string featureName);
-	}
-	#endregion //BaseGridFeatureFactory
-	#region GridFeatureFactory
-	/// <summary>
-	/// The Grid factory is used to create specific(for the grid) feature instance. Usually instance of this class is used in GridDataSourceActionAttribute for creating feature instances according to the query string parameters
-	/// (Example: For Grid - it instantiates GridFiltering, GridPaging, GridSummaries, etc.)
-	/// </summary>
-	public class GridFeatureFactory : BaseGridFeatureFactory
-	{
-		// implementation of the Factory design pattern
-		/// <summary>
-		/// Creates instance of GridFeature(e.g. if feature name is paging creates GridPaging, filtering - GridFiltering, etc.)
-		/// </summary>
-		/// <param name="featureName">Name of the feature.</param>
-		/// <returns></returns>
-		public override GridFeature CreateGridFeatureInstance(string featureName)
-		{
-			GridFeature feature = null;
-			switch (featureName)
-			{
-				case "paging":
-					feature = new GridPaging();
-					break;
-				case "sorting":
-					feature = new GridSorting();
-					break;
-				case "summaries":
-					feature = new GridSummaries();
-					break;
-				case "filtering":
-					feature = new GridFiltering();
-					break;
-				case "groupby":
-					feature = new GridGroupBy();
-					break;
-			}
-			return feature;
-		}
-	}
-	#endregion//GridFeatureFactory
-	#region GridDataSourceActionAttribute
-	/// <summary>
+    #region BaseGridFeatureFactory
+    /// <summary>
+    /// Base Grid feature factory class - exposes a method which instantiates grid feature by feature name(like "filtering", "sorting", "paging", etc.)
+    /// </summary>
+    public abstract class BaseGridFeatureFactory
+    {
+        /// <summary>
+        /// Creates the grid feature instance by featureName
+        /// </summary>
+        /// <param name="featureName">Name of the feature.</param>
+        /// <returns></returns>
+        public abstract GridFeature CreateGridFeatureInstance(string featureName);
+    }
+    #endregion //BaseGridFeatureFactory
+    #region GridFeatureFactory
+    /// <summary>
+    /// The Grid factory is used to create specific(for the grid) feature instance. Usually instance of this class is used in GridDataSourceActionAttribute for creating feature instances according to the query string parameters
+    /// (Example: For Grid - it instantiates GridFiltering, GridPaging, GridSummaries, etc.)
+    /// </summary>
+    public class GridFeatureFactory : BaseGridFeatureFactory
+    {
+        // implementation of the Factory design pattern
+        /// <summary>
+        /// Creates instance of GridFeature(e.g. if feature name is paging creates GridPaging, filtering - GridFiltering, etc.)
+        /// </summary>
+        /// <param name="featureName">Name of the feature.</param>
+        /// <returns></returns>
+        public override GridFeature CreateGridFeatureInstance(string featureName)
+        {
+            GridFeature feature = null;
+            switch (featureName)
+            {
+                case "paging":
+                    feature = new GridPaging();
+                    break;
+                case "sorting":
+                    feature = new GridSorting();
+                    break;
+                case "summaries":
+                    feature = new GridSummaries();
+                    break;
+                case "filtering":
+                    feature = new GridFiltering();
+                    break;
+                case "groupby":
+                    feature = new GridGroupBy();
+                    break;
+            }
+            return feature;
+        }
+    }
+    #endregion//GridFeatureFactory
+    #region GridDataSourceActionAttribute
+    /// <summary>
     /// this is an attribute class which extends the mvc FilterAttribute. It should be put on top of the controller method
     /// that should return JSON (even though in the user code it will return Action Result).
     /// The idea of this filter is to transform the ActionResult into a JsonResult instance, taking into account all Request params
@@ -78,9 +78,9 @@ namespace Infragistics.Web.Mvc
     /// the only information we have regarding any previous state. 
     /// </summary>
     public class GridDataSourceActionAttribute : ActionFilterAttribute
-    {     
+    {
 
-       
+
 
         #region Virtual Methods
         /// <summary>
@@ -88,10 +88,10 @@ namespace Infragistics.Web.Mvc
         /// </summary>
         /// <returns></returns>
         internal virtual GridModel InstantiateGridModel()
-		{
-           
-			 return new InternalGridModel();
-		}
+        {
+
+            return new InternalGridModel();
+        }
         internal virtual GridModel InstantiateGridModel(HttpContext context)
         {
             return new InternalGridModel(context);
@@ -102,18 +102,18 @@ namespace Infragistics.Web.Mvc
         /// <param name="queryString"></param>
         /// <returns></returns>
         internal virtual List<GridFeature> GetFeaturesFromQueryString(IQueryCollection queryString)
-		{     
-			return GridDataSourceActionAttribute.InferFeatures(queryString);
-		}
-		/// <summary>
-		/// Sets the model properties from query string.
-		/// </summary>
-		/// <param name="model">The model.</param>
-		/// <param name="queryString">The query string.</param>
-		internal virtual void SetModelPropertiesFromQueryString(GridModel model, IQueryCollection queryString)
-		{
+        {
+            return GridDataSourceActionAttribute.InferFeatures(queryString);
+        }
+        /// <summary>
+        /// Sets the model properties from query string.
+        /// </summary>
+        /// <param name="model">The model.</param>
+        /// <param name="queryString">The query string.</param>
+        internal virtual void SetModelPropertiesFromQueryString(GridModel model, IQueryCollection queryString)
+        {
 
-		}
+        }
         #endregion
         #region Implementation of the MVC Filter
         /// <summary>
@@ -123,7 +123,7 @@ namespace Infragistics.Web.Mvc
         /// <param name="next"></param>
         /// <returns></returns>
         public override async Task OnActionExecutionAsync(ActionExecutingContext filterContext, ActionExecutionDelegate next)
-		{
+        {
             var resultContext = await next();
             var result = resultContext.Result as ViewResult;
 
@@ -138,22 +138,18 @@ namespace Infragistics.Web.Mvc
                 // return "Type" should be JSON
                 // the line below will invoke DataBind, and then create the JSON result 
                 //filterContext.Result = model.GetData();
-#if !NETCOREAPP1_0 && !NETCOREAPP1_1
-				if (typeof(System.Data.DataTable).IsAssignableFrom(result.ViewData.Model.GetType()))
+                if (typeof(System.Data.DataTable).IsAssignableFrom(result.ViewData.Model.GetType()))
                 {
                     model.DataSource = result.ViewData.Model as System.Data.DataTable;
                 }
-				else if (typeof(System.Data.DataSet).IsAssignableFrom(result.ViewData.Model.GetType()))
+                else if (typeof(System.Data.DataSet).IsAssignableFrom(result.ViewData.Model.GetType()))
                 {
                     model.DataSource = result.ViewData.Model as System.Data.DataSet;
                 }
                 else
                 {
-#endif
-                model.DataSource = result.ViewData.Model as IQueryable;
-#if !NETCOREAPP1_0 && !NETCOREAPP1_1
+                    model.DataSource = result.ViewData.Model as IQueryable;
                 }
-#endif
 
                 // we need to construct the features based on query string
                 //model.Features = this.InferFeatures(HttpContext.Current.Request.QueryString);
@@ -196,70 +192,70 @@ namespace Infragistics.Web.Mvc
         {
 
         }
-#endregion //Implementation of the MVC Filter
+        #endregion //Implementation of the MVC Filter
 
-		/// <summary>
-		/// Check whether feature(specified by feature name) exists in list of grid features. If not - add it in the list.
-		/// </summary>
-		/// <param name="listFeatures">The list features.</param>
-		/// <param name="featureName">Name of the feature.</param>
-		/// <param name="gridFeatureFactory">The grid feature factory used to instantiate grid feature by feature name.</param>
-		static void CheckExistAndAddGridFeature(List<GridFeature> listFeatures,
-										string featureName,
-										BaseGridFeatureFactory gridFeatureFactory)
-		{
-			if (string.IsNullOrEmpty(featureName))
-			{
-				return;
-			}
-			featureName = featureName.ToLower();
-			int count = listFeatures.Where(f => f.Name.ToLower() == featureName).Count();
-			// there is already feature with such name in the listFeatures
-			if (count > 0)
-			{
-				return;
-			}
-			GridFeature feature = gridFeatureFactory.CreateGridFeatureInstance(featureName);
-			if (feature == null)
-			{
-				return;
-			}
-			listFeatures.Add(feature);
-		}
-
-#region InferFeatures
         /// <summary>
-		/// infers enabled grid features based on request params and values. GridFeatures are instantiated from the passed parameter gridFeatureFactory.
+        /// Check whether feature(specified by feature name) exists in list of grid features. If not - add it in the list.
+        /// </summary>
+        /// <param name="listFeatures">The list features.</param>
+        /// <param name="featureName">Name of the feature.</param>
+        /// <param name="gridFeatureFactory">The grid feature factory used to instantiate grid feature by feature name.</param>
+        static void CheckExistAndAddGridFeature(List<GridFeature> listFeatures,
+                                        string featureName,
+                                        BaseGridFeatureFactory gridFeatureFactory)
+        {
+            if (string.IsNullOrEmpty(featureName))
+            {
+                return;
+            }
+            featureName = featureName.ToLower();
+            int count = listFeatures.Where(f => f.Name.ToLower() == featureName).Count();
+            // there is already feature with such name in the listFeatures
+            if (count > 0)
+            {
+                return;
+            }
+            GridFeature feature = gridFeatureFactory.CreateGridFeatureInstance(featureName);
+            if (feature == null)
+            {
+                return;
+            }
+            listFeatures.Add(feature);
+        }
+
+        #region InferFeatures
+        /// <summary>
+        /// infers enabled grid features based on request params and values. GridFeatures are instantiated from the passed parameter gridFeatureFactory.
         /// </summary>
         /// <param name="queryString"></param>
-		/// <param name="gridFeatureFactory">Optioonal parameter. If not passed it is used instance of GridFeatureFactory</param>
+        /// <param name="gridFeatureFactory">Optioonal parameter. If not passed it is used instance of GridFeatureFactory</param>
         /// <returns></returns>
-		public static List<GridFeature> InferFeatures(IQueryCollection queryString, BaseGridFeatureFactory gridFeatureFactory = null)
+        public static List<GridFeature> InferFeatures(IQueryCollection queryString, BaseGridFeatureFactory gridFeatureFactory = null)
         {
             List<GridFeature> features = new List<GridFeature>();
             if (gridFeatureFactory == null)
-			{
-				gridFeatureFactory = new GridFeatureFactory();
-			}
+            {
+                gridFeatureFactory = new GridFeatureFactory();
+            }
             foreach (string key in queryString.Keys)
             {
                 if (key != null && key.StartsWith(GridSorting.DEFAULT_SORT_KEY))
                 {
-					GridDataSourceActionAttribute.CheckExistAndAddGridFeature(features, "sorting", gridFeatureFactory);
-					GridDataSourceActionAttribute.CheckExistAndAddGridFeature(features, "groupby", gridFeatureFactory);
-					continue;
+                    GridDataSourceActionAttribute.CheckExistAndAddGridFeature(features, "sorting", gridFeatureFactory);
+                    GridDataSourceActionAttribute.CheckExistAndAddGridFeature(features, "groupby", gridFeatureFactory);
+                    continue;
                 }
 
                 if (key != null && key.StartsWith(GridFiltering.DEFAULT_FILTER_KEY))
                 {
-					//M.K.Fix for issue with TreeGridDataSource action and filtering
-					GridDataSourceActionAttribute.CheckExistAndAddGridFeature(features, "filtering", gridFeatureFactory);
+                    //M.K.Fix for issue with TreeGridDataSource action and filtering
+                    GridDataSourceActionAttribute.CheckExistAndAddGridFeature(features, "filtering", gridFeatureFactory);
                     continue;
                 }
 
                 if (key != null && key.StartsWith(GridSummaries.DEFAULT_SUMMARIES_KEY))
                 {
-					GridDataSourceActionAttribute.CheckExistAndAddGridFeature(features, "summaries", gridFeatureFactory);
+                    GridDataSourceActionAttribute.CheckExistAndAddGridFeature(features, "summaries", gridFeatureFactory);
                     continue;
                 }
             }
@@ -268,13 +264,13 @@ namespace Infragistics.Web.Mvc
             // GridPaging and GridSorting
             if (queryString[GridPaging.PAGE_SIZE_KEY].Count != 0 && queryString[GridPaging.PAGE_INDEX_KEY].Count != 0)
             {
-				GridDataSourceActionAttribute.CheckExistAndAddGridFeature(features, "paging", gridFeatureFactory);
+                GridDataSourceActionAttribute.CheckExistAndAddGridFeature(features, "paging", gridFeatureFactory);
             }
             return features;
         }
-#endregion //InferFeatures
+        #endregion //InferFeatures
     }
-#endregion //GridDataSourceActionAttribute
+    #endregion //GridDataSourceActionAttribute
 
     #region InternalGridModel
     /// <summary>
@@ -283,18 +279,18 @@ namespace Infragistics.Web.Mvc
     /// </summary>
     class InternalGridModel : GridModel
     {
-        public InternalGridModel() 
+        public InternalGridModel()
         {
 
         }
-        public InternalGridModel(HttpContext context): base(context)
+        public InternalGridModel(HttpContext context) : base(context)
         {
 
         }
         internal override List<object[]> ToArrays(IQueryable queryable)
         {
-			return DataUtils.QueryableToArrays(queryable);
+            return DataUtils.QueryableToArrays(queryable);
         }
     }
-#endregion //InternalGridModel
+    #endregion //InternalGridModel
 }
