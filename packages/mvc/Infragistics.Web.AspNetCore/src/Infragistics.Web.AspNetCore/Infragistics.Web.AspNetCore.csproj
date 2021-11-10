@@ -83,7 +83,7 @@
 
     <ItemGroup Condition=" '$(TargetFramework)' == 'net6.0' ">
 	    <PackageReference Include="Microsoft.AspNetCore.Mvc.TagHelpers" Version="2.2.0" />
-	    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="5.0.0" />
+	    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="6.0.0" />
     </ItemGroup>
 
   <PropertyGroup Label="Globals">
