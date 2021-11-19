@@ -9,7 +9,7 @@ using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 
-#if NETCOREAPP2_0 || NETCOREAPP1_0 || NETCOREAPP1_1 || NET46
+#if NET46
 using Microsoft.AspNetCore.Http.Internal;
 #endif
 
@@ -21,9 +21,7 @@ using System.Runtime.Serialization.Json;
 #if MOBILE
 namespace Infragistics.Web.Mvc.Mobile
 #else
-#if NETCOREAPP2_0 || NETCOREAPP3_0 || NET5_0 || NET46
 using System.Data;
-#endif
 namespace Infragistics.Web.Mvc
 #endif
 {
@@ -31,13 +29,13 @@ namespace Infragistics.Web.Mvc
     /// utilities for converting various objects to JSON
     /// </summary>
     public class DataUtils
-    {		
-		/// <summary>
-		/// accepts iqueryable and assumes all record properties will be serialized
-		/// </summary>
-		/// <param name="queryable">The queryable.</param>
-		/// <returns></returns>
-		public static List<object[]> QueryableToArrays(IQueryable queryable)
+    {
+        /// <summary>
+        /// accepts iqueryable and assumes all record properties will be serialized
+        /// </summary>
+        /// <param name="queryable">The queryable.</param>
+        /// <returns></returns>
+        public static List<object[]> QueryableToArrays(IQueryable queryable)
         {
             List<object[]> result = new List<object[]>();
             Type recType = null;
@@ -53,59 +51,58 @@ namespace Infragistics.Web.Mvc
                 foreach (PropertyInfo prop in properties)
                 {
                     r[i++] = prop.GetValue(record, null);
-                  //  r[i++] = this.GetValueFast(record, recType, prop, null);
+                    //  r[i++] = this.GetValueFast(record, recType, prop, null);
                 }
                 result.Add(r);
             }
             return result;
         }
-		/// <summary>
-		/// Get page data frame for the specific page index and page size
-		/// </summary>
-		/// <param name="queryable"></param>
-		/// <param name="pageIndex"></param>
-		/// <param name="pageSize"></param>
-		/// <returns></returns>
-		public static IQueryable GetDataPerPage(IQueryable queryable, int pageIndex, int pageSize)
-		{
-			if (queryable == null)
-			{
-				return null;
-			}
-			return queryable.Skip((pageIndex * pageSize)).Take(pageSize);
-		}
-		/// <summary>
-		/// Get column Type for the column(specified by columnKey)
-		/// </summary>
-		/// <param name="queryable"></param>
-		/// <param name="columnKey"></param>
-		/// <returns></returns>
-		public static Type GetColumnType(IQueryable queryable, string columnKey)
-		{
-			if (queryable == null || string.IsNullOrEmpty(columnKey))
-			{
-				return null;
-			}
-			PropertyInfo[] properties = queryable.ElementType.GetProperties();
-			PropertyInfo p = properties.Where(props => props.Name == columnKey).SingleOrDefault();
-			if (p == null)
-			{
-				return null;
-			}
-			return p.PropertyType;
-		}
+        /// <summary>
+        /// Get page data frame for the specific page index and page size
+        /// </summary>
+        /// <param name="queryable"></param>
+        /// <param name="pageIndex"></param>
+        /// <param name="pageSize"></param>
+        /// <returns></returns>
+        public static IQueryable GetDataPerPage(IQueryable queryable, int pageIndex, int pageSize)
+        {
+            if (queryable == null)
+            {
+                return null;
+            }
+            return queryable.Skip((pageIndex * pageSize)).Take(pageSize);
+        }
+        /// <summary>
+        /// Get column Type for the column(specified by columnKey)
+        /// </summary>
+        /// <param name="queryable"></param>
+        /// <param name="columnKey"></param>
+        /// <returns></returns>
+        public static Type GetColumnType(IQueryable queryable, string columnKey)
+        {
+            if (queryable == null || string.IsNullOrEmpty(columnKey))
+            {
+                return null;
+            }
+            PropertyInfo[] properties = queryable.ElementType.GetProperties();
+            PropertyInfo p = properties.Where(props => props.Name == columnKey).SingleOrDefault();
+            if (p == null)
+            {
+                return null;
+            }
+            return p.PropertyType;
+        }
 
         /// <summary>
         /// converts a DataTable to a JSON in the form of a JsonResult
         /// </summary>
         /// <param name="dt"> a DataTable object </param>
         /// <returns></returns>
-#if NETCOREAPP2_0 || NETCOREAPP3_0 || NET5_0 || NET46
         public static LargeJsonResult DataTableToJSON(DataTable dt)
         {
             List<object[]> records = new List<object[]>();
             LargeJsonResult result = new LargeJsonResult(records);
-          
+
             foreach (DataRow r in dt.Rows)
             {
                 records.Add(r.ItemArray);
@@ -113,7 +110,6 @@ namespace Infragistics.Web.Mvc
             result.Value = records;
             return result;
         }
-#endif
         /// <summary>
         /// convert a list of arrays of objects to a JsonResult
         /// </summary>
@@ -121,7 +117,7 @@ namespace Infragistics.Web.Mvc
         /// <returns></returns>
         public static LargeJsonResult ArraysToJSON(List<object[]> records)
         {
-            LargeJsonResult result = new LargeJsonResult(records);         
+            LargeJsonResult result = new LargeJsonResult(records);
             result.Value = records;
             return result;
         }
@@ -153,12 +149,13 @@ namespace Infragistics.Web.Mvc
             //process nullables! A.T. fix for bug #74566
             Type t = dataType;
 
-            if (dataType.GetTypeInfo().IsGenericType && dataType.GetGenericTypeDefinition() == typeof(Nullable<>)) {
+            if (dataType.GetTypeInfo().IsGenericType && dataType.GetGenericTypeDefinition() == typeof(Nullable<>))
+            {
                 t = Nullable.GetUnderlyingType(dataType);
             }
 
             if (t == typeof(int) || t == typeof(float) || t == typeof(double) || t == typeof(short) || t == typeof(long) || t == typeof(decimal)
-                || t == typeof(uint) || t == typeof (ushort) || t == typeof(ulong))
+                || t == typeof(uint) || t == typeof(ushort) || t == typeof(ulong))
             {
                 return "number";
             }
@@ -176,42 +173,42 @@ namespace Infragistics.Web.Mvc
             }
         }
 
-		/// <summary>
-		/// Gets the string of the binding that the listview can understand (number, date, bool, string, object) 
-		/// </summary>
-		/// <param name="dataType"></param>
-		/// <returns></returns>
-		public static string GetBindingType(Type dataType)
-		{
-			Type t = dataType;
+        /// <summary>
+        /// Gets the string of the binding that the listview can understand (number, date, bool, string, object) 
+        /// </summary>
+        /// <param name="dataType"></param>
+        /// <returns></returns>
+        public static string GetBindingType(Type dataType)
+        {
+            Type t = dataType;
 
-			if (dataType.GetTypeInfo().IsGenericType && dataType.GetGenericTypeDefinition() == typeof(Nullable<>))
-			{
-				t = Nullable.GetUnderlyingType(dataType);
-			}
+            if (dataType.GetTypeInfo().IsGenericType && dataType.GetGenericTypeDefinition() == typeof(Nullable<>))
+            {
+                t = Nullable.GetUnderlyingType(dataType);
+            }
 
-			if (t == typeof(int) || t == typeof(float) || t == typeof(double) || t == typeof(short) || t == typeof(long) || t == typeof(decimal)
-				|| t == typeof(uint) || t == typeof(ushort) || t == typeof(ulong))
-			{
-				return "number";
-			}
-			else if (t == typeof(DateTime))
-			{
-				return "date";
-			}
-			else if (t == typeof(bool))
-			{
-				return "bool";
-			}
-			else if (t == typeof(string))
-			{
-				return "string";
-			}
-			else
-			{
-				return "object";
-			}
-		}
+            if (t == typeof(int) || t == typeof(float) || t == typeof(double) || t == typeof(short) || t == typeof(long) || t == typeof(decimal)
+                || t == typeof(uint) || t == typeof(ushort) || t == typeof(ulong))
+            {
+                return "number";
+            }
+            else if (t == typeof(DateTime))
+            {
+                return "date";
+            }
+            else if (t == typeof(bool))
+            {
+                return "bool";
+            }
+            else if (t == typeof(string))
+            {
+                return "string";
+            }
+            else
+            {
+                return "object";
+            }
+        }
 
         /// <summary>
         /// Builds the query string depending on the request type
