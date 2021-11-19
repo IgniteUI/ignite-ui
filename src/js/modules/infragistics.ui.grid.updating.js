@@ -6287,6 +6287,9 @@
 			};
 		},
 		_unbindAllEvents: function () {
+			if (!this._gridHandlers) {
+				return;
+			}
 			this.grid.element.off({
 				"iggriduidirty.updating": this._gridHandlers.stopEditing,
 				"ighierarchicalgridrowexpanded.updating": this._gridHandlers.stopEditing,

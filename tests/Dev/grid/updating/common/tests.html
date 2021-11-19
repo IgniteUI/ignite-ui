@@ -1387,7 +1387,7 @@
 				grid.igGridUpdating("startEdit", 1, "DateAdded");
 				emulateTab(false, false, grid.igGridUpdating("editorForKey", "DateAdded").find("input"));
 				strictEqual(grid.igGrid("scrollContainer").scrollLeft(), 0, "The TAB shouldn't cause scroll.");
-				grid.igGrid("destroy").remove();
+				grid.remove();
 			});
 
 			//bug 236877

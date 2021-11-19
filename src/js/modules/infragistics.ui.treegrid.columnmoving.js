@@ -97,7 +97,7 @@
 				return;
 			}
 			if (this.grid._oldCols) {
-				cols = $.grep(this.grid._oldCols, this.grid._columnVisible);
+				cols = $.grep(this.grid._oldCols, $.proxy(this.grid._columnVisible, this));
 			} else {
 				cols = this.grid._visibleColumns();
 			}

@@ -79,7 +79,6 @@
 			var testId_32 = "igGridCellMerging test 3.2: hierarchical children test";
 			// Destroy tests
 			var testId_41 = "igGridCellMerging test 4.1: destroy test";
-
 			// Test showing whether the initial merge works correctly.
 			test(testId_11, 11, function () {
 				$("<table id='grid1'></table>").appendTo($("#testContent")).igGrid({
@@ -348,7 +347,7 @@
 				$("#testContent").empty();
 			});
 
-			test(testId_32, 5, function () {
+			asyncTest(testId_32, 5, function () {
 				var grid = $("<table id='grid2'></table>").appendTo($("#testContent")).igHierarchicalGrid({
 					initialDataBindDepth: 1,
 					odata: true,
@@ -402,7 +401,6 @@
 				});
 
 				grid.igHierarchicalGrid("expand", grid.find("tbody tr:first")); // attempt child expand
-				stop();
 				setTimeout(function () {
 					target = $("#grid2_1_ProductInventories_child thead tr>th:nth-child(3)");
 					target.trigger("click"); // attempt child sort
@@ -419,7 +417,7 @@
 				}, 1000);
 			});
 
-			test(testId_41, 11, function () {
+			asyncTest(testId_41, 11, function () {
 				var grid = $("<table id='grid1'></table>").appendTo($("#testContent")).igGrid({
 					fixedFooters: false,
 					fixedHeaders: true,
@@ -513,7 +511,6 @@
 				ok($("#grid1 td." + mergeBottomCell).length === 0, "Classes not cleared after destroy is called");
 
 				hgrid.igHierarchicalGrid("expand", hgrid.find("tbody tr:first")); // attempt child expand
-				stop();
 				setTimeout(function () {
 					target = $("#grid2_1_ProductInventories_child thead tr>th:nth-child(3)");
 					target.trigger("click"); // attempt child sort
@@ -625,7 +622,7 @@
 				$("#testContent").empty();
 			});
 
-			test("Cell merging rendering test with continuous row virtualization", function () {
+			asyncTest("Cell merging rendering test with continuous row virtualization", function () {
 				var grid, rows, cells, i;
 				grid = $("<div id='grid3'></div>").appendTo($("#testContent")).igGrid({
 					width: 600,
@@ -669,7 +666,6 @@
 
 				grid.igGrid("option", "scrollSettings", { scrollTop: 6800 });
 
-				stop();
 				setTimeout(function () {
 					rows = $("#grid3 tbody .ui-iggrid-tablebody tr[role='row']");
 					cells = $("#grid3 tr td[aria-describedby='grid3_table_UnitPrice']");
@@ -691,7 +687,7 @@
 				}, 100);
 			});
 
-			test("Cell merging rendering test with continuous row virtualization for a merge group spanning on multile chunks", function () {
+			asyncTest("Cell merging rendering test with continuous row virtualization for a merge group spanning on multile chunks", function () {
 				var grid, tbody, rows, cells, mergeStartRow, mergeStartTD, mergeEnd, i;
 				grid = $("<table id='grid3'></table>").appendTo($("#testContent")).igGrid({
 					width: 600,
@@ -723,7 +719,6 @@
 				grid.igGrid("option", "scrollSettings", { scrollTop: 1500 });
 
 				/*	It takes some tome for the virtualization to work */
-				stop();
 				setTimeout(function () {
 					rows = tbody.find("tr[role='row']");
 					cells = rows.find("td[aria-describedby='grid3_UnitPrice']");
@@ -781,7 +776,7 @@
 			});
 
 			//bug 240626
-			test("Test cell merging in hierarchical grid.", function () {
+			asyncTest("Test cell merging in hierarchical grid.", function () {
 				var grid = $("<table id='hGrid_physicalMerge'></table>").appendTo($("#testContent"));
 				grid.igHierarchicalGrid({
 					initialDataBindDepth: 1,
@@ -842,7 +837,6 @@
 				var row = grid.find("tr").eq(2);
 				var startCell1 = grid.find("tr").first().find('td[aria-describedby="hGrid_physicalMerge_Color"]');
 				equal(parseInt(startCell1.attr("rowspan")), 5, "Merge group should contain 5 merged cells.");
-				stop();
 				//expand row
 				row.find("span.ui-iggrid-expandbutton").mousedown();
 				setTimeout(function(){
@@ -864,7 +858,7 @@
 
 			});
 
-			test("Cell merging rendering test with fixed row virtualization", function () {
+			asyncTest("Cell merging rendering test with fixed row virtualization", function () {
 				var rows, cells, i, grid;
 				grid = $("<div id='grid3'></div>").appendTo($("#testContent")).igGrid({
 					width: 600,
@@ -907,7 +901,6 @@
 
 				/*	Scroll so we load a new chunk */
 				grid.igGrid("option", "scrollSettings", { scrollTop: 200 });
-				stop();
 				setTimeout(function () {
 					cells = $("#grid3 tr td[aria-describedby='grid3_table_UnitPrice']");
 					rows = $("#grid3 tbody .ui-iggrid-tablebody tr[role='row']");
@@ -932,7 +925,7 @@
 				}, 100);
 			});
 
-			test("Cell merging rendering test with fixed row and column virtualization", function () {
+			asyncTest("Cell merging rendering test with fixed row and column virtualization", function () {
 				var headers, rows, cellsUnitPrice, i, grid;
 				grid = $("<div id='grid3'></div>").appendTo($("#testContent")).igGrid({
 					width: 550,
@@ -986,7 +979,6 @@
 
 				/*	Scroll so we load new columns */
 				$("#grid3_table_horizontalScrollContainer").scrollLeft(200);
-				stop();
 				setTimeout(function () {
 					cellsUnitPrice = $("#grid3 tr td[aria-describedby='grid3_table_UnitPrice']");
 					cellsCountry = $("#grid3 tr td[aria-describedby='grid3_table_Country']");
@@ -1301,7 +1293,7 @@
 			});
 
 			//bug 255101
-			test("Cell merging not being applied correctly when groupby with summaries and virtualization are enabled", 17, function () {
+			asyncTest("Cell merging not being applied correctly when groupby with summaries and virtualization are enabled", 17, function () {
 				var grid = $("<table></table>").attr("id", "grpmerging").appendTo("#testContent"), gr;
 				grid.igGrid({
 					width: "800px",
@@ -1354,7 +1346,6 @@
 				equal(cellsUnitPrice[6].className, mergedCellCSS, "");
 
 				grid.igGrid("option", "scrollSettings", { scrollTop: 9850 });
-				stop();
 				setTimeout(function () {
 					cellsUnitPrice = $("#grpmerging tr td[aria-describedby='grpmerging_ShipCountry']");
 					equal(cellsUnitPrice[1].className, mergedCellStopCSS, "");

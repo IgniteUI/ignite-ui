@@ -2498,9 +2498,9 @@
 		},
 		_fixingFilter: function (cols, fixed) {
 			if (fixed) {
-				return $.grep(cols, this._isColFixed);
+				return $.grep(cols, $.proxy(this._isColFixed, this));
 			}
-			return $.grep(cols, this._isColUnfixed);
+			return $.grep(cols, $.proxy(this._isColUnfixed, this));
 		},
 		_isColFixed: function (col) {
 			return col.fixed;
@@ -2795,7 +2795,7 @@
 				return;
 			}
 			if (this.grid._oldCols) {
-				cols = $.grep(this.grid._oldCols, this.grid._columnVisible);
+				cols = $.grep(this.grid._oldCols, $.proxy(this.grid._columnVisible, this));
 			} else {
 				cols = this.grid._visibleColumns();
 			}
@@ -2836,7 +2836,7 @@
 			}
 			for (i = 0; i < cols.length; i++) {
 				if (cols[ i ].group && cols[ i ].hidden !== true) {
-					this._updateLayoutPerLevel($.grep(cols[ i ].group, this.grid._columnVisible));
+					this._updateLayoutPerLevel($.grep(cols[ i ].group, $.proxy(this.grid._columnVisible, this)));
 				}
 			}
 		},
@@ -3082,7 +3082,7 @@
 			}
 			if (this.options.addMovingDropdown === true) {
 				mdl = this._movingDialog;
-				if (mdl && mdl instanceof $) {
+				if (mdl && mdl instanceof $ && mdl.data()[ this.options.dialogWidget ]) {
 					mdl[ this.options.dialogWidget ]("destroy");
 					mdl.remove();
 				}

@@ -1,774 +1,772 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-    <meta charset="UTF-8" />
-    <title>Infragistics jQuery Client Grid - MultiColumn Headers QUnit tests  </title>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - MultiColumn Headers QUnit tests  </title>
 
-    <link type="text/css" href="../../../../modules/igniteui/src/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
 
-    <script type="text/javascript" src="../../../../bower_components/jquery/dist/jquery.js"></script>
-    <script type="text/javascript" src="../../../../bower_components/jquery-tmpl/jquery.tmpl.js"></script>
-    <script type="text/javascript" src="../../../../bower_components/jquery-ui/jquery-ui.js"></script>
-    <script type="text/javascript" src="../../../../bower_components/qunit/qunit/qunit.js"></script>
+	<script type="text/javascript" src="../../../../bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../bower_components/qunit/qunit/qunit.js"></script>
 
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.dataSource-en.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-en.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
 
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.datasource.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.datasource.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.notifier.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.summaries.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.responsive.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.notifier.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.summaries.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.responsive.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnmoving.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnmoving.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
 
-    <script type="text/javascript" src="dataSources.js"></script>
+	<script type="text/javascript" src="dataSources.js"></script>
 
-    <style type="text/css">
-        body {
-            font-size: 0.75em;
-        }
+	<style type="text/css">
+		body {
+			font-size: 0.75em;
+		}
 
-        .column-class {
-            background-color: #4515C9;
-            color: white;
-            text-align: right;
-        }
-    </style>
-    <script type="text/javascript">
+		.column-class {
+			background-color: #4515C9;
+			color: white;
+			text-align: right;
+		}
+	</style>
+	<script type="text/javascript">
 
-        var testId_1 = "igGridMultiColumnHeaders test 1: Test if Multicolumn headers have attributes related to the ARIA support";
-        var testId_2 = "igGridMultiColumnHeaders test 2: Group header's height is twice as normal header height.";
-        var testId_3 = "igGridMultiColumnHeaders test 3: Test rowSpan option.";
-        var testId_4 = "igGridMultiColumnHeaders test 4: Test if an error is thrown when a collapsible group hasn't at least one column shown on expand.";
-        var testId_5 = "igGridMultiColumnHeaders test 5: Test if an error is thrown when a collapsible group hasn't at least one column shown on collapse.";
-        var testId_6 = "igGridMultiColumnHeaders test 6: Test if an error is thrown when a second-level collapsible group hasn't at least one column shown on collapse."
-        var testId_7 = "igGridMultiColumnHeaders test 7: Test multi column hierarchy visibility on group expanding and collapsing.";
-        var testId_8 = "igGridMultiColumnHeaders test 8: Test expand, collapse and toggle methods as well as expanding, expanded, collapsing and collapsed events.";
-        var testId_9 = "igGridMultiColumnHeaders test 9: Test canceling expanding and collapsing.";
-        var testId_10 = "igGridMultiColumnHeaders test 10: Headers UI test on group expanding and collapsing.";
-        var testId_11 = "igGridMultiColumnHeaders test 11: Test if hidden columns are positioned correctly after moving a group of columns.";
+		var testId_1 = "igGridMultiColumnHeaders test 1: Test if Multicolumn headers have attributes related to the ARIA support";
+		var testId_2 = "igGridMultiColumnHeaders test 2: Group header's height is twice as normal header height.";
+		var testId_3 = "igGridMultiColumnHeaders test 3: Test rowSpan option.";
+		var testId_4 = "igGridMultiColumnHeaders test 4: Test if an error is thrown when a collapsible group hasn't at least one column shown on expand.";
+		var testId_5 = "igGridMultiColumnHeaders test 5: Test if an error is thrown when a collapsible group hasn't at least one column shown on collapse.";
+		var testId_6 = "igGridMultiColumnHeaders test 6: Test if an error is thrown when a second-level collapsible group hasn't at least one column shown on collapse."
+		var testId_7 = "igGridMultiColumnHeaders test 7: Test multi column hierarchy visibility on group expanding and collapsing.";
+		var testId_8 = "igGridMultiColumnHeaders test 8: Test expand, collapse and toggle methods as well as expanding, expanded, collapsing and collapsed events.";
+		var testId_9 = "igGridMultiColumnHeaders test 9: Test canceling expanding and collapsing.";
+		var testId_10 = "igGridMultiColumnHeaders test 10: Headers UI test on group expanding and collapsing.";
+		var testId_11 = "igGridMultiColumnHeaders test 11: Test if hidden columns are positioned correctly after moving a group of columns.";
 
-        module("Bug Automation Tests", {
-            setup: function () {
-            }
-        });
+		module("Bug Automation Tests", {
+			setup: function () {
+			}
+		});
+		QUnit.config.reorder = false;
+		function createBasicGrid(gridId) {
+			$("#" + gridId).igGrid({
+				virtualization: false,
+				autoGenerateColumns: false,
+				height: '500px',
+				columns: [
+					{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+					{
+						headerText: "Info",
+						group: [
+							{ headerText: "Units in Stock", key: "UnitsInStock", width: "150px", dataType: "number", hidden: true },
+							{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						]
+					},
+					{ headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" }
+				],
+				dataSource: namedData,
+				primaryKey: "ProductID",
+				features: [
+					{ name: 'MultiColumnHeaders' }
+				]
+			});
+		}
 
-        function createBasicGrid(gridId) {
-            $("#" + gridId).igGrid({
-                virtualization: false,
-                autoGenerateColumns: false,
-                height: '500px',
-                columns: [
-                    { headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
-                    {
-                        headerText: "Info",
-                        group: [
-                            { headerText: "Units in Stock", key: "UnitsInStock", width: "150px", dataType: "number", hidden: true },
-                            { headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
-                        ]
-                    },
-                    { headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" }
-                ],
-                dataSource: namedData,
-                primaryKey: "ProductID",
-                features: [
-                    { name: 'MultiColumnHeaders' }
-                ]
-            });
-        }
+		function createCustomersGrid(gridId, columns, createdHandler) {
+			if (createdHandler) {
+				$(document).delegate("#" + gridId, "igcontrolcreated", createdHandler);
+			}
 
-        function createCustomersGrid(gridId, columns, createdHandler) {
-            if (createdHandler) {
-                $(document).delegate("#" + gridId, "igcontrolcreated", createdHandler);
-            }
+			$("#" + gridId).igGrid({
+				width: "100%",
+				height: "500px",
+				autoGenerateColumns: false,
+				dataSource: nwCustomers,
+				responseDataKey: "results",
+				columns: columns,
+				features: [{
+					name: 'MultiColumnHeaders'
+				}]
+			});
+		}
 
-            $("#" + gridId).igGrid({
-                width: "100%",
-                height: "500px",
-                autoGenerateColumns: false,
-                dataSource: nwCustomers,
-                responseDataKey: "results",
-                columns: columns,
-                features: [{
-                    name: 'MultiColumnHeaders'
-                }]
-            });
-        }
+		function ensureCorrectMultiColumnHierarchyVisibilityByOwner(owner) {
+			var i;
+			for (i = 0; i < owner._oldCols.length; i++) {
+				ensureCorrectMultiColumnHierarchyVisibility(owner._oldCols[i]);
+			}
+		}
 
-        function ensureCorrectMultiColumnHierarchyVisibilityByOwner(owner) {
-            var i;
-            for (i = 0; i < owner._oldCols.length; i++) {
-                ensureCorrectMultiColumnHierarchyVisibility(owner._oldCols[i]);
-            }
-        }
+		function ensureCorrectMultiColumnHierarchyVisibility(col, parentCol) {
+			var i, parentAlowsGroupCollapsing = false,
+				parentColExpanded = false, shouldHide = false;
 
-        function ensureCorrectMultiColumnHierarchyVisibility(col, parentCol) {
-            var i, parentAlowsGroupCollapsing = false,
-                parentColExpanded = false, shouldHide = false;
+			if (parentCol) {
+				parentAlowsGroupCollapsing = parentCol.groupOptions &&
+					parentCol.groupOptions.allowGroupCollapsing === true;
+				if (parentCol.groupOptions &&
+					parentCol.groupOptions.expanded === false) {
+					parentColExpanded = false;
+				} else {
+					parentColExpanded = true;
+				}
+			}
 
-            if (parentCol) {
-                parentAlowsGroupCollapsing = parentCol.groupOptions &&
-                    parentCol.groupOptions.allowGroupCollapsing === true;
-                if (parentCol.groupOptions &&
-                    parentCol.groupOptions.expanded === false) {
-                    parentColExpanded = false;
-                } else {
-                    parentColExpanded = true;
-                }
-            }
+			shouldHide = col.groupOptions &&
+				((parentColExpanded === true &&
+					(col.groupOptions.hidden === "always" ||
+						col.groupOptions.hidden === "parentexpanded")) ||
+				(parentColExpanded === false &&
+					(col.groupOptions.hidden === "always" ||
+						col.groupOptions.hidden === "parentcollapsed")));
 
-            shouldHide = col.groupOptions &&
-                ((parentColExpanded === true &&
-                    (col.groupOptions.hidden === "always" ||
-                        col.groupOptions.hidden === "parentexpanded")) ||
-                (parentColExpanded === false &&
-                    (col.groupOptions.hidden === "always" ||
-                        col.groupOptions.hidden === "parentcollapsed")));
+			if (parentCol && parentAlowsGroupCollapsing && shouldHide) {
+				if (col.group) {
+					for (i = 0; i < col.children.length; i++) {
+						strictEqual(col.children[i].hidden, true, "Column is not hidden.");
+					}
+				} else {
+					strictEqual(col.hidden, true, "Column is not hidden.");
+				}
+			} else {
+				if (col.group) {
+					for (i = 0; i < col.group.length; i++) {
+						ensureCorrectMultiColumnHierarchyVisibility(col.group[i], col);
+					}
+				} else {
+					if (parentAlowsGroupCollapsing) {
+						strictEqual(col.hidden, false, "Column is hidden.");
+					}
+				}
+			}
+		}
 
-            if (parentCol && parentAlowsGroupCollapsing && shouldHide) {
-                if (col.group) {
-                    for (i = 0; i < col.children.length; i++) {
-                        strictEqual(col.children[i].hidden, true, "Column is not hidden.");
-                    }
-                } else {
-                    strictEqual(col.hidden, true, "Column is not hidden.");
-                }
-            } else {
-                if (col.group) {
-                    for (i = 0; i < col.group.length; i++) {
-                        ensureCorrectMultiColumnHierarchyVisibility(col.group[i], col);
-                    }
-                } else {
-                    if (parentAlowsGroupCollapsing) {
-                        strictEqual(col.hidden, false, "Column is hidden.");
-                    }
-                }
-            }
-        }
+		function getColumnByKey(cols, key) {
+			var localColsArr = cols.slice(),
+				currentCol, i;
 
-        function getColumnByKey(cols, key) {
-            var localColsArr = cols.slice(),
-                currentCol, i;
+			while (localColsArr.length > 0) {
+				currentCol = localColsArr.shift();
+				if (currentCol.key === key) {
+					return currentCol;
+				}
 
-            while (localColsArr.length > 0) {
-                currentCol = localColsArr.shift();
-                if (currentCol.key === key) {
-                    return currentCol;
-                }
+				if (currentCol.group) {
+					for (i = 0; i < currentCol.group.length; i++) {
+						localColsArr.push(currentCol.group[i]);
+					}
+				}
+			}
 
-                if (currentCol.group) {
-                    for (i = 0; i < currentCol.group.length; i++) {
-                        localColsArr.push(currentCol.group[i]);
-                    }
-                }
-            }
+			return null;
+		}
 
-            return null;
-        }
+		//Bug 202233 - T.B.
+		test(testId_1, function () {
+			var i, headers, hasAriaAttr = false;
+			createBasicGrid("grid1");
+			headers = $("#grid1_container thead tr").find("th");
+			hasAriaAttr = true;
+			equal($("#grid1_container thead").attr("role"), "rowgroup", "thead element should have role attribute = rowgroup");
 
-        //Bug 202233 - T.B.
-        test(testId_1, function () {
-            var i, headers, hasAriaAttr = false;
-            createBasicGrid("grid1");
-            headers = $("#grid1_container thead tr").find("th");
-            hasAriaAttr = true;
-            equal($("#grid1_container thead").attr("role"), "rowgroup", "thead element should have role attribute = rowgroup");
+			for (i = 0; i < headers.length; i++) {
+				if (!(headers.eq(i).attr("role") != 'undefined' && headers.eq(i).attr("role") == "columnheader" &&
+					headers.eq(i).attr("aria-label") != 'undefined' &&
+					headers.eq(i).attr("aria-label") == $("#grid1_container thead tr").find("th span").eq(i).text() &&
+					headers.eq(i).attr("aria-label") && headers.eq(i).attr("tabindex") != 'undefined')) {
+					hasAriaAttr = false;
+				}
+			}
 
-            for (i = 0; i < headers.length; i++) {
-                if (!(headers.eq(i).attr("role") != 'undefined' && headers.eq(i).attr("role") == "columnheader" &&
-                    headers.eq(i).attr("aria-label") != 'undefined' &&
-                    headers.eq(i).attr("aria-label") == $("#grid1_container thead tr").find("th span").eq(i).text() &&
-                    headers.eq(i).attr("aria-label") && headers.eq(i).attr("tabindex") != 'undefined')) {
-                    hasAriaAttr = false;
-                }
-            }
+			equal(hasAriaAttr, true, "MultiColumn headers have attributes related to the ARIA support");
 
-            equal(hasAriaAttr, true, "MultiColumn headers have attributes related to the ARIA support");
+			$("#grid1").igGrid("destroy");
+		});
 
-            $("#grid1").igGrid("destroy");
-        });
+		//V.K Bug 208811
+		test(testId_2, function () {
+			var groupHeader, header;
+			createBasicGrid("grid2");
+			var groupHeader = $($("#grid2_container thead").find('>tr:nth-child(2)>th')[1]).height(),
+				header = $($("#grid2_container thead").find('>tr:nth-child(1)>th')[1]).height();
 
-        //V.K Bug 208811
-        test(testId_2, function () {
-            var groupHeader, header;
-            createBasicGrid("grid2");
-            var groupHeader = $($("#grid2_container thead").find('>tr:nth-child(2)>th')[1]).height(),
-                header = $($("#grid2_container thead").find('>tr:nth-child(1)>th')[1]).height();
+			equal(groupHeader, header, "rowgroup", "Group header’s height is same as normal header height");
+			$("#grid2").igGrid("destroy");
+		});
 
-            equal(groupHeader, header, "rowgroup", "Group header’s height is same as normal header height");
-            $("#grid2").igGrid("destroy");
-        });
-
-        //Bug 219305
-        test(testId_3, function () {
-            $("#grid3").igGrid({
-                dataSource: [],
-                dataSourceType: 'json',
-                autoGenerateColumns: false,
-                generateCompactJSONResponse: false,
-                columns: [
+		//Bug 219305
+		test(testId_3, function () {
+			$("#grid3").igGrid({
+				dataSource: [],
+				dataSourceType: 'json',
+				autoGenerateColumns: false,
+				generateCompactJSONResponse: false,
+				columns: [
 				{
-				    headerText: 'QUESTION I',
-				    group: [{
-				        headerText: 'A',
-				        group: [{
-				            headerText: 'A.1',
-				            group: [{
-				                key: 'Q1',
-				                headerText: '2',
-				                rowSpan: 1
-				            }]
-				        }]
-				    }]
+					headerText: 'QUESTION I',
+					group: [{
+						headerText: 'A',
+						group: [{
+							headerText: 'A.1',
+							group: [{
+								key: 'Q1',
+								headerText: '2',
+								rowSpan: 1
+							}]
+						}]
+					}]
 				}, {
-				    headerText: 'QUESTION II',
-				    group: [{
-				        headerText: '1',
-				        rowSpan: 2,
-				        group: [{
-				            key: 'Q6',
-				            headerText: '4',
-				            rowSpan: 1
-				        }]
-				    }, {
-				        headerText: '2',
-				        rowSpan: 2,
-				        group: [{
-				            key: 'Q7',
-				            headerText: '4',
-				            rowSpan: 1
-				        }]
-				    }]
+					headerText: 'QUESTION II',
+					group: [{
+						headerText: '1',
+						rowSpan: 2,
+						group: [{
+							key: 'Q6',
+							headerText: '4',
+							rowSpan: 1
+						}]
+					}, {
+						headerText: '2',
+						rowSpan: 2,
+						group: [{
+							key: 'Q7',
+							headerText: '4',
+							rowSpan: 1
+						}]
+					}]
 				}],
 
-                features: [{
-                    name: 'MultiColumnHeaders'
-                }]
-            });
+				features: [{
+					name: 'MultiColumnHeaders'
+				}]
+			});
 
-            stop();
-            setTimeout(function () {
-                start();
-                //check if rowSpan options is applied properly
-                equal($($($("#grid3 > thead").children()[1]).children()[1]).attr("rowspan"), 2, "RowSpan is properly set to the correct th element.");
-                equal($($($("#grid3 > thead").children()[1]).children()[2]).attr("rowspan"), 2, "RowSpan is properly set to the correct th element.");
-                $("#grid3").igGrid("destroy");
-            }, 200);
-        });
+			stop();
+			setTimeout(function () {
+				start();
+				//check if rowSpan options is applied properly
+				equal($($($("#grid3 > thead").children()[1]).children()[1]).attr("rowspan"), 2, "RowSpan is properly set to the correct th element.");
+				equal($($($("#grid3 > thead").children()[1]).children()[2]).attr("rowspan"), 2, "RowSpan is properly set to the correct th element.");
+				$("#grid3").igGrid("destroy");
+			}, 200);
+		});
 
-        test(testId_4, function () {
-            throws(function () {
-                createCustomersGrid("grid4", [
-                    {
-                        headerText: "Company Information",
-                        group: [
-                            {
-                                headerText: "Company Name", key: "CompanyName", dataType: "string",
-                                groupOptions: {
-                                    hidden: "parentexpanded"
-                                }
-                            },
-                            {
-                                headerText: "Contact Name", key: "ContactName", dataType: "string",
-                                groupOptions: {
-                                    hidden: "parentexpanded"
-                                }
-                            }
-                        ],
-                        groupOptions: {
-                            expanded: false,
-                            allowGroupCollapsing: true
-                        }
-                    }
-                ]);
-            }, $.ig.igGridMultiColumnHeaders.locale.atLeastOneColumnShouldBeShownWhenCollapseOrExpand);
-            $("#grid4").igGrid("destroy");
-        });
+		test(testId_4, function () {
+			throws(function () {
+				createCustomersGrid("grid4", [
+					{
+						headerText: "Company Information",
+						group: [
+							{
+								headerText: "Company Name", key: "CompanyName", dataType: "string",
+								groupOptions: {
+									hidden: "parentexpanded"
+								}
+							},
+							{
+								headerText: "Contact Name", key: "ContactName", dataType: "string",
+								groupOptions: {
+									hidden: "parentexpanded"
+								}
+							}
+						],
+						groupOptions: {
+							expanded: false,
+							allowGroupCollapsing: true
+						}
+					}
+				]);
+			}, $.ig.igGridMultiColumnHeaders.locale.atLeastOneColumnShouldBeShownWhenCollapseOrExpand);
+			$("#grid4").igGrid("destroy");
+		});
 
-        test(testId_5, function () {
-            throws(function () {
-                createCustomersGrid("grid5", [
-                    {
-                        headerText: "Company Information",
-                        group: [
-                            {
-                                headerText: "Company Name", key: "CompanyName", dataType: "string",
-                                groupOptions: {
-                                    hidden: "parentcollapsed"
-                                }
-                            },
-                            {
-                                headerText: "Contact Name", key: "ContactName", dataType: "string",
-                                groupOptions: {
-                                    hidden: "parentcollapsed"
-                                }
-                            }
-                        ],
-                        groupOptions: {
-                            expanded: true,
-                            allowGroupCollapsing: true
-                        }
-                    }
-                ]);
-            }, $.ig.igGridMultiColumnHeaders.locale.atLeastOneColumnShouldBeShownWhenCollapseOrExpand);
-            $("#grid5").igGrid("destroy");
-        });
+		test(testId_5, function () {
+			throws(function () {
+				createCustomersGrid("grid5", [
+					{
+						headerText: "Company Information",
+						group: [
+							{
+								headerText: "Company Name", key: "CompanyName", dataType: "string",
+								groupOptions: {
+									hidden: "parentcollapsed"
+								}
+							},
+							{
+								headerText: "Contact Name", key: "ContactName", dataType: "string",
+								groupOptions: {
+									hidden: "parentcollapsed"
+								}
+							}
+						],
+						groupOptions: {
+							expanded: true,
+							allowGroupCollapsing: true
+						}
+					}
+				]);
+			}, $.ig.igGridMultiColumnHeaders.locale.atLeastOneColumnShouldBeShownWhenCollapseOrExpand);
+			$("#grid5").igGrid("destroy");
+		});
 
-        test(testId_6, function () {
-            throws(function () {
-                createCustomersGrid("grid6", [
-                    {
-                        headerText: "Address Information",
-                        group: [
-                            {
-                                headerText: "Local Address",
-                                group: [
-                                    {
-                                        headerText: "Address", key: "Address", dataType: "string",
-                                        groupOptions: {
-                                            hidden: "parentcollapsed"
-                                        }
-                                    },
-                                    {
-                                        headerText: "City", key: "City", dataType: "string",
-                                        groupOptions: {
-                                            hidden: "parentcollapsed"
-                                        }
-                                    }
-                                ],
-                                groupOptions: {
-                                    expanded: true,
-                                    allowGroupCollapsing: true,
-                                }
-                            }
-                        ]
-                    },
-                ]);
-            }, $.ig.igGridMultiColumnHeaders.locale.atLeastOneColumnShouldBeShownWhenCollapseOrExpand);
-            $("#grid6").igGrid("destroy");
-        });
+		test(testId_6, function () {
+			throws(function () {
+				createCustomersGrid("grid6", [
+					{
+						headerText: "Address Information",
+						group: [
+							{
+								headerText: "Local Address",
+								group: [
+									{
+										headerText: "Address", key: "Address", dataType: "string",
+										groupOptions: {
+											hidden: "parentcollapsed"
+										}
+									},
+									{
+										headerText: "City", key: "City", dataType: "string",
+										groupOptions: {
+											hidden: "parentcollapsed"
+										}
+									}
+								],
+								groupOptions: {
+									expanded: true,
+									allowGroupCollapsing: true,
+								}
+							}
+						]
+					},
+				]);
+			}, $.ig.igGridMultiColumnHeaders.locale.atLeastOneColumnShouldBeShownWhenCollapseOrExpand);
+			$("#grid6").igGrid("destroy");
+		});
 
-        test(testId_7, function () {
-            createCustomersGrid("grid7", [
-                {
-                    headerText: "Address Information",
-                    key: "AddressInfo",
-                    group: [
-                        {
-                            headerText: "Local Address",
-                            key: "LocalAddress",
-                            group: [
-                                {
-                                    headerText: "Address", key: "Address", dataType: "string",
-                                    groupOptions: {
-                                        hidden: "parentcollapsed"
-                                    }
-                                },
-                                {
-                                    headerText: "City", key: "City", dataType: "string",
-                                    groupOptions: {
-                                        hidden: "parentcollapsed"
-                                    }
-                                },
-                                {
-                                    headerText: "Full Local Addr",
-                                    key: "FullLocalAddr",
-                                    dataType: "string",
-                                    unbound: true,
-                                    formula: function (data, grid) {
-                                        return data["Address"] + ", " + data["City"];
-                                    },
-                                    groupOptions: {
-                                        hidden: "parentexpanded"
-                                    }
-                                }
-                            ],
-                            groupOptions: {
-                                expanded: false,
-                                allowGroupCollapsing: true,
-                                hidden: "parentcollapsed"
-                            }
-                        },
-                        {
-                            headerText: "Postal Code",
-                            key: "PostalCode",
-                            dataType: "string",
-                            width: "100px"
-                        }
-                    ],
-                    groupOptions: {
-                        expanded: true,
-                        allowGroupCollapsing: true
-                    }
-                }], function (evt, ui) {
-                    stop();
-                    ensureCorrectMultiColumnHierarchyVisibilityByOwner(ui.owner);
-                    $("#grid7").igGridMultiColumnHeaders("expandGroup", "LocalAddress", function () {
-                        ensureCorrectMultiColumnHierarchyVisibilityByOwner(ui.owner);
-                        $("#grid7").igGridMultiColumnHeaders("collapseGroup", "AddressInfo", function () {
-                            ensureCorrectMultiColumnHierarchyVisibilityByOwner(ui.owner);
-                            $("#grid7").igGridMultiColumnHeaders("expandGroup", "AddressInfo", function () {
-                                ensureCorrectMultiColumnHierarchyVisibilityByOwner(ui.owner);
-                                strictEqual(getColumnByKey($("#grid7").igGridMultiColumnHeaders("getMultiColumnHeaders"), "LocalAddress")
-                                    .groupOptions.expanded,
-                                    true, "Local Address should be expanded.");
-                                start();
-                                $("#grid7").igGrid("destroy");
-                            });
-                        });
-                    });
-                }
-            );
-        });
+		test(testId_7, function () {
+			createCustomersGrid("grid7", [
+				{
+					headerText: "Address Information",
+					key: "AddressInfo",
+					group: [
+						{
+							headerText: "Local Address",
+							key: "LocalAddress",
+							group: [
+								{
+									headerText: "Address", key: "Address", dataType: "string",
+									groupOptions: {
+										hidden: "parentcollapsed"
+									}
+								},
+								{
+									headerText: "City", key: "City", dataType: "string",
+									groupOptions: {
+										hidden: "parentcollapsed"
+									}
+								},
+								{
+									headerText: "Full Local Addr",
+									key: "FullLocalAddr",
+									dataType: "string",
+									unbound: true,
+									formula: function (data, grid) {
+										return data["Address"] + ", " + data["City"];
+									},
+									groupOptions: {
+										hidden: "parentexpanded"
+									}
+								}
+							],
+							groupOptions: {
+								expanded: false,
+								allowGroupCollapsing: true,
+								hidden: "parentcollapsed"
+							}
+						},
+						{
+							headerText: "Postal Code",
+							key: "PostalCode",
+							dataType: "string",
+							width: "100px"
+						}
+					],
+					groupOptions: {
+						expanded: true,
+						allowGroupCollapsing: true
+					}
+				}], function (evt, ui) {
+					stop();
+					ensureCorrectMultiColumnHierarchyVisibilityByOwner(ui.owner);
+					$("#grid7").igGridMultiColumnHeaders("expandGroup", "LocalAddress", function () {
+						ensureCorrectMultiColumnHierarchyVisibilityByOwner(ui.owner);
+						$("#grid7").igGridMultiColumnHeaders("collapseGroup", "AddressInfo", function () {
+							ensureCorrectMultiColumnHierarchyVisibilityByOwner(ui.owner);
+							$("#grid7").igGridMultiColumnHeaders("expandGroup", "AddressInfo", function () {
+								ensureCorrectMultiColumnHierarchyVisibilityByOwner(ui.owner);
+								strictEqual(getColumnByKey($("#grid7").igGridMultiColumnHeaders("getMultiColumnHeaders"), "LocalAddress")
+									.groupOptions.expanded,
+									true, "Local Address should be expanded.");
+								start();
+								$("#grid7").igGrid("destroy");
+							});
+						});
+					});
+				}
+			);
+		});
 
-        test(testId_8, function () {
-            var headersTable, collapsibleHeaderIndicator,
-                collapsibleHeaderIndicatorClass = "ui-iggrid-collapsibleindicatorcontainer",
-                collapsedEventFiredCount = 0, expandedEventFiredCount = 0,
-                eventArgsCheckFunc = function (ui, expectedGridId, expectedColumnKey) {
-                    equal(ui.owner.grid.id(), expectedGridId, "Missing argument: ui.owner.");
-                    equal(ui.column.key, expectedColumnKey, "Missing argument: ui.column.");
-                    ok(ui.element.is("th"), "Missing argument: ui.element.");
-                };
+		asyncTest(testId_8, function () {
+			var headersTable, collapsibleHeaderIndicator,
+				collapsibleHeaderIndicatorClass = "ui-iggrid-collapsibleindicatorcontainer",
+				collapsedEventFiredCount = 0, expandedEventFiredCount = 0,
+				eventArgsCheckFunc = function (ui, expectedGridId, expectedColumnKey) {
+					equal(ui.owner.grid.id(), expectedGridId, "Missing argument: ui.owner.");
+					equal(ui.column.key, expectedColumnKey, "Missing argument: ui.column.");
+					ok(ui.element.is("th"), "Missing argument: ui.element.");
+				};
 
-            stop();
-            $(document).delegate("#grid8", "igcontrolcreated", function (evt, ui) {
-                headersTable = ui.owner.headersTable();
-                collapsibleHeaderIndicator = headersTable.find("th[data-mch-id='CompanyInfo']")
-                    .find("div." + collapsibleHeaderIndicatorClass).find("> a > span");
-                collapsibleHeaderIndicator.click();
-            });
+			$(document).delegate("#grid8", "igcontrolcreated", function (evt, ui) {
+				headersTable = ui.owner.headersTable();
+				collapsibleHeaderIndicator = headersTable.find("th[data-mch-id='CompanyInfo']")
+					.find("div." + collapsibleHeaderIndicatorClass).find("> a > span");
+				collapsibleHeaderIndicator.click();
+			});
 
-            $("#grid8").igGrid({
-                width: "100%",
-                height: "500px",
-                autoGenerateColumns: false,
-                dataSource: nwCustomers,
-                responseDataKey: "results",
-                columns: [
-                    {
-                        headerText: "Company Information",
-                        key: "CompanyInfo",
-                        group: [
-                            {
-                                headerText: "Company Name", key: "CompanyName", dataType: "string",
-                                groupOptions: {
-                                    hidden: "parentcollapsed"
-                                }
-                            },
-                            {
-                                headerText: "Contact Name", key: "ContactName", dataType: "string",
-                            }
-                        ],
-                        groupOptions: {
-                            expanded: true,
-                            allowGroupCollapsing: true
-                        }
-                    },
-                ],
-                features: [{
-                    name: 'MultiColumnHeaders',
-                    groupCollapsing: function (evt, ui) {
-                        eventArgsCheckFunc(ui, "grid8", "CompanyInfo");
-                    },
-                    groupCollapsed: function (evt, ui) {
-                        collapsedEventFiredCount++;
+			$("#grid8").igGrid({
+				width: "100%",
+				height: "500px",
+				autoGenerateColumns: false,
+				dataSource: nwCustomers,
+				responseDataKey: "results",
+				columns: [
+					{
+						headerText: "Company Information",
+						key: "CompanyInfo",
+						group: [
+							{
+								headerText: "Company Name", key: "CompanyName", dataType: "string",
+								groupOptions: {
+									hidden: "parentcollapsed"
+								}
+							},
+							{
+								headerText: "Contact Name", key: "ContactName", dataType: "string",
+							}
+						],
+						groupOptions: {
+							expanded: true,
+							allowGroupCollapsing: true
+						}
+					},
+				],
+				features: [{
+					name: 'MultiColumnHeaders',
+					groupCollapsing: function (evt, ui) {
+						eventArgsCheckFunc(ui, "grid8", "CompanyInfo");
+					},
+					groupCollapsed: function (evt, ui) {
+						collapsedEventFiredCount++;
 
-                        eventArgsCheckFunc(ui, "grid8", "CompanyInfo");
+						eventArgsCheckFunc(ui, "grid8", "CompanyInfo");
 
-                        if (collapsedEventFiredCount == 1) {
-                            collapsibleHeaderIndicator.click();
-                        } else if (collapsedEventFiredCount == 2) {
-                            collapsibleHeaderIndicator.click();
-                        }
-                    },
-                    groupExpanding: function (evt, ui) {
-                        eventArgsCheckFunc(ui, "grid8", "CompanyInfo");
-                    },
-                    groupExpanded: function (evt, ui) {
-                        expandedEventFiredCount++;
+						if (collapsedEventFiredCount == 1) {
+							collapsibleHeaderIndicator.click();
+						} else if (collapsedEventFiredCount == 2) {
+							collapsibleHeaderIndicator.click();
+						}
+					},
+					groupExpanding: function (evt, ui) {
+						eventArgsCheckFunc(ui, "grid8", "CompanyInfo");
+					},
+					groupExpanded: function (evt, ui) {
+						expandedEventFiredCount++;
 
-                        eventArgsCheckFunc(ui, "grid8", "CompanyInfo");
+						eventArgsCheckFunc(ui, "grid8", "CompanyInfo");
 
-                        if (expandedEventFiredCount == 1) {
-                            collapsibleHeaderIndicator.click();
-                        } else if (collapsedEventFiredCount == 2) {
-                            start();
-                            $("#grid8").igGrid("destroy");
-                        }
-                    }
-                }]
-            });
-        });
-        
-        test(testId_9, function () {
-            var headersTable,
-                companyInfoCollapsibleHeaderIndicator,
-                localAddressCollapsibleHeaderIndicator,
-                collapsibleHeaderIndicatorClass = "ui-iggrid-collapsibleindicatorcontainer";
+						if (expandedEventFiredCount == 1) {
+							collapsibleHeaderIndicator.click();
+						} else if (collapsedEventFiredCount == 2) {
+							start();
+							$("#grid8").igGrid("destroy");
+						}
+					}
+				}]
+			});
+		});
 
-            stop();
-            $(document).delegate("#grid9", "igcontrolcreated", function (evt, ui) {
-                headersTable = ui.owner.headersTable();
-                companyInfoCollapsibleHeaderIndicator = headersTable.find("th[data-mch-id='CompanyInfo']")
-                    .find("div." + collapsibleHeaderIndicatorClass).find("> a > span");
-                localAddressCollapsibleHeaderIndicator = headersTable.find("th[data-mch-id='LocalAddress']")
-                    .find("div." + collapsibleHeaderIndicatorClass).find("> a > span");
-                companyInfoCollapsibleHeaderIndicator.click();
-            });
+		asyncTest(testId_9, function () {
+			var headersTable,
+				companyInfoCollapsibleHeaderIndicator,
+				localAddressCollapsibleHeaderIndicator,
+				collapsibleHeaderIndicatorClass = "ui-iggrid-collapsibleindicatorcontainer";
 
-            $("#grid9").igGrid({
-                width: "100%",
-                height: "500px",
-                autoGenerateColumns: false,
-                dataSource: nwCustomers,
-                responseDataKey: "results",
-                columns: [
-                    {
-                        headerText: "Company Information",
-                        key: "CompanyInfo",
-                        group: [
-                            {
-                                headerText: "Company Name", key: "CompanyName", dataType: "string",
-                                groupOptions: {
-                                    hidden: "parentcollapsed"
-                                }
-                            },
-                            {
-                                headerText: "Contact Name", key: "ContactName", dataType: "string",
-                            }
-                        ],
-                        groupOptions: {
-                            expanded: true,
-                            allowGroupCollapsing: true
-                        }
-                    },
-                    {
-                        headerText: "Local Address",
-                        key: "LocalAddress",
-                        group: [
-                            {
-                                headerText: "Address", key: "Address", dataType: "string",
-                                groupOptions: {
-                                    hidden: "parentcollapsed"
-                                }
-                            },
-                            {
-                                headerText: "City", key: "City", dataType: "string"
-                            }
-                        ],
-                        groupOptions: {
-                            expanded: false,
-                            allowGroupCollapsing: true
-                        }
-                    }
-                ],
-                features: [{
-                    name: 'MultiColumnHeaders',
-                    groupCollapsing: function (evt, ui) {
-                        setTimeout(function () {
-                            strictEqual(getColumnByKey($("#grid9").igGridMultiColumnHeaders("getMultiColumnHeaders"), "CompanyInfo")
-                                .groupOptions.expanded,
-                                true,
-                                "Group collapsing is not canceled.");
-                            localAddressCollapsibleHeaderIndicator.click();
-                        }, 0);
+			$(document).delegate("#grid9", "igcontrolcreated", function (evt, ui) {
+				headersTable = ui.owner.headersTable();
+				companyInfoCollapsibleHeaderIndicator = headersTable.find("th[data-mch-id='CompanyInfo']")
+					.find("div." + collapsibleHeaderIndicatorClass).find("> a > span");
+				localAddressCollapsibleHeaderIndicator = headersTable.find("th[data-mch-id='LocalAddress']")
+					.find("div." + collapsibleHeaderIndicatorClass).find("> a > span");
+				companyInfoCollapsibleHeaderIndicator.click();
+			});
 
-                        return false;
-                    },
-                    groupExpanding: function (evt, ui) {
-                        setTimeout(function () {
-                            strictEqual(getColumnByKey($("#grid9").igGridMultiColumnHeaders("getMultiColumnHeaders"), "LocalAddress")
-                                .groupOptions.expanded,
-                                false,
-                                "Group expanding is not canceled.");
-                            start();
-                            $("#grid9").igGrid("destroy");
-                        }, 0);
+			$("#grid9").igGrid({
+				width: "100%",
+				height: "500px",
+				autoGenerateColumns: false,
+				dataSource: nwCustomers,
+				responseDataKey: "results",
+				columns: [
+					{
+						headerText: "Company Information",
+						key: "CompanyInfo",
+						group: [
+							{
+								headerText: "Company Name", key: "CompanyName", dataType: "string",
+								groupOptions: {
+									hidden: "parentcollapsed"
+								}
+							},
+							{
+								headerText: "Contact Name", key: "ContactName", dataType: "string",
+							}
+						],
+						groupOptions: {
+							expanded: true,
+							allowGroupCollapsing: true
+						}
+					},
+					{
+						headerText: "Local Address",
+						key: "LocalAddress",
+						group: [
+							{
+								headerText: "Address", key: "Address", dataType: "string",
+								groupOptions: {
+									hidden: "parentcollapsed"
+								}
+							},
+							{
+								headerText: "City", key: "City", dataType: "string"
+							}
+						],
+						groupOptions: {
+							expanded: false,
+							allowGroupCollapsing: true
+						}
+					}
+				],
+				features: [{
+					name: 'MultiColumnHeaders',
+					groupCollapsing: function (evt, ui) {
+						setTimeout(function () {
+							strictEqual(getColumnByKey($("#grid9").igGridMultiColumnHeaders("getMultiColumnHeaders"), "CompanyInfo")
+								.groupOptions.expanded,
+								true,
+								"Group collapsing is not canceled.");
+							localAddressCollapsibleHeaderIndicator.click();
+						}, 0);
 
-                        return false;
-                    },
-                }]
-            });
-        });
+						return false;
+					},
+					groupExpanding: function (evt, ui) {
+						setTimeout(function () {
+							strictEqual(getColumnByKey($("#grid9").igGridMultiColumnHeaders("getMultiColumnHeaders"), "LocalAddress")
+								.groupOptions.expanded,
+								false,
+								"Group expanding is not canceled.");
+							start();
+							$("#grid9").igGrid("destroy");
+						}, 0);
 
-        test(testId_10, function () {
-            var headersTable, header, companyNameCol,
-                expandedHeaderIndicator = "ui-iggrid-multiheader-expanded",
-                collapsedHeaderIndicator = "ui-iggrid-multiheader-collapsed";
+						return false;
+					},
+				}]
+			});
+		});
 
-            $(document).delegate("#grid10", "igcontrolcreated", function (event, ui) {
-                stop();
-                headersTable = ui.owner.headersTable();
-                header = headersTable.find("th[data-mch-id='CompanyInfo']");
-                companyNameCol = getColumnByKey($("#grid10").igGridMultiColumnHeaders("getMultiColumnHeaders"), "CompanyInfo");
-                ok(companyNameCol.groupOptions.expanded === true, "Column is not expanded.");
-                ok(header.find("span." + expandedHeaderIndicator).length === 1,
-                    "Column header is not with expanded header indicator.");
+		asyncTest(testId_10, function () {
+			var headersTable, header, companyNameCol,
+				expandedHeaderIndicator = "ui-iggrid-multiheader-expanded",
+				collapsedHeaderIndicator = "ui-iggrid-multiheader-collapsed";
 
-                header.find("span." + expandedHeaderIndicator).click();
-            });
+			$(document).on("igcontrolcreated.test10", "#grid10", function (event, ui) {
+				headersTable = ui.owner.headersTable();
+				header = headersTable.find("th[data-mch-id='CompanyInfo']");
+				companyNameCol = getColumnByKey($("#grid10").igGridMultiColumnHeaders("getMultiColumnHeaders"), "CompanyInfo");
+				ok(companyNameCol.groupOptions.expanded === true, "Column is not expanded.");
+				ok(header.find("span." + expandedHeaderIndicator).length === 1,
+					"Column header is not with expanded header indicator.");
 
-            $("#grid10").igGrid({
-                width: "100%",
-                height: "500px",
-                autoGenerateColumns: false,
-                dataSource: nwCustomers,
-                responseDataKey: "results",
-                columns: [
-                    {
-                        headerText: "Company Information",
-                        key: "CompanyInfo",
-                        group: [
-                            {
-                                headerText: "Company Name", key: "CompanyName", dataType: "string",
-                                groupOptions: {
-                                    hidden: "parentcollapsed"
-                                }
-                            },
-                            {
-                                headerText: "Contact Name", key: "ContactName", dataType: "string",
-                            }
-                        ],
-                        groupOptions: {
-                            expanded: true,
-                            allowGroupCollapsing: true
-                        }
-                    }
-                ],
-                features: [{
-                    name: 'MultiColumnHeaders',
-                    groupCollapsed: function (evt, ui) {
-                        ok(companyNameCol.groupOptions.expanded === false, "Column is not collapsed.");
-                        ok(header.find("span." + collapsedHeaderIndicator).length === 1,
-                            "Column header is not with collapsed header indicator.");
+				header.find("span." + expandedHeaderIndicator).click();
+			});
 
-                        header.find("span." + collapsedHeaderIndicator).click();
-                    },
-                    groupExpanded: function (evt, ui) {
-                        ok(companyNameCol.groupOptions.expanded === true, "Column is not expanded.");
-                        ok(header.find("span." + expandedHeaderIndicator).length === 1,
-                            "Column header is not with expanded header indicator.");
-                        start();
-                        $("#grid10").igGrid("destroy");
-                    }
-                }]
-            });
-        });
+			$("#grid10").igGrid({
+				width: "100%",
+				height: "500px",
+				autoGenerateColumns: false,
+				dataSource: nwCustomers,
+				responseDataKey: "results",
+				columns: [
+					{
+						headerText: "Company Information",
+						key: "CompanyInfo",
+						group: [
+							{
+								headerText: "Company Name", key: "CompanyName", dataType: "string",
+								groupOptions: {
+									hidden: "parentcollapsed"
+								}
+							},
+							{
+								headerText: "Contact Name", key: "ContactName", dataType: "string",
+							}
+						],
+						groupOptions: {
+							expanded: true,
+							allowGroupCollapsing: true
+						}
+					}
+				],
+				features: [{
+					name: 'MultiColumnHeaders',
+					groupCollapsed: function (evt, ui) {
+						ok(companyNameCol.groupOptions.expanded === false, "Column is not collapsed.");
+						ok(header.find("span." + collapsedHeaderIndicator).length === 1,
+							"Column header is not with collapsed header indicator.");
 
-        // bug #265476
-        asyncTest(testId_11, function () {
-            $("#grid10").igGrid({
-                dataSource: [],
-                dataSourceType: 'json',
-                autoGenerateColumns: false,
-                generateCompactJSONResponse: false,
-                columns: [
-                {
-                    headerText: 'QUESTION I',
-                    key: 'Group1',
-                    group: [{
-                        headerText: 'A',
-                        key: 'Q1',
-                    }, {
-                        headerText: 'B',
-                        key: 'Q4'
-                    }]
-                }, {
-                    headerText: 'QUESTION II',
-                    key: 'Group2',
-                    group: [{
-                        headerText: '1',
-                        key: 'Q2',
-                        hidden: true
-                    }, {
-                        headerText: '2',
-                        key: 'Q3'
-                    }]
-                }],
-                features: [{
-                    name: 'MultiColumnHeaders'
-                }, {
-                    name: 'Hiding'
-                }, {
-                    name: 'ColumnMoving'
-                }]
-            });
+						header.find("span." + collapsedHeaderIndicator).click();
+					},
+					groupExpanded: function (evt, ui) {
+						ok(companyNameCol.groupOptions.expanded === true, "Column is not expanded.");
+						ok(header.find("span." + expandedHeaderIndicator).length === 1,
+							"Column header is not with expanded header indicator.");
+						$("#grid10").igGrid("destroy");
+						$(document).off(".test10");
+						start();
+					}
+				}]
+			});
+		});
 
-            $("#grid10").igGridColumnMoving('moveColumn', 1, 0, true, false, function () {
-                $("#grid10").igGridHiding('showColumn', 'Q2', function () {
-                    equal($("#grid10_container thead tr[data-mch-level='0']").find('th').length, 4, "There are 3 headers from the first level");
-                    equal($("#grid10_container thead tr[data-mch-level='0']").find('th:first')[0].id, "grid10_Q2", "The hidden header is positioned correctly");
-                    equal($("#grid10_container thead tr[data-mch-level='0']").find('th:first').text(), "1", "The header text of the header is correct");
-                    start();
+		// bug #265476
+		asyncTest(testId_11, function () {
+			$("#grid10").igGrid({
+				dataSource: [],
+				dataSourceType: 'json',
+				autoGenerateColumns: false,
+				generateCompactJSONResponse: false,
+				columns: [
+				{
+					headerText: 'QUESTION I',
+					key: 'Group1',
+					group: [{
+						headerText: 'A',
+						key: 'Q1',
+					}, {
+						headerText: 'B',
+						key: 'Q4'
+					}]
+				}, {
+					headerText: 'QUESTION II',
+					key: 'Group2',
+					group: [{
+						headerText: '1',
+						key: 'Q2',
+						hidden: true
+					}, {
+						headerText: '2',
+						key: 'Q3'
+					}]
+				}],
+				features: [{
+					name: 'MultiColumnHeaders'
+				}, {
+					name: 'Hiding'
+				}, {
+					name: 'ColumnMoving'
+				}]
+			});
 
-                    $("#grid10").igGrid("destroy");
-                });
-            });
-        });
-    </script>
-    <script type="text/javascript" src="../../testswarm/inject.js"></script>
+			$("#grid10").igGridColumnMoving('moveColumn', 1, 0, true, false, function () {
+				$("#grid10").igGridHiding('showColumn', 'Q2', function () {
+					equal($("#grid10_container thead tr[data-mch-level='0']").find('th').length, 4, "There are 3 headers from the first level");
+					equal($("#grid10_container thead tr[data-mch-level='0']").find('th:first')[0].id, "grid10_Q2", "The hidden header is positioned correctly");
+					equal($("#grid10_container thead tr[data-mch-level='0']").find('th:first').text(), "1", "The header text of the header is correct");
+					start();
+
+					$("#grid10").igGrid("destroy");
+				});
+			});
+		});
+	</script>
+	<script type="text/javascript" src="../../testswarm/inject.js"></script>
 </head>
 <body>
-    <table>
-        <tbody>
-            <tr>
-                <td>
-                    <div id="container">
-                        <table id="grid1"></table>
-                        <table id="grid2"></table>
-                        <table id="grid3"></table>
-                        <table id="grid4"></table>
-                        <table id="grid5"></table>
-                        <table id="grid6"></table>
-                        <table id="grid7"></table>
-                        <table id="grid8"></table>
-                        <table id="grid9"></table>
-                        <table id="grid10"></table>
-                    </div>
-                </td>
-                <td>
-                    <div style="width:400px;overflow:auto;">
-                        <h1 id="qunit-header">Test results</h1>
-                        <h2 id="qunit-banner"></h2>
-                        <h2 id="qunit-userAgent"></h2>
-                        <ol id="qunit-tests"></ol>
-                    </div>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+	<table>
+		<tbody>
+			<tr>
+				<td>
+					<div id="container">
+						<table id="grid1"></table>
+						<table id="grid2"></table>
+						<table id="grid3"></table>
+						<table id="grid4"></table>
+						<table id="grid5"></table>
+						<table id="grid6"></table>
+						<table id="grid7"></table>
+						<table id="grid8"></table>
+						<table id="grid9"></table>
+						<table id="grid10"></table>
+					</div>
+				</td>
+				<td>
+					<div style="width:400px;overflow:auto;">
+						<h1 id="qunit-header">Test results</h1>
+						<h2 id="qunit-banner"></h2>
+						<h2 id="qunit-userAgent"></h2>
+						<ol id="qunit-tests"></ol>
+					</div>
+				</td>
+			</tr>
+		</tbody>
+	</table>
 </body>
 </html>

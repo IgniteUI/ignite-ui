@@ -2403,15 +2403,17 @@
 				$(".selector").%%WidgetName%%("destroy");
 			```
 			*/
-			var pager = this._pager();
+			var pager = this._pager(),
+				container = this.grid.container();
 			/* rebind the grid by setting pageSize to 0 */
 			this.pageSize(0);
 			this._deleteOld(true);
 			this.grid.element.off(".paging");
 			/* unbind events and remove elements */
 			if (this.options.showPageSizeDropDown === true &&
-				this.options.pageSizeDropDownLocation === "above") {
-				$("#" + this.grid.container()[ 0 ].id + " .ui-iggrid-pagesizedropdowncontainerabove").remove();
+				this.options.pageSizeDropDownLocation === "above" &&
+				container.length > 0) {
+				$("#" + container.id + " .ui-iggrid-pagesizedropdowncontainerabove").remove();
 			}
 			/* jQuery's remove is recursive and should take care of unregistering all events and removing all child elements */
 			pager.remove();

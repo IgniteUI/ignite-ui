@@ -3493,7 +3493,8 @@
 						.remove();
 			}
 			/* M.H. 1 Mar 2017 Fix for bug 229852: When igGridFiltering destroy method is called not all UI elements are destroyed. */
-			if (this.options.advancedModeEditorsVisible === false &&
+			if (this.options &&
+				this.options.advancedModeEditorsVisible === false &&
 				this.options.mode === "advanced" &&
 				this.options.renderFilterButton === true) {
 				for (i = 0; i < cols.length; i++) {
@@ -3523,7 +3524,6 @@
 			delete this._columnsAlteredHandler;
 
 			this._fcData = null;
-			this.options.columnSettings = null;
 			this.options = null;
 			if (this._loadingIndicator) {
 				delete this._loadingIndicator;
