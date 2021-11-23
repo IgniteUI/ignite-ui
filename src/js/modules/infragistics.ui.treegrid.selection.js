@@ -37,6 +37,7 @@
 		the filtering widget just attaches its functionality to the treegrid
 		igTreeGridSelection is extending igGrid Selection
 	*/
+	"use strict";
     $.widget("ui.igTreeGridSelection", $.ui.igGridSelection, {
         /* parentWidgetName="igTreeGrid"*/
 		css: {},

@@ -41,6 +41,7 @@
 	}
 }
 (function ($) {
+	"use strict";
 	var _aNull = function (val) { return val === null || val === undefined; },
 		_draggable = $.ui.draggable.prototype.widgetFullName || $.ui.draggable.prototype.widgetName,
 		_tree = $.ui.igTree.prototype.widgetFullName || $.ui.igTree.prototype.widgetName;

@@ -72,6 +72,7 @@
 	/*
 		igScheduler is a schedule control.
 	*/
+	"use strict";
 	$.widget("ui.igScheduler", $.ui.igWidget, {
 		localeWidgetName: "SchedulerLocale",
 		options: {

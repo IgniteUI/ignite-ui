@@ -37,6 +37,7 @@
 		the filtering widget just attaches its functionality to the treegrid
 		igTreeGridMultiColumnHeaders is extending igGrid MultiColumnHeaders
 	*/
+	"use strict";
     $.widget("ui.igTreeGridMultiColumnHeaders", $.ui.igGridMultiColumnHeaders, {
         /* parentWidgetName="igTreeGrid"*/
 		css: {},

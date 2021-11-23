@@ -30,6 +30,7 @@
 	}
 }
 (function ($) {
+	"use strict";
 	var _aNull = function (val) { return val === null || val === undefined; };
 	$.widget("ui.igTreeGrid", $.ui.igGrid, {
 		css: {

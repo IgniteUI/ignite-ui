@@ -39,6 +39,7 @@
 		the columnfixing widget just attaches its functionality to the treegrid
 		igTreeGridColumnFixing is extending igGrid ColumnFixing
 	*/
+	"use strict";
     $.widget("ui.igTreeGridColumnFixing", $.ui.igGridColumnFixing, {
         /* parentWidgetName="igTreeGrid"*/
 		_create: function () {

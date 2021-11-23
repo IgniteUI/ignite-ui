@@ -29,6 +29,7 @@
 	}
 }
 (function ($) {
+	"use strict";
 	$.widget("ui.igGridMultiColumnHeaders", $.ui.igWidget, {
 		localeWidgetName: "igGridMultiColumnHeaders",
 		/* parentWidgetName="igGrid"*/

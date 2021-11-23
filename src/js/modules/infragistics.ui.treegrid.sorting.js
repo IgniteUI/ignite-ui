@@ -37,6 +37,7 @@
 		the filtering widget just attaches its functionality to the treegrid
 		igTreeGridSorting is extending igGrid Sorting
 	*/
+	"use strict";
     $.widget("ui.igTreeGridSorting", $.ui.igGridSorting, {
         /* parentWidgetName="igTreeGrid"*/
 		css: {},

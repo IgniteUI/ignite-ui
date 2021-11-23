@@ -35,7 +35,7 @@
 	}
 }
 (function ($) {
-
+	"use strict";
 	$.widget("ui.igGridGroupBy", $.ui.igWidget, {
 		css: {
 			/* Classes applied to the markup that's being dragged*/

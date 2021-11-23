@@ -37,7 +37,7 @@
 }
 }
 (function ($) {
-
+	"use strict";
 	/*
 		igGridFiltering widget. The widget is pluggable to the element where the grid is instantiated and the actual igGrid object doesn't know about this
 		the filtering widget just attaches its functionality to the grid

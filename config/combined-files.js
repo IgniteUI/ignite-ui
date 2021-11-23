@@ -4,7 +4,7 @@ var grunt = require('grunt');
  * Prepare bundles for each localization
  */
 function buildLocaleBundles() {
-    var locales = ["bg", "cs", "da", "de", "en", "es", "fr", "hu", "it", "ja", "nl", "pl", "pt", "ro", "ru", "sv", "tr", "zh-Hans", "za-Hant"],
+    var locales = ["bg", "cs", "da", "de", "en", "es", "fr", "hu", "it", "ja", "nb", "nl", "pl", "pt", "ro", "ru", "sv", "tr", "zh-Hans", "zh-Hant"],
         newFiles = {}, i;
 
     for (i = 0; i < locales.length; i++) {
@@ -407,6 +407,27 @@ function appendAfterAMDWraps(src, appendText) {
     return src;
 }
 
+/**
+ * Processes the file before it is combined
+ * @param {string} src Text to process
+ * @param {string} filepath
+ * @param {boolean} skipLineRemove Skip removing lines marked for removal in combined files
+ * @returns {string} The processed text
+ */
+function processForBundling(src, filepath, skipLineRemove) {
+    src = removeStrictStatements(src);
+    src = replaceAMDWraps(src, filepath, skipLineRemove);
+    return src;
+}
+
+/**
+ * Removes "use strict" statements from the file
+ * @param {*} src Text to process
+ */
+function removeStrictStatements(src) {
+    src = src.replace(/\"use strict\";\r?\n|\r/g, '');
+    return src;
+}
 
 /**
  * Replace the AMD wrap with generic IIFE, suitable to be wrapped further in combined files.
@@ -441,7 +462,8 @@ module.exports = {
         core: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){' + '\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){' + '\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -459,7 +481,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/RELEASE/en/js/infragistics.core.js",
@@ -468,7 +490,9 @@ module.exports = {
         lob: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                // Replace all "use strict"; statements with a single one at the top
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -492,8 +516,8 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
-                footer: '});'
+                process: processForBundling,
+                footer: '});',
             },
             dest: "./dist/RELEASE/en/js/infragistics.lob.js",
             src: lobBundle("./dist/RELEASE/debug")
@@ -501,7 +525,8 @@ module.exports = {
         dv: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -525,7 +550,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/RELEASE/en/js/infragistics.dv.js",
@@ -534,7 +559,8 @@ module.exports = {
         excel: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -546,7 +572,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/RELEASE/en/js/infragistics.excel-bundled.js",
@@ -555,7 +581,8 @@ module.exports = {
         spreadsheet: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -568,7 +595,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/RELEASE/en/js/infragistics.spreadsheet-bundled.js",
@@ -577,7 +604,8 @@ module.exports = {
         scheduler: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -589,7 +617,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/RELEASE/en/js/infragistics.scheduler-bundled.js",
@@ -605,7 +633,8 @@ module.exports = {
         coreja: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){' + '\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){' + '\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -623,7 +652,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/RELEASE/ja/js/infragistics.core.js",
@@ -632,7 +661,8 @@ module.exports = {
         lobja: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -656,7 +686,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/RELEASE/ja/js/infragistics.lob.js",
@@ -665,7 +695,8 @@ module.exports = {
         dvja: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -689,7 +720,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/RELEASE/ja/js/infragistics.dv.js",
@@ -698,7 +729,8 @@ module.exports = {
         excelja: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -710,7 +742,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/RELEASE/ja/js/infragistics.excel-bundled.js",
@@ -719,7 +751,8 @@ module.exports = {
         spreadsheetja: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -732,7 +765,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/RELEASE/ja/js/infragistics.spreadsheet-bundled.js",
@@ -741,7 +774,8 @@ module.exports = {
         schedulerja: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -753,7 +787,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/RELEASE/ja/js/infragistics.scheduler-bundled.js",
@@ -772,7 +806,8 @@ module.exports = {
         coretrialen: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){' + '\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){' + '\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -790,7 +825,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/TRIAL/en/js/infragistics.core.js",
@@ -799,7 +834,8 @@ module.exports = {
         lobtrialen: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -823,7 +859,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/TRIAL/en/js/infragistics.lob.js",
@@ -832,7 +868,8 @@ module.exports = {
         dvtrialen: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -856,7 +893,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/TRIAL/en/js/infragistics.dv.js",
@@ -865,7 +902,8 @@ module.exports = {
         excelTrialEn: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -877,7 +915,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/TRIAL/en/js/infragistics.excel-bundled.js",
@@ -886,7 +924,8 @@ module.exports = {
         spreadsheetTrialEn: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -899,7 +938,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/TRIAL/en/js/infragistics.spreadsheet-bundled.js",
@@ -908,7 +947,8 @@ module.exports = {
         schedulerTrialEn: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -920,7 +960,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/TRIAL/en/js/infragistics.scheduler-bundled.js",
@@ -939,7 +979,8 @@ module.exports = {
         coreTrialJa: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){' + '\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){' + '\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -957,7 +998,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/TRIAL/ja/js/infragistics.core.js",
@@ -966,7 +1007,8 @@ module.exports = {
         lobTrialJa: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -990,7 +1032,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/TRIAL/ja/js/infragistics.lob.js",
@@ -999,7 +1041,8 @@ module.exports = {
         dvTrialJa: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -1023,7 +1066,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/TRIAL/ja/js/infragistics.dv.js",
@@ -1032,7 +1075,8 @@ module.exports = {
         excelTrialJa: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -1044,7 +1088,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/TRIAL/ja/js/infragistics.excel-bundled.js",
@@ -1053,7 +1097,8 @@ module.exports = {
         spreadsheetTrialJa: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -1066,7 +1111,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/TRIAL/ja/js/infragistics.spreadsheet-bundled.js",
@@ -1075,7 +1120,8 @@ module.exports = {
         schedulerTrialJa: {
             options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '(function(factory){\n' +
+                banner: '"use strict";\n' +
+                    '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
                     '			"jquery",\n' +
@@ -1087,7 +1133,7 @@ module.exports = {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: replaceAMDWraps,
+                process: processForBundling,
                 footer: '});'
             },
             dest: "./dist/TRIAL/ja/js/infragistics.scheduler-bundled.js",

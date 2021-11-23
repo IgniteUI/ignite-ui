@@ -37,6 +37,7 @@
 		the resizing widget just attaches its functionality to the treegrid
 		igTreeGridResizing is extending igGrid Resizing
 	*/
+	"use strict";
     $.widget("ui.igTreeGridResizing", $.ui.igGridResizing, {
         /* parentWidgetName="igTreeGrid"*/
 		options: {

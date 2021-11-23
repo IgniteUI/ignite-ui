@@ -34,7 +34,7 @@
 	}
 }
 (function ($) {
-
+	"use strict";
 	/* We will define a new widget for paging. That kind of widget is completely independent one and doesn't subclass the grid */
 	/* it subscribes to grid events such as BodyRendered, and has the grid instance (igGrid) injected into it */
 	/* for paging */

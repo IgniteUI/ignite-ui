@@ -32,7 +32,7 @@
 	}
 }
 (function ($) {
-
+	"use strict";
 	$.widget("ui.igGridSummaries", $.ui.igWidget, {
 		/*
 		igGridSummaries widget

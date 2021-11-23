@@ -32,6 +32,7 @@
 	}
 }
 (function ($) {
+	"use strict";
 	/*
 		igGridResizing summary
 	*/

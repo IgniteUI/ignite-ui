@@ -37,6 +37,7 @@
 		the paging widget just attaches its functionality to the treegrid
 		igTreeGridPaging is extending igGrid Paging
 	*/
+	"use strict";
     $.widget("ui.igTreeGridPaging", $.ui.igGridPaging, {
         /* parentWidgetName="igTreeGrid"*/
 		css: {
