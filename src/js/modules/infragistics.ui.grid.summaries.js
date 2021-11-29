@@ -1834,9 +1834,7 @@
 
 			this._clearAllRows();
 			this.newColumnSettings = null;
-			this.options.columnSettings = null;
 			this.options = null;
-			this._summariesRows.length = 0;
 			this._summariesRows = null;
 			if (this._activeDialog) {
 				this._activeDialog.remove();
@@ -2573,10 +2571,14 @@
 		_clearAllRows: function () {
 			/* remove all rows as markup AND remove internal rows Data */
 			var i,
-				summaryRowsLength = this._summariesRows.length,
+				summaryRowsLength,
 				hasFixedColumns = this.grid.hasFixedColumns(),
 				$row;
 
+			if (!this._summariesRows) {
+				return;
+			}
+			summaryRowsLength = this._summariesRows.length;
 			for (i = 0; i < summaryRowsLength; i++) {
 				$row = this.grid._rootContainer().find("#" + this._summariesRows[ i ].id);
 				$row.remove();

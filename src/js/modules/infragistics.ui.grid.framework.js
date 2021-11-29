@@ -6785,7 +6785,7 @@
 					}
 					if (col.crs === colrs && col.group) {
 						// we'll only preserve places for visible columns from the group
-						nCols.push.apply(nCols, $.grep(col.group, this._columnVisible).slice(0));
+						nCols.push.apply(nCols, $.grep(col.group, $.proxy(this._columnVisible, this)).slice(0));
 					} else {
 						nCols.push(col);
 					}
@@ -8769,7 +8769,7 @@
 					if (!isHidden) {
 						$th.attr("colspan", ++colspan);
 						parent.colspan = colspan;
-						visibleChildren = parent.children.filter(this._columnVisible);
+						visibleChildren = parent.children.filter($.proxy(this._columnVisible, this));
 						indexInParent = visibleChildren.indexOf(this.columnByKey(key));
 						targetIndex = indexInParent === 0 ? 1 : indexInParent - 1;
 						after = indexInParent > targetIndex;
@@ -13208,7 +13208,7 @@
 			for (i = 0; i < features.length; i++) {
 				/* L.A. 20 February 2013 - jQuery 1.9 compatibility
 				Don"t call destroy on non existing widget (or already destroyed one) */
-				if (e.data("igGrid" + features[ i ].name)) {
+				if (features[ i ] && e.data("igGrid" + features[ i ].name)) {
 					e[ "igGrid" + features[ i ].name ]("destroy");
 				}
 			}

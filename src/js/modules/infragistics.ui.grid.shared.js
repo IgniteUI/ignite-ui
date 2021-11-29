@@ -1166,9 +1166,8 @@
 		},
 		destroy: function () {
 			this.editor.element.unbind(".updating");
-			this.editor.destroy();
 			if (this.outerContainer && this.outerContainer instanceof $) {
-				this.outerContainer.remove();
+				this.outerContainer.empty();
 			}
 		}
 	});
