@@ -833,9 +833,12 @@
 							}
 						}
 
-					    // H.A. 08.08.2017 - fix bug #226613: Expanded child rows do not get exported when load on demand is enabled
+					    // H.A. 08.08.2017 - fix bug #236613: Expanded child rows do not get exported when load on demand is enabled
 						if (childGrid.length > 0 && this._gridType === "igHierarchicalGrid") {
-						    dataRowObj = childGrid.data().igGrid.dataSource.data();
+						  // V.D. 05.11.2021 - fix bug #273160: Filters are not applied to a child band in the exported Excel
+							var filteredData = this.settings.gridFeatureOptions.filtering !== "none" ?
+								childGrid.data().igGrid.dataSource.filteredData() : undefined;
+							dataRowObj = filteredData ? filteredData : childGrid.data().igGrid.dataSource.data();
 						} else {
 							dataRowObj = dataRow[ prop ][ responseDataKey ] ? dataRow[ prop ][ responseDataKey ] :
 								dataRow[ prop ];
