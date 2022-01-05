@@ -26,6 +26,7 @@ namespace Infragistics.ScriptCombiner.Models
 		private Dictionary<string, Widget> _userWidgets;
 		private Dictionary<string, string> _groupsMap;
 		private Dictionary<string, string> _descriptions;
+		public List<ProductVersion> productVersions = new List<ProductVersion>();
 		private string _userTheme;
 		private ThemeElement[] _userThemeContent;
 		private string _pathResources;
@@ -92,7 +93,7 @@ namespace Infragistics.ScriptCombiner.Models
 				this.Themes.Add("infragistics2012", new ThemeElement[] { new ThemeFolder("infragistics2012") });
 				this.Themes.Add("ios", new ThemeElement[] { new ThemeFolder("ios") });
 				this.Themes.Add("metro", new ThemeElement[] { new ThemeFolder("metro") });
-                userVersion = float.Parse(this.UserVersion);
+                userVersion = float.Parse(this.UserVersion, CultureInfo.InvariantCulture.NumberFormat);
 				if (userVersion > 17.1)
 				{
 					//different structure in 17.2
