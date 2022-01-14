@@ -130,7 +130,7 @@
                                 {
                                     foreach (ProductVersion version in Model.productVersions)
                                     {
-                                         <option value="@version.VersionNumber">@version.Description</option>
+                                        <option value="@version.VersionNumber" @( Model.UserVersion != null && version.VersionNumber.EndsWith(Model.UserVersion) ? "selected" : "")>@version.Description</option>
                                     }
                                 }
                                 else
