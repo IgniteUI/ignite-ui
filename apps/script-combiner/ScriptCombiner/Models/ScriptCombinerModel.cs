@@ -93,7 +93,7 @@ namespace Infragistics.ScriptCombiner.Models
 				this.Themes.Add("infragistics2012", new ThemeElement[] { new ThemeFolder("infragistics2012") });
 				this.Themes.Add("ios", new ThemeElement[] { new ThemeFolder("ios") });
 				this.Themes.Add("metro", new ThemeElement[] { new ThemeFolder("metro") });
-                userVersion = float.Parse(this.UserVersion, CultureInfo.InvariantCulture.NumberFormat);
+                _ = float.TryParse(this.UserVersion, out userVersion);
 				if (userVersion > 17.1)
 				{
 					//different structure in 17.2

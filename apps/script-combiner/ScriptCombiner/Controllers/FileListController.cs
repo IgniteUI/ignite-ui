@@ -19,8 +19,8 @@ namespace Infragistics.ScriptCombiner.Controllers
                 var model = new ScriptCombinerModel();
                 // format: "mobile:X:Y", where X can be "r" or "t" (release/trial), and Y is version
                 string[] fields = userValue.Split(':');
-                model.UserVersion = fields[2];
-                model.IsUserValid = fields[1].Equals("r");
+                model.UserVersion = fields[4];
+                model.IsUserValid = fields[2].Equals("r");
                 model.IsTrial = !model.IsUserValid;
                 model.UserValue = userValue;
 
