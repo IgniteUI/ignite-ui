@@ -41,6 +41,10 @@ namespace Infragistics.ScriptCombiner.Controllers
 			{
 				ScriptCombinerModel model = ObjectFactory.CreateScriptCombinerModel();
 				await SetScriptCombinerModel(model);
+				if (model.productVersions.Count > 0)
+                {
+					model.UserVersion = model.productVersions.First().VersionNumber;
+				}
 
 				return View(model);
 			}
@@ -234,6 +238,7 @@ namespace Infragistics.ScriptCombiner.Controllers
 					model.productVersions.Add(newVersion);
 				}
 				model.productVersions = model.productVersions.OrderByDescending(x => x.VersionNumber).ToList();
+				model.IsTrial = false;
 			}
 		}
 	}
