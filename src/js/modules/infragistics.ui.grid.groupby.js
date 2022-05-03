@@ -5042,7 +5042,7 @@
 				groupby = this, i, copy, gbObj, eArgs, noCancel, sExprs = [  ], gbExprs = [  ];
 			this.options.groupedColumns = [  ];
 			this.grid.dataSource.settings.sorting.expressions =
-				this.grid.dataSource.settings.sorting.expressions.filter(expr => expr.isSorting);
+				this.grid.dataSource.settings.sorting.expressions.filter(function (expr) { return !!expr.isSorting });
 			copy = this._orderedGroupedCols.slice(0);
 			this._orderedGroupedCols = [  ];
 			items.each(function () {
