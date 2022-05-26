@@ -2564,6 +2564,7 @@
 				startCellIndex = startCellIndex + endCellIndex;
 				endCellIndex = startCellIndex - endCellIndex;
 				startCellIndex = startCellIndex - endCellIndex;
+				startElement = endElement;
 			}
 			crLength = endCellIndex - startCellIndex + 1;
 			/* we will select the cells directly in this case
