@@ -81,13 +81,15 @@
     <Sample>chart-type</Sample>
     <Sample>indicator-type</Sample>
     <Sample>legend</Sample>
+	<Sample>data-legend</Sample>
     <Sample>scale-breaks</Sample>
     <Sample>trendlines</Sample>
     <Sample>volume-type</Sample>
     <Sample>callout-layer</Sample>
     <Sample>category-tooltip-layer</Sample>
-    <Sample>crosshairs-layer</Sample>
-    <Sample>final-value-layer</Sample>
-    <Sample>item-tooltip-layer</Sample> 
+	<Sample>data-tooltip</Sample>
+	<Sample>item-tooltip-layer</Sample>
+	<Sample>crosshairs-layer</Sample>
+    <Sample>final-value-layer</Sample>    
   </TOC>
 </Component>

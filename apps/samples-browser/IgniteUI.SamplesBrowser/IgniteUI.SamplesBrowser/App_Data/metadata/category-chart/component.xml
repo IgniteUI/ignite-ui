@@ -168,16 +168,18 @@
     <Sample>axis-tickmarks</Sample>
     <Sample>axis-titles</Sample>
     <Sample>databinding</Sample>
+	<Sample>data-legend</Sample>
     <Sample>chart-types</Sample> 
     <Sample>callout-layer</Sample> 
     <Sample>category-highlight-layer</Sample> 
     <Sample>category-tooltip-layer</Sample> 
-    <Sample>crosshairs-layer</Sample> 
+    <Sample>crosshairs-layer</Sample>	
     <Sample>final-value-layer</Sample> 
-    <Sample>item-hightlight-layer</Sample> 
+    <Sample>item-hightlight-layer</Sample> 	
     <Sample>item-tooltip-layer</Sample> 
     <Sample>marker-types</Sample> 
     <Sample>titles</Sample>
     <Sample>tooltips</Sample>
+	<Sample>data-tooltip</Sample>
  	</TOC>
 </Component>

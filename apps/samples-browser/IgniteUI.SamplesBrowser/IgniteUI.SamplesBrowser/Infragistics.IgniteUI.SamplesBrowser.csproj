@@ -377,6 +377,8 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\category-chart\crosshairs-layer.xml" />
+    <Content Include="App_Data\metadata\category-chart\data-legend.xml" />
+    <Content Include="App_Data\metadata\category-chart\data-tooltip.xml" />
     <Content Include="App_Data\metadata\category-chart\databinding.xml" />
     <Content Include="App_Data\metadata\category-chart\final-value-layer.xml" />
     <Content Include="App_Data\metadata\category-chart\item-hightlight-layer.xml" />
@@ -426,6 +428,8 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_Data\metadata\combo\xml-binding.xml" />
+    <Content Include="App_Data\metadata\data-chart\data-legend.xml" />
+    <Content Include="App_Data\metadata\data-chart\data-tooltip.xml" />
     <Content Include="App_Data\metadata\data-chart\using-angular.xml" />
     <Content Include="App_Data\metadata\data-chart\aspnet-mvc-helper.xml" />
     <Content Include="App_Data\metadata\data-chart\axis-title.xml" />
@@ -599,6 +603,8 @@
     <Content Include="App_Data\metadata\financial-chart\chart-type.xml" />
     <Content Include="App_Data\metadata\financial-chart\component.xml" />
     <Content Include="App_Data\metadata\financial-chart\crosshairs-layer.xml" />
+    <Content Include="App_Data\metadata\financial-chart\data-legend.xml" />
+    <Content Include="App_Data\metadata\financial-chart\data-tooltip.xml" />
     <Content Include="App_Data\metadata\financial-chart\final-value-layer.xml" />
     <Content Include="App_Data\metadata\financial-chart\indicator-type.xml" />
     <Content Include="App_Data\metadata\financial-chart\item-tooltip-layer.xml" />
