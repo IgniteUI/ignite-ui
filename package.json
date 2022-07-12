@@ -5,7 +5,7 @@
     "url": "http://tfs3.infragistics.local:8080/tfs/Engineering/NetAdvantage/_git/ignite-ui"
   },
   "dependencies": {
-    "@infragistics/ignite-ui-xplatform": "22.1.96",
+    "@infragistics/ignite-ui-xplatform": "22.1.133",
     "@types/ignite-ui": "latest",
     "jquery": "^1.9.1",
     "jquery-ui": "^1.13.0",
