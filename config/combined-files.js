@@ -182,6 +182,7 @@ function dvBundle(rootPath, trial) {
 		`${rootPath}/js/modules/infragistics.zoomslider_core.js`,
         `${rootPath}/js/modules/infragistics.financialchart.js`,
         `${rootPath}/js/modules/infragistics.ui.chartlegend.js`,
+        `${rootPath}/js/modules/infragistics.ui.datalegend.js`,
         `${rootPath}/js/modules/infragistics.ui.chart.js`,
         `${rootPath}/js/modules/infragistics.ui.categorychart.js`,
         `${rootPath}/js/modules/infragistics.ui.doughnutchart.js`,
