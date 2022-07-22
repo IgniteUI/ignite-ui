@@ -8,7 +8,7 @@
         /// <summary>
         /// Specify copyright year
         /// </summary>
-		public const string EndCopyrightYear = "2021";
+		public const string EndCopyrightYear = "2022";
 #if CLR5
 		/// <summary>
 		/// The CLR version
