@@ -51,9 +51,10 @@ namespace Infragistics.Web.Mvc
 
             if (Value != null)
             {
-                string data = JsonConvert.SerializeObject(Value);
+				JsonSerializerSettings settings = new JsonSerializerSettings() { DateTimeZoneHandling = DateTimeZoneHandling.Utc };
+				string data = JsonConvert.SerializeObject(Value, settings);
 
-                var bytes = System.Text.Encoding.UTF8.GetBytes(data);
+				var bytes = System.Text.Encoding.UTF8.GetBytes(data);
                 response.Body.WriteAsync(bytes,0, bytes.Length);
                 //(serializer.Serialize(Value));
             }
