@@ -25,53 +25,42 @@
     <div id="chart" style="width:98%;height:500px"></div>
 
     <script>
-        function StockDataService() {
-            this.ApiKey = "apikey=***REMOVED***";
-            this.QueryFunction = "/query?function=TIME_SERIES_DAILY";
-            this.QueryOutput = "outputsize={1}";
-            this.Querysymbol = "symbol={0}";
-            this.ServiceAddress = "https://www.alphavantage.co";
-            this.ServiceUrl = this.ServiceAddress + this.QueryFunction + "&" + this.Querysymbol + "&" + this.QueryOutput + "&" + this.ApiKey;
-        }
-        StockDataService.prototype.requestDataFor = function (symbol, truncate, callback) {
-            var outputSize = truncate ? "compact" : "full";
-            var url = this.ServiceUrl.replace("{0}", symbol).replace("{1}", outputSize);
-            console.log("getting data from: \n" + url)
+        $(function () {                    
             $.ajax({
                 type: "Get",
-                url: url,
-                //async: false,
+                url: "http://static.infragistics.com/xplatform/data/stocks/stockMicrosoft.json",                
                 dataType: "json",
-                success: function (data) {
-                    var items = data["Time Series (Daily)"];
+                success: function (data) {                    
                     var result = [];
-                    for (ii in items) {
-                        var item = items[ii];
+                    for (var i = 0; i < data.length; i++) {
+                        var item = data[i];
+
+                        var itemDate = item.date;
+
+                        var split = itemDate.split('-');
+
+                        if (split[1] === "00") {
+                            itemDate = split[0] + "-12-" + split[2];
+                        }
+
                         result.push({
-                            time: new Date(ii),
-                            open: +item["1. open"],
-                            high: +item["2. high"],
-                            low: +item["3. low"],
-                            close: +item["4. close"],
-                            volume: +item["5. volume"]
+                            date: new Date(itemDate),
+                            open: item.open,
+                            high: item.high,
+                            low: item.low,
+                            close: item.close,
+                            volume: item.volume
                         });
                     }
-                    result.title = data["Meta Data"]["2. Symbol"];
-                    callback(result);
+
+                    createChart(result);
                 }
             });
-        }
-
-        $(function () {
-            
-            var service = new StockDataService();
-            service.requestDataFor("MSFT", true, createChart);
 
             function createChart(data) {
                 $("#chart").igFinancialChart({
-                    dataSource: data
+                    dataSource: data                                   
                 });
-
             }
         });
     </script>
