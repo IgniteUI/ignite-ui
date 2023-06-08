@@ -6,9 +6,9 @@
     <ShortDescription>This sample demonstrates usage of the igDataLegend with the igCategoryChart control.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Data Legend</Title>
+    <Title>データ凡例</Title>
     <Description></Description>
-    <ShortDescription>This sample demonstrates usage of the igDataLegend with the igCategoryChart control.</ShortDescription>
+    <ShortDescription>このサンプルでは、igCategoryChart コントロールで igDataLegend を使用する方法を紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>

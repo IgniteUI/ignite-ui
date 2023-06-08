@@ -6,9 +6,9 @@
     <ShortDescription>This sample demonstrates usage of the data tooltip layer in the igFinancialChart control.</ShortDescription>
   </LocalizedContent>
   <LocalizedContent Language="ja">
-    <Title>Data Tooltip</Title>
+    <Title>データ ツールチップ</Title>
     <Description></Description>
-    <ShortDescription>This sample demonstrates usage of the data tooltip layer in the igFinancialChart control.</ShortDescription>
+    <ShortDescription>このサンプルでは、igFinancialChart コントロールでデータ ツールチップ レイヤーを使用する方法を紹介します。</ShortDescription>
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
