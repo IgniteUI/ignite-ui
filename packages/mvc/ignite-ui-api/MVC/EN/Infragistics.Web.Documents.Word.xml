@@ -4,6 +4,51 @@
         <name>Infragistics.Web.Documents.Word</name>
     </assembly>
     <members>
+        <member name="T:Infragistics.Shared.AssemblyVersion">
+            <summary>
+            Contains version information for the Infragistics assemblies.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.MajorMinor">
+            <summary>
+            Major.Minor number portion of the assembly version
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Build">
+            <summary>
+            Build number portion of the assembly version
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Revision">
+            <summary>
+            Revision number portion of the assembly version
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Version">
+            <summary>
+            Assembly version number
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.CompanyName">
+            <summary>
+            Assembly company name
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.EndCopyrightYear">
+            <summary>
+            End year of assembly copyright
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.SatelliteContractVersion">
+            <summary>
+            The assembly version number for the satellite assemblies.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Configuration">
+            <summary>
+            The current build configuration for the assembly.
+            </summary>
+        </member>
         <member name="T:Infragistics.Documents.Word.AnchorsCollection">
             <summary>
             Contains the anchored content for the associated
@@ -2201,51 +2246,6 @@
             <see cref="T:Infragistics.Documents.Word.TableRow">TableRow</see>
             that was inserted.
             </returns>
-        </member>
-        <member name="T:Infragistics.Shared.AssemblyVersion">
-            <summary>
-            Contains version information for the Infragistics assemblies.
-            </summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.MajorMinor">
-            <summary>
-            Major.Minor number portion of the assembly version
-            </summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.Build">
-            <summary>
-            Build number portion of the assembly version
-            </summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.Revision">
-            <summary>
-            Revision number portion of the assembly version
-            </summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.Version">
-            <summary>
-            Assembly version number
-            </summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.CompanyName">
-            <summary>
-            Assembly company name
-            </summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.EndCopyrightYear">
-            <summary>
-            End year of assembly copyright
-            </summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.SatelliteContractVersion">
-            <summary>
-            The assembly version number for the satellite assemblies.
-            </summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.Configuration">
-            <summary>
-            The current build configuration for the assembly.
-            </summary>
         </member>
     </members>
 </doc>

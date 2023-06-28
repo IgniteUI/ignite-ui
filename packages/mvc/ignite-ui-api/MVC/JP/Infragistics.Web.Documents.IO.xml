@@ -4,6 +4,51 @@
         <name>Infragistics.Web.Documents.IO</name>
     </assembly>
     <members>
+        <member name="T:Infragistics.InfragisticsFeatureAttribute">
+            <summary>新機能の一部として追加された、公開される型またはメンバーを示します。</summary>
+        </member>
+        <member name="M:Infragistics.InfragisticsFeatureAttribute.#ctor">
+            <summary>新しい <see cref="T:Infragistics.InfragisticsFeatureAttribute"/> インスタンスを作成します。</summary>
+        </member>
+        <member name="P:Infragistics.InfragisticsFeatureAttribute.Exclude">
+            <summary>メンバーまたは型が内部の機能ヘルプから除外されるかどうかを示す値を取得または設定します。</summary>
+        </member>
+        <member name="P:Infragistics.InfragisticsFeatureAttribute.FeatureName">
+            <summary>機能の短い名前の説明を取得または設定します。</summary>
+        </member>
+        <member name="P:Infragistics.InfragisticsFeatureAttribute.SubFeatureName">
+            <summary>より詳細なサブ機能の名前の説明を取得または設定します。</summary>
+        </member>
+        <member name="P:Infragistics.InfragisticsFeatureAttribute.Version">
+            <summary>機能が追加されたバージョンを取得または設定します。</summary>
+        </member>
+        <member name="T:Infragistics.Shared.AssemblyVersion">
+            <summary>Infragistics アセンブリのバージョン情報を含みます。</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.MajorMinor">
+            <summary>アセンブリ バージョンの Major.Minor の番号部分</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Build">
+            <summary>アセンブリ バージョンのビルド番号部分</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Revision">
+            <summary>アセンブリ バージョンの Revision 番号部分</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Version">
+            <summary>アセンブリ バージョン番号。</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.CompanyName">
+            <summary>アセンブリ会社名。</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.EndCopyrightYear">
+            <summary>アセンブリ著作権の終了年。</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.SatelliteContractVersion">
+            <summary>サテライト アセンブリのアセンブリ バージョン番号。</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Configuration">
+            <summary>アセンブリ用の現在のビルド構成。</summary>
+        </member>
         <member name="T:Infragistics.Documents.Core.Packaging.IPackageFactory">
             <summary>ストリームと FileMode を使用して IPackage を作成するのに使用されるファクトリ クラスです。</summary>
         </member>
@@ -504,15 +549,71 @@
             <summary>重複: Infragistics.Documents.Excel.Utilities.GetXmlDeclaration</summary>
         </member>
         <member name="P:Infragistics.Documents.Core.SerializationUtilities.ColorEmpty">
-            <summary>Color.Empty を交換します。</summary>
+            <summary>Color.Empty を置き換えます。</summary>
         </member>
         <member name="M:Infragistics.Documents.Core.SerializationUtilities.GetResolution(System.Drawing.Image)">
-            <summary>インチ毎のドット表される、指定した画像のグラフィック解像度を返します。</summary>
+            <summary>インチ毎のドットで表される、指定した画像のグラフィック解像度を返します。</summary>
             <param name="image">解像度を返すための画像。</param>
             <returns>解像度の水平および垂直コンポーネントを含む SizeF 構造体。</returns>
         </member>
         <member name="M:Infragistics.Documents.Core.SerializationUtilities.ToHexBinary3(System.Drawing.Color)">
             <summary>指定した色値から ST_HexBinary3 データ型と互換性のある文字列を返します。</summary>
+        </member>
+        <member name="T:Infragistics.Documents.DocumentsResourceCustomizer">
+            <summary>リソース文字列のカスタマイズ機能を提供するクラス。</summary>
+            <remarks>
+            </remarks>
+        </member>
+        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.#ctor">
+            <summary>DocumentsResourceCustomizer クラスの新しいインスタンスを作成します。</summary>
+        </member>
+        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.GetCustomizedString(System.String)">
+            <summary>指定した文字列リソース名によって識別されるカスタマイズされた文字列を取得します。</summary>
+            <param name="name">カスタマイズされた文字列リソース名。</param>
+            <returns>カスタマイズした文字列。リソースがカスタマイズされていなければ null。</returns>
+            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetAllCustomizedStrings"/>
+            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)"/>
+            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
+        </member>
+        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetAllCustomizedStrings">
+            <summary><see cref="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)"/> メソッドを呼び出してカスタマイズした文字列をすべてクリアします。</summary>
+            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
+            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)"/>
+        </member>
+        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)">
+            <summary>特定の文字列リソース名で識別されるカスタマイズ文字列をリセットします。</summary>
+            <param name="name">リセット後、対象の文字列はリソースファイルから読み込みされるようになります。</param>
+            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
+        </member>
+        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)">
+            <summary>指定された文字列リソース名によって識別されるカスタマイズされた文字列を設定します。</summary>
+            <param name="name">リセット後、対象の文字列はリソースファイルから読み込みされるようになります。</param>
+            <param name="customizedText">カスタマイズした文字列。null の場合、<see cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)"/> を呼び出したときと同じ結果になります。</param>
+            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetAllCustomizedStrings"/>
+            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)"/>
+        </member>
+        <member name="T:Infragistics.Documents.Resources">
+            <summary>このアセンブリ用の <see cref="T:Infragistics.Documents.DocumentsResourceCustomizer"/> インスタンスを公開します。</summary>
+            <seealso cref="P:Infragistics.Documents.Resources.Customizer"/> 
+            <seealso cref="T:Infragistics.Documents.DocumentsResourceCustomizer"/> 
+        </member>
+        <member name="P:Infragistics.Documents.Resources.Customizer">
+            <summary>このアセンブリの <see cref="T:Infragistics.Documents.DocumentsResourceCustomizer"/> を返します。</summary>
+            <seealso cref="T:Infragistics.Documents.DocumentsResourceCustomizer"/> 
+        </member>
+        <member name="M:Infragistics.Documents.Resources.GetString(System.String,System.Object[])">
+            <summary>指定された名前とデフォルト使用言語を使用してリソース文字列を返します。</summary>
+            <param name="name">取得する文字列リソースの名前。</param>
+            <param name="args">文字列を書式設定するとき、string.Format メソッドに提供される引数。</param>
+        </member>
+        <member name="M:Infragistics.Documents.Resources.GetString(System.String)">
+            <summary>指定したリソース名とデフォルト使用言語を使用して リソース文字列を返します。この文字列は指定した引数を使用して書式設定されます。</summary>
+            <param name="name">取得する文字列リソースの名前。</param>
+        </member>
+        <member name="M:Infragistics.Documents.Resources.GetObject(System.String)">
+            <summary>指定された名前を使用してリソース オブジェクトを返します。</summary>
+            <param name="name">リソース項目の名前。</param>
+            <returns>指定されたリソースを含むオブジェクト。</returns>
         </member>
         <member name="T:Infragistics.Documents.Word.Anchor">
             <summary>文書内の特定の場所にアンカーをカプセル化します。</summary>
@@ -1530,7 +1631,7 @@
             <summary>コンテンツ サイズに関係なく、指定した値と同じになる線の高さを指定します。コンテンツはこの設定で必要なためクリップされます。</summary>
         </member>
         <member name="F:Infragistics.Documents.Word.WordNumberingElementType.numbering">
-            <summary>段落番号</summary>
+            <summary>numbering</summary>
         </member>
         <member name="F:Infragistics.Documents.Word.WordNumberingElementType.abstractNum">
             <summary>abstractNum</summary>
@@ -2046,7 +2147,7 @@
         <member name="M:Infragistics.Documents.Word.Padding.PaddingConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext,System.Globalization.CultureInfo,System.Object,System.Type)">
             <summary>指定されたコンテキストとカルチャ情報を使用して、特定の値オブジェクトを指定された型に変換します。</summary>
             <param name="context">フォーマット コンテキストを提供する System.ComponentModel.ITypeDescriptorContext。</param>
-            <param name="culture"> System.Globalization.CultureInfo。null が渡される場合は、現在のカルチャが前提となります。</param>
+            <param name="culture">System.Globalization.CultureInfo。null が渡される場合は、現在のカルチャが前提となります。</param>
             <param name="value">変換する System.Object。</param>
             <param name="destinationType">値パラメーターの変換先の System.Type。</param>
             <returns>変換された値を表す System.Object。</returns>
@@ -2062,7 +2163,7 @@
         <member name="M:Infragistics.Documents.Word.Padding.PaddingConverter.GetCreateInstanceSupported(System.ComponentModel.ITypeDescriptorContext)">
             <summary>指定されたコンテキストを使用して、このオブジェクトの値を変更するために、新しい値を作成する <see cref="M:System.ComponentModel.TypeConverter.CreateInstance(System.Collections.IDictionary)"/> への呼び出しが必要かどうかを返します。</summary>
             <param name="context">書式コンテキストを提供する <see cref="T:System.ComponentModel.ITypeDescriptorContext"/>。</param>
-            <returns> このオブジェクトのプロパティを変更するために、新しい値を作成する <see cref="M:System.ComponentModel.TypeConverter.CreateInstance(System.Collections.IDictionary)"/> への呼び出しが必要の場合は true、そうでない場合は false です。</returns>
+            <returns>このオブジェクトのプロパティを変更するために、新しい値を作成する <see cref="M:System.ComponentModel.TypeConverter.CreateInstance(System.Collections.IDictionary)"/> への呼び出しが必要の場合は true、そうでない場合は false です。</returns>
         </member>
         <member name="M:Infragistics.Documents.Word.Padding.PaddingConverter.GetProperties(System.ComponentModel.ITypeDescriptorContext,System.Object,System.Attribute[])">
             <summary>指定したコンテキストと属性を使用して、値パラメーターによって指定される配列のタイプのプロパティのコレクションを返します。</summary>
@@ -2205,7 +2306,7 @@
         <member name="T:Infragistics.Documents.Word.BulletProperties">
             <summary><see cref="T:Infragistics.Documents.Word.ParagraphProperties">paragraph</see> を箇条書き項目として、または段落番号の自動設定で表示する方法を提供します。</summary>
             <remarks>
-            <p class="body">このクラスのインスタンスは直接作成できません。このクラスの参照を取得するためには <see cref="M:Infragistics.Documents.Word.WordDocumentWriter.CreateBulletProperties">CreateBulletProperties</see> メソッドを使用します。</p>
+            <p class="body">このクラスのインスタンスは直接に作成できません。このクラスの参照を取得するためには <see cref="M:Infragistics.Documents.Word.WordDocumentWriter.CreateBulletProperties">CreateBulletProperties</see> メソッドを使用します。</p>
             </remarks>
         </member>
         <member name="P:Infragistics.Documents.Word.BulletProperties.Id">
@@ -2690,7 +2791,7 @@
             <summary>垂直の配置が現在のページの下余白に相対的になることを指定します。</summary>
         </member>
         <member name="F:Infragistics.Documents.Word.AnchorRelativeVerticalPosition.InsideMargin">
-            <summary>垂直の配置が現在のページの内側に相対的になることを指定します。</summary>
+            <summary>垂直の配置が現在のページの内側余白と相対的になることを指定します。</summary>
         </member>
         <member name="F:Infragistics.Documents.Word.AnchorRelativeVerticalPosition.Line">
             <summary>垂直の配置がアンカー文字を含む行に相対的になることを指定します。</summary>
@@ -2699,10 +2800,10 @@
             <summary>垂直の配置がページ余白に相対的になることを指定します。</summary>
         </member>
         <member name="F:Infragistics.Documents.Word.AnchorRelativeVerticalPosition.OutsideMargin">
-            <summary>垂直の配置が現在のページの余白の外側に相対的になることを指定します。</summary>
+            <summary>垂直の配置が現在のページの余白の外側と相対的になることを指定します。</summary>
         </member>
         <member name="F:Infragistics.Documents.Word.AnchorRelativeVerticalPosition.Page">
-            <summary>垂直の配置がページの端に相対的になることを指定します。</summary>
+            <summary>垂直の配置がページの端と相対的になることを指定します。</summary>
         </member>
         <member name="F:Infragistics.Documents.Word.AnchorRelativeVerticalPosition.Paragraph">
             <summary>垂直の配置が描画アンカーを含む段落に相対的になることを指定します。注: この値はオフセットが明示的に定義されている場合のみサポートされます。</summary>
@@ -3018,10 +3119,10 @@
             <summary>ヘッダーまたはフッターに表示されるページ番号に適用される書式を定義する定数。</summary>
         </member>
         <member name="F:Infragistics.Documents.Word.PageNumberFieldFormat.Decimal">
-            <summary>ページは標準 10 進表現を使用して番号付けされます。例： "1", "2", "3"</summary>
+            <summary>ページは標準 10 進表現を使用して番号付けされます。例: "1", "2", "3"</summary>
         </member>
         <member name="F:Infragistics.Documents.Word.PageNumberFieldFormat.DecimalDash">
-            <summary>ページは、ダッシュのプレフィックスとサフィックス付き番号と共に標準 10 進表現を使用して番号付けされます。例： "-1", "-2", "-3"</summary>
+            <summary>ページは、ダッシュのプレフィックスとサフィックス付き番号と共に標準 10 進表現を使用して番号付けされます。例: "-1-", "-2-", "-3-"</summary>
         </member>
         <member name="F:Infragistics.Documents.Word.PageNumberFieldFormat.DecimalCircle">
             <summary>ページは、丸で囲まれた番号と共に標準 10 進表現を使用して番号付けされます。</summary>
@@ -3119,8 +3220,8 @@
             </tr>
             </thead>
             <tbody>
-            <tr><td class="body">線</td><td class="body"><see cref="T:Infragistics.Documents.Word.VmlLine">VmlLine</see></td></tr>
-            <tr><td class="body">長方形</td><td class="body"><see cref="T:Infragistics.Documents.Word.VmlRectangle">VmlRectangle</see></td></tr>
+            <tr><td class="body">折れ線</td><td class="body"><see cref="T:Infragistics.Documents.Word.VmlLine">VmlLine</see></td></tr>
+            <tr><td class="body">矩形</td><td class="body"><see cref="T:Infragistics.Documents.Word.VmlRectangle">VmlRectangle</see></td></tr>
             <tr><td class="body">楕円</td><td class="body"><see cref="T:Infragistics.Documents.Word.VmlEllipse">VmlEllipse</see></td></tr>
             <tr><td class="body">IsosceleseTriangle</td><td class="body"><see cref="T:Infragistics.Documents.Word.VmlIsosceleseTriangle">VmlIsosceleseTriangle</see></td></tr>
             <tr><td class="body">RightTriangle</td><td class="body"><see cref="T:Infragistics.Documents.Word.VmlRightTriangle">VmlRightTriangle</see></td></tr>
@@ -3907,7 +4008,7 @@
             <summary>新しい<see cref="T:Infragistics.Documents.Word.BulletProperties">BulletProperties</see> インスタンスを作成します。</summary>
             <remarks>
             <p class="body">このメソッドは、<see cref="P:Infragistics.Documents.Word.WordDocumentWriter.Unit">Unit</see> プロパティ設定を監視するインスタンスを有効にするこのクラスへの参照を含むインスタンスを返します。それにより、開発者が使用しやすい計測単位で作業することができます。</p>
-            <p class="body">BulletProperties インスタンスを作成すると、オブジェクトの <see cref="P:Infragistics.Documents.Word.BulletProperties.Levels">Levels</see> コレクションを使用して、この箇条書き、または自動番号設定実行の各レベルのプロパティを定義できます。Levels コレクションのインデクサーに返された <see cref="T:Infragistics.Documents.Word.BulletLevelProperties">BulletLevelProperties</see> インスタンスは任意の ParagraphProperties インスタンスの <see cref="P:Infragistics.Documents.Word.ParagraphProperties.BulletLevel">BulletLevel</see> プロパティに指定し、段落に箇条書きの項目、または自動番号設定実行の外観を与えます。</p>
+            <p class="body">BulletProperties インスタンスを作成すると、オブジェクトの <see cref="P:Infragistics.Documents.Word.BulletProperties.Levels">Levels</see> コレクションを使用して、この箇条書き、または自動番号設定実行の各レベルのプロパティを定義できます。Levels コレクションのインデクサーに返された <see cref="T:Infragistics.Documents.Word.BulletLevelProperties">BulletLevelProperties</see> インスタンスは任意の ParagraphProperties インスタンスの <see cref="P:Infragistics.Documents.Word.ParagraphProperties.BulletLevel">BulletLevel</see> プロパティに指定し、段落に箇条書きリストの項目、または自動番号設定実行の外観を与えます。</p>
             </remarks>
             <seealso cref="T:Infragistics.Documents.Word.BulletProperties">BulletProperties クラス</seealso>
             <seealso cref="T:Infragistics.Documents.Word.BulletLevelProperties">BulletLevelProperties クラス</seealso>
@@ -4246,11 +4347,11 @@
         </member>
         <member name="M:Infragistics.Documents.Word.WordDocumentWriter.DefineSection(Infragistics.Documents.Word.SectionProperties)">
             <summary>文書にセクションを作成し、最後のセクションが作成されてから書き込まれた段落やテーブルの改ページ位置を定義します。</summary>
-            <param name="properties">ページサイズ、マージン、方向などのプロパティを定義する <see cref="T:Infragistics.Documents.Word.SectionProperties">SectionProperties</see> インスタンス。このクラスの新しいインスタンスは <see cref="M:Infragistics.Documents.Word.WordDocumentWriter.CreateSectionProperties">CreateSectionProperties</see> メソッドを呼び出すことによって取得できます。</param>
+            <param name="properties">ページサイズ、余白、方向などのプロパティを定義する <see cref="T:Infragistics.Documents.Word.SectionProperties">SectionProperties</see> インスタンス。このクラスの新しいインスタンスは <see cref="M:Infragistics.Documents.Word.WordDocumentWriter.CreateSectionProperties">CreateSectionProperties</see> メソッドを呼び出すことによって取得できます。</param>
             <remarks>
             <p class="body">コンテンツの種類駆動型の文書のページ数がコンテンツののため、WordprocessingML はページ コンセプトをネイティブに保存しません。ユーザーが文書内のすべてのテキストのフォント サイズを変更した場合、文書の文字数や各文字サイズなどの係数がコンテンツを表示するために必要なスペース量の合計を決定するため、文書のページ数は変更されます。</p>
             <p class="body">このメソッドは、以前文書に書き出されたコンテンツ (段落およびテーブル) を適用するセクションを定義します。このメソッドへ渡されたオブジェクトのプロパティは、コンテンツが表示されるページのサイズ、方向、余白を定義します。つまり、指定コンテンツが属す文書のセクションを定義します。</p>
-            <p class="body"><b>例 </b>: 7" x 5" で横方向でページに表示される 3 段落を追加するために、3 段落それぞれに StartDocument、AddTextRun、EndDocument メソッドを最初に呼び出します。次に、DefineSection メソッドを呼び出し、PageSize プロパティが (7, 5)、PageOrientation プロパティが Landscape に設定される SectionProperties インスタンスへ渡します。</p>
+            <p class="body"><b>例: </b> 7" x 5" で横方向でページに表示される 3 段落を追加するために、3 段落それぞれに StartDocument、AddTextRun、EndDocument メソッドを最初に呼び出します。次に、DefineSection メソッドを呼び出し、PageSize プロパティが (7, 5)、PageOrientation プロパティが Landscape に設定される SectionProperties インスタンスへ渡します。</p>
             <p class="body"><see cref="P:Infragistics.Documents.Word.WordDocumentWriter.FinalSectionProperties">FinalSectionProperties</see> プロパティは、このメソッドによって定義されるセクションと関連付けられていないすべてのコンテンツの改ページを定義するために使用されます。</p>
             </remarks>
             <exception cref="T:Infragistics.Documents.Word.WordDocumentWriterException">現在開いている文書または段落がない場合スローされます。</exception>
@@ -4330,7 +4431,7 @@
             <p class="body">StartDocument メソッドが呼び出されるまで、<see cref="M:Infragistics.Documents.Word.WordDocumentWriter.StartParagraph">StartParagraph</see> メソッドなどを介してコンテンツ ブロックが追加できます。段落を追加した後に、<see cref="M:Infragistics.Documents.Word.WordDocumentWriter.AddTextRun(System.String)">AddTextRun</see> や <see cref="M:Infragistics.Documents.Word.WordDocumentWriter.AddHyperlink(System.String,System.String)">AddHyperlink</see> などのメソッドを使用して通常コンテンツを生成します。これらのメソッドはアトミック操作として実行されます。コンテンツ ランを表すために要求されるすべてのコンテンツは、実行がメソッドから返される前に文書ストリームに追加されます。すべてのコンテンツが段落に追加されたあとに、<see cref="M:Infragistics.Documents.Word.WordDocumentWriter.EndParagraph">EndParagraph</see> メソッドを呼び出して段落要素を閉じます。</p>
             <p class="body"><see cref="T:Infragistics.Documents.Word.WordDocumentWriterException">WordDocumentWriterException</see> をスローさせる操作にライターが必要ないときに文書にコンテンツを追加しようとします。たとえば、段落を開くために  <see cref="M:Infragistics.Documents.Word.WordDocumentWriter.StartParagraph">StartParagraph</see> メソッドが以前呼びだれていない場合に <see cref="M:Infragistics.Documents.Word.WordDocumentWriter.AddTextRun(System.String)">AddTextRun</see> メソッドを呼びだすことは、無効 (テキスト ランが段落に属している必要があります) で例外をスローします。これらの例外は、アプリケーション開発の初期段階でデバッグを目的に処理できます。ただし、通常は例外から回復する方法はありません。クライアントコードに問題があると解釈される必要があります。</p>
             <p class="body">すべてのコンテンツ ブロックは追加されたあとに、開発者は &lt;document&gt; および &lt;body&gt; を閉じるために <see cref="M:Infragistics.Documents.Word.WordDocumentWriter.EndDocument(System.Boolean)">EndDocument</see> メソッドを呼び出します。</p>
-            <p class="body">ページ サイズ、マージン、方向は、<see cref="P:Infragistics.Documents.Word.WordDocumentWriter.FinalSectionProperties">DefaultSectionProperties</see> プロパティを介してすべての文書の<see cref="M:Infragistics.Documents.Word.WordDocumentWriter.DefineSection(Infragistics.Documents.Word.SectionProperties)">DefineSection</see> メソッドを介して以前書き込まれた段落およびテーブルの範囲で設定できます。</p>
+            <p class="body">ページ サイズ、余白、方向は、<see cref="P:Infragistics.Documents.Word.WordDocumentWriter.FinalSectionProperties">DefaultSectionProperties</see> プロパティを介してすべての文書の<see cref="M:Infragistics.Documents.Word.WordDocumentWriter.DefineSection(Infragistics.Documents.Word.SectionProperties)">DefineSection</see> メソッドを介して以前書き込まれた段落およびテーブルの範囲で設定できます。</p>
             <p class="body">コンテンツ ストリームは、WordDocumentWriter が廃棄されるときに閉じられ、結果 WordprocessingML ファイルが作成されます。</p>
             <p class="body">プロパティを変換するときに使用される計測単位を指定でき、<see cref="P:Infragistics.Documents.Word.WordDocumentWriter.Unit">Unit</see> プロパティを使用してグラフィック計測を表します。<see cref="M:Infragistics.Documents.Word.WordDocumentWriter.CreateFont">CreateFont</see>、<see cref="M:Infragistics.Documents.Word.WordDocumentWriter.CreateParagraphProperties">CreateParagraphProperties</see>、 および <see cref="M:Infragistics.Documents.Word.WordDocumentWriter.CreateAnchoredPicture(System.Drawing.Image)">CreateAnchoredPicture</see> メソッドから返されたオブジェクトはこのクラスへの参照を保持し、Unit プロパティの値を使用して特定のプロパティ値を表す計測単位を決定します。たとえば、Inch 値を Unit プロパティに割り当て、CreateFont メソッドを使用して Font を取得し、Size プロパティの get メソッドはインチで表される値を返します。set メソッドは割り当てられた値がインチで表されると見なします。この関連付けは、オブジェクトが有効な間保持されます。それにより、開発者が Unit プロパティの値を変更した場合も、次回プロパティがアクセスされたときに新しい計測単位が自動的に使用されます。</p>
             </remarks>
@@ -4477,11 +4578,11 @@
         </member>
         <member name="M:Infragistics.Documents.Word.WordprocessingMLWriter.DefineSection(Infragistics.Documents.Word.SectionProperties)">
             <summary>文書にセクションを作成し、最後のセクションが作成されてから書き込まれた段落やテーブルの改ページ位置を定義します。</summary>
-            <param name="properties">ページサイズ、マージン、方向などのプロパティを定義する <see cref="T:Infragistics.Documents.Word.SectionProperties">SectionProperties</see> インスタンス。このクラスの新しいインスタンスは <see cref="M:Infragistics.Documents.Word.WordDocumentWriter.CreateSectionProperties">CreateSectionProperties</see> メソッドを呼び出すことによって取得できます。</param>
+            <param name="properties">ページサイズ、余白、方向などのプロパティを定義する <see cref="T:Infragistics.Documents.Word.SectionProperties">SectionProperties</see> インスタンス。このクラスの新しいインスタンスは <see cref="M:Infragistics.Documents.Word.WordDocumentWriter.CreateSectionProperties">CreateSectionProperties</see> メソッドを呼び出すことによって取得できます。</param>
             <remarks>
             <p class="body">コンテンツの種類駆動型の文書のページ数がコンテンツののため、WordprocessingML はページ コンセプトをネイティブに保存しません。ユーザーが文書内のすべてのテキストのフォント サイズを変更した場合、文書の文字数や各文字サイズなどの係数がコンテンツを表示するために必要なスペース量の合計を決定するため、文書のページ数は変更されます。</p>
             <p class="body">このメソッドは、以前文書に書き出されたコンテンツ (段落およびテーブル) を適用するセクションを定義します。このメソッドへ渡されたオブジェクトのプロパティは、コンテンツが表示されるページのサイズ、方向、余白を定義します。つまり、指定コンテンツが属す文書のセクションを定義します。</p>
-            <p class="body"><b>例 </b>: 7" x 5" で横方向でページに表示される 3 段落を追加するために、3 段落それぞれに StartDocument、AddTextRun、EndDocument メソッドを最初に呼び出します。次に、DefineSection メソッドを呼び出し、PageSize プロパティが (7, 5)、PageOrientation プロパティが Landscape に設定される SectionProperties インスタンスへ渡します。</p>
+            <p class="body"><b>例: </b> 7" x 5" で横方向でページに表示される 3 段落を追加するために、3 段落それぞれに StartDocument、AddTextRun、EndDocument メソッドを最初に呼び出します。次に、DefineSection メソッドを呼び出し、PageSize プロパティが (7, 5)、PageOrientation プロパティが Landscape に設定される SectionProperties インスタンスへ渡します。</p>
             <p class="body"><see cref="P:Infragistics.Documents.Word.WordDocumentWriter.FinalSectionProperties">FinalSectionProperties</see> プロパティは、このメソッドによって定義されるセクションと関連付けられていないすべてのコンテンツの改ページを定義するために使用されます。</p>
             </remarks>
             <exception cref="T:Infragistics.Documents.Word.WordDocumentWriterException">現在開いている文書または段落がない場合スローされます。</exception>
@@ -5085,13 +5186,13 @@
             <summary>重複: Infragistics.Documents.Excel.Utilities.GetXmlDeclaration</summary>
         </member>
         <member name="P:Infragistics.Documents.Word.WordUtilities.ColorEmpty">
-            <summary>Color.Empty を交換します。</summary>
+            <summary>Color.Empty を置き換えます。</summary>
         </member>
         <member name="M:Infragistics.Documents.Word.WordUtilities.StringPropertyGetHelper(System.String)">
             <summary>null でない場合、指定した <paramref name="value"/> を返します。そうでない場合は string.Empty を返します。</summary>
         </member>
         <member name="M:Infragistics.Documents.Word.WordUtilities.Convert(System.Single,Infragistics.Documents.Word.UnitOfMeasurement,Infragistics.Documents.Word.UnitOfMeasurement)">
-            <summary><paramref name="from"/> によって指定された UnitOfMeasurement から <paramref name="to"/> によって指定された単位に変換します。</summary>
+            <summary>指定された<paramref name="value"/> を <paramref name="from"/> によって指定された UnitOfMeasurement から <paramref name="to"/> によって指定された単位に変換します。</summary>
             <returns><paramref name="to"/> によって指定された、変換された値。</returns>
         </member>
         <member name="M:Infragistics.Documents.Word.WordUtilities.ConvertToTwips(Infragistics.Documents.Word.UnitOfMeasurement,System.Single)">
@@ -5125,7 +5226,7 @@
             <summary>2 つの文字列を指定した <paramref name="source"/> 文字列を指定した <paramref name="index"/> の指定した <paramref name="destination"/> 文字列へ挿入して結合します。</summary>
         </member>
         <member name="M:Infragistics.Documents.Word.WordUtilities.GetResolution(System.Drawing.Image)">
-            <summary>インチ毎のドット表される、指定した画像のグラフィック解像度を返します。</summary>
+            <summary>インチ毎のドットで表される、指定した画像のグラフィック解像度を返します。</summary>
             <param name="image">解像度を返すための画像。</param>
             <returns>解像度の水平および垂直コンポーネントを含む SizeF 構造体。</returns>
         </member>
@@ -5152,107 +5253,6 @@
         </member>
         <member name="M:Infragistics.Documents.Word.WordUtilities.UnitToString(Infragistics.Documents.Word.UnitOfMeasurement)">
             <summary>指定した単位の人間が認識できる文字列返します。</summary>
-        </member>
-        <member name="T:Infragistics.Documents.DocumentsResourceCustomizer">
-            <summary>リソース文字列のカスタマイズ機能を提供するクラス。</summary>
-            <remarks>
-            </remarks>
-        </member>
-        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.#ctor">
-            <summary>DocumentsResourceCustomizer クラスの新しいインスタンスを作成します。</summary>
-        </member>
-        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.GetCustomizedString(System.String)">
-            <summary>指定した文字列リソース名によって識別されるカスタマイズされた文字列を取得します。</summary>
-            <param name="name">カスタマイズされた文字列リソース名。</param>
-            <returns>カスタマイズした文字列。リソースがカスタマイズされていなければ null。</returns>
-            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetAllCustomizedStrings"/>
-            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)"/>
-            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
-        </member>
-        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetAllCustomizedStrings">
-            <summary><see cref="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)"/> メソッドを呼び出してカスタマイズした文字列をすべてクリアします。</summary>
-            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
-            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)"/>
-        </member>
-        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)">
-            <summary>特定の文字列リソース名で識別されるカスタマイズ文字列をリセットします。</summary>
-            <param name="name">リセット後、対象の文字列はリソースファイルから読み込みされるようになります。</param>
-            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
-        </member>
-        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)">
-            <summary>指定された文字列リソース名によって識別されるカスタマイズされた文字列を設定します。</summary>
-            <param name="name">リセット後、対象の文字列はリソースファイルから読み込みされるようになります。</param>
-            <param name="customizedText">カスタマイズした文字列。null の場合、<see cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)"/> を呼び出したときと同じ結果になります。</param>
-            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetAllCustomizedStrings"/>
-            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)"/>
-        </member>
-        <member name="T:Infragistics.Documents.Resources">
-            <summary>このアセンブリ用の <see cref="T:Infragistics.Documents.DocumentsResourceCustomizer"/> インスタンスを公開します。</summary>
-            <seealso cref="P:Infragistics.Documents.Resources.Customizer"/> 
-            <seealso cref="T:Infragistics.Documents.DocumentsResourceCustomizer"/> 
-        </member>
-        <member name="P:Infragistics.Documents.Resources.Customizer">
-            <summary>このアセンブリの <see cref="T:Infragistics.Documents.DocumentsResourceCustomizer"/> を返します。</summary>
-            <seealso cref="T:Infragistics.Documents.DocumentsResourceCustomizer"/> 
-        </member>
-        <member name="M:Infragistics.Documents.Resources.GetString(System.String,System.Object[])">
-            <summary>指定された名前とデフォルト使用言語を使用してリソース文字列を返します。</summary>
-            <param name="name">取得する文字列リソースの名前。</param>
-            <param name="args">文字列を書式設定するとき、string.Format メソッドに提供される引数。</param>
-        </member>
-        <member name="M:Infragistics.Documents.Resources.GetString(System.String)">
-            <summary>指定したリソース名とデフォルト使用言語を使用して リソース文字列を返します。この文字列は指定した引数を使用して書式設定されます。</summary>
-            <param name="name">取得する文字列リソースの名前。</param>
-        </member>
-        <member name="M:Infragistics.Documents.Resources.GetObject(System.String)">
-            <summary>指定された名前を使用してリソース オブジェクトを返します。</summary>
-            <param name="name">リソース項目の名前。</param>
-            <returns>指定されたリソースを含むオブジェクト。</returns>
-        </member>
-        <member name="T:Infragistics.InfragisticsFeatureAttribute">
-            <summary>新機能の部分として追加された公開タイプまたはメンバーを示します。</summary>
-        </member>
-        <member name="M:Infragistics.InfragisticsFeatureAttribute.#ctor">
-            <summary>新しい <see cref="T:Infragistics.InfragisticsFeatureAttribute"/> インスタンスを作成します。</summary>
-        </member>
-        <member name="P:Infragistics.InfragisticsFeatureAttribute.Exclude">
-            <summary>メンバーまたはタイプは内部の機能ドキュメントから除外されるかどうかを示す値を取得または設定します。</summary>
-        </member>
-        <member name="P:Infragistics.InfragisticsFeatureAttribute.FeatureName">
-            <summary>機能の短い名称説明を取得または設定します。</summary>
-        </member>
-        <member name="P:Infragistics.InfragisticsFeatureAttribute.SubFeatureName">
-            <summary>機能の詳細のサブ機能名称説明を取得または設定します。</summary>
-        </member>
-        <member name="P:Infragistics.InfragisticsFeatureAttribute.Version">
-            <summary>機能が追加されたバージョンを取得または設定します。</summary>
-        </member>
-        <member name="T:Infragistics.Shared.AssemblyVersion">
-            <summary>Infragistics アセンブリのバージョン情報を含みます。</summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.MajorMinor">
-            <summary>アセンブリ バージョンの Major.Minor 番号部分</summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.Build">
-            <summary>アセンブリ バージョンのビルド番号部分</summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.Revision">
-            <summary>アセンブリ バージョンのリビジョン番号部分</summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.Version">
-            <summary>アセンブリ バージョン番号</summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.CompanyName">
-            <summary>アセンブリ会社名。</summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.EndCopyrightYear">
-            <summary>アセンブリ著作権の終了年。</summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.SatelliteContractVersion">
-            <summary>サテライト アセンブリのアセンブリ バージョン番号。</summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.Configuration">
-            <summary>アセンブリ用の現在のビルド構成。</summary>
         </member>
     </members>
 </doc>

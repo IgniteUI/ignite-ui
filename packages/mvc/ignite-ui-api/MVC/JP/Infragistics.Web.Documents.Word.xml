@@ -4,6 +4,33 @@
         <name>Infragistics.Web.Documents.Word</name>
     </assembly>
     <members>
+        <member name="T:Infragistics.Shared.AssemblyVersion">
+            <summary>Infragistics アセンブリのバージョン情報が含まれています。</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.MajorMinor">
+            <summary>アセンブリ バージョンの Major.Minor の番号部分</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Build">
+            <summary>アセンブリ バージョンのビルド番号部分</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Revision">
+            <summary>アセンブリ バージョンの Revision 番号部分</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Version">
+            <summary>アセンブリ バージョン番号。</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.CompanyName">
+            <summary>アセンブリ会社名。</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.EndCopyrightYear">
+            <summary>アセンブリ著作権の終了年。</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.SatelliteContractVersion">
+            <summary>サテライト アセンブリのアセンブリ バージョン番号。</summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Configuration">
+            <summary>アセンブリ用の現在のビルド構成。</summary>
+        </member>
         <member name="T:Infragistics.Documents.Word.AnchorsCollection">
             <summary>関連する <see cref="T:Infragistics.Documents.Word.Paragraph">Paragraph</see> の固定コンテンツを含みます。</summary>
             <remarks>
@@ -11,7 +38,8 @@
             <p class="body">文書の指定した位置に固定される図形を段落に追加するために、<see cref="M:Infragistics.Documents.Word.AnchorsCollection.AddAnchoredShape(Infragistics.Documents.Word.ShapeType)">AddAnchoredShape</see> メソッドを使用します。</p>
             <p class="body"><see cref="P:Infragistics.Documents.Word.Paragraph.ContentRuns">ContentRuns</see> コレクションを使用して、テキスト、ハイパーリンク、画像、および図形を段落に追加できます。このコレクションに属するコンテンツは、文書内の静的な場所を占有せず、他のコンテンツの追加や削除に応じて位置が変化します。</p>
             </remarks>
-            <seealso cref="T:Infragistics.Documents.Word.ContentRunsCollection">ContentRunsCollection クラス</seealso><seealso cref="P:Infragistics.Documents.Word.Paragraph.ContentRuns">ContentRuns コレクション (Paragraph クラス)</seealso>
+            <seealso cref="T:Infragistics.Documents.Word.ContentRunsCollection">ContentRunsCollection クラス</seealso>
+            <seealso cref="P:Infragistics.Documents.Word.Paragraph.ContentRuns">ContentRuns コレクション (Paragraph クラス)</seealso>
         </member>
         <member name="M:Infragistics.Documents.Word.AnchorsCollection.AddAnchoredPicture(System.Drawing.Image)">
             <summary>関連付けられた段落に <see cref="T:Infragistics.Documents.Word.AnchoredPicture">AnchoredPicture</see> を追加します。</summary>
@@ -157,7 +185,8 @@
             <p class="body">インライン コンテンツは、文書内の他のコンテンツの追加または削除に応じて、文書内の位置が動的に変化するコンテンツとして定義されます。ContentRunsCollection クラスは、すべてのそのようなコンテンツのコンテナーです。</p>
             <p class="body">文書の特定の場所に固定される画像や図形を段落に追加するには、<see cref="P:Infragistics.Documents.Word.Paragraph.Anchors">Anchors</see> メソッドを使用します。</p>
             </remarks>
-            <seealso cref="T:Infragistics.Documents.Word.AnchorsCollection">AnchorsCollection クラス</seealso><seealso cref="P:Infragistics.Documents.Word.Paragraph.Anchors">Anchors コレクション (Paragraph クラス)</seealso>
+            <seealso cref="T:Infragistics.Documents.Word.AnchorsCollection">AnchorsCollection クラス</seealso>
+            <seealso cref="P:Infragistics.Documents.Word.Paragraph.Anchors">Anchors コレクション (Paragraph クラス)</seealso>
         </member>
         <member name="M:Infragistics.Documents.Word.ContentRunsCollection.AddNewLine">
             <summary>関連する段落に newline を追加します。</summary>
@@ -344,7 +373,7 @@
             <p class="body">ブロック レベルのコンテンツは <see cref="P:Infragistics.Documents.Word.Document.ContentBlocks">ContentBlocks</see> コレクションで含まります。<see cref="M:Infragistics.Documents.Word.ContentBlocksCollection.AddParagraph">AddParagraph</see> および <see cref="M:Infragistics.Documents.Word.ContentBlocksCollection.AddTable">AddTable</see> メソッドを使用すると、段落およびテーブルを文書に追加することができます。</p>
             <p class="body">作成者、タイトル、件名などの文書のプロパティを <see cref="P:Infragistics.Documents.Word.Document.DocumentProperties">DocumentProperties</see> プロパティによって指定します。</p>
             <p class="body"><see cref="P:Infragistics.Documents.Word.Document.DefaultFont">DefaultFont</see>、<see cref="P:Infragistics.Documents.Word.Document.DefaultParagraphProperties">DefaultParagraphProperties</see>、および <see cref="P:Infragistics.Documents.Word.Document.DefaultTableProperties">DefaultTableProperties</see> プロパティを使用すると、文書のコンテンツのデフォルト書式設定属性を定義することができます。</p>
-            <p class="body">ページ サイズ、ページの方向、マージンなどのページのプロパティは <see cref="P:Infragistics.Documents.Word.Document.FinalSection">FinalSection</see> プロパティおよび <see cref="P:Infragistics.Documents.Word.Document.Sections">Sections</see> コレクションを使用して定義できます。FinalSection プロパティは、文書の全体のページ プロパティを制御するオブジェクトを返します。Sections コレクションはグループまたはブロック レベルのコンテンツのドキュメント セクションを定義する方法を提供します。Sections コレクションが 1 つ以上のメンバーを含む場合、FinalSection は、セクションが明示的に定義される最後のブロックの後にある文書のブロック レベル コンテンツのページ設定を定義します。</p>
+            <p class="body">ページ サイズ、ページの方向、余白などのページのプロパティは <see cref="P:Infragistics.Documents.Word.Document.FinalSection">FinalSection</see> プロパティおよび <see cref="P:Infragistics.Documents.Word.Document.Sections">Sections</see> コレクションを使用して定義できます。FinalSection プロパティは、文書の全体のページ プロパティを制御するオブジェクトを返します。Sections コレクションはグループまたはブロック レベルのコンテンツのドキュメント セクションを定義する方法を提供します。Sections コレクションが 1 つ以上のメンバーを含む場合、FinalSection は、セクションが明示的に定義される最後のブロックの後にある文書のブロック レベル コンテンツのページ設定を定義します。</p>
             <p class="body"><see cref="T:Infragistics.Documents.Word.SectionBase">セクション</see>の <see cref="P:Infragistics.Documents.Word.SectionBase.HeaderAllPages">HeaderAllPages</see>、<see cref="P:Infragistics.Documents.Word.SectionBase.FooterAllPages">FooterAllPages</see>、<see cref="P:Infragistics.Documents.Word.SectionBase.HeaderFirstPageOnly">HeaderFirstPageOnly</see>、および <see cref="P:Infragistics.Documents.Word.SectionBase.FooterFirstPageOnly">FooterFirstPageOnly</see> プロパティを使用すると、文書にヘッダーおよびフッターに追加できます。ヘッダーおよびフッターは文書と同じブロック レベルのコンテンツを含むことができます。コンテンツは、メイン文書コンテンツと同じ構文を使用してヘッダーおよびフッターに書き込まれます。ヘッダーおよびフッターは、Document と同じように ContentBlocks コレクションを公開します。</p>
             <p class="body">実際値を変更しないで、プロパティの get および set メソッドの販売単位を変更するには、<see cref="P:Infragistics.Documents.Word.Document.Unit">Unit</see> プロパティを使用することができます。たとえば、フォント サイズの Unit プロパティが 'Point' に設定されます。インデントまたは行間を設定するために 'Inch' または 'Centimeter' に変更される場合、以前に設定した値は変更しません。</p>
             </remarks>
@@ -363,7 +392,8 @@
         </member>
         <member name="P:Infragistics.Documents.Word.Document.ContentBlocks">
             <summary>この文書のブロック レベル コンテンツで含まれる<see cref="T:Infragistics.Documents.Word.Paragraph">段落</see>または<see cref="T:Infragistics.Documents.Word.Table">テーブル</see>などの <see cref="T:Infragistics.Documents.Word.ContentBlock">ContentBlock</see> から派生されるオブジェクトのコレクションを返します。</summary>
-            <seealso cref="M:Infragistics.Documents.Word.ContentBlocksCollection.AddParagraph">AddParagraph メソッド</seealso><seealso cref="M:Infragistics.Documents.Word.ContentBlocksCollection.AddTable">AddTable メソッド</seealso>
+            <seealso cref="M:Infragistics.Documents.Word.ContentBlocksCollection.AddParagraph">AddParagraph メソッド</seealso>
+            <seealso cref="M:Infragistics.Documents.Word.ContentBlocksCollection.AddTable">AddTable メソッド</seealso>
         </member>
         <member name="P:Infragistics.Documents.Word.Document.DocumentProperties">
             <summary>この <see cref="T:Infragistics.Documents.Word.Document">Document</see> のタイトル、作成者、件名などの情報を含むオブジェクトを返します。</summary>
@@ -387,13 +417,14 @@
         </member>
         <member name="P:Infragistics.Documents.Word.Document.DefaultTableProperties">
             <summary>プロパティが明示的に定義されないテーブルのプロパティを定義する <see cref="T:Infragistics.Documents.Word.DefaultTableProperties">DefaultTableProperties</see> インスタンスを返します。</summary>
-            <seealso cref="T:Infragistics.Documents.Word.DefaultTableProperties">DefaultTableProperties クラス</seealso><seealso cref="P:Infragistics.Documents.Word.Table.Properties">Properties プロパティ (Table クラス)</seealso>
+            <seealso cref="T:Infragistics.Documents.Word.DefaultTableProperties">DefaultTableProperties クラス</seealso>
+            <seealso cref="P:Infragistics.Documents.Word.Table.Properties">Properties プロパティ (Table クラス)</seealso>
         </member>
         <member name="P:Infragistics.Documents.Word.Document.HasDefaultTableProperties">
             <summary><see cref="P:Infragistics.Documents.Word.Document.DefaultTableProperties">DefaultTableProperties</see> プロパティから返されたオブジェクトが作成されたか、そのプロパティがデフォルト以外の値に設定されるかどうかを示すブール値を返します。</summary>
         </member>
         <member name="P:Infragistics.Documents.Word.Document.FinalSection">
-            <summary>文書の最後のセクションのページ サイズ、マージン、向きなどのプロパティを定義する <see cref="T:Infragistics.Documents.Word.DocumentFinalSection">DocumentFinalSection</see> インスタンスを返します。</summary>
+            <summary>文書の最後のセクションのページ サイズ、余白、向きなどのプロパティを定義する <see cref="T:Infragistics.Documents.Word.DocumentFinalSection">DocumentFinalSection</see> インスタンスを返します。</summary>
             <remarks>
             <p class="body">このプロパティから返されるインスタンスは、ドキュメントで<see cref="T:Infragistics.Documents.Word.Section">セクション</see>に属していないすべてのコンテンツのページ設定を定義します。</p>
             <p class="body">文書の段落またはテーブルで <see cref="P:Infragistics.Documents.Word.Document.Sections">sections</see> が定義されない場合、このプロパティはすべての文書の改ページを定義します。</p>
@@ -412,7 +443,8 @@
             <p class="body">Sections コレクションは、文書全体ではなく、<see cref="T:Infragistics.Documents.Word.ContentBlock">ContentBlocks</see> の範囲のセクションを定義する方法を提供します。たとえば、文書内の第 3 段落の Sections コレクションにメンバーが追加される場合、そのセクションのページ設定はこの文書の最初の 3 つの段落に適用されます。文書内の残りのコンテンツのページ設定は、<see cref="P:Infragistics.Documents.Word.Document.FinalSection">FinalSection</see> によって定義されます。</p>
             <p class="body">Sections コレクションの各メンバーは、それが関連付けられているコンテンツ ブロックおよびそれより前にあるコンテンツ ブロックのページ設定を定義します。たとえば、文書内の第 3 段落にセクションが定義され、第 5 段落に別のセクションが定義される場合、第 4、第 5 段落のページ設定は 2 つ目のセクションで定義され、第 1、第 2、第 3 段落のページ設定は 1 つ目のセクションで定義されます。この場合、第 5 段落より後のすべての段落のページ設定は、FinalSection によって定義されます。</p>
             </remarks>
-            <seealso cref="P:Infragistics.Documents.Word.Document.FinalSection">FinalSection プロパティ</seealso><seealso cref="T:Infragistics.Documents.Word.Section">Section クラス</seealso>
+            <seealso cref="P:Infragistics.Documents.Word.Document.FinalSection">FinalSection プロパティ</seealso>
+            <seealso cref="T:Infragistics.Documents.Word.Section">Section クラス</seealso>
         </member>
         <member name="P:Infragistics.Documents.Word.Document.Unit">
             <summary>グラフィック量を表すプロパティの暗黙の計測単位を示す値を返すか、設定します。</summary>
@@ -515,7 +547,9 @@
             <remarks>
             <p class="body">テキスト コンテンツおよびテキストとインラインに表示するコンテンツは、<see cref="P:Infragistics.Documents.Word.Paragraph.ContentRuns">ContentRuns</see> コレクションで段落に追加します。画像または図形などの固定コンテンツは、Anchors コレクションにメンバーを追加して段落に追加できます。このコレクションのメンバーは固定されています。テキスト コンテンツによってフローしません。文書の固定位置に配置されます。</p>
             </remarks>
-            <seealso cref="T:Infragistics.Documents.Word.AnchoredPicture">AnchoredPicture クラス</seealso><seealso cref="T:Infragistics.Documents.Word.AnchoredShape">AnchoredShape クラス</seealso><seealso cref="P:Infragistics.Documents.Word.Paragraph.ContentRuns">ContentRuns コレクション</seealso>
+            <seealso cref="T:Infragistics.Documents.Word.AnchoredPicture">AnchoredPicture クラス</seealso>
+            <seealso cref="T:Infragistics.Documents.Word.AnchoredShape">AnchoredShape クラス</seealso>
+            <seealso cref="P:Infragistics.Documents.Word.Paragraph.ContentRuns">ContentRuns コレクション</seealso>
         </member>
         <member name="P:Infragistics.Documents.Word.Paragraph.ContentRuns">
             <summary>関連する <see cref="T:Infragistics.Documents.Word.Paragraph">Paragraph</see> のテキスト、ハイパーリンク、インライン画像、行内の図などのインライン コンテンツを含むコレクションを返します。</summary>
@@ -527,7 +561,11 @@
             </ul>
             </p>
             </remarks>
-            <seealso cref="T:Infragistics.Documents.Word.TextRun">TextRun クラス</seealso><seealso cref="T:Infragistics.Documents.Word.TextHyperlink">TextHyperlink クラス</seealso><seealso cref="T:Infragistics.Documents.Word.InlinePicture">InlinePicture クラス</seealso><seealso cref="T:Infragistics.Documents.Word.InlineShape">InlineShape クラス</seealso><seealso cref="P:Infragistics.Documents.Word.Paragraph.Anchors">Anchors コレクション</seealso>
+            <seealso cref="T:Infragistics.Documents.Word.TextRun">TextRun クラス</seealso>
+            <seealso cref="T:Infragistics.Documents.Word.TextHyperlink">TextHyperlink クラス</seealso>
+            <seealso cref="T:Infragistics.Documents.Word.InlinePicture">InlinePicture クラス</seealso>
+            <seealso cref="T:Infragistics.Documents.Word.InlineShape">InlineShape クラス</seealso>
+            <seealso cref="P:Infragistics.Documents.Word.Paragraph.Anchors">Anchors コレクション</seealso>
         </member>
         <member name="P:Infragistics.Documents.Word.Paragraph.Properties">
             <summary>この <see cref="T:Infragistics.Documents.Word.Paragraph">Paragraph</see> のプロパティを定義する <see cref="T:Infragistics.Documents.Word.ParagraphProperties">ParagraphProperties</see> インスタンスを返します。</summary>
@@ -853,33 +891,6 @@
             <summary>関連するテーブルの指定した順序位置に新しい <see cref="T:Infragistics.Documents.Word.TableRow">TableRow</see> を挿入します。</summary>
             <param name="index">行を挿入するこのコレクションの順序位置。</param>
             <returns>挿入された <see cref="T:Infragistics.Documents.Word.TableRow">TableRow</see> への参照。</returns>
-        </member>
-        <member name="T:Infragistics.Shared.AssemblyVersion">
-            <summary>Infragistics アセンブリのバージョン情報を含みます。</summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.MajorMinor">
-            <summary>アセンブリ バージョンの Major.Minor 番号部分</summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.Build">
-            <summary>アセンブリ バージョンのビルド番号部分</summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.Revision">
-            <summary>アセンブリ バージョンのリビジョン番号部分</summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.Version">
-            <summary>アセンブリ バージョン番号</summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.CompanyName">
-            <summary>アセンブリ会社名。</summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.EndCopyrightYear">
-            <summary>アセンブリ著作権の終了年。</summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.SatelliteContractVersion">
-            <summary>サテライト アセンブリのアセンブリ バージョン番号。</summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.Configuration">
-            <summary>アセンブリ用の現在のビルド構成。</summary>
         </member>
     </members>
 </doc>

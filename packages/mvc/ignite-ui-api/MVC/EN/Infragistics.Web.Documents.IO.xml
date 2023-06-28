@@ -4,34 +4,79 @@
         <name>Infragistics.Web.Documents.IO</name>
     </assembly>
     <members>
-        <member name="T:Infragistics.Documents.Core.Packaging.ContentTypeSaveHandler">
+        <member name="T:Infragistics.InfragisticsFeatureAttribute">
             <summary>
-            Defines the signature of the method called by the static
-            CreatePart method to save data to the content type handler.
-            </summary>
-            <param name="manager">The serialization manager, e.g., Excel2007WorkbookSerializationManager</param>
-            <param name="stream">The stream to which the data is serialized.</param>
-            <param name="closeStream">
-            Signifies to the caller whether the stream should be closed after
-            execution returns. Unless the implementing part supports realtime
-            streaming, true should be returned.
-            </param>
-            <param name="popCounterStack">
-            Signifies to the caller whether the partRelationshipsCounter stack
-            should be popped after execution returns from the Save method.
-            </param>
-        </member>
-        <member name="T:Infragistics.Documents.Core.Packaging.IContentType">
-            <summary>
-            Used to decouple the PackageUtilities.CreatePartInPackage method
-            from any specific type, for example, so ContentTypeBase-derived classes
-            can use it as well as WordContentTypeExporterBase-derived classes.
+            Indicates an exposed type or member which was added as part of a new feature.
             </summary>
         </member>
-        <member name="T:Infragistics.Documents.Core.Packaging.PartRelationshipCounter">
+        <member name="M:Infragistics.InfragisticsFeatureAttribute.#ctor">
             <summary>
-            Duplicated from
-            Infragistics.Documents.Excel.Serialization.Excel2007.Excel2007WorkbookSerializationManager
+            Creates a new <see cref="T:Infragistics.InfragisticsFeatureAttribute"/> instance.
+            </summary>
+        </member>
+        <member name="P:Infragistics.InfragisticsFeatureAttribute.Exclude">
+            <summary>
+            Gets or sets the value indicating whether member or type should be excluded from the internal feature documentation.
+            </summary>
+        </member>
+        <member name="P:Infragistics.InfragisticsFeatureAttribute.FeatureName">
+            <summary>
+            Gets or sets a short name description of the feature.
+            </summary>
+        </member>
+        <member name="P:Infragistics.InfragisticsFeatureAttribute.SubFeatureName">
+            <summary>
+            Gets or sets a more granular sub-feature name description of the feature.
+            </summary>
+        </member>
+        <member name="P:Infragistics.InfragisticsFeatureAttribute.Version">
+            <summary>
+            Gets or sets the version in which the feature was added.
+            </summary>
+        </member>
+        <member name="T:Infragistics.Shared.AssemblyVersion">
+            <summary>
+            Contains version information for the Infragistics assemblies.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.MajorMinor">
+            <summary>
+            Major.Minor number portion of the assembly version
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Build">
+            <summary>
+            Build number portion of the assembly version
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Revision">
+            <summary>
+            Revision number portion of the assembly version
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Version">
+            <summary>
+            Assembly version number
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.CompanyName">
+            <summary>
+            Assembly company name
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.EndCopyrightYear">
+            <summary>
+            End year of assembly copyright
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.SatelliteContractVersion">
+            <summary>
+            The assembly version number for the satellite assemblies.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Configuration">
+            <summary>
+            The current build configuration for the assembly.
             </summary>
         </member>
         <member name="T:Infragistics.Documents.Core.Packaging.IPackageFactory">
@@ -206,6 +251,36 @@
         <member name="F:Infragistics.Documents.Core.Packaging.RelationshipTargetMode.External">
             <summary>
             The relationship references a resource that is external to the package.
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Packaging.ContentTypeSaveHandler">
+            <summary>
+            Defines the signature of the method called by the static
+            CreatePart method to save data to the content type handler.
+            </summary>
+            <param name="manager">The serialization manager, e.g., Excel2007WorkbookSerializationManager</param>
+            <param name="stream">The stream to which the data is serialized.</param>
+            <param name="closeStream">
+            Signifies to the caller whether the stream should be closed after
+            execution returns. Unless the implementing part supports realtime
+            streaming, true should be returned.
+            </param>
+            <param name="popCounterStack">
+            Signifies to the caller whether the partRelationshipsCounter stack
+            should be popped after execution returns from the Save method.
+            </param>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Packaging.IContentType">
+            <summary>
+            Used to decouple the PackageUtilities.CreatePartInPackage method
+            from any specific type, for example, so ContentTypeBase-derived classes
+            can use it as well as WordContentTypeExporterBase-derived classes.
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Packaging.PartRelationshipCounter">
+            <summary>
+            Duplicated from
+            Infragistics.Documents.Excel.Serialization.Excel2007.Excel2007WorkbookSerializationManager
             </summary>
         </member>
         <member name="M:Infragistics.Documents.Core.CommonUtilities.StringPropertyGetHelper(System.String)">
@@ -753,6 +828,84 @@
             Returns a string that is compatible with the ST_HexBinary3
             data type from the specified color value.
             </summary>
+        </member>
+        <member name="T:Infragistics.Documents.DocumentsResourceCustomizer">
+            <summary>
+            Class used to provide the ability to customize resource strings.
+            </summary>
+            <remarks>
+            </remarks>
+        </member>
+        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.#ctor">
+            <summary>
+            Creates a new instance of the DocumentsResourceCustomizer class.
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.GetCustomizedString(System.String)">
+            <summary>
+            Gets the customized string identified by the specified string resource name.
+            </summary>
+            <param name="name">Name of the string resource that was customized.</param>
+            <returns>The customized string or null if the resource wasn't customized.</returns>
+            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetAllCustomizedStrings"/>
+            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)"/>
+            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
+        </member>
+        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetAllCustomizedStrings">
+            <summary>
+            Clears all strings customized by calls to <see cref="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)"/> method.
+            </summary>
+            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
+            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)"/>
+        </member>
+        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)">
+            <summary>
+            Resets a customized string identified by the specified string resource name so that it will load from the resource file.
+            </summary>
+            <param name="name">Name of the string resource to customize.</param>
+            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
+        </member>
+        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)">
+            <summary>
+            Sets a customized string identified by the specified string resource name.
+            </summary>
+            <param name="name">Name of the string resource to customize.</param>
+            <param name="customizedText">The customized string. If null this has the same effect as calling <see cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)"/></param>
+            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetAllCustomizedStrings"/>
+            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)"/>
+        </member>
+        <member name="T:Infragistics.Documents.Resources">
+            <summary>
+            Exposes a <see cref="T:Infragistics.Documents.DocumentsResourceCustomizer"/> instance for this assembly. 
+            </summary>
+            <seealso cref="P:Infragistics.Documents.Resources.Customizer"/> 
+            <seealso cref="T:Infragistics.Documents.DocumentsResourceCustomizer"/> 
+        </member>
+        <member name="P:Infragistics.Documents.Resources.Customizer">
+            <summary>
+            Returns the <see cref="T:Infragistics.Documents.DocumentsResourceCustomizer"/> for this assembly.
+            </summary>
+            <seealso cref="T:Infragistics.Documents.DocumentsResourceCustomizer"/> 
+        </member>
+        <member name="M:Infragistics.Documents.Resources.GetString(System.String,System.Object[])">
+            <summary>
+            Returns the resource string using the specified name and default culture.
+            </summary>
+            <param name="name">Name of the string resource to return.</param>
+            <param name="args">Arguments supplied to the string.Format method when formatting the string.</param>
+        </member>
+        <member name="M:Infragistics.Documents.Resources.GetString(System.String)">
+            <summary>
+            Returns the resource string using the specified resource name and default culture. The string is then formatted using the arguments specified.
+            </summary>
+            <param name="name">Name of the string resource to return.</param>
+        </member>
+        <member name="M:Infragistics.Documents.Resources.GetObject(System.String)">
+            <summary>
+            Returns the resource object using the specified name.
+            </summary>
+            <param name="name">Name of the resource item</param>
+            <returns>An object containing the specified resource</returns>
         </member>
         <member name="T:Infragistics.Documents.Word.Anchor">
             <summary>
@@ -10088,159 +10241,6 @@
         <member name="M:Infragistics.Documents.Word.WordUtilities.UnitToString(Infragistics.Documents.Word.UnitOfMeasurement)">
             <summary>
             Returns a human readable string for the specified unit.
-            </summary>
-        </member>
-        <member name="T:Infragistics.Documents.DocumentsResourceCustomizer">
-            <summary>
-            Class used to provide the ability to customize resource strings.
-            </summary>
-            <remarks>
-            </remarks>
-        </member>
-        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.#ctor">
-            <summary>
-            Creates a new instance of the DocumentsResourceCustomizer class.
-            </summary>
-        </member>
-        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.GetCustomizedString(System.String)">
-            <summary>
-            Gets the customized string identified by the specified string resource name.
-            </summary>
-            <param name="name">Name of the string resource that was customized.</param>
-            <returns>The customized string or null if the resource wasn't customized.</returns>
-            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetAllCustomizedStrings"/>
-            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)"/>
-            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
-        </member>
-        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetAllCustomizedStrings">
-            <summary>
-            Clears all strings customized by calls to <see cref="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)"/> method.
-            </summary>
-            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
-            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)"/>
-        </member>
-        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)">
-            <summary>
-            Resets a customized string identified by the specified string resource name so that it will load from the resource file.
-            </summary>
-            <param name="name">Name of the string resource to customize.</param>
-            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
-        </member>
-        <member name="M:Infragistics.Documents.DocumentsResourceCustomizer.SetCustomizedString(System.String,System.String)">
-            <summary>
-            Sets a customized string identified by the specified string resource name.
-            </summary>
-            <param name="name">Name of the string resource to customize.</param>
-            <param name="customizedText">The customized string. If null this has the same effect as calling <see cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)"/></param>
-            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetAllCustomizedStrings"/>
-            <seealso cref="M:Infragistics.Documents.DocumentsResourceCustomizer.ResetCustomizedString(System.String)"/>
-        </member>
-        <member name="T:Infragistics.Documents.Resources">
-            <summary>
-            Exposes a <see cref="T:Infragistics.Documents.DocumentsResourceCustomizer"/> instance for this assembly. 
-            </summary>
-            <seealso cref="P:Infragistics.Documents.Resources.Customizer"/> 
-            <seealso cref="T:Infragistics.Documents.DocumentsResourceCustomizer"/> 
-        </member>
-        <member name="P:Infragistics.Documents.Resources.Customizer">
-            <summary>
-            Returns the <see cref="T:Infragistics.Documents.DocumentsResourceCustomizer"/> for this assembly.
-            </summary>
-            <seealso cref="T:Infragistics.Documents.DocumentsResourceCustomizer"/> 
-        </member>
-        <member name="M:Infragistics.Documents.Resources.GetString(System.String,System.Object[])">
-            <summary>
-            Returns the resource string using the specified name and default culture.
-            </summary>
-            <param name="name">Name of the string resource to return.</param>
-            <param name="args">Arguments supplied to the string.Format method when formatting the string.</param>
-        </member>
-        <member name="M:Infragistics.Documents.Resources.GetString(System.String)">
-            <summary>
-            Returns the resource string using the specified resource name and default culture. The string is then formatted using the arguments specified.
-            </summary>
-            <param name="name">Name of the string resource to return.</param>
-        </member>
-        <member name="M:Infragistics.Documents.Resources.GetObject(System.String)">
-            <summary>
-            Returns the resource object using the specified name.
-            </summary>
-            <param name="name">Name of the resource item</param>
-            <returns>An object containing the specified resource</returns>
-        </member>
-        <member name="T:Infragistics.InfragisticsFeatureAttribute">
-            <summary>
-            Indicates an exposed type or member which was added as part of a new feature.
-            </summary>
-        </member>
-        <member name="M:Infragistics.InfragisticsFeatureAttribute.#ctor">
-            <summary>
-            Creates a new <see cref="T:Infragistics.InfragisticsFeatureAttribute"/> instance.
-            </summary>
-        </member>
-        <member name="P:Infragistics.InfragisticsFeatureAttribute.Exclude">
-            <summary>
-            Gets or sets the value indicating whether member or type should be excluded from the internal feature documentation.
-            </summary>
-        </member>
-        <member name="P:Infragistics.InfragisticsFeatureAttribute.FeatureName">
-            <summary>
-            Gets or sets a short name description of the feature.
-            </summary>
-        </member>
-        <member name="P:Infragistics.InfragisticsFeatureAttribute.SubFeatureName">
-            <summary>
-            Gets or sets a more granular sub-feature name description of the feature.
-            </summary>
-        </member>
-        <member name="P:Infragistics.InfragisticsFeatureAttribute.Version">
-            <summary>
-            Gets or sets the version in which the feature was added.
-            </summary>
-        </member>
-        <member name="T:Infragistics.Shared.AssemblyVersion">
-            <summary>
-            Contains version information for the Infragistics assemblies.
-            </summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.MajorMinor">
-            <summary>
-            Major.Minor number portion of the assembly version
-            </summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.Build">
-            <summary>
-            Build number portion of the assembly version
-            </summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.Revision">
-            <summary>
-            Revision number portion of the assembly version
-            </summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.Version">
-            <summary>
-            Assembly version number
-            </summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.CompanyName">
-            <summary>
-            Assembly company name
-            </summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.EndCopyrightYear">
-            <summary>
-            End year of assembly copyright
-            </summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.SatelliteContractVersion">
-            <summary>
-            The assembly version number for the satellite assemblies.
-            </summary>
-        </member>
-        <member name="F:Infragistics.Shared.AssemblyVersion.Configuration">
-            <summary>
-            The current build configuration for the assembly.
             </summary>
         </member>
     </members>
