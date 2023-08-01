@@ -6,7 +6,7 @@
   },
   "dependencies": {
     "@infragistics/igniteui-dockmanager": "1.0.3",
-    "@infragistics/ignite-ui-full": "23.1.6",
+    "@infragistics/ignite-ui-full": "23.1.9",
     "@types/ignite-ui": "^20.1.1",
     "igniteui-angularjs": "latest",
     "npm": "^5.3.0"
