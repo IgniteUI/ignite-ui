@@ -2,11 +2,11 @@
 
   <PropertyGroup>
     <Description>Infragistics.Web.AspNetCore Class Library</Description>
-    <VersionPrefix>6.23.1.1</VersionPrefix>
+    <VersionPrefix>8.23.2.1</VersionPrefix>
     <Authors>Infragistics</Authors>
     <lang></lang>
     <ConfigName></ConfigName>
-    <TargetFrameworks>netcoreapp3.1;net5.0;net6.0;net46;net7.0</TargetFrameworks>
+    <TargetFrameworks>netcoreapp3.1;net5.0;net6.0;net46;net7.0;net8.0</TargetFrameworks>
     <DelaySign>true</DelaySign>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <AssemblyName>Infragistics.Web.AspNetCore</AssemblyName>
@@ -91,6 +91,11 @@
 		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="7.0.0" />
 	</ItemGroup>
 
+  <ItemGroup Condition=" '$(TargetFramework)' == 'net8.0' ">
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.TagHelpers" Version="2.2.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="8.0.0" />
+	</ItemGroup>
+
   <PropertyGroup Label="Globals">
     <SccProjectName>SAK</SccProjectName>
     <SccProvider>SAK</SccProvider>
@@ -103,6 +108,7 @@
 	<DefineConstants Condition="'$(TargetFramework)'=='net5.0'">NET5_0</DefineConstants>
 	<DefineConstants Condition="'$(TargetFramework)'=='net6.0'">NET6_0</DefineConstants>
 	<DefineConstants Condition="'$(TargetFramework)'=='net7.0'">NET7_0</DefineConstants>
+  <DefineConstants Condition="'$(TargetFramework)'=='net8.0'">NET8_0</DefineConstants>
 	<DefineConstants Condition="'$(TargetFramework)'=='net46'">NET46</DefineConstants>
     <DefineConstants>TRACE;DEBUG;MVC5;MVC;CLR5;DNX451;DNX;</DefineConstants>
     <OutputType>Library</OutputType>
