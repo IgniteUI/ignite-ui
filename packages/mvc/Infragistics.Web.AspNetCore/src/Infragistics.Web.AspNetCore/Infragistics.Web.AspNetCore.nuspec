@@ -28,7 +28,7 @@
 				<dependency id="IgniteUI$lang$" version="18.1.88" />
 			</group>
 			<group targetFramework=".NET8.0">
-				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="8.0.0-rc.2.23480.2" exclude="Build,Analyzers" />
+				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="8.0.0" exclude="Build,Analyzers" />
 				<dependency id="IgniteUI$lang$" version="18.1.88" />
 			</group>
 		</dependencies>
