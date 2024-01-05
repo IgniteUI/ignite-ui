@@ -78,27 +78,27 @@
     <Reference Include="HtmlAgilityPack, Version=1.11.18.0, Culture=neutral, PublicKeyToken=bd319b19eaf3b43a, processorArchitecture=MSIL">
       <HintPath>..\packages\HtmlAgilityPack.1.11.18\lib\Net45\HtmlAgilityPack.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=5.21.1.72, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc5.21.1.72\lib\net45\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
+    <Reference Include="Infragistics.Olap.DataProvider.Adomd.Mvc, Version=5.23.2.17, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Olap.DataProvider.Adomd.Mvc5.23.2.17\lib\net45\Infragistics.Olap.DataProvider.Adomd.Mvc.dll</HintPath>
       <SpecificVersion>False</SpecificVersion>
     </Reference>
-    <Reference Include="Infragistics.Web.Documents.Core, Version=21.1.20211.72, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Documents.Core.21.1.72\lib\net40\Infragistics.Web.Documents.Core.dll</HintPath>
+    <Reference Include="Infragistics.Web.Documents.Core, Version=23.2.20232.17, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Documents.Core.23.2.17\lib\net40\Infragistics.Web.Documents.Core.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Documents.Excel, Version=21.1.20211.72, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Documents.Excel.21.1.72\lib\net40\Infragistics.Web.Documents.Excel.dll</HintPath>
+    <Reference Include="Infragistics.Web.Documents.Excel, Version=23.2.20232.17, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Documents.Excel.23.2.17\lib\net40\Infragistics.Web.Documents.Excel.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Documents.IO, Version=21.1.20211.72, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Documents.IO.21.1.72\lib\net40\Infragistics.Web.Documents.IO.dll</HintPath>
+    <Reference Include="Infragistics.Web.Documents.IO, Version=23.2.20232.17, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Documents.IO.23.2.17\lib\net40\Infragistics.Web.Documents.IO.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Documents.Reports, Version=21.1.20211.72, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Documents.Reports.21.1.72\lib\net40\Infragistics.Web.Documents.Reports.dll</HintPath>
+    <Reference Include="Infragistics.Web.Documents.Reports, Version=23.2.20232.17, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Documents.Reports.23.2.17\lib\net40\Infragistics.Web.Documents.Reports.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Documents.Word, Version=21.1.20211.72, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Documents.Word.21.1.72\lib\net40\Infragistics.Web.Documents.Word.dll</HintPath>
+    <Reference Include="Infragistics.Web.Documents.Word, Version=23.2.20232.17, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Documents.Word.23.2.17\lib\net40\Infragistics.Web.Documents.Word.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics.Web.Mvc, Version=5.21.1.7, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Infragistics.Web.Mvc.5.21.1.7\lib\Infragistics.Web.Mvc.dll</HintPath>
+    <Reference Include="Infragistics.Web.Mvc, Version=5.23.2.6, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Infragistics.Web.Mvc.5.23.2.6\lib\Infragistics.Web.Mvc.dll</HintPath>
     </Reference>
     <Reference Include="LinqToTwitter">
       <HintPath>..\lib\LinqToTwitter.dll</HintPath>
@@ -2700,11 +2700,11 @@
     <Error Condition="!Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.0\build\EntityFramework.props'))" />
     <Error Condition="!Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.0\build\EntityFramework.targets'))" />
     <Error Condition="!Exists('..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets'))" />
-    <Error Condition="!Exists('..\packages\IgniteUI.21.1.11\build\IgniteUI.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\IgniteUI.21.1.11\build\IgniteUI.targets'))" />
+    <Error Condition="!Exists('..\packages\IgniteUI.23.2.2\build\IgniteUI.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\IgniteUI.23.2.2\build\IgniteUI.targets'))" />
     <Error Condition="!Exists('..\packages\OctoPack.3.6.4\build\OctoPack.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\OctoPack.3.6.4\build\OctoPack.targets'))" />
   </Target>
   <Import Project="..\packages\EntityFramework.6.4.0\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.0\build\EntityFramework.targets')" />
   <Import Project="..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets" Condition="Exists('..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets')" />
-  <Import Project="..\packages\IgniteUI.21.1.11\build\IgniteUI.targets" Condition="Exists('..\packages\IgniteUI.21.1.11\build\IgniteUI.targets')" />
+  <Import Project="..\packages\IgniteUI.23.2.2\build\IgniteUI.targets" Condition="Exists('..\packages\IgniteUI.23.2.2\build\IgniteUI.targets')" />
   <Import Project="..\packages\OctoPack.3.6.4\build\OctoPack.targets" Condition="Exists('..\packages\OctoPack.3.6.4\build\OctoPack.targets')" />
 </Project>
