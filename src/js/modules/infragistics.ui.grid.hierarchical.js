@@ -4527,7 +4527,7 @@
 				url = self.options.updateUrl,
 				taLog = [];
 			if ((this.options.rest || this.options.odata) && this.options.restSettings) {
-				this._saveChangesForEachGrid();
+				this._saveChangesForEachGrid(success, error);
 				return;
 			}
 			if (!url || !elem) {
