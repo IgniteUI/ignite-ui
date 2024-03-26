@@ -5,7 +5,7 @@
     "url": "https://dev.azure.com/Infragistics/NetAdvantage/_git/ignite-ui"
   },
   "dependencies": {
-    "@infragistics/ignite-ui-xplatform": "23.2.19",
+    "@infragistics/ignite-ui-xplatform": "23.2.48",
     "@types/ignite-ui": "latest",
     "jquery": "^1.9.1",
     "jquery-ui": "^1.13.0",
