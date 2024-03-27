@@ -4394,14 +4394,12 @@
 							argsData = arr;
 						}
 						val = $.ig.calcSummaries(s[ j ].summaryFunction, argsData, s[ j ].customSummary);
-						var dType = this.grid.columnByKey(gcval).dataType;
-						if ((dType === "date" || dType === "time") &&
-								(s[ j ].summaryFunction === "min" || s[ j ].summaryFunction === "max")) {
-							format = dType === "date" ? $.ig.regional.defaults.datePattern :
-														$.ig.regional.defaults.timePattern;
-							val = $.ig.formatter(new Date(val), "date", format);
-						} else {
-							val = $.ig.formatter(val, "number", this.options.summarySettings.summaryFormat);
+						var dType = this.grid.columnByKey(cs[ i ].columnKey).dataType;
+						switch (dType) {
+							case "date": val = $.ig.formatter(new Date(val), "date", $.ig.regional.defaults.datePattern); break;
+							case "time": val = $.ig.formatter(new Date(val), "time", $.ig.regional.defaults.timePattern); break;
+							case "dateTime": val = $.ig.formatter(new Date(val), "dateTime", $.ig.regional.defaults.dateTimePattern); break;
+							default: val = $.ig.formatter(val, "number", this.options.summarySettings.summaryFormat);
 						}
 						ret = ret.replace(cs[ i ].columnKey + s[ j ].summaryFunction + "$$value$$", val);
 					}
