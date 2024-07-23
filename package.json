@@ -1,11 +1,11 @@
 {
   "name": "@infragistics/ignite-ui-full",
-  "version": "23.2.100",
+  "version": "24.1.100",
   "repository": {
     "url": "https://dev.azure.com/Infragistics/NetAdvantage/_git/ignite-ui"
   },
   "dependencies": {
-    "@infragistics/ignite-ui-xplatform": "23.2.80",
+    "@infragistics/ignite-ui-xplatform": "24.1.12",
     "@types/ignite-ui": "latest",
     "jquery": "^1.9.1",
     "jquery-ui": "^1.13.0",
