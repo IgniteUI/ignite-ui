@@ -1,12 +1,12 @@
 {
   "name": "@infragistics/ignite-ui-samples-browser",
-  "version": "23.2.1",
+  "version": "24.1.1",
   "repository": {
     "url": "http://tfs3.infragistics.local:8080/tfs/Engineering/NetAdvantage/_git/ignite-ui-samples-browser"
   },
   "dependencies": {
     "@infragistics/igniteui-dockmanager": "1.0.3",
-    "@infragistics/ignite-ui-full": "23.2.2",
+    "@infragistics/ignite-ui-full": "^24.1.2",
     "@types/ignite-ui": "^20.1.1",
     "igniteui-angularjs": "latest",
     "npm": "^5.3.0"
