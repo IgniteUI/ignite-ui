@@ -6993,7 +6993,7 @@
 					leftScroll = $(document).scrollLeft();
 					topScroll = $(document).scrollTop();
 				}*/
-				$("#" + ddButton).attr("aria-expanded", this._isClosing ? "false" : "true");
+				$("#" + ddButton).attr("aria-expanded", close ? "false" : "true");
 				left = $.ig.util.offset(button).left;
 				top = $.ig.util.offset(button).top + button.outerHeight();
 				/* account for body padding */
