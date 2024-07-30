@@ -4071,7 +4071,7 @@
 					if (this.options.mode === "simple" ||
 							(this.options.mode === "advanced" && this.options.advancedModeEditorsVisible === true)) {
 						button.wrap("<a id=\"" + id + "_button\" data-col-key=\"" +
-							cols[ i ].key  + "\" href=\"#\" title=\"" +
+							cols[ i ].key  + "\" href=\"#\" aria-expanded=\"false\" title=\"" +
 							this._getLocaleValue("tooltipTemplate")
 								.replace("${condition}", this._getLocaleValue("noFilterLabel")) +
 								"\" ></a>");
@@ -6932,6 +6932,7 @@
 			var $target = $(event.currentTarget),
 				colKey = this.grid.getColumnByTD($target.closest("td")).column.key,
 				id = this.grid.id() + "_filtering_dd", maxZ,
+				ddButton = this.grid.id() + "_dd_" + colKey + "_button",
 				dd, left, top, noCancel = true, button = $target, rOffset,
 				block = this.grid._rootContainer().find("#" + this.grid.container().attr("id") + "_block"),
 				dialog = this._getFilterDialog();
@@ -6992,6 +6993,7 @@
 					leftScroll = $(document).scrollLeft();
 					topScroll = $(document).scrollTop();
 				}*/
+				$("#" + ddButton).attr("aria-expanded", this._isClosing ? "false" : "true");
 				left = $.ig.util.offset(button).left;
 				top = $.ig.util.offset(button).top + button.outerHeight();
 				/* account for body padding */
