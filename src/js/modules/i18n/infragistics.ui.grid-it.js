@@ -144,6 +144,8 @@
 			filterSummaryTemplate: "${matches} record corrispondenti",
 			filterDialogClearAllLabel: "Cancella tutto",
 			tooltipTemplate: "Filtro ${condition} applicato",
+			dropDownButtonLabel: "Toggle filtering dropdown",
+			advancedFilterButtonLabel: "Open advanced filter dialog",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Nascondi filtro",
 			featureChooserTextHide: "Mostra filtro",

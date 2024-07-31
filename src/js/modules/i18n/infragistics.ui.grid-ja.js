@@ -144,6 +144,8 @@
 				filterSummaryTemplate: "一致するレコード: ${matches}",
 				filterDialogClearAllLabel: "すべてクリア",
 				tooltipTemplate: "適用済みのフィルター: ${condition}",
+				dropDownButtonLabel: "Toggle filtering dropdown",
+				advancedFilterButtonLabel: "Open advanced filter dialog",
 				featureChooserText: "フィルターの非表示",
 				featureChooserTextHide: "フィルターの表示",
 				featureChooserTextAdvancedFilter: "フィルター",

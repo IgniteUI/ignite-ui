@@ -143,6 +143,8 @@
 		filterSummaryTemplate: "${matches} отговарящи записи",
 		filterDialogClearAllLabel: "Изчисти всички филтри",
 		tooltipTemplate: "${condition} филтър приложен",
+		dropDownButtonLabel: "Toggle filtering dropdown",
+		advancedFilterButtonLabel: "Open advanced filter dialog",
 		// M.H. 13 Oct. 2011 Fix for bug #91007
 		featureChooserText: "Скрий филтъра",
 		featureChooserTextHide: "Покажи филтъра",

@@ -4071,14 +4071,16 @@
 					if (this.options.mode === "simple" ||
 							(this.options.mode === "advanced" && this.options.advancedModeEditorsVisible === true)) {
 						button.wrap("<a id=\"" + id + "_button\" data-col-key=\"" +
-							cols[ i ].key  + "\" href=\"#\" title=\"" +
-							this._getLocaleValue("tooltipTemplate")
+							cols[ i ].key  + "\" href=\"#\" role=\"button\"" +
+							"aria-label=\"" + this._getLocaleValue("dropDownButtonLabel") + "\" " +
+							"title=\"" + this._getLocaleValue("tooltipTemplate")
 								.replace("${condition}", this._getLocaleValue("noFilterLabel")) +
 								"\" ></a>");
 					} else {
 						button.wrap("<a id=\"" + id + "_button\" data-col-key=\"" +
-							cols[ i ].key  + "\" href=\"#\" title=\"" +
-							this._getLocaleValue("tooltipTemplate")
+							cols[ i ].key  + "\" href=\"#\" role=\"button\"" +
+							"aria-label=\"" + this._getLocaleValue("advancedFilterButtonLabel") + "\" " +
+							"title=\"" + this._getLocaleValue("tooltipTemplate")
 								.replace("${condition}", this._getLocaleValue("noFilterLabel")) +
 							"\" style=\"display:inline;\"></a>");
 				}

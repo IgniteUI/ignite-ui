@@ -144,6 +144,8 @@
 			filterSummaryTemplate: "${matches} matchende poster",
 			filterDialogClearAllLabel: "Rydd alt",
 			tooltipTemplate: "${condition}-filteret er brukt",
+			dropDownButtonLabel: "Toggle filtering dropdown",
+			advancedFilterButtonLabel: "Open advanced filter dialog",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Skjul filter",
 			featureChooserTextHide: "Vis filter",
