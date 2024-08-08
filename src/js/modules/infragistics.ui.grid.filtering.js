@@ -5414,8 +5414,8 @@
 		},
 		_renderDropDown: function (type, id, colName) {
 			var ul, i, item, obj, conds,
-			cs = this.options.columnSettings,
-			self = this, liHtml = "", dsExpr;
+			cs = this.options.columnSettings, shouldClose,
+			self = this, liHtml = "", dsExpr, listItems;
 			if ($("#" + this.grid.id() + "_filtering_dd").length) {
 				ul = $("#" + this.grid.id() + "_filtering_dd").find("ul");
 			} else {
@@ -5454,14 +5454,24 @@
 					self._cancelNextBlur = true;
 				}
 			});
-			ul.children().bind({
+			listItems = ul.children();
+			listItems.bind({
 				focus: function (evt) {
 					$(evt.target).parent().data("focussed", true);
 				},
 				blur: function (evt) {
-					$(evt.target).parent().data("focussed", false);
 					setTimeout(function () {
-						self._checkCloseDropDown(evt);
+						shouldClose = true;
+						for (i = 0; i < listItems.length; i++) {
+							if (document.activeElement === listItems.eq(i)[ 0 ]) {
+								shouldClose = false;
+								break;
+							}
+						}
+						if (shouldClose) {
+							$(evt.target).parent().data("focussed", false);
+							self._checkCloseDropDown(evt);
+						}
 					}, 10);
 				},
 				keydown: $.proxy(this._changeSelectionKeyboard, this)
@@ -6829,9 +6839,11 @@
 						return false;
 					}
 				});
-				this._closeDropDown({ target: this._editorProviders[ colIndex ].getEditor().element,
-					currentTarget: this._editorProviders[ colIndex ].getEditor().element });
-			}else if (this._cancelNextBlur) {
+				if (this._editorProviders[ colIndex ] && typeof this._editorProviders[ colIndex ].getEditor === "function") {
+					this._closeDropDown({ target: this._editorProviders[ colIndex ].getEditor().element,
+						currentTarget: this._editorProviders[ colIndex ].getEditor().element });
+				}
+			} else if (this._cancelNextBlur) {
 				this.grid._rootContainer()
 					.find("#" + this.grid.id() + "_dd_" + colKey + "_button").focus();
 				this._cancelNextBlur = false;
@@ -6905,9 +6917,9 @@
 			}
 		},
 		_deactivateButton: function (event) {
-			var target = $(event.target).find("span"), self = this,
+			var target = $(event.target).find("span"),
 			id = $(event.target).attr("id") || $(event.currentTarget).attr("id"),
-			ddId, dd, closeOnBlurTO, colKey, index;
+			ddId, dd, colKey, index;
 			if (this.options.mode === "advanced" && !this.options.advancedModeEditorsVisible) {
 				target.removeClass(this.css.filterButtonAdvancedActive);
 			} else {
@@ -6917,19 +6929,22 @@
 				index = (this.grid.id() + "_dd_").length;
 				colKey = id.substring(index, id.lastIndexOf("_button"));
 				dd.data("focussed", false);
-				closeOnBlurTO = this._animating && colKey === this._animatingId ?
+				/* S.S. 7 August 2024 Removing the dropdown close functionality as we want to be
+				able to focus items in the dropdown for ARIA purposes */
+				/* closeOnBlurTO = this._animating && colKey === this._animatingId ?
 					this.options.filterDropDownAnimationDuration : 0;
 				if (colKey === this._animatingId) {
 					setTimeout(function () {
 						self._checkCloseDropDown({ target: dd, currentTarget: dd });
 
 					}, closeOnBlurTO);
-				}
+				} */
 				target.removeClass(this.css.filterButtonActive);
 			}
 		},
 		_toggleDropDown: function (event, close, dontFocus) {
-			var $target = $(event.currentTarget),
+			var eTarget = $(event.currentTarget),
+				$target = eTarget.is("li") ? this._currentTarget : eTarget,
 				colKey = this.grid.getColumnByTD($target.closest("td")).column.key,
 				id = this.grid.id() + "_filtering_dd", maxZ,
 				dd, left, top, noCancel = true, button = $target, rOffset,
@@ -7075,6 +7090,8 @@
 				this._trigger(this.events.dropDownClosed, null, { dropDown: this._dd, owner: this });
 			} else {
 				this._trigger(this.events.dropDownOpened, null, { dropDown: this._opendd, owner: this });
+				this._origSelected = $("#" + this.grid.id() + "_filtering_dd").find("li.ui-state-active");
+				this._origSelected.focus();
 				this._openingAnimation = false;
 				this._dd.scrollTop(0);
 			}
@@ -7147,6 +7164,9 @@
 				event.stopPropagation();
 				event.preventDefault();
 				this._selectDropDownItem(event);
+			} else if (event.keyCode === $.ui.keyCode.ESCAPE) {
+				this._selectDropDownItem({ currentTarget: this._origSelected });
+				this._toggleDropDown(event);
 			} else if (event.keyCode === $.ui.keyCode.TAB) {
 				event.stopPropagation();
 				event.preventDefault();
