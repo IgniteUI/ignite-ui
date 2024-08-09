@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Rezultatele căutării",
 			filterSummaryTemplate: "${matches} înregistrări potrivite",
 			filterDialogClearAllLabel: "Curata tot",
+			filterEditorLabel: "Filter ${editorType} for column ${columnName}",
 			tooltipTemplate: "S-a aplicat filtrul ${condition}",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Ascunde filtrul",

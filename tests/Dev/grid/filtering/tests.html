@@ -2001,7 +2001,7 @@
 				var tr = $('#grid15').find('.ui-iggrid-filterrow');
 				//equal(tr.children().last().find('.ui-igedit-spinlowerimage').length === 1, true, "the last column's filter editor must have spin lower button");
 				//equal(tr.children().last().find('.ui-igedit-spinupperimage').length === 1, true, "the last column's filter editor must have spin upper button");
-				equal(tr.children().last().find('input').attr('aria-label'), "Time Picker", "the last column's filter editor must be of type igTimePicker");
+				equal(tr.children().last().find('input').attr('aria-label'), "Filter Time Picker for column Date Added", "the last column's filter editor must be of type igTimePicker");
 			});
 			test(testId_38, function () {
 				var tr = $('#grid15').find('.ui-iggrid-filterrow');
@@ -2019,11 +2019,11 @@
 					stop();
 					setTimeout(function () {
 						start();
-						$("#grid15 input[aria-label='Time Picker']")[0].value = '1:05 AM';
+						$("#grid15 input[aria-label='Filter Time Picker for column Date Added']")[0].value = '1:05 AM';
 						stop();
 						setTimeout(function () {
 							start();
-							$("#grid15 input[aria-label='Time Picker']").blur();
+							$("#grid15 input[aria-label='Filter Time Picker for column Date Added']").blur();
 							stop();
 							setTimeout(function () {
 								start();

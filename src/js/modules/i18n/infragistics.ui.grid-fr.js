@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Résultats de la recherche",
 			filterSummaryTemplate: "${matches} rangées concordantes",
 			filterDialogClearAllLabel: "Effacer tous",
+			filterEditorLabel: "Filter ${editorType} for column ${columnName}",
 			tooltipTemplate: "${condition} filtre appliqué",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Masquer le filtre",

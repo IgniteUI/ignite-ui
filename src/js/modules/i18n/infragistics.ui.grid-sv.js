@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Sökresultat",
 			filterSummaryTemplate: "${matches} matchande uppgifter",
 			filterDialogClearAllLabel: "Rensa alla",
+			filterEditorLabel: "Filter ${editorType} for column ${columnName}",
 			tooltipTemplate: "${condition} -filter tillämpat",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Dölj filter",

@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Результаты поиска",
 			filterSummaryTemplate: "${matches} найденных записей",
 			filterDialogClearAllLabel: "Очистить ВСЕ",
+			filterEditorLabel: "Filter ${editorType} for column ${columnName}",
 			tooltipTemplate: "Отфильтровано по ${condition}",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Спрятать фильтр",

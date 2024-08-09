@@ -142,6 +142,7 @@
 		filterSummaryTitleLabel: "Резултати от търсенето",
 		filterSummaryTemplate: "${matches} отговарящи записи",
 		filterDialogClearAllLabel: "Изчисти всички филтри",
+		filterEditorLabel: "Filter ${editorType} for column ${columnName}",
 		tooltipTemplate: "${condition} филтър приложен",
 		// M.H. 13 Oct. 2011 Fix for bug #91007
 		featureChooserText: "Скрий филтъра",

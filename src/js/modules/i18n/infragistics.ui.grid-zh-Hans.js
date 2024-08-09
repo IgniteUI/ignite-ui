@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "搜索结果",
 			filterSummaryTemplate: "${matches} 个匹配记录",
 			filterDialogClearAllLabel: "清除全部",
+			filterEditorLabel: "Filter ${editorType} for column ${columnName}",
 			tooltipTemplate: "${condition} 筛选器已应用",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "隐藏筛选器",

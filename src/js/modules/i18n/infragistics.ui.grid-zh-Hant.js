@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "搜索結果",
 			filterSummaryTemplate: "${matches} 個匹配記錄",
 			filterDialogClearAllLabel: "清除全部",
+			filterEditorLabel: "Filter ${editorType} for column ${columnName}",
 			tooltipTemplate: "${condition} 篩選條件已套用",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "隱藏篩選條件",

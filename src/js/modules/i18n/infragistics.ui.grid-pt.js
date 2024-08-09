@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Resultados da pesquisa",
 			filterSummaryTemplate: "${matches} registos correspondentes",
 			filterDialogClearAllLabel: "Limpar tudo",
+			filterEditorLabel: "Filter ${editorType} for column ${columnName}",
 			tooltipTemplate: "Filtro ${condition} aplicado",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Ocultar filtro",

@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Arama Sonuçları",
 			filterSummaryTemplate: "${matches} eşleşen kayıt",
 			filterDialogClearAllLabel: "TÜMÜNÜ Temizle",
+			filterEditorLabel: "Filter ${editorType} for column ${columnName}",
 			tooltipTemplate: "${condition} filtresi uygulandı",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Filtreyi Gizle",

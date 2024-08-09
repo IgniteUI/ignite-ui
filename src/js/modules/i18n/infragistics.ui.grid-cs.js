@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Výsledky vyhledávání",
 			filterSummaryTemplate: "${matches} odpovídajícím záznamům",
 			filterDialogClearAllLabel: "Vymazat vše",
+			filterEditorLabel: "Filter ${editorType} for column ${columnName}",
 			tooltipTemplate: "Použit filtr ${condition}",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Skrýt filtr",
