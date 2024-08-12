@@ -5420,7 +5420,7 @@
 					/* } */
 					this._setContainerWidth(this.container());
 
-					this.container().attr("tabIndex", this.options.tabIndex);
+					/* this.container().attr("tabIndex", this.options.tabIndex); */
 					if (this.options.height !== null) {
 						this.container().css("overflow-y", "hidden");
 						/* this.scrollContainer().css("height", this.options.height); */
@@ -5583,7 +5583,8 @@
 			if ($.ig.util.isIE7) {
 				dataContainer.css("padding-bottom", this._scrollbarWidth());
 			}
-			this.container().attr("tabIndex", this.options.tabIndex)
+			this.container()
+				/* .attr("tabIndex", this.options.tabIndex) */
 				.addClass(this.css.baseClass)
 				.addClass(this.css.gridClasses);
 			if (this.options.width !== null) {
@@ -6002,7 +6003,8 @@
 			/* apply the base classes */
 			/* M.H. 23 Apr 2014 Fix for bug #170317: Can't set focus to
 			grid container when row virtualization is enabled */
-			this.container().attr("tabIndex", this.options.tabIndex)
+			this.container()
+				/* .attr("tabIndex", this.options.tabIndex) */
 				.addClass(this.css.baseClass)
 				.addClass(this.css.gridClasses);
 			if (this.options.width !== null) {
