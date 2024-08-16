@@ -143,7 +143,7 @@
 			filterSummaryTitleLabel: "Suchergebnisse",
 			filterSummaryTemplate: "${matches} übereinstimmende Datensätze",
 			filterDialogClearAllLabel: "ALL löschen",
-			filterEditorLabel: "Filter ${editorType} for column ${columnName}",
+			filterEditorLabel: "Filtereditor ${editorType} für Spalte ${columnName}",
 			tooltipTemplate: "${condition} Filter angewendet",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Filter ausblenden",

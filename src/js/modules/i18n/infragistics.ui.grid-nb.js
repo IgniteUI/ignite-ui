@@ -143,7 +143,7 @@
 			filterSummaryTitleLabel: "Søkeresultater",
 			filterSummaryTemplate: "${matches} matchende poster",
 			filterDialogClearAllLabel: "Rydd alt",
-			filterEditorLabel: "Filter ${editorType} for column ${columnName}",
+			filterEditorLabel: "Filtreringsredigering ${editorType} for kolonne ${columnName}",
 			tooltipTemplate: "${condition}-filteret er brukt",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Skjul filter",

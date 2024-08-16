@@ -143,7 +143,7 @@
 			filterSummaryTitleLabel: "Zoekresultaten",
 			filterSummaryTemplate: "${matches} overeenkomende records",
 			filterDialogClearAllLabel: "ALLES wissen",
-			filterEditorLabel: "Filter ${editorType} for column ${columnName}",
+			filterEditorLabel: "Filtereditor ${editorType} voor kolom ${columnName}",
 			tooltipTemplate: "${condition} filter toegepast",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Filter verbergen",
