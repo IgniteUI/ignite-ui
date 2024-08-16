@@ -144,8 +144,8 @@
 			filterSummaryTemplate: "${matches} найденных записей",
 			filterDialogClearAllLabel: "Очистить ВСЕ",
 			tooltipTemplate: "Отфильтровано по ${condition}",
-			dropDownButtonLabel: "Toggle filtering dropdown",
-			advancedFilterButtonLabel: "Open advanced filter dialog",
+			dropDownButtonLabel: "Переключить раскрывающийся список фильтрации",
+			advancedFilterButtonLabel: "Открыть диалоговое окно расширенного фильтра",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Спрятать фильтр",
 			featureChooserTextHide: "Показать фильтр",
