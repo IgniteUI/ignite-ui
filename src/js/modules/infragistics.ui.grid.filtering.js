@@ -4071,8 +4071,9 @@
 					if (this.options.mode === "simple" ||
 							(this.options.mode === "advanced" && this.options.advancedModeEditorsVisible === true)) {
 						button.wrap("<a id=\"" + id + "_button\" data-col-key=\"" +
-							cols[ i ].key  + "\" href=\"#\" aria-expanded=\"false\" title=\"" +
-							this._getLocaleValue("tooltipTemplate")
+							cols[ i ].key  + "\" href=\"#\"" +
+							" aria-expanded=\"false\" aria-controls=\"" + this.grid.id() + "_filtering_dd\"" +
+							" title=\"" + this._getLocaleValue("tooltipTemplate")
 								.replace("${condition}", this._getLocaleValue("noFilterLabel")) +
 								"\" ></a>");
 					} else {
@@ -6993,6 +6994,10 @@
 					leftScroll = $(document).scrollLeft();
 					topScroll = $(document).scrollTop();
 				}*/
+				if (close === undefined) {
+					// this means that the dropdown is toggled
+					close = $("#" + ddButton).attr("aria-expanded") === "true";
+				}
 				$("#" + ddButton).attr("aria-expanded", close ? "false" : "true");
 				left = $.ig.util.offset(button).left;
 				top = $.ig.util.offset(button).top + button.outerHeight();
