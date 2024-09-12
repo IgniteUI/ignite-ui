@@ -144,6 +144,8 @@
 			filterSummaryTemplate: "${matches} rangées concordantes",
 			filterDialogClearAllLabel: "Effacer tous",
 			tooltipTemplate: "${condition} filtre appliqué",
+			dropDownButtonLabel: "Basculer le menu déroulant de filtrage",
+			advancedFilterButtonLabel: "Ouvrir la boîte de dialogue de filtrage avancé",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Masquer le filtre",
 			featureChooserTextHide: "Afficher le filtre",

@@ -144,6 +144,8 @@
 			filterSummaryTemplate: "${matches} matchende poster",
 			filterDialogClearAllLabel: "Rydd alt",
 			tooltipTemplate: "${condition}-filteret er brukt",
+			dropDownButtonLabel: "Veksle mellom rullegardinmenyen for filtrering",
+			advancedFilterButtonLabel: "Åpne avansert filtreringsdialogboks",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Skjul filter",
 			featureChooserTextHide: "Vis filter",

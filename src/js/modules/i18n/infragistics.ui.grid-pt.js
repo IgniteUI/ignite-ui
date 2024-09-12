@@ -144,6 +144,8 @@
 			filterSummaryTemplate: "${matches} registos correspondentes",
 			filterDialogClearAllLabel: "Limpar tudo",
 			tooltipTemplate: "Filtro ${condition} aplicado",
+			dropDownButtonLabel: "Alternar lista pendente de filtragem",
+			advancedFilterButtonLabel: "Abrir caixa de diálogo de filtragem avançada",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Ocultar filtro",
 			featureChooserTextHide: "Mostrar filtro",

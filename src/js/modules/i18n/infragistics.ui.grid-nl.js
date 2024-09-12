@@ -144,6 +144,8 @@
 			filterSummaryTemplate: "${matches} overeenkomende records",
 			filterDialogClearAllLabel: "ALLES wissen",
 			tooltipTemplate: "${condition} filter toegepast",
+			dropDownButtonLabel: "Schakel filterdropdown in",
+			advancedFilterButtonLabel: "Dialoogvenster Geavanceerd filteren openen",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Filter verbergen",
 			featureChooserTextHide: "Filter tonen",

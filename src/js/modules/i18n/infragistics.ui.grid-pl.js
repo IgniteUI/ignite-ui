@@ -144,6 +144,8 @@
 			filterSummaryTemplate: "Pasujące rekordy: ${matches}",
 			filterDialogClearAllLabel: "Wyczyść WSZYSTKO",
 			tooltipTemplate: "Zastosowano filtr ${condition}",
+			dropDownButtonLabel: "Przełącz listę rozwijaną filtrowania",
+			advancedFilterButtonLabel: "Otwórz okno dialogowe zaawansowanego filtrowania",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Ukryj filtr",
 			featureChooserTextHide: "Pokaż filtr",

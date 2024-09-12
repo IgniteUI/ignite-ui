@@ -144,6 +144,8 @@
 			filterSummaryTemplate: "${matches} találat",
 			filterDialogClearAllLabel: "ÖSSZES törlése",
 			tooltipTemplate: "${condition} szűrő alkalmazva",
+			dropDownButtonLabel: "Szűrés legördülő váltása",
+			advancedFilterButtonLabel: "Nyissa meg a speciális szűrési párbeszédpanel",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Szűrő elrejtése",
 			featureChooserTextHide: "Szűrő megjelenítése",

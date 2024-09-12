@@ -144,6 +144,8 @@
 			filterSummaryTemplate: "${matches} odpovídajícím záznamům",
 			filterDialogClearAllLabel: "Vymazat vše",
 			tooltipTemplate: "Použit filtr ${condition}",
+			dropDownButtonLabel: "Přepnout rozevírací nabídku filtrování",
+			advancedFilterButtonLabel: "Otevřít pokročilé dialogové okno filtru",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Skrýt filtr",
 			featureChooserTextHide: "Zobrazit filtr",

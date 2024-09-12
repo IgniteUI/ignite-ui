@@ -144,6 +144,8 @@
 			filterSummaryTemplate: "${matches} 個匹配記錄",
 			filterDialogClearAllLabel: "清除全部",
 			tooltipTemplate: "${condition} 篩選條件已套用",
+			dropDownButtonLabel: "切換過濾下拉選單",
+			advancedFilterButtonLabel: "打開高級過濾對話框",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "隱藏篩選條件",
 			featureChooserTextHide: "顯示篩選條件",
