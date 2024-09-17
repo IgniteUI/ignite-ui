@@ -2001,7 +2001,7 @@
 				var tr = $('#grid15').find('.ui-iggrid-filterrow');
 				//equal(tr.children().last().find('.ui-igedit-spinlowerimage').length === 1, true, "the last column's filter editor must have spin lower button");
 				//equal(tr.children().last().find('.ui-igedit-spinupperimage').length === 1, true, "the last column's filter editor must have spin upper button");
-				equal(tr.children().last().find('input').attr('aria-label'), "Time Picker", "the last column's filter editor must be of type igTimePicker");
+				equal(tr.children().last().find('input').attr('aria-label'), "Filter Time Picker for column Date Added", "the last column's filter editor must be of type igTimePicker");
 			});
 			test(testId_38, function () {
 				var tr = $('#grid15').find('.ui-iggrid-filterrow');
@@ -2019,11 +2019,11 @@
 					stop();
 					setTimeout(function () {
 						start();
-						$("#grid15 input[aria-label='Time Picker']")[0].value = '1:05 AM';
+						$("#grid15 input[aria-label='Filter Time Picker for column Date Added']")[0].value = '1:05 AM';
 						stop();
 						setTimeout(function () {
 							start();
-							$("#grid15 input[aria-label='Time Picker']").blur();
+							$("#grid15 input[aria-label='Filter Time Picker for column Date Added']").blur();
 							stop();
 							setTimeout(function () {
 								start();
@@ -3924,7 +3924,8 @@
 			});
 
 			//bug 246569
-			test("Test of Filtering dropdown closes when another is opened when advancedModeEditorsVisible option is true", 3, function () {
+			test("Test of Filtering dropdown closes when another is opened when advancedModeEditorsVisible option is true", 4, function () {
+				stop();
 				var grid = $("<table></table>").attr("id", "grid_246569").appendTo($("#testbed"));
 				grid.igGrid({
 					columns: [
@@ -3946,18 +3947,15 @@
 				btn1.mousedown();
 				setTimeout(function () {
 					//verify dd for ProductID is visible
+					strictEqual($("#grid_246569_filtering_dd").attr("aria-describedby"), "ProductID", "Dropdown should be shown for the first column");
 					ok($("#grid_246569_filtering_dd").is(":visible"), "First drop-down should be visible.");
-					$(document).delegate("#grid_246569", "iggridfilteringdropdownclosed", function (evt, ui) {
-						start();
-						//verify dd for ProductID is not visible
-						ok(!$("#grid_246569_filtering_dd").is(":visible"), "First drop-down should not be visible.");
-						//verify dd for Date is visible
-						ok($("#grid_246569_filtering_dd").attr("aria-describedby"), "Date", "Second drop-down should be visible.");
-					});
 					btn2.mousedown();
-				}, 1);
-				//Wait for the dropdownclosed event.
-				stop();
+					setTimeout(function (evt, ui) {
+						start();
+						strictEqual($("#grid_246569_filtering_dd").attr("aria-describedby"), "Date", "Dropdown should be shown for the first column");
+						ok($("#grid_246569_filtering_dd").is(":visible"), "Second drop-down should be visible.");
+					}, 100);
+				}, 100);
 			});
 
 			// bug 256877

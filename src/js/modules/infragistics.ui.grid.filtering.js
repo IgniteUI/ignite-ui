@@ -4071,15 +4071,17 @@
 					if (this.options.mode === "simple" ||
 							(this.options.mode === "advanced" && this.options.advancedModeEditorsVisible === true)) {
 						button.wrap("<a id=\"" + id + "_button\" data-col-key=\"" +
-							cols[ i ].key  + "\" href=\"#\"" +
+							cols[ i ].key  + "\" href=\"#\" role=\"button\"" +
 							" aria-expanded=\"false\" aria-controls=\"" + this.grid.id() + "_filtering_dd\"" +
+							" aria-label=\"" + this._getLocaleValue("dropDownButtonLabel") + "\"" +
 							" title=\"" + this._getLocaleValue("tooltipTemplate")
 								.replace("${condition}", this._getLocaleValue("noFilterLabel")) +
 								"\" ></a>");
 					} else {
 						button.wrap("<a id=\"" + id + "_button\" data-col-key=\"" +
-							cols[ i ].key  + "\" href=\"#\" title=\"" +
-							this._getLocaleValue("tooltipTemplate")
+							cols[ i ].key  + "\" href=\"#\" role=\"button\"" +
+							"aria-label=\"" + this._getLocaleValue("advancedFilterButtonLabel") + "\" " +
+							"title=\"" + this._getLocaleValue("tooltipTemplate")
 								.replace("${condition}", this._getLocaleValue("noFilterLabel")) +
 							"\" style=\"display:inline;\"></a>");
 				}
@@ -4278,7 +4280,7 @@
 		_createEditor: function (parent, w, colIndex, col) {
 			var $editor, colType, colKey, self = this, editorType, buttonType,
 				colSetting, isReadOnly = false, cond, provider, editorOptions, editorContainer,
-				placeHolderText,
+				placeHolderText, editorInput, editorLabel,
 				editorCallbacks = {
 					keyDown: $.noop,
 					textChanged: $.noop
@@ -4474,6 +4476,14 @@
 			} else {
 				$editor.find("input").addClass(this.css.filterCellEditor);
 			}
+			/* replace the default editor aria-label with something more descriptive */
+			editorInput = $editor.find("[aria-label]").first();
+			editorLabel = editorInput.attr("aria-label");
+			editorInput.attr("aria-label",
+				this._getLocaleValue("filterEditorLabel")
+					.replace("${columnName}", col.headerText ? col.headerText : colKey)
+					.replace("${editorType}", editorLabel)
+			);
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			/*return editor; */
 		},
@@ -5415,8 +5425,8 @@
 		},
 		_renderDropDown: function (type, id, colName) {
 			var ul, i, item, obj, conds,
-			cs = this.options.columnSettings,
-			self = this, liHtml = "", dsExpr;
+			cs = this.options.columnSettings, shouldClose,
+			self = this, liHtml = "", dsExpr, listItems;
 			if ($("#" + this.grid.id() + "_filtering_dd").length) {
 				ul = $("#" + this.grid.id() + "_filtering_dd").find("ul");
 			} else {
@@ -5455,14 +5465,24 @@
 					self._cancelNextBlur = true;
 				}
 			});
-			ul.children().bind({
+			listItems = ul.children();
+			listItems.bind({
 				focus: function (evt) {
 					$(evt.target).parent().data("focussed", true);
 				},
 				blur: function (evt) {
-					$(evt.target).parent().data("focussed", false);
 					setTimeout(function () {
-						self._checkCloseDropDown(evt);
+						shouldClose = true;
+						for (i = 0; i < listItems.length; i++) {
+							if (document.activeElement === listItems.eq(i)[ 0 ]) {
+								shouldClose = false;
+								break;
+							}
+						}
+						if (shouldClose) {
+							$(evt.target).parent().data("focussed", false);
+							self._checkCloseDropDown(evt);
+						}
 					}, 10);
 				},
 				keydown: $.proxy(this._changeSelectionKeyboard, this)
@@ -6433,7 +6453,7 @@
 				colSetting = this._findColumnSetting(col.key),
 				editorOptions = colSetting ? colSetting.editorOptions || {} : {},
 				editorType = colSetting ? this._getEditorProviderType(col.dataType,
-					colSetting.editorType) : null;
+					colSetting.editorType) : null, editorLabel, editorInput;
 
 			provider = colSetting ? colSetting.editorProvider : null;
 			if (!provider) {
@@ -6489,6 +6509,14 @@
 			);
 			input.data("provider", provider);
 			input.data("colKey", col.key);
+			/* replace the default editor aria-label with something more descriptive */
+			editorInput = input.find("[aria-label]").first();
+			editorLabel = editorInput.attr("aria-label");
+			editorInput.attr("aria-label",
+				this._getLocaleValue("filterEditorLabel")
+					.replace("${columnName}", col.headerText ? col.headerText : col.key)
+					.replace("${editorType}", editorLabel)
+			);
 			if (isCustomProvider) {
 				provider.setValue(defaultValue);
 			}
@@ -6830,9 +6858,11 @@
 						return false;
 					}
 				});
-				this._closeDropDown({ target: this._editorProviders[ colIndex ].getEditor().element,
-					currentTarget: this._editorProviders[ colIndex ].getEditor().element });
-			}else if (this._cancelNextBlur) {
+				if (this._editorProviders[ colIndex ] && typeof this._editorProviders[ colIndex ].getEditor === "function") {
+					this._closeDropDown({ target: this._editorProviders[ colIndex ].getEditor().element,
+						currentTarget: this._editorProviders[ colIndex ].getEditor().element });
+				}
+			} else if (this._cancelNextBlur) {
 				this.grid._rootContainer()
 					.find("#" + this.grid.id() + "_dd_" + colKey + "_button").focus();
 				this._cancelNextBlur = false;
@@ -6906,9 +6936,9 @@
 			}
 		},
 		_deactivateButton: function (event) {
-			var target = $(event.target).find("span"), self = this,
+			var target = $(event.target).find("span"),
 			id = $(event.target).attr("id") || $(event.currentTarget).attr("id"),
-			ddId, dd, closeOnBlurTO, colKey, index;
+			ddId, dd, colKey, index;
 			if (this.options.mode === "advanced" && !this.options.advancedModeEditorsVisible) {
 				target.removeClass(this.css.filterButtonAdvancedActive);
 			} else {
@@ -6918,19 +6948,22 @@
 				index = (this.grid.id() + "_dd_").length;
 				colKey = id.substring(index, id.lastIndexOf("_button"));
 				dd.data("focussed", false);
-				closeOnBlurTO = this._animating && colKey === this._animatingId ?
+				/* S.S. 7 August 2024 Removing the dropdown close functionality as we want to be
+				able to focus items in the dropdown for ARIA purposes */
+				/* closeOnBlurTO = this._animating && colKey === this._animatingId ?
 					this.options.filterDropDownAnimationDuration : 0;
 				if (colKey === this._animatingId) {
 					setTimeout(function () {
 						self._checkCloseDropDown({ target: dd, currentTarget: dd });
 
 					}, closeOnBlurTO);
-				}
+				} */
 				target.removeClass(this.css.filterButtonActive);
 			}
 		},
 		_toggleDropDown: function (event, close, dontFocus) {
-			var $target = $(event.currentTarget),
+			var eTarget = $(event.currentTarget),
+				$target = eTarget.is("li") ? this._currentTarget : eTarget,
 				colKey = this.grid.getColumnByTD($target.closest("td")).column.key,
 				id = this.grid.id() + "_filtering_dd", maxZ,
 				ddButton = this.grid.id() + "_dd_" + colKey + "_button",
@@ -7082,6 +7115,8 @@
 				this._trigger(this.events.dropDownClosed, null, { dropDown: this._dd, owner: this });
 			} else {
 				this._trigger(this.events.dropDownOpened, null, { dropDown: this._opendd, owner: this });
+				this._origSelected = $("#" + this.grid.id() + "_filtering_dd").find("li.ui-state-active");
+				this._origSelected.focus();
 				this._openingAnimation = false;
 				this._dd.scrollTop(0);
 			}
@@ -7154,6 +7189,9 @@
 				event.stopPropagation();
 				event.preventDefault();
 				this._selectDropDownItem(event);
+			} else if (event.keyCode === $.ui.keyCode.ESCAPE) {
+				this._selectDropDownItem({ currentTarget: this._origSelected });
+				this._toggleDropDown(event);
 			} else if (event.keyCode === $.ui.keyCode.TAB) {
 				event.stopPropagation();
 				event.preventDefault();

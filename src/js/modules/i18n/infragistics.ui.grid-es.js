@@ -143,7 +143,10 @@
 			filterSummaryTitleLabel: "Resultados de la búsqueda",
 			filterSummaryTemplate: "${matches} registros coincidentes",
 			filterDialogClearAllLabel: "Borrar TODOS",
+			filterEditorLabel: "Editor de filtrado ${editorType} para la columna ${columnName}",
 			tooltipTemplate: "${condition} filtro aplicado",
+			dropDownButtonLabel: "Alternar menú desplegable de filtrado",
+			advancedFilterButtonLabel: "Abrir cuadro de diálogo de filtro avanzado",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Ocultar filtro",
 			featureChooserTextHide: "Mostrar filtro",

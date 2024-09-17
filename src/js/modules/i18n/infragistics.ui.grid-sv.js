@@ -143,7 +143,10 @@
 			filterSummaryTitleLabel: "Sökresultat",
 			filterSummaryTemplate: "${matches} matchande uppgifter",
 			filterDialogClearAllLabel: "Rensa alla",
+			filterEditorLabel: "Filtreringsredigerare ${editorType} för kolumn ${columnName}",
 			tooltipTemplate: "${condition} -filter tillämpat",
+			dropDownButtonLabel: "Växla rullgardinsmenyn för filtrering",
+			advancedFilterButtonLabel: "Öppna avancerad filtreringsdialog",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Dölj filter",
 			featureChooserTextHide: "Visa filter",

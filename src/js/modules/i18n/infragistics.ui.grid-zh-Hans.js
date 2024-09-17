@@ -143,7 +143,10 @@
 			filterSummaryTitleLabel: "搜索结果",
 			filterSummaryTemplate: "${matches} 个匹配记录",
 			filterDialogClearAllLabel: "清除全部",
+			filterEditorLabel: "列 ${columnName} 的筛选编辑器 ${editorType}",
 			tooltipTemplate: "${condition} 筛选器已应用",
+			dropDownButtonLabel: "切换筛选下拉菜单",
+			advancedFilterButtonLabel: "打开高级筛选对话框",
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "隐藏筛选器",
 			featureChooserTextHide: "显示筛选器",
