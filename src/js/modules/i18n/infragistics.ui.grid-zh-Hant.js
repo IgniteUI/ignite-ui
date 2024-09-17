@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "搜索結果",
 			filterSummaryTemplate: "${matches} 個匹配記錄",
 			filterDialogClearAllLabel: "清除全部",
+			filterEditorLabel: "欄位 ${columnName} 的過濾編輯器 ${editorType}",
 			tooltipTemplate: "${condition} 篩選條件已套用",
 			dropDownButtonLabel: "切換過濾下拉選單",
 			advancedFilterButtonLabel: "打開高級過濾對話框",

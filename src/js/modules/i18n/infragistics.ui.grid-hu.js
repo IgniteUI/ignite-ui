@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Keresési eredmények",
 			filterSummaryTemplate: "${matches} találat",
 			filterDialogClearAllLabel: "ÖSSZES törlése",
+			filterEditorLabel: "${editorType} szűrőszerkesztő a ${columnName} oszlophoz",
 			tooltipTemplate: "${condition} szűrő alkalmazva",
 			dropDownButtonLabel: "Szűrés legördülő váltása",
 			advancedFilterButtonLabel: "Nyissa meg a speciális szűrési párbeszédpanel",

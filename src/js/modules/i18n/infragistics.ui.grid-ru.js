@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Результаты поиска",
 			filterSummaryTemplate: "${matches} найденных записей",
 			filterDialogClearAllLabel: "Очистить ВСЕ",
+			filterEditorLabel: "Редактор фильтров ${editorType} для столбца ${columnName}",
 			tooltipTemplate: "Отфильтровано по ${condition}",
 			dropDownButtonLabel: "Переключить раскрывающийся список фильтрации",
 			advancedFilterButtonLabel: "Открыть диалоговое окно расширенного фильтра",

@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Søgeresultater",
 			filterSummaryTemplate: "${matches} matchende poster",
 			filterDialogClearAllLabel: "Ryd ALT",
+			filterEditorLabel: "Filtreringseditor ${editorType} for kolonne ${columnName}",
 			tooltipTemplate: "${condition} filter anvendt",
 			dropDownButtonLabel: "Skift filtreringsrulleliste",
 			advancedFilterButtonLabel: "Åbn avanceret filterdialog",

@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Zoekresultaten",
 			filterSummaryTemplate: "${matches} overeenkomende records",
 			filterDialogClearAllLabel: "ALLES wissen",
+			filterEditorLabel: "Filtereditor ${editorType} voor kolom ${columnName}",
 			tooltipTemplate: "${condition} filter toegepast",
 			dropDownButtonLabel: "Schakel filterdropdown in",
 			advancedFilterButtonLabel: "Dialoogvenster Geavanceerd filteren openen",

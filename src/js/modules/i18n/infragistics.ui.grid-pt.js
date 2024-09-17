@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Resultados da pesquisa",
 			filterSummaryTemplate: "${matches} registos correspondentes",
 			filterDialogClearAllLabel: "Limpar tudo",
+			filterEditorLabel: "Editor de filtragem ${editorType} para coluna ${columnName}",
 			tooltipTemplate: "Filtro ${condition} aplicado",
 			dropDownButtonLabel: "Alternar lista pendente de filtragem",
 			advancedFilterButtonLabel: "Abrir caixa de diálogo de filtragem avançada",

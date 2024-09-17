@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Výsledky vyhledávání",
 			filterSummaryTemplate: "${matches} odpovídajícím záznamům",
 			filterDialogClearAllLabel: "Vymazat vše",
+			filterEditorLabel: "Filtrování editoru ${editorType} pro sloupec ${columnName}",
 			tooltipTemplate: "Použit filtr ${condition}",
 			dropDownButtonLabel: "Přepnout rozevírací nabídku filtrování",
 			advancedFilterButtonLabel: "Otevřít pokročilé dialogové okno filtru",

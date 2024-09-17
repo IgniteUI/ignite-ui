@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Risultati della ricerca",
 			filterSummaryTemplate: "${matches} record corrispondenti",
 			filterDialogClearAllLabel: "Cancella tutto",
+			filterEditorLabel: "Editor di filtri ${editorType} per la colonna ${columnName}",
 			tooltipTemplate: "Filtro ${condition} applicato",
 			dropDownButtonLabel: "Attiva/disattiva il menu a discesa del filtro",
 			advancedFilterButtonLabel: "Apri la finestra di dialogo del filtro avanzato",

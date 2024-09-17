@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Résultats de la recherche",
 			filterSummaryTemplate: "${matches} rangées concordantes",
 			filterDialogClearAllLabel: "Effacer tous",
+			filterEditorLabel: "Éditeur de filtrage ${editorType} pour la colonne ${columnName}",
 			tooltipTemplate: "${condition} filtre appliqué",
 			dropDownButtonLabel: "Basculer le menu déroulant de filtrage",
 			advancedFilterButtonLabel: "Ouvrir la boîte de dialogue de filtrage avancé",

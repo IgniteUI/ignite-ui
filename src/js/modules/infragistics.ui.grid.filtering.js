@@ -4279,7 +4279,7 @@
 		_createEditor: function (parent, w, colIndex, col) {
 			var $editor, colType, colKey, self = this, editorType, buttonType,
 				colSetting, isReadOnly = false, cond, provider, editorOptions, editorContainer,
-				placeHolderText,
+				placeHolderText, editorInput, editorLabel,
 				editorCallbacks = {
 					keyDown: $.noop,
 					textChanged: $.noop
@@ -4475,6 +4475,14 @@
 			} else {
 				$editor.find("input").addClass(this.css.filterCellEditor);
 			}
+			/* replace the default editor aria-label with something more descriptive */
+			editorInput = $editor.find("[aria-label]").first();
+			editorLabel = editorInput.attr("aria-label");
+			editorInput.attr("aria-label",
+				this._getLocaleValue("filterEditorLabel")
+					.replace("${columnName}", col.headerText ? col.headerText : colKey)
+					.replace("${editorType}", editorLabel)
+			);
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			/*return editor; */
 		},
@@ -6444,7 +6452,7 @@
 				colSetting = this._findColumnSetting(col.key),
 				editorOptions = colSetting ? colSetting.editorOptions || {} : {},
 				editorType = colSetting ? this._getEditorProviderType(col.dataType,
-					colSetting.editorType) : null;
+					colSetting.editorType) : null, editorLabel, editorInput;
 
 			provider = colSetting ? colSetting.editorProvider : null;
 			if (!provider) {
@@ -6500,6 +6508,14 @@
 			);
 			input.data("provider", provider);
 			input.data("colKey", col.key);
+			/* replace the default editor aria-label with something more descriptive */
+			editorInput = input.find("[aria-label]").first();
+			editorLabel = editorInput.attr("aria-label");
+			editorInput.attr("aria-label",
+				this._getLocaleValue("filterEditorLabel")
+					.replace("${columnName}", col.headerText ? col.headerText : col.key)
+					.replace("${editorType}", editorLabel)
+			);
 			if (isCustomProvider) {
 				provider.setValue(defaultValue);
 			}

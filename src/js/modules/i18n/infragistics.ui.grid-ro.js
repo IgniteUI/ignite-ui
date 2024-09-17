@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Rezultatele căutării",
 			filterSummaryTemplate: "${matches} înregistrări potrivite",
 			filterDialogClearAllLabel: "Curata tot",
+			filterEditorLabel: "Editor de filtrare ${editorType} pentru coloana ${columnName}",
 			tooltipTemplate: "S-a aplicat filtrul ${condition}",
 			dropDownButtonLabel: "Comutați meniul derulant de filtrare",
 			advancedFilterButtonLabel: "Deschideți dialogul de filtrare avansată",

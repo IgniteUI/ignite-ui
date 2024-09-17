@@ -142,6 +142,7 @@
 		filterSummaryTitleLabel: "Резултати от търсенето",
 		filterSummaryTemplate: "${matches} отговарящи записи",
 		filterDialogClearAllLabel: "Изчисти всички филтри",
+		filterEditorLabel: "Редактор за филтриране ${editorType} за колона ${columnName}",
 		tooltipTemplate: "${condition} филтър приложен",
 		dropDownButtonLabel: "Превключване на падащото меню за филтриране",
 		advancedFilterButtonLabel: "Отваряне на диалога за подробен филтър",

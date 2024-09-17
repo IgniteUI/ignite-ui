@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Suchergebnisse",
 			filterSummaryTemplate: "${matches} übereinstimmende Datensätze",
 			filterDialogClearAllLabel: "ALL löschen",
+			filterEditorLabel: "Filtereditor ${editorType} für Spalte ${columnName}",
 			tooltipTemplate: "${condition} Filter angewendet",
 			dropDownButtonLabel: "Filter-Dropdown-Menü umschalten",
 			advancedFilterButtonLabel: "Erweiterten Filterdialog öffnen",

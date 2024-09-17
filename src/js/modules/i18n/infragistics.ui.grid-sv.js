@@ -143,6 +143,7 @@
 			filterSummaryTitleLabel: "Sökresultat",
 			filterSummaryTemplate: "${matches} matchande uppgifter",
 			filterDialogClearAllLabel: "Rensa alla",
+			filterEditorLabel: "Filtreringsredigerare ${editorType} för kolumn ${columnName}",
 			tooltipTemplate: "${condition} -filter tillämpat",
 			dropDownButtonLabel: "Växla rullgardinsmenyn för filtrering",
 			advancedFilterButtonLabel: "Öppna avancerad filtreringsdialog",
