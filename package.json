@@ -33,6 +33,7 @@
     "grunt-nodemailer": "0.3.0",
     "grunt-open": "0.2.3",
     "grunt-shell": "1.1.2",
-    "grunt-text-replace": "0.4.0"
+    "grunt-text-replace": "0.4.0",
+    "tough-cookie": "2.3.4"
   }
 }
