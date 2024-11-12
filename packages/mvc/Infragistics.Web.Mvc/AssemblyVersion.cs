@@ -33,7 +33,7 @@
         /// <summary>
         /// Set major and minor version of the assembly.
         /// </summary>
-		public const string MajorMinor = "24.1";
+		public const string MajorMinor = "24.2";
 		//public const string Build = "20111";
         /// <summary>
         /// Set revision number
