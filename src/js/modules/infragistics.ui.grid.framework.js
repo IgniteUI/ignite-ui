@@ -1690,9 +1690,11 @@
 				inertiaDuration: 1
 			},
 			/* type="string" Sets or gets the template for custom row attributes
+				The template context is an object with the following structure: { rowData: <row object>, index: <row index> }
+				NOTE: this option has effect only when the grid is not set to use "fixed" virtualization mode
 				//Initialize
 				$(".selector").%%WidgetName%%({
-					rowAttributeTemplate : "aria-label=\"Product: ${ProductName}"\"
+					rowAttributeTemplate : "aria-label=\"Product: ${rowData.ProductName}"\"
 				});
 
 				//Get
