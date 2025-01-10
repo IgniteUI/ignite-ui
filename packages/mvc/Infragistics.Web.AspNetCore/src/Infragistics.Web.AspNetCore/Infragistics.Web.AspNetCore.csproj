@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <Description>Infragistics.Web.AspNetCore Class Library</Description>
-    <VersionPrefix>8.24.2.1</VersionPrefix>
+    <VersionPrefix>9.24.2.1</VersionPrefix>
     <Authors>Infragistics</Authors>
     <lang></lang>
     <ConfigName></ConfigName>
