@@ -2714,7 +2714,7 @@
 			var labelTemplate = $(".selector").%%WidgetName%%("option", "filterCellLabelTemplate");
 
 			// Set
-			$(".selector").%%WidgetName%%("option", "labelTemplate", null);
+			$(".selector").%%WidgetName%%("option", "filterCellLabelTemplate", null);
 			```
 			*/
 			filterCellLabelTemplate: null,
