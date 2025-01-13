@@ -659,7 +659,32 @@
 					filterImgIcon type="string" Class applied to the dropdown item when in simple mode.
 					filterFunc type="function" The custom comparing filter function. Signature: function (value, expression, dataType, ignoreCase, preciseDateFormat).
 					*/
-					customConditions: null
+					customConditions: null,
+					/* type="string" Specifies the template to use for a visual label that then appears on top of each filtering editor. By default no label is created.
+						The template context has the following signature: { column: <column object>, settings: <column seettings object> } 
+					```
+					// Initialize
+					$(".selector").%%ParentWidgetName%%({
+						features: [
+							{
+								name : "Filtering",
+								columnSettings : [{
+									columnKey: "ProductNumber",
+									filterCellLabelTemplate: "Please enter a ${column.dataType}"
+								}]
+							}
+						]
+					});
+
+					//Get
+					var colSettings = $(".selector").%%WidgetName%%("option", "columnSettings");
+					var template = colSettings[0].filterCellLabelTemplate;
+
+					// Set
+					$(".selector").%%WidgetName%%("option", "columnSettings", colSettings);
+					```
+					*/
+					filterCellLabelTemplate: null
 				}
 			],
 			/* type="remote|local" Type of filtering. Delegates all filtering functionality to the [$.ig.DataSource](ig.datasource).
@@ -2671,6 +2696,28 @@
 			```
 			*/
 			persist: true,
+			/* type="string" Specifies the template to use for a visual label that then appears on top of each filtering editor. By default no label is created.
+				The template context has the following signature: { column: <column object>, settings: <column seettings object> }
+				If a label template is specified, it can be overriden on a per-column basis through the columnSettings property.
+			```
+			// Initialize
+			$(".selector").%%ParentWidgetName%%({
+				features: [
+					{
+						name : "Filtering",
+						filterCellLabelTemplate: "Please enter a ${column.dataType}"
+					}
+				]
+			});
+
+			//Get
+			var labelTemplate = $(".selector").%%WidgetName%%("option", "filterCellLabelTemplate");
+
+			// Set
+			$(".selector").%%WidgetName%%("option", "filterCellLabelTemplate", null);
+			```
+			*/
+			filterCellLabelTemplate: null,
 			/* type="bool" Enables/disables feature inheritance for the child [layouts](ui.ighierarchicalgrid#options:columnLayouts). NOTE: It only applies for [igHierarchicalGrid](ui.ighierarchicalgrid). 
 			```
 			// Initialize
@@ -3921,7 +3968,8 @@
 								this.options.advancedModeEditorsVisible === true),
 				/* M.H. 17 Oct 2013 Fix for bug #155162: When it is used simple filtering and jquery version 1.9.1+ js error is thrown */
 				isToCheck = (this.grid._initialHiddenColumns &&
-							this.grid._initialHiddenColumns.length > 0), cond;
+							this.grid._initialHiddenColumns.length > 0), cond, tkey, tmpl,
+				jsrnd = String(this.grid.options.templatingEngine).toLowerCase() === "jsrender";
 			/*A.T. if the event is fired from another grid, return ! (hierarchical grid scenarios where events are bubbling */
 			if (sender.target.id !== this.grid.element[ 0 ].id) {
 				return;
@@ -3978,6 +4026,25 @@
 				/* A.T. V1 */
 				if (isSimpleMode === true) {
 					cell = $("<td></td>").appendTo(filterrow).addClass(this.css.filterCell);
+					if (this.options.filterCellLabelTemplate) {
+						tmpl = colSettings.filterCellLabelTemplate || this.options.filterCellLabelTemplate;
+						if (!this.grid._tmplWrappers) {
+							this.grid._tmplWrappers = jsrnd ? $.render : {};
+						}
+						tkey = cols[ i ].key + "_celllabeltmpl";
+						if (jsrnd) {
+							$.templates(tkey, tmpl);
+						} else {
+							this.grid._tmplWrappers[ tkey ] = this.grid._defaultTemplateFunc;
+						}
+						cell.attr("data-column-label",
+							this.grid._tmplWrappers[ tkey ]
+							(
+								$.extend({}, { column: cols[ i ], settings: colSettings }),
+								jsrnd ? undefined : tmpl
+							)
+						);
+					}
 					/* M.H. 15 Oct 2013 Fix for bug #154835: When the grid has 100% width,  filtering is enabled and a column is hidden there is a white space on the right of the grid. */
 					/* this bug is caused because td for filtering cell is rendered and the IE8 layout engine takes into account its width. That's why we should hide this cell */
 					/* NOTE: later we should show this cell because if feature hiding is enabled and we show filtered cell then editors should be shown too */
@@ -6858,7 +6925,8 @@
 						return false;
 					}
 				});
-				if (this._editorProviders[ colIndex ] && typeof this._editorProviders[ colIndex ].getEditor === "function") {
+				if (this._editorProviders[ colIndex ] &&
+					typeof this._editorProviders[ colIndex ].getEditor === "function") {
 					this._closeDropDown({ target: this._editorProviders[ colIndex ].getEditor().element,
 						currentTarget: this._editorProviders[ colIndex ].getEditor().element });
 				}
