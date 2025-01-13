@@ -1694,7 +1694,7 @@
 				NOTE: this option has effect only when the grid is not set to use "fixed" virtualization mode
 				//Initialize
 				$(".selector").%%WidgetName%%({
-					rowAttributeTemplate : "aria-label=\"Product: ${rowData.ProductName}"\"
+					rowAttributeTemplate : "aria-label=\"Product: ${rowData.ProductName}\""
 				});
 
 				//Get
