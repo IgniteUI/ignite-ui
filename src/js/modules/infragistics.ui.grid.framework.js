@@ -1688,7 +1688,19 @@
 				```
 			*/
 				inertiaDuration: 1
-			}
+			},
+			/* type="string" Sets or gets the template for custom row attributes
+				The template context is an object with the following structure: { rowData: <row object>, index: <row index> }
+				NOTE: this option has effect only when the grid is not set to use "fixed" virtualization mode
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					rowAttributeTemplate : "aria-label=\"Product: ${rowData.ProductName}\""
+				});
+
+				//Get
+				var rowAttributeTemplate = $(".selector").%%WidgetName%%("option", "rowAttributeTemplate");
+			*/
+			rowAttributeTemplate: null
 		},
 		events: {
 			/* Event fired when a cell is clicked.
@@ -11856,6 +11868,13 @@
 			if ( dataIndex % 2 !== 0 && this.options.alternateRowStyles) {
 				dstr += " class=\"" + grid.css.recordAltClass + "\"";
 			}
+			if (this.options.rowAttributeTemplate) {
+				dstr += " " +this._tmplWrappers[ this.id() + "_rowtmpl" ]
+				(
+					$.extend({}, { rowData: data, index: dataIndex }),
+					this._jsrnd ? undefined : this.options.rowAttributeTemplate
+				);
+			}
 			/*jscs:disable*/
 			if (!_aNull(key)) {
 				dstr += " data-id=\"" + this._kval_from_key(key, data) + "\"";
@@ -12140,6 +12159,15 @@
 					} else {
 						this._tmplWrappers[ key ] = this._defaultTemplateFunc;
 					}
+				}
+			}
+			if (this.options.rowAttributeTemplate) {
+				key = this.id() + "_rowtmpl";
+				if (jsrnd) {
+					$.templates(key, this.options.rowAttributeTemplate);
+					this._jsrnd = true;
+				} else {
+					this._tmplWrappers[ key ] = this._defaultTemplateFunc;
 				}
 			}
 		},
