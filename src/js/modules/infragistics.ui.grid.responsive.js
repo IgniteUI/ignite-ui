@@ -697,10 +697,10 @@
 			*/
 			this._deactivateContainer();
 			if (this._initialGridRenderedHandler) {
-				this.grid.element.unbind("iggridrendered", this._initialGridRenderedHandler);
-				this.grid.element.unbind("iggridheaderrendering", this._gridHeaderRenderingHandler);
+				this.grid.element.off("iggridrendered", this._initialGridRenderedHandler);
+				this.grid.element.off("iggridheaderrendering", this._gridHeaderRenderingHandler);
 			}
-			this.grid.element.unbind("iggrid_heightchanged", this._gridContainerHeightHandler);
+			this.grid.element.off("iggrid_heightchanged", this._gridContainerHeightHandler);
 			$("#" + this.grid.element[ 0 ].id + "_responsive_test_container").remove();
 			this.grid._renderRecord = this._originalRenderRecord;
 			this.grid._renderColgroup = this._originalRenderColgroup;
@@ -1457,13 +1457,13 @@
 					this.grid.options.width : "100%";
 				this.grid.options.autoFitLastColumn = false;
 			}
-			this.grid.element.bind("iggridheaderrendering", this._gridHeaderRenderingHandler);
-			this.grid.element.bind("iggridrendered", this._initialGridRenderedHandler);
+			this.grid.element.on("iggridheaderrendering", this._gridHeaderRenderingHandler);
+			this.grid.element.on("iggridrendered", this._initialGridRenderedHandler);
 			/* If the grid has height in % we need to react when grid changes heights */
 			if (this.grid.options.height !== null &&
 				this.grid.options.height.indexOf &&
 				this.grid.options.height.indexOf("%") !== -1) {
-				this.grid.element.bind("iggrid_heightchanged", this._gridContainerHeightHandler);
+				this.grid.element.on("iggrid_heightchanged", this._gridContainerHeightHandler);
 			}
 			/* vertical rendering implementation */
 			this._originalRenderRecord = $.proxy(this.grid._renderRecord, this.grid);

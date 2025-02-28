@@ -200,7 +200,7 @@
 
 						/*  N.A. - Fix related to bugs #132380 and #132383.*/
 						/*  The user's validation will now be executed upon over and drop.*/
-						if ($.isFunction($this.options.customMoveValidation)) {
+						if (typeof $this.options.customMoveValidation === "function") {
 							isValid = $this.options.customMoveValidation.call($this.element,
 																		$this.widgetName,
 																		typeName, name);
@@ -247,7 +247,7 @@
 							location, dataRole;
 
 						/*  Detach from the draggable events in a safe way.*/
-						ui.draggable.unbind("." + $this.widgetName);
+						ui.draggable.off("." + $this.widgetName);
 						if (!element.hasClass("ui-igpivot-metadataitem")) {
 							element = element.find(".ui-igpivot-metadataitem:first");
 						}
@@ -260,7 +260,7 @@
 
 						/*  N.A. - Fix related to bugs #132380 and #132383.*/
 						/*  The user's validation will now be executed upon over and drop.*/
-						if ($.isFunction($this.options.customMoveValidation)) {
+						if (typeof $this.options.customMoveValidation === "function") {
 							dataRole = $(this).attr("data-role");
 							location = dataRole === undefined ? $this.widgetName : dataRole;
 							isValid = $this.options.customMoveValidation.call($this.element,
@@ -583,7 +583,7 @@
 
 			/*  N.A. - Fix related to bugs #132380 and #132383.*/
 			/*  The user's validation will now be executed upon over and drop.*/
-			if ($.isFunction(this.options.customMoveValidation)) {
+			if (typeof this.options.customMoveValidation === "function") {
 				isValid = this.options.customMoveValidation.call(this.element,
 																$(event.target).attr("data-role"),
 																typeName,
@@ -616,7 +616,7 @@
 
 			/*  Attach to the events of the draggable.*/
 			ui.draggable
-				.bind("drag." + this.widgetName, function (event1, ui1) {
+				.on("drag." + this.widgetName, function (event1, ui1) {
 					$this._onDraggableDrag(event1, ui1);
 				});
 		},
@@ -691,7 +691,7 @@
 					.html(markup);
 			}
 			/* Detach from the draggable events in a safe way.*/
-			ui.draggable.unbind("drag." + this.widgetName);
+			ui.draggable.off("drag." + this.widgetName);
 			/* Remove the old insert line indicator.*/
 			$(document).find(".ui-igpivot-insertitem").remove();
 			/* Reset the drag helper. */
@@ -771,14 +771,14 @@
 				filterMembers, i, isTreeLayout, noCancel, dimensionName;
 
 			/*  Detach from the draggable events in a safe way.*/
-			ui.draggable.unbind("." + this.widgetName);
+			ui.draggable.off("." + this.widgetName);
 			/* If the drop is canceled, the insert line indicator
 			will not be removed in the onDraggableOut method.
 			Remove the old insert line indicator.*/
 			$(document).find(".ui-igpivot-insertitem").remove();
 			/* N.A. - Fix related to bugs #132380 and #132383.
 			The user's validation will now be executed upon over and drop.*/
-			if ($.isFunction(this.options.customMoveValidation)) {
+			if (typeof this.options.customMoveValidation === "function") {
 				isValid = this.options.customMoveValidation.call(this.element,
 																$(event.target).attr("data-role"),
 																typeName,
@@ -951,7 +951,7 @@
 				metadataItem._caption === "Measures") {
 				return;
 			}
-			if ($.isFunction(this.options.customMoveValidation)) {
+			if (typeof this.options.customMoveValidation === "function") {
 				customValidation = function (location) {
 					return $this.options.customMoveValidation.call($this.element,
 																	location,
@@ -974,7 +974,7 @@
 					"left": 0
 				})
 				.appendTo(dropDownParent)
-				.bind(this._getEvent("mousedown"), function (event1) {
+				.on(this._getEvent("mousedown"), function (event1) {
 					/*  Prevent the drop down from closing.*/
 					event1.stopPropagation();
 				});
@@ -1095,15 +1095,15 @@
 					at: "left bottom"
 				});
 			items
-				.bind(this._getEvent("mouseover"), function () {
+				.on(this._getEvent("mouseover"), function () {
 					$(this).addClass("ui-state-hover");
 				})
-				.bind(this._getEvent("mouseout"), function () {
+				.on(this._getEvent("mouseout"), function () {
 					$(this).removeClass("ui-state-hover");
 				});
-			$(document).bind(this._getEvent("mousedown") + "." + this.widgetName, function () {
+			$(document).on(this._getEvent("mousedown") + "." + this.widgetName, function () {
 				dropDownElement.remove();
-				$(document).unbind("." + $this.widgetName);
+				$(document).off("." + $this.widgetName);
 			});
 		},
 		_createFilterDropDown: function (event, targetElement, hierarchy) {
@@ -1133,7 +1133,7 @@
 						of: targetElement,
 						my: "left top",
 						at: "left bottom"
-					}).bind(this._getEvent("mousedown"), function (event1) {
+					}).on(this._getEvent("mousedown"), function (event1) {
 						/*  Prevent the drop down from closing.*/
 						event1.stopPropagation();
 					});
@@ -1162,7 +1162,7 @@
 					.appendTo(buttonContainer).igButton()
 					.click(removeFilterDropDown);
 				$(document)
-					.bind(this._getEvent("mousedown") + "." + this.widgetName,
+					.on(this._getEvent("mousedown") + "." + this.widgetName,
 						removeFilterDropDown);
 				this._loadFilterMembers(hierarchyFilterView, hierarchy, removeFilterDropDown);
 				this._triggerFilterDropDownOpened(event, dropDownElement, hierarchy);
@@ -1578,7 +1578,7 @@
 				dropDownElement.find(".ui-button").igButton("destroy");
 				dropDownElement.remove();
 				/*  Detach from the document events in a safe way.*/
-				$(document).unbind("." + this.widgetName);
+				$(document).off("." + this.widgetName);
 
 				/*  Remove the overlay.*/
 				/*  $("." + this.css.filterDropDownOverlay).remove();*/

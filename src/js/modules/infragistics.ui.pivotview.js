@@ -743,9 +743,9 @@
 				width: this.options.width || this.element.width(),
 				height: this.options.height || this.element.height(),
 				panels: panels
-			}).bind("igsplitterresizeended igsplitterexpanded igsplittercollapsed", function () {
+			}).on("igsplitterresizeended igsplitterexpanded igsplittercollapsed", function () {
 				$this._setSize();
-			}).bind("igsplitterresizestarted", function () {
+			}).on("igsplitterresizestarted", function () {
 				$(".ui-igpivot-metadatadropdown,.ui-igpivot-filterdropdown").remove();
 			});
 
@@ -768,7 +768,7 @@
 			/*  Set the sizes of the pivot grid and the data selector.*/
 			this._setSize();
 			/*  Bind the defer update of the data selector to the pivot grid.*/
-			dataSelector.bind("igpivotdataselectordeferupdatechanged", function (evt, ui) {
+			dataSelector.on("igpivotdataselectordeferupdatechanged", function (evt, ui) {
 				pivotGrid.igPivotGrid("option", "deferUpdate", ui.deferUpdate);
 			});
 		},

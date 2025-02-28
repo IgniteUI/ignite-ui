@@ -718,7 +718,7 @@
 				search = this._filterInput = $("<input>", { placeholder: this._locale("searchBarPlaceHolder") })
 					.jqmData("lastval", "")
 					.attr("data-" + $.mobile.ns + "type", "search")
-					.bind("keyup change", function (e) {
+					.on("keyup change", function (e) {
 						$this = $(this);
 						/* VS 04/23/2013 WindowsPhone7: value after backspace (sometimes any keys) can be old: use setTimeout */
 						changeFunc = function () {
@@ -787,7 +787,7 @@
 							"</div>"
 						)
 						.find("ul")
-						.bind("tap", this._searchScopeTapHandler)
+						.on("tap", this._searchScopeTapHandler)
 						.append(
 							"<li class='" + css.preset + " " +
 							(!options.searchBarFieldName ? css.presetSelected : "") +
@@ -812,7 +812,7 @@
 								.addClass(css.presetSelected);
 						}
 					}
-					wrapper = wrapper.parent().bind(
+					wrapper = wrapper.parent().on(
 						{
 							"scroll": function () {
 								self._refreshPresets();
@@ -848,7 +848,7 @@
 							.append("<span>" + this._locale("filterPresetsLabel") + "</span>")
 							.append("<div><ul></ul></div>")
 							.find("ul")
-							.bind("click", this._presetTapHandler);
+							.on("click", this._presetTapHandler);
 				wrapper.append(
 					"<li class='" + css.preset + "' idx='default'>" + this._locale("filterAllStateText") + "</li>"
 				);
@@ -862,7 +862,7 @@
 					index = 0;
 				}
 				wrapper.children().eq(index).addClass(css.presetSelected);
-				wrapper = wrapper.parent().bind(
+				wrapper = wrapper.parent().on(
 					{
 						"scroll": function () {
 							self._refreshPresets();
@@ -897,10 +897,10 @@
 			if ((presets && presets.length > 0) ||
 				(options.searchBarEnabled && options.searchBarFields && options.searchBarFields.length > 0)) {
 				this._refreshPresets();
-				$win.bind("resize", function () {
+				$win.on("resize", function () {
 					self._refreshPresets();
 				});
-				$win.bind("orientationchange", function () {
+				$win.on("orientationchange", function () {
 					self._refreshPresets();
 				});
 			}
@@ -914,7 +914,7 @@
 					.append($("<div>")
 					.text(this._locale("cancelButtonLabel"))
 					.buttonMarkup({ "inline": true })
-					.bind("click", function () {
+					.on("click", function () {
 						var needToBind;
 						if (self._filterInput.val() !== "") {
 							noCancel = self._trigger(self.events.keywordChanging, null, { value: "", owner: self });
@@ -1091,23 +1091,23 @@
 		},
 		_registerEvents: function () {
 			var listElement = this.list.element;
-			listElement.bind("iglistrenderingtray", this._renderingTrayHandler);
-			listElement.bind("iglistrenderedtray", this._renderedTrayHandler);
-			listElement.bind("iglistrenderingtrayfooterbar", this._renderingTrayFooterBarHandler);
-			listElement.bind("iglistdatarendering", this._dataRenderingHandler);
-			listElement.bind("iglistitemsrendering", this._itemsRenderingHandler);
-			listElement.bind("iglistitemsrendered", this._itemsRenderedHandler);
-			listElement.bind("iglistviewsorting_sortchanging", this._sortChangingHandler);
+			listElement.on("iglistrenderingtray", this._renderingTrayHandler);
+			listElement.on("iglistrenderedtray", this._renderedTrayHandler);
+			listElement.on("iglistrenderingtrayfooterbar", this._renderingTrayFooterBarHandler);
+			listElement.on("iglistdatarendering", this._dataRenderingHandler);
+			listElement.on("iglistitemsrendering", this._itemsRenderingHandler);
+			listElement.on("iglistitemsrendered", this._itemsRenderedHandler);
+			listElement.on("iglistviewsorting_sortchanging", this._sortChangingHandler);
 		},
 		_unregisterEvents: function () {
 			var listElement = this.list.element;
-			listElement.unbind("iglistrenderingtray", this._renderingTrayHandler);
-			listElement.unbind("iglistrenderedtray", this._renderedTrayHandler);
-			listElement.unbind("iglistrenderingtrayfooterbar", this._renderingTrayFooterBarHandler);
-			listElement.unbind("iglistdatarendering", this._dataRenderingHandler);
-			listElement.unbind("iglistitemsrendering", this._itemsRenderingHandler);
-			listElement.unbind("iglistitemsrendered", this._itemsRenderedHandler);
-			listElement.unbind("iglistviewsorting_sortchanging", this._sortChangingHandler);
+			listElement.off("iglistrenderingtray", this._renderingTrayHandler);
+			listElement.off("iglistrenderedtray", this._renderedTrayHandler);
+			listElement.off("iglistrenderingtrayfooterbar", this._renderingTrayFooterBarHandler);
+			listElement.off("iglistdatarendering", this._dataRenderingHandler);
+			listElement.off("iglistitemsrendering", this._itemsRenderingHandler);
+			listElement.off("iglistitemsrendered", this._itemsRenderedHandler);
+			listElement.off("iglistviewsorting_sortchanging", this._sortChangingHandler);
 			delete this._renderingTrayHandler;
 			delete this._renderedTrayHandler;
 			delete this._renderingTrayFooterBarHandler;
@@ -1239,7 +1239,7 @@
 		}
 		return searchValue;
 	}
-	$(document).bind("_igListViewHtmlOptions", function (evnt, args) {
+	$(document).on("_igListViewHtmlOptions", function (evnt, args) {
 		var elem = args.element, filtering, option, value, x, i;
 		if (elem.jqmData("filtering") === true) {
 			if (!args.options.features) {

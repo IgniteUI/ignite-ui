@@ -2662,7 +2662,7 @@
 			/* trigger an internal data bind call */
 			this.dataBind(true);
 
-			this.element.bind(this._mouseClickEventHandlers);
+			this.element.on(this._mouseClickEventHandlers);
 			/* auto adjusting heights when resizing and the grid height is defined with a percentage.
 			In that case we need to either use a timeout or resize (which only works in IE) */
 			/* M.H. 17 Dec 2013 Fix for bug #151256: Performance issues caused by _resizeContainer function */
@@ -2700,7 +2700,7 @@
 			one is of remote type, the local one must be marked as fully dirty
 			example: sorting a column when sorting is local and then changing the page index when paging is remote */
 			this._uiSoftDirtyHandler = $.proxy(this._onFeaturesSoftDirty, this);
-			this.element.bind("iggriduisoftdirty", this._uiSoftDirtyHandler);
+			this.element.on("iggriduisoftdirty", this._uiSoftDirtyHandler);
 			this._oldScrollTop = 0;
 			/* trigger created event */
 			this.element.trigger(this.events.created, {
@@ -5631,7 +5631,7 @@
 			}
 			/* M.K. Preserve scroll position after dataBind */
 			if (this._persistVirtualScrollTop) {
-				this.scrollContainer().bind({
+				this.scrollContainer().on({
 					scroll: function () {
 						self._prevFirstVisibleTROffset = self.scrollContainer().scrollTop();
 					}
@@ -5640,7 +5640,7 @@
 
 			// M.P.: 194417 - adding support for horizontal scrolling using the mouse wheel/trackpad
 			// Note that we're targeting the standards based wheel event, which means that this won't work for older browsers
-			this.scrollContainer().bind({
+			this.scrollContainer().on({
 				wheel: function (event) {
 					self._hscrollbarcontent()
 						.scrollLeft(self._hscrollbarcontent().scrollLeft() + event.originalEvent.deltaX);
@@ -5929,7 +5929,7 @@
 				if (this._scrollContainer()[ 0 ]) {
 					div.attr("data-yScroller", "#" + id + "_scrollContainer");
 				}
-				div.bind("igscrollrendered", $.proxy(this._igScrollCreated, this));
+				div.on("igscrollrendered", $.proxy(this._igScrollCreated, this));
 				/*  M.H. 20 March 2012 Fix for bug #104415 */
 				if ($.ig.util.isTouchDevice() &&
 					$.ig.util.getScrollWidth() === 0 &&
@@ -6123,7 +6123,7 @@
 			/* make sure mouse wheel scrolling also works for the table with data, not only the virtual scrollbar
 			it's a smart and little-known technique i am going to use here -:) */
 			/* I.I. bug fix for 109777, mouseover -> mouseenter, mouseout -> mouseleave */
-			this._vdisplaycontainer().parent().bind({
+			this._vdisplaycontainer().parent().on({
 				mouseenter: function () {
 					grid._isMouseOverVirtualTable = true;
 				},
@@ -6233,7 +6233,7 @@
 					}
 				};
 			}
-			$vDsplCntnr.bind(evnts);
+			$vDsplCntnr.on(evnts);
 			this._documentEvents[ "keydown." + this.id() ] = function (event) {
 				var keyCode = event.keyCode, $sc,
 					dir = null, step;
@@ -6253,10 +6253,10 @@
 					}
 				}
 			};
-			$(document).bind(this._documentEvents);
+			$(document).on(this._documentEvents);
 			/* bind scroll event handlers */
 			if (this.options.virtualization === true || this.options.rowVirtualization === true) {
-				this._scrollContainer().bind({
+				this._scrollContainer().on({
 					scroll: function (event) {
 						grid._onVirtualVerticalScroll(event);
 						/* bugs #70681  and bug #72116 */
@@ -6273,7 +6273,7 @@
 				$vCont = this._vhorizontalcontainer();
 				$vCont
 					.data("containerName", "vScrollbar")
-					.bind({
+					.on({
 						scroll: function (event) {
 							grid._onVirtualHorizontalScroll(event);
 						}
@@ -6596,7 +6596,7 @@
 							$("<div id='" + this.id() + "_hscroller_inner' ></div>")
 								.css("height", "1px")
 						)
-						.bind("scroll", $.proxy(this._onScrollContainerHandler, this))
+						.on("scroll", $.proxy(this._onScrollContainerHandler, this))
 				);
 			if (parent) {
 				sb.insertAfter(parent);
@@ -9414,7 +9414,7 @@
 					cell is focused pressing TAB key to move the focus the cells and headers get misaligned. */
 					/* in case of TABbing through data cells */
 					div.data("containerName", "dataContainer")
-						.bind("scroll.syncScrollContainers", $.proxy(this._onScrollContainer, this));
+						.on("scroll.syncScrollContainers", $.proxy(this._onScrollContainer, this));
 					this._registerScrllCntnrToSync(div);
 					if ((this.options.virtualization === true || this.options.columnVirtualization === true) &&
 						this._allColumnWidthsInPixels && this._gridHasWidthInPercent) {
@@ -9438,7 +9438,7 @@
 						}
 					}
 					if (this.options.virtualization && this.options.virtualizationMode === "continuous") {
-						this.element.bind("iggridvirtualrecordsrender.setFocusElement", function () {
+						this.element.on("iggridvirtualrecordsrender.setFocusElement", function () {
 							if (_aNull(self._focusDataRowIndex)) {
 								return;
 							}
@@ -10142,7 +10142,7 @@
 						self._mouseleaveTr();
 					}
 				};
-				this.element.bind(this._hovEvts);
+				this.element.on(this._hovEvts);
 			}
 		},
 		_mousemoveTr: function (tr, e) {
@@ -10424,7 +10424,7 @@
 			}
 			tbody.empty();
 			if (!this._canreplaceinner) {
-				tbody.unbind();
+				tbody.off();
 				ph = document.createElement("div");
 				ph.innerHTML = "<table><tbody class='" + this.css.baseContentClass + " " +
 					this.css.gridTableBodyClass + " " + this.css.recordClass +
@@ -11619,7 +11619,7 @@
 						column header attach handler on the grid header scrolling container */
 						this.headersTable().parent()
 							.data("containerName", "headerContainer")
-							.bind("scroll.syncScrollContainers", $.proxy(this._onScrollContainer, this));
+							.on("scroll.syncScrollContainers", $.proxy(this._onScrollContainer, this));
 						this._registerScrllCntnrToSync(this.headersTable().parent());
 						fHeader = true;
 						/* M.H. 15 July 2015 Fix for bug 202621: Columns set with 0% width are
@@ -11846,7 +11846,7 @@
 					cells and headers get misaligned. */
 					$footer
 						.data("containerName", "footerContainer")
-						.bind("scroll.syncScrollContainers", $.proxy(this._onScrollContainer, this));
+						.on("scroll.syncScrollContainers", $.proxy(this._onScrollContainer, this));
 					this._registerScrllCntnrToSync($footer);
 					/* M.H. 11 Oct. 2011 Fix for bug #91147 */
 					$footer.css("display", "none");
@@ -13193,26 +13193,26 @@
 		_detachEvents: function () {
 			var container;
 			if (this._cellClickHandler) {
-				this.element.unbind({
+				this.element.off({
 					"click": this._cellClickHandler
 				});
 				this._cellClickHandler = null;
 			}
 			/* M.H. 3 Mar 2015 Fix for bug #188215: Memory leak occurs in Sorting feature */
 			if (this._mouseClickEventHandlers) {
-				this.element.unbind(this._mouseClickEventHandlers);
+				this.element.off(this._mouseClickEventHandlers);
 				delete this._mouseClickEventHandlers;
 			}
 			if (this._uiSoftDirtyHandler) {
-				this.element.unbind("iggriduisoftdirty", this._uiSoftDirtyHandler);
+				this.element.off("iggriduisoftdirty", this._uiSoftDirtyHandler);
 				this._uiSoftDirtyHandler = null;
 			}
 			if (this._hovEvts) {
-				this.element.unbind(this._hovEvts);
+				this.element.off(this._hovEvts);
 				this._hovEvts = null;
 			}
 			if (this._documentEvents) {
-				$(document).unbind(this._documentEvents);
+				$(document).off(this._documentEvents);
 				this._documentEvents = null;
 			}
 			container = this.scrollContainer();
@@ -13223,11 +13223,11 @@
 			enabled and cell is focused pressing TAB key to move the focus the
 			cells and headers get misaligned. */
 			/* unbind data container */
-			container.unbind(".syncScrollContainers");
-			this.headersTable().parent().unbind(".syncScrollContainers");
+			container.off(".syncScrollContainers");
+			this.headersTable().parent().off(".syncScrollContainers");
 			container = this.footersTable().closest("div");
-			container.unbind(".syncScrollContainers");
-			this.element.unbind(".setFocusElement");
+			container.off(".syncScrollContainers");
+			this.element.off(".setFocusElement");
 		},
 		_destroyFeatures: function () {
 			var i, features = this.options.features, e = this.element;
@@ -13258,12 +13258,12 @@
 			var prev = this.container().prev(), prepend = false;
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			if (this._scrollHeader && this._hscrollbarcontent().length > 0) {
-				this._hscrollbarcontent().unbind("scroll", $.proxy(this._scrollHeader, this));
+				this._hscrollbarcontent().off("scroll", $.proxy(this._scrollHeader, this));
 			}
 			/* M.K unbind scroll from scrollcontainer */
 			if (this.scrollContainer()) {
-				this.scrollContainer().unbind("scroll");
-				this.scrollContainer().unbind("wheel");
+				this.scrollContainer().off("scroll");
+				this.scrollContainer().off("wheel");
 			}
 
 			/* M.K. 5/7/2015 Fix for bug 192694: Destroying igGrid while it requests the remote data will result in JavaScript error */

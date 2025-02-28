@@ -154,7 +154,7 @@
 			if (this._grb) {
 				this._grb._renderNewRow = this._renderNewRowGroupBy;
 			}
-			this.element.unbind({
+			this.element.off({
 				iggridrendering: this._gridRenderingHandler,
 				iggridrendered: this._gridRenderedHandler,
 				iggriddatarendered: handler,
@@ -480,7 +480,7 @@
 		_bridgeGrid: function (grid) {
 			/* binds and/or rewires grid functions to support updates */
 			var handler = this._rebindCellsHandler;
-			grid.bind({
+			grid.on({
 				iggridrendering: this._gridRenderingHandler,
 				iggridrendered: this._gridRenderedHandler,
 				iggriddatarendered: handler,

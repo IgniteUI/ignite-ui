@@ -110,11 +110,11 @@ if (window.navigator.userAgent.indexOf("Android") >= 0) {
 if ($.ig.isDocumentReady === undefined) {
 	$.ig.isDocumentReady = false;
 
-	$(document).bind("pagebeforeload", function () {
+	$(document).on("pagebeforeload", function () {
 		$.ig.isDocumentReady = false;
 	});
 
-	$(document).bind("pageinit", function () {
+	$(document).on("pageinit", function () {
 		$.ig.isDocumentReady = true;
 		if ($.ig._loader) {
 			$.ig.loader()._notifyLoaded();

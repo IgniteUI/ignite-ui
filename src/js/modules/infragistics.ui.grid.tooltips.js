@@ -502,19 +502,19 @@
 					$(".selector").%%WidgetName%%("destroy");
 				```
 			*/
-			this.grid.element.unbind(".tooltip");
+			this.grid.element.off(".tooltip");
 			if (this.tooltip && this._registered) {
 				if (this.tooltip.data("users") === 1) {
 					this.tooltip.remove();
 				} else {
 					this.tooltip.data("users", this.tooltip.data("users") - 1);
 					this.tooltip.children("[id$='_content']")
-						.unbind("pointerenter." + this.grid.id())
-						.unbind("MSPointerEnter." + this.grid.id())
-						.unbind("pointerleave." + this.grid.id())
-						.unbind("MSPointerLeave." + this.grid.id())
-						.unbind("mouseenter." + this.grid.id())
-						.unbind("mouseleave." + this.grid.id());
+						.off("pointerenter." + this.grid.id())
+						.off("MSPointerEnter." + this.grid.id())
+						.off("pointerleave." + this.grid.id())
+						.off("MSPointerLeave." + this.grid.id())
+						.off("mouseenter." + this.grid.id())
+						.off("mouseleave." + this.grid.id());
 				}
 			}
 			if (this.ruler && this._registered) {
@@ -594,14 +594,14 @@
 				tooltipContent = this.tooltip.children("[id$='_content']");
 				if (window.navigator.msPointerEnabled || window.navigator.pointerEnabled) {
 					tooltipContent
-						.bind("MSPointerEnter." + this.grid.id(), $.proxy(this._tooltipMouseEnter, this))
-						.bind("pointerenter." + this.grid.id(), $.proxy(this._tooltipMouseEnter, this))
-						.bind("MSPointerLeave." + this.grid.id(), $.proxy(this._tooltipMouseLeave, this))
-						.bind("pointerleave." + this.grid.id(), $.proxy(this._tooltipMouseLeave, this));
+						.on("MSPointerEnter." + this.grid.id(), $.proxy(this._tooltipMouseEnter, this))
+						.on("pointerenter." + this.grid.id(), $.proxy(this._tooltipMouseEnter, this))
+						.on("MSPointerLeave." + this.grid.id(), $.proxy(this._tooltipMouseLeave, this))
+						.on("pointerleave." + this.grid.id(), $.proxy(this._tooltipMouseLeave, this));
 				} else {
 					tooltipContent
-						.bind("mouseenter." + this.grid.id(), $.proxy(this._tooltipMouseEnter, this))
-						.bind("mouseleave." + this.grid.id(), $.proxy(this._tooltipMouseLeave, this));
+						.on("mouseenter." + this.grid.id(), $.proxy(this._tooltipMouseEnter, this))
+						.on("mouseleave." + this.grid.id(), $.proxy(this._tooltipMouseLeave, this));
 				}
 			}
 			this.tooltip.appendTo(this.grid._rootContainer());
@@ -713,13 +713,13 @@
 					"MSPointerMove.tooltip": this._gridMouseMoveHandler,
 					"pointermove.tooltip": this._gridMouseMoveHandler
 				};
-				tbody.unbind(binding).bind(binding);
+				tbody.off(binding).on(binding);
 			} else {
 				binding = {
 					"mouseleave.tooltip": this._gridMouseLeaveHandler,
 					"mousemove.tooltip": this._gridMouseMoveHandler
 				};
-				tbody.unbind(binding).bind(binding);
+				tbody.off(binding).on(binding);
 			}
 		},
 		_gridMouseLeave: function () {
@@ -1084,12 +1084,12 @@
 			this._gridHeaderRenderingHandler = $.proxy(this._gridHeaderRendering, this);
 		},
 		_registerGridEvents: function () {
-			this.grid.element.bind("iggridrowsrendered.tooltip", this._rowsRenderedHandler);
-			this.grid.element.bind("iggridheaderrendering.tooltip", this._gridHeaderRenderingHandler);
+			this.grid.element.on("iggridrowsrendered.tooltip", this._rowsRenderedHandler);
+			this.grid.element.on("iggridheaderrendering.tooltip", this._gridHeaderRenderingHandler);
 		},
 		_unregisterGridEvents: function () {
-			this.grid.element.unbind("iggridrendered.tooltip", this._dataRenderedHandler);
-			this.grid.element.unbind("iggridheaderrendering.tooltip", this._gridHeaderRenderingHandler);
+			this.grid.element.off("iggridrendered.tooltip", this._dataRenderedHandler);
+			this.grid.element.off("iggridheaderrendering.tooltip", this._gridHeaderRenderingHandler);
 		}
 	});
 	$.extend($.ui.igGridTooltips, { version: "<build_number>" });

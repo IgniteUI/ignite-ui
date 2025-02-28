@@ -1332,10 +1332,10 @@
 			}
 
 			this.timestamp = new Date().getTime();
-			$(dataSource).bind("initialized.dataselector" + this.timestamp, function (evt, args) {
+			$(dataSource).on("initialized.dataselector" + this.timestamp, function (evt, args) {
 				$this._onDataSourceInitialized(evt, args);
 			});
-			$(dataSource).bind("updated.dataselector" + this.timestamp, function (evt, args) {
+			$(dataSource).on("updated.dataselector" + this.timestamp, function (evt, args) {
 				$this._onDataSourceUpdated(evt, args);
 			});
 
@@ -1359,7 +1359,7 @@
 		},
 		_clearDataSource: function () {
 			if (this._ds) {
-				$(this._ds).unbind("updated.dataselector");
+				$(this._ds).off("updated.dataselector");
 
 				this._ds.unbindCollectionChanged({
 					filters: this._onFiltersChanged,
@@ -1425,7 +1425,7 @@
 
 			if (t === "number" && selectedItem !== null) {
 				this.element.find(comboSelector).igCombo("index", selectedItem);
-			} else if (t === "object" && selectedItem !== null && $.isFunction(selectedItem.name)) {
+			} else if (t === "object" && selectedItem !== null && typeof selectedItem.name === "function") {
 				this.element.find(comboSelector).igCombo("value", selectedItem.name());
 			}
 		},
@@ -1688,8 +1688,8 @@
 			*/
 			this._clearDataSource();
 			this.element.removeClass(this.css.dataSelector);
-			$(this._ds).unbind("updated.dataselector" + this.timestamp);
-			$(this._ds).unbind("initialized.dataselector" + this.timestamp);
+			$(this._ds).off("updated.dataselector" + this.timestamp);
+			$(this._ds).off("initialized.dataselector" + this.timestamp);
 			this._superApply(arguments);
 			return this;
 		},

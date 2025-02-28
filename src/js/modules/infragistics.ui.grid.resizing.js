@@ -352,7 +352,7 @@
 			*/
 			this._clearResizingHandles();
 			/* unbind element events */
-			this.grid.element.unbind(".resizing");
+			this.grid.element.off(".resizing");
 			this._superApply(arguments);
 			return this;
 		},
@@ -633,10 +633,10 @@
 						return self._stopResizingMiltiColumnHeader(event.originalEvent, $th, column);
 					}
 				})
-				.bind("dblclick.resizing", function (event) {
+				.on("dblclick.resizing", function (event) {
 					self._handleMouseMultiColumnHeaderDbClick(event, $th, column);
 				})
-				.bind("click.resizing", function (event) {
+				.on("click.resizing", function (event) {
 					event.preventDefault();
 					event.stopPropagation();
 				});
@@ -658,10 +658,10 @@
 						return self._stopResizing(event.originalEvent, th, column);
 					}
 				})
-				.bind("dblclick.resizing", function (event) {
+				.on("dblclick.resizing", function (event) {
 					self._handleMouseDbClick(event, th, column);
 				})
-				.bind("click.resizing", function (event) {
+				.on("click.resizing", function (event) {
 					event.preventDefault();
 					event.stopPropagation();
 				});
@@ -1606,18 +1606,18 @@
 			this._checkGridNotSupportedFeatures();
 
 			/* M.H. 2 Sep 2013 Fix for bug #150449: After rebinding the grid many times on interval the gird becomes unresponsive. */
-			this.grid.element.unbind(".resizing");
+			this.grid.element.off(".resizing");
 			this._initDefaultSettings();
 
 			/* register for headerRendered	 */
-			this.grid.element.bind("iggridheaderrendered.resizing", $.proxy(this._headerRendered, this));
+			this.grid.element.on("iggridheaderrendered.resizing", $.proxy(this._headerRendered, this));
 
 			/* register for columnsCollectionModified */
-			this.grid.element.bind("iggridcolumnscollectionmodified.resizing",
+			this.grid.element.on("iggridcolumnscollectionmodified.resizing",
 				$.proxy(this._columnsCollectionModified, this));
 
 			/* register for columnsMoved */
-			this.grid.element.bind("iggrid_columnsmoved.resizing", $.proxy(this._columnsMoved, this));
+			this.grid.element.on("iggrid_columnsmoved.resizing", $.proxy(this._columnsMoved, this));
 		},
 		_checkGridNotSupportedFeatures: function () {
 			/* Throw an exception for unsupported integration scenarios */

@@ -539,7 +539,7 @@
 					.append("<span>" + this._locale("sortPresetsLabel") + "</span>")
 					.append("<div><ul></ul></div>")
 					.find("ul")
-					.bind("click", this._presetTapHandler);
+					.on("click", this._presetTapHandler);
 				wrapper.append("<li class='" + css.preset +
 					"' idx='default'>" + this._locale("sortDefaultStateText") + "</li>");
 				for (x = 0; options.presets && x < options.presets.length; ++x) {
@@ -555,7 +555,7 @@
 					ui.tray = $("<div />");
 				}
 				wrapper.children().eq(index).addClass(this.css.presetSelected);
-				wrapper = wrapper.parent().bind(
+				wrapper = wrapper.parent().on(
 					{
 						"scroll": function () {
 							self._refreshPresets();
@@ -574,10 +574,10 @@
 			var self = this, $win = $(window);
 			if (this.options.presets && this.options.presets.length > 0) {
 				this._refreshPresets();
-				$win.bind("resize", function () {
+				$win.on("resize", function () {
 					self._refreshPresets();
 				});
-				$win.bind("orientationchange", function () {
+				$win.on("orientationchange", function () {
 					self._refreshPresets();
 				});
 			}
@@ -1029,27 +1029,27 @@
 		},
 		_registerEvents: function () {
 			var listElement = this.list.element;
-			listElement.bind("iglistrenderingtray", this._renderingTrayHandler);
-			listElement.bind("iglistrenderedtray", this._renderedTrayHandler);
-			listElement.bind("iglistitemsrendering", this._itemsRenderingHandler);
-			listElement.bind("iglistrenderingtrayfooterbar", this._renderingTrayFooterBarHandler);
-			listElement.bind("iglist_itemrendered", this._itemRenderedHandler);
-			listElement.bind("iglistitemsrendered", this._itemsRenderedHandler);
-			listElement.bind("iglistviewfiltering_cancelbuttonclicked", this._cancelButtonClickedHandler);
-			listElement.bind("iglistdatarendering", this._dataRenderingHandler);
-			listElement.bind("iglist_cleanuplist", this._cleanUpListHandler);
+			listElement.on("iglistrenderingtray", this._renderingTrayHandler);
+			listElement.on("iglistrenderedtray", this._renderedTrayHandler);
+			listElement.on("iglistitemsrendering", this._itemsRenderingHandler);
+			listElement.on("iglistrenderingtrayfooterbar", this._renderingTrayFooterBarHandler);
+			listElement.on("iglist_itemrendered", this._itemRenderedHandler);
+			listElement.on("iglistitemsrendered", this._itemsRenderedHandler);
+			listElement.on("iglistviewfiltering_cancelbuttonclicked", this._cancelButtonClickedHandler);
+			listElement.on("iglistdatarendering", this._dataRenderingHandler);
+			listElement.on("iglist_cleanuplist", this._cleanUpListHandler);
 		},
 		_unregisterEvents: function () {
 			var listElement = this.list.element;
-			listElement.unbind("iglistrenderingtray", this._renderingTrayHandler);
-			listElement.unbind("iglistrenderedtray", this._renderedTrayHandler);
-			listElement.unbind("iglistrenderingtrayfooterbar", this._renderingTrayFooterBarHandler);
-			listElement.unbind("iglistitemsrendering", this._itemsRenderingHandler);
-			listElement.unbind("iglist_itemrendered", this._itemRenderedHandler);
-			listElement.unbind("iglistitemsrendered", this._itemsRenderedHandler);
-			listElement.unbind("iglistviewfiltering_cancelbuttonclicked", this._cancelButtonClickedHandler);
-			listElement.unbind("iglistdatarendering", this._dataRenderingHandler);
-			listElement.unbind("iglist_cleanuplist", this._cleanUpListHandler);
+			listElement.off("iglistrenderingtray", this._renderingTrayHandler);
+			listElement.off("iglistrenderedtray", this._renderedTrayHandler);
+			listElement.off("iglistrenderingtrayfooterbar", this._renderingTrayFooterBarHandler);
+			listElement.off("iglistitemsrendering", this._itemsRenderingHandler);
+			listElement.off("iglist_itemrendered", this._itemRenderedHandler);
+			listElement.off("iglistitemsrendered", this._itemsRenderedHandler);
+			listElement.off("iglistviewfiltering_cancelbuttonclicked", this._cancelButtonClickedHandler);
+			listElement.off("iglistdatarendering", this._dataRenderingHandler);
+			listElement.off("iglist_cleanuplist", this._cleanUpListHandler);
 			delete this._renderingTrayHandler;
 			delete this._renderedTrayHandler;
 			delete this._itemsRenderingHandler;
@@ -1144,7 +1144,7 @@
 	function _addDash(c) {
 		return "-" + c.toLowerCase();
 	}
-	$(document).bind("_igListViewHtmlOptions", function (evnt, args) {
+	$(document).on("_igListViewHtmlOptions", function (evnt, args) {
 		var elem = args.element, sorting, items, option, value;
 		if (elem.jqmData("sorting") === true) {
 			if (!args.options.features) {

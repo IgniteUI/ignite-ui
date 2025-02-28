@@ -89,7 +89,7 @@
 			me._doVal(me._val, false, true);
 			/* events used by control: required to support destroy */
 			me._skip = 0;
-			elem.bind(me._evts = {
+			elem.on(me._evts = {
 				click: function (e) { if (--me._skip <= 0) { me._doEvt(e, 1); } },
 				mouseup: function (e) { if (--me._skip <= 0) { me._doEvt(e, 1); me._skip = 2; } },
 				mousemove: function (e) { if (!$.support.touch) { me._doEvt(e, 2); } },
@@ -498,7 +498,7 @@
 		$.ig.loader().preinit(_igmRatingAutoInit);
 	}
 
-	$(document).bind("pagecreate create", _igmRatingAutoInit);
+	$(document).on("pagecreate create", _igmRatingAutoInit);
 
 	$.extend($.mobile.igRating, { version: "<build_number>" });
 }(jQuery));

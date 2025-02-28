@@ -178,28 +178,28 @@
 		_detachEvents: function () {
 			$.ui.igGridColumnFixing.prototype._detachEvents.apply(this, arguments);
 			if (this._rowShownHandler) {
-				this.grid.element.unbind("igtreegrid_rowshown", this._rowShownHandler);
+				this.grid.element.off("igtreegrid_rowshown", this._rowShownHandler);
 			}
 			if (this._onColumnFixedHandler) {
-				this.grid.element.unbind("igtreegridcolumnfixing_columnfixed", this._onColumnFixedHandler);
+				this.grid.element.off("igtreegridcolumnfixing_columnfixed", this._onColumnFixedHandler);
 			}
 			if (this._onColumnUnfixedHandler) {
-				this.grid.element.unbind("igtreegridcolumnfixing_columnunfixed", this._onColumnUnfixedHandler);
+				this.grid.element.off("igtreegridcolumnfixing_columnunfixed", this._onColumnUnfixedHandler);
 			}
 			if (this._buildDOMOnToggleHandler) {
-				this.grid.element.unbind("igtreegrid_builddomontoggle", this._buildDOMOnToggleHandler);
+				this.grid.element.off("igtreegrid_builddomontoggle", this._buildDOMOnToggleHandler);
 			}
 		},
 		_attachEvents: function () {
 			this._rowShownHandler = $.proxy(this._rowShown, this);
-			this.grid.element.bind("igtreegrid_rowshown", this._rowShownHandler);
+			this.grid.element.on("igtreegrid_rowshown", this._rowShownHandler);
 
 			this._onColumnFixedHandler = $.proxy(this._onColumnFixed, this);
 			this._onColumnUnfixedHandler = $.proxy(this._onColumnUnfixed, this);
-			this.grid.element.bind("igtreegridcolumnfixing_columnfixed", this._onColumnFixedHandler);
-			this.grid.element.bind("igtreegridcolumnfixing_columnunfixed", this._onColumnUnfixedHandler);
+			this.grid.element.on("igtreegridcolumnfixing_columnfixed", this._onColumnFixedHandler);
+			this.grid.element.on("igtreegridcolumnfixing_columnunfixed", this._onColumnUnfixedHandler);
 			this._buildDOMOnToggleHandler = $.proxy(this._buildDOMOnToggle, this);
-			this.grid.element.bind("igtreegrid_builddomontoggle", this._buildDOMOnToggleHandler);
+			this.grid.element.on("igtreegrid_builddomontoggle", this._buildDOMOnToggleHandler);
 		},
 		destroy: function () {
 		/*

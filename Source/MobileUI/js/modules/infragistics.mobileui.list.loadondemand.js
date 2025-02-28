@@ -112,7 +112,7 @@
 		_createAddMoreButton: function () {
 			var self = this, noCancel;
 			return $("<div>").addClass(this.css.loadMoreBtn).text(this._locale("loadMoreItemsLabel"))
-				.bind("click", function () {
+				.on("click", function () {
 					noCancel = self._trigger(
 						self.events.itemsRequesting,
 						null,
@@ -203,7 +203,7 @@
 						list.dataSource.pageIndex() === list.dataSource.pageCount() - 1) {
 					list.container().find("." + css.loadMoreBtn).hide();
 					if (options.mode === "automatic") {
-						$(document).unbind("scroll", this._docScrolledHandler);
+						$(document).off("scroll", this._docScrolledHandler);
 						this._notBoundScroll = true;
 					}
 				}
@@ -242,13 +242,13 @@
 						list.dataSource.pageIndex() >= list.dataSource.pageCount() - 1)) {
 					list.container().find("." + css.loadMoreBtn).hide();
 					if (options.mode === "automatic") {
-						$(document).unbind("scroll", this._docScrolledHandler);
+						$(document).off("scroll", this._docScrolledHandler);
 						this._notBoundScroll = true;
 					}
 				} else {
 					this.list.container().find("." + css.loadMoreBtn).show();
 					if (this._notBoundScroll) {
-						$(document).bind("scroll", this._docScrolledHandler);
+						$(document).on("scroll", this._docScrolledHandler);
 						delete this._notBoundScroll;
 					}
 				}
@@ -332,20 +332,20 @@
 		},
 		_registerEvents: function () {
 			var listElement = this.list.element;
-			listElement.bind("iglistfooterrendering", this._footerRendering);
-			listElement.bind("iglistitemsrendering", this._itemsRenderingHandler);
-			listElement.bind("iglistitemsrendered", this._itemsRenderedHandler);
+			listElement.on("iglistfooterrendering", this._footerRendering);
+			listElement.on("iglistitemsrendering", this._itemsRenderingHandler);
+			listElement.on("iglistitemsrendered", this._itemsRenderedHandler);
 			if (this.options.mode === "automatic") {
-				$(document).bind("scroll", this._docScrolledHandler);
+				$(document).on("scroll", this._docScrolledHandler);
 			}
 		},
 		_unregisterEvents: function () {
 			var listElement = this.list.element;
-			listElement.unbind("iglistfooterrendering", this._footerRendering);
-			listElement.unbind("iglistitemsrendering", this._itemsRenderingHandler);
-			listElement.unbind("iglistitemsrendered", this._itemsRenderedHandler);
+			listElement.off("iglistfooterrendering", this._footerRendering);
+			listElement.off("iglistitemsrendering", this._itemsRenderingHandler);
+			listElement.off("iglistitemsrendered", this._itemsRenderedHandler);
 			if (this.options.mode === "automatic") {
-				$(document).unbind("scroll", this._docScrolledHandler);
+				$(document).off("scroll", this._docScrolledHandler);
 			}
 			delete this.footerRendering;
 			delete this._itemsRenderingHandler;
@@ -412,7 +412,7 @@
 	function _addDash(c) {
 		return "-" + c.toLowerCase();
 	}
-	$(document).bind("_igListViewHtmlOptions", function (evnt, args) {
+	$(document).on("_igListViewHtmlOptions", function (evnt, args) {
 		var elem = args.element, lod, option, value;
 		if (elem.jqmData("load-on-demand") === true) {
 			if (!args.options.features) {

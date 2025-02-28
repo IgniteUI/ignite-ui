@@ -151,8 +151,8 @@
 			// if modal dialog is opened and the user starts tabbing through grid elements(inside grid container) - like grid cells/ grid header cells/etc. focus first element inside dialog
 			// M.H. 29 June 2015 Fix for bug 186625: When a Feature Chooser is used and one of the dialogs is displayed you can move focus back to the grid (using TAB)
 			var self = this;
-			self.gridContainer.unbind("keydown.focusChecker");
-			self.gridContainer.bind("keydown.focusChecker", function (e) {
+			self.gridContainer.off("keydown.focusChecker");
+			self.gridContainer.on("keydown.focusChecker", function (e) {
 				var target, gridContainer, tabElems;
 				if (e.keyCode === $.ui.keyCode.TAB) {
 					target = document.activeElement;
@@ -425,7 +425,7 @@
 			if (noCancel) {
 				/* M.H. 29 June 2015 Fix for bug 186625: When a Feature Chooser is used
 				and one of the dialogs is displayed you can move focus back to the grid (using TAB) */
-				this.gridContainer.unbind("keydown.focusChecker");
+				this.gridContainer.off("keydown.focusChecker");
 				/* M.H. 21 March 2012 Fix for bug #105213 */
 				$("#" + this._id("_modaldialog_block")).fadeToggle(animationDuration);
 				modalDialog.fadeToggle(animationDuration, null, function () {
@@ -532,7 +532,7 @@
 						labelText: this._getLocaleValue("buttonCancelText"),
 						title: this._getLocaleValue("buttonCancelTitle")
 					});
-					$buttonCancel.bind({
+					$buttonCancel.on({
 						click: function (e) {
 							noCancel = self._trigger(
 								self.events.buttonCancelClick,
@@ -546,7 +546,7 @@
 							}
 						}
 					});
-					$buttonOK.bind({
+					$buttonOK.on({
 						click: function (e) {
 							var arg = {
 								modalDialog: modalDialog,
@@ -571,7 +571,7 @@
 				/* $("<div></div>").addClass(this.css.modalDialogHandleBar).appendTo(modalDialog); */
 				/* M.H. 23 March 2012 Fix for bug #106009 */
 				modalDialog
-					.bind({
+					.on({
 						keydown: function (e) {
 							var tabElems, first, last;
 							if (e.keyCode === $.ui.keyCode.ESCAPE) {
@@ -650,7 +650,7 @@
 			/* M.H. 29 June 2015 Fix for bug 186625: When a Feature Chooser is used and
 			one of the dialogs is displayed you can move focus back to the grid (using TAB) */
 			if (this.gridContainer) {
-				this.gridContainer.unbind("keydown.focusChecker");
+				this.gridContainer.off("keydown.focusChecker");
 			}
 			this._superApply(arguments);
 			return this;
@@ -738,7 +738,7 @@
 			}
 		},
 		attachErrorEvents: function (errorShowing, errorShown, errorHidden) {
-			this.editor.element.bind({
+			this.editor.element.on({
 				"igvalidatorerrorhidden.updating": errorHidden,
 				"igvalidatorerrorshowing.updating": errorShowing,
 				"igvalidatorerrorshown.updating": errorShown
@@ -836,7 +836,7 @@
 			return this.editor.editorContainer().detach();
 		},
 		destroy: function () {
-			this.editor.element.unbind(".updating");
+			this.editor.element.off(".updating");
 			this.editor.destroy();
 		},
 		refreshValue: function () {
@@ -1165,7 +1165,7 @@
 			return this._super();
 		},
 		destroy: function () {
-			this.editor.element.unbind(".updating");
+			this.editor.element.off(".updating");
 			if (this.outerContainer && this.outerContainer instanceof $) {
 				this.outerContainer.empty();
 			}
@@ -1191,7 +1191,7 @@
 			}
 			element.igCombo(this.options);
 			this.editor = element.data("igCombo");
-			this.editor.textInput().bind("keydown.updating", this.handlers.keyDownHandler);
+			this.editor.textInput().on("keydown.updating", this.handlers.keyDownHandler);
 			/* handler for setting the combo value through the combo api (no events are raised then) */
 			if (this.editor._options.internalSelChangeSubs &&
 				$.type(this.editor._options.internalSelChangeSubs) === "array") {
@@ -1263,8 +1263,8 @@
 			return this.editor.validator();
 		},
 		destroy: function () {
-			this.editor.textInput().unbind("keydown.updating");
-			this.editor.element.unbind(".updating");
+			this.editor.textInput().off("keydown.updating");
+			this.editor.element.off(".updating");
 			this.editor.destroy();
 		},
 		isValid: function () {
@@ -1358,7 +1358,7 @@
 			return this.editor.validator();
 		},
 		destroy: function () {
-			this.editor.element.unbind(".updating");
+			this.editor.element.off(".updating");
 			this.editor.destroy();
 		},
 		isValid: function () {

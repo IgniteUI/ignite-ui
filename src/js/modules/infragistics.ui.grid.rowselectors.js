@@ -1135,51 +1135,51 @@
 			var self = this,
 				overlayId = overlay.attr("id");
 			/* close the overlay always */
-			this.grid.container().bind("mouseup.containerselectall", function (event) {
+			this.grid.container().on("mouseup.containerselectall", function (event) {
 				/* mouseup on the counter should close the overlay and
 				focusing out also if the overlay is not the focused element */
 				if (event.type === "mouseup" && $(event.target).closest("#" + overlayId).length === 0) {
-					$(this).unbind(".containerselectall");
+					$(this).off(".containerselectall");
 					if ($(overlay)) {
 						overlay.remove();
 					}
 				}
 			});
-			overlay.bind("blur.containerselectall", function (event) {
-				$(this).unbind(".containerselectall");
+			overlay.on("blur.containerselectall", function (event) {
+				$(this).off(".containerselectall");
 				if ($(overlay) && $(event.target).closest("#" + overlayId).length === 0) {
 					overlay.remove();
 				}
 			});
 			/* find the element to select all and bind to it */
-			overlay.find("[data-rs-select-all]").bind("mouseup", function (event) {
+			overlay.find("[data-rs-select-all]").on("mouseup", function (event) {
 				self._selectAllFromOverlay();
 				event.stopPropagation();
 				overlay.remove();
 			});
-			overlay.find("[data-rs-deselect-all]").bind("mouseup", function (event) {
+			overlay.find("[data-rs-deselect-all]").on("mouseup", function (event) {
 				self._deselectAllFromOverlay();
 				event.stopPropagation();
 				overlay.remove();
 			});
-			overlay.find("[data-rs-select-all]").bind("keydown", function (event) {
+			overlay.find("[data-rs-select-all]").on("keydown", function (event) {
 				if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 					self._selectAllFromOverlay();
 					overlay.remove();
 				}
 			});
-			overlay.find("[data-rs-deselect-all]").bind("keydown", function (event) {
+			overlay.find("[data-rs-deselect-all]").on("keydown", function (event) {
 				if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 					self._deselectAllFromOverlay();
 					overlay.remove();
 				}
 			});
 			/* find the element for closing the overlay and bind to it */
-			overlay.find("[data-rs-close-all]").bind("mouseup", function (event) {
+			overlay.find("[data-rs-close-all]").on("mouseup", function (event) {
 				event.stopPropagation();
 				overlay.remove();
 			});
-			overlay.find("[data-rs-close-all]").bind("keydown", function (event) {
+			overlay.find("[data-rs-close-all]").on("keydown", function (event) {
 				if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 					overlay.remove();
 				}
@@ -1194,7 +1194,7 @@
 		_unregisterSelectAllEvents: function() {
 			if (this.grid.element.data("igGridPaging") && this.options.enableSelectAllForPaging) {
 				//unregister select all overlay events
-				this.grid.container().unbind(".containerselectall");
+				this.grid.container().off(".containerselectall");
 				$(this.grid.id() + "_select_all_overlay").remove();
 				$(this.grid.id() + "_deselect_all_overlay").remove();
 			}
@@ -1850,23 +1850,23 @@
 		},
 		_registerEvents: function () {
 			// these handle rendering of non-virtual grids
-			this.grid.element.bind("iggridheaderrendered", this._headerRenderedHandler);
-			this.grid.element.bind("iggridfooterrendered", this._footerRenderedHandler);
-			this.grid.element.bind("iggridrowsrendering ", this._recordsRenderingHandler);
-			this.grid.element.bind("iggridrowsrendered", this._recordsRenderedHandler);
-			this.grid.element.bind("iggriddatarendered", this._gridRenderedHandler);
+			this.grid.element.on("iggridheaderrendered", this._headerRenderedHandler);
+			this.grid.element.on("iggridfooterrendered", this._footerRenderedHandler);
+			this.grid.element.on("iggridrowsrendering ", this._recordsRenderingHandler);
+			this.grid.element.on("iggridrowsrendered", this._recordsRenderedHandler);
+			this.grid.element.on("iggriddatarendered", this._gridRenderedHandler);
 			/* these handle rendering of virtual grid */
-			this.grid.element.bind("iggridvirtualdombuilt", this._virtualDomBuiltHandler);
-			this.grid.element.bind("iggridvirtualrecordsrender", this._virtualRowsHandler);
+			this.grid.element.on("iggridvirtualdombuilt", this._virtualDomBuiltHandler);
+			this.grid.element.on("iggridvirtualrecordsrender", this._virtualRowsHandler);
 		},
 		_unregisterEvents: function () {
-			this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
-			this.grid.element.unbind("iggridfooterrendered", this._footerRenderedHandler);
-			this.grid.element.unbind("iggridrowsrendering ", this._recordsRenderingHandler);
-			this.grid.element.unbind("iggridrowsrendered", this._recordsRenderedHandler);
-			this.grid.element.unbind("iggriddatarendered", this._gridRenderedHandler);
-			this.grid.element.unbind("iggridvirtualdombuilt", this._virtualDomBuiltHandler);
-			this.grid.element.unbind("iggridvirtualrecordsrender", this._virtualRowsHandler);
+			this.grid.element.off("iggridheaderrendered", this._headerRenderedHandler);
+			this.grid.element.off("iggridfooterrendered", this._footerRenderedHandler);
+			this.grid.element.off("iggridrowsrendering ", this._recordsRenderingHandler);
+			this.grid.element.off("iggridrowsrendered", this._recordsRenderedHandler);
+			this.grid.element.off("iggriddatarendered", this._gridRenderedHandler);
+			this.grid.element.off("iggridvirtualdombuilt", this._virtualDomBuiltHandler);
+			this.grid.element.off("iggridvirtualrecordsrender", this._virtualRowsHandler);
 		},
 		_injectGrid: function (gridInstance, isRebind) {
 			if (isRebind === true) {

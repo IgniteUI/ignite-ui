@@ -114,26 +114,26 @@
 		},
 		_registerEvents: function () {
 
-			this.grid.element.bind("igtreegridheadercellrendered", this._headerCellRenderedHandler);
-			this.grid.element.bind("igtreegridheaderrendering", this._headerRenderingHandler);
-			this.grid.element.bind("igtreegridheaderrendered", this._headerRenderedHandler);
-			this.grid.element.bind("igtreegridrendered", this._gridFullyRenderedHandler);
+			this.grid.element.on("igtreegridheadercellrendered", this._headerCellRenderedHandler);
+			this.grid.element.on("igtreegridheaderrendering", this._headerRenderingHandler);
+			this.grid.element.on("igtreegridheaderrendered", this._headerRenderedHandler);
+			this.grid.element.on("igtreegridrendered", this._gridFullyRenderedHandler);
 			/* column state change events */
-			this.grid.element.bind("igtreegridresizingcolumnresized", this._columnStateChanged);
-			this.grid.element.bind("igtreegridcolumnscollectionmodified", this._columnStateChanged);
-			this.grid.element.bind("igtreegridpagingpagingdropdownrendered", this._columnStateChanged);
-			this.grid.element.bind("igtreegrid_columnsmoved", this._columnStateChanged);
+			this.grid.element.on("igtreegridresizingcolumnresized", this._columnStateChanged);
+			this.grid.element.on("igtreegridcolumnscollectionmodified", this._columnStateChanged);
+			this.grid.element.on("igtreegridpagingpagingdropdownrendered", this._columnStateChanged);
+			this.grid.element.on("igtreegrid_columnsmoved", this._columnStateChanged);
 		},
 		_unregisterEvents: function () {
-			this.grid.element.unbind("igtreegridheadercellrendered", this._headerCellRenderedHandler);
-			this.grid.element.unbind("igtreegridheaderrendering", this._headerRenderingHandler);
-			this.grid.element.unbind("igtreegridheaderrendered", this._headerRenderedHandler);
-			this.grid.element.unbind("igtreegridrendered", this._gridFullyRenderedHandler);
-			this.grid.element.unbind("igtreegridresizingcolumnresized", this._columnStateChanged);
-			this.grid.element.unbind("igtreegridcolumnscollectionmodified", this._columnStateChanged);
-			this.grid.element.unbind("igtreegridpagingpagingdropdownrendered", this._columnStateChanged);
-			this.grid.element.unbind("igtreegrid_columnsmoved", this._columnStateChanged);
-			this.grid.headersTable().find("th").unbind("moving");
+			this.grid.element.off("igtreegridheadercellrendered", this._headerCellRenderedHandler);
+			this.grid.element.off("igtreegridheaderrendering", this._headerRenderingHandler);
+			this.grid.element.off("igtreegridheaderrendered", this._headerRenderedHandler);
+			this.grid.element.off("igtreegridrendered", this._gridFullyRenderedHandler);
+			this.grid.element.off("igtreegridresizingcolumnresized", this._columnStateChanged);
+			this.grid.element.off("igtreegridcolumnscollectionmodified", this._columnStateChanged);
+			this.grid.element.off("igtreegridpagingpagingdropdownrendered", this._columnStateChanged);
+			this.grid.element.off("igtreegrid_columnsmoved", this._columnStateChanged);
+			this.grid.headersTable().find("th").off("moving");
 		}
 	});
 	$.extend($.ui.igTreeGridColumnMoving, { version: "<build_number>" });

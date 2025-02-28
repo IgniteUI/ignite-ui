@@ -557,7 +557,7 @@
 				$(".selector").%%WidgetName%%("destroy");
 			```
 			*/
-			this.grid.element.unbind({
+			this.grid.element.off({
 				"iggriddatarendering": this._dataRenderingHandler,
 				"iggridvirtualrendering": this._virtualRecordsRenderingHandler,
 				"igtreegridvirtualrendering": this._virtualRecordsRenderingHandler,
@@ -603,7 +603,7 @@
 			}
 			tbody = this.grid.element.find("tbody").add(this.grid.fixedBodyContainer().find("tbody"));
 			if (this._tbodyBinding) {
-				tbody.unbind(this._tbodyBinding);
+				tbody.off(this._tbodyBinding);
 			}
 			this._pkProp = this.grid.options.primaryKey;
 			if (this.options.persist && !this.grid.options.primaryKey) {
@@ -656,7 +656,7 @@
 			/* D.K. 18 Aug 2015 Fix for bug #203636: Selected rows object contains incorrect information */
 			this._selection.invalid = true;
 			/* unbind the grid's own keydown handler when selection is enabled */
-			$(document).unbind("keydown." + this.grid.id());
+			$(document).off("keydown." + this.grid.id());
 			if (this.grid.options.virtualization === true &&
 				this.grid.options.virtualizationMode === "continuous") {
 				/* D.K. 20 Aug 2015 Fix for bug #203626 - Focus is lost when trying
@@ -3210,18 +3210,18 @@
 				scrollCont = hasVirtualization ?
 				this.grid._vdisplaycontainer() : this.grid.scrollContainer();
 			if (this._tbodyBinding) {
-				tbody.unbind(this._tbodyBinding);
+				tbody.off(this._tbodyBinding);
 			}
-			$(document).unbind("mouseup." + this.grid.id() + "_selection");
-			scrollCont.unbind("scroll", this._releaseMouseHandler);
+			$(document).off("mouseup." + this.grid.id() + "_selection");
+			scrollCont.off("scroll", this._releaseMouseHandler);
 			/* focusing tbody elements makes possible to bind to the tbodies reducing
 			the possibility for event handling errors
-			this.grid.container().unbind("keydown", this._keyDownHandler); */
-			this.grid.container().unbind("selectstart", this._selectStartContainerHandler);
-			/* this.grid.element.unbind("iggriduidirty", this._uiDirtyHandler); */
+			this.grid.container().off("keydown", this._keyDownHandler); */
+			this.grid.container().off("selectstart", this._selectStartContainerHandler);
+			/* this.grid.element.off("iggriduidirty", this._uiDirtyHandler); */
 			this.grid.element.removeClass("ui-iggrid-canceltextselection");
 			if (this.options.mode === "row") {
-				this.grid.element.find("tbody td").unbind("mousedown", this._preventDefaultHandler);
+				this.grid.element.find("tbody td").off("mousedown", this._preventDefaultHandler);
 			}
 		},
 		_registerEvents: function () {
@@ -3234,22 +3234,22 @@
 				scrollCont = hasVirtualization ?
 				this.grid._vdisplaycontainer() : this.grid.scrollContainer();
 			this._tbodyBinding = this._tbodyBinding || this._generateTbodyBinding();
-			tbody.unbind(this._tbodyBinding).bind(this._tbodyBinding);
+			tbody.off(this._tbodyBinding).on(this._tbodyBinding);
 			/* ensure mouse release is detected outside the grid */
-			$(document).bind("mouseup." + this.grid.id() + "_selection", this._releaseMouseHandler);
-			scrollCont.bind("scroll", this._releaseMouseHandler);
-			scrollCont.bind("igscrollscrolling", this._releaseMouseHandler);
+			$(document).on("mouseup." + this.grid.id() + "_selection", this._releaseMouseHandler);
+			scrollCont.on("scroll", this._releaseMouseHandler);
+			scrollCont.on("igscrollscrolling", this._releaseMouseHandler);
 			/* focusing tbody elements makes possible to bind to the tbodies reducing
 			the possibility for event handling errors
-			this.grid.container().bind("keydown", this._keyDownHandler); */
-			this.grid.container().bind("selectstart", this._selectStartContainerHandler);
+			this.grid.container().on("keydown", this._keyDownHandler); */
+			this.grid.container().on("selectstart", this._selectStartContainerHandler);
 			if (this.options.multipleSelection === true) {
 				this.grid.element.addClass("ui-iggrid-canceltextselection");
 			}
 			/* prevent default behavior for tds, because they have tabindexes,
 			but should not be focused in row selection */
 			if (this.options.mode === "row") {
-				this.grid.element.find("tbody td").bind("mousedown", this._preventDefaultHandler);
+				this.grid.element.find("tbody td").on("mousedown", this._preventDefaultHandler);
 			}
 		},
 		_generateTbodyBinding: function () {
@@ -3303,23 +3303,23 @@
 			/* we need to bind to data rendering as we we need the
 			TBODY to be created before binding to the mouse/touch events */
 			this.grid.element
-				.unbind("iggriddatarendering", this._dataRenderingHandler)
-				.bind("iggriddatarendering", this._dataRenderingHandler);
+				.off("iggriddatarendering", this._dataRenderingHandler)
+				.on("iggriddatarendering", this._dataRenderingHandler);
 			this.grid.element
-				.unbind("iggridvirtualrendering", this._virtualRecordsRenderingHandler)
-				.bind("iggridvirtualrendering", this._virtualRecordsRenderingHandler);
+				.off("iggridvirtualrendering", this._virtualRecordsRenderingHandler)
+				.on("iggridvirtualrendering", this._virtualRecordsRenderingHandler);
 			this.grid.element
-				.unbind("igtreegridvirtualrendering", this._virtualRecordsRenderingHandler)
-				.bind("igtreegridvirtualrendering", this._virtualRecordsRenderingHandler);
+				.off("igtreegridvirtualrendering", this._virtualRecordsRenderingHandler)
+				.on("igtreegridvirtualrendering", this._virtualRecordsRenderingHandler);
 			this.grid.element
-				.unbind("iggridvirtualrecordsrender", this._virtualRecordsRendererHandler)
-				.bind("iggridvirtualrecordsrender", this._virtualRecordsRendererHandler);
+				.off("iggridvirtualrecordsrender", this._virtualRecordsRendererHandler)
+				.on("iggridvirtualrecordsrender", this._virtualRecordsRendererHandler);
 			this.grid.element
-				.unbind("igtreegridvirtualrecordsrender", this._virtualRecordsRendererHandler)
-				.bind("igtreegridvirtualrecordsrender", this._virtualRecordsRendererHandler);
+				.off("igtreegridvirtualrecordsrender", this._virtualRecordsRendererHandler)
+				.on("igtreegridvirtualrecordsrender", this._virtualRecordsRendererHandler);
 			this.grid.element
-				.unbind("iggridcolumnscollectionmodified", this._columnsCollectionModifiedHandler)
-				.bind("iggridcolumnscollectionmodified", this._columnsCollectionModifiedHandler);
+				.off("iggridcolumnscollectionmodified", this._columnsCollectionModifiedHandler)
+				.on("iggridcolumnscollectionmodified", this._columnsCollectionModifiedHandler);
 			/* persistence
 			we'll add the subscribers regardless of the option to cover
 			non-data-view-changing state persistence like when showing a column */

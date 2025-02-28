@@ -1566,22 +1566,22 @@
 				$(event.currentTarget).removeClass(self.css.sortableColumnHeaderHover);
 			};
 			/* bind events - we assume the <tr> holding the <th>s is already there*/
-			$("#" + this.element[ 0 ].id).delegate("thead th", {
+			$("#" + this.element[ 0 ].id).on({
 				click: this._clickHandler,
 				/*A.T. 21 Jan 2011 - Fix for bug #63737 - Droping a column in the filter row area results in displaying "javascript:void(0)" in the filter area
 				dragstart: this._dragStartHandler,*/
 				mouseover: this._mouseOverHandler,
 				mouseout: this._mouseOutHandler
-			});
-			$("#" + this.element[ 0 ].id + " thead th").bind("dragstart", this._dragStartHandler);
-			$("#" + this.element[ 0 ].id + "_headers thead th").bind("dragstart", this._dragStartHandler);
-			$(document).delegate("#" + this.element[ 0 ].id + "_headers thead th", {
+			}, "thead th");
+			$("#" + this.element[ 0 ].id + " thead th").on("dragstart", this._dragStartHandler);
+			$("#" + this.element[ 0 ].id + "_headers thead th").on("dragstart", this._dragStartHandler);
+			$(document).on({
 				click: this._clickHandler,
 				/*A.T. 21 Jan 2011 - Fix for bug #63737 - Droping a column in the filter row area results in displaying "javascript:void(0)" in the filter area
 				dragstart: this._dragStartHandler,*/
 				mouseover: this._mouseOverHandler,
 				mouseout: this._mouseOutHandler
-			});
+			}, "#" + this.element[ 0 ].id + "_headers thead th");
 			this._keyDownHandler = function (event) {
 				self._handleSortKb(event);
 			};
@@ -1592,17 +1592,17 @@
 				self._handleBlurKb(event);
 			};
 			/* M.H. 22 March 2012 Fix for bug #105757*/
-			$("#" + this.element[ 0 ].id).delegate("thead th", {
+			$("#" + this.element[ 0 ].id).on({
 				keydown: this._keyDownHandler,
 				focus: this._focusHandler,
 				blur: this._blurHandler
-			});
+			}, "thead th");
 			/* M.H. 22 March 2012 Fix for bug #105757*/
-			$(document).delegate("#" + this.element[ 0 ].id + "_headers thead th", {
+			$(document).on({
 				keydown: this._keyDownHandler,
 				focus: this._focusHandler,
 				blur: this._blurHandler
-			});
+			}, "#" + this.element[ 0 ].id + "_headers thead th");
 		},
 		changeGlobalLanguage: function () {
 			/*@Ignored@*/
@@ -2433,11 +2433,11 @@
 			/* M.H. 21 March 2012 Fix for bug #105568*/
 			if (!this._featureChooserInitialized && featureChooserInstance && this.renderInFeatureChooser) {
 				if (this._featureChooserMenuTogglingHandler) {
-					this.grid.element.unbind("iggridfeaturechoosermenutoggling",
+					this.grid.element.off("iggridfeaturechoosermenutoggling",
 						this._featureChooserMenuTogglingHandler);
 				}
 				this._featureChooserMenuTogglingHandler = $.proxy(this._featureChooserMenuToggling, this);
-				this.grid.element.bind("iggridfeaturechoosermenutoggling",
+				this.grid.element.on("iggridfeaturechoosermenutoggling",
 					this._featureChooserMenuTogglingHandler);
 				if (featureChooserInstance._isTouchDevice()) {
 					for (i = 0; i < this.grid.options.columns.length; i++) {
@@ -2632,13 +2632,13 @@
 				isAttachedSortingHandlers = fixedTable.data("attachedSortingHandlers");
 			if (isAttachedSortingHandlers !== true) {
 				fixedTable.data("attachedSortingHandlers", true);
-				fixedTable.delegate("thead th", {
+				fixedTable.on({
 					click: this._clickHandler,
 					/*A.T. 21 Jan 2011 - Fix for bug #63737 - Droping a column in the filter row area results in displaying "javascript:void(0)" in the filter area
 					dragstart: this._dragStartHandler,*/
 					mouseover: this._mouseOverHandler,
 					mouseout: this._mouseOutHandler
-				});
+				}, "thead th");
 			}
 			grid._rearrangeArray(stngs, start, len, at);
 			for (i = 0; i < stngs.length; i++) {
@@ -2858,29 +2858,29 @@
 		/* M.H. 28 May 2014 Fix for bug #172200: Memory leak when using the features of the grid */
 		_detachEvents: function () {
 			if (this._headerCellRenderedHandler) {
-				this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
+				this.grid.element.off("iggridheadercellrendered", this._headerCellRenderedHandler);
 			}
 			if (this._virtualHorizontalScrollHandler) {
-				this.grid.element.unbind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
+				this.grid.element.off("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
 			}
 			if (this._uiDirtyHandler) {
-				this.grid.element.unbind("iggriduidirty", this._uiDirtyHandler);
+				this.grid.element.off("iggriduidirty", this._uiDirtyHandler);
 			}
 			if (this._headerRenderedHandler) {
-				this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
+				this.grid.element.off("iggridheaderrendered", this._headerRenderedHandler);
 			}
 			if (this._columnsCollectionModifiedHandler) {
 				/* M.H. 29 Oct 2012 Fix for bug #120642*/
-				this.grid.element.unbind("iggridcolumnscollectionmodified",
+				this.grid.element.off("iggridcolumnscollectionmodified",
 					this._columnsCollectionModifiedHandler);
 			}
 			if (this._columnsRearangedHandler) {
-				this.grid.element.unbind("iggrid_columnsmoved",
+				this.grid.element.off("iggrid_columnsmoved",
 					this._columnsRearangedHandler);
 			}
 			/* M.H. 23 Sep 2013 Fix for bug #152875: igFeatureChooserPopover doesn't destroy correctly*/
 			if (this._featureChooserMenuTogglingHandler) {
-				this.grid.element.unbind("iggridfeaturechoosermenutoggling",
+				this.grid.element.off("iggridfeaturechoosermenutoggling",
 					this._featureChooserMenuTogglingHandler);
 			}
 		},
@@ -2895,30 +2895,30 @@
 			if (!this.grid) {
 				return;
 			}
-			$("#" + this.element[ 0 ].id + " thead th").unbind("dragstart", this._dragStartHandler);
-			$("#" + this.element[ 0 ].id + "_headers thead th").unbind("dragstart", this._dragStartHandler);
-			$(document).undelegate("#" + this.element[ 0 ].id + "_headers thead th", {
+			$("#" + this.element[ 0 ].id + " thead th").off("dragstart", this._dragStartHandler);
+			$("#" + this.element[ 0 ].id + "_headers thead th").off("dragstart", this._dragStartHandler);
+			$(document).off({
 				click: this._clickHandler,
 				mouseover: this._mouseOverHandler,
 				mouseout: this._mouseOutHandler
-			});
-			$("#" + this.element[ 0 ].id).undelegate("thead th", {
+			}, "#" + this.element[ 0 ].id + "_headers thead th");
+			$("#" + this.element[ 0 ].id).off({
 				click: this._clickHandler,
 				mouseover: this._mouseOverHandler,
 				mouseout: this._mouseOutHandler
-			});
+			}, "thead th");
 			/* M.H. 29 Oct 2012 Fix for bug #120642*/
-			$("#" + this.element[ 0 ].id).undelegate("thead th", {
+			$("#" + this.element[ 0 ].id).off({
 				keydown: this._keyDownHandler,
 				focus: this._focusHandler,
 				blur: this._blurHandler
-			});
+			}, "thead th");
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
-			$(document).undelegate("#" + this.element[ 0 ].id + "_headers thead th", {
+			$(document).off({
 				keydown: this._keyDownHandler,
 				focus: this._focusHandler,
 				blur: this._blurHandler
-			});
+			}, "#" + this.element[ 0 ].id + "_headers thead th");
 			/* M.H. 28 May 2014 Fix for bug #172200: Memory leak when using the features of the grid*/
 			this._detachEvents();
 			delete this._blurHandler;
@@ -3016,7 +3016,7 @@
 							.attr("href", "#")
 							.attr("role", "button")
 							.addClass("ui-dialog-titlebar-close ui-corner-all")
-							.bind("click.hiding", function (event) {
+							.on("click.hiding", function (event) {
 								modalDialog[ self.options.dialogWidget ]("closeModalDialog", true);
 								event.preventDefault();
 								event.stopPropagation();
@@ -3026,7 +3026,7 @@
 			} else {
 				$captionButtonContainer = modalDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
 				$buttonOK = $("#" + this.grid.element[ 0 ].id + "_multiplesorting_modalDialog_footer_buttonok");
-				$buttonOK.bind("igbuttonclick", function (e) {
+				$buttonOK.on("igbuttonclick", function (e) {
 					self._multiplesortingDialogButtonOKClick(e); e.preventDefault();
 				});
 			}
@@ -3181,7 +3181,7 @@
 				"	<span class='ui-button-text' data-localeid='modalDialogCaptionButtonUnsort'>" +
 					this._getLocaleValue("modalDialogCaptionButtonUnsort") + "</span>" +
 				"</button>";
-			$li.bind({
+			$li.on({
 				click: function (e) {
 					self._curColKey = key;
 					self._dialogButtonAscDescClick(key);
@@ -3206,7 +3206,7 @@
 			} else {
 				self._setDialogButtonAscDesc(true, key);
 			}
-			$buttonUnsort.bind({
+			$buttonUnsort.on({
 				keydown: function (e) {
 					if (e.keyCode === $.ui.keyCode.ENTER || e.keyCode === $.ui.keyCode.SPACE) {
 						e.target.click();
@@ -3366,7 +3366,7 @@
 				"data-localeid": "modalDialogSortByButtonText"
 				})
 				.html(this._getLocaleValue("modalDialogSortByButtonText"));
-			$li.bind({
+			$li.on({
 				keydown: function (e) {
 					if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 						$li.click();
@@ -3688,15 +3688,15 @@
 			this._uiDirtyHandler = $.proxy(this._onUIDirty, this);
 			this._headerRenderedHandler = $.proxy(this._headerRendered, this);
 			this._columnsRearangedHandler = $.proxy(this._columnsRearranged, this);
-			this.grid.element.bind("iggridheadercellrendered", this._headerCellRenderedHandler);
+			this.grid.element.on("iggridheadercellrendered", this._headerCellRenderedHandler);
 			this._virtualHorizontalScrollHandler = $.proxy(this._virtualHorizontalScroll, this);
-			this.grid.element.bind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
+			this.grid.element.on("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
 			/* register for uiDirty so that sorting states are cleared when dirty  event gets fired */
-			this.grid.element.bind("iggriduidirty", this._uiDirtyHandler);
-			this.grid.element.bind("iggridcolumnscollectionmodified",
+			this.grid.element.on("iggriduidirty", this._uiDirtyHandler);
+			this.grid.element.on("iggridcolumnscollectionmodified",
 				this._columnsCollectionModifiedHandler);
-			this.grid.element.bind("iggridheaderrendered", this._headerRenderedHandler);
-			this.grid.element.bind("iggrid_columnsmoved", this._columnsRearangedHandler);
+			this.grid.element.on("iggridheaderrendered", this._headerRenderedHandler);
+			this.grid.element.on("iggrid_columnsmoved", this._columnsRearangedHandler);
 			/*if (!isRebind) {
 			 M.H. 11 Mar 2014 Fix for bug #166528: Sorting and Filtering does not persist its state, when they are applied to unbound column*/
 			if (this.options.persist && this.grid._hasUnboundColumns) {

@@ -450,7 +450,7 @@
 				this._dataOptions = dataOptions;
 				if (!this._initialized) {
 					this._onChangePageHandler = $.proxy(this._onChangePage, this);
-					$(document).bind("pagechange", this._onChangePageHandler);
+					$(document).on("pagechange", this._onChangePageHandler);
 					if (this.element.is("div")) {
 						this._isWrapped = true;
 						hList = this.options._hParent;
@@ -498,7 +498,7 @@
 			if (this._dataBinding) {
 				$.mobile.loading("show");
 			}
-			$(document).unbind("pagechange", this._onChangePageHandler);
+			$(document).off("pagechange", this._onChangePageHandler);
 			delete this._onChangePageHandler;
 		},
 		_renderList: function () {
@@ -521,14 +521,14 @@
 			this.listElement.addClass(listClass);
 
 			if (opts.itemDetailsTemplate !== null && opts.itemDetailsTemplate.length > 0) {
-				this.listElement.bind("click", function (evnt) {
+				this.listElement.on("click", function (evnt) {
 					self._listTap(evnt);
 				});
 			}
 			args = { owner: this, tray: null, needTray: 0, css: this.css.searchTray };
 			noCancel = this._trigger(this.events.renderingTray, null, args);
 			if (noCancel && args.needTray) {
-				form.addClass(searchClass).append(args.tray).bind({
+				form.addClass(searchClass).append(args.tray).on({
 					"submit": function () {
 						return false;
 					}
@@ -572,8 +572,8 @@
 								.prev().toggleClass(css.searchTrayCollapsed);
 
 						};
-						args.trayFooter.bind("click", this._clickFooter);
-						args.trayFooter.next().bind("click", this._clickFooter);
+						args.trayFooter.on("click", this._clickFooter);
+						args.trayFooter.next().on("click", this._clickFooter);
 						form.children().insertBefore(this.listElement);
 					}
 				} else {
@@ -1367,7 +1367,7 @@
 				backBtn = $("<a>")
 					.css("zIndex", 1)
 					.text(this._locale("goBackLabel"))
-					.bind("click", function () {
+					.on("click", function () {
 						/* DAY 7/30/12 117843- active button class not getting removed in JQM 1.1.0 */
 						var parentListItem = listItem;
 						parentListItem.removeClass($.mobile.activeBtnClass);
@@ -1633,7 +1633,7 @@
 			/* traverse the DS and generate the layouts.
 			*  does autoGenerateLayouts make any sense at all ?
 			*  traverses the existing data source and auto generates the layouts */
-			this.element.unbind("ig_flatlistdatarendering", this._databoundHandler);
+			this.element.off("ig_flatlistdatarendering", this._databoundHandler);
 		},
 
 		_hdsoptions: function () {
@@ -2238,7 +2238,7 @@
 					!(list.options.itemDetailsTemplate !== undefined &&
 						list.options.itemDetailsTemplate !== null &&
 						list.options.itemDetailsTemplate.length > 0)) {
-				list.element.bind("click", function (evnt) {
+				list.element.on("click", function (evnt) {
 					list._listTap(evnt);
 				});
 			}
@@ -2247,11 +2247,11 @@
 		_regevents: function (e, context) {
 			var schemaGenerated, cancelEvent, listInitialized, itemsRendered;
 			schemaGenerated = $.proxy(this._schemaGenerated, context);
-			e.bind("iglistschemagenerated", schemaGenerated);
+			e.on("iglistschemagenerated", schemaGenerated);
 			listInitialized = $.proxy(this._listInitialized, context);
-			e.bind("iglistrenderingtray", listInitialized);
+			e.on("iglistrenderingtray", listInitialized);
 			itemsRendered = $.proxy(this._itemsRendered, context);
-			e.bind("iglistitemsrendered", itemsRendered);
+			e.on("iglistitemsrendered", itemsRendered);
 			cancelEvent = function (e) {
 				e.stopPropagation();
 				e.preventDefault();
@@ -2446,7 +2446,7 @@
 		$.ig.loader().preinit(_igmListAutoInit);
 	}
 
-	$(document).bind("pagecreate create", _igmListAutoInit);
+	$(document).on("pagecreate create", _igmListAutoInit);
 
 	/* Expose igListView as an AMD module, but only for AMD loaders that
 	*  understand the issues with loading multiple versions of jQuery

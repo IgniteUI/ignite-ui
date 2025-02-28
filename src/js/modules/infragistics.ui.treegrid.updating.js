@@ -251,7 +251,7 @@
 				}, ubodySelector + ">tr," + fbodySelector + ">tr");
 			}
 			if ( addChildContainer[ 0 ] === this.grid.container()[ 0 ] ) {
-				this.grid.container().bind("mouseleave.addchildbutton", this._handlers.mouseLeave);
+				this.grid.container().on("mouseleave.addchildbutton", this._handlers.mouseLeave);
 			} else {
 				this.grid.container().on({
 					"mouseleave.addchildbutton": this._handlers.mouseLeave
@@ -263,7 +263,7 @@
 			if (button.length === 1) {
 				button.remove();
 				this.grid.container().off(".addchildbutton");
-				this.grid.container().unbind(".addchildbutton");
+				this.grid.container().off(".addchildbutton");
 			}
 		},
 		_toggleAddRow: function () {
@@ -552,7 +552,7 @@
 			does not remove the expand indicator for the root row of the treegrid */
 			this._generatePrimaryKeyValueHandler = $.proxy(this._generatePrimaryKeyValue, this);
 			this.element
-				.bind(
+				.on(
 						"igtreegridupdatinggenerateprimarykeyvalue",
 						this._generatePrimaryKeyValueHandler
 					);
@@ -560,7 +560,7 @@
 		_detachEvents: function () {
 			if (this._generatePrimaryKeyValueHandler) {
 				this.element
-					.unbind(
+					.off(
 						"igtreegridupdatinggenerateprimarykeyvalue",
 						this._generatePrimaryKeyValueHandler
 					);

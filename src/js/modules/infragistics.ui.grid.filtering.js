@@ -3554,15 +3554,15 @@
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			block.remove();
 			dialog.remove();
-			rootContainer.unbind("keydown.focusChecker");
-			this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
-			this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
-			this.grid.element.unbind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
-			this.grid.element.unbind("iggridresizingcolumnresized", this._columnResizedHandler);
-			this.grid.element.unbind("iggridheaderextracellsmodified", this._headerInitHandler);
-			this.grid.element.unbind("iggriddatabound", this._dataBoundHandler);
-			this.grid.element.unbind("iggrid_columnsmoved", this._columnsAlteredHandler);
-			this.grid.element.unbind("iggriduidirty", this._onUIDirtyHandler);
+			rootContainer.off("keydown.focusChecker");
+			this.grid.element.off("iggridheadercellrendered", this._headerCellRenderedHandler);
+			this.grid.element.off("iggridheaderrendered", this._headerRenderedHandler);
+			this.grid.element.off("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
+			this.grid.element.off("iggridresizingcolumnresized", this._columnResizedHandler);
+			this.grid.element.off("iggridheaderextracellsmodified", this._headerInitHandler);
+			this.grid.element.off("iggriddatabound", this._dataBoundHandler);
+			this.grid.element.off("iggrid_columnsmoved", this._columnsAlteredHandler);
+			this.grid.element.off("iggriduidirty", this._onUIDirtyHandler);
 			delete this._headerRenderedHandler;
 			delete this._virtualHorizontalScrollHandler;
 			delete this._columnResizedHandler;
@@ -4169,7 +4169,7 @@
 			}
 				if (this.options.renderFilterButton === true) {
 					if (this.options.advancedModeEditorsVisible === true || this.options.mode !== "advanced") {
-						button.parent().bind({
+						button.parent().on({
 								mousedown: $.proxy(this._toggleDropDown, this),
 								mouseup: cancelFunc,
 								click: cancelFunc,
@@ -4184,12 +4184,12 @@
 						/* Browser mode may be IE9, but rendering mode may be IE7 or IE8 */
 						/* D.K. 20 Sep 2017 Fixing bug #237407 - Filtering dropdowns do not close when opening in sequence */
 						if ($.ig.util.isIE) {
-							button.parent().bind({
+							button.parent().on({
 									focusout: $.proxy(this._deactivateButton, this)
 							});
 						}
 					} else if (this._renderFCFor(cols[ i ].key) === false) {
-						button.parent().bind({
+						button.parent().on({
 								click: $.proxy(this._openFilterDialog, this),
 								keydown: $.proxy(this._openFilterDialogFromKeyboard, this),
 								focus: $.proxy(this._activateButton, this),
@@ -5525,7 +5525,7 @@
 				}], ul);
 				this._renderDropDownToList(obj, conds, ul);
 			}
-			ul.parent().bind({
+			ul.parent().on({
 
 			//bind mousedown of the div element containing the scrollbar
 			mousedown: function() {
@@ -5533,7 +5533,7 @@
 				}
 			});
 			listItems = ul.children();
-			listItems.bind({
+			listItems.on({
 				focus: function (evt) {
 					$(evt.target).parent().data("focussed", true);
 				},
@@ -5598,7 +5598,7 @@
 					"data-localeid": "advancedButtonLabel",
 					"data-localeattr": "value"
 				})
-				.bind({
+				.on({
 				mousedown: $.proxy(this._openFilterDialog, this)
 			});
 			li.append(this._currentButton);
@@ -5613,8 +5613,8 @@
 			/* M.H. 29 June 2015 Fix for bug 186625: When a Feature Chooser is used and one of the dialogs is displayed you can move focus back to the grid (using TAB) */
 			var $dialog = this._getFilterDialog(),
 				$container = this.grid._rootContainer();
-			$container.unbind("keydown.focusChecker");
-			$container.bind("keydown.focusChecker", function (e) {
+			$container.off("keydown.focusChecker");
+			$container.on("keydown.focusChecker", function (e) {
 				var tabElems, target, gridContainer = $container[ 0 ];
 				if (e.keyCode === $.ui.keyCode.TAB) {
 					target = document.activeElement;
@@ -6004,7 +6004,7 @@
                         "title": this._getLocaleValue("filterDialogCloseLabel"),
                         "tabindex": this._getNextTabIndex()
                     })
-                    .bind({
+                    .on({
                         click: $.proxy(this._closeFilterDialog, this)
                     })
                     .addClass("ui-dialog-titlebar-close ui-corner-all"))
@@ -6090,7 +6090,7 @@
 								labelText: this._getLocaleValue("filterDialogAddLabel"),
 								width: this.options.filterDialogAddButtonWidth,
 								tabindex: this._getNextTabIndex()
-							}).bind({
+							}).on({
 								click: $.proxy(this._addFilterFromDialog, this)
 							});
 				/* add Clear All button */
@@ -6125,7 +6125,7 @@
 					.addClass(this.css.filterDialogFiltersTable)
 					.css("width", "100%")
 					.css("border-collapse", "collapse")
-					.css("border-spacing", 0);
+					.css("border-spacing", "0px");
 				/*A.T. 14 Feb 2011 - Fix for #64483 */
 				if (this._hc === true) {
 					limit = this.grid._rootContainer()
@@ -6133,7 +6133,7 @@
 				} else {
 					limit = this.grid._rootContainer();
 				}
-				dialog.bind({
+				dialog.on({
 					keydown: function (e) {
 						var tabElems, first, last;
 						if (e.keyCode === $.ui.keyCode.ESCAPE) {
@@ -6159,7 +6159,7 @@
 						dialog.find("input[data-af-col]").igTextEditor("hideDropDown");
 					}
 				});
-				dialog.find(".ui-dialog-content").bind({
+				dialog.find(".ui-dialog-content").on({
 					scroll: function () {
 						dialog.find("input[data-af-col]").igTextEditor("hideDropDown");
 					}
@@ -6435,7 +6435,7 @@
 				}
 				cnd.attr("disabled", shouldDisable);
 				/* attach a handler to the conditions list for value change */
-				cnd.bind("igtexteditordropdownitemselected", $.proxy(this._changeFilterCondition, this));
+				cnd.on("igtexteditordropdownitemselected", $.proxy(this._changeFilterCondition, this));
 				input = this._getDialogExprSelByRow(filterRow);
 				this._populateFilterDialogInput(input, type, defaultValue, col, condition,
 					shouldDisable);
@@ -6450,7 +6450,7 @@
 				this._getDialogRmvBtnByRow(filterRow)
 						.attr("tabindex", this._getNextTabIndex())
 						.addClass(this.css.filterDialogFilterRemoveButton)
-						.bind({
+						.on({
 					mousedown: $.proxy(this._removeFilterFromDialog, this)
 				});
 				/* fire filter added */
@@ -6966,11 +6966,11 @@
 			/* mark it with the "efh" attribute - "excludeFromHeight" */
 			ul.parent().data("efh", "1");
 			/* attach events */
-			this.grid._rootContainer().find("#" + id).delegate("li", {
+			this.grid._rootContainer().find("#" + id).on({
 				mousedown: $.proxy(this._selectDropDownItem, this),
 				mouseover: $.proxy(this._hoverDropDownItem, this),
 				mouseout: $.proxy(this._unhoverDropDownItem, this)
-			});
+			}, "li");
 			return ul;
 		},
 		_hoverButton: function (event) {
@@ -7711,28 +7711,28 @@
 			this.grid.dataSource.settings.filtering.caseSensitive = this.options.caseSensitive;
 
 			if (this._headerCellRenderedHandler !== null && this._headerCellRenderedHandler !== undefined) {
-				this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
+				this.grid.element.off("iggridheadercellrendered", this._headerCellRenderedHandler);
 			}
 			this._headerCellRenderedHandler = $.proxy(this._headerCellRendered, this);
-			this.grid.element.bind("iggridheadercellrendered", this._headerCellRenderedHandler);
+			this.grid.element.on("iggridheadercellrendered", this._headerCellRenderedHandler);
 
 			if (this._headerRenderedHandler !== null && this._headerRenderedHandler !== undefined) {
-				this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
+				this.grid.element.off("iggridheaderrendered", this._headerRenderedHandler);
 			}
 			this._headerRenderedHandler = $.proxy(this._headerRendered, this);
-			this.grid.element.bind("iggridheaderrendered", this._headerRenderedHandler);
+			this.grid.element.on("iggridheaderrendered", this._headerRenderedHandler);
 
 			if (this._columnResizedHandler !== null && this._columnResizedHandler !== undefined) {
-				this.grid.element.unbind("iggridresizingcolumnresized", this._columnResizedHandler);
+				this.grid.element.off("iggridresizingcolumnresized", this._columnResizedHandler);
 			}
 			this._columnResizedHandler = $.proxy(this._columnResized, this);
-			this.grid.element.bind("iggridresizingcolumnresized", this._columnResizedHandler);
+			this.grid.element.on("iggridresizingcolumnresized", this._columnResizedHandler);
 
 			if (this._columnsAlteredHandler !== null && this._columnsAlteredHandler !== undefined) {
-				this.grid.element.unbind("iggrid_columnsmoved", this._columnsAlteredHandler);
+				this.grid.element.off("iggrid_columnsmoved", this._columnsAlteredHandler);
 			}
 			this._columnsAlteredHandler = $.proxy(this._columnsAltered, this);
-			this.grid.element.bind("iggrid_columnsmoved", this._columnsAlteredHandler);
+			this.grid.element.on("iggrid_columnsmoved", this._columnsAlteredHandler);
 
 			/*if (!isRebind) { */
 			this._transformCustomConditionsForDataSource();
@@ -7741,17 +7741,17 @@
 			/* register for uiDirty */
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			if (this._onUIDirtyHandler !== null && this._onUIDirtyHandler !== undefined) {
-				this.grid.element.unbind("iggriduidirty", this._onUIDirtyHandler);
+				this.grid.element.off("iggriduidirty", this._onUIDirtyHandler);
 			}
 			this._onUIDirtyHandler = $.proxy(this._onUIDirty, this);
-			this.grid.element.bind("iggriduidirty", this._onUIDirtyHandler);
+			this.grid.element.on("iggriduidirty", this._onUIDirtyHandler);
 			/* manage horizontal virtual scrolling -> columns need to be updated accordingly and */
 			if (this._virtualHorizontalScrollHandler !== null &&
 				this._virtualHorizontalScrollHandler !== undefined) {
-				this.grid.element.unbind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
+				this.grid.element.off("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
 			}
 			this._virtualHorizontalScrollHandler = $.proxy(this._virtualHorizontalScroll, this);
-			this.grid.element.bind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
+			this.grid.element.on("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
 			if (((this.grid.options.virtualization === true && this.grid.options.width !== null) ||
 						this.grid.options.columnVirtualization === true) &&
 				this.options.mode === null) {
@@ -7771,15 +7771,15 @@
 				throw new Error(this._getLocaleValue("multiRowLayoutSimpleFilteringNotAllowed"));
 			}
 			if (this._headerInitHandler !== null && this._headerInitHandler !== undefined) {
-				this.grid.element.unbind("iggridheaderextracellsmodified", this._headerInitHandler);
+				this.grid.element.off("iggridheaderextracellsmodified", this._headerInitHandler);
 			}
 			this._headerInitHandler = $.proxy(this._headerInit, this);
-			this.grid.element.bind("iggridheaderextracellsmodified", this._headerInitHandler);
+			this.grid.element.on("iggridheaderextracellsmodified", this._headerInitHandler);
 			if (this._dataBoundHandler !== null && this._dataBoundHandler !== undefined) {
-				this.grid.element.unbind("iggriddatabound", this._dataBoundHandler);
+				this.grid.element.off("iggriddatabound", this._dataBoundHandler);
 			}
 			this._dataBoundHandler = $.proxy(this._dataBound, this);
-			this.grid.element.bind("iggriddatabound", this._dataBoundHandler);
+			this.grid.element.on("iggriddatabound", this._dataBoundHandler);
 			if (this.grid.element.igGridFeatureChooser !== undefined) {
 				this.grid.element.igGridFeatureChooser();
 			} else {

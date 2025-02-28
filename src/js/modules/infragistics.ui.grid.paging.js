@@ -1459,7 +1459,7 @@
 			var paging = this, grid = this.grid, noCancel = true, id, noCancelBinding = true;
 			id = "#" + grid.element[ 0 ].id + "_pager";
 			/* M.H. 7 Nov 2013 Fix for bug #156757: Clicking a button the change the page index does not work if you dont click on the text */
-			$(id + " li").bind({
+			$(id + " li").on({
 				mousedown: function (event) {
 					/* page changed */
 					var $eventTarget = $(event.target),
@@ -1494,7 +1494,7 @@
 				}
 			});
 			/* hover styles */
-			$(id + " li, " + id + " div.ui-iggrid-paging-item").bind({
+			$(id + " li, " + id + " div.ui-iggrid-paging-item").on({
 				mouseover: function (event) {
 					if (!$(event.currentTarget).find("span").first().hasClass("ui-state-disabled")) {
 						$(event.currentTarget).addClass(paging.css.pageHover);
@@ -1780,9 +1780,9 @@
 							}
 						};
 					} else {
-						this._pager().undelegate("li", this._pagerEvents);
+						this._pager().off(this._pagerEvents, "li");
 					}
-					this._pager().delegate("li", this._pagerEvents);
+					this._pager().on(this._pagerEvents, "li");
 					val = Math.floor(parseInt(vpc, 10) / 2);
 					/* we will render the number of page links specified by visiblePageCount */
 					startPageIndex = this.options.currentPageIndex - val;
@@ -2061,7 +2061,7 @@
 					.attr("data-localeid", "prevPageLabelText")
 					.append(this._getLocaleValue("prevPageLabelText"));
 			} else {
-				prev.bind("mousedown", $.proxy(this._prevPage, this));
+				prev.on("mousedown", $.proxy(this._prevPage, this));
 				imgspan = $("<span></span>").appendTo(prev).addClass(this.css.prevPageImage);
 				$("<span></span>")
 					.appendTo(prev)
@@ -2069,7 +2069,7 @@
 					.attr("data-localeid", "prevPageLabelText")
 					.append(this._getLocaleValue("prevPageLabelText"));
 				imgspan.wrap(toStaticHTML("<a href=\"javascript:void(0);\" tabIndex=\"-1\"></a>"));
-				prev.attr("tabIndex", "0").bind({
+				prev.attr("tabIndex", "0").on({
 					keydown: function (event) {
 						if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 							self._prevPage();
@@ -2111,7 +2111,7 @@
 					.append(this._getLocaleValue("nextPageLabelText"));
 				$("<span></span>").appendTo(next).addClass(this.css.nextPageImageDisabled);
 			} else {
-				next.bind("mousedown", $.proxy(this._nextPage, this));
+				next.on("mousedown", $.proxy(this._nextPage, this));
 				$("<span></span>")
 					.appendTo(next)
 					.addClass(this.css.nextPageLabel)
@@ -2119,7 +2119,7 @@
 					.append(this._getLocaleValue("nextPageLabelText"));
 				imgspan = $("<span></span>").appendTo(next).addClass(this.css.nextPageImage);
 				imgspan.wrap(toStaticHTML("<a href=\"javascript:void(0);\" tabIndex=\"-1\"></a>"));
-				next.attr("tabIndex", "0").bind({
+				next.attr("tabIndex", "0").on({
 					keydown: function (event) {
 						if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 							self._nextPage();
@@ -2160,7 +2160,7 @@
 					.attr("data-localeid", "firstPageLabelText")
 					.append(this._getLocaleValue("firstPageLabelText"));
 			} else {
-				first.bind("mousedown", $.proxy(this._firstPage, this));
+				first.on("mousedown", $.proxy(this._firstPage, this));
 				imgspan = $("<span></span>").appendTo(first).addClass(this.css.firstPageImage);
 				$("<span></span>")
 					.appendTo(first)
@@ -2168,7 +2168,7 @@
 					.attr("data-localeid", "firstPageLabelText")
 					.append(this._getLocaleValue("firstPageLabelText"));
 				imgspan.wrap(toStaticHTML("<a href=\"javascript:void(0);\" tabIndex=\"-1\"></a>"));
-				first.attr("tabIndex", "0").bind({
+				first.attr("tabIndex", "0").on({
 					keydown: function (event) {
 						if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 							self._firstPage();
@@ -2210,7 +2210,7 @@
 					.append(this._getLocaleValue("lastPageLabelText"));
 				$("<span></span>").appendTo(last).addClass(this.css.lastPageImageDisabled);
 			} else {
-				last.bind("mousedown", $.proxy(this._lastPage, this));
+				last.on("mousedown", $.proxy(this._lastPage, this));
 				$("<span></span>")
 					.appendTo(last)
 					.addClass(this.css.lastPageLabel)
@@ -2218,7 +2218,7 @@
 					.append(this._getLocaleValue("lastPageLabelText"));
 				imgspan = $("<span></span>").appendTo(last).addClass(this.css.lastPageImage);
 				imgspan.wrap(toStaticHTML("<a href=\"javascript:void(0);\" tabIndex=\"-1\"></a>"));
-				last.attr("tabIndex", "0").bind({
+				last.attr("tabIndex", "0").on({
 					keydown: function (event) {
 						if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 							self._lastPage();

@@ -244,12 +244,12 @@
 					self._initLoadingIndicator();
 				}
 				self._loadingIndicator.show();
-				self.grid.element.bind("iggridvirtualrecordsrender.navigate", function () {
+				self.grid.element.on("iggridvirtualrecordsrender.navigate", function () {
 					if (self._loadingIndicator) {
 						self._loadingIndicator.hide();
 					}
 					funcNavigate.call(self, self.grid.element.children("tbody"), event, dir);
-					self.grid.element.unbind("iggridvirtualrecordsrender.navigate");
+					self.grid.element.off("iggridvirtualrecordsrender.navigate");
 				});
 			} else {
 				funcNavigate.call(self, this.grid.element.children("tbody"), event, dir);

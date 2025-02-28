@@ -1730,7 +1730,7 @@
 				}
 			} else {
 				/* Wait until the scroll igScroll is instanciated and update then all again */
-				scrollContainer.bind("igscrollrendered", $.proxy(this._onIgScrollCreated, this));
+				scrollContainer.on("igscrollrendered", $.proxy(this._onIgScrollCreated, this));
 			}
 
 			/* If we have igScroll on the fixedContainer link the proper elements and reinitialize */
@@ -1750,7 +1750,7 @@
 				}
 			} else {
 				/* Wait until the scroll igScroll is instanciated and update then all again */
-				fixedContainer.bind("igscrollrendered", $.proxy(this._onIgScrollCreated, this));
+				fixedContainer.on("igscrollrendered", $.proxy(this._onIgScrollCreated, this));
 			}
 		},
 		_onIgScrollCreated: function () {
@@ -1758,7 +1758,7 @@
 		},
 		_attachVirtualizationEvents: function () {
 			var grid = this.grid;
-			grid.fixedBodyContainer().bind({
+			grid.fixedBodyContainer().on({
 				mouseenter: function () {
 					grid._isMouseOverVirtualTable = true;
 				},
@@ -1913,9 +1913,9 @@
 				this._populateContainers();
 			}
 			scrollContainer = this._containers.body.unfixedContainer;
-			scrollContainer.unbind(".columnFixing");
+			scrollContainer.off(".columnFixing");
 			/* M.H. 9 May 2016 Fix for bug 218834: Scrolling is not possible with mouse wheel after unfixing a right fixed column */
-			this.element.unbind(".columnFixing");
+			this.element.off(".columnFixing");
 			/* M.H. 12 Dec 2013 Fix for bug #159796: Fixing the first column causes misalignment between rows in fixed/unfixed area(in the new theme) */
 			if (this._containers && this._containers.body) {
 				this._containers.body.unfixedTable
@@ -1927,7 +1927,7 @@
 			}
 			/* M.H. 26 Feb 2013 Fix for bug #134003: When the fixingDirection is "right" mouse wheel scroll does not work when you hover the unfixed area. */
 			if (!_aNull(this._DOMMouseScroll)) {
-				scrollContainer.unbind({
+				scrollContainer.off({
 					DOMMouseScroll: this._DOMMouseScroll
 				});
 				this._DOMMouseScroll = null;
@@ -2086,14 +2086,14 @@
 				this._attachHoverEvents();
 			}
 			if (this._isContinuousVirtualization()) {
-				ufc.bind({
+				ufc.on({
 					scroll: function () {
 						self._syncScrollTopContainers($(this), fc);
 					}
 				});
 			}
 			/* sync scrollTop of fixed and unfixed containers when tabbing throught cells/rows in fixed container(or using keyboard navigation in row/cell selection) */
-			fc.delegate("tr, td", {
+			fc.on({
 				focus: function () {
 					/* M.H. 8 Sep 2016 Fix for bug 224242: Fixed and unfixed area rows get misaligned when selecting cell in fixed area in IE11. */
 					if ($.ig.util.isIE) {
@@ -2105,7 +2105,7 @@
 						self._syncScrollTopContainers(fc, ufc);
 					}
 				}
-			});
+			}, "tr, td");
 			/* M.H. 4 Jul 2014 Fix for bug #173032: Desynchronization between rows in the fixed and unfixed area on touch devices*/
 			if (grid.element.igScroll !== undefined) {
 				if ((grid.options.virtualization || grid.options.rowVirtualization) &&
@@ -2179,11 +2179,11 @@
 				/* M.H. 12 May 2016 Fix for bug 219197: When column fixing, with direction right and cell selection is enabled(and there is at least one fixed column) trying to navigate from the first cell(from the first record of the unfixed area) as pressing key UP - grid is not scrolled */
 				this._bindEventsToContainers(fc, ufc);
 				/* M.H. 12 Apr 2016 Fix for bug 217368: Scrolling speed of the unfixed part of the grid is very slow on Google Chrome 49 on Windows 7. */
-				this.element.bind({
+				this.element.on({
 					"mousewheel.columnFixing": this._onMouseWheelHandler,
 					"DOMMouseScroll.columnFixing": this._DOMMouseScroll
 				});
-				ufc.bind({
+				ufc.on({
 					"scroll.columnFixing": function () {
 						self._syncScrollTopContainers($(this), fc);
 					}
@@ -2197,14 +2197,14 @@
 			$hiddenScroll - DIV container with overflow-y:hidden(if fixing direction is left - this is fixed container) */
 			var self = this,
 				selection = this.grid.element.data("igGridSelection");
-			$scrollable.bind({
+			$scrollable.on({
 				"scroll.columnFixing": function () {
 					self._syncScrollTopContainers($(this), $hiddenScroll);
 				}
 			});
 			/* M.H. 27 Apr 2016 Fix for bug 217439: When column fixing and cell selection is enabled(and there is at least one fixed column) trying to navigate from the first cell(from the first record) as pressing key UP - grid is not scrolled to the selected cell in IE */
 			if ($.ig.util.isIE) {
-				$scrollable.bind({
+				$scrollable.on({
 					"mousewheel.columnFixing": function (e) {
 						/* M.H. 9 Sep 2016 Fix for bug 224700: Parent element that has scroll bar and contains a grid with ColumnFixing is prevented from scrolling when wheeling unfixed area of the grid. */
 						/*e.preventDefault();*/
@@ -2213,7 +2213,7 @@
 				});
 			}
 			/* M.H. 26 Feb 2013 Fix for bug #134003: When the fixingDirection is "right" mouse wheel scroll does not work when you hover the unfixed area. */
-			$hiddenScroll.bind({
+			$hiddenScroll.on({
 				"mousewheel.columnFixing": this._onMouseWheelHandler,
 				/* M.H. 22 Feb 2013 Fix for bug #133776: The mouse wheel scroll does not work when you hover the fixed area in Firefox. */
 				"DOMMouseScroll.columnFixing": this._DOMMouseScroll,
@@ -2259,7 +2259,7 @@
 			scrollContainerHeight = scrollContainer.height();
 			fixedBodyContainer.height(scrollContainerHeight);
 			/* M.H. 10 Feb 2016 Fix for bug 143586: CellClick event doesn't fire for fixed columns. */
-			fixedBodyContainer.bind(grid._mouseClickEventHandlers);
+			fixedBodyContainer.on(grid._mouseClickEventHandlers);
 			if (grid.options.showHeader) {
 				this._renderContainerInVirtGrid(this._containers.header.unfixedContainer.closest("tr"),
 																this._containers.header.unfixedTable,
@@ -2276,7 +2276,7 @@
 																this._containers.footer.unfixedTable,
 																"footer");
 				if (grid.options.fixedFooters) {
-					this._containers.footer.fixedContainer.bind(grid._mouseClickEventHandlers);
+					this._containers.footer.fixedContainer.on(grid._mouseClickEventHandlers);
 				}
 				/*NOTE: most-consuming for rendering is TRs of <tbody />- I have moved it in _renderContainer - performance optimization!!! */
 				html = this._getRowsHtml(grid.footersTable().children("tfoot"),
@@ -2347,7 +2347,7 @@
 				$mainFixedContainer.addClass(this.css.rightFixedContainer);
 			}
 			$mainFixedContainer.attr("data-fixing-direction", fDir);
-			$mainFixedContainer.bind(this.grid._mouseClickEventHandlers);
+			$mainFixedContainer.on(this.grid._mouseClickEventHandlers);
 			/* render containers */
 			/* first we should render body container */
 			/* render body container */
@@ -2612,8 +2612,8 @@
 			var container = this._containers.body,
 				$unfixedTable = container.unfixedTable,
 				$fixedTable = container.fixedTable;
-			$fixedTable.undelegate("tbody", ".hoverColumnFixing");
-			$unfixedTable.undelegate("tbody", ".hoverColumnFixing");
+			$fixedTable.off(".hoverColumnFixing", "tbody");
+			$unfixedTable.off(".hoverColumnFixing", "tbody");
 		},
 		_attachHoverEvents: function () {
 			this._populateContainers();
@@ -2623,14 +2623,14 @@
 			this._mouseOverHandler = $.proxy(this._mouseOver, this);
 			this._mouseLeaveHandler = $.proxy(this._mouseLeave, this);
 			/*this.grid._registerAdditionalEvents(); */
-			$fixedTable.delegate("tbody", {
+			$fixedTable.on({
 				"mousemove.hoverColumnFixing": this._mouseOverHandler,
 				"mouseleave.hoverColumnFixing": this._mouseLeaveHandler
-			});
-			$unfixedTable.delegate("tbody", {
+			}, "tbody");
+			$unfixedTable.on({
 				"mousemove.hoverColumnFixing": this._mouseOverHandler,
 				"mouseleave.hoverColumnFixing": this._mouseLeaveHandler
-			});
+			}, "tbody");
 		},
 		_mouseOver: function (event) {
 			var css = "ui-state-hover", grid = this.grid,
@@ -3084,7 +3084,7 @@
 				$button.appendTo($divHeaderButtonContainer);
 				$("<span></span>")
 					.appendTo($button);
-				$button.bind({
+				$button.on({
 					mousedown: function () {
 						$(this).trigger("mouseout");
 					},
@@ -3223,43 +3223,43 @@
 		},
 		_detachEvents: function () {
 			if (this._headerRenderedHandler) {
-				this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
+				this.grid.element.off("iggridheaderrendered", this._headerRenderedHandler);
 			}
 			if (this._headerCellRenderedHandler) {
-				this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
+				this.grid.element.off("iggridheadercellrendered", this._headerCellRenderedHandler);
 			}
 			if (this._headerRenderingHandler) {
-				this.grid.element.unbind("iggridheaderrendering", this._headerRenderingHandler);
+				this.grid.element.off("iggridheaderrendering", this._headerRenderingHandler);
 			}
 			if (this._columnsMovedHandler) {
-				this.grid.element.unbind("iggrid_columnsmoved", this._columnsMovedHandler);
+				this.grid.element.off("iggrid_columnsmoved", this._columnsMovedHandler);
 			}
 			/* M.H. 7 Mar 2014 Fix for bug #147490: The "Search Result" span is relocated when column is fixed and you filter the grid in Chrome. */
 			if (this._gridHeightChangingHandler) {
-				this.grid.element.unbind("iggrid_heightchanging", this._gridHeightChangingHandler);
+				this.grid.element.off("iggrid_heightchanging", this._gridHeightChangingHandler);
 			}
 			if (this._dataRenderingHandler) {
-				this.grid.element.unbind("iggriddatarendering", this._dataRenderingHandler);
+				this.grid.element.off("iggriddatarendering", this._dataRenderingHandler);
 			}
 			if (this._dataRenderedHandler) {
-				this.grid.element.unbind("iggriddatarendered", this._dataRenderedHandler);
+				this.grid.element.off("iggriddatarendered", this._dataRenderedHandler);
 			}
 			if (this._virtualrecordsrenderHandler) {
-				this.grid.element.unbind("iggridvirtualrecordsrender", this._virtualrecordsrenderHandler);
+				this.grid.element.off("iggridvirtualrecordsrender", this._virtualrecordsrenderHandler);
 			}
 			if (this._gridContainerHeightHandler) {
-				this.grid.element.unbind("iggrid_heightchanged", this._gridContainerHeightHandler);
+				this.grid.element.off("iggrid_heightchanged", this._gridContainerHeightHandler);
 			}
 			if (this._gridContainersRenderedHandler) {
-				this.grid.element.unbind("iggrid_gridcontainersrendered", this._gridContainersRenderedHandler);
+				this.grid.element.off("iggrid_gridcontainersrendered", this._gridContainersRenderedHandler);
 			}
 
 			if (this._gridColCollectionModified) {
-			    this.grid.element.unbind("iggridcolumnscollectionmodified", this.gridColCollectionModified);
+			    this.grid.element.off("iggridcolumnscollectionmodified", this.gridColCollectionModified);
 			}
 		/* M.H. 6 Jun 2016 Fix for bug 220191: When rowselectors are enabled and grid width is greater than sum of column widths and autofitLastColumn is true horizontal scrollbar is shown */
 			if (this._lastColumnWidthAutoAdjustedHandler) {
-				this.grid.element.unbind("iggrid_lastcolumnwidthautoadjusted",
+				this.grid.element.off("iggrid_lastcolumnwidthautoadjusted",
 						this._lastColumnWidthAutoAdjustedHandler);
 			}
 		},
@@ -4248,27 +4248,27 @@
 				/* M.H. 28 May 2014 Fix for bug #172200: Memory leak when using the features of the grid */
 				this._detachEvents();
 				this._headerCellRenderedHandler = $.proxy(this._headerCellRendered, this);
-				this.grid.element.bind("iggridheadercellrendered", this._headerCellRenderedHandler);
+				this.grid.element.on("iggridheadercellrendered", this._headerCellRenderedHandler);
 				this._headerRenderedHandler = $.proxy(this._headerRendered, this);
-				this.grid.element.bind("iggridheaderrendered", this._headerRenderedHandler);
+				this.grid.element.on("iggridheaderrendered", this._headerRenderedHandler);
 				this._headerRenderingHandler = $.proxy(this._headerRendering, this);
-				this.grid.element.bind("iggridheaderrendering", this._headerRenderingHandler);
+				this.grid.element.on("iggridheaderrendering", this._headerRenderingHandler);
 				this._columnsMovedHandler = $.proxy(this._columnsMoved, this);
-				this.grid.element.bind("iggrid_columnsmoved", this._columnsMovedHandler);
+				this.grid.element.on("iggrid_columnsmoved", this._columnsMovedHandler);
 				if (this._isVirtualGrid() && this.options.syncRowHeights) {
 					this._virtualrecordsrenderHandler = $.proxy(this._virtualrecordsrender, this);
-					this.grid.element.bind("iggridvirtualrecordsrender", this._virtualrecordsrenderHandler);
+					this.grid.element.on("iggridvirtualrecordsrender", this._virtualrecordsrenderHandler);
 				}
 				/* we should re-render main fixed container when grid changes its height */
 				/*if (this.grid.options.height !== null) { */
 				this._gridContainerHeightHandler = $.proxy(this._heightChanged, this);
-				this.grid.element.bind("iggrid_heightchanged", this._gridContainerHeightHandler);
+				this.grid.element.on("iggrid_heightchanged", this._gridContainerHeightHandler);
 				/* M.H. 7 Mar 2014 Fix for bug #147490: The "Search Result" span is relocated when column is fixed and you filter the grid in Chrome. */
 				this._gridHeightChangingHandler = $.proxy(this._gridHeightChanging, this);
-				this.grid.element.bind("iggrid_heightchanging", this._gridHeightChangingHandler);
+				this.grid.element.on("iggrid_heightchanging", this._gridHeightChangingHandler);
 				/* used to apply initial column fixing */
 				this._gridContainersRenderedHandler = $.proxy(this._gridContainersRendered, this);
-				this.grid.element.bind("iggrid_gridcontainersrendered", this._gridContainersRenderedHandler);
+				this.grid.element.on("iggrid_gridcontainersrendered", this._gridContainersRenderedHandler);
 				if (this.grid._columns === undefined || this.grid._columns === null) {
 					this.grid._columns = this.grid.options.columns.clone();
 				}
@@ -4281,16 +4281,16 @@
 				if (this.grid.options.height === null &&
 					$.ig.util.isIE && $.ig.util.browserVersion >= 9) {
 					this._dataRenderingHandler = $.proxy(this._dataRendering, this);
-					this.grid.element.bind("iggriddatarendering", this._dataRenderingHandler);
+					this.grid.element.on("iggriddatarendering", this._dataRenderingHandler);
 				}
 				this._dataRenderedHandler = $.proxy(this._dataRendered, this);
-				this.grid.element.bind("iggriddatarendered", this._dataRenderedHandler);
+				this.grid.element.on("iggriddatarendered", this._dataRenderedHandler);
 				this._lastColumnWidthAutoAdjustedHandler = $.proxy(this._lastColumnWidthAutoAdjusted, this);
-				this.grid.element.bind("iggrid_lastcolumnwidthautoadjusted",
+				this.grid.element.on("iggrid_lastcolumnwidthautoadjusted",
 					this._lastColumnWidthAutoAdjustedHandler);
 
 				this._gridColCollectionModified = $.proxy(this._colCollectionModified, this);
-				this.grid.element.bind("iggridcolumnscollectionmodified", this._gridColCollectionModified);
+				this.grid.element.on("iggridcolumnscollectionmodified", this._gridColCollectionModified);
 
 				/* override functions */
 				if (!this._isFunctionsOverriden) {

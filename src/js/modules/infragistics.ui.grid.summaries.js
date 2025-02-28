@@ -1870,26 +1870,26 @@
 		},
 		_detachEvents: function () {
 			/* M.H. 28 May 2014 Fix for bug #172200: Memory leak when using the features of the grid */
-			this.grid.footersTable().find("tr:first td").unbind(".summaries");
+			this.grid.footersTable().find("tr:first td").off(".summaries");
 			/* M.H. 26 Jan 2012 - fix for bug #91738 */
 			if (this._headerRenderedHandler) {
-				this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
+				this.grid.element.off("iggridheaderrendered", this._headerRenderedHandler);
 			}
 			if (this._footerRenderedHandler) {
-				this.grid.element.unbind("iggridfooterrendered", this._footerRenderedHandler);
+				this.grid.element.off("iggridfooterrendered", this._footerRenderedHandler);
 			}
 			if (this._headerCellRenderedHandler) {
-				this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
+				this.grid.element.off("iggridheadercellrendered", this._headerCellRenderedHandler);
 			}
 			if (this._headerFooterInitHandler) {
-				this.grid.element.unbind("iggridheaderextracellsmodified", this._headerFooterInitHandler);
+				this.grid.element.off("iggridheaderextracellsmodified", this._headerFooterInitHandler);
 			}
 			if (this._columnsCollectionModifiedHandler) {
-				this.grid.element.unbind("iggridcolumnscollectionmodified",
+				this.grid.element.off("iggridcolumnscollectionmodified",
 					this._columnsCollectionModifiedHandler);
 			}
 			if (this._virtualHorizontalScrollHandler) {
-				this.grid.element.unbind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
+				this.grid.element.off("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
 			}
 		},
 		_headerCellRendered: function (event, ui) {
@@ -2662,7 +2662,7 @@
 				$button.wrap("<a id="" +
 					this._id("summaries", "footer_row_button_dd", methodName, columnKey) + "" href="#" title="" + "" ></a>");
 				$button.data("columnKey", columnKey);
-				$button.parent().bind({
+				$button.parent().on({
 					mousedown: $.proxy(self._onMouseDownFooterIcon, self),
 					click: $.proxy(self._onClickFooterIcon, self),
 					mouseover: $.proxy(self._onMouseOverFooterIcon, self),
@@ -2678,7 +2678,7 @@
 			if (this._documentClickHandler === null || this._documentClickHandler === undefined) {
 				documentClickHandler = $.proxy(self._documentClick, self);
 				self._documentClickHandler = documentClickHandler;
-				$(document).bind("mousedown", documentClickHandler);
+				$(document).on("mousedown", documentClickHandler);
 			}
 			*/
 		},
@@ -2696,11 +2696,11 @@
 			$td = $button.closest("td");
 			$td.data("columnKey", columnKey);
 			/* M.H. 11 Mar 2016 Fix for bug 215730: There is a memory leak when calling igGridSummaries.calculateSummaries continuously */
-			$td.unbind(".summaries");
-			$td.bind({
+			$td.off(".summaries");
+			$td.on({
 				"mousedown.summaries": function (e) { self.toggleDropDown(columnKey, e); e.stopPropagation(); }
 			});
-			$button.parent().bind({
+			$button.parent().on({
 				mousedown: $.proxy(self._onMouseDownFooterIcon, self),
 				click: $.proxy(self._onClickFooterIcon, self),
 				mouseover: $.proxy(self._onMouseOverFooterIcon, self),
@@ -2909,7 +2909,7 @@
 							self.grid.dataSource.dataBind();
 						}
 						/*self._activeDialog = null; */
-						/*$(document).unbind("mousedown", documentClickHandler); */
+						/*$(document).off("mousedown", documentClickHandler); */
 						/* M.H. 31 Oct. 2011 Fix for bug 94362 */
 						if (self._activeDialog !== null &&
 								self._activeDialog !== undefined &&
@@ -3046,7 +3046,7 @@
 				function () {$(this).parent().addClass(css.headerButtonIconHover); },
 				function () {$(this).parent().removeClass(css.headerButtonIconHover); }
 			);
-			$button.bind({
+			$button.on({
 				click: function (event) {
 					event.preventDefault();
 					event.stopPropagation();
@@ -3245,7 +3245,7 @@
 			onMouseout = function (event) {
 				$(event.currentTarget).removeClass(css.checkboxHovered);
 			};
-			$dialog.bind({
+			$dialog.on({
 				blur: function () {
 					/* M.H. 14 Oct. 2011 Fix for bug 88116 */
 					$dialog.data("focussed", false);
@@ -3314,7 +3314,7 @@
 					.addClass(css.dropDownListItem)
 					.appendTo($ul)
 					.attr("tabindex", this.grid.options.tabIndex);
-				$li.bind({
+				$li.on({
 					focus: onFocusLi,
 					blur: onBlurLi,
 					keydown: onKeydownLi,
@@ -3331,7 +3331,7 @@
 					.attr("data-chk", isChecked)
 					.attr("data-role", "checkbox");
 				$checkbox.data("methodName", allowedMethods[ i ].type);
-				$checkbox.bind({
+				$checkbox.on({
 					/*change: onChange, */
 					"click": onClick,
 					"mouseover": onMouseover,
@@ -4394,7 +4394,7 @@
 			this.grid = gridInstance;
 			/*
 			if (this._headerRenderedHandler !== null) {
-				this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
+				this.grid.element.off("iggridheaderrendered", this._headerRenderedHandler);
 			}
 			*/
 			if (this.options.type === null) {
@@ -4410,15 +4410,15 @@
 			/* M.H. 12 Oct. 2011 Fix for bug #91580 */
 			this._columnsCollectionModifiedHandler = $.proxy(this._columnsCollectionModified, this);
 			/* M.H. 15 Mar 2013 Fix for bug #136429: Updating Values does not fire updating of summary */
-			this.grid.element.bind("iggridheaderrendered", this._headerRenderedHandler);
-			this.grid.element.bind("iggridfooterrendered", this._footerRenderedHandler);
-			this.grid.element.bind("iggridheadercellrendered", this._headerCellRenderedHandler);
-			this.grid.element.bind("iggridheaderextracellsmodified", this._headerFooterInitHandler);
+			this.grid.element.on("iggridheaderrendered", this._headerRenderedHandler);
+			this.grid.element.on("iggridfooterrendered", this._footerRenderedHandler);
+			this.grid.element.on("iggridheadercellrendered", this._headerCellRenderedHandler);
+			this.grid.element.on("iggridheaderextracellsmodified", this._headerFooterInitHandler);
 			/* M.H. 12 Oct. 2011 Fix for bug #91580 */
-			this.grid.element.bind("iggridcolumnscollectionmodified",
+			this.grid.element.on("iggridcolumnscollectionmodified",
 				this._columnsCollectionModifiedHandler);
 			this._virtualHorizontalScrollHandler = $.proxy(this._virtualHorizontalScroll, this);
-			this.grid.element.bind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
+			this.grid.element.on("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
 			this._initColumnSettings();
 			this._setDataSourceColumnSettingsOptions();
 

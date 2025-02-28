@@ -4870,8 +4870,8 @@
 			scr = v ? this.grid._vdisplaycontainer() : this.grid.scrollContainer();
 			if (scr && scr.length) {
 				scr
-					.unbind("scroll", this._handlers.scroll)
-					.bind("scroll", this._handlers.scroll);
+					.off("scroll", this._handlers.scroll)
+					.on("scroll", this._handlers.scroll);
 			}
 		},
 		_getLatestValues: function (id, columnKey) {
@@ -6096,9 +6096,9 @@
 			}, ubodySelector + ">tr," + fbodySelector + ">tr");
 			if (deleteParent[ 0 ] === this.grid.container()[ 0 ]) {
 				if (pe) {
-					this.grid.container().bind("pointerleave.deletebutton", this._handlers.pointerLeave);
+					this.grid.container().on("pointerleave.deletebutton", this._handlers.pointerLeave);
 				} else {
-					this.grid.container().bind("mouseleave.deletebutton", this._handlers.mouseLeave);
+					this.grid.container().on("mouseleave.deletebutton", this._handlers.mouseLeave);
 				}
 			} else {
 				if (pe) {
@@ -6115,7 +6115,7 @@
 		_removeDeleteButton: function () {
 			$("#" + this.grid.id() + "_updating_deletehover").remove();
 			this.grid.container().off(".deletebutton");
-			this.grid.container().unbind(".deletebutton");
+			this.grid.container().off(".deletebutton");
 		},
 		_renderAddNewRow: function (thead) {
 			var addRowLabel = this._getLocaleValue("addRowLabel"),

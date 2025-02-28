@@ -1797,7 +1797,7 @@
 				this._ds.setMeasureListIndex(0);
 			}
 			this.timestamp = new Date().getTime();
-			$(dataSource).bind("initialized.pivotgrid" + this.timestamp, function (evt, evtArgs) {
+			$(dataSource).on("initialized.pivotgrid" + this.timestamp, function (evt, evtArgs) {
 				var args = $.extend({
 					owner: $this,
 					dataSource: $this._ds
@@ -1806,7 +1806,7 @@
 				$this._triggerDataSourceInitialized(evt, args);
 				$this._onGridUpdated();
 			});
-			$(dataSource).bind("updated.pivotgrid" + this.timestamp, function (evt, evtArgs) {
+			$(dataSource).on("updated.pivotgrid" + this.timestamp, function (evt, evtArgs) {
 				var args = $.extend({
 					owner: $this,
 					dataSource: $this._ds
@@ -1852,7 +1852,7 @@
 			var grid = this.grid();
 
 			if (this._ds) {
-				$(this._ds).unbind("updated.pivotgrid");
+				$(this._ds).off("updated.pivotgrid");
 
 				this._ds.unbindCollectionChanged({
 					filters: this._onFiltersChanged,
@@ -2744,24 +2744,24 @@
 			/*  Set the extra COL elements to the grid's table, based on the value of rowsMatrix.length*/
 			this._renderExtraColInColgroup(colgroup);
 			/*  Moved this event binding to the _onDataRendered function - bug 138842.*/
-			/* table.find("span[data-expand]").bind("click", function (evt) {*/
+			/* table.find("span[data-expand]").on("click", function (evt) {*/
 			/*	$this._onToggleTupleMember(evt);*/
 			/*	return false;*/
 			/* });*/
 			if (this.options.allowSorting) {
 				sortableHeaders = table.find(".ui-igpivotgrid-header[data-sort]");
 				sortableHeaders.children(".ui-iggrid-headertext,.ui-iggrid-sortindicator")
-					.bind("click", function (evt) {
+					.on("click", function (evt) {
 					$this._onSort(evt);
 				});
-				sortableHeaders.filter("[data-axis='empty_axis']").bind("click", function (evt) {
+				sortableHeaders.filter("[data-axis='empty_axis']").on("click", function (evt) {
 					$this._onSort(evt);
 				});
 			}
 			if (this.options.allowHeaderColumnsSorting) {
 				table.find(".ui-igpivotgrid-header[data-sortheader]")
 					.children(".ui-iggrid-headertext,.ui-iggrid-sortindicator")
-					.bind("click", function (evt) {
+					.on("click", function (evt) {
 					$this._onSortHeader(evt);
 				});
 			}
@@ -2790,7 +2790,7 @@
 			}
 			this._measureHeaders(headers);
 			/*  Attach to events in the headers table*/
-			table.find("thead span.ui-iggrid-headerbutton.ui-icon").bind("click", function (evt) {
+			table.find("thead span.ui-iggrid-headerbutton.ui-icon").on("click", function (evt) {
 				$this._onToggleTupleMember(evt);
 				return false;
 			});
@@ -3184,18 +3184,18 @@
 				/*  setInterval is used to call the scrollToLeft function and perform smooth scrolling.*/
 				mouseover = this._getEvent("mouseover");
 				mouseout = this._getEvent("mouseout");
-				scrollLeft.bind(mouseover, function () {
+				scrollLeft.on(mouseover, function () {
 					timer = setInterval(function () {
 						left -= $this._const.hoverScrollOffset;
 						scrollToLeft();
 					}, $this._const.hoverScrollInterval);
-				}).bind(mouseout, function () { clearInterval(timer); });
-				scrollRight.bind(mouseover, function () {
+				}).on(mouseout, function () { clearInterval(timer); });
+				scrollRight.on(mouseover, function () {
 					timer = setInterval(function () {
 						left += $this._const.hoverScrollOffset;
 						scrollToLeft();
 					}, $this._const.hoverScrollInterval);
-				}).bind(mouseout, function () { clearInterval(timer); });
+				}).on(mouseout, function () { clearInterval(timer); });
 			} else {
 				/*  Remove the cached scroll offset for this drop area.*/
 				delete this._headerScrollOffsets[ id ];
@@ -3401,11 +3401,11 @@
 			}
 			table.addClass(this.css.pivotGrid);
 			/*  Attach to events in the data table.*/
-			table.find("tbody th > span[data-expand]").bind("click", function (evt) {
+			table.find("tbody th > span[data-expand]").on("click", function (evt) {
 				$this._onToggleTupleMember(evt);
 				return false;
 			});
-			table.find("tbody th > span[data-item-expand]").bind("click", function (evt) {
+			table.find("tbody th > span[data-item-expand]").on("click", function (evt) {
 				$this._onToggleTupleMember(evt);
 				return false;
 			});
@@ -3433,7 +3433,7 @@
 					sortableItems = ".ui-iggrid-headertext,.ui-iggrid-sortindicator";
 				}
 
-				table.find(headerCell).children(sortableItems).bind("click", function (evt) {
+				table.find(headerCell).children(sortableItems).on("click", function (evt) {
 					$this._onSortHeader(evt);
 				});
 			}
@@ -4047,8 +4047,8 @@
 			}
 			$("#" + this.element.attr("id") + "_container_block").remove();
 			this.element.removeClass(this.css.pivotGrid);
-			$(this._ds).unbind("initialized.pivotgrid" + this.timestamp);
-			$(this._ds).unbind("updated.pivotgrid" + this.timestamp);
+			$(this._ds).off("initialized.pivotgrid" + this.timestamp);
+			$(this._ds).off("updated.pivotgrid" + this.timestamp);
 			this._superApply(arguments);
 		},
 		_triggerPivotGridHeadersRendered: function (evt, ui) {

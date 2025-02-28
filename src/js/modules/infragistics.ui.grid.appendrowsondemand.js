@@ -301,9 +301,9 @@
 			this._columnSortingHandler = $.proxy(this._columnSorting, this);
 			this._syncCurrentChunkIndexHandler = $.proxy(this._syncCurrentChunkIndex, this);
 			/* M.P.: 21 Oct 2014. Fix for bug: 183285 - Filter condition isn’t respected when type set to local.*/
-			this.grid.element.bind("iggridsortinginternalcolumnsorting", this._columnSortingHandler);
+			this.grid.element.on("iggridsortinginternalcolumnsorting", this._columnSortingHandler);
 			/* M.P.: 07 Nov 2014. Fix for bug: 184694 - Changing the filter cause the AppendRowsOnDemand to stop functioning.*/
-			this.grid.element.bind("iggriduisoftdirty iggriduidirty", this._syncCurrentChunkIndexHandler);
+			this.grid.element.on("iggriduisoftdirty iggriduidirty", this._syncCurrentChunkIndexHandler);
 		},
 		_dataRendered: function () {
 			var buttonId, container;
@@ -317,9 +317,9 @@
 			this._originalDataSourceCallback = this.grid.dataSource.settings.callback;
 			this._initLoadingIndicator();
 			if (this.options.loadTrigger === "auto") {
-				this.grid.scrollContainer().unbind("scroll", this._verticalScrollHandler);
-				this.grid.scrollContainer().bind("scroll", this._verticalScrollHandler);
-				this.grid.scrollContainer().bind("igscrollscrolling", this._verticalScrollHandler);
+				this.grid.scrollContainer().off("scroll", this._verticalScrollHandler);
+				this.grid.scrollContainer().on("scroll", this._verticalScrollHandler);
+				this.grid.scrollContainer().on("igscrollscrolling", this._verticalScrollHandler);
 				if (this._initialProbeForChunkIndex || (this.options.type === "local")) {
 					this._probeForNextChunk();
 				}
@@ -476,12 +476,12 @@
 			if (button) {
 				button.remove();
 			}
-			this.grid.element.unbind("iggridsortinginternalcolumnsorting", this._columnSortingHandler);
-			this.grid.element.unbind("iggriduisoftdirty iggriduidirty", this._syncCurrentChunkIndexHandler);
-			this.grid.scrollContainer().unbind("scroll", this._verticalScrollHandler);
-			this.grid.scrollContainer().unbind("igscrollscrolling", this._verticalScrollHandler);
+			this.grid.element.off("iggridsortinginternalcolumnsorting", this._columnSortingHandler);
+			this.grid.element.off("iggriduisoftdirty iggriduidirty", this._syncCurrentChunkIndexHandler);
+			this.grid.scrollContainer().off("scroll", this._verticalScrollHandler);
+			this.grid.scrollContainer().off("igscrollscrolling", this._verticalScrollHandler);
 			if (this._onIgScrollRenderedHandler) {
-				this.grid.scrollContainer().unbind("igscrollrendered", this._onIgScrollRenderedHandler);
+				this.grid.scrollContainer().off("igscrollrendered", this._onIgScrollRenderedHandler);
 			}
 			this._superApply(arguments);
 			return this;

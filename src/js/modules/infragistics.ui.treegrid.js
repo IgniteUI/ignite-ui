@@ -554,8 +554,8 @@
 			delete this._functionsOverriden;
 		},
 		_overrideFunctions: function () {
-			/* in grid features for binding to events it is used iggrid as widgetEventName - e.g. this.elememnt.bind('iggridheaderrendered')
-			now for binding to client events it should be used igTreeGrid - e.g. this.element.bind('igtreegridheaderrendered').
+			/* in grid features for binding to events it is used iggrid as widgetEventName - e.g. this.elememnt.on('iggridheaderrendered')
+			now for binding to client events it should be used igTreeGrid - e.g. this.element.on('igtreegridheaderrendered').
 			to not re-write each igGridFeaure we will re-write this.element.bind and this.element.unbind */
 			this._overrideFunction("bind");
 			this._overrideFunction("unbind");
@@ -1864,14 +1864,14 @@
 		},
 		_detachEvents: function () {
 			if (this._columnsGeneratedHandler) {
-				this.element.unbind("igtreegrid_columnsgenerated", this._columnsGeneratedHandler);
+				this.element.off("igtreegrid_columnsgenerated", this._columnsGeneratedHandler);
 			}
 			if (this._containersRenderedHandler) {
-				this.element.unbind("iggrid_gridcontainersrendered", this._containersRenderedHandler);
+				this.element.off("iggrid_gridcontainersrendered", this._containersRenderedHandler);
 			}
 			/* M.H. 8 Apr 2016 Fix for bug 217501: If the height of the rows of the next chunk is bigger than the previous, you scroll the grid with virtualScrollTo method and collapse a row scrolling the grid throws an error. */
 			if (this._avgRowHeightChangedHandler) {
-				this.element.unbind("iggridavgrowheightchanged", this._avgRowHeightChangedHandler);
+				this.element.off("iggridavgrowheightchanged", this._avgRowHeightChangedHandler);
 			}
 			$.ui.igGrid.prototype._detachEvents.apply(this, arguments);
 		},
@@ -1879,14 +1879,14 @@
 			/* column fixing events */
 			/* M.H. 24 Jan 2015 Fix for bug #187687: When columns are auto generated extra columns are rendered in treegrid */
 			this._columnsGeneratedHandler = $.proxy(this._columnsGenerated, this);
-			this.element.bind("igtreegrid_columnsgenerated", this._columnsGeneratedHandler);
+			this.element.on("igtreegrid_columnsgenerated", this._columnsGeneratedHandler);
 
 			this._containersRenderedHandler = $.proxy(this._containersRendered, this);
-			this.element.bind("iggrid_gridcontainersrendered", this._containersRenderedHandler);
+			this.element.on("iggrid_gridcontainersrendered", this._containersRenderedHandler);
 			/* M.H. 8 Apr 2016 Fix for bug 217501: If the height of the rows of the next chunk is bigger than the previous, you scroll the grid with virtualScrollTo method and collapse a row scrolling the grid throws an error. */
 			if (this.options.virtualization || this.options.rowVirtualization) {
 				this._avgRowHeightChangedHandler = $.proxy(this._avgRowHeightChanged, this);
-				this.element.bind("iggridavgrowheightchanged", this._avgRowHeightChangedHandler);
+				this.element.on("iggridavgrowheightchanged", this._avgRowHeightChangedHandler);
 			}
 		},
 		_initFeature: function (featureObject) {

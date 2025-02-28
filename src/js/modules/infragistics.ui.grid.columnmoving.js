@@ -1613,7 +1613,7 @@
 			this._thsRendered(args.table);
 		},
 		_gridFullyRendered: function () {
-			this.grid.scrollContainer().bind("scroll", this._containerScrolledHandler);
+			this.grid.scrollContainer().on("scroll", this._containerScrolledHandler);
 			this._updateLayout();
 		},
 		_containerScrolled: function (event, args, fromParent) {
@@ -2016,7 +2016,7 @@
 					"title": this._getLocaleValue("movingToolTipMove"),
 					"id": this.grid.id() + "_moving_headerButton_" + col
 				})
-				.bind({
+				.on({
 					keydown: this._dropDownKeyHandler,
 					blur: function (e) {
 						self._toggleDropDown($(e.target),
@@ -2207,7 +2207,7 @@
 				$("<li></li>")
 					.addClass(self.css.columnMovingDropDownItem)
 					.attr("data-key", key)
-					.bind({
+					.on({
 						mouseover: self._dropDownButtonMouseOverHandler,
 						mouseout: self._dropDownButtonMouseOutHandler
 					})
@@ -2277,7 +2277,7 @@
 				dropDown.css("left", left);
 				$.each(this._ddButtons, function (key, value) {
 					dropDown.find("li[data-key='" + key + "']")
-						.bind("mousedown.temp", function (event) {
+						.on("mousedown.temp", function (event) {
 							self._toggleDropDown(element, dropDown, true);
 							id = th.attr("id");
 							if (id) {
@@ -2293,7 +2293,7 @@
 				this._currentlyToggled = th.attr("id") || th.attr("data-mch-id");
 			} else {
 				$.each(this._ddButtons, function (key) {
-					dropDown.find("li[data-key='" + key + "']").unbind("mousedown.temp");
+					dropDown.find("li[data-key='" + key + "']").off("mousedown.temp");
 				});
 			}
 			dropDown.data("isAnimating", true);
@@ -2363,7 +2363,7 @@
 				this.css.featureChooserSubmenuItem + "\" id=\"" + id +
 				"\" title=\"" + text + "\">" + text + "</li>";
 			$li = $(html).appendTo($ul);
-			$li.bind({
+			$li.on({
 				keydown: function (event) {
 					var keyCode = event.keyCode;
 					switch (keyCode) {
@@ -2746,9 +2746,9 @@
 			// on the column prior to ColumnMoving
 			if (col.data("draggable") || this._groupBy) {
 				if (this._isColumnGroupable(col)) {
-					col.bind("drag", this._moveHandler);
-					col.bind("dragstop", this._dropHandler);
-					col.bind("dragstart", this._dragHandler);
+					col.on("drag", this._moveHandler);
+					col.on("dragstop", this._dropHandler);
+					col.on("dragstart", this._dragHandler);
 					return;
 				}
 				col.attr("groupby-disabled", "true");
@@ -2783,8 +2783,8 @@
 				start: this._dragHandler
 			});
 			/* finally add style */
-			col.unbind("mouseover.moving").bind("mouseover.moving", this._headerMouseOverHandler);
-			col.unbind("mouseout.moving").bind("mouseout.moving", this._headerMouseOutHandler);
+			col.off("mouseover.moving").on("mouseover.moving", this._headerMouseOverHandler);
+			col.off("mouseout.moving").on("mouseout.moving", this._headerMouseOutHandler);
 		},
 		_updateLayout: function () {
 			var cols, self = this;
@@ -2956,11 +2956,11 @@
 		},
 		_bindUpDownDialogButtons: function (list) {
 			list.find("span[class='" + this.css.movingDialogListItemArrowDown + "']")
-				.unbind("mousedown", this._dialogDownHandler)
-				.bind("mousedown", this._dialogDownHandler);
+				.off("mousedown", this._dialogDownHandler)
+				.on("mousedown", this._dialogDownHandler);
 			list.find("span[class='" + this.css.movingDialogListItemArrowUp + "']")
-				.unbind("mousedown", this._dialogUpHandler)
-				.bind("mousedown", this._dialogUpHandler);
+				.off("mousedown", this._dialogUpHandler)
+				.on("mousedown", this._dialogUpHandler);
 		},
 		_checkScroll: function (scrollLeft, dragX, left) {
 			var sbw = this._verticalScrollBarWidth();
@@ -3097,43 +3097,43 @@
 			for (i = 0; i < ths.length; ++i) {
 				th = $(ths[ i ]);
 				if (removeContainer) {
-					th.find(">div").find("span").unbind("mousedown", this._dropDownButtonHandler);
+					th.find(">div").find("span").off("mousedown", this._dropDownButtonHandler);
 					th.find(">div").remove();
 				}
-				th.unbind("mouseover.moving", this._headerMouseOverHandler);
-				th.unbind("mouseout.moving", this._headerMouseOutHandler);
+				th.off("mouseover.moving", this._headerMouseOverHandler);
+				th.off("mouseout.moving", this._headerMouseOutHandler);
 				if (!this._grpByEnabled) {
 					if (th.data && th.data("draggable")) {
 						th.draggable("destroy");
 					}
 				} else {
-					th.unbind("draggabledrag", this._moveHandler);
-					th.unbind("draggablestop", this._dropHandler);
-					th.unbind("draggablestart", this._dragHandler);
+					th.off("draggabledrag", this._moveHandler);
+					th.off("draggablestop", this._dropHandler);
+					th.off("draggablestart", this._dragHandler);
 				}
 			}
 		},
 		_unregisterEvents: function () {
-			this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
-			this.grid.element.unbind("iggridheaderrendering", this._headerRenderingHandler);
-			this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
-			this.grid.element.unbind("iggridrendered", this._gridFullyRenderedHandler);
-			this.grid.element.unbind("iggridresizingcolumnresized", this._columnStateChanged);
-			this.grid.element.unbind("iggridcolumnscollectionmodified", this._columnStateChanged);
-			this.grid.element.unbind("iggridpagingpagingdropdownrendered", this._columnStateChanged);
-			this.grid.element.unbind("iggrid_columnsmoved", this._columnStateChanged);
-			this.grid.headersTable().find("th").unbind("moving");
+			this.grid.element.off("iggridheadercellrendered", this._headerCellRenderedHandler);
+			this.grid.element.off("iggridheaderrendering", this._headerRenderingHandler);
+			this.grid.element.off("iggridheaderrendered", this._headerRenderedHandler);
+			this.grid.element.off("iggridrendered", this._gridFullyRenderedHandler);
+			this.grid.element.off("iggridresizingcolumnresized", this._columnStateChanged);
+			this.grid.element.off("iggridcolumnscollectionmodified", this._columnStateChanged);
+			this.grid.element.off("iggridpagingpagingdropdownrendered", this._columnStateChanged);
+			this.grid.element.off("iggrid_columnsmoved", this._columnStateChanged);
+			this.grid.headersTable().find("th").off("moving");
 		},
 		_registerEvents: function () {
-			this.grid.element.bind("iggridheadercellrendered", this._headerCellRenderedHandler);
-			this.grid.element.bind("iggridheaderrendering", this._headerRenderingHandler);
-			this.grid.element.bind("iggridheaderrendered", this._headerRenderedHandler);
-			this.grid.element.bind("iggridrendered", this._gridFullyRenderedHandler);
+			this.grid.element.on("iggridheadercellrendered", this._headerCellRenderedHandler);
+			this.grid.element.on("iggridheaderrendering", this._headerRenderingHandler);
+			this.grid.element.on("iggridheaderrendered", this._headerRenderedHandler);
+			this.grid.element.on("iggridrendered", this._gridFullyRenderedHandler);
 			/* column state change events */
-			this.grid.element.bind("iggridresizingcolumnresized", this._columnStateChanged);
-			this.grid.element.bind("iggridcolumnscollectionmodified", this._columnStateChanged);
-			this.grid.element.bind("iggridpagingpagingdropdownrendered", this._columnStateChanged);
-			this.grid.element.bind("iggrid_columnsmoved", this._columnStateChanged);
+			this.grid.element.on("iggridresizingcolumnresized", this._columnStateChanged);
+			this.grid.element.on("iggridcolumnscollectionmodified", this._columnStateChanged);
+			this.grid.element.on("iggridpagingpagingdropdownrendered", this._columnStateChanged);
+			this.grid.element.on("iggrid_columnsmoved", this._columnStateChanged);
 		},
 		_createHandlers: function () {
 			this._headerCellRenderedHandler = $.proxy(this._headerCellRendered, this);

@@ -1194,7 +1194,7 @@
 			*/
 			var fc, self = this,
 				modalDialog = this._getModalDialog();
-			this.grid.element.unbind(".hiding");
+			this.grid.element.off(".hiding");
 			this.grid.headersTable()
 				.find("> thead > tr > th")
 				.not("[data-skip=true]")
@@ -1674,7 +1674,7 @@
 						"data-localeattr": "title",
 						"title": this._getLocaleValue("hideColumnIconTooltip")
 					})
-					.bind("keydown.hiding", function (event) {
+					.on("keydown.hiding", function (event) {
 						if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 							if (isMultiColumnHeader) {
 								self._hideMultiColumnFromUI(th.attr("data-mch-id"));
@@ -1689,7 +1689,7 @@
 				.addClass(this.css.hidingHeaderIndicator)
 				.appendTo($a)
 				/* .wrap($a) */
-				.bind("click.hiding",
+				.on("click.hiding",
 					function (event) {
 						/*L.A. 19 March 2012. Fixed bug 105173 Showing a hidden column makes the header"s hover state stay forever */
 						$(this).parent().mouseout();
@@ -1966,7 +1966,7 @@
 						$a = $li.find("a:first");
 						if (o.columnChooserHideOnClick === true) {
 							$li
-								.bind("click.hiding", function (event) {
+								.on("click.hiding", function (event) {
 									var isHidden;
 
 									if ($a.attr("ishidden") === "1") {
@@ -1985,7 +1985,7 @@
 								});
 						} else {
 							$li
-								.bind("click.hiding", function (event) {
+								.on("click.hiding", function (event) {
 									var isHidden, key, c;
 									event.preventDefault();
 									event.stopPropagation();
@@ -2188,7 +2188,7 @@
 				$buttonOK = this.grid._rootContainer()
 					.find("#" + this.grid.id() + "_hiding_modalDialog_footer_buttonok");
 				$buttonOK
-					.bind("igbuttonclick", function (e) {
+					.on("igbuttonclick", function (e) {
 					self._columnChooserButtonOKClick(e); e.preventDefault();
 				});
 			} else {
@@ -2202,7 +2202,7 @@
 							.attr("href", "#")
 							.attr("role", "button")
 							.addClass("ui-dialog-titlebar-close ui-corner-all")
-							.bind("click.hiding", function (event) {
+							.on("click.hiding", function (event) {
 								modalDialog[ self.options.dialogWidget ]("closeModalDialog", true);
 								event.preventDefault();
 								event.stopPropagation();
@@ -2434,7 +2434,7 @@
 				$hInd = button.closest("[data-hiddencolindicator]"),
 				dropDown = this._renderDropDown(button, columnKeys);
 			/* detect when to close dropdown(according to which element loses focus) */
-			dropDown.find("ul,[tabindex],a").bind({
+			dropDown.find("ul,[tabindex],a").on({
 				blur: function (e) {
 					self._onBlurDDElement(e, button, dropDown);
 				},
@@ -2444,7 +2444,7 @@
 			});
 			/* close dropdown indicator when focus is in dropdown(or inner element) and Esc is pressed */
 			/* select column/open columnchooser when Enter/Spacebar are pressed */
-			dropDown.bind({
+			dropDown.on({
 				keydown: function (e) {
 					var $li, keyCode = e.keyCode, $target = $(e.target);
 					switch (keyCode) {
@@ -2480,7 +2480,7 @@
 				}
 			});
 			/* open dropdown when focus is on hiding column indicator and SPACEBAR or ENTER are pressed */
-			$hInd.bind({
+			$hInd.on({
 				keydown: function (e) {
 					if (e.keyCode === $.ui.keyCode.ENTER || e.keyCode === $.ui.keyCode.SPACE) {
 						self._toggleDropDown(button, dropDown, false);
@@ -2489,7 +2489,7 @@
 					}
 				}
 			});
-			button.parent().bind({
+			button.parent().on({
 				mousedown: function (e) {
 					self._toggleDropDown(button, dropDown, false);
 					e.preventDefault();
@@ -2520,7 +2520,7 @@
 			$.each(columnKeys, function (index, columnKey) {
 				$("<li tabindex='0'></li>")
 					.addClass(self.css.hiddenColumnsDropDownItem)
-					.bind({
+					.on({
 						mouseover: function (e) {
 							$(e.currentTarget).addClass(self.css.hiddenColumnsDropDownItemHover);
 						},
@@ -2669,18 +2669,18 @@
 		_detachEvents: function () {
 			if (this._headerCellRenderedHandler !== null &&
 				this._headerCellRenderedHandler !== undefined) {
-				this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
+				this.grid.element.off("iggridheadercellrendered", this._headerCellRenderedHandler);
 			}
 			if (this._headerRenderedHandler !== null &&
 				this._headerRenderedHandler !== undefined) {
-				this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
+				this.grid.element.off("iggridheaderrendered", this._headerRenderedHandler);
 			}
 			if (this._virtualHorizontalScrollHandler !== null &&
 				this._virtualHorizontalScrollHandler !== undefined) {
-				this.grid.element.unbind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
+				this.grid.element.off("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
 			}
 			if (this._columnsMovedHandler !== null && this._columnsMovedHandler !== undefined) {
-				this.grid.element.unbind("iggrid_columnsmoved", this._columnsMovedHandler);
+				this.grid.element.off("iggrid_columnsmoved", this._columnsMovedHandler);
 			}
 		},
 		_injectGrid: function (gridInstance) {
@@ -2692,11 +2692,11 @@
 			this._virtualHorizontalScrollHandler = $.proxy(this._virtualHorizontalScroll, this);
 			this._columnsMovedHandler = $.proxy(this._columnsMoved, this);
 			/* register for headerCellRendered	 */
-			this.grid.element.bind("iggridheadercellrendered", this._headerCellRenderedHandler);
+			this.grid.element.on("iggridheadercellrendered", this._headerCellRenderedHandler);
 			/* register for headerRendered	 */
-			this.grid.element.bind("iggridheaderrendered", this._headerRenderedHandler);
-			this.grid.element.bind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
-			this.grid.element.bind("iggrid_columnsmoved", this._columnsMovedHandler);
+			this.grid.element.on("iggridheaderrendered", this._headerRenderedHandler);
+			this.grid.element.on("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
+			this.grid.element.on("iggrid_columnsmoved", this._columnsMovedHandler);
 			/* instantiate igGridFeatureChooser */
 			if (this.grid.element.igGridFeatureChooser !== undefined) {
 				this.grid.element.igGridFeatureChooser();

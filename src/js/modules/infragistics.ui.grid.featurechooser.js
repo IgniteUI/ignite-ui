@@ -83,7 +83,7 @@
 					}, 1);
 				}
 			};
-			elements.bind(events);
+			elements.on(events);
 		},
 		_createWidget: function () {
 			/*this.options.defaultMaxWidth = null; */
@@ -119,7 +119,7 @@
 						}, 1);
 					}
 				};
-				this.element.bind(this._eventsFC);
+				this.element.on(this._eventsFC);
 				this.registerElements($targetButton);
 			}
 		},
@@ -158,10 +158,10 @@
 
 			if (this._eventsFCTargetButton) {
 				$targetButton = this.options.targetButton;
-				$targetButton.unbind(this._eventsFCTargetButton);
+				$targetButton.off(this._eventsFCTargetButton);
 			}
 			if (this._eventsFC) {
-				this.element.unbind(this._eventsFC);
+				this.element.off(this._eventsFC);
 			}
 			$.ui.igPopover.prototype.destroy.apply(this, arguments);
 		}
@@ -246,22 +246,22 @@
 			this._countRenderedFeatures = 0;
 			/* M.H. 19 Dec 2013 Fix for bug 158542: Memory Leak in IE8 when calling dataBind */
 			if (this._headerRenderedHandler) {
-				this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
+				this.grid.element.off("iggridheaderrendered", this._headerRenderedHandler);
 			}
 			this._headerRenderedHandler = $.proxy(this._headerRendered, this);
-			this.grid.element.bind("iggridheaderrendered", this._headerRenderedHandler);
+			this.grid.element.on("iggridheaderrendered", this._headerRenderedHandler);
 			/* M.H. 19 Dec 2013 Fix for bug 158542: Memory Leak in IE8 when calling dataBind */
 			if (this._gridDestroyedHandler) {
-				this.grid.element.unbind("igcontroldestroyed", this._gridDestroyedHandler);
+				this.grid.element.off("igcontroldestroyed", this._gridDestroyedHandler);
 			}
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			this._gridDestroyedHandler = $.proxy(this.destroy, this);
-			this.grid.element.bind("igcontroldestroyed", this._gridDestroyedHandler);
+			this.grid.element.on("igcontroldestroyed", this._gridDestroyedHandler);
 			if (this._virtualHorizontalScrollHandler) {
-				this.grid.element.unbind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
+				this.grid.element.off("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
 			}
 			this._virtualHorizontalScrollHandler = $.proxy(this._virtualHorizontalScroll, this);
-			this.grid.element.bind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
+			this.grid.element.on("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
 
 		},
 		_analyzeGridFeaturesOptions: function () {
@@ -645,7 +645,7 @@
 				/* M.H. 9 Sep 2013 Fix for bug #151657: Tapping on fixed column's header does not open the feature chooser on Ipad. */
 				/* this is a hack for MS Surface devices - we should use bind instead of live */
 				/* M.H. 16 Sep 2013 Fix for bug #152244: Grid is not shown and js error is thrown when it is used 1.7.2+ jQuery version and FeatureChooser should be shown */
-				$columnCell.bind({
+				$columnCell.on({
 					click: function (e) {
 						self._touchStart(e, columnKey);
 					}
@@ -672,7 +672,7 @@
 				/* M.H. 22 March 2012 Fix for bug #105757 */
 				$button.parent()
 					.attr("th-remove-focus", "")
-					.bind({
+					.on({
 						/* M.H. 22 March 2012 Fix for bug #105783 */
 						keydown: function (event) {
 							var $item, $nextPrevItem, $dialog = $("#" + self._id("featureChooser_dd", columnKey));
@@ -814,11 +814,11 @@
 			});
 			popoverInstance = $dropDown.data("igGridFeatureChooserPopover");
 			/*popoverInstance.container().attr("tabindex", "0"); */
-			$dropDown.bind("iggridfeaturechooserpopovershown", function () {
+			$dropDown.on("iggridfeaturechooserpopovershown", function () {
 				self._visiblePopover = dropDownId;
 				/*popoverInstance.container().focus().data("onFocus", true); */
 			});
-			$dropDown.bind("iggridfeaturechooserpopoverhiding", function () {
+			$dropDown.on("iggridfeaturechooserpopoverhiding", function () {
 				if (self._activeSubmenuId) {
 					$("#" + self._activeSubmenuId).hide();
 					self._activeSubmenuId = null;
@@ -834,7 +834,7 @@
 				}
 				listItems = popoverInstance.container().find("li[ data-fc-order ]");
 				$dropDown.igGridFeatureChooserPopover("registerElements", listItems);
-				$targetButton.bind({
+				$targetButton.on({
 					keydown: function (e) {
 						if (e.keyCode === $.ui.keyCode.ESCAPE) {
 							popoverInstance._closePopover();
@@ -849,7 +849,7 @@
 						}
 					}
 				});
-				listItems.bind({
+				listItems.on({
 					keydown: function (e) {
 						var $elem, keyCode = e.keyCode;
 
@@ -895,7 +895,7 @@
 					}
 				});
 			}
-			$dropDown.bind({
+			$dropDown.on({
 				keydown: function (event) {
 					if (event.keyCode === $.ui.keyCode.ESCAPE && popoverInstance.container().is(":visible")) {
 						self.toggleDropDown(columnKey);
@@ -1077,7 +1077,7 @@
 					event.preventDefault();
 				}
 			};
-			$li.bind({
+			$li.on({
 				keydown: funcClickOnFeature,
 				mousedown: funcClickOnFeature
 			});
@@ -1457,16 +1457,16 @@
 				}
 			}
 			if (this._headerRenderedHandler) {
-				this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
+				this.grid.element.off("iggridheaderrendered", this._headerRenderedHandler);
 			}
 			if (this._gridDestroyedHandler) {
-				this.grid.element.unbind("igcontroldestroyed", this._gridDestroyedHandler);
+				this.grid.element.off("igcontroldestroyed", this._gridDestroyedHandler);
 			}
 			if (this._gridRenderedHandler) {
-				this.grid.element.unbind("iggridrendered", this._gridRenderedHandler);
+				this.grid.element.off("iggridrendered", this._gridRenderedHandler);
 			}
 			if (this._virtualHorizontalScrollHandler) {
-				this.grid.element.unbind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
+				this.grid.element.off("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
 			}
 			delete this._gridRenderedHandler;
 			delete this._headerRenderedHandler;

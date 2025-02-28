@@ -2564,7 +2564,7 @@
 								"data-localeid": "columnChooserCloseButtonTooltip",
 								"data-localeattr": "title"
 							})
-							.bind("click.hiding", function (event) {
+							.on("click.hiding", function (event) {
 								modalDialog[ o.dialogWidget ]("closeModalDialog", true, event);
 								event.preventDefault();
 								event.stopPropagation();
@@ -2576,7 +2576,7 @@
 				$captionButtonContainer = modalDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
 				$buttonOK = this.grid.container()
 					.find("#" + this.grid.id() + "_groupby_modalDialog_footer_buttonok");
-				$buttonOK.bind("igbuttonclick", function (e) { self._groupByDialogButtonOKClick(e); });
+				$buttonOK.on("igbuttonclick", function (e) { self._groupByDialogButtonOKClick(e); });
 			}
 		},
 		openGroupByDialog: function () {
@@ -2710,7 +2710,7 @@
 			this._getLocaleValue("modalDialogDropDownButtonCaption") + " '></a>");
 			cancelFunc = function (e) { e.preventDefault(); e.stopPropagation(); };
 
-			$buttonDD.closest("div").bind({
+			$buttonDD.closest("div").on({
 				mousedown: function (event) {
 					self._toggleDropDown(event, false);
 				},
@@ -2732,7 +2732,7 @@
 					.attr("id", dropDownId).css({ "position": "absolute", "display": "none", "z-index": "1000" })
 					.addClass(this.css.dropDownLayoutsContainer)
 					.appendTo(this.grid.container().find("#" + this.grid.id() + "_groupby_modalDialog_content"))
-					.bind({
+					.on({
 						/* M.H. 26 Mar 2014 Fix for bug #160244: When clicking the scrollbar of the dropdown in GrouBy it closes before selecting an item from the tree */
 						mousedown: function () {
 							clearTimeout(self._dropDownTimeout);
@@ -2806,7 +2806,7 @@
 						self.closeDropDown();
 					}, 200);
 				};
-				$buttonDD.closest("a").bind({
+				$buttonDD.closest("a").on({
 					focus: function () {
 						self._igTreeHasFocus = true;
 						clearTimeout(self._dropDownTimeout);
@@ -2817,7 +2817,7 @@
 					}
 				});
 				/* M.H. 14 March 2012 Fix for bug #104647 */
-				$tree.find("a").bind({
+				$tree.find("a").on({
 					focus: function () {
 						clearTimeout(self._dropDownTimeout);
 					},
@@ -2826,7 +2826,7 @@
 					}
 				});
 
-				$tree.find("span.ui-igtree-expander.ui-icon").bind({
+				$tree.find("span.ui-igtree-expander.ui-icon").on({
 					click: function () {
 						clearTimeout(self._dropDownTimeout);
 						setTimeout(function () {
@@ -3472,7 +3472,7 @@
 			$buttonUngroup = this.grid.container().find("#" + buttonUngroupId);
 			self._setDialogButtonAscDesc((dir === "asc"), key);
 
-			$li.bind({
+			$li.on({
 				keydown: function (e) {
 					if (e.keyCode === $.ui.keyCode.ENTER || e.keyCode === $.ui.keyCode.SPACE) {
 						$li.click();
@@ -3484,7 +3484,7 @@
 					self._dialogButtonAscDescClick(key, layout);
 				}
 			});
-			$buttonUngroup.bind({
+			$buttonUngroup.on({
 				keydown: function (e) {
 					if (e.keyCode === $.ui.keyCode.ENTER || e.keyCode === $.ui.keyCode.SPACE) {
 						e.target.click();
@@ -3656,7 +3656,7 @@
 			$a.attr("data-localeid", "modalDialogGroupByButtonText");
 			$a.attr("aria-label", self._getLocaleValue("modalDialogGroupByButtonText") +
 			" " + column.headerText);
-			$li.bind({
+			$li.on({
 				click: function (e) {
 					var noCancel, $nextLi;
 					/* M.H. 15 March 2012 Fix for bug #104449 */
@@ -3697,7 +3697,7 @@
 				linkText + "</a>");
 			$area.html(text);
 			$a = this.grid.container().find("#" + this.grid.id() + "_link_selectcolumns");
-			$a.bind({
+			$a.on({
 				click: function (e) {
 					self.openGroupByDialog();
 					e.preventDefault();
@@ -3800,7 +3800,7 @@
 					stop: function () {
 						groupby._isDragging = false;
 					}
-				}).bind({
+				}).on({
 					mouseover: groupby._headerMouseOverHandler,
 					mouseout: groupby._headerMouseOutHandler
 				});
@@ -5335,7 +5335,7 @@
 				item = $("<li></li>").appendTo(list).addClass(this.css.groupedColumnLabel)
 					.css("float", "left")
 					.attr("data-key", key).attr("data-layout", layout || "")
-					.bind({
+					.on({
 						mouseup: $.proxy(this._changeSortState, this)
 						/*mousedown: $.proxy(this._changeSortState, this) */
 					}).draggable({
@@ -5380,7 +5380,7 @@
 					$("<span></span>").appendTo(item).addClass("ui-iggrid-groupbyremovebutton")
 						.attr("data-localeid", "removeButtonTooltip")
 						.attr("data-localeattr", "title")
-						.attr("title", groupby._getLocaleValue("removeButtonTooltip")).bind({
+						.attr("title", groupby._getLocaleValue("removeButtonTooltip")).on({
 							mouseup: $.proxy(groupby._removeButtonClick, groupby),
 							mousedown: mousedownFunc
 							/*							mouseover: $.proxy(groupby._removeButtonHover, groupby), */
@@ -5399,7 +5399,7 @@
 				}
 			}
 			/* attach events */
-			list.children().bind({
+			list.children().on({
 				"mouseover": $.proxy(this._showRemoveButton, this),
 				"mouseout": $.proxy(this._hideRemoveButton, this)
 			});
@@ -5543,28 +5543,28 @@
 					}
 				}
 			}
-			ths.unbind("mouseover", this._headerMouseOverHandler)
-				.unbind("mouseout", this._headerMouseOutHandler);
+			ths.off("mouseover", this._headerMouseOverHandler)
+				.off("mouseout", this._headerMouseOutHandler);
 			/* M.H. 26 April 2012 Fix for bug #105949 */
 			/*this.grid.element.undelegate("td[ gbexpandcell=1 ]", "mousedown", this._toggleGroupHandler); */
 			/* M.H. 26 Sep 2013 Fix for bug #153447: It is not possible to collapse a group row when columns are autogenerated and selection is enabled */
-			$(document).undelegate("#" + this.grid.id() + "_container td[ gbexpandcell=1 ]",
-				"mouseup", this._toggleGroupHandler);
-			$(document).undelegate("#" + this.grid.id() + "_container td[ gbexpandcell=1 ]",
-				"keydown", this._onKeyDownGroupHandler);
-			/*this.grid.container().unbind("iggridheaderrendering", this._headerRenderingHandler); */
+			$(document).off("mouseup",
+				"#" + this.grid.id() + "_container td[ gbexpandcell=1 ]", this._toggleGroupHandler);
+			$(document).off("keydown",
+				"#" + this.grid.id() + "_container td[ gbexpandcell=1 ]", this._onKeyDownGroupHandler);
+			/*this.grid.container().off("iggridheaderrendering", this._headerRenderingHandler); */
 			/* M.H. 10 May 2012 Fix for bug #108221 */
-			this.grid.element.unbind("iggridheaderrenderedinternal", this._headerRenderedHandler);
-			this.grid.element.unbind("iggriddataempty", this._dataRenderingHandler);
-			this.grid.element.unbind("iggrid_rowsrendering", this._rowsRenderingHandler);
-			this.grid.element.unbind("iggridrowsrendered", this._rowsRenderedHandler);
-			this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
-			this.grid.element.unbind("iggridheadercelldragcancel", this._headerDragCancelHandler);
-			this.grid.element.unbind("iggriduidirty", this._uiDirtyHandler);
-			this.grid.element.unbind("iggriddatabound", this._dataBoundHandler);
+			this.grid.element.off("iggridheaderrenderedinternal", this._headerRenderedHandler);
+			this.grid.element.off("iggriddataempty", this._dataRenderingHandler);
+			this.grid.element.off("iggrid_rowsrendering", this._rowsRenderingHandler);
+			this.grid.element.off("iggridrowsrendered", this._rowsRenderedHandler);
+			this.grid.element.off("iggridheadercellrendered", this._headerCellRenderedHandler);
+			this.grid.element.off("iggridheadercelldragcancel", this._headerDragCancelHandler);
+			this.grid.element.off("iggriduidirty", this._uiDirtyHandler);
+			this.grid.element.off("iggriddatabound", this._dataBoundHandler);
 			/* M.H. 12 Feb 2014 Fix for bug #164195: igGrid header/column misalignment when data source is changed at runtime, and grouping and hiding are applied */
 			if (this._columnsCollectionModifiedHandler) {
-				this.grid.element.unbind("iggridcolumnscollectionmodified",
+				this.grid.element.off("iggridcolumnscollectionmodified",
 					this._columnsCollectionModifiedHandler);
 			}
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
@@ -6170,15 +6170,15 @@
 			/*A.T. 23 Nov Fix for bug #96602 The grouped row can"t be expanded when bind the data after init and initialExpand is set to false */
 			this._detachEvents();
 			/* M.H. 10 May 2012 Fix for bug #108221 */
-			this.grid.element.bind("iggridheaderrenderedinternal", this._headerRenderedHandler);
-			this.grid.element.bind("iggriddataempty", this._dataRenderingHandler);
-			this.grid.element.bind("iggrid_rowsrendering", this._rowsRenderingHandler);
-			this.grid.element.bind("iggridrowsrendered", this._rowsRenderedHandler);
-			this.grid.element.bind("iggridheadercellrendered", this._headerCellRenderedHandler);
-			this.grid.element.bind("iggriddatabound", this._dataBoundHandler);
+			this.grid.element.on("iggridheaderrenderedinternal", this._headerRenderedHandler);
+			this.grid.element.on("iggriddataempty", this._dataRenderingHandler);
+			this.grid.element.on("iggrid_rowsrendering", this._rowsRenderingHandler);
+			this.grid.element.on("iggridrowsrendered", this._rowsRenderedHandler);
+			this.grid.element.on("iggridheadercellrendered", this._headerCellRenderedHandler);
+			this.grid.element.on("iggriddatabound", this._dataBoundHandler);
 			/* we need to cancel the "drag cancelling" done by features such as sorting, because GroupBy needs to be able to drag the headers */
 			/* into the groupby area */
-			this.grid.element.bind("iggridheadercelldragcancel", this._headerDragCancelHandler);
+			this.grid.element.on("iggridheadercelldragcancel", this._headerDragCancelHandler);
 
 			this._headerMouseOverHandler = function (event) {
 				$(event.currentTarget).addClass("ui-state-hover");
@@ -6252,16 +6252,16 @@
 				/* M.H. 26 April 2012 Fix for bug #105949 - attach mousedown to TD */
 				/*this.grid.element.delegate("td[ gbexpandcell=1 ]", "mousedown", this._toggleGroupHandler); */
 				/* M.H. 26 Sep 2013 Fix for bug #153447: It is not possible to collapse a group row when columns are autogenerated and selection is enabled */
-				$(document).delegate("#" + this.grid.id() + "_container td[ gbexpandcell=1 ]",
-					"mouseup", this._toggleGroupHandler);
-				$(document).delegate("#" + this.grid.id() + "_container td[ gbexpandcell=1 ]",
-					"keydown", this._onKeyDownGroupHandler);
+				$(document).on("mouseup",
+					"#" + this.grid.id() + "_container td[ gbexpandcell=1 ]", this._toggleGroupHandler);
+				$(document).on("keydown",
+					"#" + this.grid.id() + "_container td[ gbexpandcell=1 ]", this._onKeyDownGroupHandler);
 			}
 			this._columnsCollectionModifiedHandler = $.proxy(this._columnsCollectionModified, this);
-			this.grid.element.bind("iggridcolumnscollectionmodified",
+			this.grid.element.on("iggridcolumnscollectionmodified",
 				this._columnsCollectionModifiedHandler);
 			this._uiDirtyHandler = $.proxy(this._onUIDirty, this);
-			this.grid.element.bind("iggriduidirty", this._uiDirtyHandler);
+			this.grid.element.on("iggriduidirty", this._uiDirtyHandler);
 			if (this.grid.element.igGridFeatureChooser !== undefined) {
 				this.grid.element.igGridFeatureChooser();
 			}

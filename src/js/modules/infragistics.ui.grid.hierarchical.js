@@ -2772,21 +2772,21 @@
 			if (!this._columnsGeneratedHandler) {
 				this._columnsGeneratedHandler = $.proxy(this._columnsGenerated, this);
 			} else {
-				this.element.unbind("iggridcolumnsgenerated.hierarchicalgrid", this._columnsGeneratedHandler);
+				this.element.off("iggridcolumnsgenerated.hierarchicalgrid", this._columnsGeneratedHandler);
 			}
-			this.element.bind("iggridcolumnsgenerated.hierarchicalgrid", this._columnsGeneratedHandler);
+			this.element.on("iggridcolumnsgenerated.hierarchicalgrid", this._columnsGeneratedHandler);
 			/* bind to the databound event so that we can auto generate the layouts if that option is enabled */
 			if (this.options.autoGenerateLayouts === true) {
 				if (!this._databoundHandler) {
 					this._databoundHandler = $.proxy(this._layouts, this);
 				} else {
-					this.element.unbind("iggridcolumnsgenerated.hierarchicalgrid", this._databoundHandler);
+					this.element.off("iggridcolumnsgenerated.hierarchicalgrid", this._databoundHandler);
 				}
-				this.element.bind("iggriddatarendering.hierarchicalgrid", this._databoundHandler);
+				this.element.on("iggriddatarendering.hierarchicalgrid", this._databoundHandler);
 			}
 			/* used for initialExpandDepth, in order to start expanding and creating child grids once the root one has been rendered */
 			/*this._renderedHandler = $.proxy(this._handleBatchExpandRender, this);
-			this.element.bind('iggriddatarendered', this._renderedHandler);
+			this.element.on('iggriddatarendered', this._renderedHandler);
 			} */
 			/* mark the element with a special class specifying that it's the hierarchical grid root */
 			this.element.addClass(this.css.root);
@@ -3441,7 +3441,7 @@
 							}
 							/* M.H. 21 Apr 2015 Fix for bug 192978: Event igChildCreating/igChildCreated are not fired when initialDataBindDepth is 0 */
 							h = $.proxy(this._childRendered, this);
-							childgrids[ i ].bind("iggridrendered.hierarchicalgrid", h);
+							childgrids[ i ].on("iggridrendered.hierarchicalgrid", h);
 							childgrids[ i ].igGrid(opts[ i ]);
 							childgrids[ i ].attr("data-path", keyspath + keyspathvar);
 							childgrids[ i ].attr("data-ids", rowid);
@@ -3586,7 +3586,7 @@
 								handler: h, parentrow: parentrow,
 								id: rowid
 							});
-							childgrids[ i ].bind("iggridrendered", h);
+							childgrids[ i ].on("iggridrendered", h);
 							if (this.options.autoGenerateLayouts === true) {
 								opts[ i ]._recurseSchema = true;
 							}
@@ -3739,7 +3739,7 @@
 			// traverse the DS and generate the layouts.
 			// does autoGenerateLayouts make any sense at all ?
 			// traverses the existing data source and auto generates the layouts
-			this.element.unbind("iggriddatarendering", this._databoundHandler);
+			this.element.off("iggriddatarendering", this._databoundHandler);
 		},
 		_columnsGenerated: function (event, args) {
 			// this is necessary cause when columns start to be generated, we want to fill the root layouts.
@@ -4009,11 +4009,11 @@
 					.substring(0, args.owner.element.attr("id").indexOf("_table"));
 				/* M.H. 10 May 2012 Fix for bug #108221 */
 				args.owner.container().find("#" + tmpid)
-					.unbind("iggridheaderrenderedinternal", args.owner.element.data("hr"));
+					.off("iggridheaderrenderedinternal", args.owner.element.data("hr"));
 				args.owner.container().find("#" + tmpid).removeData("hr");
 			} else {
 				// M.H. 10 May 2012 Fix for bug #108221
-				args.owner.element.unbind("iggridheaderrenderedinternal", args.owner.element.data("hr"));
+				args.owner.element.off("iggridheaderrenderedinternal", args.owner.element.data("hr"));
 				args.owner.element.removeData("hr");
 			}
 		},
@@ -4296,7 +4296,7 @@
 			});
 			/* it is fired when Load on demand is enabled and this._eventQueue is empty */
 			if (!e) {
-				args.owner.element.unbind("iggridrendered.hierarchicalgrid");
+				args.owner.element.off("iggridrendered.hierarchicalgrid");
 				return;
 			}
 			for (i = 0; e.length !== undefined && i < e.length; i++) {
@@ -4304,7 +4304,7 @@
 					// we found the child grid which was just rendered
 					e[ i ].done = true;
 					/* unbind */
-					e[ i ].grid.unbind("iggridrendered", e[ i ].handler);
+					e[ i ].grid.off("iggridrendered", e[ i ].handler);
 					break;
 				}
 			}
@@ -4334,7 +4334,7 @@
 				function () { $(this).addClass('ui-state-hover'); },
 				function () { $(this).removeClass('ui-state-hover'); }
 			);
-			this.element.bind(this._hovEvts = {
+			this.element.on(this._hovEvts = {
 				mousemove: function (e) {
 					var par, tag, tr = e.target;
 					while (tr) {
@@ -4447,11 +4447,11 @@
 			schemaGenerated = $.proxy(this._schemaGenerated, context);
 			columnStateChanged = $.proxy(this._columnStateChanged, context);
 			/* M.H. 10 May 2012 Fix for bug #108221 - bind to this event. It is called even when showHeader is false */
-			e.bind("iggridheaderrenderedinternal.hierarchicalgrid", headerRenderedInternal);
-			e.bind("iggriddatarendered.hierarchicalgrid", datarendered);
-			e.bind("iggridschemagenerated.hierarchicalgrid", schemaGenerated);
-			e.bind("iggriddatabound.hierarchicalgrid", $.proxy(this._dataBound, this));
-			e.bind("iggridcolumnscollectionmodified.hierarchicalgrid", columnStateChanged);
+			e.on("iggridheaderrenderedinternal.hierarchicalgrid", headerRenderedInternal);
+			e.on("iggriddatarendered.hierarchicalgrid", datarendered);
+			e.on("iggridschemagenerated.hierarchicalgrid", schemaGenerated);
+			e.on("iggriddatabound.hierarchicalgrid", $.proxy(this._dataBound, this));
+			e.on("iggridcolumnscollectionmodified.hierarchicalgrid", columnStateChanged);
 			/* A.T. watch out for live()'s perf. AND SELECTORS. */
 			/* M.H. 5 Nov 2012 Fix for bug #126444 */
 			/* M.H. 10 May 2012 Fix for bug #108221 */
@@ -4463,8 +4463,8 @@
 			/* this is applied as a fix for bug 130025 */
 			toggle = $.proxy(context._toggleInternalWithDelay, context);
 			/* A.T. 31 Jan 2012 - fix for bug # */
-			e.undelegate(".ui-iggrid-expandcolumn > .ui-iggrid-expandbuttoncontainer", "mousedown");
-			e.delegate(".ui-iggrid-expandcolumn > .ui-iggrid-expandbuttoncontainer", "mousedown", toggle);
+			e.off("mousedown", ".ui-iggrid-expandcolumn > .ui-iggrid-expandbuttoncontainer");
+			e.on("mousedown", ".ui-iggrid-expandcolumn > .ui-iggrid-expandbuttoncontainer", toggle);
 		},
 		commit: function () {
 			/* Commits pending transactions to the client data source for main and all child grids.
@@ -4637,7 +4637,7 @@
 				/* this._batchExpand(); */
 			}
 			/* unbind later (at destroy) */
-			/* this.element.unbind('iggriddatarendered', this._renderedHandler); */
+			/* this.element.off('iggriddatarendered', this._renderedHandler); */
 		},
 		_columnStateChanged: function (sender, args) {
 			if (args.owner._initialized) {
@@ -4777,7 +4777,7 @@
 			this.tmpDataSource = null;
 			this._rootgrid = null;
 			/* M.H. 23 Feb 2016 Fix for bug 214694: iggriddatarendered event is not unbound when destroying igHierarachicalGrid */
-			this.element.unbind(".hierarchicalgrid");
+			this.element.off(".hierarchicalgrid");
 		},
 		destroy: function () {
 			/* destroys the hierarchical grid by recursively destroying all child grids

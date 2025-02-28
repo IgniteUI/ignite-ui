@@ -1651,7 +1651,7 @@
 		},
 
 		_handleEventCallback: function (callback, args) {
-			if (!$.isFunction(callback)) {
+			if (typeof callback !== "function") {
 				return true;
 			}
 
