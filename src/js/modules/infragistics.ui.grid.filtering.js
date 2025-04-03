@@ -4692,7 +4692,7 @@
 			/* it should be verified for all columns (NOT only for unbound) - M.H. 3 Apr 2015 Fix for bug 162227: When column dataType is not defined filtering a column will throw a JavaScript error */
 			/* when it is called from API(from filter) some of the expressions(for unbound columns) if it is possible to not have dataType(then they should be set) */
 			if (apiCall) {
-				if ($.type(expressions) === "array" && expressions.length) {
+				if ($.ig.util.getType(expressions) === "array" && expressions.length) {
 					for (i = 0; i < expressions.length; i++) {
 						expr = expressions[ i ];
 						if (expr.dataType) {
@@ -5079,7 +5079,7 @@
 					tempTooltipExpr = expressions[ i ].expr;
 					/* M.H. 1 Apr 2013 Fix for bug #137908: Date filter value is one day behind the selected date */
 					if (expressions[ i ].type === "date" || expressions[ i ].type === "time") {
-						if ($.type(tempTooltipExpr) === "number") {
+						if ($.ig.util.getType(tempTooltipExpr) === "number") {
 							tempTooltipExpr = new Date(tempTooltipExpr);
 						}
 						if (expressions[ i ].type === "time") {
@@ -5087,7 +5087,7 @@
 								tempTooltipExpr.toTimeString() :
 								tempTooltipExpr;
 						} else if (this.grid.options.enableUTCDates &&
-							$.type(tempTooltipExpr) === "date" &&
+							$.ig.util.getType(tempTooltipExpr) === "date" &&
 							tempTooltipExpr.toUTCString) {
 							tempTooltipExpr = tempTooltipExpr.toUTCString();
 						}
@@ -5224,7 +5224,7 @@
 								precise = format.substr(preciseInd);
 							}
 						}
-						if ($.type(expr) === "date") {
+						if ($.ig.util.getType(expr) === "date") {
 							/* M.H. 23 Feb 2016 Fix for bug 214690: Filter condition "Before" is not giving the correct results */
 							expr = new Date(expr.valueOf());
 							if (precise === "" && currentCondition === "after") {
@@ -5262,7 +5262,7 @@
 					}
 					/* M.H. 6 Feb 2014 Fix for bug #162227: Handle Invalid Column Config in igGrid */
 					if (isExprAdded) {
-						if (dt === undefined && $.type(expr) === "string") {
+						if (dt === undefined && $.ig.util.getType(expr) === "string") {
 							exprs[ exprs.length - 1 ].dataType = "string";
 						}
 						/* M.H. 10 Sep 2012 Fix for bug #120759 */
@@ -5278,7 +5278,7 @@
 			return exprs;
 		},
 		_addExpressions: function (expressionsList, fieldName, condition, expressionValue) {
-			if ($.type(expressionValue) === "array") {
+			if ($.ig.util.getType(expressionValue) === "array") {
 				var i;
 				for (i = 0; i < expressionValue.length; i++) {
 					expressionsList.push({ fieldName: fieldName,
@@ -5625,7 +5625,7 @@
 							($.contains(gridContainer, target) &&
 								!$.contains($dialog[ 0 ], target))) {
 						tabElems = $(":tabbable", $dialog);
-						tabElems.first().focus();
+						tabElems.first().trigger("focus");
 						return;
 					}
 				}
@@ -5772,7 +5772,7 @@
 				left = left < 0 ? pos.left : left;
 				rOffset = $.ig.util.getRelativeOffset(dialog);
 				/* focus dialog so that the dropdown closes (on blur), and the advanced dialog can be closed with the ESCAPE key */
-				dialog.focus();
+				dialog.trigger("focus");
 				/* close dropdown */
 				/* M.H. 4 Oct 2013 Fix for bug #151434: When filtering is advanced and advancedModeEditorsVisible = true the button for advanced filtering dialog is missing from the feature chooser. */
 				if (!(this.options.mode === "advanced" && this.options.advancedModeEditorsVisible === false) &&
@@ -5870,7 +5870,7 @@
 				expr = (!expr && type === "string") ? "" : expr;
 				cond = this._getColumnCondByText(this._getDialogCondSelByRow($row)[ 0 ].value, col.key);
 					/* M.H. 1 Apr 2013 Fix for bug #137908: Date filter value is one day behind the selected date */
-					if ($.type(expr) === "date") {
+					if ($.ig.util.getType(expr) === "date") {
 						/* M.H. 14 Jan 2014 Fix for bug #161067: Using the after filter condition will leave values from the selected date unfiltered. */
 						/* M.H. 14 Sep 2015 Fix for bug 206390: When conditions are changed on the same date valie, filtering results are incorret in advanced filtering mode */
 						/* M.H. 18 Sep 2015 Fix for bug 206802: Uncaught TypeError: expr.setHours is not a function occurred when using advanced filter on datetime columns and set filter condition "After" */
@@ -5915,7 +5915,7 @@
 					/* M.H. 20 Mar 2015 Fix for bug 190869: Using advanced filtering on unbound combobox-column causes endless loading */
 					if (col.unbound && type) {
 						exprObj.dataType = type;
-					} else if (type === undefined && $.type(expr) === "string") {
+					} else if (type === undefined && $.ig.util.getType(expr) === "string") {
 						/* M.H. 19 Feb 2014 Fix for bug #162227: Handle Invalid Column Config in igGrid */
 						exprObj.dataType = "string";
 					}
@@ -6147,11 +6147,11 @@
 						first = tabElems.first();
 						last = tabElems.last();
 						if (e.target === last[ 0 ] && !e.shiftKey) {
-							first.focus();
+							first.trigger("focus");
 							return false;
 						}
 						if (e.target === first[ 0 ] && e.shiftKey) {
-							last.focus();
+							last.trigger("focus");
 							return false;
 						}
 					},
@@ -6343,7 +6343,7 @@
 					condition = this._resolveConditionNameFromExpression(expression);
 					defaultValue = expression.expr;
 					/* M.H. 20 May 2013 Fix for bug #142681: When enableUTCDates is set to true and the Filtering is advanced after filtering a date column the value in the date picker is removed the second time you open the dialog. */
-					if ((type === "date" || type === "time") && $.type(defaultValue) === "number" &&
+					if ((type === "date" || type === "time") && $.ig.util.getType(defaultValue) === "number" &&
 						this.grid.options.enableUTCDates) {
 						defaultValue = new Date(defaultValue);
 					}
@@ -6932,7 +6932,7 @@
 				}
 			} else if (this._cancelNextBlur) {
 				this.grid._rootContainer()
-					.find("#" + this.grid.id() + "_dd_" + colKey + "_button").focus();
+					.find("#" + this.grid.id() + "_dd_" + colKey + "_button").trigger("focus");
 				this._cancelNextBlur = false;
 			}
 		},
@@ -7165,12 +7165,12 @@
 						/* we need to focus the button manually */
 						if (dontFocus !== true) {
 							this._dontApplyStyles = true;
-							$target.focus();
+							$target.trigger("focus");
 						}
 					}
 				}
 			}
-			if ($.type(event.stopPropagation) === "function") {
+			if ($.ig.util.getType(event.stopPropagation) === "function") {
 				event.stopPropagation();
 			}
 		},
@@ -7184,7 +7184,7 @@
 			} else {
 				this._trigger(this.events.dropDownOpened, null, { dropDown: this._opendd, owner: this });
 				this._origSelected = $("#" + this.grid.id() + "_filtering_dd").find("li.ui-state-active");
-				this._origSelected.focus();
+				this._origSelected.trigger("focus");
 				this._openingAnimation = false;
 				this._dd.scrollTop(0);
 			}
@@ -7268,14 +7268,14 @@
 				$target = this.grid.container().find("#" + buttonId);
 				if (!event.shiftKey) {
 					//In all cases we can focus the input since even readOnly inputs are tabbable.
-					$target.closest("td").find("input:tabbable").focus();
+					$target.closest("td").find("input:tabbable").trigger("focus");
 				} else {
 					prevElem = $target.closest("td").prev("td");
 					if (prevElem.length === 0) {
 						//if we're on the first td we should move to the prev tr
 						prevElem = $target.closest("tr").prev();
 					}
-					prevElem.find(":tabbable").last().focus();
+					prevElem.find(":tabbable").last().trigger("focus");
 				}
 			}
 		},
@@ -7316,7 +7316,7 @@
 			return type;
 		},
 		_hasEditor: function (editorProvider) {
-			return ($.type(editorProvider.getEditor) === "function");
+			return ($.ig.util.getType(editorProvider.getEditor) === "function");
 		},
 		_selectDropDownItem: function (event, nav, expr) {
 			var $target = $(event.currentTarget), filterCondition, colIndex, sel, parent, requiresEntry,
@@ -7395,7 +7395,7 @@
 			requiresEntry = this.requiresFilteringExpression(filterCondition);
 			if ($target[ 0 ] !== document.activeElement) {
 				$target.parent().data("focussed", true);
-				$target.focus();
+				$target.trigger("focus");
 			}
 			if (filterCondition !== undefined && filterCondition !== "") {
 				/* change the editor condition */
@@ -7481,7 +7481,7 @@
 					this._filterDataSourceClear(this.grid.options.columns[ colIndex ].key, colIndex);
 					/*close drop-down when Clear filter is selected. */
 					this._toggleDropDown({ currentTarget: editor.element }, true);
-					button.focus();
+					button.trigger("focus");
 				} else {
 					/* determine if the condition requires entry */
 					/* M.H. 19 Jul 2013 Fix for bug #147233: cannot set default filtering expressions in ig.DataSource (they aren't taken into account , similar to sorting default expressions) */
@@ -7497,7 +7497,7 @@
 						/* M.H. 25 Jun 2013 Fix for bug #143295: Wrong data in ui.columnKey and ui.columnIndex for dataFiltering and dataFiltered events */
 						this._args = undefined;
 						this._filterInternal(colIndex, this.grid.options.columns[ colIndex ].key);
-						button.focus();
+						button.trigger("focus");
 						/*A.T. 14 Feb 2011 - Fix for bug #64465 */
 					} else {
 						var editorValue = this._getEditorVal(currEditorProvider);
@@ -7506,7 +7506,7 @@
 								/*M.K. 21 May 2015 Fix for bug 194293: Changing the filtering condition in simple mode should initiate a filtering */
 								editor.setFocus(true);
 							} else if (editor.element.focus) {
-								editor.element.focus();
+								editor.element.trigger("focus");
 							}
 							var editorDisplayValue = editor.displayValue ?
 								editor.displayValue() :
@@ -7527,10 +7527,10 @@
 							} else if (editor.element.focus) {
 								if (focT > 0) {
 									setTimeout(function () {
-										editor.element.focus();
+										editor.element.trigger("focus");
 									}, focT);
 								} else {
-									editor.element.focus();
+									editor.element.trigger("focus");
 								}
 							}
 						}

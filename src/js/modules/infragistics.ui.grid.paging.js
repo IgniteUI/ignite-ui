@@ -1200,7 +1200,7 @@
 					pager.find(".ui-iggrid-nextpage").hide();
 				}
 			} else if (key === "pageSizeList") {
-				if ($.type(value) === "string") {
+				if ($.ig.util.getType(value) === "string") {
 					items = value.split(",");
 				} else {
 					items = value;
@@ -1468,7 +1468,7 @@
 					if (newIndex === undefined) {
 						newIndex = $eventTarget.parent().data("pageIndex");
 					}
-					if ($.type(newIndex) === "number" && newIndex !== paging.options.currentPageIndex) {
+					if ($.ig.util.getType(newIndex) === "number" && newIndex !== paging.options.currentPageIndex) {
 						/* fire PageIndexChanging */
 						noCancel = paging._trigger(paging.events.pageIndexChanging, event,
 								{
@@ -2290,7 +2290,7 @@
 					this.options.pageSizeList.length === 0) ?
 												[ 5, 10, 20, 25, 50, 75, 100 ] :
 												this.options.pageSizeList;
-			if ($.type(items) === "string") {
+			if ($.ig.util.getType(items) === "string") {
 				items = items.split(",");
 			}
 			ps = this.pageSize();

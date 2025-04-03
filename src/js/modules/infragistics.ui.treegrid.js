@@ -472,23 +472,23 @@
 		_create: function () {
 			this._checkForUnsoppertedScenarios();
 			var func = this.options.renderFirstDataCellFunction;
-			if (func && $.type(func) !== "function") {
+			if (func && $.ig.util.getType(func) !== "function") {
 				if (window[ func ] && typeof window[ func ] === "function") {
 					func = window[ func ];
 				}
 			}
-			if (func && $.type(func) === "function") {
+			if (func && $.ig.util.getType(func) === "function") {
 				this._renderFirstDataCellHandler = func;
 			} else {
 				this._renderFirstDataCellHandler = $.proxy(this._renderFirstDataCell, this);
 			}
 			func = this.options.renderExpansionCellFunction;
-			if (func && $.type(func) !== "function") {
+			if (func && $.ig.util.getType(func) !== "function") {
 				if (window[ func ] && typeof window[ func ] === "function") {
 					func = window[ func ];
 				}
 			}
-			if (func && $.type(func) === "function") {
+			if (func && $.ig.util.getType(func) === "function") {
 				this._renderExpandCellHandler = func;
 			} else {
 				this._renderExpandCellHandler = $.proxy(this._renderExpandCell, this);
@@ -568,7 +568,7 @@
 			for now a workaround is to override function bind(of this.element) - better solution
 			TO DO: USE event namespace when binding to grid events in igGrid features */
 			var e = this.element, func;
-			if ($.type(e[ functionName ]) !== "function") {
+			if ($.ig.util.getType(e[ functionName ]) !== "function") {
 				return;
 			}
 			if (!this._functionsOverriden) {
@@ -580,7 +580,7 @@
 			}
 			e[ functionName ] = function (name, arg1, arg2) {
 				var strIgGrid = "iggrid", argsLen = arguments.length, evtName, oEvtName;
-				if ($.type(name) === "string" &&
+				if ($.ig.util.getType(name) === "string" &&
 						name.indexOf(strIgGrid) === 0 && name.length > strIgGrid.length &&
 						(argsLen === 2 || argsLen === 3)) {
 					name = "igtreegrid" + name.substr(strIgGrid.length);
@@ -588,11 +588,11 @@
 						return func.call(e, name, arg1);
 					}
 					return func.call(e, name, arg1, arg2);
-				} else if ($.type(name) === "object") {
+				} else if ($.ig.util.getType(name) === "object") {
 					/* in case of $.on/$.off rewrite */
 					for (evtName in name) {
 						if (name.hasOwnProperty(evtName)) {
-							if ($.type(evtName) === "string" &&
+							if ($.ig.util.getType(evtName) === "string" &&
 								evtName.indexOf(strIgGrid) === 0) {
 								oEvtName = evtName;
 								evtName = "igtreegrid" + evtName.substr(strIgGrid.length);
@@ -737,10 +737,10 @@
 					ds.settings.treeDS = ds.settings.treeDS || {};
 					ds.settings.treeDS = $.extend(ds.settings.treeDS, opts.treeDS);
 				} else {
-					if ($.type(ds.settings.dataSource) === "array" ||
-							$.type(ds.settings.dataSource) === "object") {
+					if ($.ig.util.getType(ds.settings.dataSource) === "array" ||
+							$.ig.util.getType(ds.settings.dataSource) === "object") {
 						tds = ds.settings.dataSource;
-					} else if ($.type(ds.settings.dataSource) !== "string") {
+					} else if ($.ig.util.getType(ds.settings.dataSource) !== "string") {
 						tds = ds.data();
 					} else {
 						tds = [];
@@ -801,11 +801,11 @@
 			} else if (this.options.autoGenerateColumns) {
 				schema = {};
 				schema.fields = [];
-				if ($.type(ds) === "string" && this.dataSource) {
+				if ($.ig.util.getType(ds) === "string" && this.dataSource) {
 					ds = this.dataSource.data();
 				}
 				if (ds && ds.length &&
-						$.type(ds) === "array") {
+						$.ig.util.getType(ds) === "array") {
 					rec = ds[ 0 ];
 					for (prop in rec) {
 						if (rec.hasOwnProperty(prop)) {
@@ -936,13 +936,13 @@
 					if ($tr.length) {
 						if ($ae.is("tr")) {
 							$ae = $tr;
-							$tr.focus();
+							$tr.trigger("focus");
 						} else if ($ae.is("td")) {
 							$ae = $tr.children("td:nth-child(" + (cellInd + 1) + ")");
-							$ae.focus();
+							$ae.trigger("focus");
 						} else if ($ae.attr("data-expand-button") !== undefined) {
 							$ae = $tr.find("[data-expand-button]");
-							$ae.focus();
+							$ae.trigger("focus");
 			}
 						this._fireInternalEvent("_virtualRecordsRendered",
 								{
@@ -1083,7 +1083,7 @@
 				children = data[ o.childDataKey ];
 				hasChildren = (children &&
 									(children === true ||
-										($.type(children) === "array" &&
+										($.ig.util.getType(children) === "array" &&
 											(o.enableRemoteLoadOnDemand || children.length > 0)))
 								);
 				rowData = {
@@ -1216,7 +1216,7 @@
 			}
 			margin = dataBoundDepth > 0 ? parseInt(this.options.indentation, 10) * dataBoundDepth : 0;
 			/* M.H. 13 Nov 2014 Fix for bug #185115: Indentaion option for the treegrid does not work with percentages */
-			if ($.type(this.options.indentation) === "string" &&
+			if ($.ig.util.getType(this.options.indentation) === "string" &&
 					this.options.indentation.indexOf("%") > 0) {
 				margin += "%";
 			} else {
@@ -1488,7 +1488,7 @@
 		/* M.H. 30 May 2016 Fix for bug 219952: Expanding action is not consistent when there is selection and it applies activation to the expansion indicator cell when there is virtualization */
 			var $et = $(event.target);
 			if ($et.attr("data-expandcell-indicator") !== undefined) {
-				$et.find("[data-expand-button]").focus();
+				$et.find("[data-expand-button]").trigger("focus");
 				}
 			this._toggleRow($et.closest("tr"));
 		},
@@ -1581,14 +1581,14 @@
 					if ($tr.length) {
 						if ($ae.is("tr")) {
 							$ae = $tr;
-							$tr.focus();
+							$tr.trigger("focus");
 						}
 						if ($ae.is("td")) {
 							$ae = $tr.children("td:nth-child(" + (cellInd + 1) + ")");
-							$ae.focus();
+							$ae.trigger("focus");
 						} else if ($ae.attr("data-expand-button") !== undefined) {
 							$ae = $tr.find("[data-expand-button]");
-							$ae.focus();
+							$ae.trigger("focus");
 						}
 					}
 				}
@@ -1721,7 +1721,7 @@
 				return true;
 			}
 			/* in case data-skip column is fixed */
-			if ($.type(this._fixedColumns) === "array" &&
+			if ($.ig.util.getType(this._fixedColumns) === "array" &&
 					!this._fixedColumns.length) {
 				return true;
 			}
@@ -1899,7 +1899,7 @@
 			}
 			var widgetTreeGrid = "igTreeGrid" + featureObject.name;
 			/* check whether there is igTreeGrid version of the feature */
-			if ($.type(this.element[ widgetTreeGrid ]) === "function") {
+			if ($.ig.util.getType(this.element[ widgetTreeGrid ]) === "function") {
 				if (this.element.data(widgetTreeGrid)) {
 					this.element[ widgetTreeGrid ]("destroy");
 				}

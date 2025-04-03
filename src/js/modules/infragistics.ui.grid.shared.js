@@ -164,7 +164,7 @@
 							($.contains(gridContainer, target) &&
 								!$.contains(self.element[ 0 ], target))) {
 						tabElems = $(":tabbable", self.element);
-						tabElems.first().focus();
+						tabElems.first().trigger("focus");
 						return;
 					}
 				}
@@ -316,7 +316,7 @@
 						);
 						if (args.shouldFocus) {
 							/* focus modal dialog so it can be closed with the ESCAPE key */
-							modalDialog.focus();
+							modalDialog.trigger("focus");
 						}
 					});
 				block.css({ zIndex: maxZ + 1 });
@@ -332,7 +332,7 @@
 				/* M.H. 9 March 2012 Fix for bug #104366 */
 				this.element.find("#" + this._id("content"))
 					/* M.H. 19 Nov 2015 Fix for bug 209768: Wrong element on focus using keyboard navigation on Feature Chooser */
-					.attr("tabIndex", $.type(ti) === "number" ? ti : 0)
+					.attr("tabIndex", $.ig.util.getType(ti) === "number" ? ti : 0)
 					.css({ width: "" });
 				if (!$.ig.util.isTouch) {
 					modalDialog.resizable({
@@ -514,7 +514,7 @@
 					$buttonOK = $("<button type='button'></button>")
 						.attr("id", this._id("footer_buttonok"))
 						.appendTo($buttonSet);
-					if ($.type(ti)) {
+					if ($.ig.util.getType(ti)) {
 						$buttonOK.attr("tabIndex", ti);
 					}
 					$buttonOK.igButton({
@@ -525,7 +525,7 @@
 					$buttonCancel = $("<button type='button'></button>")
 						.attr("id", this._id("footer_buttoncancel"))
 						.appendTo($buttonSet);
-					if ($.type(ti)) {
+					if ($.ig.util.getType(ti)) {
 						$buttonCancel.attr("tabIndex", ti);
 					}
 					$buttonCancel.igButton({
@@ -597,11 +597,11 @@
 							first = tabElems.first();
 							last = tabElems.last();
 							if (e.target === last[ 0 ] && !e.shiftKey) {
-								first.focus();
+								first.trigger("focus");
 								return false;
 							}
 							if (e.target === first[ 0 ] && e.shiftKey) {
-								last.focus();
+								last.trigger("focus");
 								return false;
 							}
 						}
@@ -661,7 +661,7 @@
 	$.widget("ui.igEditorFilter", {
 		setFocus: function (delay, toggle) {
 			var provider = this.options.provider;
-			if (delay && $.type(delay) === "number" && delay > 0) {
+			if (delay && $.ig.util.getType(delay) === "number" && delay > 0) {
 				setTimeout(function () { provider.setFocus(toggle); }, delay);
 			} else {
 				provider.setFocus(toggle);
@@ -682,7 +682,7 @@
 		},
 		exitEditMode: function () {
 			var editor = this.options.provider.editor;
-			if (editor && editor._exitEditMode && $.type(editor._exitEditMode) === "function") {
+			if (editor && editor._exitEditMode && $.ig.util.getType(editor._exitEditMode) === "function") {
 				editor._exitEditMode();
 			}
 		},
@@ -845,7 +845,7 @@
 			}
 		},
 		validator: function () {
-			if ($.type(this.editor.validator) === "function") {
+			if ($.ig.util.getType(this.editor.validator) === "function") {
 				return this.editor.validator();
 			}
 			return null;
@@ -1194,7 +1194,7 @@
 			this.editor.textInput().on("keydown.updating", this.handlers.keyDownHandler);
 			/* handler for setting the combo value through the combo api (no events are raised then) */
 			if (this.editor._options.internalSelChangeSubs &&
-				$.type(this.editor._options.internalSelChangeSubs) === "array") {
+				$.ig.util.getType(this.editor._options.internalSelChangeSubs) === "array") {
 				this.handlers.internalSelectionChangedHandler = $.proxy(this.internalSelectionChanged, this);
 				this.editor._options.internalSelChangeSubs.push(this.handlers.internalSelectionChangedHandler);
 			}
@@ -1234,7 +1234,7 @@
 		},
 		getValue: function () {
 			var val = this.editor.value();
-			if ($.type(val) === "array") {
+			if ($.ig.util.getType(val) === "array") {
 				return val.length ? val[ 0 ] : null;
 			}
 			return val;
@@ -1250,7 +1250,7 @@
 			});
 		},
 		setFocus: function () {
-			this.editor.textInput().focus();
+			this.editor.textInput().trigger("focus");
 		},
 		removeFromParent: function () {
 			this.editor.closeDropDown();
@@ -1324,7 +1324,7 @@
 			this.editor._internalChanged = this.handlers.internalValueChange;
 			if (this.editor._foc) {
 				this.editor._foc.attr("tabIndex", tabIndex);
-				this.editor._foc.keydown(this.handlers.keyDown);
+				this.editor._foc.on("keydown", this.handlers.keyDown);
 			}
 			return element;
 		},
@@ -1352,7 +1352,7 @@
 			this.editor.element.css({ width: width, height: height, backgroundColor: back });
 		},
 		setFocus: function () {
-			this.editor.focus();
+			this.editor.trigger("focus");
 		},
 		validator: function () {
 			return this.editor.validator();
@@ -1399,7 +1399,7 @@
 			if (feature && feature._getColumnSettingByKey) {
 				cs = feature._getColumnSettingByKey(key);
 				if (cs && cs.compareFunc) {
-					if ($.type(cs.compareFunc) === "function") {
+					if ($.ig.util.getType(cs.compareFunc) === "function") {
 						expr.compareFunc = cs.compareFunc;
 					} else if (typeof cs.compareFunc === "string" &&
 						typeof window[ cs.compareFunc ] === "function") {
@@ -1514,7 +1514,7 @@
 			ds = grid.dataSource;
 			if (ds && ds.data() && ds.data().length) {
 			    value = ds.getCellValue(column.key, ds.data()[ 0 ]);
-				switch ($.type(value)) {
+				switch ($.ig.util.getType(value)) {
 					case "number":
 						return new $.ig.EditorProviderNumeric();
 					case "string":

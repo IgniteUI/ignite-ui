@@ -823,7 +823,7 @@
 			        // H.A. 10.07.2017 fix bug #239459 - igGridExcelExporter exports the same row twice
 			        if ((dataRow[ prop ] &&
                         typeof dataRow[ prop ] === "object" &&
-						$.type(dataRow[ prop ]) !== "date" &&
+						$.ig.util.getType(dataRow[ prop ]) !== "date" &&
                         dataRow.hasOwnProperty(prop) && typeof dataRow[ prop ] !== "function") &&
 						prop !== "__metadata" && prop !== "ig_pk") {
 
@@ -892,17 +892,17 @@
 			var dataCell = dataRow[ gridColumn.key ];
 
 			// H.A. 03 June 2016 Fix #220186 - trying to export igHierarchicalGrid with unbound column results in an error
-			if (gridColumn.dataType === "object" && $.type(gridColumn.mapper) === "function") {
+			if (gridColumn.dataType === "object" && $.ig.util.getType(gridColumn.mapper) === "function") {
 				dataCell = gridColumn.mapper(dataRow);
 			}
 
 		    // H.A. 23.11.2016 Fix #229183 - igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null
 		    // exporting complex objects will call the formatter or mapper function if available
-			if ($.type(gridColumn.formula) === "function") {
+			if ($.ig.util.getType(gridColumn.formula) === "function") {
 		        dataCell = gridColumn.formula(dataRow);
 		    }
 
-		    if ($.type(gridColumn.formatter) === "function") {
+		    if ($.ig.util.getType(gridColumn.formatter) === "function") {
 				// H.P. 22.03.2019 Fix #260457 - igGrid column formatter function is called by the igGridExcelExporter without second argument
 		        dataCell = gridColumn.formatter(dataCell, dataRow);
 		    }
@@ -1093,7 +1093,7 @@
 			if (gridColumn) {
 
 			    // H.A. 10.07.2017 fix bug #238473 - Child grids' cell values on a exported excel file are different from those on the browser when exporting igHierarchicalGrid.
-			    if (!isHeader && gridColumn.dataType === "date" && $.type(cellValue) === "string") {
+			    if (!isHeader && gridColumn.dataType === "date" && $.ig.util.getType(cellValue) === "string") {
 					// H.P. February 5th 2019 fix bug #260932 - IgGridExcelExporter does not properly parse ISo 8601 date string
 					cellValue = new Date(Date.parse(cellValue));
 			    }

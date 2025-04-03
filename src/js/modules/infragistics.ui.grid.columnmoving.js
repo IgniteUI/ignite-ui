@@ -2263,7 +2263,7 @@
 			}
 			if (!isVisible) {
 				th = nth;
-				th.find("a[data-moving-dd-indicator]").focus();
+				th.find("a[data-moving-dd-indicator]").trigger("focus");
 				isLast = th.parent().children().length - th.index() <= 2;
 				offset = $.ig.util.offset(th);
 				if (isLast) {
@@ -2375,15 +2375,15 @@
 						case $.ui.keyCode.DOWN:
 							$next = $li.next();
 							if ($next.length === 0) {
-								$ul.find("li:first").focus();
+								$ul.find("li:first").trigger("focus");
 							} else {
-								$next.focus();
+								$next.trigger("focus");
 							}
 							break;
 						case $.ui.keyCode.UP:
-							$li.prev().focus();
+							$li.prev().trigger("focus");
 							if ($li.prev().length === 0) {
-								$("#" + $submenu.data("buttonId")).focus();
+								$("#" + $submenu.data("buttonId")).trigger("focus");
 							}
 							break;
 						case $.ui.keyCode.ESCAPE:
@@ -2816,7 +2816,7 @@
 				id = cols[ i ].key || cols[ i ].identifier;
 				$th = this._getThById(id);
 				os = $th.igOffset();
-				if (!os || $.type(os.left) !== "number") {
+				if (!os || $.ig.util.getType(os.left) !== "number") {
 					/* jQuery's API docs state that offset of a hidden element is undefined
 					however it still returns 0, 0 in every tested case - this is just for safety */
 					os = { left: 0, top: 0 };

@@ -383,7 +383,7 @@
 			if (width === undefined || width === null || width === "*") {
 				this._autoResize(columnIndex, false, null);
 			} else {
-				if ($.type(width) === "string" && width.indexOf("%") > 0) {
+				if ($.ig.util.getType(width) === "string" && width.indexOf("%") > 0) {
 					gridWidth = this.grid.element.width();
 					width = (parseInt(width, 10) * gridWidth) / 100;
 				}
@@ -723,7 +723,7 @@
 			if (!$.ig.util.isIE10) {
 				$(document.activeElement).blur();
 			} else {
-				body.focus();
+				body.trigger("focus");
 			}
 
 			/* change the cursor while resizing */
@@ -1273,7 +1273,7 @@
 						newColumnStyleWidths[ i ] = width + "px";
 						finalPixelWidth = width;
 						/* M.H. 21 Nov 2014 Fix for bug #185417: Value type of column width changes after resize method */
-						typeW = $.type(visibleColumns[ columnIndex ].width);
+						typeW = $.ig.util.getType(visibleColumns[ columnIndex ].width);
 						hasWidthPx = (typeW === "string" && visibleColumns[ columnIndex ].width.indexOf("px") > 0);
 						if (typeW === "number") {
 							visibleColumns[ columnIndex ].width = width;
@@ -1425,11 +1425,11 @@
 			var min = column.minimumWidth,
 				max = column.maximumWidth,
 			    gridWidth;
-			if ($.type(min) === "string" && min.indexOf("%") > 0) {
+			if ($.ig.util.getType(min) === "string" && min.indexOf("%") > 0) {
 			    gridWidth = this.grid.element.width();
 			    min = (parseInt(min, 10) * gridWidth) / 100;
 			}
-			if ($.type(max) === "string" && max.indexOf("%") > 0) {
+			if ($.ig.util.getType(max) === "string" && max.indexOf("%") > 0) {
 			    gridWidth = this.grid.element.width();
 			    max = (parseInt(max, 10) * gridWidth) / 100;
 			}

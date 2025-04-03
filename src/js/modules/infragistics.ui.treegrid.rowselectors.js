@@ -382,7 +382,7 @@
 				childDataKey = this.grid.options.childDataKey,
 				counter = 1, cPath,
 				dataLen, i, dataRow;
-			if ($.type(data) === "array") {
+			if ($.ig.util.getType(data) === "array") {
 				dataLen = data.length;
 				for (i = 0; i < dataLen; i++, counter++) {
 					dataRow = data[ i ];
@@ -402,7 +402,7 @@
 			childDataKey = this.grid.options.childDataKey,
 			expanded = this.grid.options.dataSourceSettings.expandedKey,
 			dataLen, i, dataRow;
-			if ($.type(data) === "array") {
+			if ($.ig.util.getType(data) === "array") {
 				dataLen = data.length;
 				for (i = 0; i < dataLen; i++) {
 					dataRow = data[ i ];
@@ -522,7 +522,7 @@
 					this._alterTriStateCheckbox(res.checkbox);
 				}
 				/*this._alterTriStateCheckbox(res.checkbox, 1);*/
-				if ($.type(child[ childDataKey ]) === "array") {
+				if ($.ig.util.getType(child[ childDataKey ]) === "array") {
 					this._changeChildrenCheckState(childId, toCheck);
 				}
 			}

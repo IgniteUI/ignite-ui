@@ -2737,7 +2737,7 @@
 						mousedown: function () {
 							clearTimeout(self._dropDownTimeout);
 							setTimeout(function () {
-								$buttonDD.closest("a").focus();
+								$buttonDD.closest("a").trigger("focus");
 							}, 10);
 						}
 					});
@@ -2830,7 +2830,7 @@
 					click: function () {
 						clearTimeout(self._dropDownTimeout);
 						setTimeout(function () {
-							$buttonDD.closest("a").focus();
+							$buttonDD.closest("a").trigger("focus");
 						}, 10);
 					}
 				});
@@ -2947,7 +2947,7 @@
 						$tree = self.grid.container()
 						.find("#" + self.grid.id() + "_groupby_modal_treeLayouts");
 					if ($dropDown.is(":visible") === true) {
-						$button.focus();
+						$button.trigger("focus");
 						self._activeDropdown = $dropDown;
 						if (!self.options.modalDialogDropDownAreaWidth && !self.options.modalDialogDropDownWidth) {
 							if ($layoutsDD.width() !== $tree.width()) {
@@ -3102,7 +3102,7 @@
 			var i, key, sorting = this.grid.element.data("igGridSorting");
 			if (sorting) {
 				for (i = 0; i < keys.length; i++) {
-					key = $.type(keys[ i ]) !== "object" ? keys[ i ] : keys[ i ].key;
+					key = $.ig.util.getType(keys[ i ]) !== "object" ? keys[ i ] : keys[ i ].key;
 					sorting._clearSortStateByColKey(key, true);
 				}
 				sorting._clearActiveHeader();
@@ -3505,7 +3505,7 @@
 							self._setGroupByTempExpr(key, false, "", layout);
 						}
 						$nextLi = self._renderDialogUngroupedColumn(column, layout);
-						$nextLi.find(":focusable").first().focus();
+						$nextLi.find(":focusable").first().trigger("focus");
 						/* M.H. 19 March 2012 Fix for bug #105102 */
 						if (self.grid.container().find("#" +
 							self.grid.id() + "_groupby_modalDialog_groupedcolumns ul li").length === 0 &&
@@ -3672,7 +3672,7 @@
 						}
 						self._renderDialogButtonClearAll();
 						$nextLi = self._renderDialogGroupedColumn(column, layout);
-						$nextLi.find(":focusable").first().focus();
+						$nextLi.find(":focusable").first().trigger("focus");
 						self._renderDialogButtonClearAll();
 						/* M.H. 15 March 2012 Fix for bug #104449 */
 						self._trigger(self.events.modalDialogGroupColumn, e,
@@ -3973,7 +3973,7 @@
 				}
 				tbody.find("[data-id='" + this._focusCellId + "']")
 					.find(">td[gbexpandcell]")
-					.focus();
+					.trigger("focus");
 				this._focusCellId = null;
 				/* M.H. 1 Dec 2016 Fix for bug 229411: When GroupBy and Virtualization is enabled and rows are added/deleted the scrollbar does not update */
 				grid._buildVirtualDomForContinuousVirtualization();
@@ -4009,7 +4009,7 @@
 							bool and number are the ones that are tricky. */
 						t = this.grid.columnByKey(gcval).dataType;
 						nVal = n;
-						if ($.type(n) === "string") {
+						if ($.ig.util.getType(n) === "string") {
 							if (t === "bool") {
 								nVal = n.toLowerCase() === "true" ? true : false;
 							} else if (t === "number") {
@@ -4043,9 +4043,9 @@
 								/* we need to convert the metadata value based on the column"s type
 								 bool and number are the ones that are tricky. */
 								t = this.grid.columnByKey(gcval).dataType;
-								if (t === "bool" && $.type(k) === "string") {
+								if (t === "bool" && $.ig.util.getType(k) === "string") {
 									kVal = k.toLowerCase() === "true" ? true : false;
-								} else if (t === "number" && $.type(k) === "string") {
+								} else if (t === "number" && $.ig.util.getType(k) === "string") {
 									kVal = mul * k;
 								} else {
 									kVal = k;
@@ -4370,7 +4370,7 @@
 			});
 		},
 		_summaries: function (contents, data, gcval, allGroupData) {
-			var i, j, cs = this.options.columnSettings, s, ret = contents, arr, val, argsData, format;
+			var i, j, cs = this.options.columnSettings, s, ret = contents, arr, val, argsData;
 			/* check what summaries need to be applied
 			 the format is: columnKey_summaryFunction$$value$$
 			 nothing to calculate*/
@@ -4396,9 +4396,15 @@
 						val = $.ig.calcSummaries(s[ j ].summaryFunction, argsData, s[ j ].customSummary);
 						var dType = this.grid.columnByKey(cs[ i ].columnKey).dataType;
 						switch (dType) {
-							case "date": val = $.ig.formatter(new Date(val), "date", $.ig.regional.defaults.datePattern); break;
-							case "time": val = $.ig.formatter(new Date(val), "time", $.ig.regional.defaults.timePattern); break;
-							case "dateTime": val = $.ig.formatter(new Date(val), "dateTime", $.ig.regional.defaults.dateTimePattern); break;
+							case "date":
+								val = $.ig.formatter(new Date(val), "date", $.ig.regional.defaults.datePattern);
+								break;
+							case "time":
+								val = $.ig.formatter(new Date(val), "time", $.ig.regional.defaults.timePattern);
+								break;
+							case "dateTime":
+								val = $.ig.formatter(new Date(val), "dateTime", $.ig.regional.defaults.dateTimePattern);
+								break;
 							default: val = $.ig.formatter(val, "number", this.options.summarySettings.summaryFormat);
 						}
 						ret = ret.replace(cs[ i ].columnKey + s[ j ].summaryFunction + "$$value$$", val);
@@ -5040,7 +5046,11 @@
 				groupby = this, i, copy, gbObj, eArgs, noCancel, sExprs = [  ], gbExprs = [  ];
 			this.options.groupedColumns = [  ];
 			this.grid.dataSource.settings.sorting.expressions =
-				this.grid.dataSource.settings.sorting.expressions.filter(function (expr) { return !!expr.isSorting });
+				this.grid.dataSource.settings.sorting.expressions.filter(
+					function (expr) {
+						return !!expr.isSorting;
+					}
+				);
 			copy = this._orderedGroupedCols.slice(0);
 			this._orderedGroupedCols = [  ];
 			items.each(function () {
@@ -5152,7 +5162,7 @@
 				this._toggleGroup(event);
 				event.preventDefault();
 				event.stopPropagation();
-				$target.focus();
+				$target.trigger("focus");
 			}
 		},
 		_hidingFinishing: function () {
@@ -6023,7 +6033,8 @@
 					bEmptySummaries = false;
 					summaries = this._getDefaultSummaries(cols[ i ].dataType, defaultSummaries);
 					columnDefault.groupSummaries = summaries;
-				} else if ($.isArray(this.options.groupSummaries) && this.options.groupSummaries.length > 0) {
+				} else if (Array.isArray(this.options.groupSummaries) &&
+					this.options.groupSummaries.length > 0) {
 					/* Only specific default summaries are set */
 					bEmptySummaries = false;
 					summaries = this._getApplicableSummaries(cols[ i ].dataType,
@@ -6060,14 +6071,15 @@
 				} else if (columnSetting.groupSummaries === false) {
 					/* Summaries are disabled no matter what */
 					resSummariesSettings[ cols[ i ].key ].groupSummaries = [];
-				} else if ($.isArray(columnSetting.groupSummaries) && columnSetting.groupSummaries.length > 0) {
+				} else if (Array.isArray(columnSetting.groupSummaries) &&
+					columnSetting.groupSummaries.length > 0) {
 					/* Array with at least one summary */
 					bEmptySummaries = false;
 					summaries = this._getApplicableSummaries(cols[ i ].dataType,
 															columnSetting.groupSummaries,
 															defaultSummaries);
 					resSummariesSettings[ cols[ i ].key ].groupSummaries = summaries;
-				} else if ($.isArray(columnSetting.groupSummaries)) {
+				} else if (Array.isArray(columnSetting.groupSummaries)) {
 					/* Empty array */
 					resSummariesSettings[ cols[ i ].key ].groupSummaries = [];
 				}

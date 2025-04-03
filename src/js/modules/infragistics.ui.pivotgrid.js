@@ -1880,7 +1880,7 @@
 			/*  Prepare the level sort directions.*/
 			map = function (array) {
 				var i, m = {};
-				if ($.isArray(array)) {
+				if (Array.isArray(array)) {
 					for (i = 0; i < array.length; i++) {
 						if (!_aNull(array[ i ].levelUniqueName)) {
 							m[ array[ i ].levelUniqueName ] = array[ i ];

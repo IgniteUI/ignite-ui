@@ -869,7 +869,7 @@
 			}
 			/* L.A. 11 September 2012 Fixing bug #120485 The control still converts the hours to the local time zone
 			even when EnableUTCDates property is set */
-			if ($.type(val) === "date") {
+			if ($.ig.util.getType(val) === "date") {
 				val = $.ig.formatter(
 					val,
 					"date",

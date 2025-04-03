@@ -662,7 +662,7 @@
 				/* D.K. 20 Aug 2015 Fix for bug #203626 - Focus is lost when trying
 				to expand/collapse using keyboard navigation (with virtualization) */
 				/*if ($.ig.util.isIE) {
-					this.grid.container().focus();
+					this.grid.container().trigger("focus");
 				} */
 				this._unregisterEvents();
 				this._registerEvents();
@@ -675,12 +675,12 @@
 				ae = this.activeRow();
 			}
 			if (ae && ae.element instanceof $) {
-				ae.element.focus();
+				ae.element.trigger("focus");
 			} else if (this._storedActiveElement) {
 				if (this.options.mode === "cell") {
-					this._getCellByIdentifier(this._storedActiveElement).focus();
+					this._getCellByIdentifier(this._storedActiveElement).trigger("focus");
 				} else {
-					this._getRowsByIdentifier(this._storedActiveElement.id).focus();
+					this._getRowsByIdentifier(this._storedActiveElement.id).trigger("focus");
 				}
 			}
 		},
@@ -1565,7 +1565,7 @@
 				/* change owner */
 				this._selection.changeOwner(childSelection.grid);
 				/* focus container */
-				nextActiveElementParent.closest(".ui-iggrid").focus();
+				nextActiveElementParent.closest(".ui-iggrid").trigger("focus");
 				/* pass handle to child Selection */
 				childSelection._storedActiveIndex = null;
 				childSelection._navigateOwn(nextActiveElement, prevActiveElement, code, ctrlKey, shiftKey);
@@ -2614,7 +2614,7 @@
 				(rowIdx < sri || rowIdx >= sri + vrc) || (colIdx < sci || colIdx >= sci + vcc) : false;
 		},
 		_isDataElement: function (identifier) {
-			var type = $.type(identifier);
+			var type = $.ig.util.getType(identifier);
 			return type === "number" || type === "string" || !identifier.columnKey.startsWith("##");
 		},
 		_suppressKey: function (keyCode) {
@@ -3104,7 +3104,7 @@
 				element.addClass(this.css.activeRow);
 				initiallyFocused = element.filter(".initially-focused");
 				if (initiallyFocused.length) {
-					initiallyFocused.focus();
+					initiallyFocused.trigger("focus");
 					initiallyFocused.removeClass("initially-focused");
 					return;
 				}
@@ -3118,7 +3118,7 @@
 				//which causes flickering(it is easy to repr navigating through the last cells)
 				//execute ONLY if grid has width in px and last col has width in px and the grid has vertical scrollbar and virtualization is disabled
 				this._resizeGridWidth(true);
-				element.focus();
+				element.trigger("focus");
 				if (this._timeoutResizeGrid) {
 					clearTimeout(this._timeoutResizeGrid);
 					this._timeoutResizeGrid = null;
@@ -3127,7 +3127,7 @@
 					me._resizeGridWidth(false);
 				}, 100);
 			} else {
-				element.focus();
+				element.trigger("focus");
 			}
 		},
 		_deactivate: function () {
@@ -3623,7 +3623,7 @@
 		_selectedRowObject: function (identifier) {
 			// assume the identifier is always valid
 			var rowInfo = this.selection[ identifier ];
-			if ($.type(rowInfo) !== "object") {
+			if ($.ig.util.getType(rowInfo) !== "object") {
 				rowInfo = {};
 				this.selection[ identifier ] = rowInfo;
 			}
@@ -3731,7 +3731,7 @@
 				if (this.selection.hasOwnProperty(rowId)) {
 					for (cellId in this.selection[ rowId ]) {
 						if (this.selection[ rowId ].hasOwnProperty(cellId)) {
-							if ($.type(this.selection[ rowId ][ cellId ] === "object")) {
+							if ($.ig.util.getType(this.selection[ rowId ][ cellId ] === "object")) {
 								this.selection[ rowId ][ cellId ].locked = true;
 							} else {
 								this.selection[ rowId ][ cellId ] = { locked: true };
@@ -3757,7 +3757,7 @@
 				return false;
 			}
 			c = this.selection[ identifier.id ][ identifier.columnKey ];
-			if ($.type(c) === "object") {
+			if ($.ig.util.getType(c) === "object") {
 				if (!c.locked) {
 					delete this.selection[ identifier.id ][ identifier.columnKey ];
 					return true;
@@ -3779,7 +3779,7 @@
 		_selectedCellObject: function (identifier) {
 			// assume the identifier is always valid
 			var cellInfo = this.selection[ identifier.id ][ identifier.columnKey ], pos;
-			if ($.type(cellInfo) !== "object") {
+			if ($.ig.util.getType(cellInfo) !== "object") {
 				cellInfo = {};
 				this.selection[ identifier.id ][ identifier.columnKey ] = cellInfo;
 			}
