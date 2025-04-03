@@ -2156,7 +2156,7 @@
 			this.options.features = null;
 			if (options) {
 				if (options.dataSource &&
-					($.type(options.dataSource) === "array" || $.type(options.dataSource) === "object")) {
+					($.ig.util.getType(options.dataSource) === "array" || $.ig.util.getType(options.dataSource) === "object")) {
 					this.tmpDataSource = options.dataSource;
 					options.dataSource = null;
 					this._originalOptions = options;
@@ -2166,7 +2166,7 @@
 				least one column defined then autoGenerateColumns is automatically set to false */
 				if (options.autoGenerateColumns === undefined) {
 					cols = options.columns;
-					if ($.type(cols) === "array" && cols.length) {
+					if ($.ig.util.getType(cols) === "array" && cols.length) {
 						options.autoGenerateColumns = false;
 					}
 				}
@@ -2270,7 +2270,7 @@
 			});
 		},
 		_setOption: function (key, value) {
-			var isScrolling, caption, tmp, cval, t = $.type(value),
+			var isScrolling, caption, tmp, cval, t = $.ig.util.getType(value),
 			hasVirtualization = this.options.virtualization ||
 				this.options.rowVirtualization ||
 				this.options.columnVirtualization;
@@ -2788,7 +2788,7 @@
 				paramType="number|string" An identifier of the column which should be checked. It can be a key or visible index.
 				returnType="bool"
 			*/
-			var isFixed = false, typeColKey = $.type(colKey), cols;
+			var isFixed = false, typeColKey = $.ig.util.getType(colKey), cols;
 
 			if (!this.hasFixedColumns()) {
 				return false;
@@ -3115,7 +3115,7 @@
 			for (i = 0; i < t.length; i++) {
 				this._rlp.push([]);
 				for (j = 0; j < t[ i ].length; j++) {
-					if (t[ i ][ j ] && $.type(t[ i ][ j ]) === "string") {
+					if (t[ i ][ j ] && $.ig.util.getType(t[ i ][ j ]) === "string") {
 						col = this.columnByKey(t[ i ][ j ]);
 						res = this._getSizeOfMultiSpanCol(i, j, t);
 						this._rlp[ i ].push({
@@ -3133,7 +3133,7 @@
 			for (i = 0; i < this._rlp.length; i++) {
 				for (j = 0; j < this._rlp[ i ].length; j++) {
 					ni = this._rlp[ i ][ j ].col.navigationIndex;
-					if ($.type(ni) === "number" &&
+					if ($.ig.util.getType(ni) === "number" &&
 						ni < nv.length && ni >= 0) {
 						if (!nv[ ni ]) {
 							nv[ ni ] = 1;
@@ -3147,7 +3147,7 @@
 			for (i = 0; i < this._rlp.length; i++) {
 				for (j = 0; j < this._rlp[ i ].length; j++) {
 					ni = this._rlp[ i ][ j ].col.navigationIndex;
-					if ($.type(ni) !== "number" || !nv[ ni ]) {
+					if ($.ig.util.getType(ni) !== "number" || !nv[ ni ]) {
 						while (nv[ k ] && k < nv.length) {
 							k++;
 						}
@@ -4301,7 +4301,7 @@
 			}
 			/* M.H. 6 Jan 2014 Fix for bug #160364: noSuchColumnDefined error is not
 			thrown when an undefined column is used in getCellValue method */
-			if ($.type(colKey) === "string") {
+			if ($.ig.util.getType(colKey) === "string") {
 				for (i = 0; i < cols.length; i++) {
 					if (cols[ i ].key === colKey) {
 						colFound = true;
@@ -4331,7 +4331,7 @@
 				throw new Error(this._getLocaleValue("indexOutOfRange")
 					.replace("{max}", this._getDataView().length));
 			}
-			if ($.type(colKey) === "string") {
+			if ($.ig.util.getType(colKey) === "string") {
 				//	return this._getDataView()[id][colKey];
 				return this.dataSource.getCellValue(colKey, this._getDataView()[ id ]);
 			}
@@ -4351,7 +4351,7 @@
 				returnType="string" the cell text for the respective cell
 			*/
 			var colIndex;
-			if ($.type(colKey) === "string") {
+			if ($.ig.util.getType(colKey) === "string") {
 				if (this.columnByKey(colKey) === null) {
 					throw new Error(this._getLocaleValue("columnNotFound").replace("{key}", colKey));
 				}
@@ -4907,9 +4907,9 @@
 			if (this.options.dataSource) {
 				if (this.options.dataSource.tagName && this.options.dataSource.nodeType) {
 					t = $(this.options.dataSource);
-				} else if ($.type(this.options.dataSource.type) === "function" &&
+				} else if ($.ig.util.getType(this.options.dataSource.type) === "function" &&
 							this.options.dataSource.type() === "htmlTableString" &&
-							$.type(this.options.dataSource.dataSource) === "function") {
+							$.ig.util.getType(this.options.dataSource.dataSource) === "function") {
 					t = $(this.options.dataSource.dataSource());
 				}
 				if (t && t.is("table") && t.find("thead th").length > 0) {
@@ -5028,7 +5028,7 @@
 				different from the type of the dataSource get type of the dataSchema
 				(in cases like functiondatasource) */
 				/* M.H. 31 Mar 2015 Fix for bug 190451: Cannot bind grid to FunctionDataSource */
-				if (dsSchema && $.type(dsSchema) === "object" &&
+				if (dsSchema && $.ig.util.getType(dsSchema) === "object" &&
 					typeof dsSchema.schema === "object" &&
 					typeof dsSchema.isObjEmpty === "function" &&
 					dsSchema._type) {
@@ -5039,20 +5039,20 @@
 				} else {
 					dsSchema = null;
 				}
-				if ($.type(ds.settings.dataSource) === "array" ||
-					$.type(ds.settings.dataSource) === "object") {
+				if ($.ig.util.getType(ds.settings.dataSource) === "array" ||
+					$.ig.util.getType(ds.settings.dataSource) === "object") {
 					ds = ds.settings.dataSource;
-				} else if ($.type(ds.settings.dataSource) !== "string") {
+				} else if ($.ig.util.getType(ds.settings.dataSource) !== "string") {
 					ds = ds.data();
 				} else {
 					ds = [];
 				}
 			}
-			if ($.type(ds) === "string" && this.dataSource) {
+			if ($.ig.util.getType(ds) === "string" && this.dataSource) {
 				ds = this.dataSource.data();
 			}
 			/* M.H. 16 May 2012 Fix for bug #99426 */
-			if ($.type(ds) === "object" && this.options.responseDataKey) {
+			if ($.ig.util.getType(ds) === "object" && this.options.responseDataKey) {
 				ds = $.ig.findPath(ds, this.options.responseDataKey);
 			}
 			schema = {};
@@ -5110,7 +5110,7 @@
 						count++;
 					});
 				} else if (ds && ds.length && ds.length > 0 &&
-						$.type(ds) === "array") {
+						$.ig.util.getType(ds) === "array") {
 					// we need to iterate through all records, since the first one may not necessarily contain any children
 					//rec = this.options.dataSource[0];
 					for (i = 0; i < ds.length; i++) {
@@ -5119,7 +5119,7 @@
 							if (rec.hasOwnProperty(prop)) {
 								// if the column isn't already defined in the columns collection
 								if (this.columnByKey(prop) === null && !this._fieldExists(prop, schema) &&
-									$.type(rec[ prop ]) !== "object" && $.type(rec[ prop ]) !== "array") {
+									$.ig.util.getType(rec[ prop ]) !== "object" && $.ig.util.getType(rec[ prop ]) !== "array") {
 									schema.fields.push({ name: prop, type: $.ig.getColType(rec[ prop ]) });
 								} else if (this.options.columnLayouts &&
 									this.options.columnLayouts.filter(colLayoutFilter).length > 0 ) {
@@ -5173,7 +5173,7 @@
 				// fix for JSONP
 				/* we use $.ig.util.isJsonpUrl to automatically detect whether to instantiate
 				JSONP data source from the URL when jsonpRequest is not explicitly set */
-				if ($.type(dataOptions.dataSource) === "string" &&
+				if ($.ig.util.getType(dataOptions.dataSource) === "string" &&
 					(this.options.jsonpRequest || $.ig.util.isJsonpUrl(dataOptions.dataSource))) {
 					dataSource = new $.ig.JSONPDataSource(dataOptions);
 				} else if (this.options.restSettings.update.url !== null ||
@@ -5248,9 +5248,9 @@
 				ds = this.dataSource.data();
 			}
 			/* M.H. 16 May 2012 Fix for bug #99426 */
-			if ($.type(ds) === "object" && this.options.responseDataKey) {
+			if ($.ig.util.getType(ds) === "object" && this.options.responseDataKey) {
 				newDs = $.ig.findPath(ds, this.options.responseDataKey);
-				if ($.type(newDs) === "array") {
+				if ($.ig.util.getType(newDs) === "array") {
 					ds = newDs;
 				}
 			}
@@ -5274,7 +5274,7 @@
 				} else {
 					r = ds[ 0 ];
 				}
-				if ($.type(r) === "array" || isTable) {
+				if ($.ig.util.getType(r) === "array" || isTable) {
 					// check if we aren't binding to a table that has headers defined already
 					/*jscs:disable*/
 					hasHeaders = this._tb_h;
@@ -5383,7 +5383,7 @@
 				// we should have the data now in the data view
 				// determine automatically if we want virtualization enabled or not
 				// IMPORTANT: height must also be always set !
-				//if ($.type(this.options.virtualization) === "number" && this._getDataView().length > this.options.virtualization && this.options.height !== null) {
+				//if ($.ig.util.getType(this.options.virtualization) === "number" && this._getDataView().length > this.options.virtualization && this.options.height !== null) {
 				//	this.options.virtualization = true;
 				//}
 				//if (ar) {
@@ -6409,7 +6409,7 @@
 				/* M.H. 10 May 2016 Fix for bug 217001: Resizing does not take into account the
 				vertical scrollbar and some of cell text is not fully visible after resizing */
 				if ($.ig.util.isFF &&
-					($.type(w) === "number" || (w && w.indexOf && w.indexOf("px") > 0))) {
+					($.ig.util.getType(w) === "number" || (w && w.indexOf && w.indexOf("px") > 0))) {
 					w = parseFloat(w) - this._scrollbarWidth();
 				}
 				$vhc.css("width", w);
@@ -7817,7 +7817,7 @@
 			var c;
 			if (_aNull(this.options.height) ||
 					!this.options.height ||
-					($.type(this.options.height) === "string" && this.options.height.indexOf("%") > 0)) {
+					($.ig.util.getType(this.options.height) === "string" && this.options.height.indexOf("%") > 0)) {
 				return;
 			}
 			c = this.container();
@@ -8978,7 +8978,7 @@
 			*/
 			var data = this.dataSource.data(), pkCol, rec, tr, f,
 				pk = this.options.primaryKey, colKey, pkVal;
-			if ($.type(col) === "string") {
+			if ($.ig.util.getType(col) === "string") {
 				colKey = col;
 				col = this.columnByKey(colKey);
 			} else {
@@ -9257,7 +9257,7 @@
 						/* M.H. 22 Jan 2013 Fix for bug #130586 */
 						if (cols[ i ].unboundValues !== null &&
 							cols[ i ].unboundValues !== undefined &&
-							$.type(cols[ i ].unboundValues) === "array") {
+							$.ig.util.getType(cols[ i ].unboundValues) === "array") {
 							// M.H. 23 Jan 2013 Fix for bug #130586
 							if (this._rebindUnboundColumns === true ||
 									(cols[ i ].unboundValues.length > 0 &&
@@ -9445,9 +9445,9 @@
 							var $tbody = self.container().find("#" + self.id() + " > tbody"),
 								fe = self._focusDataRowIndex;
 							if (fe === 0) {
-									$tbody.find("> tr[data-row-idx=" + fe + "]").focus();
+									$tbody.find("> tr[data-row-idx=" + fe + "]").trigger("focus");
 								} else {
-									$tbody.find("> tr[data-row-idx=" + fe + "] > td:visible:last").focus();
+									$tbody.find("> tr[data-row-idx=" + fe + "] > td:visible:last").trigger("focus");
 							}
 							self._focusDataRowIndex = null;
 						});
@@ -9759,7 +9759,7 @@
 					w = cols[ i ].width;
 				}
 				w = _aNull(w) ? o.defaultColumnWidth : w;
-				if (!_aNull(w) && ($.type(w) !== "string" || !w.endsWith("%"))) {
+				if (!_aNull(w) && ($.ig.util.getType(w) !== "string" || !w.endsWith("%"))) {
 					allColsInPercentage = false;
 					break;
 				}
@@ -10068,11 +10068,11 @@
 					/* exclude headers & footers (if any) */
 					/* M.H. 9 Apr 2013 Fix for bug #139223: When virtualization
 					is enabled the grid starts expanding its height. */
-					if (($.type(this.options.height) === "string" &&
+					if (($.ig.util.getType(this.options.height) === "string" &&
 						this.options.height.indexOf("%") !== -1) ||
 						ch !== parseInt(this.options.height, 10)) {
 						this.container().height(this.options.height);
-						if ($.type(this.options.height) === "string" &&
+						if ($.ig.util.getType(this.options.height) === "string" &&
 							this.options.height.indexOf("%") !== -1) {
 							ch = parseInt(this.container().height() || 0, 10);
 						}
@@ -10258,7 +10258,7 @@
 					totalColWidth += desiredColWidthNumber;
 					/* M.H. 25 Sep 2014 Fix for bug #179192: The width returned by
 					columnByKey method is a number even though it's set as a string in pixels. */
-					if ($.type(col.width) === "string" && col.width.endsWith("px")) {
+					if ($.ig.util.getType(col.width) === "string" && col.width.endsWith("px")) {
 						col.width = desiredColWidthNumber + "px";
 					} else {
 						col.width = desiredColWidthNumber;
@@ -10717,7 +10717,7 @@
 			var i, cols = this.options.columns, ret = {};
 			for (i = 0; i < cols.length; i++) {
 				if (cols[ i ].formatter !== undefined) {
-					if ($.type(cols[ i ].formatter) === "function") {
+					if ($.ig.util.getType(cols[ i ].formatter) === "function") {
 						ret[ cols[ i ].key + "Formatter" ] = cols[ i ].formatter;
 					} else if (window[ cols[ i ].formatter ] &&
 						typeof window[ cols[ i ].formatter ] === "function") {
@@ -10902,7 +10902,7 @@
 					for (i = 0; i < this._virtualRowCount &&
 						i < this._totalRowCount &&
 						this._startRowIndex + i < data.length; i++) {
-						if ($.type(data[ i ]) === "array") {
+						if ($.ig.util.getType(data[ i ]) === "array") {
 							// K.D. January 17th, 2013 Bug #119619 The rendering should go through _renderRecord
 							row = $(this._renderRecord([ data[ this._startRowIndex + i ] ], i, isFixed));
 						} else {
@@ -12048,7 +12048,7 @@
 		_enableHeaderCellFeature: function (th) {
 			// apply css class to the specified header cell(or the header cell with the specified column key)
 			var $th;
-			if ($.type(th) === "string") {
+			if ($.ig.util.getType(th) === "string") {
 				$th = this.container().find("#" + this.id() + "_" + th);
 			} else {
 				$th = th;
@@ -12218,7 +12218,7 @@
 			}
 			widget = "igGrid" + featureObject.name;
 			/* validate widget */
-			if ($.type(this.element[ widget ]) !== "function") {
+			if ($.ig.util.getType(this.element[ widget ]) !== "function") {
 				throw new Error(this._getLocaleValue("noSuchWidget").replace("{featureName}", widget));
 			}
 			/* M.H. 3 July 2012 Fix for bug #115938 */
@@ -12241,7 +12241,7 @@
 			}
 			var widget = "igGrid" + featureObject.name;
 			/* validate widget */
-			if ($.type(this.element[ widget ]) !== "function") {
+			if ($.ig.util.getType(this.element[ widget ]) !== "function") {
 				throw new Error(this._getLocaleValue("noSuchWidget").replace("{featureName}", widget));
 			}
 			/* L.A. 31 July 2012 Fixing bug #113983 After a 'destroy' of a feature, 'dataBind' throws a js error */
@@ -12257,7 +12257,7 @@
 			for (i = 0; i < this.options.features.length; i++) {
 				feature = this.element.data("igGrid" + this.options.features[ i ].name);
 				if (feature && feature !== args.owner && feature.options && feature.options.type === "local") {
-					if (feature._onUIDirty && $.type(feature._onUIDirty) === "function") {
+					if (feature._onUIDirty && $.ig.util.getType(feature._onUIDirty) === "function") {
 						feature._onUIDirty(e, args);
 					}
 				}
@@ -12486,7 +12486,7 @@
 			var avgRowHeight, $scrollContainer = this._scrollContainer(),
 				pos = parseInt(scrollerPosition, 10);
 			/* it is scrollerPosition is how much to be scrolled in pixels */
-			if ($.type(scrollerPosition) !== "string") {
+			if ($.ig.util.getType(scrollerPosition) !== "string") {
 				/* M.H. 28 Feb 2014 Fix for bug #164139: IGGrid virtualScrollTo
 				doesn't seem to be reliable for fixed and continuous virtualization */
 				if (this.options.virtualizationMode === "fixed") {
@@ -13115,7 +13115,7 @@
 		_savePersistenceData: function (data, feature, layout) {
 			// layout is ID(taken from the ID of the DOM element) of the specific child layout
 			var topmostGrid = this, featureId = feature;
-			if ($.type(layout) === "string" && layout.length > 0) {
+			if ($.ig.util.getType(layout) === "string" && layout.length > 0) {
 				topmostGrid = this.element.closest(".ui-iggrid-root").data("igGrid") || this;
 				if (layout !== topmostGrid.element[ 0 ].id) {
 					featureId = feature + "_" + layout;
@@ -13127,7 +13127,7 @@
 		},
 		_getPersistenceData: function (feature, layout) {
 			var topmostGrid = this, featureId = feature;
-			if ($.type(layout) === "string" && layout.length > 0) {
+			if ($.ig.util.getType(layout) === "string" && layout.length > 0) {
 				topmostGrid = this.element.closest(".ui-iggrid-root").data("igGrid") || this;
 				if (layout !== topmostGrid.element[ 0 ].id) {
 					featureId = feature + "_" + layout;

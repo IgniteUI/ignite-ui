@@ -446,7 +446,7 @@
 			/* call renderContextRowFunc(if set as function reference or name of the function) */
 			/* if returned result is string then it is used as html set in $textArea */
 			var func = this.options.renderContextRowFunc, f;
-			if ($.type(func) === "function") {
+			if ($.ig.util.getType(func) === "function") {
 				f = func;
 			} else if (window[ func ] && typeof window[ func ] === "function") {
 				f = window[ func ];
@@ -506,7 +506,7 @@
 			if (html) {
 				$text.html(html);
 			} else {
-				if ($.type(parents) === "array") {
+				if ($.ig.util.getType(parents) === "array") {
 					parentsLen = parents.length;
 					if (breadcrumbKey === null || breadcrumbKey === undefined) {
 						breadcrumbKey = this.grid.options.primaryKey;
@@ -557,7 +557,7 @@
 			if (html) {
 				$tr.html(html);
 			} else {
-				if ($.type(parents) === "array" || !parents.length) {
+				if ($.ig.util.getType(parents) === "array" || !parents.length) {
 					parentsLen = parents.length;
 					/* root */
 					if (parentsLen === 1) {
@@ -598,7 +598,7 @@
 		},
 		_rowAdded: function (row) {
 			/* M.H. 19 May 2017 Fix for bug 237420: When trying to add a row In TreeGrid and Paging is enabled JavaScript error is thrown */
-			if (!row || $.type(row) === "string") {
+			if (!row || $.ig.util.getType(row) === "string") {
 				return;
 			}
 			var isChildRow = parseInt(row.attr("aria-level")) > 0,

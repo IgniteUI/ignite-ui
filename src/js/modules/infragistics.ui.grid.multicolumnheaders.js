@@ -228,7 +228,7 @@
                 col = oldCols[ i ];
                 col.rowspan = col.rowspan || col.rowSpan;
                 /* M.H. 4 July 2012 Fix for bug #116205 */
-                if ($.type(col.rowspan) === "string") {
+                if ($.ig.util.getType(col.rowspan) === "string") {
                     col.rowspan = parseInt(col.rowspan, 10);
                 }
                 if (col.rowspan > 0) {

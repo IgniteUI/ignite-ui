@@ -211,7 +211,7 @@
 				pageSize = gridElement.data("igGridPaging") ? gridElement.data("igGridPaging").pageSize() : 0,
 				startRowIndex = (pageIndex * pageSize),
 				opts = owner.options,
-				dataIdSelector = $.type(rowId) === "number" || $.type(rowId) === "string" ?
+				dataIdSelector = $.ig.util.getType(rowId) === "number" || $.ig.util.getType(rowId) === "string" ?
 					"[data-id='" + rowId + "']" : "",
 				bindingFunction;
 			if (ko.isObservable(owner.dataSource.kods)) {

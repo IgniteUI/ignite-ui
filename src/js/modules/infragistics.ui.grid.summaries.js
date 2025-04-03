@@ -1365,12 +1365,12 @@
 			/*@Ignored@*/
 		},
 		_setRenderSummaryCellFunction: function (func) {
-			if (func && $.type(func) !== "function") {
+			if (func && $.ig.util.getType(func) !== "function") {
 				if (window[ func ] && typeof window[ func ] === "function") {
 					func = window[ func ];
 				}
 			}
-			if (func && $.type(func) === "function") {
+			if (func && $.ig.util.getType(func) === "function") {
 				this._renderCellHandler = func;
 			} else {
 				this._renderCellHandler = $.proxy(this._renderCell, this);
@@ -2888,7 +2888,7 @@
 				function () {
 					$dialog.data("isAnimating", false);
 					if ($dialog.is(":visible") === true) {
-						$dialog.focus();
+						$dialog.trigger("focus");
 						/* M.H. 3 Oct 2013 Fix for bug #153904: When you open feature chooser and move column by dragging the feature chooser does not close. */
 						self.grid._focusedElement = $dialog;
 						self._activeDialog = $dialog;
@@ -2984,7 +2984,7 @@
 			/* L.A. 15 January 2013 - Fixing bug #130642, 128891 */
 			/* The hierarchical grid bound to remote data throws a js error when you expand a row. */
 			if (this.grid.dataSource.type && this.grid.dataSource.type() === "remoteUrl" &&
-					this.grid._dataOptions && $.type(this.grid._dataOptions.dataSource) === "string") {
+					this.grid._dataOptions && $.ig.util.getType(this.grid._dataOptions.dataSource) === "string") {
 				this.grid.dataSource.settings.dataSource = this.grid._dataOptions.dataSource;
 			}
 		},
@@ -3225,7 +3225,7 @@
 				/* M.H. 14 Oct. 2011 Fix for bug 88116 */
 				if (self._activeDialog) {
 					self._activeDialog.data("focussed", true);
-					self._activeDialog.focus();
+					self._activeDialog.trigger("focus");
 				}
 				event.preventDefault();
 				event.stopPropagation();
@@ -3234,7 +3234,7 @@
 				/* M.H. 14 Oct. 2011 Fix for bug 88116 */
 				if (self._activeDialog) {
 					self._activeDialog.data("focussed", true);
-					self._activeDialog.focus();
+					self._activeDialog.trigger("focus");
 				}
 				event.preventDefault();
 				event.stopPropagation();
@@ -3268,7 +3268,7 @@
 						if (self._summariesRows.length > 0) {
 							self.grid.container().find("#" + self._id("summaries", "footer_row_button_dd",
 								self._summariesRows[ 0 ].type, columnKey))
-								.focus();
+								.trigger("focus");
 						}
 					}
 				}
@@ -3643,7 +3643,7 @@
 			data = this._dataSummaries();
 			if (o.callee !== null &&
 					o.callee !== undefined &&
-					$.type(o.callee) === "function") {
+					$.ig.util.getType(o.callee) === "function") {
 				data = o.callee(data);
 			}
 			if (data === null || data === undefined) {

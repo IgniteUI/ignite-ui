@@ -626,7 +626,7 @@
 			paramType="bool" optional="true" Specifies where the unfixed column should be rendered after or before the target column. This parameter is disregarded if there is no target column specified.
 			returnType="object" Object description: { result: indicates whether unfixing is successful, error: error message describing the reason unfixing has failed, col: reference to the column object(if column identifier is not valid - then its value is null) }
 			*/
-			if ($.type(arguments[ 1 ]) === "boolean") {// in previous version 2nd argument was isGroupHeader, 3rd - target, 4th - after
+			if ($.ig.util.getType(arguments[ 1 ]) === "boolean") {// in previous version 2nd argument was isGroupHeader, 3rd - target, 4th - after
 				target = arguments[ 2 ];
 				after = arguments[ 3 ];
 			}
@@ -942,7 +942,7 @@
 			return this._isVirtualGrid() && this.grid.options.virtualizationMode === "continuous";
 		},
 		_getColById: function (colId) {
-			if ($.type(colId) === "string") {
+			if ($.ig.util.getType(colId) === "string") {
 				return this.grid.columnByKey(colId);
 			}
 			return this.grid.options.columns[ colId ];
@@ -990,7 +990,7 @@
 		},
 		_calcTblWidth: function ($tbl, delta) {
 			var styleWidth = $tbl[ 0 ].style.width, w;
-			if ($.type(styleWidth) === "string" && styleWidth.indexOf("%") > -1) {
+			if ($.ig.util.getType(styleWidth) === "string" && styleWidth.indexOf("%") > -1) {
 				return styleWidth;
 			}
 			w = parseInt(styleWidth, 10) || 0;
@@ -1068,7 +1068,7 @@
                 vIndTo;// visible index TO - including data-skip(non-data) columns;
 
 			vIndFrom = this.grid.getVisibleIndexByKey(colObj.children[ 0 ].key, true);
-			if ($.type(target) === "string") { // it is passed key
+			if ($.ig.util.getType(target) === "string") { // it is passed key
 				tObj = grid._analyzeColumnByKey(target);
 			}
 			if (_aNull(target)) {
@@ -1598,7 +1598,7 @@
 			paramType="bool" optional="true" Specifies where the fixed column should be moved after or before the target column. This parameter is disregarded if there is no target column specified.
 			returnType="object" Object description: { result: indicates whether fixing is successful, error: error message describing the reason fixing has failed, col: reference to the column object(if column identifier is not valid - then its value is null) }
 			*/
-			if ($.type(arguments[ 1 ]) === "boolean") {// in previous version 2nd argument was isGroupHeader, 3rd - target, 4th - after
+			if ($.ig.util.getType(arguments[ 1 ]) === "boolean") {// in previous version 2nd argument was isGroupHeader, 3rd - target, 4th - after
 				target = arguments[ 2 ];
 				after = arguments[ 3 ];
 			}
@@ -1649,7 +1649,7 @@
 			if (res.colWidth !== parseFloat(res.col.width)) {
 				res.col.width = res.colWidth;
 			}
-			after = $.type(after) === "boolean" ? after : true;
+			after = $.ig.util.getType(after) === "boolean" ? after : true;
 			if (isInit && !this.element.data("fixingApplied")) {
 				this._renderMainFixedContainer();
 				this.fixNonDataColumns();
@@ -3854,13 +3854,13 @@
 				/* M.H. 3 Dec 2014 Fix for bug #185566: ColumnFixing should throw a JavaScript exception that it doesn't support igGrid.width set in % */
 				/* if defaultColumnWidth is set we should not check for each of the column widths */
 				if (dW) {
-					if ($.type(dW) === "string" && dW.indexOf("%") > 0) {
+					if ($.ig.util.getType(dW) === "string" && dW.indexOf("%") > 0) {
 						throw new Error(this._getLocaleValue("defaultColumnWidthInPercentageNotSupported"));
 					}
 				}
 				$.each(cols, function (ind, col) {
 					var w = col.width;
-					if ((!w && !dW) || ($.type(w) === "string" && w.indexOf("%") > 0)) {
+					if ((!w && !dW) || ($.ig.util.getType(w) === "string" && w.indexOf("%") > 0)) {
 						throw new Error(
 							self._getLocaleValue("columnsWidthShouldBeSetInPixels").replace("{key}",
 								col.key));
@@ -3937,7 +3937,7 @@
 					/* M.H. 6 Mar 2015 Fix for bug 188873: When continuous virtualization is enabled and you hide a column from the fixed and unfixed areas cells and headers are misaligned. */
 					/* if grid is virtual and width is not set explicitly or it is in percentage - we should not change its width */
 					var w = $tbl[ 0 ].style.width;
-					if ($.type(w) === "string" &&
+					if ($.ig.util.getType(w) === "string" &&
 						(w.indexOf("%") !== -1 || w === "")) {
 						return;
 					}

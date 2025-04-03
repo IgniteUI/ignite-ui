@@ -605,7 +605,7 @@
 			}
 		    var widget = "igListView" + featureObject.name;
 			/* validate widget */
-			if ($.type($("#" + this.element[ 0 ].id)[ widget ]) !== "function") {
+			if ($.ig.util.getType($("#" + this.element[ 0 ].id)[ widget ]) !== "function") {
 				throw new Error(this._locale("noSuchWidget") + " " + widget);
 			}
 			/* instantiate widget */
@@ -710,7 +710,7 @@
 			}
 			if (bindings.textKey) {
 				binding = key = bindings.textKey;
-				if ($.type(binding) === "object") {
+				if ($.ig.util.getType(binding) === "object") {
 					key = binding.fieldName;
 				}
 				if (key) {
@@ -735,7 +735,7 @@
 			}
 			if (bindings.countKey) {
 				binding = key = bindings.countKey;
-				if ($.type(binding) === "object") {
+				if ($.ig.util.getType(binding) === "object") {
 					key = binding.fieldName;
 				}
 				if (key) {
@@ -749,7 +749,7 @@
 			}
 			if (bindings.headerKey) {
 				binding = key = bindings.headerKey;
-				if ($.type(binding) === "object") {
+				if ($.ig.util.getType(binding) === "object") {
 					key = binding.fieldName;
 				}
 				if (key) {
@@ -766,7 +766,7 @@
 			}
 			if (bindings.descriptionKey) {
 				binding = key = bindings.descriptionKey;
-				if ($.type(binding) === "object") {
+				if ($.ig.util.getType(binding) === "object") {
 					key = binding.fieldName;
 				}
 				if (key) {
@@ -832,7 +832,7 @@
 					"IsDivider"
 				];
 			if ((opt.bindings === null || opt.bindings === undefined) &&
-					ds && ds.length && ds.length > 0 && $.type(ds) === "array") {
+					ds && ds.length && ds.length > 0 && $.ig.util.getType(ds) === "array") {
 				opt.bindings = {};
 				schema = {};
 				schema.fields = [];
@@ -924,7 +924,7 @@
 			if (prop === "PrimaryKey") {
 				return "PrimaryKey";
 			}
-			if ($.type(val) === "string") {
+			if ($.ig.util.getType(val) === "string") {
 				if (val.indexOf(".gif") > -1 || val.indexOf(".png") > -1 || val.indexOf(".jpg") > -1) {
 					return "ImageUrl";
 				}
@@ -933,10 +933,10 @@
 				}
 				return "Text";
 			}
-			if ($.type(val) === "number") {
+			if ($.ig.util.getType(val) === "number") {
 				return "Count";
 			}
-			if ($.type(val) === "boolean") {
+			if ($.ig.util.getType(val) === "boolean") {
 				return "IsDivider";
 			}
 			return null;
@@ -1266,7 +1266,7 @@
 							this.dataSource.schema().fields() :
 							[], field, x, newObj = $.extend({}, val);
 			if (binding) {
-				if ($.type(binding) === "object") {
+				if ($.ig.util.getType(binding) === "object") {
 					if (binding.format || binding.dataType === "date") {
 						return $.ig.formatter(
 												val[ binding.fieldName ],
@@ -1400,7 +1400,7 @@
 			var dsSet, o = this.options, ds = o.dataSource;
 			if (!(ds instanceof $.ig.DataSource)) {
 				/* fix for JSONP */
-				if ($.type(dataOptions.dataSource) === "string" &&
+				if ($.ig.util.getType(dataOptions.dataSource) === "string" &&
 						dataOptions.dataSource.indexOf("$callback=?") !== -1) {
 					this.dataSource = new $.ig.JSONPDataSource(dataOptions);
 				} else {
@@ -1571,8 +1571,8 @@
 				_originalBindings = $.mobile.igList.prototype.options.bindings;
 			}
 			$.mobile.igList.prototype.options.bindings = null;
-			if (options && options.dataSource && ($.type(options.dataSource) === "array" ||
-					$.type(options.dataSource) === "object")) {
+			if (options && options.dataSource && ($.ig.util.getType(options.dataSource) === "array" ||
+					$.ig.util.getType(options.dataSource) === "object")) {
 				this.tmpDataSource = options.dataSource;
 				options.dataSource = null;
 				/* later we would need to restore the data source to the original external options object */
@@ -1603,7 +1603,7 @@
 			this.options.dataSource = this._tmpds;
 			this._tmpds = null;
 			opts.dataSource = rootds;
-			if ($.type(hdsoptions.dataSource) === "string") {
+			if ($.ig.util.getType(hdsoptions.dataSource) === "string") {
 				opts.dataSourceUrl = hdsoptions.dataSource;
 			}
 
@@ -1693,7 +1693,7 @@
 			schema.searchField = this.options.responseDataKey;
 
 			if (bindings === null) {
-				if (ds && ((ds.length && ds.length > 0 && $.type(ds) === "array") ||
+				if (ds && ((ds.length && ds.length > 0 && $.ig.util.getType(ds) === "array") ||
 						(ds.tagName && (ds.tagName.toLowerCase() === "ul" || ds.tagName.toLowerCase() === "ol")))) {
 					opt.bindings = {};
 					for (x = 0; x < ds.length; ++x) {
@@ -1864,7 +1864,7 @@
 			if (prop === "PrimaryKey") {
 				return "PrimaryKey";
 			}
-			if ($.type(val) === "string") {
+			if ($.ig.util.getType(val) === "string") {
 				if (val.indexOf(".gif") > -1 || val.indexOf(".png") > -1 || val.indexOf(".jpg") > -1) {
 					return "ImageUrl";
 				}
@@ -1873,10 +1873,10 @@
 				}
 				return "Text";
 			}
-			if ($.type(val) === "number") {
+			if ($.ig.util.getType(val) === "number") {
 				return "Count";
 			}
-			if ($.type(val) === "boolean") {
+			if ($.ig.util.getType(val) === "boolean") {
 				return "IsDivider";
 			}
 			return null;
@@ -1958,12 +1958,12 @@
 				return;
 			}
 			/* add fields which are complex objects (or arrays) */
-			for (i = 0; ds && ds.length && $.type(ds) === "array" && i < ds.length; i++) {
+			for (i = 0; ds && ds.length && $.ig.util.getType(ds) === "array" && i < ds.length; i++) {
 				rec = ds[ i ];
 				for (prop in rec) {
 					if (rec.hasOwnProperty(prop)) {
 						if (!$this._fieldExists(prop, schema) &&
-								($.type(rec[ prop ]) === "array" || $.type(rec[ prop ]) === "object")) {
+								($.ig.util.getType(rec[ prop ]) === "array" || $.ig.util.getType(rec[ prop ]) === "object")) {
 							schema.fields.push({ name: prop, type: $.ig.getColType(rec[ prop ]) });
 						}
 					}
@@ -1989,7 +1989,7 @@
 								hasSubPage = true;
 							}
 						} else {
-							/* make sure the case where the children also have response key is also considered: || $.type(data[ childprop ]) === "object" */
+							/* make sure the case where the children also have response key is also considered: || $.ig.util.getType(data[ childprop ]) === "object" */
 							if (val[ childprop ] &&
 									val[ childprop ].length !== undefined &&
 									val[ childprop ].length > 0) {
@@ -2039,7 +2039,7 @@
 
 				childds = hList._hds.dataAt(itemId, keyspath + keyspathvar);
 
-				if ($.type(childds) !== "array" && !cOpts.responseDataKey && childds !== undefined) {
+				if ($.ig.util.getType(childds) !== "array" && !cOpts.responseDataKey && childds !== undefined) {
 					childds = [ childds ];
 				} else if (childds === null || childds === undefined) {
 					childds = [];
@@ -2069,12 +2069,12 @@
 				if (!sp) {
 					/* pass layout / level info */
 					cOpts.dataSource = childds;
-					if ($.type(ds) === "string") {
+					if ($.ig.util.getType(ds) === "string") {
 						cOpts.dataSourceUrl = ds;
 					}
 					/* if a dataSourceUrl is set, we need to ensure that we pass the path to the child list
 					/* so that it can be later bound from the server-side code */
-					if (cOpts.dataSourceUrl && $.type(cOpts.dataSourceUrl) === "string") {
+					if (cOpts.dataSourceUrl && $.ig.util.getType(cOpts.dataSourceUrl) === "string") {
 						if (cOpts.dataSourceUrl.indexOf("?") !== -1) {
 							cOpts.dataSourceUrl += "&" + hList._hds._encodeUrlPath(itemId, cOpts.key); /*itemId + "/[" + cOpts.key + "]";*/
 						} else {
@@ -2147,7 +2147,7 @@
 							cOpts.dataSourceType = "remoteUrl";
 						} else {
 							/* 10 Oct. 2011 - Fix for bug #91254 */
-							if ($.type(cOpts.dataSource) === "string" && $.type(ds) !== "string") {
+							if ($.ig.util.getType(cOpts.dataSource) === "string" && $.ig.util.getType(ds) !== "string") {
 								/* DAY 4/11/12 106993- Exception is thrown when clicking on a category in Load On Demand sample */
 								if (cOpts.dataSource.indexOf("?") === -1) {
 									cOpts.dataSource += "?" + hList._hds._encodeUrlPath(itemId, cOpts.key);
@@ -2155,7 +2155,7 @@
 									cOpts.dataSource += "&" + hList._hds._encodeUrlPath(itemId, cOpts.key);
 								}
 								cOpts.dataSourceType = "remoteUrl";
-							} else if ($.type(ds) === "string") {
+							} else if ($.ig.util.getType(ds) === "string") {
 								if (cOpts.dataSource.indexOf("?") === -1) {
 									cOpts.dataSource += "?" + hList._hds._encodeUrlPath(itemId, cOpts.key);
 								} else {
@@ -2261,10 +2261,10 @@
 		/* auto generation of layouts */
 		_generateLayouts: function () {
 			var rec, i, ds = this.options.dataSource;
-			if (($.type(ds) !== "array" && $.type(ds) !== "object") || ds.length === 0) {
+			if (($.ig.util.getType(ds) !== "array" && $.ig.util.getType(ds) !== "object") || ds.length === 0) {
 				return;
 			}
-			if ($.type(ds) === "object" && this.options.responseDataKey) {
+			if ($.ig.util.getType(ds) === "object" && this.options.responseDataKey) {
 				ds = ds[ this.options.responseDataKey ] || ds;
 			}
 			for (i = 0; i < ds.length; i++) {
@@ -2275,13 +2275,13 @@
 		_generateLayout: function (record, options) {
 			var name, layout, tmpLayout, i, rec, hasRespKey = false;
 			for (name in record) {
-				if (record.hasOwnProperty(name) && ($.type(record[ name ]) === "array" ||
-					($.type(record[ name ]) === "object" &&
+				if (record.hasOwnProperty(name) && ($.ig.util.getType(record[ name ]) === "array" ||
+					($.ig.util.getType(record[ name ]) === "object" &&
 						options.responseDataKey &&
-						$.type(record[ name ][ options.responseDataKey ]) === "array"))) {
+						$.ig.util.getType(record[ name ][ options.responseDataKey ]) === "array"))) {
 					rec = record[ name ];
-					if (options.responseDataKey && $.type(rec) === "object") {
-						if (rec[ options.responseDataKey ] && $.type(rec[ options.responseDataKey ]) === "array") {
+					if (options.responseDataKey && $.ig.util.getType(rec) === "object") {
+						if (rec[ options.responseDataKey ] && $.ig.util.getType(rec[ options.responseDataKey ]) === "array") {
 							rec = rec[ options.responseDataKey ];
 							hasRespKey = true;
 						} else {

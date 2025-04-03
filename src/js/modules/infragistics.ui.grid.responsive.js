@@ -1042,7 +1042,7 @@
 				if (cs[ i ].configuration && cs[ i ].configuration[ m ] &&
 					cs[ i ].configuration[ m ].formatter) {
 					nf = cs[ i ].configuration[ m ].formatter;
-					nf = $.type(nf) === "string" ? window[ nf ] : nf;
+					nf = $.ig.util.getType(nf) === "string" ? window[ nf ] : nf;
 				} else {
 					nf = col.key ? this._defaultColumnFormatters[ col.key ] :
 						this._defaultColumnFormatters[ $.inArray(col, this.grid.options.columns) ];
@@ -1130,7 +1130,7 @@
 			formattedData = $.extend(true, {}, data);
 			for (key in formattedData) {
 				if (formattedData.hasOwnProperty(key)) {
-					dtype = $.type(data[ key ]);
+					dtype = $.ig.util.getType(data[ key ]);
 					formattedData[ key ] = this.grid._renderCell(data[ key ],
 						this.grid.columnByKey(key) || {}, formattedData, null,
 						dtype === "object" || dtype === "array");
@@ -1370,7 +1370,7 @@
 			this._mode = this._getCurrentMode();
 			this._defaultColumnTemplates = this._getDefaultColumnTemplates();
 			this._defaultColumnFormatters = this._getDefaultColumnFormatters();
-			if ($.isArray(this.grid._initialHiddenColumns)) {
+			if (Array.isArray(this.grid._initialHiddenColumns)) {
 				for (i = 0; i < this.grid._initialHiddenColumns.length; i++) {
 					this.grid._initialHiddenColumns[ i ].hidden = true;
 				}

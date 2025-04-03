@@ -2245,7 +2245,7 @@
 			paramType="object" The new value for the cell.
 			*/
 			var provider, providerWrapper;
-			if (rowId === null || rowId === undefined || $.type(colKey) !== "string") {
+			if (rowId === null || rowId === undefined || $.ig.util.getType(colKey) !== "string") {
 				return;
 			}
 			if (value === undefined) {
@@ -2279,7 +2279,7 @@
 			paramType="object" Pairs of values in the format { column1Key: value1, column2Key: value2, ... } .
 			*/
 			var key, provider, providerWrapper, shouldUpdate = false;
-			if (rowId === null || rowId === undefined || $.type(values) !== "object") {
+			if (rowId === null || rowId === undefined || $.ig.util.getType(values) !== "object") {
 				return;
 			}
 			if (!this._recOrPropFound(rowId)) {
@@ -2360,10 +2360,10 @@
 			if (this.isEditing()) {
 				throw new Error(this._getLocaleValue("editingInProgress"));
 			}
-			if ($.type(column) === "string") {
+			if ($.ig.util.getType(column) === "string") {
 				columnKey = column;
 				columnIndex = this._getVisibleIndexForKey(columnKey);
-			} else if ($.type(column) === "number" && column >= 0 && column < visibleColumns.length) {
+			} else if ($.ig.util.getType(column) === "number" && column >= 0 && column < visibleColumns.length) {
 				columnKey = visibleColumns[ column ].key;
 				columnIndex = column;
 			}
@@ -2608,7 +2608,7 @@
 			}
 		},
 		_setOption: function (key, value) {
-			var opts = this.options, vt = $.type(value);
+			var opts = this.options, vt = $.ig.util.getType(value);
 			/* users may get the columnSettings, do some changes and pass the array
 			back to the grid - we would want for the change to be accepted*/
 			if (opts[ key ] === value && vt !== "object" && vt !== "array") {
@@ -3832,7 +3832,7 @@
 			var key, noChange = true;
 			for (key in newValues) {
 				if (newValues.hasOwnProperty(key)) {
-					if ($.type(newValues[ key ]) === "date" && $.type(prevValues[ key ]) === "date") {
+					if ($.ig.util.getType(newValues[ key ]) === "date" && $.ig.util.getType(prevValues[ key ]) === "date") {
 						noChange = noChange && newValues[ key ].getTime() === prevValues[ key ].getTime();
 					} else {
 						noChange = noChange && newValues[ key ] === prevValues[ key ];
@@ -4067,9 +4067,9 @@
 					// focus the done/cancel container
 					db = $("#" + this.grid.id() + "_updating_done");
 					if (db.hasClass(this.css.buttonDisabled)) {
-						db.siblings().first().focus();
+						db.siblings().first().trigger("focus");
 					} else {
-						db.focus();
+						db.trigger("focus");
 					}
 					return;
 				}
@@ -4153,7 +4153,7 @@
 				if (this.options.showDoneCancelButtons) {
 					// focus the done/cancel container
 					db = $("#" + this.grid.id() + "_updating_cancel");
-					db.focus();
+					db.trigger("focus");
 					return;
 				}
 				if (!this._endEdit(evt, true, false) || isAdd) {
@@ -4326,9 +4326,9 @@
 					// focus the done/cancel container
 					db = $("#" + this.grid.id() + "_updating_done");
 					if (db.hasClass(this.css.buttonDisabled)) {
-						db.siblings().first().focus();
+						db.siblings().first().trigger("focus");
 					} else {
-						db.focus();
+						db.trigger("focus");
 					}
 					return;
 				}
@@ -4554,7 +4554,7 @@
 			if (element || dontToggle) {
 				this._actElement = element;
 			} else {
-				this._actElement.focus();
+				this._actElement.trigger("focus");
 			}
 		},
 		_selectionMode: function () {
@@ -4828,7 +4828,7 @@
 			};
 			for (key in this._editTriggers) {
 				if (this._editTriggers.hasOwnProperty(key)) {
-					if ($.type(trg) === "array") {
+					if ($.ig.util.getType(trg) === "array") {
 						this._editTriggers[ key ] = $.inArray(key, trg);
 					} else {
 						this._editTriggers[ key ] = trg.toLowerCase().indexOf(key) >= 0;
@@ -4906,7 +4906,7 @@
 			if (original || notNew) {
 				// return the latest record values
 				this._origRec = record;
-				return $.type(columnKey) === "string" ? record[ columnKey ] : record;
+				return $.ig.util.getType(columnKey) === "string" ? record[ columnKey ] : record;
 			}
 			/* the record was not found in the data source or as part of a transaction
 			therefore we need to throw an exception */
@@ -4920,7 +4920,7 @@
 				defVals = {};
 				for (i = 0; i < settings.length; i++) {
 					if (settings[ i ].defaultValue !== undefined &&
-						$.type(settings[ i ].columnKey) === "string") {
+						$.ig.util.getType(settings[ i ].columnKey) === "string") {
 						defVals[ settings[ i ].columnKey ] = settings[ i ].defaultValue;
 					}
 				}
@@ -4956,7 +4956,7 @@
 					pkType = pkColumn.dataType;
 				} else {
 					pkType = data && data.length > 0 && data[ 0 ][ pk ] !== null && data[ 0 ][ pk ] !== undefined ?
-						$.type(data[ 0 ][ pk ]) : null;
+						$.ig.util.getType(data[ 0 ][ pk ]) : null;
 				}
 				this._pkt = pkType;
 			}
@@ -5119,12 +5119,12 @@
 			provider.refreshValue();
 			nval = provider.getValue();
 			oval = this._originalValues[ columnKey ];
-			hf = $.type(provider.editor.field) === "function";
+			hf = $.ig.util.getType(provider.editor.field) === "function";
 			if (hf) {
 				ac = provider.editor.field().attr("autocomplete");
 				provider.editor.field().attr("autocomplete", "off");
 			}
-			if ($.type(nval) === "date" && $.type(oval) === "date") {
+			if ($.ig.util.getType(nval) === "date" && $.ig.util.getType(oval) === "date") {
 				if (nval.getTime() !== oval.getTime()) {
 					provider.setValue(new Date(oval.getTime()), true);
 					if (hf) {
@@ -5230,11 +5230,11 @@
 			errorCallback params to the igDataSource.saveChanges API */
 			fS = this.options.saveChangesSuccessHandler;
 			if (fS) {
-				if ($.type(fS) === "string" && window[ fS ] && $.type(window[ fS ]) === "function") {
+				if ($.ig.util.getType(fS) === "string" && window[ fS ] && $.ig.util.getType(window[ fS ]) === "function") {
 					fS = window[ fS ];
 				}
 			}
-			if ($.type(fS) !== "function") {
+			if ($.ig.util.getType(fS) !== "function") {
 				fS = null;
 			}
 			this._addChangesSuccessHandler = function (data) {
@@ -5260,10 +5260,10 @@
 			errorCallback params to the igDataSource.saveChanges API */
 			if (this.options.saveChangesErrorHandler) {
 				fE = this.options.saveChangesErrorHandler;
-				if ($.type(fE) === "string" && window[ fE ] && $.type(window[ fE ]) === "function") {
+				if ($.ig.util.getType(fE) === "string" && window[ fE ] && $.ig.util.getType(window[ fE ]) === "function") {
 					fE = window[ fE ];
 				}
-				if ($.type(fE) === "function") {
+				if ($.ig.util.getType(fE) === "function") {
 					this._addChangesErrorHandler = function (jqXHR, textStatus, errorThrown) {
 						fE(jqXHR, textStatus, errorThrown);
 					};
@@ -5573,7 +5573,7 @@
 				sl._scrollTop(this.element.height() - container.height());
 			}
 			/* increase the inner counter for the auto-generated PK */
-			if ($.type(this._pkVal) === "number") {
+			if ($.ig.util.getType(this._pkVal) === "number") {
 				this._pkVal++;
 			}
 			if (!suppress) {
@@ -6146,7 +6146,7 @@
 				.appendTo(mainTd);
 			$("<span></span>")
 				.text(addRowLabel)
-				.css("outline", 0)
+				.css("outline", "none")
 				.attr({
 					"tabIndex": 0,
 					"data-localeid": "addRowLabel"

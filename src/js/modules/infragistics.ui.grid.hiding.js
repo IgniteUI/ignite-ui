@@ -2450,12 +2450,12 @@
 					switch (keyCode) {
 						case $.ui.keyCode.ESCAPE:
 							self._toggleDropDown(button, dropDown, true);
-							$hInd.focus();
+							$hInd.trigger("focus");
 							break;
 						case $.ui.keyCode.ENTER:
 						case $.ui.keyCode.SPACE:
 							if ($target.is("li")) {
-								$target.mousedown();
+								$target.trigger("mousedown");
 								e.preventDefault();// do not scroll if SPACEBAR is pressed
 							}
 							break;
@@ -2466,12 +2466,12 @@
 							}
 							if (!e.shiftKey) {
 								if ($li.is(":last-child")) {
-									$li.closest("ul").find("li:first-child").focus();
+									$li.closest("ul").find("li:first-child").trigger("focus");
 									e.preventDefault();
 								}
 							} else {
 								if ($li.is(":first-child")) {
-									$li.closest("ul").find("li:last-child").focus();
+									$li.closest("ul").find("li:last-child").trigger("focus");
 									e.preventDefault();
 								}
 							}
@@ -2554,7 +2554,7 @@
 					},
 					keydown: function (e) {
 						if (e.keyCode === $.ui.keyCode.ENTER || e.keyCode === $.ui.keyCode.SPACE) {
-							$(e.target).mousedown();
+							$(e.target).trigger("mousedown");
 							e.preventDefault();
 						}
 					}
@@ -2589,7 +2589,7 @@
 			dropDown.toggle(this.options.dropDownAnimationDuration, function () {
 				if (dropDown.is(":visible") === true) {
 					/* M.H. 19 May 2012 Fix for bug #111585 */
-					dropDown.find("ul").focus();
+					dropDown.find("ul").trigger("focus");
 					button.addClass(self.css.hiddenColumnIndicatorSelected);
 					button.attr("data-indicator-selected", "true");
 				} else {

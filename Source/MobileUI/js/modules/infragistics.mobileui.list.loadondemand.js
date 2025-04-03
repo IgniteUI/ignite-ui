@@ -220,9 +220,9 @@
 					} else {
 						childDS = hList._hds.root();
 					}
-					if (childDS && ($.type(childDS) === "array" ||
+					if (childDS && ($.ig.util.getType(childDS) === "array" ||
 						(listOptions.responseDataKey &&
-							$.type(childDS[ listOptions.responseDataKey ]) === "array"))) {
+							$.ig.util.getType(childDS[ listOptions.responseDataKey ]) === "array"))) {
 						for (i = pageIndex * list.dataSource.settings.paging.pageSize;
 								i < list.dataSource._dataView.length;
 								++i) {

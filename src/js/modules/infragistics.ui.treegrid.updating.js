@@ -711,7 +711,7 @@
 				row = this._updateUIForTransaction(t);
 				this._notifyRowAdded(row);
 				/* increase the inner counter for the auto-generated PK */
-				if ($.type(this._pkVal) === "number") {
+				if ($.ig.util.getType(this._pkVal) === "number") {
 					this._pkVal++;
 				}
 				if (!suppress) {

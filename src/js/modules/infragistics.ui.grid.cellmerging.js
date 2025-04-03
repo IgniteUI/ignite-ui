@@ -632,7 +632,7 @@
 				} else {
 					columnModel.merged = false;
 				}
-				if ($.type(colSetting.mergeStrategy) === "function") {
+				if ($.ig.util.getType(colSetting.mergeStrategy) === "function") {
 					columnModel.fn = colSetting.mergeStrategy;
 				} else {
 					switch (colSetting.mergeStrategy) {
@@ -643,7 +643,7 @@
 							columnModel.fn = this._mergeNull;
 							break;
 						default:
-							if ($.type(window[ colSetting.mergeStrategy ]) === "function") {
+							if ($.ig.util.getType(window[ colSetting.mergeStrategy ]) === "function") {
 								columnModel.fn = $.proxy(window[ colSetting.mergeStrategy ], this);
 								break;
 							}
@@ -676,7 +676,7 @@
 				columnSetting = columnSettings[ i ];
 				if (columnSetting.columnKey) {
 					setting = settings[ columnSetting.columnKey ];
-				} else if ($.type(columnSetting.columnIndex)) {
+				} else if ($.ig.util.getType(columnSetting.columnIndex)) {
 					setting = settings[ columns[ columnSetting.columnIndex ].key ];
 				} else {
 					continue;
@@ -695,7 +695,7 @@
 			return sortedColumns;
 		},
 		_normalizeColumnId: function (column) {
-			return $.type(column) === "number" ? this.grid.options.columns[ column ].key : column;
+			return $.ig.util.getType(column) === "number" ? this.grid.options.columns[ column ].key : column;
 		},
 		_hasVirtualization: function () {
 			return this.grid.options.virtualization ||
@@ -743,8 +743,8 @@
 		},
 		/* predefined merge strategy funcs */
 		_mergeDuplicate: function (prevRec, curRec, columnKey) {
-			if ($.type(prevRec[ columnKey ]) === "string" &&
-				$.type(curRec[ columnKey ]) === "string" &&
+			if ($.ig.util.getType(prevRec[ columnKey ]) === "string" &&
+				$.ig.util.getType(curRec[ columnKey ]) === "string" &&
 				this.grid.dataSource.settings.sorting.caseSensitive === false) {
 				return prevRec[ columnKey ].toLowerCase() === curRec[ columnKey ].toLowerCase();
 			}
@@ -774,8 +774,8 @@
 				return false;
 			}
 
-			if ($.type(record[ columnKey1 ]) === "string" &&
-				$.type(record[ columnKey2 ]) === "string" &&
+			if ($.ig.util.getType(record[ columnKey1 ]) === "string" &&
+				$.ig.util.getType(record[ columnKey2 ]) === "string" &&
 				this.grid.dataSource.settings.sorting.caseSensitive === false) {
 				return record[ columnKey1 ].toLowerCase() === record[ columnKey2 ].toLowerCase();
 			}

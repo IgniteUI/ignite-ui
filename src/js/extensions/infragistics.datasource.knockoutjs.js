@@ -238,7 +238,7 @@
 				/* also update the knockout data source */
 				this._setCellValue(t.rowId, t.col, t.value);
 			} else if (t.type === "row") {
-				if ($.type(t.row) === "array") {
+				if ($.ig.util.getType(t.row) === "array") {
 					for (i = 0; i < t.row.length; i++) {
 						rec[ i ] = t.row[ i ];
 						if (origRec) {
@@ -372,7 +372,7 @@
 							cd = data[ j ][ kp[ i ] ];
 							if (paths.length > 1 && i < paths.length - 1 &&
 								this.settings.responseDataKey &&
-								$.type(cd) !== "array" &&
+								$.ig.util.getType(cd) !== "array" &&
 								cd[ this.settings.responseDataKey ]) {
 								/* L.A. 24 January 2013 - Fixing bug #131448 */
 								if (ko.isObservable(cd[ this.settings.responseDataKey ])) {

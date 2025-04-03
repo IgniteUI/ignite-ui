@@ -60,7 +60,7 @@
 			}
 			this.options.targetButton.data("onFocus", focus);
 			if (focus) {
-				$target.focus();
+				$target.trigger("focus");
 			}
 		},
 		registerElements: function (elements) {
@@ -133,7 +133,7 @@
 				$containment = this.options.containment,
 				$window = $(window);
 			/* M.H. 26 Sep 2013 Fix for bug #150389: Feature chooser is not properly shown when browser window is scrolled left */
-			if (mw && $.type(mw) === "string") {
+			if (mw && $.ig.util.getType(mw) === "string") {
 				mw = parseInt(mw, 10);
 			}
 			$popover = this.popover;
@@ -145,7 +145,7 @@
 				} else {
 					availableWidth = $window.width();
 				}
-				if (mw && $.type(mw) === "number" && mw < availableWidth) {
+				if (mw && $.ig.util.getType(mw) === "number" && mw < availableWidth) {
 					availableWidth = mw;
 				}
 				/* M.H. 9 Oct 2014 Fix for bug #182398: Column Chooser icon always comes under other features and there is a large blank space on the right side */
@@ -307,7 +307,7 @@
 		},
 		_id: function (name, suffix) {
 			var res = this.gridId + "_" + name;
-			if (suffix !== undefined && suffix !== null && $.type(suffix) === "string") {
+			if (suffix !== undefined && suffix !== null && $.ig.util.getType(suffix) === "string") {
 				res += "_" + suffix;
 			}
 			return res;
@@ -334,7 +334,7 @@
 			/* if callback feature function returns false(for instance in column fixing it is cancelled) then it should return false and feature chooser should not be updated */
 			var method,
 			returnType = true,
-			methodType = $.type(feature.method),
+			methodType = $.ig.util.getType(feature.method),
 			featureData = this.grid.element.data("igGrid" + feature.name);
 
 			if (methodType === "string") {
@@ -353,7 +353,7 @@
 			/* the event should be called from button - e.g. in filtering it tries to get column cell -  */
 			/* which is parent of the target element */
 			/* M.H. 10 Jun 2013 Fix for bug #144214: The "Fix Column" option changes even when column fixing is refused. */
-			if ($.type(feature.method) === "string") {
+			if ($.ig.util.getType(feature.method) === "string") {
 				returnType = featureData[ feature.method ](event, columnKey, isSelected, feature.methodData);
 			} else {
 				returnType = feature.method(event, columnKey, isSelected, feature.methodData);
@@ -766,7 +766,7 @@
 			if (this.data[ columnKey ] === null || this.data[ columnKey ] === undefined) {
 				this.data[ columnKey ] = [  ];
 			}
-			if ($.type(this.data[ columnKey ].order) !== "number") {
+			if ($.ig.util.getType(this.data[ columnKey ].order) !== "number") {
 				this.data[ columnKey ].order = 0;
 			}
 
@@ -816,7 +816,7 @@
 			/*popoverInstance.container().attr("tabindex", "0"); */
 			$dropDown.on("iggridfeaturechooserpopovershown", function () {
 				self._visiblePopover = dropDownId;
-				/*popoverInstance.container().focus().data("onFocus", true); */
+				/*popoverInstance.container().trigger("focus").data("onFocus", true); */
 			});
 			$dropDown.on("iggridfeaturechooserpopoverhiding", function () {
 				if (self._activeSubmenuId) {
@@ -824,7 +824,7 @@
 					self._activeSubmenuId = null;
 				}
 				/*$dropDown.find("[ data-submenu ]").hide(); */
-				/*popoverInstance.container().focus().data("onFocus", true); */
+				/*popoverInstance.container().trigger("focus").data("onFocus", true); */
 			});
 			data = this.data[ columnKey ];
 
@@ -843,7 +843,7 @@
 						} else if (e.keyCode === $.ui.keyCode.TAB &&
 							!e.shiftKey &&
 							popoverInstance.isShown()) {
-								popoverInstance.popover.find("li[ data-fc-order ]:first").focus();
+								popoverInstance.popover.find("li[ data-fc-order ]:first").trigger("focus");
 								e.stopPropagation();
 								e.preventDefault();
 						}
@@ -855,20 +855,20 @@
 
 						switch (keyCode) {
 							case $.ui.keyCode.ESCAPE:
-								$targetButton.data("onFocus", false).focus();
+								$targetButton.data("onFocus", false).trigger("focus");
 								popoverInstance._closePopover();
 								break;
 							case $.ui.keyCode.TAB:
 								$elem = $(this);
 								if (!e.shiftKey) {
 									if ($elem.is(":last-child")) {
-										$elem.closest("ul").find("li:first-child").focus();
+										$elem.closest("ul").find("li:first-child").trigger("focus");
 										e.preventDefault();
 									}
 									/*e.stopPropagation(); */
 								} else {
 									if ($elem.is(":first-child")) {
-										$elem.closest("ul").find("li:last-child").focus();
+										$elem.closest("ul").find("li:last-child").trigger("focus");
 										e.preventDefault();
 									}
 								}
@@ -879,7 +879,7 @@
 								if ($elem.length === 0) {
 									$elem = $(this).closest("ul").find("li:first-child");
 								}
-								$elem.focus();
+								$elem.trigger("focus");
 								e.preventDefault();
 								break;
 							case $.ui.keyCode.LEFT:
@@ -888,7 +888,7 @@
 								if ($elem.length === 0) {
 									$elem = $(this).closest("ul").find("li:last-child");
 								}
-								$elem.focus();
+								$elem.trigger("focus");
 								e.preventDefault();
 								break;
 						}
@@ -1057,7 +1057,7 @@
 						if (keyCode === $.ui.keyCode.DOWN) {
 							$submenu = $("#" + submenuId);
 							if ($submenu.is(":visible")) {
-								$submenu.find("[ data-fc-item ]:first").focus();
+								$submenu.find("[ data-fc-item ]:first").trigger("focus");
 							} else {
 								self._toggleSubmenu(columnKey, featureName, data);
 							}

@@ -1503,7 +1503,7 @@
 					if (!self._checkSortingAllowed(colKey)) {
 						return;
 					}
-					/*th.find("a").focus();*/
+					/*th.find("a").trigger("focus");*/
 					self._handleSort(event);
 					/* sync the grid's scrollbar if the grid has width
 					check if there is a scrollLeft
@@ -1799,7 +1799,7 @@
 		_getHeaderCellByIdentifier: function (identifier) {
 			var $headerCell, colKey;
 
-			if ($.type(identifier) === "number") {
+			if ($.ig.util.getType(identifier) === "number") {
 				colKey = this.grid.options.columns[ identifier ].key;
 			} else {
 				colKey = identifier;
@@ -1843,7 +1843,7 @@
 				sortingNewExprs, curNewExpr, compareFunc;
 			/* M.H. 21 August 2015 Fix for bug 205045: Sorted column’s background color style disappears when a vertical scrollbar is moved if virtualization is enabled.*/
 			this._activeSortedCol = null;
-			if ($.type(index) === "number") {
+			if ($.ig.util.getType(index) === "number") {
 				colKey = this.grid.options.columns[ index ].key;
 			} else {
 				colKey = index;
@@ -1877,7 +1877,7 @@
 			/*check for custom sort func*/
 			compareFunc = null;
 			if (s && s.compareFunc) {
-				if ($.type(s.compareFunc) === "function") {
+				if ($.ig.util.getType(s.compareFunc) === "function") {
 					compareFunc = s.compareFunc;
 				} else if (typeof s.compareFunc === "string" && window[ s.compareFunc ] &&
 					typeof window[ s.compareFunc ] === "function") {
@@ -2044,7 +2044,7 @@
 				apiCall = !header;
 			/* M.H. 21 August 2015 Fix for bug 205045: Sorted column’s background color style disappears when a vertical scrollbar is moved if virtualization is enabled.*/
 			this._activeSortedCol = null;
-			if ($.type(index) === "number") {
+			if ($.ig.util.getType(index) === "number") {
 				colKey = this.grid.options.columns[ index ].key;
 			} else {
 				colKey = index;
@@ -2361,7 +2361,7 @@
 								settings[ j ] [ "userSet_" + key ] = cs[ i ][ key ]; // we need to do that so after rebind the original user defined settings are restored
 							}
 							if (key === "currentSortDirection" && cs[ i ][ key ]) {
-								if ($.type(settings[ j ].columnKey) !== "number") {
+								if ($.ig.util.getType(settings[ j ].columnKey) !== "number") {
 									/* M.H. 9 May 2012 Fix for bug #111339 - we should not include 2 objects with the same field names in defaultExpressions
 									 M.H. 23 Aug 2012 Fix for bug #119413 - if there is sorting expression from group by ignore the sorting expression*/
 									isToSkipGroupBySortingExpr = false;
@@ -3674,7 +3674,7 @@
 			this.grid.dataSource.settings.sorting.sortUrlKey = this.options.sortUrlKey;
 			this.grid.dataSource.settings.sorting.sortUrlAscValueKey = this.options.sortUrlKeyAscValue;
 			this.grid.dataSource.settings.sorting.sortUrlDescValueKey = this.options.sortUrlKeyDescValue;
-			if ($.type(this.options.customSortFunction) === "function") {
+			if ($.ig.util.getType(this.options.customSortFunction) === "function") {
 				this.grid.dataSource.settings.sorting.customFunc =
 					this.options.customSortFunction;
 			} else if (typeof this.options.customSortFunction === "string") {

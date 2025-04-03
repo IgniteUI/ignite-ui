@@ -388,7 +388,7 @@
 					index = parseInt(sorting, 10);
 					sorting = options.presets[ index ].sortedFields;
 				}
-				if ($.type(sorting) === "array") {
+				if ($.ig.util.getType(sorting) === "array") {
 					index = 0;
 					for (x = 0; x < sorting.length; ++x) {
 						sortedFields[ index ] = { fieldName: sorting[ x ].fieldName, dir: sorting[ x ].direction };
@@ -1080,7 +1080,7 @@
 			sorting.sortUrlKey = options.sortUrlKey;
 			sorting.sortUrlAscValueKey = options.sortUrlKeyAscValue;
 			sorting.sortUrlDescValueKey = options.sortUrlKeyDescValue;
-			if ($.type(options.customSortFunction) === "function") {
+			if ($.ig.util.getType(options.customSortFunction) === "function") {
 				sorting.customFunc = options.customSortFunction;
 			}
 			presets = options.sortedFields;

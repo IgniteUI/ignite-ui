@@ -2731,7 +2731,7 @@
 			this.options.features = [];
 			this.options.columnLayouts = [];
 			if (options.dataSource &&
-					($.type(options.dataSource) === "array" || $.type(options.dataSource) === "object")) {
+					($.ig.util.getType(options.dataSource) === "array" || $.ig.util.getType(options.dataSource) === "object")) {
 				this.tmpDataSource = options.dataSource;
 				options.dataSource = null;
 				/* later we would need to restore the data source to the original external options object */
@@ -2766,7 +2766,7 @@
 			this.options.dataSource = this._tmpds;
 			this._tmpds = null;
 			opts.dataSource = rootds;
-			if ($.type(hdsoptions.dataSource) === "string") {
+			if ($.ig.util.getType(hdsoptions.dataSource) === "string") {
 				opts.dataSourceUrl = hdsoptions.dataSource;
 			}
 			if (!this._columnsGeneratedHandler) {
@@ -2817,10 +2817,10 @@
 		/* auto generation of layouts */
 		_generateLayouts: function () {
 			var rec, i, ds = this.options.dataSource;
-			if (($.type(ds) !== "array" && $.type(ds) !== "object") || ds.length === 0) {
+			if (($.ig.util.getType(ds) !== "array" && $.ig.util.getType(ds) !== "object") || ds.length === 0) {
 				return;
 			}
-			if ($.type(ds) === "object" && this.options.responseDataKey) {
+			if ($.ig.util.getType(ds) === "object" && this.options.responseDataKey) {
 				ds = ds[ this.options.responseDataKey ] || ds;
 			}
 			for (i = 0; i < ds.length; i++) {
@@ -2831,12 +2831,12 @@
 		_generateLayout: function (record, options) {
 			var name, layout, tmpLayout, i, rec, hasRespKey = false;
 			for (name in record) {
-				if (record.hasOwnProperty(name) && ($.type(record[ name ]) === "array" ||
-					($.type(record[ name ]) === "object" && options.responseDataKey &&
-						$.type(record[ name ][ options.responseDataKey ]) === "array"))) {
+				if (record.hasOwnProperty(name) && ($.ig.util.getType(record[ name ]) === "array" ||
+					($.ig.util.getType(record[ name ]) === "object" && options.responseDataKey &&
+						$.ig.util.getType(record[ name ][ options.responseDataKey ]) === "array"))) {
 					rec = record[ name ];
-					if (options.responseDataKey && $.type(rec) === "object") {
-						if (rec[ options.responseDataKey ] && $.type(rec[ options.responseDataKey ]) === "array") {
+					if (options.responseDataKey && $.ig.util.getType(rec) === "object") {
+						if (rec[ options.responseDataKey ] && $.ig.util.getType(rec[ options.responseDataKey ]) === "array") {
 							rec = rec[ options.responseDataKey ];
 							hasRespKey = true;
 						} else {
@@ -3356,10 +3356,10 @@
 							);
 					}
 					childds = this._hds.dataAt(rowid, keyspath + keyspathvar);
-					/* if ($.type(childds) !== "array") { */
+					/* if ($.ig.util.getType(childds) !== "array") { */
 					if (childds === null || childds === undefined) {
 						childds = [];
-					} else if ($.type(childds) !== "array" &&
+					} else if ($.ig.util.getType(childds) !== "array" &&
 						!opts[ i ].responseDataKey && childds !== undefined) {
 						childds = [ childds ];
 					}
@@ -3398,10 +3398,10 @@
 						opts[ i ].dataSource = childds;
 						/* L.A. 15 January 2013 - Fixing bug #130730 */
 						/* When the dataSource of the HGrid is URL the remote features in child layouts do not use the correct Url for their requests. */
-						if ($.type(ds) === "string" && this.options.rest !== true && !opts[ i ].dataSourceUrl) {
+						if ($.ig.util.getType(ds) === "string" && this.options.rest !== true && !opts[ i ].dataSourceUrl) {
 							opts[ i ].dataSourceUrl = ds;
 						}
-						if (opts[ i ].dataSourceUrl && $.type(opts[ i ].dataSourceUrl) === "string") {
+						if (opts[ i ].dataSourceUrl && $.ig.util.getType(opts[ i ].dataSourceUrl) === "string") {
 							if (!this.options.odata) {
 								opts[ i ].dataSourceUrl = $.ig.util.appendToQueryString(
 									opts[ i ].dataSourceUrl,
@@ -3445,7 +3445,7 @@
 							childgrids[ i ].igGrid(opts[ i ]);
 							childgrids[ i ].attr("data-path", keyspath + keyspathvar);
 							childgrids[ i ].attr("data-ids", rowid);
-							if (opts[ i ].dataSourceUrl && $.type(opts[ i ].dataSourceUrl) === "string" &&
+							if (opts[ i ].dataSourceUrl && $.ig.util.getType(opts[ i ].dataSourceUrl) === "string" &&
 								this.options.odata) {
 								/*This is for scenario when initially the child data is expanded but there are remote features that need a remote url.
 								OData will always wrap the child response in d.results for the new request so the response data key for the child grid should be updated. */
@@ -3539,16 +3539,16 @@
 								opts[ i ].dataSourceType = "remoteUrl";
 							} else {
 								// 10 Oct. 2011 - Fix for bug #91254
-								if ($.type(ds) !== "string") {
+								if ($.ig.util.getType(ds) !== "string") {
 									// it is possible ds to be array - check bug 210760
-									if ($.type(opts[ i ].dataSource) === "string") {
+									if ($.ig.util.getType(opts[ i ].dataSource) === "string") {
 										opts[ i ].dataSource =  $.ig.util.appendToQueryString(
 											opts[ i ].dataSource,
 											this._hds._encodeUrlPath(rowid, opts[ i ].key)
 										);
 										opts[ i ].dataSourceType = "remoteUrl";
 									/* M.H. 11 Apr 2017 Fix for bug 235250: Exception is thrown when trying to expand an empty child when load on demand is enabled (initialDataBindDepth : 0) */
-									} else if ($.type(childds) === "array") {
+									} else if ($.ig.util.getType(childds) === "array") {
 										opts[ i ].dataSource = childds;
 									}
 								} else {
@@ -3560,7 +3560,7 @@
 								}
 							}
 							/* M.H. 17 May 2013 Fix for bug #142453: Remote inhereted operations for third layout throw js error (GroupBy, Paging and Sorting) */
-							if ($.type(opts[ i ].dataSource) === "string") {
+							if ($.ig.util.getType(opts[ i ].dataSource) === "string") {
 								opts[ i ].dataSourceUrl = opts[ i ].dataSource;
 							}
 						}
@@ -3697,7 +3697,7 @@
 				if (currPathVar.charAt(0) !== "/") {
 					currPathVar = "/" + currPathVar;
 				}
-				if ($.type(dsobj) === "string" && dsobj !== dsString) {
+				if ($.ig.util.getType(dsobj) === "string" && dsobj !== dsString) {
 					dsString = dsobj.substring(0, dsobj.lastIndexOf("/")) +
 						dsString.substring(dsString.lastIndexOf("/"));
 				}
@@ -3840,7 +3840,7 @@
 				schema.fields = [];
 				if (this.options.dataSource && this.options.dataSource.length &&
 						this.options.dataSource.length > 0 &&
-						$.type(this.options.dataSource) === "array") {
+						$.ig.util.getType(this.options.dataSource) === "array") {
 					rec = this.options.dataSource[ 0 ];
 					for (prop in rec) {
 						if (rec.hasOwnProperty(prop)) {
@@ -4133,7 +4133,7 @@
 							}
 						} else {
 							// M.H. 29 May 2014 Fix for bug #170463: A JavaScript exception is thrown when igHierarchicalGrid.childrenDataProperty is used instead of igHierarchicalGrid.key
-							// make sure the case where the children also have response key is also considered: || $.type(data[ childprop ]) === "object"
+							// make sure the case where the children also have response key is also considered: || $.ig.util.getType(data[ childprop ]) === "object"
 							if (data[ childprop ]) {
 								if (data[ childprop ].length !== undefined &&
 									(data[ childprop ].length > 0 ||
@@ -4267,13 +4267,13 @@
 				return;
 			}
 			/* add fields which are complex objects (or arrays) */
-			for (i = 0; ds && ds.length && $.type(ds) === "array" && i < ds.length; i++) {
+			for (i = 0; ds && ds.length && $.ig.util.getType(ds) === "array" && i < ds.length; i++) {
 				rec = ds[ i ];
 				for (prop in rec) {
 					if (rec.hasOwnProperty(prop)) {
 						if (!$this._fieldExists(prop, schema) &&
-							($.type(rec[ prop ]) === "array" ||
-							$.type(rec[ prop ]) === "object")) {
+							($.ig.util.getType(rec[ prop ]) === "array" ||
+							$.ig.util.getType(rec[ prop ]) === "object")) {
 							schema.fields.push({ name: prop, type: $.ig.getColType(rec[ prop ]) });
 						}
 					}
@@ -4368,7 +4368,7 @@
 		_optsFor: function (popts) {
 			var i, j, o = [], layouts;
 			if (popts.columnLayouts && popts.columnLayouts.length > 0 &&
-				$.type(popts.columnLayouts) === "array") {
+				$.ig.util.getType(popts.columnLayouts) === "array") {
 				layouts = popts.columnLayouts;
 				for (j = 0; j < layouts.length; j++) {
 					// handle features inheritance. Parameters passed - parent options and child options
@@ -4595,7 +4595,7 @@
 			if (level > 0 &&
 					this.options.initialDataBindDepth === -1 &&
 					this._hds.settings.type === "json" &&
-					$.type(grid.options.dataSource) === "string") {
+					$.ig.util.getType(grid.options.dataSource) === "string") {
 				keyspath = "";
 				rowid = "";
 				popts = grid.options;
