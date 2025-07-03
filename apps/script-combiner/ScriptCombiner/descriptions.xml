@@ -21,6 +21,7 @@
 		<LocalizedDescriptionString ID="igNotifier" Value="Component that offers informative feedback about system state."/>
 		<LocalizedDescriptionString ID="igValidator" Value="Component that offers validation options for variety of page elements."/>
 		<LocalizedDescriptionString ID="igVideoPlayer" Value="Component that displays HTML 5 videos."/>
+		<LocalizedDescriptionString ID="igAdvancedTemplating" Value="An extension of igTemplating that provides advanced templating features such as conditional rendering and iteration."/>
 		<LocalizedDescriptionString ID="igTemplating" Value="A JavaScript library used to apply a content template to HTML elements."/>
 		<LocalizedDescriptionString ID="gridDescription" Value="Component used for displaying tabular data."/>
 		<LocalizedDescriptionString ID="igGrid" Value="Allows moving columns to change their order."/>
@@ -132,6 +133,7 @@
 		<LocalizedDescriptionString ID="igNotifier" Value="Component that offers informative feedback about system state."/>
 		<LocalizedDescriptionString ID="igValidator" Value="Component that offers validation options for variety of page elements."/>
 		<LocalizedDescriptionString ID="igVideoPlayer" Value="Component that displays HTML 5 videos."/>
+		<LocalizedDescriptionString ID="igAdvancedTemplating" Value="An extension of igTemplating that provides advanced templating features such as conditional rendering and iteration."/>
 		<LocalizedDescriptionString ID="igTemplating" Value="A JavaScript library used to apply a content template to HTML elements."/>
 		<LocalizedDescriptionString ID="gridDescription" Value="Component used for displaying tabular data."/>
 		<LocalizedDescriptionString ID="igGrid" Value="Allows moving columns to change their order."/>
