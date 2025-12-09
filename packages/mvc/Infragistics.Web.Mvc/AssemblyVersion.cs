@@ -8,7 +8,7 @@
         /// <summary>
         /// Specify copyright year
         /// </summary>
-		public const string EndCopyrightYear = "2024";
+		public const string EndCopyrightYear = "2025";
 #if CLR5
 		/// <summary>
 		/// The CLR version
@@ -33,7 +33,7 @@
         /// <summary>
         /// Set major and minor version of the assembly.
         /// </summary>
-		public const string MajorMinor = "24.2";
+		public const string MajorMinor = "25.1";
 		//public const string Build = "20111";
         /// <summary>
         /// Set revision number

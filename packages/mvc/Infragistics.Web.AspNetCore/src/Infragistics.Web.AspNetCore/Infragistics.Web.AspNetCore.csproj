@@ -2,11 +2,11 @@
 
   <PropertyGroup>
     <Description>Infragistics.Web.AspNetCore Class Library</Description>
-    <VersionPrefix>9.24.2.1</VersionPrefix>
+    <VersionPrefix>10.25.1.1</VersionPrefix>
     <Authors>Infragistics</Authors>
     <lang></lang>
     <ConfigName></ConfigName>
-    <TargetFrameworks>netcoreapp3.1;net5.0;net6.0;net46;net7.0;net8.0;net9.0</TargetFrameworks>
+    <TargetFrameworks>netcoreapp3.1;net5.0;net6.0;net46;net7.0;net8.0;net9.0;net10.0</TargetFrameworks>
     <DelaySign>true</DelaySign>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <AssemblyName>Infragistics.Web.AspNetCore</AssemblyName>

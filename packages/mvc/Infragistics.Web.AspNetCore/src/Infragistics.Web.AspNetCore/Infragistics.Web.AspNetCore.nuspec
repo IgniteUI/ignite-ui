@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
 	<metadata>
 		<id>Infragistics.Web.AspNetCore$lang$</id>
-		<version>9.24.2.1</version>
+		<version>10.25.1.1</version>
 		<authors>Infragistics</authors>
 		<owners>Infragistics</owners>
 		<requireLicenseAcceptance>false</requireLicenseAcceptance>
@@ -52,5 +52,7 @@
 		<file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net8.0\ja" />
 		<file src="bin\release\net9.0\**\Infragistics.Web.AspNetCore.*" target="lib\net9.0"  exclude="**\*.pdb;**\*.json"/>
 		<file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net9.0\ja" />
+		<file src="bin\release\net10.0\**\Infragistics.Web.AspNetCore.*" target="lib\net10.0"  exclude="**\*.pdb;**\*.json"/>
+		<file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net10.0\ja" />
 	</files>
 </package>
