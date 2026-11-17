@@ -1,0 +1,20 @@
+﻿<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>ScriptCombiner_EN</id>
+    <title>Infragistics Script Combiner</title>
+    <version>1.0.0</version>
+    <authors>Infragistics</authors>
+    <owners>Infragistics, Inc.</owners>    
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>This is a package that can be used with Octopus deployer</description>
+  </metadata>
+  <files>
+    <!-- <file src="\..\..\..\BuildZone\Install Image\EN\ScriptCombiner\**\*.*" target="" /> -->
+    <!-- <file src="\..\..\Builds\ScriptCombiner\EN\Web.*.config" target="" /> -->
+    <!-- <file src="\..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_Data\metadata\**\*.*" target="App_Data\metadata" /> -->
+    <file src="**\*.*" target="" exclude="**\node_modules\**\*.*;App_Start\*.*;Controllers\**\*.*;Models\**\*.*;*.ps1;*.bat;*.cs;*.nuspec;*.json;*.sln;*.csproj;.nuget\*.*;obj\**\*.*;packages\**\*.*" />
+    <file src="..\Build\EN\Web.*.config" target="" />
+  </files>
+</package>
+
