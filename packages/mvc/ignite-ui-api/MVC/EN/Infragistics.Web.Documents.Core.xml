@@ -1,0 +1,2248 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Infragistics.Web.Documents.Core</name>
+    </assembly>
+    <members>
+        <member name="T:Infragistics.Documents.Core.DocumentEncryptedException">
+            <summary>
+            Represents an error that occurs when no password is used to open an encrypted document.
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.DocumentEncryptedException.#ctor(System.Runtime.Serialization.SerializationInfo,System.Runtime.Serialization.StreamingContext)">
+            <summary>
+            Creates a new <see cref="T:Infragistics.Documents.Core.DocumentEncryptedException"/> instance.
+            </summary>
+            <param name="context">Contextual information about the source or destination.</param>
+            <param name="info">The serialized object data.</param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.DocumentEncryptedException.#ctor">
+            <summary>
+            Creates a new <see cref="T:Infragistics.Documents.Core.DocumentEncryptedException"/> instance.
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.DocumentEncryptedException.#ctor(System.String)">
+            <summary>
+            Creates a new <see cref="T:Infragistics.Documents.Core.DocumentEncryptedException"/> instance.
+            </summary>
+            <param name="message">A message describing the error.</param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.DocumentEncryptedException.#ctor(System.String,System.Exception)">
+            <summary>
+            Creates a new <see cref="T:Infragistics.Documents.Core.DocumentEncryptedException"/> instance.
+            </summary>
+            <param name="message">A message describing the error.</param>
+            <param name="innerException">The exception that caused this exception.</param>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Resources">
+            <summary>
+            Exposes a <see cref="T:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer"/> instance for this assembly. 
+            </summary>
+            <seealso cref="P:Infragistics.Documents.Core.Resources.Customizer"/> 
+            <seealso cref="T:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer"/> 
+        </member>
+        <member name="P:Infragistics.Documents.Core.Resources.Customizer">
+            <summary>
+            Returns the <see cref="T:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer"/> for this assembly.
+            </summary>
+            <seealso cref="T:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer"/> 
+        </member>
+        <member name="M:Infragistics.Documents.Core.Resources.GetString(System.String,System.Object[])">
+            <summary>
+            Returns the resource string using the specified name and default culture.
+            </summary>
+            <param name="name">Name of the string resource to return.</param>
+            <param name="args">Arguments supplied to the string.Format method when formatting the string.</param>
+            <returns>The resource string using the specified resource name and default culture.</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Resources.GetString(System.String)">
+            <summary>
+            Returns the resource string using the specified resource name and default culture. The string is then formatted using the arguments specified.
+            </summary>
+            <param name="name">Name of the string resource to return.</param>
+            <returns>The resource string using the specified resource name and default culture.</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Resources.GetObject(System.String)">
+            <summary>
+            Returns the resource object using the specified name.
+            </summary>
+            <param name="name">Name of the resource item.</param>
+            <returns>An object containing the specified resource.</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.ContextStack.Get(System.Func{System.Object,System.Boolean})">
+            <summary>
+            Reverse iterates the context stack and invokes the
+            specified callback for each object.
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Packaging.IPackageFactory">
+            <summary>
+            Factory class used to create an IPackage given a stream and a FileMode
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackageFactory.Open(System.IO.Stream,System.IO.FileMode)">
+            <summary>
+            Opens an IPackage with a given IO stream and file mode.
+            </summary>
+            <param name="stream">The IO stream on which to open the IPackage.</param>
+            <param name="packageMode">The file mode in which to open the IPackage.</param>
+            <returns>The opened IPackage.</returns>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Packaging.IPackage">
+            <summary>
+            Represents a container that can store multiple data objects.
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackage.CreatePart(System.Uri,System.String)">
+            <summary>
+            Creates a new uncompressed part with a given URI and content type.
+            </summary>
+            <param name="partUri">The uniform resource identifier (URI) of the new part.</param>
+            <param name="contentType">The content type of the data stream.</param>
+            <returns>The new created part.</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackage.CreateRelationship(System.Uri,Infragistics.Documents.Core.Packaging.RelationshipTargetMode,System.String,System.String)">
+            <summary>
+            Creates a package-level relationship to a part with a given URI, target mode, relationship type, and identifier (ID).
+            </summary>
+            <param name="targetUri">The uniform resource identifier (URI) of the target part.</param>
+            <param name="targetMode">Indicates if the target part is System.IO.Packaging.TargetMode.Internal or System.IO.Packaging.TargetMode.External to the package.</param>
+            <param name="relationshipType">A URI that uniquely defines the role of the relationship.</param>
+            <param name="id">A unique XML identifier.</param>
+            <returns>The package-level relationship to the specified part.</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackage.GetRelationships">
+            <summary>
+            Returns a collection of all the package-level relationships.
+            </summary>
+            <returns>A collection of all the package-level relationships that are contained in the package.</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackage.GetRelationship(System.String)">
+            <summary>
+            Returns the relationship that has a specified IPackageRelationship.Id.
+            </summary>
+            <param name="id">The IPackageRelationship.Id of the relationship to return.</param>
+            <returns>The relationship that matches the specified id.</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackage.GetPart(System.Uri)">
+            <summary>
+            Returns the part with a given URI.
+            </summary>
+            <param name="partUri">The uniform resource identifier (URI) of the part to return.</param>
+            <returns>The part with the specified partUri.</returns>        
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackage.GetParts">
+            <summary>
+            Returns a collection of all the parts in the package.
+            </summary>
+            <returns>A collection of all the System.IO.Packaging.PackagePart elements that are contained in the package.</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackage.PartExists(System.Uri)">
+            <summary>
+            Indicates whether a part with a given URI is in the package.
+            </summary>
+            <param name="partUri">The System.Uri of the part to check for.</param>
+            <returns>true if a part with the specified partUri is in the package; otherwise, false.</returns>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Packaging.IPackagePart">
+            <summary>
+            Provides a base class for parts stored in a System.IO.Packaging.Package. This class is abstract.
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Packaging.IPackagePart.Package">
+            <summary>
+            Gets the parent Package of the part.
+            </summary>        
+        </member>
+        <member name="P:Infragistics.Documents.Core.Packaging.IPackagePart.Uri">
+            <summary>
+            Gets the URI of the part.
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Packaging.IPackagePart.ContentType">
+            <summary>
+             Gets the MIME type of the content stream.        
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackagePart.GetStream(System.IO.FileMode,System.IO.FileAccess)">
+            <summary>
+            Returns the part content stream opened with a specified System.IO.FileMode and System.IO.FileAccess.
+            </summary>
+            <param name="mode">The I/O mode in which to open the content stream.</param>
+            <param name="access">The access permissions to use in opening the content stream.</param>
+            <returns>The content stream for the part.</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackagePart.CreateRelationship(System.Uri,Infragistics.Documents.Core.Packaging.RelationshipTargetMode,System.String,System.String)">
+            <summary>
+            Creates a part-level relationship between this IPackagePart to a specified target IPackagePart or external resource.
+            </summary>
+            <param name="targetUri">The URI of the target part.</param>
+            <param name="targetMode">One of the enumeration values. For example, RelationshipTargetMode.Internal if the target part is inside the IPackage; or RelationshipTargetMode.External if the target is a resource outside the IPackage.</param>
+            <param name="relationshipType">The role of the relationship.</param>
+            <param name="id">A unique ID for the relationship.</param>
+            <returns>The part-level relationship between this IPackagePart to the target IPackagePart or external resource.</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackagePart.GetRelationships">
+            <summary>
+            Returns a collection of all the relationships that are owned by this part.
+            </summary>
+            <returns>A collection of all the relationships that are owned by the part.</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackagePart.GetRelationship(System.String)">
+            <summary>
+            Returns the relationship that has a specified IPackageRelationship.Id.
+            </summary>
+            <param name="id">The IPackageRelationship.Id of the relationship to return.</param>
+            <returns>The relationship that matches the specified id.</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Packaging.IPackagePartEx.CreateExternalRelationship(System.String,System.String,System.String)">
+            <summary>
+            Creates a package-level relationship to a part with a given target, relationship type, and identifier (ID).
+            </summary>
+            <param name="target">The target address of the target part.</param>
+            <param name="relationshipType">A URI that uniquely defines the role of the relationship.</param>
+            <param name="id">A unique XML identifier.</param>
+            <returns>The package-level relationship to the specified part.</returns>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Packaging.IPackageRelationship">
+            <summary>
+            Represents an association between a source IPackage or IPackagePart, and a target object which can be a IPackagePart or external resource.
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Packaging.IPackageRelationship.SourceUri">
+            <summary>
+            Gets the URI of the package or part that owns the relationship.
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Packaging.IPackageRelationship.TargetUri">
+            <summary>
+            Gets the URI of the target resource of the relationship.
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Packaging.IPackageRelationship.Id">
+            <summary>
+            Gets a string that identifies the relationship.
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Packaging.IPackageRelationship.RelationshipType">
+            <summary>
+            Gets the qualified type name of the relationship.
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Packaging.IPackageRelationship.TargetMode">
+            <summary>
+            Gets a value that indicates whether the target of the relationship is RelationshipTargetMode.Internal or RelationshipTargetMode.External to the IPackage.
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Packaging.RelationshipTargetMode">
+            <summary>
+            Specifies whether the target of an IPackageRelationship is inside or outside the IPackage.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Documents.Core.Packaging.RelationshipTargetMode.Internal">
+            <summary>
+            The relationship references a part that is inside the package.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Documents.Core.Packaging.RelationshipTargetMode.External">
+            <summary>
+            The relationship references a resource that is external to the package.
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer">
+            <summary>
+            Class used to provide the ability to customize resource strings.
+            </summary>
+            <remarks>
+            </remarks>
+        </member>
+        <member name="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.GetCustomizedString(System.String)">
+            <summary>
+            Gets the customized string identified by the specified string resource name.
+            </summary>
+            <param name="name">Name of the string resource that was customized.</param>
+            <returns>The customized string or null if the resource wasn't customized.</returns>
+            <seealso cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.ResetAllCustomizedStrings"/>
+            <seealso cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.ResetCustomizedString(System.String)"/>
+            <seealso cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
+        </member>
+        <member name="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.ResetAllCustomizedStrings">
+            <summary>
+            Clears all strings customized by calls to <see cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.SetCustomizedString(System.String,System.String)"/> method.
+            </summary>
+            <seealso cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
+            <seealso cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.ResetCustomizedString(System.String)"/>
+        </member>
+        <member name="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.ResetCustomizedString(System.String)">
+            <summary>
+            Resets a customized string identified by the specified string resource name so that it will load from the resource file.
+            </summary>
+            <param name="name">Name of the string resource to customize.</param>
+            <seealso cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.SetCustomizedString(System.String,System.String)"/>
+        </member>
+        <member name="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.SetCustomizedString(System.String,System.String)">
+            <summary>
+            Sets a customized string identified by the specified string resource name.
+            </summary>
+            <param name="name">Name of the string resource to customize.</param>
+            <param name="customizedText">The customized string. If null this has the same effect as calling <see cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.ResetCustomizedString(System.String)"/>.</param>
+            <seealso cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.ResetAllCustomizedStrings"/>
+            <seealso cref="M:Infragistics.Documents.Core.DocumentsCoreResourceCustomizer.ResetCustomizedString(System.String)"/>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Utilities.SortMergeGeneric``1(System.Collections.Generic.List{``0},System.Collections.Generic.IComparer{``0})">
+            <summary>
+            Sorts the passed in list based on the passed in comparer using a modified merge-sort
+            algorithm. 
+            </summary>
+            <param name="list">The list to be sorted.</param>
+            <param name="comparer">The comparer (must not be null).</param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Utilities.SortMergeGeneric``1(``0[],``0[],System.Collections.Generic.IComparer{``0})">
+            <summary>
+            Sorts the passed in array based on the passed in comparer using a modified merge-sort
+            algorithm. Optionally you can pass in a temporary array equal (or greater) in size to arr. 
+            The method will make use of that array instead of allocating one. If null is passed in, 
+            then it will allocate one. Merge sort should be used if the operation of comparing items 
+            is expensive.
+            </summary>
+            <param name="arr">Array to be sorted.</param>
+            <param name="tmpArr">Null or a temporary array equal (or greater) in size to arr.</param>
+            <param name="comparer">Comparer.</param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Utilities.SortMergeGeneric``1(``0[],``0[],System.Collections.Generic.IComparer{``0},System.Int32,System.Int32)">
+            <summary>
+            Sorts the passed in array based on the passed in comparer using a modified merge-sort
+            algorithm. Optionally you can pass in a temporary array equal (or greater) in size to arr. 
+            The method will make use of that array instead of allocating one. If null is passed in, 
+            then it will allocate one. Merge sort should be used if the operation of comparing items 
+            is expensive.
+            </summary>
+            <param name="arr">Array to be sorted.</param>
+            <param name="tmpArr">Null or a temporary array equal (or greater) in size to arr.</param>
+            <param name="comparer">Comparer.</param>
+            <param name="si">Start index in the array.</param>
+            <param name="ei">End index in the array.</param>
+        </member>
+        <member name="T:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException">
+            <summary>
+            Represents an error that occurs an encrypted document is loaded with a supplied password, but the
+            encryption algorithm used is unsupported.
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException.#ctor">
+            <summary>
+            Creates a new <see cref="T:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException"/> instance.
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException.#ctor(System.String)">
+            <summary>
+            Creates a new <see cref="T:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException"/> instance.
+            </summary>
+            <param name="message">A message describing the error.</param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException.#ctor(System.String,System.Exception)">
+            <summary>
+            Creates a new <see cref="T:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException"/> instance.
+            </summary>
+            <param name="message">A message describing the error.</param>
+            <param name="innerException">The exception that caused this exception.</param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException.#ctor(System.Runtime.Serialization.SerializationInfo,System.Runtime.Serialization.StreamingContext)">
+            <summary>
+            Creates a new <see cref="T:Infragistics.Documents.Core.EncryptionAlgorithmNotSupportedException"/> instance.
+            </summary>
+            <param name="context">Contextual information about the source or destination.</param>
+            <param name="info">The serialized object data.</param>
+        </member>
+        <member name="T:Infragistics.Documents.Core.InvalidPasswordException">
+            <summary>
+            Represents an error that occurs when an incorrect password is used to open document.
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.InvalidPasswordException.#ctor">
+            <summary>
+            Creates a new <see cref="T:Infragistics.Documents.Core.InvalidPasswordException"/> instance.
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.InvalidPasswordException.#ctor(System.String)">
+            <summary>
+            Creates a new <see cref="T:Infragistics.Documents.Core.InvalidPasswordException"/> instance.
+            </summary>
+            <param name="message">A message describing the error.</param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.InvalidPasswordException.#ctor(System.String,System.Exception)">
+            <summary>
+            Creates a new <see cref="T:Infragistics.Documents.Core.InvalidPasswordException"/> instance.
+            </summary>
+            <param name="message">A message describing the error.</param>
+            <param name="innerException">The exception that caused this exception.</param>
+        </member>
+        <member name="M:Infragistics.Documents.Core.InvalidPasswordException.#ctor(System.Runtime.Serialization.SerializationInfo,System.Runtime.Serialization.StreamingContext)">
+            <summary>
+            Creates a new <see cref="T:Infragistics.Documents.Core.InvalidPasswordException"/> instance.
+            </summary>
+            <param name="context">Contextual information about the source or destination.</param>
+            <param name="info">The serialized object data.</param>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.AgileEncryptedStream">
+            <summary>
+            Stream wrapper class that manages the encryption/decryption for the main stream
+            Assumes that the plaintext length == ciphertext length
+            Uses a 4k window to manage the current content block
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.AgileEncryptionConfig">
+            <summary>
+            Configuration class for the document encryption
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.CipherConfig">
+            <summary>
+            Configuration class for encryption
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CipherConfig.GetAlg">
+            <summary>
+            Returns an Instance of the encryption alg
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.HashConfig">
+            <summary>
+            Configuration class for hashing
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.HashConfig.GetAlg">
+            <summary>
+            Returns an instance of the hash alg
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig">
+            <summary>
+            Configuration information for PasswordKeyEncryptor
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.HmacData">
+            <summary>
+            Data loaded from the file for an HMAC
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.EncryptionData">
+            <summary>
+            Data loaded from the file for document encryption
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.EncryptionData.LoadFromXml(System.Xml.XmlReader,System.Boolean,Infragistics.Documents.Core.MsoCrypto.AgileEncryptionConfig@)">
+            <summary>
+            Load the entire EncryptionInfo XML into the config + data classes
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.EncryptionData.WriteToStream(System.IO.Stream,Infragistics.Documents.Core.MsoCrypto.AgileEncryptionConfig,Infragistics.Documents.Core.MsoCrypto.EncryptionData)">
+            <summary>
+            Write the given config + data classes into the EncryptionInfo stream
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.EncryptionData.WriteToXml(System.Xml.XmlWriter,Infragistics.Documents.Core.MsoCrypto.AgileEncryptionConfig,Infragistics.Documents.Core.MsoCrypto.EncryptionData)">
+            <summary>
+            Write the given config + data classes into XML
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData">
+            <summary>
+            Data for a PasswordKeyEncryptor
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData.LoadFromXml(System.Xml.XmlReader,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig@)">
+            <summary>
+            Loads the config + data from XML
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData.WriteToXml(System.Xml.XmlWriter,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData)">
+            <summary>
+            Writes the config + data into XML
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.XmlNameToken">
+            <summary>
+            Inefficient way to tokenize XML names
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.AgileEncryptionSession">
+            <summary>
+            Represents an instance of document encryption
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ReadBytes(System.IO.Stream,System.Int32)">
+            <summary>
+            Read a given number of bytes and fail if not all present
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ReadInt16(System.IO.Stream)">
+            <summary>
+            Read an Int16
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ReadInt32(System.IO.Stream)">
+            <summary>
+            Read an Int32
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ReadInt64(System.IO.Stream)">
+            <summary>
+            Read an Int64
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.WriteInt16(System.IO.Stream,System.Int16)">
+            <summary>
+            Write an Int16
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.WriteInt32(System.IO.Stream,System.Int32)">
+            <summary>
+            Write an Int32
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.WriteInt64(System.IO.Stream,System.Int64)">
+            <summary>
+            Write an Int64
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.RoundUp(System.Int32,System.Int32)">
+            <summary>
+            Round an int up to the next 'round' boundary
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.CloneToFit(System.Byte[],System.Int32)">
+            <summary>
+            Return a copy of the array, sized to fit
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.CloneToFit(System.Byte[],System.Int32,System.Byte)">
+            <summary>
+            Return a copy of the array, sized to fit
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetCryptoTransform(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Int32,System.Int32,System.Boolean)">
+            <summary>
+            ICipher extension around GetCryptoTransform
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetEncryptor(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Int32,System.Int32)">
+            <summary>
+            Get an Encryption object
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetEncryptor(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Byte[])">
+            <summary>
+            Get an Encryption object
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetDecryptor(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Int32,System.Int32)">
+            <summary>
+            Get an Decryption object
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.GetDecryptor(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,System.Byte[])">
+            <summary>
+            Get an Decryption object
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.TransformInPlace(System.Security.Cryptography.ICryptoTransform,System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Perform the crypto operation in-place
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.EqualBytes(System.Byte[],System.Byte[])">
+            <summary>
+            Are two arrays equal?
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.CheckNode(System.Xml.XmlReader,System.String,System.String)">
+            <summary>
+            Validate the current node state
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.MoveToStartElement(System.Xml.XmlReader)">
+            <summary>
+            Move to the next piece of Content, and check if it's an Element
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.MoveToNextContent(System.Xml.XmlReader)">
+            <summary>
+            Move to the next piece of Content
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.MoveToStartElement(System.Xml.XmlReader,System.String,System.String)">
+            <summary>
+            Position the reader on the next startElement
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.MoveToEndElement(System.Xml.XmlReader)">
+            <summary>
+            Position the reader on the next endElement, or remain on the start element if Empty
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.ParseAttributes(System.Xml.XmlReader,System.Int32,System.Func{Infragistics.Documents.Core.MsoCrypto.XmlNameToken,System.String,System.Boolean})">
+            <summary>
+            Converts each attribute into a Token, and invokes the Action
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.CryptoUtilities.IsXmlnsAttribute(System.Xml.XmlReader)">
+            <summary>
+            Checks if the current attribute is an xmlns attribute
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.Hmac">
+            <summary>
+            Contains a set of functions related to HMAC
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.Hmac.GetHmac(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,Infragistics.Documents.Core.MsoCrypto.HashConfig,System.IO.Stream)">
+            <summary>
+            Generate a new HMAC for the given stream and encrypt the key + result
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.Hmac.CheckStream(Infragistics.Documents.Core.MsoCrypto.ICipherProvider,Infragistics.Documents.Core.MsoCrypto.HashConfig,Infragistics.Documents.Core.MsoCrypto.HmacData,System.IO.Stream)">
+            <summary>
+            Check the HMAC for a given stream
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.ICipherProvider">
+            <summary>
+            Simple interface to abstract the types of encryption
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.KeyManager">
+            <summary>
+            A small class to manage the secret key, and the KeyEncryptors
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey">
+            <summary>
+            This class handles the password-based key derivation
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey.#ctor(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig)">
+            <summary>
+            Creates a new instance
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey.#ctor(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData)">
+            <summary>
+            Loads from existing data
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey.SetPassword(System.Byte[])">
+            <summary>
+            When the password is set, derive the hash
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor">
+            <summary>
+            This class handles encrypting the secret key with a password-derived key
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.#ctor(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig)">
+            <summary>
+            Create a new PasswordKeyEncryptor
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.#ctor(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData)">
+            <summary>
+            Load an existing PasswordKeyEncryptor
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.CreateEncryptedHashInput(Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey,System.Byte[])">
+            <summary>
+            Create a new set of random data for the verifier hash input, and encrypt it
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.CreateVerifier(Infragistics.Documents.Core.MsoCrypto.PasswordBasedKey,System.Byte[])">
+            <summary>
+            Creates a password verifier
+                Decrypt encrypted hash input
+                Hash it
+                Encrypt hash value
+            </summary>
+            <returns>encrypted hash output</returns>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.SetPassword(System.Byte[],System.Byte[])">
+            <summary>
+            Use the password to create a new verifier and encrypt the secret key
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.TryUnlock(System.Byte[],System.Byte[]@)">
+            <summary>
+            Try to unlock an existing secret key using the password
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptor.Save(Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorConfig,Infragistics.Documents.Core.MsoCrypto.PasswordKeyEncryptorData)">
+            <summary>
+            Copy the relevant config + data information
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.MsoCrypto.PrimaryCipher">
+            <summary>
+            Manages generating the IV and key for the main encryption/decryption
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Sgml.CaseFolding">
+            <summary>
+            SGML is case insensitive, so here you can choose between converting
+            to lower case or upper case tags.  "None" means that the case is left
+            alone, except that end tags will be folded to match the start tags.
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Sgml.HWStack">
+            <summary>
+            This stack maintains a high water mark for allocated objects so the client
+            can reuse the objects in the stack to reduce memory allocations, this is
+            used to maintain current state of the parser for element stack, and attributes
+            in each element.
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Sgml.Attribute">
+            <summary>
+            This class represents an attribute.  The AttDef is assigned
+            from a validation process, and is used to provide default values.
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Sgml.Attribute.Reset(System.String,System.String,System.Char)">
+            <summary>
+            Attribute objects are reused during parsing to reduce memory allocations, 
+            hence the Reset method. 
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Sgml.Node">
+            <summary>
+            This class models an XML node, an array of elements in scope is maintained while parsing
+            for validation purposes, and these Node objects are reused to reduce object allocation,
+            hence the reset method.  
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Sgml.Node.Reset(System.String,System.Xml.XmlNodeType,System.String)">
+            <summary>
+            Attribute objects are reused during parsing to reduce memory allocations, 
+            hence the Reset method. 
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.Core.Sgml.SgmlReader">
+            <summary>
+            SgmlReader is an XmlReader API over any SGML document (including built in 
+            support for HTML).  
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.Dtd">
+            <summary>
+            Specify the SgmlDtd object directly.  This allows you to cache the Dtd and share
+            it across multipl SgmlReaders.  To load a DTD from a URL use the SystemLiteral property.
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.DocType">
+            <summary>
+            The name of root element specified in the DOCTYPE tag.
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.PublicIdentifier">
+            <summary>
+            The PUBLIC identifier in the DOCTYPE tag
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.SystemLiteral">
+            <summary>
+            The SYSTEM literal in the DOCTYPE tag identifying the location of the DTD.
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.InternalSubset">
+            <summary>
+            The DTD internal subset in the DOCTYPE tag
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.InputStream">
+            <summary>
+            The input stream containing SGML data to parse.
+            You must specify this property or the Href property before calling Read().
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.WebProxy">
+            <summary>
+            Sometimes you need to specify a proxy server in order to load data via HTTP
+            from outside the firewall.  For example: "itgproxy:80".
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.Core.Sgml.SgmlReader.SetBaseUri(System.String)">
+            <summary>
+            The base Uri is used to resolve relative Uri's like the SystemLiteral and
+            Href properties.  This is a method because BaseURI is a read-only
+            property on the base XmlReader class.
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.Href">
+            <summary>
+            Specify the location of the input SGML document as a URL.
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.StripDocType">
+            <summary>
+            Whether to strip out the DOCTYPE tag from the output (default true)
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.Core.Sgml.SgmlReader.ErrorLog">
+            <summary>
+            DTD validation errors are written to this stream.
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.OfficeOpenXml.Core.CT_TextListStyle.DefPPr">
+            <summary> http://schemas.openxmlformats.org/drawingml/2006/main:CT_TextParagraphProperties </summary>
+        </member>
+        <member name="P:Infragistics.Documents.OfficeOpenXml.Core.CT_TextListStyle.Lvl1pPr">
+            <summary> http://schemas.openxmlformats.org/drawingml/2006/main:CT_TextParagraphProperties </summary>
+        </member>
+        <member name="P:Infragistics.Documents.OfficeOpenXml.Core.CT_TextListStyle.Lvl2pPr">
+            <summary> http://schemas.openxmlformats.org/drawingml/2006/main:CT_TextParagraphProperties </summary>
+        </member>
+        <member name="P:Infragistics.Documents.OfficeOpenXml.Core.CT_TextListStyle.Lvl3pPr">
+            <summary> http://schemas.openxmlformats.org/drawingml/2006/main:CT_TextParagraphProperties </summary>
+        </member>
+        <member name="P:Infragistics.Documents.OfficeOpenXml.Core.CT_TextListStyle.Lvl4pPr">
+            <summary> http://schemas.openxmlformats.org/drawingml/2006/main:CT_TextParagraphProperties </summary>
+        </member>
+        <member name="P:Infragistics.Documents.OfficeOpenXml.Core.CT_TextListStyle.Lvl5pPr">
+            <summary> http://schemas.openxmlformats.org/drawingml/2006/main:CT_TextParagraphProperties </summary>
+        </member>
+        <member name="P:Infragistics.Documents.OfficeOpenXml.Core.CT_TextListStyle.Lvl6pPr">
+            <summary> http://schemas.openxmlformats.org/drawingml/2006/main:CT_TextParagraphProperties </summary>
+        </member>
+        <member name="P:Infragistics.Documents.OfficeOpenXml.Core.CT_TextListStyle.Lvl7pPr">
+            <summary> http://schemas.openxmlformats.org/drawingml/2006/main:CT_TextParagraphProperties </summary>
+        </member>
+        <member name="P:Infragistics.Documents.OfficeOpenXml.Core.CT_TextListStyle.Lvl8pPr">
+            <summary> http://schemas.openxmlformats.org/drawingml/2006/main:CT_TextParagraphProperties </summary>
+        </member>
+        <member name="P:Infragistics.Documents.OfficeOpenXml.Core.CT_TextListStyle.Lvl9pPr">
+            <summary> http://schemas.openxmlformats.org/drawingml/2006/main:CT_TextParagraphProperties </summary>
+        </member>
+        <member name="P:Infragistics.Documents.OfficeOpenXml.Core.CT_TextListStyle.ExtLst">
+            <summary> http://schemas.openxmlformats.org/drawingml/2006/main:CT_OfficeArtExtensionList </summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.applyToEnd">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:applyToEnd</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.applyToFront">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:applyToFront</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.applyToSides">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:applyToSides</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.area3DChart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:area3DChart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.areaChart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:areaChart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.auto">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:auto</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.autoTitleDeleted">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:autoTitleDeleted</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.autoUpdate">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:autoUpdate</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.axId">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:axId</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.axPos">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:axPos</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.backWall">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:backWall</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.backward">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:backward</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.bandFmt">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:bandFmt</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.bandFmts">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:bandFmts</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.bar3DChart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:bar3DChart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.barChart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:barChart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.barDir">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:barDir</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.baseTimeUnit">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:baseTimeUnit</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.bubble3D">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:bubble3D</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.bubbleChart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:bubbleChart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.bubbleScale">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:bubbleScale</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.bubbleSize">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:bubbleSize</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.builtInUnit">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:builtInUnit</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.cat">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:cat</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.catAx">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:catAx</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.chart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:chart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.chartObject">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:chartObject</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.chartSpace">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:chartSpace</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.clrMapOvr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:clrMapOvr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.crossAx">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:crossAx</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.crossBetween">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:crossBetween</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.crosses">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:crosses</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.crossesAt">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:crossesAt</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.custSplit">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:custSplit</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.custUnit">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:custUnit</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.data">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:data</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.date1904">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:date1904</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.dateAx">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:dateAx</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.delete">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:delete</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.depthPercent">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:depthPercent</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.dispBlanksAs">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:dispBlanksAs</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.dispEq">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:dispEq</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.dispRSqr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:dispRSqr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.dispUnits">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:dispUnits</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.dispUnitsLbl">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:dispUnitsLbl</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.dLbl">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:dLbl</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.dLblPos">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:dLblPos</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.dLbls">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:dLbls</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.doughnutChart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:doughnutChart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.downBars">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:downBars</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.dPt">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:dPt</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.dropLines">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:dropLines</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.dTable">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:dTable</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.errBars">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:errBars</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.errBarType">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:errBarType</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.errDir">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:errDir</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.errValType">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:errValType</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.evenFooter">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:evenFooter</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.evenHeader">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:evenHeader</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.explosion">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:explosion</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.ext">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:ext</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.externalData">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:externalData</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.extLst">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:extLst</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.f">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:f</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.firstFooter">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:firstFooter</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.firstHeader">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:firstHeader</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.firstSliceAng">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:firstSliceAng</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.floor">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:floor</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.fmtId">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:fmtId</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.formatCode">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:formatCode</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.formatting">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:formatting</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.forward">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:forward</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.gapDepth">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:gapDepth</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.gapWidth">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:gapWidth</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.grouping">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:grouping</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.h">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:h</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.headerFooter">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:headerFooter</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.hiLowLines">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:hiLowLines</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.hMode">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:hMode</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.holeSize">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:holeSize</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.hPercent">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:hPercent</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.idx">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:idx</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.intercept">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:intercept</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.invertIfNegative">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:invertIfNegative</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.lang">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:lang</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.layout">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:layout</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.layoutTarget">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:layoutTarget</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.lblAlgn">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:lblAlgn</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.lblOffset">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:lblOffset</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.leaderLines">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:leaderLines</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.legacyDrawingHF">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:legacyDrawingHF</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.legend">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:legend</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.legendEntry">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:legendEntry</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.legendPos">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:legendPos</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.line3DChart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:line3DChart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.lineChart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:lineChart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.logBase">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:logBase</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.lvl">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:lvl</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.majorGridlines">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:majorGridlines</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.majorTickMark">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:majorTickMark</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.majorTimeUnit">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:majorTimeUnit</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.majorUnit">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:majorUnit</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.manualLayout">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:manualLayout</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.marker">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:marker</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.max">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:max</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.min">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:min</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.minorGridlines">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:minorGridlines</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.minorTickMark">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:minorTickMark</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.minorTimeUnit">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:minorTimeUnit</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.minorUnit">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:minorUnit</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.minus">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:minus</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.multiLvlStrCache">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:multiLvlStrCache</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.multiLvlStrRef">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:multiLvlStrRef</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.name">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:name</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.noEndCap">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:noEndCap</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.noMultiLvlLbl">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:noMultiLvlLbl</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.numCache">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:numCache</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.numFmt">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:numFmt</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.numLit">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:numLit</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.numRef">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:numRef</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.oddFooter">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:oddFooter</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.oddHeader">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:oddHeader</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.ofPieChart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:ofPieChart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.ofPieType">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:ofPieType</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.order">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:order</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.orientation">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:orientation</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.overlap">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:overlap</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.overlay">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:overlay</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.pageMargins">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:pageMargins</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.pageSetup">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:pageSetup</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.period">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:period</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.perspective">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:perspective</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.pictureFormat">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:pictureFormat</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.pictureOptions">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:pictureOptions</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.pictureStackUnit">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:pictureStackUnit</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.pie3DChart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:pie3DChart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.pieChart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:pieChart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.pivotFmt">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:pivotFmt</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.pivotFmts">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:pivotFmts</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.pivotSource">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:pivotSource</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.plotArea">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:plotArea</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.plotVisOnly">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:plotVisOnly</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.plus">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:plus</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.printSettings">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:printSettings</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.protection">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:protection</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.pt">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:pt</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.ptCount">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:ptCount</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.radarChart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:radarChart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.radarStyle">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:radarStyle</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.rAngAx">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:rAngAx</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.rich">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:rich</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.rotX">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:rotX</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.rotY">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:rotY</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.roundedCorners">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:roundedCorners</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.scaling">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:scaling</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.scatterChart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:scatterChart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.scatterStyle">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:scatterStyle</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.secondPiePt">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:secondPiePt</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.secondPieSize">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:secondPieSize</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.selection">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:selection</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.separator">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:separator</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.ser">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:ser</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.serAx">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:serAx</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.serLines">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:serLines</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.shape">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:shape</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.showBubbleSize">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:showBubbleSize</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.showCatName">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:showCatName</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.showDLblsOverMax">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:showDLblsOverMax</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.showHorzBorder">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:showHorzBorder</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.showKeys">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:showKeys</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.showLeaderLines">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:showLeaderLines</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.showLegendKey">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:showLegendKey</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.showNegBubbles">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:showNegBubbles</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.showOutline">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:showOutline</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.showPercent">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:showPercent</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.showSerName">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:showSerName</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.showVal">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:showVal</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.showVertBorder">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:showVertBorder</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.sideWall">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:sideWall</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.size">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:size</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.sizeRepresents">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:sizeRepresents</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.smooth">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:smooth</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.splitPos">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:splitPos</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.splitType">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:splitType</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.spPr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:spPr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.stockChart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:stockChart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.strCache">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:strCache</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.strLit">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:strLit</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.strRef">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:strRef</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.style">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:style</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.surface3DChart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:surface3DChart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.surfaceChart">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:surfaceChart</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.symbol">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:symbol</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.thickness">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:thickness</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.tickLblPos">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:tickLblPos</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.tickLblSkip">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:tickLblSkip</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.tickMarkSkip">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:tickMarkSkip</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.title">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:title</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.trendline">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:trendline</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.trendlineLbl">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:trendlineLbl</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.trendlineType">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:trendlineType</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.tx">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:tx</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.txPr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:txPr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.upBars">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:upBars</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.upDownBars">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:upDownBars</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.userInterface">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:userInterface</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.userShapes">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:userShapes</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.v">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:v</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.val">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:val</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.valAx">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:valAx</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.varyColors">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:varyColors</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.view3D">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:view3D</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.w">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:w</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.wireframe">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:wireframe</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.wMode">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:wMode</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.x">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:x</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.xMode">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:xMode</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.xVal">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:xVal</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.y">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:y</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.yMode">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:yMode</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart.yVal">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/chart:yVal</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.autoCat">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:autoCat</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.bubble3D">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:bubble3D</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.cat">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:cat</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.categoryFilterException">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:categoryFilterException</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.categoryFilterExceptions">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:categoryFilterExceptions</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.datalabelsRange">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:datalabelsRange</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.dLbl">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:dLbl</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.dlblFieldTable">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:dlblFieldTable</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.dlblFieldTableCache">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:dlblFieldTableCache</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.dlblFTEntry">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:dlblFTEntry</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.dlblRangeCache">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:dlblRangeCache</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.explosion">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:explosion</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.f">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:f</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.filteredAreaSeries">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:filteredAreaSeries</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.filteredBarSeries">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:filteredBarSeries</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.filteredBubbleSeries">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:filteredBubbleSeries</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.filteredCategoryTitle">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:filteredCategoryTitle</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.filteredLineSeries">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:filteredLineSeries</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.filteredPieSeries">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:filteredPieSeries</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.filteredRadarSeries">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:filteredRadarSeries</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.filteredScatterSeries">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:filteredScatterSeries</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.filteredSeriesTitle">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:filteredSeriesTitle</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.filteredSurfaceSeries">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:filteredSurfaceSeries</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.formulaRef">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:formulaRef</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.fullRef">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:fullRef</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.invertIfNegative">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:invertIfNegative</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.layout">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:layout</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.leaderLines">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:leaderLines</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.levelRef">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:levelRef</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.marker">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:marker</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.numFmt">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:numFmt</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.pivotSource">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:pivotSource</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.ser">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:ser</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.showDataLabelsRange">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:showDataLabelsRange</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.showLeaderLines">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:showLeaderLines</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.spPr">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:spPr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.sqref">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:sqref</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.tx">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:tx</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.txfldGUID">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:txfldGUID</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2012.xForSave">
+            <summary>http://schemas.microsoft.com/office/drawing/2012/chart:xForSave</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChart2014.chart">
+            <summary>http://schemas.microsoft.com/office/drawing/2014/chartex:chart</summary>
+        </member>
+        <member name="T:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChartEx2015_9_8">
+            <summary>
+            ChartEx: BoxAndWhisker/Histogram/Pareto/Sunburst/Treemap/Waterfall
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChartEx2015_10_21">
+            <summary>
+            ChartEx: Funnel
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLChartEx2016_5_10">
+            <summary>
+            ChartEx: Geographic
+            </summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.noAutofit">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:noAutofit</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.normAutofit">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:normAutofit</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.prstTxWarp">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:prstTxWarp</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.scene3d">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:scene3d</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.sp3d">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:sp3d</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.spAutoFit">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:spAutoFit</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.backdrop">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:backdrop</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.bevelB">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:bevelB</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.bevelT">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:bevelT</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.camera">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:camera</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.lightRig">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:lightRig</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.outerShdw">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:outerShdw</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.anchor">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:anchor</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.norm">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:norm</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.up">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:up</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.rot">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:rot</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.contourClr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:contourClr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.extrusionClr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:extrusionClr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.hslClr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:hslClr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.scrgbClr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:scrgbClr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.gamma">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:gamma</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.invGamma">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:invGamma</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.effectDag">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:effectDag</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.effectLst">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:effectLst</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.gradFill">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:gradFill</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.highlight">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:highlight</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.hlinkMouseOver">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:hlinkMouseOver</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.pattFill">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:pattFill</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.sym">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:sym</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.uFill">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:uFill</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.uFillTx">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:uFillTx</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.uLn">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:uLn</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.uLnTx">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:uLnTx</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.alphaBiLevel">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:alphaBiLevel</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.alphaCeiling">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:alphaCeiling</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.alphaFloor">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:alphaFloor</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.alphaInv">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:alphaInv</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.alphaModFix">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:alphaModFix</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.alphaRepl">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:alphaRepl</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.alphaOutset">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:alphaOutset</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.blend">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:blend</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.tile">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:tile</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.biLevel">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:biLevel</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.blur">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:blur</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.clrChange">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:clrChange</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.clrRepl">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:clrRepl</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.duotone">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:duotone</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.effect">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:effect</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.fill">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:fill</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.fillOverlay">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:fillOverlay</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.grayscl">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:grayscl</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.hsl">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:hsl</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.clrFrom">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:clrFrom</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.clrTo">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:clrTo</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.glow">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:glow</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.innerShdw">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:innerShdw</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.prstShdw">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:prstShdw</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.reflection">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:reflection</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.softEdge">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:softEdge</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.gsLst">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:gsLst</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.lin">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:lin</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.path">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:path</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.tileRect">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:tileRect</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.gs">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:gs</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.snd">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:gs</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.bevel">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:bevel</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.custDash">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:custDash</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.prstDash">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:prstDash</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.miter">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:miter</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.round">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:round</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.ds">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:ds</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.bgClr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:bgClr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.fgClr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:fgClr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.ahLst">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:ahLst</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.cxnLst">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:cxnLst</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.gdLst">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:gdLst</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.pathLst">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:pathLst</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.rect">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:rect</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.cxn">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:cxn</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.pos">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:pos</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.flatTx">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:flatTx</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.bgFillStyleLst">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:bgFillStyleLst</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.effectStyleLst">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:effectStyleLst</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.fillStyleLst">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:fillStyleLst</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.lnStyleLst">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:lnStyleLst</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.cont">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:cont</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.fillToRect">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:fillToRect</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.effectStyle">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:effectStyle</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.relOff">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:relOff</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.defPPr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:defPPr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.lvl1pPr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:lvl1pPr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.lvl2pPr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:lvl2pPr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.lvl3pPr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:lvl3pPr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.lvl4pPr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:lvl4pPr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.lvl5pPr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:lvl5pPr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.lvl6pPr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:lvl6pPr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.lvl7pPr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:lvl7pPr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.lvl8pPr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:lvl8pPr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.lvl9pPr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:lvl9pPr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.lnSpc">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:lnSpc</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.spcAft">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:spcAft</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.spcBef">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:spcBef</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.spcPct">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:spcPct</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.spcPts">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:spcPts</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.buClr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:buClr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.buClrTx">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:buClrTx</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.buFont">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:buFont</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.buFontTx">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:buFontTx</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.buSzPct">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:buSzPct</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.buSzPts">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:buSzPts</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.buSzTx">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:buSzTx</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.buAutoNum">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:buAutoNum</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.buNone">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:buNone</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.buBlip">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:buBlip</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.buChar">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:buChar</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.defRPr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:defRPr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.tab">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:tab</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.br">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:br</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.fld">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:fld</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.endParaRPr">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:endParaRPr</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Core.NamespaceDefinitions.DrawingMLMain.tabLst">
+            <summary>http://schemas.openxmlformats.org/drawingml/2006/main:endParaRPr</summary>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Core.OfficeDocumentManager.GetConformance">
+            <summary>
+            Gets the conformance of the document if it hasn't been specified in the constructor.
+            </summary>
+        </member>
+        <member name="P:Infragistics.Documents.OfficeOpenXml.Core.OfficeDocumentManager.ZipPackage">
+            <summary>
+            Gets the zip package from which to load/save the document.
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Core.PartManagers.XmlPartManagerBase.IsSameCallback(System.Action{Infragistics.Documents.OfficeOpenXml.Core.PartManagers.XmlPartManagerBase},System.Action{Infragistics.Documents.OfficeOpenXml.Core.PartManagers.XmlPartManagerBase})">
+            <summary>
+            Returns true if both of the specified callbacks point to
+            the same method on the same class.
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Core.PartManagers.XmlPartManagerBase.GetOnlyAttributeValue(System.String)">
+            <summary>
+            Returns the value of the attribute for the specified name and ensures that is the only attribute on the current element or returns null.
+            </summary>
+        </member>
+        <member name="T:Infragistics.Documents.OfficeOpenXml.Core.ST_LineWidth">
+            <summary>
+            This simple type specifies the width of a line in EMUs. 1 pt = 12700 EMUs. 
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Core.ST_PositiveFixedPercentage.ToPercent(System.Double)">
+            <summary>
+            Returns the specified value, assumed to be in the range
+            of 0 to 1, to a percentage.
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Core.ST_PositiveFixedPercentage.ToThousandthsPercent(System.Double)">
+            <summary>
+            Returns the value multiplied by 1000.
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Excel.ExcelDocumentManager.GetConformance">
+            <summary>
+            Gets the conformance of the document if it hasn't been specified in the constructor.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetML2009Main.sparkline">
+            <summary>http://schemas.microsoft.com/office/spreadsheetml/2009/9/main:sparkline</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetML2009Main.sparklineGroup">
+            <summary>http://schemas.microsoft.com/office/spreadsheetml/2009/9/main:sparklineGroup</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetML2009Main.sparklineGroups">
+            <summary>http://schemas.microsoft.com/office/spreadsheetml/2009/9/main:sparklineGroups</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetML2009Main.sparklines">
+            <summary>http://schemas.microsoft.com/office/spreadsheetml/2009/9/main:sparklines</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetML2009Main.colorAxis">
+            <summary>http://schemas.microsoft.com/office/spreadsheetml/2009/9/main:colorAxis</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetML2009Main.colorFirst">
+            <summary>http://schemas.microsoft.com/office/spreadsheetml/2009/9/main:colorFirst</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetML2009Main.colorHigh">
+            <summary>http://schemas.microsoft.com/office/spreadsheetml/2009/9/main:colorHigh</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetML2009Main.colorLast">
+            <summary>http://schemas.microsoft.com/office/spreadsheetml/2009/9/main:colorLast</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetML2009Main.colorLow">
+            <summary>http://schemas.microsoft.com/office/spreadsheetml/2009/9/main:colorLow</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetML2009Main.colorMarkers">
+            <summary>http://schemas.microsoft.com/office/spreadsheetml/2009/9/main:colorMarkers</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetML2009Main.colorNegative">
+            <summary>http://schemas.microsoft.com/office/spreadsheetml/2009/9/main:colorNegative</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetML2009Main.colorSeries">
+            <summary>http://schemas.microsoft.com/office/spreadsheetml/2009/9/main:colorSeries</summary>
+        </member>
+        <member name="F:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetMLMain.ConditionalFormattingExtUri">
+            <summary>
+            The non-x14 value for the ext element's uri attribute. This identifies
+            the content as related to conditional formatting. I think :-/
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetMLMain.ReadDatabarElement(Infragistics.Documents.OfficeOpenXml.Core.PartManagers.XmlPartManagerBase,System.Nullable{System.UInt32}@,System.Nullable{System.UInt32}@,System.Nullable{System.Boolean}@)">
+            <summary>
+            Reads the &lt;dataBar&gt; element attributes.
+            </summary>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Excel.NamespaceDefinitions.SpreadsheetMLMain.ReadIconSetElement(Infragistics.Documents.OfficeOpenXml.Core.PartManagers.XmlPartManagerBase,Infragistics.Documents.OfficeOpenXml.Excel.ST_IconSetType@,System.Boolean@,System.Boolean@,System.Nullable{System.Boolean}@,System.Boolean@)">
+            <summary>
+            Reads the &lt;iconSet&gt; element attributes.
+            </summary>
+            <param name="partManager">The associated XmlPartManagerBase</param>
+            <param name="iconSetValue">IconCriterion.IconSet</param>
+            <param name="percent">Default value is true.</param>
+            <param name="reverse">Default value is false.</param>
+            <param name="showValue">Default value is true.</param>
+            <param name="custom">(x14 only) Default value is false.</param>
+        </member>
+        <member name="M:Infragistics.Documents.OfficeOpenXml.Word.WordDocumentManager.GetConformance">
+            <summary>
+            Gets the conformance of the document if it hasn't been specified in the constructor.
+            </summary>
+        </member>
+        <member name="T:Infragistics.Shared.AssemblyVersion">
+            <summary>
+            Contains version information for the Infragistics assemblies.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.MajorMinor">
+            <summary>
+            Major.Minor number portion of the assembly version
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Build">
+            <summary>
+            Build number portion of the assembly version
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Revision">
+            <summary>
+            Revision number portion of the assembly version
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Version">
+            <summary>
+            Assembly version number
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.CompanyName">
+            <summary>
+            Assembly company name
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.EndCopyrightYear">
+            <summary>
+            End year of assembly copyright
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.SatelliteContractVersion">
+            <summary>
+            The assembly version number for the satellite assemblies.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Shared.AssemblyVersion.Configuration">
+            <summary>
+            The current build configuration for the assembly.
+            </summary>
+        </member>
+        <member name="T:Infragistics.Imaging.ImageFormat">
+            <summary>
+            Class equivalent to System.Drawing.ImageFormat used for Imaging support
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.BmpGuid">
+            <summary>
+            Gets the bitmap (BMP) image format.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.DibGuid">
+            <summary>
+            Gets the Device-Independent Bitmap (DIB) image format.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.EmfGuid">
+            <summary>
+            Gets the enhanced metafile (EMF) image format.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.GifGuid">
+            <summary>
+            Gets the Graphics Interchange Format (GIF) image format.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.JpegGuid">
+            <summary>
+            Gets the Joint Photographic Experts Group (JPEG) image format.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.MemoryBmpGuid">
+            <summary>
+            Gets the in memory bitmap (BMP) image format.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.PngGuid">
+            <summary>
+            Gets the W3C Portable Network Graphics (PNG) image format.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.TiffGuid">
+            <summary>
+            Gets the Tagged Image File Format (TIFF) image format.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.WmfGuid">
+            <summary>
+            Gets the Windows metafile (WMF) image format.
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.Bmp">
+            <summary>
+            Static variable for Bmp image format
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.Dib">
+            <summary>
+            Static variable for Dib image format
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.Emf">
+            <summary>
+            Static variable for Emf image format
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.Gif">
+            <summary>
+            Static variable for Gif image format
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.Jpeg">
+            <summary>
+            Static variable for Jpeg image format
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.MemoryBmp">
+            <summary>
+            Static variable for in memory image format
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.Png">
+            <summary>
+            Static variable for Png image format
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.Tiff">
+            <summary>
+            Static variable for Tiff image format
+            </summary>
+        </member>
+        <member name="F:Infragistics.Imaging.ImageFormat.Wmf">
+            <summary>
+            Static variable for Wmf image format
+            </summary>
+        </member>
+        <member name="M:Infragistics.Imaging.ImageFormat.#ctor(System.Guid)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Infragistics.Imaging.ImageFormat"/> class.
+            </summary>
+            <param name="formatGuid">The <see cref="P:Infragistics.Imaging.ImageFormat.Guid"/> used to identify this <see cref="T:Infragistics.Imaging.ImageFormat"/>.</param>
+        </member>
+        <member name="P:Infragistics.Imaging.ImageFormat.Guid">
+            <summary>
+            Gets the <see cref="P:Infragistics.Imaging.ImageFormat.Guid"/> that identifies this <see cref="T:Infragistics.Imaging.ImageFormat"/>
+            </summary>
+        </member>
+    </members>
+</doc>
