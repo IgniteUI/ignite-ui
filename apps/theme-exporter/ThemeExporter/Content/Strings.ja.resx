@@ -1,0 +1,334 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BackButtonLabel" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="BadFileExtensionErrorDetail" xml:space="preserve">
+    <value>.less ファイル拡張子のある LESS をアップロードしてください。</value>
+  </data>
+  <data name="ButtonUploadCustomizeLabelBottom" xml:space="preserve">
+    <value>ダウンロード開始前の編集とプレビュー</value>
+  </data>
+  <data name="ButtonUploadCustomizeLabelTop" xml:space="preserve">
+    <value>アップロードしてカスタマイズ</value>
+  </data>
+  <data name="ButtonUploadLabelBottom" xml:space="preserve">
+    <value>カスタマイズせずにファイルを取得</value>
+  </data>
+  <data name="ButtonUploadLabelTop" xml:space="preserve">
+    <value>アップロード して完了</value>
+  </data>
+  <data name="ContinueCustomizeButton" xml:space="preserve">
+    <value>カスタマイズを続行</value>
+  </data>
+  <data name="CustomizeButtonLabel" xml:space="preserve">
+    <value>ユーザー設定</value>
+  </data>
+  <data name="CustomizeLessVarsParagraph" xml:space="preserve">
+    <value>色やサイズなどを定義するために CSS スタイルシートで Less 変数をカスタマイズします。</value>
+  </data>
+  <data name="CustomizePageTitle" xml:space="preserve">
+    <value>テーマのカスタマイズ - Ignite UI Bootstrap テーマ ジェネレーター</value>
+  </data>
+  <data name="CustomizeText" xml:space="preserve">
+    <value>または&lt;span id="customizeButton"&gt;{0}&lt;/span&gt;できます。</value>
+  </data>
+  <data name="CustomizeThemeHeader" xml:space="preserve">
+    <value>テーマの設定</value>
+  </data>
+  <data name="DataChartSubtitle" xml:space="preserve">
+    <value>2015 年推計人口トップ 5</value>
+  </data>
+  <data name="DataChartTitle" xml:space="preserve">
+    <value>国別人口</value>
+  </data>
+  <data name="DataChartYAxesTitle" xml:space="preserve">
+    <value>人口 (百万)</value>
+  </data>
+  <data name="DefaultThemeDescription" xml:space="preserve">
+    <value>Bootstrap ベーシック テーマ</value>
+  </data>
+  <data name="DefaultThemeTitle" xml:space="preserve">
+    <value>デフォルト</value>
+  </data>
+  <data name="DownloadButtonLabel" xml:space="preserve">
+    <value>ダウンロード</value>
+  </data>
+  <data name="ErrorContent" xml:space="preserve">
+    <value>ファイルをコンパイルできませんでした。アップロードをやり直します。</value>
+  </data>
+  <data name="ErrorHeader" xml:space="preserve">
+    <value>失敗しました。</value>
+  </data>
+  <data name="ErrorMessage" xml:space="preserve">
+    <value>ファイルの処理でエラーが発生しました。</value>
+  </data>
+  <data name="FlatlyThemeDescription" xml:space="preserve">
+    <value>フラット モダン</value>
+  </data>
+  <data name="FlatlyThemeTitle" xml:space="preserve">
+    <value>Flatly</value>
+  </data>
+  <data name="GetStartedByUpload" xml:space="preserve">
+    <value>Bootstrap 変数を含む LESS ファイルをアップロードして作業を開始します。</value>
+  </data>
+  <data name="GettingStartedTitle" xml:space="preserve">
+    <value>テーマを選択します。</value>
+  </data>
+  <data name="HeaderPreview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="HeaderUpload" xml:space="preserve">
+    <value>テーマのアップロード</value>
+  </data>
+  <data name="HelpInformation" xml:space="preserve">
+    <value>&lt;div class="ig-layout-container"&gt;
+	&lt;p&gt;Ignite UI Bootstrap テーマ ジェネレーターは、Ignite UI や jQuery UI ウィジェットのスタイルを設定するテーマを作成する Bootstrap 用ツールです。このチュートリアルでは、既成のテーマをダウンロードする方法やカスタム テーマを生成するために値をアップロードする方法について説明します。&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;p&gt;&lt;strong&gt;注:&lt;/strong&gt;すべてのテーマは、LESS 前処理 CSS 言語を使用してビルドされるデフォルト Bootstrap テーマで予めビルドされます。Less についての &lt;a href="http://lesscss.org/" target="_blank"&gt;詳細な情報&lt;/a&gt; を確認できます。&lt;/p&gt;
+
+&lt;h3&gt;既成テーマの使用&lt;/h3&gt;
+&lt;p&gt;テーマ ジェネレーター サイトでは、Bootstrap ベースのテーマが多数あります。テーマをダウンロードしてアプリケーションで使用できます。このセクションは、&lt;a href="./default"&gt;既定の Bootstrap テーマ&lt;/a&gt;をアプリケーションに含める方法を説明します。このスクリーンショットは、igGrid でテーマをページで描画する方法について説明します。 &lt;/p&gt;&lt;img src="./Content/iggrid-bootstrap-default-theme.png"&gt;&lt;h4&gt;手順 1: テーマのダウンロード&lt;/h4&gt;
+&lt;p&gt;&lt;a href="./default"&gt;Ignite UI Bootstrap テーマ ジェネレーター既定のテーマ&lt;/a&gt; でダウンロード ボタンをクリックします。&lt;strong&gt;LESS、コンパイル済み CSS &amp; 画像&lt;/strong&gt; オプションを選択します。この操作は、テーマに必要なすべてのファイルを含む ZIP ファイルをローカルにダウンロードします。&lt;/p&gt;
+&lt;h4&gt;手順 2: テーマの参照&lt;/h4&gt;
+&lt;p&gt;次に、アプリケーションへテーマを展開します (この例では &lt;span style="color: gray;"&gt;css/themes&lt;/span&gt; フォルダー)。CSS 参照の設定では、Bootstrap とIgnite UI 構想 CSS ファイルを参照してください。生成テーマは Bootstrap 参照の後で構造ファイル (&lt;span style="color: gray;"&gt;infragistics.css&lt;/span&gt;) の前に属します。ビューは以下のようになります。&lt;/p&gt;
+&lt;pre style="color: gray"&gt;
+&amp;lt;link href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" rel="stylesheet" type="text/css" /&amp;gt;
+&amp;lt;link href="css/themes/default/infragistics.theme.css" rel="stylesheet" type="text/css" /&amp;gt;
+&amp;lt;link href="//cdn-na.infragistics.com/igniteui/latest/css/structure/infragistics.css"  rel="stylesheet" type="text/css" /&amp;gt;
+&lt;/pre&gt;
+
+&lt;p&gt;&lt;strong&gt;注:&lt;/strong&gt; この例は、Bootstrap への CDN リンクおよび Ignite UI 構造ファイルについて説明します。アプリケーションで CDN を使用するかどうかは任意です。&lt;/p&gt;
+&lt;p&gt;ページを実行すると Ignite UI および jQuery UI ウィジェットに Cyborg テーマ スタイルが反映されます。&lt;/p&gt;
+
+&lt;h3&gt;カスタム テーマ&lt;/h3&gt;
+&lt;p&gt;既成のテーマを使用するだけでなく、カスタム テーマも使用できます。これらのインスタンスには、カスタム LESS 変数をアップロードできるオプションがあります。&lt;/p&gt;
+&lt;p&gt;カスタム変数ファイルまたはその他のテーマを使用できます。以下の手順は、&lt;a href="http://bootswatch.com/" target="_blank"&gt;Bootswatch&lt;/a&gt; から &lt;a href="http://bootswatch.com/cyborg/" target="_blank"&gt;Cyborg テーマ&lt;/a&gt; を取得し、Ignite UI アプリケーションに最適なテーマを生成する方法を説明します。 Cyborg テーマでスタイル設定した igGrid の外観です。&lt;/p&gt;
+&lt;p&gt;&lt;img src="./Content/Theming_Guide_Changes_7.png"&gt;&lt;/p&gt;
+&lt;h4&gt;手順 1: LESS 変数で開始&lt;/h4&gt;
+&lt;p&gt;&lt;a href="http://bootswatch.com/cyborg/" target="_blank"&gt;Bootswatch Cyborg テーマ&lt;/a&gt; へ移動し、[ダウンロード] ボタンをクリックして &lt;span style="color: gray;"&gt;variables.less&lt;/span&gt; ファイルをダウンロードします。このファイルをローカルにコピーした後に値を変更できます。または、変更せずに Bootstrap テーマ ジェネレーターへアップロードできます。&lt;/p&gt;
+&lt;h4&gt;手順 2: 変数のアップロードとテーマのダウンロード&lt;/h4&gt;
+&lt;p&gt;次に、&lt;a href="./theme/upload"&gt;Ignite UI Bootstrap テーマ ジェネレーター アップロード ページ&lt;/a&gt; をクリックして&lt;strong&gt;アップロード &amp; 完了&lt;/strong&gt; ボタンをクリックします。ファイル セレクターが開きます。Bootswatch からダウンロードした &lt;span style="color: gray;"&gt;variables.less&lt;/span&gt; ファイルへ移動します。LESS ファイルを選択すると、ページに変数をアップロードします。次にテーマをダウンロードできます。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;ダウンロード&lt;/strong&gt; ボタンをクリックし、&lt;strong&gt;LESS, compiled CSS &amp; 画像&lt;/strong&gt; オプションを選択してローカルにテーマをコピーします。&lt;/p&gt;
+&lt;h4&gt;手順 3: テーマの参照&lt;/h4&gt;
+&lt;p&gt;次に、アプリケーションへテーマを展開します (この例では &lt;span style="color: gray;"&gt;css/themes&lt;/span&gt; フォルダー)。CSS 参照の設定では、Bootstrap とIgnite UI 構想 CSS ファイルを参照してください。生成テーマは Bootstrap 参照の後で構造ファイル (&lt;span style="color: gray;"&gt;infragistics.css&lt;/span&gt;) の前に属します。ビューは以下のようになります。&lt;/p&gt;
+&lt;pre style="color: gray"&gt;
+&amp;lt;link href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" rel="stylesheet" type="text/css" /&amp;gt;
+&amp;lt;link href="css/themes/cyborg/infragistics.theme.css" rel="stylesheet" type="text/css" /&amp;gt;
+&amp;lt;link href="//cdn-na.infragistics.com/igniteui/latest/css/structure/infragistics.css"  rel="stylesheet" type="text/css" /&amp;gt;
+&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;注:&lt;/strong&gt; この例は、Bootstrap への CDN リンクおよび Ignite UI 構造ファイルについて説明します。アプリケーションで CDN を使用するかどうかは任意です。&lt;/p&gt;
+&lt;p&gt;Cyborg テーマ スタイルの Ignite UI および jQuery UI ウィジェットのページを実行できます。&lt;/p&gt;</value>
+  </data>
+  <data name="IgCombo" xml:space="preserve">
+    <value>igCombo</value>
+  </data>
+  <data name="IgDataChart" xml:space="preserve">
+    <value>igDataChart</value>
+  </data>
+  <data name="IgDialog" xml:space="preserve">
+    <value>igDialog</value>
+  </data>
+  <data name="IgEditors" xml:space="preserve">
+    <value>igEditors</value>
+  </data>
+  <data name="IgGrid" xml:space="preserve">
+    <value>igGrid</value>
+  </data>
+  <data name="IgTree" xml:space="preserve">
+    <value>igTree</value>
+  </data>
+  <data name="JustCss" xml:space="preserve">
+    <value>コンパイル済み CSS のみ</value>
+  </data>
+  <data name="JustLess" xml:space="preserve">
+    <value>LESS ファイルのみ</value>
+  </data>
+  <data name="LessCssAndImages" xml:space="preserve">
+    <value>LESS、コンパイル済み CSS、および画像</value>
+  </data>
+  <data name="LessVariablesHeader" xml:space="preserve">
+    <value>Less 変数</value>
+  </data>
+  <data name="LinkWgoh" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NeedHelp" xml:space="preserve">
+    <value>ヘルプ</value>
+  </data>
+  <data name="NeedHelpHeader" xml:space="preserve">
+    <value>Ignite UI Bootstrap テーマ ジェネレーターの使用</value>
+  </data>
+  <data name="NeedHelpLabel" xml:space="preserve">
+    <value>ヘルプ</value>
+  </data>
+  <data name="OpenDialogLabel" xml:space="preserve">
+    <value>ダイアログを開く</value>
+  </data>
+  <data name="OwnBootstrapthemeQuestion" xml:space="preserve">
+    <value>お持ちのブートストラップのテーマを使用しますか。</value>
+  </data>
+  <data name="PageSEODescription" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="PageSEOKeywords" xml:space="preserve">
+    <value>キーワード</value>
+  </data>
+  <data name="PageSEOTitle" xml:space="preserve">
+    <value>Ignite UI Bootstrap テーマ ジェネレーター</value>
+  </data>
+  <data name="PreviewButtonLabel" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="PreviewDescription" xml:space="preserve">
+    <value>テーマを選択した場合のインフラジスティックス コントロールの外観です。</value>
+  </data>
+  <data name="PreviewPageTitle" xml:space="preserve">
+    <value>プレビュー テーマ - Ignite UI Bootstrap テーマ ジェネレーター</value>
+  </data>
+  <data name="ResetTodefaultsButtonLabel" xml:space="preserve">
+    <value>デフォルトにリセット</value>
+  </data>
+  <data name="SuperheroThemeDescription" xml:space="preserve">
+    <value>ブレイブ ブルー</value>
+  </data>
+  <data name="SuperheroThemeTitle" xml:space="preserve">
+    <value>Superhero</value>
+  </data>
+  <data name="UploadLinkButtonLabel" xml:space="preserve">
+    <value>LESS をアップロードして開始</value>
+  </data>
+  <data name="UploadPageTitle" xml:space="preserve">
+    <value>アップロード - Ignite UI Bootstrap テーマ ジェネレーター</value>
+  </data>
+  <data name="WhatIsLessLabel" xml:space="preserve">
+    <value>Less について</value>
+  </data>
+  <data name="WholeTheme" xml:space="preserve">
+    <value>すべてのテーマ</value>
+  </data>
+  <data name="YetiThemeDescription" xml:space="preserve">
+    <value>フレンドリー ベース</value>
+  </data>
+  <data name="YetiThemeTitle" xml:space="preserve">
+    <value>Yeti</value>
+  </data>
+</root>

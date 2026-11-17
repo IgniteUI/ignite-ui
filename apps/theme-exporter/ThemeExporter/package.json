@@ -1,0 +1,15 @@
+{
+  "name": "@infragistics/ignite-ui-theme-exporter",
+  "version": "22.2.1",
+  "repository": {
+    "url": "http://tfs3.infragistics.local:8080/tfs/Engineering/NetAdvantage/_git/ignite-ui-samples-browser"
+  },
+  "dependencies": {
+    "@infragistics/ignite-ui-full": "22.2.2",
+    "@types/ignite-ui": "20.1.1",
+    "npm": "^5.3.0"
+  },
+  "scripts": {
+    "postinstall": "powershell.exe -File CopyFiles.ps1"
+  }
+}

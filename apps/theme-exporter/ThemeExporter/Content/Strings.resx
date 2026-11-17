@@ -1,0 +1,337 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BackButtonLabel" xml:space="preserve">
+    <value>Go Back</value>
+  </data>
+  <data name="BadFileExtensionErrorDetail" xml:space="preserve">
+    <value>You must upload a LESS which has the .less file extension.</value>
+  </data>
+  <data name="ButtonUploadCustomizeLabelBottom" xml:space="preserve">
+    <value>Edit &amp; preview before downloading</value>
+  </data>
+  <data name="ButtonUploadCustomizeLabelTop" xml:space="preserve">
+    <value>Upload &amp; Customize</value>
+  </data>
+  <data name="ButtonUploadLabelBottom" xml:space="preserve">
+    <value>Skip customization and get the files</value>
+  </data>
+  <data name="ButtonUploadLabelTop" xml:space="preserve">
+    <value>Upload &amp; Finish</value>
+  </data>
+  <data name="ContinueCustomizeButton" xml:space="preserve">
+    <value>Continue to Customize</value>
+  </data>
+  <data name="CustomizeButtonLabel" xml:space="preserve">
+    <value>customize</value>
+  </data>
+  <data name="CustomizeLessVarsParagraph" xml:space="preserve">
+    <value>Customize LESS variables to define colors, sizes and more inside your custom CSS stylesheets.</value>
+  </data>
+  <data name="CustomizePageTitle" xml:space="preserve">
+    <value>Customize Theme - Ignite UI Bootstrap Theme Generator</value>
+  </data>
+  <data name="CustomizeText" xml:space="preserve">
+    <value>or you can &lt;span id="customizeButton"&gt;{0}&lt;/span&gt; this theme before downloading</value>
+  </data>
+  <data name="CustomizeThemeHeader" xml:space="preserve">
+    <value>Customize Theme</value>
+  </data>
+  <data name="DataChartSubtitle" xml:space="preserve">
+    <value>Five largest projected populations for 2015</value>
+  </data>
+  <data name="DataChartTitle" xml:space="preserve">
+    <value>Population per Country</value>
+  </data>
+  <data name="DataChartYAxesTitle" xml:space="preserve">
+    <value>Millions of People</value>
+  </data>
+  <data name="DefaultThemeDescription" xml:space="preserve">
+    <value>A basic Bootstrap theme</value>
+  </data>
+  <data name="DefaultThemeTitle" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="DownloadButtonLabel" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="ErrorContent" xml:space="preserve">
+    <value>Compiling the file failed. Please, try uploading it again.</value>
+  </data>
+  <data name="ErrorHeader" xml:space="preserve">
+    <value>Whoops, looks like something went wrong.</value>
+  </data>
+  <data name="ErrorMessage" xml:space="preserve">
+    <value>There was an error while processing the file.</value>
+  </data>
+  <data name="FlatlyThemeDescription" xml:space="preserve">
+    <value>Flat and modern</value>
+  </data>
+  <data name="FlatlyThemeTitle" xml:space="preserve">
+    <value>Flatly</value>
+  </data>
+  <data name="GetStartedByUpload" xml:space="preserve">
+    <value>Get started by uploading a LESS file containing the Bootstrap variables.</value>
+  </data>
+  <data name="GettingStartedTitle" xml:space="preserve">
+    <value>Get started by selecting a theme.</value>
+  </data>
+  <data name="HeaderPreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="HeaderUpload" xml:space="preserve">
+    <value>Upload Theme</value>
+  </data>
+  <data name="HelpInformation" xml:space="preserve">
+    <value>&lt;div class="ig-layout-container"&gt;
+	&lt;p&gt;The Ignite UI Bootstrap Theme Generator is a tool that creates themes that style Ignite UI and jQuery UI widgets for Bootstrap. This tutorial demonstrates how you download pre-generated themes as well as how to upload values in order to generate a custom theme.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt; All themes are initially built from the default Bootstrap theme that is build using the LESS pre-processing language. If you would like to learn more about LESS, &lt;a href="http://lesscss.org/" target="_blank"&gt;click here for more information&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h3&gt;Using a Pre-Generated Theme&lt;/h3&gt;
+&lt;p&gt;The Theme Generator site makes a number of Bootstrap-based themes available which are ready for you to download and use in your application without requiring further customization. This screenshot shows how the igGrid is rendered with the theme on the page:&lt;/p&gt;
+&lt;img src="./Content/iggrid-bootstrap-default-theme.png"&gt;
+
+&lt;h4&gt;Step 1: Download Theme&lt;/h4&gt;
+&lt;p&gt;Navigate to the &lt;a href="./default"&gt;Ignite UI Bootstrap Theme Generator Default theme&lt;/a&gt; and click on the download button. From the available choices select the &lt;strong&gt;LESS, compiled CSS &amp; images&lt;/strong&gt; option. This action downloads a ZIP file to your machine with all the files that make up the theme.&lt;/p&gt;
+&lt;h4&gt;Step 2: Reference Theme&lt;/h4&gt;
+&lt;p&gt;Next, extract the theme into a location in your application (this example uses the &lt;span style="color: gray;"&gt;css/themes&lt;/span&gt; folder). In setting up the CSS references, you also need to reference Bootstrap as well as the Ignite UI structure CSS file. The generated theme file belongs after the Bootstrap reference and before the structure file (&lt;span style="color: gray;"&gt;infragistics.css&lt;/span&gt;). Your references should look like this:&lt;/p&gt;
+&lt;pre style="color: gray"&gt;
+&amp;lt;link href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" rel="stylesheet" type="text/css" /&amp;gt;
+&amp;lt;link href="css/themes/default/infragistics.theme.css" rel="stylesheet" type="text/css" /&amp;gt;
+&amp;lt;link href="//cdn-na.infragistics.com/igniteui/latest/css/structure/infragistics.css"  rel="stylesheet" type="text/css" /&amp;gt;
+&lt;/pre&gt;
+
+&lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt; This example shows CDN links to Bootstrap and the Ignite UI structure file. You may or may not want to use a CDN for your application.&lt;/p&gt;
+&lt;p&gt;Now when you run the page the Ignite UI and jQuery UI widgets reflect the default Bootstrap styles.&lt;/p&gt;
+
+&lt;h3&gt;Custom Themes&lt;/h3&gt;
+&lt;p&gt;Rather than just using a pre-generated theme, you may also want to use a custom theme. In those instances you have the option to upload your own LESS variables in order to generate a theme.&lt;/p&gt;
+&lt;p&gt;You could start with you own hand-written variables file or you can use another theme as a starting point. The following steps show you how to take the &lt;a href="http://bootswatch.com/cyborg/" target="_blank"&gt;Cyborg theme&lt;/a&gt; from &lt;a href="http://bootswatch.com/" target="_blank"&gt;Bootswatch&lt;/a&gt; and generate a matching theme for your Ignite UI application. This is a screenshot of how the igGrid looks when styled with the Cyborg theme:&lt;/p&gt;
+&lt;p&gt;&lt;img src="./Content/Theming_Guide_Changes_7.png"&gt;&lt;/p&gt;
+&lt;h4&gt;Step 1: Start with LESS Variables&lt;/h4&gt;
+&lt;p&gt;Navigate to the &lt;a href="http://bootswatch.com/cyborg/" target="_blank"&gt;Bootswatch Cyborg theme&lt;/a&gt;, click on the Download button and download the &lt;span style="color: gray;"&gt;variables.less&lt;/span&gt; file. Once this file is copied to your computer you may elect to customize some of the values, or you can simply upload it directly to the Bootstrap Theme Generator.&lt;/p&gt;
+&lt;h4&gt;Step 2: Upload Variables &amp; Download Theme&lt;/h4&gt;
+&lt;p&gt;Next, navigate to the &lt;a href="./theme/upload"&gt;Ignite UI Bootstrap Theme Generator upload page&lt;/a&gt; and click on the &lt;strong&gt;Upload &amp; Finish&lt;/strong&gt; button. This opens a file picker that allows you to navigate to the &lt;span style="color: gray;"&gt;variables.less&lt;/span&gt; file you just downloaded from Bootswatch. Once you select the LESS file the page uploads the variables and then allows you to download the theme.&lt;/p&gt;
+&lt;p&gt;Click on the &lt;strong&gt;Download&lt;/strong&gt; button and select the &lt;strong&gt;LESS, compiled CSS &amp; images&lt;/strong&gt; option to copy the theme to your computer.&lt;/p&gt;
+&lt;h4&gt;Step 3: Reference Theme&lt;/h4&gt;
+&lt;p&gt;Next, extract the theme into a location in your application (this example uses the &lt;span style="color: gray;"&gt;css/themes&lt;/span&gt; folder). In setting up the CSS references, you also need to reference Bootstrap as well as the Ignite UI structure CSS file. The generated theme file belongs after the Bootstrap reference and before the structure file (&lt;span style="color: gray;"&gt;infragistics.css&lt;/span&gt;). Your references should look like this:&lt;/p&gt;
+&lt;pre style="color: gray"&gt;
+&amp;lt;link href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" rel="stylesheet" type="text/css" /&amp;gt;
+&amp;lt;link href="css/themes/cyborg/infragistics.theme.css" rel="stylesheet" type="text/css" /&amp;gt;
+&amp;lt;link href="//cdn-na.infragistics.com/igniteui/latest/css/structure/infragistics.css"  rel="stylesheet" type="text/css" /&amp;gt;
+&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt; This example shows CDN links to Bootstrap and the Ignite UI structure file. You may or may not want to use a CDN for your application.&lt;/p&gt;
+&lt;p&gt;Now when you run the page the Ignite UI and jQuery UI widgets reflect the Cyborg theme's styles.&lt;/p&gt;</value>
+  </data>
+  <data name="IgCombo" xml:space="preserve">
+    <value>igCombo</value>
+  </data>
+  <data name="IgDataChart" xml:space="preserve">
+    <value>igDataChart</value>
+  </data>
+  <data name="IgDialog" xml:space="preserve">
+    <value>igDialog</value>
+  </data>
+  <data name="IgEditors" xml:space="preserve">
+    <value>igEditors</value>
+  </data>
+  <data name="IgGrid" xml:space="preserve">
+    <value>igGrid</value>
+  </data>
+  <data name="IgTree" xml:space="preserve">
+    <value>igTree</value>
+  </data>
+  <data name="JustCss" xml:space="preserve">
+    <value>Just compiled CSS</value>
+  </data>
+  <data name="JustLess" xml:space="preserve">
+    <value>Just LESS files</value>
+  </data>
+  <data name="LessCssAndImages" xml:space="preserve">
+    <value>LESS, compiled CSS &amp; images</value>
+  </data>
+  <data name="LessVariablesHeader" xml:space="preserve">
+    <value>Less variables</value>
+  </data>
+  <data name="LinkWgoh" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NeedHelp" xml:space="preserve">
+    <value>Let us explain how it all works</value>
+  </data>
+  <data name="NeedHelpHeader" xml:space="preserve">
+    <value>Using the Ignite UI Bootstrap Theme Generator</value>
+  </data>
+  <data name="NeedHelpLabel" xml:space="preserve">
+    <value>Need some help?</value>
+  </data>
+  <data name="OpenDialogLabel" xml:space="preserve">
+    <value>Open Dialog</value>
+  </data>
+  <data name="OwnBootstrapthemeQuestion" xml:space="preserve">
+    <value>Want to use you own Bootstrap theme?</value>
+  </data>
+  <data name="PageSEODescription" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="PageSEOKeywords" xml:space="preserve">
+    <value>Keywords</value>
+  </data>
+  <data name="PageSEOTitle" xml:space="preserve">
+    <value>Ignite UI Bootstrap Theme Generator</value>
+  </data>
+  <data name="PreviewButtonLabel" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="PreviewDescription" xml:space="preserve">
+    <value>This is how some of our controls look like with the theme you've selected.</value>
+  </data>
+  <data name="PreviewPageTitle" xml:space="preserve">
+    <value>Preview Theme - Ignite UI Bootstrap Theme Generator</value>
+  </data>
+  <data name="ResetTodefaultsButtonLabel" xml:space="preserve">
+    <value>Reset to defaults</value>
+  </data>
+  <data name="SuperheroThemeDescription" xml:space="preserve">
+    <value>The brave and the blue</value>
+  </data>
+  <data name="SuperheroThemeTitle" xml:space="preserve">
+    <value>Superhero</value>
+  </data>
+  <data name="UploadLinkButtonLabel" xml:space="preserve">
+    <value>Start by uploading your LESS</value>
+  </data>
+  <data name="UploadPageTitle" xml:space="preserve">
+    <value>Upload - Ignite UI Bootstrap Theme Generator</value>
+  </data>
+  <data name="WhatIsLessLabel" xml:space="preserve">
+    <value>What is less?</value>
+  </data>
+  <data name="WholeTheme" xml:space="preserve">
+    <value>the whole theme</value>
+  </data>
+  <data name="YetiThemeDescription" xml:space="preserve">
+    <value>A friendly foundation</value>
+  </data>
+  <data name="YetiThemeTitle" xml:space="preserve">
+    <value>Yeti</value>
+  </data>
+</root>

@@ -1,0 +1,463 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{84B5C828-DA5B-4631-9297-AB37F20CAC90}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ThemeExporter</RootNamespace>
+    <AssemblyName>ThemeExporter</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">.\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <UseGlobalApplicationHostFile />
+    <TargetFrameworkProfile />
+    <Use64BitIISExpress />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="dotless.ClientOnly">
+      <HintPath>packages\DotlessClientOnly.1.4.1.0\lib\dotless.ClientOnly.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics.Web.Mvc, Version=5.20.1.9, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>packages\Infragistics.Web.Mvc.5.20.1.9\lib\Infragistics.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>packages\Newtonsoft.Json.6.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebApi.Client.5.2.7\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebApi.Core.5.2.7\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebApi.WebHost.5.2.7\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.Mvc.5.2.7\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="EntityFramework">
+      <HintPath>packages\EntityFramework.5.0.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>packages\Microsoft.AspNet.Web.Optimization.1.0.0\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Providers">
+      <HintPath>packages\Microsoft.AspNet.Providers.Core.1.2\lib\net40\System.Web.Providers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>packages\WebGrease.1.3.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>packages\WebGrease.1.3.0\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_GlobalResources\Main.ja.Designer.cs">
+      <Link>Content\Main.ja.Designer.cs</Link>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Main.ja.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_GlobalResources\Main2.Designer.cs">
+      <Link>Content\Main2.Designer.cs</Link>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Main.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_Start\UploadConfig.cs" />
+    <Compile Include="Content\Strings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Strings.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Content\Strings.ja.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Strings.ja.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Controllers\GlobalErrorController.cs" />
+    <Compile Include="Controllers\ThemeExporterController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AppUrlHelper.cs" />
+    <Compile Include="Models\Config.cs" />
+    <Compile Include="Models\FileSystem.cs" />
+    <Compile Include="Models\Folder.cs" />
+    <Compile Include="Models\LessFile.cs" />
+    <Compile Include="Models\ObjectFactory.cs" />
+    <Compile Include="Models\ResourceStrings.cs" />
+    <Compile Include="Models\Section.cs" />
+    <Compile Include="Models\ThemeExporterModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\dotless.Compiler.exe" />
+    <Content Include="Content\iggrid-bootstrap-default-theme.png" />
+    <Content Include="Content\loader-large.gif" />
+    <Content Include="Content\Theming_Guide_Changes_6.png" />
+    <Content Include="Content\Theming_Guide_Changes_7.png" />
+    <Content Include="IgniteUI\css\themes\bootstrap\bootstrap.min.css" />
+    <Content Include="IgniteUI\css\themes\bootstrap\images\icon_sprite.png" />
+    <Content Include="IgniteUI\css\themes\bootstrap\images\igGrid\filter-icons-333333.png" />
+    <Content Include="IgniteUI\css\themes\bootstrap\images\igGrid\filter-icons-FFFFFF.png" />
+    <Content Include="IgniteUI\css\themes\bootstrap\images\igRating\ig-rating.png" />
+    <Content Include="IgniteUI\css\themes\bootstrap\images\igVideoPlayer\igVideoPlayerIcons.png" />
+    <Content Include="IgniteUI\css\themes\bootstrap\images\igVideoPlayer\igVPBackground.png" />
+    <Content Include="IgniteUI\css\themes\bootstrap\images\igVideoPlayer\igVPBookmarkSprite.png" />
+    <Content Include="IgniteUI\css\themes\bootstrap\images\ui-anim_basic_16x16.gif" />
+    <Content Include="IgniteUI\css\themes\bootstrap\images\ui-icons_222222_256x240.png" />
+    <Content Include="IgniteUI\css\themes\bootstrap\images\ui-icons_888888_256x240.png" />
+    <Content Include="IgniteUI\css\themes\bootstrap\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="IgniteUI\css\themes\bootstrap\LESS\README.ja.txt" />
+    <Content Include="IgniteUI\css\themes\bootstrap\LESS\README.txt" />
+    <Content Include="IgniteUI\css\themes\flatly\bootstrap.min.css" />
+    <Content Include="IgniteUI\css\themes\flatly\images\icon_sprite.png" />
+    <Content Include="IgniteUI\css\themes\flatly\images\igGrid\filter-icons-333333.png" />
+    <Content Include="IgniteUI\css\themes\flatly\images\igGrid\filter-icons-FFFFFF.png" />
+    <Content Include="IgniteUI\css\themes\flatly\images\ui-anim_basic_16x16.gif" />
+    <Content Include="IgniteUI\css\themes\flatly\images\ui-icons_222222_256x240.png" />
+    <Content Include="IgniteUI\css\themes\flatly\images\ui-icons_888888_256x240.png" />
+    <Content Include="IgniteUI\css\themes\flatly\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="IgniteUI\css\themes\flatly\infragistics.theme.css" />
+    <Content Include="IgniteUI\css\themes\flatly\LESS\README.ja.txt" />
+    <Content Include="IgniteUI\css\themes\flatly\LESS\README.txt" />
+    <Content Include="IgniteUI\css\themes\superhero\bootstrap.min.css" />
+    <Content Include="IgniteUI\css\themes\superhero\images\icon_sprite.png" />
+    <Content Include="IgniteUI\css\themes\superhero\images\igGrid\filter-icons-333333.png" />
+    <Content Include="IgniteUI\css\themes\superhero\images\igGrid\filter-icons-FFFFFF.png" />
+    <Content Include="IgniteUI\css\themes\superhero\images\ui-anim_basic_16x16.gif" />
+    <Content Include="IgniteUI\css\themes\superhero\images\ui-icons_222222_256x240.png" />
+    <Content Include="IgniteUI\css\themes\superhero\images\ui-icons_888888_256x240.png" />
+    <Content Include="IgniteUI\css\themes\superhero\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="IgniteUI\css\themes\superhero\infragistics.theme.css" />
+    <Content Include="IgniteUI\css\themes\superhero\LESS\README.ja.txt" />
+    <Content Include="IgniteUI\css\themes\superhero\LESS\README.txt" />
+    <Content Include="IgniteUI\css\themes\yeti\bootstrap.min.css" />
+    <Content Include="IgniteUI\css\themes\yeti\images\icon_sprite.png" />
+    <Content Include="IgniteUI\css\themes\yeti\images\igGrid\filter-icons-333333.png" />
+    <Content Include="IgniteUI\css\themes\yeti\images\igGrid\filter-icons-FFFFFF.png" />
+    <Content Include="IgniteUI\css\themes\yeti\images\ui-anim_basic_16x16.gif" />
+    <Content Include="IgniteUI\css\themes\yeti\images\ui-icons_222222_256x240.png" />
+    <Content Include="IgniteUI\css\themes\yeti\images\ui-icons_888888_256x240.png" />
+    <Content Include="IgniteUI\css\themes\yeti\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="IgniteUI\css\themes\yeti\infragistics.theme.css" />
+    <Content Include="IgniteUI\css\themes\yeti\LESS\README.ja.txt" />
+    <Content Include="IgniteUI\css\themes\yeti\LESS\README.txt" />
+    <Content Include="Scripts\adventureworks-min.js" />
+    <Content Include="Content\ThemeExporter.css" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="IgniteUI\css\themes\bootstrap\infragistics.theme.css" />
+    <Content Include="IgniteUI\css\themes\infragistics\images\icon_sprite.png" />
+    <Content Include="IgniteUI\css\themes\infragistics\images\igRating\ig-rating.png" />
+    <Content Include="IgniteUI\css\themes\infragistics\images\igVideoPlayer\igVideoPlayerIcons.png" />
+    <Content Include="IgniteUI\css\themes\infragistics\images\igVideoPlayer\igVPBackground.png" />
+    <Content Include="IgniteUI\css\themes\infragistics\images\igVideoPlayer\igVPBookmarkSprite.png" />
+    <Content Include="IgniteUI\css\themes\infragistics\images\ui-anim_basic_16x16.gif" />
+    <Content Include="IgniteUI\css\themes\infragistics\images\ui-icons_222222_256x240.png" />
+    <Content Include="IgniteUI\css\themes\infragistics\images\ui-icons_228ef1_256x240.png" />
+    <Content Include="IgniteUI\css\themes\infragistics\images\ui-icons_888888_256x240.png" />
+    <Content Include="IgniteUI\css\themes\infragistics\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="IgniteUI\css\themes\infragistics\infragistics.theme.css" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\jquery-1.11.1.min.js" />
+    <Content Include="Scripts\jquery-ui-1.10.4.min.js" />
+    <Content Include="Scripts\ThemeExporter.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\ThemeExporter\ThemeExporter.cshtml" />
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HamburgerMenu.cshtml">
+      <Link>Views\Shared\_HamburgerMenu.cshtml</Link>
+    </Content>
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_MasterLayout.cshtml">
+      <Link>Views\Shared\_MasterLayout.cshtml</Link>
+    </Content>
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_CodeViewer.cshtml">
+      <Link>Views\Shared\_CodeViewer.cshtml</Link>
+    </Content>
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_GA.cshtml">
+      <Link>Views\Shared\_GA.cshtml</Link>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\metadata\" />
+    <Folder Include="IgniteUI\css\themes\flatly\images\igRating\" />
+    <Folder Include="IgniteUI\css\themes\flatly\images\igVideoPlayer\" />
+    <Folder Include="IgniteUI\css\themes\superhero\images\igRating\" />
+    <Folder Include="IgniteUI\css\themes\superhero\images\igVideoPlayer\" />
+    <Folder Include="IgniteUI\css\themes\yeti\images\igRating\" />
+    <Folder Include="IgniteUI\css\themes\yeti\images\igVideoPlayer\" />
+    <Folder Include="Temp\Uploads\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_GlobalResources\Main.ja.resx">
+      <Link>Content\Main.ja.resx</Link>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Main.ja.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_GlobalResources\Main.resx">
+      <Link>Content\Main.resx</Link>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Main2.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Content\Strings.ja.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Strings.ja.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+      <CustomToolNamespace>Infragistics.ThemeExporter.Content</CustomToolNamespace>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Content\Strings.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Strings.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Infragistics.ThemeExporter.Content</CustomToolNamespace>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\ThemeExporter\Upload.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\ThemeExporter\Widgets.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="IgniteUI\css\themes\infragistics\infragistics.theme.less" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\ThemeExporter\Customize.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\ThemeExporter\Preview.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\ThemeExporter\Help.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\ThemeExporter\Error.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="IgniteUI\css\themes\flatly\LESS\framework.less" />
+    <Content Include="IgniteUI\css\themes\flatly\LESS\infragistics.igniteui.theme.less" />
+    <Content Include="IgniteUI\css\themes\flatly\LESS\infragistics.jqueryui.theme.less" />
+    <Content Include="IgniteUI\css\themes\flatly\LESS\infragistics.theme.less" />
+    <Content Include="IgniteUI\css\themes\flatly\LESS\variables-igniteui.less" />
+    <Content Include="IgniteUI\css\themes\flatly\LESS\variables.less" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="IgniteUI\css\themes\superhero\LESS.zip" />
+    <Content Include="IgniteUI\css\themes\superhero\LESS\framework.less" />
+    <Content Include="IgniteUI\css\themes\superhero\LESS\infragistics.igniteui.theme.less" />
+    <Content Include="IgniteUI\css\themes\superhero\LESS\infragistics.jqueryui.theme.less" />
+    <Content Include="IgniteUI\css\themes\superhero\LESS\infragistics.theme.less" />
+    <Content Include="IgniteUI\css\themes\superhero\LESS\variables-igniteui.less" />
+    <Content Include="IgniteUI\css\themes\superhero\LESS\variables.less" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="IgniteUI\css\themes\yeti\LESS.zip" />
+    <Content Include="IgniteUI\css\themes\yeti\LESS\framework.less" />
+    <Content Include="IgniteUI\css\themes\yeti\LESS\infragistics.igniteui.theme.less" />
+    <Content Include="IgniteUI\css\themes\yeti\LESS\infragistics.jqueryui.theme.less" />
+    <Content Include="IgniteUI\css\themes\yeti\LESS\infragistics.theme.less" />
+    <Content Include="IgniteUI\css\themes\yeti\LESS\variables-igniteui.less" />
+    <Content Include="IgniteUI\css\themes\yeti\LESS\variables.less" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="IgniteUI\css\themes\bootstrap\LESS\framework.less" />
+    <Content Include="IgniteUI\css\themes\bootstrap\LESS\infragistics.igniteui.theme.less" />
+    <Content Include="IgniteUI\css\themes\bootstrap\LESS\infragistics.jqueryui.theme.less" />
+    <Content Include="IgniteUI\css\themes\bootstrap\LESS\infragistics.theme.less" />
+    <Content Include="IgniteUI\css\themes\bootstrap\LESS\variables-igniteui.less" />
+    <Content Include="IgniteUI\css\themes\bootstrap\LESS\variables.less" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="IgniteUI\css\themes\bootstrap\LESS.zip" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\GlobalError\NotFound.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="IgniteUI\css\themes\flatly\LESS.zip" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="IgniteUI\css\themes\flatly\theme.zip" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="IgniteUI\css\themes\bootstrap\theme.zip" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="IgniteUI\css\themes\yeti\theme.zip" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="IgniteUI\css\themes\superhero\theme.zip" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Footer.cshtml">
+      <Link>Views\Shared\_Footer.cshtml</Link>
+    </Content>
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Header.cshtml">
+      <Link>Views\Shared\_Header.cshtml</Link>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_TopMenu.cshtml">
+      <Link>Views\Shared\_TopMenu.cshtml</Link>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HeaderSecondary.cshtml">
+      <Link>Views\Shared\_HeaderSecondary.cshtml</Link>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\Infragistics.IgniteUI.SamplesBrowser.Shared\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj">
+      <Project>{59a5008f-7fe3-4d28-a350-862e72f6ff90}</Project>
+      <Name>Infragistics.IgniteUI.SamplesBrowser.Shared</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="package.json" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>0</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:49168/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+  <PropertyGroup>
+    <PreBuildEvent>"$(ProjectDir)CopyMetadataFolder.bat " "$(ProjectDir)"</PreBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.-->
+  <Target Name="BeforeBuild">
+    <ItemGroup>
+      <MetadataFiles Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_Data\metadata\**\*.xml" />
+    </ItemGroup>
+    <Copy SourceFiles="@(MetadataFiles)" DestinationFiles="@(MetadataFiles->'$(MSBuildProjectDirectory)\App_Data\metadata\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <ItemGroup>
+      <SharedViews Include="..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_GA.cshtml;&#xD;&#xA;                   ..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HamburgerMenu.cshtml;&#xD;&#xA;                   ..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_MasterLayout.cshtml;&#xD;&#xA;                   ..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_CodeViewer.cshtml;&#xD;&#xA;                   ..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_TopMenu.cshtml;&#xD;&#xA;                   ..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Header.cshtml;&#xD;&#xA;                   ..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Footer.cshtml;&#xD;&#xA;                   ..\modules\samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HeaderSecondary.cshtml" />
+    </ItemGroup>
+    <Copy SourceFiles="@(SharedViews)" DestinationFiles="@(SharedViews->'$(MSBuildProjectDirectory)\Views\Shared\%(Filename)%(Extension)')" />
+  </Target>
+  <Import Project="packages\IgniteUI.20.1.8\build\IgniteUI.targets" Condition="Exists('packages\IgniteUI.20.1.8\build\IgniteUI.targets')" />
+  <!--<Target Name="AfterBuild">
+  </Target> -->
+</Project>

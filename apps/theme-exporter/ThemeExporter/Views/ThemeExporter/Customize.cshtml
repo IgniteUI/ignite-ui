@@ -1,0 +1,188 @@
+﻿@using ThemeExporter.Models;
+
+@{
+	Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+
+@section HeadContent
+{
+	<link href="@Url.Content("~/Content/bootstrap.min.css")" rel="stylesheet" />
+	<link rel="stylesheet" href="@Url.Content("~/Content/ThemeExporter.css")" />
+	<link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
+	
+	<script src="@Url.Content("~/igniteui/js/infragistics.loader.js")"></script>
+	<script src="@Url.Content("~/Scripts/bootstrap.min.js")"></script>
+}
+
+<div class="sample-page main-content" role="main">
+
+	<div class="page theme-exporter">
+		<div class="bs-docs-container">
+			
+			<form role="form" class="bs-docs-section" id="lessVariables">
+					
+
+
+				<div id="backButton">
+                    <h1 id="headerText" class="pageTitle">@Model.CustomizeThemeHeader</h1>
+                </div>
+				<p class="lead">@Model.CustomizeLessVarsParagraph</p>
+
+
+
+					<div class="costumeTheme-btn-section">
+                       <div class="clearfix costumeTheme-holder">
+                           <div class="dropdown costumeThemeDownload">
+                               <button id="downloadPrecompiledButton" data-toggle="dropdown" type="button">
+                                   @Model.DownloadButtonLabel
+                                   <span class="caret"></span>
+                               </button>
+                               <ul class="dropdown-menu" role="menu" aria-labelledby="downloadPrecompiledButton">
+                                   <li role="presentation"><a role="menuitem" tabindex="-1" id="downloadCompleteTheme">@Model.LessCssAndImages <span style="font-size:.65em;">- @Model.WholeTheme</span></a></li>
+                                   <li role="presentation"><a role="menuitem" tabindex="-1" id="downloadLess">@Model.JustLess</a></li>
+                                   <li role="presentation"><a role="menuitem" tabindex="-1" id="downloadCss">@Model.JustCss</a></li>
+                               </ul>
+                           </div>
+                           <button id="previewButton" type="button">@Model.PreviewButtonLabel</button>
+                           <button id="resetButton" class="resetButton" type="button">@Model.ResetTodefaultsButtonLabel</button>
+                       </div>
+                    </div>
+
+                    <h2 id="less-variables" class="pageTitle">@Model.LessVariablesHeader</h2>
+
+                    @foreach (var key in Model.FileForCustomization.Sections.Keys)
+                    {
+                        <div class="customize-sections" id="@key.ToLower()-section">
+                            <div class="costomize-header">
+                                <h2 class="var-expander stopSelection" id="@key.ToLower()">@key</h2>
+                                <div>@Model.FileForCustomization.Sections[@key].Description</div>
+                            </div>
+                            <div class="section-container var-container">
+
+                            @foreach (var variable in Model.FileForCustomization.Sections[@key].Variables.Keys)
+                            {
+                                <div class="bs-customizer-input">
+                                    <label for="input-@variable.Replace("@", "")">@variable</label>
+                                    <input class="form-control" id="input-@variable.Replace("@", "")" type="text" value="@Model.FileForCustomization.Sections[@key].Variables[@variable]">
+                                </div>
+                            }
+                            </div>
+                        </div>
+                    }
+
+
+
+                <div class="costumeTheme-btn-section">
+                    <div class="clearfix costumeTheme-holder">
+                        <button id="previewButtonBottom" type="button">@Model.PreviewButtonLabel</button>
+                        @*<button id="downloadButtonBottom" type="button">@Model.DownloadButtonLabel</button>*@
+
+                        <div class="dropdown costumeThemeDownload">
+                            <button id="downloadPrecompiledButtonBottom" data-toggle="dropdown" type="button">
+                                @Model.DownloadButtonLabel
+                                <span class="caret"></span>
+                            </button>
+                            <ul class="dropdown-menu" role="menu" aria-labelledby="downloadPrecompiledButtonBottom">
+                                <li role="presentation"><a role="menuitem" tabindex="-1" id="downloadCompleteThemeBottom">@Model.LessCssAndImages <span style="font-size:.65em;">- @Model.WholeTheme</span></a></li>
+                                <li role="presentation"><a role="menuitem" tabindex="-1" id="downloadLessBottom">@Model.JustLess</a></li>
+                                <li role="presentation"><a role="menuitem" tabindex="-1" id="downloadCssBottom">@Model.JustCss</a></li>
+                            </ul>
+                        </div>
+				    </div>
+				</div>
+
+			</form>
+
+		</div>
+
+	</div>
+	<div style="clear: both; height:100px;"></div>
+</div>
+
+<script type="text/javascript">
+	$("h2").on("click", function () {
+		$(this).closest(".customize-sections").toggleClass("section-expanded");
+	});
+	$("#backButton").button().click(function () {
+		var theme = "@(Model.Theme == "custom" ? "Theme/Upload" : Model.Theme)"
+		location.href = '@Url.Content("~/")' + theme;
+	});
+	$("#resetButton").button().click(function () {
+		$("#resetButton").prop("disabled", true);
+		var form = $("<form/>", {
+			action: '@Url.Action("Customize", "ThemeExporter")',
+			method: "POST"
+		});
+		form.append($('<input/>', {
+			type: 'hidden',
+			name: "fromPrecompiled",
+			value: "@Model.Theme" != "custom"
+		}));
+		form.append($('<input/>', {
+			type: 'hidden',
+			name: "precompiledTheme",
+			value: "@Model.Theme"
+		}));
+		form.appendTo('body').submit();
+	});
+
+	function extractLess() {
+		var less = "";
+		$("[id$='section']").each(function () {
+			var sectionHeader = $(this).find("h2").attr("id");
+			sectionHeader = sectionHeader.charAt(0).toUpperCase() + sectionHeader.slice(1);
+			less += "//==" + sectionHeader + "\r\n";
+			less += "//##" + $(this).find("h2 span").text() + "\r\n";
+			$(this).find("input[id^='input']").each(function () {
+				less += [this.id.replace("input-", "@@")] + ": " + this.value + ";\r\n";
+			});
+		});
+
+		return less;
+	}
+
+	function setHrefs() {
+		var less = extractLess();
+		$.ajax({
+			url: "@Url.Action("CreateLess", "ThemeExporter")",
+			type: "POST",
+			dataType: "json",
+			data: { lessContent: less, themeName: "@Model.Theme" }
+		}).done(function (data) {
+			$('#downloadCompleteTheme')[0].href = '@Url.Content("~/Theme/Download?fileLocation=")' + data.fileLocation + "/theme.zip&themeName=@Model.Theme";
+			$('#downloadCompleteThemeBottom')[0].href = '@Url.Content("~/Theme/Download?fileLocation=")' + data.fileLocation + "/theme.zip&themeName=@Model.Theme";
+
+			$('#downloadLess')[0].href = '@Url.Content("~/Theme/Download?fileLocation=")' + data.fileLocation + "/LESS.zip&themeName=@Model.Theme";
+			$('#downloadLessBottom')[0].href = '@Url.Content("~/Theme/Download?fileLocation=")' + data.fileLocation + "/LESS.zip&themeName=@Model.Theme";
+
+			$('#downloadCss')[0].href = '@Url.Content("~/Theme/Download?fileLocation=")' + data.fileLocation + "/custom/infragistics.theme.css&themeName=@Model.Theme";
+			$('#downloadCssBottom')[0].href = '@Url.Content("~/Theme/Download?fileLocation=")' + data.fileLocation + "/custom/infragistics.theme.css&themeName=@Model.Theme";
+		});
+	}
+
+	$("#downloadPrecompiledButton").click(setHrefs);
+	$("#downloadPrecompiledButtonBottom").click(setHrefs);
+
+	function previewFunc() {
+		var less = extractLess();
+
+		var form = $("<form/>", {
+			action: "@Url.Action("Preview", "ThemeExporter")",
+			method: "POST"
+		});
+		form.append($('<input/>', {
+			type: 'hidden',
+			name: "lessContent",
+			value: less
+		}));
+		form.append($('<input/>', {
+			type: 'hidden',
+			name: "themeName",
+			value: "@Model.Theme"
+		}));
+		form.appendTo('body').submit();
+	}
+
+	$("#previewButton").button().click(previewFunc);
+	$("#previewButtonBottom").button().click(previewFunc);
+</script>

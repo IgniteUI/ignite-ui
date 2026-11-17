@@ -1,0 +1,326 @@
+﻿@using Infragistics.ThemeExporter.Content
+<link href="@Url.Content("~/igniteui/css/themes/" + "bootstrap3/" + @Model.Theme + "/bootstrap.min.css")" rel="stylesheet" />
+<link href="@Url.Content(Model.CustomizedThemeDir + "/infragistics.theme.css")" rel="stylesheet" />
+<link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
+
+<script type="text/javascript" src="@Url.Content("~/Scripts/jquery-1.11.1.min.js")"></script>
+<script type="text/javascript" src="@Url.Content("~/Scripts/jquery-ui-1.10.4.min.js")"></script>
+<script type="text/javascript" src="@Url.Content("~/igniteui/js/infragistics.core.js")"></script>
+<script type="text/javascript" src="@Url.Content("~/igniteui/js/infragistics.lob.js")"></script>
+<script type="text/javascript" src="@Url.Content("~/igniteui/js/infragistics.dv.js")"></script>
+
+@if (Model.Locale == "ja")
+{
+	<script type="text/javascript" src="@Url.Content("~/igniteui/js/modules/i18n/regional/infragistics.ui.regional-ja.js")"></script>
+}
+<style type="text/css">
+
+	h2 {
+		font-size: 18px;
+		margin-top: 30px;
+		opacity: 0.7;
+		padding-bottom: 10px;
+		border-bottom: 1px solid #ccc;
+	}
+
+	.top-reset {
+		margin-top: 0px;
+	}
+
+	p .ui-igedit {
+		width: 100%!important; /* the !important declaration is needed due to some our controls having fixed width set to them via javascript, which breaks the layout in some instances. */
+	}
+
+	#openDialog {
+		width: 100%;
+		height: 50px;
+	}
+
+	body {
+		padding: 15px;
+	}
+
+	.ui-igcombo-button, .ui-igcombo-clear {
+		-webkit-box-sizing: content-box;
+		-moz-box-sizing: content-box;
+		box-sizing: content-box;
+	}
+
+	.ui-igcombo-field {
+		color: #333;
+	}
+
+	.ui-state-active .ui-igcombo-button {
+		background-color: #428BCA;
+	}
+</style>
+
+	@if (Model.Theme == "default")
+	{
+		<style>
+			input.ui-igedit-input {
+				color: #333;
+			}
+		</style>
+	}
+	else if (Model.Theme == "flatly")
+	{
+		<style>
+			input.ui-igedit-input {
+				color: #2c3e50;
+			}
+		</style>
+	}
+	else if (Model.Theme == "yeti")
+	{
+		<style>
+			input.ui-igedit-input {
+				color: #222222;
+			}
+		</style>
+	}
+
+<div class="row">
+	<div class="col-xs-12 col-md-12 col-lg-12">
+		<h2 class="top-reset">@Model.IgGrid</h2>
+		<table id="grid"></table>
+	</div>
+
+</div>
+
+<div class="row">
+	
+	<div class="col-xs-12 col-sm-12 col-md-7 col-lg-7">
+
+		<h2>@Model.IgDataChart</h2>
+		<div id="chart"></div>
+
+	</div>
+
+	<div class="col-xs-12 col-sm-4 col-md-2 col-lg-2">
+		<h2>@Model.IgEditors</h2>
+		<!-- Editors can also be created from DIV elements -->
+		<p>
+			<input id="textEditor" value="John" />
+		</p>
+		<p>
+			<input id="dateEditor" value="7/27/2012" />
+		</p>
+		<p>
+			<input id="maskEditor" value="mask edit" />
+		</p>
+		<p>
+			<input id="currencyEditor" value="42" />
+		</p>
+		<p>
+			<input id="numericEditor" value="42" />
+		</p>
+		<p>
+			<input id="percentEditor" value="42" />
+		</p>
+		<p style="padding: 2px">
+			<input id="datePicker" type="date" />
+		</p>
+
+		<h2>@Model.IgCombo</h2>
+		<div id="combo"></div>
+
+
+		
+	</div>
+
+	<div class="col-xs-12 col-sm-5 col-md-3 col-lg-3">
+
+		<h2>@Model.IgDialog</h2>
+		<input type="button" id="openDialog" />
+		<div id="dialog">
+			<img style="width: 200px" src="https://igniteui.com/images/samples/dialog-window/content.jpg" />
+		</div>
+
+		<h2>@Model.IgTree</h2>
+		<ul id="tree"></ul>
+
+	</div>
+
+</div>
+
+
+
+<script type="text/javascript" src="@Url.Content("~/Scripts/adventureworks-min.js")"></script>
+<script>
+	$(function () {
+		//igGrid
+		$("#grid").igGrid({
+			autoGenerateColumns: false,
+			width: "100%",
+			primaryKey: "ProductID",
+			columns: [
+				{ headerText: "Product ID", key: "ProductID", dataType: "string", width: "0%", hidden: true },
+				{ headerText: "Product Name", key: "Name", dataType: "string", width: "40%" },
+				{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "20%" },
+				{ headerText: "List Price", key: "ListPrice", dataType: "number", width: "20%" },
+				{ headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "20%" }
+			],
+			dataSource: adventureWorks,
+			autoCommit: true,
+			features: [
+				{
+					name: "Paging",
+					type: "local",
+					pageSize: 10,
+					pageSizeList: [5, 8, 10]
+				},
+				{
+					name: "Sorting",
+					type: "local"
+				},
+				{
+					name: "Filtering",
+					type: "local"
+				},
+				{
+					name: "Updating"
+				},
+				{
+					name: "Summaries"
+				}
+			]
+		});
+
+		//igEditors
+		$("#textEditor").igTextEditor();
+		$("#dateEditor").igDateEditor();
+		$("#maskEditor").igMaskEditor();
+		$("#currencyEditor").igCurrencyEditor();
+		$("#numericEditor").igNumericEditor();
+		$("#percentEditor").igPercentEditor();
+		$("#datePicker").igDatePicker({ width: 149, regional: "@Model.Locale" });
+
+		//igCombo
+		$("#combo").igCombo({
+			dataSource: [
+				  { "ID": 1, "Name": "John Smith", "Age": 45 },
+				  { "ID": 2, "Name": "Mary Johnson", "Age": 32 },
+				  { "ID": 3, "Name": "Bob Ferguson", "Age": 27 }
+			],
+			valueKey: "ID",
+			textKey: "Name",
+			text: "John Smith"
+		});
+
+		//igTree
+		$("#tree").igTree({
+			dataSource: [
+			{
+				"ID": 1, "RegionName": "North America", "Countries":
+				[
+					{ "ID": 1, "CountryName": "United States" },
+					{ "ID": 2, "CountryName": "Canada" },
+					{ "ID": 3, "CountryName": "Mexico" }
+				]
+			},
+			{
+				"ID": 2, "RegionName": "South America", "Countries":
+				[
+					{ "ID": 4, "CountryName": "Brazil" },
+					{ "ID": 5, "CountryName": "Uruguay" }
+				]
+			},
+			{
+				"ID": 3, "RegionName": "Europe", "Countries":
+				[
+					{ "ID": 6, "CountryName": "United Kingdom" },
+					{ "ID": 7, "CountryName": "Germany" },
+					{ "ID": 8, "CountryName": "Bulgaria" }
+				]
+			}
+			],
+			bindings: {
+				textKey: "RegionName",
+				valueKey: "ID",
+				childDataProperty: "Countries",
+				bindings: {
+					textKey: "CountryName",
+					valueKey: "ID"
+				}
+			}
+		});
+
+		//igDialog
+		$("#dialog").igDialog({
+			height: 250,
+			width: 250,
+			state: "closed"
+		});
+		$("#openDialog").igButton({
+			labelText: "@Strings.OpenDialogLabel", click: function () {
+				$("#dialog").igDialog("open");
+			}
+		});
+
+		//igDataChart
+		$("#chart").igDataChart({
+			width: "100%",
+			height: "400px",
+			title: "@Strings.DataChartTitle",
+			subtitle: "@Strings.DataChartSubtitle",
+			dataSource: [
+			{ "CountryName": "China", "Pop1995": 1216, "Pop2005": 1297, "Pop2015": 1361, "Pop2025": 1394 },
+			{ "CountryName": "India", "Pop1995": 920, "Pop2005": 1090, "Pop2015": 1251, "Pop2025": 1396 },
+			{ "CountryName": "United States", "Pop1995": 266, "Pop2005": 295, "Pop2015": 322, "Pop2025": 351 },
+			{ "CountryName": "Indonesia", "Pop1995": 197, "Pop2005": 229, "Pop2015": 256, "Pop2025": 277 },
+			{ "CountryName": "Brazil", "Pop1995": 161, "Pop2005": 186, "Pop2015": 204, "Pop2025": 218 }
+			],
+			axes: [
+				{
+					name: "NameAxis",
+					type: "categoryX",
+					title: "Country",
+					label: "CountryName"
+				},
+				{
+					name: "PopulationAxis",
+					type: "numericY",
+					minimumValue: 0,
+					title: "@Strings.DataChartYAxesTitle",
+				}
+			],
+			series: [
+				{
+				    name: "1995Population",
+				    type: "column",
+				    isHighlightingEnabled: true,
+				    isTransitionInEnabled: true,
+				    xAxis: "NameAxis",
+				    yAxis: "PopulationAxis",
+				    valueMemberPath: "Pop1995"
+				} , {
+				    name: "2005Population",
+				    type: "column",
+				    isHighlightingEnabled: true,
+				    isTransitionInEnabled: true,
+				    xAxis: "NameAxis",
+				    yAxis: "PopulationAxis",
+				    valueMemberPath: "Pop2005"
+				} , {
+				    name: "2015Population",
+				    type: "column",
+				    isHighlightingEnabled: true,
+				    isTransitionInEnabled: true,
+				    xAxis: "NameAxis",
+				    yAxis: "PopulationAxis",
+				    valueMemberPath: "Pop2015"
+				} , {
+					name: "2025Population",
+					type: "column",
+					isHighlightingEnabled: true,
+					isTransitionInEnabled: true,
+					xAxis: "NameAxis",
+					yAxis: "PopulationAxis",
+					valueMemberPath: "Pop2025"
+				}
+			]
+		});
+
+	});
+</script>
