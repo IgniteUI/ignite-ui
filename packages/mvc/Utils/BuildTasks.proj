@@ -1,0 +1,136 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="DesktopBuild" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
+
+ <!--Contains tasks used by the build process. For internal use only.-->
+
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\TeamBuild\Microsoft.TeamFoundation.Build.targets" />
+  <Import Project="$(MSBuildExtensionsPath)\MSBuildCommunityTasks\MSBuild.Community.Tasks.targets" />
+  <Import Project="$(MSBuildExtensionsPath)\Infragistics\Infragistics.TeamFoundation.Build.Common.Targets" />
+  <Import Project="$(MSBuildExtensionsPath)\Infragistics\Infragistics.TeamFoundation.Build.Tasks.Targets" />
+ 
+ <PropertyGroup>
+  <BuildDirectory>$(MSBuildProjectDirectory)\..\..</BuildDirectory>
+  <ArtifactsRoot>$(BuildDirectory)\a</ArtifactsRoot>
+  <BinariesRoot>$(BuildDirectory)\b</BinariesRoot>
+  <SrcRoot>$(BuildDirectory)\s</SrcRoot>
+  <CleanSourceDirectory>$(SrcRoot)\CleanedSource</CleanSourceDirectory>
+  <SymbolsStagingDirectory>$(SrcRoot)\SymbolsStaging</SymbolsStagingDirectory>
+  <ConcatenatedVolumeReleaseNumber>20251</ConcatenatedVolumeReleaseNumber>
+  <Revision>1</Revision>
+ </PropertyGroup>
+ 
+  <PropertyGroup>
+    <PackageSourceCodeDependsOn>
+	  CleanUpDirectories;
+      CleanSourceCode;
+      CreateSourceZips;
+      CreateSymbolsZips;
+    </PackageSourceCodeDependsOn>
+  </PropertyGroup>
+
+  <!--Prepares source code bundle and symbols zips for distribution to the customer-->
+  <Target Name="PackageSourceCode" DependsOnTargets="$(PackageSourceCodeDependsOn)" />
+
+  <Target Name="CleanUpDirectories">
+	<RemoveDir Directories="$(ArtifactsRoot)\SourceCode;
+							$(CleanSourceDirectory);
+							$(SymbolsStagingDirectory);" />
+  </Target>
+  
+  <Target Name="CleanSourceCode">
+    <CreateItem Include="$(SrcRoot)\**\*.*;"
+                Exclude="$(SrcRoot)\**\*.git;
+						 $(SrcRoot)\**\*.gitignore;
+						 $(SrcRoot)\**\*.md;
+						 $(SrcRoot)\.git\**\*.*;
+                         $(SrcRoot)\ignite-ui-mvc-api\**\*.*;
+                         $(SrcRoot)\Infragistics.Web.Mvc.Mobile\**\*.*;
+                         $(SrcRoot)\Infragistics.Web.Mvc.Scaffolding\**\*.*;
+                         $(SrcRoot)\NuGetPackages\**\*.*;
+                         $(SrcRoot)\Utils\**\*.*;
+                         $(SrcRoot)\**\packages\**\*.*;
+                         $(SrcRoot)\**\NugetPackages\**\*.*;
+                         $(SrcRoot)\**\*.MVC.*;
+                         $(SrcRoot)\**\*.MVC2.*;
+                         $(SrcRoot)\**\*.MVC3.*;
+                         $(SrcRoot)\**\*.vssscc;
+                         $(SrcRoot)\**\*.vspscc;
+                         $(SrcRoot)\**\*.vsprops;
+                         $(SrcRoot)\**\*.props;
+                         $(SrcRoot)\**\*Versionless.sln;
+                         $(SrcRoot)\**\obj;
+                         $(SrcRoot)\**\bin;">
+      <Output TaskParameter="Include" ItemName="MVCFilesToPackage"/>
+    </CreateItem>
+
+    <Copy SourceFiles="@(MVCFilesToPackage)" DestinationFiles="@(MVCFilesToPackage -&gt;'$(CleanSourceDirectory)\%(RecursiveDir)%(Filename)%(Extension)')" />
+
+    <!--Remove Source control bindings from .sln files-->
+    <CreateItem Include="$(CleanSourceDirectory)\**\*.sln">
+      <Output TaskParameter="Include" ItemName="MVCSolutionFiles"/>
+    </CreateItem>
+
+    <IgFileUpdate LoggingLevel="$(igLoggingLevel)" Files="@(MVCSolutionFiles)" Regex="GlobalSection\(TeamFoundationVersionControl\).*?EndGlobalSection" ReplacementText=" " Singleline="true" Encoding="ASCII" />
+
+    <CreateItem Include="$(CleanSourceDirectory)\**\*.csproj">
+      <Output TaskParameter="Include" ItemName="MVCProjectFiles"/>
+    </CreateItem>
+
+    <IgFileUpdate LoggingLevel="$(igLoggingLevel)" Files="@(MVCProjectFiles)" Regex="&lt;SccProjectName&gt;.*&lt;/SccProjectName&gt;" ReplacementText=" "/>
+    <IgFileUpdate LoggingLevel="$(igLoggingLevel)" Files="@(MVCProjectFiles)" Regex="&lt;SccLocalPath&gt;.*&lt;/SccLocalPath&gt;" ReplacementText=" "/>
+    <IgFileUpdate LoggingLevel="$(igLoggingLevel)" Files="@(MVCProjectFiles)" Regex="&lt;SccAuxPath&gt;.*&lt;/SccAuxPath&gt;" ReplacementText=" "/>
+    <IgFileUpdate LoggingLevel="$(igLoggingLevel)" Files="@(MVCProjectFiles)" Regex="&lt;SccProvider&gt;.*&lt;/SccProvider&gt;" ReplacementText=" "/>
+    <IgFileUpdate LoggingLevel="$(igLoggingLevel)" Files="@(MVCProjectFiles)" Regex="&lt;SignAssembly&gt;.*&lt;/SignAssembly&gt;" ReplacementText="&lt;SignAssembly&gt;false&lt;/SignAssembly&gt;"/>
+    <IgFileUpdate LoggingLevel="$(igLoggingLevel)" Files="@(MVCProjectFiles)" Regex="&lt;AssemblyOriginatorKeyFile&gt;.*&lt;/AssemblyOriginatorKeyFile&gt;" ReplacementText="&lt;AssemblyOriginatorKeyFile&gt;&lt;/AssemblyOriginatorKeyFile&gt;"/>
+    <IgFileUpdate LoggingLevel="$(igLoggingLevel)" Files="@(MVCProjectFiles)" Regex="&lt;PostBuildEvent&gt;.*&lt;/PostBuildEvent&gt;" ReplacementText="&lt;PostBuildEvent&gt;&lt;/PostBuildEvent&gt;" Singleline="True"/>
+
+    <CreateItem Include="$(CleanSourceDirectory)\**\AssemblyVersion.cs">
+      <Output TaskParameter="Include" ItemName="AssemblyVersionFiles"/>
+    </CreateItem>
+
+    <IgFileUpdate LoggingLevel="$(igLoggingLevel)" Files="@(AssemblyVersionFiles)" Regex="PublicKey\s*=.*?;" ReplacementText="PublicKey = &quot;&quot;;" />
+
+    <CreateItem Include="$(CleanSourceDirectory)\**\*.key;
+                         $(CleanSourceDirectory)\**\*.snk;">
+      <Output TaskParameter="Include" ItemName="StrongNameKeysToDelete"/>
+    </CreateItem>
+
+    <Delete Files="@(StrongNameKeysToDelete)" />
+
+  </Target>
+
+  <Target Name="CreateSourceZips">
+    <CreateItem Include="$(CleanSourceDirectory)\**\*.*">
+      <Output ItemName="MVCSourceFiles" TaskParameter="Include" />
+    </CreateItem>
+
+    <MakeDir Directories="$(ArtifactsRoot)\SourceCode" />
+    <Zip ParallelCompression="False" ZipFileName="$(ArtifactsRoot)\SourceCode\IgniteUI_$(ConcatenatedVolumeReleaseNumber).$(Revision)_Source.zip" WorkingDirectory="$(CleanSourceDirectory)" Files="@(MVCSourceFiles)" />
+  </Target>
+
+  <Target Name="CreateSymbolsZips">
+    <CreateItem Include="$(BinariesRoot)\Release\MVC4\*.pdb">
+      <Output ItemName="MVC4_Pdbs" TaskParameter="Include" />
+    </CreateItem>
+
+    <CreateItem Include="$(BinariesRoot)\Release\MVC5\*.pdb">
+      <Output ItemName="MVC5_Pdbs" TaskParameter="Include" />
+    </CreateItem>
+
+    <CreateItem Include="$(BinariesRoot)\Release\AspNetCore\**\*.pdb">
+      <Output ItemName="AspNetCore_Pdbs" TaskParameter="Include" />
+    </CreateItem>
+
+    <Copy SourceFiles="@(MVC4_Pdbs)" DestinationFiles="@(MVC4_Pdbs -&gt;'$(SymbolsStagingDirectory)\MVC4\%(Filename)%(Extension)')" ContinueOnError="true" />
+    <Copy SourceFiles="@(MVC5_Pdbs)" DestinationFiles="@(MVC5_Pdbs -&gt;'$(SymbolsStagingDirectory)\MVC5\%(Filename)%(Extension)')" ContinueOnError="true" />
+    <Copy SourceFiles="@(AspNetCore_Pdbs)" DestinationFiles="@(AspNetCore_Pdbs -&gt;'$(SymbolsStagingDirectory)\AspNetCore\%(RecursiveDir)%(Filename)%(Extension)')" ContinueOnError="true" />
+
+    <CreateItem Include="$(SymbolsStagingDirectory)\**\*.pdb">
+      <Output ItemName="MVC_Pdbs_ToZip" TaskParameter="Include" />
+    </CreateItem>
+
+    <MakeDir Directories="$(ArtifactsRoot)\SourceCode" />
+    <Zip ParallelCompression="False" ZipFileName="$(ArtifactsRoot)\SourceCode\IgniteUI_$(ConcatenatedVolumeReleaseNumber).$(Revision)_Symbols.zip" WorkingDirectory="$(SymbolsStagingDirectory)" Files="@(MVC_Pdbs_ToZip)" />
+  </Target>
+
+</Project>

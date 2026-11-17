@@ -1,0 +1,154 @@
+{
+
+    "scripts": [
+        {
+            "url": "http://code.jquery.com/jquery-1.10.2.min.js",
+            "lazyLoad": false
+        },
+        {
+            "url": "http://code.jquery.com/ui/1.10.4/jquery-ui.min.js",
+            "lazyLoad": false
+        },
+		{
+            "url": "http://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.2/modernizr.min.js",
+            "lazyLoad": false
+        },
+        {
+            "url": {
+				"en": "/js/infragistics.core.js",
+				"jp": "/js/jp/infragistics.core.js"
+			},
+            "lazyLoad": false,
+            "id": "core"
+        },
+        {
+		    "url": {
+				"en": "/js/infragistics.lob.js",
+				"jp": "/js/jp/infragistics.lob.js"
+			},
+            "lazyLoad": false,
+            "id": "lob"
+        },
+        {
+		    "url": {
+				"en": "js/infragistics.dv.js",
+				"jp": "js/jp/infragistics.dv.js"
+			},
+            "lazyLoad": true,
+            "id": "dv"
+        }
+    ],
+
+    "stylesheets": [
+        "/css/themes/infragistics/infragistics.theme.css",
+        "/css/structure/infragistics.css"
+    ],
+	
+	"themes": {
+		"bootstrap": {
+			"displayName": "Bootstrap Default",
+			"stylesheets": [
+				"/css/themes/bootstrap/infragistics.theme.css",
+				"/css/structure/infragistics.css"
+			],
+			"imgPath": "/css/images/bootstrap-default-palette.png",
+			"bootstrapCompatible": true,
+			"isDefault": false
+		},
+		"flatly": {
+			"displayName": "Bootstrap Flatly",
+			"stylesheets": [
+				"/css/themes/flatly/infragistics.theme.css",
+				"/css/structure/infragistics.css"
+			],
+			"imgPath": "/css/images/bootstrap-flatly-palette.png",
+			"bootstrapCompatible": true,
+			"isDefault": false
+		},
+		"infragistics": {
+			"displayName": "Infragistics Default",
+			"stylesheets": [
+				"/css/themes/infragistics/infragistics.theme.css",
+				"/css/structure/infragistics.css"
+			],
+			"imgPath": "/css/images/infragistics-default-palette.png",
+			"bootstrapCompatible": false,
+			"isDefault": true
+		},
+		"infragistics2012": {
+			"displayName": "Infragistics 2012",
+			"stylesheets": [
+				"/css/themes/infragistics2012/infragistics.theme.css",
+				"/css/structure/infragistics.css"
+			],
+			"imgPath": "/css/images/infragistics-2012-palette.png",
+			"bootstrapCompatible": false,
+			"isDefault": false
+		},
+		"ios": {
+			"displayName": "Infragistics iOS",
+			"stylesheets": [
+				"/css/themes/ios/infragistics.theme.css",
+				"/css/structure/infragistics.css"
+			],
+			"imgPath": "/css/images/infragistics-ios-palette.png",
+			"bootstrapCompatible": false,
+			"isDefault": false
+		},
+		"metro": {
+			"displayName": "Infragistics Metro",
+			"stylesheets": [
+				"/css/themes/metro/infragistics.theme.css",
+				"/css/structure/infragistics.css"
+			],
+			"imgPath": "/css/images/infragistics-metro-palette.png",
+			"bootstrapCompatible": false,
+			"isDefault": false
+		},
+		"superhero": {
+			"displayName": "Bootstrap Superhero",
+			"stylesheets": [
+				"/css/themes/superhero/infragistics.theme.css",
+				"/css/structure/infragistics.css"
+			],
+			"imgPath": "/css/images/bootstrap-superhero-palette.png",
+			"bootstrapCompatible": true,
+			"isDefault": false
+		},
+		"yeti": {
+			"displayName": "Bootstrap Yeti",
+			"stylesheets": [
+				"/css/themes/yeti/infragistics.theme.css",
+				"/css/structure/infragistics.css"
+			],
+			"imgPath": "/css/images/bootstrap-yeti-palette.png",
+			"bootstrapCompatible": true,
+			"isDefault": false
+		}
+	},
+	
+    "components": {
+    	"grid": {
+    		"id": "grid",
+			"category": "lists",
+			"dataBoundable": true,
+    	},
+    	"hierarchicalGrid": {
+    		"id": "hierarchicalGrid",
+			"dataBoundable": true,
+    		"category": "lists",
+    	},
+    	"dataChart": {
+    		"id": "dataChart",
+            "dependsOn": ["core", "lob", "dv"],
+			"dataBoundable": true,
+    		"category": "dataviz",
+    	},
+    	"tree": {
+    		"id": "tree",
+			"dataBoundable": true,
+    		"dragDropIcon": "tree-dragdrop.png",
+    		"category": "lists",
+    	},
+    }
+}

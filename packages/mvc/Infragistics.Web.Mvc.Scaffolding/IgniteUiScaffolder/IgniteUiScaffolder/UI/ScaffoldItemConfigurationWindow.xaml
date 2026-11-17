@@ -1,0 +1,45 @@
+﻿<Window xmlns:igWPF="http://schemas.infragistics.com/xaml/wpf" 
+        x:Class="IgniteUiScaffolder.UI.ScaffoldItemConfigurationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:Localization="clr-namespace:IgniteUiScaffolder.Localization"
+        xmlns:ui="clr-namespace:IgniteUiScaffolder.UI"
+        mc:Ignorable="d" Height="600" Width="600" MinHeight="420" MinWidth="600"
+        Title="{x:Static Localization:ScaffolderConfigurationWindow.Window_Title}"
+        ResizeMode="NoResize">
+
+    <DockPanel VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Background="#fff0f0f0" LastChildFill="True">
+        <Grid DockPanel.Dock="Bottom" Height="60" HorizontalAlignment="Stretch" Background="#ffd6dbe9">
+            <Button Name="BackButton" HorizontalAlignment="Left" Width="86" Height="24" Margin="13,23,7,13"
+                    Visibility="Hidden" 
+                    Click="BackButtonOnClickMoveConfigurationPrevious"
+                    Command="{Binding ChangePrevIndexCommand}"
+                    Content="{x:Static Localization:ScaffolderConfigurationWindow.BackButton_Content}" />
+            <Button Name="NextButton" HorizontalAlignment="Right" Grid.Column="1" Width="86" Height="24"
+                    Click="NextButtonOnClickMoveConfigurationNext" 
+                    Command="{Binding ChangeNextIndexCommand}"
+                    IsEnabled="{Binding Path=ViewControllerDetailsViewModel.IsValid}"
+                    Content="{x:Static Localization:ScaffolderConfigurationWindow.NextButton_Text}" Margin="0,23,106,13" />
+            <Button Name="AddButton" HorizontalAlignment="Right" Grid.Column="1" Width="86" Height="24"
+                    Click="AddButtonOnClickAddItem" Visibility="Hidden"
+                    Content="{x:Static Localization:ScaffolderConfigurationWindow.AddButton_Content}" Margin="0,23,106,13" />
+
+            <Button Name="CancelButton" HorizontalAlignment="Right" Grid.Column="2" Width="86" Height="24" Margin="0,23,13,13"
+                    Click="CancelButtonOnClickClose" IsCancel="True"
+                    Content="{x:Static Localization:ScaffolderConfigurationWindow.CancelButton_Content}" />
+        </Grid>
+        <Grid HorizontalAlignment="Stretch" Margin="0,10,0,0">
+            <igWPF:XamTabControl SelectedIndex="{Binding CurrentStep}"
+                                 SelectionChanged="Selector_OnSelectionChanged">
+                <igWPF:TabItemEx Header="{x:Static Localization:ScaffolderConfigurationWindow.ViewControllerDetailsTabHeader}">
+                    <ui:ViewControllerDetails DataContext="{Binding ViewControllerDetailsViewModel}" Padding="10" />
+                </igWPF:TabItemEx>
+                <igWPF:TabItemEx Header="{x:Static Localization:ScaffolderConfigurationWindow.ControlConfigurationViewModel}" IsEnabled="{Binding Path=ViewControllerDetailsViewModel.IsValid}">
+                    <ui:ControlConfiguration DataContext="{Binding ControlConfigurationViewModel}" Padding="10" />
+                </igWPF:TabItemEx>
+            </igWPF:XamTabControl>
+        </Grid>
+    </DockPanel>
+</Window>

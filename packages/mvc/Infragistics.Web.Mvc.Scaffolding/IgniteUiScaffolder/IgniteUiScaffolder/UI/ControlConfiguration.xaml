@@ -1,0 +1,35 @@
+﻿<UserControl xmlns:ig="http://schemas.infragistics.com/xaml"  x:Class="IgniteUiScaffolder.UI.ControlConfiguration"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:ui="clr-namespace:IgniteUiScaffolder.UI"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*" />
+            <ColumnDefinition Width="5*" />
+        </Grid.ColumnDefinitions>
+        <ig:XamDataTree Grid.Column="0" Name="XamDataTree" 
+                        ItemsSource="{Binding Groups}"
+                        SelectedDataItems="{Binding SelectedControl}"
+                        SelectedNodesCollectionChanged="XamDataTree_OnSelectedNodesCollectionChanged"
+                        InitializeNode="XamDataTree_OnInitializeNode">
+            <ig:XamDataTree.GlobalNodeLayouts>
+                <ig:NodeLayout Key="GroupControls"
+                               TargetTypeName="GroupControls"
+                               DisplayMemberPath="Name">
+                </ig:NodeLayout>
+                <ig:NodeLayout Key="Control"
+                               TargetTypeName="ControlModel"
+                               DisplayMemberPath="Name">
+                </ig:NodeLayout>
+            </ig:XamDataTree.GlobalNodeLayouts>
+        </ig:XamDataTree>
+        <ContentControl Name="SelectedControlContentControl" 
+                        Grid.Column="1" 
+                        DataContext="{Binding SelectedControlViewModel}" VerticalAlignment="Top" Margin="0,0,-13,0">
+        </ContentControl>
+    </Grid>
+</UserControl>

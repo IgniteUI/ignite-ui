@@ -1,0 +1,31 @@
+using System;
+using System.Collections.Generic;
+using System.Collections;
+using System.Linq;
+using System.Reflection;
+using System.Web.Mvc;
+#if MOBILE
+namespace Infragistics.Web.Mvc.Mobile
+#else
+namespace Infragistics.Web.Mvc
+#endif
+{
+  
+    /// <summary>
+    /// Wrapper for <see cref="ColorScaleBaseModel"/> class
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <remarks></remarks>
+    [Serializable]
+	public class ColorScale<T>
+        where T : ColorScaleBaseModel, new()
+	{
+
+        private T _model = new T();
+        /// <summary>
+        /// A reference to the model for this wrapper.
+        /// </summary>
+        public T Model { get { return _model; } }
+
+	}
+}

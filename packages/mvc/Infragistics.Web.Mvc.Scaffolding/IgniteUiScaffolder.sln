@@ -1,0 +1,58 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.40629.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IgniteUiScaffolder.Extension", "IgniteUiScaffolder\IgniteUiScaffolder.Extension\IgniteUiScaffolder.Extension.csproj", "{D22F0C3E-8D60-408A-98AC-A582A7D8D533}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IgniteUiScaffolder", "IgniteUiScaffolder\IgniteUiScaffolder\IgniteUiScaffolder.csproj", "{C5F95FF6-87AD-44E6-A182-486E3254255A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{40ACB9D6-1DF9-4723-B289-70527575D7CD}"
+	ProjectSection(SolutionItems) = preProject
+		.nuget\NuGet.Config = .nuget\NuGet.Config
+		.nuget\NuGet.exe = .nuget\NuGet.exe
+		.nuget\NuGet.targets = .nuget\NuGet.targets
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 3
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://tfs.infragistics.local:8080/tfs/engineering
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = IgniteUiScaffolder\\IgniteUiScaffolder.Extension\\IgniteUiScaffolder.Extension.csproj
+		SccProjectName1 = IgniteUiScaffolder/IgniteUiScaffolder.Extension
+		SccLocalPath1 = IgniteUiScaffolder\\IgniteUiScaffolder.Extension
+		SccProjectUniqueName2 = IgniteUiScaffolder\\IgniteUiScaffolder\\IgniteUiScaffolder.csproj
+		SccProjectName2 = IgniteUiScaffolder/IgniteUiScaffolder
+		SccLocalPath2 = IgniteUiScaffolder\\IgniteUiScaffolder
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D22F0C3E-8D60-408A-98AC-A582A7D8D533}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D22F0C3E-8D60-408A-98AC-A582A7D8D533}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D22F0C3E-8D60-408A-98AC-A582A7D8D533}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{D22F0C3E-8D60-408A-98AC-A582A7D8D533}.Debug|x86.ActiveCfg = Debug|x86
+		{D22F0C3E-8D60-408A-98AC-A582A7D8D533}.Debug|x86.Build.0 = Debug|x86
+		{D22F0C3E-8D60-408A-98AC-A582A7D8D533}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D22F0C3E-8D60-408A-98AC-A582A7D8D533}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D22F0C3E-8D60-408A-98AC-A582A7D8D533}.Release|x86.ActiveCfg = Release|Any CPU
+		{D22F0C3E-8D60-408A-98AC-A582A7D8D533}.Release|x86.Build.0 = Release|Any CPU
+		{C5F95FF6-87AD-44E6-A182-486E3254255A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C5F95FF6-87AD-44E6-A182-486E3254255A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C5F95FF6-87AD-44E6-A182-486E3254255A}.Debug|x86.ActiveCfg = Debug|x86
+		{C5F95FF6-87AD-44E6-A182-486E3254255A}.Debug|x86.Build.0 = Debug|x86
+		{C5F95FF6-87AD-44E6-A182-486E3254255A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C5F95FF6-87AD-44E6-A182-486E3254255A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C5F95FF6-87AD-44E6-A182-486E3254255A}.Release|x86.ActiveCfg = Release|Any CPU
+		{C5F95FF6-87AD-44E6-A182-486E3254255A}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
