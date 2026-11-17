@@ -1,0 +1,74 @@
+# Ignite UI for jQuery
+
+Internal monorepo for the commercial **Ignite UI for jQuery** product: the licensed controls, the
+ASP.NET MVC / ASP.NET Core wrappers, and the web apps that ship around them.
+
+The open-source controls are **not** in this repo. They live in the public
+[IgniteUI/ignite-ui](https://github.com/IgniteUI/ignite-ui) repository and are consumed here as a dependency.
+
+> **Status:** the code was migrated from Azure DevOps on 2026-11-17 and the builds have not been
+> re-wired to the new layout yet. Until the modernization issues land, treat the build instructions
+> inside each folder as historical. See the [issues](https://github.com/IgniteUI/igniteui-jquery/issues).
+
+## Layout
+
+| Path | What it is | Ships as |
+|---|---|---|
+| [`packages/igniteui`](packages/igniteui) | Licensed modules (grid features, tree grid, pivot, scheduler, …), their localization, and the product build | npm `@infragistics/ignite-ui-full`, `@infragistics/ignite-ui-trial`; NuGet `IgniteUI`, `IgniteUI.JP`; CDN bundle |
+| [`packages/mvc`](packages/mvc) | Server-side wrappers: `Infragistics.Web.Mvc` (MVC 4/5), `Infragistics.Web.AspNetCore`, and the Visual Studio scaffolder | NuGet `Infragistics.Web.Mvc.4`, `Infragistics.Web.Mvc.5`, `Infragistics.Web.AspNetCore` (each with a `.JP` variant) |
+| [`apps/samples-browser`](apps/samples-browser) | The samples browser site (ASP.NET MVC 5, English and Japanese) | Website |
+| [`apps/script-combiner`](apps/script-combiner) | The "download a custom build" tool that combines scripts on demand | Website |
+| [`apps/theme-exporter`](apps/theme-exporter) | The theme customization and export tool | Website |
+| [`samples`](samples) | Old developer demo pages, kept for reference | Not shipped |
+
+## Where the product's JavaScript comes from
+
+The product build in `packages/igniteui` assembles one distribution from three sources:
+
+1. **Open-source controls** from [IgniteUI/ignite-ui](https://github.com/IgniteUI/ignite-ui) (Apache-2.0).
+2. **Licensed modules** in `packages/igniteui/Source/ClientUI`.
+3. **Data visualization modules** (charts, gauges, the Excel library, …) from the npm package `@infragistics/ignite-ui-xplatform`,
+   which is generated outside this repo and published to the private Infragistics feed.
+
+The output is produced in two flavors (`RELEASE` and `TRIAL`), each in English and Japanese, plus an
+unminified `debug` copy.
+
+## Branches
+
+- `master` is the development branch for the next release and the only branch that contains
+  `packages/mvc` and `apps/`.
+- `17.2` … `24.2` are release branches. They contain `packages/igniteui` and `samples` only and exist for
+  servicing and for history.
+
+## History
+
+The history was imported from the Azure DevOps repositories `ignite-ui`, `ignite-ui-mvc`,
+`ignite-ui-mvc-dv`, `ignite-ui-mvc-lob`, `ignite-ui-api` (MVC IntelliSense XML only),
+`ignite-ui-samples-browser`, `ignite-ui-script-combiner` and `ignite-ui-theme-exporter`.
+
+It was rewritten on the way in, so commit hashes differ from Azure DevOps:
+
+- files were moved under the folders above and submodule links were removed;
+- content that is no longer used (old test suites, project templates, bug samples, large binaries) was left out;
+- credentials found in old build files were redacted.
+
+Azure DevOps remains the read-only archive. `Merged PR <number>` in old commit messages refers to pull
+requests there.
+
+## Private packages
+
+Packages in the `@infragistics` scope come from the private feed at `packages.infragistics.com`. You need
+an account with access to it; never commit credentials — CI reads them from repository secrets.
+
+## Contributing
+
+- Fixes to open-source controls belong in [IgniteUI/ignite-ui](https://github.com/IgniteUI/ignite-ui), not here.
+- Commit messages follow `type(scope): summary`, for example `fix(igHGrid): pass callbacks to each grid`
+  or `feat(*): update the xplat dependency`.
+- Work on a branch named `<user>/<topic>` and open a pull request against `master`.
+- Guidance for AI coding agents is in [CLAUDE.md](CLAUDE.md).
+
+## License
+
+This repository contains commercial, licensed Infragistics software and is internal. See
+[`packages/igniteui/License.txt`](packages/igniteui/License.txt).
