@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Basic</Title>
+    <Description>
+      This sample demonstrates the templating syntax in context when customizing the igCombo control's header, items, and footer.
+    </Description>
+    <ShortDescription>
+      The Infragistics Templating Engine provides a consistent templating syntax for all of the Ignite UI for jQuery controls.
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>基本使用</Title>
+    <Description>
+      このサンプルでは、igCombo コントロールのヘッダー、項目、およびフッターをカスタマイズするテンプレート化構文を紹介します。
+    </Description>
+    <ShortDescription>Infragistics テンプレート エンジンは、すべての Ignite UI for jQuery コントロールの一貫性のあるテンプレート構文を提供します。</ShortDescription>
+  </LocalizedContent>
+  <RedirectToSample CopyTargetTitleAndDescription="none">combo/templates</RedirectToSample>
+  <ServerRuntime></ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/templating-engine/basic-usage.html</OSSSampleUrl>
+  <Tags>Templating,Getting Started</Tags>
+</Sample>

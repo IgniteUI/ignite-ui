@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- Ignite UI for jQuery Required Combined CSS Files -->
+	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+	<!-- 1. Load libraries -->
+	<script src="../../js/modernizr.min.js"></script>
+	<script src="../../js/jquery.min.js"></script>
+	<script src="../../js/jquery-ui.min.js"></script>
+	<!-- ReactJS library -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react-dom.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.6.16/browser.js"></script>
+	<!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+	<script src="../../igniteui/js/infragistics.core.js"></script>
+	<script src="../../igniteui/js/infragistics.lob.js"></script>
+	<script src="../../data-files/nw-products.js"></script>
+	<!-- Ignite UI for jQuery ReactJS Files -->
+	<script src="https://unpkg.com/igniteui-react@1.0.1/igniteui-react.js"></script>
+</head>
+<body>
+	<div id="app">
+		<script type="text/babel">
+			var App = React.createClass({
+				render: function () {
+					for (var i = 0; i < northwindProducts.length; i++) {
+						northwindProducts[i].ImageUrl = "https://lorempixel.com/50/50/food/" + (i % 10) + "/";
+					}
+					return <IgGrid id="grid"
+						primaryKey="ProductID"
+						width="100%"
+						columns={[
+							{ headerText: "$$(Northwind_Products_ProductID)", key: "ProductID", dataType: "number", width: "15%", hidden: true },
+							{ headerText: "$$(Northwind_Products_Image)", key: "ImageUrl", dataType: "string", width: "15%", template: "<img style=\"height:50px;\" src=\"${ImageUrl}\"/>" },
+							{ headerText: "$$(Northwind_Products_ProductName)", key: "ProductName", dataType: "string", width: "25%" },
+							{ headerText: "$$(Northwind_Products_Category)", key: "CategoryName", dataType: "string", width: "25%" },
+							{ headerText: "$$(Northwind_Products_UnitsInStock)", key: "InStock", dataType: "number", width: "35%" }
+						]}
+						autofitLastColumn={false}
+						autoGenerateColumns={false}
+						dataSource={northwindProducts}
+						responseDataKey="results"
+						autoCommi={true}
+						features={[
+							{name: "Sorting", sortingDialogContainment: "window"},
+							{name: "Filtering", type: "local", columnSettings: [
+									{ columnKey: "ImageUrl", allowFiltering: false },
+									{ columnKey: "InStock", condition: "greaterThan" }
+								]
+							},
+							{ name: "GroupBy", columnSettings: [ {columnKey: "CategoryName", isGroupBy: true }] },
+							{ name: "Selection" },
+							{ name: "Paging", pageSize: 10 },
+							{ name: "Resizing" },
+							{ name: "Updating", editMode: "dialog", enableAddRow: false, columnSettings: [
+									{ columnKey: "ImageUrl", readOnly: false } ]
+							}
+						]}
+					/>
+				}
+			});
+			ReactDOM.render(
+				<App />,
+				document.getElementById("app")
+			);
+		</script>
+	</div>
+</body>
+</html>

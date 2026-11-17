@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>TypeScript</Title>
+    <Description>
+      This sample shows a basic configuration for the Linear Gauge control with a custom draggable needle in TypeScript.
+    </Description>
+<ShortDescription>
+      This sample shows a basic configuration for the Linear Gauge control with a custom draggable needle in TypeScript.
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>TypeScript との連携</Title>
+    <Description>
+      このサンプルでは、TypeScript で実装されるカスタム ドラッグ可能な針を持つリニア ゲージ コントロールの基本構成を紹介します。
+    </Description>
+<ShortDescription>
+      このサンプルでは、TypeScript で実装されるカスタム ドラッグ可能な針を持つリニア ゲージ コントロールの基本構成を紹介します。
+    </ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+
+  <!-- Excluding from jsFiddle because it cannot parse the TypeScript input. -->
+  <JsFiddle Exclude="true"></JsFiddle>
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>TypeScript</Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

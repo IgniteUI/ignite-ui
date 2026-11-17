@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Grid Layout</Title>
+    <ShortDescription>This sample demonstrates the layout manager control’s grid layout.</ShortDescription>
+    <Description>The control allows you to position items arbitrarily in a grid with a predefined size including for items with different rowspan and colspan settings.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Configuring igLayoutManager" TopicName="iglayoutmanager-configuring-layouts"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>グリッド レイアウト</Title>
+    <ShortDescription>このサンプルは、レイアウト マネージャー コントロールのグリッド レイアウトを紹介します。</ShortDescription>
+    <Description>このコントロールは、グリッドの任意の位置に定義済みのサイズ (rowspan および colspan 設定を含む) で項目を配置できます。</Description>
+    <HelpTopics>
+      <HelpTopic Title="igLayoutManager の構成" TopicName="iglayoutmanager-configuring-layouts"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <IsResponsive>True</IsResponsive>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="layoutMode" LinkUrl="ui.iglayoutmanager#options:layoutMode" />
+    <ApiLink Text="gridLayout" LinkUrl="ui.iglayoutmanager#options:gridLayout" />
+    <ApiLink Text="items.rowSpan" LinkUrl="ui.iglayoutmanager#options:items.rowSpan" />
+    <ApiLink Text="items.colSpan" LinkUrl="ui.iglayoutmanager#options:items.colSpan" />
+    <ApiLink Text="items.colIndex" LinkUrl="ui.iglayoutmanager#options:items.colIndex" />
+    <ApiLink Text="items.rowIndex" LinkUrl="ui.iglayoutmanager#options:items.rowIndex" />
+  </ApiLinks>
+</Sample>
+

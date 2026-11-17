@@ -1,0 +1,223 @@
+﻿@using Infragistics.Web.Mvc
+@using IgniteUI.SamplesBrowser.Models
+
+@model IgniteUI.SamplesBrowser.Models.DataAnnotations.ValidatedOrder
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="@Url.Content("~/igniteui/css/themes/infragistics/infragistics.theme.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
+
+    <script src="@Url.Content("~/js/modernizr.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery-ui.min.js")"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="@Url.Content("~/igniteui/js/infragistics.core.js")"></script>
+    <script src="@Url.Content("~/igniteui/js/infragistics.lob.js")"></script>
+
+</head>
+<body>
+    <style>
+        .orderFieldSet {
+            border: solid 1px #b1b1b1;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            padding: 5px 0px 5px 20px;
+        }
+		.form-container {
+			float: left;
+			padding-right: 120px;
+		}
+		.form-container > div {
+			padding-bottom: 25px;
+		}
+		.clear {
+			clear: both;
+		}
+
+        .submittedFieldSet {
+            float: left;
+            border: solid 1px #b1b1b1;
+            margin-top: 10px;
+            margin-left: 20px;
+            margin-bottom: 10px;
+            padding: 5px 0px 5px 20px;
+            width: 250px;
+        }
+
+        #btnSubmit {
+            margin-top: 10px;
+        }
+		.field-validation-error {
+			display: block;
+			color: #f33;
+			font-size: 0.8em;
+		}
+		.field-validation-valid {
+			display: none;
+		}
+		input.input-validation-error {
+			border: 1px solid #e80c4d;
+		}
+
+		.validation-summary-errors {
+			color: #e80c4d;
+			font-weight: bold;
+			font-size: 1.1em;
+		}
+		.validation-summary-valid {
+			display: none;
+		}
+		.success {
+			color: #458B00;
+			float: left;
+			margin-top: 20px;
+		}
+
+        @@media all and (max-width: 660px) {
+            .orderFieldSet, .submittedFieldSet {
+                width: 220px;
+                margin-left: 0;
+            }
+
+        }
+
+    </style>
+
+    @using (Html.BeginForm())
+    {
+        <fieldset class="orderFieldSet">
+			<div class="form-container">
+
+				<div>
+					@Html.Label("$$(Validation_CustomerName)")
+
+					@(Html.Infragistics().TextEditorFor(m => m.CustomerName)
+						.ID("CustomerNameEditor")
+						.Width("200")
+						.PlaceHolder("$$(Validation_CustomerName)")
+						.ValidatorOptions(options => options.OnBlur(true).OnChange(false).OnSubmit(true))
+						.Render()
+					)
+
+				</div>
+				<div>
+					@Html.Label("$$(Validation_ContactPhone)")
+
+					@(Html.Infragistics().MaskEditorFor(m => m.ContactPhoneNumber)
+						.ID("ContactPhoneEditor")
+						.Width("200")
+						.PlaceHolder("$$(Validation_ContactPhone)")
+						.InputMask("000-000-00")
+						.UnfilledCharsPrompt('0')
+						.ValidatorOptions(options => options.OnBlur(true).OnChange(false).OnSubmit(true))
+						.Render()
+					)
+
+				</div>
+				<div>
+					@Html.Label("$$(Validation_ContactEmailAddress)")
+
+					@(Html.Infragistics().TextEditorFor(m => m.ContactEmail)
+						.ID("ContactEmailAddressEditor")
+						.Width("200")
+						.PlaceHolder("$$(Validation_ContactEmailAddress)")
+						.ValidatorOptions(options => options.OnBlur(true).OnChange(false).OnSubmit(true))
+						.Render()
+					)
+				</div>
+				<div>
+					@Html.Label("$$(Validation_Agree)")
+
+					@(Html.Infragistics().CheckBoxEditorFor(m => m.isBig)
+						.ID("Validation_CheckboxEditor")
+						.Size(CheckBoxEditorSize.Large)
+						.Render()
+					)
+
+				</div>
+				@if (ViewData["message"] != String.Empty)
+				{
+					<span class="success">@ViewData["message"]</span>
+				}
+			</div>
+			<div class="form-container">
+				<div>
+					@Html.Label("$$(Validation_OrderShipDate)")
+
+					@(Html.Infragistics().DatePickerFor(m => m.OrderShipDate)
+					   .ID("OrderShipDateEditor")
+					   .Width("200")
+					   .PlaceHolder("$$(Validation_OrderShipDate)")
+					   .ValidatorOptions(options => options.OnBlur(true).OnChange(false).OnSubmit(true))
+					   .Regional("$$(lang)")
+					   .Render()
+					)
+
+					@Html.ValidationMessageFor(m => m.OrderShipDate)
+				</div>
+				<div>
+					@Html.Label("$$(Validation_OrderDueDate)")
+
+					@(Html.Infragistics().DateEditorFor(m => m.OrderDueDate)
+						.ID("OrderDueDateEditor")
+						.Width("200")
+						.PlaceHolder("$$(Validation_OrderDueDate)")
+						.ValidatorOptions(options => options.OnBlur(true).OnChange(false).OnSubmit(true))
+						.Render()
+					)
+
+					@Html.ValidationMessageFor(m => m.OrderDueDate)
+				</div>
+				<div>
+					@Html.Label("$$(Validation_ShipMethod)")
+
+					
+					@(Html.Infragistics().ComboFor(m => m.ShipMethod)
+						.DataSource(Model.ShipMethodList)
+						.ValueKey("Value")
+						.TextKey("Text")
+						.ValidatorOptions(options => options.OnBlur(true).OnChange(false).OnSubmit(true))
+						.Width("200")
+						.Render()
+					)
+
+					@Html.ValidationMessageFor(m => m.ShipMethod)
+				</div>
+				<div>
+					@Html.Label("$$(Validation_AdvancePaymentAmount)")
+
+
+					@(Html.Infragistics().CurrencyEditorFor(m => m.AdvancePaymentAmount)
+						.ID("AdvancePaymentAmountEditor")
+						.Width("200")
+						.PlaceHolder("$$(Validation_AdvancePaymentAmount)")
+						.ValidatorOptions(options => options.OnBlur(true).OnChange(false))
+						.Render()
+					)
+
+				</div>
+				<div style="width: 200px"><input type="submit" id="btnSubmit" value='$$(Submit)' style="float: right;/></div>
+			</div>
+			<div class="clear"></div>
+        </fieldset>
+	}
+
+    <script>
+
+        $(function () {
+            $("#btnSubmit").igButton({
+                labelText: $("#btnSubmit").val()
+            });
+        });
+
+    </script>
+
+</body>
+</html>

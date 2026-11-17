@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Precision</Title>
+    <Description>The first option configured is for precision. Possible precision values include Exact, Half, and Whole. When the control is configured to use the Exact mode, you have precise control over the portion of the rating item selected. Configuring the roundedDecimalPlaces property sets the accuracy of the value.</Description>
+<ShortDescription>This sample illustrates how to dynamically change options responsible for the size of the step of the selected items.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>精度</Title>
+    <Description>最初のオプションは精度です。最初のオプションは精度です。Exact (正確)、Half (半分)、Whole (完全) 値が提供されます。Exact に設定した場合は、選択したレーティング項目を詳細に制御できます。roundedDecimalPlaces プロパティは正確な値を設定します。</Description>
+<ShortDescription>選択した項目のサイズを動的に変更するオプションのサンプルです。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/rating/precision.html</OSSSampleUrl>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Editing</Tags>
+  <ApiLinks>
+    <ApiLink Text="precision" LinkUrl="ui.igrating#options:precision" />
+    <ApiLink Text="voteCount" LinkUrl="ui.igrating#options:voteCount" />
+    <ApiLink Text="valueAsPercent" LinkUrl="ui.igrating#options:valueAsPercent" />
+    <ApiLink Text="value" LinkUrl="ui.igrating#options:value" />
+    <ApiLink Text="roundedDecimalPlaces" LinkUrl="ui.igrating#options:roundedDecimalPlaces" />
+    <ApiLink Text="valueChange" LinkUrl="ui.igrating#events:valueChange" />
+  </ApiLinks>
+</Sample>

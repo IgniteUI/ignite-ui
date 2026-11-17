@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Chart Type</Title>
+    <ShortDescription>This sample demonstrates the different Chart Types of the Financial Chart.</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>チャート タイプ</Title>
+    <ShortDescription>このサンプルはファイナンシャル チャートの様々なチャート タイプを紹介します。</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>

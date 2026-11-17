@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>API and Events</Title>
+    <Description>Initially, the databinding and databound events fire; you can see the results of the addItem and removeItem methods by clicking the corresponding buttons.</Description>
+<ShortDescription>The buttons and the viewer below them showcase some of igSparkline's methods and events.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igsparkline-overview" />
+      <HelpTopic Title="Adding Sparkline" TopicName="igsparkline-adding-igsparkline" />
+      <HelpTopic Title="MVC Helper API" TopicName="igsparkline-jquery-and-aspnet-mvc-api" />
+      <HelpTopic Title="Configuring" TopicName="igsparkline-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>API およびイベント</Title>
+    <Description>
+      databinding および databound イベントが最初に発生します。対応するボタンをクリックすると、addItem および removeItem メソッドの結果を表示できます。
+    </Description>
+<ShortDescription>
+  以下のボタンおよびビューアーは igSparkline のメソッドおよびイベントを紹介します。
+</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igsparkline-overview" />
+      <HelpTopic Title="スパークラインの追加" TopicName="igsparkline-adding-igsparkline" />
+      <HelpTopic Title="MVC ヘルパー API" TopicName="igsparkline-jquery-and-aspnet-mvc-api" />
+      <HelpTopic Title="構成" TopicName="igsparkline-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>API</Tags>
+  <ApiLinks>
+    <ApiLink Text="dataBinding" LinkUrl="ui.igsparkline#events:dataBinding" />
+    <ApiLink Text="dataBound" LinkUrl="ui.igsparkline#events:dataBound" />
+    <ApiLink Text="addItem" LinkUrl="ui.igBaseChart#methods:addItem" />
+    <ApiLink Text="getDataItem" LinkUrl="ui.igBaseChart#methods:getDataItem" />
+    <ApiLink Text="removeItem" LinkUrl="ui.igBaseChart#methods:removeItem" />
+  </ApiLinks>
+</Sample>

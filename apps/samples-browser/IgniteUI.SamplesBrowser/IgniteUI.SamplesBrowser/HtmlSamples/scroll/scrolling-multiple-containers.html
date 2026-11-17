@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<title></title>
+
+	<!-- Ignite UI for jQuery Required Combined CSS Files -->
+	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
+
+	<script src="../../js/modernizr.min.js"></script>
+	<script src="../../js/jquery.min.js"></script>
+	<script src="../../js/jquery-ui.min.js"></script>
+
+	<!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+	<script src="../../igniteui/js/infragistics.core.js"></script>
+	<script src="../../igniteui/js/infragistics.lob.js"></script>
+	<style>
+		#scrollableContentLeft {
+			height:400px;
+			width:100%;
+			overflow:hidden;
+		}
+
+		#scrollableContentRight {
+			height:400px;
+			width:100%;
+			overflow:hidden;
+		}
+
+		.codeTable {
+			border-collapse: collapse;
+			border-spacing: 0;
+		}
+
+		.removed {
+			background-color: rgb(252, 216, 217);
+		}
+
+		.chunk-removed {
+			background-color: #ff4d4d !important;
+		}
+
+		.line-empty {
+			background-color: lightgrey;
+		}
+
+		.line-inserted {
+			background-color: lightgreen;
+		}
+
+			.line-inserted > span {
+				background-color: #00cc00 !important;
+			}
+
+		.line-modified {
+			background-color: lightgreen;
+		}
+
+		.chunk-inserted {
+			background-color: #00cc00 !important;
+		}
+	</style>
+</head>
+<body>
+	<div class="sampleContent">
+		<div style="width: 50%; float:left; position: relative;">
+			<div id="scrollableContentLeft">
+				<h1>$$(Orig_text)</h1>
+				<table style="height:800px; width:1100px;" class="codeTable">
+					<tbody>
+						<tr><td class="removed"><span>&lt;div </span><span class="chunk-removed">style="width:900px;</span><span> height: </span><span class="chunk-removed">400px;"&gt;</span></td> </tr>
+						<tr><td><span>				&lt;p&gt;</span></td></tr>
+						<tr><td><span>				Lorem ipsum dolor sit amet, dicat maluisset urbanitas has id, consul admodum contentiones mel te. Nam paulo utinam qualisque in, lorem definiebas theophrastus mea ex. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				Scripta sanctus definitionem qui at. Erat fugit dicit at sea, ne quo alia illud viris. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				Latine legendos ut eum. Usu purto nihil dolor ei, has et iriure scripta, ex antiopam electram duo. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				&lt;/p&gt;</span></td></tr>
+						<tr><td class="removed"><span class="chunk-removed">				Te ludus malorum periculis has, no veri dissentiet sea. &lt;br/&gt;</span></td></tr>
+						<tr><td class="removed"><span class="chunk-removed">				Probo lucilius an vel, his eu purto falli, populo graecis postulant has at. &lt;br/&gt;</span></td></tr>
+						<tr><td class="removed"><span class="chunk-removed">				Suas sale mediocritatem in vis. Has noster semper perpetua in. Sed ex nostrum temporibus, affert interpretaris no pro. &lt;br/&gt;</span></td></tr>
+						<tr><td class="removed"><span class="chunk-removed">				&lt;p&gt;</span></td></tr>
+						<tr><td><span>				Cu eirmod omnesque offendit per, invidunt corrumpit intellegebat duo et. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				Sed ne sonet apeirian. Cum at clita molestie democritum, diam expetenda ius ei. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				In est sale tamquam reformidans, dolore ponderum ius et. Te sea mutat hendrerit, habeo noster vis ad. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				Quem feugiat feugait usu id. His utinam apeirian in, repudiare accommodare ex mea, id qui modo mazim eleifend. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				&lt;/p&gt;</span></td></tr>
+						<tr><td class="line-empty">&nbsp;</td></tr>
+						<tr><td class="line-empty">&nbsp;</td></tr>
+						<tr><td class="line-empty">&nbsp;</td></tr>
+						<tr><td><span>				Cum elitr ludus ut. Eu mel aliquando conceptam adolescens. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				Malis vitae labore vis ea, eam an error accumsan. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				Ceteros sapientem assentior mel at, graeco ancillae moderatius ea eum. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				Ei nam delenit admodum deterruisset. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				&lt;p&gt;</span></td></tr>
+						<tr><td><span>				Cum ad animal oblique, sensibus reprehendunt his te, quo ignota dictas no. &lt;br/&gt;</span></td></tr>
+						<tr><td class="line-empty">&nbsp;</td>
+						<tr><td><span>				Eu congue lucilius mei, has ei invenire platonem. Cu nonumy tamquam moderatius cum. &lt;br/&gt;</span></td></tr>
+						<tr><td class="removed"><span class="chunk-removed">				At lucilius deterruisset vis, omnis minimum complectitur ea his. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				&lt;/p&gt;</span></td></tr>
+						<tr><<td><span>			&lt;/div&gt;</span></td></tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div style="width: 50%; float:right; position: relative;">
+			<div id="scrollableContentRight">
+				<h1>$$(Mod_text)</h1>
+				<table style="height:800px; width:1100px;" class="codeTable">
+					<tbody>
+						<tr><td class="line-modified"><span>&lt;div </span><span class="chunk-inserted">style="width:800px;</span><span> height: </span><span class="chunk-inserted">200px;"&gt;</span></td></tr>
+						<tr><td><span>				&lt;p&gt;</span></td></tr>
+						<tr><td><span>				Lorem ipsum dolor sit amet, dicat maluisset urbanitas has id, consul admodum contentiones mel te. Nam paulo utinam qualisque in, lorem definiebas theophrastus mea ex. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				Scripta sanctus definitionem qui at. Erat fugit dicit at sea, ne quo alia illud viris. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				Latine legendos ut eum. Usu purto nihil dolor ei, has et iriure scripta, ex antiopam electram duo. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				&lt;/p&gt;</span></td></tr>
+						<tr><td class="line-inserted"><span class="chunk-inserted">                &lt;p&gt;</span></td></tr>
+						<tr><td class="line-empty">&nbsp;</td></tr>
+						<tr><td class="line-empty">&nbsp;</td></tr>
+						<tr><td class="line-empty">&nbsp;</td></tr>
+						<tr><td><span>				Cu eirmod omnesque offendit per, invidunt corrumpit intellegebat duo et. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				Sed ne sonet apeirian. Cum at clita molestie democritum, diam expetenda ius ei. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				In est sale tamquam reformidans, dolore ponderum ius et. Te sea mutat hendrerit, habeo noster vis ad. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				Quem feugiat feugait usu id. His utinam apeirian in, repudiare accommodare ex mea, id qui modo mazim eleifend. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				&lt;/p&gt;</span></td></tr>
+						<tr><td class="line-inserted"><span class="chunk-inserted">				Te ludus malorum periculis has, no veri dissentiet sea. &lt;br/&gt;</span></td></tr>
+						<tr><td class="line-inserted"><span class="chunk-inserted">				Probo lucilius an vel, his eu purto falli, populo graecis postulant has at. &lt;br/&gt;</span></td></tr>
+						<tr><td class="line-inserted"><span class="chunk-inserted">				Suas sale mediocritatem in vis. Has noster semper perpetua in. Sed ex nostrum temporibus, affert interpretaris no pro. &lt;br/&gt;</span></td></tr>
+						<tr><td class="line-inserted"><span class="chunk-inserted">				</span></td></tr>
+						<tr><td><span>				Cum elitr ludus ut. Eu mel aliquando conceptam adolescens. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				Malis vitae labore vis ea, eam an error accumsan. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				Ceteros sapientem assentior mel at, graeco ancillae moderatius ea eum. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				Ei nam delenit admodum deterruisset. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				&lt;p&gt;</span></td></tr>
+						<tr><td><span>				Cum ad animal oblique, sensibus reprehendunt his te, quo ignota dictas no. &lt;br/&gt;</span></td></tr>
+						<tr><td class="line-inserted"><span class="chunk-inserted">                At lucilius deterruisset vis, omnis minimum complectitur ea his. &lt;br/&gt;</span></td></tr>
+						<tr><td><span>				Eu congue lucilius mei, has ei invenire platonem. Cu nonumy tamquam moderatius cum. &lt;br/&gt;</span></td></tr>
+						<tr><td class="line-empty">&nbsp;</td></tr>
+						<tr><td><span>				&lt;/p&gt;</span></td></tr>
+						<tr><td><span>			&lt;/div&gt;</span></td></tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+	<script>
+
+		$(function () {
+			$("#scrollableContentLeft").igScroll({
+				alwaysVisible: true,
+				syncedElemsV: [$("#scrollableContentRight")],
+				syncedElemsH: [$("#scrollableContentRight")]
+			});
+
+			$("#scrollableContentRight").igScroll({
+				alwaysVisible: true,
+				syncedElemsV: [$("#scrollableContentLeft")],
+				syncedElemsH: [$("#scrollableContentLeft")]
+			});
+		});
+	</script>
+
+</body>
+</html>

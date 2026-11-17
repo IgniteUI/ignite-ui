@@ -1,0 +1,78 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    <!-- 1. Load libraries -->
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+    <!-- ReactJS library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react-dom.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.6.16/browser.js"></script>
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+    <!-- Ignite UI for jQuery ReactJS Files -->
+    <script src="https://unpkg.com/igniteui-react@1.0.1/igniteui-react.js"></script>
+</head>
+<body>
+    <div id="app">
+        <script type="text/babel">
+            class DNChartCountryPopulation {
+                countryName: string;
+                population1990: number;
+                constructor(inName: string, public populationIn1990: number) {
+                    this.countryName = inName;
+                    this.population1990 = populationIn1990;
+                }
+            }
+
+            let App = React.createClass({
+
+                render: function() {
+                    dnChartSample: Array<DNChartCountryPopulation>;
+                    
+                    this.dnChartSample.push(new DNChartCountryPopulation("$$(China)", 1141));
+                    this.dnChartSample.push(new DNChartCountryPopulation("$$(India)", 849));
+                    this.dnChartSample.push(new DNChartCountryPopulation("$$(UnitedStates)", 250));
+                    this.dnChartSample.push(new DNChartCountryPopulation("$$(Indonesia)", 178));
+                    this.dnChartSample.push(new DNChartCountryPopulation("$$(Brazil)", 150));
+
+                    let chartOpts = {
+                        width: 550,
+                        height: 550,
+                        series:
+                        [{
+                            name: "Population1990",
+                            labelMemberPath: "countryName",
+                            valueMemberPath: "population1990",
+                            dataSource: this.dnChartSample,
+                            labelsPosition: "bestFit",
+                            legend: { element: "legend" },
+                            formatLabel: function (context) {
+                                return context.itemLabel + " (" + context.item.population1990 + ")";
+                        }
+                        }]
+                    };
+
+                    return (
+                        <IgDoughnutChart id="doughnutChart" options={chartOpts} />
+                    );
+                }
+            });
+
+
+            ReactDOM.render(
+                <App />,
+                document.getElementById('app')
+            );
+        </script>
+    </div>
+</body>
+</html>

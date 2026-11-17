@@ -1,0 +1,152 @@
+﻿@using Infragistics.Web.Mvc
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="@Url.Content("~/igniteui/css/themes/infragistics/infragistics.theme.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
+    <style>
+        #payment {
+            width: 50%;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            padding: 20px;
+        }
+
+        #salary {
+            float: left;
+        }
+
+        #salary > p {
+            margin-bottom: 20px;
+        }
+
+        .sample-page h2 {
+            margin-top: 0;
+        }
+
+        #deduction {
+            float: right;
+        }
+
+        #deduction label {
+            display: block;
+        }
+
+        .ui-igedit-container {
+            margin-bottom: 15px;
+        }
+
+        .clearfix:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        @@media screen and (max-width:785px) {
+            #payment {
+                width: 60%;
+            }
+        }
+
+        @@media screen and (max-width:685px) {
+            #payment {
+                width: 100%;
+            }
+        }
+
+        @@media screen and (max-width:420px) {
+            #salary, #deduction {
+                float: none;
+            }
+        }
+    </style>
+
+    <script src="@Url.Content("~/js/modernizr.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery-ui.min.js")"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="@Url.Content("~/igniteui/js/infragistics.core.js")"></script>
+    <script src="@Url.Content("~/igniteui/js/infragistics.lob.js")"></script>
+
+</head>
+<body>
+    <div id="payment" class="clearfix">
+        <div id="salary">
+            <h2>$$(gross_income)</h2>
+            <p id="gross">$$(gross_money)</p>
+            <h2>$$(nett_income)</h2>
+            <p id="nett">$$(nett_money)</p>
+        </div>
+        <div id="deduction">
+            <label for="federalTax">$$(federal_tax_percent)</label>
+            @(Html.Infragistics().NumericEditor()
+                        .ID("federalTax")
+                        .Value(10)
+                        .ListItems(new List<object>() { 10, 15, 25, 28, 33, 35 })
+                        .AddClientEvent(EditorClientEvents.ValueChanged, "changingValue")
+                        .Render())
+            <label for="stateTax">$$(state_tax_percent)</label>
+            @(Html.Infragistics().NumericEditor()
+                        .ID("stateTax")
+                        .ButtonType(TextEditorButtonType.Spin)
+                        .SpinDelta(0.01)
+                        .MinValue(-5.53)
+                        .MaxValue(5.53)
+                        .Value(-5.00)
+                        .AddClientEvent(EditorClientEvents.ValueChanged, "changingValue")
+                        .Render())
+            <label for="socialSecurity">$$(social_security_percent)</label>
+            @(Html.Infragistics().NumericEditor()
+                        .ID("socialSecurity")
+                        .Value(-10.0)
+                        .MinValue(-12.4)
+                        .MaxValue(12.4)
+                        .AddClientEvent(EditorClientEvents.ValueChanged, "changingValue")
+                        .Render())
+            <label for="medicare">$$(medicare_percent)</label>
+            @(Html.Infragistics().NumericEditor()
+                        .ID("medicare")
+                        .Value(2.9)
+                        .AddClientEvent(EditorClientEvents.ValueChanged, "changingValue")
+                        .Render())
+
+        </div>
+    </div>
+    <script>
+            function changingValue() {
+                var newNettIncome = nettChange().toLocaleString();
+                $("#nett").text("$ " + newNettIncome);
+            }
+
+            function nettChange() {
+
+            	var gross = 6000.00, nett, grossMadicare, grossSecurity, grossFederalTax, grossStateTax;
+            	var federalTax = $("#federalTax").igNumericEditor("value");
+            	var stateTax = $("#stateTax").igNumericEditor("value");
+            	var socialSecurity = $("#socialSecurity").igNumericEditor("value");
+            	var medicare = $("#medicare").igNumericEditor("value");
+
+            	grossSecurity = (gross * socialSecurity) / 100;
+            	grossMadicare = (gross * medicare) / 100;
+            	gross = gross - (grossSecurity + grossMadicare);
+
+
+            	grossFederalTax = (gross * federalTax) / 100;
+            	grossStateTax = (gross * stateTax) / 100;
+
+            	nett = gross - (grossFederalTax + grossStateTax);
+
+            	return parseFloat(nett.toFixed(2));
+
+            }
+    </script>
+
+</body>
+</html>

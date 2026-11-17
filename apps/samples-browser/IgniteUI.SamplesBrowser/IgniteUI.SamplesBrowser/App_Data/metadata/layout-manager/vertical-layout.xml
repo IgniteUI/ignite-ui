@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Vertical Layout</Title>
+    <ShortDescription>This sample demonstrates the layout manager control’s vertical layout.</ShortDescription>
+    <Description>The control allows you to set various item sizes in either pixels or percentages, and to set the number of items in the layout manager's options without the need for any initial markup.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Configuring igLayoutManager" TopicName="iglayoutmanager-configuring-layouts"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>垂直レイアウト</Title>
+    <ShortDescription>このサンプルは、レイアウト マネージャー コントロールの垂直レイアウトを紹介します。</ShortDescription>
+    <Description>このコントロールでは、ピクセルやパーセンテージで項目サイズを設定できます。また、項目数を初期マークアップなしにレイアウトマネージャー オプションで設定できます。</Description>
+    <HelpTopics>
+      <HelpTopic Title="igLayoutManager の構成" TopicName="iglayoutmanager-configuring-layouts"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/layout-manager/vertical-layout.html</OSSSampleUrl>
+  <IsResponsive>True</IsResponsive>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="layoutMode" LinkUrl="ui.iglayoutmanager#options:layoutMode" />
+    <ApiLink Text="items.width" LinkUrl="ui.iglayoutmanager#options:items.width" />
+    <ApiLink Text="items.height" LinkUrl="ui.iglayoutmanager#options:items.height" />
+  </ApiLinks>
+</Sample>
+<!--<HelpTopics>
+      <HelpTopic Title="" TopicName=""/>
+      <HelpTopic Title="" TopicName=""/>
+    </HelpTopics>-->
+<!--<Tags></Tags>
+  <ApiLinks>
+    <ApiLink Text="" LinkUrl="" />
+    <ApiLink Text="" LinkUrl="" />
+    <ApiLink Text="" LinkUrl="" />
+    <ApiLink Text="" LinkUrl="" />
+  </ApiLinks>-->

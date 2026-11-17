@@ -1,0 +1,136 @@
+﻿@using Infragistics.Web.Mvc
+@using IgniteUI.SamplesBrowser.Models
+@model IQueryable<IgniteUI.SamplesBrowser.Models.Northwind.Order>
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="@Url.Content("~/igniteui/css/themes/infragistics/infragistics.theme.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
+
+    <script src="@Url.Content("~/js/modernizr.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery-ui.min.js")"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="@Url.Content("~/igniteui/js/infragistics.core.js")"></script>
+    <script src="@Url.Content("~/igniteui/js/infragistics.lob.js")"></script>
+
+    <!-- Used to add modal loading indicator for igGrid -->
+    <script src="@Url.Content("~/js/grid-modal-loading-inicator.js")"></script>
+
+    <style type="text/css">
+        input.button-style
+        {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    @(Html.Infragistics()
+        .Grid(Model)
+        .ID("Grid")
+        .Height("500px")
+        .Width("100%")
+        .AutoGenerateColumns(false)
+        .AutoGenerateLayouts(false)
+        .PrimaryKey("OrderID")
+        .LocalSchemaTransform(true)
+        .Columns(column =>
+        {
+            column.For(x => x.OrderID).HeaderText("$$(Northwind_Orders_OrderID)").Width("10%");
+            column.For(x => x.ShipName).HeaderText("$$(Northwind_Orders_ShipName)").Width("30%");
+            column.For(x => x.ShipAddress).HeaderText("$$(Northwind_Orders_ShipAddress)").Width("30%");
+            column.For(x => x.TotalItems).HeaderText("$$(Northwind_Orders_TotalItems)").Width("15%");
+            column.For(x => x.TotalPrice).HeaderText("$$(Northwind_Orders_TotalPrice)").Width("15%");
+        })
+        .Features(feature =>
+        {
+            feature.Updating().ColumnSettings(cs =>
+            {
+                cs.ColumnSetting().ColumnKey("OrderID").ReadOnly(true);
+            });
+        })
+        .DataSourceUrl(Url.Content("~/api/orders?$top=20"))
+        .Rest(true)
+        .RestSettings(rs =>
+        {
+            rs.RestSetting()
+                .Create(c => c.RestVerbSetting().Url(Url.Content("~/api/orders")))
+                .Update(u => u.RestVerbSetting().Url(Url.Content("~/api/orders")))
+                .Remove(r => r.RestVerbSetting().Url(Url.Content("~/api/orders")));
+        })
+        .DataBind()
+        .Render()
+    )
+    <input type="button" id="saveChanges" class="button-style" value="$$(BasicEditing_SaveChanges)" />
+    <input type="button" id="undo" class="button-style" value="$$(BasicEditing_Undo)" />
+    <script>
+        var updates;
+        $(function () {
+            var grid = $("#Grid"), loadingIndicator;
+            $("#saveChanges").igButton({ labelText: $("#saveChanges").val(), disabled: true });
+            $("#undo").igButton({ labelText: $("#undo").val(), disabled: true });
+            loadingIndicator = new GridModalLoadingIndicator(grid);
+
+            grid.on("iggriddatabinding", function (e, args) {
+                loadingIndicator.show();
+            });
+
+            grid.on("iggriddatabound", function (e, args) {
+                loadingIndicator.hide();
+            });
+
+            grid.on("iggridupdatingrowdeleted", function (e, args) {
+                $("#undo").igButton("option", "disabled", false);
+                $("#saveChanges").igButton("option", "disabled", false);
+            });
+
+            grid.on("iggridupdatingrowadded", function (e, args) {
+                $("#undo").igButton("option", "disabled", false);
+                $("#saveChanges").igButton("option", "disabled", false);
+            });
+            grid.on("iggridupdatingeditrowended", function (e, args) {
+                if (args.update) {
+                    $("#undo").igButton("option", "disabled", false);
+                    $("#saveChanges").igButton("option", "disabled", false);
+                }
+            });
+            $("#undo").on('igbuttonclick',
+                function (e, args) {
+                    updates = $.extend({}, grid.data('igGrid').pendingTransactions());
+                    $.each(updates, function (index, transaction) {
+                        grid.igGrid("rollback", transaction.rowId, true);
+                    });
+
+                    $("#undo").igButton("disable");
+                    $("#saveChanges").igButton("disable");
+
+                    return false;
+                }
+            );
+
+            $("#saveChanges").on('igbuttonclick',
+                function (e) {
+                    grid.igGrid("saveChanges", function saveSuccess() {
+                        loadingIndicator.hide();
+                    });
+                    loadingIndicator.show();
+                    $("#undo").igButton("disable");
+                    $(this).igButton("disable");
+                    return false;
+                }
+            );
+            grid.on("iggridupdatingdatadirty", function (event, ui) {
+                grid.igGrid("commit");
+                //saving local changes to the datasource when sorting
+                return false;
+            });
+        });
+    </script>
+</body>
+</html>

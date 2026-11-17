@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Flat Data Binding</Title>
+    <ShortDescription>This sample demonstrates how to bind the igPivotView to an igOlapFlatDataSource.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Adding igPivotView to an HTML Page" TopicName="igpivotview-adding-to-html-page"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>フラット データ バインディング</Title>
+    <ShortDescription>このサンプルでは、igPivotView を igOlapFlatDataSource にバインドする方法を紹介します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="igPivotView の HTML ページへの追加" TopicName="igpivotview-adding-to-html-page"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <MinSampleSize>Desktop</MinSampleSize>
+  <Tags>Data Binding</Tags>
+  <ApiLinks>
+    <ApiLink Text="dataSourceOptions.flatDataOptions.dataSource" LinkUrl="ui.igPivotView#options:dataSourceOptions.flatDataOptions.dataSource" />
+  </ApiLinks>
+</Sample>

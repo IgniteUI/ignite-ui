@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">tree-grid/row-selectors</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Description>
+      <![CDATA[
+The igTreeGrid control is a jQuery widget that displays data in a tree-like tabular structure. The control presents hierarchical data similar to the igHierarhicalGrid control, but the tree grid displays data all in the same columns. Rendering hierarchal data all with the same columns allows the tree grid to have superior render speeds while maintaining low memory and low DOM footprints. Further, the igTreeGrid also supports advanced interactive features that operate in the same way as the igGrid. These features include:
+<ul>
+        <li><a href="~/tree-grid/updating">Updating</a></li>
+        <li><a href="~/tree-grid/remote-features">Sorting</a></li>
+        <li><a href="~/tree-grid/remote-features">Filtering</a></li>
+        <li><a href="~/tree-grid/paging">Paging</a></li>
+        <li>Column Fixing</li>
+        <li>Tooltips</li>
+        <li>Hiding</li>
+        <li>Selection</li>
+        <li>Multi-Column Headers</li>
+        </ul>
+    ]]>
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Description>
+      <![CDATA[
+igTreeGrid コントロールはデータをツリーのような表構造に表示する jQuery ウィジェットです。コントロールは igHierarchicalGrid のように階層データを表示します。igTreeGrid の子レイアウトはルート レイアウトと同じ列定義があります。階層データを同じ列と描画すると、ツリー グリッドの描画速度が速くなり、メモリおよび DOM フットプリントは低くなります。また、igTreeGrid は以下の igGrid 機能をサポートします。
+<ul>
+        <li><a href="~/tree-grid/updating">更新</li>
+        <li><a href="~/tree-grid/remote-features">並べ替え</a></li>
+        <li><a href="~/tree-grid/remote-features">フィルタリング</a></li>
+        <li><a href="~/tree-grid/paging">ページング</a></li>
+        <li>列の固定</li>
+        <li>ツールチップ</li>
+        <li>非表示</li>
+        <li>選択</li>
+        <li>複数列ヘッダー</li>
+      </ul>
+    ]]>
+    </Description>
+  </LocalizedContent>
+</Sample>

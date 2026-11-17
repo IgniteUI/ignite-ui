@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC</Title>
+    <Description>This is an example of rendering the igRadialMenu using the ASP.NET MVC helper. This helper sets the various options on the igRadialMenu control and renders the required HTML and JavaScript.</Description>
+<ShortDescription>This is an example of rendering the igRadialMenu using the ASP.NET MVC helper. This helper sets the various options on the igRadialMenu control and renders the required HTML and JavaScript.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igRadialMenu" TopicName="igradialmenu" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC</Title>
+    <Description>このサンプルでは、ASP.NET MVC ヘルパーを使用して igRadialMenu を描画する方法を紹介します。このヘルパーは igRadialMenu コントロールのさまざまなオプションを設定し、必要な HTML および JavaScript を描画します。</Description>
+<ShortDescription>このサンプルでは、ASP.NET MVC ヘルパーを使用して igRadialMenu を描画する方法を紹介します。このヘルパーは igRadialMenu コントロールのさまざまなオプションを設定し、必要な HTML および JavaScript を描画します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igRadialMenu" TopicName="igradialmenu" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <Tags>ASP.NET MVC</Tags>
+</Sample>

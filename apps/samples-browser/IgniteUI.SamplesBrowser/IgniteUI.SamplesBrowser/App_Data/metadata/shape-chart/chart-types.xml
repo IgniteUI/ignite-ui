@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample> 
+  <LocalizedContent Language="en">
+    <Title>Chart Types</Title>
+    <Description></Description>
+    <ShortDescription>This example showcases the different chart types in the igShapeChart.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>シェープ チャートのタイプ</Title>
+    <Description></Description>
+    <ShortDescription>このサンプルは様々な igShapeChart の chartType を表示します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>

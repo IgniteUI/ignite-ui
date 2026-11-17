@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+  <LocalizedContent Language="en">
+    <Name>Shape Chart</Name>
+    <SampleStrings>      
+      <LocalizedSampleString Key="XAxisOptionsLbl" Value="X-Axis Options"/>
+      <LocalizedSampleString Key="YAxisOptionsLbl" Value="Y-Axis Options"/>
+
+      <LocalizedSampleString Key="AxisMajorGridlinesVisible" Value="Axis Major Grid Lines Visible"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesThickness" Value="Axis Major Grid Line Thickness"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesVisible" Value="Axis Minor Grid Lines Visible"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesThickness" Value="Axis Minor Grid Line Thickness"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="Axis Minor Grid Line Interval"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesInterval" Value="Axis Major Grid Line Interval"/>
+      <LocalizedSampleString Key="AxisLabelAngle" Value="Axis Labels Angle"/>
+      <LocalizedSampleString Key="AxisLabelVisible" Value="Axis Labels Visible:"/>
+      <LocalizedSampleString Key="AxisLabelMargin" Value="Axis Labels Margin:"/>
+      <LocalizedSampleString Key="AxisLabelTextColor" Value="Axis Labels Color:"/>
+      <LocalizedSampleString Key="AxisLabelFontSize" Value="Axis Label Font Size"/>
+      <LocalizedSampleString Key="AxisLabelExtent" Value="Axis Label Extent"/>
+      <LocalizedSampleString Key="AxisTitleAngle" Value="Axis Title Angle"/>
+      <LocalizedSampleString Key="AxisTitleFontSize" Value="Axis Title Font Size"/>
+      <LocalizedSampleString Key="AxisTitleMargin" Value="Axis Title Margin"/>
+      <LocalizedSampleString Key="AxisTitleVisible" Value="Axis Title Visible:"/>
+      <LocalizedSampleString Key="AxisTitleTextColor" Value="Axis Title Color:"/>
+      <LocalizedSampleString Key="XAxisTitle" Value="X AXIS TITLE"/>
+      <LocalizedSampleString Key="YAxisTitle" Value="Y AXIS TITLE"/>
+      <LocalizedSampleString Key="PriceTitle" Value="Price ($)"/>
+      <LocalizedSampleString Key="NumberOfUnitsTitle" Value="Number of Units"/>
+      <LocalizedSampleString Key="Point" Value="Point"/>
+      <LocalizedSampleString Key="Bubble" Value="Bubble"/>
+      <LocalizedSampleString Key="Area" Value="Area"/>
+      <LocalizedSampleString Key="Polygon" Value="Polygon"/>
+      <LocalizedSampleString Key="Polyline" Value="Polyline"/>
+      <LocalizedSampleString Key="Line" Value="Line"/>
+      <LocalizedSampleString Key="HighDensity" Value="High Density"/>
+      <LocalizedSampleString Key="Contour" Value="Contour"/>
+      <LocalizedSampleString Key="Spline" Value="Spline"/>
+      <LocalizedSampleString Key="FloorPlanTitle" Value="Home Floor Plan"/>
+      <LocalizedSampleString Key="OrgChartTitle" Value="Organization Chart"/>
+      <LocalizedSampleString Key="OrgChartSubtitle" Value="Displays structure of various departments"/>
+      <LocalizedSampleString Key="Departments" Value="Departments"/>
+      <LocalizedSampleString Key="Employees" Value="Employees"/>
+    </SampleStrings>
+    <Description></Description>
+    <ShortDescription></ShortDescription>
+    <PageKeywords>igShapeChart</PageKeywords>
+    <SampleGroups>
+      <SampleGroup ID="1">Data Visualization</SampleGroup>
+    </SampleGroups>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Name>シェープ チャート</Name>
+    <SampleStrings>
+      <LocalizedSampleString Key="XAxisOptionsLbl" Value="X 軸オプション"/>
+      <LocalizedSampleString Key="YAxisOptionsLbl" Value="Y 軸オプション"/>
+      
+      <LocalizedSampleString Key="AxisMajorGridlinesVisible" Value="軸の主グリッド線の表示"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesThickness" Value="軸の主グリッド線の太さ"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesVisible" Value="軸の副グリッド線の表示"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesThickness" Value="軸の副グリッド線の太さ"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="軸の副グリッド線の間隔"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesInterval" Value="軸の主グリッド線の間隔"/>  
+      <LocalizedSampleString Key="AxisLabelAngle" Value="軸ラベルの角度"/>
+      <LocalizedSampleString Key="AxisLabelVisible" Value="軸ラベルの表示:"/>
+      <LocalizedSampleString Key="AxisLabelMargin" Value="軸ラベルのマージン:"/>
+      <LocalizedSampleString Key="AxisLabelTextColor" Value="軸ラベルの色:"/>
+      <LocalizedSampleString Key="AxisLabelFontSize" Value="軸ラベル フォント サイズ"/>
+      <LocalizedSampleString Key="AxisLabelExtent" Value="軸ラベルの範囲"/>    
+      <LocalizedSampleString Key="AxisTitleAngle" Value="軸タイトルの角度"/>
+      <LocalizedSampleString Key="AxisTitleFontSize" Value="軸タイトルのフォント サイズ"/>
+      <LocalizedSampleString Key="AxisTitleMargin" Value="軸タイトルのマージン"/>
+      <LocalizedSampleString Key="AxisTitleVisible" Value="軸タイトルの表示:"/>
+      <LocalizedSampleString Key="AxisTitleTextColor" Value="軸タイトルの色:"/>
+      <LocalizedSampleString Key="XAxisTitle" Value="X 軸タイトル"/> 
+      <LocalizedSampleString Key="YAxisTitle" Value="Y 軸タイトル"/>
+      <LocalizedSampleString Key="PriceTitle" Value="価格 ($)"/>
+      <LocalizedSampleString Key="NumberOfUnitsTitle" Value="単位数"/>
+      <LocalizedSampleString Key="Point" Value="ポイント"/>
+      <LocalizedSampleString Key="Bubble" Value="バブル"/>
+      <LocalizedSampleString Key="Area" Value="エリア"/>
+      <LocalizedSampleString Key="Polygon" Value="多角形"/>
+      <LocalizedSampleString Key="Polyline" Value="ポリライン"/>
+      <LocalizedSampleString Key="Line" Value="折れ線"/>
+      <LocalizedSampleString Key="HighDensity" Value="高密度"/>
+      <LocalizedSampleString Key="Contour" Value="等高線"/>
+      <LocalizedSampleString Key="Spline" Value="スプライン"/>
+      <LocalizedSampleString Key="FloorPlanTitle" Value="家の間取り図"/>
+      <LocalizedSampleString Key="OrgChartTitle" Value="組織図"/>
+      <LocalizedSampleString Key="OrgChartSubtitle" Value="部門の構造の表示"/>
+      <LocalizedSampleString Key="Departments" Value="部門"/>
+      <LocalizedSampleString Key="Employees" Value="社員"/>
+    </SampleStrings>
+
+    <Description></Description>
+    <PageKeywords>igShapeChart</PageKeywords>
+    <SampleGroups>
+      <SampleGroup ID="1">データ可視化</SampleGroup>
+    </SampleGroups>
+  </LocalizedContent>
+  <ClientApiUrl>ui.igshapechart</ClientApiUrl>
+  <HelpPageName>igshapechart-landingpage</HelpPageName>
+  <ForumNumber>592</ForumNumber>
+  <IconImage>jquery-bar-chart-logo.png</IconImage>
+  <ClientRuntime>jQueryUI</ClientRuntime>
+  <IsFeatureComponent>True</IsFeatureComponent>
+  <TOC>     
+    <!--NOTE the overview page is auto-inserted by SB:
+    <Sample>overview</Sample>-->
+    <Sample>axis-intervals</Sample>
+    <Sample>axis-labels</Sample>
+    <Sample>axis-titles</Sample>    
+    <Sample>binding-break-even-data</Sample>  
+    <Sample>binding-shapefile-single</Sample>
+    <Sample>binding-shapefile-multi</Sample>
+    <Sample>chart-types</Sample> 
+    <Sample>chart-type-polygon</Sample>
+    <Sample>chart-type-polyline</Sample>
+    <Sample>using-legend</Sample>    
+    
+  </TOC>
+</Component>

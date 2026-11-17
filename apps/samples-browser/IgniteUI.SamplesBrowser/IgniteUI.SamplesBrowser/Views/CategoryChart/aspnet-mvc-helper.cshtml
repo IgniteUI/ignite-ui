@@ -1,0 +1,53 @@
+﻿@using Infragistics.Web.Mvc
+@using IgniteUI.SamplesBrowser.Models
+
+@model IgniteUI.SamplesBrowser.Models.Financial.FinancialDataCollection
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+    
+    <link href="@Url.Content("~/igniteui/css/themes/infragistics/infragistics.theme.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/igniteui/css/structure/modules/infragistics.ui.chart.css")" rel="stylesheet" />
+
+    <script src="@Url.Content("~/js/modernizr.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery-ui.min.js")"></script>
+
+    <script src="@Url.Content("~/igniteui/js/infragistics.core.js")"></script>
+    <script src="@Url.Content("~/igniteui/js/infragistics.dv.js")"></script>
+</head>
+<body>
+
+    <style type="text/css">
+        #categorychart {
+            position: relative;
+            float: left;
+            margin-right: 2%;
+            margin-bottom: 2%;
+            min-width: 210px;
+        }
+
+        #legend {
+            position: relative;
+            float: left;
+        }
+    </style>
+
+    <div style="height: 400px">
+        @(Html.Infragistics().CategoryChart<IgniteUI.SamplesBrowser.Models.Financial.FinancialDataPoint>(Model)
+        .ID("categorychart")
+        .Title("$$(Category_Chart_MVC_Title)")
+        .Subtitle("$$(Category_Chart_MVC_Subtitle)")
+        .Width("800px")
+        .Height("400px")
+        .DataSource(Model)
+        .DataBind()
+        .Render()
+    )
+    </div>
+</body>
+</html>

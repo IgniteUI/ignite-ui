@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">data-chart/charts-category-series</RedirectToSample>
+  <LocalizedContent Language="en">
+    <ShortDescription>
+      <![CDATA[
+      The igDataChart is an HTML5 chart control built with performance in mind. It can 
+       <a href="~/data-chart/binding-high-volume-data">render very large data sets</a> and includes 
+       <a href="~/data-chart/series-tooltips">tooltips</a>, 
+       <a href="~/data-chart/crosshair-layer">crosshairs</a>, 
+       <a href="~/data-chart/series-fill-gradients">gradients</a>,
+       <a href="~/data-chart/series-highlighting-category">highlighting</a>, and        
+       <a href="~/data-chart/transition-animation-category">animation</a> functionality. 
+       The igDataChart renders over 50 chart types including the following:
+      <ul>     
+        <li><a href="~/data-chart/charts-bar-series">Bar Series</a></li>
+        <li><a href="~/data-chart/charts-category-series">Category Series</a></li>
+        <li><a href="~/data-chart/charts-scatter-series">Scatter Series</a></li>           
+        <li><a href="~/data-chart/charts-shape-series">Shape Series</a></li>   
+        <li><a href="~/data-chart/charts-stacked-series">Stacked Series</a></li> 
+        <li><a href="~/data-chart/charts-financial-series">Financial Series</a></li>
+        <li><a href="~/data-chart/charts-financial-indicators">Financial Indicators</a></li>  
+        <li><a href="~/data-chart/charts-polar-series">Polar Series</a></li>       
+        <li><a href="~/data-chart/charts-radial-series">Radial Series</a></li>          
+        <li><a href="~/data-chart/charts-range-series">Range Series</a></li>    
+      </ul>
+      And many more features listed in the menu! 
+    ]]>
+    </ShortDescription> 
+    <Description></Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <ShortDescription>
+      <![CDATA[
+      igDataChart は HTML5 チャート コントロールです。
+      <a href="~/data-chart/binding-high-volume-data">大規模データ セットを描画</a>し、
+      <a href="~/data-chart/series-tooltips">ツールチップ</a>、
+      <a href="~/data-chart/crosshair-layer">十字線</a>、
+      <a href="~/data-chart/series-fill-gradients">グラデーション</a>、
+      <a href="~/data-chart/series-highlighting-category">強調表示</a>、
+      <a href="~/data-chart/transition-animation">アニメーション</a>などの機能を提供します。 
+      igDataChart は 50 以上のチャート タイプを描画します:
+      <ul>
+        <li><a href="~/data-chart/charts-bar-series">棒シリーズ</a></li>
+        <li><a href="~/data-chart/charts-category-series">カテゴリ シリーズ</a></li>
+        <li><a href="~/data-chart/charts-scatter-series">散布型シリーズ</a></li>           
+        <li><a href="~/data-chart/charts-shape-series">シェイプ シリーズ</a></li>   
+        <li><a href="~/data-chart/charts-stacked-series">積層型シリーズ</a></li> 
+        <li><a href="~/data-chart/charts-financial-series">財務シリーズ</a></li>
+        <li><a href="~/data-chart/charts-financial-indicators">財務指標</a></li>  
+        <li><a href="~/data-chart/charts-polar-series">極座標シリーズ</a></li>       
+        <li><a href="~/data-chart/charts-radial-series">ラジアル シリーズ</a></li>          
+        <li><a href="~/data-chart/charts-range-series">範囲シリーズ</a></li>    
+      </ul>
+      各サンプルは、左メニューから開いてください。
+    ]]>
+    </ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+</Sample>

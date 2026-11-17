@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    <style>
+        #payment {
+            width: 50%;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            padding: 20px;
+        }
+
+        #salary {
+            float: left;
+        }
+
+        #salary > p {
+            margin-bottom: 20px;
+        }
+        
+        .sample-page h2 {
+            margin-top: 0;
+        }
+
+        #deduction {
+            float: right;
+        }
+
+        #deduction label {
+            display: block;
+        }
+        
+        .ui-igedit-container {
+            margin-bottom: 15px;
+        }
+
+        .clearfix:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        @media screen and (max-width:785px) {
+            #payment {
+                width: 60%;
+            }
+        }
+
+        @media screen and (max-width:685px) {
+            #payment {
+                width: 100%;
+            }
+        }
+
+        @media screen and (max-width:420px) {
+            #salary, #deduction {
+                float: none;
+            }
+        }
+    </style>
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    
+</head>
+<body>
+    <div id="payment" class="clearfix">
+        <div id="salary">
+            <h2>$$(gross_income)</h2>
+            <p id="gross">$$(gross_money)</p>
+            <h2>$$(nett_income)</h2>
+            <p id="nett">$$(nett_money)</p>
+        </div>
+        <div id="deduction">
+            <label for="federalTax">$$(federal_tax)</label>
+            <input id="federalTax" />
+            <label for="stateTax">$$(state_tax)</label>
+            <input id="stateTax" />
+            <label for="socialSecurity">$$(social_security)</label>
+            <input id="socialSecurity" />
+            <label for="medicare">$$(medicare)</label>
+            <input id="medicare" />
+        </div>
+    </div>
+    <script>
+    $(function () {
+        var listValues = [600, 900, 1500, 1680, 1980, 2100];
+
+        function nettChange() {
+
+            var gross = 6000.00, nett;
+            var federalTax = $("#federalTax").igCurrencyEditor("value");
+            var stateTax = $("#stateTax").igCurrencyEditor("value");
+            var socialSecurity = $("#socialSecurity").igCurrencyEditor("value");
+            var medicare = $("#medicare").igCurrencyEditor("value");
+
+            nett = gross - federalTax - stateTax - socialSecurity - medicare;
+
+            return parseFloat(nett.toFixed(2));
+
+        }
+
+
+        $("#federalTax").igCurrencyEditor({
+            listItems: listValues,
+            value: 600,
+            valueChanged: function (evt, ui) {
+                var newNettIncome = nettChange().toLocaleString();
+                $("#nett").text("$$(dollar)" + newNettIncome);
+            }
+        });
+        $("#stateTax").igCurrencyEditor({
+            buttonType: "spin",
+            spinDelta: 0.01,
+            value: -300.00,
+            maxDecimals:2,
+            minValue: -331.80,
+            maxValue: 331.80,
+            valueChanged: function (evt, ui) {
+                var newNettIncome = nettChange().toLocaleString();
+                $("#nett").text("$$(dollar)" + newNettIncome);
+            }
+        });
+        $("#socialSecurity").igCurrencyEditor({
+            value: -700,
+            minValue: -744,
+            maxValue: 744,
+            valueChanged: function (evt, ui) {
+                var newNettIncome = nettChange().toLocaleString();
+                $("#nett").text("$$(dollar)" + newNettIncome);
+            }
+        });
+        $("#medicare").igCurrencyEditor({
+            value: 174,
+            positivePattern: "$(n)",
+            valueChanged: function (evt, ui) {
+                var newNettIncome = nettChange().toLocaleString();
+                $("#nett").text("$$(dollar)" + newNettIncome);
+            }
+        });
+
+    });
+    </script>
+</body>
+
+</html>

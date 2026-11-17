@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>JSON Binding</Title>
+    <ShortDescription>
+      This sample demonstrates how to bind the igDataSource component to local JSON format.
+    </ShortDescription>
+    <Description>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Binding igDataSource to Client-Side Data" TopicName="igdatasource-binding-igdatasource-to-client-side-data"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>JSON のバインド</Title>
+    <ShortDescription>
+      このサンプルでは、igDataSource コンポーネントをローカル JSON 形式にバインドする方法を紹介します。
+    </ShortDescription>
+    <Description>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igDataSource のクライアント側データへのバインド" TopicName="igdatasource-binding-igdatasource-to-client-side-data"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/data-source/json-binding.html</OSSSampleUrl>
+  <Tags>Data Binding,JSON</Tags>
+  <ApiLinks>
+    <ApiLink Text="type" LinkUrl="ig.datasource#options:settings.type" />
+    <ApiLink Text="dataSource" LinkUrl="ig.datasource#options:settings.dataSource" />
+    <ApiLink Text="callback" LinkUrl="ig.datasource#options:settings.callback" />
+  </ApiLinks>
+</Sample>

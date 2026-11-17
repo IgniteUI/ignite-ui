@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Dock Manager</Title>
+    <Description>
+      <![CDATA[
+      For further information on the usage of the Dock Manager component, you can check out 
+      <a href="https://www.infragistics.com/products/ignite-ui-web-components/web-components/components/dock-manager.html">this topic</a>
+    ]]>
+    </Description>
+    <ShortDescription>
+        The Ignite UI Dock Manager component provides means to manage the layout of your application through panes, allowing your end-users to customize it further by pinning, resizing, moving and hiding panes.
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>Dock Manager</Title>
+    <Description>
+      <![CDATA[
+      Dock Manager コンポーネントの使用方法の詳細については、
+      <a href="https://www.infragistics.com/products/ignite-ui-web-components/web-components/components/dock-manager.html">このトピック</a>を参照してください。
+    ]]>
+    </Description>
+    <ShortDescription>
+        Ignite UI Dock Manager コンポーネントは、ペインでアプリケーションのレイアウトを管理する方法を提供します。エンド ユーザーはペインをピン固定、サイズ変更、移動、非表示にすることでカスタマイズできます。
+    </ShortDescription>
+  </LocalizedContent>
+
+  <JsFiddle Exclude="true"></JsFiddle>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Dock Manager</Tags>
+</Sample>

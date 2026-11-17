@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>TypeScript</Title>
+    <Description>
+      This sample shows how to use TypeScript for creating different editors like Text Editor, Date Editor, Date Picker with Localization, Mask Editor, Currency Editor and Percent Editor.
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>TypeScript との連携</Title>
+    <Description>
+      このサンプルでは、テキスト エディター、日付エディター、ローカライズ可能な日付ピッカー、マスク エディター、通貨エディター、およびパーセンテージ エディターを TypeScript で作成する方法を紹介します。
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  
+    <!-- Excluding from jsFiddle because it cannot parse the TypeScript input. -->
+  <JsFiddle Exclude="true"></JsFiddle>
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>TypeScript</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igTextEditor" LinkUrl="ui.igtexteditor" />
+    <ApiLink Text="ui.igNumericEditor" LinkUrl="ui.ignumericeditor" />
+    <ApiLink Text="ui.igPercentEditor" LinkUrl="ui.igpercenteditor" />
+    <ApiLink Text="ui.igCurrencyEditor" LinkUrl="ui.igcurrencyeditor" />
+    <ApiLink Text="ui.igMaskEditor" LinkUrl="ui.igmaskeditor" />
+    <ApiLink Text="ui.igDateEditor" LinkUrl="ui.igdateeditor" />
+    <ApiLink Text="ui.igDatePicker" LinkUrl="ui.igdatepicker" />
+    <ApiLink Text="ui.igCheckboxEditor" LinkUrl="ui.igcheckboxeditor" />
+  </ApiLinks>
+</Sample>

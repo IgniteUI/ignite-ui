@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Multiple Uploads</Title>
+    <Description>
+			The maxSimultaneousFilesUploads and maxUploadedFiles properties can be used to restrict the number of uploaded files when uploading more than one file. On HTML 5-enabled browsers (those which support multiple attributes on the input element), you can select multiple files at once from the Open File dialog or drag and drop the files from Windows Explorer directly on the igUpload component.
+
+			Note: For demonstration purposes, uploaded files must be smaller than 1 MB. Any files you upload on this page are not retained on our servers.
+		</Description>
+		<ShortDescription>This sample shows you how to set our jQuery upload control to operate with multiple files.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring igUpload" TopicName="igupload-configuring-igupload"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>複数アップロード</Title>
+    <Description>
+      maxSimultaneousFilesUploads および maxUploadedFiles プロパティを使用すると、複数ファイルをアップロードするときにアップロードされるファイルの最大数を制限できます。HTML 5 対応ブラウザー (input 要素に複数の属性をサポートするブラウザー) では、「ファイルを開く」ダイアログから複数のファイルを選択するか、Windows エクスプローラーからファイルを直接 igUpload コンポーネントにドラッグ アンド ドロップできます。
+
+      注: アップロードするファイルは 1 MB 未満にする必要があります。このページにアップロードしたファイルは弊社のサーバーには保持されません。
+    </Description>
+		<ShortDescription>このサンプルでは、複数のファイルを処理するために jQuery アップロード コントロールが設定されています。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igUpload の構成" TopicName="igupload-configuring-igupload"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>Hosted</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/file-upload/multiple-upload.html</OSSSampleUrl>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Application Scenarios</Tags>
+  <ApiLinks>
+    <ApiLink Text="" LinkUrl="ui.igupload#options:multipleFiles" />
+    <ApiLink Text="" LinkUrl="ui.igupload#options:maxUploadedFiles" />
+    <ApiLink Text="" LinkUrl="ui.igupload#options:maxSimultaneousFilesUploads" />
+  </ApiLinks>
+</Sample>

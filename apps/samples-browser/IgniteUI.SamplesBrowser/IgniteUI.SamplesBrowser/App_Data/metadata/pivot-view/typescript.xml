@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>TypeScript</Title>
+    <Description>
+      This sample demonstrates how to use TypeScript to create igPivotView and how to assign the data using the class-based approach.
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>TypeScript との連携</Title>
+    <Description>
+      このサンプルでは、igPivotView を作成するために TypeScript を使用する方法を紹介します。クラス ベースの方法を使用してデータを割り当てる方法も紹介します。
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+
+  <!-- Excluding from jsFiddle because it cannot parse the TypeScript input. -->
+  <JsFiddle Exclude="true"></JsFiddle>
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>TypeScript</Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

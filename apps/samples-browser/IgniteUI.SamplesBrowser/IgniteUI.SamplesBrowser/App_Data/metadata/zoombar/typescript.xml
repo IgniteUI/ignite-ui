@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>TypeScript</Title>
+    <Description>
+			Some of the additional controls enable resizing the zoom window to a specific period of time and show tooltips with date information for the left and right borders. A template is used for the tooltip to define how the data will be displayed.
+		</Description>
+		<ShortDescription>This sample demonstrates how to implement zoombar functionality and data chart with financial series alongside in TypeScript.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>TypeScript</Title>
+    <Description>
+      追加のコントロールは、ズーム ウィンドウを時間の指定した範囲にサイズ変更し、日付情報を含むツールチップを表示します。データが表示される方法を定義するには、ツールチップにテンプレートを使用します。
+    </Description>
+		<ShortDescription>このサンプルでは、TypeScript でズームバー機能を持つ財務シリーズを表示するデータ チャートを実装する方法を紹介します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  
+  <!-- Excluding from jsFiddle because it cannot parse the TypeScript input. -->
+  <JsFiddle Exclude="true"></JsFiddle>
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>TypeScript</Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

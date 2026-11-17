@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">combo/filtering</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Description>
+      <![CDATA[
+    The control binds to a variety of data sources including 
+    JSON, HTML select, XML and .NET collections. The igCombo includes many features including:
+    <ul>
+      <li><a href="~/combo/cascading-combos">Cascading Multiple Combo Boxes</a></li>
+      <li><a href="~/combo/selection-and-checkboxes">Checkboxes</a></li>
+      <li><a href="~/combo/templates">Templates</a></li>
+      <li><a href="~/combo/load-on-demand">Load on Demand</a></li>
+      <li><a href="~/combo/filtering">Filtering and Auto-Complete</a></li>
+    </ul>
+    ]]>
+    </Description>
+    <ShortDescription>
+      The igCombo is a full-featured combo box control.
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Description>
+      <![CDATA[
+    JSON、HTML select、XML、および .NET コレクションなどのさまざまなデータ ソースにバインドできます。igCombo の機能:
+    <ul>
+      <li><a href="~/combo/cascading-combos">カスケード複数のコンボ ボックス</a></li>
+      <li><a href="~/combo/selection-and-checkboxes">チェックボックス</a></li>
+      <li><a href="~/combo/templates">テンプレート</a></li>
+      <li><a href="~/combo/load-on-demand">ロードオンデマンド</a></li>
+      <li><a href="~/combo/filtering">フィルタリングとオート コンプリート</a></li>
+    </ul>
+    ]]>
+    </Description>
+    <ShortDescription>
+      igCombo はコンボ ボックス コントロールです。
+    </ShortDescription>
+  </LocalizedContent>
+</Sample>

@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>OData Binding</Title>
+    <ShortDescription>
+      This sample demonstrates how to bind igDataSource component to open data protocol (OData service).
+    </ShortDescription>
+    <Description>
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>OData バインディング</Title>
+    <ShortDescription>
+      このサンプルでは、igDataSource コンポーネントを Open Data Protocol (OData サービス) にバインドする方法を紹介します。
+    </ShortDescription>
+    <Description>
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>Remote</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/data-source/odata.html</OSSSampleUrl>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Data Binding,OData</Tags>
+  <ApiLinks>
+    <ApiLink Text="type" LinkUrl="ig.datasource#options:settings.type" />
+    <ApiLink Text="dataSource" LinkUrl="ig.datasource#options:settings.dataSource" />
+    <ApiLink Text="callback" LinkUrl="ig.datasource#options:settings.callback" />
+    <ApiLink Text="responseDataKey" LinkUrl="ig.datasource#options:settings.responseDataKey" />
+    <ApiLink Text="responseDataType" LinkUrl="ig.datasource#options:settings.responseDataType" />
+    <ApiLink Text="responseContentType" LinkUrl="ig.datasource#options:settings.responseContentType" />
+  </ApiLinks>
+</Sample>

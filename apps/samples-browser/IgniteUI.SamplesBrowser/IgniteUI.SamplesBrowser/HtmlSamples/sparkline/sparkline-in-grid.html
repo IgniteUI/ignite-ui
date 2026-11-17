@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+
+    <!-- Target element for the igGrid -->   
+    <table id="grid"></table>
+
+    <!-- File supplying the northwindInvoices object for the igSparkline data source -->
+    <script src="../../data-files/nw-customers-with-orders.js"></script>
+
+    <script>
+
+        $(function () {
+
+            $("#grid").igGrid({
+                dataSource: nwCustomersWithOrders,
+                autoGenerateColumns: false,
+                height: "400px",
+                rowsRendered: function (evt, ui) {
+						 //get data collection
+						 var dataSource = ui.owner.dataSource;
+						 $(".order-sparkline").each(function(i) {                    
+							  $(this).igSparkline({
+									dataSource: dataSource.findRecordByKey(
+										 $(this).data("id")).Orders,
+									height: "24px",
+									width: "100%",
+									valueMemberPath: 'TotalPrice'
+							  })
+							  .css("background-color", "transparent");
+						 });
+                },
+                primaryKey: "ID",
+                columns: [
+                    { key: "ID", hidden: true },
+                    { key: "CompanyName", headerText: "$$(Company_Name)" },
+                    { key: "ContactName", headerText: "$$(Contact_Name)" },
+                    { key: "ContactTitle", headerText: "$$(Contact_Title)" },
+                    { key: "Orders", headerText: "$$(Order_History)", template: "<div data-id='${ID}' class='order-sparkline'></div>" }
+                ]
+            });
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+﻿@using Infragistics.Web.Mvc
+@using IgniteUI.SamplesBrowser.Models
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="@Url.Content("~/igniteui/css/themes/infragistics/infragistics.theme.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
+
+    <script src="@Url.Content("~/js/modernizr.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery-ui.min.js")"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="@Url.Content("~/igniteui/js/infragistics.core.js")"></script>
+    <script src="@Url.Content("~/igniteui/js/infragistics.lob.js")"></script>
+    <style>
+        #dataSelector, #pivotGrid {
+            float: left;
+        }
+    </style>
+</head>
+<body>
+	<div class="sampleContent">
+		<div id="dataSelector"></div>
+		<div id="pivotGrid"></div>
+	</div>
+	<script type="text/javascript">
+		$.support.cors = true;
+		$(function () {
+			var adomdDataSource = new $.ig.OlapXmlaDataSource({
+				isRemote: true,
+				serverUrl: '@Url.Action("adomd-provider-endpoint")',
+				catalog: 'Adventure Works DW Standard Edition',
+				cube: 'Adventure Works',
+				rows: '[Date].[Calendar]',
+				columns: '[Product].[Product Categories]',
+				measures: '[Measures].[Internet Order Count]'
+			});
+
+			adomdDataSource.initialize()
+				.done(function(rootMetadataItem) {
+					$('#dataSelector').igPivotDataSelector({
+						dataSource: adomdDataSource,
+						height: "600px",
+						width: "240px"
+					});
+
+					$("#pivotGrid").igPivotGrid({
+						dataSource: adomdDataSource,
+						height: "600px",
+						width: "570px"
+					});
+				})
+				.fail(function (error) {
+					$("#pivotGrid").html("<h4>$$(ADOMDErrorMessage)</h4>");
+				});
+		});
+	</script>
+</body>
+</html>

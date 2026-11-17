@@ -1,0 +1,31 @@
+﻿import { Component, NgModule } from '@angular/core';
+import { IgComboComponent } from 'igniteui-angular-wrappers';
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic }	from '@angular/platform-browser-dynamic';
+
+declare var jQuery: any;
+
+@Component({
+	selector: 'my-app',
+	templateUrl: `<ig-combo widgetId="comboIG" [options]="combo.options"></ig-combo>`
+})
+
+export class AppComponent {
+	public combo: any;
+
+	constructor() {
+		this.combo = {
+			options: {highlightMatchesMode: "contains", responseDataKey: "d.results", valueKey: "Name", width: "325px", closeDropDownOnBlur: false, visibleItemsCount: 3, dataSource: "https://www.igniteui.com/api/employees?callback=?", headerTemplate: "<div id='comboHeaderTemplate' class='comboTemplates'>Employees</div>", footerTemplate: "<div id='comboFooterTemplate' class='comboTemplates'>More information at <a href='https://www.infragistics.com' target='_blank'>https://www.infragistics.com</div>",
+                itemTemplate: "<div class='comboItemContainer'><div class='empImage'><a href='https://www.infragistics.com' target='_blank'><img src='${ImageUrl}' width='64px' /></a></div><div class='empInfo'><span class='empName'>${Name}</span><p>${BirthDate}</p><div>${Address}</div></div></div>"}
+		};
+	}
+}
+
+@NgModule({
+	imports:	  [ BrowserModule ],
+	declarations: [ AppComponent, IgComboComponent ],
+	bootstrap:	[ AppComponent ]
+})
+export class AppModule {}
+
+platformBrowserDynamic().bootstrapModule(AppModule);

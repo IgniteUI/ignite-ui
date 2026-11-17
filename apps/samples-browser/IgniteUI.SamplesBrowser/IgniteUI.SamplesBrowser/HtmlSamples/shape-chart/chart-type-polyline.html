@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Polyline Series</title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+</head>
+<body>
+
+    <div id="polylineChart"></div>
+
+    <script type="text/javascript">
+        (function () {
+            $("#polylineChart").igShapeChart({
+                width: "98%",
+                height: "550px",
+                chartType: "auto",
+                markerTypes: ["circle"],
+                dataSource: createPolylineData(),
+                isHorizontalZoomEnabled: true,
+                isVerticalZoomEnabled: true,
+                xAxisInterval: 40,
+                yAxisInterval: 50,
+                xAxisMinimumValue: -120,
+                yAxisMinimumValue: 20,
+                xAxisMaximumValue: 120,
+                yAxisMaximumValue: -300,
+            });
+
+            function createPolylineData() {
+                var polyline = [
+                // vertical and horizontal lines
+                { "Points": [Line(0, 0, 0, -250)], },
+                { "Points": [Line(-40, -200, 0, -200), Line(0, -200, 40, -200)], },
+                { "Points": [Line(-100, -50, 0, -50), Line(0, -50, 100, -50)], },
+                // right side
+                { "Points": [Line(0, 0, 50, -25), Line(50, -25, 60, -50), Line(60, -50, 40, -200), Line(40, -200, 0, -250), ] },
+                { "Points": [Line(0, 0, 50, -25), Line(50, -25, 40, -50), Line(40, -50, 40, -200), Line(40, -200, 0, -250), ] },
+                { "Points": [Line(0, 0, 40, -50), Line(40, -50, 20, -200), Line(20, -200, 0, -250), ] },
+                { "Points": [Line(0, 0, 10, -50), Line(10, -50, 20, -200), Line(20, -200, 0, -250), ] },
+                { "Points": [Line(0, 0, 60, 0), Line(60, 0, 100, -50), Line(100, -50, 40, -200), Line(40, -200, 0, -250)] },
+                { "Points": [Line(0, 0, 50, -25), Line(50, -25, 80, -50), Line(80, -50, 40, -200), Line(40, -200, 0, -250), ] },
+                // left side
+                { "Points": [Line(0, 0, -50, -25), Line(-50, -25, -60, -50), Line(-60, -50, -40, -200), Line(-40, -200, 0, -250), ] },
+                { "Points": [Line(0, 0, -50, -25), Line(-50, -25, -40, -50), Line(-40, -50, -40, -200), Line(-40, -200, 0, -250), ] },
+                { "Points": [Line(0, 0, -40, -50), Line(-40, -50, -20, -200), Line(-20, -200, 0, -250), ] },
+                { "Points": [Line(0, 0, -10, -50), Line(-10, -50, -20, -200), Line(-20, -200, 0, -250), ] },
+                { "Points": [Line(0, 0, -60, 0), Line(-60, 0, -100, -50), Line(-100, -50, -40, -200), Line(-40, -200, 0, -250)] },
+                { "Points": [Line(0, 0, -50, -25), Line(-50, -25, -80, -50), Line(-80, -50, -40, -200), Line(-40, -200, 0, -250), ] },
+                ];
+
+                // optional markers showing intersection of polylines
+                var markers = [];
+                for (i = 0; i < polyline.length; i++) {
+                    var points = polyline[i].Points;
+                    for (p = 0; p < points.length; p++) {
+                        var shape = points[p];
+                        for (s = 0; s < shape.length; s++) {
+                            markers.push({ "x": shape[s].x, "y": shape[s].y, });
+                        }
+                    }
+                }
+
+                function Line(x1, y1, x2, y2) {
+                    return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
+                }
+
+                return [polyline, markers];
+            }
+        })();
+    </script>
+
+</body>
+</html>

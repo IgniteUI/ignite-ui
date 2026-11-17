@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Charts - Composite Series</Title>
+    <ShortDescription>This sample demonstrates how to configure a composite chart with two Y-axes with different range and two different data series types: column and line series.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
+      <HelpTopic Title="Configurable Visual Elements (igDataChart)" TopicName="igdatachart-visual-elements" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>複合チャート</Title>
+    <ShortDescription>このサンプルでは、別の範囲を持つ 2 つの Y 軸と柱状シリーズと折れ線シリーズの 2 つのデータ シリーズ タイプを含む複合チャートを構成する方法を紹介します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
+      <HelpTopic Title="構成可能な視覚要素 (igDataChart)" TopicName="igdatachart-visual-elements" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="series" LinkUrl="ui.igDataChart#options:series" />
+    <ApiLink Text="axes" LinkUrl="ui.igDataChart#options:axes" />
+  </ApiLinks>
+</Sample>

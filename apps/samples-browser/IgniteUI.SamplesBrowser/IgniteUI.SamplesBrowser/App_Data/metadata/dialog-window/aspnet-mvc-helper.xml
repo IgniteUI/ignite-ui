@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC</Title>
+    <Description></Description>
+    <ShortDescription>
+      This example demonstrates how to use the ASP.NET MVC helper for the dialog window.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="API Reference" TopicName="igdialog-api-reference" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC</Title>
+    <Description></Description>
+    <ShortDescription>
+      このサンプルでは、ダイアログ ウィンドウの ASP.NET MVC ヘルパーを使用する方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="API リファレンス" TopicName="igdialog-api-reference" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>ASP.NET MVC</Tags>
+</Sample>

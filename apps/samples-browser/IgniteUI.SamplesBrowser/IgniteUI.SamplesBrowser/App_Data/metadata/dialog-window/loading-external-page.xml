@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>External Page Loading</Title>
+    <Description></Description>
+    <ShortDescription>
+      This sample demonstrates how to load external content from a URL.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="External Page" TopicName="igdialog-external-page" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>外部ページの読み込み</Title>
+    <Description></Description>
+    <ShortDescription>
+      このサンプルでは、URL から外部のコンテンツを読み込む方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="外部ページ" TopicName="igdialog-external-page" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/dialog-window/loading-external-page.html</OSSSampleUrl>
+  <TOC>
+    <Sample>loading-external-page</Sample>
+  </TOC>
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Layouts</Tags>
+</Sample>

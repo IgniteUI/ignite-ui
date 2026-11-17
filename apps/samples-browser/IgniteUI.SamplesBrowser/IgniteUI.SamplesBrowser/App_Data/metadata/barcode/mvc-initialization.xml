@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>MVC Initialization</Title>
+    <Description>This sample demonstrates how to use the ASP.NET MVC helper for the igQRCodeBarcode.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Adding igQRCodeBarcode to an ASP.NET MVC Application" TopicName="igqrcodebarcode-adding-using-the-mvc-helper"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>MVC の初期化</Title>
+    <Description>このサンプルでは、igQRCodeBarcode の ASP.NET MVC ヘルパーを使用する方法を紹介します。</Description>
+    <HelpTopics>
+      <HelpTopic Title="ASP.NET MVC アプリケーションへの igQRCodeBarcode の追加" TopicName="igqrcodebarcode-adding-using-the-mvc-helper"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <Tags>ASP.NET MVC</Tags>
+</Sample>

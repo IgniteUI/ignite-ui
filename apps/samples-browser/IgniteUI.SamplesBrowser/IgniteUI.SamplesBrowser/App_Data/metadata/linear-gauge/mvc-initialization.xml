@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC</Title>
+    <Description>This sample demonstrates how to use the ASP.NET MVC helper for the linear gauge.</Description>
+<ShortDescription>This sample demonstrates how to use the ASP.NET MVC helper for the linear gauge.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Adding igLinearGauge to an ASP.NET MVC application" TopicName="iglineargauge-adding-using-the-mvc-helper"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC</Title>
+    <Description>このサンプルでは、リニア ゲージの ASP.NET MVC ヘルパーを使用する方法を紹介します。</Description>
+<ShortDescription>このサンプルでは、リニア ゲージの ASP.NET MVC ヘルパーを使用する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igLinearGauge の ASP.NET MVC アプリケーションへの追加" TopicName="iglineargauge-adding-using-the-mvc-helper"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <Tags>ASP.NET MVC</Tags>
+</Sample>

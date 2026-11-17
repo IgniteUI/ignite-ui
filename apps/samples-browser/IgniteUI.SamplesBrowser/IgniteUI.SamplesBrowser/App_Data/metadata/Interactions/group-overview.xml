@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+		<Title>Interactions- jQuery / HTML5 interaction widgets – Ignite UI for jQuery</Title>
+    <Description>
+      <![CDATA[
+      <link href="css/sp-redesign.css" rel="stylesheet">
+      <div class="FeaturesGroup">
+        <div class="hero-section" style="background: url(images/marketing/Features-pages/FeaturePage_Header_Background.jpg) no-repeat scroll top !important; height:500px;">
+            <div class="hero-image foreground-image" style="background: url(images/marketing/Features-pages/interactions/FeaturePage_Header_Foreground_Interactions.png) no-repeat scroll 25px bottom; height:500px;">
+                <div class="hero-section-inner-wrap container">
+                    <div class="hero-section-inner">
+                        <h1 class="heroImageTitle">
+                          <span class="bold">IgniteUI</span> jQuery and ASP.NET MVC Controls
+                        </h1>
+                        <a class="be-button orange-bg white-text be-button-mobile" href="https://www.igniteui.com/download">Download</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="be-section gray-background">
+            <div class="container">
+                <h2 class="text-transform-uppercase orange-text group-title bold">Interactions</h2>
+                <div class="largeTitle">Overview</div>
+                <div class="largeDesc">
+                  <p class="padding-top-bottom-20">Good user interactions in modern enterprise applications are crucial for their success. With a suite of user interaction components we cover all 
+                  common scenarios that exist on the web, enabling to reach effectively to your users. </p>
+                  <a href="~/tree/overview" class="orange-text align-center">Check out the samples</a>   
+               </div>
+            </div>
+            <div class="container">
+                <div class="one-half clearfix column-block">
+                    <div class="mdTitle bold">Hierarchical Navigation</div>
+                    <div class="medDesc">
+                      <p class="padding-top-bottom-20">Our Tree Control provides intuitive interface to display hierarchical information with rich support for data binding, keyboard navigation, drag-and-drop and checkboxes. Thanks to our load on demand feature we support large tree-like data structures with neat performance.</p>
+                      <a href="~/tree/overview" class="orange-text align-center">Check out the samples</a>
+                    </div>
+                    <img src="images/marketing/Features-pages/interactions/Interactions_HierarchicalNav.jpg" />
+                 </div>
+                <div class="one-half clearfix column-block">
+                    <div class="mdTitle bold">Dialog Window</div>
+                    <div class="medDesc">
+                        <p class="padding-top-bottom-20">Retrieve user input or show a modal content using Ignite UI for jQuery Dialog Window control. Supports standard window interaction like move, close, minimize, maximize, pin.</p>
+                        <a href="~/dialog-window/overview" class="orange-text align-center">Check out the samples</a>
+                    </div>
+                    <img src="images/marketing/Features-pages/interactions/Interactions_DialogWindow.jpg" />
+                </div>
+            </div>
+        </div>
+        <div class="be-section" style="background: #ededed url(images/marketing/Features-pages/interactions/Interactions_MultipleFileUpload_Background.jpg) no-repeat scroll center !important;">
+            <div class="container">
+                <div class="mdTitle">Simultaneous, <span class="orange-text bold">Multi File Upload</span></div>
+                <div class="medDesc">
+                  <p  class="padding-top-bottom-20">Upload pictures, reports or any file and give instant <br/>feedback to the user using progress information.</p>
+                  <a href="~/file-upload/overview" class="orange-text align-center">Check out the samples</a>
+                </div>
+                <img src="images/marketing/Features-pages/interactions/Interactions_MultipleFileUpload_Foreground.png"/>
+            </div>
+        </div>
+        <div class="be-section white-background">
+          <div class="container">
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">Display Contextual Information</div>
+              <div class="medDesc">
+                <p class="padding-top-bottom-20">Provide additional context-specific information upon click or tap on any element.</p>
+                 <a href="~/popover/overview" class="orange-text align-center">Check out the samples</a>
+              </div>
+              <img src="images/marketing/Features-pages/interactions/Interactions_ContextualInfo.jpg" />
+            </div>
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">5 Stars</div>
+              <div class="medDesc">
+                <p class="padding-top-bottom-20">Out-of-the box HTML 5 rating control to grade hotels, movies, energy efficiency, musical performance and other.</p>
+                <a href="~/rating/overview" class="orange-text align-center">Check out the samples</a>
+              </div>
+              <img src="images/marketing/Features-pages/interactions/Interactions_5Stars.jpg" />
+            </div>
+          </div>
+        </div>
+        <div class="be-section gray-background"   style="background: #ededed url(images/marketing/Features-pages/interactions/Interactions_Media_Background.jpg) no-repeat scroll center !important;">
+            <div class="container">
+                <div class="mdTitle">Full-featured <span class="orange-text bold">Media Experience</span></div>
+                <div class="medDesc">
+                  <p class="padding-top-bottom-20">Video and banner ads, full playback API, related videos and bookmarks support – build immersive multimedia experience with Ignite UI for jQuery player. Display HTML 5 video without the need for browser plugins.</p>
+                  <a href="~/video-player/overview" class="orange-text align-center">Check out the samples</a> 
+                </div>
+                <img src="images/marketing/Features-pages/interactions/Interactions_Media_Foreground.png" />
+            </div>
+        </div>
+    </div>
+    ]]>
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+		<Title>インタラクション - jQuery / HTML5 インタラクション コントロール – Ignite UI for jQuery</Title>
+    <Description>
+      <![CDATA[
+<link href="css/sp-redesign.css" rel="stylesheet">
+      <div class="FeaturesGroup">
+        <div class="hero-section" style="background: url(images/marketing/Features-pages/FeaturePage_Header_Background.jpg) no-repeat scroll top !important; height:500px;">
+            <div class="hero-image foreground-image" style="background: url(images/marketing/Features-pages/interactions/FeaturePage_Header_Foreground_Interactions.png) no-repeat scroll 25px bottom; height:500px;">
+                <div class="hero-section-inner-wrap container">
+                    <div class="hero-section-inner">
+                        <h1 class="heroImageTitle">
+                          <span class="bold">Ignite UI for jQuery</span> jQuery および ASP.NET MVC コントロール
+                        </h1>
+                        <a class="be-button orange-bg white-text be-button-mobile" href="https://jp.igniteui.com/download">ダウンロード</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="be-section gray-background">
+            <div class="container">
+                <h2 class="text-transform-uppercase orange-text group-title bold">インタラクション</h2>
+                <div class="largeTitle">概要</div>
+                <div class="largeDesc">
+                  <p class="padding-top-bottom-20">最新の業務向けアプリケーションには、高度なユーザー インタラクションの提供が重要なキーとなります。ユーザー インタラクション コンポーネント スイートは、Web におけるあらゆる一般的なシナリオをサポートします。</p></div>
+            </div>
+            <div class="container">
+                <div class="one-half clearfix column-block">
+                    <div class="mdTitle bold">階層ナビゲーション</div>
+                    <div class="medDesc">
+                      <p class="padding-top-bottom-20">ツリー コントロールはデータ バインディング、キーボード ナビゲーション、ドラッグ アンド ドロップおよびチェックボックスをサポートする階層データを表示するには使いやすいインターフェイスを提供します。ロードオンデマンド機能では、ツリー スタイルのデータ構造もサポートされます。</p>
+                      <a href="~/tree/overview" class="orange-text align-center">サンプルを見る</a>
+                    </div>
+                    <img src="images/marketing/Features-pages/interactions/Interactions_HierarchicalNav.jpg" />
+                 </div>
+                <div class="one-half clearfix column-block">
+                    <div class="mdTitle bold">ダイアログ ウィンドウ</div>
+                    <div class="medDesc">
+                        <p class="padding-top-bottom-20">ダイアログ ウィンドウ コントロールは、ユーザー入力を取得しまたはモーダル コンテンツを表示できます。移動、閉じる、最小化、最大化、ピンなどの標準ウィンドウ インタラクションがサポートされます。</p>
+                        <a href="~/dialog-window/overview" class="orange-text align-center">サンプルを見る</a>
+                    </div>
+                    <img src="images/marketing/Features-pages/interactions/Interactions_DialogWindow.jpg" />
+                </div>
+            </div>
+        </div>
+        <div class="be-section" style="background: #ededed url(images/marketing/Features-pages/interactions/Interactions_MultipleFileUpload_Background.jpg) no-repeat scroll center !important;">
+            <div class="container">
+                <div class="mdTitle">同時<span class="orange-text bold">複数のファイルのアップロード</span></div>
+                <div class="medDesc">
+                  <p  class="padding-top-bottom-20">画像、レポート、さまざまなファイルをアップロードし、状況情報でユーザーにただちに<br/>通知します。</p>
+                  <a href="~/file-upload/overview" class="orange-text align-center">サンプルを見る</a>
+                </div>
+                <img src="images/marketing/Features-pages/interactions/Interactions_MultipleFileUpload_Foreground.png"/>
+            </div>
+        </div>
+        <div class="be-section white-background">
+          <div class="container">
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">コンテキスト情報の表示</div>
+              <div class="medDesc">
+                <p class="padding-top-bottom-20">エレメントをクリックまたはタップし、詳細のコンテキスト情報を提供します。</p>
+                 <a href="~/popover/overview" class="orange-text align-center">サンプルを見る</a>
+              </div>
+              <img src="images/marketing/Features-pages/interactions/Interactions_ContextualInfo.jpg" />
+            </div>
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">星で評価を表示</div>
+              <div class="medDesc">
+                <p class="padding-top-bottom-20">定義済みの HTML 5 を使用して、ホテル、映画、エネルギー効率、音楽などを評価できます。</p>
+                <a href="~/rating/overview" class="orange-text align-center">サンプルを見る</a>
+              </div>
+              <img src="images/marketing/Features-pages/interactions/Interactions_5Stars.jpg" />
+            </div>
+          </div>
+        </div>
+        <div class="be-section gray-background"   style="background: #ededed url(images/marketing/Features-pages/interactions/Interactions_Media_Background.jpg) no-repeat scroll center !important;">
+            <div class="container">
+                <div class="mdTitle">フル機能の<span class="orange-text bold">メディア エクスペリエンス</span></div>
+                <div class="medDesc">
+                  <p class="padding-top-bottom-20">Ignite UI for jQuery プレーヤーで、ビデオおよびバナー広告、完全再生可能 APIおよびブックマーク サポートなどの豊富なマルチメディア エクスペリエンスを作成できます。ブラウザーのプラグインを使用せず、HTML 5 ビデオを表示できます。</p>
+                  <a href="~/video-player/overview" class="orange-text align-center">サンプルを見る</a> 
+                </div>
+                <img src="images/marketing/Features-pages/interactions/Interactions_Media_Foreground.png" />
+            </div>
+        </div>
+    </div>
+    ]]>
+    </Description>
+  </LocalizedContent>
+</Sample>

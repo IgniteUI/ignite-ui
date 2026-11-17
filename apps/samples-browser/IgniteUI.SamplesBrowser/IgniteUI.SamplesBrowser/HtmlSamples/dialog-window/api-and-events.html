@@ -1,0 +1,307 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <!-- Used to style the API Viewer and Explorer UI -->
+    <link href="../../css/apiviewer.css" rel="stylesheet" type="text/css" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+    <!-- Used to add markup and provide logging 
+        functionality for the API Explorer and API Viewer UI -->
+    <script src="../../js/apiviewer.js"></script>
+    <style>
+        .ui-igdialog #dialog img {
+            width: 100%;
+        }
+        #dialog img {
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+    <!--igDialog target element-->
+	<div id="dialog" class="sb-min-tablet-portrait">
+        <p>
+            <img src="../../images/samples/dialog-window/content.jpg" />
+        </p>
+        <button id="closeDialog"></button>
+	</div>
+
+    <div class="api-explorer">
+        <fieldset>
+            <legend>$$(api)</legend>
+                <label>$$(changingStateProgrammatically)</label>
+                <button id="createDialog">
+		        </button>
+		        <button id="destroyDialog">
+		        </button>
+		        <button id="openDialog">	
+		        </button>
+                <br />
+                <button id="minimizeDialog">
+                </button>
+		        <button id="maximizeDialog">
+                </button>
+		        <button id="pinDialog">
+                </button>
+		        <button id="unpinDialog">
+                </button>
+                <br />
+                <label>$$(positioning)</label>
+		        <select id="position" disabled="disabled">
+			        <option selected="selected"></option>
+			        <option>my:'left+50 top+50',at:'left top'</option>
+			        <option>my:'left top',at:'left+200 top+100'</option>
+			        <option>my:'left top',at:'left+10 top+250'</option>
+			        <option>my:'left top',at:'left+200 top+10'</option>
+			        <option>my:'center',at:'center'</option>
+			        <option>my:'center-100 center-100',at:'center'</option>
+		        </select>
+        </fieldset>
+    </div>
+
+    <div class="api-viewer"></div>
+    <script>
+
+        $(function () {
+            // Used to show output in the API Viewer at runtime, 
+            // defined in external script 'apiviewer.js'    
+            var apiViewer = new $.ig.apiViewer();
+
+            // Initialize buttons for create, destroy, open and close the igDialog
+            $("#createDialog").igButton({ labelText: "$$(create)" });
+            $("#destroyDialog").igButton({ labelText: "$$(destroy)", disabled: true });
+            $("#openDialog").igButton({ labelText: "$$(open)", disabled: true });
+            $("#closeDialog").igButton({ labelText: "$$(close)", disabled: true });
+            $("#maximizeDialog").igButton({ labelText: "$$(maximize)", disabled: true });
+            $("#minimizeDialog").igButton({ labelText: "$$(minimize)", disabled: true });
+            $("#pinDialog").igButton({ labelText: "$$(pin)", disabled: true });
+            $("#unpinDialog").igButton({ labelText: "$$(unpin)", disabled: true });
+            /*----------------- Method & Option Examples -------------------------*/
+
+            // process events of buttons
+            $('#createDialog').on({
+                click: function () {
+                    // Initialize the igDialog
+                    $("#dialog").igDialog({
+                        stateChanging: function (evt, ui) {
+                            // Check the igDialog state  
+                            if (ui.action === "close") {
+                                $("#openDialog").igButton({ disabled: false });
+                                $("#closeDialog").igButton({ disabled: true });
+                            }
+
+                            // Check the igDialog state
+                            if (ui.action === "pin") {
+                                $("#pinDialog").igButton({ disabled: true });
+                                $("#unpinDialog").igButton({ disabled: false });
+                            }
+
+                            // Check the igDialog state
+                            if (ui.action === "unpin") {
+                                $("#pinDialog").igButton({ disabled: false });
+                                $("#unpinDialog").igButton({ disabled: true });
+                            }
+
+                            // Check the igDialog state
+                            if (ui.action === "minimize") {
+                                $("#minimizeDialog").igButton({ disabled: true });
+                                $("#openDialog").igButton({ disabled: true });
+                                $("#closeDialog").igButton({ disabled: false });
+                            }
+
+                            // Check the igDialog state
+                            if (ui.action === "maximize") {
+                                $("#maximizeDialog").igButton({ disabled: true });
+                                $("#openDialog").igButton({ disabled: true });
+                                $("#closeDialog").igButton({ disabled: false });
+                                $("#pinDialog").igButton({ disabled: false });
+					            $("#unpinDialog").igButton({ disabled: true });
+                            }
+
+                            // Check the igDialog state
+                            if (ui.action === "restore") {
+                                $("#minimizeDialog").igButton({ disabled: false });
+                                $("#maximizeDialog").igButton({ disabled: false });
+                            }
+                        },
+                        closeButtonTitle: "$$(closeButtonTitle)",
+                        minimizeButtonTitle: "$$(minimizeButtonTitle)",
+                        maximizeButtonTitle: "$$(maximizeButtonTitle)",
+                        pinButtonTitle: "$$(pinButtonTitle)",
+                        unpinButtonTitle: "$$(unpinButtonTitle)",
+                        restoreButtonTitle: "$$(restoreButtonTitle)",
+                        showMinimizeButton: true,
+                        showMaximizeButton: true,
+                        showPinButton: true,
+                        height: 400,
+                        minHeight: 240,
+                        maxHeight: 600,
+                        width: 280,
+                        minWidth: 200,
+                        maxWidth: 600,
+                        headerText: "$$(headerText)",
+                        showFooter: true,
+                        footerText: "$$(footerText)",
+                        openAnimation: "fade",
+                        closeAnimation: "fade"
+                    });
+
+                    // Disable the create button
+                    $("#createDialog").igButton({ disabled: true });
+
+                    // Enable buttons
+                    $("#destroyDialog").igButton({ disabled: false });
+                    $("#closeDialog").igButton({ disabled: false });
+                    $("#maximizeDialog").igButton({ disabled: false });
+                    $("#minimizeDialog").igButton({ disabled: false });
+                    $("#pinDialog").igButton({ disabled: false });
+                    $("#unpinDialog").igButton({ disabled: true });
+                    $("#position").attr("disabled", false);
+                }
+            });
+
+            $('#destroyDialog').on({
+                click: function () {
+                    // Destroy the igDialog
+                    $("#dialog").igDialog("destroy");
+
+                    // Enable the create button
+                    $("#createDialog").igButton({ disabled: false });
+
+                    // Disable buttons
+                    $("#destroyDialog").igButton({ disabled: true });
+                    $("#openDialog").igButton({ disabled: true });
+                    $("#closeDialog").igButton({ disabled: true });
+                    $("#maximizeDialog").igButton({ disabled: true });
+                    $("#minimizeDialog").igButton({ disabled: true });
+                    $("#pinDialog").igButton({ disabled: true });
+                    $("#unpinDialog").igButton({ disabled: true });
+                    $("#position").attr("disabled", true);
+                }
+            });
+
+            $('#openDialog').on({
+                click: function () {
+                    // Open the igDialog
+                    $("#dialog").igDialog("open");
+
+                    // Disable the open button
+                    $("#openDialog").igButton({ disabled: true });
+
+                    // Enable the close button
+                    $("#closeDialog").igButton({ disabled: false });
+                }
+            });
+
+            $('#closeDialog').on({
+                click: function () {
+                    // Close the igDialog
+                    $("#dialog").igDialog("close");
+
+                    // Enable the open button
+                    $("#openDialog").igButton({ disabled: false });
+
+                    // Disable the close button
+                    $("#closeDialog").igButton({ disabled: true });
+                }
+            });
+
+            $('#minimizeDialog').on({
+                click: function () {
+                    // Minimize the igDialog
+                    $("#dialog").igDialog("minimize");
+
+                    $("#minimizeDialog").igButton({ disabled: true });
+                }
+            });
+
+            $('#maximizeDialog').on({
+                click: function () {
+                    // Maximize the igDialog
+                    $("#dialog").igDialog("maximize");
+
+                    $("#maximizeDialog").igButton({ disabled: true });
+                }
+            });
+
+            $('#pinDialog').on({
+                click: function () {
+                    // Pin the igDialog
+                    $("#dialog").igDialog("pin");
+
+                    $("#pinDialog").igButton({ disabled: true });
+                    $("#unpinDialog").igButton({ disabled: false });
+                }
+            });
+
+            $('#unpinDialog').on({
+                click: function () {
+                    // Unpin the igDialog
+                    $("#dialog").igDialog("unpin");
+
+                    $("#pinDialog").igButton({ disabled: false });
+                    $("#unpinDialog").igButton({ disabled: true });
+                }
+            });
+
+            // Helper function, which convert selected option from string into valid position for the igDialog
+            function getPosition() {
+                var pair, position = {}, val = $("#position").val().split(","), i = val.length;
+                while (i-- > 0) {
+                    pair = val[i].split(":");
+                    position[pair[0]] = eval(pair[1]);
+                }
+                return position;
+            }
+
+            // process option to change position of dialog
+            $("#position").change(function () {
+               // Destroy the igDialog
+               $("#dialog").igDialog("option", "position", getPosition());
+            });
+
+            /*----------------- Event Examples -------------------------*/
+
+            $("#dialog").on("igdialogstatechanging", function (evt, ui) {
+                var message = "igdialogstatechanging";
+                apiViewer.log(message);
+            });
+
+            $("#dialog").on("igdialogstatechanged", function (evt, ui) {
+                var message = "igdialogstatechanged";
+                apiViewer.log(message);
+            });
+
+            $("#dialog").on("igdialoganimationended", function (evt, ui) {
+                var message = "igdialoganimationended";
+                apiViewer.log(message);
+            });
+
+            $("#dialog").on("igdialogfocus", function (evt, ui) {
+                var message = "igdialogfocus";
+                apiViewer.log(message);
+            });
+
+            $("#dialog").on("igdialogblur", function (evt, ui) {
+                var message = "igdialogblur";
+                apiViewer.log(message);
+            });
+        });
+    </script>
+
+</body>
+</html>

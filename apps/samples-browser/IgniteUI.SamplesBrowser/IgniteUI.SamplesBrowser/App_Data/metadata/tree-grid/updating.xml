@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Editing</Title>
+    <ShortDescription>
+      This sample demonstrates how to enable the Updating feature in igTreeGrid.
+    </ShortDescription>
+    <Description>
+      The feature allows editing, deleting and adding rows on root and child levels. Hover on a row to see the buttons for deleting a row and adding a child row.
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>編集</Title>
+    <ShortDescription>
+      このサンプルでは、igTreeGrid で更新機能を有効にする方法を紹介します。
+    </ShortDescription>
+    <Description>
+      この機能は、ルート レベルおよび子レベルで編集、削除、および行の追加を許可します。行にホバーすると、行の削除および子行の追加ボタンが表示されます。
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <Tags>Updating</Tags>
+  <MinSampleSize>Desktop</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="enableAddChild" LinkUrl="ui.igtreegridupdating#options:enableAddChild" />
+    <ApiLink Text="addChildTooltip" LinkUrl="ui.igtreegridupdating#options:addChildTooltip" />
+    <ApiLink Text="addChildButtonLabel" LinkUrl="ui.igtreegridupdating#options:addChildButtonLabel" />
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Configure Legend</Title>
+    <Description>This sample shows how to configure the doughnut chart's legend.</Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>凡例の構成</Title>
+    <Description>このサンプルは、ドーナツ型チャートの凡例を構成する方法を紹介します。</Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Legend</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.legend" LinkUrl="ui.igdoughnutchart#options:series.legend" />
+  </ApiLinks>
+</Sample>

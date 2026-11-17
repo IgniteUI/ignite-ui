@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Chart Title and Subtitle</Title>
+    <ShortDescription>The title and subtitle feature of the igChart control allows you to add information to the top section of the chart control.
+      When adding a title and/or subtitle to the chart control, the content of the chart is automatically resized to allow for the title and/or subtitle information.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Chart Title and Subtitle" TopicName="igdatachart-chart-titles-and-subtitles" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>チャートのタイトルとサブタイトル</Title>
+    <ShortDescription>igChart コントロールのタイトルおよびサブタイトルの機能は、igChart コントロールの上セクションに情報を追加できます。チャート コントロールにタイトルまたはサブタイトルを追加すると、情報を合わせるためにチャートのコンテンツが自動的にサイズ変更されます。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="チャートのタイトルとサブタイトル" TopicName="igdatachart-chart-titles-and-subtitles" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Titles</Tags>
+  <ApiLinks>
+    <ApiLink Text="title" LinkUrl="ui.igDataChart#options:title" />
+    <ApiLink Text="subtitle" LinkUrl="ui.igDataChart#options:subtitle" />
+  </ApiLinks>
+</Sample>

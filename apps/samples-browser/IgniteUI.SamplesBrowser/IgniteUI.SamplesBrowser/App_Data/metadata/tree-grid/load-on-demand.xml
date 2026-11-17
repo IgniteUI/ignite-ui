@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Load on Demand</Title>
+    <ShortDescription>
+      This sample demonstrates how to use the load on demand functionality of igTreeGrid.
+    </ShortDescription>
+    <Description>
+      Load on demand functionality enables the tree grid to request the data for the child nodes from the server as the user interacts with the grid (expands a node). This approach significantly reduces the amount of data being transferred between the browser and the server. In order to take advantage of the remote load on demand functionality, the controller action responsible for processing the requests should be decorated with TreeGridDataSourceAction attribute. As you expand a row, the grid makes an Ajax call to the server.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="" TopicName=""/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ロードオンデマンド</Title>
+    <ShortDescription>
+      このサンプルでは、igTreeGrid のロードオンデマンド機能の使用方法を紹介します。
+    </ShortDescription>
+    <Description>
+      ロードオンデマンド機能は、ユーザーがツリー グリッドのノードを展開するときにサーバーから子ノードのデータを要求します。この方法は、ブラウザーとサーバー間で送信されるデータ量を大幅に削減します。リモート ロードオンデマンド機能を使用するには、要求を処理するコントローラー アクションが TreeGridDataSourceAction 属性を持つ必要があります。行を展開すると、グリッドはサーバーへの AJAX 呼び出しを実行します。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="" TopicName=""/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Lazy Loading</Tags>
+</Sample>
+

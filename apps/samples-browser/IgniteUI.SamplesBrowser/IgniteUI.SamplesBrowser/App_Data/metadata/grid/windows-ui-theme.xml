@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Windows UI Theme</Title>
+    <ShortDescription>
+      This sample demonstrates the Windows UI design for the igGrid.
+    </ShortDescription>
+    <Description>
+    This sample demonstrates the Windows UI design for the igGrid.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Styling and Theming in Ignite UI for jQuery" TopicName="deployment-guide-styling-and-theming"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>Windows UI テーマ</Title>
+    <ShortDescription>
+      このサンプルは、igGrid で Windows UI デザインを紹介します。
+    </ShortDescription>
+    <Description>
+      このサンプルは、igGrid で Windows UI デザインを紹介します。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Ignite UI for jQuery のスタイルとテーマの設定" TopicName="deployment-guide-styling-and-theming"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Theming</Tags>
+</Sample>
+

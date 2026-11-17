@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Flow Layout</Title>
+    <ShortDescription>This sample demonstrates the responsiveness of the layout manager control's flow layout.</ShortDescription>
+    <Description>The control enables you to set various item sizes in either pixels or percentages, and to set the number of items in the layout manager's options without the need for any initial markup.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Configuring igLayoutManager" TopicName="iglayoutmanager-configuring-layouts"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>フロー レイアウト</Title>
+    <ShortDescription>このサンプルは、レイアウト マネージャー コントロールのフロー レイアウトの応答を紹介します。</ShortDescription>
+    <Description>このコントロールでは、ピクセルやパーセンテージで項目サイズを設定できます。また、項目数を初期マークアップなしにレイアウトマネージャー オプションで設定できます。</Description>
+    <HelpTopics>
+      <HelpTopic Title="igLayoutManager の構成" TopicName="iglayoutmanager-configuring-layouts"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/layout-manager/flow-layout.html</OSSSampleUrl>
+  <IsResponsive>True</IsResponsive>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="layoutMode" LinkUrl="ui.iglayoutmanager#options:layoutMode" />
+    <ApiLink Text="items.width" LinkUrl="ui.iglayoutmanager#options:items.width" />
+    <ApiLink Text="items.height" LinkUrl="ui.iglayoutmanager#options:items.height" />
+    <ApiLink Text="itemCount" LinkUrl="ui.iglayoutmanager#options:itemCount" />
+  </ApiLinks>
+</Sample>
+

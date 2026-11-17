@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+
+    <!-- The tree can easily consume this structure
+    of nested UL elements for its datasource. See the
+    small amount of instantiation script below. -->
+    <ul id="tree">
+        <li>$$(Data_NorthAmerica)
+            <ul>
+                <li>$$(Data_UnitedStates)</li>
+                <li>$$(Data_Canada)</li>
+                <li>$$(Data_Mexico)</li>
+            </ul>
+        </li>
+        <li>$$(Data_SouthAmerica)
+            <ul>
+                <li>$$(Data_Brazil)</li>
+                <li>$$(Data_Uruguay)</li>
+            </ul>
+        </li>
+        <li>$$(Data_Europe)
+            <ul>
+                <li>$$(Data_UnitedKingdom)</li>
+                <li>$$(Data_Germany)</li>
+                <li>$$(Data_Bulgaria)</li>
+            </ul>
+        </li>
+    </ul>
+
+    <script>
+        $(function () {
+
+            //This tree binds to the data defined in the HTML above
+            $("#tree").igTree();
+
+        });
+    </script>
+
+</body>
+</html>

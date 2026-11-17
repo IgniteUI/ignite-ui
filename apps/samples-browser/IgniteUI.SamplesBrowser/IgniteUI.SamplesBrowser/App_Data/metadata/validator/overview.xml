@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">validator/basic-usage</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Description>In addition to tight integration options with the Ignite UI for jQuery widgets, the igValidator can display notification messages via either the igNotifier control or an element pointed to via the messageTarget property. The igValidator is versatile; you can set one igValidator for multiple inputs. The user can also take advantage of custom validation rules by using a custom validator, as demonstrated in this example.</Description>
+		<ShortDescription>This is a basic sample showing the notifier inline messages.</ShortDescription>
+	</LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Description>Ignite UI for jQuery ウィジェットとの統合があり、igValidator が igNotifier コントロールまたは messageTarget プロパティに指定される要素により通知メッセージを表示できます。igValidator は用途が広く、1 つの igValidator を複数の入力に設定できます。このサンプルで紹介されるように、カスタム バリデーターを使用してカスタム検証ルールを設定できます。</Description>
+    <ShortDescription>これは通知インライン メッセージの基本的なサンプルです。</ShortDescription>
+  </LocalizedContent>
+</Sample>

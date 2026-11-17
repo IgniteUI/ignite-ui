@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>OLAP Visualization</Title>
+    <ShortDescription>This sample demonstrates how to visualize the data from an igOlapFlatDataSource in an igDataChart. Use the igPivotGrid to drill up and down through the data.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Adding igPivotGrid to an HTML Page" TopicName="igpivotgrid-adding-to-an-html-page"/>
+      <HelpTopic Title="Binding igDataChart to Data" TopicName="igdatachart-databinding"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>OLAP 視覚化</Title>
+    <ShortDescription>このサンプルでは、igDataChart で igOlapFlatDataSource からのデータを視覚化する方法を紹介します。igPivotGrid を使用すると、データに移動します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="igPivotGrid の HTML ページへの追加" TopicName="igpivotgrid-adding-to-an-html-page"/>
+      <HelpTopic Title="データ バインド (igDataChart)" TopicName="igdatachart-databinding"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <MinSampleSize>Desktop</MinSampleSize>
+  <Tags>Charting,OLAP</Tags>
+  <ApiLinks>
+    <ApiLink Text="ig.OlapFlatDataSource" LinkUrl="ig.OlapFlatDataSource" />
+    <ApiLink Text="ui.igDataChart" LinkUrl="ui.igDataChart" />
+  </ApiLinks>
+</Sample>

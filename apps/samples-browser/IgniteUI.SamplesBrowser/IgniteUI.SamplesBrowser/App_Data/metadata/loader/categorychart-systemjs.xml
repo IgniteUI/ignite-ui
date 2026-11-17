@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>CategoryChart - System.js</Title>
+    <ShortDescription>This sample demonstrates how to use System.js to load IgniteUI modules. As shown in the accompanying code listings, you must provide the path to required CSS and JavaScript directories and declare which resources the loader will fetch for the page. This sample loads the igCategoryChart control. </ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>CategoryChart - System.js</Title>
+    <ShortDescription>このサンプルでは、Ignite UI for jQuery モジュールを読み込むために System.js を使用する方法を紹介します。必要な CSS と JavaScript ディレクトリへのパスを提供し、ローダーがページにフェッチするリソースを宣言する必要があります。このサンプルは igCategoryChart コントロールを読み込みます。</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <IsFullPostBack>False</IsFullPostBack>
+  <Tags>Loader</Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

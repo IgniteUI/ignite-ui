@@ -1,0 +1,49 @@
+﻿@using Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
+@model ICustomErrorViewModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>@Model.PageTitle</title>
+    <link href="@Url.Content("~/css/all.css")" rel="stylesheet" />
+
+    <script type="text/javascript" src="@Url.Content("~/js/modernizr.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/js/jquery.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/js/jquery-ui.min.js")"></script>
+
+    <script src="https://use.typekit.net/hgp6gkf.js"></script>
+    <script>try { Typekit.load({ async: true }); } catch (e) { }</script>
+</head>
+<body>
+    <div class="wrapper zIndexOverSamples">
+        @Html.Partial("_Header")
+    </div>
+
+    <div id="wrapperDiv">
+        @Html.Partial("_HeaderSecondary", Model.GetType().Name)
+        <nav class="mobile-menu-holder">
+            <ul class="mobile-nav-ul">
+                <li><a href="@Url.Content("~/application-samples")">@Resources.Main.Application_Samples</a></li>
+                <li><a href="@Url.Content("~/bootstrap-theme-generator")">@Resources.Main.Theme_Generator</a></li>
+                <li><a href="http://designer.igniteui.com">@Resources.Main.page_designer</a></li>
+                <li><a href="@Url.Content("~/help")">@Resources.Main.Help_Topics</a></li>
+            </ul>
+        </nav>
+        <section class="igw-error-page-space">
+            <div class="error-section-overlay"></div>
+            <div class="igw-wrapper igw-error-wrapper">
+                <div id="sampleNavigation" class="ui-helper-clearfix">
+                    <h1 id="sample-title" class="pageTitle errorPageTitle">@Resources.Main.NotFound</h1>
+                    <h5 class="white_font">@Resources.Main.ErrMsg1</h5>
+                    <h6 class="white_font">@Resources.Main.ErrMsg2</h6>
+                    <p style="margin-bottom: 30px">@Resources.Main.ErrMsg3</p>
+                    <ul class="list_style_none fifth clearfix" style="padding-bottom: 10px;">
+                        <li style="display: inline-block;"><a href="@Url.Content("~/grid/overview")" style="text-decoration:none">@Resources.Main.HomeButton</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        @Html.Partial("_Footer")
+    </div>
+</body>
+</html>

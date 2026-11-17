@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Numeric Editor</Title>
+    <Description></Description>
+<ShortDescription>This sample demonstrates the basic functionality of the igNumericEditor control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="API" TopicName="ignumericeditor-jquery-api" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>数値エディター</Title>
+    <Description></Description>
+<ShortDescription>このサンプルは、igNumericEditor コントロールの基本的な使用方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="API" TopicName="ignumericeditor-jquery-api" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/editors/numeric-editor.html</OSSSampleUrl>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Editing</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igNumericEditor" LinkUrl="ui.ignumericeditor" />
+    <ApiLink Text="listItems" LinkUrl="ui.ignumericeditor#options:listItems" />
+    <ApiLink Text="buttonType" LinkUrl="ui.ignumericeditor#options:buttonType" />
+    <ApiLink Text="spinDelta" LinkUrl="ui.ignumericeditor#options:spinDelta" />
+    <ApiLink Text="minValue" LinkUrl="ui.ignumericeditor#options:minValue" />
+    <ApiLink Text="maxValue" LinkUrl="ui.ignumericeditor#options:maxValue" />
+  </ApiLinks>
+</Sample>

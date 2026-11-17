@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Collection Binding</Title>
+    <Description>The helper binds to a collection of objects on the server, serializes the collection to JSON objects, and renders the required igSparkline HTML and JavaScript.</Description>
+<ShortDescription>This example demonstrates rendering the igSparkline using the ASP.NET MVC helper.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igsparkline-overview" />
+      <HelpTopic Title="Adding Sparkline" TopicName="igsparkline-adding-igsparkline" />
+      <HelpTopic Title="Data Binding" TopicName="igsparkline-binding-to-data" />
+      <HelpTopic Title="Configuring" TopicName="igsparkline-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>コレクションのバインド</Title>
+    <Description>
+      ヘルパーはサーバーのオブジェクトのコレクションにバインドし、コレクションを JSON オブジェクトにシリアル化し、必要な igSparkline HTML および JavaScript を描画します。
+    </Description>
+<ShortDescription>
+  このサンプルでは、ASP.NET MVC ヘルパーを使用して igSparkline を描画する方法を紹介します。
+</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igsparkline-overview" />
+      <HelpTopic Title="スパークラインの追加" TopicName="igsparkline-adding-igsparkline" />
+      <HelpTopic Title="データ バインディング" TopicName="igsparkline-binding-to-data" />
+      <HelpTopic Title="構成" TopicName="igsparkline-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <Tags>Data Binding,ASP.NET MVC</Tags>
+</Sample>

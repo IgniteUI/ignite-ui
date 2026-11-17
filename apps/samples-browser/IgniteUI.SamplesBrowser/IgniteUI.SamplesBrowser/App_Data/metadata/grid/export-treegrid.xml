@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Export igTreeGrid to Excel</Title>
+    <Description>
+      GridExcelExporter will export an igTreeGrid to an excel spreadsheet using the native Excel indentation to mark every sublevel of data.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igGridExcelExporter Overview" TopicName="iggridexcelexporter-overview"/>
+      <HelpTopic Title="JavaScript Excel Library Overview" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="Using the JavaScript Excel Library" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>igTreeGrid を Excel にエクスポート</Title>
+    <Description>
+      GridExcelExporter は igTreeGrid を Excel スプレッドシートにエクスポートします。データのサブレベルはネイティブ Excel インデントによって表示されます。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igGridExcelExporter の概要" TopicName="iggridexcelexporter-overview"/>
+      <HelpTopic Title="JavaScript Excel ライブラリの概要" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="JavaScript Excel ライブラリの使用" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="igGridExcelExporter" LinkUrl="ig.gridexcelexporter" />
+  </ApiLinks>
+  <Tags>Exporting</Tags>
+</Sample>

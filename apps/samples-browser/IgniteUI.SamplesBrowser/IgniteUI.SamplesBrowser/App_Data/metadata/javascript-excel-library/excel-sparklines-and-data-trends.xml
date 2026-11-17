@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Sparklines and Data Trends</Title>
+    <Description>
+      This sample demonstrates how to use Sparklines within the Infragistics Excel Engine. This samples uses igHierarchicalGrid with igSparklines in an unbound templated column. When you click the Export button, an excel sheet is created from the data in the grid using the igGridExcelExporter. Sparklines are added programmatically during the ExportEnding event of the exporter. </Description>
+    <HelpTopics>
+      <HelpTopic Title="Sparklines and Data Trends" TopicName="Sparklines and Data Trends"/>
+       </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>スパークラインとデータ トレンド</Title>
+    <Description>
+      サンプルでは、Infragistics Excel Engine でダミーデータを使用してスパークライン表示しています。Infragistics igHierarchicalGrid でバインドしていないテンプレート列に igSparklines を使用しています。グリッドの下のエクスポート ボタンをクリックすると igGridExcelExporter を使用してグリッドのデータから Excel シート が作成されます。コードのエクスポーターのエクスポート終了イベントでスパークラインが追加されます。
+    </Description>    
+    <HelpTopics>
+      <HelpTopic Title="JavaScript Excel " TopicName="JavaScript-Excel-Library-Sparklines-and-Data-Trends"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Grid Excel Exporter, Data Binding, Excel</Tags>
+</Sample>

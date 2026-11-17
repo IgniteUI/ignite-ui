@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Layouts</Title>
+    <ShortDescription>This sample compares the layouts of the igPivotGrid.</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>レイアウト</Title>
+    <ShortDescription>このサンプルでは、igPivotGrid のレイアウトを比較します。</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <MinSampleSize>Desktop</MinSampleSize>
+  <Status></Status>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="rowHeadersLayout" LinkUrl="ui.igPivotGrid#options:rowHeadersLayout" />
+    <ApiLink Text="compactColumnHeaders" LinkUrl="ui.igPivotGrid#options:compactColumnHeaders" />
+    <ApiLink Text="isParentInFrontForRows" LinkUrl="ui.igPivotGrid#options:isParentInFrontForRows" />
+  </ApiLinks>
+</Sample>

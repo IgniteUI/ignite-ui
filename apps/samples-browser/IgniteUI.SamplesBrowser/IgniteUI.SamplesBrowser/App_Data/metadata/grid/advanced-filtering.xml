@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Advanced Filtering</Title>
+    <Description>
+      <![CDATA[
+      Our jQuery Grid filtering feature includes two modes: simple and advanced.<br/>
+      When Advanced filtering is configured, then an advanced filtering button is rendered next to the column header text (default). Once the advanced button is clicked, the “advanced” filtering dialog appears where more complex filtering conditions are available to the user.]]>
+
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>高度なフィルタリング</Title>
+    <Description>
+      <![CDATA[
+      このサンプルでは、jQuery グリッドのフィルタリング機能に含まれる簡易モードと高度モードを紹介します。高度なフィルタリングを構成すると、高度なフィルタリング ボタンが列ヘッダー テキストの隣に描画されます (デフォルト)。高度なフィルタリング ボタンをクリックすると、より複雑なフィルタリング条件が使用できる「高度なフィルタリング」ダイアログが表示されます。  ]]>
+
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridFiltering" LinkUrl="ui.igGridFiltering" />
+    <ApiLink Text="columnSettings" LinkUrl="ui.igGridFiltering#options:columnSettings" />
+  </ApiLinks>
+  <Tags>Advanced Filtering</Tags>
+</Sample>

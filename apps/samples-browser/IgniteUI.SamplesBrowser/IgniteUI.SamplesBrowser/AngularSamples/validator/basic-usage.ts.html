@@ -1,0 +1,46 @@
+﻿import { Component, NgModule } from '@angular/core';
+import { IgMaskEditorComponent, IgTextEditorComponent, IgDatePickerComponent, IgCheckboxEditorComponent, IgRatingComponent, IgValidatorComponent } from 'igniteui-angular-wrappers';
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic }	from '@angular/platform-browser-dynamic';
+
+declare var jQuery: any;
+
+@Component({
+    selector: 'my-app',
+    template: `
+	<form id="validationForm" action="" method="post">
+		<input type="text" id="firstName" />
+		<input type="text" id="lastName" />
+		<input type="text" id="email" />
+		<ig-mask-editor widgetId="phone" [options]="{inputMask: '(\\0\\01) 000-0000'}"></ig-mask-editor>
+		<input type="password" id="createPassword" />
+		<input type="password" id="confirmPassword" />
+		<ig-date-picker widgetId="dateOfBirth" [options]="editors.pickerOptions"></ig-date-picker>
+		<ig-text-editor widgetId='gender' [options]="{inputName: 'gender', listItems: ['Male', 'Female']}"></ig-text-editor>
+		<ig-rating widgetId="rating" [options]="{precision: 'half', valueAsPercent: false}"></ig-rating>
+		<ig-checkbox-editor widgetId="igCheckboxAccept"></ig-checkbox-editor>
+		<ig-checkbox-editor widgetId="igCheckboxSubscribe"></ig-checkbox-editor>
+		<input type="submit" value="Sign Up" />
+	</form>
+	<ig-validator widgetId="validationForm" [options]="editors.validatorOptions"></ig-validator>`
+
+export class AppComponent {
+	public editors: any;
+
+	constructor() {
+		this.editors = {
+			pickerOptions: {datepickerOptions: { minDate: new Date(1920, 0, 1), maxDate: new Date(2015, 0, 1) }},
+			validatorOptions: {onsubmit: true, successMessage: 'Valid', fields: [{required: true, selector: '#firstName', valueRange: [2], onblur: true, custom: function (value, fieldOptions) { var myRegEx = /^[a-zA-Z]+$/; var isValid = myRegEx.test(value); return isValid; }}, {required: true, selector: '#lastName', valueRange: [2], onblur: true, custom: function (value, fieldOptions) { var myRegEx = /^[a-zA-Z]+$/; var isValid = myRegEx.test(value); return isValid; }}, { required: true, selector: '#dateOfBirth', date: true, onblur: true }, { required: true, selector: '#gender', gender: true, onblur: true }, { required: true, selector: '#email', email: true, onblur: true }, { required: true, selector: '#createPassword', onblur: true, errorMessage: "Should contain at least 8 characters, 1 number, 1 lowercase character (a-z), 1 uppercase character", custom: function(value, fieldOptions){ var myRegEx  = /^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])([a-zA-Z0-9]{8,})$/; var isValid = myRegEx.test(value); return isValid; } }, { selector: "#rating", successMessage: "Valid", onchange: true, valueRange: { min: 1.5, errorMessage: "At least {0} star required (custom message)"}, notificationOptions: { mode: "popover" }}, { required: true, selector:'#confirmPassword', equalTo: '#createPassword', onblur: true }, { required: true, selector: '#igCheckboxAccept', onchange: true }, { selector: '#igCheckboxSubscribe', onchange:true }]}
+		};
+	}
+}
+
+@NgModule({
+	imports:	  [ BrowserModule ],
+	declarations: [ AppComponent, IgMaskEditorComponent, IgTextEditorComponent, IgDatePickerComponent, IgCheckboxEditorComponent, IgRatingComponent, IgValidatorComponent ],
+	bootstrap:	[ AppComponent ]
+})
+
+export class AppModule {}
+
+platformBrowserDynamic().bootstrapModule(AppModule);

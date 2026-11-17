@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Excel Exporting</Title>
+    <Description>
+			GridExcelExporter will export an igHierarchicalGrid to an Excel spreadsheet using the native Excel indentation to mark every sublevel of data.
+		</Description>
+		<ShortDescription>
+			You can opt to export all data or just data under expanded rows using the dataExportMode option.
+		</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igGridExcelExporter Overview" TopicName="iggridexcelexporter-overview"/>
+      <HelpTopic Title="JavaScript Excel Library Overview" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="Using the JavaScript Excel Library" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>Excel エクスポート</Title>
+		<Description>
+      GridExcelExporter は igHierarchicalGrid を Excel スプレッドシートにエクスポートします。データのサブレベルはネイティブ Excel インデントによって表示されます。
+    </Description>
+		<ShortDescription>
+      dataExportMode オプションですべてのデータまたは展開行のデータのみをエクスポートできます。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igGridExcelExporter の概要" TopicName="iggridexcelexporter-overview"/>
+      <HelpTopic Title="JavaScript Excel ライブラリの概要" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="JavaScript Excel ライブラリの使用" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="igGridExcelExporter" LinkUrl="ig.gridexcelexporter" />
+  </ApiLinks>
+  <Tags>Exporting</Tags>
+</Sample>

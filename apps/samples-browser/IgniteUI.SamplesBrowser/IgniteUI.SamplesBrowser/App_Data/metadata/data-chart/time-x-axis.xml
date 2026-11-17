@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Time X-Axis with Axis Breaks</Title>
+    <ShortDescription>This sample demonstrates the axis break feature that is displayed using the Time X-Axis.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Using Time X-Axis" TopicName="igdatachart-configuring-timexaxis" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>時間 X 軸</Title>
+    <ShortDescription>このサンプルは、時間 X 軸の軸ブレーク機能を紹介します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="時間 X 軸の使用" TopicName="igdatachart-configuring-timexaxis" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+<Tags>Axis</Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>
+

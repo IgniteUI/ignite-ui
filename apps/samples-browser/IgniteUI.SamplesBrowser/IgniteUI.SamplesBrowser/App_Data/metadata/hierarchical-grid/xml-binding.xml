@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>XML Binding</Title>
+    <Description>
+        <![CDATA[
+        The sample demonstrates how to bind igHierarchicalGrid to XML data source. Note that Binding to XML requires a schema to define data fields.
+        ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igGrid/igDataSource Architecture Overview" TopicName="iggrid-igdatasource-architecture-overview"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>XML のバインド</Title>
+    <Description>
+        <![CDATA[
+        このサンプルでは、igHierarchicalGrid コントロールを XML データ ソースにバインドする方法を紹介します。注: XML へのバインドは、データ フィールドを定義するスキーマが必要です。
+        ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igGrid/igDataSource アーキテクチャの概要" TopicName="iggrid-igdatasource-architecture-overview"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>XML,Data Binding</Tags>
+  <ApiLinks>
+    <ApiLink Text="ig.DataSchema" LinkUrl="ig.DataSchema" />    
+  </ApiLinks>
+</Sample>
+

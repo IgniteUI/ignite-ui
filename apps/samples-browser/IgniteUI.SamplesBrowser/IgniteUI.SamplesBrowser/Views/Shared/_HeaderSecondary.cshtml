@@ -1,0 +1,70 @@
+﻿@model string
+@{
+	string path = System.Configuration.ConfigurationManager.AppSettings["NavigationAssetsPath"];
+}
+@helper SamplesBrowserUrl(string path, bool isLocal = true)
+{
+	if (ViewBag.SamplesBrowserRoot != null)
+	{
+		// For other sites use absolute paths relative to the SB root:
+		Uri sbRoot = new Uri(ViewBag.SamplesBrowserRoot);
+		path = VirtualPathUtility.ToAbsolute(path, sbRoot.AbsolutePath);
+		//Uri target = new Uri(sbRoot, path);
+		//if (Request.Url != target)
+		//{
+		//	path = Request.Url.MakeRelativeUri(target).ToString();
+		//}
+		if (!isLocal && bool.Parse(System.Configuration.ConfigurationManager.AppSettings["IsLocalInstall"]))
+		{
+			path = new Uri(sbRoot, path).AbsoluteUri;
+		}
+	}
+	else
+	{
+		path = Url.Content(path);
+	}
+	@path;
+}
+<div class="igw-main-header">
+	<section class="igw-main-nav igw-wrapper" id="menu-cente">
+		<div class="igw-main-navbar clearfix">
+			<h3 class="special-for-controls">
+				<a class="headerIcon_click" href="@path/products/ignite-ui">@Resources.Main.Site_Name</a>
+				@switch (Model)
+				{
+					case "ThemeExporterModel":
+						<span>| @Resources.Main.Theme_Generator</span>
+						break;
+					case "ScriptCombinerModel":
+						<span>| @Resources.Main.Download_sclbl</span>
+						break;
+					case "help":
+						<span>| @Resources.Main.Help_Topics</span>
+						break;
+					case "api":
+						<span>| @Resources.Main.Api_Reference</span>
+						break;
+					case "SampleViewModel":
+					default:
+						<span>| @Resources.Main.Samples</span>
+						break;
+				}
+			</h3>
+			<nav class="igw-nav-wrapper">
+				<ul class="igw-header-nav">
+					<li><a class="@(Model == "SampleViewModel" ? "active" : "")" href="@SamplesBrowserUrl("~/grid/overview")">@Resources.Main.Samples</a></li>
+					<li><a class="@(Model == "ThemeExporterModel" ? "active" : "")" href="@SamplesBrowserUrl("~/bootstrap-theme-generator", false)">@Resources.Main.Theme_Generator</a></li>
+					<li><a href="@Resources.Main.page_designer_url">@Resources.Main.page_designer</a></li>
+					<li><a class="@(Model == "help" ? "active" : "")" href="@ViewBag.HelpDocUrl">@Resources.Main.Help_Topics</a></li>
+					<li><a class="@(Model == "api" ? "active" : "")" href="@ViewBag.MainApiUrl">@Resources.Main.Api_Reference</a></li>
+					@if (Model != "ScriptCombinerModel")
+					{
+					<li>
+						<a class="igw-mobile-hidden igw-header-btn igw-btn" href="@path/products/ignite-ui/download"><span>@Resources.Main.Free_Trial</span></a>
+					</li>
+					}
+				</ul>
+			</nav>
+		</div>
+	</section>
+</div>

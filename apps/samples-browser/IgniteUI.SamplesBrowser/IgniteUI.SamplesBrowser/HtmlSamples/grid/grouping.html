@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<title></title>
+
+	<!-- Ignite UI for jQuery Required Combined CSS Files -->
+	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script src="../../js/modernizr.min.js"></script>
+	<script src="../../js/jquery.min.js"></script>
+	<script src="../../js/jquery-ui.min.js"></script>
+
+	<!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+	<script src="../../igniteui/js/infragistics.core.js"></script>
+	<script src="../../igniteui/js/infragistics.lob.js"></script>
+</head>
+<body>
+	<table id="grid"></table>
+	<script src="../../data-files/nw-invoices.js"></script>
+	<script>
+		$(function () {
+			$("#grid").igGrid({
+				autoGenerateColumns: false,
+				width: "100%",
+				height: "500px",
+			    rowVirtualization: true,
+			    virtualizationMode: "continuous",
+				columns: [
+					{ headerText: "$$(Northwind_Invoices_OrderID)", key: "OrderID", dataType: "number", width: "0%", hidden: true },
+					{ headerText: "$$(Northwind_Invoices_ShipCountry)", key: "ShipCountry", dataType: "string", width: "12%" },
+					{ headerText: "$$(Northwind_Invoices_OrderDate)", key: "OrderDate", dataType: "date", width: "18%" },
+					{ headerText: "$$(Northwind_Invoices_ShipName)", key: "ShipName", dataType: "string", width: "14%" },
+					{ headerText: "$$(Northwind_Invoices_ShipCity)", key: "ShipCity", dataType: "string", width: "13%" },
+					{ headerText: "$$(Northwind_Invoices_City)", key: "City", dataType: "string", width: "13%" },
+					{ headerText: "$$(Northwind_Invoices_UnitPrice)", key: "UnitPrice", dataType: "number", width: "17%" },
+					{ headerText: "$$(Northwind_Invoices_Discount)", key: "Discount", dataType: "number", width: "13%" },
+				],
+				dataSource: northwindInvoices,
+				features: [
+					{
+						name: 'GroupBy',
+						groupByDialogContainment: "window",
+						groupSummaries: [
+							{
+								summaryFunction: "Sum", label: "Sum = ", format: ".##"
+							}
+						],
+						columnSettings: [
+							{
+								columnKey: "ShipCountry",
+								isGroupBy: true
+							},
+							{
+								columnKey: "OrderDate",
+								summaries: [
+									{
+										summaryFunction: "custom",
+										text: "After 8/1/1996:",
+										customSummary: function (data) {
+											var count = 0, date = new Date(1996, 7, 1);
+											$.map(data.array, function (d) {
+												if (d > date) {
+													count++;
+												}
+											});
+											return count.toFixed(0);
+										}
+									}
+								]
+							}
+						],
+						summarySettings: {
+							summaryFormat: "#"
+						}
+					},
+					{
+						name: "Filtering"
+					},
+					{
+						name: "CellMerging"
+					}
+				]
+			});
+		});
+	</script>
+</body>
+</html>

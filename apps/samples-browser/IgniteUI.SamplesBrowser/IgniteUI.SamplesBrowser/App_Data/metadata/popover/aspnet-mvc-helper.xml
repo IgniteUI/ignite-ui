@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC</Title>
+    <Description>
+			The control is initialized in the view using chaining syntax. The popover is activated when you hover over the input fields. Clicking on the button will make both custom-styled popovers appear.
+		</Description>
+		<ShortDescription>This sample demonstrates initializing the popover control using the ASP.NET MVC helper wrapper.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Adding igPopover" TopicName="adding-igpopover"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC</Title>
+    <Description>
+      コントロールは、チェーン構文を使用して View で初期化されます。入力フィールドの上にホバーすると、ポップオーバーがアクティブ化されます。ボタンをクリックすると、カスタム スタイル設定されたポップオーバーが表示されます。
+    </Description>
+		<ShortDescription>このサンプルでは、ASP.NET MVC ヘルパー ラッパーを使用してポップオーバー コントロールの初期化を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igPopover の追加" TopicName="adding-igpopover"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>  
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>ASP.NET MVC</Tags>
+</Sample>

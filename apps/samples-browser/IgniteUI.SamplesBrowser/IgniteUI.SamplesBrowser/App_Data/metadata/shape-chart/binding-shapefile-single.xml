@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>  
+  <LocalizedContent Language="en">
+    <Title>Binding a Shapefile</Title>
+    <Description></Description>
+    <ShortDescription>This is a basic example showing the shape chart binding to a single shapefile.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>シェープファイルをバインド</Title>
+    <Description></Description>
+    <ShortDescription>このサンプルは、単一のシェープファイルにバインドされたシェープ チャートを表示します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>

@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">scheduler/recurrence</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Title>Configuring recurrence activity</Title>
+    <ShortDescription>
+      igScheduler can be configured to use recurrence activities
+    </ShortDescription>
+    <Description>
+      Recurrence is used when you need to have repetitions of an activity following a specific recurrence pattern (for example each day at a specific hour or each month at a specific date).
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Schedule Help Overview" TopicName="igscheduler-overview" />
+      <HelpTopic Title="Configuring Views" TopicName="igscheduler-configure-views" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>定期的なアクティビティの構成</Title>
+    <ShortDescription>
+      igScheduler で定期的な予定を構成できます。
+    </ShortDescription>
+    <Description>
+      定期的な予定は特定の定期的なパターンでアクティビティを繰り返す場合に使用します。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="スケジュール ヘルプ概要" TopicName="igscheduler-overview" />
+      <HelpTopic Title="ビューの構成" TopicName="igscheduler-configure-views" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+</Sample>

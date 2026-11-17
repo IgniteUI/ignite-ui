@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Item Highlight Layer</Title>
+    <Description></Description>
+    <ShortDescription>This sample demonstrates using the Item Highlight Layer with the Category Chart control.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>項目強調表示レイヤー</Title>
+    <Description></Description>
+    <ShortDescription>このサンプルは、Category Chart コントロールで Item Highlight Layer を使用しています。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>

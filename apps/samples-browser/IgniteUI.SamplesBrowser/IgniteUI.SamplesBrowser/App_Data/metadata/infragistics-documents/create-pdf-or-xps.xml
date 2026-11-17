@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Create PDF or XPS</Title>
+    <Description>
+      Our Documents library also provides the option of selecting from a variety of different export formats, as well as styling options for the exported document.
+    </Description>
+    <ShortDescription>
+      You can export our jQuery Grid’s data to the Microsoft® XPS or Adobe® PDF document formats. 
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Getting Started with Infragistics Document Engine" TopicName="documentengine-getting-started-with-infragistics-document-engine"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+      <Title>PDF または XPS の作成</Title>
+    <Description>
+      ドキュメント ライブラリは、多数のエクスポート形式やスタイル オプションを提供します。
+    </Description>
+    <ShortDescription>
+      jQuery グリッド データは Microsoft® XPS や Adobe® PDF へエクスポートできます。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Infragistics Document Engine を使用した作業の開始" TopicName="documentengine-getting-started-with-infragistics-document-engine"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Exporting,ASP.NET MVC</Tags>
+</Sample>

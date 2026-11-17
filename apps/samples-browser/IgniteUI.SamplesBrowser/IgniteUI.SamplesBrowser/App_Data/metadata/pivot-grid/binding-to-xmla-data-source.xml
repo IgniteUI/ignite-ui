@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>XMLA Data Binding</Title>
+    <ShortDescription>
+      This sample demonstrates how to bind the igPivotGrid to an igOlapXmlaDataSource using an igPivotDataSelector for selection.
+    </ShortDescription>
+    <Description>
+      As of the 2014.1 release, the igPivotGrid supports visualizing key performance indicators (KPIs) from an OLAP cube.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Adding igPivotGrid to an HTML Page" TopicName="igpivotgrid-adding-to-an-html-page"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>XMLA データ バインディング</Title>
+    <ShortDescription>
+      このサンプルでは、データの選択に igPivotDataSelector を使用して igPivotGrid を igOlapXmlaDataSource にバインドする方法を説明します。
+    </ShortDescription>
+    <Description>
+      2014 年 1 月以降のリリースでは、igPivotGrid は OLAP キューブの KPI (キー パフォーマンス インジケーター) の可視化をサポートします。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igPivotGrid の HTML ページへの追加" TopicName="igpivotgrid-adding-to-an-html-page"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>Remote</ServerRuntime>
+  <MinSampleSize>Desktop</MinSampleSize>
+  <Tags>Data Binding,OLAP</Tags>
+  <ApiLinks>
+    <ApiLink Text="dataSource" LinkUrl="ui.igPivotGrid#options:dataSource" />
+    <ApiLink Text="ig.OlapFlatDataSource" LinkUrl="ig.OlapFlatDataSource" />
+  </ApiLinks>
+</Sample>
+

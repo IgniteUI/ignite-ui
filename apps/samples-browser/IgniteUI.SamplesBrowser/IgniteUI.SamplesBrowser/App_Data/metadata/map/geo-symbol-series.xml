@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Symbol Series</Title>
+    <Description>This map uses custom marker template to fill geographic symbols based on population of cities. Cities with smallest population are rendered as gray circles and cites with more population are displayed as green, orange, or red circles.</Description>
+<ShortDescription>This sample demonstrates how to create maps and visualize locations of major cities in the igMap control using a geographic symbol series. </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="overview-igmap" />
+      <HelpTopic Title="Creating Different Kinds of Maps" TopicName="igmap-creating-different-kinds-maps" />
+      <HelpTopic Title="Symbol Series" TopicName="igmap-configuring-geographic-symbol-series" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>シンボル シリーズ</Title>
+    <Description>このマップは、市の人口に基づいて地理記号を塗りつぶすためにカスタム マーカー テンプレートを使用します。人口最小都市はグレーの丸で描画し、人口最大都市は緑、オレンジ、または赤の丸で描画されます。</Description>
+    <ShortDescription>このサンプルは、マップを作成し、主要な市の位置を地理記号シリーズで表示する方法を示します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="overview-igmap" />
+      <HelpTopic Title="マップ種類の作成" TopicName="igmap-creating-different-kinds-maps" />
+      <HelpTopic Title="シンボル シリーズ" TopicName="igmap-configuring-geographic-symbol-series" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>Hosted</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>TabletLandscape</MinSampleSize>
+  <ExcludeFromZip>True</ExcludeFromZip>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.type" LinkUrl="ui.igMap#options:series.type" />
+    <ApiLink Text="series.markerType" LinkUrl="ui.igMap#options:series.markerType" />
+    <ApiLink Text="series.markerTemplate" LinkUrl="ui.igMap#options:series.markerTemplate" />
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Selection</Title>
+    <ShortDescription>
+      This sample demonstrates how to configure row selectors in igTreeGrid.
+    </ShortDescription>
+    <Description>
+      The editors below the grid configure different options of the feature. The rowSelectorNumberingMode option controls the format of the row numbering. If it's set to "hierarchical," the number will be a concatenation of the parent and child indexes. The other possible value for this option is "sequential," which will define row numbering format to be the index of the visible row. The triState checkboxes should be used with single selection only. In triState mode, there is a clear distinction between selected row and the state of the corresponding checkbox: selecting a row will not check the corresponding checkbox, and clicking selector checkbox will not apply the selection to the row. The other possible value for this option is biState. When biState is enabled, selecting a row will not affect its parent row.
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>選択</Title>
+    <ShortDescription>
+      このサンプルでは、igTreeGrid で行セレクターを構成する方法を紹介します。
+    </ShortDescription>
+    <Description>
+      グリッドの下のエディターは機能のオプションを構成します。rowSelectorNumberingMode オプションは行番号の書式設定を構成します。hierarchical に設定すると、番号は親および子インデックスが連結されたものになります。このオプションのその他の値は sequential です。行番号が表示行のインデックスの形式になります。triState チェックボックスは単一の選択のみに使用できます。triState モードは、選択行と対応するチェックボックスの状態に明確な違いがあります。行を選択しても対応するチェックボックスをチェックしません。またセレクター チェックボックスをクリックしても行に選択を適用しません。このオプションで可能なその他の値は biState です。biState が有効な場合、行の選択は親行に影響しません。
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Row Selectors</Tags>
+  <ApiLinks>
+    <ApiLink Text="rowSelectorNumberingMode" LinkUrl="ui.igtreegridrowselectors#options:rowSelectorNumberingMode"/>
+  </ApiLinks>
+</Sample>

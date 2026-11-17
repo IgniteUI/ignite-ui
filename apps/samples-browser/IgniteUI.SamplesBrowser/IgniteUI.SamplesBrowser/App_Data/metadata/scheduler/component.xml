@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+  <LocalizedContent Language="en">
+    <Name>Schedule</Name>
+
+    <Description></Description>
+    <ShortDescription></ShortDescription>
+    <PageKeywords>Scheduler</PageKeywords>
+    <SampleStrings>
+      <LocalizedSampleString Key="locale" Value="en" />
+      <LocalizedSampleString Key="regional" Value="en-GB" />
+    </SampleStrings>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Name>スケジュール</Name>
+    <SampleStrings>
+      <!-- Do not translate the string bellow  -->
+      <LocalizedSampleString Key="locale" Value="ja" />
+      <LocalizedSampleString Key="regional" Value="ja-JP" />
+    </SampleStrings>
+    <Description></Description>
+    <ShortDescription></ShortDescription>
+    <PageKeywords>Scheduler</PageKeywords>
+  </LocalizedContent>
+  <ClientApiUrl>ui.igScheduler</ClientApiUrl>
+  <ForumNumber>983</ForumNumber>
+  <IconImage></IconImage>
+  <ClientRuntime>jQueryUI</ClientRuntime>
+  <IsFeatureComponent>True</IsFeatureComponent>
+  <TOC>
+    <Sample>subject-indicators</Sample>
+    <Sample>appointment-indicators</Sample>
+    <Sample>week-and-day-view</Sample>
+    <Sample>recurrence</Sample>
+  </TOC>
+</Component>

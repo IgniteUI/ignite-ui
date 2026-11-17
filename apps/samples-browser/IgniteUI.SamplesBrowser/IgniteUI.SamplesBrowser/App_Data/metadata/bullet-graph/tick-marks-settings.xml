@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Tick Marks Settings</Title>
+    <Description>This sample demonstrates the supported tickmarks configuration of the igBulletGraph control.</Description>
+<ShortDescription>This sample demonstrates the supported tickmarks configuration of the igBulletGraph control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring the Scale’s Major Tick Marks" TopicName="igbulletgraph-configuring-the-scale"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>目盛り設定</Title>
+    <Description>このサンプルでは、igBulletGraph コントロールのサポートされる目盛り構成を紹介します。</Description>
+<ShortDescription>このサンプルでは、igBulletGraph コントロールのサポートされる目盛り構成を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="スケールの主目盛の構成" TopicName="igbulletgraph-configuring-the-scale"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="tickBrush" LinkUrl="ui.igbulletgraph#options:tickBrush" />
+    <ApiLink Text="tickEndExtent" LinkUrl="ui.igbulletgraph#options:tickEndExtent" />
+    <ApiLink Text="ticksPostInitial" LinkUrl="ui.igbulletgraph#options:ticksPostInitial" />
+    <ApiLink Text="ticksPreTerminal" LinkUrl="ui.igbulletgraph#options:ticksPreTerminal" />
+    <ApiLink Text="tickStartExtent" LinkUrl="ui.igbulletgraph#options:tickStartExtent" />
+    <ApiLink Text="tickStrokeThickness" LinkUrl="ui.igbulletgraph#options:tickStrokeThickness" />
+    <ApiLink Text="minorTickBrush" LinkUrl="ui.igbulletgraph#options:minorTickBrush" />
+    <ApiLink Text="minorTickCount" LinkUrl="ui.igbulletgraph#options:minorTickCount" />
+    <ApiLink Text="minorTickEndExtent" LinkUrl="ui.igbulletgraph#options:minorTickEndExtent" />
+    <ApiLink Text="minorTickStartExtent" LinkUrl="ui.igbulletgraph#options:minorTickStartExtent" />
+    <ApiLink Text="minorTickStrokeThickness" LinkUrl="ui.igbulletgraph#options:minorTickStrokeThickness" />
+  </ApiLinks>
+</Sample>

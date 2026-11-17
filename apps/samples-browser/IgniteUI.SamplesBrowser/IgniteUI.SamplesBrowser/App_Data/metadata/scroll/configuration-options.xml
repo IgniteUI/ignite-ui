@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Configuration Options</Title>
+		<ShortDescription>This sample demonstrates the different runtime settable options that affect the igScroll's behavior and visualization.</ShortDescription>
+    <Description></Description>
+		<HelpTopics>
+			<HelpTopic Title="Configuring igScroll" TopicName="configuring-igscroll"/>
+		</HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>構成オプション</Title>
+		<ShortDescription>このサンプルは、igScroll の動作および視覚化に影響するランタイムに設定可能なオプションを紹介します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="igScroll の構成" TopicName="configuring-igscroll"/>
+    </HelpTopics>
+	</LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <IsOSS>True</IsOSS>
+  <Tags>Getting Started</Tags>
+</Sample>
+

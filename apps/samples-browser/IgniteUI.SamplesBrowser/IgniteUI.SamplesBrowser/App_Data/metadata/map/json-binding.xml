@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>JSON Binding</Title>
+    <Description>This sample demonstrates how to bind JSON data with locations of cities in the world to the igMap control using a geographic symbol series</Description>
+<ShortDescription>This sample demonstrates how to bind JSON data with locations of cities in the world to the igMap control using a geographic symbol series</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="overview-igmap" />
+      <HelpTopic Title="Data Binding" TopicName="data-binding-igmap" />
+      <HelpTopic Title="Configuring Map Provider" TopicName="igmap-configuring-map-provider" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>JSON のバインド</Title>
+    <Description>このサンプルでは地理シンボル シリーズを使用し、世界の国の位置データを含む JSON データを、マップ コントロールにバインドする方法を示します。</Description>
+<ShortDescription>このサンプルでは地理シリーズを使用し、世界の国の位置データを含む JSON データを、マップ コントロールにバインドする方法を示します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="overview-igmap" />
+      <HelpTopic Title="データ バインディング" TopicName="data-binding-igmap" />
+      <HelpTopic Title="マップ プロバイダーの構成" TopicName="igmap-configuring-map-provider" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.dataSource" LinkUrl="ui.igMap#options:series.dataSource" />
+  </ApiLinks>
+</Sample>
+

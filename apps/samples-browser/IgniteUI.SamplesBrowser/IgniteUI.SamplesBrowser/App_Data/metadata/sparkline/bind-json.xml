@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Data Binding</Title>
+    <Description></Description>
+<ShortDescription>This sample binds to JSON data contained in an external script file..</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igsparkline-overview" />
+      <HelpTopic Title="Data Binding" TopicName="igsparkline-binding-to-data" />
+      <HelpTopic Title="Configuring" TopicName="igsparkline-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>データ バインディング</Title>
+    <Description></Description>
+<ShortDescription>このサンプルは外部のスクリプト ファイルに含まれる JSON データにバインドします。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igsparkline-overview" />
+      <HelpTopic Title="データ バインディング" TopicName="igsparkline-binding-to-data" />
+      <HelpTopic Title="構成" TopicName="igsparkline-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Data Binding,JSON</Tags>
+  <ApiLinks>
+    <ApiLink Text="dataSource" LinkUrl="ui.igBaseChart#options:dataSource" />
+    <ApiLink Text="valueMemberPath" LinkUrl="ui.igsparkline#options:valueMemberPath" />
+  </ApiLinks>
+</Sample>

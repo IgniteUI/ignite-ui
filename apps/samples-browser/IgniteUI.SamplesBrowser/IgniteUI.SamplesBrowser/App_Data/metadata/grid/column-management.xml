@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Column Management</Title>
+    <ShortDescription>
+      This sample demonstrates how to configure Column Resizing, Column Moving and Hiding functionality in igGrid.
+    </ShortDescription>
+    <Description>
+      Resizing:
+      Use the mouse to resize a column by draging its header's right border.
+      Note: Column resizing is not supported on touch enabled devices.
+      Moving:
+      On mouse enabled devices use the mouse to drag and drop column headers to rearrange their columns.
+      On mouse and touch enabled devices use the column moving icon located on the right of each column header to access the column moving dropdown. You can move multiple columns by using the "Move Columns" dialog accessible from each column moving dropdown.
+      Hiding:
+      To hide a column click on the column hiding icon located on the right of each column header.
+      To show a column click on the hidden columns indicator located on the left of the adjacent visible column where the hidden column previously resided. You can choose to hide/unhide multiple columns by using the "Column Chooser" dialog accessible from each hidden columns indicator.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Column Resizing (igGrid)" TopicName="iggrid-column-resizing"/>
+      <HelpTopic Title="Column Moving Overview (igGrid)" TopicName="iggrid-columnmoving-overview"/>
+      <HelpTopic Title="Enabling Column Moving (igGrid)" TopicName="iggrid-columnmoving-enabling"/>
+      <HelpTopic Title="Configuring Column Moving (igGrid)" TopicName="iggrid-columnmoving-configuring"/>
+      <HelpTopic Title="Moving Columns Programmatically (igGrid)" TopicName="iggrid-columnmoving-movingcolumnsprogrammatically"/>
+      <HelpTopic Title="Enabling Column Hiding (igGrid)" TopicName="iggrid-column-hiding-enabling-column-hiding"/>
+      <HelpTopic Title="Column Hiding Grid Events (igGrid)" TopicName="iggrid-column-hiding-grid-events"/>
+      <HelpTopic Title="Configuring Column Hiding (igGrid)" TopicName="iggrid-configure-column-hiding"/>
+      <HelpTopic Title="Configuring the Column Chooser (igGrid)" TopicName="iggrid-hiding-column-chooser"/>
+  </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>列管理</Title>
+    <ShortDescription>
+      このサンプルは、igGrid で列のサイズ変更、列の移動、および非表示機能を構成する方法を紹介します。
+    </ShortDescription>
+    <Description>
+      サイズ変更:
+      マウスでヘッダーの右境界線をドラッグすると、列をサイズ変更します。
+      注: 列サイズ変更はタッチ対応デバイスでサポートされません。
+      移動:
+      マウスを使用するデバイスで、マウスを使用して列ヘッダーをドラッグ アンド ドロップすると、列を再配置できます。
+      タッチ対応デバイスで、各列ヘッダーの右側に配置される列移動アイコンを使用して列移動ドロップダウンにアクセスできます。各列移動ドロップダウンからアクセス可能な「列移動」ダイアログで複数の列を移動できます。
+      非表示:
+      列を非表示にするには、各列ヘッダーの右側に配置される列の非表示アイコンをクリックします。
+      列を表示にするには、非表示にした列に隣接する表示列の左側に配置される非表示列のインジケーターをクリックします。各非表示列のインジケーターを起動する「列選択」ダイアログから複数の列を非表示または表示できます。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="列のサイズ変更 (igGrid)" TopicName="iggrid-column-resizing"/>
+      <HelpTopic Title="列移動の概要 (igGrid)" TopicName="iggrid-columnmoving-overview"/>
+      <HelpTopic Title="列移動の有効化 (igGrid)" TopicName="iggrid-columnmoving-enabling"/>
+      <HelpTopic Title="列移動の構成 (igGrid)" TopicName="iggrid-columnmoving-configuring"/>
+      <HelpTopic Title="コードによる列の移動 (igGrid)" TopicName="iggrid-columnmoving-movingcolumnsprogrammatically"/>
+      <HelpTopic Title="列の非表示の有効化 (igGrid)" TopicName="iggrid-column-hiding-enabling-column-hiding"/>
+      <HelpTopic Title="列の非表示グリッド イベント (igGrid)" TopicName="iggrid-column-hiding-grid-events"/>
+      <HelpTopic Title="列の非表示の構成 (igGrid)" TopicName="iggrid-configure-column-hiding"/>
+      <HelpTopic Title="列チューザーの構成 (igGrid)" TopicName="iggrid-hiding-column-chooser"/>
+    </HelpTopics>
+</LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Column Management</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridResizing" LinkUrl="ui.iggridresizing" />
+    <ApiLink Text="ui.igGridColumnMoving" LinkUrl="ui.iggridcolumnmoving" />
+    <ApiLink Text="ui.igGridHiding" LinkUrl="ui.iggridhiding" />
+  </ApiLinks>
+</Sample>
+

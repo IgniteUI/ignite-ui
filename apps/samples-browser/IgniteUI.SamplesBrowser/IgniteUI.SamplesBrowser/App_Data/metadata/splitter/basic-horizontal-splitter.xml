@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Horizontal Splitter</Title>
+    <Description>The first container contains a master grid with customers. After a row is clicked in master grid, in the second container is shown grid with orders that are made by this customer.</Description>
+  <ShortDescription>This sample demonstrates how to use the Splitter control to manage master/detail grid with horizontal layout. </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Adding igSplitter" TopicName="adding-igsplitter"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>水平スプリッター</Title>
+    <Description>最初のコンテナーは顧客データを含むマスター グリッドを含みます。マスター グリッドの行がクリックした後に 2 つ目のコンテナーにこの顧客の注文を含むグリッドを表示します。</Description>
+  <ShortDescription>このサンプルでは、スプリッター コントロールを使用して水平レイアウトのマスター/詳細グリッドを管理する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igSplitter の追加" TopicName="adding-igsplitter"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/splitter/basic-horizontal-splitter.html</OSSSampleUrl>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="height" LinkUrl="ui.igsplitter#options:height" />
+    <ApiLink Text="panels" LinkUrl="ui.igsplitter#options:panels" />
+    <ApiLink Text="orientation" LinkUrl="ui.igsplitter#options:orientation" />
+  </ApiLinks>
+</Sample>
+

@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Dynamic Load</Title>
+    <ShortDescription>This sample demonstrates how to dynamically load resources using the loader. In this sample, the loader doesn't load the igTree resources until the button is clicked. When you pass in a resource string as a loader parameter, in this case "igTree", the loader fetches the required resources prior to executing the callback function.</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>動的な読み込み</Title>
+    <ShortDescription>このサンプルでは、ローダーを使用して動的にリソースの読み込む方法を紹介します。このサンプルでは、ボタンがクリックされると igTree リソースの読み込みを開始します。「igTree」などのリソース文字列をローダー パラメーターとして渡す場合、ローダーは、コールバック関数を実行する前に必要なリソースを取得します。</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/loader/dynamic-download.html</OSSSampleUrl>
+  <IsFullPostBack>False</IsFullPostBack>
+  <Tags>Lazy Loading</Tags>
+  <ApiLinks>    
+    <ApiLink Text="ready" LinkUrl="ig.loaderClass#options:settings.ready" />
+  </ApiLinks>
+</Sample>

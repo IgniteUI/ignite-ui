@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+
+    <div id="player1"></div>
+
+    <script>
+        $(function () {
+            $("#player1").igVideoPlayer({
+                sources: [
+                    'https://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/Infragistics_Presentation_lowRes_1.h264.mp4',
+                    'https://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/Infragistics_Presentation_lowRes_1.webmvp8.webm',
+                    'https://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/Infragistics_Presentation_lowRes_1.theora.ogv'
+                ],
+                width: "100%",
+                posterUrl: '../../images/samples/video-player/ig-pres.png',
+                fullscreen: false,
+                browserControls: false,
+                autohide: false,
+                autoplay: false,
+                autohideDelay: 2000,
+                title: '$$(ig_pres)',
+                bookmarks: [{
+                    title: '$$(Design)',
+                    description: '$$(ig_design_pres)',
+                    time: 14
+                },
+                {
+                    title: '$$(Develop)',
+                    description: '$$(ig_develop_pres)',
+                    time: 46
+                },
+                {
+                    title: '$$(Experience)',
+                    description: '$$(ig_experience_pres)',
+                    time: 74
+                },
+                {
+                    title: '$$(Final)',
+                    description: '$$(ig_logo)',
+                    time: 100
+                }]
+            });
+        });
+    </script>
+</body>
+</html>
