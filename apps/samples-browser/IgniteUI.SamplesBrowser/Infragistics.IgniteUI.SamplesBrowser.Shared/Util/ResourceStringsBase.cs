@@ -1,15 +1,16 @@
 ﻿using Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Resources;
 using System.Text;
 
 namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
 {
     public class ResourceStringsBase: IResourceStrings
     {
-        private string _controlTitleFormat;
-        private string _sampleTitleFormat;
+        private readonly ResourceManager _resourceManager;
         private IConfig _config;
 
         public string MainResourceFile = "Main";
@@ -75,17 +76,17 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string ErrorSqlHeading { get { return Main("Error_Sql_Heading"); } }
         public string ErrorSqlPageTitle { get { return Main("Error_Sql_Page_Title"); } }
 
+        // Not cached in the instance: one instance serves every request, in English and Japanese.
         public string ComponentTitleFormat
         {
             get
             {
-                if (_controlTitleFormat == null)
-                    _controlTitleFormat = Main("ComponentTitle_Format");
+                string controlTitleFormat = Main("ComponentTitle_Format");
 
-                if (string.IsNullOrEmpty(_controlTitleFormat) || _controlTitleFormat.IndexOf("{0") < 0 || _controlTitleFormat.IndexOf("{1") < 0)
-                    _controlTitleFormat = "{1} Control - jQuery {1} Component - {0}";
+                if (string.IsNullOrEmpty(controlTitleFormat) || controlTitleFormat.IndexOf("{0") < 0 || controlTitleFormat.IndexOf("{1") < 0)
+                    controlTitleFormat = "{1} Control - jQuery {1} Component - {0}";
 
-                return _controlTitleFormat;
+                return controlTitleFormat;
             }
         }
 
@@ -93,13 +94,12 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         {
             get
             {
-                if (_sampleTitleFormat == null)
-                    _sampleTitleFormat = Main("SampleTitle_Format");
+                string sampleTitleFormat = Main("SampleTitle_Format");
 
-                if (string.IsNullOrEmpty(_sampleTitleFormat) || _sampleTitleFormat.IndexOf("{0") < 0 || _sampleTitleFormat.IndexOf("{2") < 0)
-                    _sampleTitleFormat = "{1} Sample - {1} with {2} Control - {0}";
+                if (string.IsNullOrEmpty(sampleTitleFormat) || sampleTitleFormat.IndexOf("{0") < 0 || sampleTitleFormat.IndexOf("{2") < 0)
+                    sampleTitleFormat = "{1} Sample - {1} with {2} Control - {0}";
 
-                return _sampleTitleFormat;
+                return sampleTitleFormat;
             }
         }
 
@@ -112,12 +112,18 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
 
         protected virtual string Main(string key)
         {
-            return _config.GetHttpContext().GetGlobalResourceObject(MainResourceFile, key).ToString();
+            // Was HttpContext.GetGlobalResourceObject("Main", key), i.e. App_GlobalResources/Main.resx in the
+            // culture of the current request. The web project now passes in that resource's ResourceManager.
+            string value = _resourceManager.GetString(key, CultureInfo.CurrentUICulture);
+            if (value == null)
+                throw new KeyNotFoundException(string.Format("The resource string '{0}' is missing from {1}.", key, MainResourceFile));
+            return value;
         }
 
-        protected ResourceStringsBase(IConfig config)
+        protected ResourceStringsBase(IConfig config, ResourceManager resourceManager)
         {
             this._config = config;
+            this._resourceManager = resourceManager ?? throw new ArgumentNullException(nameof(resourceManager));
         }
     }
 }

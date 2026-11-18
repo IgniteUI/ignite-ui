@@ -3,11 +3,12 @@ using Infragistics.IgniteUI.SamplesBrowser.Shared.Entities;
 using Infragistics.IgniteUI.SamplesBrowser.Shared.Enums;
 using System;
 using System.Text;
-using System.Web;
-using System.Web.Mvc;
 using System.Linq;
 using System.Collections.Generic;
 using System.Diagnostics;
+using Microsoft.AspNetCore.Html;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Infragistics.IgniteUI.SamplesBrowser.Shared.HtmlHelperExtensions
 {
@@ -16,15 +17,16 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.HtmlHelperExtensions
         private const string _controlGroupFormat = "<li class=\"GroupHeader\"><a href=\"{2}\">{1}</a></li>";
         private const string _controlFormat = "<li><a href=\"{0}\" class=\"controlItem  controlItemWidth\">{1}</a></li>";
         private const int MAX_GROUP_ITEMS = 10;
-        
-        private static List<HighlightStatusValue> Legend;
-        private static HtmlHelper Html;
-        private static IResourceStrings Resources;
-        private static UrlHelper Url;
 
-        private static int liCount = 0;
+        // Per-thread, so that concurrent requests do not share the rendering state.
+        [ThreadStatic] private static List<HighlightStatusValue> Legend;
+        [ThreadStatic] private static IHtmlHelper Html;
+        [ThreadStatic] private static IResourceStrings Resources;
+        [ThreadStatic] private static IUrlHelper Url;
 
-        public static IHtmlString IndexControlList(this HtmlHelper helper, IEnumerable<ControlGroup> controlGroups, UrlHelper urlHelper, IResourceStrings resources)
+        [ThreadStatic] private static int liCount;
+
+        public static IHtmlContent IndexControlList(this IHtmlHelper helper, IEnumerable<ControlGroup> controlGroups, IUrlHelper urlHelper, IResourceStrings resources)
         {
             Legend = new List<HighlightStatusValue>();
             Resources = resources;

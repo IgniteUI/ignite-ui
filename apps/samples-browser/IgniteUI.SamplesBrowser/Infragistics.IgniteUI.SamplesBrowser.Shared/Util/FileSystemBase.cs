@@ -13,13 +13,13 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string ProductSourcePath { get { return "igniteui"; } }
         public IConfig Config { get; private set; }
         public string DataFileDirectoryName { get { return "data-files"; } }
-        public virtual string AppDataDirectory { get { return MapPath("~\\App_Data\\"); } }
+        public virtual string AppDataDirectory { get { return MapPath("~/App_Data/"); } }
         public string IndexMetadataFile { get { return MetadataDirectory + "index.xml"; } }
         public string AppSamplesMetadataFile { get { return MetadataDirectory + "application-samples.xml"; } }
 		public string MovedLinksMetadataFile { get { return MetadataDirectory + "moved-links.xml"; } }
         public string JsMetadataFile { get { return MetadataDirectory + "js.xml"; } }
         public string ModelsMetadataFile { get { return MetadataDirectory + "models.xml"; } }
-        public string MetadataDirectory { get { return AppDataDirectory + "metadata\\"; } }
+        public string MetadataDirectory { get { return AppDataDirectory + "metadata/"; } }
         public string HTMLSourceDirectory { get { return MapPath("~/HtmlSamples"); } }
         public string TypeScriptDirectory { get { return MapPath("~/TypeScriptSamples"); } }
         public string AngularDirectory { get { return MapPath("~/AngularSamples"); } }
@@ -37,12 +37,12 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
 
         public virtual string SampleMetadataPath(string samplePath, string componentPath)
         {
-            return MetadataDirectory + componentPath + "\\" + samplePath + ".xml";
+            return MetadataDirectory + componentPath + "/" + samplePath + ".xml";
         }
 
         public virtual string ComponentMetadataPath(string componentPath)
         {
-            return MetadataDirectory + componentPath + "\\" + ComponentFileName;
+            return MetadataDirectory + componentPath + "/" + ComponentFileName;
         }
 
         public virtual string HtmlSourcePath(string samplePath, string componentPath)
@@ -133,7 +133,10 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
 
         protected virtual string MapPath(string relativePath)
         {
-            return Config.GetHttpContext().Server.MapPath(relativePath);
+            // Server.MapPath("~/x") equivalent: resolve against the content root, with '/' separators so that
+            // the paths work on every OS (Windows accepts them as well).
+            string path = (relativePath ?? "").TrimStart('~').Replace('\\', '/').TrimStart('/');
+            return Path.Combine(Config.ContentRootPath, path).Replace('\\', '/');
         }
 
         protected FileSystemBase(IConfig config)

@@ -9,7 +9,7 @@
 
 @section HeadContent
 {
-    @Html.Partial("_SampleHead", Model)
+    @await Html.PartialAsync("_SampleHead", Model)
 }
 <section class="sample-page main-content ui-helper-clearfix">
     <div id="controlInfo">        
@@ -54,7 +54,7 @@
             }
             <div class="sampleCtpLabel" style="display: @ctp">@Resources.Main.CTP_Sample_Label</div>
             <div id="sampleContainer" class="sampleContainer ui-helper-clearfix">
-                @Html.Partial("_RunningSample", Model)
+                @await Html.PartialAsync("_RunningSample", Model)
             </div>
             <div id="sampleDescription" class="igsb-sample-desc">
                 @Html.Raw(Model.Sample.Description)
@@ -62,12 +62,12 @@
             
 			<div id="bottomSection" class="bottomSection">
                 <h2 class="pageTitle">@Resources.Main.Code_View</h2>
-                @Html.Partial("_CodeViewer", Model.Sample.Code)
+                @await Html.PartialAsync("_CodeViewer", Model.Sample.Code)
                 @if (Model.Sample.Control.HasApplicationSampleLinks)
                 {
-                    @Html.Partial("_ControlAppSamples", Model.Sample.Control)
+                    @await Html.PartialAsync("_ControlAppSamples", Model.Sample.Control)
                 }
-                @Html.Partial("_LearningSection", Model)
+                @await Html.PartialAsync("_LearningSection", Model)
 			</div>
         </section>
     </div>

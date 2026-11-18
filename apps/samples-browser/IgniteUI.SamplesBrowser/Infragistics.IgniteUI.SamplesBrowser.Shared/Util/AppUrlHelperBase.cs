@@ -5,8 +5,7 @@ using System;
 using System.Collections;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Web;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Http.Extensions;
 
 namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
 {
@@ -293,22 +292,22 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
 
         public string GetBaseUrl()
         {
-            var request = HttpContext.Current.Request;
-            var urlHelper = new UrlHelper(request.RequestContext);
-            var baseUrl = urlHelper.Content("~");
-            return baseUrl;
+            // UrlHelper.Content("~"): the application path with a trailing slash.
+            var context = Config.GetHttpContext();
+            string pathBase = context != null ? context.Request.PathBase.Value : null;
+            return string.IsNullOrEmpty(pathBase) ? "/" : pathBase.TrimEnd('/') + "/";
         }
 
         public string ToCanonical(string lang = "")
         {
             var request = Config.GetHttpContext().Request;
-            string appPath = request.Url.AbsolutePath;
+            string appPath = request.PathBase.Add(request.Path).Value;
 
             switch (lang)
             {
                 case "en": return Config.CanonicalUrlEn + appPath;
                 case "ja": return Config.CanonicalUrlJa + appPath;
-                default: return request.Url.AbsoluteUri;
+                default: return request.GetDisplayUrl();
             }
         }
 

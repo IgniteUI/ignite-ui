@@ -19,7 +19,7 @@
     {
         if (Model.ShowMobileSampleUI)
         {
-            @Html.Partial("_MobileThemes");
+            @await Html.PartialAsync("_MobileThemes")
         }
         <div class="mobileMainContainer">
             <div id="phoneContainer" class="phone ios phoneie7">

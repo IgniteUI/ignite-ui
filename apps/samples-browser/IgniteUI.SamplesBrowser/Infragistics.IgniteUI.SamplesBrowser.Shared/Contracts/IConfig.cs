@@ -1,6 +1,6 @@
 ﻿
 using System.Collections.Generic;
-using System.Web;
+using Microsoft.AspNetCore.Http;
 namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
 {
     public interface IConfig
@@ -41,7 +41,10 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         bool IsLocalInstall { get; }
         bool IsHttps { get; }
         bool EnableLocalInstallGen { get; }
-        HttpContextBase GetHttpContext();
+        /// <summary>The current request, or null outside of one (tools, background work).</summary>
+        HttpContext GetHttpContext();
+        /// <summary>Absolute path of the folder that holds the sample content (HtmlSamples, App_Data, Views, …).</summary>
+        string ContentRootPath { get; }
         string CanonicalUrlEn { get; }
         string CanonicalUrlJa { get; }
     }

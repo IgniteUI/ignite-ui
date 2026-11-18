@@ -1,16 +1,16 @@
 ﻿using IgniteUI.SamplesBrowser.Application.Model;
 using Infragistics.IgniteUI.SamplesBrowser.Shared.Entities;
 using Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories;
+using Infragistics.IgniteUI.SamplesBrowser.Shared.Util;
 using Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels;
 using System.Collections.Generic;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using System.Runtime.Caching;
-using System.Web;
 using System;
-using Infragistics.IgniteUI.SamplesBrowser.Shared.Util;
 using System.IO;
 using System.Linq;
-using System.Configuration;
+using System.Threading.Tasks;
 using IgniteUI.SamplesBrowser.Application;
 
 namespace IgniteUI.SamplesBrowser.Controllers
@@ -32,21 +32,21 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
 		public ActionResult Index()
 		{
-			string startPageUrl = ConfigurationManager.AppSettings["StartPageUrl"];
-			if (startPageUrl == "")
+			string startPageUrl = Config.StartPageUrl;
+			if (string.IsNullOrEmpty(startPageUrl))
 			{
 				//if no start page is defined load the first sample
 				ControlGroup group = (ControlGroup)this.TableOfContentsRepository.GetMasterTableOfContents().TableOfContents.OfType<TableOfContentsGroup>().First().TableOfContents.First();
 				return RedirectToAction("Sample", new { samplePath = "overview", controlPath = group.ControlPathIDs.First() });
 			}
 			else {
-				return Redirect(ConfigurationManager.AppSettings["StartPageUrl"]);
+				return Redirect(startPageUrl);
 			}
         }
 
 		public ActionResult ApplicationSamples()
 		{
-			string redirectMainUrl = ConfigurationManager.AppSettings["NavigationAssetsPath"];
+			string redirectMainUrl = Config.NavigationAssetsPath;
 			return Redirect(redirectMainUrl + "/resources/sample-applications#ignite-ui");
 		}
 
@@ -55,48 +55,41 @@ namespace IgniteUI.SamplesBrowser.Controllers
             string sourcePath = string.Format("{0}/{1}/{2}.js", FileSystem.JsDirectory, name, "typescript");
             Control control = this.ControlRepository.GetControl(name);
             Sample sample = this.SampleRepository.GetSample("typescript", control);
-            string file = SampleSourceCodeRepository.GetTypeScript(sourcePath, sample, new SourceCodeParsingOptions()); 
+            string file = SampleSourceCodeRepository.GetTypeScript(sourcePath, sample, new SourceCodeParsingOptions());
             return Content(file, "application/x-javascript");
         }
 
 		public ActionResult GettingStarted(string filePath)
         {
 			return Redirect("https://www.igniteui.com/help/getting-started");
-			//GettingStartedViewModel model = ViewModelFactory.CreateGettingStartedViewModel(this.PathHelper, this.TableOfContentsRepository, this.HelpContentRepository,
-			//	this.ControlRepository, this.SampleRepository, filePath, MemoryCache.Default);
-			//return View("GettingStarted", model);
         }
 
         //[RequireHttpsForProduction]
-        public ActionResult Sample(string samplePath, string controlPath)
+        public async Task<ActionResult> Sample(string samplePath, string controlPath)
         {
             Control control = this.ControlRepository.GetControl(controlPath);
             if (control == null)
-                throw new HttpException(404, "");     
+                return NotFound();
 
             Sample sample = ViewModelFactory.GetSampleFromTOC(this.TableOfContentsRepository, samplePath, control.PathID, MemoryCache.Default);
 
             if (sample == null)
-                try
+            {
+                sample = this.SampleRepository.GetSample(samplePath, control);
+                if (sample == null)
                 {
-                    sample = this.SampleRepository.GetSample(samplePath, control);
-					if(sample == null){
-						//check if the link is moved and if it is then redirect to the new url
-						var movedLink = this.MovedLinksRepository.GetLinks().Where(x=> x.OldUrl == controlPath+ "/" + samplePath).FirstOrDefault();
-						if (movedLink != null && !movedLink.IsHelpLink)
-						{
-							return RedirectToAction("Sample", new { samplePath = movedLink.NewUrl.Split('/')[1], controlPath = movedLink.NewUrl.Split('/')[0] });
-						}
-						else if (movedLink != null && movedLink.IsHelpLink)
-						{
-							return Redirect(movedLink.NewUrl);
-						}
-					}
+                    //check if the link is moved and if it is then redirect to the new url
+                    var movedLink = this.MovedLinksRepository.GetLinks().Where(x => x.OldUrl == controlPath + "/" + samplePath).FirstOrDefault();
+                    if (movedLink != null && !movedLink.IsHelpLink)
+                    {
+                        return RedirectToAction("Sample", new { samplePath = movedLink.NewUrl.Split('/')[1], controlPath = movedLink.NewUrl.Split('/')[0] });
+                    }
+                    else if (movedLink != null && movedLink.IsHelpLink)
+                    {
+                        return Redirect(movedLink.NewUrl);
+                    }
                 }
-                catch (Exception e)
-                {
-                    throw new HttpException(500, "", e);
-                }
+            }
 			if (sample == null)
 			{
 				sample = this.SampleRepository.GetSample("overview", control);
@@ -105,37 +98,27 @@ namespace IgniteUI.SamplesBrowser.Controllers
 					return RedirectToAction("Sample", new { samplePath = "overview", controlPath = controlPath });
 				}
 				else {
-					throw new HttpException(404, "");
+					return NotFound();
 				}
 			}
 
+            // An ASP.NET sample posts its form here; read the form asynchronously before the (synchronous)
+            // source code processing passes it on to the sample.
+            if (HttpMethods.IsPost(Request.Method) && Request.HasFormContentType)
+                await Request.ReadFormAsync();
 
-            /* We don't think this is needed anymore and it is interfearing with the custom error pages.
-            if (sample == null)
-                return this.RedirectToRoute("aspnet", new { controller = controlPath, action = samplePath });
-            */
-            SampleViewModel model;
-            try
-            {
-                model = ViewModelFactory.CreateSampleViewModel(this.PathHelper, this.TableOfContentsRepository, this.ControlRepository, this.SampleRepository, sample, this.SampleSourceCodeRepository, MemoryCache.Default, new SourceCodeParsingOptions(), this.ApplicationSamplesRepository);
-            }
-            catch (Exception e)
-            {
-                throw new HttpException(500, "", e);
-            }
-            
+            SampleViewModel model = ViewModelFactory.CreateSampleViewModel(this.PathHelper, this.TableOfContentsRepository, this.ControlRepository, this.SampleRepository, sample, this.SampleSourceCodeRepository, MemoryCache.Default, new SourceCodeParsingOptions(), this.ApplicationSamplesRepository);
+
             SampleCode code = model.Sample.Code;
             if (code.IsFile)
             {
                 var responseHeaders = code.FileResponseHeaders;
-                var headerKeys = responseHeaders.Keys;
-                foreach (string key in headerKeys)
-                    this.Response.AddHeader(key, responseHeaders[key]);
+                foreach (string key in responseHeaders.Keys)
+                    this.Response.Headers[key] = responseHeaders[key];
 
-                return File(code.File, "application/octect-stream");
+                return File(code.File, "application/octet-stream");
             }
-            var request = Config.GetHttpContext().Request;
-            if (request.QueryString["mobileview"] != null && sample.Control.IsJQueryMobile)
+            if (Request.Query.ContainsKey("mobileview") && sample.Control.IsJQueryMobile)
                 return View("MobileSample", model);
 
             return View(model);
@@ -145,23 +128,26 @@ namespace IgniteUI.SamplesBrowser.Controllers
         {
             Control control = this.ControlRepository.GetControl(controlPath);
             if (control == null)
-                throw new HttpException(404, "");
+                return NotFound();
             return RedirectToAction("Sample", new { controlPath = controlPath, samplePath="overview" });
         }
 
-        public JavaScriptResult Data(string fileName)
+        public ActionResult Data(string fileName)
         {
             string fullName = string.Format("{0}.js", fileName);
             string file = FileSystem.DataFileSourcePath(fullName, Resources.Culture);
+            if (!System.IO.File.Exists(file))
+                return NotFound();
             JavaScriptSourceBuilder jsBuilder = new JavaScriptSourceBuilder(this.Config, PathHelper);
             return JavaScript(jsBuilder.ReplaceResourceUrls(file));
         }
 
-        public JavaScriptResult Js(string fileName)
+        public ActionResult Js(string fileName)
         {
             string fullName = string.Format("{0}.js", fileName);
             string file = string.Format("{0}/{1}", FileSystem.JsDirectory, fullName);
-            string culture = this.Resources.Culture;
+            if (!System.IO.File.Exists(file))
+                return NotFound();
             IDictionary<string, string> localizedStrings = this.LocalizedSampleStringRepository.GetLocalizedSampleStrings(this.FileSystem.JsMetadataFile);
             JavaScriptSourceBuilder jsBuilder = new JavaScriptSourceBuilder(this.Config, PathHelper);
 
@@ -172,12 +158,12 @@ namespace IgniteUI.SamplesBrowser.Controllers
         /// Combines resources for requests to /js/all.js.
         /// </summary>
         /// <returns>Returns combined JavaScript for all.js.</returns>
-        public JavaScriptResult AllJs()
+        public ActionResult AllJs()
         {
             string cacheKey = "alljs";
             MemoryCache cache = MemoryCache.Default;
             ResourceCombiner combiner = new ResourceCombiner(this.Config);
-            
+
             string allScripts = combiner.GetCachedOuput(cacheKey, cache);
 
             if (string.IsNullOrEmpty(allScripts))
@@ -208,22 +194,21 @@ namespace IgniteUI.SamplesBrowser.Controllers
             return Content(allCss, "text/css");
         }
 
-		[ActionName("secondary-nav")]
-		[OutputCache(Duration=3600, VaryByParam="selected")]
-		public ActionResult SecondaryNavigation(string selected = "")
-		{
-			ViewBag.SamplesBrowserRoot = Config.SamplesBrowserRoot ?? Request.Url.GetLeftPart(UriPartial.Authority) + Url.Content("~");
-			ViewBag.HelpDocUrl = Config.HelpDocUrl;
-			ViewBag.MainApiUrl = Config.MainApiUrl;
-			return PartialView("_HeaderSecondary", selected);
-		}
-
-        public HomeController()
+        // MVC 5's JavaScriptResult.
+        private ContentResult JavaScript(string script)
         {
-            this.Config = new Config();
-            this.Resources = new ResourceStrings(Config);
-            this.FileSystem = new FileSystemHelper(Config);
-            this.PathHelper = new AppUrlHelper(FileSystem, Resources);
+            return Content(script, "application/javascript");
+        }
+
+        // The "secondary-nav" action (the product bar of _HeaderSecondary.cshtml, which the help and API sites
+        // loaded from here) is gone with the partial view: the ig-chrome header replaces it.
+
+        public HomeController(ResourceStrings resources, Config config, FileSystemHelper fileSystem, AppUrlHelper urlHelper)
+        {
+            this.Config = config;
+            this.Resources = resources;
+            this.FileSystem = fileSystem;
+            this.PathHelper = urlHelper;
             this.InitializeTableOfContentsRepository();
             this.ApplicationSamplesRepository = new ApplicationSampleRepository(Resources.Culture, this.FileSystem);
             this.SampleRepository = new SampleRepository(Resources.Culture, this.FileSystem);
@@ -241,24 +226,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
         protected virtual void InitializeHelpContentRepository()
         {
-            this.HelpContentRepository = new HelpContentRepository(this.PathHelper, this.ControlRepository, this.SampleRepository, this.SampleSourceCodeRepository, this.TableOfContentsRepository, MemoryCache.Default, this.ApplicationSamplesRepository);            
-        }
-
-        // For testing purposes
-        public HomeController(ResourceStrings resources, Config config, FileSystemHelper fileSystem, AppUrlHelper urlHelper,
-            TableOfContentsRepository tocRepository, ApplicationSampleRepository appSampleRepository, SampleRepository sampleRepository,
-            ControlRepository controlRepository, HelpContentRepository helpContentRepository, SampleSourceCodeRepository sampleSourceRepository)
-        {
-            this.Resources = resources;
-            this.Config = config;
-            this.FileSystem = fileSystem;
-            this.PathHelper = urlHelper;
-            this.TableOfContentsRepository = tocRepository;
-            this.ApplicationSamplesRepository = appSampleRepository;
-            this.SampleRepository = sampleRepository;
-            this.ControlRepository = controlRepository;
-            this.HelpContentRepository = helpContentRepository;
-            this.SampleSourceCodeRepository = sampleSourceRepository;
+            this.HelpContentRepository = new HelpContentRepository(this.PathHelper, this.ControlRepository, this.SampleRepository, this.SampleSourceCodeRepository, this.TableOfContentsRepository, MemoryCache.Default, this.ApplicationSamplesRepository);
         }
     }
 }

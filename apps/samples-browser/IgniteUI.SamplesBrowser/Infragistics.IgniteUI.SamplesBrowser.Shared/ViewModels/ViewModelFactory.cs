@@ -13,12 +13,20 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
 {
     public static class ViewModelFactory
     {
-        private static IEnumerable<ApplicationSample> _applicationSamples;
+        // Keyed by culture: one process can serve English and Japanese.
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, IEnumerable<ApplicationSample>> _applicationSamples =
+            new System.Collections.Concurrent.ConcurrentDictionary<string, IEnumerable<ApplicationSample>>();
+
+        private static string MasterTableOfContentsCacheKey(TableOfContentsRepository tableOfContentsRepository)
+        {
+            // The culture is part of the key: one process can serve English and Japanese.
+            return "mstTbl_" + tableOfContentsRepository.Culture + "_" + tableOfContentsRepository.ExcludeAspNetMvcRunTime.ToString();
+        }
         
         private static MasterTableOfContents GenerateMasterTableOfContents(TableOfContentsRepository tableOfContentsRepository, 
             ControlRepository controlRepository, SampleRepository sampleRepository, MemoryCache memory)
         {
-            string cacheKey = "mstTbl_" + tableOfContentsRepository.ExcludeAspNetMvcRunTime.ToString();
+            string cacheKey = MasterTableOfContentsCacheKey(tableOfContentsRepository);
             MasterTableOfContents toc = memory != null ? memory.Get(cacheKey) as MasterTableOfContents : null;
             if (toc == null)
             {
@@ -34,7 +42,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
         {
             if (memory == null)
                 return null;
-            string cacheKey = "mstTbl_" + tableOfContentsRepository.ExcludeAspNetMvcRunTime.ToString();
+            string cacheKey = MasterTableOfContentsCacheKey(tableOfContentsRepository);
             MasterTableOfContents toc = memory.Get(cacheKey) as MasterTableOfContents;
             if (toc == null)
                 return null;
@@ -45,15 +53,15 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
         private static IEnumerable<ApplicationSample> GetApplicationSamples(ApplicationSampleRepository appSampleRepository, 
             ControlRepository controlRepository, SampleRepository sampleRepository)
         {
-            if (_applicationSamples == null)
+            return _applicationSamples.GetOrAdd(appSampleRepository.Culture, _ =>
             {
-                _applicationSamples = appSampleRepository.GetApplicationSamples();
-                foreach (var appSample in _applicationSamples)
+                var applicationSamples = appSampleRepository.GetApplicationSamples();
+                foreach (var appSample in applicationSamples)
                 {
                     appSample.LoadControlsAndSamples(controlRepository, sampleRepository);
                 }
-            }
-            return _applicationSamples;
+                return applicationSamples;
+            });
         }
 
         public static IndexViewModel CreateIndexViewModel(IAppUrlHelper urlHelper, TableOfContentsRepository tableOfContentsRepository, 

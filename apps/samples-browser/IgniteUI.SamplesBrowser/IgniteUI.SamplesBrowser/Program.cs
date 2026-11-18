@@ -1,0 +1,227 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text.Encodings.Web;
+using System.Text.Unicode;
+using System.Threading.Tasks;
+using IgniteUI.SamplesBrowser;
+using IgniteUI.SamplesBrowser.Application;
+using IgniteUI.SamplesBrowser.Application.Data;
+using IgniteUI.SamplesBrowser.Application.IgChrome;
+using IgniteUI.SamplesBrowser.Application.Model;
+using Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts;
+using Infragistics.Web.Mvc;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Rewrite;
+using Microsoft.AspNetCore.StaticFiles;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.WebEncoders;
+using Newtonsoft.Json.Serialization;
+
+// The samples browser. Replaces Global.asax and App_Start/RouteConfig, FilterConfig and WebApiConfig of the
+// ASP.NET MVC 5 application.
+
+var builder = WebApplication.CreateBuilder(args);
+IWebHostEnvironment environment = builder.Environment;
+IConfiguration configuration = builder.Configuration;
+
+// --- Services --------------------------------------------------------------------------------------------
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddMemoryCache();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.Cookie.Name = ".SamplesBrowser.Session";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+    options.IdleTimeout = SamplesBrowserContext.SessionIdleTimeout;
+});
+
+builder.Services
+    .AddControllersWithViews()
+    // MVC 5's JSON keeps .NET property names; the samples' client code expects them (Records, TotalRecordsCount, OrderID, …).
+    .AddNewtonsoftJson(options => options.SerializerSettings.ContractResolver = new DefaultContractResolver());
+
+// Razor would write Japanese text as &#x…; entities; the old site wrote the characters.
+builder.Services.Configure<WebEncoderOptions>(options => options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
+
+// The catalog: settings, resource strings, paths and URLs. Request-dependent values are read per call.
+builder.Services.AddSingleton<Config>();
+builder.Services.AddSingleton<IConfig>(services => services.GetRequiredService<Config>());
+builder.Services.AddSingleton<ResourceStrings>();
+builder.Services.AddSingleton<IResourceStrings>(services => services.GetRequiredService<ResourceStrings>());
+builder.Services.AddSingleton<FileSystemHelper>();
+builder.Services.AddSingleton<IFileSystem>(services => services.GetRequiredService<FileSystemHelper>());
+builder.Services.AddSingleton<AppUrlHelper>();
+
+// The Infragistics header and footer.
+builder.Services.Configure<IgChromeOptions>(configuration.GetSection(IgChromeOptions.SectionName));
+builder.Services.AddSingleton<IgChromeService>();
+
+// igUpload: files go to a temporary folder outside the source tree.
+string uploadPath = configuration["SamplesBrowser:FileUploadPath"];
+uploadPath = string.IsNullOrEmpty(uploadPath)
+    ? Path.Combine(Path.GetTempPath(), "igniteui-samples-browser", "uploads")
+    : Path.GetFullPath(Path.Combine(environment.ContentRootPath, uploadPath));
+Directory.CreateDirectory(uploadPath);
+builder.Services.Configure<UploadAppSettings>(settings =>
+{
+    settings.FileUploadPath = uploadPath;
+    settings.maxFileSizeLimit = configuration["SamplesBrowser:MaxFileSizeLimit"] ?? "1048576";
+});
+
+// English and Japanese from one app: the culture comes from the host name (jp.igniteui.com, ja.localhost, …),
+// otherwise from Localization:DefaultCulture. The old site was deployed twice, once per culture.
+var supportedCultures = new[] { new CultureInfo("en"), new CultureInfo("ja") };
+string defaultCulture = configuration["Localization:DefaultCulture"] ?? "en";
+var cultureByHost = configuration.GetSection("Localization:Hosts").Get<Dictionary<string, string>>() ?? new Dictionary<string, string>();
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture(defaultCulture);
+    options.SupportedCultures = supportedCultures;
+    options.SupportedUICultures = supportedCultures;
+    options.RequestCultureProviders = new List<IRequestCultureProvider> { new HostRequestCultureProvider(cultureByHost) };
+});
+
+var app = builder.Build();
+
+SamplesBrowserContext.HttpContextAccessor = app.Services.GetRequiredService<IHttpContextAccessor>();
+NorthwindContext.DataDirectory = Path.Combine(environment.ContentRootPath, "App_Data", "northwind");
+// igUpload's server events (App_Start/UploadConfig.cs): enabled with the file upload samples, which are not ported yet.
+// UploadConfig.RegisterHandlers();
+
+// --- Pipeline --------------------------------------------------------------------------------------------
+
+if (!environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Error/500");
+}
+app.UseStatusCodePagesWithReExecute("/Error/{0}");
+
+// The IIS rewrite rule RemoveTrailingSlashRule.
+app.UseRewriter(new RewriteOptions().AddRedirect("^(.+)/$", "$1", StatusCodes.Status301MovedPermanently));
+
+app.UseRequestLocalization();
+
+// Application_BeginRequest: samples and the help site load data from here cross-origin.
+app.Use((context, next) =>
+{
+    context.Response.Headers.AccessControlAllowOrigin = "*";
+    return next(context);
+});
+
+// The header and footer's CSS, JS and images.
+app.UseIgChromeAssets(app.Services.GetRequiredService<IgChromeService>());
+
+// The product's client files (igniteui/js, igniteui/css) from the npm package, in the request's language.
+string clientFiles = Path.GetFullPath(Path.Combine(environment.ContentRootPath,
+    configuration["SamplesBrowser:IgniteUIClientFiles"] ?? "node_modules/@infragistics/ignite-ui-full"));
+string nodeModules = Path.Combine(environment.ContentRootPath, "node_modules");
+var contentTypes = new FileExtensionContentTypeProvider();
+foreach (string extension in new[] { ".shp", ".dbf", ".itf" })
+    contentTypes.Mappings[extension] = "application/octet-stream";
+contentTypes.Mappings[".m4v"] = "video/m4v";
+
+void ServeFolder(IApplicationBuilder pipeline, string requestPath, string directory)
+{
+    if (!Directory.Exists(directory))
+    {
+        app.Logger.LogWarning("Not serving {RequestPath}: {Directory} does not exist. Run npm install in {ContentRoot}?", requestPath, directory, environment.ContentRootPath);
+        return;
+    }
+    pipeline.UseStaticFiles(new StaticFileOptions
+    {
+        RequestPath = requestPath,
+        FileProvider = new PhysicalFileProvider(directory),
+        ContentTypeProvider = contentTypes,
+    });
+}
+
+// Before /igniteui: the dock manager and the AngularJS directives used to be copied into the same folder.
+ServeFolder(app, "/igniteui/dockmanager", Path.Combine(nodeModules, "@infragistics", "igniteui-dockmanager"));
+ServeFolder(app, "/igniteui/js/extensions", Path.Combine(nodeModules, "igniteui-angularjs"));
+app.UseWhen(context => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ja",
+    ja => ServeFolder(ja, "/igniteui", Path.Combine(clientFiles, "ja")));
+ServeFolder(app, "/igniteui", Path.Combine(clientFiles, "en"));
+
+// The site's own static files. Only these folders are public (App_Data, Views, Controllers, … are not).
+foreach (string folder in new[] { "css", "js", "images", "HtmlSamples", "data-files", "data-files-ja", "AngularSamples", "ReactSamples", "TypeScriptSamples", "Scripts" })
+{
+    ServeFolder(app, "/" + folder, Path.Combine(environment.ContentRootPath, folder));
+}
+
+app.UseSession();
+
+// igUpload's server side (the IGUploadModule HTTP module and IGUploadStatusHandler.ashx of the MVC 5 site).
+app.UseWhen(context => context.Request.Path.Value.Contains("ig_fua34sf345sdf13sdf3454erdsf2345asd3425df5235d54df345"), upload =>
+{
+    // The module flushes the response synchronously, which Kestrel only allows when asked to.
+    upload.Use((context, next) =>
+    {
+        var bodyControl = context.Features.Get<IHttpBodyControlFeature>();
+        if (bodyControl != null)
+            bodyControl.AllowSynchronousIO = true;
+        return next(context);
+    });
+    upload.UseUploadModuleMiddleware();
+});
+app.Map("/IGUploadStatusHandler.ashx", status =>
+{
+    status.UseUploadHandlerMiddleware();
+    // The handler writes its answer and then calls the next middleware; end the branch there.
+    status.Run(context => Task.CompletedTask);
+});
+
+app.UseRouting();
+
+// RouteConfig.RegisterRoutes
+app.MapControllerRoute("TypeScriptSamples", "TypeScriptSamples/{name}/typescript.js", new { controller = "Home", action = "GetTypeScriptFile" });
+app.MapControllerRoute("Default", "", new { controller = "Home", action = "Index" });
+app.MapControllerRoute("ApplicationSamples", "application-samples", new { controller = "Home", action = "ApplicationSamples" });
+app.MapControllerRoute("GettingStarted", "getting-started", new { controller = "Home", action = "GettingStarted", filePath = "getting-started" });
+app.MapControllerRoute("GettingStartedMobile", "getting-started-mobile", new { controller = "Home", action = "GettingStarted", filePath = "getting-started-mobile" });
+app.MapControllerRoute("AllJs", "js/all.js", new { controller = "Home", action = "AllJs" });
+app.MapControllerRoute("DataFiles", "js-data/{fileName}", new { controller = "Home", action = "Data" });
+app.MapControllerRoute("JsFiles", "js/{fileName}", new { controller = "Home", action = "Js" });
+app.MapControllerRoute("AllCss", "css/all.css", new { controller = "Home", action = "AllCss" });
+app.MapControllerRoute("Error", "Error/{code:int}", new { controller = "Error", action = "Status" });
+app.MapControllerRoute("Sample", "{controlPath}/{samplePath}", new { controller = "Home", action = "Sample" });
+app.MapControllerRoute("ASPNET", "aspnet/{controller}/{action}", new { controller = "Home", action = "Index" });
+app.MapControllerRoute("NotFound", "{*url}", new { controller = "Error", action = "NotFound" });
+
+app.Run();
+
+namespace IgniteUI.SamplesBrowser
+{
+    /// <summary>
+    /// Picks the culture of a request from its host name: "Localization:Hosts" maps host names to cultures
+    /// ({ "jp.igniteui.com": "ja", "ja.localhost": "ja" }). Other hosts get Localization:DefaultCulture.
+    /// </summary>
+    public sealed class HostRequestCultureProvider : RequestCultureProvider
+    {
+        private readonly Dictionary<string, string> _cultureByHost;
+
+        public HostRequestCultureProvider(IDictionary<string, string> cultureByHost)
+        {
+            _cultureByHost = new Dictionary<string, string>(cultureByHost, StringComparer.OrdinalIgnoreCase);
+        }
+
+        public override Task<ProviderCultureResult> DetermineProviderCultureResult(HttpContext httpContext)
+        {
+            if (_cultureByHost.TryGetValue(httpContext.Request.Host.Host, out string culture))
+                return Task.FromResult(new ProviderCultureResult(culture));
+            return NullProviderCultureResult;
+        }
+    }
+}
