@@ -1,138 +1,177 @@
-﻿using AutoMapper;
+﻿using IgniteUI.SamplesBrowser.Application;
 using IgniteUI.SamplesBrowser.Application.Data;
 using IgniteUI.SamplesBrowser.Application.Model;
 using IgniteUI.SamplesBrowser.Models.Northwind;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 
 namespace IgniteUI.SamplesBrowser.Models.Repositories
 {
+    /// <summary>
+    /// Maps the Northwind entities to the models the samples use. These were AutoMapper configurations; the
+    /// mappings are written out instead (AutoMapper's current versions are commercially licensed, and these
+    /// are a handful of assignments).
+    /// </summary>
     public class RepositoryMapping
     {
         public AppUrlHelper PathHelper;
+
         #region Northwind
-        public MapperConfiguration MapProducts()
+
+        public IEnumerable<Product> MapProducts(IEnumerable<ProductEntity> products)
         {
-            var configuration = new MapperConfiguration(cfg =>
+            return products.Select(s => new Product
             {
-                cfg.CreateMap<ProductEntity, Product>()
-                    .ForMember(d => d.ID, m => m.MapFrom(s => s.ProductID))
-                    .ForMember(d => d.SupplierName, m => m.MapFrom(s => s.Supplier.CompanyName))
-                    .ForMember(d => d.CategoryName, m => m.MapFrom(s => s.Category.CategoryName))
-                    .ForMember(d => d.Rating, m => m.MapFrom(s => new Random(s.ProductID).Next(5)))
-                    .ForMember(d => d.CategoryImageUrl, m => m.MapFrom(s => PathHelper.FullCategoryImagePath(s.Category.CategoryID)));
-            });
-            return configuration;
+                ID = s.ProductID,
+                ProductName = s.ProductName,
+                SupplierID = s.SupplierID,
+                CategoryID = s.CategoryID,
+                QuantityPerUnit = s.QuantityPerUnit,
+                UnitPrice = s.UnitPrice,
+                UnitsInStock = s.UnitsInStock,
+                UnitsOnOrder = s.UnitsOnOrder,
+                ReorderLevel = s.ReorderLevel,
+                Discontinued = s.Discontinued,
+                SupplierName = s.Supplier?.CompanyName,
+                CategoryName = s.Category?.CategoryName,
+                Rating = new Random(s.ProductID).Next(5),
+                CategoryImageUrl = s.CategoryID.HasValue ? PathHelper.FullCategoryImagePath(s.CategoryID.Value) : null,
+            }).ToList();
         }
 
-        public MapperConfiguration MapCategories()
+        public IEnumerable<Category> MapCategories(IEnumerable<CategoryEntity> categories)
         {
-            var configuration = new MapperConfiguration(cfg =>
+            return categories.Select(s => new Category
             {
-                cfg.CreateMap<CategoryEntity, Category>()
-                    .ForMember(d => d.ID, m => m.MapFrom(s => s.CategoryID))
-                    .ForMember(d => d.ProductCount, m => m.MapFrom(s => s.Products.Count))
-                    .ForMember(d => d.ImageUrl, m => m.MapFrom(s => PathHelper.FullCategoryImagePath(s.CategoryID)))
-                    .ForMember(d => d.Products, m => m.MapFrom(s => s.Products));
-                cfg.CreateMap<ProductEntity, Product>();
-            });
-            return configuration;
+                ID = s.CategoryID,
+                CategoryName = s.CategoryName,
+                Description = s.Description,
+                ProductCount = s.Products.Count,
+                ImageUrl = PathHelper.FullCategoryImagePath(s.CategoryID),
+                Products = MapProducts(s.Products),
+            }).ToList();
         }
 
-        public MapperConfiguration MapEmployees()
+        public IEnumerable<Employee> MapEmployees(IEnumerable<EmployeeEntity> employees)
         {
-            string culture = PathHelper.Resources.Culture;
-            string formatString = (culture == "JA") ? "{1} {0}" : "{0} {1}";
-            var configuration = new MapperConfiguration(cfg =>
-            {
-                cfg.CreateMap<EmployeeEntity, Employee>()
-                    .ForMember(d => d.ID, m => m.MapFrom(s => s.EmployeeID))
-                    .ForMember(d => d.Name, m => m.MapFrom(s => string.Format(formatString, s.FirstName, s.LastName)))
-                    .ForMember(d => d.Supervisor, m => m.MapFrom(s => string.Format(formatString,
-                        s.Employee.FirstName, s.Employee.LastName)))
-                    .ForMember(d => d.ImageUrl, m => m.MapFrom(s => PathHelper.FullEmployeeImagePath(s.EmployeeID)))
-                    .ForMember(d => d.HireDate, m => m.MapFrom(s => s.HireDate.Value.Date.ToShortDateString()))
-                    .ForMember(d => d.BirthDate, m => m.MapFrom(s => s.BirthDate.Value.Date.ToShortDateString()))
-                    .ForMember(d => d.Employees, m => m.MapFrom(s => s.Employees));
-            });
-            return configuration;
+            string formatString = EmployeeNameFormat();
+            return employees.Select(s => MapEmployee(s, formatString)).ToList();
         }
 
-        public MapperConfiguration MapCustomers()
+        private Employee MapEmployee(EmployeeEntity s, string formatString)
         {
-            var configuration = new MapperConfiguration(cfg =>
+            return new Employee
             {
-                cfg.CreateMap<CustomerEntity, Customer>()
-                    .ForMember(d => d.ID, m => m.MapFrom(s => s.CustomerID))
-                    .ForMember(d => d.Orders, m => m.MapFrom(s => s.Orders));
-                cfg.CreateMap<OrderEntity, Order>();
-            });
-            return configuration;
-        }
-
-        public MapperConfiguration MapInvoices()
-        {
-            var configuration = new MapperConfiguration(cfg =>
-            {
-                cfg.CreateMap<InvoiceEntity, Invoice>();
-            });
-            return configuration;
-        }
-
-        public MapperConfiguration MapOrders()
-        {
-            Func<OrderEntity, decimal> orderTotalMethod = (OrderEntity order) =>
-            {
-
-                decimal total = 0;
-
-                foreach (var od in order.OrderDetails)
-                {
-                    total = total + (od.UnitPrice * od.Quantity);
-                }
-
-                return total;
+                ID = s.EmployeeID,
+                Name = string.Format(formatString, s.FirstName, s.LastName),
+                Title = s.Title,
+                TitleOfCourtesy = s.TitleOfCourtesy,
+                BirthDate = s.BirthDate.HasValue ? s.BirthDate.Value.Date.ToShortDateString() : null,
+                HireDate = s.HireDate.HasValue ? s.HireDate.Value.Date.ToShortDateString() : null,
+                Address = s.Address,
+                City = s.City,
+                Region = s.Region,
+                PostalCode = s.PostalCode,
+                Country = s.Country,
+                HomePhone = s.HomePhone,
+                Extension = s.Extension,
+                Notes = s.Notes,
+                Supervisor = s.Employee != null ? string.Format(formatString, s.Employee.FirstName, s.Employee.LastName) : null,
+                ImageUrl = PathHelper.FullEmployeeImagePath(s.EmployeeID),
+                Employees = s.Employees.Select(e => MapEmployee(e, formatString)).ToList(),
             };
+        }
 
-            Func<OrderEntity, int> unitTotalMethod = (OrderEntity order) =>
+        public IEnumerable<Customer> MapCustomers(IEnumerable<CustomerEntity> customers)
+        {
+            return customers.Select(s => new Customer
             {
-                int total = 0;
+                ID = s.CustomerID,
+                CompanyName = s.CompanyName,
+                ContactName = s.ContactName,
+                ContactTitle = s.ContactTitle,
+                Address = s.Address,
+                City = s.City,
+                Region = s.Region,
+                PostalCode = s.PostalCode,
+                Country = s.Country,
+                Phone = s.Phone,
+                Fax = s.Fax,
+                Orders = MapOrders(s.Orders),
+            }).ToList();
+        }
 
-                foreach (var od in order.OrderDetails)
-                {
-                    total = total + od.Quantity;
-                }
-
-                return total;
-            };
-
-            string culture = PathHelper.Resources.Culture;
-            string formatString = (culture == "JA") ? "{1} {0}" : "{0} {1}";
-
-            var configuration = new MapperConfiguration(cfg =>
+        public IEnumerable<Invoice> MapInvoices(IEnumerable<InvoiceEntity> invoices)
+        {
+            return invoices.Select(s => new Invoice
             {
-                cfg.CreateMap<OrderEntity, Order>()
-                    .ForMember(d => d.ContactName, m => m.MapFrom(s => s.Customer.ContactName))
-                    .ForMember(d => d.EmployeeName, m => m.MapFrom(s => string.Format(formatString, s.Employee.FirstName, s.Employee.LastName)))
-                    .ForMember(d => d.ShipperID, m => m.MapFrom(s => s.Shipper.ShipperID))
-                    .ForMember(d => d.ShipperName, m => m.MapFrom(s => s.Shipper.CompanyName))
-                    .ForMember(d => d.TotalPrice, m => m.MapFrom(s => orderTotalMethod(s)))
-                    .ForMember(d => d.TotalItems, m => m.MapFrom(s => unitTotalMethod(s)));
-            });
-            return configuration;
+                ShipName = s.ShipName,
+                ShipAddress = s.ShipAddress,
+                ShipCity = s.ShipCity,
+                ShipRegion = s.ShipRegion,
+                ShipPostalCode = s.ShipPostalCode,
+                ShipCountry = s.ShipCountry,
+                CustomerID = s.CustomerID,
+                Address = s.Address,
+                City = s.City,
+                Region = s.Region,
+                PostalCode = s.PostalCode,
+                Country = s.Country,
+                Salesperson = s.Salesperson,
+                OrderID = s.OrderID,
+                OrderDate = s.OrderDate,
+                RequiredDate = s.RequiredDate,
+                ShippedDate = s.ShippedDate,
+                ProductID = s.ProductID,
+                ProductName = s.ProductName,
+                UnitPrice = s.UnitPrice,
+                Quantity = s.Quantity,
+                Discount = s.Discount,
+                ExtendedPrice = s.ExtendedPrice,
+                Freight = s.Freight,
+            }).ToList();
+        }
 
+        public IEnumerable<Order> MapOrders(IEnumerable<OrderEntity> orders)
+        {
+            string formatString = EmployeeNameFormat();
+            return orders.Select(s => new Order
+            {
+                OrderID = s.OrderID,
+                CustomerID = s.CustomerID,
+                EmployeeID = s.EmployeeID,
+                OrderDate = s.OrderDate,
+                RequiredDate = s.RequiredDate,
+                ShippedDate = s.ShippedDate,
+                ShipVia = s.ShipVia,
+                Freight = s.Freight,
+                ShipName = s.ShipName,
+                ShipAddress = s.ShipAddress,
+                ShipCity = s.ShipCity,
+                ShipRegion = s.ShipRegion,
+                ShipPostalCode = s.ShipPostalCode,
+                ShipCountry = s.ShipCountry,
+                ContactName = s.Customer?.ContactName,
+                EmployeeName = s.Employee != null ? string.Format(formatString, s.Employee.FirstName, s.Employee.LastName) : null,
+                ShipperID = s.Shipper != null ? s.Shipper.ShipperID : 0,
+                ShipperName = s.Shipper?.CompanyName,
+                TotalPrice = s.OrderDetails.Sum(od => od.UnitPrice * od.Quantity),
+                TotalItems = s.OrderDetails.Sum(od => (int)od.Quantity),
+            }).ToList();
         }
 
         #endregion Northwind
 
+        private string EmployeeNameFormat()
+        {
+            // Japanese names are family name first.
+            return (PathHelper.Resources.Culture == "JA") ? "{1} {0}" : "{0} {1}";
+        }
+
         public RepositoryMapping()
         {
-            Config cfg = new Config();
-            FileSystemHelper fs = new FileSystemHelper(cfg);
-            ResourceStrings r = new ResourceStrings(cfg);
-            PathHelper = new AppUrlHelper(fs, r);
+            PathHelper = SamplesBrowserContext.GetService<AppUrlHelper>();
         }
     }
 }

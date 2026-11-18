@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
+using IgniteUI.SamplesBrowser.Application;
 
 namespace IgniteUI.SamplesBrowser.Models.Repositories
 {
@@ -70,7 +70,7 @@ namespace IgniteUI.SamplesBrowser.Models.Repositories
 
         public void Save()
         {
-            HttpContext.Current.Session[this._sessionKey] = items;
+            SamplesBrowserContext.SetSessionObject(this._sessionKey, items);
         }
 
     }
