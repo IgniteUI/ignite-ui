@@ -22,7 +22,6 @@ bld/
 [Oo]bj/
 [Ll]og/
 [Dd]ist/
-modules/
 
 # Visual Studio 2015 cache/options directory
 .vs/
@@ -194,7 +193,6 @@ ClientBin/
 *.publishsettings
 node_modules/
 orleans.codegen.cs
-package-lock.json
 npm-shrinkwrap.json
 
 # Since there are multiple workflows, uncomment next line to ignore bower_components

@@ -1,4 +1,9 @@
-var grunt = require('grunt');
+// Bundle definitions for the product build: which modules go into which combined file, and how
+// each file is prepared before it is combined. The lists are order-sensitive.
+import { expand } from './fs-utils.mjs';
+
+// The configuration created last; the locale processing functions read their own target from it.
+let current;
 
 /**
  * Prepare bundles for each localization
@@ -285,10 +290,10 @@ function schedulerBundle(rootPath, trial) {
  * @param {bool} trial Add licensing file
  */
 function allModuleTrialFiles(rootPath, trial) {
-    var files = grunt.file.expand(rootPath + "/*.js"),
+    var files = expand(rootPath + "/*.js"),
         pairs = {};
 
-    files = files.concat(grunt.file.expand(rootPath + "/../infragistics.loader.js"));
+    files = files.concat(expand(rootPath + "/../infragistics.loader.js"));
     for (var i = 0; i < files.length; i++) {
         if (files[i].indexOf("licensing") === -1) {
             pairs[files[i]] = [
@@ -306,14 +311,14 @@ function allModuleTrialFiles(rootPath, trial) {
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
  */
 function allCSSTrialFiles(rootPath) {
-    var files = grunt.file.expand(rootPath + "/*.css"),
+    var files = expand(rootPath + "/*.css"),
         pairs = {};
 
     for (var i = 0; i < files.length; i++) {
         if (files[i].indexOf("licensing") === -1) {
             pairs[files[i]] = [
                 files[i],
-                `./modules/igniteui/src/css/structure/modules/licensing.css`
+                `./node_modules/ignite-ui/src/css/structure/modules/licensing.css`
             ];
         }
     }
@@ -331,7 +336,7 @@ function buildLocaleMergePairs(locale, rootPath) {
         i18nPath = modulePath + "i18n/",
         srcPath = rootPath + locale + "/js/modules/i18n/",
         fileName = "",
-        localeFiles = grunt.file.expand(srcPath + "*-" + locale + ".js");
+        localeFiles = expand(srcPath + "*-" + locale + ".js");
 
     for (i = 0; i < localeFiles.length; i++) {
         fileName = localeFiles[i].split("/").pop();
@@ -365,7 +370,7 @@ function buildLocaleMergePairs(locale, rootPath) {
 function processLocaleFiles(config, locale) {
     //return process function
     return function (src, filepath) {
-        var files = module.exports.concat[config].files;
+        var files = current.concat[config].files;
         if (!files[filepath]) {
             //locale file
             var pairName = pairNameFromLocale(filepath, locale);
@@ -376,7 +381,7 @@ function processLocaleFiles(config, locale) {
             }
         } else if (files[filepath].locale) {
             src = appendAfterAMDWraps(src, "<%= locale %>");
-            src = grunt.template.process(src, { data: { locale: files[filepath].locale } });
+            src = src.split("<%= locale %>").join(files[filepath].locale);
             return src;
         }
         // fail miserably
@@ -434,7 +439,7 @@ function removeStrictStatements(src) {
 /**
  * Replace the AMD wrap with generic IIFE, suitable to be wrapped further in combined files.
  * Also removes any lines marked with `//REMOVE_FROM_COMBINED_FILE` by default.
- * Note: This function is used directly as a Grunt concat [`process`](https://github.com/gruntjs/grunt-contrib-concat#process) handler.
+ * Note: This function is used directly as a `process` handler when files are combined.
  * @param {string} src Text to process
  * @param {string} filepath
  * @param {boolean} skipLineRemove Skip removing lines marked for removal in combined files
@@ -449,7 +454,12 @@ function replaceAMDWraps(src, filepath, skipLineRemove) {
     return src;
 }
 
-module.exports = {
+/**
+ * Builds the bundle configuration. It reads the contents of `dist/`, so it must be called after
+ * the sources have been copied there.
+ */
+export function createBundleConfig() {
+    const config = {
     concat: {
         locale: {
             files: buildLocaleBundles()
@@ -1146,3 +1156,6 @@ module.exports = {
         trialModules: allCSSTrialFiles("./dist/TRIAL/*/css/structure/modules")
     }
 };
+    current = config;
+    return config;
+}
