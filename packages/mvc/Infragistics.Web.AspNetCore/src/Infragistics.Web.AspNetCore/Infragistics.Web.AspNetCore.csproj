@@ -7,6 +7,8 @@
     <lang></lang>
     <ConfigName></ConfigName>
     <TargetFrameworks>net5.0;net6.0;net7.0;net8.0;net9.0;net10.0</TargetFrameworks>
+    <!-- In the samples browser's solution (apps/samples-browser), only the target framework the app uses. -->
+    <TargetFrameworks Condition="'$(SolutionName)' == 'Infragistics.IgniteUI.SamplesBrowser'">net10.0</TargetFrameworks>
     <DelaySign>true</DelaySign>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <AssemblyName>Infragistics.Web.AspNetCore</AssemblyName>
