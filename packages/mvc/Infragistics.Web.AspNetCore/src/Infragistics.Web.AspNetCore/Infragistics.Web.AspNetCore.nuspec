@@ -7,32 +7,28 @@
 		<owners>Infragistics</owners>
 		<requireLicenseAcceptance>false</requireLicenseAcceptance>
 		<description>Infragistics.Web.AspNetCore$lang$ Class Library $ConfigName$</description>
+		<!-- No dependency on the IgniteUI package (the client files, with its jQuery packages): projects of these target
+		     frameworks cannot use its content/ folder, and get the client files from npm or the CDN (#69). -->
 		<dependencies>
 			<group targetFramework=".NET5.0">
 				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="5.0.0" exclude="Build,Analyzers" />
 				<!-- Mvc.NewtonsoftJson 5.0 asks for Newtonsoft.Json 12.0.2, which has a known vulnerability. -->
 				<dependency id="Newtonsoft.Json" version="13.0.3" exclude="Build,Analyzers" />
-				<dependency id="IgniteUI$lang$" version="18.1.88" />
 			</group>
 			<group targetFramework=".NET6.0">
 				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="6.0.0" exclude="Build,Analyzers" />
-				<dependency id="IgniteUI$lang$" version="18.1.88" />
 			</group>
 			<group targetFramework=".NET7.0">
 				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="7.0.0" exclude="Build,Analyzers" />
-				<dependency id="IgniteUI$lang$" version="18.1.88" />
 			</group>
 			<group targetFramework=".NET8.0">
 				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="8.0.0" exclude="Build,Analyzers" />
-				<dependency id="IgniteUI$lang$" version="18.1.88" />
 			</group>
 			<group targetFramework=".NET9.0">
 				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="9.0.0" exclude="Build,Analyzers" />
-				<dependency id="IgniteUI$lang$" version="18.1.88" />
 			</group>
 			<group targetFramework=".NET10.0">
 				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="10.0.0" exclude="Build,Analyzers" />
-				<dependency id="IgniteUI$lang$" version="18.1.88" />
 			</group>
 		</dependencies>
 	</metadata>

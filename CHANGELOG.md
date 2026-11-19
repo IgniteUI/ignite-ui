@@ -90,6 +90,11 @@ adds an entry under "Unreleased" in the same pull request.
 - ASP.NET Core: on .NET 5 the package depends on Newtonsoft.Json 13.0.3 instead of 12.0.2, which has a
   known high severity vulnerability
   ([GHSA-5crp-9r3c-p9vr](https://github.com/advisories/GHSA-5crp-9r3c-p9vr)). (#74)
+- ASP.NET Core: the package no longer depends on the `IgniteUI` package of the client files (`IgniteUI.JP`
+  for `Infragistics.Web.AspNetCore.JP`), which brought old jQuery packages with known moderate severity
+  vulnerabilities (jQuery 3.0.0, jQuery UI 1.12.0) into every project that referenced the wrapper.
+  ASP.NET Core projects could not use that package's files; get the client files from npm
+  (`@infragistics/ignite-ui-full`) or the Infragistics CDN. (#69)
 
 ## 25.1.3 - 2026-06-03
 

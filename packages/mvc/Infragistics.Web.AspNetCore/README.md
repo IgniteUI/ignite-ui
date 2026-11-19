@@ -5,8 +5,19 @@ markup and initialization scripts, the models of the grids, the tree and the cha
 operations, and the igUpload middleware. They ship as the NuGet packages `Infragistics.Web.AspNetCore` and
 `Infragistics.Web.AspNetCore.JP`.
 
-Some sources are shared with other projects and are included by relative path: the upload middleware from
+Some sources live outside this folder and are included by relative path: the upload middleware from
 `../ignite-ui-mvc-lob/FileUpload.Dnx` and the generated chart models from `../ignite-ui-mvc-dv/Infragistics.Web.Mvc.Dnx`.
+
+## Client files
+
+The package holds the server side only. It does not depend on the `IgniteUI` NuGet package of the client files
+(#69): projects of its target frameworks (.NET 5 and later) do not get a package's `content/` files, and that package
+brought old jQuery packages with known vulnerabilities. An application gets the controls' JavaScript and CSS from:
+
+- npm: `@infragistics/ignite-ui-full` (licensed, from the private feed `packages.infragistics.com`; English files in
+  `en`, Japanese in `ja`) or `@infragistics/ignite-ui-trial`. The samples browser serves them from `node_modules`
+  ("How it works" in `apps/samples-browser/README.md`);
+- the Infragistics CDN, for example `https://cdn-na.infragistics.com/igniteui/2025.1/latest/js/infragistics.core.js`.
 
 ## Building
 
