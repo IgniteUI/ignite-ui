@@ -29,8 +29,6 @@ function productGrid(features, options) {
 }
 
 describe('igGrid selection API', () => {
-    // Known bug JQ4-PUSH-RESIZING, #103 (Tests/README.md): on jQuery 4, igGridResizing throws
-    // "ths.push is not a function" while it creates this grid (Resizing with a fixed column).
     it('activeCell describes the cell selected last, also next to row selectors', async () => {
         const $grid = await productGrid([
             { name: 'Selection', activation: true, mode: 'cell' },
