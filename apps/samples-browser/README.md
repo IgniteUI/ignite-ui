@@ -62,9 +62,104 @@ it from its content root (the project folder); only the folders above that hold 
   `-p:IgniteUIWrapperSource=package` to use the published `Infragistics.Web.AspNetCore` package instead
   (`-p:IgniteUIWrapperVersion=9.25.1.4` by default).
 - **Data.** The Northwind data of the server-side samples is loaded into memory from
-  `App_Data/northwind/{en,ja}.json` (`Application/Data/Northwind/NorthwindContext.cs`). The files are a JSON
-  export of the SQL Server databases in `App_Data/sampledata`, without the binary columns, which the app no
-  longer uses. A visitor's edits are kept for that visitor (in memory, 20 minutes idle), as before.
+  `App_Data/northwind/{en,ja}.json` (`Application/Data/Northwind/NorthwindContext.cs`). No database is used.
+  A visitor's edits are kept for that visitor (in memory, 20 minutes idle), as before.
+
+### Where the Northwind data comes from
+
+The JSON files are a one-off export of the SQL Server databases the MVC 5 site attached through LocalDB or SQL
+Express. Those databases (`App_Data/sampledata/{en,ja}/{sql10,sql11,sql13}/*.mdf` and `*.ldf`, 12 files,
+51 MB) were deleted after the export; commit `96d315c70` on this branch, `59d3c951c` on `master` and the
+`25.1` branch still have them. The export (2026-11-18) read `sql13/NORTHWND.MDF` (English) and
+`sql13/NORTHWND-JA.mdf` (Japanese) and kept these tables and columns, without the binary `Picture` and `Photo`
+columns and without `null` values; the app builds the Invoices view from them:
+
+| Table | Columns | Rows (en / ja) |
+|---|---|---|
+| Categories | CategoryID, CategoryName, Description | 8 / 9 |
+| Customers | CustomerID, CompanyName, ContactName, ContactTitle, Address, City, Region, PostalCode, Country, Phone, Fax | 91 / 91 |
+| Employees | EmployeeID, LastName, FirstName, Title, TitleOfCourtesy, BirthDate, HireDate, Address, City, Region, PostalCode, Country, HomePhone, Extension, Notes, ReportsTo | 9 / 9 |
+| Shippers | ShipperID, CompanyName, Phone | 3 / 3 |
+| Suppliers | SupplierID, CompanyName, ContactName, Country | 29 / 29 |
+| Products | ProductID, ProductName, SupplierID, CategoryID, QuantityPerUnit, UnitPrice, UnitsInStock, UnitsOnOrder, ReorderLevel, Discontinued | 77 / 77 |
+| Orders | OrderID, CustomerID, EmployeeID, OrderDate, RequiredDate, ShippedDate, ShipVia, Freight, ShipName, ShipAddress, ShipCity, ShipRegion, ShipPostalCode, ShipCountry | 830 / 830 |
+| OrderDetails | OrderID, ProductID, UnitPrice, Quantity, Discount (from `[Order Details]`) | 2155 / 2155 |
+
+To repeat it: check out a commit that has the files, copy an `.mdf` and its `.ldf` somewhere outside the
+repository (attaching upgrades the file), create a LocalDB instance (`sqllocaldb create export` and
+`sqllocaldb start export`), and run this .NET 10 file-based program with `dotnet run export-northwind.cs --
+<copy of the .mdf> <output .json>`; then `sqllocaldb delete export`.
+
+<details>
+<summary><code>export-northwind.cs</code></summary>
+
+```csharp
+#:package Microsoft.Data.SqlClient@6.1.2
+#:property JsonSerializerIsReflectionEnabledByDefault=true
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Unicode;
+using Microsoft.Data.SqlClient;
+
+var mdf = Path.GetFullPath(args[0]);
+var outFile = Path.GetFullPath(args[1]);
+var instance = @"(localdb)\export";
+var dbName = "nw_export_" + Path.GetFileNameWithoutExtension(mdf).Replace("-", "_");
+var cs = $"Data Source={instance};AttachDbFilename={mdf};Initial Catalog={dbName};Integrated Security=True;TrustServerCertificate=True";
+
+var tables = new (string Name, string Sql)[]
+{
+    ("Categories", "SELECT CategoryID, CategoryName, Description FROM Categories ORDER BY CategoryID"),
+    ("Customers", "SELECT CustomerID, CompanyName, ContactName, ContactTitle, Address, City, Region, PostalCode, Country, Phone, Fax FROM Customers ORDER BY CustomerID"),
+    ("Employees", "SELECT EmployeeID, LastName, FirstName, Title, TitleOfCourtesy, BirthDate, HireDate, Address, City, Region, PostalCode, Country, HomePhone, Extension, Notes, ReportsTo FROM Employees ORDER BY EmployeeID"),
+    ("Shippers", "SELECT ShipperID, CompanyName, Phone FROM Shippers ORDER BY ShipperID"),
+    ("Suppliers", "SELECT SupplierID, CompanyName, ContactName, Country FROM Suppliers ORDER BY SupplierID"),
+    ("Products", "SELECT ProductID, ProductName, SupplierID, CategoryID, QuantityPerUnit, UnitPrice, UnitsInStock, UnitsOnOrder, ReorderLevel, Discontinued FROM Products ORDER BY ProductID"),
+    ("Orders", "SELECT OrderID, CustomerID, EmployeeID, OrderDate, RequiredDate, ShippedDate, ShipVia, Freight, ShipName, ShipAddress, ShipCity, ShipRegion, ShipPostalCode, ShipCountry FROM Orders ORDER BY OrderID"),
+    ("OrderDetails", "SELECT OrderID, ProductID, UnitPrice, Quantity, Discount FROM [Order Details] ORDER BY OrderID, ProductID"),
+};
+
+var result = new Dictionary<string, List<Dictionary<string, object?>>>();
+using (var conn = new SqlConnection(cs))
+{
+    conn.Open();
+    foreach (var (name, sql) in tables)
+    {
+        var rows = new List<Dictionary<string, object?>>();
+        using var cmd = new SqlCommand(sql, conn);
+        using var reader = cmd.ExecuteReader();
+        while (reader.Read())
+        {
+            var row = new Dictionary<string, object?>();
+            for (int i = 0; i < reader.FieldCount; i++)
+            {
+                object? v = reader.IsDBNull(i) ? null : reader.GetValue(i);
+                if (v is DateTime d) v = d.ToString("yyyy-MM-dd'T'HH:mm:ss");
+                if (v is string s) v = s.Trim();
+                if (v is float f) v = (double)f;
+                if (v != null) row[reader.GetName(i)] = v; // nulls are left out
+            }
+            rows.Add(row);
+        }
+        result[name] = rows;
+        Console.WriteLine($"{name}: {rows.Count}");
+    }
+}
+using (var master = new SqlConnection($"Data Source={instance};Initial Catalog=master;Integrated Security=True;TrustServerCertificate=True"))
+{
+    master.Open();
+    SqlConnection.ClearAllPools();
+    using var cmd = new SqlCommand($"ALTER DATABASE [{dbName}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; EXEC sp_detach_db '{dbName}'", master);
+    cmd.ExecuteNonQuery();
+}
+
+// One table per line keeps the diffs reviewable.
+var options = new JsonSerializerOptions { Encoder = JavaScriptEncoder.Create(UnicodeRanges.All) };
+var lines = result.Keys.Select(k => $"  \"{k}\": " + JsonSerializer.Serialize(result[k], options));
+File.WriteAllText(outFile, "{\n" + string.Join(",\n", lines) + "\n}\n");
+```
+
+</details>
 
 ## Configuration
 
