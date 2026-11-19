@@ -70,15 +70,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
                 : null;
         }
 
-        private bool GetIsExcludedFromJsFiddle()
-        {
-            bool boolValue = false;
-            string value = GetElementAttributeValue(XmlSchema.Elements.JsFiddle, XmlSchema.Attributes.Exclude);
-            if (!string.IsNullOrEmpty(value))
-                bool.TryParse(value, out boolValue);
-            return boolValue;
-        }
-
         private Sample ProcessSampleXml(Sample sample)
         {
             sample.Title = !string.IsNullOrEmpty(_tempTitle) ? _tempTitle : GetElementValue(XmlSchema.Elements.Title);
@@ -152,7 +143,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             sample.Control = control;
             sample.RedirectSourcePath = _redirectSourcePath;
             sample = ProcessSampleXml(sample);
-            sample.IsExcludedFromJsFiddle = GetIsExcludedFromJsFiddle();
             sample.SampleViewPathResolved = GetSampleViewPath(sample);
             sample.SampleControllerPathResolved = GetSampleControllerPath(sample);
             return sample;

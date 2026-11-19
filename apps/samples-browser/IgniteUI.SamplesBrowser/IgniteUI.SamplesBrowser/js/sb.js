@@ -308,10 +308,8 @@ function getMobile() {
 function SetMobileFeatures() {
 	var isMobileDevice = isMobile();
 	if (isMobileDevice) {
-		var jsFiddle = $("#JSFiddle");
 		var downloadButton = $(".downloadButton");
 		var hamDownloadButton = $('.hamburgerMenu .navCategoryTitle a[href*="download"]');
-		jsFiddle ? jsFiddle.css("display", "none") : "";
 		downloadButton ? downloadButton.css("display", "none") : "";
 		hamDownloadButton ? hamDownloadButton.css("display", "none") : "";
 	}

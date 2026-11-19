@@ -46,16 +46,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string HelpDocUrl { get { return GetAppSetting("HelpDocUrl"); } }
         public string HelpDocUrlFormat { get { return GetAppSetting("HelpDocUrlFormat"); } }        
 
-        /*** JsFiddle GitHub Implementation ***/
-        public string JQueryVersion { get { return GetAppSetting("JQueryVersion"); } }
-        public string JQueryForMobileVersion { get { return GetAppSetting("JQueryForMobileVersion"); } }
-        public bool DisableJsFiddle { get { return GetBoolAppSetting("DisableJsFiddle"); } }
-
-        public string JsFiddleGitHubUrl { get { return GetAppSetting("JsFiddleGitHubUrl"); } }
-        public string JsFiddleGitHubRepository { get { return GetAppSetting("JsFiddleGitHubRepository"); } }
-        public string JsFiddleGitHubUserName { get { return GetAppSetting("JsFiddleGitHubUserName"); } }
-        /*** JsFiddle GitHub Implementation ***/
-
         public bool UseVirtualProductSource { get { return GetBoolAppSetting("UseVirtualProductSource"); } }
         public bool ReplaceLocalizedStringsAtRuntime { get { return GetBoolAppSetting("ReplaceLocalizedStringsAtRuntime"); } }
 

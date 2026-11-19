@@ -1613,41 +1613,6 @@ so that the content is unclickable while menu is shown
 	overflow : auto;
 }
 
-/* --- JsFiddle Settings --- */
-/* JSFiddle button */
-#JSFiddle input
-{
-	color      : #fff;
-	border     : none;
-	padding    : 10px 10px 10px 50px;
-	background : url(../images/JSFiddle-img.png) no-repeat 10px center #09f;
-}
-
-#JSFiddle input:hover
-{
-	box-shadow : 0 -10px 10px rgba(255, 255, 255, 0.1) inset;
-}
-
-#JSFiddle a
-{
-	background  : url(../images/JSFiddle-img.png) no-repeat 10px center #09f;
-	color       : #fff;
-	border      : none;
-	padding     : 0 10px 0 50px;
-	position    : relative;
-	float       : right;
-	line-height : 40px;
-	font-size   : 16px;
-}
-
-#JSFiddle a:hover
-{
-	text-decoration : none;
-	background      : url(../images/JSFiddle-img.png) no-repeat 10px center #0083db;
-    }
-
-/* --- End JsFiddle Settings --- */
-    
 .learning-section ul
 {
 	list-style : none;

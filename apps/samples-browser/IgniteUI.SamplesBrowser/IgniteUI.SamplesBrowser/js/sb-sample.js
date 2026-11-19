@@ -396,7 +396,7 @@ function ReloadContent(contents) {
 }
 
 function UpdateContent(contents) {
-	var htmlContent, relURL, isMobileContent, JSFiddleContent, detailsContent,
+	var htmlContent, relURL, isMobileContent, detailsContent,
 		noSrcScripts, bottomSection, scrollLeft, scrollTop, ngApp;
 	if (contents) {
 		htmlContent = contents.htmlContent;

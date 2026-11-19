@@ -68,7 +68,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 				this.SampleRepository, sample, this.SampleSourceCodeRepository, this.MemoryCache, sourceOptions, this.ApplicationSampleRepository);
 			this._helpContent.AddSample(sample);
 			sampleViewModel.ShowMobileSampleUI = false;
-			sampleViewModel.Sample.Code.JsFiddleSettings = new JsFiddleSettings(false);
 			codeSample.SampleViewModel = sampleViewModel;
 
 			if (codeSample.SampleViewModel.Sample.Code.HasRunningSampleHead && codeSample.SampleViewModel.Sample.Code.HasRunningSampleBody)
@@ -104,7 +103,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
                 this.SampleRepository, sample, this.SampleSourceCodeRepository, this.MemoryCache, sourceOptions, this.ApplicationSampleRepository);
             this._helpContent.AddSample(sample);
             sampleViewModel.ShowMobileSampleUI = false;
-            sampleViewModel.Sample.Code.JsFiddleSettings = new JsFiddleSettings(false);
             codeExample.SampleViewModel = sampleViewModel;
 
             if (codeExample.SampleViewModel.Sample.Code.HasRunningSampleHead && codeExample.SampleViewModel.Sample.Code.HasRunningSampleBody)

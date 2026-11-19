@@ -22,8 +22,6 @@ Note: For demonstration purposes, uploaded files must be smaller than 1 MB. Any 
   <Status></Status>
   <IsOSS>True</IsOSS>
 
-  <!-- Excluding from jsFiddle because it cannot parse the TypeScript input. -->
-  <JsFiddle Exclude="true"></JsFiddle>
   <IsFullPostBack>False</IsFullPostBack>
   <MinSampleSize>TabletPortrait</MinSampleSize>
   <Tags>TypeScript</Tags>

@@ -12,12 +12,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         IEnumerable<string> StyleSheetsReferencedOnMasterPage { get; }
         string DefaultCulture { get; }
         string GetRequestQueryString(string p);
-        bool DisableJsFiddle { get; }
-        string JsFiddleGitHubUrl { get; }
-        string JQueryForMobileVersion { get; }
-        string JQueryVersion { get; }
-        string JsFiddleGitHubUserName { get; }
-        string JsFiddleGitHubRepository { get; }
         string ApplicationSampleUrlRoot { get; }
         string GADomain { get; }
         string GetMobileDeviceFromRequest();

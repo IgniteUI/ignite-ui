@@ -240,32 +240,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
             else
                 this.PageTitle = string.Format(Resources.SampleTitleFormat, Resources.ProductTitle, this.Sample.Title, this.Sample.Control.Name);
 
-            if (sample.IsAspNetMvc)
-            {
-                this.Sample.Code.JsFiddleSettings = new JsFiddleSettings(false);
-            }
-            else
-            {
-                if (Url.Config.DisableJsFiddle)
-                    this.Sample.Code.JsFiddleSettings = new JsFiddleSettings(false);
-                else
-                {
-                    string culture = Resources.Culture;
-                    JsFiddleSettings fiddleSettings = new JsFiddleSettings(true && !sample.IsExcludedFromJsFiddle);
-                    fiddleSettings.JsFiddleGitHubUrl = Url.Config.JsFiddleGitHubUrl;
-                    if (!fiddleSettings.JsFiddleGitHubUrl.EndsWith("/"))
-                        fiddleSettings.JsFiddleGitHubUrl += "/";
-                    fiddleSettings.JsFiddleGitHubUrl = string.Format("{0}jquery/{1}/{2}/{3}/tree/master/{4}/HtmlSamples/{5}/{6}/", fiddleSettings.JsFiddleGitHubUrl,
-                        (sample.Control.IsJQueryMobile ? Url.Config.JQueryForMobileVersion : Url.Config.JQueryVersion),
-                        Url.Config.JsFiddleGitHubUserName,
-                        Url.Config.JsFiddleGitHubRepository,
-                        culture,
-                        (sample.ControlPathResolved == "tree" ? "tree-control" : sample.ControlPathResolved.ToLower()),
-                        sample.SamplePathResolved.ToLower());
-                    this.Sample.Code.JsFiddleSettings = fiddleSettings;
-                }
-            }
-
             if (sample.Control.IsJQueryMobile)
             {
                 this.MobileSampleUrl = string.Format("{0}?mobileview=desktop", this.SampleUrl);

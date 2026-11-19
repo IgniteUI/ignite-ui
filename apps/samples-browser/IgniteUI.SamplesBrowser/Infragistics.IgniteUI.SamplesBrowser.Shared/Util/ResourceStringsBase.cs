@@ -30,7 +30,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string ContactSupportUrl { get { return Main("Contact_Support_Url"); } }
         public string SupportedEnvironments { get { return Main("Supported_Environments"); } }
         public string SupportedEnvironmentsUrl { get { return Main("Supported_Environments_Url"); } }
-        public string ShowInJsFiddle { get { return Main("Show_In_JsFiddle"); } }
         public string AllComponents { get { return Main("All_Components"); } }
         public string AllControls { get { return Main("All_Controls"); } }
         public string FeaturedControls { get { return Main("Featured_Controls"); } }

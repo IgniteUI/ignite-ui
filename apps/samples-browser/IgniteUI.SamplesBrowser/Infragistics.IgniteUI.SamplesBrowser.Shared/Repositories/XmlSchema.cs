@@ -71,7 +71,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         public readonly string HelpTopic = "HelpTopic";
         public readonly string IsResponsive = "IsResponsive";
         public readonly string IsFullPostBack = "IsFullPostBack";
-        public readonly string JsFiddle = "JsFiddle";
         public readonly string IsFeatureComponent = "IsFeatureComponent";
         public readonly string Structure = "Structure";
         public readonly string Section = "Section";
@@ -112,7 +111,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         public readonly string Title = "Title";
         public readonly string VideoUrl = "VideoUrl";
         public readonly string TopicName = "TopicName";
-        public readonly string Exclude = "Exclude";
 		public readonly string Description = "Description";
 		public readonly string ShortDescription = "ShortDescription";
         public readonly string ID = "ID";
