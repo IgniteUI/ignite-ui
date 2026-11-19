@@ -99,8 +99,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
                     Path.Combine(dir, "prettify.js"),
                     Path.Combine(dir, "apiviewer.js"),
                     Path.Combine(dir, "sb.js"),
-                    Path.Combine(dir, "qr", "qrcode.js"),
-                    Path.Combine(dir, "qr", "jquery.qrcode.js"),
                     Path.Combine(dir, "jquery.history.js"),
                 };
 

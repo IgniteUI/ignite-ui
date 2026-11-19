@@ -1,55 +1,6 @@
 ﻿var scriptsHash = {}, hasLoaded = false, fadeInterval = 500, _mobile = null, prevControlIconName = null,
     lastUrl, codeViewerPopupVisible, historyChangeFunc, History;
 
-/* BEGIN Application Samples page */
-function CreateAppQRCode(qrZoneID, qrImageID, href) {
-	var qrOptions = {
-		text: href,
-		qrZoneID: qrZoneID,
-		qrImageID: qrImageID,
-		size: '70',
-		margin: '0',
-		typeNumber: false,
-		render: 'image',
-		backgroundColor: '#FFFFFF'
-	}
-
-	CreateQRCode(qrOptions);
-}
-
-function CreateQRCode(qrOptions) {
-	if (!qrOptions) return;
-
-	var href = qrOptions.text ? qrOptions.text : "";
-	if (href.indexOf("#") >= 0)
-		href = href.split('#')[0];
-	else
-		href = href.split('?')[0];
-	qrOptions.text = href;
-
-	var qrZoneID = qrOptions.qrZoneID ? qrOptions.qrZoneID : 'qrZone';
-	var qrImageID = qrOptions.qrImageID ? qrOptions.qrImageID : 'qrZoneImage';
-
-	var qrZone = $("#" + qrZoneID);
-	if (qrZone && (!qrOptions.hasOwnProperty('isInitLoad') || (!qrOptions.isInitLoad || qrOptions.isInitLoad === true))) {
-		var qrType = 'image';
-
-		//// For IE7
-		//var a = navigator.userAgent.toLowerCase();
-		//index = a.indexOf("msie ");
-		//if (index > 0) {
-		//    index = parseFloat(a.substr(index + 5));
-		//    if (index <= 7)
-		//        qrType = 'table';
-		//}
-
-		qrZone.html('').qrcode(qrType, qrOptions);
-		$(qrZone.find(qrType.replace('image', 'img')).get(0)).attr('id', qrImageID).attr('alt', 'QR Code');
-	}
-}
-
-/* END Application Samples page */
-
 /* BEGIN Code Viewer Popup */
 
 // show - show/hide codeViewerPopup
