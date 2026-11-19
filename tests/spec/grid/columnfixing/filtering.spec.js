@@ -71,8 +71,6 @@ describe('igGridColumnFixing with igGridFiltering', () => {
             return $grid;
         }
 
-        // Known bug JQ4-PUSH, #94 (Tests/README.md): under jQuery 4, creating a grid with a height and
-        // fixedHeaders: false throws "children.push is not a function".
         it('filters the rows of both parts through the filter editor of a fixed column', async () => {
             const $grid = await fixedAndFiltered();
 
@@ -81,8 +79,6 @@ describe('igGridColumnFixing with igGridFiltering', () => {
             expectSplitLayout($grid, { fixed: ['ProductID', 'UnitsInStock'], unfixed: allBut('ProductID', 'UnitsInStock'), headerRows });
         });
 
-        // Known bug JQ4-PUSH, #94 (Tests/README.md): under jQuery 4, creating a grid with a height and
-        // fixedHeaders: false throws "children.push is not a function".
         it('keeps the filtered rows and the filter summary when the columns are unfixed', async () => {
             const $grid = await fixedAndFiltered();
 

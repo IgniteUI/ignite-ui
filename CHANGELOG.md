@@ -24,6 +24,9 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
+  `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
+  of jQuery objects. (#94)
 - igGridPaging: `destroy` removes the page size drop-down shown above the grid. (#70)
 - igGridPaging, igTreeGridPaging: `destroy` shows every record again instead of keeping the current
   page until the grid is bound again, also when the grid was given a data source instance. As
