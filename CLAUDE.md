@@ -85,12 +85,13 @@ same pull request.
 - **Tests.** `packages/igniteui` uses Vitest in browser mode (Playwright, Chromium) against the sources,
   no build needed: `npx playwright install chromium` once, then `npm test`; `JQUERY=4|3|1.9|all` picks
   the jQuery line. Specs are in `Tests/spec`, helpers in `Tests/harness` (imported as `#harness`), and
-  `Tests/README.md` has the conventions and the step-by-step guide for migrating a folder of the old
-  QUnit pages in `Tests/Dev` (do one control or grid feature per pull request, keep every behaviour the
-  old tests really checked, never change product code to make a test pass). A test that exposes a
-  product defect stays red until the defect is fixed: no `it.fails`, `it.skip` or exclusions. The
-  defect is logged as a Bug issue under #35 and listed in the *Known product bugs* table of
-  `Tests/README.md`, and that table states the expected `npm test` result for each jQuery line. The
+  `Tests/README.md` has the conventions and the step-by-step guide for migrating the old QUnit pages in
+  `Tests/Dev` (one page per pull request, tracked in the checklist of #10; keep every behaviour the old
+  tests really checked; never change product code to make a test pass). Only a critical product
+  defect gets a test that stays red until it is fixed: no `it.fails`, `it.skip` or exclusions. It is
+  logged as a Bug issue under #35 and listed in the *Known product bugs* table of `Tests/README.md`.
+  Bugs customers have not reported are fixed sparingly, to limit regressions: a defect that is not
+  critical is not logged and gets no failing test; the pull request lists it instead. The
   `config/<control>/*.json` files are Grunt leftovers. CI measures coverage of `Source/ClientUI` on the
   jQuery 3 line and posts it on every pull request; it is reported, not enforced, until all suites are
   migrated. Do not add coverage thresholds.
