@@ -1,7 +1,7 @@
 // igGrid checkboxes: how bool columns render with `renderCheckboxes`, and without it.
 import { describe, expect, it } from 'vitest';
 import { columnTexts, dataRows, loadIgnite } from '#harness';
-import { cell, cellCheckbox, cellCheckboxes, checkboxGrid, isCellChecked, middle } from './checkboxes.js';
+import { cell, cellCheckbox, cellCheckboxes, checkboxGrid, isCellChecked, middle, records } from './checkboxes.js';
 
 await loadIgnite({ modules: ['igGrid'] });
 
@@ -48,16 +48,26 @@ describe('igGrid checkboxes', () => {
         });
 
         // Bug 160198: the checkbox was not centered in its cell.
-        it('centers the checkbox in its cell', async () => {
-            const $grid = await checkboxGrid();
+        it('centers the checkbox in its cell, also in a row taller than the checkbox', async () => {
+            // Record 1's description wraps over several lines; in the other rows the checkbox cells
+            // set the row height.
+            const data = records();
+            data[0].Description = 'A laptop with a description long enough to wrap over several lines';
+            const $grid = await checkboxGrid({ dataSource: data });
+            expect(cell($grid, 1, 'Bool1').outerHeight()).toBeGreaterThan(2 * cell($grid, 3, 'Bool1').outerHeight());
 
-            for (const key of ['Bool1', 'Bool2']) {
-                const $cell = cell($grid, 1, key);
-                const cellMiddle = middle($cell);
-                const checkboxMiddle = middle(cellCheckbox($cell).children('span'));
+            for (const id of [1, 3]) {
+                for (const key of ['Bool1', 'Bool2']) {
+                    const $cell = cell($grid, id, key);
+                    const cellMiddle = middle($cell);
+                    const checkboxMiddle = middle(cellCheckbox($cell).children('span'));
 
-                expect(Math.abs(checkboxMiddle.x - cellMiddle.x), `${key} horizontally`).toBeLessThan(2);
-                expect(Math.abs(checkboxMiddle.y - cellMiddle.y), `${key} vertically`).toBeLessThan(2);
+                    expect(Math.abs(checkboxMiddle.x - cellMiddle.x), `${key} of ${id} horizontally`).toBeLessThan(2);
+                    // The icon sits on the text baseline of its container, so how far it is from the
+                    // middle depends on the platform's font metrics: about 1 px on Windows, 2 px in CI
+                    // on Linux. A checkbox at the top or bottom of the tall row is about 30 px off.
+                    expect(Math.abs(checkboxMiddle.y - cellMiddle.y), `${key} of ${id} vertically`).toBeLessThan(3);
+                }
             }
         });
     });
