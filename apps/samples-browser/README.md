@@ -303,11 +303,9 @@ be unique.
 
 The project file lists every controller and view that is not built yet. In short:
 
-- **Server-side samples:** the pivot grid / OLAP samples. The grid (including the data service and real-time
-  samples), hierarchical grid, tree grid, combo, upload, Infragistics Documents (Excel, Word, PDF/XPS) and the
-  MVC-helper samples of the other controls (charts, gauges, editors, dialog, layout manager, map, …) are ported.
-  The catalog has 516 entries; the 7 server-side samples that are not ported answer 500 (as an `/aspnet/…`
-  page that does not exist).
+- **Server-side samples:** none; all 516 catalog entries answer 200 in English and Japanese. The pivot samples
+  that use the XMLA data source get no data: `sampledata.infragistics.com/olap/msmdpump.dll` does not answer
+  (the same on www.igniteui.com).
 - **Test projects:** the two test projects are still .NET Framework projects and do not build against the
   converted Shared library.
 

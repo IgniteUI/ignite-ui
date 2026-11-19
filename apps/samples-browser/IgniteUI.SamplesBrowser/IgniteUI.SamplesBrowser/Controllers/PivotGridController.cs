@@ -1,8 +1,7 @@
-﻿using System.Web.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Infragistics.Web.Mvc;
 using IgniteUI.SamplesBrowser.Application.Data;
 using System.Data;
-using System.Data.SqlClient;
 using IgniteUI.SamplesBrowser.Models.Repositories;
 using Newtonsoft.Json.Converters;
 using System.Linq;
