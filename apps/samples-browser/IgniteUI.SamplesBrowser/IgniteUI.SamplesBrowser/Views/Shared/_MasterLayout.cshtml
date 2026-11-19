@@ -55,10 +55,22 @@
 
     @if (chrome != null)
     {
-        @* `.nv` is `position: sticky`, so the wrapper is sticky too, as in the documentation sites' layout. *@
-        <div class="ig-chrome-header" style="position: sticky; top: 0; z-index: 50">
+        @* `.nv` is `position: sticky`, so the wrapper is sticky too, as in the documentation sites' layout (css/sb-sample.css). *@
+        <div class="ig-chrome-header">
             @Html.Raw(chrome.Header)
         </div>
+        <script>
+            // The product bar, the samples menu and the loading overlay are fixed right under this header, whose height
+            // depends on the width and on the synced snapshot: --sb-chrome-height (css/sb-sample.css, css/sb-responsive.css).
+            (function () {
+                var header = document.querySelector(".ig-chrome-header");
+                if (!header || !window.ResizeObserver)
+                    return;
+                new ResizeObserver(function () {
+                    document.documentElement.style.setProperty("--sb-chrome-height", header.offsetHeight + "px");
+                }).observe(header);
+            })();
+        </script>
     }
 
     <div id="wrapperDiv">

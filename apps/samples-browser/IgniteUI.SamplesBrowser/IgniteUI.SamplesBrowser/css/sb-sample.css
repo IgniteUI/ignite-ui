@@ -283,13 +283,32 @@ pre
 }
 
 /* Samples browser fixed header Start */
+
+/* The Infragistics header (ig-chrome). --sb-chrome-height is its height, set by _MasterLayout. */
+.ig-chrome-header
+{
+	position : sticky;
+	top      : 0;
+	z-index  : 50;
+}
+
+@media screen and (min-width : 961px)
+{
+	/* Above the fixed product bar below, so that the header's menus open over it. */
+	.ig-chrome-header
+	{
+		z-index : 100010;
+	}
+}
+
+/* The product bar, fixed right under the Infragistics header (static at 960px and less, sb-responsive.css). */
 .igw-main-header
 {
 	transition    : all 225ms;
 	position      : fixed;
 	z-index       : 100003;
 	width         : 100%;
-	top           : 76px;
+	top           : var(--sb-chrome-height, 71px);
 	left          : 0;
 	right         : 0;
 	background    : rgba(40, 40, 40, 1);

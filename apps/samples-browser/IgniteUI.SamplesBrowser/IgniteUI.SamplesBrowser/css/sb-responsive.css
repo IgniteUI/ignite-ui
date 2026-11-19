@@ -234,9 +234,10 @@ table.headerArea
 {
 	position   : fixed;
 	width      : 880px;
-	height     : calc(100% - 199px);
+	/* 123px under the Infragistics header (--sb-chrome-height, see sb-sample.css): the product bar and the title */
+	height     : calc(100% - var(--sb-chrome-height, 71px) - 123px);
 	background : #fff url(../images/loading.gif) center center no-repeat;
-	top        : 199px;
+	top        : calc(var(--sb-chrome-height, 71px) + 123px);
 	z-index    : 9;
 }
 
@@ -519,7 +520,8 @@ img[id*='scSampleQRZone_Image']
 	min-width                  : 236px;
 	max-width                  : 280px;
 	position                   : fixed;
-	top                        : 129px;
+	/* Under the Infragistics header (--sb-chrome-height, see sb-sample.css) and the 53px product bar */
+	top                        : calc(var(--sb-chrome-height, 71px) + 53px);
 	z-index                    : 9;
 	-webkit-box-sizing         : border-box;
 	-moz-box-sizing            : border-box;
