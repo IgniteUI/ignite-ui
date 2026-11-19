@@ -83,13 +83,5 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
             return sampleViewModel;
         }
         
-        public static ShowcaseViewModel CreateShowcaseViewModel(IAppUrlHelper urlHelper, TableOfContentsRepository tableOfContentsRepository,
-            ApplicationSampleRepository appSampleRepository, ControlRepository controlRepository, SampleRepository sampleRepository, MemoryCache memory)
-        {
-            IEnumerable<ApplicationSample> appSamples = GetApplicationSamples(appSampleRepository, controlRepository, sampleRepository);
-            MasterTableOfContents toc = GenerateMasterTableOfContents(tableOfContentsRepository, controlRepository, sampleRepository, memory);
-            ShowcaseViewModel showcaseViewModel = new ShowcaseViewModel(urlHelper, toc, appSamples);            
-            return showcaseViewModel;
-        }
     }
 }

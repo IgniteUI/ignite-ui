@@ -16,7 +16,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         string IndexPageTitle { get;}
         string MetaDescription { get;}
         string MetaKeywords { get;}
-        string IndexPageKeywords { get;}
         string HelpDocumentation { get; }
         string ClientApiDocs { get; }
         string Forums { get;}
@@ -37,8 +36,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         string GettingStartedDescriptionFormat { get; }
         string GetControlOverviewTitle(string controlName);
         string Overview { get; }
-        string ShowcasePageTitle { get;}
-        string ShowcasePageDescription { get;}
         IConfig Config { get; }
         string Error500Message { get; }
         string Error500Heading { get; }

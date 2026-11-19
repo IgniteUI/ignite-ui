@@ -66,8 +66,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         public readonly string HelpPageName = "HelpPageName";
         public readonly string ForumNumber = "ForumNumber";
         public readonly string Status = "Status";
-        public readonly string Videos = "Videos";
-        public readonly string YouTubeVideos = "YouTubeVideos";
         public readonly string HelpTopic = "HelpTopic";
         public readonly string IsResponsive = "IsResponsive";
         public readonly string IsFullPostBack = "IsFullPostBack";
@@ -96,9 +94,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         public readonly string Status = "Status";
         public readonly string Text = "Text";
         public readonly string Title = "Title";
-        public readonly string VideoUrl = "VideoUrl";
         public readonly string TopicName = "TopicName";
-		public readonly string Description = "Description";
 		public readonly string ShortDescription = "ShortDescription";
         public readonly string ID = "ID";
         public readonly string Location = "Location";

@@ -18,7 +18,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string ProductTitle { get { return Main("Product_Title"); } }
         public string GettingStarted { get { return Main("Getting_Started"); } }
         public string IndexPageTitle { get { return Main("IndexPage_Title"); } }
-        public string IndexPageKeywords { get { return Main("IndexPage_Keywords"); } }
         public string MetaDescription { get { return Main("Meta_Description"); } }
         public string MetaKeywords { get { return Main("Meta_Keywords"); } }
         public string HelpDocumentation { get { return Main("Help_Documentation"); } }
@@ -55,8 +54,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string HomePageTitleHighlightedWords { get { return Main("HomePageTitleHighlightedWords"); } }
         public string GettingStartedDescriptionFormat { get { return Main("Getting_Started_Description_Format"); } }
         public string Overview { get { return Main("Overview"); } }
-        public string ShowcasePageTitle { get { return Main("Showcase_PageTitle"); } }
-        public string ShowcasePageDescription { get { return Main("Showcase_PageDescription"); } }
         public string Error500Message { get { return Main("Error_500_Message"); } }
         public string Error500Heading { get { return Main("Error_500_Heading"); } }
         public string Error500PageTitle { get { return Main("Error_500_Page_Title"); } }
