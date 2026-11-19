@@ -50,6 +50,9 @@ adds an entry under "Unreleased" in the same pull request.
   `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder` in its place, so no chart appeared. (#59)
 - ASP.NET Core: `TreeModel.GetData(path, binding)` answers igTree's load on demand requests with the child
   nodes' fields. It answered with an empty object per child, so expanding a node showed blank nodes. (#60)
+- ASP.NET Core: igUpload shows the errors and messages of the upload middleware, for example a file
+  refused by an `UploadStarting` handler. The middleware answered in UTF-16, which igUpload cannot read,
+  so a refused upload looked uploaded. It answers in UTF-8 now, as `text/xml`. (#61)
 
 ### Security
 

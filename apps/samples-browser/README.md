@@ -365,8 +365,9 @@ Decided for #54, with the code, settings and pages that only served them:
 
 Found while porting (Infragistics.Web.AspNetCore 9.25.1.4) and logged under #57, each with a reproduction in this
 app. The app builds the wrapper source of `packages/mvc` by default, where they are being fixed. The published
-package still has all of them: a build with `-p:IgniteUIWrapperSource=package` shows the fixed ones again and leaves
-out the tests of the fixes (`WrapperTests`, see "Tests").
+package still has all of them: a build with `-p:IgniteUIWrapperSource=package` defines `IGNITEUI_WRAPPER_PACKAGE`,
+which keeps the app's workarounds for that build and leaves out the tests of the fixes (`WrapperTests`, see "Tests"),
+and shows the other fixed defects again.
 
 Fixed in the wrapper source:
 
@@ -375,6 +376,8 @@ Fixed in the wrapper source:
 - #59: `category-chart/aspnet-mvc-helper` showed the text `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder`
   instead of the chart.
 - #60: `tree/aspnet-mvc-load-on-demand` expanded to blank nodes.
+- #61: the upload middleware wrote its answer as UTF-16, so igUpload missed the server's errors and messages (a refused
+  upload of `file-upload/upload-progress-manager` looked uploaded). `Program.cs` re-encodes the package's answers.
 
 Still open, the ones that show here:
 
@@ -382,5 +385,5 @@ Still open, the ones that show here:
   splitter.
 - #65: `GridModel.GetData()` applies remote paging, sorting and filtering only when the model is created with
   `new GridModel(HttpContext)`; the controllers here do that.
-- #61, #62, #63: the upload middleware writes its answer as UTF-16, does synchronous I/O, and its status handler
-  calls the next middleware after answering; `Program.cs` works around all three.
+- #62, #63: the upload middleware does synchronous I/O, and its status handler calls the next middleware after
+  answering; `Program.cs` works around both.

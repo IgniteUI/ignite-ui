@@ -1,7 +1,9 @@
 #if !IGNITEUI_WRAPPER_PACKAGE
+using System;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Text;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -107,6 +109,50 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
                 // The tree without load on demand has them too.
                 string tree = await client.GetStringAsync("/aspnet/Tree/aspnet-mvc-helper");
                 StringAssert.Contains(tree, (string)products[0]["ProductName"]);
+            }
+        }
+
+        // igUpload's HTML5 upload of a file to the upload middleware, for a control of the samples (UploadConfig).
+        private const string UploadModule = "/ig_fua34sf345sdf13sdf3454erdsf2345asd3425df5235d54df345.aspx";
+
+        private static HttpContent UploadedFile(string fileName, string text)
+        {
+            string boundary = "----WrapperTests" + Guid.NewGuid().ToString("N");
+            var content = new ByteArrayContent(Encoding.UTF8.GetBytes("--" + boundary + "\r\n"
+                + "Content-Disposition: form-data; name=\"" + fileName + "\"; filename=\"" + fileName + "\"\r\n"
+                + "Content-Type: text/plain\r\n\r\n" + text + "\r\n--" + boundary + "--\r\n"));
+            content.Headers.TryAddWithoutValidation("Content-Type", "multipart/form-data; boundary=" + boundary);
+            return content;
+        }
+
+        private static Task<HttpResponseMessage> UploadAsync(HttpClient client, string controlId, string fileName, string text)
+        {
+            return client.PostAsync(UploadModule + "?key=" + Guid.NewGuid().ToString("N") + "&cid=" + controlId + "&multiple=true",
+                UploadedFile(fileName, text));
+        }
+
+        [TestMethod]
+        public async Task UploadOfTheSameFileAgainIsRefusedWithTheSamplesMessage()
+        {
+            // #61: the answer was UTF-16, which igUpload cannot read, so the refused upload of
+            // file-upload/upload-progress-manager (serverID3) looked uploaded.
+            foreach ((SamplesBrowserFactory factory, string message) in new[]
+            {
+                (_english, "File already exists on server:"),
+                (_japanese, "ファイルはサーバーに既に存在します:"),
+            })
+            {
+                using HttpClient client = Client(factory); // one visitor: the sample remembers the visitor's files
+                string fileName = "wrapper-tests-" + Guid.NewGuid().ToString("N") + ".txt";
+
+                HttpResponseMessage first = await UploadAsync(client, "serverID3", fileName, "hello");
+                Assert.AreEqual("<root></root>", Encoding.UTF8.GetString(await first.Content.ReadAsByteArrayAsync()));
+
+                HttpResponseMessage second = await UploadAsync(client, "serverID3", fileName, "hello");
+                Assert.AreEqual("text/xml; charset=utf-8", second.Content.Headers.ContentType?.ToString());
+                string answer = Encoding.UTF8.GetString(await second.Content.ReadAsByteArrayAsync());
+                StringAssert.StartsWith(answer, "<root><error>");
+                StringAssert.Contains(answer, "<serverMessage>" + message + " " + fileName + ", 5, text/plain</serverMessage>");
             }
         }
     }

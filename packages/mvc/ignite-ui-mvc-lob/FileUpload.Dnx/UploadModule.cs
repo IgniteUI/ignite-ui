@@ -169,8 +169,10 @@ namespace Infragistics.Web.Mvc.MiddleWare
 								{
 									message += string.Format("<serverMessage>{0}</serverMessage>", rp.ServerMessage);
 								}
-								byte[] byteData = GetBytes(String.Format("<root>{0}</root>", message));
+								// UTF-8, as the MVC 5 module wrote it (Response.Write): igUpload reads the answer as UTF-8 text.
+								byte[] byteData = Encoding.UTF8.GetBytes(String.Format("<root>{0}</root>", message));
                                 context.Response.StatusCode = 200;
+                                context.Response.ContentType = "text/xml; charset=utf-8";
                                 await context.Response.Body.WriteAsync(byteData, 0, byteData.Length);                              
                                 return;
                             }
@@ -222,13 +224,6 @@ namespace Infragistics.Web.Mvc.MiddleWare
         /// </summary>
         public void Dispose()
         {
-        }
-
-        static byte[] GetBytes(string str)
-        {
-            byte[] bytes = new byte[str.Length * sizeof(char)];
-            System.Buffer.BlockCopy(str.ToCharArray(), 0, bytes, 0, bytes.Length);
-            return bytes;
         }
 
         public static byte[] ReadFully(Stream input)
