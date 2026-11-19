@@ -142,10 +142,11 @@ be unique.
 
 The project file lists every controller and view that is not built yet. In short:
 
-- **Server-side samples:** the small MVC-helper samples of the other controls (charts, gauges, editors, dialog,
-  layout manager, map, …), the Web API (`DataController`: OData queries, JSONP) and the grid samples that
-  use it, the pivot grid / OLAP samples, the Infragistics Documents (Excel, Word, PDF) samples, and the
-  SignalR real-time sample.
+- **Server-side samples:** the Web API (`DataController`: OData queries, JSONP) and the grid samples that use it
+  (bind-web-api, rest-editing), grid-performance, the pivot grid / OLAP samples, the Infragistics Documents
+  (Excel, Word, PDF) samples, and the SignalR real-time sample. The grid, hierarchical grid, tree grid, combo,
+  upload and the MVC-helper samples of the other controls (charts, gauges, editors, dialog, layout manager,
+  map, …) are ported.
 - **Site features:** search (Solr and the Indexer), the local-install zip, compiling the TypeScript samples.
 - **Sibling projects:** `Infragistics.IgniteUI.SamplesBrowser.Indexer`, `IgniteUI.SamplesBrowser.BuildHelper`
   (localization, jsFiddle export, sample zips), `IgniteUI.Help`, `Infragistics4.Guidance.Web.Start` and the two
@@ -158,5 +159,12 @@ Found while porting (Infragistics.Web.AspNetCore 9.25.1.4), to be fixed in `pack
 
 - `[TreeGridDataSourceAction]` throws `InvalidCastException` on every request, so the tree grid samples
   with remote data (remote features, load on demand, updating, KnockoutJS) get no data.
+- The CategoryChart renderer writes the text `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder` instead of the
+  chart's `<div>`, so `category-chart/aspnet-mvc-helper` shows no chart.
+- `TreeModel.GetData(path, binding)` (tree load on demand) returns empty objects for the child nodes, so
+  `tree/aspnet-mvc-load-on-demand` expands to blank nodes.
+- The TileManager wrapper has no `SplitterOptions`; `tile-manager/aspnet-mvc-helper` uses the default splitter.
+- `GridModel.GetData()` applies remote paging, sorting and filtering only when the model is created with
+  `new GridModel(HttpContext)`.
 - The upload middleware writes its answer as UTF-16 and flushes synchronously; `Program.cs` works around
   both.

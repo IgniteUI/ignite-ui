@@ -1,4 +1,4 @@
-﻿using System.Web.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using IgniteUI.SamplesBrowser.Models.Financial;
 
 namespace IgniteUI.SamplesBrowser.Controllers

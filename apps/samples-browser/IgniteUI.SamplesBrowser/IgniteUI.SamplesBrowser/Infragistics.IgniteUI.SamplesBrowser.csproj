@@ -60,15 +60,15 @@
     removed from this list when it is ported. See the README for the plan.
   -->
   <ItemGroup Label="Not ported yet: code">
-    <Compile Remove="Controllers\BarcodeController.cs;Controllers\BulletGraphController.cs;Controllers\CategoryChartController.cs;Controllers\DataChartController.cs;Controllers\DataController.cs;Controllers\DialogWindowController.cs;Controllers\DoughnutChartController.cs;Controllers\EditorsController.cs;Controllers\FunnelChartController.cs;Controllers\HtmlEditorController.cs;Controllers\InfragisticsDocumentsController.cs;Controllers\InfragisticsExcelController.cs;Controllers\InfragisticsWordController.cs;Controllers\LayoutManagerController.cs;Controllers\LinearGaugeController.cs;Controllers\LoaderController.cs;Controllers\LocalInstallController.cs;Controllers\MapController.cs;Controllers\PieChartController.cs;Controllers\PivotDataSelectorController.cs;Controllers\PivotGridController.cs;Controllers\PivotViewController.cs;Controllers\PopoverController.cs;Controllers\RadialGaugeController.cs;Controllers\RadialMenuController.cs;Controllers\RatingController.cs;Controllers\SparklineController.cs;Controllers\SplitterController.cs;Controllers\SpreadsheetController.cs;Controllers\TemplatingEngineController.cs;Controllers\TileManagerController.cs;Controllers\TreeController.cs;Controllers\VideoPlayerController.cs" />
+    <Compile Remove="Controllers\DataController.cs;Controllers\InfragisticsDocumentsController.cs;Controllers\InfragisticsExcelController.cs;Controllers\InfragisticsWordController.cs;Controllers\LocalInstallController.cs;Controllers\PivotDataSelectorController.cs;Controllers\PivotGridController.cs;Controllers\PivotViewController.cs" />
     <Compile Remove="Controllers\Search\**;Hubs\**;Application\Model\Search\**" />
     <Compile Remove="Application\ViewRenderer.cs;Application\RequireHttpsForProduction.cs;Application\Model\Util\CustomExceptionFilterAttribute.cs;Application\Model\Util\CustomQueryableAttribute.cs;Application\Model\Util\JsonpFormatter.cs;Application\Model\Util\ODataMetadata.cs;Application\Model\Util\SvgHttpHandler.cs" />
-    <Compile Remove="Models\DataAnnotations\**;Models\Financial\**;Models\Showcase\**;Models\TweeterModel.cs;Models\StockDataModel.cs;Models\GridPerformanceModel.cs" />
+    <Compile Remove="Models\Showcase\**;Models\TweeterModel.cs;Models\StockDataModel.cs;Models\GridPerformanceModel.cs" />
     <!-- Unused by any sample (it works on System.Web query strings). -->
     <Compile Remove="Models\TreeGridProcessDataHelper.cs" />
   </ItemGroup>
   <ItemGroup Label="Not ported yet: views">
-    <Content Remove="Views\Barcode\**;Views\BulletGraph\**;Views\CategoryChart\**;Views\DataChart\**;Views\DialogWindow\**;Views\DoughnutChart\**;Views\Editors\**;Views\FunnelChart\**;Views\HtmlEditor\**;Views\InfragisticsDocuments\**;Views\InfragisticsExcel\**;Views\InfragisticsWord\**;Views\LayoutManager\**;Views\LinearGauge\**;Views\Loader\**;Views\LocalInstall\**;Views\Map\**;Views\PieChart\**;Views\PivotDataSelector\**;Views\PivotGrid\**;Views\PivotView\**;Views\Popover\**;Views\RadialGauge\**;Views\RadialMenu\**;Views\Rating\**;Views\Sparkline\**;Views\Splitter\**;Views\Spreadsheet\**;Views\TemplatingEngine\**;Views\TileManager\**;Views\Tree\**;Views\VideoPlayer\**" />
+    <Content Remove="Views\InfragisticsDocuments\**;Views\InfragisticsExcel\**;Views\InfragisticsWord\**;Views\LocalInstall\**;Views\PivotDataSelector\**;Views\PivotGrid\**;Views\PivotView\**" />
     <!-- Need the Web API (DataController, /api/…). -->
     <Content Remove="Views\Grid\bind-web-api.cshtml;Views\Grid\rest-editing.cshtml" />
     <!-- No action renders them and they are not in the catalog; they answer 500 on www.igniteui.com too. -->

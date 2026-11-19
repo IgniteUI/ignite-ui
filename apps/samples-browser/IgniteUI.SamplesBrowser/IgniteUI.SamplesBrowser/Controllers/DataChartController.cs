@@ -1,5 +1,5 @@
 ﻿using IgniteUI.SamplesBrowser.Models.Financial;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using System.Linq;
 
 namespace IgniteUI.SamplesBrowser.Controllers
