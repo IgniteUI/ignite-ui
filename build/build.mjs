@@ -1,7 +1,7 @@
 // Product build for Ignite UI for jQuery.
 //
-//   npm run build                         uses the version in package.json
-//   npm run build -- --version 25.1.100   stamps the given version
+//   npm run build                         uses the version in package.json, a placeholder (0.0.1)
+//   npm run build -- --version 25.1.100   stamps the given version, as a release build does
 //
 // An empty or malformed --version fails the build instead of falling back to package.json.
 //

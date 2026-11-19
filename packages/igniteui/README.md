@@ -17,12 +17,13 @@ product. See the [repository README](../../README.md) for how it fits with the r
 
 ```bash
 npm ci
-npm run build                          # stamps the version from package.json
+npm run build                          # stamps 0.0.1, the placeholder in package.json
 npm run build -- --version 25.1.100    # stamps a specific version
 ```
 
-An empty or malformed `--version` fails the build. A build that only checks that the product builds
-leaves the option out.
+The version in `package.json` is a placeholder. A release build passes the real version with
+`--version`; a build that only checks that the product builds leaves the option out. An empty or
+malformed `--version` fails the build.
 
 The build is plain Node scripts in [`build/`](build); there is no task runner.
 

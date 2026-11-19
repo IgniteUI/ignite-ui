@@ -64,7 +64,8 @@ same pull request.
   `en` and `ja`, plus `dist/RELEASE/debug` with unminified files. Trial builds include `licensing.js`, `licensing.css` and the trial watermark;
   release builds exclude them.
 - **Version stamping.** Source files carry `<build_number>` and `<year>` placeholders that the build
-  replaces. Keep the placeholders in source.
+  replaces. Keep the placeholders in source. The version in `packages/igniteui/package.json` is a
+  placeholder too (`0.0.1`); release builds pass the real one with `--version`.
 - **Widgets are jQuery UI widgets.** Controls are defined with `$.widget(...)` inside AMD-style
   `define([...])` wrappers and use jQuery UI's widget factory, key codes and some interactions
   (draggable, droppable, resizable).
