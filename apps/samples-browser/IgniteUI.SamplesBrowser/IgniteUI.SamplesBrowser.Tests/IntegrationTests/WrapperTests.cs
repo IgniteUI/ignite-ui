@@ -226,6 +226,24 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
                 Assert.IsTrue(products["Records"].All(p => (int)p["CategoryID"] == 1));
             }
         }
+
+        [TestMethod]
+        public async Task GridAndComboDataActionsWriteTheirWholeAnswer()
+        {
+            // #67: LargeJsonResult (and ComboJsonResult) completed before the body was written.
+            foreach (SamplesBrowserFactory factory in new[] { _english, _japanese })
+            {
+                using HttpClient client = AjaxClient(factory);
+                // grid/aspnet-mvc-helper, all 77 products on one page.
+                JObject products = JObject.Parse(await client.GetStringAsync("/aspnet/Grid/GetProducts?page=0&pageSize=100&sort(ProductName)=asc"));
+                Assert.AreEqual(77, products["Records"].Count());
+                Assert.AreEqual(77, (int)products["TotalRecordsCount"]);
+
+                // combo/aspnet-mvc-helper's employees.
+                JArray employees = JArray.Parse(await client.GetStringAsync("/aspnet/Combo/employee-combo-data"));
+                Assert.AreEqual(9, employees.Count);
+            }
+        }
     }
 }
 #endif

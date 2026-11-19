@@ -77,6 +77,10 @@ adds an entry under "Unreleased" in the same pull request.
   `ArgumentNullException`; `GridModel.GetData()` ignored their parameters, or applied them after the
   records were written. The new `GridModel.GetDataAsync` and `DataBindAsync` methods read the request
   without blocking a thread. (#66)
+- ASP.NET Core: `LargeJsonResult` writes the value it is created with: `new LargeJsonResult(value)`
+  wrote an empty body, because its `Value` property hid `JsonResult.Value`. `Value` is now
+  `JsonResult.Value`. `LargeJsonResult` and `ComboJsonResult` also finish only when the whole body is
+  written, so large answers are no longer cut off. (#67)
 
 ### Security
 
