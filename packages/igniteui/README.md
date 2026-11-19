@@ -76,8 +76,8 @@ npm run test:coverage             # with V8 coverage of Source/ClientUI in cover
 JQUERY=4 npm test                 # another jQuery line: 3 (default), 4, 1.9, a list, or all
 ```
 
-A test that covers a known product bug stays red until the bug is fixed. There are none at the moment:
-`npm test` reports `66 passed` on every jQuery line. The table in
+A test that covers a known critical product bug stays red until the bug is fixed. There are none at the
+moment, so `npm test` passes on every jQuery line. The table in
 [Known product bugs](Tests/README.md#known-product-bugs) lists which tests are red and why. Any other
 red test is a regression.
 
