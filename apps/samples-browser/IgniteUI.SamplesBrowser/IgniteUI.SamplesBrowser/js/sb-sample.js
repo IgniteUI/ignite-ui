@@ -1,6 +1,4 @@
-﻿var isMobileOld;
-
-/* BEGIN Sample Page */
+﻿/* BEGIN Sample Page */
 
 // Returns the Icon name for the control on the current sample page
 function GetControlIconName() {
@@ -37,7 +35,7 @@ function StoreInitScripts(scripts) {
 }
 
 // Execute scripts if any
-function ExecScripts(scripts, isMobileContent) {
+function ExecScripts(scripts) {
 	if (scripts) {
 		var sampleCSS = null;
 		var leng = scripts.length;
@@ -54,12 +52,7 @@ function ExecScripts(scripts, isMobileContent) {
 
 					var src = script.src;
 					var innerHTML = script.innerHTML;
-					if (src && script.id != "historyJS" && (!isMobileContent || !scriptsHash.hasOwnProperty(src))) {
-						if (src.indexOf("sb-mobile") >= 0) {
-							scriptsHash[src] = 1;
-							throw "script is mobile";
-						}
-
+					if (src && script.id != "historyJS") {
 						$.ajaxSetup({ cache: true, async: false });
 						$.getScript(src, function (data, textStatus, jqxhr) {
 							if (textStatus == 'success' && src.indexOf('js-data') < 0)
@@ -164,26 +157,6 @@ function loadSampleRequiredResources(newResources) {
 function isLoaded(resource) {
 	var src = resource[0].src;
 	return scriptsHash.hasOwnProperty(src);
-}
-
-function RemoveHeadTags(newResources) {
-	try {
-		var headStyles = $("head style");
-		headStyles ? headStyles.remove() : "";
-		
-		if (!isMobileContent) {
-			var headLinks = $("head link[rel=stylesheet][href*='infragistics.theme.css']");
-			headLinks ? headLinks.remove() : "";
-			var infragisticsCSS = $("head link[rel=stylesheet][href*='infragistics.css']");
-			infragisticsCSS ? infragisticsCSS.remove() : "";
-			var sampleCSS = $("head link[rel=stylesheet][href*='sb-sample.css']");
-			sampleCSS ? sampleCSS.remove() : "";
-		}
-		
-		var jsScripts = $("head script").not($("head script[src]"));
-		jsScripts ? jsScripts.remove() : "";
-	}
-	catch (ex) { }
 }
 
 function getElementsByClassName(node, classname) {
@@ -396,12 +369,9 @@ function ReloadContent(contents) {
 }
 
 function UpdateContent(contents) {
-	var htmlContent, relURL, isMobileContent, detailsContent,
-		noSrcScripts, bottomSection, scrollLeft, scrollTop, ngApp;
+	var htmlContent, noSrcScripts, bottomSection, scrollLeft, scrollTop, ngApp;
 	if (contents) {
 		htmlContent = contents.htmlContent;
-		relURL = contents.relURL;
-		isMobileContent = contents.isMobileContainer;
 		bottomSection = contents.bottomSection;
 		noSrcScripts = contents.scripts;
 		scrollLeft = contents.scrollLeft;
@@ -419,42 +389,22 @@ function UpdateContent(contents) {
 	// Replace sample content
 	var elem, dialogDivIds = "";
 
-	var mobileDivElem = $("#mobileDiv");
-	var isCurrSampleMobile = isMobileContent && mobileDivElem && mobileDivElem.length > 0;
-	if (isCurrSampleMobile != true) {
-		dialogDivIds = FadeDialogDivs(true);
-		if (htmlContent) {
+	dialogDivIds = FadeDialogDivs(true);
+	if (htmlContent) {
 
-			// Load required scritps and styles if they were not loaded already (head tags only)
-			loadSampleRequiredResources(noSrcScripts[0]);
+		// Load required scritps and styles if they were not loaded already (head tags only)
+		loadSampleRequiredResources(noSrcScripts[0]);
 
-			elem = $('#sampleContainer').show();
-			$('#sampleContainer').html(htmlContent);
+		elem = $('#sampleContainer').show();
+		$('#sampleContainer').html(htmlContent);
 
-			//if the sample is with angular bootsrap it
-			if (window.angular && angular.bootstrap &&
-					$('#sampleContainer [ng-app]').length !== 0) {
-				ngApp = $('#sampleContainer [ng-app]');
-				angular.bootstrap(ngApp, [ngApp.attr('ng-app')]);
-			}
+		//if the sample is with angular bootsrap it
+		if (window.angular && angular.bootstrap &&
+				$('#sampleContainer [ng-app]').length !== 0) {
+			ngApp = $('#sampleContainer [ng-app]');
+			angular.bootstrap(ngApp, [ngApp.attr('ng-app')]);
 		}
-	}    
-	else {
-		elem = mobileDivElem.show();
-
-		// Hide qrcodeZone while navigating between mobile samples to enable fading effect
-		var qrcodeZone = $('#qrCodeZone');
-		qrcodeZone ? qrcodeZone.hide() : "";
 	}
-
-	if(this.GetAndSelectTheme)
-		GetAndSelectTheme(true, relURL);
-
-	// Remove prev <style>, stylesheet <link> tags and <script> with no src
-	//RemoveHeadTags(isMobileContent);
-
-	// Execute scripts if any
-	//ExecScripts(noSrcScripts, isMobileContent);
 
 	if (elem) {
 		elem.hide();
@@ -471,19 +421,14 @@ function UpdateContent(contents) {
 	});
 
 	$('#dvLoading').css("display", "none");
-	if (isCurrSampleMobile != true)
-		$("#sampleContainer, #bottomSection").fadeIn(fadeInterval).promise().done(function () {
-			OnLoadComplete(scrollLeft, scrollTop);
-		});
-	else
-		$("#mobileDiv, #qrCodeZone, #bottomSection").fadeIn(fadeInterval).promise().done(function () {
-			OnLoadComplete(scrollLeft, scrollTop);
-		});
+	$("#sampleContainer, #bottomSection").fadeIn(fadeInterval).promise().done(function () {
+		OnLoadComplete(scrollLeft, scrollTop);
+	});
 
 	// Reload style sheets for IE so that the correct media query is applied
 	if (isIE) {
 		ReloadStyleSheets();
-		ExecScripts(currStyleScripts, isMobileContent);
+		ExecScripts(currStyleScripts);
 	}
 
 	SetMobileFeatures();
@@ -524,9 +469,7 @@ $(document).ready(function () {
 	if (History && History.Adapter && !History._ig_events_) {
 		// try to catch situation when dynamic sample was reloaded: IE9 may load the very first (wrong) sample
 		var url = window.location.href, stateUrl = History ? History.savedStates : null;
-		// reload button in mobile samples triggers javascript exceptions in iframe: do not reload
-		// check for selectTheme #themeSelector attempts to detect "mobile" samples
-		if (isIE9 && !window.selectTheme && !$("#themeSelector")[0] && stateUrl && stateUrl.length === 1) {
+		if (isIE9 && stateUrl && stateUrl.length === 1) {
 			stateUrl = stateUrl[0].cleanUrl;
 			// name of sample
 			var sample = stateUrl ? stateUrl.substring(stateUrl.lastIndexOf("/")) : "";
@@ -567,7 +510,7 @@ $(document).ready(function () {
 					//    return;
 					//}
 				};
-				// avoid reloading due to replaceState: may happen in mobile samples
+				// avoid reloading the sample that is already shown
 				if (!ie9Bug && lastUrl === window.location.href) {
 					return;
 				}
@@ -578,7 +521,6 @@ $(document).ready(function () {
 				var controlTitle = data && data.controlTitle ? data.controlTitle.trim() : "";
 				/* OK 10/9/2013 154494 - Overview page title needs to be updated */
 				var title = data && data.sampleTitle ? data.sampleTitle.trim().replace("の概要", "概要") : "";
-				var relURL = State.hash ? State.hash.split('?')[0] : "";
 
 				var controlTitleElem = $("#control-title");
 				controlTitleElem ? controlTitleElem.text(controlTitle) : "";
@@ -617,10 +559,9 @@ $(document).ready(function () {
 				var fadedOut = false;
 				hasLoaded = false;
 				var counter = 0;
-				var htmlContent = null, mobileContainer = $("#mobile-content");
+				var htmlContent = null;
 				var noSrcScripts = [];
 
-				var isMobileContent = mobileContainer != null && mobileContainer.length > 0;
 				var sampleContents = {};
 				// do not animate hiding of old page, when page should be reloaded
 				if (!ie9Bug) {
@@ -628,22 +569,14 @@ $(document).ready(function () {
 					hasSampleLoaded = false;
 					$("#sampleNavigatePrev,#sampleNavigateNext").addClass("sampleNavigateDisabled");
 
-					if (isMobileContent != true) {
-						// For samples that take a long time to load, we need to display a loading image
-						$('#dvLoading').css("display", "block");
+					// For samples that take a long time to load, we need to display a loading image
+					$('#dvLoading').css("display", "block");
 
-						$("#sampleContainer, #bottomSection" + dialogDivIds).fadeOut(fadeInterval).promise().done(function () {
-							fadedOut = true;
-							if (hasLoaded == true)
-								ReloadContent(sampleContents);
-						});
-					}
-					else
-						$("#mobileDiv, #qrCodeZone, #bottomSection").fadeOut(fadeInterval).promise().done(function () {
-							fadedOut = true;
-							if (hasLoaded == true)
-								ReloadContent(sampleContents);
-						});
+					$("#sampleContainer, #bottomSection" + dialogDivIds).fadeOut(fadeInterval).promise().done(function () {
+						fadedOut = true;
+						if (hasLoaded == true)
+							ReloadContent(sampleContents);
+					});
 				}
 				$.ajax({
 					url: MyAppUrlSettings ? MyAppUrlSettings.SampleContentURL : "", type: "Get", dataType: 'html', cache: true,
@@ -688,7 +621,6 @@ $(document).ready(function () {
 						controlVersion.attr('class', newControlVersionClass);
 
 						// Get sample content
-						resultMobileContainer = result.find("#mobile-content");
 						var mainDiv = result.find("#sampleContainer");
 						htmlContent = mainDiv != null && mainDiv.length > 0 ? mainDiv.html() : "";
 
@@ -700,12 +632,9 @@ $(document).ready(function () {
 						currStyleScripts = [];
 						noSrcScripts = StoreTags(result, 'link[rel=stylesheet], style, script');
 
-						isMobileContent = resultMobileContainer != null && resultMobileContainer.length > 0;
 						sampleContents = {
 							htmlContent: htmlContent,
 							bottomSection: bottomSection,
-							isMobileContainer: isMobileContent,
-							relURL: relURL,
 							scripts: noSrcScripts,
 							scrollLeft: window && window.pageXOffset ? window.pageXOffset : 0,
 							scrollTop: window && window.pageYOffset ? window.pageYOffset : 0
@@ -750,9 +679,6 @@ $(document).ready(function () {
 	//    toggleprodNavCollapse($(this));
 	//});
 	//$("#desktopIndexNav").click(function (e) {
-	//    toggleprodNavCollapseControls($(this));
-	//});
-	//$("#mobileIndexNav").click(function (e) {
 	//    toggleprodNavCollapseControls($(this));
 	//});
 	//$(document.body).click(function () {

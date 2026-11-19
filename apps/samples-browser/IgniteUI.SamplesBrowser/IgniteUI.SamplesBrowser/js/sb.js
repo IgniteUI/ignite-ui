@@ -1,4 +1,4 @@
-﻿var _firefox, _focusElem, isMobileOld, scriptsHash = {}, initLoad = false, hasLoaded = false, fadeInterval = 500, _mobile = null,
+﻿var _firefox, _focusElem, scriptsHash = {}, initLoad = false, hasLoaded = false, fadeInterval = 500, _mobile = null,
     lastSelected, initSelected, intervalID, isManual = false, prevControlIconName = null,
     featureTimer, currStyleScripts = [], prevStyleScripts = [], index, isIE, isIE9, isIE8, isIE7, prevTitle = "", prevControlTitle = "",
     windowLoaded = false, hasSampleLoaded = true, windowScrollLeft = 0, windowScrollTop = 0,
@@ -281,8 +281,6 @@ function getMobile() {
 			_mobile = "androidtablet";
 			if (agent.match(/mobile/i))
 				_mobile = "android";
-			if (agent.indexOf("android 2.") > 0 || agent.indexOf("android 3.") > 0)
-				isMobileOld = true;
 		}
 		else if (agent.match(/windows phone/i)) {
 			_mobile = "windowsphone";
