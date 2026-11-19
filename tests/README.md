@@ -161,8 +161,12 @@ in `<body>` (drop-downs, tooltips) and removes the test's request handlers.
 
 ## Migrating a folder of `Dev/`
 
-The old tests were written as an afterthought; a full rewrite is fine as long as every behaviour they
-were really checking is still checked. Work per folder (one control or grid feature) and per pull request.
+The old tests were not written well, but their cases were built with intent, and many of them are
+regression tests added after a bug was found. **The gate of a migration is the test cases:** every old
+test case, meaning what it set out to check, has a new test that checks it, or the pull request says
+why it was dropped. A full rewrite is fine. The number of assertions is not expected to match: many old
+assertions could not fail or repeated each other. Migrate one page per pull request; #10 tracks the
+pages.
 
 1. **Read the old page and list the intent of each test.** Note the bug or work item number in its
    comment, if any. Expect noise: many tests check several unrelated things, and some check nothing
@@ -194,8 +198,9 @@ were really checking is still checked. Work per folder (one control or grid feat
      *Noticed, not logged*.
 10. **Delete the old page** and any config entry that names it (`config/<control>/*.json` mostly uses
     globs; those stay until the last page of the control is gone).
-11. **Record the mapping in the pull request:** old tests and assertions, new tests, and every old
-    check you dropped and why.
+11. **Record the mapping in the pull request:** every old test case and the new test (or tests) that
+    check it, and every case you dropped and why. Reviewers check the mapping, case by case; the old
+    and new test counts are context, not a target.
 12. **Run it several times** (`npm test` three times in a row), and once each with `JQUERY=1.9` and
     `JQUERY=4`. The only red tests should be the ones in [Known product bugs](#known-product-bugs); add a
     new one to its table in the same pull request.

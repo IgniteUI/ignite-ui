@@ -86,8 +86,9 @@ same pull request.
   no build needed: `npx playwright install chromium` once, then `npm test`; `JQUERY=4|3|1.9|all` picks
   the jQuery line. Specs are in `Tests/spec`, helpers in `Tests/harness` (imported as `#harness`), and
   `Tests/README.md` has the conventions and the step-by-step guide for migrating the old QUnit pages in
-  `Tests/Dev` (one page per pull request, tracked in the checklist of #10; keep every behaviour the old
-  tests really checked; never change product code to make a test pass). Only a critical product
+  `Tests/Dev` (one page per pull request, tracked in the checklist of #10; every old test case must have
+  a new test that checks it, or a written reason why it was dropped, while the assertion count need not
+  match; never change product code to make a test pass). Only a critical product
   defect gets a test that stays red until it is fixed: no `it.fails`, `it.skip` or exclusions. It is
   logged as a Bug issue under #35 and listed in the *Known product bugs* table of `Tests/README.md`.
   Bugs customers have not reported are fixed sparingly, to limit regressions: a defect that is not
@@ -112,6 +113,9 @@ same pull request.
 - Commit messages: `type(scope): summary`, with the control or area as scope and `*` for cross-cutting
   changes. Examples: `fix(igHGrid): pass callbacks to each grid`, `feat(dep): update the xplat dependency`.
 - Branches: `<user>/<topic>`; pull requests target `master`.
+- Pull requests may be squash-merged, which keeps only the title as the commit message. Put the closing
+  keywords (`Closes #12`, one per issue) in the pull request description, not only in commit messages.
+  A pull request that does part of an issue says `Part of #10` instead.
 - JavaScript in `packages/igniteui` follows the jQuery style preset in `.jscsrc` and the rules in
   `.jshintrc`. Match the style of the file you are editing.
 - `.editorconfig` records the indentation each area already uses and leaves mixed areas unset. Do not
