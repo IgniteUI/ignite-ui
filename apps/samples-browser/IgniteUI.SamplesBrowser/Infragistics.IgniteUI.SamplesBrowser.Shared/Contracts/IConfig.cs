@@ -38,9 +38,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         string BingMapsKey { get; }
         string SamplesBrowserRoot { get; }
         string PrismJS { get; }
-        bool IsLocalInstall { get; }
         bool IsHttps { get; }
-        bool EnableLocalInstallGen { get; }
         /// <summary>The current request, or null outside of one (tools, background work).</summary>
         HttpContext GetHttpContext();
         /// <summary>Absolute path of the folder that holds the sample content (HtmlSamples, App_Data, Views, …).</summary>

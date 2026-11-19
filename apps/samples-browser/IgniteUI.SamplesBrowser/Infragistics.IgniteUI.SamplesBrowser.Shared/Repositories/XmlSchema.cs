@@ -93,7 +93,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         public readonly string PageContentBlock = "PageContentBlock";
         public readonly string HelpContent = "HelpContent";
         public readonly string CodeSnippet = "CodeSnippet";
-        public readonly string ExcludeFromZip = "ExcludeFromZip";
         public readonly string ApiLink = "ApiLink";
         public readonly string IsOSS = "IsOSS";
         public readonly string OSSSampleUrl = "OSSSampleUrl";

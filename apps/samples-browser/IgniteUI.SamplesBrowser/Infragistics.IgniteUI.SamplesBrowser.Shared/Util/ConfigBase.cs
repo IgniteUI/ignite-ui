@@ -46,8 +46,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string HelpDocUrl { get { return GetAppSetting("HelpDocUrl"); } }
         public string HelpDocUrlFormat { get { return GetAppSetting("HelpDocUrlFormat"); } }        
 
-        public string ZipInstallSampleBrowserUrl { get { return GetAppSetting("ZipInstallSampleBrowserUrl"); } }
-        
         /*** JsFiddle GitHub Implementation ***/
         public string JQueryVersion { get { return GetAppSetting("JQueryVersion"); } }
         public string JQueryForMobileVersion { get { return GetAppSetting("JQueryForMobileVersion"); } }
@@ -60,8 +58,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
 
         public bool UseVirtualProductSource { get { return GetBoolAppSetting("UseVirtualProductSource"); } }
         public bool ReplaceLocalizedStringsAtRuntime { get { return GetBoolAppSetting("ReplaceLocalizedStringsAtRuntime"); } }
-        public bool IsLocalInstall { get { return GetBoolAppSetting("IsLocalInstall", false); } }
-        public bool EnableLocalInstallGen { get { return GetBoolAppSetting("EnableLocalInstallGen"); } }
 
         public string ModernizrCdnUrl { get { return GetAppSetting("ModernizrCDNUrl"); } }
         public string jQueryCdnUrl { get { return GetAppSetting("jQueryCDNUrl"); } }

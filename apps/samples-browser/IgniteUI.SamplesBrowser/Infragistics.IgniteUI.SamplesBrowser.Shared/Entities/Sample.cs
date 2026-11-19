@@ -32,7 +32,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
         public IEnumerable<ApiLink> ApiLinks { get; set; }
         public SampleSize MinSampleSize { get; set; }
         public bool IsExcludedFromJsFiddle {get; set;}
-        public bool ExcludeFromZip { get; set; }
         public bool HasHighlightStatus
         {
             get

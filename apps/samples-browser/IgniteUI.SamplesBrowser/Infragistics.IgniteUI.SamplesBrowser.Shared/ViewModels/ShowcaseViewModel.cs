@@ -9,9 +9,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
 {
     public class ShowcaseViewModel: ViewModelBase
     {
-        /* This will be used for the zip file localinstall to display a sample is not 
-         fully functioning message. */
-        public bool LocalZipInstall { get; set; }
         public IEnumerable<ApplicationSample> ApplicationSamples { get; private set; } 
 
         public ShowcaseViewModel(IAppUrlHelper appUrlHelper, MasterTableOfContents tableOfContents, IEnumerable<ApplicationSample> appSamples)

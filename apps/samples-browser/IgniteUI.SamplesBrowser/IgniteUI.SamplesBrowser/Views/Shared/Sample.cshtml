@@ -37,17 +37,6 @@
 			<div id="sampleShortDescription" class="igsb-sample-desc">
 				@Html.Raw(Model.Sample.ShortDescription)
 			</div>
-            @if (!string.IsNullOrWhiteSpace(Model.RuntimeEnvLimitationMsg))
-            {
-                <div class="igsb-bold">
-                    @Html.Raw(Model.RuntimeEnvLimitationMsg)
-                    @if (!string.IsNullOrEmpty(Model.RuntimeEnvLimitationWrkUrl))
-                    {
-                        @Resources.Main.Server_Runttime_Message_See <a href="@Model.RuntimeEnvLimitationWrkUrl">@Resources.Main.Server_Runttime_Message_Here</a>
-                    }
-                            
-                </div>
-            }
             <div id="dvLoading" class="loaderCss" style="display: none"></div>
             @{
 					string ctp = Model.Sample.Status == Infragistics.IgniteUI.SamplesBrowser.Shared.Entities.HighlightStatus.Ctp ? "block" : "none";

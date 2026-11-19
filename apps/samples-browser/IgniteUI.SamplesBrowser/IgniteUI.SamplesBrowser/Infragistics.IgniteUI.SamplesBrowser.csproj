@@ -61,15 +61,15 @@
     removed from this list when it is ported. See the README for the plan.
   -->
   <ItemGroup Label="Not ported yet: code">
-    <Compile Remove="Controllers\InfragisticsDocumentsController.cs;Controllers\InfragisticsExcelController.cs;Controllers\InfragisticsWordController.cs;Controllers\LocalInstallController.cs;Controllers\PivotDataSelectorController.cs;Controllers\PivotGridController.cs;Controllers\PivotViewController.cs" />
+    <Compile Remove="Controllers\InfragisticsDocumentsController.cs;Controllers\InfragisticsExcelController.cs;Controllers\InfragisticsWordController.cs;Controllers\PivotDataSelectorController.cs;Controllers\PivotGridController.cs;Controllers\PivotViewController.cs" />
     <Compile Remove="Hubs\**" />
-    <Compile Remove="Application\ViewRenderer.cs;Application\RequireHttpsForProduction.cs;Application\Model\Util\CustomExceptionFilterAttribute.cs;Application\Model\Util\SvgHttpHandler.cs" />
+    <Compile Remove="Application\RequireHttpsForProduction.cs;Application\Model\Util\SvgHttpHandler.cs" />
     <Compile Remove="Models\Showcase\**;Models\StockDataModel.cs" />
     <!-- Unused by any sample (it works on System.Web query strings). -->
     <Compile Remove="Models\TreeGridProcessDataHelper.cs" />
   </ItemGroup>
   <ItemGroup Label="Not ported yet: views">
-    <Content Remove="Views\InfragisticsDocuments\**;Views\InfragisticsExcel\**;Views\InfragisticsWord\**;Views\LocalInstall\**;Views\PivotDataSelector\**;Views\PivotGrid\**;Views\PivotView\**" />
+    <Content Remove="Views\InfragisticsDocuments\**;Views\InfragisticsExcel\**;Views\InfragisticsWord\**;Views\PivotDataSelector\**;Views\PivotGrid\**;Views\PivotView\**" />
     <!-- No action renders them and they are not in the catalog; they answer 500 on www.igniteui.com too. -->
     <Content Remove="Views\Grid\client-validation.cshtml;Views\Grid\combo-editor.cshtml" />
     <Content Remove="Views\Shared\ApplicationSamples.cshtml;Views\Shared\ContentPage.cshtml;Views\Shared\GettingStarted.cshtml;Views\Shared\_HelpCodeExample.cshtml;Views\Shared\_HelpContent.cshtml;Views\Shared\_HelpTabbedCodeSample.cshtml" />

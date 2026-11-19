@@ -43,13 +43,7 @@
                                 <li>
                                     <a class="appLaunchLink" href="@appSample.Url" style="text-decoration: none; padding: 0; margin-left: 0;" target="@sampleTarget">
                                         <span class="controlGroupIcon sprite-launchicon">&nbsp;</span>
-                                        @if (Model.Url.Config.IsLocalInstall || Model.LocalZipInstall)
-                                        {
-                                            @Resources.Main.ViewOnline_sclbl
-                                        }
-                                        else{
-                                            @Resources.Main.Launch_sclbl
-                                        }
+                                        @Resources.Main.Launch_sclbl
                                     </a>&nbsp;
                                 </li>
                                 <li>

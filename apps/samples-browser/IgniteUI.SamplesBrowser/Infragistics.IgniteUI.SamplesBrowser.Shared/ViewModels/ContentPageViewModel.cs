@@ -15,7 +15,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
             this.PageKeywords = appUrlHelper.Resources.MetaKeywords + ", " + Resources.IndexPageKeywords;
             helpContent.Content = helpContent.Content.Replace("~/", appUrlHelper.ToAbsoluteUrl("~/"));
             this.Content = helpContent;
-            this.ShowDownloadButton = false;
         }
     }
 

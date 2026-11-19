@@ -87,7 +87,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             sample.PageDescription = GetElementValue(XmlSchema.Elements.PageDescription);
             sample.PageKeywords = GetElementValue(XmlSchema.Elements.Tags);
             sample.ServerRuntime = GetElementValueToUpper(XmlSchema.Elements.ServerRuntime);
-            sample.ExcludeFromZip = GetElementBooleanValue(XmlSchema.Elements.ExcludeFromZip);
             sample.IsResponsive = GetElementBooleanValue(XmlSchema.Elements.IsResponsive);
             sample.IsFullPostBack = GetElementBooleanValue(XmlSchema.Elements.IsFullPostBack);
             sample.MinSampleSize = GetMinimumSampleSize();

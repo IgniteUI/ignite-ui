@@ -50,8 +50,5 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         string Error404Message { get; }
         string Error404Heading { get; }
         string Error404PageTitle { get; }
-        string ErrorSqlMessage { get;}
-        string ErrorSqlHeading {get;}
-        string ErrorSqlPageTitle { get; }
     }
 }

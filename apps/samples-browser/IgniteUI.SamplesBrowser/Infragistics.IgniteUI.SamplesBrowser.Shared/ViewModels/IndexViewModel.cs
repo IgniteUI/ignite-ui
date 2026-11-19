@@ -14,9 +14,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
     public class IndexViewModel : ViewModelBase
     {
         const string TITLE_HIGHLIGHT_TEXT_HTML_FORMAT = "<span>{0}</span>";
-        /* This will be used for the zip file localinstall to display a sample is not 
-         fully functioning message. */
-        public bool LocalZipInstall { get; set; }
         public string ControlListTitleHtml { get { return ProcessHighlightedText(
             Resources.HomePageTitle, Resources.HomePageTitleHighlightedWords, TITLE_HIGHLIGHT_TEXT_HTML_FORMAT); } }
         public IEnumerable<ApplicationSample> ApplicationSamples {get; private set;}
@@ -50,7 +47,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
             this.PageKeywords = appUrlHelper.Resources.MetaKeywords + ", " + Resources.IndexPageKeywords;
             this.ApplicationSamples = appSamples;
             this.ShowGettingStartedSection = true;
-            this.ShowDownloadButton = false;
         }
     }
     

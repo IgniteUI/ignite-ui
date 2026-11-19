@@ -41,7 +41,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             return CleanCode(style);
         }
 
-        private string GetHtml(HtmlDocument doc, bool localinstall)
+        private string GetHtml(HtmlDocument doc)
         {
             string html = "";
             HtmlNode body = doc.DocumentNode.Descendants("body").First();
@@ -52,7 +52,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
                 html += cleanNode.OuterHtml;
             }
 
-            html = CodeFormatter.ReplaceDependenciessWithCdn(html, localinstall, this.PathHelper.GetBaseUrl());
+            html = CodeFormatter.ReplaceDependenciessWithCdn(html, this.PathHelper.GetBaseUrl());
             if (this.Sample.Control.IsJQueryMobile)
             {
                 html = RemoveMobilePageDiv(html);
@@ -205,7 +205,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             return doc;
         }
 
-        private string ProcessRuntimeBodySource(bool localinstall)
+        private string ProcessRuntimeBodySource()
         {
             string runtimeBodySource = ExtractNodeContents("body");
             
@@ -215,7 +215,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
                 runtimeBodySource = SetDataUrl(runtimeBodySource);
             }
 
-            runtimeBodySource = ReplaceFileResourcePaths(runtimeBodySource, localinstall);
+            runtimeBodySource = ReplaceFileResourcePaths(runtimeBodySource);
             runtimeBodySource = ReplaceProductSourceUrls(runtimeBodySource);
 
             if (Sample.IsAspNetMvc)
@@ -235,7 +235,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             return runtimeBodySource.Replace("map-helper.js", "map-helper");
         }
 
-        private string ProcessRuntimeHeadSource(bool localinstall = false)
+        private string ProcessRuntimeHeadSource()
         {
             if (Sample.Control.IsJQueryMobile)
                 return "";
@@ -250,8 +250,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 
             string headSource = head.InnerHtml;
 
-            headSource = ReplaceFileResourcePaths(headSource, localinstall);
-            headSource = ReplaceFileResourcePaths(headSource, localinstall);
+            headSource = ReplaceFileResourcePaths(headSource);
+            headSource = ReplaceFileResourcePaths(headSource);
 
             if (Config.ReplaceLocalizedStringsAtRuntime)
                 headSource = ReplaceLocalizedStrings(headSource);
@@ -289,7 +289,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             }
             return doc.DocumentNode.OuterHtml;
         }
-        private string ReplaceDataFileResourcePaths(string runtimeSource, string directoryRout, bool localinstall=false)
+        private string ReplaceDataFileResourcePaths(string runtimeSource)
         {
             string dataDirPath = string.Format("../../{0}/", FileSystem.DataFileDirectoryName);
             string regex = string.Format(@"\.\.\/\.\.\/{0}\/(?<file>[\w-]*)\.js", FileSystem.DataFileDirectoryName);
@@ -299,27 +299,16 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             {
                 string fileName = match.Groups["file"].Value;
                 string dataFilePath = string.Format("{0}{1}/{2}", PathHelper.GetBaseUrl(), Config.DataFileRoutePath, fileName);
-                if (localinstall && !dataFilePath.EndsWith(".js"))
-                    dataFilePath += ".js";
                 runtimeSource = runtimeSource.Replace(match.ToString(), dataFilePath);
             }
 
             return runtimeSource;
         }
         //This method replaces the file-based URL paths and directs them through the DataFile route
-        private string ReplaceFileResourcePaths(string runtimeSource, bool localinstall = false)
+        private string ReplaceFileResourcePaths(string runtimeSource)
         {
-            runtimeSource = this.ReplaceDataFileResourcePaths(runtimeSource, (localinstall ? "./../" : "~/"), localinstall);
-            if (localinstall)
-            {
-                runtimeSource = runtimeSource.Replace("../../", "./../");
-            }
-            else
-            {
-                runtimeSource =  runtimeSource.Replace("../../", PathHelper.GetBaseUrl());
-            }
-
-
+            runtimeSource = this.ReplaceDataFileResourcePaths(runtimeSource);
+            runtimeSource = runtimeSource.Replace("../../", PathHelper.GetBaseUrl());
             return runtimeSource;
         }
 
@@ -379,14 +368,14 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             return contents.ToString();
         }
 
-        private string ProcessHtmlCodeSource(bool localinstall=false)
+        private string ProcessHtmlCodeSource()
         {
             string codeViewSource = "";
 
             if (Sample.ServerRuntime != XmlSchema.Values.ServerRuntime.ASPNETMVC)
                 codeViewSource = _rawSource;
             var baseUrl = PathHelper.GetBaseUrl();
-            codeViewSource = CodeFormatter.ReplaceDependenciessWithCdn(codeViewSource, localinstall, baseUrl);
+            codeViewSource = CodeFormatter.ReplaceDependenciessWithCdn(codeViewSource, baseUrl);
 
             return codeViewSource;
         }
@@ -744,14 +733,11 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 
             if (options.ParseRunningSample)
             {
-                code.RunningSampleHead = ProcessRuntimeHeadSource(options.IsLocalInstall);
-                code.RunningSampleBody = ProcessRuntimeBodySource(options.IsLocalInstall);
-                /* OK 10/25/2013 155795 - Navigation arrows do not work when accessing certain map samples */
-                if (options.IsLocalInstall && sample.ExcludeFromZip)                
-                    code.RunningSampleBody = "";                
+                code.RunningSampleHead = ProcessRuntimeHeadSource();
+                code.RunningSampleBody = ProcessRuntimeBodySource();
             }
 
-            code.FullHtml = ProcessHtmlCodeSource(options.IsLocalInstall);
+            code.FullHtml = ProcessHtmlCodeSource();
             code.Data = ProcessDataCodeSource();
 
             code.TypeScript = GetTypeScript(FileSystem.TypeScriptSourcePath(Sample.SamplePathResolved, Sample.ControlPathResolved), this.Sample, options);
@@ -762,7 +748,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             if (!sample.IsAspNetMvc && options.ParseSeparatedCode)
             {
                 code.JavaScript = GetJavaScript();
-                code.Html = GetHtml(this._htmlDocument, options.IsLocalInstall);
+                code.Html = GetHtml(this._htmlDocument);
                 code.Css = GetCss(this._htmlDocument);
             }
 
@@ -785,7 +771,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             string fileContents = GetFileContents(sourcePath);
             if (fileContents != null)
             {
-                fileContents = ReplaceFileResourcePaths(fileContents, options.IsLocalInstall);
+                fileContents = ReplaceFileResourcePaths(fileContents);
                 return ReplaceLocalizedStrings(fileContents);
             }
             return null;

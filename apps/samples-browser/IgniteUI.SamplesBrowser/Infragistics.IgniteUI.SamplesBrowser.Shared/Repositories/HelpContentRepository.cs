@@ -16,7 +16,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
     public class HelpContentRepository : XmlRepositoryBase
     {
         private HelpContent _helpContent;
-        private bool _isLocalInstall;
 
         private void ParseStructure(IHelpElement helpElement, XElement xElement)
         {
@@ -57,7 +56,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 		{
 			SourceCodeParsingOptions sourceOptions = new SourceCodeParsingOptions();
 			sourceOptions.ParseRunningSample = true;
-			sourceOptions.IsLocalInstall = this._isLocalInstall;
 
 			HelpTabbedCodeSample codeSample = new HelpTabbedCodeSample();
 			string samplePathID = this.GetElementAttributeValue(xmlElement, XmlSchema.Elements.TabbedCodeSample, XmlSchema.Attributes.SamplePathID);
@@ -94,7 +92,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             SourceCodeParsingOptions sourceOptions = new SourceCodeParsingOptions();
             sourceOptions.ParseRunningSample = XmlElementExists(xmlElement, XmlSchema.Elements.RunningSample);
             sourceOptions.ParseSeparatedCode = XmlElementExists(xmlElement, XmlSchema.Elements.TabbedCode);
-            sourceOptions.IsLocalInstall = this._isLocalInstall;
 
             HelpCodeExample codeExample = new HelpCodeExample();
             string samplePathID = this.GetElementAttributeValue(xmlElement, XmlSchema.Elements.CodeExample, XmlSchema.Attributes.SamplePathID);
@@ -148,10 +145,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             if (!string.IsNullOrEmpty(id))
             {
                 content = GetLocalizedContentValueById(XmlSchema.Elements.Content, id);
-                if (!this._isLocalInstall)
-                {
-                    content = this.Url.ReplaceRelativeUrls(content.Trim());
-                }
+                content = this.Url.ReplaceRelativeUrls(content.Trim());
             }
             return content;
         }
@@ -240,10 +234,9 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         }
 
         public HelpContentRepository(IAppUrlHelper urlHelper, ControlRepository controlRepository, SampleRepository sampleRepository, 
-            SampleSourceCodeRepository codeRepository, TableOfContentsRepository tableOfContentsRepository, MemoryCache cache, ApplicationSampleRepository appSampleRepository, bool localInstall = false)
-            : base(urlHelper.Resources.Culture) 
+            SampleSourceCodeRepository codeRepository, TableOfContentsRepository tableOfContentsRepository, MemoryCache cache, ApplicationSampleRepository appSampleRepository)
+            : base(urlHelper.Resources.Culture)
         {
-            this._isLocalInstall = localInstall;
             this.Files = urlHelper.FileSystem;
             this.Url = urlHelper;
             this.ControlRepository = controlRepository;

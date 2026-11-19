@@ -14,19 +14,17 @@
             <li>
                 <div class="navCategory">
                     <div class="navCategoryFeatures">
-                        @if (!Model.Url.Config.IsLocalInstall) {
-                            <div class="searchContainer">
-                                <span class="searchFieldContainer" unselectable="on">
-                                    <input id="searchField" />
-                                    <span class="searchHint" unselectable="on">@Resources.Main.Search_NullText</span>
-                                    <span unselectable="on" class="searchClearIcon"></span>
-                                    <button id="searchButton" value="search" type="submit" class="igw-search-button btn btn-default">
-                                        <span class="ui-icon ui-icon-search"></span>
-                                    </button>
-                                </span>
-                                <div class="igw-no-search-result">@Resources.Main.SearchNoResults_Message</div>
-                            </div>
-                        }
+                        <div class="searchContainer">
+                            <span class="searchFieldContainer" unselectable="on">
+                                <input id="searchField" />
+                                <span class="searchHint" unselectable="on">@Resources.Main.Search_NullText</span>
+                                <span unselectable="on" class="searchClearIcon"></span>
+                                <button id="searchButton" value="search" type="submit" class="igw-search-button btn btn-default">
+                                    <span class="ui-icon ui-icon-search"></span>
+                                </button>
+                            </span>
+                            <div class="igw-no-search-result">@Resources.Main.SearchNoResults_Message</div>
+                        </div>
                         <div id="menuSamplesContainer" class="menu-js">
                             @{ RenderTableOfContentsChildren(item); }
                         </div>

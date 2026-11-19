@@ -56,9 +56,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string HomePageTitle { get { return Main("HomePageTitle"); } }
         public string HomePageTitleHighlightedWords { get { return Main("HomePageTitleHighlightedWords"); } }
         public string GettingStartedDescriptionFormat { get { return Main("Getting_Started_Description_Format"); } }
-        public string ServerRuntimeMessageRemote { get { return Main("Server_Runtime_Message_Remote"); } }
-        public string ServerRuntimeMessageHosted { get { return Main("Server_Runtime_Message_Hosted"); } }
-        public string ServerRuntimeMessageHostedRemote { get { return Main("Server_Runtime_Message_Remote_Hosted"); } }
         public string Overview { get { return Main("Overview"); } }
         public string GettingStartedPageTitle { get { return Main("GettingStarted_PageTitle"); } }
         public string GettingStartedPageDescription { get { return Main("GettingStarted_PageDescription"); } }
@@ -72,9 +69,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string Error404Message { get { return Main("Error_404_Message"); } }
         public string Error404Heading { get { return Main("Error_404_Heading"); } }
         public string Error404PageTitle { get { return Main("Error_404_Page_Title"); } }
-        public string ErrorSqlMessage { get { return Main("Error_Sql_Message"); } }
-        public string ErrorSqlHeading { get { return Main("Error_Sql_Heading"); } }
-        public string ErrorSqlPageTitle { get { return Main("Error_Sql_Page_Title"); } }
 
         // Not cached in the instance: one instance serves every request, in English and Japanese.
         public string ComponentTitleFormat

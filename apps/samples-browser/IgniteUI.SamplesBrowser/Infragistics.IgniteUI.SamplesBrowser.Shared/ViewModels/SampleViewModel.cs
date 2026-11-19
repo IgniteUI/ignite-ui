@@ -63,10 +63,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
         #endregion //Internal Members
 
         #region Public Members
-        /* This will be used for the zip file localinstall to display a sample is not 
-         fully functioning message. */
-        public string RuntimeEnvLimitationMsg { get; set; }
-        public string RuntimeEnvLimitationWrkUrl { get; set; }
         public bool ShowMobileSampleUI = true;
         public bool HasApiLinks { get { return this.ApiLinks.Count() > 0; ; } }
         public bool HasHelpTopics { get { return this.HelpTopics.Count() > 0; } }
@@ -217,11 +213,10 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
             this.Sample.Control.GenerateHelpLinks(this.Resources, config);
             this.Sample.LoadHelpTopics(config);
             this.Sample.LoadApiLinks(config);
-			this.Sample.Description = ((options == null || !options.IsLocalInstall) ? this.Url.ReplaceRelativeUrls(sample.Description) : sample.Description);
-			// TODO
+			this.Sample.Description = this.Url.ReplaceRelativeUrls(sample.Description);
 			if (this.Sample.ShortDescription != null)
 			{
-				this.Sample.ShortDescription = ((options == null || !options.IsLocalInstall) ? this.Url.ReplaceRelativeUrls(sample.ShortDescription) : sample.ShortDescription);
+				this.Sample.ShortDescription = this.Url.ReplaceRelativeUrls(sample.ShortDescription);
 			}
 
             string val = sample.IsOverview ? sample.Control.Description : sample.Description;
