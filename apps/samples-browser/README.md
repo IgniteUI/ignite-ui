@@ -42,7 +42,7 @@ apps/samples-browser/
       App_Data/northwind/         Northwind sample data (en.json, ja.json)
       js/, css/, images/, data-files/, data-files-ja/, AngularSamples/, ReactSamples/, TypeScriptSamples/
     Infragistics.IgniteUI.SamplesBrowser.Shared/   the catalog and source-code processing (net10.0)
-    (BuildHelper, IgniteUI.Help, test projects: not ported, see below)
+    (test projects: not ported, see below)
 ```
 
 The web project was converted in place, so the sample content is where it always was. The app reads
@@ -289,13 +289,27 @@ The project file lists every controller and view that is not built yet. In short
   samples, and the SignalR real-time sample. The grid (including the data service samples), hierarchical grid,
   tree grid, combo, upload and the MVC-helper samples of the other controls (charts, gauges, editors, dialog,
   layout manager, map, …) are ported.
-  The catalog has 517 entries; the 14 server-side samples that are not ported answer 500 (as an
+  The catalog has 516 entries; the 13 server-side samples that are not ported answer 500 (as an
   `/aspnet/…` page that does not exist). The HTML sample that loads data from SignalR (grid real-time data)
   renders but gets no data.
-- **Site features:** the local-install zip, compiling the TypeScript samples.
-- **Sibling projects:** `IgniteUI.SamplesBrowser.BuildHelper` (localization, jsFiddle export, sample zips), `IgniteUI.Help`, `Infragistics4.Guidance.Web.Start` and the two
-  test projects are still .NET Framework projects and do not build against the converted Shared library.
+- **Site features:** compiling the TypeScript samples.
+- **Test projects:** the two test projects are still .NET Framework projects and do not build against the
+  converted Shared library.
 - `Build/` holds the old TFS build and Web.config transforms; it is not used.
+
+## Dropped
+
+Decided for #54, with the code, settings and pages that only served them:
+
+- **The local-install zip** (LocalInstallController and the `IsLocalInstall` mode of the source processing) and
+  its launcher, `Infragistics4.Guidance.Web.Start`.
+- **BuildHelper and the jsFiddle export:** the console tool that localized, copied and zipped the samples for
+  the jsFiddle GitHub repository, and the code viewer's "Show in jsFiddle" button.
+- **The ADOMD pivot grid sample** (`pivot-grid/remote-adomd-provider`, which needed AdomdClient.dll); its URL
+  redirects to `pivot-grid/remote-xmla-provider`.
+- **`IgniteUI.Help`**, the old help site project.
+- **Solr and the Indexer**, replaced by the in-memory search (see "How it works").
+- **The `tweets` data service endpoint**, which needed Twitter API keys and was used by no sample.
 
 ### Known issues in the ASP.NET Core wrappers
 
