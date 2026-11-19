@@ -48,10 +48,15 @@ For what each line is expected to report today, see [Known product bugs](#known-
 
 ## Known product bugs
 
-A product defect a test exposes gets a test that **fails** until the defect is fixed. It never gets
-`it.fails`, `it.skip`, `it.todo` or an exclusion. A red run then points at work that is still open,
-and the test turns green by itself when the fix lands. Each such test carries the bug's key in its
-name or in a comment directly above it, and the key is listed here with its issue.
+The code base is old, and bugs that customers have not reported are fixed sparingly to limit the risk
+of regressions. So only a **critical** defect gets a test that fails until it is fixed: an exception in
+normal use, wrong or lost data, a security problem, or a core feature that does not work. Such a test
+never gets `it.fails`, `it.skip`, `it.todo` or an exclusion. A red run then points at work that is
+still open, and the test turns green by itself when the fix lands. Each such test carries the bug's
+key in its name or in a comment directly above it, and the key is listed here with its issue.
+
+A defect that is not critical gets no issue and no failing test, and no test that locks in the wrong
+behaviour either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
 No test is red for a known product bug at the moment. When one is, list it here:
 
@@ -62,21 +67,14 @@ A test's name (or the comment above it) carries the key and the issue number, fo
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
 row and the key in the same pull request.
 
-Expected result of `npm test` today:
-
-| `JQUERY` | Result | Red |
-|---|---|---|
-| `3` (default) | `Tests  66 passed (66)` | none |
-| `1.9` | `Tests  66 passed (66)` | none |
-| `4` | `Tests  66 passed (66)` | none |
-
-Any other red test is a regression.
+Every test passes on every jQuery line, except the tests the table lists for that line. Any other red
+test is a regression. The number of tests is not recorded here: it grows with every migrated page, and
+each pull request states its own count.
 
 CI (`.github/workflows/igniteui-ci.yml`) runs the same three jQuery versions as the jobs
-`Tests (jQuery 3)`, `Tests (jQuery 1.9)` and `Tests (jQuery 4)`. All three are green; a red job is a
-regression unless the table above lists a known bug for that line. To tell an intended red job from a
-broken one, compare the job's `Tests …` line and its failure annotations with this table. Each job
-uploads `test-results-jquery-<version>` with the JUnit report.
+`Tests (jQuery 3)`, `Tests (jQuery 1.9)` and `Tests (jQuery 4)`. A job is green unless the table lists
+a known bug for its line. To tell an intended red job from a broken one, compare the job's failure
+annotations with the table. Each job uploads `test-results-jquery-<version>` with the JUnit report.
 
 `Tests (jQuery 3)` also measures coverage. It posts a comment on the pull request with the totals and
 the coverage of the files the pull request changes, writes the same report to the job summary, and adds
@@ -186,17 +184,21 @@ were really checking is still checked. Work per folder (one control or grid feat
    `odataPage` applies the `$skip`/`$top` that remote paging sends; `jsonp` wraps JSONP responses.
    Assert on the requests the product made when that is the behaviour (remote paging asks for one page).
 9. **Do not change product code to make a test pass.** If an old assertion was wrong, write the correct
-   one and note it. If the product is wrong, keep the correct assertion and let the test **fail**.
-   Log the defect as an issue of type Bug under #35, add it to [Known product bugs](#known-product-bugs)
-   with a key, and put the key (and the issue number) in the test's name or a comment directly above
-   it. No `it.fails`, `it.skip` or exclusions.
+   one and note it. If the product is wrong, decide whether the defect is critical (see
+   [Known product bugs](#known-product-bugs)):
+   - **Critical:** keep the correct assertion and let the test **fail**. Log the defect as an issue of
+     type Bug under #35, add it to [Known product bugs](#known-product-bugs) with a key, and put the key
+     (and the issue number) in the test's name or a comment directly above it. No `it.fails`,
+     `it.skip` or exclusions.
+   - **Not critical:** leave the check out, log nothing, and list it in the pull request under
+     *Noticed, not logged*.
 10. **Delete the old page** and any config entry that names it (`config/<control>/*.json` mostly uses
     globs; those stay until the last page of the control is gone).
 11. **Record the mapping in the pull request:** old tests and assertions, new tests, and every old
     check you dropped and why.
-12. **Run it several times** (`npm test` three times in a row) and once with `JQUERY=1.9`. The only red
-    tests should be the ones in [Known product bugs](#known-product-bugs); update its expected-result
-    table in the same pull request.
+12. **Run it several times** (`npm test` three times in a row), and once each with `JQUERY=1.9` and
+    `JQUERY=4`. The only red tests should be the ones in [Known product bugs](#known-product-bugs); add a
+    new one to its table in the same pull request.
 
 ### Pitfalls found so far
 
