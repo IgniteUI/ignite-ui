@@ -1,0 +1,12 @@
+<Solution>
+  <Project Path="IgniteUI.SamplesBrowser/Infragistics.IgniteUI.SamplesBrowser.csproj" />
+  <Project Path="Infragistics.IgniteUI.SamplesBrowser.Shared/Infragistics.IgniteUI.SamplesBrowser.Shared.csproj" />
+  <Folder Name="/tests/">
+    <Project Path="IgniteUI.SamplesBrowser.Tests/Infragistics.IgniteUI.SamplesBrowser.UnitTests.csproj" />
+    <Project Path="Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests/Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests.csproj" />
+  </Folder>
+  <!-- The ASP.NET Core wrappers the app references by default (see the web project). -->
+  <Folder Name="/packages/">
+    <Project Path="../../../packages/mvc/Infragistics.Web.AspNetCore/src/Infragistics.Web.AspNetCore/Infragistics.Web.AspNetCore.csproj" />
+  </Folder>
+</Solution>

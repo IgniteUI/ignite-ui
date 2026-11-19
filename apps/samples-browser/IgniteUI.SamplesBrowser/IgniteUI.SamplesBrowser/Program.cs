@@ -249,6 +249,9 @@ app.MapControllerRoute("NotFound", "{*url}", new { controller = "Error", action 
 
 app.Run();
 
+/// <summary>The entry point (top-level statements above); public for the tests' WebApplicationFactory.</summary>
+public partial class Program { }
+
 namespace IgniteUI.SamplesBrowser
 {
     /// <summary>

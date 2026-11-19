@@ -49,7 +49,8 @@ apps/samples-browser/
       App_Data/northwind/         Northwind sample data (en.json, ja.json)
       js/, css/, images/, data-files/, data-files-ja/, AngularSamples/, ReactSamples/, TypeScriptSamples/
     Infragistics.IgniteUI.SamplesBrowser.Shared/   the catalog and source-code processing (net10.0)
-    (test projects: not ported, see below)
+    IgniteUI.SamplesBrowser.Tests/, Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests/   tests (MSTest)
+    Infragistics.IgniteUI.SamplesBrowser.slnx      the solution (the projects above and the wrappers)
 ```
 
 The web project was converted in place, so the sample content is where it always was. The app reads
@@ -299,15 +300,25 @@ Strings shared by a control's samples are in its `component.xml`, per language:
 and the samples use them as `$$(lbl_Name)`; the app replaces them when it renders the sample. The keys must
 be unique.
 
-## Not ported yet
+## Tests
 
-The project file lists every controller and view that is not built yet. In short:
+```sh
+cd apps/samples-browser/IgniteUI.SamplesBrowser
+dotnet test Infragistics.IgniteUI.SamplesBrowser.slnx
+```
 
-- **Server-side samples:** none; all 516 catalog entries answer 200 in English and Japanese. The pivot samples
-  that use the XMLA data source get no data: `sampledata.infragistics.com/olap/msmdpump.dll` does not answer
-  (the same on www.igniteui.com).
-- **Test projects:** the two test projects are still .NET Framework projects and do not build against the
-  converted Shared library.
+`IgniteUI.SamplesBrowser.Tests` has unit tests of the app's own code (the OData query options of the data
+service) and tests of the running app in memory (`WebApplicationFactory`, English and Japanese): the data service
+(JSON, JSONP, errors, per-visitor REST changes), search, sample pages, 404s and redirects. Pages of ASP.NET
+samples are not covered there: the app requests them from itself over HTTP, which needs a real server.
+`Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests` tests the Shared library. The MVC 5 test projects'
+tests had been commented out except four, which are kept; the rest were removed with their System.Web mocks.
+
+## Not ported
+
+Nothing that was kept: all 516 catalog entries answer 200 in English and Japanese. The pivot samples that use the
+XMLA data source get no data because `sampledata.infragistics.com/olap/msmdpump.dll` does not answer (the same on
+www.igniteui.com). The project file still excludes a few files that no page uses (MVC 5 helpers and unused views).
 
 ## Dropped
 
