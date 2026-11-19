@@ -86,7 +86,7 @@
     <Content Include="$(SampleContent)" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
     <!-- The code viewer shows the controllers and models of the ASP.NET samples. -->
     <None Include="Controllers\**\*.cs;Models\**\*.cs" CopyToPublishDirectory="PreserveNewest" />
-    <Content Update="package.json;tsconfig.json" CopyToPublishDirectory="Never" />
+    <Content Update="package.json;package-lock.json;tsconfig.json" CopyToPublishDirectory="Never" />
   </ItemGroup>
 
   <!--
@@ -109,6 +109,15 @@
   <Target Name="WarnTypeScriptSamplesNotCompiled" BeforeTargets="AssignTargetPaths" Condition="!Exists('node_modules\typescript\bin\tsc')">
     <Warning Text="The TypeScript samples are not compiled: run npm ci in $(MSBuildProjectDirectory)." />
   </Target>
+
+  <!--
+    The client packages the app serves from node_modules (Program.cs), published at the same paths, so a
+    published app needs no npm: the product's en and ja files (not its debug folder), the dock manager, the
+    AngularJS directives and the SignalR client.
+  -->
+  <ItemGroup Label="Client packages">
+    <Content Include="node_modules\@infragistics\ignite-ui-full\en\**;node_modules\@infragistics\ignite-ui-full\ja\**;node_modules\@infragistics\igniteui-dockmanager\**;node_modules\igniteui-angularjs\**;node_modules\@microsoft\signalr\dist\browser\**" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+  </ItemGroup>
 
   <!-- The Infragistics header and footer (ig-chrome snapshot), shared by the whole samples-browser area. -->
   <ItemGroup Label="ig-chrome">

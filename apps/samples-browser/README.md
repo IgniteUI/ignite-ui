@@ -299,6 +299,44 @@ Strings shared by a control's samples are in its `component.xml`, per language:
 and the samples use them as `$$(lbl_Name)`; the app replaces them when it renders the sample. The keys must
 be unique.
 
+## Publishing
+
+```sh
+cd apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser
+npm ci
+dotnet publish -c Release -o <folder>
+```
+
+The folder (about 250 MB) is self-contained apart from the ASP.NET Core 10 runtime: the app, the sample sources
+and metadata, the compiled TypeScript samples, the ig-chrome snapshot, and the client packages it serves from
+`node_modules` (the product's `en` and `ja` files, the dock manager, the AngularJS directives, the SignalR client),
+so the server needs no npm. Run it from that folder, one process per language:
+
+```sh
+ASPNETCORE_ENVIRONMENT=Production Localization__Culture=en ASPNETCORE_URLS=http://localhost:5000 ./Infragistics.IgniteUI.SamplesBrowser
+ASPNETCORE_ENVIRONMENT=Production Localization__Culture=ja ASPNETCORE_URLS=http://localhost:5001 ./Infragistics.IgniteUI.SamplesBrowser
+```
+
+Production uses the `production` ig-chrome snapshot and `appsettings.Production.json` (`/` redirects to the
+product page). For the server:
+
+- **Behind a reverse proxy** (TLS ending there, as with the nginx in front of www.igniteui.com): pass WebSocket
+  upgrades through for `/realtimedata`, and set `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` only if the app can be
+  reached through the proxy alone, so that the URLs the app builds from the request (image links of the data
+  service, links in the code viewer) use the original scheme.
+- **The server must reach its own public URL:** an ASP.NET sample page is built by requesting
+  `/aspnet/{controller}/{action}` from the URL of the incoming request, as the MVC 5 site did.
+- **One instance per language**, or sticky sessions: a visitor's edits are kept in that process's memory, as
+  the MVC 5 site kept them in its in-process session.
+- **Windows**, as before: the Documents packages depend on System.Drawing.Common, and the PDF sample's Japanese
+  text needs the Meiryo font.
+- **Writable upload folder:** `SamplesBrowser:FileUploadPath` (a temporary folder by default).
+- The build needs the licensed npm and NuGet feeds (see "Running it"); the server does not.
+
+Checked: the published folder, run as above in Production on Windows, answers 200 for all 516 catalog entries in
+both languages, and the browser checks of the data service, real-time, Documents, search and server-side samples
+pass against it.
+
 ## Tests
 
 ```sh
