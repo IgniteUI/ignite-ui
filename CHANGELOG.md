@@ -22,6 +22,13 @@ adds an entry under "Unreleased" in the same pull request.
 
 ## Unreleased
 
+### Breaking Changes
+
+- ASP.NET Core: the package no longer contains a build for .NET Framework 4.6 (`lib/net46`), which ran
+  on ASP.NET Core 1.0. Microsoft supports neither any more. Applications on .NET 5 or later are not
+  affected; applications that run ASP.NET Core on .NET Framework can keep using an earlier version of
+  the package. (#17)
+
 ### Fixed
 
 - igGridPaging: `destroy` removes the page size drop-down shown above the grid. (#70)
@@ -36,6 +43,12 @@ adds an entry under "Unreleased" in the same pull request.
 - igDataSource, igHtmlEditor and the loader: no longer throw `$.trim is not a function` with jQuery 4,
   which removed `jQuery.trim`. With igDataSource this broke remote data and filtering in every control
   bound through it. ([#2302](https://github.com/IgniteUI/ignite-ui/issues/2302)) (#73)
+
+### Security
+
+- ASP.NET Core: on .NET 5 the package depends on Newtonsoft.Json 13.0.3 instead of 12.0.2, which has a
+  known high severity vulnerability
+  ([GHSA-5crp-9r3c-p9vr](https://github.com/advisories/GHSA-5crp-9r3c-p9vr)). (#74)
 
 ## 25.1.3 - 2026-06-03
 

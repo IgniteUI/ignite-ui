@@ -8,11 +8,10 @@
 		<requireLicenseAcceptance>false</requireLicenseAcceptance>
 		<description>Infragistics.Web.AspNetCore$lang$ Class Library $ConfigName$</description>
 		<dependencies>
-			<group targetFramework=".NETFramework4.6">
-				<dependency id="IgniteUI$lang$" version="18.1.88" />
-			</group>
 			<group targetFramework=".NET5.0">
 				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="5.0.0" exclude="Build,Analyzers" />
+				<!-- Mvc.NewtonsoftJson 5.0 asks for Newtonsoft.Json 12.0.2, which has a known vulnerability. -->
+				<dependency id="Newtonsoft.Json" version="13.0.3" exclude="Build,Analyzers" />
 				<dependency id="IgniteUI$lang$" version="18.1.88" />
 			</group>
 			<group targetFramework=".NET6.0">
@@ -38,8 +37,6 @@
 		</dependencies>
 	</metadata>
 	<files>
-		<file src="bin\release\net46\**\Infragistics.Web.AspNetCore.*" target="lib\net46" exclude="**\*.pdb;**\*.json" />
-		<file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net46\ja" />
 		<file src="bin\release\net5.0\**\Infragistics.Web.AspNetCore.*" target="lib\net5.0"  exclude="**\*.pdb;**\*.json"/>
 		<file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net5.0\ja" />
 		<file src="bin\release\net6.0\**\Infragistics.Web.AspNetCore.*" target="lib\net6.0"  exclude="**\*.pdb;**\*.json"/>

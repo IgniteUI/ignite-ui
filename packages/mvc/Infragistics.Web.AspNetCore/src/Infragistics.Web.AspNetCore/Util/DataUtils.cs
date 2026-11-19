@@ -9,10 +9,6 @@ using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 
-#if NET46
-using Microsoft.AspNetCore.Http.Internal;
-#endif
-
 #if CLR2
 using System.Runtime.Serialization.Json;
 #endif
