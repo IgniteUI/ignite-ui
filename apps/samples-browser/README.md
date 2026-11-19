@@ -382,10 +382,11 @@ Fixed in the wrapper source:
   middleware's answers and re-encodes them as UTF-8 (#61, #62).
 - #63: the upload status handler answered every request with `key` and `command` parameters, whatever its path, and
   then called the next middleware. For the package, `Program.cs` maps it to its path and ends the branch there.
+- #65: `GridModel.GetData()` ignored remote paging, sorting and filtering without a word unless the model was created
+  with `new GridModel(HttpContext)`; it now throws instead, and `GetData(HttpContext)` is public. The controllers here
+  create their models with the request.
 
 Still open, the ones that show here:
 
 - #68: the TileManager wrapper has no `SplitterOptions`; `tile-manager/aspnet-mvc-helper` uses the default
   splitter.
-- #65: `GridModel.GetData()` applies remote paging, sorting and filtering only when the model is created with
-  `new GridModel(HttpContext)`; the controllers here do that.

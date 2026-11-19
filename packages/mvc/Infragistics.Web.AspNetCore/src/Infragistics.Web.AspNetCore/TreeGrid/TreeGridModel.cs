@@ -384,6 +384,7 @@ namespace Infragistics.Web.Mvc
             // We set up properties EnableRemoteLoadOnDemand to true and LoadOnDemandPath to be equal to path(before this we cached their original values in case of GetData() is used after that).
             // These 2 properties are used as flags - it is taken only those part of the DataSource specified by LoadOnDemandPath in method "ProcessDataToJsonResult"
             // NOTE: Before getting the data specified by path - the whole data source must be processed(DataBind should be performed - including transformations made by features)
+            this.EnsureRequestForRemoteFeatures();
             bool? remoteLoD = this.EnableRemoteLoadOnDemand;
             string pathLoD = this.LoadOnDemandPath;
 

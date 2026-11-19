@@ -69,6 +69,11 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// constructor - initializes all values to their defaults, if the default value differs from the default for the Type 
         /// </summary>
+        /// <remarks>
+        /// A model that answers a grid's requests for data in a controller action (<see cref="GetData()"/>) needs the
+        /// request for remote paging, sorting and filtering: create it with <see cref="GridModel(HttpContext)"/>, or pass
+        /// the request to <see cref="GetData(HttpContext)"/>.
+        /// </remarks>
         public GridModel()
         {
             // initialize default values (just the necessary ones)
@@ -107,6 +112,11 @@ namespace Infragistics.Web.Mvc
             this.Features = new List<GridFeature>();
             //this.UpdateUrl = null;
         }
+        /// <summary>
+        /// Initializes the model for a request: the model applies the request's remote paging, sorting and filtering
+        /// parameters when it answers with data (<see cref="GetData()"/>).
+        /// </summary>
+        /// <param name="context">The request, for example the controller's HttpContext.</param>
         public GridModel(HttpContext context)
         {
             this._context = context;
@@ -2947,15 +2957,28 @@ namespace Infragistics.Web.Mvc
 
         #region GetData
         /// <summary>
-        /// first performs data binding and generates the JsonResult object 
+        /// first performs data binding and generates the JsonResult object
         /// </summary>
+        /// <remarks>
+        /// The model applies the request's remote paging, sorting and filtering parameters. In ASP.NET Core it knows the
+        /// request only when it was created with <see cref="GridModel(HttpContext)"/> or for a view: in a controller
+        /// action, create the model with the request or call <see cref="GetData(HttpContext)"/>.
+        /// </remarks>
         /// <returns></returns>
+        /// <exception cref="InvalidOperationException">The model has a remote feature but no request.</exception>
         public LargeJsonResult GetData()
         {
+            this.EnsureRequestForRemoteFeatures();
             this.DataBind();
             return this.DataView;
         }
-        internal LargeJsonResult GetData(HttpContext context)
+        /// <summary>
+        /// Performs data binding for the request and generates the JsonResult object: the request's remote paging,
+        /// sorting and filtering parameters are applied.
+        /// </summary>
+        /// <param name="context">The request, for example the controller's HttpContext.</param>
+        /// <returns></returns>
+        public LargeJsonResult GetData(HttpContext context)
         {
             this._context = context;
             this.DataBind();
@@ -2965,11 +2988,84 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// get data for a specific path in the hierarchy
         /// </summary>
+        /// <remarks>
+        /// As with <see cref="GetData()"/>, in a controller action create the model with the request or call
+        /// <see cref="GetData(HttpContext, string, string)"/>.
+        /// </remarks>
         /// <returns></returns>
+        /// <exception cref="InvalidOperationException">The model has a remote feature but no request.</exception>
         public LargeJsonResult GetData(string path, string layout)
         {
+            this.EnsureRequestForRemoteFeatures();
             this.DataBind(path, layout);
             return this.DataView;
+        }
+
+        /// <summary>
+        /// Gets data for a specific path in the hierarchy, for the request: the request's remote paging, sorting and
+        /// filtering parameters are applied.
+        /// </summary>
+        /// <param name="context">The request, for example the controller's HttpContext.</param>
+        /// <param name="path">The path of the parent record.</param>
+        /// <param name="layout">The key of the child layout.</param>
+        /// <returns></returns>
+        public LargeJsonResult GetData(HttpContext context, string path, string layout)
+        {
+            this._context = context;
+            this.DataBind(path, layout);
+            return this.DataView;
+        }
+
+        /// <summary>
+        /// Fails when the model would silently answer without its remote paging, sorting or filtering: it has a remote
+        /// feature but no request to read their parameters from (in ASP.NET MVC the model read HttpContext.Current).
+        /// </summary>
+        internal void EnsureRequestForRemoteFeatures()
+        {
+            if (this.HtmlHelper == null && this._context == null && GridModel.HasRemoteFeature(this))
+            {
+                throw new InvalidOperationException("The grid model has remote features (paging, sorting, filtering, group by or summaries) "
+                    + "but no request to read their parameters from. Create the model with new " + this.GetType().Name
+                    + "(HttpContext) in the controller action, or call GetData(HttpContext) or GetData(HttpContext, path, layout).");
+            }
+        }
+
+        private static bool HasRemoteFeature(IGridModel model)
+        {
+            if (model.Features != null)
+            {
+                foreach (GridFeature feature in model.Features)
+                {
+                    OpType? type = null;
+                    if (feature is GridPaging)
+                        type = ((GridPaging)feature).Type;
+                    else if (feature is GridSorting)
+                        type = ((GridSorting)feature).Type;
+                    else if (feature is GridFiltering)
+                        type = ((GridFiltering)feature).Type;
+                    else if (feature is GridGroupBy)
+                        type = ((GridGroupBy)feature).Type;
+                    else if (feature is GridSummaries)
+                        type = ((GridSummaries)feature).Type;
+                    else if (feature is GridAppendRowsOnDemand)
+                        type = ((GridAppendRowsOnDemand)feature).Type;
+                    if (type == OpType.Remote)
+                    {
+                        return true;
+                    }
+                }
+            }
+            if (model.ColumnLayouts != null)
+            {
+                foreach (IGridModel layout in model.ColumnLayouts)
+                {
+                    if (GridModel.HasRemoteFeature(layout))
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
         #endregion //GetData
 

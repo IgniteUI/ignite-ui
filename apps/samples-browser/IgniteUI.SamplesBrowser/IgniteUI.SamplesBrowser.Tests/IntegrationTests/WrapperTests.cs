@@ -202,6 +202,30 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
                 StringAssert.StartsWith((string)refused["serverMessage"], message + " " + fileName);
             }
         }
+
+        [TestMethod]
+        public async Task HierarchicalGridSamplesPageSortAndFilterOnTheServer()
+        {
+            // #65: GetData() ignored these parameters unless the model was created with the request, as the samples' are.
+            foreach (SamplesBrowserFactory factory in new[] { _english, _japanese })
+            {
+                using HttpClient client = AjaxClient(factory);
+                JObject page = JObject.Parse(await client.GetStringAsync("/aspnet/HierarchicalGrid/GetCategoriesData?page=1&pageSize=5&pk=ID"));
+                Assert.AreEqual(6, (int)page["Records"][0]["ID"]);
+                int categories = (int)page["TotalRecordsCount"]; // 8 in English, 9 in Japanese
+
+                JObject sorted = JObject.Parse(await client.GetStringAsync("/aspnet/HierarchicalGrid/GetCategoriesData?page=0&pageSize=5&pk=ID&sort(ID)=desc"));
+                Assert.AreEqual(categories, (int)sorted["Records"][0]["ID"]);
+
+                JObject filtered = JObject.Parse(await client.GetStringAsync("/aspnet/HierarchicalGrid/GetCategoriesData?page=0&pageSize=5&pk=ID&filter(ID)=equals(3)"));
+                Assert.AreEqual(3, (int)filtered["Records"].Single()["ID"]);
+
+                // The products of a category, paged: the child layout's request.
+                JObject products = JObject.Parse(await client.GetStringAsync("/aspnet/HierarchicalGrid/GetProductsData?path=ID:1&layout=Products&page=0&pageSize=2&pk=ID"));
+                Assert.AreEqual(2, products["Records"].Count());
+                Assert.IsTrue(products["Records"].All(p => (int)p["CategoryID"] == 1));
+            }
+        }
     }
 }
 #endif

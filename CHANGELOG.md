@@ -66,6 +66,12 @@ adds an entry under "Unreleased" in the same pull request.
   used the current directory of the process, so uploads went to an unexpected folder or failed when the
   application was started from another folder, for example as a service. Absolute folders are used as
   they are. (#64)
+- ASP.NET Core: `GridModel.GetData()` and `GetData(path, layout)` no longer ignore the grid's remote
+  paging, sorting and filtering without a word when the model was created without the request
+  (`new GridModel()`, as in ASP.NET MVC) and answered with the first page, unsorted and unfiltered.
+  They now throw an `InvalidOperationException` that says how to pass the request: create the model
+  with `new GridModel(HttpContext)`, or call the new `GetData(HttpContext)` or
+  `GetData(HttpContext, path, layout)`. Models without remote features are not affected. (#65)
 
 ### Security
 
