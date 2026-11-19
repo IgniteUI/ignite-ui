@@ -1711,10 +1711,31 @@ namespace Infragistics.Web.Mvc
         /// performs data binding and calls TransformDataSource on all features
         /// after that, sets the resulting IQueryable to the DataView property
         /// </summary>
+        /// <remarks>
+        /// For a POST request the paging, sorting and filtering parameters come from the request's body, which ASP.NET Core
+        /// reads asynchronously: this method blocks until they are read. <see cref="DataBindAsync()"/> does not.
+        /// </remarks>
         public void DataBind()
         {
             this.PreprocessDataSource();
-            this.DataBindInternal();
+            // Wait for the request's parameters: the records were rendered before they were applied (#66). ASP.NET Core has
+            // no synchronization context, so blocking here does not deadlock.
+            this.DataBindInternal().GetAwaiter().GetResult();
+            this.DataBindRecords();
+        }
+        /// <summary>
+        /// performs data binding and calls TransformDataSource on all features, after that sets the resulting IQueryable to
+        /// the DataView property; reads the request's paging, sorting and filtering parameters without blocking
+        /// </summary>
+        /// <returns>The task that completes when the data is bound.</returns>
+        public async Task DataBindAsync()
+        {
+            this.PreprocessDataSource();
+            await this.DataBindInternal();
+            this.DataBindRecords();
+        }
+        private void DataBindRecords()
+        {
             // check if there are child layouts defined and according to the value of DataBindDepth, process the 
             // data binding of the children
             /*
@@ -1762,11 +1783,28 @@ namespace Infragistics.Web.Mvc
             }
         }
         /// <summary>
-        /// data binding for hierarchies. Example: 
+        /// data binding for hierarchies. Example:
         /// </summary>
         /// <param name="path"></param>
-        /// /// <param name="layout"></param>
+        /// <param name="layout"></param>
         public void DataBind(string path, string layout)
+        {
+            this.PrepareDataBind(path, layout);
+            this.DataBind();
+        }
+        /// <summary>
+        /// data binding for hierarchies, as <see cref="DataBind(string, string)"/>; reads the request's paging, sorting and
+        /// filtering parameters without blocking
+        /// </summary>
+        /// <param name="path">The path of the parent record.</param>
+        /// <param name="layout">The key of the child layout.</param>
+        /// <returns>The task that completes when the data is bound.</returns>
+        public async Task DataBindAsync(string path, string layout)
+        {
+            this.PrepareDataBind(path, layout);
+            await this.DataBindAsync();
+        }
+        private void PrepareDataBind(string path, string layout)
         {
             // find the layout to which we are binding
             GridColumnLayoutModel layoutModel = null;
@@ -1939,8 +1977,7 @@ namespace Infragistics.Web.Mvc
             this._unboundValues = layoutModel._unboundValues;
             this._unboundValuesKeys = layoutModel._unboundValuesKeys;
             this.MergeUnboundColumns = layoutModel.MergeUnboundColumns;
-            // 3. finally call DataBind
-            this.DataBind();
+            // 3. finally DataBind (the caller)
         }
 
         internal object MatchRelation(string primaryKey, Dictionary<string, object> primaryKeys, IGridModel layout, string layoutKey)
@@ -3013,6 +3050,62 @@ namespace Infragistics.Web.Mvc
         {
             this._context = context;
             this.DataBind(path, layout);
+            return this.DataView;
+        }
+
+        /// <summary>
+        /// As <see cref="GetData()"/>, without blocking while the request's paging, sorting and filtering parameters are read
+        /// (from the body of a POST request).
+        /// </summary>
+        /// <returns>The data.</returns>
+        /// <exception cref="InvalidOperationException">The model has a remote feature but no request.</exception>
+        public async Task<LargeJsonResult> GetDataAsync()
+        {
+            this.EnsureRequestForRemoteFeatures();
+            await this.DataBindAsync();
+            return this.DataView;
+        }
+
+        /// <summary>
+        /// As <see cref="GetData(HttpContext)"/>, without blocking while the request's paging, sorting and filtering
+        /// parameters are read (from the body of a POST request).
+        /// </summary>
+        /// <param name="context">The request, for example the controller's HttpContext.</param>
+        /// <returns>The data.</returns>
+        public async Task<LargeJsonResult> GetDataAsync(HttpContext context)
+        {
+            this._context = context;
+            await this.DataBindAsync();
+            return this.DataView;
+        }
+
+        /// <summary>
+        /// As <see cref="GetData(string, string)"/>, without blocking while the request's paging, sorting and filtering
+        /// parameters are read (from the body of a POST request).
+        /// </summary>
+        /// <param name="path">The path of the parent record.</param>
+        /// <param name="layout">The key of the child layout.</param>
+        /// <returns>The data.</returns>
+        /// <exception cref="InvalidOperationException">The model has a remote feature but no request.</exception>
+        public async Task<LargeJsonResult> GetDataAsync(string path, string layout)
+        {
+            this.EnsureRequestForRemoteFeatures();
+            await this.DataBindAsync(path, layout);
+            return this.DataView;
+        }
+
+        /// <summary>
+        /// As <see cref="GetData(HttpContext, string, string)"/>, without blocking while the request's paging, sorting and
+        /// filtering parameters are read (from the body of a POST request).
+        /// </summary>
+        /// <param name="context">The request, for example the controller's HttpContext.</param>
+        /// <param name="path">The path of the parent record.</param>
+        /// <param name="layout">The key of the child layout.</param>
+        /// <returns>The data.</returns>
+        public async Task<LargeJsonResult> GetDataAsync(HttpContext context, string path, string layout)
+        {
+            this._context = context;
+            await this.DataBindAsync(path, layout);
             return this.DataView;
         }
 

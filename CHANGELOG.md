@@ -72,6 +72,11 @@ adds an entry under "Unreleased" in the same pull request.
   They now throw an `InvalidOperationException` that says how to pass the request: create the model
   with `new GridModel(HttpContext)`, or call the new `GetData(HttpContext)` or
   `GetData(HttpContext, path, layout)`. Models without remote features are not affected. (#65)
+- ASP.NET Core: a grid that requests its data with POST (`requestType: "POST"`) gets the page, sort
+  order and filter it asks for. Through `[GridDataSourceAction]` such requests failed with an
+  `ArgumentNullException`; `GridModel.GetData()` ignored their parameters, or applied them after the
+  records were written. The new `GridModel.GetDataAsync` and `DataBindAsync` methods read the request
+  without blocking a thread. (#66)
 
 ### Security
 
