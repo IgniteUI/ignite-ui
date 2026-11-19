@@ -23,11 +23,6 @@
         <section>
             <div id="sampleNavigation" class="ui-helper-clearfix">
 
-                @*<div id="sbPrevNextButtons">
-                    <span id="sampleNavigatePrev"></span>
-                    <span id="sampleNavigateNext"></span>
-                </div>*@
-
                 <span id="controlVersion" class="@(Model.Sample.IsOSS ? "version-oss": "version-full")">
                     <a href="@(Model.Sample.IsOSS ? "https://github.com/IgniteUI/ignite-ui" + Model.Sample.OSSSampleUrl : Thread.CurrentThread.CurrentUICulture.Name == "en" ? "http://www.infragistics.com/products/jquery/buy" : "http://jp.infragistics.com/how-to-buy/buy")" target="_blank">@(Model.Sample.IsOSS ? @Resources.Main.Sample_Availability_OSS : @Resources.Main.Sample_Availability_Full)</a>
                 </span>

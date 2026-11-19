@@ -1,28 +1,5 @@
-﻿var _firefox, _focusElem, scriptsHash = {}, initLoad = false, hasLoaded = false, fadeInterval = 500, _mobile = null,
-    lastSelected, initSelected, intervalID, isManual = false, prevControlIconName = null,
-    featureTimer, currStyleScripts = [], prevStyleScripts = [], index, isIE, isIE9, isIE8, isIE7, prevTitle = "", prevControlTitle = "",
-    windowLoaded = false, hasSampleLoaded = true, windowScrollLeft = 0, windowScrollTop = 0,
-    lastUrl, codeViewerPopupVisible, historyChangeFunc, History, a, ie9Bug, startUrl, hamMinWidth,
-    // list of samples with full postback
-    fullPostbacks = [],
-    // check if it is IE9 or lower and reduce max number of history-changes
-    limit = isIE9 ? 30 : 1000;
-
-// Reloads the style sheets on the current page
-function ReloadStyleSheets() {
-	try {
-		var linkTags = document.getElementsByTagName("link");
-		var len = linkTags.length;
-		for (var i = 0; i < len; i++) {
-			var link = linkTags[i];
-			if (link.rel === "stylesheet") {
-				var linkHref = link.href;
-				link.href = linkHref && linkHref.match(/[?]$/) ? linkHref.slice(0, -1) : linkHref + "?";
-			}
-		}
-	}
-	catch (ex) { }
-}
+﻿var scriptsHash = {}, hasLoaded = false, fadeInterval = 500, _mobile = null, prevControlIconName = null,
+    lastUrl, codeViewerPopupVisible, historyChangeFunc, History;
 
 /* BEGIN Application Samples page */
 function CreateAppQRCode(qrZoneID, qrImageID, href) {
@@ -357,9 +334,6 @@ function loadControlSamples(href, li) {
 			return this.href.indexOf("/" + dataPath + "/") !== -1;
 		});
 
-	//$navContainer.find(".js-active").removeClass("js-active");
-	//li.addClass("js-active");
-
 	loadSampleAjax(href);
 
 	if (!fromClick) {
@@ -468,7 +442,7 @@ window.sbSideNav = {
 		this.navContainer.on("click", "li.navSample a", function (e) {
 			var a = $(this);
 			// AJAX nav:
-			if (!isIE9 && !this.href.startsWith("file:///")) {
+			if (!this.href.startsWith("file:///")) {
 				e.preventDefault();
 				if (!a.parent().is(self.selectedSample)) {
 					self.setSelectedSample(a.parent());
@@ -704,17 +678,11 @@ window.sbSideNav = {
 	
 		//Ensure top scroll when opening
 		sbCommon.scrollToTop();
-
-		// Clip the content on the right if there is not enough space
-		//body.css("overflow-x", "hidden");
 	},
 	/** Remove menu open class on body so the side menu closes on mobile */
 	setMenuClosed: function () {
 		var body = $('body');
 		body.removeClass(this.css.menuOpen);
-
-		// Remove scroll prevention
-		//body.css("overflow-x", "auto");
 	}
 }
 
@@ -797,9 +765,6 @@ window.sbSearch = {
 				this._lastTxt = this.value;
 			}, keydown: function (e) {
 				var key = e.keyCode || e.which;
-				//input._delay = setTimeout(function () {
-				//	searchSamples();
-				//}, 600);
 				if (this.value.length || String.fromCharCode(key)) {
 					sbSearch.$hint.addClass("displayNone");
 					sbSearch.$clearBtn.addClass("searchClearIconValue");
@@ -958,28 +923,8 @@ $(function () {
 	// initialize search
 	sbSearch.init();
 
-	// TODO: These two should be [re]moved, also defined in sb-sample.js:
-	initLoad = true;
+	// TODO: This should be [re]moved, also set in sb-sample.js:
 	lastUrl = window.location.href;
-
-	// TODO: Is all of this still needed?
-	try {
-		a = navigator.userAgent.toLowerCase();
-		if (a.indexOf("firefox") > 0)
-			_firefox = true;
-		index = a.indexOf("msie ");
-		if (index > 0) {
-			isIE = true;
-			index = parseFloat(a.substr(index + 5));
-			if (index >= 10) {
-				index = parseFloat(document.documentMode);
-			}
-			isIE9 = index < 10;
-			isIE8 = index < 9;
-			isIE7 = index <= 7;
-		}
-	}
-	catch (exc) { }
 
 	SetMobileFeatures();
 
@@ -994,42 +939,6 @@ $(function () {
 	sbSideNav.init($("#controlsMenu"), $("#menuSamplesContainer"));
 	// Expand to current sample
 	sbSideNav.expandSampleGroup();
-
-	// TODO: relevant still?
-	// To fix issue with Mobile IE 10 and viewport width detection
-	if (navigator.userAgent.match(/IEMobile\/10\.0/)) {
-		var msViewportStyle = document.createElement("style");
-		msViewportStyle.appendChild(
-            document.createTextNode(
-                "@-ms-viewport{width:auto!important;zoom:1;user-zoom:fixed;}"
-            )
-        );
-		document.getElementsByTagName("head")[0].
-            appendChild(msViewportStyle);
-	}
-
-	// add hover effects to non-tab navigation (similar to tab)
-	//$("li.no-tab").hover(function () {
-	//	$(this).addClass("ui-state-hover");
-	//}, function () {
-	//	$(this).removeClass("ui-state-hover");
-	//});
-
-	//$(".dd-more").click(function() {
-	//	var path = $(this).parent().attr("data-path");
-	//	$(".more-menu[data-path='" + path + "-more']").toggleClass("show");
-	//	$(".more-arrow").toggleClass( "flip" );
-	//});
-	//$(document).mouseup(function (e) {
-	//	var container = $("ul.js-visible:first li.dd-more");
-
-	//	if (!container.is(e.target) // if the target of the click isn't the container...
-	//		&& container.has(e.target).length === 0) // ... nor a descendant of the container
-	//	{
-	//		$("ul.more-menu.show").removeClass("show");
-	//		$(".more-arrow.flip").removeClass("flip");
-	//	}
-	//});
 });
 
 
@@ -1094,19 +1003,10 @@ function selectAllClick(elem) {
 }
 function selectContent(elem) {
 	try {
-		var range;
-		if (document.createRange) {
-			range = document.createRange(), selection = document.getSelection();
-			range.selectNodeContents(elem);
-			selection.removeAllRanges();
-			selection.addRange(range);
-		}
-		else if (document.body.createTextRange) {
-			range = document.body.createTextRange();
-			range.moveToElementText(elem);
-			range.select();
-
-		}
+		var range = document.createRange(), selection = document.getSelection();
+		range.selectNodeContents(elem);
+		selection.removeAllRanges();
+		selection.addRange(range);
 	} catch (ignore) { }
 	try {
 		document.execCommand("copy");

@@ -1421,39 +1421,6 @@ so that the content is unclickable while menu is shown
 	overflow      : auto;
 }
 
-#sbPrevNextButtons
-{
-	float         : right;
-	margin-top    : -36px;
-	margin-bottom : -44px;
-}
-
-#sampleNavigatePrev,
-#sampleNavigateNext
-{
-	background-image    : url(../images/OtherIcons-lowres.png);
-	background-size     : 240px 300px;
-	height              : 44px;
-	width               : 44px;
-	float               : left;
-	background-position : 0 -152px;
-}
-
-#sampleNavigatePrev:hover
-{
-	background-position : -44px -152px;
-}
-
-#sampleNavigateNext
-{
-	background-position : -88px -152px;
-}
-
-#sampleNavigateNext:hover
-{
-	background-position : -132px -152px;
-}
-
 .featuredControlsList
 {
 }
@@ -1522,35 +1489,6 @@ so that the content is unclickable while menu is shown
 #samplesList img
 {
 	border : none;
-}
-
-#sampleNavigateNext, #sampleNavigatePrev
-{
-	padding     : 0px 3px;
-	font-family : Courier New;
-	cursor      : pointer;
-}
-
-#sampleNavigateNext:hover, #sampleNavigatePrev:hover
-{
-	color : red;
-}
-
-.sampleNavigateDisabled, .sampleNavigateDisabled:hover
-{
-	cursor  : default !important;
-	opacity : 0.5;
-	filter  : alpha(opacity=50);
-}
-
-#sampleNavigatePrev[class*="sampleNavigateDisabled"]:hover
-{
-	background-position : 0 -152px !important;
-}
-
-#sampleNavigateNext[class*="sampleNavigateDisabled"]:hover
-{
-	background-position : -88px -152px !important;
 }
 
 #sampleFeaturesDropDownButton
