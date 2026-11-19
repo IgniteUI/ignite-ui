@@ -58,10 +58,11 @@ key in its name or in a comment directly above it, and the key is listed here wi
 A defect that is not critical gets no issue and no failing test, and no test that locks in the wrong
 behaviour either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `JQ4-PUSH-RESIZING` | igGridResizing throws `ths.push is not a function` when it renders its resizing handles in a grid with a fixed column: while the grid is created with a fixed column (or fixed row selectors), and on `fixColumn` | `grid/framework/selection.spec.js`: *activeCell describes the cell selected last, also next to row selectors* | jQuery 4 | #103 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
