@@ -147,6 +147,10 @@ The project file lists every controller and view that is not built yet. In short
   (Excel, Word, PDF) samples, and the SignalR real-time sample. The grid, hierarchical grid, tree grid, combo,
   upload and the MVC-helper samples of the other controls (charts, gauges, editors, dialog, layout manager,
   map, …) are ported.
+  The catalog has 517 entries; the 16 server-side samples that are not ported answer 500 (as an
+  `/aspnet/…` page that does not exist). HTML samples that load data from the Web API (combo load on demand,
+  templates and virtualization, data source OData, grid performance, sparkline remote data, tree with
+  KnockoutJS) or from SignalR (grid real-time data) render but get no data.
 - **Site features:** search (Solr and the Indexer), the local-install zip, compiling the TypeScript samples.
 - **Sibling projects:** `Infragistics.IgniteUI.SamplesBrowser.Indexer`, `IgniteUI.SamplesBrowser.BuildHelper`
   (localization, jsFiddle export, sample zips), `IgniteUI.Help`, `Infragistics4.Guidance.Web.Start` and the two
