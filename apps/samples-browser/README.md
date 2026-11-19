@@ -295,7 +295,6 @@ The project file lists every controller and view that is not built yet. In short
 - **Site features:** compiling the TypeScript samples.
 - **Test projects:** the two test projects are still .NET Framework projects and do not build against the
   converted Shared library.
-- `Build/` holds the old TFS build and Web.config transforms; it is not used.
 
 ## Dropped
 
@@ -310,6 +309,9 @@ Decided for #54, with the code, settings and pages that only served them:
 - **`IgniteUI.Help`**, the old help site project.
 - **Solr and the Indexer**, replaced by the in-memory search (see "How it works").
 - **The `tweets` data service endpoint**, which needed Twitter API keys and was used by no sample.
+- **`Build/`**, the MVC 5 site's TFS build (TFSBuild.proj, with the Solr collection URLs and the Indexer, BuildHelper
+  and zip steps), its Web.config transforms and its Octopus deployment scripts and nuspecs. They built and
+  deployed projects that are gone; the publish of this app replaces them.
 
 ### Known issues in the ASP.NET Core wrappers
 
