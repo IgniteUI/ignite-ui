@@ -81,6 +81,9 @@ adds an entry under "Unreleased" in the same pull request.
   wrote an empty body, because its `Value` property hid `JsonResult.Value`. `Value` is now
   `JsonResult.Value`. `LargeJsonResult` and `ComboJsonResult` also finish only when the whole body is
   written, so large answers are no longer cut off. (#67)
+- ASP.NET Core: the TileManager helper sets igTileManager's `splitterOptions` (enabled, collapsible,
+  collapsed and the splitter's events) with `SplitterOptions(...)`, as the ASP.NET MVC helper does.
+  Views ported from ASP.NET MVC that used it did not compile. (#68)
 
 ### Security
 

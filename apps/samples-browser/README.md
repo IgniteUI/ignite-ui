@@ -364,12 +364,10 @@ Decided for #54, with the code, settings and pages that only served them:
 ### Known issues in the ASP.NET Core wrappers
 
 Found while porting (Infragistics.Web.AspNetCore 9.25.1.4) and logged under #57, each with a reproduction in this
-app. The app builds the wrapper source of `packages/mvc` by default, where they are being fixed. The published
-package still has all of them: a build with `-p:IgniteUIWrapperSource=package` defines `IGNITEUI_WRAPPER_PACKAGE`,
-which keeps the app's workarounds for that build and leaves out the tests of the fixes (`WrapperTests`, see "Tests"),
-and shows the other fixed defects again.
-
-Fixed in the wrapper source:
+app, and fixed in the wrapper source of `packages/mvc`, which the app builds by default. The published package still
+has them: a build with `-p:IgniteUIWrapperSource=package` defines `IGNITEUI_WRAPPER_PACKAGE`, which keeps the app's
+workarounds below for that build and leaves out the tests of the fixes (`WrapperTests`, see "Tests"); the other
+defects show again there. The ones that show in this app:
 
 - #58: `[TreeGridDataSourceAction]` threw on every request, so the tree grid samples with remote data (remote
   features, load on demand, updating, KnockoutJS) got no data.
@@ -385,8 +383,6 @@ Fixed in the wrapper source:
 - #65: `GridModel.GetData()` ignored remote paging, sorting and filtering without a word unless the model was created
   with `new GridModel(HttpContext)`; it now throws instead, and `GetData(HttpContext)` is public. The controllers here
   create their models with the request.
-
-Still open, the ones that show here:
-
-- #68: the TileManager wrapper has no `SplitterOptions`; `tile-manager/aspnet-mvc-helper` uses the default
-  splitter.
+- #68: the TileManager wrapper had no `SplitterOptions`, so `tile-manager/aspnet-mvc-helper` could not make its
+  splitter collapsible. For the package, `Application/PublishedWrapperPackage.cs` accepts the view's options and
+  leaves the default splitter.

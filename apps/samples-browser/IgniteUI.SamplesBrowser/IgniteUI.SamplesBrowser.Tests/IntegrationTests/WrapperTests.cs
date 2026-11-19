@@ -244,6 +244,18 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
                 Assert.AreEqual(9, employees.Count);
             }
         }
+
+        [TestMethod]
+        public async Task TileManagerSampleHasACollapsibleSplitter()
+        {
+            // #68: the wrapper had no SplitterOptions, so the sample's view could not set them.
+            foreach (SamplesBrowserFactory factory in new[] { _english, _japanese })
+            {
+                using HttpClient client = Client(factory);
+                string html = await client.GetStringAsync("/aspnet/TileManager/aspnet-mvc-helper");
+                StringAssert.Contains(html, "splitterOptions: { enabled: true, collapsed: false, collapsible: true }");
+            }
+        }
     }
 }
 #endif

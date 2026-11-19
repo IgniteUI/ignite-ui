@@ -402,6 +402,25 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
+        /// Gets or sets container of variables which defines splitter functionality.
+        /// </summary>
+        /// <value>
+        /// The options specifying the splitter functionality.
+        /// </value>
+        [HtmlAttributeNotBound]
+        public TileManagerSplitterOptions SplitterOptions
+        {
+            get
+            {
+                return this.GetModel<TileManagerSplitterOptions>("splitterOptions");
+            }
+            set
+            {
+                this.SetModel<TileManagerSplitterOptions>("splitterOptions", value);
+            }
+        }
+
+        /// <summary>
         /// Gets or sets the show splitter option.
         /// </summary>
         /// <value>
