@@ -6,7 +6,6 @@
 		"*.md",
 		".jshintrc",
 		"bower.json",
-		"Gruntfile.js",
 		"IgniteUI.ps1",
 		"package.json"
 	],

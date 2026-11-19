@@ -9,8 +9,8 @@ Your pull request will undergo a review and if approved will be merged. All chec
 
 In order to perform all the necessary checks before pulling your changes in, you need to run  
 
-    npm install
-    grunt verify
+    npm ci
+    npm run build
 
 # Workflow
 When working on an issue for the Ignite UI for jQuery repository, you need to be aware of and to follow a correct status workflow. Since there's no labels like we have on GitHub, please follow these guidelines.

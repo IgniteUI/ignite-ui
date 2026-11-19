@@ -6,17 +6,16 @@ the repo is and how it is laid out.
 ## State of the repo
 
 This monorepo was assembled from several Azure DevOps repositories on 2026-11-17. The code is here, but
-**the builds are not wired to the new layout yet**. Concretely:
+**most builds are not wired to the new layout yet**. Concretely:
 
-- `packages/igniteui/Gruntfile.js` still reads open-source sources from `modules/igniteui/src`, a git
-  submodule that no longer exists. The replacement is a pinned git dependency on
-  [IgniteUI/ignite-ui](https://github.com/IgniteUI/ignite-ui).
+- `packages/igniteui` builds: `npm ci && npm run build` (see its README). Its tests have no runner at
+  the moment; they were run through Grunt, which has been removed.
 - `apps/script-combiner` and `apps/theme-exporter` still reference shared files through
   `..\modules\samples-browser\…`, another former submodule. Those files are now in `apps/samples-browser`.
 - There are no GitHub workflows yet. The old pipelines were classic Azure DevOps definitions on
   on-premises agents.
-- The toolchains are old: Grunt 0.4.5, Bower, JSHint and JSCS on Node 10 for the JavaScript; classic
-  (non-SDK) .NET Framework 4.x projects with `packages.config` for most of the .NET code.
+- The remaining toolchains are old: Bower, JSHint and JSCS configuration for the JavaScript tests and
+  linting; classic (non-SDK) .NET Framework 4.x projects with `packages.config` for most of the .NET code.
 
 If your issue depends on a build that does not work yet, say so in the pull request instead of working
 around it. When you change how something is built or tested, update this file and the README in the
@@ -39,17 +38,30 @@ same pull request.
    folders, tool executables or database files. Binaries of 1 MB and more were deliberately removed.
 6. **Leave release branches alone.** `17.2` … `24.2` are for servicing. Work on `master` unless the issue
    names a release branch.
-7. **Stay inside the issue.** One issue per pull request. If you find something else that needs fixing,
+7. **No task runners.** Builds and other automation are plain Node `.mjs` scripts started from a
+   `package.json` script. Do not add Grunt, Gulp or similar executors. Well-maintained libraries (a
+   minifier, a glob library) are fine; hand-rolling what such a library does is not required.
+8. **Stay inside the issue.** One issue per pull request. If you find something else that needs fixing,
    open or suggest a separate issue rather than widening the change.
 
 ## Things worth knowing
 
-- **Three-source product build.** The distribution is assembled from open-source controls, the licensed
-  modules in `packages/igniteui/Source/ClientUI`, and the data visualization modules in the npm package
-  `@infragistics/ignite-ui-xplatform` (private feed). When a file exists in both the open-source source
-  and the xplatform package, the open-source one wins.
-- **Output shape.** `dist/RELEASE` and `dist/TRIAL`, each with `en` and `ja`, plus `dist/RELEASE/debug`
-  with unminified files. Trial builds include `licensing.js`, `licensing.css` and the trial watermark;
+- **Three-source product build.** `packages/igniteui/build/build.mjs` assembles the distribution from the
+  open-source controls (the `ignite-ui` dependency, pinned to a commit of the public repository), the
+  licensed modules in `packages/igniteui/Source/ClientUI`, and the data visualization modules in the npm
+  package `@infragistics/ignite-ui-xplatform` (private feed). When a file exists in both the open-source
+  source and the xplatform package, the open-source one wins. The bundle definitions in
+  `build/bundles.mjs` are order-sensitive.
+- **Checking a build change.** The output for a released version can be compared with the published
+  package: `npm run build -- --version <version>` and diff `dist/RELEASE` against
+  `@infragistics/ignite-ui-full@<version>`. The file lists must match; unminified files must match
+  apart from line endings.
+- **Build failures are deliberate.** The build stops on a script that is not valid JavaScript, a
+  missing file in a bundle list, a clean-css warning, and an empty or malformed `--version`. Fix the
+  cause. `KNOWN_UNPARSABLE` in `build/build.mjs` is only for the zh-Hans/zh-Hant files the xplatform
+  package generates incorrectly; do not add files to it to get a build through.
+- **Output shape.** `dist/` is generated, never committed: `dist/RELEASE` and `dist/TRIAL`, each with
+  `en` and `ja`, plus `dist/RELEASE/debug` with unminified files. Trial builds include `licensing.js`, `licensing.css` and the trial watermark;
   release builds exclude them.
 - **Version stamping.** Source files carry `<build_number>` and `<year>` placeholders that the build
   replaces. Keep the placeholders in source.
@@ -65,8 +77,9 @@ same pull request.
   packaged into the NuGet packages.
 - **Legacy build files.** `Build/TFSBuild.proj`, `.nuget/` and `.octopack/` folders belong to the old
   build system. Do not extend them; they are scheduled for removal.
-- **Private feed.** `@infragistics` packages come from `packages.infragistics.com`. Authentication is
-  supplied through environment variables in CI; never write it into a committed `.npmrc`.
+- **Private feed.** `@infragistics` packages come from `packages.infragistics.com`. The committed
+  `.npmrc` only maps the scope to the feed. Developers sign in with their own account; workflows write
+  a temporary npm configuration with a token from the repository's secrets. Never commit credentials.
 
 ## Conventions
 
