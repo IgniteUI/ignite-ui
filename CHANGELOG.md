@@ -56,6 +56,11 @@ adds an entry under "Unreleased" in the same pull request.
 - ASP.NET Core: the upload middleware works with the default settings of Kestrel and IIS, which refuse
   synchronous I/O. The file size request and uploads over the size limit failed with "Synchronous
   operations are disallowed" unless `AllowSynchronousIO` was set. (#62)
+- ASP.NET Core: `UseUploadHandlerMiddleware()` answers only igUpload's status requests to
+  `/IGUploadStatusHandler.ashx`, and other requests reach the rest of the application. It answered every
+  request with `key` and `command` parameters, whatever its path, with the upload status, and then ran
+  the rest of the pipeline on the started response, which logged an `InvalidOperationException`. If your
+  igUpload's progress URL is another path, pass it: `app.UseUploadHandlerMiddleware("/your/path")`. (#63)
 
 ### Security
 

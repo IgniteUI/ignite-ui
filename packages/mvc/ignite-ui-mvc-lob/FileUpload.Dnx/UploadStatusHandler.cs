@@ -75,7 +75,8 @@ namespace Infragistics.Web.Mvc
                 {
                     System.Diagnostics.Trace.TraceError("Exception thrown in Process Request: ", ex.Message);
                 }
-
+                // Answered: the rest of the pipeline would run on a response that has already started.
+                return;
             }
             await _next(context);
         }

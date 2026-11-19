@@ -380,6 +380,8 @@ Fixed in the wrapper source:
   upload of `file-upload/upload-progress-manager` looked uploaded).
 - #62: the upload middleware did synchronous I/O, which Kestrel refuses. For the package, `Program.cs` buffers the
   middleware's answers and re-encodes them as UTF-8 (#61, #62).
+- #63: the upload status handler answered every request with `key` and `command` parameters, whatever its path, and
+  then called the next middleware. For the package, `Program.cs` maps it to its path and ends the branch there.
 
 Still open, the ones that show here:
 
@@ -387,4 +389,3 @@ Still open, the ones that show here:
   splitter.
 - #65: `GridModel.GetData()` applies remote paging, sorting and filtering only when the model is created with
   `new GridModel(HttpContext)`; the controllers here do that.
-- #63: the upload status handler calls the next middleware after answering; `Program.cs` works around it.

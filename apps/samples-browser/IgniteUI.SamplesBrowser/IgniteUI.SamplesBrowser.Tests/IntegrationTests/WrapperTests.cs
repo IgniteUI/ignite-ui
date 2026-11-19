@@ -172,6 +172,36 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
                 Assert.AreEqual(2, (int)status["error"]); // FileError.FileSizeExceeded
             }
         }
+
+        [TestMethod]
+        public async Task UploadStatusHandlerAnswersOnlyItsPath()
+        {
+            // #63: the handler answered every request with key and command parameters, whatever its path, and the
+            // rest of the pipeline then ran on the started response.
+            foreach ((SamplesBrowserFactory factory, string message) in new[]
+            {
+                (_english, "File already exists on server:"),
+                (_japanese, "ファイルはサーバーに既に存在します:"),
+            })
+            {
+                using HttpClient client = Client(factory);
+                JObject unknown = JObject.Parse(await client.GetStringAsync("/IGUploadStatusHandler.ashx?key=abc&command=status"));
+                Assert.AreEqual(0, (int)unknown["bytesUploaded"]);
+
+                HttpResponseMessage page = await client.GetAsync("/grid/overview?key=abc&command=status");
+                Assert.AreEqual(HttpStatusCode.OK, page.StatusCode);
+                Assert.AreEqual("text/html", page.Content.Headers.ContentType?.MediaType);
+                StringAssert.Contains(await page.Content.ReadAsStringAsync(), "data-ig-chrome=\"header\"");
+
+                // The status of a refused upload carries the sample's message, in the site's language.
+                string fileName = "wrapper-tests-" + Guid.NewGuid().ToString("N") + ".txt";
+                string key = Guid.NewGuid().ToString("N");
+                await UploadAsync(client, "serverID3", fileName, "hello");
+                await UploadAsync(client, "serverID3", fileName, "hello", key);
+                JObject refused = JObject.Parse(await client.GetStringAsync("/IGUploadStatusHandler.ashx?key=" + key + "&command=status"));
+                StringAssert.StartsWith((string)refused["serverMessage"], message + " " + fileName);
+            }
+        }
     }
 }
 #endif
