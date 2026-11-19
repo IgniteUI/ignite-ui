@@ -4,12 +4,13 @@
 @using Infragistics.IgniteUI.SamplesBrowser.Shared.HtmlHelperExtensions
 @using Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
 @inject IgniteUI.SamplesBrowser.Application.IgChrome.IgChromeService IgChrome
+@inject Config config
 @model ViewModelBase
 
 @{
     string controllerName = ViewContext.RouteData.Values["controller"].ToString().ToLower();
-    // The Infragistics header and footer (ig-chrome), as on the documentation sites. Replaces the _Header,
-    // _HeaderSecondary and _Footer partial views.
+    // The Infragistics header and footer (ig-chrome), as on the documentation sites. Replaces the _Header and
+    // _Footer partial views; the product bar of _HeaderSecondary is below, in this layout.
     var chrome = IgChrome.For(Context);
 }
 
@@ -63,6 +64,26 @@
 
     <div id="wrapperDiv">
         <div id="sampleBrowserContainer" class="sbContainer igw-wrapper clearfix">
+            @* The product bar under the Infragistics header (was the _HeaderSecondary partial view). *@
+            <div class="igw-main-header">
+                <section class="igw-main-nav igw-wrapper" id="menu-cente">
+                    <div class="igw-main-navbar clearfix">
+                        <h3 class="special-for-controls">
+                            <a class="headerIcon_click" href="@config.NavigationAssetsPath/products/ignite-ui">@Resources.Main.Site_Name</a>
+                            <span>| @Resources.Main.Samples</span>
+                        </h3>
+                        <nav class="igw-nav-wrapper">
+                            <ul class="igw-header-nav">
+                                <li><a class="active" href="@Url.Content("~/grid/overview")">@Resources.Main.Samples</a></li>
+                                <li><a href="@config.ThemeGeneratorUrl">@Resources.Main.Theme_Generator</a></li>
+                                <li><a href="@config.HelpDocUrl">@Resources.Main.Help_Topics</a></li>
+                                <li><a href="@config.MainApiUrl">@Resources.Main.Api_Reference</a></li>
+                                <li><a class="igw-mobile-hidden igw-header-btn igw-btn" href="@config.NavigationAssetsPath/products/ignite-ui/download"><span>@Resources.Main.Free_Trial</span></a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </section>
+            </div>
             @if (controllerName != "themeexporter" && controllerName != "scriptcombiner")
             {
                 <div id="hamburger_click" class="hamburger_click">

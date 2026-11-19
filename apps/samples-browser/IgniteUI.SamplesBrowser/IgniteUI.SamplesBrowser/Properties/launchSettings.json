@@ -9,6 +9,15 @@
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
     },
+    "http-ja": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5081",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Localization__Culture": "ja"
+      }
+    },
     "https": {
       "commandName": "Project",
       "launchBrowser": false,

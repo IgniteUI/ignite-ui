@@ -82,17 +82,22 @@ builder.Services.Configure<UploadAppSettings>(settings =>
     settings.maxFileSizeLimit = configuration["SamplesBrowser:MaxFileSizeLimit"] ?? "1048576";
 });
 
-// English and Japanese from one app: the culture comes from the host name (jp.igniteui.com, ja.localhost, …),
-// otherwise from Localization:DefaultCulture. The old site was deployed twice, once per culture.
+// The site's language is a deployment setting, Localization:Culture ("en" or "ja"): English and Japanese are two
+// deployments of the same build, as the MVC 5 site was (it set <globalization> per deployment). For local testing,
+// Localization:Hosts (appsettings.Development.json) maps host names such as ja.localhost to the other language.
 var supportedCultures = new[] { new CultureInfo("en"), new CultureInfo("ja") };
-string defaultCulture = configuration["Localization:DefaultCulture"] ?? "en";
+string siteCulture = configuration["Localization:Culture"] ?? "en";
+if (!supportedCultures.Any(c => c.Name == siteCulture))
+    throw new InvalidOperationException($"Localization:Culture is '{siteCulture}'; use 'en' or 'ja'.");
 var cultureByHost = configuration.GetSection("Localization:Hosts").Get<Dictionary<string, string>>() ?? new Dictionary<string, string>();
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
-    options.DefaultRequestCulture = new RequestCulture(defaultCulture);
+    options.DefaultRequestCulture = new RequestCulture(siteCulture);
     options.SupportedCultures = supportedCultures;
     options.SupportedUICultures = supportedCultures;
-    options.RequestCultureProviders = new List<IRequestCultureProvider> { new HostRequestCultureProvider(cultureByHost) };
+    options.RequestCultureProviders = new List<IRequestCultureProvider>();
+    if (cultureByHost.Count > 0)
+        options.RequestCultureProviders.Add(new HostRequestCultureProvider(cultureByHost));
 });
 
 var app = builder.Build();
@@ -226,8 +231,8 @@ app.Run();
 namespace IgniteUI.SamplesBrowser
 {
     /// <summary>
-    /// Picks the culture of a request from its host name: "Localization:Hosts" maps host names to cultures
-    /// ({ "jp.igniteui.com": "ja", "ja.localhost": "ja" }). Other hosts get Localization:DefaultCulture.
+    /// Local testing: picks the culture of a request from its host name. "Localization:Hosts" maps host names to
+    /// cultures ({ "ja.localhost": "ja" }); other hosts get Localization:Culture.
     /// </summary>
     public sealed class HostRequestCultureProvider : RequestCultureProvider
     {

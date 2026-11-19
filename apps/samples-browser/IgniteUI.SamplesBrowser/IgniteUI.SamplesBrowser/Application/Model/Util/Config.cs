@@ -37,5 +37,8 @@ namespace IgniteUI.SamplesBrowser.Application.Model
 
         /// <summary>The Infragistics site (www.infragistics.com or jp.infragistics.com) for links to it.</summary>
         public string NavigationAssetsPath { get { return GetAppSetting("NavigationAssetsPath", false); } }
+
+        /// <summary>The theme generator (apps/theme-exporter), linked from the product bar.</summary>
+        public string ThemeGeneratorUrl { get { return GetAppSetting("ThemeGeneratorUrl", false); } }
     }
 }

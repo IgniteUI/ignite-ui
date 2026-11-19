@@ -21,7 +21,9 @@ dotnet run --launch-profile http        # http://localhost:5080
 ```
 
 - `/` redirects to the first sample (`StartPageUrl` is empty outside Production).
-- **Japanese:** open http://ja.localhost:5080. The language comes from the host name (see Configuration).
+- **Japanese:** `dotnet run --launch-profile http-ja` (http://localhost:5081). English and Japanese are two
+  deployments of the same build; the language is the setting `Localization:Culture` (`en`, `ja`). In Development
+  the English instance also answers in Japanese on http://ja.localhost:5080.
 - The `https` profile adds https://localhost:5443 (needs a trusted development certificate).
 
 ## Layout
@@ -170,7 +172,7 @@ Never put credentials in these files.
 | Section | What |
 |---|---|
 | `SamplesBrowser` | The former `<appSettings>`, same key names. `SamplesBrowser:Cultures:ja:*` overrides a key for Japanese pages. |
-| `Localization` | `DefaultCulture` (`en`) and `Hosts`, host names that get another culture (`jp.igniteui.com: ja`; `ja.localhost: ja` in Development). One app serves both languages; two deployments with different `DefaultCulture` work as well. |
+| `Localization` | `Culture`: the site's language, `en` (www.igniteui.com) or `ja` (jp.igniteui.com), set per deployment (`Localization__Culture=ja`). `Hosts` maps host names to a language for local testing only (`ja.localhost: ja` in `appsettings.Development.json`). |
 | `IgChrome` | `Snapshot` (`production` / `staging`; default: `production` in the Production environment, `staging` otherwise), `Root`, `JapaneseFallbackToEnglish`. |
 
 ## The header and footer (ig-chrome)
