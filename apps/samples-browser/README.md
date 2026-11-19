@@ -42,7 +42,7 @@ apps/samples-browser/
       App_Data/northwind/         Northwind sample data (en.json, ja.json)
       js/, css/, images/, data-files/, data-files-ja/, AngularSamples/, ReactSamples/, TypeScriptSamples/
     Infragistics.IgniteUI.SamplesBrowser.Shared/   the catalog and source-code processing (net10.0)
-    (Indexer, BuildHelper, IgniteUI.Help, test projects: not ported, see below)
+    (BuildHelper, IgniteUI.Help, test projects: not ported, see below)
 ```
 
 The web project was converted in place, so the sample content is where it always was. The app reads
@@ -66,6 +66,15 @@ it from its content root (the project folder); only the folders above that hold 
 - **Data.** The Northwind data of the server-side samples is loaded into memory from
   `App_Data/northwind/{en,ja}.json` (`Application/Data/Northwind/NorthwindContext.cs`). No database is used.
   A visitor's edits are kept for that visitor (in memory, 20 minutes idle), as before.
+- **Search.** The menu's search box asks `/search?query=…&page=…`
+  (`Controllers/Search/SearchController.cs`), which searches an index built in memory from the sample
+  metadata on the first search, one per language (`Application/Model/Search/SampleSearchIndex.cs`): every
+  sample of the table of contents and each control's overview, with its title, tags, short description and
+  description. A sample matches a word of the query when its title, tags or text contain it, ignoring case and
+  full-width or half-width forms; samples that match more words come first. It replaces the Solr collection
+  that the Indexer project filled at build time (both removed); nothing needs to be deployed or rebuilt for it.
+  Japanese results show the English tag names (the Indexer translated them with a file outside this
+  repository).
 - **Data service.** `/api/…` (`Controllers/DataController.cs`) is the Web API of the MVC 5 site with the same
   URLs and answers: `products` (and `products/{id}`), `employees`, `categories`, `invoices`, `customers`,
   `customers-with-orders`, `orders` (with PUT, POST and DELETE for grid/rest-editing) and `gridperformance`.
@@ -283,9 +292,8 @@ The project file lists every controller and view that is not built yet. In short
   The catalog has 517 entries; the 14 server-side samples that are not ported answer 500 (as an
   `/aspnet/…` page that does not exist). The HTML sample that loads data from SignalR (grid real-time data)
   renders but gets no data.
-- **Site features:** search (Solr and the Indexer), the local-install zip, compiling the TypeScript samples.
-- **Sibling projects:** `Infragistics.IgniteUI.SamplesBrowser.Indexer`, `IgniteUI.SamplesBrowser.BuildHelper`
-  (localization, jsFiddle export, sample zips), `IgniteUI.Help`, `Infragistics4.Guidance.Web.Start` and the two
+- **Site features:** the local-install zip, compiling the TypeScript samples.
+- **Sibling projects:** `IgniteUI.SamplesBrowser.BuildHelper` (localization, jsFiddle export, sample zips), `IgniteUI.Help`, `Infragistics4.Guidance.Web.Start` and the two
   test projects are still .NET Framework projects and do not build against the converted Shared library.
 - `Build/` holds the old TFS build and Web.config transforms; it is not used.
 

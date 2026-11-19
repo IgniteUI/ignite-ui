@@ -226,6 +226,7 @@ app.UseRouting();
 // RouteConfig.RegisterRoutes
 app.MapControllerRoute("TypeScriptSamples", "TypeScriptSamples/{name}/typescript.js", new { controller = "Home", action = "GetTypeScriptFile" });
 app.MapControllerRoute("Default", "", new { controller = "Home", action = "Index" });
+app.MapControllerRoute("Search", "search", new { controller = "Search", action = "Index" });
 app.MapControllerRoute("ApplicationSamples", "application-samples", new { controller = "Home", action = "ApplicationSamples" });
 app.MapControllerRoute("GettingStarted", "getting-started", new { controller = "Home", action = "GettingStarted", filePath = "getting-started" });
 app.MapControllerRoute("GettingStartedMobile", "getting-started-mobile", new { controller = "Home", action = "GettingStarted", filePath = "getting-started-mobile" });

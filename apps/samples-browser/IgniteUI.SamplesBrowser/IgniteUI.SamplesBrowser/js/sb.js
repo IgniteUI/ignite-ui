@@ -857,7 +857,7 @@ window.sbSearch = {
 		this.$hint.addClass("displayNone");
 		this.$clearBtn.addClass("searchClearIconValue");
 
-		this.getSearchResults(MyAppUrlSettings.hostname + "search?query=" + txt);
+		this.getSearchResults(MyAppUrlSettings.hostname + "search?query=" + encodeURIComponent(txt));
 	},
 	getSearchResults: function (url) {
 		this.$searchLoading.css("display", "block");

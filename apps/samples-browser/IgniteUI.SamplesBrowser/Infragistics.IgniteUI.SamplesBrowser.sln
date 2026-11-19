@@ -18,19 +18,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infragistics.IgniteUI.Sampl
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests", "Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests\Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests.csproj", "{8721DA68-16E5-4CF2-9C8B-130B16042925}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infragistics.IgniteUI.SamplesBrowser.Indexer", "Infragistics.IgniteUI.SamplesBrowser.Indexer\Infragistics.IgniteUI.SamplesBrowser.Indexer.csproj", "{CC2A2B29-9D53-4B18-A2A7-3E67E77356E2}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "lib", "lib", "{30D8D8CF-F30A-477E-9809-414F2AD20641}"
 	ProjectSection(SolutionItems) = preProject
 		lib\LinqToTwitter.dll = lib\LinqToTwitter.dll
 		lib\Microsoft.AnalysisServices.AdomdClient.dll = lib\Microsoft.AnalysisServices.AdomdClient.dll
 		lib\Owin.dll = lib\Owin.dll
-	EndProjectSection
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solr", "Solr", "{A1B087A8-A8A2-4985-B5CC-DBC6F47A806A}"
-	ProjectSection(SolutionItems) = preProject
-		lib\Solr\Microsoft.Practices.ServiceLocation.dll = lib\Solr\Microsoft.Practices.ServiceLocation.dll
-		lib\Solr\SolrNet.dll = lib\Solr\SolrNet.dll
 	EndProjectSection
 EndProject
 Global
@@ -55,16 +47,9 @@ Global
 		{8721DA68-16E5-4CF2-9C8B-130B16042925}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8721DA68-16E5-4CF2-9C8B-130B16042925}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8721DA68-16E5-4CF2-9C8B-130B16042925}.Release|Any CPU.Build.0 = Release|Any CPU
-		{CC2A2B29-9D53-4B18-A2A7-3E67E77356E2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{CC2A2B29-9D53-4B18-A2A7-3E67E77356E2}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{CC2A2B29-9D53-4B18-A2A7-3E67E77356E2}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{CC2A2B29-9D53-4B18-A2A7-3E67E77356E2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
-	EndGlobalSection
-	GlobalSection(NestedProjects) = preSolution
-		{A1B087A8-A8A2-4985-B5CC-DBC6F47A806A} = {30D8D8CF-F30A-477E-9809-414F2AD20641}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {ADE518A6-79FD-4CC8-9A43-3464C8F0AF85}
