@@ -58,10 +58,11 @@ key in its name or in a comment directly above it, and the key is listed here wi
 A defect that is not critical gets no issue and no failing test, and no test that locks in the wrong
 behaviour either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `JQ4-PUSH` | igGrid with a `height` and `fixedHeaders: false` throws `children.push is not a function` while it renders | `grid/columnfixing/filtering.spec.js`: the two tests under *without fixed headers* | jQuery 4 | #94 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
