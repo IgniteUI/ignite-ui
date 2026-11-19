@@ -12,7 +12,10 @@ samples of the ASP.NET Core wrappers, and the code viewer.
 
 Prerequisites: the .NET 10 SDK and Node.js. `npm` must be able to read the `@infragistics` scope from the
 private feed `packages.infragistics.com` (sign in once with your own account; `.npmrc` only maps the scope,
-it holds no credentials). No database is needed.
+it holds no credentials). Likewise NuGet needs the licensed feed `https://packages.infragistics.com/nuget/licensed/`
+as a package source, with your account, for the `Infragistics.Web.Documents.*` packages of the Excel, Word and
+PDF samples (`dotnet nuget add source … --username … --password …` in your user-level configuration, never in
+the repository). No database is needed.
 
 ```sh
 cd apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser
@@ -84,6 +87,12 @@ it from its content root (the project folder); only the folders above that hold 
   `/Scripts/signalr/`); the sample's script was changed from the ASP.NET SignalR 2 jQuery client, which ASP.NET
   Core does not support. Behind a proxy, WebSocket upgrades must be passed through (otherwise the client falls
   back to server-sent events or long polling).
+- **Documents.** The infragistics-excel, -word and -documents samples export with the `Infragistics.Web.Documents.*`
+  packages (net7.0 assets; the patched SkiaSharp and System.Security.Cryptography.Pkcs are referenced directly
+  because the packages ask for vulnerable versions). The PDF/XPS sample asks for the Meiryo font: the server
+  needs it (it is not on Windows without the Japanese supplemental fonts, and the report then falls back to
+  Microsoft Sans Serif, which has no Japanese glyphs). The packages depend on System.Drawing.Common, which .NET
+  supports on Windows only; they were checked on Windows (where the site ran before), not on Linux.
 - **Data service.** `/api/…` (`Controllers/DataController.cs`) is the Web API of the MVC 5 site with the same
   URLs and answers: `products` (and `products/{id}`), `employees`, `categories`, `invoices`, `customers`,
   `customers-with-orders`, `orders` (with PUT, POST and DELETE for grid/rest-editing) and `gridperformance`.
@@ -294,12 +303,11 @@ be unique.
 
 The project file lists every controller and view that is not built yet. In short:
 
-- **Server-side samples:** the pivot grid / OLAP samples and the Infragistics Documents (Excel, Word, PDF)
-  samples. The grid (including the data service and real-time samples), hierarchical grid, tree grid, combo,
-  upload and the MVC-helper samples of the other controls (charts, gauges, editors, dialog, layout manager,
-  map, …) are ported.
-  The catalog has 516 entries; the 13 server-side samples that are not ported answer 500 (as an
-  `/aspnet/…` page that does not exist).
+- **Server-side samples:** the pivot grid / OLAP samples. The grid (including the data service and real-time
+  samples), hierarchical grid, tree grid, combo, upload, Infragistics Documents (Excel, Word, PDF/XPS) and the
+  MVC-helper samples of the other controls (charts, gauges, editors, dialog, layout manager, map, …) are ported.
+  The catalog has 516 entries; the 7 server-side samples that are not ported answer 500 (as an `/aspnet/…`
+  page that does not exist).
 - **Test projects:** the two test projects are still .NET Framework projects and do not build against the
   converted Shared library.
 

@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
 
 #region Word Exporting
 
@@ -56,7 +55,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
         [HttpPost]
         [ActionName("create-word-table")]
-        public void WordExporter(int pageNumber, int pageSize, bool exportType)
+        public ActionResult WordExporter(int pageNumber, int pageSize, bool exportType)
         {
             pageNumber++;
             List<Order> newOrders = Orders.ToList();
@@ -91,17 +90,12 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
             WordExportingModel wordExporter = new WordExportingModel();
             wordExporter.PopulateWordDocument(newOrders);
-            SendForDownload(wordExporter.WordMemoryStream);
+            return SendForDownload(wordExporter.WordMemoryStream);
         }
 
-        private void SendForDownload(MemoryStream ms)
+        private ActionResult SendForDownload(MemoryStream ms)
         {
-            Response.Clear();
-            Response.AppendHeader("content-disposition", "attachment; filename=word.doc");
-            Response.ContentType = "application/octet-stream";
-            ms.Seek(0, SeekOrigin.Begin);
-            ms.CopyTo(Response.OutputStream);
-            Response.End();
+            return File(ms.ToArray(), "application/octet-stream", "word.doc");
         }
 
         #region Word Report Model

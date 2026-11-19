@@ -49,6 +49,23 @@
     <ProjectReference Include="..\Infragistics.IgniteUI.SamplesBrowser.Shared\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj" />
   </ItemGroup>
 
+  <!--
+    Infragistics Documents (the infragistics-excel, -word and -documents samples), from the licensed feed
+    https://packages.infragistics.com/nuget/licensed/ (add it as a package source with your account; see the README).
+  -->
+  <PropertyGroup>
+    <InfragisticsDocumentsVersion Condition="'$(InfragisticsDocumentsVersion)' == ''">25.1.86</InfragisticsDocumentsVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Infragistics.Web.Documents.Excel" Version="$(InfragisticsDocumentsVersion)" />
+    <PackageReference Include="Infragistics.Web.Documents.Word" Version="$(InfragisticsDocumentsVersion)" />
+    <PackageReference Include="Infragistics.Web.Documents.Reports" Version="$(InfragisticsDocumentsVersion)" />
+    <!-- Their net7.0 assets ask for versions with known vulnerabilities (NU1903): the patched ones. -->
+    <PackageReference Include="SkiaSharp" Version="2.88.9" />
+    <PackageReference Include="SkiaSharp.HarfBuzz" Version="2.88.9" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
+  </ItemGroup>
+
   <!-- App_GlobalResources: Main.resx, read through the strongly typed Resources.Main class in Main1.designer.cs. -->
   <ItemGroup>
     <!-- Main.designer.cs and Main2.designer.cs are the script combiner's and the theme exporter's copies of the
@@ -61,14 +78,14 @@
     removed from this list when it is ported. See the README for the plan.
   -->
   <ItemGroup Label="Not ported yet: code">
-    <Compile Remove="Controllers\InfragisticsDocumentsController.cs;Controllers\InfragisticsExcelController.cs;Controllers\InfragisticsWordController.cs;Controllers\PivotDataSelectorController.cs;Controllers\PivotGridController.cs;Controllers\PivotViewController.cs" />
+    <Compile Remove="Controllers\PivotDataSelectorController.cs;Controllers\PivotGridController.cs;Controllers\PivotViewController.cs" />
     <Compile Remove="Application\RequireHttpsForProduction.cs;Application\Model\Util\SvgHttpHandler.cs" />
     <Compile Remove="Models\Showcase\**" />
     <!-- Unused by any sample (it works on System.Web query strings). -->
     <Compile Remove="Models\TreeGridProcessDataHelper.cs" />
   </ItemGroup>
   <ItemGroup Label="Not ported yet: views">
-    <Content Remove="Views\InfragisticsDocuments\**;Views\InfragisticsExcel\**;Views\InfragisticsWord\**;Views\PivotDataSelector\**;Views\PivotGrid\**;Views\PivotView\**" />
+    <Content Remove="Views\PivotDataSelector\**;Views\PivotGrid\**;Views\PivotView\**" />
     <!-- No action renders them and they are not in the catalog; they answer 500 on www.igniteui.com too. -->
     <Content Remove="Views\Grid\client-validation.cshtml;Views\Grid\combo-editor.cshtml" />
     <Content Remove="Views\Shared\ApplicationSamples.cshtml;Views\Shared\ContentPage.cshtml;Views\Shared\GettingStarted.cshtml;Views\Shared\_HelpCodeExample.cshtml;Views\Shared\_HelpContent.cshtml;Views\Shared\_HelpTabbedCodeSample.cshtml" />
