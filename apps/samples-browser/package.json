@@ -1,0 +1,16 @@
+{
+  "name": "@infragistics/ignite-ui-samples-browser-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Maintenance scripts of the samples browser. No dependencies: the marketing site's sync-chrome job runs npm ci here and then scripts/chrome-sync.mjs.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "chrome:sync": "npm run chrome:sync:production && npm run chrome:sync:staging",
+    "chrome:sync:production": "node scripts/chrome-sync.mjs --source https://www.infragistics.com/assets/chrome/fragment.html --out ig-chrome/production",
+    "chrome:sync:staging": "node scripts/chrome-sync.mjs --source https://astro-staging.infragistics.com/assets/chrome/fragment.html --out ig-chrome/staging",
+    "chrome:sync:ja": "node scripts/chrome-sync.mjs --source https://jp.infragistics.com/assets/chrome/fragment.html --out ig-chrome/production-ja --allow-missing"
+  }
+}

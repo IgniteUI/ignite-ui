@@ -181,12 +181,35 @@ from astro-staging.infragistics.com; the app checks the snapshot at startup (it 
 or invalid one) and serves its CSS, JS and images under `/_ig-chrome/{build}/`. Nothing is loaded from the
 marketing site at runtime except Google Fonts.
 
-To update the snapshot (do not edit `ig-chrome/` by hand):
+Do not edit `ig-chrome/` by hand. The marketing site's deploy is to update it the way it updates the
+documentation repositories (its `sync-chrome` job runs the sync script on the export it just deployed and opens a
+pull request when the build changed; what that job needs for this repository is in #75).
+To update it by hand:
 
 ```sh
-cd apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser
+cd apps/samples-browser
 npm run chrome:sync          # production and staging; astro-staging is reachable from the internal network only
 ```
+
+### The sync script (`scripts/chrome-sync.mjs`)
+
+It needs Node.js 20 or later and nothing else: `apps/samples-browser/package.json` has no dependencies, so
+`npm ci` there succeeds and installs nothing. Run it from `apps/samples-browser`:
+
+```sh
+node scripts/chrome-sync.mjs --source <url or path to a marketing build's dist/assets/chrome/fragment.html> --out ig-chrome/<staging|production>
+```
+
+| Input | |
+|---|---|
+| `--source` | the fragment's URL (`https://www.infragistics.com/assets/chrome/fragment.html`, `https://astro-staging.infragistics.com/…`), or the `fragment.html` of a local marketing build, whose `dist/` must hold the images it links |
+| `--out` | the snapshot folder: `ig-chrome/production` for the export of `main`, `ig-chrome/staging` for `staging` (`ig-chrome/production-ja` for a Japanese export) |
+| `--force` | rewrite even when the build hash is unchanged |
+| `--allow-missing` | a source that answers 404 is not an error (not published yet) |
+
+It validates the fragment against the ig-chrome contract (v1), writes nothing when the build hash equals the
+snapshot's, and replaces the folder in one step otherwise. In GitHub Actions it sets the step outputs `changed`
+(`true`/`false`) and `build`. It never reads credentials and fetches only from the host `--source` names.
 
 There is no Japanese export yet (jp.infragistics.com/assets/chrome/fragment.html answers 404), so Japanese
 pages show the English header and footer. `npm run chrome:sync:ja` writes `ig-chrome/production-ja` once it
@@ -258,14 +281,16 @@ The project file lists every controller and view that is not built yet. In short
 
 Found while porting (Infragistics.Web.AspNetCore 9.25.1.4), to be fixed in `packages/mvc`:
 
-- `[TreeGridDataSourceAction]` throws `InvalidCastException` on every request, so the tree grid samples
-  with remote data (remote features, load on demand, updating, KnockoutJS) get no data.
-- The CategoryChart renderer writes the text `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder` instead of the
-  chart's `<div>`, so `category-chart/aspnet-mvc-helper` shows no chart.
-- `TreeModel.GetData(path, binding)` (tree load on demand) returns empty objects for the child nodes, so
-  `tree/aspnet-mvc-load-on-demand` expands to blank nodes.
-- The TileManager wrapper has no `SplitterOptions`; `tile-manager/aspnet-mvc-helper` uses the default splitter.
-- `GridModel.GetData()` applies remote paging, sorting and filtering only when the model is created with
-  `new GridModel(HttpContext)`.
-- The upload middleware writes its answer as UTF-16 and flushes synchronously; `Program.cs` works around
-  both.
+Logged under #57, each with a reproduction in this app. The ones that show here:
+
+- #58: `[TreeGridDataSourceAction]` throws on every request, so the tree grid samples with remote data (remote
+  features, load on demand, updating, KnockoutJS) get no data.
+- #59: `category-chart/aspnet-mvc-helper` shows the text `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder`
+  instead of the chart.
+- #60: `tree/aspnet-mvc-load-on-demand` expands to blank nodes.
+- #68: the TileManager wrapper has no `SplitterOptions`; `tile-manager/aspnet-mvc-helper` uses the default
+  splitter.
+- #65: `GridModel.GetData()` applies remote paging, sorting and filtering only when the model is created with
+  `new GridModel(HttpContext)`; the controllers here do that.
+- #61, #62, #63: the upload middleware writes its answer as UTF-16, does synchronous I/O, and its status handler
+  calls the next middleware after answering; `Program.cs` works around all three.

@@ -167,7 +167,8 @@ app.UseSession();
 // igUpload's server side (the IGUploadModule HTTP module and IGUploadStatusHandler.ashx of the MVC 5 site).
 app.UseWhen(context => context.Request.Path.Value.Contains("ig_fua34sf345sdf13sdf3454erdsf2345asd3425df5235d54df345"), upload =>
 {
-    // Workarounds for two defects of Infragistics.Web.AspNetCore 9.25.1.4's UploadModuleMiddleware (see the README):
+    // Workarounds for two defects of the UploadModuleMiddleware of Infragistics.Web.AspNetCore (#61, #62; remove
+    // this block when both are fixed):
     //  - it writes its XML answer as UTF-16 bytes (UploadModule.GetBytes), which igUpload cannot read, so server-side
     //    errors and messages (file too large, upload cancelled by a server event) never reached the page;
     //  - it flushes the response synchronously, which Kestrel refuses.
@@ -198,7 +199,8 @@ app.UseWhen(context => context.Request.Path.Value.Contains("ig_fua34sf345sdf13sd
 app.Map("/IGUploadStatusHandler.ashx", status =>
 {
     status.UseUploadHandlerMiddleware();
-    // The handler writes its answer and then calls the next middleware; end the branch there.
+    // The handler answers any request with key/command parameters and then calls the next middleware (#63):
+    // map it to its path and end the branch there.
     status.Run(context => Task.CompletedTask);
 });
 
