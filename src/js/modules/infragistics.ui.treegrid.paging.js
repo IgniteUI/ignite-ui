@@ -343,8 +343,10 @@
 				$(".selector").igTreeGridPaging("destroy");
 			```
 			*/
-			this._superApply(arguments);
+			/* remove the igGridPaging alias first: igGridPaging's destroy rebinds the tree grid, and the
+			rebind would find the alias and apply paging again */
 			this.element.removeData($.ui.igGridPaging.prototype.widgetName);
+			this._superApply(arguments);
 		},
 		_dataRendered: function () {
 			var $tr;

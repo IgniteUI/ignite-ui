@@ -1,0 +1,238 @@
+// Resolves what a test asks for ("these widgets or modules, in this locale") into the ordered list of
+// classic scripts and style sheets to load, straight from the sources. Runs in Node, inside the
+// Vitest server; the browser side asks for it through the `igResolve` command (see plugin.mjs).
+//
+// The sources are laid over each other the way build/build.mjs does it: a module in the open-source
+// repository wins over the licensed one, which wins over the xplatform package.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { globSync } from 'tinyglobby';
+import { jqueryFiles } from './jquery.mjs';
+
+/** The package root (packages/igniteui). Every path handed to the browser is relative to it. */
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+
+/** The three script sources, highest precedence first. `dir` holds `js/` (and `css/` for OSS). */
+export const SOURCES = [
+    { name: 'oss', dir: 'node_modules/ignite-ui/src' },
+    { name: 'licensed', dir: 'Source/ClientUI' },
+    { name: 'xplat', dir: 'node_modules/@infragistics/ignite-ui-xplatform/Debug' },
+];
+
+const CSS_ROOT = 'node_modules/ignite-ui/src/css';
+
+// Module files whose localization file does not follow the `<module>-<locale>.js` naming.
+const LOCALE_FILE_NAMES = {
+    'infragistics.ui.shared': 'infragistics.shared',
+    'infragistics.ui.grid.framework': 'infragistics.ui.grid',
+};
+
+// AMD dependency names that are not files of the product.
+const VENDOR = {
+    jquery: 'jquery',
+    'jquery.js': 'jquery',
+    'jquery-ui': 'jquery-ui',
+    'jquery-ui.js': 'jquery-ui',
+};
+
+let index;
+
+/**
+ * Maps every script of the three sources by its lower-cased path under `js/`, without extension
+ * (`modules/infragistics.ui.grid.paging`), to its file relative to ROOT. AMD dependencies and file
+ * names do not always agree on case (`./infragistics.datasource` is `infragistics.dataSource.js`).
+ * Built once per test server: restart watch mode after adding a module file.
+ */
+function scriptIndex() {
+    if (!index) {
+        index = new Map();
+        for (const source of SOURCES) {
+            const cwd = path.join(ROOT, source.dir, 'js');
+            for (const file of globSync('**/*.js', { cwd })) {
+                const key = file.slice(0, -3).toLowerCase();
+                if (!index.has(key)) {
+                    index.set(key, { file: `${source.dir}/js/${file}`, source: source.name });
+                }
+            }
+        }
+    }
+    return index;
+}
+
+let widgets;
+
+/** Maps widget names (`igGridPaging`) to module keys by scanning the `$.widget("ui.…")` calls. */
+function widgetIndex() {
+    if (!widgets) {
+        widgets = new Map();
+        for (const [key, { file }] of scriptIndex()) {
+            // Widgets live in top-level modules; the xplatform package's large generated files
+            // define none, so only its `infragistics.ui.*` wrappers are read.
+            if (!/^modules\/[^/]+$/.test(key) || (file.includes('xplatform') && !key.startsWith('modules/infragistics.ui.'))) {
+                continue;
+            }
+            const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
+            for (const match of text.matchAll(/\$\.widget\(\s*["']ui\.(\w+)["']/g)) {
+                if (!widgets.has(match[1])) {
+                    widgets.set(match[1], key);
+                }
+            }
+        }
+    }
+    return widgets;
+}
+
+const dependencyCache = new Map();
+
+/** Reads the dependency list of a module's AMD wrapper: `define([ "./a", "jquery" ], factory)`. */
+function amdDependencies(key) {
+    if (!dependencyCache.has(key)) {
+        const { file } = scriptIndex().get(key);
+        const fd = fs.openSync(path.join(ROOT, file), 'r');
+        const head = Buffer.alloc(8192);
+        const length = fs.readSync(fd, head, 0, head.length, 0);
+        fs.closeSync(fd);
+        const match = head.toString('utf8', 0, length).match(/define\s*\(\s*\[([\s\S]*?)\]/);
+        const names = match ? [...match[1].matchAll(/["']([^"']+)["']/g)].map((m) => m[1]) : [];
+        dependencyCache.set(key, names);
+    }
+    return dependencyCache.get(key);
+}
+
+/** Turns a module name as a test writes it into an index key. */
+function moduleKey(name) {
+    if (/^ig[A-Z]/.test(name)) {
+        const key = widgetIndex().get(name);
+        if (!key) {
+            throw new Error(`No module defines the widget "${name}".`);
+        }
+        return key;
+    }
+    let key = name.replace(/\\/g, '/').replace(/\.js$/i, '').toLowerCase();
+    if (!key.includes('/')) {
+        key = `modules/${key}`;
+    }
+    if (!scriptIndex().has(key)) {
+        throw new Error(`No module "${name}" in the sources (looked for js/${key}.js).`);
+    }
+    return key;
+}
+
+/** Resolves an AMD dependency of `fromKey` to a module key or a vendor library name. */
+function resolveDependency(fromKey, name) {
+    if (name.startsWith('jquery-ui/')) {
+        return { vendor: 'jquery-ui' };
+    }
+    if (VENDOR[name]) {
+        return { vendor: VENDOR[name] };
+    }
+    if (!name.startsWith('.')) {
+        return { external: name };
+    }
+    const key = path.posix.join(path.posix.dirname(fromKey), name).toLowerCase();
+    if (!scriptIndex().has(key)) {
+        throw new Error(`js/${fromKey}.js depends on "${name}", which is in none of the sources.`);
+    }
+    return { key };
+}
+
+/** The localization file of a module for a locale, if there is one. */
+function localeKey(key, locale) {
+    const dir = path.posix.dirname(key);
+    const base = path.posix.basename(key);
+    const name = LOCALE_FILE_NAMES[base] ?? base;
+    const candidate = `${dir}/i18n/${name}-${locale}`.toLowerCase();
+    return scriptIndex().has(candidate) ? candidate : null;
+}
+
+/** The structure style sheet of a module: `infragistics.ui.grid.paging` uses `infragistics.ui.grid.css`. */
+function styleFor(key) {
+    const match = path.posix.basename(key).match(/^infragistics\.ui\.([a-z]+)/);
+    if (!match) {
+        return null;
+    }
+    const file = `${CSS_ROOT}/structure/modules/infragistics.ui.${match[1]}.css`;
+    return fs.existsSync(path.join(ROOT, file)) ? file : null;
+}
+
+/**
+ * Resolves a test's request into the files to load, in order.
+ *
+ * @param {object} request
+ * @param {string[]} request.modules Widget names (`igGridPaging`) or module names
+ *   (`infragistics.ui.grid.paging`, `modules/i18n/regional/infragistics.ui.regional-ja`).
+ * @param {string} [request.locale="en"] Localization resources to load for every module.
+ * @param {string[]} [request.regional=[]] Extra regional settings (`ja`, `de`, …) to load.
+ * @param {string|false} [request.theme="infragistics"] Theme folder under css/themes, or false.
+ * @param {string} [request.jquery] jQuery line (see jquery.mjs).
+ * @returns {{ scripts: string[], styles: string[], modules: { file: string, source: string }[] }}
+ *   URLs relative to the server root.
+ */
+export function resolve({ modules, locale = 'en', regional = [], theme = 'infragistics', jquery } = {}) {
+    if (!Array.isArray(modules) || modules.length === 0) {
+        throw new Error('Name at least one widget or module to load.');
+    }
+    const ordered = [];
+    const seen = new Set();
+    const vendors = new Set();
+    const visiting = [];
+
+    const visit = (key) => {
+        if (seen.has(key)) {
+            return;
+        }
+        if (visiting.includes(key)) {
+            throw new Error(`Circular AMD dependency: ${[...visiting, key].join(' -> ')}`);
+        }
+        visiting.push(key);
+        for (const name of amdDependencies(key)) {
+            const dep = resolveDependency(key, name);
+            if (dep.vendor) {
+                vendors.add(dep.vendor);
+            } else if (dep.external) {
+                throw new Error(`js/${key}.js depends on "${dep.external}", which the test harness does not provide yet.`);
+            } else {
+                visit(dep.key);
+            }
+        }
+        visiting.pop();
+        seen.add(key);
+        ordered.push(key);
+    };
+
+    const requested = [
+        ...modules.map(moduleKey),
+        ...regional.map((code) => moduleKey(`modules/i18n/regional/infragistics.ui.regional-${code}`)),
+    ];
+    requested.forEach(visit);
+
+    // jQuery always comes first; jQuery UI when any module in the set asks for it.
+    const lib = jqueryFiles(jquery);
+    const scripts = [lib.jquery];
+    if (vendors.has('jquery-ui')) {
+        scripts.push(lib.jqueryUi);
+    }
+
+    // Localization resources go first, the way the combined files carry them.
+    const localeKeys = ordered.map((key) => localeKey(key, locale)).filter(Boolean);
+    const files = [...new Set([...localeKeys, ...ordered])].map((key) => scriptIndex().get(key));
+    scripts.push(...files.map(({ file }) => file));
+
+    const styles = [];
+    if (theme) {
+        styles.push(`${CSS_ROOT}/themes/${theme}/infragistics.theme.css`);
+    }
+    for (const key of ordered) {
+        const style = styleFor(key);
+        if (style && !styles.includes(style)) {
+            styles.push(style);
+        }
+    }
+
+    return {
+        scripts: scripts.map((file) => `/${file}`),
+        styles: styles.map((file) => `/${file}`),
+        modules: files,
+    };
+}

@@ -1168,10 +1168,9 @@
 		_setOption: function (key, value) {
 			var items, pager;
 			pager = this._pager();
-			/* handle new settings and update options hash */
-			this._super(key, value);
 			/* options that are supported: pageSize, currentPageIndex, showFirstLastPages, showPrevNextPages, pageSizeList, */
-			/* start by throwing an error for the options that aren't supported */
+			/* start by throwing an error for the options that aren't supported,
+			before the options hash is updated, so that a refused value is not kept */
 			if (key === "type" ||
 				key === "showPageSizeDropDown" ||
 				key === "pageSizeDropDownLocation" ||
@@ -1179,6 +1178,8 @@
 				key === "visiblePageCount") {
 				throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
 			}
+			/* handle new settings and update options hash */
+			this._super(key, value);
 			if (key === "pageSize") {
 				this.pageSize(value);
 			} else if (key === "currentPageIndex") {
@@ -2404,16 +2405,19 @@
 			```
 			*/
 			var pager = this._pager(),
-				container = this.grid.container();
-			/* rebind the grid by setting pageSize to 0 */
-			this.pageSize(0);
+				grid = this.grid,
+				container = grid.container();
 			this._deleteOld(true);
-			this.grid.element.off(".paging");
+			grid.element.off(".paging");
 			/* unbind events and remove elements */
 			if (this.options.showPageSizeDropDown === true &&
 				this.options.pageSizeDropDownLocation === "above" &&
 				container.length > 0) {
-				$("#" + container.id + " .ui-iggrid-pagesizedropdowncontainerabove").remove();
+				/* only this grid's drop-down: the container also holds the child grids of a hierarchical grid */
+				container
+					.find(".ui-iggrid-pagesizedropdowncontainerabove" +
+						"[data-pagesize-dd-container='" + grid.id() + "']")
+					.remove();
 			}
 			/* jQuery's remove is recursive and should take care of unregistering all events and removing all child elements */
 			pager.remove();
@@ -2422,6 +2426,14 @@
 				delete this._loadingIndicator;
 			}
 			this._superApply(arguments);
+			/* Rebind the grid without paging, once this widget is detached: a rebind while it is
+			attached would page the new data source again. Not while the grid itself is being destroyed,
+			and not during its first render, when the grid destroys and re-creates its features. */
+			if (grid._initialized && !grid._destroyed) {
+				/* a data source instance passed in the grid's options is reused by the rebind */
+				grid.dataSource.settings.paging.enabled = false;
+				grid.dataBind();
+			}
 			return this;
 		},
 		/* every grid feature widget should implement this */

@@ -6,17 +6,23 @@ the repo is and how it is laid out.
 ## State of the repo
 
 This monorepo was assembled from several Azure DevOps repositories on 2026-11-17. The code is here, but
-**the builds are not wired to the new layout yet**. Concretely:
+**most builds are not wired to the new layout yet**. Concretely:
 
-- `packages/igniteui/Gruntfile.js` still reads open-source sources from `modules/igniteui/src`, a git
-  submodule that no longer exists. The replacement is a pinned git dependency on
-  [IgniteUI/ignite-ui](https://github.com/IgniteUI/ignite-ui).
+- `packages/igniteui` builds: `npm ci && npm run build` (see its README). Its tests are moving from
+  QUnit pages to Vitest specs run in headless Chromium: `npm test`. Only `grid/paging` is migrated;
+  the rest of `Tests/Dev` has no runner until it is migrated.
 - `apps/script-combiner` and `apps/theme-exporter` still reference shared files through
   `..\modules\samples-browser\…`, another former submodule. Those files are now in `apps/samples-browser`.
-- There are no GitHub workflows yet. The old pipelines were classic Azure DevOps definitions on
-  on-premises agents.
-- The toolchains are old: Grunt 0.4.5, Bower, JSHint and JSCS on Node 10 for the JavaScript; classic
-  (non-SDK) .NET Framework 4.x projects with `packages.config` for most of the .NET code.
+- GitHub workflows: `igniteui-ci.yml` builds and tests `packages/igniteui`. CodeQL scans JavaScript and
+  C# on every pull request through the default setup in the repository's security settings; do not add
+  a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
+  (`.github/dependabot.yml`) updates the npm
+  dependencies of `packages/igniteui`, the NuGet dependencies of the ASP.NET Core wrapper and the
+  workflows' actions. `packages/mvc` and the apps have no build workflow yet; their old pipelines were
+  classic Azure DevOps definitions on on-premises agents.
+- The remaining toolchains are old: Bower (only the unmigrated QUnit pages still point into
+  `bower_components`), JSHint and JSCS configuration for linting; classic (non-SDK) .NET Framework 4.x
+  projects with `packages.config` for most of the .NET code.
 
 If your issue depends on a build that does not work yet, say so in the pull request instead of working
 around it. When you change how something is built or tested, update this file and the README in the
@@ -39,34 +45,66 @@ same pull request.
    folders, tool executables or database files. Binaries of 1 MB and more were deliberately removed.
 6. **Leave release branches alone.** `17.2` … `24.2` are for servicing. Work on `master` unless the issue
    names a release branch.
-7. **Stay inside the issue.** One issue per pull request. If you find something else that needs fixing,
+7. **No task runners.** Builds and other automation are plain Node `.mjs` scripts started from a
+   `package.json` script. Do not add Grunt, Gulp or similar executors. Well-maintained libraries (a
+   minifier, a glob library) are fine; hand-rolling what such a library does is not required.
+8. **Stay inside the issue.** One issue per pull request. If you find something else that needs fixing,
    open or suggest a separate issue rather than widening the change.
+9. **Every bug fix and new feature gets a changelog entry.** A change that fixes a bug or adds a feature
+   in the JavaScript source (`packages/igniteui/Source`, including a bump of the pinned open-source
+   commit or the xplatform package that brings one) or in the MVC and ASP.NET Core wrappers
+   (`packages/mvc`) always adds an entry under `Unreleased` in the root `CHANGELOG.md`, in the same
+   pull request. See *Changelog* under Conventions.
 
 ## Things worth knowing
 
-- **Three-source product build.** The distribution is assembled from open-source controls, the licensed
-  modules in `packages/igniteui/Source/ClientUI`, and the data visualization modules in the npm package
-  `@infragistics/ignite-ui-xplatform` (private feed). When a file exists in both the open-source source
-  and the xplatform package, the open-source one wins.
-- **Output shape.** `dist/RELEASE` and `dist/TRIAL`, each with `en` and `ja`, plus `dist/RELEASE/debug`
-  with unminified files. Trial builds include `licensing.js`, `licensing.css` and the trial watermark;
+- **Three-source product build.** `packages/igniteui/build/build.mjs` assembles the distribution from the
+  open-source controls (the `ignite-ui` dependency, pinned to a commit of the public repository), the
+  licensed modules in `packages/igniteui/Source/ClientUI`, and the data visualization modules in the npm
+  package `@infragistics/ignite-ui-xplatform` (private feed). When a file exists in both the open-source
+  source and the xplatform package, the open-source one wins. The bundle definitions in
+  `build/bundles.mjs` are order-sensitive.
+- **Checking a build change.** The output for a released version can be compared with the published
+  package: `npm run build -- --version <version>` and diff `dist/RELEASE` against
+  `@infragistics/ignite-ui-full@<version>`. The file lists must match; unminified files must match
+  apart from line endings.
+- **Build failures are deliberate.** The build stops on a script that is not valid JavaScript, a
+  missing file in a bundle list, a clean-css warning, and an empty or malformed `--version`. Fix the
+  cause. `KNOWN_UNPARSABLE` in `build/build.mjs` is only for the zh-Hans/zh-Hant files the xplatform
+  package generates incorrectly; do not add files to it to get a build through.
+- **Output shape.** `dist/` is generated, never committed: `dist/RELEASE` and `dist/TRIAL`, each with
+  `en` and `ja`, plus `dist/RELEASE/debug` with unminified files. Trial builds include `licensing.js`, `licensing.css` and the trial watermark;
   release builds exclude them.
 - **Version stamping.** Source files carry `<build_number>` and `<year>` placeholders that the build
-  replaces. Keep the placeholders in source.
+  replaces. Keep the placeholders in source. The version in `packages/igniteui/package.json` is a
+  placeholder too (`0.0.1`); release builds pass the real one with `--version`.
 - **Widgets are jQuery UI widgets.** Controls are defined with `$.widget(...)` inside AMD-style
   `define([...])` wrappers and use jQuery UI's widget factory, key codes and some interactions
   (draggable, droppable, resizable).
 - **Localization** lives in `Source/ClientUI/js/modules/i18n` (one file per control and language).
-- **Tests.** `packages/igniteui/Tests/Dev` holds QUnit tests as HTML pages, grouped by control and
-  configured through `packages/igniteui/config/<control>/*.json`. `packages/mvc` has no tests yet.
+- **Tests.** `packages/igniteui` uses Vitest in browser mode (Playwright, Chromium) against the sources,
+  no build needed: `npx playwright install chromium` once, then `npm test`; `JQUERY=4|3|1.9|all` picks
+  the jQuery line. Specs are in `Tests/spec`, helpers in `Tests/harness` (imported as `#harness`), and
+  `Tests/README.md` has the conventions and the step-by-step guide for migrating a folder of the old
+  QUnit pages in `Tests/Dev` (do one control or grid feature per pull request, keep every behaviour the
+  old tests really checked, never change product code to make a test pass). A test that exposes a
+  product defect stays red until the defect is fixed: no `it.fails`, `it.skip` or exclusions. The
+  defect is logged as a Bug issue under #35 and listed in the *Known product bugs* table of
+  `Tests/README.md`, and that table states the expected `npm test` result for each jQuery line. The
+  `config/<control>/*.json` files are Grunt leftovers. CI measures coverage of `Source/ClientUI` on the
+  jQuery 3 line and posts it on every pull request; it is reported, not enforced, until all suites are
+  migrated. Do not add coverage thresholds.
+  `packages/mvc` has no tests yet.
 - **MVC layout.** `packages/mvc/ignite-ui-mvc-dv`, `ignite-ui-mvc-lob` and `ignite-ui-api` used to be
   submodules; the project files include their sources by relative path, so do not move them without
   updating every project that references them. `ignite-ui-api/MVC` holds the IntelliSense XML that is
   packaged into the NuGet packages.
 - **Legacy build files.** `Build/TFSBuild.proj`, `.nuget/` and `.octopack/` folders belong to the old
   build system. Do not extend them; they are scheduled for removal.
-- **Private feed.** `@infragistics` packages come from `packages.infragistics.com`. Authentication is
-  supplied through environment variables in CI; never write it into a committed `.npmrc`.
+- **Private feed.** `@infragistics` packages come from `packages.infragistics.com`. The committed
+  `.npmrc` only maps the scope to the feed. Developers sign in with their own account; workflows write
+  a temporary npm configuration with a token from the repository's secrets. Dependabot does not update
+  packages from the feed and has no credentials for it. Never commit credentials.
 
 ## Conventions
 
@@ -75,4 +113,21 @@ same pull request.
 - Branches: `<user>/<topic>`; pull requests target `master`.
 - JavaScript in `packages/igniteui` follows the jQuery style preset in `.jscsrc` and the rules in
   `.jshintrc`. Match the style of the file you are editing.
-- In a pull request, say what you ran to verify the change and what you could not verify.
+- `.editorconfig` records the indentation each area already uses and leaves mixed areas unset. Do not
+  reformat code to match it.
+- Line endings come from `.gitattributes`: text is stored with LF, and `.sln`, `.bat` and `.cmd` files
+  are checked out with CRLF.
+- Ignore rules live in the root `.gitignore`. A folder keeps its own `.gitignore` only for paths that
+  are specific to it. A new rule must not match files that are tracked on purpose; check with
+  `git ls-files -ci --exclude-standard`.
+- In a pull request, say what you ran to verify the change and what you could not verify. The pull
+  request template asks for both. Issues use the Bug or Work item forms in `.github/ISSUE_TEMPLATE`.
+- **Changelog.** `CHANGELOG.md` follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with
+  the sections Added, Changed, Breaking Changes, Deprecated, Removed, Fixed and Security. Start an entry
+  with the control or package (`igGridPaging:`, `ASP.NET Core:`), write it for customers (what they
+  see, not how the code changed), and end it with the issue: a full link for a public IgniteUI/ignite-ui
+  issue, `(#123)` for an issue in this repository. Releases are listed newest first, with service
+  releases of different lines interleaved by date; at release `Unreleased` becomes
+  `<version> - <yyyy-mm-dd>`. The file is English only and is not part of the shipped packages. The
+  documentation's General Changelog (help-topics-vnext) is the customer-facing copy; it was the source
+  of the entries from 23.2.58 on.

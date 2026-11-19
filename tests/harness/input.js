@@ -1,0 +1,69 @@
+// User input. These drive the real browser through Vitest's `userEvent` (Playwright underneath), so
+// the product sees trusted events with the full sequence a user produces: pointer moves, mousedown,
+// mouseup, click, focus, keydown, keypress, input, keyup. They accept a DOM element or a jQuery
+// object and wait until the browser has handled the input.
+//
+// Prefer these to `$(el).trigger('mousedown')`: a synthetic jQuery event skips native handlers and
+// default actions and lets a test pass for input no user could produce. Use `trigger` (below) only
+// when no real input can produce the event, and say why in the test.
+import { userEvent } from 'vitest/browser';
+
+function element(target) {
+    const node = target?.jquery ? target[0] : target;
+    if (!node) {
+        throw new Error('The element to interact with does not exist (empty jQuery object?).');
+    }
+    return node;
+}
+
+/** Clicks the element (its centre, unless `options.position` says otherwise). */
+export function click(target, options) {
+    return userEvent.click(element(target), options);
+}
+
+/** Moves the pointer over the element. */
+export function hover(target, options) {
+    return userEvent.hover(element(target), options);
+}
+
+/** Moves the pointer off the element. */
+export function unhover(target, options) {
+    return userEvent.unhover(element(target), options);
+}
+
+/**
+ * Clicks the element and types into it key by key. Supports `{Enter}`-style keys (see Vitest's
+ * userEvent.keyboard).
+ *
+ * Not `userEvent.type`: in Vitest 5.1 it locates the element by a CSS path that breaks on ids
+ * starting with a digit, and igEditor generates such ids for its inputs (`1795017788053EditingInput`).
+ */
+export async function type(target, text) {
+    await userEvent.click(element(target));
+    await userEvent.keyboard(text);
+}
+
+/**
+ * Replaces the value of an input in one step (fast; no per-key events). Has the same id problem as
+ * `userEvent.type`; use `type` for editor inputs.
+ */
+export function fill(target, text, options) {
+    return userEvent.fill(element(target), text, options);
+}
+
+/** Presses keys on whatever has focus: `press('{Enter}')`, `press('{Shift>}{Tab}{/Shift}')`. */
+export function press(keys) {
+    return userEvent.keyboard(keys);
+}
+
+/** Drags one element onto another. */
+export function dragAndDrop(source, target, options) {
+    return userEvent.dragAndDrop(element(source), element(target), options);
+}
+
+/**
+ * Fires a synthetic jQuery event. Last resort: see the note at the top of this file.
+ */
+export function trigger(target, type, properties) {
+    window.jQuery(element(target)).trigger(properties ? window.jQuery.Event(type, properties) : type);
+}

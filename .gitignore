@@ -1,0 +1,81 @@
+# Ignore rules for the whole repository. A folder keeps its own .gitignore only for paths that are
+# specific to it. A rule here must not match files that are tracked on purpose; to check, run
+#   git ls-files --cached --ignored --exclude-standard
+
+# Dependencies
+node_modules/
+bower_components/
+
+# Build and test output
+dist/
+[Bb]in/
+[Oo]bj/
+coverage/
+test-results/
+[Tt]est[Rr]esult*/
+TestResult.xml
+*.VisualState.xml
+[Bb]uild[Ll]og.*
+*.nupkg
+*.snupkg
+
+# NuGet packages folders (packages.config restore). The top-level packages/ folder holds the
+# repository's own packages and stays tracked.
+**/[Pp]ackages/*
+!/packages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+
+# NuGet.Config files that the C# extension and NuGet write when they load the legacy solutions with a
+# .nuget solution folder. The tracked .nuget folders belong to the old build (see CLAUDE.md).
+**/.nuget/.nuget/
+/packages/mvc/.nuget/
+
+# Visual Studio, Rider and VS Code
+.vs/
+.idea/
+*.sln.iml
+*.suo
+*.user
+*.userosscache
+*.userprefs
+*.sln.docstates
+*.DotSettings.user
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.[Cc]ache
+!*.[Cc]ache/
+ipch/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Left behind when Visual Studio upgrades an old solution
+UpgradeLog*.htm
+UpgradeLog*.XML
+_UpgradeReport_Files/
+Backup*/
+
+# Publish profiles and certificates: they can hold credentials
+*.pubxml
+*.azurePubxml
+*.publishsettings
+*.pfx
+PublishScripts/
+
+# Logs and temporary files
+*.log
+*.tmp
+*~
+~$*
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

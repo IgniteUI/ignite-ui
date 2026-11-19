@@ -1,0 +1,123 @@
+# Builds packages/igniteui and runs its tests (Vitest in headless Chromium) against every
+# supported jQuery line. A known product bug is covered by a test that fails, so a red job
+# here can be intended: the failing test names the issue.
+name: igniteui CI
+
+on:
+  pull_request:
+    paths: ['packages/igniteui/**', '.github/workflows/igniteui-ci.yml']
+  push:
+    branches: [master]
+    paths: ['packages/igniteui/**', '.github/workflows/igniteui-ci.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: packages/igniteui
+
+env:
+  NODE_VERSION: '26.x' # current LTS; Vitest needs 22.12 or later
+
+jobs:
+  test:
+    name: Tests (jQuery ${{ matrix.jquery }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write # the coverage report comment
+    strategy:
+      fail-fast: false
+      matrix:
+        # The lines defined in Tests/harness/server/jquery.mjs: latest 3.x, 4.x and the lowest supported.
+        jquery: ['3', '4', '1.9']
+        # Coverage is measured on the default line only. The other lines differ in a few
+        # jQuery-specific branches, and jQuery 4 still has tests that fail on purpose.
+        include:
+          - jquery: '3'
+            coverage: true
+    env:
+      JQUERY: ${{ matrix.jquery }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: packages/igniteui/package-lock.json
+      # The committed .npmrc only maps the @infragistics scope to the feed. The token goes into a
+      # temporary npm configuration outside the workspace.
+      - name: Authenticate to the private feed
+        run: |
+          echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/.npmrc" >> "$GITHUB_ENV"
+          npm config set "//packages.infragistics.com/npm/js-licensed/:_auth" "$NPM_TOKEN" --userconfig "$RUNNER_TEMP/.npmrc"
+        env:
+          NPM_TOKEN: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NPM_TOKEN }}
+      - run: npm ci
+      - name: Read the Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Cache the Playwright browser
+        id: playwright-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium
+      - name: Install Chromium and its system packages
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - name: Install the system packages Chromium needs
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      - name: Run the tests
+        run: npm run ${{ matrix.coverage && 'test:coverage' || 'test' }} -- --reporter=default --reporter=github-actions --reporter=junit --outputFile.junit=test-results/junit.xml
+      # Coverage of Source/ClientUI as a pull request comment (totals and the files the pull request
+      # changes) and in the job summary. Reported, not enforced: most suites are still to be migrated.
+      - name: Report coverage
+        if: ${{ !cancelled() && matrix.coverage }}
+        uses: davelosert/vitest-coverage-report-action@74c2d9210b4fc44c84d8213f61d7ec99837b7aa0 # v2.13.2
+        with:
+          working-directory: packages/igniteui
+          name: packages/igniteui
+          # The uncovered line ranges of the large modules make the comment too big to post; they
+          # are in the HTML report of the test-results-jquery-3 artifact.
+          show-uncovered-lines: false
+      - name: Upload the test results and coverage
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results-jquery-${{ matrix.jquery }}
+          path: |
+            packages/igniteui/test-results/
+            packages/igniteui/coverage/
+          retention-days: 14
+
+  build:
+    name: Product build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: packages/igniteui/package-lock.json
+      - name: Authenticate to the private feed
+        run: |
+          echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/.npmrc" >> "$GITHUB_ENV"
+          npm config set "//packages.infragistics.com/npm/js-licensed/:_auth" "$NPM_TOKEN" --userconfig "$RUNNER_TEMP/.npmrc"
+        env:
+          NPM_TOKEN: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NPM_TOKEN }}
+      - run: npm ci
+      - run: npm run build
