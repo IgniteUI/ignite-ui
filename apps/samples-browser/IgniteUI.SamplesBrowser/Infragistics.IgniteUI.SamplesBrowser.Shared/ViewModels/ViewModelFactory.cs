@@ -64,17 +64,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
             });
         }
 
-        public static IndexViewModel CreateIndexViewModel(IAppUrlHelper urlHelper, TableOfContentsRepository tableOfContentsRepository, 
-            ApplicationSampleRepository appSampleRepository, ControlRepository controlRepository, SampleRepository sampleRepository, MemoryCache memory)
-        {
-            IEnumerable<ApplicationSample> appSamples = GetApplicationSamples(appSampleRepository, controlRepository, sampleRepository);
-            MasterTableOfContents toc = GenerateMasterTableOfContents(tableOfContentsRepository, controlRepository, sampleRepository, memory);
-            
-            IndexViewModel indexViewModel = new IndexViewModel(urlHelper, toc, appSamples);            
-
-            return indexViewModel;
-        }
-
         public static SampleViewModel CreateSampleViewModel(IAppUrlHelper urlHelper, TableOfContentsRepository tableOfContentsRepository,
             ControlRepository controlRepository, SampleRepository sampleRepository, Sample sample, SampleSourceCodeRepository sourceRepository, 
             MemoryCache memory, SourceCodeParsingOptions options, ApplicationSampleRepository appSampleRepository)

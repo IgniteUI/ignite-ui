@@ -137,7 +137,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
         {
             get
             {
-                return string.Format("mailto:?subject={0}&body={1}", this.PageTitle, this.AbsoluteSampleUrl);
+                return string.Format("mailto:?subject={0}&body={1}", System.Uri.EscapeDataString(this.PageTitle ?? ""), System.Uri.EscapeDataString(this.AbsoluteSampleUrl));
             }
         }
         public string MinSampleSizeCssClass

@@ -50,7 +50,8 @@
     <div class="igsb-width-msg @Model.MinSampleSizeCssClass">
         <div class="igsb-width-msg-inner">
             <p>@Resources.Main.Screen_Size_Message</p>
-            <p>@Html.Raw(string.Format(Resources.Main.Other_Viewing_Options_Format, Url.Content(Model.NativeSampleRelativeUrl), Model.EmailSampleUrl))</p>
+            @* The resource string holds the links' markup; the URLs going into its href attributes are encoded. *@
+            <p>@Html.Raw(string.Format(Resources.Main.Other_Viewing_Options_Format, Html.Encode(Url.Content(Model.NativeSampleRelativeUrl)), Html.Encode(Model.EmailSampleUrl)))</p>
         </div>
     </div>
 

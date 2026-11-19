@@ -52,11 +52,26 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
         public ActionResult GetTypeScriptFile(string name)
         {
+            name = FileNameOf(name);
+            Control control = name != null ? this.ControlRepository.GetControl(name) : null;
+            Sample sample = control != null ? this.SampleRepository.GetSample("typescript", control) : null;
+            if (sample == null)
+                return NotFound();
             string sourcePath = string.Format("{0}/{1}/{2}.js", FileSystem.JsDirectory, name, "typescript");
-            Control control = this.ControlRepository.GetControl(name);
-            Sample sample = this.SampleRepository.GetSample("typescript", control);
             string file = SampleSourceCodeRepository.GetTypeScript(sourcePath, sample, new SourceCodeParsingOptions());
+            if (file == null)
+                return NotFound();
             return Content(file, "application/x-javascript");
+        }
+
+        /// <summary>
+        /// A file or folder name taken from the URL, or null if it is anything else. A route segment holds no '/', but
+        /// on Windows "..%5C" gave "..\", which reached any .js file outside the folder.
+        /// </summary>
+        private static string FileNameOf(string urlValue)
+        {
+            string name = Path.GetFileName(urlValue);
+            return string.IsNullOrEmpty(name) || name != urlValue || name == "." || name == ".." ? null : name;
         }
 
 		public ActionResult GettingStarted(string filePath)
@@ -134,6 +149,9 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
         public ActionResult Data(string fileName)
         {
+            fileName = FileNameOf(fileName);
+            if (fileName == null)
+                return NotFound();
             string fullName = string.Format("{0}.js", fileName);
             string file = FileSystem.DataFileSourcePath(fullName, Resources.Culture);
             if (!System.IO.File.Exists(file))
@@ -144,6 +162,9 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
         public ActionResult Js(string fileName)
         {
+            fileName = FileNameOf(fileName);
+            if (fileName == null)
+                return NotFound();
             string fullName = string.Format("{0}.js", fileName);
             string file = string.Format("{0}/{1}", FileSystem.JsDirectory, fullName);
             if (!System.IO.File.Exists(file))

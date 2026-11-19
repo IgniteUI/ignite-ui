@@ -3,13 +3,32 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.AspNetCore.Mvc;
 using Infragistics.Web.Mvc;
+using IgniteUI.SamplesBrowser.Application;
 
 namespace IgniteUI.SamplesBrowser.Controllers
 {
     public class FileUploadController : Controller
     {
-        // Was an entry in the application-wide System.Web Cache; the upload events run outside a controller anyway.
-        private static readonly Dictionary<String, Dictionary<string, string>> UploadedFiles = new Dictionary<String, Dictionary<string, string>>();
+        private static readonly object UploadedFilesLock = new object();
+
+        // The files this visitor uploaded (their information, not the files), kept like the rest of a visitor's sample
+        // data. One list for the whole site would show a visitor the names of other visitors' files and never shrink.
+        private static Dictionary<String, Dictionary<string, string>> UploadedFiles
+        {
+            get
+            {
+                lock (UploadedFilesLock)
+                {
+                    var uploadedFiles = SamplesBrowserContext.GetSessionObject("UploadedFiles") as Dictionary<String, Dictionary<string, string>>;
+                    if (uploadedFiles == null)
+                    {
+                        uploadedFiles = new Dictionary<String, Dictionary<string, string>>();
+                        SamplesBrowserContext.SetSessionObject("UploadedFiles", uploadedFiles);
+                    }
+                    return uploadedFiles;
+                }
+            }
+        }
 
         [ActionName("aspnet-mvc-helper")]
         public ActionResult AspNetMvcHelper()

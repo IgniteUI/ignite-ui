@@ -59,6 +59,33 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
         }
 
         [TestMethod]
+        public async Task FileRoutesServeOnlyTheirFolder()
+        {
+            using HttpClient client = Client(_english);
+            // The files these routes are for.
+            Assert.AreEqual(HttpStatusCode.OK, (await client.GetAsync("/js/map-helper")).StatusCode);
+            Assert.AreEqual(HttpStatusCode.OK, (await client.GetAsync("/js-data/Customers")).StatusCode);
+            Assert.AreEqual(HttpStatusCode.OK, (await client.GetAsync("/TypeScriptSamples/grid/typescript.js")).StatusCode);
+
+            // "..%5C" is "..\": on Windows it reached .js files outside the folder (here Scripts/jquery-3.4.1.js).
+            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/js/..%5CScripts%5Cjquery-3.4.1")).StatusCode);
+            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/js-data/..%5CScripts%5Cjquery-3.4.1")).StatusCode);
+            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/TypeScriptSamples/..%5Cjs%5Cgrid/typescript.js")).StatusCode);
+            // An unknown control was a NullReferenceException (500).
+            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/TypeScriptSamples/no-such-control/typescript.js")).StatusCode);
+        }
+
+        [TestMethod]
+        public async Task EmailLinkOfASampleIsEncoded()
+        {
+            using HttpClient client = Client(_english);
+            string html = await client.GetStringAsync("/grid/paging");
+            // The title and the URL are URL-encoded in the mailto link, and the link is HTML-encoded in its href.
+            StringAssert.Contains(html, "href=\"mailto:?subject=Paging%20Sample%20-%20");
+            StringAssert.Contains(html, "&amp;body=http%3A%2F%2Flocalhost%2Fgrid%2Fpaging\"");
+        }
+
+        [TestMethod]
         public async Task SearchFindsSamplesInBothLanguages()
         {
             using HttpClient client = Client(_english);
