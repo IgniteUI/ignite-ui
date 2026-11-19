@@ -727,7 +727,8 @@
 			// When there is virtualization _startRowIndex and _virtualRowCount will be populated, otherwise use all data
 			for (i = 0; i < visibleDv.length; i++) {
 				if (visibleDv[ i ].__gbRecord || visibleDv[ i ].__gbSummaryRecord) {
-					elements.splice(i, 0, $());
+					/* jQuery 4 removed splice from jQuery objects; this is what jQuery 3's jQuery.fn.splice was */
+					Array.prototype.splice.call(elements, i, 0, $());
 				}
 			}
 		},
@@ -737,7 +738,8 @@
 			for (i = 0; i < childGridContainerRows.length; i++) {
 				row = childGridContainerRows.eq(i);
 				index = allVisibleRows.index(row);
-				elements.splice(index, 0, $());
+				/* elements is a jQuery object (see _addDummyGroupElements); dv is an array */
+				Array.prototype.splice.call(elements, index, 0, $());
 				dv.splice(index, 0, $());
 			}
 		},

@@ -36,6 +36,9 @@ adds an entry under "Unreleased" in the same pull request.
 - igDataSource, igHtmlEditor and the loader: no longer throw `$.trim is not a function` with jQuery 4,
   which removed `jQuery.trim`. With igDataSource this broke remote data and filtering in every control
   bound through it. ([#2302](https://github.com/IgniteUI/ignite-ui/issues/2302)) (#73)
+- igGridCellMerging: no longer throws `elements.splice is not a function` with jQuery 4, which removed
+  the array methods of jQuery objects. On jQuery 4 a grid grouped with igGridGroupBy did not initialize
+  with cell merging, and expanding a row of an igHierarchicalGrid with a merged column threw. (#90)
 
 ## 25.1.3 - 2026-06-03
 
