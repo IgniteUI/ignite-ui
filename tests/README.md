@@ -58,10 +58,11 @@ key in its name or in a comment directly above it, and the key is listed here wi
 A defect that is not critical gets no issue and no failing test, and no test that locks in the wrong
 behaviour either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `JQ4-SPLICE` | jQuery 4 removed `.splice` from jQuery objects; igGridCellMerging still calls it on the cells of a column (`_addDummyGroupElements`, `_addDummyChildGridElements`). Merging a grid grouped with igGridGroupBy throws, and so does expanding a row of an igHierarchicalGrid with a merged column. Part of #12. | `grid/cellmerging/group-by.spec.js` (all 3); `grid/cellmerging/row-merging.spec.js` › merges the cells of the columns, not of the indent…; `grid/cellmerging/hierarchical-grid.spec.js` › splits a physically merged group… (times out, plus an unhandled `TypeError`) | `4` | #90 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
