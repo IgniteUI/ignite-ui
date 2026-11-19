@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Infragistics.Web.Mvc;
+using Newtonsoft.Json.Linq;
 using Xunit;
 
 namespace Infragistics.Web.AspNetCore.Tests.Upload
@@ -51,6 +52,35 @@ namespace Infragistics.Web.AspNetCore.Tests.Upload
                 Encoding.UTF8.GetString(body));
             Assert.Equal("text/xml; charset=utf-8", response.Content.Headers.ContentType?.ToString());
             Assert.False(System.IO.File.Exists(System.IO.Path.Combine(site.Folder, "a.txt")));
+        }
+
+        // #62: the server of these tests refuses synchronous I/O, as Kestrel and IIS do by default.
+
+        [Fact]
+        public async Task AnswersTheFileSizeProbeWithoutSynchronousIO()
+        {
+            await using UploadSite site = await UploadSite.StartAsync();
+            string key = NewKey();
+            HttpResponseMessage response = await site.UploadAsync(key, "sync-probe", "a.txt", "hello", command: "fileSize");
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            // The size of the request, which igUpload then asks the status handler for.
+            long size = (long)JObject.Parse(UploadProgressManager.Instance.CommandGetFileSize(key))["fileSize"];
+            Assert.True(size > "hello".Length);
+        }
+
+        [Fact]
+        public async Task AnswersAnUploadOverTheSizeLimitWithoutSynchronousIO()
+        {
+            await using UploadSite site = await UploadSite.StartAsync(maxFileSize: 100);
+            string key = NewKey();
+            HttpResponseMessage response = await site.UploadAsync(key, "sync-large", "large.txt", new string('x', 500));
+
+            // An HTML5 upload over the limit is answered with 404, by design; igUpload then asks for its status.
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+            JObject status = JObject.Parse(UploadProgressManager.Instance.CommandGetStatus(key));
+            Assert.Equal((int)FileError.FileSizeExceeded, (int)status["error"]);
+            Assert.False(System.IO.File.Exists(System.IO.Path.Combine(site.Folder, "large.txt")));
         }
     }
 }

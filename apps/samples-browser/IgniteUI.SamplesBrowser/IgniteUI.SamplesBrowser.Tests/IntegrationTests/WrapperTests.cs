@@ -125,9 +125,9 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
             return content;
         }
 
-        private static Task<HttpResponseMessage> UploadAsync(HttpClient client, string controlId, string fileName, string text)
+        private static Task<HttpResponseMessage> UploadAsync(HttpClient client, string controlId, string fileName, string text, string key = null)
         {
-            return client.PostAsync(UploadModule + "?key=" + Guid.NewGuid().ToString("N") + "&cid=" + controlId + "&multiple=true",
+            return client.PostAsync(UploadModule + "?key=" + (key ?? Guid.NewGuid().ToString("N")) + "&cid=" + controlId + "&multiple=true",
                 UploadedFile(fileName, text));
         }
 
@@ -153,6 +153,23 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
                 string answer = Encoding.UTF8.GetString(await second.Content.ReadAsByteArrayAsync());
                 StringAssert.StartsWith(answer, "<root><error>");
                 StringAssert.Contains(answer, "<serverMessage>" + message + " " + fileName + ", 5, text/plain</serverMessage>");
+            }
+        }
+
+        [TestMethod]
+        public async Task UploadOverTheSizeLimitIsReportedAsTooLarge()
+        {
+            // #62: without the app's buffering, the module's synchronous flush failed on this path.
+            foreach (SamplesBrowserFactory factory in new[] { _english, _japanese })
+            {
+                using HttpClient client = Client(factory);
+                string key = Guid.NewGuid().ToString("N");
+                // file-upload/aspnet-mvc-helper's control; SamplesBrowser:MaxFileSizeLimit is 1 MB.
+                HttpResponseMessage upload = await UploadAsync(client, "serverID1", "large.txt", new string('x', 1536 * 1024), key);
+                Assert.AreEqual(HttpStatusCode.NotFound, upload.StatusCode);
+
+                JObject status = JObject.Parse(await client.GetStringAsync("/IGUploadStatusHandler.ashx?key=" + key + "&command=status"));
+                Assert.AreEqual(2, (int)status["error"]); // FileError.FileSizeExceeded
             }
         }
     }

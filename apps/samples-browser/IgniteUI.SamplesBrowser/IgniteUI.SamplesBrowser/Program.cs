@@ -196,13 +196,12 @@ app.UseWhen(context => context.Request.Path.Value.Contains("ig_fua34sf345sdf13sd
 {
     // The file-upload samples' messages (FileUploadController's $$(file_exists)).
     upload.UseSampleText(context => SampleText.ForControl(context, "file-upload"));
-    // Workarounds for two defects of the UploadModuleMiddleware of Infragistics.Web.AspNetCore (#61, #62; remove
-    // this block when both are fixed):
-    //  - it flushes the response synchronously, which Kestrel refuses;
-    //  - the published package (IGNITEUI_WRAPPER_PACKAGE) writes its XML answer as UTF-16 bytes, which igUpload cannot
-    //    read, so server-side errors and messages (file too large, upload cancelled by a server event) never reached
-    //    the page (#61, fixed in packages/mvc).
-    // The answer is buffered (so the flush goes to memory) and, from the package, re-encoded as UTF-8.
+#if IGNITEUI_WRAPPER_PACKAGE
+    // Workarounds for two defects of the published package's UploadModuleMiddleware, fixed in packages/mvc:
+    //  - it writes its XML answer as UTF-16 bytes, which igUpload cannot read, so server-side errors and messages (file
+    //    too large, upload cancelled by a server event) never reached the page (#61);
+    //  - it flushes the response synchronously, which Kestrel refuses (#62).
+    // The answer is buffered (so the flush goes to memory) and re-encoded as UTF-8, as the MVC 5 module wrote it.
     upload.Use(async (context, next) =>
     {
         Stream original = context.Response.Body;
@@ -217,15 +216,14 @@ app.UseWhen(context => context.Request.Path.Value.Contains("ig_fua34sf345sdf13sd
             context.Response.Body = original;
         }
         byte[] answer = buffer.ToArray();
-#if IGNITEUI_WRAPPER_PACKAGE
         if (answer.Length >= 2 && answer[0] == (byte)'<' && answer[1] == 0)
         {
             answer = Encoding.UTF8.GetBytes(Encoding.Unicode.GetString(answer));
             context.Response.ContentType = "text/xml; charset=utf-8";
         }
-#endif
         await original.WriteAsync(answer);
     });
+#endif
     upload.UseUploadModuleMiddleware();
 });
 app.Map("/IGUploadStatusHandler.ashx", status =>

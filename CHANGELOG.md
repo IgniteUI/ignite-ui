@@ -53,6 +53,9 @@ adds an entry under "Unreleased" in the same pull request.
 - ASP.NET Core: igUpload shows the errors and messages of the upload middleware, for example a file
   refused by an `UploadStarting` handler. The middleware answered in UTF-16, which igUpload cannot read,
   so a refused upload looked uploaded. It answers in UTF-8 now, as `text/xml`. (#61)
+- ASP.NET Core: the upload middleware works with the default settings of Kestrel and IIS, which refuse
+  synchronous I/O. The file size request and uploads over the size limit failed with "Synchronous
+  operations are disallowed" unless `AllowSynchronousIO` was set. (#62)
 
 ### Security
 

@@ -377,7 +377,9 @@ Fixed in the wrapper source:
   instead of the chart.
 - #60: `tree/aspnet-mvc-load-on-demand` expanded to blank nodes.
 - #61: the upload middleware wrote its answer as UTF-16, so igUpload missed the server's errors and messages (a refused
-  upload of `file-upload/upload-progress-manager` looked uploaded). `Program.cs` re-encodes the package's answers.
+  upload of `file-upload/upload-progress-manager` looked uploaded).
+- #62: the upload middleware did synchronous I/O, which Kestrel refuses. For the package, `Program.cs` buffers the
+  middleware's answers and re-encodes them as UTF-8 (#61, #62).
 
 Still open, the ones that show here:
 
@@ -385,5 +387,4 @@ Still open, the ones that show here:
   splitter.
 - #65: `GridModel.GetData()` applies remote paging, sorting and filtering only when the model is created with
   `new GridModel(HttpContext)`; the controllers here do that.
-- #62, #63: the upload middleware does synchronous I/O, and its status handler calls the next middleware after
-  answering; `Program.cs` works around both.
+- #63: the upload status handler calls the next middleware after answering; `Program.cs` works around it.
