@@ -3,6 +3,8 @@
 //   npm run build                         uses the version in package.json
 //   npm run build -- --version 25.1.100   stamps the given version
 //
+// An empty or malformed --version fails the build instead of falling back to package.json.
+//
 // Assembles `dist/` from three sources:
 //   1. the open-source controls       node_modules/ignite-ui/src
 //   2. the licensed modules           Source/ClientUI
@@ -17,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 import CleanCSS from 'clean-css';
 import { minify } from 'terser';
 import { createBundleConfig } from './bundles.mjs';
@@ -38,17 +41,40 @@ const SEPARATOR = '\n';
 // Comments kept in minified JavaScript: `/*! … */` and ones carrying a license notice.
 const KEPT_COMMENTS = /(?:^!|@(?:license|preserve|cc_on))/;
 
-function option(name) {
-    const args = process.argv.slice(2);
-    const inline = args.find((arg) => arg.startsWith(`--${name}=`));
-    if (inline) {
-        return inline.slice(name.length + 3);
+// Scripts the minifier cannot parse, shipped unminified. The data visualization package generates
+// these locale files as invalid JavaScript (`$.ig.locale.zh-Hans = …`), and the two locale
+// bundles combine them. Any other script that cannot be parsed fails the build.
+const KNOWN_UNPARSABLE = new Set([
+    'infragistics-zh-Hans.js',
+    'infragistics-zh-Hant.js',
+    'infragistics.documents.core_core-zh-Hans.js',
+    'infragistics.documents.core_core-zh-Hant.js',
+    'infragistics.excel_core-zh-Hans.js',
+    'infragistics.excel_core-zh-Hant.js',
+    'infragistics.scheduler.core-zh-Hans.js',
+    'infragistics.scheduler.core-zh-Hant.js',
+    'infragistics.spreadsheet-zh-Hans.js',
+    'infragistics.spreadsheet-zh-Hant.js',
+    'infragistics.undo-zh-Hans.js',
+    'infragistics.undo-zh-Hant.js',
+]);
+
+// A semantic version, such as 25.1.100 or 25.1.100-beta.1.
+const VERSION = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+
+/** The version to stamp: the `--version` option, or the one in package.json when it is left out. */
+function resolveVersion() {
+    const { values } = parseArgs({ options: { version: { type: 'string' } } });
+    const value = values.version ?? JSON.parse(readText('./package.json')).version;
+    if (!VERSION.test(value)) {
+        throw new Error(`"${value}" is not a valid version, such as 25.1.100. ` +
+            'Leave out --version to use the version in package.json.');
     }
-    const index = args.indexOf(`--${name}`);
-    return index !== -1 ? args[index + 1] : undefined;
+    return value;
 }
 
-const version = option('version') ?? JSON.parse(readText('./package.json')).version;
+// Set first thing in build(), so that a bad --version is reported like any other build error.
+let version;
 const year = new Date().getFullYear();
 
 function requireSource(dir, hint) {
@@ -93,13 +119,29 @@ function concat(target) {
     const { banner = '', footer = '', process: transform } = target.options ?? {};
     const outputs = target.files ? Object.entries(target.files) : [[target.dest, target.src]];
     for (const [dest, src] of outputs) {
-        const parts = expand(src).map((file) => (transform ? transform(readText(file), file) : readText(file)));
+        const files = expand(src);
+        if (target.src) {
+            // A bundle list names each module, so each one must exist: a module renamed or removed
+            // upstream would otherwise be left out of the bundle without notice. Targets with a
+            // `files` map are built from what is in dist/ and are not checked; one of their locale
+            // pairs names a module that does not exist (infragistics.ui.barcode.js) and has always
+            // produced an empty file.
+            const missing = target.src.filter((file) => !files.includes(file));
+            if (missing.length) {
+                throw new Error(`${dest} lists files that do not exist:\n` +
+                    missing.map((file) => `  ${file}`).join('\n'));
+            }
+        }
+        const parts = files.map((file) => {
+            const content = readText(file);
+            return transform ? transform(content, file) : content;
+        });
         writeText(dest, banner + parts.join(SEPARATOR) + footer);
     }
     return outputs.length;
 }
 
-// Scripts the minifier could not parse. They are left unminified and reported at the end.
+// Scripts the minifier could not parse. They are left unminified; see KNOWN_UNPARSABLE.
 const unparsable = [];
 
 // Most modules are identical in the English, Japanese and trial outputs, so each distinct source
@@ -146,8 +188,12 @@ function minifyStyles(dest, sources, { rebase = false, level = 1 } = {}) {
         rebase,
         rebaseTo: rebase ? path.dirname(path.resolve(dest)) : undefined,
     }).minify(input);
-    if (result.errors.length) {
-        throw new Error(`Could not minify ${dest}: ${result.errors.join('; ')}`);
+    // clean-css reports input it skips, such as an @import it cannot inline or a rule it cannot
+    // parse, as a warning and leaves it out of the result. None of the style sheets has any, so a
+    // warning means styles would be lost.
+    const problems = [...result.errors, ...result.warnings];
+    if (problems.length) {
+        throw new Error(`Could not minify ${dest}:\n  ${problems.join('\n  ')}`);
     }
     writeText(dest, result.styles);
 }
@@ -158,6 +204,7 @@ function step(title, count, unit = 'files') {
 
 async function build() {
     const started = Date.now();
+    version = resolveVersion();
     requireSource(OSS, 'Run `npm install` in packages/igniteui.');
     requireSource(XPLAT, 'Run `npm install` in packages/igniteui; the package comes from the private feed.');
     console.log(`Building Ignite UI for jQuery ${version}\n`);
@@ -222,6 +269,13 @@ async function build() {
         scripts += await minifyScripts(expand('i18n/**/*.js', { cwd }), { cwd, asciiOnly: false });
     }
     step('Minified scripts', scripts);
+    const invalid = unparsable.filter(({ file }) =>
+        !KNOWN_UNPARSABLE.has(path.posix.basename(file)));
+    if (invalid.length) {
+        throw new Error('Scripts that are not valid JavaScript:\n' +
+            invalid.map(({ file, reason }) => `  ${file} (${reason})`).join('\n'));
+    }
+    step('Left unminified (KNOWN_UNPARSABLE)', unparsable.length);
 
     // 7. Style sheets: minify each one, build the combined structure style sheet per output, and
     //    append the licensing styles to every module style sheet of the trial builds.
@@ -242,19 +296,6 @@ async function build() {
 
     const total = expand('**/*', { cwd: './dist/' }).length;
     console.log(`\nDone: ${total} files in dist/, ${((Date.now() - started) / 1000).toFixed(1)} s`);
-    if (unparsable.length) {
-        // The same source file ends up in several outputs; report each one once.
-        const sources = new Map();
-        for (const { file, reason } of unparsable) {
-            const name = path.posix.basename(file);
-            sources.set(name, { reason, count: (sources.get(name)?.count ?? 0) + 1 });
-        }
-        console.warn(`\nWarning: ${sources.size} scripts are not valid JavaScript and were left unminified ` +
-            `(${unparsable.length} output files):`);
-        for (const [name, { reason, count }] of sources) {
-            console.warn(`  ${name} (${reason}; ${count} copies)`);
-        }
-    }
 }
 
 build().catch((error) => {

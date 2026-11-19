@@ -56,6 +56,10 @@ same pull request.
   package: `npm run build -- --version <version>` and diff `dist/RELEASE` against
   `@infragistics/ignite-ui-full@<version>`. The file lists must match; unminified files must match
   apart from line endings.
+- **Build failures are deliberate.** The build stops on a script that is not valid JavaScript, a
+  missing file in a bundle list, a clean-css warning, and an empty or malformed `--version`. Fix the
+  cause. `KNOWN_UNPARSABLE` in `build/build.mjs` is only for the zh-Hans/zh-Hant files the xplatform
+  package generates incorrectly; do not add files to it to get a build through.
 - **Output shape.** `dist/` is generated, never committed: `dist/RELEASE` and `dist/TRIAL`, each with
   `en` and `ja`, plus `dist/RELEASE/debug` with unminified files. Trial builds include `licensing.js`, `licensing.css` and the trial watermark;
   release builds exclude them.

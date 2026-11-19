@@ -151,7 +151,10 @@ function dvBundle(rootPath, trial) {
         `${rootPath}/js/modules/infragistics.dv_opd.js`,
         `${rootPath}/js/modules/infragistics.dv_interactivity.js`,
         `${rootPath}/js/modules/infragistics.dv_visualdata.js`,
-        `${rootPath}/js/modules/infragistics.encoding.core.js`,
+        // This list used to name js/modules/infragistics.encoding.core.js, which does not exist:
+        // the xplatform package has the module in js/modules/encoding/. The bundle has been built
+        // without it, and adding it would change what ships. Whether it should be included is
+        // Infragistics-Developer-Tools/dev-tools#4210.
         `${rootPath}/js/modules/infragistics.legend.js`,
         `${rootPath}/js/modules/infragistics.datachart_core.js`,
         `${rootPath}/js/modules/infragistics.datachart_extendedaxes.js`,

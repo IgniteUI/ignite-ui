@@ -21,6 +21,9 @@ npm run build                          # stamps the version from package.json
 npm run build -- --version 25.1.100    # stamps a specific version
 ```
 
+An empty or malformed `--version` fails the build. A build that only checks that the product builds
+leaves the option out.
+
 The build is plain Node scripts in [`build/`](build); there is no task runner.
 
 | File | What it does |
@@ -51,7 +54,13 @@ The build is plain Node scripts in [`build/`](build); there is no task runner.
 
 The build stamps the version into the sources (`<build_number>`) and into `dist/*/package.json`.
 
-If a script is not valid JavaScript the build leaves it unminified and lists it at the end.
+The build fails when:
+
+- a script is not valid JavaScript. The exception is the zh-Hans and zh-Hant locale files that the
+  data visualization package generates incorrectly; they are listed in `KNOWN_UNPARSABLE` in
+  `build/build.mjs` and shipped unminified;
+- a bundle list in `build/bundles.mjs` names a file that does not exist;
+- a style sheet cannot be minified without losing part of it (any error or warning from clean-css).
 
 ## Tests
 
