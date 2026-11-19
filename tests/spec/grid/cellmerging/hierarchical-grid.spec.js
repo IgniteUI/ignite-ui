@@ -91,8 +91,6 @@ describe('igGridCellMerging in igHierarchicalGrid', () => {
     });
 
     // Bug 240626: a physically merged group went on across the child grid of an expanded row.
-    // Known bug JQ4-SPLICE, #90 (Tests/README.md): red under JQUERY=4 until igGridCellMerging stops calling
-    // .splice on jQuery objects.
     it('splits a physically merged group at an expanded child grid and joins it when collapsed', async () => {
         const $grid = productsGrid({ mergeType: 'physical' });
         $grid.igGridSorting('sortColumn', 'Color', 'descending');

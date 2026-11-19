@@ -40,8 +40,6 @@ function rowMerging($grid) {
 
 describe('igGridCellMerging row merging', () => {
     // The rows of a grouped grid start with an empty cell that belongs to no column.
-    // Known bug JQ4-SPLICE, #90 (Tests/README.md): red under JQUERY=4 until igGridCellMerging stops calling
-    // .splice on jQuery objects.
     it('merges the cells of the columns, not of the indent, in a grid grouped with igGridGroupBy', async () => {
         const $grid = await descriptionIntoPriceGrid([
             { name: 'GroupBy', columnSettings: [{ columnKey: 'UnitsInStock', isGroupBy: true }] },

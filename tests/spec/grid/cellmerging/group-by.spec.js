@@ -11,8 +11,6 @@ await loadIgnite({ modules: ['igGridCellMerging', 'igGridGroupBy'] });
 const countryRows = (country) => ['group', ...visualGroup(orderCount(country)), 'summary'];
 
 describe('igGridCellMerging with igGridGroupBy', () => {
-    // Known bug JQ4-SPLICE, #90 (Tests/README.md): red under JQUERY=4 until igGridCellMerging stops calling
-    // .splice on jQuery objects.
     it('merges physically within each group, not across group rows', async () => {
         const $grid = await createGrid({
             autoGenerateColumns: false,
@@ -38,8 +36,6 @@ describe('igGridCellMerging with igGridGroupBy', () => {
     });
 
     // Bug 255072: unmerging took the colspan off the group rows.
-    // Known bug JQ4-SPLICE, #90 (Tests/README.md): red under JQUERY=4 until igGridCellMerging stops calling
-    // .splice on jQuery objects.
     it('leaves the colspan of the group rows alone', async () => {
         const $grid = await createGrid({
             autoGenerateColumns: false,
@@ -62,8 +58,6 @@ describe('igGridCellMerging with igGridGroupBy', () => {
 
     // Bug 255101: with group summaries and virtualization, the merged groups were drawn on the
     // wrong rows.
-    // Known bug JQ4-SPLICE, #90 (Tests/README.md): red under JQUERY=4 until igGridCellMerging stops calling
-    // .splice on jQuery objects.
     it('merges visually the orders between the group and summary rows, also after a scroll', async () => {
         const $grid = await createGrid({
             autoGenerateColumns: false,
