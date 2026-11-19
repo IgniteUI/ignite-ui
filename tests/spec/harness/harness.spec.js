@@ -1,0 +1,61 @@
+// Checks the test harness itself, so a failure here points at the harness and not at a control.
+import { describe, expect, inject, it } from 'vitest';
+import { HttpResponse, createGrid, fakeRemote, fixture, http, loadIgnite, mount, waitForEvent } from '#harness';
+
+const $ = await loadIgnite({ modules: ['igGrid'] });
+
+describe('test harness', () => {
+    it('loads the jQuery line the project asks for', () => {
+        const line = inject('jquery');
+        expect($.fn.jquery.startsWith(`${line}.`)).toBe(true);
+        expect($.ui.version).toBeTruthy();
+    });
+
+    it('loads the widgets, their localization and their style sheets', () => {
+        expect($.ui.igGrid).toBeTypeOf('function');
+        expect($.ig.Grid.locale.noSuchWidget).toContain('was not recognized');
+        const styles = [...document.styleSheets].map((sheet) => sheet.href ?? '');
+        expect(styles.some((href) => href.endsWith('/structure/modules/infragistics.ui.grid.css'))).toBe(true);
+        expect(styles.some((href) => href.endsWith('/themes/infragistics/infragistics.theme.css'))).toBe(true);
+    });
+
+    it('loads more modules into the same page on a second call', async () => {
+        expect($.ui.igGridPaging).toBeUndefined();
+        await loadIgnite({ modules: ['infragistics.ui.grid.paging'] });
+        expect($.ui.igGridPaging).toBeTypeOf('function');
+    });
+
+    it('rejects a widget no module defines', async () => {
+        await expect(loadIgnite({ modules: ['igNoSuchWidget'] })).rejects.toThrow('No module defines the widget "igNoSuchWidget"');
+    });
+
+    it('answers $.ajax requests from the fake server', async () => {
+        await fakeRemote(http.get('/api/ping', () => HttpResponse.json({ pong: true })));
+        const response = await $.ajax({ url: '/api/ping', dataType: 'json' });
+        expect(response).toEqual({ pong: true });
+    });
+
+    it('waits for widget events', async () => {
+        const $grid = $('<table id="waited"></table>').appendTo(fixture());
+        const rendered = waitForEvent($grid, 'iggridrendered');
+        $grid.igGrid({ dataSource: [{ a: 1 }] });
+        const { ui } = await rendered;
+        expect(ui.owner.element[0]).toBe($grid[0]);
+        $grid.igGrid('destroy');
+    });
+
+    describe('cleanup', () => {
+        it('lets a test leave widgets and stray elements behind…', async () => {
+            await createGrid({ dataSource: [{ a: 1 }] });
+            mount('igGrid', { dataSource: [{ a: 1 }] }, { tag: 'table' });
+            $('<div class="stray"></div>').appendTo(document.body);
+            expect(fixture().children.length).toBeGreaterThan(0);
+        });
+
+        it('…and removes them before the next test', () => {
+            expect(fixture().children).toHaveLength(0);
+            expect($('.stray')).toHaveLength(0);
+            expect($('.ui-iggrid')).toHaveLength(0);
+        });
+    });
+});

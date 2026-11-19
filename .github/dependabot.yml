@@ -1,0 +1,88 @@
+# Dependabot version updates: https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+#
+# Covered: the npm dependencies of packages/igniteui, the NuGet dependencies of the ASP.NET Core
+# wrapper and the GitHub Actions of the workflows. Not covered:
+# - apps/: their builds are not wired to the monorepo yet, and their package.json files pin the
+#   product version they ship.
+# - The other projects in packages/mvc: the MVC 2-5 projects have no NuGet dependencies, and the future
+#   of the Visual Studio scaffolder is open in #21.
+# - samples/: legacy test and sample pages.
+# - Anything from the licensed feed (packages.infragistics.com, the @infragistics scope). Dependabot has
+#   no credentials for it.
+
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /packages/igniteui
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    labels:
+      - "area: igniteui"
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Moved deliberately in their own change, never by Dependabot: everything from the licensed feed
+      # (today the data visualization modules, @infragistics/ignite-ui-xplatform) and the open-source
+      # controls, pinned to a commit of IgniteUI/ignite-ui.
+      - dependency-name: "@infragistics/*"
+      - dependency-name: "ignite-ui"
+      # The tests run against fixed jQuery and jQuery UI lines, installed as aliases
+      # (Tests/harness/server/jquery.mjs). Each alias stays on its line.
+      - dependency-name: "jquery*"
+        update-types:
+          - "version-update:semver-major"
+      - dependency-name: "jquery-1.9"
+      - dependency-name: "jquery-ui-1.13"
+        update-types:
+          - "version-update:semver-minor"
+      - dependency-name: "jquery-ui-1.14"
+        update-types:
+          - "version-update:semver-minor"
+
+  - package-ecosystem: nuget
+    directory: /packages/mvc/Infragistics.Web.AspNetCore
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    labels:
+      - "area: mvc"
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      nuget-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Each target framework references the major version that matches it. Changing the targets and
+      # their references is decided in #74.
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    labels:
+      - "area: repo"
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      github-actions:
+        patterns:
+          - "*"

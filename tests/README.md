@@ -1,0 +1,225 @@
+# Tests
+
+The tests of `packages/igniteui` are moving from the old QUnit pages in [`Dev/`](Dev) to
+[Vitest](https://vitest.dev) specs in [`spec/`](spec). The specs run in a real, headless Chromium
+(Vitest browser mode with the Playwright provider) against the **sources**: no product build is
+needed.
+
+Migrated so far: `grid/paging`. Everything else in `Dev/` still waits for migration and has no
+runner (it was run through Grunt, which is gone).
+
+## Running the tests
+
+Once, after `npm ci`, install the browser Playwright drives:
+
+```bash
+npx playwright install chromium               # CI on Linux: npx playwright install --with-deps chromium
+```
+
+Then, in `packages/igniteui`:
+
+| Command | What it does |
+|---|---|
+| `npm test` | Runs every spec once, headless. Exits non-zero when a test fails. |
+| `npm run test:watch` | Watch mode with the browser visible: re-runs on change; the Vitest UI shows each spec's page. |
+| `npm run test:coverage` | Runs once and reports coverage of `Source/ClientUI`, without the locale files (text summary, `coverage/index.html`, `coverage/lcov.info`, and the JSON reports CI posts on pull requests). |
+| `npx vitest run Tests/spec/grid/paging` | Runs one folder or file. |
+| `npx vitest run -t "page drop-down"` | Runs the tests whose name matches. |
+
+### jQuery versions
+
+The `JQUERY` environment variable picks the jQuery line; each line pairs a jQuery with the jQuery UI
+that supports it ([`harness/server/jquery.mjs`](harness/server/jquery.mjs)). All of them are npm
+aliases in `package.json`, installed side by side.
+
+| `JQUERY` | jQuery | jQuery UI |
+|---|---|---|
+| `3` (default) | 3.8.x | 1.14.x |
+| `4` | 4.1.x | 1.14.x |
+| `1.9` | 1.9.1 | 1.13.x |
+| `3,4` or `all` | each line as its own Vitest project (`jquery-3`, `jquery-4`, …) | |
+
+```bash
+JQUERY=4 npm test                     # bash
+$env:JQUERY = 'all'; npm test         # PowerShell
+```
+
+For what each line is expected to report today, see [Known product bugs](#known-product-bugs).
+
+## Known product bugs
+
+A product defect a test exposes gets a test that **fails** until the defect is fixed. It never gets
+`it.fails`, `it.skip`, `it.todo` or an exclusion. A red run then points at work that is still open,
+and the test turns green by itself when the fix lands. Each such test carries the bug's key in its
+name or in a comment directly above it, and the key is listed here with its issue.
+
+No test is red for a known product bug at the moment. When one is, list it here:
+
+| Key | Defect | Red tests | Lines | Issue |
+|---|---|---|---|---|
+
+A test's name (or the comment above it) carries the key and the issue number, for example
+`// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
+row and the key in the same pull request.
+
+Expected result of `npm test` today:
+
+| `JQUERY` | Result | Red |
+|---|---|---|
+| `3` (default) | `Tests  66 passed (66)` | none |
+| `1.9` | `Tests  66 passed (66)` | none |
+| `4` | `Tests  66 passed (66)` | none |
+
+Any other red test is a regression.
+
+CI (`.github/workflows/igniteui-ci.yml`) runs the same three jQuery versions as the jobs
+`Tests (jQuery 3)`, `Tests (jQuery 1.9)` and `Tests (jQuery 4)`. All three are green; a red job is a
+regression unless the table above lists a known bug for that line. To tell an intended red job from a
+broken one, compare the job's `Tests …` line and its failure annotations with this table. Each job
+uploads `test-results-jquery-<version>` with the JUnit report.
+
+`Tests (jQuery 3)` also measures coverage. It posts a comment on the pull request with the totals and
+the coverage of the files the pull request changes, writes the same report to the job summary, and adds
+the full report to its artifact. The report is written even when tests fail. Coverage is reported, not
+enforced: it rises as the suites in `Dev/` are migrated, and a minimum will be set once they all are.
+
+## Layout
+
+```
+Tests/
+  spec/                 Vitest specs, one folder per control and feature (mirrors Dev/)
+    grid/paging/        *.spec.js plus pager.js, a page object for the pager markup
+    harness/            checks of the harness itself
+  harness/              helpers the specs import as `#harness`
+    server/             Node side: source resolution, the raw file server, jQuery lines
+  data/                 shared test data (functions returning fresh copies)
+  Dev/                  the old QUnit pages that are not migrated yet
+```
+
+## Writing a spec
+
+```js
+// Tests/spec/grid/<feature>/navigation.spec.js
+import { describe, expect, it } from 'vitest';
+import { click, createGrid, dataRows, loadIgnite } from '#harness';
+import { productColumns, products } from '../../../data/northwind.js';
+
+const $ = await loadIgnite({ modules: ['igGridPaging', 'igGridUpdating'] });
+
+describe('igGridPaging navigation', () => {
+    it('shows the next page when next is clicked', async () => {
+        const $grid = await createGrid({
+            columns: productColumns(), autoGenerateColumns: false, dataSource: products(),
+            features: [{ name: 'Paging', pageSize: 10 }],
+        });
+
+        await click($grid.closest('.ui-iggrid').find('.ui-iggrid-nextpage'));
+
+        expect(dataRows($grid).first().children().first().text()).toBe('11');
+    });
+});
+```
+
+### Loading the product: `loadIgnite`
+
+`await loadIgnite({ modules, locale, regional, theme })` at the top of the spec loads what the spec
+needs into its page, as classic scripts in dependency order, and returns `$`.
+
+- `modules` — widget names (`igGridPaging`) or module names (`infragistics.ui.grid.paging`,
+  `modules/i18n/regional/infragistics.ui.regional-ja`). Dependencies come from each module's AMD
+  `define([...])` list, so naming the feature is enough.
+- `locale` — `en` by default; the localization file of every loaded module is loaded first, the way
+  the combined files carry them.
+- `regional` — extra regional settings to load, for example `['ja']`.
+- `theme` — a folder under `css/themes` (`infragistics` by default) or `false`. The structure style
+  sheet of every loaded control is added automatically (`infragistics.ui.grid.*` →
+  `structure/modules/infragistics.ui.grid.css`).
+
+Files come from the three sources with the build's precedence: open-source
+(`node_modules/ignite-ui/src`), then licensed (`Source/ClientUI`), then the xplatform package's
+unminified `Debug/` files. They are served byte for byte at their real paths, not through Vite's module
+pipeline, so non-strict code runs as shipped and V8 coverage maps back to the files.
+
+Each spec file runs in its own iframe, so what one file loads does not leak into another. Tests in
+one file share the loaded scripts but not the DOM.
+
+### Helpers (`#harness`)
+
+| Helper | Use |
+|---|---|
+| `createGrid(options)` | Creates an igGrid on a `<table>` with a unique id in the fixture and resolves once it has rendered (after the response, for remote data). |
+| `mount(widget, options, { tag })` | The same for any widget; returns the jQuery object. |
+| `fixture()`, `uniqueId(prefix)`, `track($el, widget)` | The container tests render into; unique ids (widgets derive child ids from them); register a widget created by hand for cleanup. |
+| `dataRows`, `rowTexts`, `columnTexts`, `renderedRecordIds` | Read what an igGrid rendered. |
+| `click`, `hover`, `unhover`, `type`, `press`, `fill`, `dragAndDrop` | Real user input through Vitest's `userEvent` (Playwright): trusted events in the order a user produces them. |
+| `trigger(el, type, props)` | A synthetic jQuery event. Last resort; say in the test why real input cannot do it. |
+| `waitForEvent($el, 'iggridpagingpageindexchanged')` | Resolves the next time a widget event fires; start waiting before acting. |
+| `recordEvents($el, [names])` | Collects events with their `ui` arguments, to assert order and payload. |
+| `nextFrame()`, `delay(ms)` | Waits. Prefer `await expect.poll(() => value).toBe(x)` or `vi.waitFor`; use `delay` only for a product timer, with a comment. |
+| `fakeRemote(...handlers)`, `http`, `HttpResponse`, `jsonp`, `odataPage` | Fake remote data with [MSW](https://mswjs.io) request handlers, caught in the page around XHR and `fetch`: `$.ajax` (JSON, XML, same-origin JSONP) is answered on every jQuery line without patching jQuery or the product. |
+
+After every test the harness destroys mounted widgets, empties the fixture, removes anything else left
+in `<body>` (drop-downs, tooltips) and removes the test's request handlers.
+
+## Migrating a folder of `Dev/`
+
+The old tests were written as an afterthought; a full rewrite is fine as long as every behaviour they
+were really checking is still checked. Work per folder (one control or grid feature) and per pull request.
+
+1. **Read the old page and list the intent of each test.** Note the bug or work item number in its
+   comment, if any. Expect noise: many tests check several unrelated things, and some check nothing
+   (see the pitfalls). Commented-out tests check nothing; mention them in the mapping.
+2. **Group by behaviour, not by old module.** One spec file per area a reader would look for
+   (rendering, navigation, options, remote data, interaction with other features). Name tests after the
+   behaviour (`'stays on the last page when next is clicked there'`), keep bug numbers in a comment.
+3. **Load only the features the file needs** with `loadIgnite`; it resolves the rest.
+4. **Give every test a fresh widget.** The old pages created one grid per QUnit module and let tests
+   share and change it, so their results depended on order. Use the data functions in `data/`, which
+   return new arrays: igGridUpdating writes into the array it is bound to.
+5. **Put markup knowledge in a page object** next to the specs (see `spec/grid/paging/pager.js`) so
+   the tests read as behaviour.
+6. **Replace `stop()`/`start()`/`setTimeout` with `await`:** `createGrid`, `waitForEvent`,
+   `expect.poll`. Most operations on local data are synchronous; check before adding waits.
+7. **Replace `.trigger('mousedown')` with real input** (`click`, `hover`, `type`, `press`). If real
+   input cannot work, use `trigger` and explain.
+8. **Replace live URLs and mockjax with `fakeRemote`.** Answer with the shape the product expects;
+   `odataPage` applies the `$skip`/`$top` that remote paging sends; `jsonp` wraps JSONP responses.
+   Assert on the requests the product made when that is the behaviour (remote paging asks for one page).
+9. **Do not change product code to make a test pass.** If an old assertion was wrong, write the correct
+   one and note it. If the product is wrong, keep the correct assertion and let the test **fail**.
+   Log the defect as an issue of type Bug under #35, add it to [Known product bugs](#known-product-bugs)
+   with a key, and put the key (and the issue number) in the test's name or a comment directly above
+   it. No `it.fails`, `it.skip` or exclusions.
+10. **Delete the old page** and any config entry that names it (`config/<control>/*.json` mostly uses
+    globs; those stay until the last page of the control is gone).
+11. **Record the mapping in the pull request:** old tests and assertions, new tests, and every old
+    check you dropped and why.
+12. **Run it several times** (`npm test` three times in a row) and once with `JQUERY=1.9`. The only red
+    tests should be the ones in [Known product bugs](#known-product-bugs); update its expected-result
+    table in the same pull request.
+
+### Pitfalls found so far
+
+- **QUnit 1 assertions that cannot fail.** `equal` compares with `==`; `throws(fn, "text")` treats the
+  string as the message, not the expected error; assertions inside a `catch` pass when nothing throws;
+  selectors that can never match make "is removed" checks pass (the old paging destroy test looked
+  for the drop-down inside the `<table>`). Check that each new assertion can fail.
+- **Order-dependent expectations.** Old expected values sometimes include rows added by an earlier
+  test (`of 26 records` for 25 products). Work out the value from the test's own setup.
+- **igEditor ids start with a digit** (`1795017788053EditingInput`). Vitest 5.1's `userEvent.type` and
+  `fill` locate elements by a CSS path that breaks on such ids; the harness `type` clicks and then
+  uses the keyboard instead.
+- **One class on two elements.** The paging drop-down's class is on its wrapping `<div>` and on the
+  editor `<span>`; jQuery picks the first. Select by tag too.
+- **`rendered` fires once**, at the end of the first data render. After `dataBind`, wait for
+  `iggriddatarendered`.
+- **No service workers.** All spec iframes share one origin. With files running in parallel, MSW's
+  service worker made other files' iframes hang at start-up (about 1 run in 8), even when each file
+  scoped its worker to its own iframe. `fakeRemote` therefore intercepts in the page instead
+  (`@mswjs/interceptors` around XHR and `fetch`). Do not call MSW's `setupWorker`.
+- **Fake endpoints must be same-origin** (`/api/…`). jQuery 1.9, 3 and 4 send same-origin JSONP over
+  XHR, which the interceptor sees; cross-origin JSONP is a `<script>` tag, which it does not.
+- **Real input needs a visible element.** The viewport is 1280×1024; Playwright scrolls an element into
+  view but will not click one that is hidden or covered.
+- **AMD dependencies the harness does not provide yet** (`knockout`) fail with a clear message; add the
+  npm package and map it in `harness/server/sources.mjs` when migrating `Dev/knockout`.

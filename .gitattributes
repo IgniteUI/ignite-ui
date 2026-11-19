@@ -1,0 +1,52 @@
+# Line endings. Text files are stored with LF and checked out with the platform's line endings
+# (core.autocrlf or core.eol). Git tells text from binary by content; the binary list below only
+# makes the common types explicit.
+* text=auto
+
+# Windows-only files are always checked out with CRLF.
+*.sln text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Images
+*.png binary
+*.gif binary
+*.jpg binary
+*.jpeg binary
+*.bmp binary
+*.ico binary
+*.webp binary
+
+# Fonts
+*.ttf binary
+*.otf binary
+*.eot binary
+*.woff binary
+*.woff2 binary
+
+# Archives, packages and executables
+*.zip binary
+*.gz binary
+*.7z binary
+*.nupkg binary
+*.xap binary
+*.dll binary
+*.exe binary
+*.pdb binary
+*.snk binary
+*.pfx binary
+
+# Documents
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+
+# Databases and map data (shapefiles, Infragistics triangulation files)
+*.mdf binary
+*.ldf binary
+*.sdf binary
+*.dbf binary
+*.shp binary
+*.shx binary
+*.itf binary

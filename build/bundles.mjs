@@ -41,7 +41,9 @@ function coreBundle(rootPath, locale, trial) {
         `${rootPath}/js/modules/infragistics.ui.scroll.js`,
         `${rootPath}/js/modules/infragistics.ext_core.js`,
         `${rootPath}/js/modules/infragistics.ext_collections.js`,
-        `${rootPath}/js/modules/infragistics.ext_collectionsextended.js`,
+        // The file name has a capital E; on a case-sensitive file system a lower-case name is
+        // not found and the module would silently drop out of infragistics.core.js.
+        `${rootPath}/js/modules/infragistics.ext_collectionsExtended.js`,
         `${rootPath}/js/modules/infragistics.ext_threading.js`,
         `${rootPath}/js/modules/infragistics.ext_text.js`,
         `${rootPath}/js/modules/infragistics.ext_io.js`,

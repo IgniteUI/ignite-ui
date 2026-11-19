@@ -8,18 +8,35 @@
     "url": "https://github.com/IgniteUI/igniteui-jquery.git",
     "directory": "packages/igniteui"
   },
+  "imports": {
+    "#harness": "./Tests/harness/index.js"
+  },
   "scripts": {
-    "build": "node build/build.mjs"
+    "build": "node build/build.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest --browser.headless=false",
+    "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {
     "@infragistics/ignite-ui-xplatform": "25.1.86",
+    "@mswjs/interceptors": "^0.45.12",
     "@types/ignite-ui": "latest",
+    "@vitest/browser-playwright": "^5.1.1",
+    "@vitest/coverage-v8": "^5.1.1",
     "bower": "1.4.1",
     "clean-css": "^5.3.3",
-    "ignite-ui": "git+https://github.com/IgniteUI/ignite-ui.git#026d3ff8b44ea33efafe5f04c7b6ba133dfc5766",
+    "ignite-ui": "git+https://github.com/IgniteUI/ignite-ui.git#2632b4c551df1ad3cb46ea18b9038a8c0ee2e044",
     "jquery": "^1.9.1",
+    "jquery-1.9": "npm:jquery@1.9.1",
+    "jquery-3": "npm:jquery@^3.8.0",
+    "jquery-4": "npm:jquery@^4.1.0",
     "jquery-ui": "^1.13.0",
+    "jquery-ui-1.13": "npm:jquery-ui@~1.13.3",
+    "jquery-ui-1.14": "npm:jquery-ui@^1.14.2",
+    "msw": "^3.0.7",
+    "playwright": "^1.65.1",
     "terser": "^5.51.2",
-    "tinyglobby": "^0.2.17"
+    "tinyglobby": "^0.2.17",
+    "vitest": "^5.1.1"
   }
 }

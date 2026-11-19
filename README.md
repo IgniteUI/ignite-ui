@@ -77,7 +77,9 @@ an account with access to it; never commit credentials — CI reads them from re
 - Fixes to open-source controls belong in [IgniteUI/ignite-ui](https://github.com/IgniteUI/ignite-ui), not here.
 - Commit messages follow `type(scope): summary`, for example `fix(igHGrid): pass callbacks to each grid`
   or `feat(*): update the xplat dependency`.
-- Work on a branch named `<user>/<topic>` and open a pull request against `master`.
+- Work on a branch named `<user>/<topic>` and open a pull request against `master`. The pull request
+  template asks what you verified and what you could not.
+- Bug fixes and new features in the controls or the wrappers add an entry to [CHANGELOG.md](CHANGELOG.md).
 - Guidance for AI coding agents is in [CLAUDE.md](CLAUDE.md).
 
 ## License

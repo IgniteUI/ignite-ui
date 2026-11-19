@@ -5,7 +5,7 @@ product. See the [repository README](../../README.md) for how it fits with the r
 
 ## Prerequisites
 
-- Node.js 22 or later (the build was verified on Node 24).
+- Node.js 22.12 or later (the build and the tests were verified on Node 24).
 - Access to the private feed for the `@infragistics` scope. The scope is mapped in [`.npmrc`](.npmrc);
   sign in once with your own account:
 
@@ -65,5 +65,25 @@ The build fails when:
 
 ## Tests
 
-The tests in [`Tests/Dev`](Tests/Dev) are QUnit pages. They were run through Grunt, which has been
-removed; a new runner is being set up as part of the test modernization.
+The tests run with [Vitest](https://vitest.dev) in a real, headless Chromium, against the sources (no
+build needed):
+
+```bash
+npx playwright install chromium   # once, installs the browser
+npm test                          # all specs, headless; non-zero exit on failure
+npm run test:watch                # re-run on change, browser visible
+npm run test:coverage             # with V8 coverage of Source/ClientUI in coverage/
+JQUERY=4 npm test                 # another jQuery line: 3 (default), 4, 1.9, a list, or all
+```
+
+A test that covers a known product bug stays red until the bug is fixed. There are none at the moment:
+`npm test` reports `66 passed` on every jQuery line. The table in
+[Known product bugs](Tests/README.md#known-product-bugs) lists which tests are red and why. Any other
+red test is a regression.
+
+The specs are in [`Tests/spec`](Tests/spec) and the shared helpers in [`Tests/harness`](Tests/harness).
+[`Tests/README.md`](Tests/README.md) explains how a spec loads the product, the helpers, and how to
+migrate the next control.
+
+Only `grid/paging` has been migrated so far. The other QUnit pages in [`Tests/Dev`](Tests/Dev) were run
+through Grunt, which has been removed, and have no runner until they are migrated.
