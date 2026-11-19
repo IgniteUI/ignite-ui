@@ -26,7 +26,6 @@ namespace IgniteUI.SamplesBrowser.Controllers
         public ApplicationSampleRepository ApplicationSamplesRepository;
         public SampleRepository SampleRepository;
         public ControlRepository ControlRepository;
-        public HelpContentRepository HelpContentRepository;
         public SampleSourceCodeRepository SampleSourceCodeRepository;
         public LocalizedSampleStringRepository LocalizedSampleStringRepository;
 
@@ -234,18 +233,12 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			this.MovedLinksRepository = new MovedLinksRepository(Resources.Culture, this.FileSystem);
             this.ControlRepository = new ControlRepository(Resources.Culture, this.FileSystem);
             this.SampleSourceCodeRepository = new SampleSourceCodeRepository(this.PathHelper);
-            this.InitializeHelpContentRepository();
             this.LocalizedSampleStringRepository = new LocalizedSampleStringRepository(this.Resources.Culture);
         }
 
         protected virtual void InitializeTableOfContentsRepository()
         {
             this.TableOfContentsRepository = new TableOfContentsRepository(this.Resources, this.FileSystem);
-        }
-
-        protected virtual void InitializeHelpContentRepository()
-        {
-            this.HelpContentRepository = new HelpContentRepository(this.PathHelper, this.ControlRepository, this.SampleRepository, this.SampleSourceCodeRepository, this.TableOfContentsRepository, MemoryCache.Default, this.ApplicationSamplesRepository);
         }
     }
 }

@@ -91,14 +91,5 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
             ShowcaseViewModel showcaseViewModel = new ShowcaseViewModel(urlHelper, toc, appSamples);            
             return showcaseViewModel;
         }
-
-        public static ContentPageViewModel CreateContentPageViewModel(IAppUrlHelper urlHelper, TableOfContentsRepository tableOfContentsRepository,
-            HelpContentRepository helpContentRepository, ControlRepository controlRepository, SampleRepository sampleRepository, string filePath, string samplePath, MemoryCache memory)
-        {
-            ContentPageRepository repo = new ContentPageRepository(urlHelper, urlHelper.FileSystem, urlHelper.FileSystem.SampleMetadataPath(samplePath, filePath));
-            MasterTableOfContents toc = GenerateMasterTableOfContents(tableOfContentsRepository, controlRepository, sampleRepository, memory);
-            ContentPageViewModel contentPageModel = new ContentPageViewModel(urlHelper, toc, repo.GetContent(), repo.GetTitle());
-            return contentPageModel;
-        }
     }
 }
