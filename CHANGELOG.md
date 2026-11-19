@@ -46,6 +46,8 @@ adds an entry under "Unreleased" in the same pull request.
 - ASP.NET Core: a tree grid bound to a controller action with `[TreeGridDataSourceAction]` gets its
   data. The action failed with an `InvalidCastException` on every request, and remote filtering and
   paging of all levels failed with an `ArgumentNullException` as well. (#58)
+- ASP.NET Core: the CategoryChart helper renders the chart's container. It wrote the text
+  `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder` in its place, so no chart appeared. (#59)
 
 ### Security
 

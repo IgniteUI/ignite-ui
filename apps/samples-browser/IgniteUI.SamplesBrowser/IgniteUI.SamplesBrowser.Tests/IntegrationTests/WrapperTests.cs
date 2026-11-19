@@ -76,6 +76,20 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
                 }
             }
         }
+
+        [TestMethod]
+        public async Task CategoryChartSampleRendersTheChartsContainer()
+        {
+            // #59: the helper wrote the text "Microsoft.AspNetCore.Mvc.Rendering.TagBuilder" instead of the container.
+            foreach (SamplesBrowserFactory factory in new[] { _english, _japanese })
+            {
+                using HttpClient client = Client(factory);
+                string html = await client.GetStringAsync("/aspnet/CategoryChart/aspnet-mvc-helper");
+                StringAssert.Contains(html, "<div id=\"categorychart\"></div>");
+                StringAssert.Contains(html, "$('#categorychart').igCategoryChart(");
+                Assert.IsFalse(html.Contains("TagBuilder"));
+            }
+        }
     }
 }
 #endif

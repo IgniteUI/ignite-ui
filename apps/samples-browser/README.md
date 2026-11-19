@@ -372,11 +372,11 @@ Fixed in the wrapper source:
 
 - #58: `[TreeGridDataSourceAction]` threw on every request, so the tree grid samples with remote data (remote
   features, load on demand, updating, KnockoutJS) got no data.
+- #59: `category-chart/aspnet-mvc-helper` showed the text `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder`
+  instead of the chart.
 
 Still open, the ones that show here:
 
-- #59: `category-chart/aspnet-mvc-helper` shows the text `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder`
-  instead of the chart.
 - #60: `tree/aspnet-mvc-load-on-demand` expands to blank nodes.
 - #68: the TileManager wrapper has no `SplitterOptions`; `tile-manager/aspnet-mvc-helper` uses the default
   splitter.
