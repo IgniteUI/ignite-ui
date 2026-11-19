@@ -3,6 +3,7 @@ namespace Infragistics.Web.UI.EditorControls
 using Microsoft.Extensions.Options;
 
 #else
+using System.IO;
 using Microsoft.Extensions.Options;
 
 namespace Infragistics.Web.Mvc
@@ -138,6 +139,30 @@ namespace Infragistics.Web.Mvc
         }
 
         public static IOptions<UploadAppSettings> AppSettings { get; internal set; }
+
+        /// <summary>
+        /// The application's content root, against which a relative upload folder is resolved (set per request by the
+        /// upload middleware, like <see cref="AppSettings"/>).
+        /// </summary>
+        public static string ContentRootPath { get; internal set; }
+
+        /// <summary>
+        /// The folder of <see cref="GetUploadPath"/> as a full path. An absolute path stays as it is; a relative one, with
+        /// or without "~/" (the default is "~/Uploads", as in ASP.NET MVC), is resolved against the content root, not
+        /// against the current directory of the process.
+        /// </summary>
+        public static string GetUploadFolder()
+        {
+            string path = GetUploadPath;
+            if (Path.IsPathFullyQualified(path))
+            {
+                return path;
+            }
+            string relative = path.StartsWith("~") ? path.Substring(1) : path;
+            relative = relative.TrimStart('/', '\\');
+            string root = string.IsNullOrEmpty(ContentRootPath) ? Directory.GetCurrentDirectory() : ContentRootPath;
+            return Path.GetFullPath(Path.Combine(root, relative));
+        }
 
         #endregion
 

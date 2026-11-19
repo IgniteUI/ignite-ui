@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
 using System.Text;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
 
@@ -58,6 +59,9 @@ namespace Infragistics.Web.Mvc.MiddleWare
 
                 //HttpWorker worker = this.GetWorkerRequest(context);
                 UploadSettings.AppSettings = _appSettings;
+                // A relative upload folder is resolved against the application's content root.
+                IHostEnvironment environment = context.RequestServices?.GetService(typeof(IHostEnvironment)) as IHostEnvironment;
+                UploadSettings.ContentRootPath = environment?.ContentRootPath;
                 int bufferSize = UploadSettings.GetBufferSize;
                 string boundary;
                 StringValues ct;

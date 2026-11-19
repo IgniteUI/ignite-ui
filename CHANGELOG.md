@@ -61,6 +61,11 @@ adds an entry under "Unreleased" in the same pull request.
   request with `key` and `command` parameters, whatever its path, with the upload status, and then ran
   the rest of the pipeline on the started response, which logged an `InvalidOperationException`. If your
   igUpload's progress URL is another path, pass it: `app.UseUploadHandlerMiddleware("/your/path")`. (#63)
+- ASP.NET Core: the upload middleware resolves a relative upload folder (`UploadAppSettings.FileUploadPath`,
+  by default `~/Uploads`) against the application's content root and creates it when it is missing. It
+  used the current directory of the process, so uploads went to an unexpected folder or failed when the
+  application was started from another folder, for example as a service. Absolute folders are used as
+  they are. (#64)
 
 ### Security
 
