@@ -6,10 +6,10 @@ namespace Infragistics.Web.Mvc.TagHelpers
     public static class DictionaryExtensions
     {
         /// <summary>
-        /// Add a item to the <see cref="TagHelperContext.Items" />  collection of the specified type
+        /// Add a item to the <see cref="Microsoft.AspNetCore.Razor.TagHelpers.TagHelperContext.Items" />  collection of the specified type
         /// </summary>
         /// <typeparam name="T">The type</typeparam>
-        /// <param name="dictionary">The <see cref="TagHelperContext.Items" /></param>
+        /// <param name="dictionary">The <see cref="Microsoft.AspNetCore.Razor.TagHelpers.TagHelperContext.Items" /></param>
         /// <param name="value">Item value</param>
         internal static void Add<T>(this IDictionary<object, object> dictionary, object value)
         {
@@ -17,10 +17,10 @@ namespace Infragistics.Web.Mvc.TagHelpers
         }
 
         /// <summary>
-        /// Used to access item from <see cref="TagHelperContext.Items" /> by type key
+        /// Used to access item from <see cref="Microsoft.AspNetCore.Razor.TagHelpers.TagHelperContext.Items" /> by type key
         /// </summary>
         /// <typeparam name="T">Item type</typeparam>
-        /// <param name="dictionary">The <see cref="TagHelperContext.Items" /> collection </param>
+        /// <param name="dictionary">The <see cref="Microsoft.AspNetCore.Razor.TagHelpers.TagHelperContext.Items" /> collection </param>
         /// <returns>
         /// Cast item to T passed type form the collection if exists, else returns the type default value
         /// </returns>

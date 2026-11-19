@@ -8,7 +8,7 @@ namespace Infragistics.Web.Mvc
 		/// <summary>
 		/// Defines locale specific options of igTreeGrid
 		/// </summary>
-		public Infragistics.Web.Mvc.TreeGrid.Updating.TreeGridUpdatingLocale Locale
+		public new Infragistics.Web.Mvc.TreeGrid.Updating.TreeGridUpdatingLocale Locale
 		{
 			get { return GetValue<Infragistics.Web.Mvc.TreeGrid.Updating.TreeGridUpdatingLocale>("locale"); }
 			set { SetValue<Infragistics.Web.Mvc.TreeGrid.Updating.TreeGridUpdatingLocale>("locale", value); }

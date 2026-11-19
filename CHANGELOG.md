@@ -84,6 +84,11 @@ adds an entry under "Unreleased" in the same pull request.
 - ASP.NET Core: the TileManager helper sets igTileManager's `splitterOptions` (enabled, collapsible,
   collapsed and the splitter's events) with `SplitterOptions(...)`, as the ASP.NET MVC helper does.
   Views ported from ASP.NET MVC that used it did not compile. (#68)
+- ASP.NET Core: the package's assemblies are built without the `DEBUG` symbol, so the wrapper's
+  debug-only checks (`Debug.Assert`) are no longer compiled into them, and IntelliSense shows the
+  descriptions of `GridUpdating.SaveChangesSuccessHandler`, `SaveChangesErrorHandler`, `WrapAround` and
+  `RowEditDialogOptions`, `ComboModel.Disabled`, `GroupByColumnSettingWrapper.CompareFunc` and
+  `SchedulerViewModeSettingsWrapper.View`, whose comments were malformed. (#74)
 
 ### Security
 

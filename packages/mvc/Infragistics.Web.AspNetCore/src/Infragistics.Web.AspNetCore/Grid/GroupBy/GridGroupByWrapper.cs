@@ -86,7 +86,7 @@ namespace Infragistics.Web.Mvc
 		#region Type
 		/// <summary>
 		/// operation Type 
-		/// <see cref="Gridthis.f.Type"/>
+		/// <see cref="GridGroupBy.Type"/>
 		/// </summary>
 		/// <param name="Type"></param>
 		/// <returns></returns>
@@ -99,7 +99,7 @@ namespace Infragistics.Web.Mvc
 
 		#region PagingMode
 		/// <summary>
-		/// <see cref="Gridthis.f.PagingMode"/>
+		/// <see cref="GridGroupBy.PagingMode"/>
 		/// </summary>
 		/// <param name="pagingMode"></param>
 		/// <returns></returns>
@@ -468,7 +468,7 @@ namespace Infragistics.Web.Mvc
 			return this;
 		}
 		/// <summary>
-		/// <see cref="Gridthis.f.DialogWidget"/>
+		/// <see cref="GridGroupBy.DialogWidget"/>
 		/// </summary>
 		/// <param name="dialogWidget"></param>
 		/// <returns></returns>

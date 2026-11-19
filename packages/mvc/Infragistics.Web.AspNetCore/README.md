@@ -28,6 +28,11 @@ dotnet build src/Infragistics.Web.AspNetCore
 builds every target framework, net5.0 through net10.0. The samples browser (`apps/samples-browser`) builds the
 wrapper from this source too, for net10.0 only.
 
+`dotnet pack src/Infragistics.Web.AspNetCore -c Release` packs it with `src/Infragistics.Web.AspNetCore/Infragistics.Web.AspNetCore.nuspec`.
+The version of the assemblies and the package is `VersionPrefix` in the project file; a release build passes the
+real one with `-p:Version=…`. The English IntelliSense XML is the compiler's documentation file, so public members need
+XML comments; the Japanese one comes from `../ignite-ui-api/MVC/JP/AspNetCore`.
+
 ## Tests
 
 ```sh

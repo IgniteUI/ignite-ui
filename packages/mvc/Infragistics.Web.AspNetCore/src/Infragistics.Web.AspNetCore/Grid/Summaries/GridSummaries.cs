@@ -67,7 +67,7 @@ namespace Infragistics.Web.Mvc
 		/// <summary>
 		/// a list of configurable and localized labels. 
 		/// </summary>
-		public Infragistics.Web.Mvc.Grid.Summaries.SummariesLocale Locale
+		public new Infragistics.Web.Mvc.Grid.Summaries.SummariesLocale Locale
 		{
 			get { return GetValue<Infragistics.Web.Mvc.Grid.Summaries.SummariesLocale>("locale"); }
 			set { SetValue<Infragistics.Web.Mvc.Grid.Summaries.SummariesLocale>("locale", value); }

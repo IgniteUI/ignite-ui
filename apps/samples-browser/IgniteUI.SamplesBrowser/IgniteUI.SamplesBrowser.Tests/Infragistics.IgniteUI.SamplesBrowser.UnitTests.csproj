@@ -29,8 +29,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- As in the web project: the shared framework replaces (prunes) the ASP.NET Core 2.2 packages the wrapper
-         project still references (#74), one of which pulls a vulnerable System.Security.Cryptography.Xml. -->
+    <!-- ASP.NET Core, as in the web project, for the tests that run the app in memory. -->
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="..\IgniteUI.SamplesBrowser\Infragistics.IgniteUI.SamplesBrowser.csproj" />
     <ProjectReference Include="..\Infragistics.IgniteUI.SamplesBrowser.Shared\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj" />

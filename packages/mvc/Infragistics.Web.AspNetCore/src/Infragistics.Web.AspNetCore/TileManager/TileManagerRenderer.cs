@@ -30,7 +30,7 @@ namespace Infragistics.Web.Mvc
         /// </summary>
         /// <param name="helper">The helper.</param>
         /// <param name="tileManagerModel">The tile manager model.</param>
-        /// <exception cref="System.System.ArgumentNullException">tileManagerModel</exception>
+        /// <exception cref="System.ArgumentNullException">tileManagerModel</exception>
         public TileManagerRenderer(IHtmlHelper helper, TileManagerModel tileManagerModel) : base(helper)
         {
             if (tileManagerModel == null)

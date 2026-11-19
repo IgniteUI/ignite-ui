@@ -66,7 +66,9 @@ namespace Infragistics.Web.Mvc
 		/// <returns></returns>
 		public TOut DateickerOptions(IDictionary<string, object> datepickerOptions)
 		{
+#pragma warning disable CS0618 // the deprecated dictionary form of the options, kept for compatibility
 			this.Model.DatepickerOptions = datepickerOptions;
+#pragma warning restore CS0618
 			return this as TOut;
 		}
 
@@ -75,7 +77,9 @@ namespace Infragistics.Web.Mvc
 		/// </summary>
 		internal TOut DatePickerOptionsInternal(object datepickerOptions)
 		{
+#pragma warning disable CS0618 // the deprecated dictionary form of the options, kept for compatibility
 			this.Model.DatepickerOptions = HtmlHelper.AnonymousObjectToHtmlAttributes(datepickerOptions);
+#pragma warning restore CS0618
 			//this._helper.AnonymousObjectToAttributes(datepickerOptions);
 			return this as TOut;
 		}

@@ -30,7 +30,7 @@ namespace Infragistics.Web.Mvc
         /// </summary>
         /// <param name="helper">The helper.</param>
         /// <param name="layoutManagerModel">The layout manager model.</param>
-        /// <exception cref="System.System.ArgumentNullException">layoutManagerModel</exception>
+        /// <exception cref="System.ArgumentNullException">layoutManagerModel</exception>
         public LayoutManagerRenderer(IHtmlHelper helper, LayoutManagerModel layoutManagerModel) : base(helper)
         {
             if (layoutManagerModel == null)

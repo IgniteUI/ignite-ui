@@ -103,7 +103,9 @@ same pull request.
 - **MVC layout.** `packages/mvc/ignite-ui-mvc-dv`, `ignite-ui-mvc-lob` and `ignite-ui-api` used to be
   submodules; the project files include their sources by relative path, so do not move them without
   updating every project that references them. `ignite-ui-api/MVC` holds the IntelliSense XML that is
-  packaged into the NuGet packages.
+  packaged into the NuGet packages, except the English one of `Infragistics.Web.AspNetCore`: that is the
+  compiler's documentation file, so new public members of the ASP.NET Core wrapper need XML comments
+  (CS1591 is left on for them).
 - **Legacy build files.** `Build/TFSBuild.proj`, `.nuget/` and `.octopack/` folders belong to the old
   build system. Do not extend them; they are scheduled for removal.
 - **Private feed.** `@infragistics` packages come from `packages.infragistics.com`. The committed

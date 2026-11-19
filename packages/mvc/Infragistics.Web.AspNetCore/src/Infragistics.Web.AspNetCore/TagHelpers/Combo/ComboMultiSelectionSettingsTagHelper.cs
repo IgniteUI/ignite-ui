@@ -4,7 +4,7 @@ using System;
 namespace Infragistics.Web.Mvc.TagHelpers.Combo
 {
     /// <summary>
-    // Class processing multi selection settings for Combo TagHelper.
+    /// Class processing multi selection settings for Combo TagHelper.
     /// </summary>
     [HtmlTargetElement(Constants.ComboMultiSelectionSettingsTagHelper.ElementName,
         ParentTag = Constants.ComboTagHelper.ElementName,

@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
 	<metadata>
 		<id>Infragistics.Web.AspNetCore$lang$</id>
-		<version>10.25.1.1</version>
+		<version>$version$</version>
 		<authors>Infragistics</authors>
 		<owners>Infragistics</owners>
 		<requireLicenseAcceptance>false</requireLicenseAcceptance>

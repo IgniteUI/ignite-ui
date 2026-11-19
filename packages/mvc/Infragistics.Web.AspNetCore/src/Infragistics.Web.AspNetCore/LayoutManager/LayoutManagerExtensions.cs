@@ -20,7 +20,7 @@ namespace Infragistics.Web.Mvc
         /// </summary>
         /// <param name="LayoutManagerModel">The layout manager model.</param>
         /// <returns>HTML encoded string</returns>
-        /// <exception cref="System.System.ArgumentNullException">LayoutManagerModel</exception>
+        /// <exception cref="System.ArgumentNullException">LayoutManagerModel</exception>
         public HtmlString LayoutManager(LayoutManagerModel LayoutManagerModel)
         {
             if (LayoutManagerModel == null)
@@ -36,7 +36,7 @@ namespace Infragistics.Web.Mvc
         /// <param name="LayoutManagerModel">The layout manager model.</param>
         /// <param name="htmlAttributes">The HTML attributes.</param>
         /// <returns>HTML encoded string</returns>
-        /// <exception cref="System.System.ArgumentNullException">LayoutManagerModel</exception>
+        /// <exception cref="System.ArgumentNullException">LayoutManagerModel</exception>
         public HtmlString LayoutManager(LayoutManagerModel LayoutManagerModel, IDictionary<string, object> htmlAttributes)
         {
             if (LayoutManagerModel == null)
@@ -53,7 +53,7 @@ namespace Infragistics.Web.Mvc
         /// <param name="LayoutManagerModel">The layout manager model.</param>
         /// <param name="htmlAttributes">The HTML attributes.</param>
         /// <returns>HTML encoded string</returns>
-        /// <exception cref="System.System.ArgumentNullException">LayoutManagerModel</exception>
+        /// <exception cref="System.ArgumentNullException">LayoutManagerModel</exception>
         public HtmlString LayoutManager(LayoutManagerModel LayoutManagerModel, object htmlAttributes)
         {
             if (LayoutManagerModel == null)
@@ -70,7 +70,7 @@ namespace Infragistics.Web.Mvc
         /// <param name="id">The id.</param>
         /// <param name="LayoutManagerModel">The layout manager model.</param>
         /// <returns>HTML encoded string</returns>
-        /// <exception cref="System.System.ArgumentNullException">
+        /// <exception cref="System.ArgumentNullException">
         /// id
         /// or
         /// TileManagerModel
@@ -97,7 +97,7 @@ namespace Infragistics.Web.Mvc
         /// <param name="LayoutManagerModel">The layout manager model.</param>
         /// <param name="htmlAttributes">The HTML attributes.</param>
         /// <returns>HTML encoded string</returns>
-        /// <exception cref="System.System.ArgumentNullException">
+        /// <exception cref="System.ArgumentNullException">
         /// id
         /// or
         /// TileManagerModel
@@ -125,7 +125,7 @@ namespace Infragistics.Web.Mvc
         /// <param name="LayoutManagerModel">The layout manager model.</param>
         /// <param name="htmlAttributes">The HTML attributes.</param>
         /// <returns>HTML encoded string</returns>
-        /// <exception cref="System.System.ArgumentNullException">
+        /// <exception cref="System.ArgumentNullException">
         /// id
         /// or
         /// TileManagerModel
