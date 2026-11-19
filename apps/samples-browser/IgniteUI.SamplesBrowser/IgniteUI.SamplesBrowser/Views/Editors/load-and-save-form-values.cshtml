@@ -147,7 +147,7 @@
                 </tr>
                 <tr>
                     <td colspan="2" style="border: none;">
-                    @if (ViewData["message"] != String.Empty)
+                    @if (!string.IsNullOrEmpty(ViewData["message"] as string))
                     { 
                     <span class="success">@ViewData["message"]</span>
                     }

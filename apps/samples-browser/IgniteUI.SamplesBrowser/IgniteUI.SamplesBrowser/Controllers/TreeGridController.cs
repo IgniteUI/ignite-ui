@@ -179,7 +179,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 					{
 						employee.Email = t.row.Email;
 					}
-					if (t.row.HireDate != null)
+					if (t.row.HireDate != default(DateTime))
 					{
 						employee.HireDate = t.row.HireDate;
 					}

@@ -20,7 +20,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 		}
 
 		/// <summary>No route matched ({*url}).</summary>
-		public ActionResult NotFound()
+		public new ActionResult NotFound()
 		{
 			return Status(404);
 		}
