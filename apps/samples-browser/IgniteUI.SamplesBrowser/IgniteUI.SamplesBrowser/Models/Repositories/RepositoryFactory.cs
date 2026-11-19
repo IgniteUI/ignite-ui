@@ -108,7 +108,8 @@ namespace IgniteUI.SamplesBrowser.Models.Repositories
 
 			if (orders == null)
 			{
-				orders = GetRepositoryMapping().MapOrders(new NorthwindContext().Orders);
+				// A list: the mapping is lazy and would be done again on every read.
+				orders = GetRepositoryMapping().MapOrders(new NorthwindContext().Orders).ToList();
 				SamplesBrowserContext.SetSessionObject(sessionKey, orders);
 			}
 
@@ -169,11 +170,13 @@ namespace IgniteUI.SamplesBrowser.Models.Repositories
 		{
 			string sessionKey = "persons";
 
-			if (dataBind)
+			IEnumerable<PersonModel> personsData = dataBind ? null : SamplesBrowserContext.GetSessionObject(sessionKey) as IEnumerable<PersonModel>;
+			if (personsData == null)
 			{
-				SamplesBrowserContext.SetSessionObject(sessionKey, PersonModel.GenerateList(count, colsCount));
+				// New data, or the visitor's data expired (that threw before).
+				personsData = PersonModel.GenerateList(count, colsCount);
+				SamplesBrowserContext.SetSessionObject(sessionKey, personsData);
 			}
-			IEnumerable<PersonModel> personsData = SamplesBrowserContext.GetSessionObject(sessionKey) as IEnumerable<PersonModel>;
 
 			return new ItemRepository<PersonModel>(personsData, sessionKey);
 		}

@@ -54,6 +54,13 @@ builder.Services
     // MVC 5's JSON keeps .NET property names; the samples' client code expects them (Records, TotalRecordsCount, OrderID, …).
     .AddNewtonsoftJson(options => options.SerializerSettings.ContractResolver = new DefaultContractResolver());
 
+// The data service (/api, DataController) compresses its JSON and JSONP answers; it serves only public sample data.
+builder.Services.AddResponseCompression(options =>
+{
+    options.EnableForHttps = true;
+    options.MimeTypes = new[] { "application/json", "application/javascript" };
+});
+
 // Razor would write Japanese text as &#x…; entities; the old site wrote the characters.
 builder.Services.Configure<WebEncoderOptions>(options => options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
 
@@ -115,8 +122,13 @@ if (!environment.IsDevelopment())
 }
 app.UseStatusCodePagesWithReExecute("/Error/{0}");
 
-// The IIS rewrite rule RemoveTrailingSlashRule.
-app.UseRewriter(new RewriteOptions().AddRedirect("^(.+)/$", "$1", StatusCodes.Status301MovedPermanently));
+// The IIS rewrite rule RemoveTrailingSlashRule, for GET and HEAD only: a browser follows a 301 with a GET, which
+// lost the body of igDataSource's REST requests (it POSTs new records to "/api/orders/").
+app.UseWhen(context => HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method),
+    get => get.UseRewriter(new RewriteOptions().AddRedirect("^(.+)/$", "$1", StatusCodes.Status301MovedPermanently)));
+
+// The data service's answers can be large (the grid performance sample's 20,000 rows); the Web API compressed them.
+app.UseWhen(context => context.Request.Path.StartsWithSegments("/api"), api => api.UseResponseCompression());
 
 app.UseRequestLocalization();
 

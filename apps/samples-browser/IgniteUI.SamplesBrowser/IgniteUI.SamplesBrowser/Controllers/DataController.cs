@@ -1,294 +1,218 @@
-﻿using IgniteUI.SamplesBrowser.Models.Northwind;
-using IgniteUI.SamplesBrowser.Models.Repositories;
-using System.Linq;
-using System.Web.Http;
-using System.Web.Http.OData.Query;
-using IgniteUI.SamplesBrowser.Application.Model;
-using System.Collections.Generic;
-using System.Net;
-using System.Net.Http;
-using System;
+﻿using IgniteUI.SamplesBrowser.Application.Model;
 using IgniteUI.SamplesBrowser.Models;
-using LinqToTwitter;
-using System.Configuration;
+using IgniteUI.SamplesBrowser.Models.Northwind;
+using IgniteUI.SamplesBrowser.Models.Repositories;
 using Infragistics.Web.Mvc;
-using System.Web.Http.Filters;
-using System.IO.Compression;
-using System.IO;
-using System.Threading.Tasks;
-using System.Web.Http.OData;
+using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Serialization;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace IgniteUI.SamplesBrowser.Controllers
 {
-	public class DataController : ApiController
+	/// <summary>
+	/// The samples' data service, /api/… (the ASP.NET Web API DataController of the MVC 5 site, same URLs and answers).
+	///
+	/// Samples on any site load it with JSONP (<c>callback=?</c>), and the igGrid, igCombo and igDataSource remote
+	/// samples page, sort and filter it with OData v3 query options; see <see cref="ODataQuery"/>. Like the Web API
+	/// JsonpFormatter, a GET with a <c>callback</c> parameter is answered as
+	/// <c>callback({ "d" : { "results": … }})</c>, which is why the samples read <c>d.results</c>.
+	/// </summary>
+	[Route("api")]
+	public class DataController : Controller
 	{
-        [Compress]
-		[ActionName("gridperformance")]
-		public object GetGridPerformance(int rowsCount, bool databind, int colscount)
+		/// <summary>As the Web API formatter: .NET property names, indented, enums as names, nulls kept.</summary>
+		private static readonly JsonSerializerSettings SerializerSettings = new JsonSerializerSettings
 		{
-			IEnumerable<PersonModel> persons = RepositoryFactory.GetPersonsRepository(databind, rowsCount, colscount).Get();
+			ContractResolver = new DefaultContractResolver(),
+			Formatting = Formatting.Indented,
+			Converters = { new StringEnumConverter() },
+		};
 
-			GridModel m = GetGridModel(colscount).Grid;
+		/// <summary>A JavaScript function name or member path (jQuery's are jQuery123_456); anything else is refused.</summary>
+		private static readonly Regex CallbackName = new Regex(@"^[A-Za-z_$][\w$]*(\.[A-Za-z_$][\w$]*)*$", RegexOptions.CultureInvariant);
 
-			m.DataSource = persons.AsQueryable();
-			var processedData = m.GetData();
+		/// <summary>The grid performance sample's largest data set (20,000 rows of PersonModel's 20 columns).</summary>
+		private const int MaxPerformanceRows = 20000, MaxPerformanceColumns = 20;
 
-			List<object> recData = (List<object>)((WrappedGridResponse)processedData.Data).Records;
-			int totalRecCount = ((WrappedGridResponse)processedData.Data).TotalRecordsCount != 0 ? ((WrappedGridResponse)processedData.Data).TotalRecordsCount : recData.Count;
-
-			IEnumerable<string> colNames = m.Columns.Select(x => x.Key).Take(colscount);
-
-			var data = from els in recData
-					   select els.AsDictionary().Where(x => colNames.Contains(x.Key)).ToDictionary(x => x.Key, x => x.Value);
-
-			return new { Records = data, TotalRecordsCount = totalRecCount };
+		public override void OnActionExecuting(ActionExecutingContext context)
+		{
+			// Errors are answered with a JSON message, as Web API did, not with the site's HTML error page.
+			IStatusCodePagesFeature statusCodePages = HttpContext.Features.Get<IStatusCodePagesFeature>();
+			if (statusCodePages != null)
+				statusCodePages.Enabled = false;
+			base.OnActionExecuting(context);
 		}
 
-        [Compress]
-		[ActionName("gridperformance")]
-		public object GetGridPerformance(int rowsCount, bool databind, int colscount, int page, int pageSize)
+		[HttpGet("gridperformance")]
+		public IActionResult GridPerformance(int? rowsCount, bool? databind, int? colscount, int? page, int? pageSize)
 		{
-			IEnumerable<PersonModel> persons = RepositoryFactory.GetPersonsRepository(databind, rowsCount, colscount).Get();
+			if (rowsCount == null || databind == null || colscount == null)
+				return Error(StatusCodes.Status400BadRequest, "rowsCount, databind and colscount are required.");
+			// Bounded: the rows are generated and kept per visitor.
+			if (rowsCount < 1 || rowsCount > MaxPerformanceRows || colscount < 1 || colscount > MaxPerformanceColumns)
+				return Error(StatusCodes.Status400BadRequest, string.Format("rowsCount must be 1 to {0} and colscount 1 to {1}.", MaxPerformanceRows, MaxPerformanceColumns));
 
-			GridModel m = GetGridModel(colscount).Grid;
+			IEnumerable<PersonModel> persons = RepositoryFactory.GetPersonsRepository(databind.Value, rowsCount.Value, colscount.Value).Get();
 
-			GridPaging p = new GridPaging();
-			p.Type = OpType.Remote;
-			m.Features.Add(p);
+			// The grid's remote filtering and, with page and pageSize, remote paging, done by the wrapper's GridModel
+			// from the request's query string.
+			List<GridColumn> gridColumns = PersonModel.GetColumns(colscount.Value);
+			// Before the data binding, which adds the other properties as auto-generated columns.
+			HashSet<string> columns = new HashSet<string>(gridColumns.Select(c => c.Key));
+			GridModel grid = new GridModel(HttpContext)
+			{
+				ID = "Grid",
+				Columns = gridColumns,
+				Features = new List<GridFeature> { new GridFiltering { Type = OpType.Remote } },
+			};
+			if (page != null && pageSize != null)
+				grid.Features.Add(new GridPaging { Type = OpType.Remote });
+			grid.DataSource = persons.AsQueryable();
 
-			m.DataSource = persons.AsQueryable();
-			var processedData = m.GetData();
+			LargeJsonResult result = grid.GetData();
+			WrappedGridResponse response = (WrappedGridResponse)result.Value;
+			List<object> records = (List<object>)response.Records;
+			int totalRecordsCount = response.TotalRecordsCount != 0 ? response.TotalRecordsCount : records.Count;
 
+			// Only the requested columns.
+			var data = records.Select(r => r.AsDictionary().Where(p => columns.Contains(p.Key)).ToDictionary(p => p.Key, p => p.Value));
 
-			List<object> recData = (List<object>)((WrappedGridResponse)processedData.Data).Records;
-			int totalRecCount = ((WrappedGridResponse)processedData.Data).TotalRecordsCount != 0 ? ((WrappedGridResponse)processedData.Data).TotalRecordsCount : recData.Count;
-
-			IEnumerable<string> colNames = m.Columns.Select(x => x.Key).Take(colscount);
-
-			var data = from els in recData
-					   select els.AsDictionary().Where(x => colNames.Contains(x.Key)).ToDictionary(x => x.Key, x => x.Value);
-
-			return new { Records = data, TotalRecordsCount = totalRecCount };
+			return Data(new { Records = data, TotalRecordsCount = totalRecordsCount });
 		}
 
-		[ActionName("products")]
-		[CustomQueryable(AllowedArithmeticOperators = AllowedArithmeticOperators.None, AllowedQueryOptions = AllowedQueryOptions.All, AllowedFunctions = AllowedFunctions.All)]
-		public IQueryable<Product> GetProducts()
+		[HttpGet("products")]
+		public IActionResult GetProducts()
 		{
-			var products = RepositoryFactory.GetProductRepository().Get();
-			return products.AsQueryable();
+			return Query(RepositoryFactory.GetProductRepository().Get());
 		}
 
-		[ActionName("products")]
-		public Product GetProduct(int id)
+		[HttpGet("products/{id:int}")]
+		public IActionResult GetProduct(int id)
 		{
-			return RepositoryFactory.GetProductRepository().Get(p => p.ID == id);
+			// null (200) for an unknown id, as before.
+			return Data(RepositoryFactory.GetProductRepository().Get(p => p.ID == id));
 		}
 
-		[ActionName("employees")]
-		[CustomQueryable(AllowedArithmeticOperators = AllowedArithmeticOperators.None, AllowedQueryOptions = AllowedQueryOptions.All)]
-		public IQueryable<Employee> GetEmployees()
+		[HttpGet("employees")]
+		public IActionResult GetEmployees()
 		{
-			var employees = RepositoryFactory.GetEmployeeRepository().Get();
-			return employees.AsQueryable();
+			return Query(RepositoryFactory.GetEmployeeRepository().Get());
 		}
 
-		[ActionName("customers")]
-		[EnableQuery(AllowedArithmeticOperators = AllowedArithmeticOperators.None)]
-		public IQueryable<Customer> GetCustomers()
+		[HttpGet("customers")]
+		public IActionResult GetCustomers()
 		{
-			var customers = RepositoryFactory.GetCustomerRepository().Get();
-			return customers.AsQueryable();
+			return Query(RepositoryFactory.GetCustomerRepository().Get());
 		}
 
-		[ActionName("categories")]
-		[CustomQueryable(AllowedArithmeticOperators = AllowedArithmeticOperators.None, AllowedQueryOptions = AllowedQueryOptions.All, AllowedFunctions = AllowedFunctions.All)]
-		public IQueryable<IgniteUI.SamplesBrowser.Models.Northwind.Category> GetCategories()
+		[HttpGet("customers-with-orders")]
+		public IActionResult GetCustomersAndOrders()
 		{
-			var data = RepositoryFactory.GetCategoryRepository();
-			return data.Get().OrderBy(category => category.CategoryName).AsQueryable();
+			return Query(RepositoryFactory.GetCustomerRepository().Get());
 		}
 
-		[ActionName("invoices")]
-		[CustomQueryable(AllowedArithmeticOperators = AllowedArithmeticOperators.None, AllowedQueryOptions = AllowedQueryOptions.All, AllowedFunctions = AllowedFunctions.All)]
-		public IQueryable<Invoice> GetInvoices()
+		[HttpGet("categories")]
+		public IActionResult GetCategories()
 		{
-			var invoices = RepositoryFactory.GetInvoiceRepository().Get();
-			return invoices.AsQueryable();
+			return Query(RepositoryFactory.GetCategoryRepository().Get().OrderBy(category => category.CategoryName));
 		}
 
-		[ActionName("customers-with-orders")]
-		[EnableQuery(AllowedArithmeticOperators = AllowedArithmeticOperators.None)]
-		public IQueryable<Customer> GetCustomersAndOrders()
+		[HttpGet("invoices")]
+		public IActionResult GetInvoices()
 		{
-			var customers = RepositoryFactory.GetCustomerRepository().Get();
-			return customers.AsQueryable();
+			return Query(RepositoryFactory.GetInvoiceRepository().Get());
 		}
 
-		[ActionName("orders")]
-		[CustomQueryable(AllowedArithmeticOperators = AllowedArithmeticOperators.None, AllowedQueryOptions = AllowedQueryOptions.All, AllowedFunctions = AllowedFunctions.All)]
-		public IQueryable<Order> GetOrders()
+		[HttpGet("orders")]
+		public IActionResult GetOrders()
 		{
-			var data = RepositoryFactory.GetOrderRepository();
-			return data.Get().AsQueryable();
+			return Query(RepositoryFactory.GetOrderRepository().Get());
 		}
 
-		[ActionName("orders")]
-		public HttpResponseMessage PutOrder(int id, Order order)
+		// The orders can be changed (grid/rest-editing). The changes are the visitor's only, as all sample edits.
+
+		[HttpPut("orders/{id:int}")]
+		public IActionResult PutOrder(int id, [FromBody] Order order)
 		{
+			if (order == null)
+				return Error(StatusCodes.Status400BadRequest, "The request has no order.");
 			var orders = RepositoryFactory.GetOrderRepository();
 			if (!orders.Update(order, o => o.OrderID == id))
-			{
-				throw new HttpResponseException(HttpStatusCode.NotFound);
-			}
+				return Error(StatusCodes.Status404NotFound, string.Format("There is no order {0}.", id));
 			orders.Save();
-			return new HttpResponseMessage(HttpStatusCode.OK);
+			return Ok();
 		}
 
-		[ActionName("orders")]
-		public HttpResponseMessage PostOrder(Order order)
+		[HttpPost("orders")]
+		public IActionResult PostOrder([FromBody] Order order)
 		{
+			if (order == null)
+				return Error(StatusCodes.Status400BadRequest, "The request has no order.");
 			var orders = RepositoryFactory.GetOrderRepository();
 			orders.Add(order);
 			orders.Save();
-			return new HttpResponseMessage(HttpStatusCode.Created);
+			return StatusCode(StatusCodes.Status201Created);
 		}
 
-		[ActionName("orders")]
-		public HttpResponseMessage DeleteOrder(int id)
+		[HttpDelete("orders/{id:int}")]
+		public IActionResult DeleteOrder(int id)
 		{
 			var orders = RepositoryFactory.GetOrderRepository();
 			if (orders.Delete(o => o.OrderID == id) == 0)
-			{
-				throw new HttpResponseException(HttpStatusCode.NotFound);
-			}
+				return Error(StatusCodes.Status404NotFound, string.Format("There is no order {0}.", id));
 			orders.Save();
-			return new HttpResponseMessage(HttpStatusCode.OK);
+			return Ok();
 		}
 
-		[ActionName("tweets")]
-		public object GetTweets(int page=0, int pageSize=25)
+		/// <summary>The records with the request's OData query options applied ([EnableQuery] of Web API OData).</summary>
+		private IActionResult Query<T>(IEnumerable<T> records)
 		{
-			var auth = new SingleUserAuthorizer
+			(IEnumerable<object> Records, long? Count) result;
+			try
 			{
-				Credentials = new SingleUserInMemoryCredentials
-				{
-					ConsumerKey = ConfigurationManager.AppSettings["consumerKey"],
-					ConsumerSecret = ConfigurationManager.AppSettings["consumerSecret"],
-					TwitterAccessToken = ConfigurationManager.AppSettings["accessToken"],
-					TwitterAccessTokenSecret = ConfigurationManager.AppSettings["accessTokenSecret"]
-				}
-			};
-			var twitterCtx = new TwitterContext(auth);
-
-			var userStatusResponse =
-			   (from tweet in twitterCtx.Status
-				where tweet.Type == StatusType.User &&
-					  tweet.ScreenName == "Infragistics" &&
-					  tweet.Count == 100
-				select tweet);
-
-			var data = userStatusResponse.ToArray();
-			var recsCount = data.Count();
-			var dataChunk = data.Skip(page * pageSize).Take(pageSize);
-
-			return new { Records = dataChunk.AsQueryable(), TotalRecordsCount = recsCount };
+				result = ODataQuery.FromRequest(Request).Apply(records.AsQueryable());
+			}
+			catch (FormatException e)
+			{
+				return Error(StatusCodes.Status400BadRequest, "The query specified in the URI is not valid. " + e.Message);
+			}
+			if (result.Count.HasValue)
+				return Data(new { Results = result.Records, Count = result.Count });
+			return Data(result.Records);
 		}
 
-		public GridPerformanceModel GetGridModel(int colsCount)
+		private IActionResult Error(int status, string message)
 		{
-			GridPerformanceModel perfModel = new GridPerformanceModel();
+			return Data(new { Message = message }, status);
+		}
 
-			GridModel gridModel = new GridModel();
-			gridModel.Width = "100%";
-			gridModel.Height = "500px";
-			gridModel.ID = "Grid";
-
-			gridModel.Columns = new List<GridColumn>();
-			gridModel.Columns.AddRange(PersonModel.GetColumns(colsCount));
-
-			gridModel.Features = new List<GridFeature>();
-
-			GridFiltering f = new GridFiltering();
-			f.Type = OpType.Remote;
-			gridModel.Features.Add(f);
-
-
-			perfModel.Grid = gridModel;
-			return perfModel;
+		/// <summary>JSON, or JSONP for a GET with a callback parameter.</summary>
+		private IActionResult Data(object value, int status = StatusCodes.Status200OK)
+		{
+			string json = JsonConvert.SerializeObject(value, SerializerSettings);
+			string callback = HttpMethods.IsGet(Request.Method) ? Request.Query["callback"].ToString() : null;
+			if (string.IsNullOrEmpty(callback))
+				return new ContentResult { Content = json, ContentType = "application/json; charset=utf-8", StatusCode = status };
+			if (!CallbackName.IsMatch(callback))
+			{
+				json = JsonConvert.SerializeObject(new { Message = "The callback parameter is not a JavaScript function name." }, SerializerSettings);
+				return new ContentResult { Content = json, ContentType = "application/json; charset=utf-8", StatusCode = StatusCodes.Status400BadRequest };
+			}
+			// Served as JavaScript (Web API said application/json): it is run by a script element.
+			return new ContentResult
+			{
+				Content = callback + "({ \"d\" : { \"results\": " + json + "}})",
+				ContentType = "application/javascript; charset=utf-8",
+				StatusCode = status,
+			};
 		}
 	}
-
-    public class Compress : ActionFilterAttribute
-    {
-        public override void OnActionExecuted(HttpActionExecutedContext actionExecutedContext)
-        {
-            HttpRequestMessage request = actionExecutedContext.Request;
-            HttpResponseMessage response = actionExecutedContext.Response;
-
-            string acceptEncoding = null;
-            if (request.Headers.AcceptEncoding != null && request.Headers.AcceptEncoding.Any())
-            {
-                acceptEncoding = request.Headers.AcceptEncoding.First().Value;
-                if (acceptEncoding.ToLower().Contains("gzip") || acceptEncoding.ToLower().Contains("deflate"))
-                {
-                    response.Content = new CompressedContent(response.Content, acceptEncoding);
-                    response.Headers.TryAddWithoutValidation("Content-Encoding", acceptEncoding);
-                }
-            }
-        }
-    }
-    public class CompressedContent : HttpContent
-    {
-        private HttpContent httpContent;
-        private string encodingType;
-
-        public CompressedContent(HttpContent content, string encodingType)
-        {
-            this.httpContent = content;
-            this.encodingType = encodingType.ToLowerInvariant();
-
-            if (this.encodingType != "gzip" && this.encodingType != "deflate")
-            {
-                throw new InvalidOperationException("Invalid encoding type. Valid types are 'gzip' and 'deflate'");
-            }
-
-            // copy the headers from the original content
-            foreach (KeyValuePair<string, IEnumerable<string>> header in httpContent.Headers)
-            {
-                this.Headers.TryAddWithoutValidation(header.Key, header.Value);
-            }
-
-            this.Headers.ContentEncoding.Add(encodingType);
-        }
-
-        protected override bool TryComputeLength(out long length)
-        {
-            length = -1;
-
-            return false;
-        }
-
-        protected override Task SerializeToStreamAsync(Stream stream, TransportContext context)
-        {
-            Stream compressedStream = null;
-
-            if (this.encodingType == "gzip")
-            {
-                compressedStream = new GZipStream(stream, CompressionMode.Compress, leaveOpen: true);
-            }
-            else if (this.encodingType == "deflate")
-            {
-                compressedStream = new DeflateStream(stream, CompressionMode.Compress, leaveOpen: true);
-            }
-
-            return httpContent.CopyToAsync(compressedStream).ContinueWith(tsk =>
-            {
-                if (compressedStream != null)
-                {
-                    compressedStream.Dispose();
-                }
-            });
-        }
-    }
 }

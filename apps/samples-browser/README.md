@@ -66,6 +66,18 @@ it from its content root (the project folder); only the folders above that hold 
 - **Data.** The Northwind data of the server-side samples is loaded into memory from
   `App_Data/northwind/{en,ja}.json` (`Application/Data/Northwind/NorthwindContext.cs`). No database is used.
   A visitor's edits are kept for that visitor (in memory, 20 minutes idle), as before.
+- **Data service.** `/api/…` (`Controllers/DataController.cs`) is the Web API of the MVC 5 site with the same
+  URLs and answers: `products` (and `products/{id}`), `employees`, `categories`, `invoices`, `customers`,
+  `customers-with-orders`, `orders` (with PUT, POST and DELETE for grid/rest-editing) and `gridperformance`.
+  The HTML samples load it from `https://www.igniteui.com/api/…` with JSONP: a GET with `callback=` is answered
+  as `callback({ "d" : { "results": … }})`. The OData v3 query options that igDataSource and igCombo send
+  (`$filter`, `$orderby`, `$skip`, `$top`, `$select`, `$inlinecount=allpages`) are applied by
+  `Application/Model/Util/ODataQuery.cs`; ASP.NET Core OData supports only OData v4, which has no
+  `$inlinecount` or `substringof`. Differences from the old service: with `$filter`, `$inlinecount` counts the
+  filtered records (it counted all of them); JSONP is served as `application/javascript`; the callback must be
+  a JavaScript name; `invoices` are in order number order (the SQL view had no order); nested products of
+  `categories` and orders of `customers` have all their fields (some were empty); `gridperformance` takes at
+  most 20,000 rows and 20 columns; `tweets` is gone (it needed Twitter API keys, and no sample used it).
 
 ### Where the Northwind data comes from
 
@@ -264,15 +276,13 @@ be unique.
 
 The project file lists every controller and view that is not built yet. In short:
 
-- **Server-side samples:** the Web API (`DataController`: OData queries, JSONP) and the grid samples that use it
-  (bind-web-api, rest-editing), grid-performance, the pivot grid / OLAP samples, the Infragistics Documents
-  (Excel, Word, PDF) samples, and the SignalR real-time sample. The grid, hierarchical grid, tree grid, combo,
-  upload and the MVC-helper samples of the other controls (charts, gauges, editors, dialog, layout manager,
-  map, …) are ported.
-  The catalog has 517 entries; the 16 server-side samples that are not ported answer 500 (as an
-  `/aspnet/…` page that does not exist). HTML samples that load data from the Web API (combo load on demand,
-  templates and virtualization, data source OData, grid performance, sparkline remote data, tree with
-  KnockoutJS) or from SignalR (grid real-time data) render but get no data.
+- **Server-side samples:** the pivot grid / OLAP samples, the Infragistics Documents (Excel, Word, PDF)
+  samples, and the SignalR real-time sample. The grid (including the data service samples), hierarchical grid,
+  tree grid, combo, upload and the MVC-helper samples of the other controls (charts, gauges, editors, dialog,
+  layout manager, map, …) are ported.
+  The catalog has 517 entries; the 14 server-side samples that are not ported answer 500 (as an
+  `/aspnet/…` page that does not exist). The HTML sample that loads data from SignalR (grid real-time data)
+  renders but gets no data.
 - **Site features:** search (Solr and the Indexer), the local-install zip, compiling the TypeScript samples.
 - **Sibling projects:** `Infragistics.IgniteUI.SamplesBrowser.Indexer`, `IgniteUI.SamplesBrowser.BuildHelper`
   (localization, jsFiddle export, sample zips), `IgniteUI.Help`, `Infragistics4.Guidance.Web.Start` and the two
