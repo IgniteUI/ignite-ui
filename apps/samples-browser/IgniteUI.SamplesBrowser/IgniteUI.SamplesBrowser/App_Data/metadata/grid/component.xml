@@ -388,7 +388,7 @@
       <LocalizedSampleString Key="Northwind_Customers_CustomerID" Value="顧客 ID"/>
       <LocalizedSampleString Key="Northwind_Customers_CompanyName" Value="会社名"/>
       <LocalizedSampleString Key="Northwind_Customers_ContactName" Value="名前"/>
-      <LocalizedSampleString Key="Northwind_Customers_ContactTitle" Value="連絡先"/>
+      <LocalizedSampleString Key="Northwind_Customers_ContactTitle" Value="役職"/>
       <LocalizedSampleString Key="Northwind_Customers_Address" Value="住所"/>
       <LocalizedSampleString Key="Northwind_Customers_City" Value="市"/>
       <LocalizedSampleString Key="Northwind_Customers_Region" Value="領域"/>

@@ -371,6 +371,7 @@
       <LocalizedSampleString Key="credit_invalid_start_date" Value="無効な開始日。" />
       <LocalizedSampleString Key="credit_will_return" Value="支払い額合計: " />
       <LocalizedSampleString Key="credit_monthly_payment" Value="月の支払い: " />
+      <LocalizedSampleString Key="credit_pin_placeHolder" Value="PIN を入力してください" />
       <LocalizedSampleString Key="textEd_submited_values" Value="送信した値" />
       <LocalizedSampleString Key="textEd_title" Value="役職" />
       <LocalizedSampleString Key="textEd_nickname" Value="ニックネーム" />

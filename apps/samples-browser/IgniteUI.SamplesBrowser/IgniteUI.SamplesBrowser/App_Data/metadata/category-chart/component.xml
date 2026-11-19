@@ -92,6 +92,7 @@
       <LocalizedSampleString Key="AxisMinorGridlinesVisible" Value="副グリッド線の表示:"/>
       <LocalizedSampleString Key="AxisMinorGridlinesThickness" Value="副グリッド線の太さ:"/>
       <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="補助目盛り間隔:"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesInterval" Value="主グリッド線の間隔:"/>
       <LocalizedSampleString Key="DataInfo_PopulationPerCountry" Value="国別人口"/>
       <LocalizedSampleString Key="DataInfo_PopulationComparison" Value="1995 年と 2005 年の人口比較"/>
       <LocalizedSampleString Key="DataInfo_Country" Value="国"/>
