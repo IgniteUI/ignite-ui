@@ -56,9 +56,11 @@ it from its content root (the project folder); only the folders above that hold 
 - **Client files.** `/igniteui/…` is served from `node_modules/@infragistics/ignite-ui-full/en` or `/ja`,
   depending on the request's language. `SamplesBrowser:IgniteUIClientFiles` can point at another copy, for
   example `../../../../packages/igniteui/dist/RELEASE` for the product built from this repository.
-- **ASP.NET Core wrappers.** The project references the `Infragistics.Web.AspNetCore` package from nuget.org.
-  Build with `-p:IgniteUIWrapperSource=project` to compile against `packages/mvc/Infragistics.Web.AspNetCore`
-  instead.
+- **ASP.NET Core wrappers.** The project references the wrapper source in this repository,
+  `packages/mvc/Infragistics.Web.AspNetCore`, so the site is built and deployed with the wrappers of the same
+  commit or release tag (the wrapper's build output goes to that project's `bin` and `obj` folders). Build with
+  `-p:IgniteUIWrapperSource=package` to use the published `Infragistics.Web.AspNetCore` package instead
+  (`-p:IgniteUIWrapperVersion=9.25.1.4` by default).
 - **Data.** The Northwind data of the server-side samples is loaded into memory from
   `App_Data/northwind/{en,ja}.json` (`Application/Data/Northwind/NorthwindContext.cs`). The files are a JSON
   export of the SQL Server databases in `App_Data/sampledata`, without the binary columns, which the app no

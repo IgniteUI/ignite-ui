@@ -29,19 +29,20 @@
   </PropertyGroup>
 
   <!--
-    The ASP.NET Core wrappers. By default the published Infragistics.Web.AspNetCore package; build with
-    -p:IgniteUIWrapperSource=project to compile against packages/mvc/Infragistics.Web.AspNetCore in this repository
-    instead (its build output then goes to that project's bin and obj folders unless the build is given an
-    artifacts path).
+    The ASP.NET Core wrappers. By default the source in this repository, packages/mvc/Infragistics.Web.AspNetCore,
+    so the samples browser is built and deployed with the wrappers of the same commit or release tag. Build with
+    -p:IgniteUIWrapperSource=package to use the published Infragistics.Web.AspNetCore package instead
+    (-p:IgniteUIWrapperVersion=… selects its version).
   -->
   <PropertyGroup>
-    <IgniteUIWrapperSource Condition="'$(IgniteUIWrapperSource)' == ''">package</IgniteUIWrapperSource>
+    <IgniteUIWrapperSource Condition="'$(IgniteUIWrapperSource)' == ''">project</IgniteUIWrapperSource>
+    <IgniteUIWrapperVersion Condition="'$(IgniteUIWrapperVersion)' == ''">9.25.1.4</IgniteUIWrapperVersion>
   </PropertyGroup>
-  <ItemGroup Condition="'$(IgniteUIWrapperSource)' == 'project'">
+  <ItemGroup Condition="'$(IgniteUIWrapperSource)' != 'package'">
     <ProjectReference Include="..\..\..\..\packages\mvc\Infragistics.Web.AspNetCore\src\Infragistics.Web.AspNetCore\Infragistics.Web.AspNetCore.csproj" />
   </ItemGroup>
-  <ItemGroup Condition="'$(IgniteUIWrapperSource)' != 'project'">
-    <PackageReference Include="Infragistics.Web.AspNetCore" Version="9.25.1.4" />
+  <ItemGroup Condition="'$(IgniteUIWrapperSource)' == 'package'">
+    <PackageReference Include="Infragistics.Web.AspNetCore" Version="$(IgniteUIWrapperVersion)" />
   </ItemGroup>
 
   <ItemGroup>
