@@ -119,9 +119,9 @@
     <Content Include="node_modules\@infragistics\ignite-ui-full\en\**;node_modules\@infragistics\ignite-ui-full\ja\**;node_modules\@infragistics\igniteui-dockmanager\**;node_modules\igniteui-angularjs\**;node_modules\@microsoft\signalr\dist\browser\**" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
   </ItemGroup>
 
-  <!-- The Infragistics header and footer (ig-chrome snapshot), shared by the whole samples-browser area. -->
+  <!-- The Infragistics header and footer: the ig-chrome snapshot the igniteui.com apps share (apps/shared/ig-chrome). -->
   <ItemGroup Label="ig-chrome">
-    <Content Include="..\..\ig-chrome\**" LinkBase="ig-chrome" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+    <Content Include="..\..\..\shared\ig-chrome\**" LinkBase="ig-chrome" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
   </ItemGroup>
 
 </Project>

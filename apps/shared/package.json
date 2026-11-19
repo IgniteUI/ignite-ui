@@ -1,8 +1,8 @@
 {
-  "name": "@infragistics/ignite-ui-samples-browser-tools",
+  "name": "@infragistics/ignite-ui-apps-shared",
   "version": "1.0.0",
   "private": true,
-  "description": "Maintenance scripts of the samples browser. No dependencies: the marketing site's sync-chrome job runs npm ci here and then scripts/chrome-sync.mjs.",
+  "description": "What the igniteui.com apps share: the ig-chrome snapshot and its sync script. No dependencies: the marketing site's sync-chrome job runs npm ci here and then scripts/chrome-sync.mjs.",
   "type": "module",
   "engines": {
     "node": ">=20"

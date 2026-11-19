@@ -36,8 +36,6 @@ script. `npm run build:ts` compiles them by hand. The output is not in git.
 
 ```
 apps/samples-browser/
-  ig-chrome/                      the Infragistics header and footer (snapshot, see below)
-  scripts/chrome-sync.mjs         updates the snapshot
   IgniteUI.SamplesBrowser/
     IgniteUI.SamplesBrowser/      the web app (Infragistics.IgniteUI.SamplesBrowser.csproj, net10.0)
       Program.cs                  startup: services, static files, routes
@@ -216,45 +214,18 @@ Never put credentials in these files.
 
 ## The header and footer (ig-chrome)
 
-The Infragistics header and footer are the marketing site's export, rendered the way igniteui-documentation
-and api-docs render it. `ig-chrome/production` is synced from www.infragistics.com and `ig-chrome/staging`
-from astro-staging.infragistics.com; the app checks the snapshot at startup (it does not start with a missing
-or invalid one) and serves its CSS, JS and images under `/_ig-chrome/{build}/`. Nothing is loaded from the
-marketing site at runtime except Google Fonts.
+The Infragistics header and footer come from the ig-chrome snapshot that the igniteui.com apps share,
+`apps/shared/ig-chrome`. Its README says how the snapshot is kept current (#75) and how to update it by hand.
 
-Do not edit `ig-chrome/` by hand. The marketing site's deploy is to update it the way it updates the
-documentation repositories (its `sync-chrome` job runs the sync script on the export it just deployed and opens a
-pull request when the build changed; what that job needs for this repository is in #75).
-To update it by hand:
-
-```sh
-cd apps/samples-browser
-npm run chrome:sync          # production and staging; astro-staging is reachable from the internal network only
-```
-
-### The sync script (`scripts/chrome-sync.mjs`)
-
-It needs Node.js 20 or later and nothing else: `apps/samples-browser/package.json` has no dependencies, so
-`npm ci` there succeeds and installs nothing. Run it from `apps/samples-browser`:
-
-```sh
-node scripts/chrome-sync.mjs --source <url or path to a marketing build's dist/assets/chrome/fragment.html> --out ig-chrome/<staging|production>
-```
-
-| Input | |
-|---|---|
-| `--source` | the fragment's URL (`https://www.infragistics.com/assets/chrome/fragment.html`, `https://astro-staging.infragistics.com/…`), or the `fragment.html` of a local marketing build, whose `dist/` must hold the images it links |
-| `--out` | the snapshot folder: `ig-chrome/production` for the export of `main`, `ig-chrome/staging` for `staging` (`ig-chrome/production-ja` for a Japanese export) |
-| `--force` | rewrite even when the build hash is unchanged |
-| `--allow-missing` | a source that answers 404 is not an error (not published yet) |
-
-It validates the fragment against the ig-chrome contract (v1), writes nothing when the build hash equals the
-snapshot's, and replaces the folder in one step otherwise. In GitHub Actions it sets the step outputs `changed`
-(`true`/`false`) and `build`. It never reads credentials and fetches only from the host `--source` names.
-
-There is no Japanese export yet (jp.infragistics.com/assets/chrome/fragment.html answers 404), so Japanese
-pages show the English header and footer. `npm run chrome:sync:ja` writes `ig-chrome/production-ja` once it
-exists, and the app then uses it for Japanese pages.
+- **Finding the snapshot:** the app reads it from `ig-chrome` in its content root (a published app; the publish
+  copies it there), or from `../../../shared/ig-chrome` when it runs from the source tree. `IgChrome:Root`
+  overrides both.
+- **Startup check:** the app checks the snapshot at startup and does not start with a missing or invalid one.
+- **Assets:** it serves the snapshot's CSS, JS and images under `/_ig-chrome/{build}/`. Nothing is loaded from
+  the marketing site at runtime except Google Fonts.
+- **Which snapshot:** `production` in the Production environment and `staging` otherwise (`IgChrome:Snapshot`).
+- **Japanese:** Japanese pages use `production-ja` once it exists, and the English one until then
+  (`IgChrome:JapaneseFallbackToEnglish`).
 
 ## Adding a sample
 

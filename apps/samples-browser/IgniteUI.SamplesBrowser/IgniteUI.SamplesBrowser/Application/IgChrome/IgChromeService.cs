@@ -21,8 +21,8 @@ namespace IgniteUI.SamplesBrowser.Application.IgChrome
 
         /// <summary>
         /// The ig-chrome folder. Relative paths are resolved against the content root. When empty, the first of
-        /// "ig-chrome" (a published app) and "../../ig-chrome" (apps/samples-browser/ig-chrome, when running from
-        /// the source tree) that exists.
+        /// "ig-chrome" (a published app) and "../../../shared/ig-chrome" (apps/shared/ig-chrome, the snapshot the
+        /// igniteui.com apps share, when running from the source tree) that exists.
         /// </summary>
         public string Root { get; set; }
 
@@ -98,8 +98,11 @@ namespace IgniteUI.SamplesBrowser.Application.IgChrome
     /// The Infragistics header and footer, rendered from a snapshot of the marketing site's export, the way
     /// igniteui-documentation and api-docs render them (igniteui-astro-components' igChrome()):
     ///
-    ///   apps/samples-browser/ig-chrome/production   synced from https://www.infragistics.com/assets/chrome/fragment.html
-    ///   apps/samples-browser/ig-chrome/staging      synced from https://astro-staging.infragistics.com/assets/chrome/fragment.html
+    ///   apps/shared/ig-chrome/production   synced from https://www.infragistics.com/assets/chrome/fragment.html
+    ///   apps/shared/ig-chrome/staging      synced from https://astro-staging.infragistics.com/assets/chrome/fragment.html
+    ///
+    /// The snapshot is shared by the igniteui.com apps (the samples browser, the script combiner and the theme
+    /// exporter), so that they show one header and footer (apps/shared/README.md).
     ///
     /// Nothing is fetched from the marketing site at runtime except the Google Fonts stylesheet the fragment
     /// links: the chrome's CSS, JS and images are served by this app under {PathBase}/_ig-chrome/{build}/. A
@@ -167,7 +170,7 @@ namespace IgniteUI.SamplesBrowser.Application.IgChrome
             if (!string.IsNullOrEmpty(configured))
                 return Path.GetFullPath(Path.Combine(contentRoot, configured));
 
-            string[] candidates = { Path.Combine(contentRoot, "ig-chrome"), Path.Combine(contentRoot, "..", "..", "ig-chrome") };
+            string[] candidates = { Path.Combine(contentRoot, "ig-chrome"), Path.Combine(contentRoot, "..", "..", "..", "shared", "ig-chrome") };
             string found = candidates.FirstOrDefault(Directory.Exists);
             if (found == null)
                 throw new InvalidOperationException("[ig-chrome] no ig-chrome folder at " + string.Join(" or ", candidates.Select(Path.GetFullPath)) + ". Set IgChrome:Root.");
