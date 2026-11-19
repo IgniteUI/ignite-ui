@@ -3,10 +3,9 @@
 The samples site (www.igniteui.com and jp.igniteui.com): the HTML samples of every control, the server-side
 samples of the ASP.NET Core wrappers, and the code viewer.
 
-> **Status:** being ported from ASP.NET MVC 5 / .NET Framework 4.6.1 to ASP.NET Core / .NET 10 (#22,
-> pull request #54). The HTML samples, the catalog, the code viewer, English and Japanese, and the first
-> server-side samples run. What is not ported yet is listed in the project file (the "Not ported yet" item
-> groups) and below.
+> **Status:** ported from ASP.NET MVC 5 / .NET Framework 4.6.1 to ASP.NET Core / .NET 10 (#22, pull request
+> #54): every sample of the catalog, the code viewer, search and the data service, in English and Japanese.
+> What was dropped on purpose is listed under "Dropped"; deployment is under "Publishing".
 
 ## Running it
 
@@ -318,7 +317,8 @@ tests had been commented out except four, which are kept; the rest were removed 
 
 Nothing that was kept: all 516 catalog entries answer 200 in English and Japanese. The pivot samples that use the
 XMLA data source get no data because `sampledata.infragistics.com/olap/msmdpump.dll` does not answer (the same on
-www.igniteui.com). The project file still excludes a few files that no page uses (MVC 5 helpers and unused views).
+www.igniteui.com). Files that no page used (MVC 5 helpers that only System.Web could run, and views no action
+rendered, two of which answered 500 on www.igniteui.com) were removed rather than ported.
 
 ## Dropped
 
