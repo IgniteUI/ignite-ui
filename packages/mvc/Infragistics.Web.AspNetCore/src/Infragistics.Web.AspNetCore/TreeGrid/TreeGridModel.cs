@@ -98,6 +98,16 @@ namespace Infragistics.Web.Mvc
             this.MatadataInformation = new Dictionary<object, Dictionary<string, object>>();
             this.ListExpansionStatesKey = TreeGridModel.LIST_EXPANSION_STATES_KEY;
         }
+        /// <summary>
+        /// Initializes a new instance of the igTreeGrid Model class for a request: the model applies the request's
+        /// paging, sorting and filtering parameters when it answers with data.
+        /// </summary>
+        /// <param name="context">The request.</param>
+        public TreeGridModel(HttpContext context) : base(context)
+        {
+            this.MatadataInformation = new Dictionary<object, Dictionary<string, object>>();
+            this.ListExpansionStatesKey = TreeGridModel.LIST_EXPANSION_STATES_KEY;
+        }
         #endregion
 
         #region Public properties

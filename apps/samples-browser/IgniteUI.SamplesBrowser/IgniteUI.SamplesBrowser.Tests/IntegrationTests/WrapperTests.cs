@@ -1,0 +1,81 @@
+#if !IGNITEUI_WRAPPER_PACKAGE
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Newtonsoft.Json.Linq;
+
+namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
+{
+    /// <summary>
+    /// The samples' server side through the ASP.NET Core wrappers of this repository (packages/mvc), in English and
+    /// Japanese: the defects of #57 that showed in the samples. Left out of the build against the published package
+    /// (-p:IgniteUIWrapperSource=package), which still has them. The wrapper's own tests are in
+    /// packages/mvc/Infragistics.Web.AspNetCore/test.
+    /// </summary>
+    [TestClass]
+    public class WrapperTests
+    {
+        private static SamplesBrowserFactory _english, _japanese;
+
+        [ClassInitialize]
+        public static void Start(TestContext context)
+        {
+            _english = new SamplesBrowserFactory("en");
+            _japanese = new SamplesBrowserFactory("ja");
+        }
+
+        [ClassCleanup]
+        public static void Stop()
+        {
+            _english.Dispose();
+            _japanese.Dispose();
+        }
+
+        private static HttpClient Client(SamplesBrowserFactory factory)
+        {
+            return factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        }
+
+        /// <summary>A client whose requests carry X-Requested-With, as the grids' requests for data do.</summary>
+        private static HttpClient AjaxClient(SamplesBrowserFactory factory)
+        {
+            HttpClient client = Client(factory);
+            client.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
+            return client;
+        }
+
+        // The requests of the tree grid samples (#58), as igTreeGrid sends them.
+        private const string TreeGridOptions = "pk=ID&dataLevelKey=__ig_options.dataLevel&expandedKey=__ig_options.expanded&childDataKey=Employees&initialExpandDepth=-1";
+        private const string TreeGridFeatures = "sorting.fromLevel=0&sorting.toLevel=-1&filtering.fromLevel=0&filtering.toLevel=-1&__matchFiltering=__matchFiltering"
+            + "&filtering.displayMode=showWithAncestors&page=0&pageSize=3&paging.mode=rootLevelOnly&paging.contextRowMode=none&" + TreeGridOptions;
+
+        [TestMethod]
+        [DataRow("/aspnet/TreeGrid/GetTreeData?" + TreeGridFeatures, 3, DisplayName = "remote-features")]
+        [DataRow("/aspnet/TreeGrid/GetTreeData?" + TreeGridFeatures + "&sort(FirstName%3Astring)=desc&filter(FirstName%3Astring)=startsWith(Ka)", 3, DisplayName = "remote-features, sorted and filtered")]
+        [DataRow("/aspnet/TreeGrid/GetTreeData?" + TreeGridFeatures + "&loadOnDemand=true", 3, DisplayName = "load-on-demand")]
+        [DataRow("/aspnet/TreeGrid/GetTreeGridData?" + TreeGridOptions, 0, DisplayName = "updating")]
+        [DataRow("/aspnet/TreeGrid/editing-knockout?page=0&pageSize=100&paging.mode=allLevels&paging.contextRowMode=breadcrumb&pk=EmployeeID"
+            + "&dataLevelKey=__ig_options.dataLevel&expandedKey=__ig_options.expanded&childDataKey=Subs&initialExpandDepth=0", 100, DisplayName = "editing-knockout")]
+        public async Task TreeGridSamplesGetTheirData(string url, int pageSize)
+        {
+            foreach (SamplesBrowserFactory factory in new[] { _english, _japanese })
+            {
+                using HttpClient client = AjaxClient(factory);
+                HttpResponseMessage response = await client.GetAsync(url);
+                Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, url);
+                JObject json = JObject.Parse(await response.Content.ReadAsStringAsync());
+                JArray records = (JArray)json["Records"];
+                Assert.IsTrue(records.Count > 0, url);
+                if (pageSize > 0)
+                {
+                    Assert.IsTrue(records.Count <= pageSize, url);
+                    Assert.IsTrue((int)json["TotalRecordsCount"] >= records.Count, url);
+                }
+            }
+        }
+    }
+}
+#endif

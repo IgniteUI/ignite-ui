@@ -13,6 +13,14 @@
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
 
+  <!--
+    -p:IgniteUIWrapperSource=package (see the web project) builds the app against the published wrapper package, which
+    still has the defects the wrapper source fixes: the tests of those fixes (WrapperTests) are left out of that build.
+  -->
+  <PropertyGroup Condition="'$(IgniteUIWrapperSource)' == 'package'">
+    <DefineConstants>$(DefineConstants);IGNITEUI_WRAPPER_PACKAGE</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
     <PackageReference Include="MSTest.TestAdapter" Version="4.5.2" />

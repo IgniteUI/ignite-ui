@@ -330,6 +330,9 @@ service) and tests of the running app in memory (`WebApplicationFactory`, Englis
 (JSON, JSONP, errors, per-visitor REST changes), search, sample pages, 404s and redirects, and the samples'
 `$$(key)` strings (code viewer, `js/`, controller answers, the Excel export). Pages of ASP.NET samples are not
 covered there: the app requests them from itself over HTTP, which needs a real server.
+`WrapperTests` checks the samples' server side through the wrapper source, the fixes of #57 (see "Known issues in the
+ASP.NET Core wrappers"); it is left out of a build against the published package. The wrapper's own tests are in
+`packages/mvc/Infragistics.Web.AspNetCore/test`.
 `Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests` tests the Shared library. The MVC 5 test projects'
 tests had been commented out except four, which are kept; the rest were removed with their System.Web mocks.
 
@@ -360,12 +363,18 @@ Decided for #54, with the code, settings and pages that only served them:
 
 ### Known issues in the ASP.NET Core wrappers
 
-Found while porting (Infragistics.Web.AspNetCore 9.25.1.4), to be fixed in `packages/mvc`:
+Found while porting (Infragistics.Web.AspNetCore 9.25.1.4) and logged under #57, each with a reproduction in this
+app. The app builds the wrapper source of `packages/mvc` by default, where they are being fixed. The published
+package still has all of them: a build with `-p:IgniteUIWrapperSource=package` shows the fixed ones again and leaves
+out the tests of the fixes (`WrapperTests`, see "Tests").
 
-Logged under #57, each with a reproduction in this app. The ones that show here:
+Fixed in the wrapper source:
 
-- #58: `[TreeGridDataSourceAction]` throws on every request, so the tree grid samples with remote data (remote
-  features, load on demand, updating, KnockoutJS) get no data.
+- #58: `[TreeGridDataSourceAction]` threw on every request, so the tree grid samples with remote data (remote
+  features, load on demand, updating, KnockoutJS) got no data.
+
+Still open, the ones that show here:
+
 - #59: `category-chart/aspnet-mvc-helper` shows the text `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder`
   instead of the chart.
 - #60: `tree/aspnet-mvc-load-on-demand` expands to blank nodes.

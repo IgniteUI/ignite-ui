@@ -43,6 +43,9 @@ adds an entry under "Unreleased" in the same pull request.
 - igDataSource, igHtmlEditor and the loader: no longer throw `$.trim is not a function` with jQuery 4,
   which removed `jQuery.trim`. With igDataSource this broke remote data and filtering in every control
   bound through it. ([#2302](https://github.com/IgniteUI/ignite-ui/issues/2302)) (#73)
+- ASP.NET Core: a tree grid bound to a controller action with `[TreeGridDataSourceAction]` gets its
+  data. The action failed with an `InvalidCastException` on every request, and remote filtering and
+  paging of all levels failed with an `ArgumentNullException` as well. (#58)
 
 ### Security
 
