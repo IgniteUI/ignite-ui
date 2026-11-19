@@ -14,6 +14,9 @@ using IgniteUI.SamplesBrowser.Models.Repositories;
 
 #endregion
 
+// Localize: the column headers in the site's language.
+using static IgniteUI.SamplesBrowser.Application.SampleText;
+
 namespace IgniteUI.SamplesBrowser.Controllers
 {
     public class InfragisticsExcelController : Controller
@@ -162,10 +165,10 @@ namespace IgniteUI.SamplesBrowser.Controllers
                     cell.CellFormat.Font.ColorInfo = new WorkbookColorInfo(Color.White);
                 }
 
-                currentWorksheet.Rows[0].Cells[0].Value = "$$(Order_ID)";
-                currentWorksheet.Rows[0].Cells[1].Value = "$$(Contact_Name)";
-                currentWorksheet.Rows[0].Cells[2].Value = "$$(Ship_Address)";
-                currentWorksheet.Rows[0].Cells[3].Value = "$$(Order_Date)";
+                currentWorksheet.Rows[0].Cells[0].Value = Localize("$$(Order_ID)");
+                currentWorksheet.Rows[0].Cells[1].Value = Localize("$$(Contact_Name)");
+                currentWorksheet.Rows[0].Cells[2].Value = Localize("$$(Ship_Address)");
+                currentWorksheet.Rows[0].Cells[3].Value = Localize("$$(Order_Date)");
                 
                 currentWorksheet.Columns[0].Width = 3000;
                 currentWorksheet.Columns[0].CellFormat.Alignment = HorizontalCellAlignment.Left;

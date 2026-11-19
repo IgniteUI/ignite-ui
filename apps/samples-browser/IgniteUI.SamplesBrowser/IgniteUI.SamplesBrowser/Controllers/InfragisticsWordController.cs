@@ -14,6 +14,9 @@ using IgniteUI.SamplesBrowser.Models.Repositories;
 
 #endregion
 
+// Localize: the document's text in the site's language.
+using static IgniteUI.SamplesBrowser.Application.SampleText;
+
 namespace IgniteUI.SamplesBrowser.Controllers
 {
     public class InfragisticsWordController : Controller
@@ -155,7 +158,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
             {
                 wordWriter.StartDocument();
                 wordWriter.StartParagraph();
-                wordWriter.AddTextRun("$$(Congratulation_Word)");
+                wordWriter.AddTextRun(Localize("$$(Congratulation_Word)"));
                 wordWriter.EndParagraph();
 
                 // Create the table properties
@@ -180,10 +183,10 @@ namespace IgniteUI.SamplesBrowser.Controllers
                 wordWriter.StartTableRow(headerRowProps);
 
                 // Create header row
-                AddTableCell(wordWriter, headerCellProps, "$$(Order_ID)");
-                AddTableCell(wordWriter, headerCellProps, "$$(Contact_Name)");
-                AddTableCell(wordWriter, headerCellProps, "$$(Ship_Address)");
-                AddTableCell(wordWriter, headerCellProps, "$$(Order_Date)");
+                AddTableCell(wordWriter, headerCellProps, Localize("$$(Order_ID)"));
+                AddTableCell(wordWriter, headerCellProps, Localize("$$(Contact_Name)"));
+                AddTableCell(wordWriter, headerCellProps, Localize("$$(Ship_Address)"));
+                AddTableCell(wordWriter, headerCellProps, Localize("$$(Order_Date)"));
                 
                 // End the header row
                 wordWriter.EndTableRow();

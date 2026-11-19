@@ -47,7 +47,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string HelpDocUrlFormat { get { return GetAppSetting("HelpDocUrlFormat"); } }        
 
         public bool UseVirtualProductSource { get { return GetBoolAppSetting("UseVirtualProductSource"); } }
-        public bool ReplaceLocalizedStringsAtRuntime { get { return GetBoolAppSetting("ReplaceLocalizedStringsAtRuntime"); } }
 
         public string ModernizrCdnUrl { get { return GetAppSetting("ModernizrCDNUrl"); } }
         public string jQueryCdnUrl { get { return GetAppSetting("jQueryCDNUrl"); } }

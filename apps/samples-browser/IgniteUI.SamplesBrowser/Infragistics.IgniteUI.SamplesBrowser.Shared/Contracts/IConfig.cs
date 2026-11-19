@@ -6,7 +6,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
     public interface IConfig
     {
         string ModelsNamespace { get; }
-        bool ReplaceLocalizedStringsAtRuntime { get; }
         string DataFileRoutePath { get; }
         IEnumerable<string> ScriptsReferencedOnMasterPage { get; }
         IEnumerable<string> StyleSheetsReferencedOnMasterPage { get; }

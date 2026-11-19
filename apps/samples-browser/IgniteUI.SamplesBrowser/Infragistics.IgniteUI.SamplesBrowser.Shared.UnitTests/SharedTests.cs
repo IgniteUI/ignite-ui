@@ -42,5 +42,27 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests
             Assert.AreEqual("hierarchicalGridLoadOnDemand", code.RunningSampleID);
             Assert.AreEqual("hierarchicalGridLoadOnDemandFullHtml", code.FullHtmlCodeID);
         }
+
+        /// <summary>$$(key) strings: known keys replaced (any character but ')'), unknown ones and other text kept.</summary>
+        [TestMethod]
+        public void SampleStringsReplaceKnownKeys()
+        {
+            var strings = new System.Collections.Generic.Dictionary<string, string>
+            {
+                ["Order_ID"] = "Order ID",
+                ["Cost/Unit"] = "Cost per unit",
+                ["Q {0}"] = "Q{0}",
+            };
+
+            Assert.AreEqual("<th>Order ID</th><th>Cost per unit</th> Q{0}",
+                SampleStrings.Replace("<th>$$(Order_ID)</th><th>$$(Cost/Unit)</th> $$(Q {0})", strings));
+            Assert.AreEqual("$$(missing) Order ID $$(", SampleStrings.Replace("$$(missing) $$(Order_ID) $$(", strings));
+            // A value is not searched for keys again.
+            Assert.AreEqual("$$(Order_ID)", SampleStrings.Replace("$$(self)", new System.Collections.Generic.Dictionary<string, string> { ["self"] = "$$(Order_ID)", ["Order_ID"] = "x" }));
+
+            string unchanged = "no strings here";
+            Assert.AreSame(unchanged, SampleStrings.Replace(unchanged, strings));
+            Assert.IsNull(SampleStrings.Replace(null, strings));
+        }
     }
 }

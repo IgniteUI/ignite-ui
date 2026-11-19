@@ -180,6 +180,9 @@ app.UseWhen(context => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == 
     ja => ServeFolder(ja, "/igniteui", Path.Combine(clientFiles, "ja")));
 ServeFolder(app, "/igniteui", Path.Combine(clientFiles, "en"));
 
+// The $$(key) strings of the shared scripts (js.xml), which the MVC 5 build wrote into the files (SampleText).
+app.UseWhen(context => context.Request.Path.StartsWithSegments("/js"), js => js.UseSampleText(SampleText.ForSharedScripts));
+
 // The site's own static files. Only these folders are public (App_Data, Views, Controllers, … are not).
 foreach (string folder in new[] { "css", "js", "images", "HtmlSamples", "data-files", "data-files-ja", "AngularSamples", "ReactSamples", "TypeScriptSamples", "Scripts" })
 {
@@ -191,6 +194,8 @@ app.UseSession();
 // igUpload's server side (the IGUploadModule HTTP module and IGUploadStatusHandler.ashx of the MVC 5 site).
 app.UseWhen(context => context.Request.Path.Value.Contains("ig_fua34sf345sdf13sdf3454erdsf2345asd3425df5235d54df345"), upload =>
 {
+    // The file-upload samples' messages (FileUploadController's $$(file_exists)).
+    upload.UseSampleText(context => SampleText.ForControl(context, "file-upload"));
     // Workarounds for two defects of the UploadModuleMiddleware of Infragistics.Web.AspNetCore (#61, #62; remove
     // this block when both are fixed):
     //  - it writes its XML answer as UTF-16 bytes (UploadModule.GetBytes), which igUpload cannot read, so server-side
@@ -222,11 +227,17 @@ app.UseWhen(context => context.Request.Path.Value.Contains("ig_fua34sf345sdf13sd
 });
 app.Map("/IGUploadStatusHandler.ashx", status =>
 {
+    status.UseSampleText(context => SampleText.ForControl(context, "file-upload"));
     status.UseUploadHandlerMiddleware();
     // The handler answers any request with key/command parameters and then calls the next middleware (#63):
     // map it to its path and end the branch there.
     status.Run(context => Task.CompletedTask);
 });
+
+// The $$(key) strings in the text answers of the samples' controllers (JSON, HTML), with their control's strings and
+// models.xml, as the MVC 5 build wrote them into the controllers, views and models. Includes the sample pages' own
+// requests for the rendered ASP.NET samples.
+app.UseWhen(context => context.Request.Path.StartsWithSegments("/aspnet"), aspnet => aspnet.UseSampleText(SampleText.ForRequestControl));
 
 app.UseRouting();
 

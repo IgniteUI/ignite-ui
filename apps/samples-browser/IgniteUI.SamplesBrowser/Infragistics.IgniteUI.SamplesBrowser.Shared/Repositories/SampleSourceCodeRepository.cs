@@ -23,6 +23,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         private List<string> _sampleBrowserLinks;
         private HtmlDocument _htmlDocument;
         private string _rawSource;
+        private Dictionary<string, string> _localizedStrings;
+        private string _localizedStringsKey;
 
         #endregion
 
@@ -221,9 +223,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             if (Sample.IsAspNetMvc)
                 runtimeBodySource = RemoveAspNetFormUrls(runtimeBodySource);
 
-            if (Config.ReplaceLocalizedStringsAtRuntime)
-                runtimeBodySource = ReplaceLocalizedStrings(runtimeBodySource);
-
             if ((this.Sample.ControlPathResolved == "map" || this.Sample.ControlPathResolved == "popover") && !string.IsNullOrEmpty(this.Config.BingMapsKey))
                 runtimeBodySource = ReplaceMapHelperUrl(runtimeBodySource);
 
@@ -252,9 +251,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 
             headSource = ReplaceFileResourcePaths(headSource);
             headSource = ReplaceFileResourcePaths(headSource);
-
-            if (Config.ReplaceLocalizedStringsAtRuntime)
-                headSource = ReplaceLocalizedStrings(headSource);
 
             return headSource;
         }
@@ -649,29 +645,26 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 
         #region Protected Methods
 
-        protected virtual string ReplaceLocalizedStrings(string runtimeSource)
+        /// <summary>
+        /// Replaces the $$(key) strings with those of models.xml and of the control whose files the sample shows
+        /// (another control's for a sample that redirects to one, such as templating-engine/grid-column-template), as
+        /// the MVC 5 build wrote them into the source files. The running sample and every tab of the code viewer get them.
+        /// </summary>
+        protected virtual string ReplaceLocalizedStrings(string source)
         {
-            Dictionary<string, string> localizedStrings = new Dictionary<string, string>();
-            var medataLocalizedStrings = Sample.Control.LocalizedSampleStrings;
-
-            if (medataLocalizedStrings != null)
+            string culture = Sample.Control.Culture;
+            string controlPath = Sample.ControlPathResolved;
+            string key = culture + "/" + controlPath;
+            if (_localizedStrings == null || _localizedStringsKey != key)
             {
-                foreach (var item in medataLocalizedStrings)
-                {
-                    localizedStrings.Add(item.Key, item.Value);
-                }
-
-                string findKey;
-
-                foreach (var item in localizedStrings)
-                {
-                    findKey = string.Format("$$({0})", item.Key);
-
-                    runtimeSource = runtimeSource.Replace(findKey, item.Value);
-                }
+                Control control = controlPath == Sample.Control.PathID
+                    ? Sample.Control
+                    : new ControlRepository(culture, FileSystem).GetControl(controlPath) ?? Sample.Control;
+                _localizedStrings = SampleStrings.ForControl(control, culture, FileSystem);
+                _localizedStringsKey = key;
             }
 
-            return runtimeSource;
+            return SampleStrings.Replace(source, _localizedStrings);
         }
 
         #endregion // Protected Methods
@@ -725,6 +718,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
                 return code;
             }
 
+            // Everything below (the running sample and the HTML, JavaScript and CSS tabs) comes from the raw source.
+            _rawSource = ReplaceLocalizedStrings(_rawSource);
             _htmlDocument = GetHtmlDocument(_rawSource);
 
             code.ThemeDirectory = ExtractThemeDir();
@@ -738,7 +733,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             }
 
             code.FullHtml = ProcessHtmlCodeSource();
-            code.Data = ProcessDataCodeSource();
+            code.Data = ReplaceLocalizedStrings(ProcessDataCodeSource());
 
             code.TypeScript = GetTypeScript(FileSystem.TypeScriptSourcePath(Sample.SamplePathResolved, Sample.ControlPathResolved), this.Sample, options);
             code.Angular = GetTypeScript(FileSystem.AngularSourcePath(Sample.SamplePathResolved, Sample.ControlPathResolved), this.Sample, options);
@@ -754,9 +749,10 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 
             if (sample.IsAspNetMvc)
             {
-                code.Controller = ProcessControllerCodeSource();
-                code.View = ProcessViewCodeSource();
-                code.Model = ProcessModelCodeSource(code.View);
+                code.Controller = ReplaceLocalizedStrings(ProcessControllerCodeSource());
+                string view = ProcessViewCodeSource();
+                code.View = ReplaceLocalizedStrings(view);
+                code.Model = ReplaceLocalizedStrings(ProcessModelCodeSource(view));
             }
 
             return code;

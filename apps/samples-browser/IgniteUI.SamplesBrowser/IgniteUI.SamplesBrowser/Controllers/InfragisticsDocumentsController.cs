@@ -19,6 +19,9 @@ using IgniteUI.SamplesBrowser.Models.Northwind;
 
 #endregion
 
+// Localize: the report's text in the site's language.
+using static IgniteUI.SamplesBrowser.Application.SampleText;
+
 namespace IgniteUI.SamplesBrowser.Controllers
 {
     public class InfragisticsDocumentsController : Controller
@@ -117,9 +120,9 @@ namespace IgniteUI.SamplesBrowser.Controllers
         private class ExportHelper
         {
             #region Private
-            private string Author = "$$(IG_Inc)";
-            private string Creator = "$$(IG_Report_Writer)";
-            private string Copyright = string.Format("$$(IG_Copyright)", DateTime.Now.Year.ToString());
+            private string Author = Localize("$$(IG_Inc)");
+            private string Creator = Localize("$$(IG_Report_Writer)");
+            private string Copyright = string.Format(Localize("$$(IG_Copyright)"), DateTime.Now.Year.ToString());
 
             private Report report;
 
@@ -160,7 +163,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
             public Report Report()
             {                
                 SetupStyles();
-                SetupReportInfo("$$(Document_Exporter)");
+                SetupReportInfo(Localize("$$(Document_Exporter)"));
 
                 IBand reportHeader = section.AddBand();
                 IText reportHeaderText = reportHeader.AddText();
@@ -169,11 +172,11 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
                 if (this.exportAllPages)
                 {
-                    reportHeaderText.AddContent("$$(Congratulation_Exported_Pages)");
+                    reportHeaderText.AddContent(Localize("$$(Congratulation_Exported_Pages)"));
                 }
                 else
                 {
-                    reportHeaderText.AddContent(string.Format("$$(Congratulation_Exported_Page)", this.currentPageNumber));
+                    reportHeaderText.AddContent(string.Format(Localize("$$(Congratulation_Exported_Page)"), this.currentPageNumber));
                 }
 
                 ITable table = section.AddTable();
@@ -189,10 +192,10 @@ namespace IgniteUI.SamplesBrowser.Controllers
                 header.Height = new FixedHeight(24);
                 header.Repeat = true;
 
-                this.AddHeaderCell(header, "$$(Order_ID)");
-                this.AddHeaderCell(header, "$$(Contact_Name)");
-                this.AddHeaderCell(header, "$$(Ship_Address)");
-                this.AddHeaderCell(header, "$$(Order_Date)");
+                this.AddHeaderCell(header, Localize("$$(Order_ID)"));
+                this.AddHeaderCell(header, Localize("$$(Contact_Name)"));
+                this.AddHeaderCell(header, Localize("$$(Ship_Address)"));
+                this.AddHeaderCell(header, Localize("$$(Order_Date)"));
 
                 //Here we add all the rows of the table
                 this.AddTableRows(table);

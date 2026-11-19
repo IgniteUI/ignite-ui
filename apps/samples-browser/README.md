@@ -296,8 +296,18 @@ Strings shared by a control's samples are in its `component.xml`, per language:
 </SampleStrings>
 ```
 
-and the samples use them as `$$(lbl_Name)`; the app replaces them when it renders the sample. The keys must
-be unique.
+and the samples use them as `$$(lbl_Name)`. The keys must be unique. Strings of the models (`Models/`) are in
+`App_Data/metadata/models.xml` and those of the shared scripts (`js/`) in `js.xml`.
+
+The MVC 5 build wrote these strings into the source files of each language (BuildHelper). Now the app replaces them
+when it serves them (`Shared/Util/SampleStrings.cs`, `Application/SampleText.cs`):
+
+- the sample page: the running sample and every tab of the code viewer, with the strings of the control whose files
+  the sample shows and those of `models.xml`, which win where both have a key;
+- the text answers of the samples' controllers under `/aspnet` (JSON, views) and of igUpload, the same way;
+- the files of `js/`, with `js.xml`;
+- text a controller writes into a file (the Excel, Word and PDF exports) does not pass through the app afterwards,
+  so those controllers call `Localize("$$(key)")` (`using static IgniteUI.SamplesBrowser.Application.SampleText`).
 
 ## Publishing
 
@@ -346,8 +356,9 @@ dotnet test Infragistics.IgniteUI.SamplesBrowser.slnx
 
 `IgniteUI.SamplesBrowser.Tests` has unit tests of the app's own code (the OData query options of the data
 service) and tests of the running app in memory (`WebApplicationFactory`, English and Japanese): the data service
-(JSON, JSONP, errors, per-visitor REST changes), search, sample pages, 404s and redirects. Pages of ASP.NET
-samples are not covered there: the app requests them from itself over HTTP, which needs a real server.
+(JSON, JSONP, errors, per-visitor REST changes), search, sample pages, 404s and redirects, and the samples'
+`$$(key)` strings (code viewer, `js/`, controller answers, the Excel export). Pages of ASP.NET samples are not
+covered there: the app requests them from itself over HTTP, which needs a real server.
 `Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests` tests the Shared library. The MVC 5 test projects'
 tests had been commented out except four, which are kept; the rest were removed with their System.Web mocks.
 
@@ -365,7 +376,8 @@ Decided for #54, with the code, settings and pages that only served them:
 - **The local-install zip** (LocalInstallController and the `IsLocalInstall` mode of the source processing) and
   its launcher, `Infragistics4.Guidance.Web.Start`.
 - **BuildHelper and the jsFiddle export:** the console tool that localized, copied and zipped the samples for
-  the jsFiddle GitHub repository, and the code viewer's "Show in jsFiddle" button.
+  the jsFiddle GitHub repository, and the code viewer's "Show in jsFiddle" button. Its localization step, which
+  the site's build ran too, is done by the app (see "Localized strings").
 - **The ADOMD pivot grid sample** (`pivot-grid/remote-adomd-provider`, which needed AdomdClient.dll); its URL
   redirects to `pivot-grid/remote-xmla-provider`.
 - **`IgniteUI.Help`**, the old help site project.

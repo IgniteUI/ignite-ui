@@ -16,6 +16,9 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         string IndexMetadataFile { get; }
         string AppSamplesMetadataFile { get; }
 		string MovedLinksMetadataFile { get; }
+        string JsMetadataFile { get; }
+        string ModelsMetadataFile { get; }
+        string MetadataDirectory { get; }
         string ComponentMetadataPath(string componentPath);
         string SampleMetadataPath(string samplePath, string p);
         IConfig Config { get; }
