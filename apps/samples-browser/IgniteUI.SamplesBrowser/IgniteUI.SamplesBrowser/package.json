@@ -2,16 +2,22 @@
   "name": "@infragistics/ignite-ui-samples-browser",
   "version": "25.1.0",
   "private": true,
-  "description": "Client-side dependencies of the samples browser. The app serves them from node_modules (see Program.cs); nothing is copied.",
+  "description": "Client-side dependencies of the samples browser. The app serves them from node_modules (see Program.cs); nothing is copied. TypeScript compiles the TypeScript samples (tsconfig.json; the dotnet build runs it).",
   "repository": {
     "type": "git",
     "url": "https://github.com/IgniteUI/igniteui-jquery.git",
     "directory": "apps/samples-browser"
+  },
+  "scripts": {
+    "build:ts": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@infragistics/ignite-ui-full": "25.1.3",
     "@infragistics/igniteui-dockmanager": "1.0.3",
     "@types/ignite-ui": "20.1.6",
     "igniteui-angularjs": "1.2.1"
+  },
+  "devDependencies": {
+    "typescript": "3.7.7"
   }
 }

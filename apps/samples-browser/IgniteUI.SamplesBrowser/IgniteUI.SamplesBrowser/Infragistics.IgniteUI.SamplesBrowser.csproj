@@ -88,8 +88,29 @@
     <Content Include="$(SampleContent)" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
     <!-- The code viewer shows the controllers and models of the ASP.NET samples. -->
     <None Include="Controllers\**\*.cs;Models\**\*.cs" CopyToPublishDirectory="PreserveNewest" />
-    <Content Update="package.json" CopyToPublishDirectory="Never" />
+    <Content Update="package.json;tsconfig.json" CopyToPublishDirectory="Never" />
   </ItemGroup>
+
+  <!--
+    The TypeScript samples: TypeScriptSamples/<control>/<sample>.ts compile to js/<control>/<sample>.js (tsconfig.json),
+    with the TypeScript of node_modules (npm ci). The output is not in git (.gitignore). The MVC 5 project compiled
+    them with Visual Studio's TypeScript targets, version 3.7, which package.json pins.
+  -->
+  <ItemGroup>
+    <TypeScriptSample Include="TypeScriptSamples\**\*.ts" />
+  </ItemGroup>
+  <Target Name="CompileTypeScriptSamples" BeforeTargets="AssignTargetPaths" Condition="Exists('node_modules\typescript\bin\tsc')"
+          Inputs="@(TypeScriptSample);tsconfig.json;js\typings\igniteui.d.ts;js\typings\jquery.d.ts;js\typings\jqueryui.d.ts"
+          Outputs="@(TypeScriptSample->'js\%(RecursiveDir)%(Filename).js')">
+    <Exec Command="node node_modules/typescript/bin/tsc -p tsconfig.json" WorkingDirectory="$(MSBuildProjectDirectory)" />
+    <ItemGroup>
+      <!-- Files written now were not there when js\** was evaluated: publish them too. -->
+      <Content Include="@(TypeScriptSample->'js\%(RecursiveDir)%(Filename).js')" Exclude="@(Content)" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+    </ItemGroup>
+  </Target>
+  <Target Name="WarnTypeScriptSamplesNotCompiled" BeforeTargets="AssignTargetPaths" Condition="!Exists('node_modules\typescript\bin\tsc')">
+    <Warning Text="The TypeScript samples are not compiled: run npm ci in $(MSBuildProjectDirectory)." />
+  </Target>
 
   <!-- The Infragistics header and footer (ig-chrome snapshot), shared by the whole samples-browser area. -->
   <ItemGroup Label="ig-chrome">

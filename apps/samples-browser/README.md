@@ -16,9 +16,13 @@ it holds no credentials). No database is needed.
 
 ```sh
 cd apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser
-npm ci                                  # the product's client files and the other client packages
+npm ci                                  # the product's client files, the other client packages, TypeScript
 dotnet run --launch-profile http        # http://localhost:5080
 ```
+
+The build also compiles the TypeScript samples (`TypeScriptSamples/**/*.ts` to `js/<control>/*.js`, see
+`tsconfig.json`) with the TypeScript of `node_modules`; without `npm ci` it warns and those samples load no
+script. `npm run build:ts` compiles them by hand. The output is not in git.
 
 - `/` redirects to the first sample (`StartPageUrl` is empty outside Production).
 - **Japanese:** `dotnet run --launch-profile http-ja` (http://localhost:5081). English and Japanese are two
@@ -292,7 +296,6 @@ The project file lists every controller and view that is not built yet. In short
   The catalog has 516 entries; the 13 server-side samples that are not ported answer 500 (as an
   `/aspnet/…` page that does not exist). The HTML sample that loads data from SignalR (grid real-time data)
   renders but gets no data.
-- **Site features:** compiling the TypeScript samples.
 - **Test projects:** the two test projects are still .NET Framework projects and do not build against the
   converted Shared library.
 
