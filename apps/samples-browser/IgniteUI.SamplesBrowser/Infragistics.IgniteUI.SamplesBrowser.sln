@@ -21,7 +21,6 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "lib", "lib", "{30D8D8CF-F30A-477E-9809-414F2AD20641}"
 	ProjectSection(SolutionItems) = preProject
 		lib\LinqToTwitter.dll = lib\LinqToTwitter.dll
-		lib\Microsoft.AnalysisServices.AdomdClient.dll = lib\Microsoft.AnalysisServices.AdomdClient.dll
 		lib\Owin.dll = lib\Owin.dll
 	EndProjectSection
 EndProject
