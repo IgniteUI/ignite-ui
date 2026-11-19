@@ -2,8 +2,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Infragistics.Web.Mvc;
 using IgniteUI.SamplesBrowser.Models.Repositories;
 using IgniteUI.SamplesBrowser.Models.Northwind;
@@ -117,7 +118,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
         {
             var directors = OrgChartEmployeesRepository.GetDirectors();
 
-            return Json(directors, JsonRequestBehavior.AllowGet);
+            return Json(directors);
         }
 
         #region Data
@@ -143,10 +144,11 @@ namespace IgniteUI.SamplesBrowser.Controllers
 		}
         #endregion //Data
 
-		public ActionResult EmployeeSaveData()
+		public async Task<ActionResult> EmployeeSaveData()
 		{
+			IFormCollection form = await Request.ReadFormAsync();
 			TreeGridModel treeGridModel = new TreeGridModel();
-			List<Transaction<EmployeeData>> transactions = treeGridModel.LoadTransactions<EmployeeData>(HttpContext.Request.Form["ig_transactions"]);
+			List<Transaction<EmployeeData>> transactions = treeGridModel.LoadTransactions<EmployeeData>(form["ig_transactions"]);
 			var employees = RepositoryFactory.GetTreeGridRepository();
 			foreach (Transaction<EmployeeData> t in transactions)
 			{
@@ -196,11 +198,9 @@ namespace IgniteUI.SamplesBrowser.Controllers
 				}
 			}
 			employees.Save();
-			JsonResult result = new JsonResult();
 			Dictionary<string, bool> response = new Dictionary<string, bool>();
 			response.Add("Success", true);
-			result.Data = response;
-			return result;
+			return Json(response);
 		}
 		private EmployeeData FindElementEmployees(IEnumerable<EmployeeData> data, int id)
 		{

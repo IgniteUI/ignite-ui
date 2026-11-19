@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using System.Threading.Tasks;
@@ -98,8 +99,8 @@ var app = builder.Build();
 
 SamplesBrowserContext.HttpContextAccessor = app.Services.GetRequiredService<IHttpContextAccessor>();
 NorthwindContext.DataDirectory = Path.Combine(environment.ContentRootPath, "App_Data", "northwind");
-// igUpload's server events (App_Start/UploadConfig.cs): enabled with the file upload samples, which are not ported yet.
-// UploadConfig.RegisterHandlers();
+// igUpload's server events (App_Start/UploadConfig.cs).
+UploadConfig.RegisterHandlers();
 
 // --- Pipeline --------------------------------------------------------------------------------------------
 
@@ -166,13 +167,31 @@ app.UseSession();
 // igUpload's server side (the IGUploadModule HTTP module and IGUploadStatusHandler.ashx of the MVC 5 site).
 app.UseWhen(context => context.Request.Path.Value.Contains("ig_fua34sf345sdf13sdf3454erdsf2345asd3425df5235d54df345"), upload =>
 {
-    // The module flushes the response synchronously, which Kestrel only allows when asked to.
-    upload.Use((context, next) =>
+    // Workarounds for two defects of Infragistics.Web.AspNetCore 9.25.1.4's UploadModuleMiddleware (see the README):
+    //  - it writes its XML answer as UTF-16 bytes (UploadModule.GetBytes), which igUpload cannot read, so server-side
+    //    errors and messages (file too large, upload cancelled by a server event) never reached the page;
+    //  - it flushes the response synchronously, which Kestrel refuses.
+    // The answer is buffered (so the flush goes to memory) and re-encoded as UTF-8, as the MVC 5 module wrote it.
+    upload.Use(async (context, next) =>
     {
-        var bodyControl = context.Features.Get<IHttpBodyControlFeature>();
-        if (bodyControl != null)
-            bodyControl.AllowSynchronousIO = true;
-        return next(context);
+        Stream original = context.Response.Body;
+        using var buffer = new MemoryStream();
+        context.Response.Body = buffer;
+        try
+        {
+            await next(context);
+        }
+        finally
+        {
+            context.Response.Body = original;
+        }
+        byte[] answer = buffer.ToArray();
+        if (answer.Length >= 2 && answer[0] == (byte)'<' && answer[1] == 0)
+        {
+            answer = Encoding.UTF8.GetBytes(Encoding.Unicode.GetString(answer));
+            context.Response.ContentType = "text/xml; charset=utf-8";
+        }
+        await original.WriteAsync(answer);
     });
     upload.UseUploadModuleMiddleware();
 });

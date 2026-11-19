@@ -46,7 +46,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Infragistics.IgniteUI.SamplesBrowser.Shared\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj" />
-    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.7.4" />
   </ItemGroup>
 
   <!-- App_GlobalResources: Main.resx, read through the strongly typed Resources.Main class in Main1.designer.cs. -->
@@ -64,22 +63,18 @@
     <Compile Remove="Controllers\BarcodeController.cs;Controllers\BulletGraphController.cs;Controllers\CategoryChartController.cs;Controllers\DataChartController.cs;Controllers\DataController.cs;Controllers\DialogWindowController.cs;Controllers\DoughnutChartController.cs;Controllers\EditorsController.cs;Controllers\FunnelChartController.cs;Controllers\HtmlEditorController.cs;Controllers\InfragisticsDocumentsController.cs;Controllers\InfragisticsExcelController.cs;Controllers\InfragisticsWordController.cs;Controllers\LayoutManagerController.cs;Controllers\LinearGaugeController.cs;Controllers\LoaderController.cs;Controllers\LocalInstallController.cs;Controllers\MapController.cs;Controllers\PieChartController.cs;Controllers\PivotDataSelectorController.cs;Controllers\PivotGridController.cs;Controllers\PivotViewController.cs;Controllers\PopoverController.cs;Controllers\RadialGaugeController.cs;Controllers\RadialMenuController.cs;Controllers\RatingController.cs;Controllers\SparklineController.cs;Controllers\SplitterController.cs;Controllers\SpreadsheetController.cs;Controllers\TemplatingEngineController.cs;Controllers\TileManagerController.cs;Controllers\TreeController.cs;Controllers\VideoPlayerController.cs" />
     <Compile Remove="Controllers\Search\**;Hubs\**;Application\Model\Search\**" />
     <Compile Remove="Application\ViewRenderer.cs;Application\RequireHttpsForProduction.cs;Application\Model\Util\CustomExceptionFilterAttribute.cs;Application\Model\Util\CustomQueryableAttribute.cs;Application\Model\Util\JsonpFormatter.cs;Application\Model\Util\ODataMetadata.cs;Application\Model\Util\SvgHttpHandler.cs" />
-    <Compile Remove="Models\DataAnnotations\**;Models\Financial\**;Models\Showcase\**;Models\TweeterModel.cs;Models\StockDataModel.cs;Models\GridPerformanceModel.cs;Models\OrgChartEmployee.cs;Models\Repositories\OrgChartEmployeesRepository.cs" />
-  </ItemGroup>
-  <!--
-    Next to port: the first server-side samples (grid remote features, hierarchical grid, tree grid, combo,
-    file upload) on Infragistics.Web.AspNetCore. Models/Repositories already read the in-memory Northwind data
-    (Application/Data/Northwind/NorthwindContext.cs) and keep per-visitor data through SamplesBrowserContext.
-  -->
-  <ItemGroup Label="Not ported yet: first server samples (in progress)">
-    <Compile Remove="Controllers\GridController.cs;Controllers\HierarchicalGridController.cs;Controllers\TreeGridController.cs;Controllers\ComboController.cs;Controllers\FileUploadController.cs;App_Start\UploadConfig.cs;Models\**" />
-    <Content Remove="Views\Grid\**;Views\HierarchicalGrid\**;Views\TreeGrid\**;Views\Combo\**;Views\FileUpload\**" />
+    <Compile Remove="Models\DataAnnotations\**;Models\Financial\**;Models\Showcase\**;Models\TweeterModel.cs;Models\StockDataModel.cs;Models\GridPerformanceModel.cs" />
+    <!-- Unused by any sample (it works on System.Web query strings). -->
+    <Compile Remove="Models\TreeGridProcessDataHelper.cs" />
   </ItemGroup>
   <ItemGroup Label="Not ported yet: views">
     <Content Remove="Views\Barcode\**;Views\BulletGraph\**;Views\CategoryChart\**;Views\DataChart\**;Views\DialogWindow\**;Views\DoughnutChart\**;Views\Editors\**;Views\FunnelChart\**;Views\HtmlEditor\**;Views\InfragisticsDocuments\**;Views\InfragisticsExcel\**;Views\InfragisticsWord\**;Views\LayoutManager\**;Views\LinearGauge\**;Views\Loader\**;Views\LocalInstall\**;Views\Map\**;Views\PieChart\**;Views\PivotDataSelector\**;Views\PivotGrid\**;Views\PivotView\**;Views\Popover\**;Views\RadialGauge\**;Views\RadialMenu\**;Views\Rating\**;Views\Sparkline\**;Views\Splitter\**;Views\Spreadsheet\**;Views\TemplatingEngine\**;Views\TileManager\**;Views\Tree\**;Views\VideoPlayer\**" />
-    <Content Remove="Views\Grid\basic-editing.cshtml;Views\Grid\bind-web-api.cshtml;Views\Grid\client-validation.cshtml;Views\Grid\combo-editor.cshtml;Views\Grid\grid-performance.cshtml;Views\Grid\partial-grid-performance.cshtml;Views\Grid\rest-editing.cshtml;Views\Grid\summaries-remote.cshtml" />
-    <Content Remove="Views\HierarchicalGrid\dataset-binding.cshtml;Views\HierarchicalGrid\editing-dataset.cshtml" />
-    <Content Remove="Views\TreeGrid\editing-knockout.cshtml;Views\TreeGrid\updating.cshtml" />
+    <!-- Need the Web API (DataController, /api/…). -->
+    <Content Remove="Views\Grid\bind-web-api.cshtml;Views\Grid\rest-editing.cshtml" />
+    <!-- No action renders them and they are not in the catalog; they answer 500 on www.igniteui.com too. -->
+    <Content Remove="Views\Grid\client-validation.cshtml;Views\Grid\combo-editor.cshtml" />
+    <!-- Need GridPerformanceModel. -->
+    <Content Remove="Views\Grid\grid-performance.cshtml;Views\Grid\partial-grid-performance.cshtml" />
     <Content Remove="Views\Shared\ApplicationSamples.cshtml;Views\Shared\ContentPage.cshtml;Views\Shared\GettingStarted.cshtml;Views\Shared\_HelpCodeExample.cshtml;Views\Shared\_HelpContent.cshtml;Views\Shared\_HelpTabbedCodeSample.cshtml;Views\Shared\_Search.cshtml" />
   </ItemGroup>
 
