@@ -12,6 +12,7 @@ using IgniteUI.SamplesBrowser.Application;
 using IgniteUI.SamplesBrowser.Application.Data;
 using IgniteUI.SamplesBrowser.Application.IgChrome;
 using IgniteUI.SamplesBrowser.Application.Model;
+using IgniteUI.SamplesBrowser.Hubs;
 using Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts;
 using Infragistics.Web.Mvc;
 using Microsoft.AspNetCore.Builder;
@@ -53,6 +54,10 @@ builder.Services
     .AddControllersWithViews()
     // MVC 5's JSON keeps .NET property names; the samples' client code expects them (Records, TotalRecordsCount, OrderID, …).
     .AddNewtonsoftJson(options => options.SerializerSettings.ContractResolver = new DefaultContractResolver());
+
+// grid/binding-real-time-data's hub (/realtimedata). .NET property names, as the sample's script reads them.
+builder.Services.AddSignalR().AddJsonProtocol(options => options.PayloadSerializerOptions.PropertyNamingPolicy = null);
+builder.Services.AddSingleton<RealTimeDataFeeds>();
 
 // The data service (/api, DataController) compresses its JSON and JSONP answers; it serves only public sample data.
 builder.Services.AddResponseCompression(options =>
@@ -169,6 +174,8 @@ void ServeFolder(IApplicationBuilder pipeline, string requestPath, string direct
 // Before /igniteui: the dock manager and the AngularJS directives used to be copied into the same folder.
 ServeFolder(app, "/igniteui/dockmanager", Path.Combine(nodeModules, "@infragistics", "igniteui-dockmanager"));
 ServeFolder(app, "/igniteui/js/extensions", Path.Combine(nodeModules, "igniteui-angularjs"));
+// The ASP.NET Core SignalR client of grid/binding-real-time-data (was Scripts/jquery.signalR-1.1.4.min.js).
+ServeFolder(app, "/Scripts/signalr", Path.Combine(nodeModules, "@microsoft", "signalr", "dist", "browser"));
 app.UseWhen(context => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ja",
     ja => ServeFolder(ja, "/igniteui", Path.Combine(clientFiles, "ja")));
 ServeFolder(app, "/igniteui", Path.Combine(clientFiles, "en"));
@@ -227,6 +234,7 @@ app.UseRouting();
 app.MapControllerRoute("TypeScriptSamples", "TypeScriptSamples/{name}/typescript.js", new { controller = "Home", action = "GetTypeScriptFile" });
 app.MapControllerRoute("Default", "", new { controller = "Home", action = "Index" });
 app.MapControllerRoute("Search", "search", new { controller = "Search", action = "Index" });
+app.MapHub<RealTimeData>("/realtimedata");
 app.MapControllerRoute("ApplicationSamples", "application-samples", new { controller = "Home", action = "ApplicationSamples" });
 app.MapControllerRoute("GettingStarted", "getting-started", new { controller = "Home", action = "GettingStarted", filePath = "getting-started" });
 app.MapControllerRoute("GettingStartedMobile", "getting-started-mobile", new { controller = "Home", action = "GettingStarted", filePath = "getting-started-mobile" });

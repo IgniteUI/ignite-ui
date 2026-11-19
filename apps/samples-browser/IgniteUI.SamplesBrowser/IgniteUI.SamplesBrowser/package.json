@@ -14,6 +14,7 @@
   "dependencies": {
     "@infragistics/ignite-ui-full": "25.1.3",
     "@infragistics/igniteui-dockmanager": "1.0.3",
+    "@microsoft/signalr": "10.0.11",
     "@types/ignite-ui": "20.1.6",
     "igniteui-angularjs": "1.2.1"
   },

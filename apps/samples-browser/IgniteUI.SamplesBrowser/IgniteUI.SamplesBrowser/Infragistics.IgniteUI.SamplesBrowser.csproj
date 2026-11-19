@@ -62,9 +62,8 @@
   -->
   <ItemGroup Label="Not ported yet: code">
     <Compile Remove="Controllers\InfragisticsDocumentsController.cs;Controllers\InfragisticsExcelController.cs;Controllers\InfragisticsWordController.cs;Controllers\PivotDataSelectorController.cs;Controllers\PivotGridController.cs;Controllers\PivotViewController.cs" />
-    <Compile Remove="Hubs\**" />
     <Compile Remove="Application\RequireHttpsForProduction.cs;Application\Model\Util\SvgHttpHandler.cs" />
-    <Compile Remove="Models\Showcase\**;Models\StockDataModel.cs" />
+    <Compile Remove="Models\Showcase\**" />
     <!-- Unused by any sample (it works on System.Web query strings). -->
     <Compile Remove="Models\TreeGridProcessDataHelper.cs" />
   </ItemGroup>

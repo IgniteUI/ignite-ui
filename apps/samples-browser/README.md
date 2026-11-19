@@ -79,6 +79,11 @@ it from its content root (the project folder); only the folders above that hold 
   that the Indexer project filled at build time (both removed); nothing needs to be deployed or rebuilt for it.
   Japanese results show the English tag names (the Indexer translated them with a file outside this
   repository).
+- **Real-time data.** grid/binding-real-time-data talks to the SignalR hub `/realtimedata`
+  (`Hubs/RealTimeData.cs`) with the ASP.NET Core SignalR client (`@microsoft/signalr`, served as
+  `/Scripts/signalr/`); the sample's script was changed from the ASP.NET SignalR 2 jQuery client, which ASP.NET
+  Core does not support. Behind a proxy, WebSocket upgrades must be passed through (otherwise the client falls
+  back to server-sent events or long polling).
 - **Data service.** `/api/…` (`Controllers/DataController.cs`) is the Web API of the MVC 5 site with the same
   URLs and answers: `products` (and `products/{id}`), `employees`, `categories`, `invoices`, `customers`,
   `customers-with-orders`, `orders` (with PUT, POST and DELETE for grid/rest-editing) and `gridperformance`.
@@ -289,13 +294,12 @@ be unique.
 
 The project file lists every controller and view that is not built yet. In short:
 
-- **Server-side samples:** the pivot grid / OLAP samples, the Infragistics Documents (Excel, Word, PDF)
-  samples, and the SignalR real-time sample. The grid (including the data service samples), hierarchical grid,
-  tree grid, combo, upload and the MVC-helper samples of the other controls (charts, gauges, editors, dialog,
-  layout manager, map, …) are ported.
+- **Server-side samples:** the pivot grid / OLAP samples and the Infragistics Documents (Excel, Word, PDF)
+  samples. The grid (including the data service and real-time samples), hierarchical grid, tree grid, combo,
+  upload and the MVC-helper samples of the other controls (charts, gauges, editors, dialog, layout manager,
+  map, …) are ported.
   The catalog has 516 entries; the 13 server-side samples that are not ported answer 500 (as an
-  `/aspnet/…` page that does not exist). The HTML sample that loads data from SignalR (grid real-time data)
-  renders but gets no data.
+  `/aspnet/…` page that does not exist).
 - **Test projects:** the two test projects are still .NET Framework projects and do not build against the
   converted Shared library.
 

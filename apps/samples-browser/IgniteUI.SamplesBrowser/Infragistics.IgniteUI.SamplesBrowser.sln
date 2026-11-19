@@ -18,12 +18,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infragistics.IgniteUI.Sampl
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests", "Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests\Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests.csproj", "{8721DA68-16E5-4CF2-9C8B-130B16042925}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "lib", "lib", "{30D8D8CF-F30A-477E-9809-414F2AD20641}"
-	ProjectSection(SolutionItems) = preProject
-		lib\LinqToTwitter.dll = lib\LinqToTwitter.dll
-		lib\Owin.dll = lib\Owin.dll
-	EndProjectSection
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
