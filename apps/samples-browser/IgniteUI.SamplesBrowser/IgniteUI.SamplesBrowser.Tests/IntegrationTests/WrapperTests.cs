@@ -90,6 +90,25 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
                 Assert.IsFalse(html.Contains("TagBuilder"));
             }
         }
+
+        [TestMethod]
+        public async Task TreeLoadOnDemandAnswersWithTheProducts()
+        {
+            // #60: expanding a category of tree/aspnet-mvc-load-on-demand got one empty object per product.
+            const string url = "/aspnet/Tree/tree-data-on-demand?&path=ID:1/@Products"
+                + "&binding=textKey:ProductName,primaryKey:ID,valueKey:ID,expandedKey:__expanded__,checkedKey:__checked__&depth=0";
+            foreach (SamplesBrowserFactory factory in new[] { _english, _japanese })
+            {
+                using HttpClient client = Client(factory);
+                JArray products = JArray.Parse(await client.GetStringAsync(url));
+                Assert.IsTrue(products.Count > 0);
+                Assert.IsTrue(products.All(p => !string.IsNullOrEmpty((string)p["ProductName"]) && (int)p["ID"] > 0));
+
+                // The tree without load on demand has them too.
+                string tree = await client.GetStringAsync("/aspnet/Tree/aspnet-mvc-helper");
+                StringAssert.Contains(tree, (string)products[0]["ProductName"]);
+            }
+        }
     }
 }
 #endif

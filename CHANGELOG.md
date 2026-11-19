@@ -48,6 +48,8 @@ adds an entry under "Unreleased" in the same pull request.
   paging of all levels failed with an `ArgumentNullException` as well. (#58)
 - ASP.NET Core: the CategoryChart helper renders the chart's container. It wrote the text
   `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder` in its place, so no chart appeared. (#59)
+- ASP.NET Core: `TreeModel.GetData(path, binding)` answers igTree's load on demand requests with the child
+  nodes' fields. It answered with an empty object per child, so expanding a node showed blank nodes. (#60)
 
 ### Security
 

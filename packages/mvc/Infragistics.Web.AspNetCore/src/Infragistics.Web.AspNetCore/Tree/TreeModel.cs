@@ -623,18 +623,17 @@ namespace Infragistics.Web.Mvc
             if (binding.ChildDataProperty != null)
                 keys.Add(binding.ChildDataProperty);
 
-            Type t = null;
+            // I.G. Jun 23rd, 2017 Bug #238881 Data binding does not work when using model of type interface.
+            // Passing the current type as it can change
+            Type elementType = queryable.ElementType;
             List<object> result = new List<object>();
 
             foreach (object record in queryable)
             {
                 Dictionary<string, object> d = new Dictionary<string, object>();
-                if (t == null)
-                {
-					// I.G. Jun 23rd, 2017 Bug #238881 Data binding does not work when using model of type interface.
-					// Passing the current type as it can change
-					t = queryable.ElementType;
-				}
+                // The records of a load on demand request (DataBind(path)) come in a List<object>, whose element type
+                // has none of their properties: then each record's own type, as in MVC 5.
+                Type t = (elementType == typeof(object) && record != null) ? record.GetType() : elementType;
                 // for each column on the root level, add the property value which corresponds to it 
                 foreach (string key in keys)
                 {
