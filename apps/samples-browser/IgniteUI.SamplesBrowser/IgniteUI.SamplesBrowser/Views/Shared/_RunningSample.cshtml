@@ -15,35 +15,6 @@
         }
 
     }
-    @if (Model.Sample.Control.IsJQueryMobile)
-    {
-        if (Model.ShowMobileSampleUI)
-        {
-            @await Html.PartialAsync("_MobileThemes")
-        }
-        <div class="mobileMainContainer">
-            <div id="phoneContainer" class="phone ios phoneie7">
-                <div id="mobileDiv" class="screen">
-                    <iframe id="mobile-content" src="@Url.Content(Model.MobileSampleUrl)" scrolling="no" frameborder="0"></iframe>
-                    <input type="hidden" name="_themeCombo" />
-                </div>
-            </div>
-        </div>
-        if (Model.ShowMobileSampleUI)
-        {
-            <div id="rightElements" class="info-area">
-                <div class="popout-container">
-                    <a id="popoutLink" href="@Url.Content(Model.Sample.NativeMobileUrl)" target="_blank">
-                        <div class="popout-sample">@Resources.Main.Popout_Sample</div>
-                    </a>
-                    <div id="qrZone" class="qr-code">
-                        <p>@Resources.Main.Popout_Description</p>
-                        <div id="qrCodeZone"></div>
-                    </div>
-                </div>
-            </div>
-        }
-    }
 </div>
 @if (Model.Sample.Control.IsJQueryUI)
 {

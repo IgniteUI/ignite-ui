@@ -55,10 +55,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             }
 
             html = CodeFormatter.ReplaceDependenciessWithCdn(html, this.PathHelper.GetBaseUrl());
-            if (this.Sample.Control.IsJQueryMobile)
-            {
-                html = RemoveMobilePageDiv(html);
-            }
 
             return CleanCode(html);
         }
@@ -210,12 +206,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         private string ProcessRuntimeBodySource()
         {
             string runtimeBodySource = ExtractNodeContents("body");
-            
-            if (Sample.Control.IsJQueryMobile)
-            {
-                runtimeBodySource = ExtractMobileContents(runtimeBodySource);
-                runtimeBodySource = SetDataUrl(runtimeBodySource);
-            }
 
             runtimeBodySource = ReplaceFileResourcePaths(runtimeBodySource);
             runtimeBodySource = ReplaceProductSourceUrls(runtimeBodySource);
@@ -236,9 +226,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 
         private string ProcessRuntimeHeadSource()
         {
-            if (Sample.Control.IsJQueryMobile)
-                return "";
-
             var head = _htmlDocument.DocumentNode.Descendants("head").First();
 
             var desc = head.Descendants();
@@ -255,36 +242,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             return headSource;
         }
 
-        private string SetDataUrl(string runtimeSource)
-        {
-            HtmlDocument doc = new HtmlDocument();
-            FixHtmlDocument();
-            doc.LoadHtml(runtimeSource);
-            IEnumerable<HtmlNode> divs = doc.DocumentNode.Descendants("div");
-            HtmlNode mobilePage = null;
-            if (divs != null && divs.Count() > 0)
-            {
-                mobilePage = (from d in divs
-                              where (d.ChildAttributes("data-role").First().Value == "page")
-                              select d).First();
-            }
-
-            if (mobilePage != null)
-            {                
-                var relativeUrl = PathHelper.GenerateRelativeUrl(Sample);
-                if(!String.IsNullOrEmpty(relativeUrl))
-                {
-                    var request = Config != null && Config.GetHttpContext() != null ? Config.GetHttpContext().Request : null;
-                    var appPath = request != null && request.PathBase.HasValue ? request.PathBase.Value : "";
-                    relativeUrl = string.Format("{0}{1}", appPath, relativeUrl).Replace("~", "").Replace("//", "/");
-
-                    mobilePage.Attributes.Add("data-url", relativeUrl);
-                }
-                else
-                    mobilePage.Attributes.Add("data-url", PathHelper.ToAbsoluteUrl(Sample.Url));
-            }
-            return doc.DocumentNode.OuterHtml;
-        }
         private string ReplaceDataFileResourcePaths(string runtimeSource)
         {
             string dataDirPath = string.Format("../../{0}/", FileSystem.DataFileDirectoryName);
@@ -310,10 +267,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 
         private string ReplaceProductSourceUrls(string runtimeSource)
         {
-            if (this.Sample.Control.IsJQueryMobile)
-            {
-                return runtimeSource.Replace("http://localhost/ig_mobileui/", PathHelper.ProductMobileSourceUrl(""));
-            }
             return runtimeSource.Replace("http://localhost/ig_ui/", PathHelper.ProductSourceUrl(""));
         }
 
@@ -341,27 +294,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             }
 
             return runtimeSource;
-        }
-
-        private string ExtractMobileContents(string source)
-        {
-            var doc = new HtmlDocument();
-            FixHtmlDocument();
-            doc.LoadHtml(source);
-            StringBuilder contents = new StringBuilder();
-            IEnumerable<HtmlNode> divs = doc.DocumentNode.Descendants("div");
-            HtmlNode mobilePage = null;
-            if (divs != null && divs.Count() > 0)
-            {
-                mobilePage = (from d in divs
-                              where (d.ChildAttributes("data-role").First().Value == "page")
-                              select d).First();
-            }
-
-            if (mobilePage != null)
-                contents.Append(mobilePage.OuterHtml);
-
-            return contents.ToString();
         }
 
         private string ProcessHtmlCodeSource()
@@ -584,14 +516,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         {
             string openingRegex = " *\\$ *\\( *function *\\( *\\) *{ *\r\n";
             string closingRegex = " *} *\\) *;";
-
-            return RemoveOpeningAndClosingCodeByRegex(code, openingRegex, closingRegex);
-        }
-
-        private string RemoveMobilePageDiv(string code)
-        {
-            string openingRegex = "< *?(div|DIV)[\\w\"' =-]*(data-role|DATA-ROLE) *?= *?[\"'](page|PAGE)[\"'][\\w\"' =-]*>";
-            string closingRegex = "< *?/ *?(div|DIV) *?>";
 
             return RemoveOpeningAndClosingCodeByRegex(code, openingRegex, closingRegex);
         }

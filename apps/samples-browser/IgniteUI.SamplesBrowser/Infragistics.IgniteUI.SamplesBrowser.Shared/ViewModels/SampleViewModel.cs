@@ -54,22 +54,11 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
 
         #endregion //Private Members
 
-        #region Internal Members
-
-
-        private string _mobileTheme;
-
-
-        #endregion //Internal Members
-
         #region Public Members
-        public bool ShowMobileSampleUI = true;
         public bool HasApiLinks { get { return this.ApiLinks.Count() > 0; ; } }
         public bool HasHelpTopics { get { return this.HelpTopics.Count() > 0; } }
         public bool HasForumLinks { get { return this.ForumLink != null; } }
         public Sample Sample { get; private set; }
-        public string MobileSampleUrl { get; private set; }
-        public bool IsMobileSampleRunningOnDesktop { get; set; }        
         public IEnumerable<HelpTopic> HelpTopics
         {
             get
@@ -165,48 +154,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
             }
         }
 
-        /// <summary>
-        /// Get currently selected mobile phone theme.
-        /// </summary>
-        public string MobilePhoneTheme
-        {
-            get
-            {
-                if (this.Sample.Control.IsJQueryMobile)
-                {
-                    if (string.IsNullOrEmpty(_mobileTheme))
-                        _mobileTheme = GetMobileTheme();
-                    // phoneTheme parameter is set by igCombo-theme-selector in _RunningSample.cshtml
-                    //string theme = Url.Config.GetHttpContext().Request.QueryString["phoneTheme"];
-                    //string theme = Url.Config.GetRequestQueryString("phoneTheme");
-                    //return !string.IsNullOrEmpty(theme) ? theme : !string.IsNullOrEmpty(mobileModel) ? mobileModel : "ios";
-                }
-
-                return _mobileTheme;
-            }
-        }
-
-        private string GetMobileTheme()
-        {
-            string mobileDevice = Url.Config.GetMobileDeviceFromRequest();
-            string theme = Url.Config.GetRequestQueryString("phoneTheme");
-            return !string.IsNullOrEmpty(theme) ? theme : !string.IsNullOrEmpty(mobileDevice) ? GetThemeFromDevice(mobileDevice) : "ios";
-        }
-
-        private string GetThemeFromDevice(string mobileDevice)
-        {
-            if (!string.IsNullOrEmpty(mobileDevice))
-            {
-                switch (mobileDevice)
-                {
-                    case "windowsphone": mobileDevice += "/dark"; break;
-                    case "android": mobileDevice += "/holodark"; break;
-                }
-            }
-
-            return mobileDevice;
-        }
-
         public void LoadSample(Sample sample, IConfig config, SourceCodeParsingOptions options = null)
         {
             this.Sample = sample;
@@ -240,18 +187,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
             else
                 this.PageTitle = string.Format(Resources.SampleTitleFormat, Resources.ProductTitle, this.Sample.Title, this.Sample.Control.Name);
 
-            if (sample.Control.IsJQueryMobile)
-            {
-                this.MobileSampleUrl = string.Format("{0}?mobileview=desktop", this.SampleUrl);
-
-                string mobileView = Url.Config.GetRequestQueryString("mobileview");
-                this.IsMobileSampleRunningOnDesktop = (mobileView == "desktop") ? true : false;
-            }
-            else
-            {
-                if (!string.IsNullOrEmpty(this.Sample.Code.ThemeDirectory))
-                    this.ThemeDirectory = this.Sample.Code.ThemeDirectory;
-            }
+            if (!string.IsNullOrEmpty(this.Sample.Code.ThemeDirectory))
+                this.ThemeDirectory = this.Sample.Code.ThemeDirectory;
         }
 
         public SampleViewModel(IAppUrlHelper urlHelper, MasterTableOfContents tableOfContents)

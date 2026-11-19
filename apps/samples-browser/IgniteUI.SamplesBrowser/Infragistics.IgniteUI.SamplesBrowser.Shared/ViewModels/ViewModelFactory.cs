@@ -92,15 +92,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
             return showcaseViewModel;
         }
 
-        public static GettingStartedViewModel CreateGettingStartedViewModel(IAppUrlHelper urlHelper, TableOfContentsRepository tableOfContentsRepository,
-            HelpContentRepository helpContentRepository, ControlRepository controlRepository, SampleRepository sampleRepository, string filePath, MemoryCache memory)
-        {
-            HelpContent help = helpContentRepository.Get(urlHelper.FileSystem.GetGettingStartedHelpXml(filePath));
-            MasterTableOfContents toc = GenerateMasterTableOfContents(tableOfContentsRepository, controlRepository, sampleRepository, memory);
-            GettingStartedViewModel gettingStartedModel = new GettingStartedViewModel(urlHelper, toc, help, filePath.Contains("mobile"));
-            return gettingStartedModel;
-        }
-
         public static ContentPageViewModel CreateContentPageViewModel(IAppUrlHelper urlHelper, TableOfContentsRepository tableOfContentsRepository,
             HelpContentRepository helpContentRepository, ControlRepository controlRepository, SampleRepository sampleRepository, string filePath, string samplePath, MemoryCache memory)
         {

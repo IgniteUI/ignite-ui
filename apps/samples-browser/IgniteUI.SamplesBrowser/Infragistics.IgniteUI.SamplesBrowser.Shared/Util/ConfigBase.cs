@@ -14,7 +14,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
     /// </summary>
     public class ConfigBase: IConfig
     {
-        private string[] _mobileDevices = { "android", "windows phone", "iphone", "ipod", "blackberry", "opera mini", "webos", "zunewp7", "iemobile" };
         private readonly IConfiguration _settings;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
@@ -51,9 +50,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string ModernizrCdnUrl { get { return GetAppSetting("ModernizrCDNUrl"); } }
         public string jQueryCdnUrl { get { return GetAppSetting("jQueryCDNUrl"); } }
         public string jQueryUiCdnUrl { get { return GetAppSetting("jQueryUICDNUrl"); } }
-        public string jQueryMobileJsCdnUrl { get { return GetAppSetting("jQueryMobileCDNJsUrl"); } }
-        public string jQueryMobileStructureCdnUrl { get { return GetAppSetting("jQueryMobileCDNStructureUrl"); } }
-        public string jQueryCdnUrlForMobile { get { return GetAppSetting("jQueryCDNUrlForMobile"); } }
         public string IgCdnRoot { get { return GetAppSetting("IGCdnRoot"); } }
         public string BingMapsKey { get { return GetAppSetting("bingMapsKey"); } }
         public string PrismJS { get { return GetAppSetting("PrismJS"); } }
@@ -142,28 +138,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         {
             // StringValues converts to null when the parameter is missing, as QueryString[] did.
             return this.GetHttpContext()?.Request.Query[queryString];
-        }
-
-        public string GetMobileDeviceFromRequest()
-        {
-            string mobileDevice = "";
-            int supportedThemes = 2;
-            var request = this.GetHttpContext()?.Request;
-            string userAgent = request?.Headers.UserAgent.ToString().ToLower() ?? "";
-
-            // HttpBrowserCapabilities (Request.Browser.IsMobileDevice) has no ASP.NET Core equivalent;
-            // the user agent checks below are what decided the outcome anyway.
-            if (request != null && (userAgent.Contains("ipad") ||
-                (userAgent.Contains("android") && !userAgent.Contains("mobile"))))
-            {                
-                var index = System.Array.FindIndex(_mobileDevices, row => userAgent.Contains(row));
-                if (index >= 0 && index < _mobileDevices.Length)
-                {
-                    mobileDevice = _mobileDevices[index] != null && index < supportedThemes ? _mobileDevices[index].Trim().Replace(" ", "") : "ios";                    
-                }
-            }
-
-            return mobileDevice;
         }
 
         public string GetApplicationRootUrl()

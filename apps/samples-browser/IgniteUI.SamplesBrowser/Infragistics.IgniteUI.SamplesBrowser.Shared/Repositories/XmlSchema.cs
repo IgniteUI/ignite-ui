@@ -137,7 +137,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
     public class XmlClientRuntimeValues
     {
         public readonly string JQueryUI = "JQUERYUI";
-        public readonly string JQueryMobile = "JQUERYMOBILE";
     }
 
     public class XmlSampleStatusValues

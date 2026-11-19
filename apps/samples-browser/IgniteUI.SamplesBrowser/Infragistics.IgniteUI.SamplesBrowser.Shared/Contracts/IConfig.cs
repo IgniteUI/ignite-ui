@@ -13,7 +13,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         string GetRequestQueryString(string p);
         string ApplicationSampleUrlRoot { get; }
         string GADomain { get; }
-        string GetMobileDeviceFromRequest();
         string Host { get; }
         bool UseVirtualProductSource { get; }
         string GetApplicationRootUrl();
@@ -24,9 +23,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         string ModernizrCdnUrl { get; }
         string jQueryCdnUrl { get; }
         string jQueryUiCdnUrl { get; }
-        string jQueryMobileJsCdnUrl { get; }
-        string jQueryMobileStructureCdnUrl { get; }
-        string jQueryCdnUrlForMobile { get; }
         string IgCdnRoot { get; }
         string BingMapsKey { get; }
         string SamplesBrowserRoot { get; }

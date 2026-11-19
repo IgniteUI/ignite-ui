@@ -37,10 +37,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         string GettingStartedDescriptionFormat { get; }
         string GetControlOverviewTitle(string controlName);
         string Overview { get; }
-        string GettingStartedPageTitle { get;}
-        string GettingStartedPageDescription { get;}
-        string GettingStartedMobilePageTitle { get;}
-        string GettingStartedMobilePageDescription { get;}
         string ShowcasePageTitle { get;}
         string ShowcasePageDescription { get;}
         IConfig Config { get; }

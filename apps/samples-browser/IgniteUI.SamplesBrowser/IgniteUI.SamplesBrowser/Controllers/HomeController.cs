@@ -133,8 +133,6 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
                 return File(code.File, "application/octet-stream");
             }
-            if (Request.Query.ContainsKey("mobileview") && sample.Control.IsJQueryMobile)
-                return View("MobileSample", model);
 
             return View(model);
         }

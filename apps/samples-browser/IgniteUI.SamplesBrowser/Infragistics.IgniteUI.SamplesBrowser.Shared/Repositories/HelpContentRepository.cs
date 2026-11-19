@@ -67,7 +67,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 			SampleViewModel sampleViewModel = ViewModelFactory.CreateSampleViewModel(this.Url, this.TableOfContentsRepository, this.ControlRepository,
 				this.SampleRepository, sample, this.SampleSourceCodeRepository, this.MemoryCache, sourceOptions, this.ApplicationSampleRepository);
 			this._helpContent.AddSample(sample);
-			sampleViewModel.ShowMobileSampleUI = false;
 			codeSample.SampleViewModel = sampleViewModel;
 
 			if (codeSample.SampleViewModel.Sample.Code.HasRunningSampleHead && codeSample.SampleViewModel.Sample.Code.HasRunningSampleBody)
@@ -102,7 +101,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             SampleViewModel sampleViewModel = ViewModelFactory.CreateSampleViewModel(this.Url, this.TableOfContentsRepository, this.ControlRepository,
                 this.SampleRepository, sample, this.SampleSourceCodeRepository, this.MemoryCache, sourceOptions, this.ApplicationSampleRepository);
             this._helpContent.AddSample(sample);
-            sampleViewModel.ShowMobileSampleUI = false;
             codeExample.SampleViewModel = sampleViewModel;
 
             if (codeExample.SampleViewModel.Sample.Code.HasRunningSampleHead && codeExample.SampleViewModel.Sample.Code.HasRunningSampleBody)

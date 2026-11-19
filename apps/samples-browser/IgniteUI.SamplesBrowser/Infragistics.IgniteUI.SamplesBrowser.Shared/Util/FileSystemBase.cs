@@ -33,7 +33,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string ImagesDirectory { get { return MapPath("~/images"); } }
         public string IgniteUIDirectory { get { return MapPath("~/igniteui"); } }
         public string DataDirectory { get { return MapPath(string.Format("~/{0}", DataFileDirectoryName)); } }
-        public string ProductMobileSourcePath { get { return string.Format("{0}/mobile", ProductSourcePath); } }
 
         public virtual string SampleMetadataPath(string samplePath, string componentPath)
         {
@@ -70,10 +69,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
             return string.Format("{0}/{1}/{2}.html", ReactDirectory, componentPath, samplePath);
         }
 
-        public string GetGettingStartedHelpXml(string filePath)
-        {
-            return MapPath("~/App_Data/metadata/" + filePath + ".xml");
-        }
 
         public string DataFileSourcePath(string fileName, string culture)
         {

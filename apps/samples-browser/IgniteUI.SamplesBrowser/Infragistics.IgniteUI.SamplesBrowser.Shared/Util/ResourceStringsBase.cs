@@ -35,7 +35,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string FeaturedControls { get { return Main("Featured_Controls"); } }
         public string Features { get { return Main("Features"); } }
         public string jQueryForDesktop { get { return Main("jQuery_For_Desktop"); } }
-        public string jQueryMobile { get { return Main("jQuery_Mobile"); } }
         public string ResponsiveWebDesign { get { return Main("Responsive_Web_Design"); } }
         public string Desktop { get { return Main("Desktop"); } }
         public string Mobile { get { return Main("Mobile"); } }
@@ -56,10 +55,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string HomePageTitleHighlightedWords { get { return Main("HomePageTitleHighlightedWords"); } }
         public string GettingStartedDescriptionFormat { get { return Main("Getting_Started_Description_Format"); } }
         public string Overview { get { return Main("Overview"); } }
-        public string GettingStartedPageTitle { get { return Main("GettingStarted_PageTitle"); } }
-        public string GettingStartedPageDescription { get { return Main("GettingStarted_PageDescription"); } }
-        public string GettingStartedMobilePageTitle { get { return Main("GettingStarted_Mobile_PageTitle"); } }
-        public string GettingStartedMobilePageDescription { get { return Main("GettingStarted_Mobile_PageDescription"); } }
         public string ShowcasePageTitle { get { return Main("Showcase_PageTitle"); } }
         public string ShowcasePageDescription { get { return Main("Showcase_PageDescription"); } }
         public string Error500Message { get { return Main("Error_500_Message"); } }

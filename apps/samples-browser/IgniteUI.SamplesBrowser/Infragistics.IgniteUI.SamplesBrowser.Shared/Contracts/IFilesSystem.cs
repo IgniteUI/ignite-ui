@@ -23,9 +23,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         string SampleMetadataPath(string samplePath, string p);
         IConfig Config { get; }
         string ProductSourcePath { get; }
-        string ProductMobileSourcePath { get; }
         string[] CombinedJsFiles { get; }
         string[] CombinedCssFiles { get; }
-        string GetGettingStartedHelpXml(string filePath);
     }
 }
