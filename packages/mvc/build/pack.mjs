@@ -1,6 +1,6 @@
 // Packs what build.mjs built into the NuGet packages of packages/mvc.
 //
-//   node packages/mvc/build/pack.mjs --version <version> [--only mvc|aspnetcore] [--out <folder>]
+//   npm run pack:nuget -- --version <version> [--only mvc|aspnetcore] [--out <folder>]
 //
 // Each wrapper ships in four variants, as from the old pipeline: English and Japanese (the ".JP" package IDs), each
 // licensed and trial. A licensed package and its trial share the package ID and differ in title and description, so

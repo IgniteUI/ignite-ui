@@ -22,6 +22,13 @@ adds an entry under "Unreleased" in the same pull request.
 
 ## Unreleased
 
+### Changed
+
+- ASP.NET MVC, ASP.NET Core: the wrapper assemblies (`Infragistics.Web.Mvc`, `Infragistics.Web.AspNetCore` and their
+  Japanese resource assemblies) are Authenticode-signed by Infragistics, like the NuGet packages. (#31)
+- ASP.NET Core: `Infragistics.Web.AspNetCore` is strong-named, with the same key as the MVC wrappers (public key
+  token `7dd5c3163f2cd0cb`). (#31)
+
 ### Breaking Changes
 
 - ASP.NET Core: the package no longer contains a build for .NET Framework 4.6 (`lib/net46`), which ran

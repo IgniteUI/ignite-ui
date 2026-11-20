@@ -1,7 +1,8 @@
 # Dependabot version updates: https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 #
-# Covered: the npm dependencies of packages/igniteui, the NuGet dependencies of the ASP.NET Core
-# wrapper and of the MVC 5 wrapper's tests, and the GitHub Actions of the workflows. Not covered:
+# Covered: the npm dependencies of packages/igniteui and of the build scripts of packages/mvc, the NuGet
+# dependencies of the ASP.NET Core wrapper and of the MVC 5 wrapper's tests, and the GitHub Actions of the
+# workflows. Not covered:
 # - apps/: their builds are not wired to the monorepo yet, and their package.json files pin the
 #   product version they ship.
 # - The MVC 2-5 projects in packages/mvc. MVC 4 and MVC 5 reference, in packages.Infragistics.Web.Mvc4.config
@@ -48,6 +49,18 @@ updates:
       - dependency-name: "jquery-ui-1.14"
         update-types:
           - "version-update:semver-minor"
+
+  - package-ecosystem: npm
+    directory: /packages/mvc
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    labels:
+      - "area: mvc"
+    commit-message:
+      prefix: chore
+      include: scope
 
   - package-ecosystem: nuget
     directories:

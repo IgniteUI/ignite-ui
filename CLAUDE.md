@@ -15,7 +15,9 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   `..\modules\samples-browser\…`, another former submodule. Those files are now in `apps/samples-browser`.
 - GitHub workflows: `igniteui-ci.yml` builds and tests `packages/igniteui`. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
-  Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. `samples-browser-ci.yml`
+  Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. `release.yml` builds, signs and packs a
+  release (`docs/release-process.md`) when a GitHub release is published, and checks itself on pull requests that
+  change the release tooling. `samples-browser-ci.yml`
   builds and tests `apps/samples-browser` on Ubuntu, with the net10.0 build of the ASP.NET Core wrapper it
   builds from source, when the app, `apps/shared` or `packages/mvc` changes. CodeQL scans JavaScript and
   C# on every pull request through the default setup in the repository's security settings; do not add
@@ -116,9 +118,9 @@ same pull request.
   packaged into the NuGet packages, except the English one of `Infragistics.Web.AspNetCore`: that is the
   compiler's documentation file, so new public members of the ASP.NET Core wrapper need XML comments
   (CS1591 is left on for them).
-- **Building `packages/mvc`.** `node packages/mvc/build/build.mjs` builds the wrappers in Release and
-  `node packages/mvc/build/pack.mjs --version <version>` packs their NuGet packages (`--only mvc|aspnetcore` for
-  one kind). MVC 4 and MVC 5 are classic projects: they need Windows, Visual Studio with the ASP.NET web workload
+- **Building `packages/mvc`.** In `packages/mvc`, `npm run build` builds the wrappers in Release,
+  `npm run pack:nuget -- --version <version>` packs their NuGet packages (`--only mvc|aspnetcore` for one kind) and
+  `npm run pack:archives -- --version <version>` the source and symbols archives (after `npm ci`). MVC 4 and MVC 5 are classic projects: they need Windows, Visual Studio with the ASP.NET web workload
   and `nuget.exe`; the .NET Framework 4.0 and 4.5 reference assemblies come from NuGet through
   `packages.Infragistics.Web.Mvc4/5.config`. They share a folder, so the script builds them into
   `Infragistics.Web.Mvc/bin/mvc4` and `bin/mvc5`, which the nuspecs pack from. The ASP.NET Core wrapper builds on any
