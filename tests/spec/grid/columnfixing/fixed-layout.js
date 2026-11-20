@@ -169,23 +169,32 @@ export async function hideColumn($grid, key) {
  * - each part's body shows the records of the data view, with the values of its columns (a grid
  *   with row virtualization renders only the records around the rows in view: its rows are compared
  *   with as many records from the top of the data view as it renders, so check it scrolled to the top);
- * - the two parts line up (see `expectPartsAligned`).
+ * - the two parts line up (see `expectPartsAligned`);
+ * - the grid's non-data columns (the row selectors, …) are in the part `nonData` names (`'fixed'` or
+ *   `'unfixed'`; leave it out for a grid without them), in front of its columns: a `<col data-skip>`
+ *   in each of its tables, counted in the table's width, and a cell in each of its header rows. The
+ *   other part has none, and `hasFixedDataSkippedColumns` agrees. A grid whose non-data columns are
+ *   fixed has a fixed part even when no column is fixed.
  */
-export function expectSplitLayout($grid, { fixed, unfixed, headerRows = 1, headers = true, widths = true }) {
+export function expectSplitLayout($grid, { fixed, unfixed, nonData, headerRows = 1, headers = true, widths = true }) {
     const grid = $grid.data('igGrid');
     const columns = grid.options.columns;
     const fixedKeys = fixed.map((key) => `${key} (fixed)`);
     expect(columns.map(({ key, fixed: isFixedColumn }) => (isFixedColumn ? `${key} (fixed)` : key)), 'column options')
         .toEqual(fixingDirection($grid) === 'right' ? [...unfixed, ...fixedKeys] : [...fixedKeys, ...unfixed]);
-    expect(!!grid.hasFixedColumns(), 'hasFixedColumns').toBe(fixed.length > 0);
+    expect(!!grid.hasFixedColumns(), 'hasFixedColumns').toBe(fixed.length > 0 || nonData === 'fixed');
+    expect(!!grid.hasFixedDataSkippedColumns(), 'hasFixedDataSkippedColumns').toBe(nonData === 'fixed');
 
     const dataView = grid.dataSource.dataView();
     const records = grid.options.rowVirtualization || grid.options.virtualization
         ? dataView.slice(0, $grid.children('tbody').children('tr').length)
         : dataView;
     const shown = (keys) => keys.map((key) => columns.find((column) => column.key === key)).filter((column) => !column.hidden);
-    const expectPart = (part, keys, name) => {
-        const [actual, expected] = [describePart(part), expectedPart(shown(keys), records, headerRows)];
+    // The widths of the non-data columns, in whichever part they are.
+    const nonDataWidths = fixedPart($grid).body.add($grid).children('colgroup').children('col[data-skip]')
+        .map((_, col) => col.style.width).get();
+    const expectPart = (side, part, keys) => {
+        const [actual, expected] = [describePart(part), expectedPart(shown(keys), records, headerRows, side === nonData ? nonDataWidths : [])];
         for (const description of [actual, expected]) {
             if (!headers) {
                 delete description.headerTexts;
@@ -196,11 +205,11 @@ export function expectSplitLayout($grid, { fixed, unfixed, headerRows = 1, heade
                 delete description.tableWidths;
             }
         }
-        expect(actual, name).toEqual(expected);
+        expect(actual, `${side} part`).toEqual(expected);
     };
-    expectPart(unfixedPart($grid), unfixed, 'unfixed part');
-    if (fixed.length) {
-        expectPart(fixedPart($grid), fixed, 'fixed part');
+    expectPart('unfixed', unfixedPart($grid), unfixed);
+    if (fixed.length || nonData === 'fixed') {
+        expectPart('fixed', fixedPart($grid), fixed);
         expectPartsAligned($grid);
     } else {
         const part = fixedPart($grid);
@@ -213,29 +222,38 @@ function describePart(part) {
     const $ = window.jQuery;
     const map = ($elements, fn) => $elements.map((_, element) => [fn($(element))]).get();
     return {
-        headerTexts: map(part.header.children('thead').children('tr').first().children('th'), ($th) => $th.text().trim()),
+        headerTexts: map(part.header.children('thead').children('tr').first().children('th').not('[data-skip]'), ($th) => $th.text().trim()),
         headerRows: map(part.header.children('thead').children('tr'), ($row) => map($row.children('th, td'), cellKey)),
+        nonDataColumns: mapValues(part, ($table) => $table.children('colgroup').children('col[data-skip]').length),
         colWidths: mapValues(part, ($table) => map($table.children('colgroup').children('col'), ($col) => $col[0].style.width)),
         tableWidths: mapValues(part, ($table) => $table[0].style.width),
         rows: map(part.body.children('tbody').children('tr'), ($row) => map($row.children('td'), ($td) => plain($td.text()))),
     };
 }
 
-function expectedPart(columns, records, headerRows) {
+function expectedPart(columns, records, headerRows, nonDataWidths) {
     const keys = columns.map(({ key }) => key);
-    const widths = columns.map(({ width }) => width);
+    const widths = [...nonDataWidths, ...columns.map(({ width }) => width)];
     const total = `${widths.reduce((sum, width) => sum + parseInt(width, 10), 0)}px`;
+    const count = nonDataWidths.length;
     return {
         headerTexts: columns.map(({ headerText }) => headerText),
-        headerRows: Array.from({ length: headerRows }, () => keys),
+        headerRows: Array.from({ length: headerRows }, () => [...nonDataWidths.map(() => NON_DATA), ...keys]),
+        nonDataColumns: { header: count, body: count, footer: count },
         colWidths: { header: widths, body: widths, footer: widths },
         tableWidths: { header: total, body: total, footer: total },
         rows: records.map((record) => keys.map((key) => plain(record[key]))),
     };
 }
 
-/** The key of the column a header or filter cell belongs to (`<grid id>_<key>`). */
+/** What `cellKey` gives for the header cell of a non-data column (`<th data-skip>`). */
+const NON_DATA = '(non-data)';
+
+/** The key of the column a header or filter cell belongs to (`<grid id>_<key>`), or `NON_DATA`. */
 function cellKey($cell) {
+    if ($cell.is('[data-skip]')) {
+        return NON_DATA;
+    }
     const ref = $cell.attr('id') || $cell.attr('aria-describedby') || '';
     return ref.slice(ref.indexOf('_') + 1);
 }
@@ -274,6 +292,15 @@ export function expectPartsAligned($grid) {
     if ($rows.length) {
         expect($grid.igGrid('fixedBodyContainer').scrollTop(), 'scrollTop of the fixed rows').toBe($rows.scrollTop());
     }
+}
+
+/** Destroys the grid and checks that it does not throw, the grid's markup is gone and the table is left. */
+export function expectDestroyed($grid) {
+    const id = $grid.attr('id');
+    expect(() => $grid.igGrid('destroy')).not.toThrow();
+    expect(document.getElementById(`${id}_container`)).toBeNull();
+    expect(document.getElementById(`${id}_mainFixedContainer`)).toBeNull();
+    expect($grid.data('igGrid')).toBeUndefined();
 }
 
 /** `actual`, with every number within TOLERANCE of the matching number in `expected` replaced by that number. */
