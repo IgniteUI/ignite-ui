@@ -1393,14 +1393,10 @@
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
   </PropertyGroup>
-  <PropertyGroup>
+  <!-- Strong naming needs the organization's key, which only release builds have (#162). They pass it with
+       -p:AssemblyOriginatorKeyFile=<path>; local and pull-request builds are not strong-named. -->
+  <PropertyGroup Condition="'$(AssemblyOriginatorKeyFile)' != ''">
     <SignAssembly>true</SignAssembly>
-  </PropertyGroup>
-  <PropertyGroup>
-    <DelaySign>false</DelaySign>
-  </PropertyGroup>
-  <PropertyGroup>
-    <AssemblyOriginatorKeyFile>../Utils/IGStrongName.key</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
@@ -1432,11 +1428,4 @@
       </FlavorProperties>
     </VisualStudio>
   </ProjectExtensions>
-  <PropertyGroup>
-    <PostBuildEvent>if $(ConfigurationName) == Debug (
-$(ProjectDir)..\Utils\InstallIntoGAC4.bat $(TargetName) $(TargetPath)
-) ELSE (
-echo Skipped running PostBuildEvent as it's configured for Debug configuration only!
-)</PostBuildEvent>
-  </PropertyGroup>
 </Project>

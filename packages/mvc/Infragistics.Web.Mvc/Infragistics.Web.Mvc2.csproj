@@ -40,14 +40,10 @@
     <WarningLevel>4</WarningLevel>
     <DocumentationFile>bin\Infragistics.Web.Mvc.XML</DocumentationFile>
   </PropertyGroup>
-  <PropertyGroup>
+  <!-- Strong naming needs the organization's key, which only release builds have (#162). They pass it with
+       -p:AssemblyOriginatorKeyFile=<path>; local and pull-request builds are not strong-named. -->
+  <PropertyGroup Condition="'$(AssemblyOriginatorKeyFile)' != ''">
     <SignAssembly>true</SignAssembly>
-  </PropertyGroup>
-  <PropertyGroup>
-    <DelaySign>true</DelaySign>
-  </PropertyGroup>
-  <PropertyGroup>
-    <AssemblyOriginatorKeyFile>../../../Utils/IGStrongName.key</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Trial|AnyCPU'">
     <OutputPath>bin\</OutputPath>
@@ -848,8 +844,5 @@
   <PropertyGroup>
     <PreBuildEvent>
     </PreBuildEvent>
-  </PropertyGroup>
-  <PropertyGroup>
-    <PostBuildEvent>C:\Work\NetAdvantage\DEV\jQuery\Utils\InstallIntoGAC4.bat $(TargetName) $(TargetPath)</PostBuildEvent>
   </PropertyGroup>
 </Project>

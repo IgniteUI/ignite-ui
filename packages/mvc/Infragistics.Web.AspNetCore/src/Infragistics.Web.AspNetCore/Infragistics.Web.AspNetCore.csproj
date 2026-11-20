@@ -13,12 +13,10 @@
     <TargetFrameworks Condition="'$(SolutionName)' == 'Infragistics.IgniteUI.SamplesBrowser'">net10.0</TargetFrameworks>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <AssemblyName>Infragistics.Web.AspNetCore</AssemblyName>
-    <!-- Strong naming needs a key, and the repository has none (#2): sign only when the build passes one
-         (-p:AssemblyOriginatorKeyFile=...). Delay-sign on Windows and public-sign elsewhere; the compiler rejects both
-         at once (CS7102), which broke every build on Linux. Without a key the assembly was never signed (CS7033). -->
+    <!-- Strong naming needs the organization's key, which only release builds have (#162). They pass it with
+         -p:AssemblyOriginatorKeyFile=<path> and the assembly is fully signed; local and pull-request builds are not
+         strong-named. -->
     <SignAssembly Condition="'$(AssemblyOriginatorKeyFile)' != ''">true</SignAssembly>
-    <DelaySign Condition="'$(AssemblyOriginatorKeyFile)' != '' and '$(OS)' == 'Windows_NT'">true</DelaySign>
-    <PublicSign Condition="'$(AssemblyOriginatorKeyFile)' != '' and '$(OS)' != 'Windows_NT'">true</PublicSign>
     <PackageId>Infragistics.Web.AspNetCore</PackageId>
     <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
   </PropertyGroup>
