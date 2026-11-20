@@ -54,7 +54,7 @@ jobs:
 
   mvc:
     name: MVC 4 and MVC 5
-    # Visual Studio 2022, with the ASP.NET web development workload the projects import targets from.
+    # Visual Studio (2026 on this image), with the ASP.NET web development workload the projects import targets from.
     runs-on: windows-2025
     timeout-minutes: 30
     steps:
