@@ -166,7 +166,9 @@ export async function hideColumn($grid, key) {
  * - the `<col>` widths of each part's header, body and footer tables are the column widths, and the
  *   tables are as wide as their columns (unless `widths` is false: a virtual grid narrows its last
  *   column for the vertical scrollbar);
- * - each part's body shows the records of the data view, with the values of its columns;
+ * - each part's body shows the records of the data view, with the values of its columns (a grid
+ *   with row virtualization renders only the records around the rows in view: its rows are compared
+ *   with as many records from the top of the data view as it renders, so check it scrolled to the top);
  * - the two parts line up (see `expectPartsAligned`).
  */
 export function expectSplitLayout($grid, { fixed, unfixed, headerRows = 1, headers = true, widths = true }) {
@@ -177,7 +179,10 @@ export function expectSplitLayout($grid, { fixed, unfixed, headerRows = 1, heade
         .toEqual(fixingDirection($grid) === 'right' ? [...unfixed, ...fixedKeys] : [...fixedKeys, ...unfixed]);
     expect(!!grid.hasFixedColumns(), 'hasFixedColumns').toBe(fixed.length > 0);
 
-    const records = grid.dataSource.dataView();
+    const dataView = grid.dataSource.dataView();
+    const records = grid.options.rowVirtualization || grid.options.virtualization
+        ? dataView.slice(0, $grid.children('tbody').children('tr').length)
+        : dataView;
     const shown = (keys) => keys.map((key) => columns.find((column) => column.key === key)).filter((column) => !column.hidden);
     const expectPart = (part, keys, name) => {
         const [actual, expected] = [describePart(part), expectedPart(shown(keys), records, headerRows)];
