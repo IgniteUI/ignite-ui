@@ -26,7 +26,13 @@ export default defineConfig({
         testTimeout: 15000,
         browser: {
             enabled: true,
-            provider: playwright({ actionTimeout: 5000 }),
+            provider: playwright({
+                actionTimeout: 5000,
+                // Playwright starts headless Chromium with --hide-scrollbars, and scrollbars then
+                // take no room. The controls size and pad their parts for the scrollbars, so the
+                // tests run with scrollbars as users see them.
+                launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'] },
+            }),
             headless: true,
             instances: [{ browser: 'chromium' }],
             viewport: { width: 1280, height: 1024 },
