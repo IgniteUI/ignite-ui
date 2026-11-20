@@ -3125,40 +3125,70 @@ namespace Infragistics.Web.Mvc
 
         private static bool HasRemoteFeature(IGridModel model)
         {
-            if (model.Features != null)
+            return GridModel.HasRemoteFeature(model, model.DataSourceUrl);
+        }
+
+        /// <param name="grid">The model or one of its column layouts.</param>
+        /// <param name="modelDataSourceUrl">
+        /// The model's data source URL. A layout without one of its own gets its rows through the model's:
+        /// GetData(path, layout) applies the layout's features with the model.
+        /// </param>
+        private static bool HasRemoteFeature(IGridModel grid, string modelDataSourceUrl)
+        {
+            string dataSourceUrl = string.IsNullOrEmpty(grid.DataSourceUrl) ? modelDataSourceUrl : grid.DataSourceUrl;
+            if (grid.Features != null)
             {
-                foreach (GridFeature feature in model.Features)
+                foreach (GridFeature feature in grid.Features)
                 {
-                    OpType? type = null;
-                    if (feature is GridPaging)
-                        type = ((GridPaging)feature).Type;
-                    else if (feature is GridSorting)
-                        type = ((GridSorting)feature).Type;
-                    else if (feature is GridFiltering)
-                        type = ((GridFiltering)feature).Type;
-                    else if (feature is GridGroupBy)
-                        type = ((GridGroupBy)feature).Type;
-                    else if (feature is GridSummaries)
-                        type = ((GridSummaries)feature).Type;
-                    else if (feature is GridAppendRowsOnDemand)
-                        type = ((GridAppendRowsOnDemand)feature).Type;
-                    if (type == OpType.Remote)
+                    if (GridModel.IsRemote(feature, dataSourceUrl))
                     {
                         return true;
                     }
                 }
             }
-            if (model.ColumnLayouts != null)
+            if (grid.ColumnLayouts != null)
             {
-                foreach (IGridModel layout in model.ColumnLayouts)
+                foreach (IGridModel layout in grid.ColumnLayouts)
                 {
-                    if (GridModel.HasRemoteFeature(layout))
+                    if (GridModel.HasRemoteFeature(layout, modelDataSourceUrl))
                     {
                         return true;
                     }
                 }
             }
             return false;
+        }
+
+        /// <summary>
+        /// Whether the feature transforms the data by the request's parameters, by the rule of its TransformDataSource for
+        /// its Type.
+        /// </summary>
+        /// <param name="feature">A feature of the model or of a column layout.</param>
+        /// <param name="dataSourceUrl">The data source URL of the grid whose rows the feature transforms.</param>
+        private static bool IsRemote(GridFeature feature, string dataSourceUrl)
+        {
+            // Group by groups the rows unless its Type is Local.
+            if (feature is GridGroupBy)
+            {
+                return ((GridGroupBy)feature).Type != OpType.Local;
+            }
+            OpType? type;
+            if (feature is GridPaging)
+                type = ((GridPaging)feature).Type;
+            else if (feature is GridAppendRowsOnDemand)
+                type = ((GridAppendRowsOnDemand)feature).Type;
+            else if (feature is GridSorting)
+                type = ((GridSorting)feature).Type;
+            else if (feature is GridFiltering)
+                type = ((GridFiltering)feature).Type;
+            else if (feature is GridSummaries)
+                type = ((GridSummaries)feature).Type;
+            else
+                return false; // The other features leave the data as it is.
+            // Paging and append rows on demand page when their Type is unset and the grid has a data source URL.
+            // Sorting, filtering and summaries apply the request's expressions whatever their Type, and igGrid sends
+            // them in the same cases: when the feature is remote, which an unset Type is for a remote data source.
+            return type == OpType.Remote || (type == null && !string.IsNullOrEmpty(dataSourceUrl));
         }
         #endregion //GetData
 
