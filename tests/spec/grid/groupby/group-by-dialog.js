@@ -43,8 +43,12 @@ export function groupByDialog($grid) {
         closeButton: () => root().find('a.ui-dialog-titlebar-close'),
         /** The field of the layouts drop-down of a hierarchical grid; shows the selected layout. */
         layoutsField: () => $(`#${id}_groupby_modalDialog_layoutsDDField`),
+        /** The layouts drop-down, which slides open below its field and holds the layouts tree. */
+        layoutsDropDown: () => $(`#${id}_groupby_modalDialog_layoutsDD`),
         /** A node of the layouts tree by its path: `0` is Root, `0/0` its first child layout. */
         layoutNode: (path) => $(`#${id}_groupby_modal_treeLayouts`).find(`li[data-path='${path}']`).children('a').first(),
+        /** The texts of the nodes of the layouts tree, in tree order: `Root`, then the layout keys. */
+        layoutNames: () => $(`#${id}_groupby_modal_treeLayouts`).find('li[data-path]').map((_, li) => $(li).children('a').first().text()).get(),
     };
 }
 
