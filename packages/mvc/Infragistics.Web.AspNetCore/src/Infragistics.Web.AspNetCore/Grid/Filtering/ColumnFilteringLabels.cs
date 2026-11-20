@@ -91,7 +91,7 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// <summary>
         /// string representing filtering label
         /// </summary>
-        public string Equals
+        public new string Equals
         {
             get { return GetString("equals"); }
             set { SetString("equals", value); }

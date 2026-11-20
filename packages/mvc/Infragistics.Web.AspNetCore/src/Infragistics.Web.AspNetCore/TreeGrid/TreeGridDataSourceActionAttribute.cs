@@ -78,6 +78,15 @@ namespace Infragistics.Web.Mvc
 			return treeGridModel;
 		}
 		/// <summary>
+		/// Instantiate tree grid model for the request (the overload OnActionExecutionAsync uses)
+		/// </summary>
+		/// <param name="context">The request.</param>
+		/// <returns></returns>
+		internal override GridModel InstantiateGridModel(HttpContext context)
+		{
+			return new InternalTreeGridModel(context);
+		}
+		/// <summary>
 		/// Set specific properties for the TreeGrid model from query string.
 		/// </summary>
 		/// <param name="gridModel">The grid model.</param>
@@ -86,19 +95,21 @@ namespace Infragistics.Web.Mvc
 		{
 			TreeGridModel treegridModel = (TreeGridModel)gridModel;
 			int expDepth;
-			if (queryString[TreeGridModel.CHILD_DATA_URL_KEY].ToString() != null)
+			// Only the parameters the request has, as in MVC 5: a missing key of an IQueryCollection reads as an empty
+			// value, which replaced the defaults of the data source settings (expanded and data level keys) with "".
+			if (queryString.ContainsKey(TreeGridModel.CHILD_DATA_URL_KEY))
 			{
 				treegridModel.ChildDataKey = queryString[TreeGridModel.CHILD_DATA_URL_KEY];
 			}
-			if (queryString[TreeGridModel.PROPERTY_EXPANDED_KEY].ToString() != null) {
+			if (queryString.ContainsKey(TreeGridModel.PROPERTY_EXPANDED_KEY)) {
 				treegridModel.DataSourceSettings.PropertyExpanded = queryString[TreeGridModel.PROPERTY_EXPANDED_KEY];
 			}
-			if (queryString[TreeGridModel.PROPERTY_DATA_LEVEL_KEY].ToString() != null)
+			if (queryString.ContainsKey(TreeGridModel.PROPERTY_DATA_LEVEL_KEY))
 			{
 				treegridModel.DataSourceSettings.PropertyDataLevel = queryString[TreeGridModel.PROPERTY_DATA_LEVEL_KEY];
 			}
 			// M.H. 19 June 2015 Fix for bug 201454: When remote paging is enabled the  InitialExpandDepth option is not taken into account
-			if (queryString[TreeGridModel.PROPERTY_INITIAL_EXPAND_DEPTH_KEY].ToString() != null)
+			if (queryString.ContainsKey(TreeGridModel.PROPERTY_INITIAL_EXPAND_DEPTH_KEY))
 			{
 				if (int.TryParse(queryString[TreeGridModel.PROPERTY_INITIAL_EXPAND_DEPTH_KEY], out expDepth)) 
 				{
@@ -148,6 +159,8 @@ namespace Infragistics.Web.Mvc
 	class InternalTreeGridModel : TreeGridModel
 	{
         public InternalTreeGridModel() {
+        }
+        public InternalTreeGridModel(HttpContext context) : base(context) {
         }
         internal override List<object[]> ToArrays(IQueryable queryable)
 		{

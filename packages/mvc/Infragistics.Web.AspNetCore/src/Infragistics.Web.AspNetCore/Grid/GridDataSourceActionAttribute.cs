@@ -180,7 +180,7 @@ namespace Infragistics.Web.Mvc
                 }
                 // model.DataBind();
                 // create JSON, assuming that all records from the IQueryable Type will be included as columns
-                resultContext.Result = model.GetData(filterContext.HttpContext);
+                resultContext.Result = await model.GetDataAsync(filterContext.HttpContext);
             }
         }
 

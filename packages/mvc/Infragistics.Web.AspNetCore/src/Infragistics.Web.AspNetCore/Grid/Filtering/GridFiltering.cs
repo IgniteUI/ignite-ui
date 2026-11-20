@@ -76,7 +76,7 @@ namespace Infragistics.Web.Mvc
 		/// <summary>
 		/// a list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns. 
 		/// </summary>
-		public Infragistics.Web.Mvc.Grid.Filtering.FilteringLocale Locale
+		public new Infragistics.Web.Mvc.Grid.Filtering.FilteringLocale Locale
 		{
 			get { return GetValue<Infragistics.Web.Mvc.Grid.Filtering.FilteringLocale>("locale"); }
 			set { SetValue<Infragistics.Web.Mvc.Grid.Filtering.FilteringLocale>("locale", value); }

@@ -50,7 +50,7 @@ namespace Infragistics.Web.Mvc.Scheduler
         /// <see cref="SchedulerViewModeSettings.Views"/>
         /// </summary>
         /// <param name="viewMode"><see cref="SchedulerViewMode"/></param>
-        /// <returns></returns
+        /// <returns></returns>
         public SchedulerViewModeSettingsWrapper View(SchedulerViewMode viewMode)
         {
             this.Model.Views.Add(viewMode);

@@ -261,7 +261,7 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// the chart sync channel
         /// </summary>
-        public DataChart<T> SyncChannel(string syncChannel)
+        public new DataChart<T> SyncChannel(string syncChannel)
         {
             Model.SyncChannel = syncChannel;
             return this;

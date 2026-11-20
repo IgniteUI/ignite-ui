@@ -47,7 +47,7 @@ namespace Infragistics.Web.Mvc
 		/// <summary>
 		/// a list of configurable and localized labels. 
 		/// </summary>
-		public Infragistics.Web.Mvc.Grid.Hiding.HidingLocale Locale
+		public new Infragistics.Web.Mvc.Grid.Hiding.HidingLocale Locale
 		{
 			get { return GetValue<Infragistics.Web.Mvc.Grid.Hiding.HidingLocale>("locale"); }
 			set { SetValue<Infragistics.Web.Mvc.Grid.Hiding.HidingLocale>("locale", value); }

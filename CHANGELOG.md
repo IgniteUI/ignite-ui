@@ -35,6 +35,8 @@ adds an entry under "Unreleased" in the same pull request.
   `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
   of jQuery objects. (#94)
 - igGridPaging: `destroy` removes the page size drop-down shown above the grid. (#70)
+- igGridFiltering: with the Japanese resources, the aria-label of each filter editor names its column
+  instead of reading `${columName}`. (#131)
 - igGridPaging, igTreeGridPaging: `destroy` shows every record again instead of keeping the current
   page until the grid is bound again, also when the grid was given a data source instance. As
   documented, it now rebinds the grid: `dataBinding` and `dataBound` fire, and remote data is
@@ -43,6 +45,9 @@ adds an entry under "Unreleased" in the same pull request.
   `showPagerRecordsLabel` or `visiblePageCount` after initialization still throws, but no longer
   changes the option's value. A refused change of `type` to `"remote"` no longer stops local paging at
   the next data bind. (#72)
+- igGridResizing: no longer throws `ths.push is not a function` with jQuery 4 in a grid with fixed
+  columns, so such a grid can be created and `fixColumn` works again. jQuery 4 removed the array
+  methods of jQuery objects. (#103)
 - igDataSource, igHtmlEditor and the loader: no longer throw `$.trim is not a function` with jQuery 4,
   which removed `jQuery.trim`. With igDataSource this broke remote data and filtering in every control
   bound through it. ([#2302](https://github.com/IgniteUI/ignite-ui/issues/2302)) (#73)
@@ -58,12 +63,64 @@ adds an entry under "Unreleased" in the same pull request.
   again, `changeLocale` skipped the buttons of collapsed groups and the deselect-all overlay of
   igGridRowSelectors, and an igHierarchicalGrid bound with knockout could create a child grid twice.
   (#133)
+- ASP.NET Core: a tree grid bound to a controller action with `[TreeGridDataSourceAction]` gets its
+  data. The action failed with an `InvalidCastException` on every request, and remote filtering and
+  paging of all levels failed with an `ArgumentNullException` as well. (#58)
+- ASP.NET Core: the CategoryChart helper renders the chart's container. It wrote the text
+  `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder` in its place, so no chart appeared. (#59)
+- ASP.NET Core: `TreeModel.GetData(path, binding)` answers igTree's load on demand requests with the child
+  nodes' fields. It answered with an empty object per child, so expanding a node showed blank nodes. (#60)
+- ASP.NET Core: igUpload shows the errors and messages of the upload middleware, for example a file
+  refused by an `UploadStarting` handler. The middleware answered in UTF-16, which igUpload cannot read,
+  so a refused upload looked uploaded. It answers in UTF-8 now, as `text/xml`. (#61)
+- ASP.NET Core: the upload middleware works with the default settings of Kestrel and IIS, which refuse
+  synchronous I/O. The file size request and uploads over the size limit failed with "Synchronous
+  operations are disallowed" unless `AllowSynchronousIO` was set. (#62)
+- ASP.NET Core: `UseUploadHandlerMiddleware()` answers only igUpload's status requests, the requests for
+  `IGUploadStatusHandler.ashx` (igUpload's default progress URL, relative to the page) in any folder, and
+  other requests reach the rest of the application. It answered every request with `key` and `command`
+  parameters, whatever its path, with the upload status, and then ran the rest of the pipeline on the
+  started response, which logged an `InvalidOperationException`. For a progress URL with another file
+  name, pass its path: `app.UseUploadHandlerMiddleware("/your/path")`. (#63)
+- ASP.NET Core: the upload middleware resolves a relative upload folder (`UploadAppSettings.FileUploadPath`,
+  by default `~/Uploads`) against the application's content root and creates it when it is missing. It
+  used the current directory of the process, so uploads went to an unexpected folder or failed when the
+  application was started from another folder, for example as a service. Absolute folders are used as
+  they are. (#64)
+- ASP.NET Core: `GridModel.GetData()` and `GetData(path, layout)` no longer ignore the grid's remote
+  paging, sorting and filtering without a word when the model was created without the request
+  (`new GridModel()`, as in ASP.NET MVC) and answered with the first page, unsorted and unfiltered.
+  They now throw an `InvalidOperationException` that says how to pass the request: create the model
+  with `new GridModel(HttpContext)`, or call the new `GetData(HttpContext)` or
+  `GetData(HttpContext, path, layout)`. Models without remote features are not affected. (#65)
+- ASP.NET Core: a grid that requests its data with POST (`requestType: "POST"`) gets the page, sort
+  order and filter it asks for. Through `[GridDataSourceAction]` such requests failed with an
+  `ArgumentNullException`; `GridModel.GetData()` ignored their parameters, or applied them after the
+  records were written. The new `GridModel.GetDataAsync` and `DataBindAsync` methods read the request
+  without blocking a thread. (#66)
+- ASP.NET Core: `LargeJsonResult` writes the value it is created with: `new LargeJsonResult(value)`
+  wrote an empty body, because its `Value` property hid `JsonResult.Value`. `Value` is now
+  `JsonResult.Value`. `LargeJsonResult` and `ComboJsonResult` also finish only when the whole body is
+  written, so large answers are no longer cut off. (#67)
+- ASP.NET Core: the TileManager helper sets igTileManager's `splitterOptions` (enabled, collapsible,
+  collapsed and the splitter's events) with `SplitterOptions(...)`, as the ASP.NET MVC helper does.
+  Views ported from ASP.NET MVC that used it did not compile. (#68)
+- ASP.NET Core: the package's assemblies are built without the `DEBUG` symbol, so the wrapper's
+  debug-only checks (`Debug.Assert`) are no longer compiled into them, and IntelliSense shows the
+  descriptions of `GridUpdating.SaveChangesSuccessHandler`, `SaveChangesErrorHandler`, `WrapAround` and
+  `RowEditDialogOptions`, `ComboModel.Disabled`, `GroupByColumnSettingWrapper.CompareFunc` and
+  `SchedulerViewModeSettingsWrapper.View`, whose comments were malformed. (#74)
 
 ### Security
 
 - ASP.NET Core: on .NET 5 the package depends on Newtonsoft.Json 13.0.3 instead of 12.0.2, which has a
   known high severity vulnerability
   ([GHSA-5crp-9r3c-p9vr](https://github.com/advisories/GHSA-5crp-9r3c-p9vr)). (#74)
+- ASP.NET Core: the package no longer depends on the `IgniteUI` package of the client files (`IgniteUI.JP`
+  for `Infragistics.Web.AspNetCore.JP`), which brought old jQuery packages with known moderate severity
+  vulnerabilities (jQuery 3.0.0, jQuery UI 1.12.0) into every project that referenced the wrapper.
+  ASP.NET Core projects could not use that package's files; get the client files from npm
+  (`@infragistics/ignite-ui-full`) or the Infragistics CDN. (#69)
 
 ## 25.1.3 - 2026-06-03
 

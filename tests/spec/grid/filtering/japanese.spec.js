@@ -70,4 +70,16 @@ describe('igGridFiltering with the Japanese resources', () => {
         expect(dataRows($grid)).toHaveLength(3);
         expect(filterInput($grid, 'colD').val()).toBe('True');
     });
+
+    // #131: the Japanese text spelled its placeholder ${columName}, so the label showed the placeholder
+    // instead of the column's name.
+    it('names the column in the aria-label of each filter editor', async () => {
+        const $grid = await japaneseGrid();
+
+        for (const [key, headerText] of [['colA', '列A'], ['colB', '列B'], ['colC', '列C']]) {
+            const label = filterInput($grid, key).attr('aria-label');
+            expect(label, key).toMatch(new RegExp(`^列 ${headerText} のフィルター エディター `));
+            expect(label, key).not.toContain('${');
+        }
+    });
 });

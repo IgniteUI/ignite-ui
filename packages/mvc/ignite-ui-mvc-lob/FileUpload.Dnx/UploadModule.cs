@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
 using System.Text;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
 
@@ -58,6 +59,9 @@ namespace Infragistics.Web.Mvc.MiddleWare
 
                 //HttpWorker worker = this.GetWorkerRequest(context);
                 UploadSettings.AppSettings = _appSettings;
+                // A relative upload folder is resolved against the application's content root.
+                IHostEnvironment environment = context.RequestServices?.GetService(typeof(IHostEnvironment)) as IHostEnvironment;
+                UploadSettings.ContentRootPath = environment?.ContentRootPath;
                 int bufferSize = UploadSettings.GetBufferSize;
                 string boundary;
                 StringValues ct;
@@ -84,7 +88,8 @@ namespace Infragistics.Web.Mvc.MiddleWare
                     {
                         UploadProgressManager.Instance.AddFileSize(key, length);
 
-                        context.Response.Body.Flush();
+                        // Asynchronously: Kestrel and IIS refuse synchronous I/O by default (AllowSynchronousIO).
+                        await context.Response.Body.FlushAsync();
                         // application.Context.Response.Close();
                         // We should NOT use response.Flush or respone.End because it waits till the whole request is processed and then return response
                         return;
@@ -98,7 +103,7 @@ namespace Infragistics.Web.Mvc.MiddleWare
                             if (isHtml5)
                             {
                                 context.Response.StatusCode = 404;
-                                context.Response.Body.Flush();
+                                await context.Response.Body.FlushAsync();
                             }
                             return;
                         }
@@ -115,7 +120,7 @@ namespace Infragistics.Web.Mvc.MiddleWare
                                 //if (worker.GetPreloadedEntityBodyLength() > 0)
                                 //{
                                 // Read the first portion of data from the client
-                                data = ReadFully(request.Body);
+                                data = await ReadFullyAsync(request.Body);
 
                                 rp.ProcessData(data, data.Length); //(data, 0, data.Length);
                                 bytesRead = data.Length;
@@ -169,8 +174,10 @@ namespace Infragistics.Web.Mvc.MiddleWare
 								{
 									message += string.Format("<serverMessage>{0}</serverMessage>", rp.ServerMessage);
 								}
-								byte[] byteData = GetBytes(String.Format("<root>{0}</root>", message));
+								// UTF-8, as the MVC 5 module wrote it (Response.Write): igUpload reads the answer as UTF-8 text.
+								byte[] byteData = Encoding.UTF8.GetBytes(String.Format("<root>{0}</root>", message));
                                 context.Response.StatusCode = 200;
+                                context.Response.ContentType = "text/xml; charset=utf-8";
                                 await context.Response.Body.WriteAsync(byteData, 0, byteData.Length);                              
                                 return;
                             }
@@ -224,23 +231,22 @@ namespace Infragistics.Web.Mvc.MiddleWare
         {
         }
 
-        static byte[] GetBytes(string str)
-        {
-            byte[] bytes = new byte[str.Length * sizeof(char)];
-            System.Buffer.BlockCopy(str.ToCharArray(), 0, bytes, 0, bytes.Length);
-            return bytes;
-        }
-
+        /// <summary>
+        /// Reads a stream to its end. It blocks until the stream is read; the middleware itself reads the request
+        /// asynchronously.
+        /// </summary>
+        /// <param name="input">The stream.</param>
+        /// <returns>The bytes read.</returns>
         public static byte[] ReadFully(Stream input)
         {
-            byte[] buffer = new byte[16 * 1024];
+            return ReadFullyAsync(input).GetAwaiter().GetResult();
+        }
+
+        private static async Task<byte[]> ReadFullyAsync(Stream input)
+        {
             using (MemoryStream ms = new MemoryStream())
             {
-                Task<int> read;
-                while ((read = input.ReadAsync(buffer, 0, buffer.Length)).Result > 0)
-                {
-                    ms.WriteAsync(buffer, 0, read.Result);
-                }
+                await input.CopyToAsync(ms);
                 return ms.ToArray();
             }
         }

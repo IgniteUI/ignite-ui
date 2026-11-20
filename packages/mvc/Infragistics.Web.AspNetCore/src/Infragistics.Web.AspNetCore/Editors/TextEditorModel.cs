@@ -263,7 +263,7 @@ namespace Infragistics.Web.Mvc
         /// Sets strings used for button titles.
         /// Note: Locale properties take priority over those defined in $.ig.Editor.locale in localization script files.
         /// </summary>
-        public EditorLocaleOptions Locale
+        public new EditorLocaleOptions Locale
         {
             get { return this.GetModel<EditorLocaleOptions>("locale"); }
             set { this.SetModel<EditorLocaleOptions>("locale", value); }

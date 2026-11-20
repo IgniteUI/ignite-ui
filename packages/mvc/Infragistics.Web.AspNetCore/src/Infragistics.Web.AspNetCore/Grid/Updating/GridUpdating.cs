@@ -45,7 +45,7 @@ namespace Infragistics.Web.Mvc
 		/// <summary>
 		/// a list of configurable and localized labels. 
 		/// </summary>
-		public Infragistics.Web.Mvc.Grid.Updating.UpdatingLocale Locale
+		public new Infragistics.Web.Mvc.Grid.Updating.UpdatingLocale Locale
 		{
 			get { return GetValue<Infragistics.Web.Mvc.Grid.Updating.UpdatingLocale>("locale"); }
 			set { SetValue<Infragistics.Web.Mvc.Grid.Updating.UpdatingLocale>("locale", value); }
@@ -172,7 +172,6 @@ namespace Infragistics.Web.Mvc
 			set { this.SetBool("excelNavigationMode", value); }
 		}
 		/// <summary>
-
 		/// Specifies a custom function to be called when AJAX request to the updateUrl option succeeds. 
 		/// Receives as argument the data returned by the server
 		/// </summary>
@@ -182,7 +181,6 @@ namespace Infragistics.Web.Mvc
 			set { this.SetString("saveChangesSuccessHandler", value); }
 		}
 		/// <summary>
-
 		/// Specifies a custom function to be called when AJAX request to the updateUrl option fails. 
 		/// Receives three arguments - the jqXHR, string describing the type of error and an optional exception object
 		/// </summary>
@@ -210,7 +208,6 @@ namespace Infragistics.Web.Mvc
 			set { this.SetString("swipeDistance", value); }
 		}
 		/// <summary>
-
 		/// Controls whether the widget will wrap around the grid when editing reaches
 		/// a cell in one of the edges of the data view.
 		/// </summary>
@@ -220,7 +217,6 @@ namespace Infragistics.Web.Mvc
 			set { this.SetBool("wrapAround", value); }
 		}
         /// <summary>
-
         /// A list of options controlling the rendering behavior of the row edit dialog.
         /// If the edit mode is not 'dialog' these have no effect.
         /// </summary>

@@ -89,8 +89,9 @@ it from its content root (the project folder); only the folders above that hold 
   packages (net7.0 assets; the patched SkiaSharp and System.Security.Cryptography.Pkcs are referenced directly
   because the packages ask for vulnerable versions). The PDF/XPS sample asks for the Meiryo font: the server
   needs it (it is not on Windows without the Japanese supplemental fonts, and the report then falls back to
-  Microsoft Sans Serif, which has no Japanese glyphs). The packages depend on System.Drawing.Common, which .NET
-  supports on Windows only; they were checked on Windows (where the site ran before), not on Linux.
+  Microsoft Sans Serif, which has no Japanese glyphs). The packages measure text with SkiaSharp: the project
+  references its Linux native libraries too, which need `libfontconfig1` on a Linux machine (#77). The packages
+  also depend on System.Drawing.Common, which .NET supports on Windows only; the samples do not call it.
 - **Data service.** `/api/…` (`Controllers/DataController.cs`) is the Web API of the MVC 5 site with the same
   URLs and answers: `products` (and `products/{id}`), `employees`, `categories`, `invoices`, `customers`,
   `customers-with-orders`, `orders` (with PUT, POST and DELETE for grid/rest-editing) and `gridperformance`.
@@ -330,8 +331,18 @@ service) and tests of the running app in memory (`WebApplicationFactory`, Englis
 (JSON, JSONP, errors, per-visitor REST changes), search, sample pages, 404s and redirects, and the samples'
 `$$(key)` strings (code viewer, `js/`, controller answers, the Excel export). Pages of ASP.NET samples are not
 covered there: the app requests them from itself over HTTP, which needs a real server.
+`WrapperTests` checks the samples' server side through the wrapper source, the fixes of #57 (see "Known issues in the
+ASP.NET Core wrappers"); it is left out of a build against the published package. The wrapper's own tests are in
+`packages/mvc/Infragistics.Web.AspNetCore/test`.
 `Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests` tests the Shared library. The MVC 5 test projects'
 tests had been commented out except four, which are kept; the rest were removed with their System.Web mocks.
+
+On Linux, the Excel export test needs `libfontconfig1` (see "Documents" above).
+
+**CI.** `.github/workflows/samples-browser-ci.yml` runs `npm ci`, builds the solution and runs these tests on an
+Ubuntu runner for every pull request that changes `apps/samples-browser`, `apps/shared` or `packages/mvc`, and
+on `master`. It signs in to the licensed feeds with the organization's secrets `PACKAGES_INFRAGISTICS_COM_NPM_TOKEN`
+and `PACKAGES_INFRAGISTICS_COM_NUGET_API_KEY` (the key is the password of the user `api`).
 
 ## Not ported
 
@@ -360,18 +371,28 @@ Decided for #54, with the code, settings and pages that only served them:
 
 ### Known issues in the ASP.NET Core wrappers
 
-Found while porting (Infragistics.Web.AspNetCore 9.25.1.4), to be fixed in `packages/mvc`:
+Found while porting (Infragistics.Web.AspNetCore 9.25.1.4) and logged under #57, each with a reproduction in this
+app, and fixed in the wrapper source of `packages/mvc`, which the app builds by default. The published package still
+has them: a build with `-p:IgniteUIWrapperSource=package` defines `IGNITEUI_WRAPPER_PACKAGE`, which keeps the app's
+workarounds below for that build and leaves out the tests of the fixes (`WrapperTests`, see "Tests"); the other
+defects show again there. The ones that show in this app:
 
-Logged under #57, each with a reproduction in this app. The ones that show here:
-
-- #58: `[TreeGridDataSourceAction]` throws on every request, so the tree grid samples with remote data (remote
-  features, load on demand, updating, KnockoutJS) get no data.
-- #59: `category-chart/aspnet-mvc-helper` shows the text `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder`
+- #58: `[TreeGridDataSourceAction]` threw on every request, so the tree grid samples with remote data (remote
+  features, load on demand, updating, KnockoutJS) got no data.
+- #59: `category-chart/aspnet-mvc-helper` showed the text `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder`
   instead of the chart.
-- #60: `tree/aspnet-mvc-load-on-demand` expands to blank nodes.
-- #68: the TileManager wrapper has no `SplitterOptions`; `tile-manager/aspnet-mvc-helper` uses the default
-  splitter.
-- #65: `GridModel.GetData()` applies remote paging, sorting and filtering only when the model is created with
-  `new GridModel(HttpContext)`; the controllers here do that.
-- #61, #62, #63: the upload middleware writes its answer as UTF-16, does synchronous I/O, and its status handler
-  calls the next middleware after answering; `Program.cs` works around all three.
+- #60: `tree/aspnet-mvc-load-on-demand` expanded to blank nodes.
+- #61: the upload middleware wrote its answer as UTF-16, so igUpload missed the server's errors and messages (a refused
+  upload of `file-upload/upload-progress-manager` looked uploaded).
+- #62: the upload middleware did synchronous I/O, which Kestrel refuses. For the package, `Program.cs` buffers the
+  middleware's answers and re-encodes them as UTF-8 (#61, #62).
+- #63: the upload status handler answered every request with `key` and `command` parameters, whatever its path, and
+  then called the next middleware. For the package, `Program.cs` gives it a branch for `IGUploadStatusHandler.ashx` in
+  any folder (igUpload's default progress URL is relative to the page, as on `grid/customize-updating`) and ends the
+  branch there.
+- #65: `GridModel.GetData()` ignored remote paging, sorting and filtering without a word unless the model was created
+  with `new GridModel(HttpContext)`; it now throws instead, and `GetData(HttpContext)` is public. The controllers here
+  create their models with the request.
+- #68: the TileManager wrapper had no `SplitterOptions`, so `tile-manager/aspnet-mvc-helper` could not make its
+  splitter collapsible. For the package, `Application/PublishedWrapperPackage.cs` accepts the view's options and
+  leaves the default splitter.

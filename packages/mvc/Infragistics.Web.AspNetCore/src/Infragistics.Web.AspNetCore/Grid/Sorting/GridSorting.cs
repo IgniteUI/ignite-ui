@@ -68,7 +68,7 @@ namespace Infragistics.Web.Mvc
 		/// <summary>
 		/// a list of configurable and localized labels. 
 		/// </summary>
-		public Infragistics.Web.Mvc.Grid.Sorting.SortingLocale Locale
+		public new Infragistics.Web.Mvc.Grid.Sorting.SortingLocale Locale
 		{
 			get { return GetValue<Infragistics.Web.Mvc.Grid.Sorting.SortingLocale>("locale"); }
 			set { SetValue<Infragistics.Web.Mvc.Grid.Sorting.SortingLocale>("locale", value); }

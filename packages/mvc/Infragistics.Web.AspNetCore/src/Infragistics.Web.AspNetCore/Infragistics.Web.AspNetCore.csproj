@@ -2,6 +2,8 @@
 
   <PropertyGroup>
     <Description>Infragistics.Web.AspNetCore Class Library</Description>
+    <!-- The version of the assembly and of the package (the nuspec's $version$, from PackageVersion). The release build
+         sets the real one (-p:Version=…). -->
     <VersionPrefix>10.25.1.1</VersionPrefix>
     <Authors>Infragistics</Authors>
     <lang></lang>
@@ -9,11 +11,14 @@
     <TargetFrameworks>net5.0;net6.0;net7.0;net8.0;net9.0;net10.0</TargetFrameworks>
     <!-- In the samples browser's solution (apps/samples-browser), only the target framework the app uses. -->
     <TargetFrameworks Condition="'$(SolutionName)' == 'Infragistics.IgniteUI.SamplesBrowser'">net10.0</TargetFrameworks>
-    <DelaySign>true</DelaySign>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <AssemblyName>Infragistics.Web.AspNetCore</AssemblyName>
-    <SignAssembly>true</SignAssembly>
-    <PublicSign Condition=" '$(OS)' != 'Windows_NT' ">true</PublicSign>
+    <!-- Strong naming needs a key, and the repository has none (#2): sign only when the build passes one
+         (-p:AssemblyOriginatorKeyFile=...). Delay-sign on Windows and public-sign elsewhere; the compiler rejects both
+         at once (CS7102), which broke every build on Linux. Without a key the assembly was never signed (CS7033). -->
+    <SignAssembly Condition="'$(AssemblyOriginatorKeyFile)' != ''">true</SignAssembly>
+    <DelaySign Condition="'$(AssemblyOriginatorKeyFile)' != '' and '$(OS)' == 'Windows_NT'">true</DelaySign>
+    <PublicSign Condition="'$(AssemblyOriginatorKeyFile)' != '' and '$(OS)' != 'Windows_NT'">true</PublicSign>
     <PackageId>Infragistics.Web.AspNetCore</PackageId>
     <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
   </PropertyGroup>
@@ -24,16 +29,16 @@
 
   <Target Name="SetNuspecProperties" BeforeTargets="GenerateNuspec">
     <PropertyGroup Condition="'$(lang)' == '' AND '$(ConfigName)' == ''">
-      <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors)</NuspecProperties>
+      <NuspecProperties>version=$(PackageVersion);description="$(Description)";authors=$(Authors)</NuspecProperties>
     </PropertyGroup>
     <PropertyGroup Condition="'$(lang)' != '' AND '$(ConfigName)' != ''">
-      <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);lang=$(lang);ConfigName=$(ConfigName)</NuspecProperties>
+      <NuspecProperties>version=$(PackageVersion);description="$(Description)";authors=$(Authors);lang=$(lang);ConfigName=$(ConfigName)</NuspecProperties>
     </PropertyGroup>
     <PropertyGroup Condition="'$(lang)' == '' AND '$(ConfigName)' != ''">
-      <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);ConfigName=$(ConfigName)</NuspecProperties>
+      <NuspecProperties>version=$(PackageVersion);description="$(Description)";authors=$(Authors);ConfigName=$(ConfigName)</NuspecProperties>
     </PropertyGroup>
     <PropertyGroup Condition="'$(lang)' != '' AND '$(ConfigName)' == ''">
-      <NuspecProperties>version=$(VersionPrefix);description="$(Description)";authors=$(Authors);lang=$(lang)</NuspecProperties>
+      <NuspecProperties>version=$(PackageVersion);description="$(Description)";authors=$(Authors);lang=$(lang)</NuspecProperties>
     </PropertyGroup>
     <Message Importance="high" Text="NuspecProperties: $(NuspecProperties)" />
   </Target>
@@ -75,26 +80,12 @@
 		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.0" />
 	</ItemGroup>
 
-  <PropertyGroup Label="Globals">
-    <SccProjectName>SAK</SccProjectName>
-    <SccProvider>SAK</SccProvider>
-    <SccAuxPath>SAK</SccAuxPath>
-    <SccLocalPath>SAK</SccLocalPath>
-  </PropertyGroup>
-
+  <!--
+    The wrapper's own symbols, appended to the SDK's: TRACE, DEBUG in Debug builds only, and the target framework's
+    (NET10_0, NET10_0_OR_GREATER, …). TRIAL, which the MVC 5 projects define for their trial build, is not defined.
+  -->
   <PropertyGroup>
-	<DefineConstants Condition="'$(TargetFramework)'=='net5.0'">NET5_0</DefineConstants>
-	<DefineConstants Condition="'$(TargetFramework)'=='net6.0'">NET6_0</DefineConstants>
-	<DefineConstants Condition="'$(TargetFramework)'=='net7.0'">NET7_0</DefineConstants>
-  <DefineConstants Condition="'$(TargetFramework)'=='net8.0'">NET8_0</DefineConstants>
-  <DefineConstants Condition="'$(TargetFramework)'=='net9.0'">NET9_0</DefineConstants>
-  <DefineConstants Condition="'$(TargetFramework)'=='net10.0'">NET10_0</DefineConstants>
-    <DefineConstants>TRACE;DEBUG;MVC5;MVC;CLR5;DNX451;DNX;</DefineConstants>
+    <DefineConstants>$(DefineConstants);MVC5;MVC;CLR5;DNX451;DNX</DefineConstants>
     <OutputType>Library</OutputType>
   </PropertyGroup>
-
-  <ItemGroup>
-    <DotNetCliToolReference Include="Microsoft.Extensions.SecretManager.Tools" Version="1.0.0" />
-    <DotNetCliToolReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Tools" Version="1.0.0" />
-  </ItemGroup>
 </Project>

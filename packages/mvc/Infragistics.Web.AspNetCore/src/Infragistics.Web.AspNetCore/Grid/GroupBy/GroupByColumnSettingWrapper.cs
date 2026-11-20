@@ -81,7 +81,7 @@ namespace Infragistics.Web.Mvc
 		/// The function returns the following numeric value:
 		/// 0 - indicating that values are equal
 		/// 1 - indicating that val1 > val2
-		/// -1 - indicating that val1 < val2
+		/// -1 - indicating that val1 &lt; val2
 		/// </summary>
 		/// <param name="compareFunc">The compare function.</param>
 		/// <returns></returns>

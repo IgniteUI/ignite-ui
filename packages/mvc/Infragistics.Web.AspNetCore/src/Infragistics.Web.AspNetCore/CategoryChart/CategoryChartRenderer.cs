@@ -86,7 +86,10 @@ namespace Infragistics.Web.Mvc
                 TagBuilder tagBuilder = new TagBuilder("div");
                 tagBuilder.MergeAttribute("id", this._model.ID);
                 tagBuilder.MergeAttributes(this._model.HtmlAttributes);
-                builder.Append(tagBuilder.ToString());
+                // As DataChartRenderer: in ASP.NET Core, TagBuilder.ToString() is the type's name, not the markup.
+                StringWriter writer = new StringWriter();
+                tagBuilder.WriteTo(writer, HtmlEncoder.Default);
+                builder.Append(writer);
             }
 
             builder.Append("\r\n");

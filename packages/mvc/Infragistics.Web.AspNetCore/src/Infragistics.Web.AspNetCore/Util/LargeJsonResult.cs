@@ -20,20 +20,20 @@ namespace Infragistics.Web.Mvc
     /// </summary>
     public class LargeJsonResult : JsonResult
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="LargeJsonResult"/> class with the value to serialize
+        /// (<see cref="JsonResult.Value"/>).
+        /// </summary>
+        /// <param name="value">The value to serialize.</param>
         public LargeJsonResult(object value) : base(value)
         {
         }
 
         /// <summary>
-        /// Gets or sets the value to be formatted.
-        /// </summary>
-        public new object Value { get; set; }
-
-        /// <summary>
         /// override set response Types and the instantiation of the JavaScriptSerializer
         /// </summary>
         /// <param name="context"></param>
-        public override Task ExecuteResultAsync(ActionContext context)
+        public override async Task ExecuteResultAsync(ActionContext context)
         {
             if (context == null)
             {
@@ -55,11 +55,9 @@ namespace Infragistics.Web.Mvc
 				string data = JsonConvert.SerializeObject(Value, settings);
 
 				var bytes = System.Text.Encoding.UTF8.GetBytes(data);
-                response.Body.WriteAsync(bytes,0, bytes.Length);
+                await response.Body.WriteAsync(bytes,0, bytes.Length);
                 //(serializer.Serialize(Value));
             }
-
-            return Task.FromResult(true);
         }
 
     }

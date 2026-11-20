@@ -40,7 +40,7 @@ namespace Infragistics.Web.Mvc
 		}
 
 		/// <summary>
-		/// <see cref="GridFiltering.FilteringLocale"/>
+		/// <see cref="GridFiltering.Locale"/>
 		/// </summary>
 		/// <param name="builder"></param>
 		/// <returns></returns>
