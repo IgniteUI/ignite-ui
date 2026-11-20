@@ -45,11 +45,12 @@ function findMSBuild() {
 
 /** The version of a package in a packages.config file. */
 function packageVersion(config, id) {
-    const match = new RegExp(`<package\\s+id="${id.replace(/\./g, '\\.')}"\\s+version="([^"]+)"`).exec(readFileSync(config, 'utf8'));
-    if (!match) {
-        throw new Error(`${config} does not list ${id}.`);
+    for (const [, packageId, version] of readFileSync(config, 'utf8').matchAll(/<package\s+id="([^"]+)"\s+version="([^"]+)"/g)) {
+        if (packageId === id) {
+            return version;
+        }
     }
-    return match[1];
+    throw new Error(`${config} does not list ${id}.`);
 }
 
 function buildMvc(keyArgs) {
