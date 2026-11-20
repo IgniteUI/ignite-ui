@@ -28,10 +28,11 @@ const WITHOUT_HEIGHT = [
     { width: '500px', height: null, expectedWidth: 500 },
     { width: '400px', height: null, expectedWidth: 400 },
 ];
-const WITH_HEIGHT = [
+const withHeight = ({ fixedHeaders }) => [
     { width: null, height: '400px', expectedHeight: 400 },
-    // A height the rows do not fill: no vertical scrollbar.
-    { width: null, height: '3400px', expectedWidth: 450, expectedHeight: 3400 },
+    // A height the rows do not fill: no vertical scrollbar. Without fixed headers the grid keeps the
+    // room for one all the same (bug 99024: so that the last column can still be resized).
+    { width: null, height: '3400px', expectedWidth: 450 + (fixedHeaders ? 0 : $.ig.util.getScrollWidth()), expectedHeight: 3400 },
     { width: '400px', height: '400px', expectedWidth: 400, expectedHeight: 400 },
 ];
 
@@ -55,15 +56,13 @@ const SIZE_TEST = 'renders above the grid, as wide as it, with width $width and 
 
 describe('igGrid caption', () => {
     describe('with fixedHeaders: true', () => {
-        it.each([...WITHOUT_HEIGHT, ...WITH_HEIGHT, { width: '450px', height: '300px', expectedWidth: 450, expectedHeight: 300 }])(SIZE_TEST, captionSizeTest(true));
+        it.each([...WITHOUT_HEIGHT, ...withHeight({ fixedHeaders: true }), { width: '450px', height: '300px', expectedWidth: 450, expectedHeight: 300 }])(SIZE_TEST, captionSizeTest(true));
     });
 
     describe('with fixedHeaders: false', () => {
         it.each(WITHOUT_HEIGHT)(SIZE_TEST, captionSizeTest(false));
 
-        // A grid with a height and fixedHeaders: false: red on jQuery 4 until #95 fixes #94
-        // ("children.push is not a function").
-        it.each(WITH_HEIGHT)(SIZE_TEST, captionSizeTest(false));
+        it.each(withHeight({ fixedHeaders: false }))(SIZE_TEST, captionSizeTest(false));
     });
 
     it.each([

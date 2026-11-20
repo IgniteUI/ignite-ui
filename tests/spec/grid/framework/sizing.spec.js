@@ -112,7 +112,13 @@ describe('igGrid size', () => {
             expect(parseFloat($grid.children('colgroup').children('col').last()[0].style.width)).toBe(250);
             expect(width(parts($grid).header('InStock'))).toBeCloseTo(250, 0);
             expect(width(parts($grid).container())).toBeCloseTo(1700, 0);
-            expect(width($grid)).toBeCloseTo(width(parts($grid).headersTable()), 0);
+            // The data table is not wider than the headers, and its cells line up with the header
+            // cells. (The headers table is wider by the vertical scrollbar, which it reaches over.)
+            const ths = parts($grid).headersTable().find('thead th').get();
+            const tds = $grid.find('tbody > tr:first > td').get();
+            expect(tds).toHaveLength(ths.length);
+            tds.forEach((td, i) => expect(td.getBoundingClientRect().right).toBeCloseTo(ths[i].getBoundingClientRect().right, 0));
+            expect(width($grid)).toBeLessThanOrEqual(width(parts($grid).headersTable()));
         });
 
         it('resizes a virtual grid to a larger and a smaller width in pixels', async () => {

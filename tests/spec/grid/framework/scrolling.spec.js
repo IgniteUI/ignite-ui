@@ -25,7 +25,6 @@ function overflowsHorizontally(element) {
 describe('igGrid scrolling', () => {
     // Bugs 220890 (the header was not fully visible with fixedHeaders: false) and 229818: the last
     // header, footer and data cell make room for the vertical scrollbar by the same padding.
-    // The grid needs a height and fixedHeaders: false: red on jQuery 4 until #95 fixes #94.
     it('pads the last header, footer and data cell alike for the vertical scrollbar when headers scroll with the rows', async () => {
         const $grid = await createGrid({
             dataSource: sellerRecords().concat(sellerRecords().map((record) => ({ ...record, ProductID: record.ProductID + 10 }))),
