@@ -91,10 +91,12 @@ same pull request.
   `Tests/Dev` (one page per pull request, tracked in the checklist of #10; every old test case must have
   a new test that checks it, or a written reason why it was dropped, while the assertion count need not
   match; never change product code to make a test pass). Only a critical product
-  defect gets a test that stays red until it is fixed: no `it.fails`, `it.skip` or exclusions. It is
-  logged as a Bug issue under #35 and listed in the *Known product bugs* table of `Tests/README.md`.
-  Bugs customers have not reported are fixed sparingly, to limit regressions: a defect that is not
-  critical is not logged and gets no failing test; the pull request lists it instead. The
+  defect or a regression (behaviour that used to work, for example on jQuery 3 but not on jQuery 4)
+  gets a test that stays red until it is fixed: no `it.fails`, `it.skip` or exclusions. It is
+  logged as a Bug issue under #35 and listed in the *Known product bugs* table of `Tests/README.md`;
+  regressions are always logged, however small. Bugs customers have not reported are fixed sparingly,
+  to limit regressions: any other defect is not logged and gets no failing test; the pull request
+  lists it instead. The
   `config/<control>/*.json` files are Grunt leftovers. CI measures coverage of `Source/ClientUI` on the
   jQuery 3 line and posts it on every pull request; it is reported, not enforced, until all suites are
   migrated. Do not add coverage thresholds.
