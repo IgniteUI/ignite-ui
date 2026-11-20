@@ -144,5 +144,24 @@ describe('igGridGroupBy with igGridMultiColumnHeaders', () => {
             expect(expanderHeaderCell($grid)).toHaveLength(0);
             expect(shownColumnKeys($grid)).toEqual(COLUMN_KEYS);
         });
+
+        // Known bug GROUPBY-UNBOUND-INITIAL, #145 (Tests/README.md): creating the grid throws
+        // "Cannot read properties of undefined (reading 'show')": _restoreGroupBy ungroups the
+        // unbound column while the grid is created, and _rebind shows a loading indicator that
+        // does not exist yet.
+        it('creates a grid that is grouped by it from the start', async () => {
+            const $grid = await stockGrid({
+                count: 40,
+                columns: rootColumns(),
+                rowVirtualization: false,
+                features: [
+                    { name: 'MultiColumnHeaders' },
+                    { name: 'GroupBy', columnSettings: [{ columnKey: 'UnboundColumn', isGroupBy: true }] },
+                ],
+            });
+
+            expect(shownColumnKeys($grid)).toEqual(COLUMN_KEYS);
+            expect(recordRows($grid)).toHaveLength(40);
+        });
     });
 });
