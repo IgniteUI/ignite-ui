@@ -1113,7 +1113,8 @@
 			var ti = this.grid.options.tabIndex;
 			return $("<div>").attr({
 			    "class": "ui-widget-header ui-priority-secondary",
-                "data-rs-overlay": !!(toCheck),
+                /* a string: jQuery 4's .attr(name, false) removes the attribute changeLocale finds the overlay by */
+                "data-rs-overlay": toCheck ? "true" : "false",
 				"tabIndex": ti,
 				"id": this.grid.id() + (toCheck ? "_" : "_de") + "select_all_overlay"
 			})
