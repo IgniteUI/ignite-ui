@@ -61,6 +61,7 @@ async function loadScripts(urls) {
  *   (`infragistics.ui.grid.paging`); both resolve to the same file.
  * @param {string} [request.locale="en"] Localization to load for each module (`en`, `ja`, …).
  * @param {string[]} [request.regional] Extra regional settings to load (`ja`, `de`, …).
+ * @param {string[]} [request.libraries] Third-party libraries to load after jQuery (`jsrender`).
  * @param {string|false} [request.theme="infragistics"] Theme under css/themes, or false for none.
  * @returns {Promise<JQueryStatic>} The page's jQuery.
  */

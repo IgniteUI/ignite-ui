@@ -36,6 +36,14 @@ const VENDOR = {
     'jquery-ui.js': 'jquery-ui',
 };
 
+/**
+ * Third-party libraries the product works with but does not depend on, which a test can ask for
+ * with `libraries`: the templating engines it supports next to its own (`templatingEngine: "jsRender"`).
+ */
+export const LIBRARIES = {
+    jsrender: 'node_modules/jsrender/jsrender.js',
+};
+
 let index;
 
 /**
@@ -130,7 +138,8 @@ function resolveDependency(fromKey, name) {
     if (!name.startsWith('.')) {
         return { external: name };
     }
-    const key = path.posix.join(path.posix.dirname(fromKey), name).toLowerCase();
+    // A few modules name a dependency with its extension (`./infragistics.templating.js`).
+    const key = path.posix.join(path.posix.dirname(fromKey), name).replace(/\.js$/i, '').toLowerCase();
     if (!scriptIndex().has(key)) {
         throw new Error(`js/${fromKey}.js depends on "${name}", which is in none of the sources.`);
     }
@@ -164,14 +173,20 @@ function styleFor(key) {
  *   (`infragistics.ui.grid.paging`, `modules/i18n/regional/infragistics.ui.regional-ja`).
  * @param {string} [request.locale="en"] Localization resources to load for every module.
  * @param {string[]} [request.regional=[]] Extra regional settings (`ja`, `de`, …) to load.
+ * @param {string[]} [request.libraries=[]] Third-party libraries to load after jQuery (see LIBRARIES).
  * @param {string|false} [request.theme="infragistics"] Theme folder under css/themes, or false.
  * @param {string} [request.jquery] jQuery line (see jquery.mjs).
  * @returns {{ scripts: string[], styles: string[], modules: { file: string, source: string }[] }}
  *   URLs relative to the server root.
  */
-export function resolve({ modules, locale = 'en', regional = [], theme = 'infragistics', jquery } = {}) {
+export function resolve({ modules, locale = 'en', regional = [], libraries = [], theme = 'infragistics', jquery } = {}) {
     if (!Array.isArray(modules) || modules.length === 0) {
         throw new Error('Name at least one widget or module to load.');
+    }
+    for (const name of libraries) {
+        if (!LIBRARIES[name]) {
+            throw new Error(`Unknown library "${name}". Known: ${Object.keys(LIBRARIES).join(', ')}.`);
+        }
     }
     const ordered = [];
     const seen = new Set();
@@ -213,6 +228,8 @@ export function resolve({ modules, locale = 'en', regional = [], theme = 'infrag
     if (vendors.has('jquery-ui')) {
         scripts.push(lib.jqueryUi);
     }
+    // Libraries extend the jQuery that is already there ($.templates, $.render).
+    scripts.push(...libraries.map((name) => LIBRARIES[name]));
 
     // Localization resources go first, the way the combined files carry them.
     const localeKeys = ordered.map((key) => localeKey(key, locale)).filter(Boolean);

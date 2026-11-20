@@ -126,8 +126,8 @@ describe('igGridPaging navigation', () => {
 
 ### Loading the product: `loadIgnite`
 
-`await loadIgnite({ modules, locale, regional, theme })` at the top of the spec loads what the spec
-needs into its page, as classic scripts in dependency order, and returns `$`.
+`await loadIgnite({ modules, locale, regional, libraries, theme })` at the top of the spec loads what
+the spec needs into its page, as classic scripts in dependency order, and returns `$`.
 
 - `modules` — widget names (`igGridPaging`) or module names (`infragistics.ui.grid.paging`,
   `modules/i18n/regional/infragistics.ui.regional-ja`). Dependencies come from each module's AMD
@@ -135,6 +135,9 @@ needs into its page, as classic scripts in dependency order, and returns `$`.
 - `locale` — `en` by default; the localization file of every loaded module is loaded first, the way
   the combined files carry them.
 - `regional` — extra regional settings to load, for example `['ja']`.
+- `libraries` — third-party libraries the product works with but does not depend on, loaded right
+  after jQuery: `['jsrender']` for `templatingEngine: "jsRender"`. They are npm packages listed in
+  `LIBRARIES` in `harness/server/sources.mjs`.
 - `theme` — a folder under `css/themes` (`infragistics` by default) or `false`. The structure style
   sheet of every loaded control is added automatically (`infragistics.ui.grid.*` →
   `structure/modules/infragistics.ui.grid.css`).

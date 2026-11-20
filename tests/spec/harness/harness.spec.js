@@ -32,6 +32,17 @@ describe('test harness', () => {
         expect($.ig.util.getScrollHeight()).toBeGreaterThan(0);
     });
 
+    it('loads a third-party library the product works with, and a module that names a dependency with .js', async () => {
+        expect($.templates).toBeUndefined();
+        await loadIgnite({ modules: ['infragistics.templating.advanced'], libraries: ['jsrender'] });
+        expect($.templates('{{>name}}').render({ name: 'jsRender' })).toBe('jsRender');
+        expect($.ig.tmpl('{{each ${items} }}${items.name} {{/each}}', { items: [{ name: 'a' }, { name: 'b' }] })).toBe('a b ');
+    });
+
+    it('rejects a library it does not know', async () => {
+        await expect(loadIgnite({ modules: ['igGrid'], libraries: ['handlebars'] })).rejects.toThrow('Unknown library "handlebars"');
+    });
+
     it('rejects a widget no module defines', async () => {
         await expect(loadIgnite({ modules: ['igNoSuchWidget'] })).rejects.toThrow('No module defines the widget "igNoSuchWidget"');
     });
