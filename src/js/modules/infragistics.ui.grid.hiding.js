@@ -2279,11 +2279,12 @@
 					if (this.grid._isMultiColumnGrid) {
 						fHCells = $();
 						ufHCells = $();
+						/* jQuery 4 removed push from jQuery objects; this is what jQuery 3's jQuery.fn.push was */
 						$.each(this.grid._headerCells, function (index, cell) {
 							if (self.grid._isFixedElement(cell)) {
-								fHCells.push(cell);
+								Array.prototype.push.call(fHCells, cell);
 							} else {
-								ufHCells.push(cell);
+								Array.prototype.push.call(ufHCells, cell);
 							}
 						});
 						this._renderHiddenColumnIndicatorsHelper(ufHCells, indicators, false);
