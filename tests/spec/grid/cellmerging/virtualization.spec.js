@@ -125,6 +125,9 @@ describe('igGridCellMerging with fixed row and column virtualization', () => {
     it('merges the columns it renders after a horizontal scroll', async () => {
         const $grid = await virtualGrid({
             width: '550px',
+            // The horizontal scrollbar takes room from the rows: leave the rows the room they have
+            // in the grids above, so that 14 are rendered here too.
+            height: `${400 + $.ig.util.getScrollHeight()}px`,
             virtualization: true,
             virtualizationMode: 'fixed',
             columns: productColumns({ all: true }),

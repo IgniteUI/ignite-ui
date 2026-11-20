@@ -1,7 +1,7 @@
 // igGrid checkboxes: how bool columns render with `renderCheckboxes`, and without it.
 import { describe, expect, it } from 'vitest';
 import { columnTexts, dataRows, loadIgnite } from '#harness';
-import { cell, cellCheckbox, cellCheckboxes, checkboxGrid, isCellChecked, middle, records } from './checkboxes.js';
+import { cell, cellCheckbox, cellCheckboxes, checkboxGrid, isCellChecked, middle, records, visibleMiddle } from './checkboxes.js';
 
 await loadIgnite({ modules: ['igGrid'] });
 
@@ -48,18 +48,23 @@ describe('igGrid checkboxes', () => {
         });
 
         // Bug 160198: the checkbox was not centered in its cell.
-        it('centers the checkbox in its cell, also in a row taller than the checkbox', async () => {
+        it('centers the checkbox in its cell, also in a row taller than the checkbox and next to the vertical scrollbar', async () => {
             // Record 1's description wraps over several lines; in the other rows the checkbox cells
             // set the row height.
             const data = records();
             data[0].Description = 'A laptop with a description long enough to wrap over several lines';
-            const $grid = await checkboxGrid({ dataSource: data });
+            // The grid is low enough for the rows to overflow whatever the platform's fonts, so Bool2,
+            // the last column, reaches under the vertical scrollbar: its checkbox belongs in the
+            // middle of the part that shows.
+            const $grid = await checkboxGrid({ dataSource: data, height: '150px' });
             expect(cell($grid, 1, 'Bool1').outerHeight()).toBeGreaterThan(2 * cell($grid, 3, 'Bool1').outerHeight());
+            const scroll = $grid.igGrid('scrollContainer')[0];
+            expect(scroll.scrollHeight).toBeGreaterThan(scroll.clientHeight);
 
             for (const id of [1, 3]) {
                 for (const key of ['Bool1', 'Bool2']) {
                     const $cell = cell($grid, id, key);
-                    const cellMiddle = middle($cell);
+                    const cellMiddle = visibleMiddle($cell);
                     const checkboxMiddle = middle(cellCheckbox($cell).children('span'));
 
                     expect(Math.abs(checkboxMiddle.x - cellMiddle.x), `${key} of ${id} horizontally`).toBeLessThan(2);
