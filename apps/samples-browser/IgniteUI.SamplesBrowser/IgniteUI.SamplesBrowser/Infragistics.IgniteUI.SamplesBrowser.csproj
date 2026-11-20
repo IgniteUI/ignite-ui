@@ -64,6 +64,10 @@
     <PackageReference Include="SkiaSharp" Version="2.88.9" />
     <PackageReference Include="SkiaSharp.HarfBuzz" Version="2.88.9" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
+    <!-- SkiaSharp brings its native libraries for Windows and macOS only; the exports fail on Linux without these
+         (#77). They match SkiaSharp and the HarfBuzzSharp of SkiaSharp.HarfBuzz. Linux also needs libfontconfig1. -->
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="2.88.9" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" Version="7.3.0.3" />
   </ItemGroup>
 
   <!-- App_GlobalResources: Main.resx, read through the strongly typed Resources.Main class in Main1.designer.cs. -->

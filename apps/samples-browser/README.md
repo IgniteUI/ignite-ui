@@ -89,8 +89,9 @@ it from its content root (the project folder); only the folders above that hold 
   packages (net7.0 assets; the patched SkiaSharp and System.Security.Cryptography.Pkcs are referenced directly
   because the packages ask for vulnerable versions). The PDF/XPS sample asks for the Meiryo font: the server
   needs it (it is not on Windows without the Japanese supplemental fonts, and the report then falls back to
-  Microsoft Sans Serif, which has no Japanese glyphs). The packages depend on System.Drawing.Common, which .NET
-  supports on Windows only; they were checked on Windows (where the site ran before), not on Linux.
+  Microsoft Sans Serif, which has no Japanese glyphs). The packages measure text with SkiaSharp: the project
+  references its Linux native libraries too, which need `libfontconfig1` on a Linux machine (#77). The packages
+  also depend on System.Drawing.Common, which .NET supports on Windows only; the samples do not call it.
 - **Data service.** `/api/…` (`Controllers/DataController.cs`) is the Web API of the MVC 5 site with the same
   URLs and answers: `products` (and `products/{id}`), `employees`, `categories`, `invoices`, `customers`,
   `customers-with-orders`, `orders` (with PUT, POST and DELETE for grid/rest-editing) and `gridperformance`.
