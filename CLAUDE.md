@@ -13,13 +13,15 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   the rest of `Tests/Dev` has no runner until it is migrated.
 - `apps/script-combiner` and `apps/theme-exporter` still reference shared files through
   `..\modules\samples-browser\…`, another former submodule. Those files are now in `apps/samples-browser`.
-- GitHub workflows: `igniteui-ci.yml` builds and tests `packages/igniteui`. CodeQL scans JavaScript and
+- GitHub workflows: `igniteui-ci.yml` builds and tests `packages/igniteui`. `samples-browser-ci.yml`
+  builds and tests `apps/samples-browser` on Ubuntu, with the net10.0 build of the ASP.NET Core wrapper it
+  builds from source, when the app, `apps/shared` or `packages/mvc` changes. CodeQL scans JavaScript and
   C# on every pull request through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
   (`.github/dependabot.yml`) updates the npm
   dependencies of `packages/igniteui`, the NuGet dependencies of the ASP.NET Core wrapper and the
-  workflows' actions. `packages/mvc` and the apps have no build workflow yet; their old pipelines were
-  classic Azure DevOps definitions on on-premises agents.
+  workflows' actions. The rest of `packages/mvc` and the other apps have no build workflow yet; their old
+  pipelines were classic Azure DevOps definitions on on-premises agents.
 - The remaining toolchains are old: Bower (only the unmigrated QUnit pages still point into
   `bower_components`), JSHint and JSCS configuration for linting; classic (non-SDK) .NET Framework 4.x
   projects with `packages.config` for most of the .NET code.
@@ -89,10 +91,12 @@ same pull request.
   `Tests/Dev` (one page per pull request, tracked in the checklist of #10; every old test case must have
   a new test that checks it, or a written reason why it was dropped, while the assertion count need not
   match; never change product code to make a test pass). Only a critical product
-  defect gets a test that stays red until it is fixed: no `it.fails`, `it.skip` or exclusions. It is
-  logged as a Bug issue under #35 and listed in the *Known product bugs* table of `Tests/README.md`.
-  Bugs customers have not reported are fixed sparingly, to limit regressions: a defect that is not
-  critical is not logged and gets no failing test; the pull request lists it instead. The
+  defect or a regression (behaviour that used to work, for example on jQuery 3 but not on jQuery 4)
+  gets a test that stays red until it is fixed: no `it.fails`, `it.skip` or exclusions. It is
+  logged as a Bug issue under #35 and listed in the *Known product bugs* table of `Tests/README.md`;
+  regressions are always logged, however small. Bugs customers have not reported are fixed sparingly,
+  to limit regressions: any other defect is not logged and gets no failing test; the pull request
+  lists it instead. The
   `config/<control>/*.json` files are Grunt leftovers. CI measures coverage of `Source/ClientUI` on the
   jQuery 3 line and posts it on every pull request; it is reported, not enforced, until all suites are
   migrated. Do not add coverage thresholds.

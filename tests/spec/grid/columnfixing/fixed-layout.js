@@ -30,6 +30,56 @@ export function unfixedPart($grid) {
     };
 }
 
+/** `left` (the fixed part is left of the unfixed part, the default) or `right`. */
+export function fixingDirection($grid) {
+    return $grid.data('igGridColumnFixing').options.fixingDirection;
+}
+
+/**
+ * The width (px) of a vertical scrollbar in the test browser, 0 when scrollbars take no room. The
+ * grid makes room for its scrollbars by this much (it pads or narrows the last column, and fits
+ * the horizontal scrollbar beside the vertical one), so geometry checks take it from here.
+ */
+export function scrollbarWidth() {
+    return window.jQuery.ig.util.getScrollWidth();
+}
+
+/**
+ * The horizontal scrollbar under the unfixed part: `container` is the bar the user sees, `inner` the
+ * element inside it whose width is the width the bar scrolls through.
+ */
+export function horizontalScrollbar($grid) {
+    return {
+        container: $grid.igGrid('container').find(`#${$grid.attr('id')}_hscroller_container`),
+        inner: $grid.igGrid('container').find(`#${$grid.attr('id')}_hscroller_inner`),
+    };
+}
+
+/** The `style.width` of each `<col>` of a table, as numbers (px). */
+export function colWidths($table) {
+    return $table.children('colgroup').children('col').map((_, col) => parseFloat(col.style.width)).get();
+}
+
+/**
+ * Checks that the fixed part is as tall as the unfixed part beside it and starts at the same height.
+ * The unfixed part is everything the grid shows beside the fixed part: its header, its rows, the
+ * horizontal scrollbar and its footer, whichever the grid has.
+ */
+export function expectPartsSameHeight($grid) {
+    const $fixed = $grid.igGrid('fixedContainer');
+    const $unfixed = $grid.igGrid('container').children(':visible').not($fixed).not(`#${$grid.attr('id')}_caption`);
+    const box = ($elements) => {
+        const rects = $elements.map((_, element) => element.getBoundingClientRect()).get();
+        return {
+            top: Math.round(Math.min(...rects.map(({ top }) => top))),
+            bottom: Math.round(Math.max(...rects.map(({ bottom }) => bottom))),
+        };
+    };
+    expect($fixed.length, 'fixed part rendered').toBe(1);
+    const unfixed = box($unfixed);
+    expect(withinTolerance(box($fixed), unfixed), 'top and bottom of the fixed part').toEqual(unfixed);
+}
+
 /** Fixes the column the way a user does: see `toggleFixing`. */
 export function fixColumn($grid, key) {
     return toggleFixing($grid, key, true);
@@ -72,8 +122,9 @@ function isFixed($grid, key) {
  * Checks that the grid is split as `fixed` and `unfixed` say (column keys, in the order of the
  * column options; hidden columns included) and that both parts show what they should:
  *
- * - the column options list the fixed columns first, flagged `fixed`, then the unfixed ones, and
- *   `hasFixedColumns` agrees; with nothing fixed, the fixed part is not rendered at all;
+ * - the column options list the fixed columns first, flagged `fixed`, then the unfixed ones (the
+ *   other way round with `fixingDirection: 'right'`), and `hasFixedColumns` agrees; with nothing
+ *   fixed, the fixed part is not rendered at all;
  * - each part's header shows its visible columns: `headerRows` rows (the header row, plus the filter
  *   row of igGridFiltering, …) with a cell for each of its columns and the header texts;
  * - the `<col>` widths of each part's header, body and footer tables are the column widths, and the
@@ -84,9 +135,10 @@ function isFixed($grid, key) {
 export function expectSplitLayout($grid, { fixed, unfixed, headerRows = 1 }) {
     const grid = $grid.data('igGrid');
     const columns = grid.options.columns;
+    const fixedKeys = fixed.map((key) => `${key} (fixed)`);
     expect(columns.map(({ key, fixed: isFixedColumn }) => (isFixedColumn ? `${key} (fixed)` : key)), 'column options')
-        .toEqual([...fixed.map((key) => `${key} (fixed)`), ...unfixed]);
-    expect(grid.hasFixedColumns(), 'hasFixedColumns').toBe(fixed.length > 0);
+        .toEqual(fixingDirection($grid) === 'right' ? [...unfixed, ...fixedKeys] : [...fixedKeys, ...unfixed]);
+    expect(!!grid.hasFixedColumns(), 'hasFixedColumns').toBe(fixed.length > 0);
 
     const records = grid.dataSource.dataView();
     const shown = (keys) => keys.map((key) => columns.find((column) => column.key === key)).filter((column) => !column.hidden);

@@ -25,6 +25,13 @@ describe('test harness', () => {
         expect($.ui.igGridPaging).toBeTypeOf('function');
     });
 
+    it('runs a browser whose scrollbars take room', () => {
+        // Headless Chromium hides scrollbars unless vitest.config.mjs tells Playwright otherwise,
+        // and the controls' scrollbar handling then goes untested.
+        expect($.ig.util.getScrollWidth()).toBeGreaterThan(0);
+        expect($.ig.util.getScrollHeight()).toBeGreaterThan(0);
+    });
+
     it('rejects a widget no module defines', async () => {
         await expect(loadIgnite({ modules: ['igNoSuchWidget'] })).rejects.toThrow('No module defines the widget "igNoSuchWidget"');
     });

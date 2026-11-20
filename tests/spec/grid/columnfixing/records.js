@@ -37,3 +37,18 @@ export function columns() {
 export function columnKeys() {
     return columns().map(({ key }) => key);
 }
+
+/** The keys of `columns()` without `keys`, in order. */
+export function columnKeysExcept(...keys) {
+    return columnKeys().filter((key) => !keys.includes(key));
+}
+
+/** `count` employees (the old page's `northwindEmployees`) with ID 1, 2, 3, … */
+export function employees(count) {
+    return Array.from({ length: count }, (_, i) => ({
+        ID: i + 1,
+        Name: 'Davolio, Nancy',
+        Title: 'Sales Representative',
+        Phone: '(206) 555-9857',
+    }));
+}
