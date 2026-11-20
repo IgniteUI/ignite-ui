@@ -4,8 +4,7 @@
 # wrapper and the GitHub Actions of the workflows. Not covered:
 # - apps/: their builds are not wired to the monorepo yet, and their package.json files pin the
 #   product version they ship.
-# - The other projects in packages/mvc: the MVC 2-5 projects have no NuGet dependencies, and the future
-#   of the Visual Studio scaffolder is open in #21.
+# - The other projects in packages/mvc: the MVC 2-5 projects have no NuGet dependencies.
 # - samples/: legacy test and sample pages.
 # - Anything from the licensed feed (packages.infragistics.com, the @infragistics scope). Dependabot has
 #   no credentials for it.

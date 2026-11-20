@@ -29,6 +29,11 @@ adds an entry under "Unreleased" in the same pull request.
   affected; applications that run ASP.NET Core on .NET Framework can keep using an earlier version of
   the package. (#17)
 
+### Removed
+
+- Ignite UI Scaffolder: the Visual Studio extension (NuGet `Infragistics.jQuery.Extension.Scaffolder`) is no
+  longer built or shipped. It installs only into Visual Studio 2013 to 2017. (#161)
+
 ### Fixed
 
 - igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and

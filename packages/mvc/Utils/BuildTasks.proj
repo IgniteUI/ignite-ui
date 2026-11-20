@@ -45,7 +45,6 @@
 						 $(SrcRoot)\.git\**\*.*;
                          $(SrcRoot)\ignite-ui-mvc-api\**\*.*;
                          $(SrcRoot)\Infragistics.Web.Mvc.Mobile\**\*.*;
-                         $(SrcRoot)\Infragistics.Web.Mvc.Scaffolding\**\*.*;
                          $(SrcRoot)\NuGetPackages\**\*.*;
                          $(SrcRoot)\Utils\**\*.*;
                          $(SrcRoot)\**\packages\**\*.*;
