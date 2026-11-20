@@ -5112,6 +5112,15 @@
 			}
 		},
 		_rebind: function () {
+			if (this._restoringGroupBy) {
+				/* #149, #145: _restoreGroupBy ungroups unbound columns while the grid binds its data, and the
+				grid binds and renders the data right after its features. Rebinding here ran a second, nested
+				dataBind that left the unbound columns empty, and while the grid was created it showed a
+				loading indicator that did not exist yet. */
+				this._saveSortingExpressions();
+				this._groupAreaList();
+				return;
+			}
 			/* get the scrolltop of the browser window */
 			this._scrolltop = $(window).scrollTop();
 			this.grid._loadingIndicator.show();
@@ -5769,7 +5778,7 @@
 		},
 		_restoreGroupBy: function () {
 			/* M.H. 26 Feb 2014 Fix for bug #165340: Initially grouped columns are not persisted on data bind */
-			var se = this._getSortingExpressions(), col, layouts, lobj, i, key, nse = [];
+			var se = this._getSortingExpressions(), col, layouts, lobj, i, key, nse = [], gcs;
 			/* restore groupby collapse states*/
 			/* M.H. 17 Aug 2016 Fix for bug 223603: GroupBy expansion states are not persisted when dataBind is called. */
 			this.grid.dataSource._gbCollapsed =
@@ -5801,20 +5810,28 @@
 					this.grid.dataSource.settings.sorting.expressions = se;
 					this.grid.dataSource.settings.sorting.defaultFields = se;
 
-					for (i = 0; i < this._optionsGC.length; i++) {
-						key = this._optionsGC[ i ].key;
-						if (this._optionsGC[ i ].layout) {
-							layouts = [  ];
-							this._findLayout(this._optionsGC[ i ].layout, this.grid.options, layouts);
-							lobj = layouts[ 0 ];
+					/* #149: ungroupByColumn removes the column from options.groupedColumns, which is the
+					same array as _optionsGC, so walk a copy; and it must not rebind the data (see _rebind) */
+					gcs = this._optionsGC.slice(0);
+					this._restoringGroupBy = true;
+					try {
+						for (i = 0; i < gcs.length; i++) {
+							key = gcs[ i ].key;
+							if (gcs[ i ].layout) {
+								layouts = [  ];
+								this._findLayout(gcs[ i ].layout, this.grid.options, layouts);
+								lobj = layouts[ 0 ];
 
-							col = this._getColumnByLayoutKey(key, lobj.columns);
-						} else {
-							col = this.grid.columnByKey(key);
+								col = this._getColumnByLayoutKey(key, lobj.columns);
+							} else {
+								col = this.grid.columnByKey(key);
+							}
+							if (col && col.unbound) {
+								this.ungroupByColumn(key, gcs[ i ].layout);
+							}
 						}
-						if (col && col.unbound) {
-							this.ungroupByColumn(key, this._optionsGC[ i ].layout);
-						}
+					} finally {
+						this._restoringGroupBy = false;
 					}
 				}
 			}

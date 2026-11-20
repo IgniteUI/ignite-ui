@@ -145,8 +145,8 @@ describe('igGridGroupBy with igGridMultiColumnHeaders', () => {
             expect(shownColumnKeys($grid)).toEqual(COLUMN_KEYS);
         });
 
-        // Known bug GROUPBY-UNBOUND-REBIND-EMPTY, #149 (Tests/README.md): after that dataBind every
-        // cell of the unbound column is empty; the next dataBind shows the values again.
+        // #149: after that dataBind every cell of the unbound column was empty until the next dataBind.
+        // Ungrouping ran a second, nested dataBind inside it.
         it('shows the values of the unbound column after dataBind ungroups it', async () => {
             const $grid = await groupedByUnbound();
 
@@ -159,11 +159,36 @@ describe('igGridGroupBy with igGridMultiColumnHeaders', () => {
                 .toEqual(rows.map((row) => String(Number(row.getAttribute('data-id')) % 3)));
         });
 
-        // Known bug GROUPBY-UNBOUND-INITIAL, #145 (Tests/README.md): creating the grid throws
-        // "Cannot read properties of undefined (reading 'show')": _restoreGroupBy ungroups the
-        // unbound column while the grid is created, and _rebind shows a loading indicator that
-        // does not exist yet.
-        it('creates a grid that is grouped by it from the start', async () => {
+        // #149: with two grouped unbound columns, the one after the first ungrouped column was skipped
+        // (the loop walked the array ungroupByColumn removes from).
+        it('ungroups every grouped unbound column on dataBind and shows their values', async () => {
+            const $grid = await stockGrid({
+                count: 40,
+                columns: [
+                    ...rootColumns(),
+                    { headerText: 'Parity', key: 'Parity', dataType: 'number', unbound: true, formula: (record) => record.ProductID % 2 },
+                ],
+                rowVirtualization: false,
+                features: [{ name: 'MultiColumnHeaders' }, { name: 'GroupBy' }],
+            });
+            $grid.igGridGroupBy('groupByColumn', 'UnboundColumn');
+            $grid.igGridGroupBy('groupByColumn', 'Parity');
+
+            $grid.igGrid('dataBind');
+
+            expect($grid.igGridGroupBy('option', 'groupedColumns')).toEqual([]);
+            expect(groupRows($grid)).toHaveLength(0);
+            const rows = recordRows($grid).get();
+            const id = (row) => Number(row.getAttribute('data-id'));
+            expect(rows).toHaveLength(40);
+            expect(rows.map((row) => cellOf(window.jQuery(row), 'UnboundColumn').text())).toEqual(rows.map((row) => String(id(row) % 3)));
+            expect(rows.map((row) => cellOf(window.jQuery(row), 'Parity').text())).toEqual(rows.map((row) => String(id(row) % 2)));
+        });
+
+        // #145: creating the grid threw "Cannot read properties of undefined (reading 'show')". It now
+        // starts ungrouped, as every data bind leaves it: with local grouping the unbound values do
+        // not exist yet when the data is grouped (_restoreGroupBy, since bug 166528).
+        it('creates a grid set to be grouped by it from the start, ungrouped and with its values', async () => {
             const $grid = await stockGrid({
                 count: 40,
                 columns: rootColumns(),
@@ -175,7 +200,12 @@ describe('igGridGroupBy with igGridMultiColumnHeaders', () => {
             });
 
             expect(shownColumnKeys($grid)).toEqual(COLUMN_KEYS);
-            expect(recordRows($grid)).toHaveLength(40);
+            expect($grid.igGridGroupBy('option', 'groupedColumns')).toEqual([]);
+            expect(groupRows($grid)).toHaveLength(0);
+            const rows = recordRows($grid).get();
+            expect(rows).toHaveLength(40);
+            expect(rows.map((row) => cellOf(window.jQuery(row), 'UnboundColumn').text()))
+                .toEqual(rows.map((row) => String(Number(row.getAttribute('data-id')) % 3)));
         });
     });
 });
