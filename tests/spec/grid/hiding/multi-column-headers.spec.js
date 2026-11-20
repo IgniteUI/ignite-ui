@@ -76,9 +76,7 @@ describe('igGridHiding with multi-column headers', () => {
         expect(visibleHeaderKeys($grid)).toEqual(ALL_CONTACT_KEYS);
     });
 
-    // Known bug HIDE-MULTI-COLUMNS-INDEX, #127 (Tests/README.md): the keys listed after a multi-column
-    // header are skipped. (With the header later in the list than it has columns, the call loops
-    // forever; that list is not tested, it would hang the run instead of failing.)
+    // #127: the keys listed after a multi-column header were skipped.
     it('hides the columns listed after a multi-column header with hideMultiColumns', async () => {
         const $grid = await contactGrid();
 
@@ -86,5 +84,17 @@ describe('igGridHiding with multi-column headers', () => {
 
         expect(keysOf(hidden.columns)).toEqual(['Address', 'City', 'Country', 'ContactTitle']);
         expect(visibleHeaderKeys($grid)).toEqual(['ID', 'CompanyName', 'ContactName']);
+    });
+
+    // #127: with a multi-column header later in the list than it has columns, the call looped forever
+    // (location, with three columns, is the fifth key here). Without the fix this test hangs the run.
+    it('shows the columns of a multi-column header listed after more keys than it has columns', async () => {
+        const $grid = await contactGrid();
+        await callHidingMethod($grid, 'igGridHiding', 'hideMultiColumns', ['ContactName', 'ContactTitle', 'location']);
+        expect(visibleHeaderKeys($grid)).toEqual(['ID', 'CompanyName']);
+
+        await callHidingMethod($grid, 'igGridHiding', 'showMultiColumns', ['ID', 'CompanyName', 'ContactName', 'ContactTitle', 'location']);
+
+        expect(visibleHeaderKeys($grid)).toEqual(ALL_CONTACT_KEYS);
     });
 });
