@@ -13,15 +13,17 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   the rest of `Tests/Dev` has no runner until it is migrated.
 - `apps/script-combiner` and `apps/theme-exporter` still reference shared files through
   `..\modules\samples-browser\…`, another former submodule. Those files are now in `apps/samples-browser`.
-- GitHub workflows: `igniteui-ci.yml` builds and tests `packages/igniteui`. `samples-browser-ci.yml`
+- GitHub workflows: `igniteui-ci.yml` builds and tests `packages/igniteui`. `mvc-ci.yml` builds, tests
+  and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
+  Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. `samples-browser-ci.yml`
   builds and tests `apps/samples-browser` on Ubuntu, with the net10.0 build of the ASP.NET Core wrapper it
   builds from source, when the app, `apps/shared` or `packages/mvc` changes. CodeQL scans JavaScript and
   C# on every pull request through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
   (`.github/dependabot.yml`) updates the npm
   dependencies of `packages/igniteui`, the NuGet dependencies of the ASP.NET Core wrapper and the
-  workflows' actions. The rest of `packages/mvc` and the other apps have no build workflow yet; their old
-  pipelines were classic Azure DevOps definitions on on-premises agents.
+  workflows' actions. The other apps have no build workflow yet; their old pipelines were classic Azure
+  DevOps definitions on on-premises agents.
 - The remaining toolchains are old: JSHint and JSCS configuration for linting; classic (non-SDK) .NET
   Framework 4.x projects with `packages.config` for most of the .NET code. Bower is gone: the
   unmigrated QUnit pages in `Tests/Dev` still point into `bower_components`, but nothing runs them,
@@ -103,14 +105,25 @@ same pull request.
   migrated. Do not add coverage thresholds.
   In `packages/mvc`, the ASP.NET Core wrapper has xUnit tests (#18):
   `dotnet test packages/mvc/Infragistics.Web.AspNetCore/test/Infragistics.Web.AspNetCore.Tests` (net10.0, no
-  private feed needed). They cover the defects fixed so far, not the whole wrapper, and no workflow runs them
-  yet. The samples browser's tests check some of the same behaviour end to end. The MVC 5 wrapper has no tests.
+  private feed needed). They cover the defects fixed so far, not the whole wrapper. The samples browser's tests
+  check some of the same behaviour end to end. The MVC 5 wrapper has a few smoke tests in
+  `packages/mvc/Infragistics.Web.Mvc.Tests` (net48, Windows), which run against the wrapper's build: first
+  `node packages/mvc/build/build.mjs --only mvc`, then `dotnet test packages/mvc/Infragistics.Web.Mvc.Tests`.
+  `mvc-ci.yml` runs both test projects. The MVC 4 wrapper is built from the same sources and has no tests.
 - **MVC layout.** `packages/mvc/ignite-ui-mvc-dv`, `ignite-ui-mvc-lob` and `ignite-ui-api` used to be
   submodules; the project files include their sources by relative path, so do not move them without
   updating every project that references them. `ignite-ui-api/MVC` holds the IntelliSense XML that is
   packaged into the NuGet packages, except the English one of `Infragistics.Web.AspNetCore`: that is the
   compiler's documentation file, so new public members of the ASP.NET Core wrapper need XML comments
   (CS1591 is left on for them).
+- **Building `packages/mvc`.** `node packages/mvc/build/build.mjs` builds the wrappers in Release and
+  `node packages/mvc/build/pack.mjs --version <version>` packs their NuGet packages (`--only mvc|aspnetcore` for
+  one kind). MVC 4 and MVC 5 are classic projects: they need Windows, Visual Studio with the ASP.NET web workload
+  and `nuget.exe`; the .NET Framework 4.0 and 4.5 reference assemblies come from NuGet through
+  `packages.Infragistics.Web.Mvc4/5.config`. They share a folder, so the script builds them into
+  `Infragistics.Web.Mvc/bin/mvc4` and `bin/mvc5`, which the nuspecs pack from. The ASP.NET Core wrapper builds on any
+  OS with the .NET 10 SDK. The MVC 4/5 projects reference the lowest ASP.NET MVC, Razor, Web Pages and Json.NET
+  versions their customers need; do not raise them.
 - **Strong naming.** The organization's strong-name key (public key token `7dd5c3163f2cd0cb`) is not in the
   repository. Release builds write it from the organization secret `IG_STRONG_NAME_KEY` to a temporary file
   and pass `-p:AssemblyOriginatorKeyFile=<path>`; every project in `packages/mvc` then signs fully. Local and

@@ -9,13 +9,13 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <description>Ignite UI MVC 4 Wrappers</description>
     <dependencies>
-        <dependency id="IgniteUI$lang$" version="18.1.88" />
+        <dependency id="IgniteUI$lang$" version="$igniteuiVersion$" />
     </dependencies>
   </metadata>
   <files>
-    <file src="bin\Infragistics.Web.Mvc.dll" target="lib" /> 
-    <file src="bin\Infragistics.Web.Mvc.xml" target="lib" /> 
-    <file src="bin\ja\Infragistics.Web.Mvc.resources.dll" target="lib\ja" />
-    <file src="..\ignite-ui-api\MVC\jp\MVC4\Infragistics.Web.Mvc.xml" target="lib\ja" />
+    <file src="$bin$\Infragistics.Web.Mvc.dll" target="lib" /> 
+    <file src="$bin$\Infragistics.Web.Mvc.xml" target="lib" /> 
+    <file src="$bin$\ja\Infragistics.Web.Mvc.resources.dll" target="lib\ja" />
+    <file src="..\ignite-ui-api\MVC\JP\MVC4\Infragistics.Web.Mvc.xml" target="lib\ja" />
   </files>
 </package>
