@@ -7,7 +7,7 @@
 // both parts against the column options and the data view, so the column fixing specs (one per
 // feature combined with column fixing) read as behaviour.
 import { expect } from 'vitest';
-import { click, waitForEvent } from '#harness';
+import { click, clickExactly, waitForEvent } from '#harness';
 
 /** How far apart (px) the matching rows and tables of the two parts may be. */
 const TOLERANCE = 1;
@@ -80,12 +80,15 @@ export function expectPartsSameHeight($grid) {
     expect(withinTolerance(box($fixed), unfixed), 'top and bottom of the fixed part').toEqual(unfixed);
 }
 
-/** Fixes the column the way a user does: see `toggleFixing`. */
+/**
+ * Fixes the column the way a user does: see `toggleFixing`. `key` can also be the key (or generated
+ * identifier) of a top-level multi-column header, which is fixed with all its columns.
+ */
 export function fixColumn($grid, key) {
     return toggleFixing($grid, key, true);
 }
 
-/** Unfixes the column the way a user does: see `toggleFixing`. */
+/** Unfixes the column (or top-level multi-column header) the way a user does: see `toggleFixing`. */
 export function unfixColumn($grid, key) {
     return toggleFixing($grid, key, false);
 }
@@ -93,7 +96,7 @@ export function unfixColumn($grid, key) {
 /**
  * Clicks "Fix column" or "Unfix column" in the column's feature chooser (the gear in its header),
  * which is where the command is when another feature (Filtering, Hiding, …) puts a feature chooser
- * there, or else the pin button in the header.
+ * there, or else the pin button in the header (a multi-column header has only the pin button).
  */
 async function toggleFixing($grid, key, fix) {
     const $ = window.jQuery;
@@ -109,8 +112,11 @@ async function toggleFixing($grid, key, fix) {
     expect(isFixed($grid, key), `${key} ${fix ? 'fixed' : 'unfixed'}`).toBe(fix);
 }
 
+/** Whether the column, or the top-level multi-column header with this key or identifier, is fixed. */
 function isFixed($grid, key) {
-    return !!$grid.igGrid('option', 'columns').find((column) => column.key === key).fixed;
+    const column = $grid.igGrid('option', 'columns').find((col) => col.key === key)
+        ?? $grid.igGridMultiColumnHeaders('getMultiColumnHeaders').find(({ identifier }) => identifier === key);
+    return !!column.fixed;
 }
 
 /**
@@ -128,12 +134,20 @@ export async function clickFeatureChooserItem($grid, key, feature) {
 }
 
 /**
- * Hides the column the way a user does, with "Hide" in its feature chooser (igGridHiding), and
- * resolves once it is hidden: igGridHiding hides it on a timer.
+ * Hides the column the way a user does, with "Hide" in its feature chooser (igGridHiding), or with
+ * the hide button in its header where it has no feature chooser (a column under a multi-column
+ * header), and resolves once it is hidden: igGridHiding hides it on a timer.
  */
 export async function hideColumn($grid, key) {
+    const $ = window.jQuery;
+    const id = $grid.attr('id');
     const hidden = waitForEvent($grid, 'iggridhidingcolumnhidden');
-    await clickFeatureChooserItem($grid, key, 'Hiding');
+    if ($(`#${id}_featureChooser_headerButton_${key}`).length) {
+        await clickFeatureChooserItem($grid, key, 'Hiding');
+    } else {
+        // Every hide button has the same title and text, so only a test id finds this one.
+        await clickExactly($grid.igGrid('container').find(`th[id='${id}_${key}'] a[data-hiding-indicator]`));
+    }
     await hidden;
     expect($grid.igGrid('option', 'columns').find((column) => column.key === key).hidden, `${key} hidden`).toBe(true);
 }
@@ -146,14 +160,16 @@ export async function hideColumn($grid, key) {
  *   other way round with `fixingDirection: 'right'`), and `hasFixedColumns` agrees; with nothing
  *   fixed, the fixed part is not rendered at all;
  * - each part's header shows its visible columns: `headerRows` rows (the header row, plus the filter
- *   row of igGridFiltering, …) with a cell for each of its columns and the header texts;
+ *   row of igGridFiltering, …) with a cell for each of its columns and the header texts (unless
+ *   `headers` is false: with multi-column headers a column's cell is in the header row of its level,
+ *   so check those rows with `multicolumnheaders/headers.js` instead);
  * - the `<col>` widths of each part's header, body and footer tables are the column widths, and the
  *   tables are as wide as their columns (unless `widths` is false: a virtual grid narrows its last
  *   column for the vertical scrollbar);
  * - each part's body shows the records of the data view, with the values of its columns;
  * - the two parts line up (see `expectPartsAligned`).
  */
-export function expectSplitLayout($grid, { fixed, unfixed, headerRows = 1, widths = true }) {
+export function expectSplitLayout($grid, { fixed, unfixed, headerRows = 1, headers = true, widths = true }) {
     const grid = $grid.data('igGrid');
     const columns = grid.options.columns;
     const fixedKeys = fixed.map((key) => `${key} (fixed)`);
@@ -165,8 +181,12 @@ export function expectSplitLayout($grid, { fixed, unfixed, headerRows = 1, width
     const shown = (keys) => keys.map((key) => columns.find((column) => column.key === key)).filter((column) => !column.hidden);
     const expectPart = (part, keys, name) => {
         const [actual, expected] = [describePart(part), expectedPart(shown(keys), records, headerRows)];
-        if (!widths) {
-            for (const description of [actual, expected]) {
+        for (const description of [actual, expected]) {
+            if (!headers) {
+                delete description.headerTexts;
+                delete description.headerRows;
+            }
+            if (!widths) {
                 delete description.colWidths;
                 delete description.tableWidths;
             }
