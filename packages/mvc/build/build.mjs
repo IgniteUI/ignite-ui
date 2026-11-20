@@ -64,8 +64,10 @@ function buildMvc(keyArgs) {
         const objDir = join(MVC_DIR, 'obj', folder);
         rmSync(outDir, { recursive: true, force: true });
         rmSync(objDir, { recursive: true, force: true });
+        // OutputPath, not OutDir: with an OutDir of its own, a web application project also copies itself into
+        // _PublishedWebsites.
         run(msbuild, [`${project}.csproj`, '-nologo', '-verbosity:minimal', '-target:Rebuild', '-property:Configuration=Release',
-            `-property:OutDir=${outDir}\\`, `-property:IntermediateOutputPath=${objDir}\\`,
+            `-property:OutputPath=${outDir}\\`, `-property:IntermediateOutputPath=${objDir}\\`,
             `-property:TargetFrameworkRootPath=${join(MVC_DIR, 'packages', `${referenceAssemblies}.${version}`, 'build')}`,
             ...keyArgs], MVC_DIR);
     }
