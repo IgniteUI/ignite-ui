@@ -129,6 +129,9 @@ same pull request.
   and pass `-p:AssemblyOriginatorKeyFile=<path>`; every project in `packages/mvc` then signs fully. Local and
   pull-request builds are not strong-named. Never commit a `.key` or `.snk` file. `AssemblyVersion.PublicKey`
   is the public half, used by `InternalsVisibleTo`.
+- **Releases.** `docs/release-process.md`: one product version per release (`25.2.3`, `25.2.0-beta.1`) from which
+  every package and assembly version is derived, started by publishing a GitHub release whose tag is that
+  version. Nothing in the repository is edited for a release; keep the version placeholders in the sources.
 - **Legacy build files.** `Build/TFSBuild.proj`, `.nuget/` and `.octopack/` folders belong to the old
   build system. Do not extend them; they are scheduled for removal.
 - **Private feed.** `@infragistics` packages come from `packages.infragistics.com`. The committed

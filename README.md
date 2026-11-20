@@ -57,6 +57,11 @@ node packages/mvc/build/pack.mjs --version 0.0.1
 packages go to `packages/mvc/bin/nupkg/licensed` and `trial`. They are not strong-named: only release builds
 have the key.
 
+## Releases
+
+A release is started by publishing a GitHub release whose tag is the version, for example `25.2.3`. See
+[`docs/release-process.md`](docs/release-process.md).
+
 ## Branches
 
 - `master` is the development branch for the next release and the only branch that contains
