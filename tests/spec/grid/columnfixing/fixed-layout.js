@@ -3,11 +3,11 @@
 // scroll horizontally. Each part has a header, a body and a footer table, and the rows of the two
 // parts are kept the same height so that they line up.
 //
-// This file knows that markup. It fixes and unfixes columns the way a user does, and checks both
-// parts against the column options and the data view, so the column fixing specs (one per feature
-// combined with column fixing) read as behaviour.
+// This file knows that markup. It fixes, unfixes and hides columns the way a user does, and checks
+// both parts against the column options and the data view, so the column fixing specs (one per
+// feature combined with column fixing) read as behaviour.
 import { expect } from 'vitest';
-import { click } from '#harness';
+import { click, waitForEvent } from '#harness';
 
 /** How far apart (px) the matching rows and tables of the two parts may be. */
 const TOLERANCE = 1;
@@ -101,13 +101,8 @@ async function toggleFixing($grid, key, fix) {
     if (isFixed($grid, key) === fix) {
         throw new Error(`Column ${key} is ${fix ? 'already' : 'not'} fixed.`);
     }
-    const $gear = $(`#${id}_featureChooser_headerButton_${key}`);
-    if ($gear.length) {
-        await click($gear);
-        await click($(`#${id}_featurechooser_dd_li_${key}_ColumnFixing`));
-        // The drop-down closes with an animation. Clicking a gear while one is still closing
-        // toggles that one instead of opening the next.
-        await expect.poll(() => $(`#${id}_featureChooser_dd_${key}_popover`).is(':visible'), { timeout: 3000 }).toBe(false);
+    if ($(`#${id}_featureChooser_headerButton_${key}`).length) {
+        await clickFeatureChooserItem($grid, key, 'ColumnFixing');
     } else {
         await click($(`#${id}_header_cell_fixing_${key}`));
     }
@@ -116,6 +111,31 @@ async function toggleFixing($grid, key, fix) {
 
 function isFixed($grid, key) {
     return !!$grid.igGrid('option', 'columns').find((column) => column.key === key).fixed;
+}
+
+/**
+ * Opens the column's feature chooser (the gear in its header), clicks the item of `feature`
+ * (`'ColumnFixing'`, `'Hiding'`, …) and waits until the feature chooser has closed.
+ */
+export async function clickFeatureChooserItem($grid, key, feature) {
+    const $ = window.jQuery;
+    const id = $grid.attr('id');
+    await click($(`#${id}_featureChooser_headerButton_${key}`));
+    await click($(`#${id}_featurechooser_dd_li_${key}_${feature}`));
+    // The drop-down closes with an animation. Clicking a gear while one is still closing
+    // toggles that one instead of opening the next.
+    await expect.poll(() => $(`#${id}_featureChooser_dd_${key}_popover`).is(':visible'), { timeout: 3000 }).toBe(false);
+}
+
+/**
+ * Hides the column the way a user does, with "Hide" in its feature chooser (igGridHiding), and
+ * resolves once it is hidden: igGridHiding hides it on a timer.
+ */
+export async function hideColumn($grid, key) {
+    const hidden = waitForEvent($grid, 'iggridhidingcolumnhidden');
+    await clickFeatureChooserItem($grid, key, 'Hiding');
+    await hidden;
+    expect($grid.igGrid('option', 'columns').find((column) => column.key === key).hidden, `${key} hidden`).toBe(true);
 }
 
 /**
@@ -128,11 +148,12 @@ function isFixed($grid, key) {
  * - each part's header shows its visible columns: `headerRows` rows (the header row, plus the filter
  *   row of igGridFiltering, …) with a cell for each of its columns and the header texts;
  * - the `<col>` widths of each part's header, body and footer tables are the column widths, and the
- *   tables are as wide as their columns;
+ *   tables are as wide as their columns (unless `widths` is false: a virtual grid narrows its last
+ *   column for the vertical scrollbar);
  * - each part's body shows the records of the data view, with the values of its columns;
  * - the two parts line up (see `expectPartsAligned`).
  */
-export function expectSplitLayout($grid, { fixed, unfixed, headerRows = 1 }) {
+export function expectSplitLayout($grid, { fixed, unfixed, headerRows = 1, widths = true }) {
     const grid = $grid.data('igGrid');
     const columns = grid.options.columns;
     const fixedKeys = fixed.map((key) => `${key} (fixed)`);
@@ -142,9 +163,19 @@ export function expectSplitLayout($grid, { fixed, unfixed, headerRows = 1 }) {
 
     const records = grid.dataSource.dataView();
     const shown = (keys) => keys.map((key) => columns.find((column) => column.key === key)).filter((column) => !column.hidden);
-    expect(describePart(unfixedPart($grid)), 'unfixed part').toEqual(expectedPart(shown(unfixed), records, headerRows));
+    const expectPart = (part, keys, name) => {
+        const [actual, expected] = [describePart(part), expectedPart(shown(keys), records, headerRows)];
+        if (!widths) {
+            for (const description of [actual, expected]) {
+                delete description.colWidths;
+                delete description.tableWidths;
+            }
+        }
+        expect(actual, name).toEqual(expected);
+    };
+    expectPart(unfixedPart($grid), unfixed, 'unfixed part');
     if (fixed.length) {
-        expect(describePart(fixedPart($grid)), 'fixed part').toEqual(expectedPart(shown(fixed), records, headerRows));
+        expectPart(fixedPart($grid), fixed, 'fixed part');
         expectPartsAligned($grid);
     } else {
         const part = fixedPart($grid);
@@ -196,7 +227,8 @@ function mapValues(object, fn) {
 /**
  * Checks that the fixed and unfixed parts line up: their header, body and footer tables are as
  * high as each other, every fixed row is as high as the unfixed row beside it and at the same
- * height on the page, and both bodies are scrolled to the same position.
+ * height on the page, and both bodies are scrolled to the same position (unless the grid has
+ * continuous virtualization).
  */
 export function expectPartsAligned($grid) {
     const fixed = fixedPart($grid);
@@ -211,7 +243,12 @@ export function expectPartsAligned($grid) {
     const unfixedRows = boxes(unfixed.body);
     expect(withinTolerance(boxes(fixed.body), unfixedRows), 'row tops and heights (fixed part)').toEqual(unfixedRows);
 
-    expect($grid.igGrid('fixedBodyContainer').scrollTop(), 'scrollTop of the fixed rows').toBe($grid.igGrid('scrollContainer').scrollTop());
+    // With continuous virtualization the rows do not scroll in a scroll container (the grid renders
+    // the rows in view instead), and the row positions above are what has to match.
+    const $rows = $grid.igGrid('scrollContainer');
+    if ($rows.length) {
+        expect($grid.igGrid('fixedBodyContainer').scrollTop(), 'scrollTop of the fixed rows').toBe($rows.scrollTop());
+    }
 }
 
 /** `actual`, with every number within TOLERANCE of the matching number in `expected` replaced by that number. */
