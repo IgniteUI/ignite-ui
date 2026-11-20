@@ -2,7 +2,7 @@
 // text shown while nothing is grouped with its link to the grouping dialog, the labels of the grouped
 // columns, and dragging column headers and labels with the mouse.
 import { userEvent } from 'vitest/browser';
-import { clickExactly } from '#harness';
+import { clickExactly, hover } from '#harness';
 
 /** The group-by area of `$grid`. Each accessor queries the DOM afresh. */
 export function groupByArea($grid) {
@@ -83,4 +83,15 @@ function labelTextOf($label) {
  */
 export function clickLabel($grid, key, layout) {
     return clickExactly(labelTextOf(groupByArea($grid).label(key, layout)));
+}
+
+/**
+ * Ungroups a column with the remove button of its label, the way a user does: the button gets its
+ * icon, and so a size, only while the label is hovered. `layout` picks the label as in
+ * `groupByArea().label`.
+ */
+export async function clickRemoveButton($grid, key, layout) {
+    const area = groupByArea($grid);
+    await hover(labelTextOf(area.label(key, layout)));
+    await clickExactly(area.removeButton(key, layout));
 }
