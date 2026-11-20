@@ -3,9 +3,8 @@
   <!--
     Tests of the MVC 5 wrapper (Infragistics.Web.Mvc5.csproj): the markup and scripts the renderers produce and the
     data the models answer with, against in-memory data. They run against the wrapper's build in
-    ../Infragistics.Web.Mvc/bin/mvc5, which only Visual Studio's MSBuild can produce, so build it first:
-      node packages/mvc/build/build.mjs --only mvc
-      dotnet test packages/mvc/Infragistics.Web.Mvc.Tests
+    ../Infragistics.Web.Mvc/bin/mvc5, which only Visual Studio's MSBuild can produce, so build it first with
+    packages/mvc/build/build.mjs (CLAUDE.md, "Tests"), then run dotnet test on this folder.
   -->
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>

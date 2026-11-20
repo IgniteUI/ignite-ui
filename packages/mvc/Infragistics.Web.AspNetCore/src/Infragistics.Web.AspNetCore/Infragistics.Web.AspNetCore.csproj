@@ -25,7 +25,9 @@
     <NuspecFile>Infragistics.Web.AspNetCore.nuspec</NuspecFile>
   </PropertyGroup>
 
-  <Target Name="SetNuspecProperties" BeforeTargets="GenerateNuspec">
+  <!-- Before _GetOutputItemsFromPack too: from the .NET 11 SDK on, it reads the package ID and version from the nuspec,
+       which fails while $version$ has no value. -->
+  <Target Name="SetNuspecProperties" BeforeTargets="_GetOutputItemsFromPack;GenerateNuspec">
     <PropertyGroup Condition="'$(lang)' == '' AND '$(ConfigName)' == ''">
       <NuspecProperties>version=$(PackageVersion);description="$(Description)";authors=$(Authors)</NuspecProperties>
     </PropertyGroup>
