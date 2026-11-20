@@ -31,6 +31,9 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
+  `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
+  of jQuery objects. (#94)
 - igGridPaging: `destroy` removes the page size drop-down shown above the grid. (#70)
 - igGridPaging, igTreeGridPaging: `destroy` shows every record again instead of keeping the current
   page until the grid is bound again, also when the grid was given a data source instance. As
@@ -43,6 +46,9 @@ adds an entry under "Unreleased" in the same pull request.
 - igDataSource, igHtmlEditor and the loader: no longer throw `$.trim is not a function` with jQuery 4,
   which removed `jQuery.trim`. With igDataSource this broke remote data and filtering in every control
   bound through it. ([#2302](https://github.com/IgniteUI/ignite-ui/issues/2302)) (#73)
+- igGridCellMerging: no longer throws `elements.splice is not a function` with jQuery 4, which removed
+  the array methods of jQuery objects. On jQuery 4 a grid grouped with igGridGroupBy did not initialize
+  with cell merging, and expanding a row of an igHierarchicalGrid with a merged column threw. (#90)
 - ASP.NET Core: a tree grid bound to a controller action with `[TreeGridDataSourceAction]` gets its
   data. The action failed with an `InvalidCastException` on every request, and remote filtering and
   paging of all levels failed with an `ArgumentNullException` as well. (#58)
