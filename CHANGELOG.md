@@ -41,6 +41,9 @@ adds an entry under "Unreleased" in the same pull request.
   page until the grid is bound again, also when the grid was given a data source instance. As
   documented, it now rebinds the grid: `dataBinding` and `dataBound` fire, and remote data is
   requested once more without paging parameters. (#71)
+- igHierarchicalGrid: with continuous virtualization, expand animations turned off and more than one
+  child layout, the vertical scrollbar takes the full height of the expanded rows. It grew by less, so
+  with enough rows expanded the records after them could not be scrolled to. (#134)
 - igGridPaging: changing `type`, `showPageSizeDropDown`, `pageSizeDropDownLocation`,
   `showPagerRecordsLabel` or `visiblePageCount` after initialization still throws, but no longer
   changes the option's value. A refused change of `type` to `"remote"` no longer stops local paging at
