@@ -366,11 +366,20 @@ describe('igGridGroupBy group summaries', () => {
                 const level = Number(group.getAttribute('data-glevel'));
                 expect($summary.attr('data-glevel'), id).toBe(String(level));
                 expect(parseInt($icon.css('margin-left'), 10), id).toBe(level * 30);
-                // The summary row follows the last record or summary row of its group.
+                // The summary row closes its group: the rows between the group row and its summary row
+                // belong to the group (records and deeper groups), and the row after it starts the next
+                // group of the same or an outer level, or is the summary row of an outer group.
                 const rows = bodyRows($grid).get();
-                const next = $(group).nextAll("[data-grouprow='true']").filter((_, row) => Number(row.getAttribute('data-glevel')) <= level).first()[0];
-                const end = next ? rows.indexOf(next) : rows.length;
-                expect(rows.indexOf($summary[0]), id).toBe(end - 1);
+                const at = rows.indexOf($summary[0]);
+                const levelOf = (row) => Number(row.getAttribute('data-glevel'));
+                const isGroupOrSummary = (row) => $(row).is("[data-grouprow='true'], [data-summaryrow='true']");
+                const inside = rows.slice(rows.indexOf(group) + 1, at);
+                expect(inside.filter((row) => isGroupOrSummary(row) && levelOf(row) <= level), id).toEqual([]);
+                const after = rows[at + 1];
+                if (after) {
+                    expect(isGroupOrSummary(after), id).toBe(true);
+                    expect(levelOf(after) < level || (levelOf(after) === level && $(after).is("[data-grouprow='true']")), id).toBe(true);
+                }
             }
             const $prices = cellOf(summaryRows($grid).first(), 'Price').children('div');
             expect($prices).toHaveLength(5);
@@ -492,16 +501,18 @@ describe('igGridGroupBy group summaries', () => {
 
         it('keeps the summary cells as wide as their headers, also after a resize (igGridResizing)', async () => {
             const $grid = await customersGrid({ columns: unformattedColumns({ width: '100px' }), features: [{ name: 'Resizing' }] });
+            // jQuery 3 and 4 report fractional widths, and the last cell can be a fraction of a pixel
+            // wider than its header.
             const mismatches = () => summaryRows($grid).get().flatMap((row) => summaryCells(row).get()
                 .map((cell) => [cell.getAttribute('aria-describedby'), $(cell).outerWidth(), $(`#${cell.getAttribute('aria-describedby')}`).outerWidth()])
-                .filter(([, td, th]) => td !== th));
+                .filter(([, td, th]) => Math.abs(td - th) >= 1));
             expect(summaryRows($grid)).toHaveLength(2);
             expect(mismatches()).toEqual([]);
 
             $grid.igGridResizing('resize', 'SalesEmployee', 250);
             $grid.igGridResizing('resize', 'City', 150);
 
-            expect(cellOf(summaryRows($grid).first(), 'SalesEmployee').outerWidth()).toBe(250);
+            expect(Math.abs(cellOf(summaryRows($grid).first(), 'SalesEmployee').outerWidth() - 250)).toBeLessThan(1);
             expect(mismatches()).toEqual([]);
         });
 

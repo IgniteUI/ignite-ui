@@ -1,8 +1,8 @@
 // igGridGroupBy group-by area: where and how it renders, the labels of the grouped columns, grouping by
 // dragging a column header onto it, and changing the grouping order by dragging labels.
 import { describe, expect, it } from 'vitest';
-import { createGrid, hover, loadIgnite, recordEvents } from '#harness';
-import { partsGrid, stockGrid } from './data.js';
+import { hover, loadIgnite, recordEvents } from '#harness';
+import { partsGrid, peopleGrid, stockGrid } from './data.js';
 import { dragHeaderToGroupByArea, dragLabelOnto, groupByArea, header } from './group-by-area.js';
 import { bodyRows, groupRows, groupRowTexts } from './group-rows.js';
 
@@ -13,29 +13,6 @@ const EMPTY_TEXT = 'Drag a column here or select columns to Group By';
 /** The summed heights of the visible parts of a grid's container: the grid's outer height. */
 function containerHeight($grid) {
     return $grid.igGrid('container').children(':visible').get().reduce((sum, child) => sum + child.offsetHeight, 0);
-}
-
-/** Three people, grouped by Name and by active. */
-function peopleGrid(options = {}) {
-    return createGrid({
-        primaryKey: 'ID',
-        autoGenerateColumns: false,
-        width: '800px',
-        height: '300px',
-        dataSource: [
-            { ID: 1, Name: 'John Smith', Age: 45, active: true },
-            { ID: 2, Name: 'Mary Johnson', Age: 32, active: true },
-            { ID: 3, Name: 'Bob Ferguson', Age: 27, active: false },
-        ],
-        columns: [
-            { headerText: 'ID', key: 'ID', width: '150px', dataType: 'number' },
-            { headerText: 'Name', key: 'Name', dataType: 'string' },
-            { headerText: 'Age', key: 'Age', dataType: 'number' },
-            { headerText: 'active', key: 'active', dataType: 'bool' },
-        ],
-        features: [{ name: 'GroupBy' }],
-        ...options,
-    });
 }
 
 describe('igGridGroupBy group-by area', () => {

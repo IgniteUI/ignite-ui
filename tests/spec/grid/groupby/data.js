@@ -3,8 +3,6 @@
 // array would let one test see another's changes.
 import { createGrid } from '#harness';
 
-const DAY = 24 * 60 * 60 * 1000;
-
 /**
  * `count` numbered products, ids 0…count-1, the records the old QUnit pages generated: `UnitsInStock`
  * is `Units In Stock <id>`, `ProductDescription` is `Description <id>` and `UnitPrice` is
@@ -384,7 +382,35 @@ export function customerLayouts() {
     ];
 }
 
-/** `days` days after `date`. */
-export function addDays(date, days) {
-    return new Date(date.getTime() + days * DAY);
+/** Three people: John Smith and Mary Johnson are active, Bob Ferguson is not. */
+export function people() {
+    return [
+        { ID: 1, Name: 'John Smith', Age: 45, active: true },
+        { ID: 2, Name: 'Mary Johnson', Age: 32, active: true },
+        { ID: 3, Name: 'Bob Ferguson', Age: 27, active: false },
+    ];
+}
+
+/** The columns of `people()`. */
+export function peopleColumns() {
+    return [
+        { headerText: 'ID', key: 'ID', width: '150px', dataType: 'number' },
+        { headerText: 'Name', key: 'Name', dataType: 'string' },
+        { headerText: 'Age', key: 'Age', dataType: 'number' },
+        { headerText: 'active', key: 'active', dataType: 'bool' },
+    ];
+}
+
+/** An 800 × 300 grid of `people()` with igGridGroupBy; `options` override the grid options. */
+export function peopleGrid(options = {}) {
+    return createGrid({
+        primaryKey: 'ID',
+        autoGenerateColumns: false,
+        width: '800px',
+        height: '300px',
+        dataSource: people(),
+        columns: peopleColumns(),
+        features: [{ name: 'GroupBy' }],
+        ...options,
+    });
 }
