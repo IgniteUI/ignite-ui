@@ -8,6 +8,7 @@ using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -22,6 +23,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         private List<string> _sampleBrowserLinks;
         private HtmlDocument _htmlDocument;
         private string _rawSource;
+        private Dictionary<string, string> _localizedStrings;
+        private string _localizedStringsKey;
 
         #endregion
 
@@ -40,7 +43,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             return CleanCode(style);
         }
 
-        private string GetHtml(HtmlDocument doc, bool localinstall)
+        private string GetHtml(HtmlDocument doc)
         {
             string html = "";
             HtmlNode body = doc.DocumentNode.Descendants("body").First();
@@ -51,11 +54,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
                 html += cleanNode.OuterHtml;
             }
 
-            html = CodeFormatter.ReplaceDependenciessWithCdn(html, localinstall, this.PathHelper.GetBaseUrl());
-            if (this.Sample.Control.IsJQueryMobile)
-            {
-                html = RemoveMobilePageDiv(html);
-            }
+            html = CodeFormatter.ReplaceDependenciessWithCdn(html, this.PathHelper.GetBaseUrl());
 
             return CleanCode(html);
         }
@@ -204,24 +203,15 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             return doc;
         }
 
-        private string ProcessRuntimeBodySource(bool localinstall)
+        private string ProcessRuntimeBodySource()
         {
             string runtimeBodySource = ExtractNodeContents("body");
-            
-            if (Sample.Control.IsJQueryMobile)
-            {
-                runtimeBodySource = ExtractMobileContents(runtimeBodySource);
-                runtimeBodySource = SetDataUrl(runtimeBodySource);
-            }
 
-            runtimeBodySource = ReplaceFileResourcePaths(runtimeBodySource, localinstall);
+            runtimeBodySource = ReplaceFileResourcePaths(runtimeBodySource);
             runtimeBodySource = ReplaceProductSourceUrls(runtimeBodySource);
 
             if (Sample.IsAspNetMvc)
                 runtimeBodySource = RemoveAspNetFormUrls(runtimeBodySource);
-
-            if (Config.ReplaceLocalizedStringsAtRuntime)
-                runtimeBodySource = ReplaceLocalizedStrings(runtimeBodySource);
 
             if ((this.Sample.ControlPathResolved == "map" || this.Sample.ControlPathResolved == "popover") && !string.IsNullOrEmpty(this.Config.BingMapsKey))
                 runtimeBodySource = ReplaceMapHelperUrl(runtimeBodySource);
@@ -234,11 +224,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             return runtimeBodySource.Replace("map-helper.js", "map-helper");
         }
 
-        private string ProcessRuntimeHeadSource(bool localinstall = false)
+        private string ProcessRuntimeHeadSource()
         {
-            if (Sample.Control.IsJQueryMobile)
-                return "";
-
             var head = _htmlDocument.DocumentNode.Descendants("head").First();
 
             var desc = head.Descendants();
@@ -249,46 +236,13 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 
             string headSource = head.InnerHtml;
 
-            headSource = ReplaceFileResourcePaths(headSource, localinstall);
-            headSource = ReplaceFileResourcePaths(headSource, localinstall);
-
-            if (Config.ReplaceLocalizedStringsAtRuntime)
-                headSource = ReplaceLocalizedStrings(headSource);
+            headSource = ReplaceFileResourcePaths(headSource);
+            headSource = ReplaceFileResourcePaths(headSource);
 
             return headSource;
         }
 
-        private string SetDataUrl(string runtimeSource)
-        {
-            HtmlDocument doc = new HtmlDocument();
-            FixHtmlDocument();
-            doc.LoadHtml(runtimeSource);
-            IEnumerable<HtmlNode> divs = doc.DocumentNode.Descendants("div");
-            HtmlNode mobilePage = null;
-            if (divs != null && divs.Count() > 0)
-            {
-                mobilePage = (from d in divs
-                              where (d.ChildAttributes("data-role").First().Value == "page")
-                              select d).First();
-            }
-
-            if (mobilePage != null)
-            {                
-                var relativeUrl = PathHelper.GenerateRelativeUrl(Sample);
-                if(!String.IsNullOrEmpty(relativeUrl))
-                {
-                    var request = Config != null && Config.GetHttpContext() != null ? Config.GetHttpContext().Request : null;
-                    var appPath = request != null && request.ApplicationPath != null ? request.ApplicationPath : "";
-                    relativeUrl = string.Format("{0}{1}", appPath, relativeUrl).Replace("~", "").Replace("//", "/");
-
-                    mobilePage.Attributes.Add("data-url", relativeUrl);
-                }
-                else
-                    mobilePage.Attributes.Add("data-url", PathHelper.ToAbsoluteUrl(Sample.Url));
-            }
-            return doc.DocumentNode.OuterHtml;
-        }
-        private string ReplaceDataFileResourcePaths(string runtimeSource, string directoryRout, bool localinstall=false)
+        private string ReplaceDataFileResourcePaths(string runtimeSource)
         {
             string dataDirPath = string.Format("../../{0}/", FileSystem.DataFileDirectoryName);
             string regex = string.Format(@"\.\.\/\.\.\/{0}\/(?<file>[\w-]*)\.js", FileSystem.DataFileDirectoryName);
@@ -298,36 +252,21 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             {
                 string fileName = match.Groups["file"].Value;
                 string dataFilePath = string.Format("{0}{1}/{2}", PathHelper.GetBaseUrl(), Config.DataFileRoutePath, fileName);
-                if (localinstall && !dataFilePath.EndsWith(".js"))
-                    dataFilePath += ".js";
                 runtimeSource = runtimeSource.Replace(match.ToString(), dataFilePath);
             }
 
             return runtimeSource;
         }
         //This method replaces the file-based URL paths and directs them through the DataFile route
-        private string ReplaceFileResourcePaths(string runtimeSource, bool localinstall = false)
+        private string ReplaceFileResourcePaths(string runtimeSource)
         {
-            runtimeSource = this.ReplaceDataFileResourcePaths(runtimeSource, (localinstall ? "./../" : "~/"), localinstall);
-            if (localinstall)
-            {
-                runtimeSource = runtimeSource.Replace("../../", "./../");
-            }
-            else
-            {
-                runtimeSource =  runtimeSource.Replace("../../", PathHelper.GetBaseUrl());
-            }
-
-
+            runtimeSource = this.ReplaceDataFileResourcePaths(runtimeSource);
+            runtimeSource = runtimeSource.Replace("../../", PathHelper.GetBaseUrl());
             return runtimeSource;
         }
 
         private string ReplaceProductSourceUrls(string runtimeSource)
         {
-            if (this.Sample.Control.IsJQueryMobile)
-            {
-                return runtimeSource.Replace("http://localhost/ig_mobileui/", PathHelper.ProductMobileSourceUrl(""));
-            }
             return runtimeSource.Replace("http://localhost/ig_ui/", PathHelper.ProductSourceUrl(""));
         }
 
@@ -357,35 +296,14 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             return runtimeSource;
         }
 
-        private string ExtractMobileContents(string source)
-        {
-            var doc = new HtmlDocument();
-            FixHtmlDocument();
-            doc.LoadHtml(source);
-            StringBuilder contents = new StringBuilder();
-            IEnumerable<HtmlNode> divs = doc.DocumentNode.Descendants("div");
-            HtmlNode mobilePage = null;
-            if (divs != null && divs.Count() > 0)
-            {
-                mobilePage = (from d in divs
-                              where (d.ChildAttributes("data-role").First().Value == "page")
-                              select d).First();
-            }
-
-            if (mobilePage != null)
-                contents.Append(mobilePage.OuterHtml);
-
-            return contents.ToString();
-        }
-
-        private string ProcessHtmlCodeSource(bool localinstall=false)
+        private string ProcessHtmlCodeSource()
         {
             string codeViewSource = "";
 
             if (Sample.ServerRuntime != XmlSchema.Values.ServerRuntime.ASPNETMVC)
                 codeViewSource = _rawSource;
             var baseUrl = PathHelper.GetBaseUrl();
-            codeViewSource = CodeFormatter.ReplaceDependenciessWithCdn(codeViewSource, localinstall, baseUrl);
+            codeViewSource = CodeFormatter.ReplaceDependenciessWithCdn(codeViewSource, baseUrl);
 
             return codeViewSource;
         }
@@ -422,7 +340,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
                     }
                 }
                 if (dataFilePath != null && dataFilePath.Length > 0)                
-                    return GetFileContents(FileSystem.DataDirectory + "\\" + dataFilePath);                
+                    return GetFileContents(Path.Combine(FileSystem.DataDirectory, dataFilePath));                
             }
             return null;           
         }
@@ -468,21 +386,34 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             string postData = "";
 
             var request = Config.GetHttpContext() != null ? Config.GetHttpContext().Request: null;
-            var requestForm = request != null ? request.Form : null;
-            var requestMethod = request != null ? request.HttpMethod : null;
+            // The form is only read when the request has one; the controller reads it asynchronously first
+            // (ReadFormAsync), so this does not block on the request body.
+            var requestForm = request != null && request.HasFormContentType ? request.Form : null;
+            var requestMethod = request != null ? request.Method : null;
 
-            string url = PathHelper.ToAbsoluteUrl(string.Format("~/aspnet/{0}/{1}", 
+            string url = PathHelper.ToAbsoluteUrl(string.Format("~/aspnet/{0}/{1}",
                 Sample.ControlAspNetPathResolved, Sample.SamplePathResolved));
 
             if (requestMethod == "POST" && requestForm != null)
             {
-                postData = requestForm.ToString();
+                // NameValueCollection.ToString() of System.Web's form: the URL-encoded body.
+                postData = string.Join("&", requestForm.SelectMany(field => field.Value.Select(value =>
+                    Uri.EscapeDataString(field.Key) + "=" + Uri.EscapeDataString(value ?? ""))));
             }
 
             source = DownloadString(url, postData);
 
             return source;
         }
+
+        /// <summary>
+        /// Requests the ASP.NET samples from this same site. No cookies, as with the HttpWebRequest it replaces.
+        /// </summary>
+        private static readonly HttpClient LoopbackClient = new HttpClient(new SocketsHttpHandler { UseCookies = false })
+        {
+            Timeout = TimeSpan.FromSeconds(30)
+        };
+
         /// <summary>
         /// Creates a request to get the rendered ASP.NET sample. It handles forms and also file downloads
         /// </summary>
@@ -498,35 +429,36 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 			{
 				url = url.Replace("https://", "http://");
 			}
-            HttpWebRequest request = HttpWebRequest.Create(url) as HttpWebRequest;
-            HttpWebResponse response;
+            var request = new HttpRequestMessage(string.IsNullOrEmpty(postData) ? HttpMethod.Get : HttpMethod.Post, url);
 
-            request.Headers[HttpRequestHeader.AcceptLanguage] = Sample.Control.Culture.ToLower();
+            request.Headers.TryAddWithoutValidation("Accept-Language", Sample.Control.Culture.ToLower());
             if (!string.IsNullOrEmpty(postData))
             {
-                request.ContentType= "application/x-www-form-urlencoded";
-                request.Method = "POST";
-                request.GetRequestStream().Write(Encoding.UTF8.GetBytes(postData), 0, postData.Length);
+                request.Content = new StringContent(postData, Encoding.UTF8, "application/x-www-form-urlencoded");
             }
 
             try
             {
-                response = request.GetResponse() as HttpWebResponse;
-
-                Stream stream = response.GetResponseStream();
-                using (MemoryStream ms = new MemoryStream())
+                // Synchronous like the rest of the source code processing (HttpClient.Send, .NET 5+).
+                using (HttpResponseMessage response = LoopbackClient.Send(request))
                 {
-                    stream.CopyTo(ms);
-                    buffer = ms.ToArray();
-                }
+                    response.EnsureSuccessStatusCode();
 
-                if (response.ContentType == "application/octet-stream")
-                {
-                    string contentDisp = "content-disposition";
-                    this._isFile = true;
-                    this._file = buffer;
-                    this._fileResponseHeaders = new NameValueCollection();
-                    this._fileResponseHeaders.Add(contentDisp, response.Headers[contentDisp]);
+                    using (Stream stream = response.Content.ReadAsStream())
+                    using (MemoryStream ms = new MemoryStream())
+                    {
+                        stream.CopyTo(ms);
+                        buffer = ms.ToArray();
+                    }
+
+                    if (response.Content.Headers.ContentType?.MediaType == "application/octet-stream")
+                    {
+                        string contentDisp = "content-disposition";
+                        this._isFile = true;
+                        this._file = buffer;
+                        this._fileResponseHeaders = new NameValueCollection();
+                        this._fileResponseHeaders.Add(contentDisp, response.Content.Headers.ContentDisposition?.ToString());
+                    }
                 }
             }
             catch (Exception e)
@@ -588,14 +520,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             return RemoveOpeningAndClosingCodeByRegex(code, openingRegex, closingRegex);
         }
 
-        private string RemoveMobilePageDiv(string code)
-        {
-            string openingRegex = "< *?(div|DIV)[\\w\"' =-]*(data-role|DATA-ROLE) *?= *?[\"'](page|PAGE)[\"'][\\w\"' =-]*>";
-            string closingRegex = "< *?/ *?(div|DIV) *?>";
-
-            return RemoveOpeningAndClosingCodeByRegex(code, openingRegex, closingRegex);
-        }
-
         private string RemoveOpeningAndClosingCodeByRegex(string code, string openingRegex, string closingRegex)
         {
             if (string.IsNullOrEmpty(code))
@@ -645,29 +569,26 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 
         #region Protected Methods
 
-        protected virtual string ReplaceLocalizedStrings(string runtimeSource)
+        /// <summary>
+        /// Replaces the $$(key) strings with those of models.xml and of the control whose files the sample shows
+        /// (another control's for a sample that redirects to one, such as templating-engine/grid-column-template), as
+        /// the MVC 5 build wrote them into the source files. The running sample and every tab of the code viewer get them.
+        /// </summary>
+        protected virtual string ReplaceLocalizedStrings(string source)
         {
-            Dictionary<string, string> localizedStrings = new Dictionary<string, string>();
-            var medataLocalizedStrings = Sample.Control.LocalizedSampleStrings;
-
-            if (medataLocalizedStrings != null)
+            string culture = Sample.Control.Culture;
+            string controlPath = Sample.ControlPathResolved;
+            string key = culture + "/" + controlPath;
+            if (_localizedStrings == null || _localizedStringsKey != key)
             {
-                foreach (var item in medataLocalizedStrings)
-                {
-                    localizedStrings.Add(item.Key, item.Value);
-                }
-
-                string findKey;
-
-                foreach (var item in localizedStrings)
-                {
-                    findKey = string.Format("$$({0})", item.Key);
-
-                    runtimeSource = runtimeSource.Replace(findKey, item.Value);
-                }
+                Control control = controlPath == Sample.Control.PathID
+                    ? Sample.Control
+                    : new ControlRepository(culture, FileSystem).GetControl(controlPath) ?? Sample.Control;
+                _localizedStrings = SampleStrings.ForControl(control, culture, FileSystem);
+                _localizedStringsKey = key;
             }
 
-            return runtimeSource;
+            return SampleStrings.Replace(source, _localizedStrings);
         }
 
         #endregion // Protected Methods
@@ -721,6 +642,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
                 return code;
             }
 
+            // Everything below (the running sample and the HTML, JavaScript and CSS tabs) comes from the raw source.
+            _rawSource = ReplaceLocalizedStrings(_rawSource);
             _htmlDocument = GetHtmlDocument(_rawSource);
 
             code.ThemeDirectory = ExtractThemeDir();
@@ -729,15 +652,12 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 
             if (options.ParseRunningSample)
             {
-                code.RunningSampleHead = ProcessRuntimeHeadSource(options.IsLocalInstall);
-                code.RunningSampleBody = ProcessRuntimeBodySource(options.IsLocalInstall);
-                /* OK 10/25/2013 155795 - Navigation arrows do not work when accessing certain map samples */
-                if (options.IsLocalInstall && sample.ExcludeFromZip)                
-                    code.RunningSampleBody = "";                
+                code.RunningSampleHead = ProcessRuntimeHeadSource();
+                code.RunningSampleBody = ProcessRuntimeBodySource();
             }
 
-            code.FullHtml = ProcessHtmlCodeSource(options.IsLocalInstall);
-            code.Data = ProcessDataCodeSource();
+            code.FullHtml = ProcessHtmlCodeSource();
+            code.Data = ReplaceLocalizedStrings(ProcessDataCodeSource());
 
             code.TypeScript = GetTypeScript(FileSystem.TypeScriptSourcePath(Sample.SamplePathResolved, Sample.ControlPathResolved), this.Sample, options);
             code.Angular = GetTypeScript(FileSystem.AngularSourcePath(Sample.SamplePathResolved, Sample.ControlPathResolved), this.Sample, options);
@@ -747,15 +667,16 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             if (!sample.IsAspNetMvc && options.ParseSeparatedCode)
             {
                 code.JavaScript = GetJavaScript();
-                code.Html = GetHtml(this._htmlDocument, options.IsLocalInstall);
+                code.Html = GetHtml(this._htmlDocument);
                 code.Css = GetCss(this._htmlDocument);
             }
 
             if (sample.IsAspNetMvc)
             {
-                code.Controller = ProcessControllerCodeSource();
-                code.View = ProcessViewCodeSource();
-                code.Model = ProcessModelCodeSource(code.View);
+                code.Controller = ReplaceLocalizedStrings(ProcessControllerCodeSource());
+                string view = ProcessViewCodeSource();
+                code.View = ReplaceLocalizedStrings(view);
+                code.Model = ReplaceLocalizedStrings(ProcessModelCodeSource(view));
             }
 
             return code;
@@ -770,7 +691,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             string fileContents = GetFileContents(sourcePath);
             if (fileContents != null)
             {
-                fileContents = ReplaceFileResourcePaths(fileContents, options.IsLocalInstall);
+                fileContents = ReplaceFileResourcePaths(fileContents);
                 return ReplaceLocalizedStrings(fileContents);
             }
             return null;

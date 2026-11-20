@@ -22,8 +22,18 @@ adds an entry under "Unreleased" in the same pull request.
 
 ## Unreleased
 
+### Breaking Changes
+
+- ASP.NET Core: the package no longer contains a build for .NET Framework 4.6 (`lib/net46`), which ran
+  on ASP.NET Core 1.0. Microsoft supports neither any more. Applications on .NET 5 or later are not
+  affected; applications that run ASP.NET Core on .NET Framework can keep using an earlier version of
+  the package. (#17)
+
 ### Fixed
 
+- igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
+  `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
+  of jQuery objects. (#94)
 - igGridPaging: `destroy` removes the page size drop-down shown above the grid. (#70)
 - igGridPaging, igTreeGridPaging: `destroy` shows every record again instead of keeping the current
   page until the grid is bound again, also when the grid was given a data source instance. As
@@ -42,6 +52,12 @@ adds an entry under "Unreleased" in the same pull request.
 - igGridCellMerging: no longer throws `elements.splice is not a function` with jQuery 4, which removed
   the array methods of jQuery objects. On jQuery 4 a grid grouped with igGridGroupBy did not initialize
   with cell merging, and expanding a row of an igHierarchicalGrid with a merged column threw. (#90)
+
+### Security
+
+- ASP.NET Core: on .NET 5 the package depends on Newtonsoft.Json 13.0.3 instead of 12.0.2, which has a
+  known high severity vulnerability
+  ([GHSA-5crp-9r3c-p9vr](https://github.com/advisories/GHSA-5crp-9r3c-p9vr)). (#74)
 
 ## 25.1.3 - 2026-06-03
 

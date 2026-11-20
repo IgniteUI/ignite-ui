@@ -12,7 +12,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
         public string Heading { get; protected set; }
         public string Message { get; protected set; }
         public string ImageUrl { get; protected set; }
-		public bool IsLocalInstall { get; protected set; }
 
         public readonly IAppUrlHelper Url;
 

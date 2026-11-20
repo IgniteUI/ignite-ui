@@ -17,7 +17,5 @@
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>
   <MinSampleSize>Desktop</MinSampleSize>
-  <!-- Excluding from jsFiddle because history js changes the url of the sample and jsfiddle cannot handle that. -->
-  <JsFiddle Exclude="true"></JsFiddle>
   <Tags>History.js</Tags>
 </Sample>

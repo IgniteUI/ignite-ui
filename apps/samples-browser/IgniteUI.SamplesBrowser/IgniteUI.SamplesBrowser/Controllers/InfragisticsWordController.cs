@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
 
 #region Word Exporting
 
@@ -14,6 +13,9 @@ using IgniteUI.SamplesBrowser.Models.Northwind;
 using IgniteUI.SamplesBrowser.Models.Repositories;
 
 #endregion
+
+// Localize: the document's text in the site's language.
+using static IgniteUI.SamplesBrowser.Application.SampleText;
 
 namespace IgniteUI.SamplesBrowser.Controllers
 {
@@ -56,7 +58,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
         [HttpPost]
         [ActionName("create-word-table")]
-        public void WordExporter(int pageNumber, int pageSize, bool exportType)
+        public ActionResult WordExporter(int pageNumber, int pageSize, bool exportType)
         {
             pageNumber++;
             List<Order> newOrders = Orders.ToList();
@@ -91,17 +93,12 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
             WordExportingModel wordExporter = new WordExportingModel();
             wordExporter.PopulateWordDocument(newOrders);
-            SendForDownload(wordExporter.WordMemoryStream);
+            return SendForDownload(wordExporter.WordMemoryStream);
         }
 
-        private void SendForDownload(MemoryStream ms)
+        private ActionResult SendForDownload(MemoryStream ms)
         {
-            Response.Clear();
-            Response.AppendHeader("content-disposition", "attachment; filename=word.doc");
-            Response.ContentType = "application/octet-stream";
-            ms.Seek(0, SeekOrigin.Begin);
-            ms.CopyTo(Response.OutputStream);
-            Response.End();
+            return File(ms.ToArray(), "application/octet-stream", "word.doc");
         }
 
         #region Word Report Model
@@ -161,7 +158,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
             {
                 wordWriter.StartDocument();
                 wordWriter.StartParagraph();
-                wordWriter.AddTextRun("$$(Congratulation_Word)");
+                wordWriter.AddTextRun(Localize("$$(Congratulation_Word)"));
                 wordWriter.EndParagraph();
 
                 // Create the table properties
@@ -186,10 +183,10 @@ namespace IgniteUI.SamplesBrowser.Controllers
                 wordWriter.StartTableRow(headerRowProps);
 
                 // Create header row
-                AddTableCell(wordWriter, headerCellProps, "$$(Order_ID)");
-                AddTableCell(wordWriter, headerCellProps, "$$(Contact_Name)");
-                AddTableCell(wordWriter, headerCellProps, "$$(Ship_Address)");
-                AddTableCell(wordWriter, headerCellProps, "$$(Order_Date)");
+                AddTableCell(wordWriter, headerCellProps, Localize("$$(Order_ID)"));
+                AddTableCell(wordWriter, headerCellProps, Localize("$$(Contact_Name)"));
+                AddTableCell(wordWriter, headerCellProps, Localize("$$(Ship_Address)"));
+                AddTableCell(wordWriter, headerCellProps, Localize("$$(Order_Date)"));
                 
                 // End the header row
                 wordWriter.EndTableRow();

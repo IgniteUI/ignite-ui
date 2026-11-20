@@ -78,7 +78,7 @@
             .ID("departure")
             .DateInputFormat("$$(date_input_format)")
             .Value(DateTime.Today)
-            .AddClientEvent(EditorClientEvents.ValueChanged, "valueChanged")
+            .AddClientEvent(DateEditorClientEvents.ValueChanged, "valueChanged")
             .Render()
             )
         </div>
@@ -120,7 +120,7 @@
         @(Html.Infragistics().CheckBoxEditor()
         .ID("oneWayTicket")
         .Checked(false)
-        .AddClientEvent(EditorClientEvents.ValueChanged, "oneWayTicket")
+        .AddClientEvent(CheckBoxEditorClientEvents.ValueChanged, "oneWayTicket")
         .Render()
         )
         <label for="oneWayTicket">$$(oneway_ticket)</label>

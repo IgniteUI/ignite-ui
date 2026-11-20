@@ -25,9 +25,6 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 using Constants = Infragistics.Web.Mvc.TagHelpers.Grids.Grid.Constants.GridTagHelper;
 using Infragistics.Web.Mvc.Framework;
 using System.Threading.Tasks;
-#if NET46
-using Microsoft.AspNetCore.Http.Internal;
-#endif
 using System.Data;
 
 #endregion //usings

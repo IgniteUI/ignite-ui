@@ -143,4 +143,5 @@
 	<Link OldUrl="grid/export-basic-grid" NewUrl="help/iggridexcelexporter-overview" IsHelpLink="true"></Link>
 	<Link OldUrl="grid/export-client-events" NewUrl="help/iggridexcelexporter-configuring" IsHelpLink="true"></Link>
 	<Link OldUrl="grid/export-grid-loading-indicator" NewUrl="help/iggridexcelexporter-configuring" IsHelpLink="true"></Link>
+	<Link OldUrl="pivot-grid/remote-adomd-provider" NewUrl="pivot-grid/remote-xmla-provider" IsHelpLink="false"></Link>
 </MovedLinks>

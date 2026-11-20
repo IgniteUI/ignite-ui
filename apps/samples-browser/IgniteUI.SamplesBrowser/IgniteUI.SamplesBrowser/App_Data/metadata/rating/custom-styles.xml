@@ -21,8 +21,6 @@
   <IsOSS>True</IsOSS>
   <OSSSampleUrl>/tree/master/demos/rating/custom-styles.html</OSSSampleUrl>
   
-  <!-- Excluding from jsFiddle because it applying regular styles after the custom styles are applied and overwritting the custom styles -->
-  <JsFiddle Exclude="true"></JsFiddle>
   <MinSampleSize>TabletPortrait</MinSampleSize>
   <Tags>Styling</Tags>
   <ApiLinks>

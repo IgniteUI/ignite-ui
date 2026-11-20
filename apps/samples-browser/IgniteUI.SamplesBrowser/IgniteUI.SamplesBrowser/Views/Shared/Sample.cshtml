@@ -1,6 +1,5 @@
 ﻿@using IgniteUI.SamplesBrowser.Application.Model
 @using Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
-@using Infragistics.IgniteUI.SamplesBrowser.Shared.HtmlHelperExtensions
 @using System.Threading;
 @model SampleViewModel
 @{
@@ -9,7 +8,7 @@
 
 @section HeadContent
 {
-    @Html.Partial("_SampleHead", Model)
+    @await Html.PartialAsync("_SampleHead", Model)
 }
 <section class="sample-page main-content ui-helper-clearfix">
     <div id="controlInfo">        
@@ -24,11 +23,6 @@
         <section>
             <div id="sampleNavigation" class="ui-helper-clearfix">
 
-                @*<div id="sbPrevNextButtons">
-                    <span id="sampleNavigatePrev"></span>
-                    <span id="sampleNavigateNext"></span>
-                </div>*@
-
                 <span id="controlVersion" class="@(Model.Sample.IsOSS ? "version-oss": "version-full")">
                     <a href="@(Model.Sample.IsOSS ? "https://github.com/IgniteUI/ignite-ui" + Model.Sample.OSSSampleUrl : Thread.CurrentThread.CurrentUICulture.Name == "en" ? "http://www.infragistics.com/products/jquery/buy" : "http://jp.infragistics.com/how-to-buy/buy")" target="_blank">@(Model.Sample.IsOSS ? @Resources.Main.Sample_Availability_OSS : @Resources.Main.Sample_Availability_Full)</a>
                 </span>
@@ -37,24 +31,13 @@
 			<div id="sampleShortDescription" class="igsb-sample-desc">
 				@Html.Raw(Model.Sample.ShortDescription)
 			</div>
-            @if (!string.IsNullOrWhiteSpace(Model.RuntimeEnvLimitationMsg))
-            {
-                <div class="igsb-bold">
-                    @Html.Raw(Model.RuntimeEnvLimitationMsg)
-                    @if (!string.IsNullOrEmpty(Model.RuntimeEnvLimitationWrkUrl))
-                    {
-                        @Resources.Main.Server_Runttime_Message_See <a href="@Model.RuntimeEnvLimitationWrkUrl">@Resources.Main.Server_Runttime_Message_Here</a>
-                    }
-                            
-                </div>
-            }
             <div id="dvLoading" class="loaderCss" style="display: none"></div>
             @{
 					string ctp = Model.Sample.Status == Infragistics.IgniteUI.SamplesBrowser.Shared.Entities.HighlightStatus.Ctp ? "block" : "none";
             }
             <div class="sampleCtpLabel" style="display: @ctp">@Resources.Main.CTP_Sample_Label</div>
             <div id="sampleContainer" class="sampleContainer ui-helper-clearfix">
-                @Html.Partial("_RunningSample", Model)
+                @await Html.PartialAsync("_RunningSample", Model)
             </div>
             <div id="sampleDescription" class="igsb-sample-desc">
                 @Html.Raw(Model.Sample.Description)
@@ -62,12 +45,12 @@
             
 			<div id="bottomSection" class="bottomSection">
                 <h2 class="pageTitle">@Resources.Main.Code_View</h2>
-                @Html.Partial("_CodeViewer", Model.Sample.Code)
+                @await Html.PartialAsync("_CodeViewer", Model.Sample.Code)
                 @if (Model.Sample.Control.HasApplicationSampleLinks)
                 {
-                    @Html.Partial("_ControlAppSamples", Model.Sample.Control)
+                    @await Html.PartialAsync("_ControlAppSamples", Model.Sample.Control)
                 }
-                @Html.Partial("_LearningSection", Model)
+                @await Html.PartialAsync("_LearningSection", Model)
 			</div>
         </section>
     </div>

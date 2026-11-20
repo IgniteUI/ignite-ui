@@ -1,6 +1,6 @@
 ﻿using IgniteUI.SamplesBrowser.Models.Repositories;
 using System.Linq;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
 
 namespace IgniteUI.SamplesBrowser.Controllers
 {
