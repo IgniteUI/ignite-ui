@@ -23,7 +23,6 @@
     "@types/ignite-ui": "latest",
     "@vitest/browser-playwright": "^5.1.1",
     "@vitest/coverage-v8": "^5.1.1",
-    "bower": "1.4.1",
     "clean-css": "^5.3.3",
     "ignite-ui": "git+https://github.com/IgniteUI/ignite-ui.git#2632b4c551df1ad3cb46ea18b9038a8c0ee2e044",
     "jquery": "^1.9.1",
