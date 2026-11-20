@@ -32,6 +32,11 @@ export function stockColumns() {
     ];
 }
 
+/** `stockColumns()` with an `IsEven` column, which has values, in place of `InStock`. */
+export function evenStockColumns() {
+    return stockColumns().map((column) => (column.key === 'InStock' ? { headerText: 'Is Even', key: 'IsEven', dataType: 'bool' } : column));
+}
+
 /**
  * An 800 × 600 grid of `stockProducts(count)` with `stockColumns()` and igGridGroupBy, the grid of the
  * old pages' `createGrid`. `options` override the grid options, `features` replaces the feature list.
