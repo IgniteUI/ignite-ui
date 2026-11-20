@@ -55,9 +55,12 @@ if (values.only && !['mvc', 'aspnetcore'].includes(values.only)) {
     throw new Error(`--only takes mvc or aspnetcore, not "${values.only}".`);
 }
 const out = resolve(values.out ?? join(MVC_ROOT, 'bin', 'nupkg'));
+// The release packs the IgniteUI packages into the same folders, so only earlier wrapper packages go.
 for (const { folder } of FLAVORS) {
-    rmSync(join(out, folder), { recursive: true, force: true });
     mkdirSync(join(out, folder), { recursive: true });
+    for (const name of readdirSync(join(out, folder)).filter(name => /^Infragistics\.Web\..*\.nupkg$/.test(name))) {
+        rmSync(join(out, folder, name));
+    }
 }
 
 if (values.only !== 'aspnetcore') {

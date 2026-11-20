@@ -42,7 +42,11 @@ try {
         if (!fs.existsSync(`./dist/${config}/en/js`)) {
             throw new Error(`dist/${config} is missing; run npm run build -- --version ${version} first.`);
         }
-        fs.rmSync(path.join(out, folder), { recursive: true, force: true });
+        // The release packs the wrappers' packages into the same folders, so only earlier IgniteUI packages go.
+        fs.mkdirSync(path.join(out, folder), { recursive: true });
+        for (const name of fs.readdirSync(path.join(out, folder)).filter((name) => /^IgniteUI\..*\.nupkg$/.test(name))) {
+            fs.rmSync(path.join(out, folder, name));
+        }
         for (const nuspec of NUSPECS) {
             const args = ['pack', nuspec, '-Version', version, '-OutputDirectory', path.join(out, folder),
                 '-Properties', `Config=${config};TitleConfig=${titleConfig}`, '-NonInteractive'];
