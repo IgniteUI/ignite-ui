@@ -22,9 +22,10 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   dependencies of `packages/igniteui`, the NuGet dependencies of the ASP.NET Core wrapper and the
   workflows' actions. The rest of `packages/mvc` and the other apps have no build workflow yet; their old
   pipelines were classic Azure DevOps definitions on on-premises agents.
-- The remaining toolchains are old: Bower (only the unmigrated QUnit pages still point into
-  `bower_components`), JSHint and JSCS configuration for linting; classic (non-SDK) .NET Framework 4.x
-  projects with `packages.config` for most of the .NET code.
+- The remaining toolchains are old: JSHint and JSCS configuration for linting; classic (non-SDK) .NET
+  Framework 4.x projects with `packages.config` for most of the .NET code. Bower is gone: the
+  unmigrated QUnit pages in `Tests/Dev` still point into `bower_components`, but nothing runs them,
+  and each goes when it is migrated. Do not add Bower back.
 
 If your issue depends on a build that does not work yet, say so in the pull request instead of working
 around it. When you change how something is built or tested, update this file and the README in the
