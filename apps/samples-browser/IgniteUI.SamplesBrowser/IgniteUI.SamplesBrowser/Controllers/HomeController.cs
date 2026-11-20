@@ -65,12 +65,14 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
         /// <summary>
         /// A file or folder name taken from the URL, or null if it is anything else. A route segment holds no '/', but
-        /// on Windows "..%5C" gave "..\", which reached any .js file outside the folder.
+        /// "..%5C" gives "..\", which reached any .js file outside the folder: Windows treats '\' as a separator, and
+        /// MapPath turns it into '/' on every OS. So both separators are refused explicitly, not through Path, whose
+        /// notion of a separator depends on the OS.
         /// </summary>
         private static string FileNameOf(string urlValue)
         {
-            string name = Path.GetFileName(urlValue);
-            return string.IsNullOrEmpty(name) || name != urlValue || name == "." || name == ".." ? null : name;
+            return string.IsNullOrEmpty(urlValue) || urlValue.IndexOfAny(new[] { '/', '\\' }) >= 0
+                || urlValue == "." || urlValue == ".." ? null : urlValue;
         }
 
 		public ActionResult GettingStarted(string filePath)
