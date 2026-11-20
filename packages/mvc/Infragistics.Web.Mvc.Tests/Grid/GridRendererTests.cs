@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Xunit;
 
 namespace Infragistics.Web.Mvc.Tests.Grid
@@ -13,6 +14,12 @@ namespace Infragistics.Web.Mvc.Tests.Grid
             return model;
         }
 
+        /// <summary>An option with a string value in the serialized model, however its names and strings are quoted.</summary>
+        private static Regex Option(string name, string value)
+        {
+            return new Regex("[\"']?" + name + "[\"']?\\s*:\\s*[\"']" + value + "[\"']");
+        }
+
         [Fact]
         public void RendersATableAndInitializesIgGridOnIt()
         {
@@ -20,8 +27,8 @@ namespace Infragistics.Web.Mvc.Tests.Grid
 
             Assert.StartsWith("<table id=\"employees\"></table>", html);
             Assert.Contains("<script type=\"text/javascript\">$(function () {$('#employees').igGrid(", html);
-            Assert.Contains("\"primaryKey\":\"ID\"", html);
-            Assert.Contains("\"key\":\"Name\"", html);
+            Assert.Matches(Option("primaryKey", "ID"), html);
+            Assert.Matches(Option("key", "Name"), html);
             Assert.EndsWith(");});</script>", html);
         }
 
