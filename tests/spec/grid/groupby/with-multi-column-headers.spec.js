@@ -145,6 +145,20 @@ describe('igGridGroupBy with igGridMultiColumnHeaders', () => {
             expect(shownColumnKeys($grid)).toEqual(COLUMN_KEYS);
         });
 
+        // Known bug GROUPBY-UNBOUND-REBIND-EMPTY, #149 (Tests/README.md): after that dataBind every
+        // cell of the unbound column is empty; the next dataBind shows the values again.
+        it('shows the values of the unbound column after dataBind ungroups it', async () => {
+            const $grid = await groupedByUnbound();
+
+            $grid.igGrid('dataBind');
+
+            // Each row's value is its product id modulo 3.
+            const rows = recordRows($grid).get();
+            expect(rows).toHaveLength(40);
+            expect(rows.map((row) => cellOf(window.jQuery(row), 'UnboundColumn').text()))
+                .toEqual(rows.map((row) => String(Number(row.getAttribute('data-id')) % 3)));
+        });
+
         // Known bug GROUPBY-UNBOUND-INITIAL, #145 (Tests/README.md): creating the grid throws
         // "Cannot read properties of undefined (reading 'show')": _restoreGroupBy ungroups the
         // unbound column while the grid is created, and _rebind shows a loading indicator that

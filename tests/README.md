@@ -69,6 +69,7 @@ The tests that are red for a known product bug:
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
 | `GROUPBY-UNBOUND-INITIAL` | igGridGroupBy: creating a grid that groups an unbound column from the start throws `Cannot read properties of undefined (reading 'show')` | `grid/groupby/with-multi-column-headers.spec.js` › *an unbound column* › *creates a grid that is grouped by it from the start* | 1.9, 3, 4 | #145 |
+| `GROUPBY-UNBOUND-REBIND-EMPTY` | igGridGroupBy: after `dataBind`, a grid grouped by an unbound column shows every cell of that column empty until the next `dataBind` | `grid/groupby/with-multi-column-headers.spec.js` › *an unbound column* › *shows the values of the unbound column after dataBind ungroups it* | 1.9, 3, 4 | #149 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
