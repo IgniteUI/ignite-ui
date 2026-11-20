@@ -1,10 +1,12 @@
 # Dependabot version updates: https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 #
 # Covered: the npm dependencies of packages/igniteui, the NuGet dependencies of the ASP.NET Core
-# wrapper and the GitHub Actions of the workflows. Not covered:
+# wrapper and of the MVC 5 wrapper's tests, and the GitHub Actions of the workflows. Not covered:
 # - apps/: their builds are not wired to the monorepo yet, and their package.json files pin the
 #   product version they ship.
-# - The other projects in packages/mvc: the MVC 2-5 projects have no NuGet dependencies.
+# - The MVC 2-5 projects in packages/mvc. MVC 4 and MVC 5 reference, in packages.Infragistics.Web.Mvc4.config
+#   and Mvc5.config, the lowest ASP.NET MVC, Razor, Web Pages and Json.NET versions their customers need; raising
+#   them would raise the customers' minimum. MVC 2, MVC 3 and the Mobile projects are not built.
 # - samples/: legacy test and sample pages.
 # - Anything from the licensed feed (packages.infragistics.com, the @infragistics scope). Dependabot has
 #   no credentials for it.
@@ -48,7 +50,9 @@ updates:
           - "version-update:semver-minor"
 
   - package-ecosystem: nuget
-    directory: /packages/mvc/Infragistics.Web.AspNetCore
+    directories:
+      - /packages/mvc/Infragistics.Web.AspNetCore
+      - /packages/mvc/Infragistics.Web.Mvc.Tests
     schedule:
       interval: weekly
     cooldown:

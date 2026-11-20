@@ -1,0 +1,82 @@
+# Builds and tests the server-side wrappers in packages/mvc and packs their NuGet packages, unsigned and not
+# strong-named (only the release workflow has the key and the signing certificate):
+# - Infragistics.Web.AspNetCore on Ubuntu, with the dotnet CLI;
+# - the MVC 4 and MVC 5 wrappers, classic .NET Framework projects, on Windows with Visual Studio's MSBuild.
+# The scripts in packages/mvc/build do the building and packing, the same way the release workflow does.
+name: mvc CI
+
+on:
+  pull_request:
+    paths: ['packages/mvc/**', '.github/workflows/mvc-ci.yml']
+  push:
+    branches: [master]
+    paths: ['packages/mvc/**', '.github/workflows/mvc-ci.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '26.x'
+  # The version the CI packages carry; release packages carry the release's version.
+  PACKAGE_VERSION: 0.0.0-ci.${{ github.run_number }}
+
+jobs:
+  aspnetcore:
+    name: ASP.NET Core
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Build
+        run: node packages/mvc/build/build.mjs --only aspnetcore
+      - name: Test
+        run: dotnet test packages/mvc/Infragistics.Web.AspNetCore/test/Infragistics.Web.AspNetCore.Tests --configuration Release
+      - name: Pack
+        run: node packages/mvc/build/pack.mjs --only aspnetcore --version "$PACKAGE_VERSION" --out "$RUNNER_TEMP/nupkg"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nuget-aspnetcore
+          path: ${{ runner.temp }}/nupkg/
+          retention-days: 7
+          if-no-files-found: error
+
+  mvc:
+    name: MVC 4 and MVC 5
+    # Visual Studio 2022, with the ASP.NET web development workload the projects import targets from.
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: NuGet/setup-nuget@fd55a6f3b34392fa83fde1454582407d8c714123 # v4.0
+      - name: Build
+        run: node packages/mvc/build/build.mjs --only mvc
+      - name: Test
+        run: dotnet test packages/mvc/Infragistics.Web.Mvc.Tests --configuration Release
+      - name: Pack
+        run: node packages/mvc/build/pack.mjs --only mvc --version "$env:PACKAGE_VERSION" --out "$env:RUNNER_TEMP/nupkg"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nuget-mvc
+          path: ${{ runner.temp }}/nupkg/
+          retention-days: 7
+          if-no-files-found: error
