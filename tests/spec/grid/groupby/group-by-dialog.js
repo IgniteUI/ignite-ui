@@ -1,6 +1,7 @@
 // What the igGridGroupBy specs look at and act on in the grouping dialog (`<grid id>_groupby_modalDialog`):
 // the lists of grouped and ungrouped columns, their buttons, the layouts drop-down of a hierarchical
 // grid, and the Apply, Cancel and Clear All buttons.
+import { expect } from 'vitest';
 import { click, waitForEvent } from '#harness';
 import { groupByArea } from './group-by-area.js';
 
@@ -69,12 +70,20 @@ export async function applyGroupByDialog($grid) {
 
 /**
  * Selects a layout in the layouts drop-down of a hierarchical grid's dialog: opens the drop-down by
- * pressing the mouse on its field and clicks the layout's tree node.
+ * pressing the mouse on its field, clicks the layout's tree node, and waits until the drop-down has
+ * closed again.
  */
 export async function selectLayout($grid, path) {
     const dialog = groupByDialog($grid);
-    // The drop-down opens on mousedown and slides open in 400ms; the tree nodes can be clicked once
-    // they are visible.
+    // The drop-down slides open and closed in 400ms and ignores clicks while it slides (on purpose:
+    // _toggleDropDown returns while it animates). A node clicked during the opening slide selects
+    // the layout but leaves the drop-down open over the column lists, where it takes the next click
+    // (#139); a click on the field while it closes does not open it. So wait for each slide to end.
+    const dropDown = dialog.layoutsDropDown;
+    const settled = (shown) => () => dropDown().is(shown ? ':visible' : ':hidden') && !dropDown().is(':animated');
+    await expect.poll(() => dropDown().is(':animated'), { timeout: 5000 }).toBe(false);
     await click(dialog.layoutsField());
+    await expect.poll(settled(true), { timeout: 5000 }).toBe(true);
     await click(dialog.layoutNode(path));
+    await expect.poll(settled(false), { timeout: 5000 }).toBe(true);
 }

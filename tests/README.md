@@ -238,6 +238,14 @@ pages.
   XHR, which the interceptor sees; cross-origin JSONP is a `<script>` tag, which it does not.
 - **Real input needs a visible element.** The viewport is 1280×1024; Playwright scrolls an element into
   view but will not click one that is hidden or covered.
+- **Wait for the state you act on, not for time.** Drop-downs and dialogs animate, and many ignore
+  clicks while they do (igGridGroupBy's layouts drop-down slides for 400ms; igGridColumnMoving's
+  drop-down for about 200ms). A click during the animation can be lost or land on something that is
+  still in the way, and only on a busy machine. Before the next click, wait until the element is in
+  the state you need and no longer `:animated` (`expect.poll`, as `selectLayout` in
+  `spec/grid/groupby/group-by-dialog.js` does), or wait for the widget's event for the end of the
+  animation. Do not wait for the first of several events either (one filter per key press): wait for
+  the one that matches the state. Tests that still fail now and then are tracked in #139.
 - **Scrollbars take room, as they do for users.** Playwright starts headless Chromium with
   `--hide-scrollbars`; `vitest.config.mjs` turns that off, and a harness test fails if scrollbars are
   hidden again. Take sizes that depend on a scrollbar from `$.ig.util.getScrollWidth()` and

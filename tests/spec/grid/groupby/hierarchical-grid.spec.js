@@ -6,7 +6,7 @@ import { click, clickExactly, hover, loadIgnite } from '#harness';
 import { childGrid, clickExpander, createHierarchicalGrid, parentRow } from '../hierarchical/hierarchy.js';
 import { customerColumns, customerLayouts, customers } from './data.js';
 import { clickLabel, groupByArea } from './group-by-area.js';
-import { applyGroupByDialog, groupByDialog, openGroupByDialog } from './group-by-dialog.js';
+import { applyGroupByDialog, groupByDialog, openGroupByDialog, selectLayout } from './group-by-dialog.js';
 import { bodyRows, cellOf, groupRows, groupRowText } from './group-rows.js';
 
 await loadIgnite({
@@ -54,23 +54,6 @@ function shownRows($grid, key) {
         .map((_, row) => (row.getAttribute('data-grouprow') === 'true' ? groupRowText(row) : cellOf(row, key).text())).get();
 }
 
-/**
- * Selects a layout in the layouts drop-down of the grouping dialog: opens the drop-down with a click on
- * its field, clicks the layout's node and waits until the drop-down has closed. The drop-down slides
- * open and closed in 400ms and ignores clicks that would toggle it while it slides: a node clicked too
- * early selects the layout but leaves the drop-down open over the columns, and a click on the field
- * while it closes does not open it. So each step waits for the slide to end (`selectLayout` in
- * group-by-dialog.js does not yet, see #139).
- */
-async function chooseLayout($grid, path) {
-    const dialog = groupByDialog($grid);
-    const sliding = () => dialog.layoutsDropDown().is(':animated');
-    await click(dialog.layoutsField());
-    await expect.poll(() => dialog.layoutsDropDown().is(':visible') && !sliding(), { timeout: 5000 }).toBe(true);
-    await click(dialog.layoutNode(path));
-    await expect.poll(() => dialog.layoutsDropDown().is(':hidden') && !sliding(), { timeout: 5000 }).toBe(true);
-}
-
 /** Expands the row of record `id` in `$grid` (the root grid or a child grid) with its expander. */
 function expand($hierarchicalGrid, $grid, id) {
     return clickExpander($hierarchicalGrid, parentRow($grid, id));
@@ -114,9 +97,9 @@ describe('igGridGroupBy in an igHierarchicalGrid', () => {
         const dialog = await openGroupByDialog($grid);
         expect(dialog.layoutNames()).toEqual(LAYOUTS);
 
-        await chooseLayout($grid, '0/0');
+        await selectLayout($grid, '0/0');
         await click(dialog.item('CustomerID'));
-        await chooseLayout($grid, '0/0/0/0');
+        await selectLayout($grid, '0/0/0/0');
         await click(dialog.item('ContactID'));
         await applyGroupByDialog($grid);
 
