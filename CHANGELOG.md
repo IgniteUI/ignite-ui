@@ -43,6 +43,9 @@ adds an entry under "Unreleased" in the same pull request.
   `showPagerRecordsLabel` or `visiblePageCount` after initialization still throws, but no longer
   changes the option's value. A refused change of `type` to `"remote"` no longer stops local paging at
   the next data bind. (#72)
+- igGridResizing: no longer throws `ths.push is not a function` with jQuery 4 in a grid with fixed
+  columns, so such a grid can be created and `fixColumn` works again. jQuery 4 removed the array
+  methods of jQuery objects. (#103)
 - igDataSource, igHtmlEditor and the loader: no longer throw `$.trim is not a function` with jQuery 4,
   which removed `jQuery.trim`. With igDataSource this broke remote data and filtering in every control
   bound through it. ([#2302](https://github.com/IgniteUI/ignite-ui/issues/2302)) (#73)
