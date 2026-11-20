@@ -2,7 +2,7 @@
 // must accept, and destroying a grid that combines column fixing with other features.
 import { describe, expect, it } from 'vitest';
 import { createGrid, loadIgnite } from '#harness';
-import { expectPartsAligned, fixedPart } from './fixed-layout.js';
+import { expectDestroyed, expectPartsAligned, fixedPart } from './fixed-layout.js';
 import { columns, records } from './records.js';
 
 await loadIgnite({
@@ -59,15 +59,6 @@ describe('igGridColumnFixing initialization', () => {
     });
 
     describe('destroy', () => {
-        /** Destroys the grid and checks that the grid's markup is gone and the table is left. */
-        function expectDestroyed($grid) {
-            const id = $grid.attr('id');
-            expect(() => $grid.igGrid('destroy')).not.toThrow();
-            expect(document.getElementById(`${id}_container`)).toBeNull();
-            expect(document.getElementById(`${id}_mainFixedContainer`)).toBeNull();
-            expect($grid.data('igGrid')).toBeUndefined();
-        }
-
         // Bug 220937.
         it('destroys a grid with multi-column headers, a fixed column and row selectors', async () => {
             const $grid = await createGrid({
