@@ -422,3 +422,42 @@ export function peopleGrid(options = {}) {
         ...options,
     });
 }
+
+const PRODUCT_NAMES = ['Chai', 'Chang', 'Aniseed Syrup', 'Konbu', 'Tofu', 'Ikura', 'Pavlova', 'Geitost', 'Maxilaku', 'Spegesild'];
+
+/**
+ * `count` invoice lines in the shape of the Northwind invoices, ids 0…count-1 (`OrderID` 10000 + id).
+ * Line `id` ships to `Ship A`, `Ship B`, … `Ship T` in turn (`id % 20`), so 80 lines make 20 ships of
+ * four lines, and sells product `id % 10` of ten. `ExtendedPrice` is 30 × (id + 1), 30 … 2400 for 80
+ * lines. `OrderDate` is a local date.
+ */
+export function invoices(count = 80) {
+    return Array.from({ length: count }, (_, id) => {
+        const ship = id % 20;
+        return {
+            OrderID: 10000 + id,
+            ProductName: PRODUCT_NAMES[id % 10],
+            ShipName: `Ship ${String.fromCharCode(65 + ship)}`,
+            OrderDate: new Date(2017, 0, 1 + id),
+            ExtendedPrice: 30 * (id + 1),
+            ShipAddress: `${ship + 1} Harbour Street`,
+            ShipCity: `City ${ship % 5}`,
+            ShipCountry: `Country ${ship % 3}`,
+            ShipPostalCode: String(10000 + ship),
+        };
+    });
+}
+
+/** The eight columns of `invoices()` the old page showed, with their widths in %. */
+export function invoiceColumns() {
+    return [
+        { headerText: 'ProductName', key: 'ProductName', dataType: 'string', width: '15%' },
+        { headerText: 'ShipName', key: 'ShipName', dataType: 'string', width: '20%' },
+        { headerText: 'OrderDate', key: 'OrderDate', dataType: 'date', width: '10%' },
+        { headerText: 'ExtendedPrice', key: 'ExtendedPrice', dataType: 'number', format: 'currency', width: '10%' },
+        { headerText: 'ShipAddress', key: 'ShipAddress', dataType: 'string', width: '15%' },
+        { headerText: 'ShipCity', key: 'ShipCity', dataType: 'string', width: '10%' },
+        { headerText: 'ShipCountry', key: 'ShipCountry', dataType: 'string', width: '10%' },
+        { headerText: 'ShipPostalCode', key: 'ShipPostalCode', dataType: 'string', width: '10%' },
+    ];
+}
