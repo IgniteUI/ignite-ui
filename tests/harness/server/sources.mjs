@@ -138,8 +138,9 @@ function resolveDependency(fromKey, name) {
     if (!name.startsWith('.')) {
         return { external: name };
     }
-    // A few modules name a dependency with its extension (`./infragistics.templating.js`).
-    const key = path.posix.join(path.posix.dirname(fromKey), name).replace(/\.js$/i, '').toLowerCase();
+    // Module keys have no extension, but some modules name a dependency with it
+    // (infragistics.templating.advanced asks for "./infragistics.templating.js").
+    const key = path.posix.join(path.posix.dirname(fromKey), name.replace(/\.js$/i, '')).toLowerCase();
     if (!scriptIndex().has(key)) {
         throw new Error(`js/${fromKey}.js depends on "${name}", which is in none of the sources.`);
     }

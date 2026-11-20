@@ -32,7 +32,15 @@ describe('test harness', () => {
         expect($.ig.util.getScrollHeight()).toBeGreaterThan(0);
     });
 
-    it('loads a third-party library the product works with, and a module that names a dependency with .js', async () => {
+    it('loads a module that names a dependency with its .js extension', async () => {
+        // infragistics.templating.advanced asks for "./infragistics.templating.js"; it adds
+        // {{if}} blocks to $.ig.tmpl.
+        await loadIgnite({ modules: ['infragistics.templating.advanced'] });
+        expect($.ig.tmpl('{{if ${on} }}yes{{else}}no{{/if}}', { on: true })).toBe('yes');
+        expect($.ig.tmpl('{{if ${on} }}yes{{else}}no{{/if}}', { on: false })).toBe('no');
+    });
+
+    it('loads a third-party library the product works with', async () => {
         expect($.templates).toBeUndefined();
         await loadIgnite({ modules: ['infragistics.templating.advanced'], libraries: ['jsrender'] });
         expect($.templates('{{>name}}').render({ name: 'jsRender' })).toBe('jsRender');
