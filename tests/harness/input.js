@@ -21,6 +21,25 @@ export function click(target, options) {
     return userEvent.click(element(target), options);
 }
 
+let testIds = 0;
+
+/**
+ * Clicks the element like `click`, with a temporary `data-testid` on it. Vitest finds the element
+ * again through a locator it builds from the element's role and text, and when that text is not
+ * unique (a drop-down item "Empty" next to "Not empty") or empty (a header checkbox) the locator
+ * matches another element too, and the click fails or lands elsewhere. A test id makes it exact.
+ */
+export async function clickExactly(target, options) {
+    const node = element(target);
+    testIds += 1;
+    node.setAttribute('data-testid', `click-exactly-${testIds}`);
+    try {
+        await userEvent.click(node, options);
+    } finally {
+        node.removeAttribute('data-testid');
+    }
+}
+
 /** Moves the pointer over the element. */
 export function hover(target, options) {
     return userEvent.hover(element(target), options);
