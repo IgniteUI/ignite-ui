@@ -84,3 +84,14 @@ export function middle(element) {
     const rect = window.jQuery(element)[0].getBoundingClientRect();
     return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
 }
+
+/**
+ * The middle of the part of a cell that the grid's vertical scrollbar leaves visible, `{ x, y }`. The
+ * last column reaches under the scrollbar, and the grid pads that column by the scrollbar's width.
+ */
+export function visibleMiddle($cell) {
+    const rect = $cell[0].getBoundingClientRect();
+    const scroll = $cell.closest('.ui-iggrid-scrolldiv')[0];
+    const right = Math.min(rect.right, scroll.getBoundingClientRect().left + scroll.clientLeft + scroll.clientWidth);
+    return { x: (rect.left + right) / 2, y: rect.top + rect.height / 2 };
+}

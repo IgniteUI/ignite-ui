@@ -1,4 +1,4 @@
-// The records, columns and grids of the igGridFiltering specs: the data the old QUnit page used. The
+// The records, columns and grids of the igGridFiltering specs: the data the old QUnit pages used. The
 // data functions return fresh objects.
 import { createGrid } from '#harness';
 
@@ -108,6 +108,32 @@ export function mappedColumns({ withName = true } = {}) {
         {
             headerText: 'Category', key: 'Category', dataType: 'object', width: '200px',
             mapper: (record) => new Date(parseInt(record.Category.Date.split('(')[1].split(')')[0], 10)),
+        },
+    ];
+}
+
+/**
+ * The five records of the Japanese page: the same texts in `colA`…`colC`; `colD` is false for the
+ * first two and true for the rest.
+ */
+export function japaneseRecords() {
+    return [1, 2, 3, 4, 5].map((id) => ({ _rowId: id, colA: 'text1', colB: 'text2', colC: 'text3', colD: id > 2 }));
+}
+
+/**
+ * The columns of the Japanese page: a hidden primary key, then three string columns, a bool column
+ * with the "checkbox" format and a template column without data, with Japanese headers.
+ */
+export function japaneseColumns() {
+    return [
+        { key: '_rowId', headerText: 'PK', dataType: 'number', hidden: true },
+        { key: 'colA', headerText: '列A', dataType: 'string' },
+        { key: 'colB', headerText: '列B', dataType: 'string' },
+        { key: 'colC', headerText: '列C', dataType: 'string' },
+        { key: 'colD', headerText: '列D', dataType: 'bool', format: 'checkbox' },
+        {
+            key: 'button', headerText: 'レコード更新', dataType: 'string',
+            template: '<input type="button" value="更新" data-rowId="${_rowId}" class="rx-button"></input>',
         },
     ];
 }

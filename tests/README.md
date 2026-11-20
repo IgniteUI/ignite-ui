@@ -228,5 +228,11 @@ pages.
   XHR, which the interceptor sees; cross-origin JSONP is a `<script>` tag, which it does not.
 - **Real input needs a visible element.** The viewport is 1280×1024; Playwright scrolls an element into
   view but will not click one that is hidden or covered.
+- **Scrollbars take room, as they do for users.** Playwright starts headless Chromium with
+  `--hide-scrollbars`; `vitest.config.mjs` turns that off, and a harness test fails if scrollbars are
+  hidden again. Take sizes that depend on a scrollbar from `$.ig.util.getScrollWidth()` and
+  `getScrollHeight()` instead of writing them as numbers. A horizontal scrollbar takes height from the
+  rows (fewer rows fit with virtualization), and a grid's last column reaches under the vertical
+  scrollbar, padded by its width.
 - **AMD dependencies the harness does not provide yet** (`knockout`) fail with a clear message; add the
   npm package and map it in `harness/server/sources.mjs` when migrating `Dev/knockout`.

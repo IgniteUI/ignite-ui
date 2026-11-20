@@ -52,6 +52,9 @@ adds an entry under "Unreleased" in the same pull request.
 - igGridCellMerging: no longer throws `elements.splice is not a function` with jQuery 4, which removed
   the array methods of jQuery objects. On jQuery 4 a grid grouped with igGridGroupBy did not initialize
   with cell merging, and expanding a row of an igHierarchicalGrid with a merged column threw. (#90)
+- igGridHiding: no longer throws `fHCells.push is not a function` with jQuery 4 in a grid with
+  multi-column headers and fixed columns, which broke fixing, unfixing, hiding, showing and moving
+  columns there. (#97)
 
 ### Security
 
