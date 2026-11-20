@@ -53,10 +53,11 @@ describe('igGrid checkboxes', () => {
             // set the row height.
             const data = records();
             data[0].Description = 'A laptop with a description long enough to wrap over several lines';
-            const $grid = await checkboxGrid({ dataSource: data });
+            // The grid is low enough for the rows to overflow whatever the platform's fonts, so Bool2,
+            // the last column, reaches under the vertical scrollbar: its checkbox belongs in the
+            // middle of the part that shows.
+            const $grid = await checkboxGrid({ dataSource: data, height: '150px' });
             expect(cell($grid, 1, 'Bool1').outerHeight()).toBeGreaterThan(2 * cell($grid, 3, 'Bool1').outerHeight());
-            // The rows overflow, so Bool2, the last column, reaches under the vertical scrollbar: its
-            // checkbox belongs in the middle of the part that shows.
             const scroll = $grid.igGrid('scrollContainer')[0];
             expect(scroll.scrollHeight).toBeGreaterThan(scroll.clientHeight);
 
