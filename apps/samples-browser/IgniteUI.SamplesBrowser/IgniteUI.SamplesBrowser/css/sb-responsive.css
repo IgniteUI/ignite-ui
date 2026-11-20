@@ -234,9 +234,10 @@ table.headerArea
 {
 	position   : fixed;
 	width      : 880px;
-	height     : calc(100% - 199px);
+	/* 123px under the Infragistics header (--sb-chrome-height, see sb-sample.css): the product bar and the title */
+	height     : calc(100% - var(--sb-chrome-height, 71px) - 123px);
 	background : #fff url(../images/loading.gif) center center no-repeat;
-	top        : 199px;
+	top        : calc(var(--sb-chrome-height, 71px) + 123px);
 	z-index    : 9;
 }
 
@@ -519,7 +520,8 @@ img[id*='scSampleQRZone_Image']
 	min-width                  : 236px;
 	max-width                  : 280px;
 	position                   : fixed;
-	top                        : 129px;
+	/* Under the Infragistics header (--sb-chrome-height, see sb-sample.css) and the 53px product bar */
+	top                        : calc(var(--sb-chrome-height, 71px) + 53px);
 	z-index                    : 9;
 	-webkit-box-sizing         : border-box;
 	-moz-box-sizing            : border-box;
@@ -1419,39 +1421,6 @@ so that the content is unclickable while menu is shown
 	overflow      : auto;
 }
 
-#sbPrevNextButtons
-{
-	float         : right;
-	margin-top    : -36px;
-	margin-bottom : -44px;
-}
-
-#sampleNavigatePrev,
-#sampleNavigateNext
-{
-	background-image    : url(../images/OtherIcons-lowres.png);
-	background-size     : 240px 300px;
-	height              : 44px;
-	width               : 44px;
-	float               : left;
-	background-position : 0 -152px;
-}
-
-#sampleNavigatePrev:hover
-{
-	background-position : -44px -152px;
-}
-
-#sampleNavigateNext
-{
-	background-position : -88px -152px;
-}
-
-#sampleNavigateNext:hover
-{
-	background-position : -132px -152px;
-}
-
 .featuredControlsList
 {
 }
@@ -1522,35 +1491,6 @@ so that the content is unclickable while menu is shown
 	border : none;
 }
 
-#sampleNavigateNext, #sampleNavigatePrev
-{
-	padding     : 0px 3px;
-	font-family : Courier New;
-	cursor      : pointer;
-}
-
-#sampleNavigateNext:hover, #sampleNavigatePrev:hover
-{
-	color : red;
-}
-
-.sampleNavigateDisabled, .sampleNavigateDisabled:hover
-{
-	cursor  : default !important;
-	opacity : 0.5;
-	filter  : alpha(opacity=50);
-}
-
-#sampleNavigatePrev[class*="sampleNavigateDisabled"]:hover
-{
-	background-position : 0 -152px !important;
-}
-
-#sampleNavigateNext[class*="sampleNavigateDisabled"]:hover
-{
-	background-position : -88px -152px !important;
-}
-
 #sampleFeaturesDropDownButton
 {
 	display : inline-block;
@@ -1613,41 +1553,6 @@ so that the content is unclickable while menu is shown
 	overflow : auto;
 }
 
-/* --- JsFiddle Settings --- */
-/* JSFiddle button */
-#JSFiddle input
-{
-	color      : #fff;
-	border     : none;
-	padding    : 10px 10px 10px 50px;
-	background : url(../images/JSFiddle-img.png) no-repeat 10px center #09f;
-}
-
-#JSFiddle input:hover
-{
-	box-shadow : 0 -10px 10px rgba(255, 255, 255, 0.1) inset;
-}
-
-#JSFiddle a
-{
-	background  : url(../images/JSFiddle-img.png) no-repeat 10px center #09f;
-	color       : #fff;
-	border      : none;
-	padding     : 0 10px 0 50px;
-	position    : relative;
-	float       : right;
-	line-height : 40px;
-	font-size   : 16px;
-}
-
-#JSFiddle a:hover
-{
-	text-decoration : none;
-	background      : url(../images/JSFiddle-img.png) no-repeat 10px center #0083db;
-    }
-
-/* --- End JsFiddle Settings --- */
-    
 .learning-section ul
 {
 	list-style : none;
@@ -1704,197 +1609,6 @@ so that the content is unclickable while menu is shown
 {
 	text-decoration : underline;
 }
-
-.phone
-{
-	position : relative;
-	margin   : 0 auto -15px;
-	width    : 464px;
-	height   : 806px;
-}
-
-.phone.ios
-{
-	background : url("../images/phones/ios.png") no-repeat;
-    }
-
-.phone.android
-{
-	background : url("../images/phones/android.png") no-repeat;
-    }
-
-.phone.wp7
-{
-	background : url("../images/phones/wp7.png") no-repeat;
-    }
-
-.phone.ios .screen
-{
-	width       : 320px;
-	height      : 460px;
-	padding-top : 137px;
-	margin-left : 74px;
-	overflow    : hidden;
-	position    : relative;
-    }
-
-.phone.android .screen
-{
-	width       : 320px;
-	height      : 562px;
-	padding-top : 111px;
-	margin-left : 65px;
-	overflow    : hidden;
-	position    : relative;
-    }
-
-.phone.wp7 .screen
-{
-	width       : 320px;
-	height      : 532px;
-	padding-top : 123px;
-	margin-left : 64px;
-	overflow    : hidden;
-	position    : relative;
-    }
-
-.phone.ios .screen iframe
-{
-	margin   : -1px 0 0;
-	width    : 320px;
-	height   : 100%;
-	overflow : hidden;
-    }
-
-.phone.android .screen iframe
-{
-	margin   : -1px 0 0;
-	width    : 320px;
-	height   : 100%;
-	overflow : hidden;
-    }
-
-.phone.wp7 .screen iframe
-{
-	margin   : -1px 0 0;
-	width    : 320px;
-	height   : 100%;
-	overflow : hidden;
-    }
-
-.phoneie7
-{
-	margin : 0 0 -15px;
-}
-
-/* BEGIN Mobile Samples on Phone Section */
-.phoneContainerPhone
-{
-	background : none !important;
-	width      : 100% !important;
-	height     : 100% !important;
-}
-
-.mobileContentPhone,
-.mobileMainContainerPhone
-{
-	width : 100% !important;
-}
-
-.screenPhone
-{
-	width   : 100% !important;
-	padding : 0 !important;
-	margin  : 20px 0 !important;
-}
-
-.popoutSamplePhone
-{
-	border-radius : 10px;
-}
-
-.qrCodePhone
-{
-	display : none;
-}
-
-.uipagePhone
-{
-	width : 100% !important;
-}
-
-/* END Mobile Samples on Phone Section */
-
-.theme-selector-container
-{
-	padding-right : 63px;
-	margin-top    : 5px;
-}
-
-.mobileMainContainer
-{
-	width          : auto;
-	display        : inline-block;
-	vertical-align : middle;
-	margin-top     : 20px;
-}
-
-.popout-container
-{
-	position : relative;
-	top      : 25%;
-	width    : 180px;
-}
-
-.info-area
-{
-	width          : 200px;
-	height         : auto;
-	display        : inline-block;
-	vertical-align : middle;
-	margin-top     : 10px;
-}
-
-.qr-code
-{
-	background-color           : #eee;
-	color                      : #656565;
-	padding                    : 15px;
-	border-bottom-left-radius  : 10px;
-	border-bottom-right-radius : 10px;
-	text-align                 : center;
-	font                       : normal normal 0.9em Arial, Tahoma, Helvetica, Verdana, sans-serif;
-}
-
-#qrcodeImage
-{
-	width  : 141px;
-	height : 141px;
-}
-
-.popout-sample
-{
-	color                   : #fff;
-	padding                 : 16px 16px 16px 50px;
-	border-top-left-radius  : 10px;
-	border-top-right-radius : 10px;
-	background              : url("../images/zoomIn48.png") no-repeat scroll 3% 50% #00aeef;
-	font-size               : 16px;
-}
-
-.popout-sample:after
-{
-	border-color : transparent #00aeef;
-	border-width : 20px 24px 20px 0;
-	bottom       : auto;
-	left         : -14px;
-	top          : 7px;
-	border-style : solid;
-	content      : "";
-	display      : block;
-	position     : absolute;
-	width        : 0;
-    }
 
 .left
 {

@@ -2,7 +2,7 @@
 using IgniteUI.SamplesBrowser.Models.Repositories;
 using Infragistics.Web.Mvc;
 using System.Collections.Generic;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
 
 namespace IgniteUI.SamplesBrowser.Controllers
 {

@@ -10,7 +10,6 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Newtonsoft.Json;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Razor.TagHelpers;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Infragistics.Web.Mvc.Framework;
 
 using Constants = Infragistics.Web.Mvc.TagHelpers.Combo.Constants.ComboTagHelper;

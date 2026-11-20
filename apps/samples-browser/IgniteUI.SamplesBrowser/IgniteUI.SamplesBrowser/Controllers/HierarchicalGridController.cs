@@ -1,8 +1,9 @@
-﻿using System.Configuration;
-using System.Data;
-using System.Data.SqlClient;
-using System.Web.Mvc;
+﻿using System.Data;
 using System.Linq;
+using System.Threading.Tasks;
+using IgniteUI.SamplesBrowser.Application;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Infragistics.Web.Mvc;
 using IgniteUI.SamplesBrowser.Models.Repositories;
 using IgniteUI.SamplesBrowser.Application.Data;
@@ -38,11 +39,12 @@ namespace IgniteUI.SamplesBrowser.Controllers
         }
 
         [ActionName("EditingSaveChanges")]
-        public ActionResult EditingSaveChanges()
+        public async Task<ActionResult> EditingSaveChanges()
         {
             ViewData["GenerateCompactJSONResponse"] = false;
-            GridModel m = new GridModel();
-            List<Transaction<Category>> categoryTransactions = m.LoadTransactions<Category>(HttpContext.Request.Form["ig_transactions"]);
+            IFormCollection form = await Request.ReadFormAsync();
+            GridModel m = new GridModel(HttpContext);
+            List<Transaction<Category>> categoryTransactions = m.LoadTransactions<Category>(form["ig_transactions"]);
             foreach (Transaction<Category> t in categoryTransactions)
             {
                 DataRow dr = this.CategoriesProducts.Tables["Categories"].Rows.Find(Int32.Parse(t.rowId));
@@ -63,7 +65,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
                     }
                 }
             }
-            List<Transaction<Product>> productTransactions = m.LoadTransactions<Product>(HttpContext.Request.Form["ig_transactions"]);
+            List<Transaction<Product>> productTransactions = m.LoadTransactions<Product>(form["ig_transactions"]);
             foreach (Transaction<Product> t in productTransactions)
             {
                 DataRow dr = this.CategoriesProducts.Tables["Products"].Rows.Find(Int32.Parse(t.rowId));
@@ -96,11 +98,9 @@ namespace IgniteUI.SamplesBrowser.Controllers
                     }
                 }
             }
-            JsonResult result = new JsonResult();
             Dictionary<string, bool> response = new Dictionary<string, bool>();
             response.Add("Success", true);
-            result.Data = response;
-            return result;
+            return Json(response);
         }
 
         [ActionName("load-on-demand")]
@@ -117,7 +117,9 @@ namespace IgniteUI.SamplesBrowser.Controllers
         #region Grid Models
         private GridModel GetGridModel()
         {
-            GridModel gridModel = new GridModel();
+            // ASP.NET Core: the model is given the request, from which it reads the remote paging, sorting and
+            // filtering parameters (MVC 5's model read HttpContext.Current).
+            GridModel gridModel = new GridModel(HttpContext);
             gridModel.ID = "gridModel";
             gridModel.AutoGenerateColumns = false;
             gridModel.AutoGenerateLayouts = false;
@@ -156,7 +158,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
         private GridModel GridLoadOnDemandModel()
         {
             // Define the Categories layout
-            GridModel grid = new GridModel();
+            GridModel grid = new GridModel(HttpContext);
             grid.AutoGenerateLayouts = false;
             grid.AutoGenerateColumns = false;
             grid.PrimaryKey = "ID";
@@ -261,11 +263,13 @@ namespace IgniteUI.SamplesBrowser.Controllers
         {
             get
             {
-                if (Session["CategoriesProducts"] == null)
+                DataSet categoriesProducts = SamplesBrowserContext.GetSessionObject("CategoriesProducts") as DataSet;
+                if (categoriesProducts == null)
                 {
-                    Session["CategoriesProducts"] = GetCategoriesProductDataSet();
+                    categoriesProducts = GetCategoriesProductDataSet();
+                    SamplesBrowserContext.SetSessionObject("CategoriesProducts", categoriesProducts);
                 }
-                return (DataSet)Session["CategoriesProducts"];
+                return categoriesProducts;
             }
         }
 
@@ -286,14 +290,17 @@ namespace IgniteUI.SamplesBrowser.Controllers
             return ds;
         }
 
+        // Were SELECTs through ADO.NET against the SQL Server database; now from the in-memory Northwind data, same columns.
         private DataTable GetCategoriesDataTable()
         {
-            string connString = new NorthwindContext().Database.Connection.ConnectionString;
-            string selectCategoriesStmt = "Select CategoryID as ID, CategoryName, Description from Categories";
-
-            SqlDataAdapter da = new SqlDataAdapter(selectCategoriesStmt, connString);
             DataTable dtData = new DataTable("Categories");
-            da.Fill(dtData);
+            dtData.Columns.Add("ID", typeof(int));
+            dtData.Columns.Add("CategoryName", typeof(string));
+            dtData.Columns.Add("Description", typeof(string));
+            foreach (CategoryEntity c in new NorthwindContext().Categories)
+            {
+                dtData.Rows.Add(c.CategoryID, c.CategoryName, c.Description);
+            }
 
             dtData.PrimaryKey = new DataColumn[] { dtData.Columns["ID"] };
             return dtData;
@@ -301,12 +308,18 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
         private DataTable GetProductsDataTable()
         {
-            string connString = new NorthwindContext().Database.Connection.ConnectionString;
-            string selectProductsStmt = "Select ProductID as ID, ProductName, CategoryID, UnitPrice, UnitsInStock, Discontinued  from Products";
-
-            SqlDataAdapter da = new SqlDataAdapter(selectProductsStmt, connString);
             DataTable dtData = new DataTable("Products");
-            da.Fill(dtData);
+            dtData.Columns.Add("ID", typeof(int));
+            dtData.Columns.Add("ProductName", typeof(string));
+            dtData.Columns.Add("CategoryID", typeof(int));
+            dtData.Columns.Add("UnitPrice", typeof(decimal));
+            dtData.Columns.Add("UnitsInStock", typeof(short));
+            dtData.Columns.Add("Discontinued", typeof(bool));
+            foreach (ProductEntity p in new NorthwindContext().Products)
+            {
+                dtData.Rows.Add(p.ProductID, p.ProductName, (object)p.CategoryID ?? DBNull.Value, (object)p.UnitPrice ?? DBNull.Value,
+                    (object)p.UnitsInStock ?? DBNull.Value, p.Discontinued);
+            }
 
             dtData.PrimaryKey = new DataColumn[] { dtData.Columns["ID"] };
             return dtData;

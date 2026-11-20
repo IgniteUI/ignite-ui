@@ -50,10 +50,8 @@
         .TileManager(Model.AsQueryable())
         .ID("dashboard")
         .ColumnWidth(240)
-        .SplitterOptions(so => so
-            .Enabled(true)
-            .Collapsed(false)
-            .Collapsible(true))
+        @* The ASP.NET Core TileManager wrapper has no SplitterOptions yet (#68; MVC 5: .SplitterOptions(so => so.Enabled(true)
+           .Collapsed(false).Collapsible(true))); the splitter is enabled and expanded by default, only not collapsible. *@
         .MinimizedState("<h3>${CategoryName}</h3>")
         .MaximizedState("<h3><img src=\"${ImageUrl}\" title=\"${CategoryName}\" alt=\"error\" /> ${CategoryName}</h3><p>${Description}</p>" +
                                                 "<ul class=\"tree\"><li>$$(products) &ndash; ${ProductCount}<ul>{{each ${Products} }}<li>${Products.ProductName}</li>{{/each}}</ul></li></ul>")

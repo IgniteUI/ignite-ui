@@ -5,11 +5,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
 {
     public interface IAppUrlHelper
     {
-        string GenerateRelativeUrl(Sample sample);
-        string GenerateRelativeUrl(Control control);
         IConfig Config { get;}
         string ToAbsoluteUrl(string relativeUrl, bool includeHostname = true, UrlScheme scheme = UrlScheme.Default);
-        string ProductMobileSourceUrl(string p);
         IFileSystem FileSystem { get; }
         IResourceStrings Resources { get; }
         string ProductSourceUrl(string p);

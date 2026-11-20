@@ -21,8 +21,6 @@
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>
 
-  <!-- Excluding from jsFiddle because it cannot parse the TypeScript input. -->
-  <JsFiddle Exclude="true"></JsFiddle>
   <IsFullPostBack>False</IsFullPostBack>
   <MinSampleSize>TabletPortrait</MinSampleSize>
   <Tags>TypeScript</Tags>

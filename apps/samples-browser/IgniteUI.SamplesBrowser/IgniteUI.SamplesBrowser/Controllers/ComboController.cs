@@ -1,6 +1,6 @@
 ﻿using IgniteUI.SamplesBrowser.Models.Repositories;
 using Infragistics.Web.Mvc;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using System.Linq;
 using IgniteUI.SamplesBrowser.Models.Northwind;
 using System.Collections.Generic;

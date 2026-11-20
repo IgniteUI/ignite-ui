@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
-using System.Web.Mvc;
 using System.Linq;
 
 namespace IgniteUI.SamplesBrowser.Application.Model

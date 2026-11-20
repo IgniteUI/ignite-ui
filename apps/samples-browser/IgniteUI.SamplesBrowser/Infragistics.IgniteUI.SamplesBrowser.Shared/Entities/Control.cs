@@ -32,7 +32,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
         public IEnumerable<SampleGroup> SampleGroups { get { return _sampleGroups; } }
         public IEnumerable<Sample> Samples { get { return _samples; } }
         public string PathID { get; set; }
-        public bool IsJQueryMobile { get { return ClientRuntime == ClientRuntime.jQueryMobile; } }
         public bool IsJQueryUI { get { return ClientRuntime == ClientRuntime.jQueryUI; } }
         public bool IsFeatureComponent { get; set; }
         public HighlightStatusValue Status { get; set; }
@@ -156,14 +155,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
         {
             if (!string.IsNullOrEmpty(this.ClientApiUrl))
             {
-                if (this.IsJQueryMobile && this.ClientApiUrl.Trim().StartsWith("http"))
-                {
-                    _apiLink = new ApiLink(this.ClientApiUrl, this.Name);
-                }
-                else
-                {
-                    _apiLink = new ApiLink(this.ClientApiUrl, this.ClientApiUrl);
-                }
+                _apiLink = new ApiLink(this.ClientApiUrl, this.ClientApiUrl);
                 _apiLink.GenerateUrl(config);
             }
 

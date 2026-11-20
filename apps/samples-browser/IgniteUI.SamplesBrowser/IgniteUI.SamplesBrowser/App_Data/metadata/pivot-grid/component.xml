@@ -4,13 +4,6 @@
     <Name>Pivot Grid</Name>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="Address" Value="Address"/>
-      <LocalizedSampleString Key="ADOMDErrorMessage" Value="An error has occured on the server. &lt;br&gt;
-        One of the possible reasons is that you do not have the Microsoft.AnalysisServices.AdomdClient assembly installed. &lt;br&gt;
-        You can download Microsoft® SQL Server® 2008 R2 ADOMD.NET from
-        &lt;a target='_blank' href='http://www.microsoft.com/en-us/download/confirmation.aspx?id=16978'&gt;here&lt;/a&gt;.
-        &lt;br&gt;Alternatively if you already have another version of this assembly installed, you can configure a binding redirect in the web.config file.
-        For more information see this 
-        &lt;a target='_blank'  href='http://help.infragistics.com/doc/jquery/?page=igOlapXmlaDataSource_Configuring_Through_a_Remote_Provider.html'&gt;help topic&lt;/a&gt;."/>
       <LocalizedSampleString Key="AllCustomers" Value="All Customers"/>
       <LocalizedSampleString Key="AllLocations" Value="All Locations"/>
       <LocalizedSampleString Key="AllPeriods" Value="All Periods"/>
@@ -76,11 +69,6 @@
     <Name>ピボット グリッド</Name>
     <LocalizedSampleStrings>
       <LocalizedSampleString Key="Address" Value="住所"/>
-      <LocalizedSampleString Key="ADOMDErrorMessage" Value="サーバーでエラーが発生しました。 &lt;br&gt;
-        Microsoft.AnalysisServices.AdomdClient アセンブリがインストールされていない可能性があります。 &lt;br&gt;
-        Microsoft® SQL Server® 2008 R2 ADOMD.NET を&lt;a target='_blank' href='http://www.microsoft.com/ja-jp/download/confirmation.aspx?id=16978'&gt;ここ&lt;/a&gt;からダウンロードできます。
-        &lt;br&gt;また、このアセンブリのその他のバージョンがインストールされている場合、web.config ファイルでバインディング リダイレクトを構成できます。
-        詳細については、この&lt;a target='_blank'  href='http://help.jp.infragistics.com/doc/jquery/?page=igOlapXmlaDataSource_Configuring_Through_a_Remote_Provider.html'&gt;ヘルプ トピック&lt;/a&gt;を参照してください。"/>
       <LocalizedSampleString Key="AllCustomers" Value="すべての顧客"/>
       <LocalizedSampleString Key="AllLocations" Value="すべての場所"/>
       <LocalizedSampleString Key="AllPeriods" Value="すべての期間"/>
@@ -158,7 +146,6 @@
     <Sample>layout-modes</Sample>
     <Sample>sorting</Sample>
     <Sample>all-grid-features</Sample>
-    <Sample>remote-adomd-provider</Sample>
     <Sample>remote-xmla-provider</Sample>
     <Sample>using-the-asp-net-mvc-helper-with-flat-data-source</Sample>
     <Sample>using-the-asp-net-mvc-helper-with-xmla-data-source</Sample>

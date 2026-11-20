@@ -1,7 +1,9 @@
 ﻿using System.Collections.Generic;
+using System.IO;
 using System.Linq;
-using System.Web.Hosting;
-using System.Web.Script.Serialization;
+using IgniteUI.SamplesBrowser.Application;
+using Microsoft.AspNetCore.Hosting;
+using Newtonsoft.Json;
 
 namespace IgniteUI.SamplesBrowser.Models.Repositories
 {
@@ -11,12 +13,11 @@ namespace IgniteUI.SamplesBrowser.Models.Repositories
 
         static OrgChartEmployeesRepository()
         {
-            var serializer = new JavaScriptSerializer();
-            serializer.MaxJsonLength = 20971520;
+            // Was JavaScriptSerializer; Json.NET reads the same "\/Date(…)\/" dates.
+            string contentRoot = SamplesBrowserContext.GetService<IWebHostEnvironment>().ContentRootPath;
+            var orgChartData = File.ReadAllText(Path.Combine(contentRoot, "data-files", "org-chart-data.json"));
 
-            var orgChartData = System.IO.File.ReadAllText(HostingEnvironment.MapPath(@"~/data-files/org-chart-data.json"));
-
-            employees = serializer.Deserialize<IEnumerable<OrgChartEmployee>>(orgChartData);
+            employees = JsonConvert.DeserializeObject<List<OrgChartEmployee>>(orgChartData);
         }
 
         public static IEnumerable<OrgChartEmployee> GetEmployees()

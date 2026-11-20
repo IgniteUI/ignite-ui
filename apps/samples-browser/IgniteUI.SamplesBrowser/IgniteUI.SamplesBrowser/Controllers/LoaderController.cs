@@ -1,7 +1,7 @@
 ﻿using IgniteUI.SamplesBrowser.Models.Northwind;
 using IgniteUI.SamplesBrowser.Models.Repositories;
 using System.Collections.Generic;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using System.Linq;
 
 namespace IgniteUI.SamplesBrowser.Controllers
