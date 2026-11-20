@@ -334,6 +334,13 @@ covered there: the app requests them from itself over HTTP, which needs a real s
 `Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests` tests the Shared library. The MVC 5 test projects'
 tests had been commented out except four, which are kept; the rest were removed with their System.Web mocks.
 
+On Linux, the Excel export test needs `libfontconfig1` (see "Documents" above).
+
+**CI.** `.github/workflows/samples-browser-ci.yml` runs `npm ci`, builds the solution and runs these tests on an
+Ubuntu runner for every pull request that changes `apps/samples-browser`, `apps/shared` or `packages/mvc`, and
+on `master`. It signs in to the licensed feeds with the organization's secrets `PACKAGES_INFRAGISTICS_COM_NPM_TOKEN`
+and `PACKAGES_INFRAGISTICS_COM_NUGET_API_KEY` (the key is the password of the user `api`).
+
 ## Not ported
 
 Nothing that was kept: all 516 catalog entries answer 200 in English and Japanese. The pivot samples that use the
