@@ -89,8 +89,9 @@ it from its content root (the project folder); only the folders above that hold 
   packages (net7.0 assets; the patched SkiaSharp and System.Security.Cryptography.Pkcs are referenced directly
   because the packages ask for vulnerable versions). The PDF/XPS sample asks for the Meiryo font: the server
   needs it (it is not on Windows without the Japanese supplemental fonts, and the report then falls back to
-  Microsoft Sans Serif, which has no Japanese glyphs). The packages depend on System.Drawing.Common, which .NET
-  supports on Windows only; they were checked on Windows (where the site ran before), not on Linux.
+  Microsoft Sans Serif, which has no Japanese glyphs). The packages measure text with SkiaSharp: the project
+  references its Linux native libraries too, which need `libfontconfig1` on a Linux machine (#77). The packages
+  also depend on System.Drawing.Common, which .NET supports on Windows only; the samples do not call it.
 - **Data service.** `/api/…` (`Controllers/DataController.cs`) is the Web API of the MVC 5 site with the same
   URLs and answers: `products` (and `products/{id}`), `employees`, `categories`, `invoices`, `customers`,
   `customers-with-orders`, `orders` (with PUT, POST and DELETE for grid/rest-editing) and `gridperformance`.
@@ -332,6 +333,13 @@ service) and tests of the running app in memory (`WebApplicationFactory`, Englis
 covered there: the app requests them from itself over HTTP, which needs a real server.
 `Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests` tests the Shared library. The MVC 5 test projects'
 tests had been commented out except four, which are kept; the rest were removed with their System.Web mocks.
+
+On Linux, the Excel export test needs `libfontconfig1` (see "Documents" above).
+
+**CI.** `.github/workflows/samples-browser-ci.yml` runs `npm ci`, builds the solution and runs these tests on an
+Ubuntu runner for every pull request that changes `apps/samples-browser`, `apps/shared` or `packages/mvc`, and
+on `master`. It signs in to the licensed feeds with the organization's secrets `PACKAGES_INFRAGISTICS_COM_NPM_TOKEN`
+and `PACKAGES_INFRAGISTICS_COM_NUGET_API_KEY` (the key is the password of the user `api`).
 
 ## Not ported
 
