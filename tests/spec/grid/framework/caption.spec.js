@@ -28,11 +28,12 @@ const WITHOUT_HEIGHT = [
     { width: '500px', height: null, expectedWidth: 500 },
     { width: '400px', height: null, expectedWidth: 400 },
 ];
-const withHeight = ({ fixedHeaders }) => [
+const WITH_HEIGHT = [
     { width: null, height: '400px', expectedHeight: 400 },
-    // A height the rows do not fill: no vertical scrollbar. Without fixed headers the grid keeps the
-    // room for one all the same (bug 99024: so that the last column can still be resized).
-    { width: null, height: '3400px', expectedWidth: 450 + (fixedHeaders ? 0 : $.ig.util.getScrollWidth()), expectedHeight: 3400 },
+    // A height the rows do not fill: no vertical scrollbar, so no room is kept for one (bug 209777).
+    // The old page used 3400px, which the 100 rows and the header that scrolls with them
+    // (fixedHeaders: false) overflow by a few pixels with some fonts.
+    { width: null, height: '4000px', expectedWidth: 450, expectedHeight: 4000 },
     { width: '400px', height: '400px', expectedWidth: 400, expectedHeight: 400 },
 ];
 
@@ -56,13 +57,13 @@ const SIZE_TEST = 'renders above the grid, as wide as it, with width $width and 
 
 describe('igGrid caption', () => {
     describe('with fixedHeaders: true', () => {
-        it.each([...WITHOUT_HEIGHT, ...withHeight({ fixedHeaders: true }), { width: '450px', height: '300px', expectedWidth: 450, expectedHeight: 300 }])(SIZE_TEST, captionSizeTest(true));
+        it.each([...WITHOUT_HEIGHT, ...WITH_HEIGHT, { width: '450px', height: '300px', expectedWidth: 450, expectedHeight: 300 }])(SIZE_TEST, captionSizeTest(true));
     });
 
     describe('with fixedHeaders: false', () => {
         it.each(WITHOUT_HEIGHT)(SIZE_TEST, captionSizeTest(false));
 
-        it.each(withHeight({ fixedHeaders: false }))(SIZE_TEST, captionSizeTest(false));
+        it.each(WITH_HEIGHT)(SIZE_TEST, captionSizeTest(false));
     });
 
     it.each([
