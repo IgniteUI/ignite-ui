@@ -16,7 +16,7 @@ The open-source controls are **not** in this repo. They live in the public
 | Path | What it is | Ships as |
 |---|---|---|
 | [`packages/igniteui`](packages/igniteui) | Licensed modules (grid features, tree grid, pivot, scheduler, …), their localization, and the product build | npm `@infragistics/ignite-ui-full`, `@infragistics/ignite-ui-trial`; NuGet `IgniteUI`, `IgniteUI.JP`; CDN bundle |
-| [`packages/mvc`](packages/mvc) | Server-side wrappers: `Infragistics.Web.Mvc` (MVC 4/5), `Infragistics.Web.AspNetCore`, and the Visual Studio scaffolder | NuGet `Infragistics.Web.Mvc.4`, `Infragistics.Web.Mvc.5`, `Infragistics.Web.AspNetCore` (each with a `.JP` variant) |
+| [`packages/mvc`](packages/mvc) | Server-side wrappers: `Infragistics.Web.Mvc` (MVC 4/5) and `Infragistics.Web.AspNetCore` | NuGet `Infragistics.Web.Mvc.4`, `Infragistics.Web.Mvc.5`, `Infragistics.Web.AspNetCore` (each with a `.JP` variant) |
 | [`apps/samples-browser`](apps/samples-browser) | The samples browser site (ASP.NET Core on .NET 10, English and Japanese) | Website |
 | [`apps/script-combiner`](apps/script-combiner) | The "download a custom build" tool that combines scripts on demand | Website |
 | [`apps/theme-exporter`](apps/theme-exporter) | The theme customization and export tool | Website |

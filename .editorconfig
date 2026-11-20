@@ -53,7 +53,7 @@ insert_final_newline = true
 trim_trailing_whitespace = true
 
 # packages/mvc
-[packages/mvc/{ignite-ui-mvc-lob,Infragistics.Web.AspNetCore,Infragistics.Web.Mvc.Scaffolding}/**.cs]
+[packages/mvc/{ignite-ui-mvc-lob,Infragistics.Web.AspNetCore}/**.cs]
 indent_style = space
 indent_size = 4
 

@@ -1,7 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<VsixLanguagePack Version="1.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema-lp/2010">
-  <LocalizedName>Ignite UI MVC Scaffolder</LocalizedName>
-  <LocalizedDescription xml:space="preserve">特定のモデルを使用してコントローラーのスキャフォールディングが可能になります。カスタマイズ可能な IgniteUI ウイジェットで MVC ビューを作成できます。</LocalizedDescription>
-  <License>..\License.ja.rtf</License>
-  <MoreInfoUrl>http://jp.infragistics.com</MoreInfoUrl>
-</VsixLanguagePack>
