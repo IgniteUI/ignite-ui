@@ -3,10 +3,10 @@
 // scroll horizontally. Each part has a header, a body and a footer table, and the rows of the two
 // parts are kept the same height so that they line up.
 //
-// This file knows that markup. It fixes, unfixes and hides columns the way a user does, and checks
-// both parts against the column options and the data view, so the column fixing specs (one per
-// feature combined with column fixing) read as behaviour.
-import { expect } from 'vitest';
+// This file knows that markup. It fixes, unfixes, hides and shows columns the way a user does, and
+// checks both parts against the column options and the data view, so the column fixing specs (one
+// per feature combined with column fixing) read as behaviour.
+import { expect, vi } from 'vitest';
 import { click, clickExactly, waitForEvent } from '#harness';
 
 /** How far apart (px) the matching rows and tables of the two parts may be. */
@@ -150,6 +150,39 @@ export async function hideColumn($grid, key) {
     }
     await hidden;
     expect($grid.igGrid('option', 'columns').find((column) => column.key === key).hidden, `${key} hidden`).toBe(true);
+}
+
+/** The header cell of a column, in either part. */
+export function headerCell($grid, key) {
+    return $grid.igGrid('container').find(`th[id='${$grid.attr('id')}_${key}']`);
+}
+
+/**
+ * Shows a hidden column the way a user does (igGridHiding): clicks the hidden-column indicator on
+ * the `side` (`left`, `right`) of the header of column `key`, then the hidden column `headerText` in
+ * the drop-down that opens, and resolves once that column is shown.
+ */
+export async function showFromIndicator($grid, key, side, headerText) {
+    const $ = window.jQuery;
+    const openDropDown = () => $(`div[data-hiding-inddropdown='${$grid.attr('id')}']`).filter(':visible');
+    const th = headerCell($grid, key)[0];
+    const strip = th.querySelector(`div[data-hiddencolindicator=${side}] > span`);
+    const thBox = th.getBoundingClientRect();
+    const stripBox = strip.getBoundingClientRect();
+    // The indicator is a strip much taller than the header, which clips it, so the click goes to
+    // the middle of the part inside the header. Every strip has the same title and no text, so
+    // only a test id finds this one.
+    await clickExactly(strip, { position: { x: stripBox.width / 2, y: thBox.top + thBox.height / 2 - stripBox.top } });
+    await vi.waitFor(() => {
+        const $dropDown = openDropDown();
+        if ($dropDown.length !== 1 || $dropDown.data('isAnimating')) {
+            throw new Error(`The hidden-column drop-down of ${key} did not open.`);
+        }
+    }, { timeout: 3000 });
+    const shown = waitForEvent($grid, 'iggridhidingcolumnshown');
+    await click(openDropDown().find('li.ui-iggrid-hiding-dropdown-ddlistitemicons')
+        .filter((_, li) => li.textContent === headerText));
+    await shown;
 }
 
 /**
