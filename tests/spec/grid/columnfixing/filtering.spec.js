@@ -5,15 +5,12 @@ import { describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { createGrid, dataRows, loadIgnite, rowTexts, type, waitForEvent } from '#harness';
 import { expectSplitLayout, fixColumn, fixedPart, unfixColumn } from './fixed-layout.js';
-import { columnKeys, columns, records } from './records.js';
+import { columnKeysExcept, columns, records } from './records.js';
 
 const $ = await loadIgnite({ modules: ['igGridColumnFixing', 'igGridFiltering', 'igGridHiding'] });
 
 /** Every header has a header row and a filter row. */
 const headerRows = 2;
-
-/** The column keys without `keys`, in their original order. */
-const allBut = (...keys) => columnKeys().filter((key) => !keys.includes(key));
 
 function grid({ filtering = {}, features = [], ...options } = {}) {
     return createGrid({
@@ -52,13 +49,13 @@ describe('igGridColumnFixing with igGridFiltering', () => {
         await fixColumn($grid, 'ProductID');
         await fixColumn($grid, 'UnitsInStock');
 
-        expectSplitLayout($grid, { fixed: ['ProductID', 'UnitsInStock'], unfixed: allBut('ProductID', 'UnitsInStock'), headerRows });
+        expectSplitLayout($grid, { fixed: ['ProductID', 'UnitsInStock'], unfixed: columnKeysExcept('ProductID', 'UnitsInStock'), headerRows });
 
         await unfixColumn($grid, 'ProductID');
         await unfixColumn($grid, 'UnitsInStock');
 
         // An unfixed column becomes the first unfixed column.
-        expectSplitLayout($grid, { fixed: [], unfixed: ['UnitsInStock', 'ProductID', ...allBut('ProductID', 'UnitsInStock')], headerRows });
+        expectSplitLayout($grid, { fixed: [], unfixed: ['UnitsInStock', 'ProductID', ...columnKeysExcept('ProductID', 'UnitsInStock')], headerRows });
     });
 
     describe('without fixed headers', () => {
@@ -76,7 +73,7 @@ describe('igGridColumnFixing with igGridFiltering', () => {
 
             expect(rowTexts(fixedPart($grid).body.children('tbody').children('tr'))).toEqual(['1', '1']);
             expect(dataRows($grid)).toHaveLength(1);
-            expectSplitLayout($grid, { fixed: ['ProductID', 'UnitsInStock'], unfixed: allBut('ProductID', 'UnitsInStock'), headerRows });
+            expectSplitLayout($grid, { fixed: ['ProductID', 'UnitsInStock'], unfixed: columnKeysExcept('ProductID', 'UnitsInStock'), headerRows });
         });
 
         it('keeps the filtered rows and the filter summary when the columns are unfixed', async () => {
@@ -86,7 +83,7 @@ describe('igGridColumnFixing with igGridFiltering', () => {
             await unfixColumn($grid, 'UnitsInStock');
 
             expect(dataRows($grid)).toHaveLength(1);
-            expectSplitLayout($grid, { fixed: [], unfixed: ['UnitsInStock', 'ProductID', ...allBut('ProductID', 'UnitsInStock')], headerRows });
+            expectSplitLayout($grid, { fixed: [], unfixed: ['UnitsInStock', 'ProductID', ...columnKeysExcept('ProductID', 'UnitsInStock')], headerRows });
             expect(filterSummary($grid)).toBe('1 matching records');
         });
     });
@@ -98,7 +95,7 @@ describe('igGridColumnFixing with igGridFiltering', () => {
             fixedHeaders: true,
             features: [{ name: 'Hiding', columnSettings: [{ columnKey: 'UnitsInStock', hidden: true }] }],
         });
-        const split = { fixed: ['ProductID', 'ProductDescription'], unfixed: allBut('ProductID', 'ProductDescription'), headerRows };
+        const split = { fixed: ['ProductID', 'ProductDescription'], unfixed: columnKeysExcept('ProductID', 'ProductDescription'), headerRows };
 
         await fixColumn($grid, 'ProductID');
         await fixColumn($grid, 'ProductDescription');
