@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { JQUERY_LINES } from './jquery.mjs';
-import { ROOT, SOURCES, resolve } from './sources.mjs';
+import { LIBRARIES, ROOT, SOURCES, resolve } from './sources.mjs';
 
 const CONTENT_TYPES = {
     '.js': 'text/javascript; charset=utf-8',
@@ -23,10 +23,11 @@ const CONTENT_TYPES = {
     '.eot': 'application/vnd.ms-fontobject',
 };
 
-/** URL prefixes served from disk as they are: the three sources and the jQuery builds. */
+/** URL prefixes served from disk as they are: the three sources, the jQuery builds and the libraries. */
 export const RAW_PREFIXES = [...new Set([
     ...SOURCES.map(({ dir }) => `/${dir}/`),
     ...Object.values(JQUERY_LINES).flatMap((line) => Object.values(line).map((file) => `/${path.posix.dirname(file)}/`)),
+    ...Object.values(LIBRARIES).map((file) => `/${path.posix.dirname(file)}/`),
 ])];
 
 function serveRaw(request, response, next) {
