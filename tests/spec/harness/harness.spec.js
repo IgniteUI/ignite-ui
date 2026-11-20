@@ -32,6 +32,14 @@ describe('test harness', () => {
         expect($.ig.util.getScrollHeight()).toBeGreaterThan(0);
     });
 
+    it('loads a module that names a dependency with its .js extension', async () => {
+        // infragistics.templating.advanced asks for "./infragistics.templating.js"; it adds
+        // {{if}} blocks to $.ig.tmpl.
+        await loadIgnite({ modules: ['infragistics.templating.advanced'] });
+        expect($.ig.tmpl('{{if ${on} }}yes{{else}}no{{/if}}', { on: true })).toBe('yes');
+        expect($.ig.tmpl('{{if ${on} }}yes{{else}}no{{/if}}', { on: false })).toBe('no');
+    });
+
     it('rejects a widget no module defines', async () => {
         await expect(loadIgnite({ modules: ['igNoSuchWidget'] })).rejects.toThrow('No module defines the widget "igNoSuchWidget"');
     });
