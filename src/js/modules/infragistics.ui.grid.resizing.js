@@ -476,7 +476,8 @@
 					$.each(this.grid.fixedHeadersTable().find("> thead > tr th")
 						.not("[data-skip=true]").not("[data-isheadercell=true]"),
 						function (index, th) {
-							thsMultiHeader.push($(th));
+							/* jQuery 4 removed push from jQuery objects; this is what jQuery 3's jQuery.fn.push was */
+							Array.prototype.push.call(thsMultiHeader, $(th));
 						});
 				}
 				this._populateMultiColumnHeadersLevel0();
@@ -499,7 +500,7 @@
 					if (hasFixedColumns) {
 						ths = $();
 						for (i = 0; i < visibleColumns.length; i++) {
-							ths.push($("#" + gridId + "_" + visibleColumns[ i ].key));
+							Array.prototype.push.call(ths, $("#" + gridId + "_" + visibleColumns[ i ].key));
 						}
 					} else {
 						ths = this.grid.headersTable().find("> thead > tr").eq(0)
@@ -509,7 +510,7 @@
 					if (hasFixedColumns) {
 						ths = $();
 						for (i = 0; i < visibleColumns.length; i++) {
-							ths.push($("#" + gridId + "_" + visibleColumns[ i ].key));
+							Array.prototype.push.call(ths, $("#" + gridId + "_" + visibleColumns[ i ].key));
 						}
 					} else {
 						ths = this.grid.headersTable().find("> thead > tr[data-header-row]").eq(0)
