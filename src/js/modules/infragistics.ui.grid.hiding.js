@@ -1318,7 +1318,7 @@
 			this.grid._setHiddenMultipleColumns(columns, [], callback);
 		},
 		_getDataColumns: function (columns) {
-			var cols = [], col, i, currColumn, len, grid = this.grid;
+			var cols = [], col, i, j, currColumn, len, grid = this.grid;
 			for (i = 0; i < columns.length; i++) {
 				col = columns[ i ];
 				if (grid.isGroupHeader(col)) {
@@ -1328,8 +1328,10 @@
 						return;
 					}
 					len = currColumn.children.length;
-					for (i = 0; i < len; i++) {
-						cols.push(currColumn.children[ i ].key);
+					/* #127: the children need their own index; reusing i skipped the keys after a multi-column
+					header, or looped forever when the header came later in the list than it has children. */
+					for (j = 0; j < len; j++) {
+						cols.push(currColumn.children[ j ].key);
 					}
 				} else {
 					cols.push(col);

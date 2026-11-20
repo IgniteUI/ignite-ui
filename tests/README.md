@@ -58,11 +58,10 @@ key in its name or in a comment directly above it, and the key is listed here wi
 A defect that is not critical gets no issue and no failing test, and no test that locks in the wrong
 behaviour either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-The tests that are red for a known product bug:
+No test is red for a known product bug at the moment. When one is, list it here:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `HIDE-MULTI-COLUMNS-INDEX` | igGridHiding `hideMultiColumns`/`showMultiColumns` skip the keys listed after a multi-column header (or loop forever) | `grid/hiding/multi-column-headers.spec.js` › *hides the columns listed after a multi-column header with hideMultiColumns* | all | #127 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
