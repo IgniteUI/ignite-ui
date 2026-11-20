@@ -125,9 +125,10 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
             return content;
         }
 
-        private static Task<HttpResponseMessage> UploadAsync(HttpClient client, string controlId, string fileName, string text, string key = null)
+        private static Task<HttpResponseMessage> UploadAsync(HttpClient client, string controlId, string fileName, string text, string key = null,
+            string module = UploadModule)
         {
-            return client.PostAsync(UploadModule + "?key=" + (key ?? Guid.NewGuid().ToString("N")) + "&cid=" + controlId + "&multiple=true",
+            return client.PostAsync(module + "?key=" + (key ?? Guid.NewGuid().ToString("N")) + "&cid=" + controlId + "&multiple=true",
                 UploadedFile(fileName, text));
         }
 
@@ -199,6 +200,41 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
                 await UploadAsync(client, "serverID3", fileName, "hello");
                 await UploadAsync(client, "serverID3", fileName, "hello", key);
                 JObject refused = JObject.Parse(await client.GetStringAsync("/IGUploadStatusHandler.ashx?key=" + key + "&command=status"));
+                StringAssert.StartsWith((string)refused["serverMessage"], message + " " + fileName);
+            }
+        }
+
+        [TestMethod]
+        [DataRow("/grid/customize-updating", DisplayName = "grid/customize-updating")]
+        [DataRow("/htmlsamples/grid/customize-updating.html", DisplayName = "grid/customize-updating on its own")]
+        public async Task UploadStatusOfAPageInAFolderIsAnswered(string page)
+        {
+            // The review of #63's fix: grid/customize-updating's igUpload has the default URLs, which are relative to the
+            // page, so its status requests go to /grid/IGUploadStatusHandler.ashx; the handler answered only the root's.
+            string status = new Uri(new Uri("http://localhost" + page), "IGUploadStatusHandler.ashx").AbsolutePath;
+            string module = new Uri(new Uri("http://localhost" + page), UploadModule.TrimStart('/')).AbsolutePath;
+            foreach ((SamplesBrowserFactory factory, string message) in new[]
+            {
+                (_english, "File already exists on server:"),
+                (_japanese, "ファイルはサーバーに既に存在します:"),
+            })
+            {
+                using HttpClient client = Client(factory);
+
+                // The sample's control (serverID4), a file over SamplesBrowser:MaxFileSizeLimit (1 MB): the upload's
+                // answer has no message, so igUpload asks the status for the error.
+                string key = Guid.NewGuid().ToString("N");
+                Assert.AreEqual(HttpStatusCode.NotFound, (await UploadAsync(client, "serverID4", "large.png", new string('x', 1536 * 1024), key, module)).StatusCode);
+                HttpResponseMessage response = await client.GetAsync(status + "?key=" + key + "&command=status");
+                Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, status);
+                Assert.AreEqual(2, (int)JObject.Parse(await response.Content.ReadAsStringAsync())["error"]); // FileError.FileSizeExceeded
+
+                // The status answers carry the samples' messages in the site's language there too.
+                string fileName = "wrapper-tests-" + Guid.NewGuid().ToString("N") + ".txt";
+                string refusedKey = Guid.NewGuid().ToString("N");
+                await UploadAsync(client, "serverID3", fileName, "hello", module: module);
+                await UploadAsync(client, "serverID3", fileName, "hello", refusedKey, module);
+                JObject refused = JObject.Parse(await client.GetStringAsync(status + "?key=" + refusedKey + "&command=status"));
                 StringAssert.StartsWith((string)refused["serverMessage"], message + " " + fileName);
             }
         }

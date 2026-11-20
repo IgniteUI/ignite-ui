@@ -85,10 +85,10 @@ namespace Infragistics.Web.AspNetCore.Tests.Upload
             return result;
         }
 
-        /// <summary>igUpload's HTML5 upload of a file (multiple=true) for a control.</summary>
-        public Task<HttpResponseMessage> UploadAsync(string key, string controlId, string fileName, string text, string command = null)
+        /// <summary>igUpload's HTML5 upload of a file (multiple=true) for a control, to the module's path in the site's root or another folder.</summary>
+        public Task<HttpResponseMessage> UploadAsync(string key, string controlId, string fileName, string text, string command = null, string modulePath = ModulePath)
         {
-            string url = ModulePath + "?key=" + key + "&cid=" + controlId + "&multiple=true" + (command != null ? "&command=" + command : "");
+            string url = modulePath + "?key=" + key + "&cid=" + controlId + "&multiple=true" + (command != null ? "&command=" + command : "");
             return Site.CreateClient().PostAsync(url, File(fileName, text));
         }
 

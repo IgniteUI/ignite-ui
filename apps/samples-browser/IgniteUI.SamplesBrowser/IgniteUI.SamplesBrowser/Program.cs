@@ -226,19 +226,22 @@ app.UseWhen(context => context.Request.Path.Value.Contains("ig_fua34sf345sdf13sd
 #endif
     upload.UseUploadModuleMiddleware();
 });
+// igUpload's status requests: IGUploadStatusHandler.ashx in any folder, as the MVC 5 site's handler mapping, because
+// igUpload's default progress URL is relative to the page (grid/customize-updating asks /grid/IGUploadStatusHandler.ashx).
+static bool IsUploadStatusRequest(HttpContext context) =>
+    context.Request.Path.Value?.EndsWith("/IGUploadStatusHandler.ashx", StringComparison.OrdinalIgnoreCase) == true;
 #if IGNITEUI_WRAPPER_PACKAGE
-app.Map("/IGUploadStatusHandler.ashx", status =>
+app.MapWhen(IsUploadStatusRequest, status =>
 {
     status.UseSampleText(context => SampleText.ForControl(context, "file-upload"));
     status.UseUploadHandlerMiddleware();
     // The published package's handler answers any request with key/command parameters and then calls the next
-    // middleware (#63, fixed in packages/mvc): map it to its path and end the branch there.
+    // middleware (#63, fixed in packages/mvc): give it a branch of its own and end the branch there.
     status.Run(context => Task.CompletedTask);
 });
 #else
 // The status answers carry the samples' messages too.
-app.UseWhen(context => context.Request.Path.StartsWithSegments("/IGUploadStatusHandler.ashx"),
-    status => status.UseSampleText(context => SampleText.ForControl(context, "file-upload")));
+app.UseWhen(IsUploadStatusRequest, status => status.UseSampleText(context => SampleText.ForControl(context, "file-upload")));
 app.UseUploadHandlerMiddleware();
 #endif
 

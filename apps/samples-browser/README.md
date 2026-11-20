@@ -379,7 +379,9 @@ defects show again there. The ones that show in this app:
 - #62: the upload middleware did synchronous I/O, which Kestrel refuses. For the package, `Program.cs` buffers the
   middleware's answers and re-encodes them as UTF-8 (#61, #62).
 - #63: the upload status handler answered every request with `key` and `command` parameters, whatever its path, and
-  then called the next middleware. For the package, `Program.cs` maps it to its path and ends the branch there.
+  then called the next middleware. For the package, `Program.cs` gives it a branch for `IGUploadStatusHandler.ashx` in
+  any folder (igUpload's default progress URL is relative to the page, as on `grid/customize-updating`) and ends the
+  branch there.
 - #65: `GridModel.GetData()` ignored remote paging, sorting and filtering without a word unless the model was created
   with `new GridModel(HttpContext)`; it now throws instead, and `GetData(HttpContext)` is public. The controllers here
   create their models with the request.

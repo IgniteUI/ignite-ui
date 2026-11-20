@@ -56,11 +56,12 @@ adds an entry under "Unreleased" in the same pull request.
 - ASP.NET Core: the upload middleware works with the default settings of Kestrel and IIS, which refuse
   synchronous I/O. The file size request and uploads over the size limit failed with "Synchronous
   operations are disallowed" unless `AllowSynchronousIO` was set. (#62)
-- ASP.NET Core: `UseUploadHandlerMiddleware()` answers only igUpload's status requests to
-  `/IGUploadStatusHandler.ashx`, and other requests reach the rest of the application. It answered every
-  request with `key` and `command` parameters, whatever its path, with the upload status, and then ran
-  the rest of the pipeline on the started response, which logged an `InvalidOperationException`. If your
-  igUpload's progress URL is another path, pass it: `app.UseUploadHandlerMiddleware("/your/path")`. (#63)
+- ASP.NET Core: `UseUploadHandlerMiddleware()` answers only igUpload's status requests, the requests for
+  `IGUploadStatusHandler.ashx` (igUpload's default progress URL, relative to the page) in any folder, and
+  other requests reach the rest of the application. It answered every request with `key` and `command`
+  parameters, whatever its path, with the upload status, and then ran the rest of the pipeline on the
+  started response, which logged an `InvalidOperationException`. For a progress URL with another file
+  name, pass its path: `app.UseUploadHandlerMiddleware("/your/path")`. (#63)
 - ASP.NET Core: the upload middleware resolves a relative upload folder (`UploadAppSettings.FileUploadPath`,
   by default `~/Uploads`) against the application's content root and creates it when it is missing. It
   used the current directory of the process, so uploads went to an unexpected folder or failed when the
