@@ -1,10 +1,10 @@
 // igGridGroupBy group rows: their markup and text (templates, label formatters, summaries in the group
 // row), expanding and collapsing them with the mouse and the API, and the options for both.
 import { describe, expect, it } from 'vitest';
-import { createGrid, fixture, hover, loadIgnite, nextFrame } from '#harness';
+import { clickExactly, createGrid, fixture, hover, loadIgnite, nextFrame } from '#harness';
 import { categorizedProducts, categoryColumn, groupedProducts, partsGrid, stockGrid } from './data.js';
 import {
-    bodyRows, clickExactly, expandButton, expanderCell, expansionState, groupRows, groupRowText, groupRowTexts, recordRows,
+    bodyRows, expandButton, expanderCell, expansionState, groupRows, groupRowText, groupRowTexts, recordRows,
     toggleGroupRow,
 } from './group-rows.js';
 
@@ -286,7 +286,7 @@ describe('igGridGroupBy group rows', () => {
             expect(window.scrollY).toBe(scrollTop);
             expect($cell[0].getBoundingClientRect().bottom).toBeGreaterThan(window.innerHeight);
 
-            await clickExactly($cell, 'expander', { position: { x: 10, y: 4 } });
+            await clickExactly($cell, { position: { x: 10, y: 4 } });
 
             expect(expansionState(groupRows($grid).first())).toBe('collapsed');
             expect(window.scrollY).toBe(scrollTop);

@@ -1,7 +1,7 @@
 // What the igGridGroupBy specs look at in the grid body: the group rows (`<tr data-grouprow="true">`)
 // with their expander and text, the group summary rows (`<tr data-summaryrow="true">`) and the data
 // rows between them. Keeping the markup knowledge here lets the specs read as behaviour.
-import { userEvent } from 'vitest/browser';
+import { clickExactly } from '#harness';
 
 /** Every row of the grid body: group rows, data rows and summary rows, in order. */
 export function bodyRows($grid) {
@@ -68,7 +68,7 @@ export function expansionState(row) {
  * its rows again, so look the rows up again afterwards.
  */
 export function toggleGroupRow(row) {
-    return clickExactly(expanderCell(row), 'group-expander');
+    return clickExactly(expanderCell(row));
 }
 
 /** The group row with the given id (`data-id`, for example `Color:123456`). */
@@ -91,23 +91,4 @@ export function summaryTexts(row, key) {
 /** The cell at the start of a summary row with the summary icon. */
 export function summaryIconCell(row) {
     return window.jQuery(row).children('td.ui-iggrid-summaryiconcolumn');
-}
-
-/**
- * Clicks `element` with real input. Vitest finds the element again through a locator it builds from
- * the element's role and text, and for elements without text (the expander cell of a group row, the
- * header checkbox of igGridRowSelectors) that locator can match another element. A test id makes it
- * unambiguous. (Pull request #102 adds the same helper to the harness.)
- */
-export async function clickExactly(element, testId = 'click-target', options = undefined) {
-    const $element = window.jQuery(element);
-    if (!$element.length) {
-        throw new Error(`Nothing to click for "${testId}" (empty jQuery object).`);
-    }
-    $element.attr('data-testid', testId);
-    try {
-        await userEvent.click($element[0], options);
-    } finally {
-        $element.removeAttr('data-testid');
-    }
 }

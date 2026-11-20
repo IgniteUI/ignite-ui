@@ -2,11 +2,11 @@
 // with the mouse and the keyboard, Apply and Clear all, the layouts of a hierarchical grid, and the
 // options that change the dialog.
 import { describe, expect, it } from 'vitest';
-import { click, hover, loadIgnite, mount, press, waitForEvent } from '#harness';
+import { click, clickExactly, hover, loadIgnite, mount, press, waitForEvent } from '#harness';
 import { customerColumns, customerLayouts, customers, partsGrid, stockColumns, stockGrid } from './data.js';
 import { groupByArea } from './group-by-area.js';
 import { applyGroupByDialog, groupByDialog, openGroupByDialog, selectLayout } from './group-by-dialog.js';
-import { bodyRows, clickExactly, groupRows, groupRowTexts } from './group-rows.js';
+import { bodyRows, groupRows, groupRowTexts } from './group-rows.js';
 
 const $ = await loadIgnite({ modules: ['igGridGroupBy', 'igHierarchicalGrid'] });
 
@@ -214,7 +214,7 @@ describe('igGridGroupBy grouping dialog', () => {
             expect(bodyRows($grid).first().children('td').first().text()).toBe('0');
 
             const closed = waitForEvent($grid, 'iggridgroupbymodaldialogclosed');
-            await clickExactly(dialog.closeButton(), 'dialog-close');
+            await clickExactly(dialog.closeButton());
             await closed;
 
             expect(dialog.root().is(':visible')).toBe(false);

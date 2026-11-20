@@ -2,10 +2,10 @@
 // it shows for which columns, how they are labelled and formatted, and how the summary rows get along
 // with other grid features.
 import { describe, expect, it } from 'vitest';
-import { createGrid, delay, hover, loadIgnite, mount } from '#harness';
+import { clickExactly, createGrid, delay, hover, loadIgnite, mount } from '#harness';
 import { carSaleColumns, carSales, categories, salesGrid, timedColumns, timedProducts } from './data.js';
 import {
-    bodyRows, cellOf, clickExactly, groupRows, groupRowText, summaryIconCell, summaryRows, summaryTexts,
+    bodyRows, cellOf, groupRows, groupRowText, summaryIconCell, summaryRows, summaryTexts,
 } from './group-rows.js';
 import { childGrid, toggleHierarchicalRow } from './hierarchical-rows.js';
 
@@ -422,7 +422,7 @@ describe('igGridGroupBy group summaries', () => {
             const $row = summaryRows($grid).first();
             const $cell = summaryCells($row).first();
 
-            await clickExactly($cell, 'summary-cell');
+            await clickExactly($cell);
 
             expect(clicks).toHaveLength(1);
             expect(clicks[0].cellElement).toBe($cell[0]);

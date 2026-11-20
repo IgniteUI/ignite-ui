@@ -1,11 +1,11 @@
 // igGridGroupBy with other grid features: Sorting, Filtering in a hierarchical grid, RowSelectors and
 // Selection, Updating, Tooltips, CellMerging and continuous virtualization.
 import { describe, expect, it } from 'vitest';
-import { hover, loadIgnite, mount } from '#harness';
+import { clickExactly, hover, loadIgnite, mount } from '#harness';
 import { partsGrid, peopleGrid, stockColumns, stockGrid } from './data.js';
 import { clickLabel, groupByArea, header } from './group-by-area.js';
 import {
-    bodyRows, cellOf, clickExactly, expansionState, groupRowById, groupRows, groupRowTexts, recordRows, toggleGroupRow,
+    bodyRows, cellOf, expansionState, groupRowById, groupRows, groupRowTexts, recordRows, toggleGroupRow,
 } from './group-rows.js';
 import { toggleHierarchicalRow } from './hierarchical-rows.js';
 
@@ -56,8 +56,8 @@ describe('igGridGroupBy with other features', () => {
             const $grid = await sortableParts();
             $grid.igGridGroupBy('groupByColumn', 'Color');
 
-            await clickExactly(header($grid, 'Color'), 'color-header');
-            await clickExactly(header($grid, 'Color'), 'color-header');
+            await clickExactly(header($grid, 'Color'));
+            await clickExactly(header($grid, 'Color'));
 
             expect(groupRowTexts($grid)).toEqual([
                 'Color: (6)', 'Color: Black (4)', 'Color: Red (3)', 'Color: Silver (2)', 'Color: Yellow (1)',
@@ -73,11 +73,11 @@ describe('igGridGroupBy with other features', () => {
             // By product id.
             expect(black()).toEqual(['LL Crankarm', 'ML Crankarm', 'HL Crankarm', 'Chainring']);
 
-            await clickExactly(header($grid, 'StandardCost'), 'cost-header');
+            await clickExactly(header($grid, 'StandardCost'));
 
             expect(black()).toEqual(['Chainring', 'LL Crankarm', 'ML Crankarm', 'HL Crankarm']);
 
-            await clickExactly(header($grid, 'StandardCost'), 'cost-header');
+            await clickExactly(header($grid, 'StandardCost'));
 
             expect(black()).toEqual(['HL Crankarm', 'ML Crankarm', 'LL Crankarm', 'Chainring']);
             expect(groupRowTexts($grid)).toEqual([
@@ -157,7 +157,7 @@ describe('igGridGroupBy with other features', () => {
             ],
         });
         // Select every row with the header checkbox.
-        await clickExactly($grid.igGrid('headersTable').find("th.ui-iggrid-rowselector-header span[data-role='checkbox']"), 'select-all');
+        await clickExactly($grid.igGrid('headersTable').find("th.ui-iggrid-rowselector-header span[data-role='checkbox']"));
         expect($grid.igGridSelection('selectedRows')).toHaveLength(100);
 
         $grid.igGridGroupBy('groupByColumn', 'UnitsInStock');
