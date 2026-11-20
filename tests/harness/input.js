@@ -29,14 +29,32 @@ let testIds = 0;
  * unique (a drop-down item "Empty" next to "Not empty") or empty (a header checkbox) the locator
  * matches another element too, and the click fails or lands elsewhere. A test id makes it exact.
  */
-export async function clickExactly(target, options) {
-    const node = element(target);
-    testIds += 1;
-    node.setAttribute('data-testid', `click-exactly-${testIds}`);
+export function clickExactly(target, options) {
+    return exactly([target], ([node]) => userEvent.click(node, options));
+}
+
+/**
+ * Double-clicks the element (its centre, unless `options.position` says otherwise), located exactly
+ * like `clickExactly`.
+ */
+export function dblClickExactly(target, options) {
+    return exactly([target], ([node]) => userEvent.dblClick(node, options));
+}
+
+/** Runs `action` on the elements with a temporary, unique `data-testid` on each (see `clickExactly`). */
+async function exactly(targets, action) {
+    const nodes = targets.map(element);
+    const marked = [...new Set(nodes)];
+    for (const node of marked) {
+        testIds += 1;
+        node.setAttribute('data-testid', `exactly-${testIds}`);
+    }
     try {
-        await userEvent.click(node, options);
+        return await action(nodes);
     } finally {
-        node.removeAttribute('data-testid');
+        for (const node of marked) {
+            node.removeAttribute('data-testid');
+        }
     }
 }
 
@@ -75,9 +93,13 @@ export function press(keys) {
     return userEvent.keyboard(keys);
 }
 
-/** Drags one element onto another. */
+/**
+ * Drags one element onto another, both located exactly like `clickExactly`. `options.sourcePosition`
+ * and `targetPosition` pick the points (relative to each element's top left corner) and `steps` the
+ * number of pointer moves in between.
+ */
 export function dragAndDrop(source, target, options) {
-    return userEvent.dragAndDrop(element(source), element(target), options);
+    return exactly([source, target], ([from, to]) => userEvent.dragAndDrop(from, to, options));
 }
 
 /**
