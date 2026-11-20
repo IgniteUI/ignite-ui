@@ -176,6 +176,17 @@
       <LocalizedSampleString Key="Line" Value="折れ線"/>
       <LocalizedSampleString Key="Column" Value="柱状"/>
       <LocalizedSampleString Key="Generate_Workbook" Value="ワークブックを生成"/>
+      <LocalizedSampleString Key="Northwind_Company_CompanyID" Value="会社 ID"/>
+      <LocalizedSampleString Key="Northwind_Company_CompanyName" Value="会社名"/>
+      <LocalizedSampleString Key="Northwind_Company_FreightExpenses" Value="輸送費"/>
+      <LocalizedSampleString Key="Northwind_Customers_ContactName" Value="名前"/>
+      <LocalizedSampleString Key="Northwind_Customers_ContactTitle" Value="役職"/>
+      <LocalizedSampleString Key="Northwind_Orders_Freight" Value="輸送"/>
+      <LocalizedSampleString Key="Northwind_Orders_OrderID" Value="注文 ID"/>
+      <LocalizedSampleString Key="Northwind_Orders_ShipName" Value="配送先"/>
+      <LocalizedSampleString Key="Northwind_Orders_ShipAddress" Value="配送先住所"/>
+      <LocalizedSampleString Key="Northwind_Orders_ShipCity" Value="配送先市町村"/>
+      <LocalizedSampleString Key="Northwind_Orders_ShipCountry" Value="配送先の国"/>
     </LocalizedSampleStrings>
   </LocalizedContent>
   

@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
 
 #region PDF_XPS Document Exporting
 
@@ -18,6 +18,9 @@ using IgniteUI.SamplesBrowser.Models.Repositories;
 using IgniteUI.SamplesBrowser.Models.Northwind;
 
 #endregion
+
+// Localize: the report's text in the site's language.
+using static IgniteUI.SamplesBrowser.Application.SampleText;
 
 namespace IgniteUI.SamplesBrowser.Controllers
 {
@@ -58,7 +61,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
         [HttpPost]
         [ActionName("create-pdf-or-xps")]        
-        public void CreatePDFOrXPS(string pageFormat, string pageOrientation, string exportType, int pageSize, int pageNumber)
+        public ActionResult CreatePDFOrXPS(string pageFormat, string pageOrientation, string exportType, int pageSize, int pageNumber)
         {
             //make the currentPageNumber start from 1
             pageNumber++;
@@ -96,31 +99,30 @@ namespace IgniteUI.SamplesBrowser.Controllers
             ExportHelper exporter = new ExportHelper(newOrders, pageOrientation, pageNumber, exportAllPages);
             Report igReport = exporter.Report();
 
-            SendForDownload(igReport, pageFormat);
+            return SendForDownload(igReport, pageFormat);
         }
 
-        private void SendForDownload(Report report, string pageFormat)
+        private ActionResult SendForDownload(Report report, string pageFormat)
         {
             string documentFileNameRoot;
             FileFormat exportFileFormat;
 
-            documentFileNameRoot = string.Format("Document.{0}", pageFormat.ToLower());
-            exportFileFormat = (pageFormat.ToLower() == "pdf") ? FileFormat.PDF : FileFormat.XPS;
+            // PDF unless XPS is asked for: the format is also the file extension.
+            exportFileFormat = string.Equals(pageFormat, "xps", StringComparison.OrdinalIgnoreCase) ? FileFormat.XPS : FileFormat.PDF;
+            documentFileNameRoot = exportFileFormat == FileFormat.XPS ? "Document.xps" : "Document.pdf";
 
-            Response.Clear();
-            Response.AppendHeader("content-disposition", "attachment; filename=" + documentFileNameRoot);
-            Response.ContentType = "application/octet-stream";
-            report.Publish(Response.OutputStream, exportFileFormat);
-            Response.End();
+            MemoryStream stream = new MemoryStream();
+            report.Publish(stream, exportFileFormat);
+            return File(stream.ToArray(), "application/octet-stream", documentFileNameRoot);
         }
 
         #region Report
         private class ExportHelper
         {
             #region Private
-            private string Author = "$$(IG_Inc)";
-            private string Creator = "$$(IG_Report_Writer)";
-            private string Copyright = string.Format("$$(IG_Copyright)", DateTime.Now.Year.ToString());
+            private string Author = Localize("$$(IG_Inc)");
+            private string Creator = Localize("$$(IG_Report_Writer)");
+            private string Copyright = string.Format(Localize("$$(IG_Copyright)"), DateTime.Now.Year.ToString());
 
             private Report report;
 
@@ -161,7 +163,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
             public Report Report()
             {                
                 SetupStyles();
-                SetupReportInfo("$$(Document_Exporter)");
+                SetupReportInfo(Localize("$$(Document_Exporter)"));
 
                 IBand reportHeader = section.AddBand();
                 IText reportHeaderText = reportHeader.AddText();
@@ -170,11 +172,11 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
                 if (this.exportAllPages)
                 {
-                    reportHeaderText.AddContent("$$(Congratulation_Exported_Pages)");
+                    reportHeaderText.AddContent(Localize("$$(Congratulation_Exported_Pages)"));
                 }
                 else
                 {
-                    reportHeaderText.AddContent(string.Format("$$(Congratulation_Exported_Page)", this.currentPageNumber));
+                    reportHeaderText.AddContent(string.Format(Localize("$$(Congratulation_Exported_Page)"), this.currentPageNumber));
                 }
 
                 ITable table = section.AddTable();
@@ -190,10 +192,10 @@ namespace IgniteUI.SamplesBrowser.Controllers
                 header.Height = new FixedHeight(24);
                 header.Repeat = true;
 
-                this.AddHeaderCell(header, "$$(Order_ID)");
-                this.AddHeaderCell(header, "$$(Contact_Name)");
-                this.AddHeaderCell(header, "$$(Ship_Address)");
-                this.AddHeaderCell(header, "$$(Order_Date)");
+                this.AddHeaderCell(header, Localize("$$(Order_ID)"));
+                this.AddHeaderCell(header, Localize("$$(Contact_Name)"));
+                this.AddHeaderCell(header, Localize("$$(Ship_Address)"));
+                this.AddHeaderCell(header, Localize("$$(Order_Date)"));
 
                 //Here we add all the rows of the table
                 this.AddTableRows(table);

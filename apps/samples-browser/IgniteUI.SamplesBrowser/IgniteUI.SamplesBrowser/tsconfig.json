@@ -1,0 +1,18 @@
+{
+  // The TypeScript samples: TypeScriptSamples/<control>/<sample>.ts compile to js/<control>/<sample>.js, which the
+  // HTML samples load as ../../TypeScriptSamples/<control>/typescript.js (HomeController.GetTypeScriptFile). The
+  // build runs this (CompileTypeScriptSamples in the project file); `npm run build:ts` runs it by hand. The options
+  // are the MVC 5 project's TypeScript settings; the samples declare their own typings (js/typings), so the
+  // @types packages in node_modules are not loaded.
+  "compilerOptions": {
+    "target": "ES5",
+    "rootDir": "TypeScriptSamples",
+    "outDir": "js",
+    "noEmitOnError": true,
+    "noImplicitAny": false,
+    "removeComments": false,
+    "sourceMap": false,
+    "types": []
+  },
+  "include": ["TypeScriptSamples/**/*.ts"]
+}

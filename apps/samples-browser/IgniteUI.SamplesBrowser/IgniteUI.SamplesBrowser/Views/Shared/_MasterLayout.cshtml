@@ -1,23 +1,23 @@
 ﻿@using IgniteUI.SamplesBrowser.Application.Model
 @using Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
 @using Infragistics.IgniteUI.SamplesBrowser.Shared.Enums
-@using Infragistics.IgniteUI.SamplesBrowser.Shared.HtmlHelperExtensions
 @using Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
+@inject IgniteUI.SamplesBrowser.Application.IgChrome.IgChromeService IgChrome
+@inject Config config
 @model ViewModelBase
 
 @{
     string controllerName = ViewContext.RouteData.Values["controller"].ToString().ToLower();
+    // The Infragistics header and footer (ig-chrome), as on the documentation sites. Replaces the _Header and
+    // _Footer partial views; the product bar of _HeaderSecondary is below, in this layout.
+    var chrome = IgChrome.For(Context);
 }
 
 <!DOCTYPE html>
-<!--[if lte IE 8]>
-<html class="OldIE no-js">
-<![endif]-->
 <html class="no-js">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
     <meta charset='utf-8'>
-    <meta http-equiv="x-ua-compatible" content="IE=Edge">
     <title>@Html.Raw(Model.PageTitle)</title>
     <meta name="description" content="@Model.PageDescription" />
     <meta name="keywords" content="@Model.PageKeywords" />
@@ -28,36 +28,17 @@
     <link rel="alternate" href="@Model.Url.ToCanonical("ja")" hreflang="ja-jp">
     <link rel="alternate" href="@Model.Url.ToCanonical()" hreflang="x-default">
     <link rel="shortcut icon" type="image/ico" href="@Model.Url.SamplesBrowserContent("~/images/favicon.ico", UrlScheme.Schemeless)" />
+    @if (chrome != null)
+    {
+        <meta name="ig-chrome" content="@chrome.Contract build=@chrome.Build" />
+        @Html.Raw(chrome.Head)
+    }
     <link href="@Model.Url.SamplesBrowserContent(Model.ThemeCssUrl, UrlScheme.Schemeless)" rel="stylesheet" id="themeCssUrl" />
     <link href="@Model.Url.SamplesBrowserContent("~/igniteui/css/structure/infragistics.css", UrlScheme.Schemeless)" rel="stylesheet" />
     <link href="@Model.Url.SamplesBrowserContent("~/css/all.css", UrlScheme.Schemeless)" rel="stylesheet" />
-    @*
-        <link href="@Model.Url.SamplesBrowserContent("~/css/prettify.css", UrlScheme.Schemeless)" rel="stylesheet" />
-        <link href="@Model.Url.SamplesBrowserContent("~/css/apiviewer.css", UrlScheme.Schemeless)" rel="stylesheet" />
-        <link href="@Model.Url.SamplesBrowserContent("~/css/sb-sample.css", UrlScheme.Schemeless)" rel="stylesheet"/>
-        <link href="@Model.Url.SamplesBrowserContent("~/css/sb-responsive.css", UrlScheme.Schemeless)" rel="stylesheet" id="responsiveCSS"/>
-    *@
-    <!--[if lte IE 7]>
-        <link href="@Model.Url.SamplesBrowserContent("~/css/sb-legacy.css", UrlScheme.Schemeless)" rel="stylesheet" />
-        <script src="@Model.Url.SamplesBrowserContent("~/js/json2.js", UrlScheme.Schemeless)"></script>
-    <![endif]-->
-
 
     <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/all.js", UrlScheme.Schemeless)"></script>
 
-    @*
-        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/modernizr.min.js", UrlScheme.Schemeless)"></script>
-        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/jquery.min.js", UrlScheme.Schemeless)"></script>
-        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/jquery-ui.min.js", UrlScheme.Schemeless)"></script>
-
-        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/prettify.js", UrlScheme.Schemeless)"></script>
-        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/apiviewer.js", UrlScheme.Schemeless)"></script>
-        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/sb.js", UrlScheme.Schemeless)"></script>
-
-        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/qr/qrcode.js", UrlScheme.Schemeless)"></script>
-        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/qr/jquery.qrcode.js", UrlScheme.Schemeless)"></script>
-        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/jquery.history.js", UrlScheme.Schemeless)" id="historyJS"></script>
-    *@
     <script type="text/javascript">
         var MyAppUrlSettings = {
             SampleContentURL: '@Url.Action("Sample", "Home")',
@@ -65,26 +46,55 @@
         }
     </script>
     @RenderSection("HeadContent", false)
-    @Html.Partial("_GA", Model)
+    @await Html.PartialAsync("_GA", Model)
     <!-- New font -->
     <script src="https://use.typekit.net/hgp6gkf.js"></script>
     <script>try { Typekit.load({ async: true }); } catch (e) { }</script>
 </head>
 <body class="sticky-header">
 
-    <div class="wrapper zIndexOverSamples">
-        @Html.Partial("_Header")
-    </div>
+    @if (chrome != null)
+    {
+        @* `.nv` is `position: sticky`, so the wrapper is sticky too, as in the documentation sites' layout (css/sb-sample.css). *@
+        <div class="ig-chrome-header">
+            @Html.Raw(chrome.Header)
+        </div>
+        <script>
+            // The product bar, the samples menu and the loading overlay are fixed right under this header, whose height
+            // depends on the width and on the synced snapshot: --sb-chrome-height (css/sb-sample.css, css/sb-responsive.css).
+            (function () {
+                var header = document.querySelector(".ig-chrome-header");
+                if (!header || !window.ResizeObserver)
+                    return;
+                new ResizeObserver(function () {
+                    document.documentElement.style.setProperty("--sb-chrome-height", header.offsetHeight + "px");
+                }).observe(header);
+            })();
+        </script>
+    }
 
     <div id="wrapperDiv">
         <div id="sampleBrowserContainer" class="sbContainer igw-wrapper clearfix">
-            @{
-				ViewBag.SamplesBrowserRoot = Model.Url.Config.ApplicationSampleUrlRoot;
-                ViewBag.HelpDocUrl = Model.Url.Config.HelpDocUrl;
-                ViewBag.MainApiUrl = Model.Url.Config.MainApiUrl;
-            }
-            @Html.Partial("_HeaderSecondary", Model.GetType().Name)
-
+            @* The product bar under the Infragistics header (was the _HeaderSecondary partial view). *@
+            <div class="igw-main-header">
+                <section class="igw-main-nav igw-wrapper" id="menu-cente">
+                    <div class="igw-main-navbar clearfix">
+                        <h3 class="special-for-controls">
+                            <a class="headerIcon_click" href="@config.NavigationAssetsPath/products/ignite-ui">@Resources.Main.Site_Name</a>
+                            <span>| @Resources.Main.Samples</span>
+                        </h3>
+                        <nav class="igw-nav-wrapper">
+                            <ul class="igw-header-nav">
+                                <li><a class="active" href="@Url.Content("~/grid/overview")">@Resources.Main.Samples</a></li>
+                                <li><a href="@config.ThemeGeneratorUrl">@Resources.Main.Theme_Generator</a></li>
+                                <li><a href="@config.HelpDocUrl">@Resources.Main.Help_Topics</a></li>
+                                <li><a href="@config.MainApiUrl">@Resources.Main.Api_Reference</a></li>
+                                <li><a class="igw-mobile-hidden igw-header-btn igw-btn" href="@config.NavigationAssetsPath/products/ignite-ui/download"><span>@Resources.Main.Free_Trial</span></a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </section>
+            </div>
             @if (controllerName != "themeexporter" && controllerName != "scriptcombiner")
             {
                 <div id="hamburger_click" class="hamburger_click">
@@ -102,7 +112,6 @@
                     <div class="loaderCss" style="display: none; position: absolute; height: 250px; background: url(../images/loading.gif) 50% 50% no-repeat;"></div>
                     <div class="search-results sample-page">
                         <!-- Search results go here -->
-                        @*@Html.Partial("_Search")*@
                     </div>
                 </div>
                 <div id="contentLayer" class="content-layer">
@@ -113,15 +122,17 @@
                         <span></span>
                     </div>
                 </div>
-                @Html.Partial("_HamburgerMenu", Model)
+                @await Html.PartialAsync("_HamburgerMenu", Model)
             }
             <div id="mainContainer" class="igw-mainContainer sb-layout">
-                @*@Html.Partial("_TopMenu", Model)*@
                 <div class="tempContainer"></div>
                 @RenderBody()
             </div>
         </div>
-        @Html.Partial("_Footer")
+        @if (chrome != null)
+        {
+            @Html.Raw(chrome.Footer)
+        }
     </div>
 </body>
 </html>

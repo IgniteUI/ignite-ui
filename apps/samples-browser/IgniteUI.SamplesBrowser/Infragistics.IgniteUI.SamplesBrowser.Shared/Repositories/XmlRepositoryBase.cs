@@ -151,12 +151,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             return element;
         }
 
-        protected IEnumerable<NavItem> ParseNavItemsWithImages(string parentElement)
-        {
-            var parent = GetElements(parentElement).First();
-            return GetNavItemsWithImageFromElement(parent);
-        }
-
         protected string GetElementValue(XElement parentElement, string elementName)
         {
             var element = GetElement(parentElement, elementName);
@@ -222,26 +216,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         {
             return ParseStringDictionary(XmlSchema.Elements.LocalizedSampleString, 
                 XmlSchema.Attributes.Key, XmlSchema.Attributes.Value);
-        }
-
-        protected IEnumerable<Video> ParseVideos(string elementName)
-        {
-            var videoData = GetLocalizedContentElements(elementName).Descendants();
-            var videos = new List<Video>();
-            string title;
-            string description;
-            string url;
-
-            foreach (var item in videoData)
-            {
-                title = item.Attribute(XmlSchema.Attributes.Title) != null ? item.Attribute(XmlSchema.Attributes.Title).Value : "";
-                description = item.Attribute(XmlSchema.Attributes.Description) != null ? item.Attribute(XmlSchema.Attributes.Description).Value : "";
-                url = item.Attribute(XmlSchema.Attributes.VideoUrl) != null ? item.Attribute(XmlSchema.Attributes.VideoUrl).Value : "";
-
-                videos.Add(new Video(title, url, description));
-            }
-
-            return videos;
         }
 
         protected IEnumerable<HelpTopic> ParseHelpTopics()

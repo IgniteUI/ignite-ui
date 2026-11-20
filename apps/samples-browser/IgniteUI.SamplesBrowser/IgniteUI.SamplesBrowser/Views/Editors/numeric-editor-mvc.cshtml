@@ -90,7 +90,7 @@
                         .ID("federalTax")
                         .Value(10)
                         .ListItems(new List<object>() { 10, 15, 25, 28, 33, 35 })
-                        .AddClientEvent(EditorClientEvents.ValueChanged, "changingValue")
+                        .AddClientEvent(NumericEditorClientEvents.ValueChanged, "changingValue")
                         .Render())
             <label for="stateTax">$$(state_tax_percent)</label>
             @(Html.Infragistics().NumericEditor()
@@ -100,7 +100,7 @@
                         .MinValue(-5.53)
                         .MaxValue(5.53)
                         .Value(-5.00)
-                        .AddClientEvent(EditorClientEvents.ValueChanged, "changingValue")
+                        .AddClientEvent(NumericEditorClientEvents.ValueChanged, "changingValue")
                         .Render())
             <label for="socialSecurity">$$(social_security_percent)</label>
             @(Html.Infragistics().NumericEditor()
@@ -108,13 +108,13 @@
                         .Value(-10.0)
                         .MinValue(-12.4)
                         .MaxValue(12.4)
-                        .AddClientEvent(EditorClientEvents.ValueChanged, "changingValue")
+                        .AddClientEvent(NumericEditorClientEvents.ValueChanged, "changingValue")
                         .Render())
             <label for="medicare">$$(medicare_percent)</label>
             @(Html.Infragistics().NumericEditor()
                         .ID("medicare")
                         .Value(2.9)
-                        .AddClientEvent(EditorClientEvents.ValueChanged, "changingValue")
+                        .AddClientEvent(NumericEditorClientEvents.ValueChanged, "changingValue")
                         .Render())
 
         </div>

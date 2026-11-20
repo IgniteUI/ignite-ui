@@ -11,8 +11,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
 {
     public class Sample : IHasCode, ITableOfContentsEntity
     {
-        private const string _nativeMobileSampleUrlFomrat = "{0}?mobileview=native&phoneTheme=ios";
-
         public string PathID;
         public Control Control;
         public string Title { get; set; }
@@ -31,8 +29,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
         public IEnumerable<HelpTopic> HelpTopics { get; set; }
         public IEnumerable<ApiLink> ApiLinks { get; set; }
         public SampleSize MinSampleSize { get; set; }
-        public bool IsExcludedFromJsFiddle {get; set;}
-        public bool ExcludeFromZip { get; set; }
         public bool HasHighlightStatus
         {
             get
@@ -80,17 +76,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
                     return null;
 
                 return this.ControlPathResolved.Replace("-", "");                
-            }
-        }
-
-        public string NativeMobileUrl
-        {
-            get
-            {
-                string url = null;
-                if (this.Control.IsJQueryMobile)
-                    url = string.Format(_nativeMobileSampleUrlFomrat, this.Url);
-                return url;
             }
         }
 

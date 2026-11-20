@@ -1,19 +1,21 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
 
 #region Excel Exporting
 
 using System.Drawing;
-using System.Security;
 using Infragistics.Web.Mvc;
 using Infragistics.Documents.Excel;
 using IgniteUI.SamplesBrowser.Models.Northwind;
 using IgniteUI.SamplesBrowser.Models.Repositories;
 
 #endregion
+
+// Localize: the column headers in the site's language.
+using static IgniteUI.SamplesBrowser.Application.SampleText;
 
 namespace IgniteUI.SamplesBrowser.Controllers
 {
@@ -56,7 +58,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
         [HttpPost]
         [ActionName("create-excel-worksheet")]
-        public void ExcelExporter(int pageNumber, int pageSize, bool exportType, bool exportFormat)
+        public ActionResult ExcelExporter(int pageNumber, int pageSize, bool exportType, bool exportFormat)
         {
             pageNumber++;
             List<Order> newOrders = Orders.ToList();
@@ -97,20 +99,18 @@ namespace IgniteUI.SamplesBrowser.Controllers
 
             ExcelExportingModel exportModel = new ExcelExportingModel(excelFormat);
             exportModel.PopulateExcelWorkbook(newOrders);
-            SendForDownload(exportModel.ExcelWorkbook, excelFormat);
+            return SendForDownload(exportModel.ExcelWorkbook, excelFormat);
         }
-        [SecuritySafeCritical]
-        private void SendForDownload(Workbook document, WorkbookFormat excelFormat)
+
+        private ActionResult SendForDownload(Workbook document, WorkbookFormat excelFormat)
         {
             string documentFileNameRoot;
             documentFileNameRoot = string.Format("Document.{0}", excelFormat == WorkbookFormat.Excel97To2003 ? "xls" : "xlsx");
-             
-            Response.Clear();
-            Response.AppendHeader("content-disposition", "attachment; filename=" + documentFileNameRoot);
-            Response.ContentType = "application/octet-stream";
+
             document.SetCurrentFormat(excelFormat);
-            document.Save(Response.OutputStream);
-            Response.End();
+            MemoryStream stream = new MemoryStream();
+            document.Save(stream);
+            return File(stream.ToArray(), "application/octet-stream", documentFileNameRoot);
         }
 
         #region Excel Report Model
@@ -165,10 +165,10 @@ namespace IgniteUI.SamplesBrowser.Controllers
                     cell.CellFormat.Font.ColorInfo = new WorkbookColorInfo(Color.White);
                 }
 
-                currentWorksheet.Rows[0].Cells[0].Value = "$$(Order_ID)";
-                currentWorksheet.Rows[0].Cells[1].Value = "$$(Contact_Name)";
-                currentWorksheet.Rows[0].Cells[2].Value = "$$(Ship_Address)";
-                currentWorksheet.Rows[0].Cells[3].Value = "$$(Order_Date)";
+                currentWorksheet.Rows[0].Cells[0].Value = Localize("$$(Order_ID)");
+                currentWorksheet.Rows[0].Cells[1].Value = Localize("$$(Contact_Name)");
+                currentWorksheet.Rows[0].Cells[2].Value = Localize("$$(Ship_Address)");
+                currentWorksheet.Rows[0].Cells[3].Value = Localize("$$(Order_Date)");
                 
                 currentWorksheet.Columns[0].Width = 3000;
                 currentWorksheet.Columns[0].CellFormat.Alignment = HorizontalCellAlignment.Left;

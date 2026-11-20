@@ -23,7 +23,6 @@
   <ServerRuntime>Hosted</ServerRuntime>
   <Status></Status>
   <MinSampleSize>TabletLandscape</MinSampleSize>
-  <ExcludeFromZip>True</ExcludeFromZip>
   <Tags>Data Presentation</Tags>
   <ApiLinks>
     <ApiLink Text="series.type" LinkUrl="ui.igMap#options:series.type" />

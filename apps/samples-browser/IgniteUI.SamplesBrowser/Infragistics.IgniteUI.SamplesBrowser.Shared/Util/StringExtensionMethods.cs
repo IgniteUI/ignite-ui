@@ -66,17 +66,17 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
             string[] parts = thisString.Split("-".ToCharArray());
             StringBuilder sb = new StringBuilder(parts[0].ToLower());
             string part;
-            string firstChar;
 
             for (int i = 1; i < parts.Length; i++)
             {
                 part = parts[i].ToLower();
-                firstChar = part[0].ToString();
-                part = part.Replace(firstChar, firstChar.ToUpper());
-                sb.Append(part);
+                if (part.Length == 0)
+                    continue;
+                // Only the first letter: Replace upper-cased every occurrence of it ("load-on-demand" was "LoadOnDemanD").
+                sb.Append(char.ToUpper(part[0])).Append(part, 1, part.Length - 1);
             }
 
-            return sb.ToString(); ;
+            return sb.ToString();
         }
     }
 }

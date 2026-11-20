@@ -66,34 +66,17 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         public readonly string HelpPageName = "HelpPageName";
         public readonly string ForumNumber = "ForumNumber";
         public readonly string Status = "Status";
-        public readonly string Videos = "Videos";
-        public readonly string YouTubeVideos = "YouTubeVideos";
         public readonly string HelpTopic = "HelpTopic";
         public readonly string IsResponsive = "IsResponsive";
         public readonly string IsFullPostBack = "IsFullPostBack";
-        public readonly string JsFiddle = "JsFiddle";
         public readonly string IsFeatureComponent = "IsFeatureComponent";
-        public readonly string Structure = "Structure";
-        public readonly string Section = "Section";
-        public readonly string CodeExample  = "CodeExample";
-		public readonly string TabbedCodeSample = "TabbedCodeSample";
-        public readonly string Block = "Block";
-        public readonly string Paragraph = "Paragraph";
-        public readonly string RunningSample = "RunningSample";
-        public readonly string TabbedCode = "TabbedCode";
-        public readonly string FullCode = "FullCode";
-        public readonly string Content = "Content";
         public readonly string Samples = "Samples";
         public readonly string ControlGroup = "ControlGroup";
         public readonly string MinSampleSize = "MinSampleSize";
         public readonly string SampleGroup = "SampleGroup";
-        public readonly string HtmlContent = "HtmlContent";
         public readonly string TocGroup = "TocGroup";
         public readonly string Link = "Link";
         public readonly string PageContentBlock = "PageContentBlock";
-        public readonly string HelpContent = "HelpContent";
-        public readonly string CodeSnippet = "CodeSnippet";
-        public readonly string ExcludeFromZip = "ExcludeFromZip";
         public readonly string ApiLink = "ApiLink";
         public readonly string IsOSS = "IsOSS";
         public readonly string OSSSampleUrl = "OSSSampleUrl";
@@ -111,19 +94,11 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         public readonly string Status = "Status";
         public readonly string Text = "Text";
         public readonly string Title = "Title";
-        public readonly string VideoUrl = "VideoUrl";
         public readonly string TopicName = "TopicName";
-        public readonly string Exclude = "Exclude";
-		public readonly string Description = "Description";
 		public readonly string ShortDescription = "ShortDescription";
         public readonly string ID = "ID";
-        public readonly string Collapsible = "Collapsible";
         public readonly string Location = "Location";
         public readonly string Class = "Class";
-        public readonly string TitleID = "TitleID";
-        public readonly string ContentID = "ContentID";
-        public readonly string SamplePathID = "SamplePathID";
-        public readonly string ControlPathID = "ControlPathID";
     }
 
     #region Values
@@ -132,15 +107,13 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
     {
         public XmlClientRuntimeValues ClientRuntime { get { return new XmlClientRuntimeValues(); } } 
         public XmlSampleStatusValues SampleStatus { get { return new XmlSampleStatusValues(); } } 
-        public XmlServerRuntimeValues ServerRuntime { get { return new XmlServerRuntimeValues(); } } 
-        public XmlExpansionValues Expansion { get { return new XmlExpansionValues(); } } 
+        public XmlServerRuntimeValues ServerRuntime { get { return new XmlServerRuntimeValues(); } }
         public XmlSampleSizeValues SampleSize { get { return new XmlSampleSizeValues(); } } 
     }
 
     public class XmlClientRuntimeValues
     {
         public readonly string JQueryUI = "JQUERYUI";
-        public readonly string JQueryMobile = "JQUERYMOBILE";
     }
 
     public class XmlSampleStatusValues
@@ -157,12 +130,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         public readonly string File = "FILE";
         public readonly string Remote = "REMOTE";
         public readonly string HostedRemote = "HOSTEDREMOTE";
-    }
-
-    public class XmlExpansionValues
-    {
-        public readonly string Collapsed = "Collapsed";
-        public readonly string Expanded = "Expanded";
     }
 
     public class XmlSampleSizeValues

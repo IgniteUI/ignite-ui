@@ -25,7 +25,6 @@
     </ShortDescription>
   </LocalizedContent>
 
-  <JsFiddle Exclude="true"></JsFiddle>
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>
   <MinSampleSize>PhoneLandscape</MinSampleSize>

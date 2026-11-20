@@ -20,7 +20,6 @@
   </LocalizedContent>
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
-	<JsFiddle Exclude="true"></JsFiddle>
   <ApiLinks>
     <ApiLink Text="dataSource" LinkUrl="ui.iggrid#options:dataSource" />
   </ApiLinks>

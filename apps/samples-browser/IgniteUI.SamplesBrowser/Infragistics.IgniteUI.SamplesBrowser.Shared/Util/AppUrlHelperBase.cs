@@ -5,8 +5,7 @@ using System;
 using System.Collections;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Web;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Http.Extensions;
 
 namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
 {
@@ -101,7 +100,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public readonly string ForumsImageUrl = "~/images/helpnav/forums.png";
         public readonly string RelativeSampleImagePath = "~/images/samples";
         public readonly string VirtualProductSourcePath = "http://localhost/ig_ui";
-        public readonly string VirtualProductMobileSourcePath = "http://localhost/ig_mobileui";
         public readonly string VideoUrlRoot = "http://www.infragistics.com/products/jquery/grid/videos/";
 
         public string HelpDocumentationImageUrl { get { return "~/images/helpnav/help.png"; } }
@@ -125,17 +123,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
             return string.Format(ComponentImageUrlFormatString, imageFileName);
         }
 
-        public string GenerateRelativeUrl(Sample sample)
-        {
-            string urlFormatString = "~/{0}/{1}";
-            return string.Format(urlFormatString, sample.Control.PathID, sample.PathID);
-        }
-
-        public string GenerateRelativeUrl(Control metadata)
-        {
-            return string.Format("~/{0}", metadata.PathID);
-        }
-
         public string ProductSourceUrl(string resourceUrl)
         {
             string url = "";
@@ -145,17 +132,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
             else
                 url = ToAbsoluteUrl(string.Format("~/{0}/{1}", FileSystem.ProductSourcePath, resourceUrl));
 
-            return url;
-        }
-
-        public string ProductMobileSourceUrl(string resourceUrl)
-        {
-            string url = "";
-
-            if (Config.UseVirtualProductSource)
-                url = string.Format("{0}/{1}", VirtualProductMobileSourcePath, resourceUrl);
-            else
-                url = ToAbsoluteUrl(string.Format("~/{0}/{1}", FileSystem.ProductMobileSourcePath, resourceUrl));
             return url;
         }
 
@@ -293,22 +269,22 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
 
         public string GetBaseUrl()
         {
-            var request = HttpContext.Current.Request;
-            var urlHelper = new UrlHelper(request.RequestContext);
-            var baseUrl = urlHelper.Content("~");
-            return baseUrl;
+            // UrlHelper.Content("~"): the application path with a trailing slash.
+            var context = Config.GetHttpContext();
+            string pathBase = context != null ? context.Request.PathBase.Value : null;
+            return string.IsNullOrEmpty(pathBase) ? "/" : pathBase.TrimEnd('/') + "/";
         }
 
         public string ToCanonical(string lang = "")
         {
             var request = Config.GetHttpContext().Request;
-            string appPath = request.Url.AbsolutePath;
+            string appPath = request.PathBase.Add(request.Path).Value;
 
             switch (lang)
             {
                 case "en": return Config.CanonicalUrlEn + appPath;
                 case "ja": return Config.CanonicalUrlJa + appPath;
-                default: return request.Url.AbsoluteUri;
+                default: return request.GetDisplayUrl();
             }
         }
 

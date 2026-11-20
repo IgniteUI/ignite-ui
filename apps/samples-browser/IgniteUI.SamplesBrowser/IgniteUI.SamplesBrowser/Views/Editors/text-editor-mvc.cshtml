@@ -137,7 +137,7 @@
         <div class="group-fields">
             @(Html.Infragistics().CheckBoxEditor()
             .ID("readonly")
-            .AddClientEvent(EditorClientEvents.ValueChanged, "toggleReadonly")
+            .AddClientEvent(CheckBoxEditorClientEvents.ValueChanged, "toggleReadonly")
             .Render()
             )
 

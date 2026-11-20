@@ -34,6 +34,7 @@ The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for t
       <LocalizedSampleString Key="available" Value="Available" />
       <LocalizedSampleString Key="navigation" Value="navigation" />
       <LocalizedSampleString Key="sunroof" Value="sunroof" />
+      <LocalizedSampleString Key="UltraView" Value="UltraView" />
       <LocalizedSampleString Key="pwrLiftMemoryHeight" Value="Power liftgate with memory height" />
       <LocalizedSampleString Key="rearviewCamera" Value="Rearview backup camera" />
       <LocalizedSampleString Key="discount" Value="Discount" />
@@ -96,6 +97,7 @@ The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for t
       <LocalizedSampleString Key="available" Value="利用可能な" />
       <LocalizedSampleString Key="navigation" Value="ナビゲーション" />
       <LocalizedSampleString Key="sunroof" Value="サンルーフ" />
+      <LocalizedSampleString Key="UltraView" Value="UltraView" />
       <LocalizedSampleString Key="pwrLiftMemoryHeight" Value="高さメモリー付きパワー リフトゲート" />
       <LocalizedSampleString Key="rearviewCamera" Value="バックアップ カメラ" />
       <LocalizedSampleString Key="discount" Value="割引" />

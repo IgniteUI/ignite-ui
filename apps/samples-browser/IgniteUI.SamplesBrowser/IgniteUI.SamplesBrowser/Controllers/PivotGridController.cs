@@ -1,8 +1,7 @@
-﻿using System.Web.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Infragistics.Web.Mvc;
 using IgniteUI.SamplesBrowser.Application.Data;
 using System.Data;
-using System.Data.SqlClient;
 using IgniteUI.SamplesBrowser.Models.Repositories;
 using Newtonsoft.Json.Converters;
 using System.Linq;
@@ -12,22 +11,6 @@ namespace IgniteUI.SamplesBrowser.Controllers
 {
     public class PivotGridController : Controller
     {
-        [AdomdDataSourceAction]
-        [ActionName("adomd-provider-endpoint")]
-        public ActionResult RemoteAdomdProviderEndpoint()
-        {
-            return View(new AdomdDataSourceModel()
-            {
-                ConnectionString = "Provider=MSOLAP.4;Persist Security Info=True;Data Source=http://sampledata.infragistics.com/olap/msmdpump.dll;Initial Catalog=Adventure Works DW Standard Edition;MDX Compatibility=1;Safety Options=2;MDX Missing Member Mode=Error"
-            });
-        }
-
-        [ActionName("remote-adomd-provider")]
-        public ActionResult AdomdProvider()
-        {
-            return View("remote-adomd-provider");
-        }
-
         [XmlaDataSourceAction]
         [ActionName("remote-xmla-provider-endpoint")]
         public ActionResult RemoteXmlaProviderEndpoint()

@@ -7,7 +7,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
 {
     public abstract class ViewModelBase
     {
-        private Nullable<bool> _showDownloadButton = null;
         private string _themeDirectory = "infragistics";
 
         protected string ProcessHighlightedText(string originalText, string commaDelimittedHighlightStrings, string highlightStringFormat)
@@ -42,18 +41,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
         public string PageDescription { get; set; }
         public string PageKeywords { get; protected set; }
         public bool ShowGettingStartedSection { get; protected set; }
-		public bool IsLocalInstall { get; set; }
-        public bool ShowDownloadButton 
-        {
-            get
-            {
-                return (this._showDownloadButton == null) ? !this.Url.Config.IsLocalInstall : _showDownloadButton.Value;
-            }
-            set
-            {
-                _showDownloadButton = value;
-            }
-        }
         public readonly IResourceStrings Resources;
         public readonly IAppUrlHelper Url;
         public readonly MasterTableOfContents MasterTableOfContents;

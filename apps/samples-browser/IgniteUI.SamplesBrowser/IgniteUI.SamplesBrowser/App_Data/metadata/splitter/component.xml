@@ -42,7 +42,7 @@
       <LocalizedSampleString Key="id" Value="顧客 ID" />
       <LocalizedSampleString Key="companyName" Value="会社名" />
       <LocalizedSampleString Key="contactName" Value="名前" />
-      <LocalizedSampleString Key="contactTitle" Value="連絡先" />
+      <LocalizedSampleString Key="contactTitle" Value="役職" />
       <LocalizedSampleString Key="orderId" Value="注文 ID" />
       <LocalizedSampleString Key="customerId" Value="顧客 ID" />
       <LocalizedSampleString Key="shipName" Value="出荷名" />
