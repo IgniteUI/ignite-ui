@@ -143,7 +143,7 @@
 				filterSummaryTitleLabel: "検索結果",
 				filterSummaryTemplate: "一致するレコード: ${matches}",
 				filterDialogClearAllLabel: "すべてクリア",
-				filterEditorLabel: "列 ${columName} のフィルター エディター ${editorType}",
+				filterEditorLabel: "列 ${columnName} のフィルター エディター ${editorType}",
 				tooltipTemplate: "適用済みのフィルター: ${condition}",
 				dropDownButtonLabel: "フィルタリング ドロップダウンを切り替える",
 				advancedFilterButtonLabel: "高度なフィルター ダイアログを開く",

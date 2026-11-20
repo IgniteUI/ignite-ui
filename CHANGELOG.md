@@ -35,6 +35,8 @@ adds an entry under "Unreleased" in the same pull request.
   `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
   of jQuery objects. (#94)
 - igGridPaging: `destroy` removes the page size drop-down shown above the grid. (#70)
+- igGridFiltering: with the Japanese resources, the aria-label of each filter editor names its column
+  instead of reading `${columName}`. (#131)
 - igGridPaging, igTreeGridPaging: `destroy` shows every record again instead of keeping the current
   page until the grid is bound again, also when the grid was given a data source instance. As
   documented, it now rebinds the grid: `dataBinding` and `dataBound` fire, and remote data is
