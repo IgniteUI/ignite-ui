@@ -63,6 +63,11 @@ export function hover(target, options) {
     return userEvent.hover(element(target), options);
 }
 
+/** Moves the pointer over the element, located exactly like `clickExactly`. */
+export function hoverExactly(target, options) {
+    return exactly([target], ([node]) => userEvent.hover(node, options));
+}
+
 /** Moves the pointer off the element. */
 export function unhover(target, options) {
     return userEvent.unhover(element(target), options);
