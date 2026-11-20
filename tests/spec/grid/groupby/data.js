@@ -32,6 +32,11 @@ export function stockColumns() {
     ];
 }
 
+/** `stockColumns()` with an `IsEven` column, which has values, in place of `InStock`. */
+export function evenStockColumns() {
+    return stockColumns().map((column) => (column.key === 'InStock' ? { headerText: 'Is Even', key: 'IsEven', dataType: 'bool' } : column));
+}
+
 /**
  * An 800 × 600 grid of `stockProducts(count)` with `stockColumns()` and igGridGroupBy, the grid of the
  * old pages' `createGrid`. `options` override the grid options, `features` replaces the feature list.
@@ -283,12 +288,15 @@ export function categories() {
 
 // Customers with their addresses, store contacts, contacts' credit cards, and the sales persons of
 // their territory, nested the way igHierarchicalGrid reads JSON with `responseDataKey: 'Records'`.
-// The specs look at the layouts and their columns, not at the values.
 function records(list) {
     return { Records: list };
 }
 
-/** Two customers with child records on every layout of `customerLayouts()`. */
+/**
+ * Two customers, `CustomerID` 1 and 2, with one child record on every layout of `customerLayouts()`:
+ * customer `n` has the address `830 + n` (`AddressID`), the store contact `320 + n` (`ContactID`)
+ * with the credit card `1000 + n`, and the sales person `270 + n`.
+ */
 export function customers() {
     return [1, 2].map((id) => ({
         CustomerID: id,

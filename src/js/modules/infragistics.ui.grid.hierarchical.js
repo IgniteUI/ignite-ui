@@ -3630,6 +3630,16 @@
 						}
 					}
 				}
+				/* render separators only for created child grids, before _expand: without animations it
+				measures the expanded row at once, and the virtual scrollbar must include the separators (#134) */
+				for (i = 1; i < createdChildGrids.length ; i++) {
+					tmpgrid = createdChildGrids[ i ].data("igGrid");
+					if (tmpgrid) {
+						$("<div></div>")
+							.insertBefore(tmpgrid.container())
+							.addClass(this.css.childGridSeparator);
+					}
+				}
 				animatec.attr("id", "ac_" + parentrow.attr("data-id"));
 				parentrow.attr("c", true);
 				parentrow.next().hide();
@@ -3649,16 +3659,6 @@
 				this.indicator.hide();
 			}
 			parentrow.find(".ui-iggrid-expandbutton").css("visibility", "visible");
-
-			//render separators only for created child grids
-			for (i = 1; i < createdChildGrids.length ; i++) {
-				tmpgrid = createdChildGrids[ i ].data("igGrid");
-				if (tmpgrid) {
-					$("<div></div>")
-						.insertBefore(tmpgrid.container())
-						.addClass(this.css.childGridSeparator);
-				}
-			}
 		},
 		_getOdataChildUrl: function (parentrow, keyspathvar, childGridOpts) {
 			var popts = parentrow.closest("table").data("igGrid").options,

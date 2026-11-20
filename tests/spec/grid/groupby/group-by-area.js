@@ -2,14 +2,16 @@
 // text shown while nothing is grouped with its link to the grouping dialog, the labels of the grouped
 // columns, and dragging column headers and labels with the mouse.
 import { userEvent } from 'vitest/browser';
-import { click } from '#harness';
+import { clickExactly } from '#harness';
 
 /** The group-by area of `$grid`. Each accessor queries the DOM afresh. */
 export function groupByArea($grid) {
     const $ = window.jQuery;
     const id = $grid.attr('id');
     const root = () => $(`#${id}_groupbyarea`);
-    const label = (key) => root().find('ul.ui-iggrid-grouparealist').children('li').filter((_, li) => li.getAttribute('data-key') === key);
+    const labels = () => root().find('ul.ui-iggrid-grouparealist').children('li');
+    const label = (key, layout) => labels().filter((_, li) => li.getAttribute('data-key') === key &&
+        (layout === undefined || li.getAttribute('data-layout') === layout));
     return {
         /** The area (`div.ui-iggrid-groupbyarea`); empty when `groupByAreaVisibility` is hidden. */
         root,
@@ -17,24 +19,32 @@ export function groupByArea($grid) {
         emptyText: () => root().children('span.ui-iggrid-groupbyareatext'),
         /** The link in that text that opens the grouping dialog. */
         dialogLink: () => $(`#${id}_link_selectcolumns`),
-        /** The labels of the grouped columns (`<li data-key>`), in grouping order. */
-        labels: () => root().find('ul.ui-iggrid-grouparealist').children('li'),
-        /** The label of a grouped column. */
+        /** The labels of the grouped columns (`<li data-key data-layout>`), in grouping order. */
+        labels,
+        /**
+         * The label of a grouped column. In an igHierarchicalGrid, columns of several layouts can share
+         * a key: `layout` then picks one, `''` for the root layout or the key of a child layout.
+         */
         label,
         /** The column keys of the labels, in order. */
-        keys: () => root().find('ul.ui-iggrid-grouparealist').children('li').map((_, li) => li.getAttribute('data-key')).get(),
+        keys: () => labels().map((_, li) => li.getAttribute('data-key')).get(),
+        /** The layouts of the labels, in order: `''` for the root layout, else the child layout's key. */
+        layouts: () => labels().map((_, li) => li.getAttribute('data-layout')).get(),
         /** The header texts the labels show, in order. */
-        texts: () => root().find('ul.ui-iggrid-grouparealist').children('li').map((_, li) => labelText(li)).get(),
+        texts: () => labels().map((_, li) => labelText(li)).get(),
         /** The sort direction icon of a label (`span.ui-iggrid-asc` or `span.ui-iggrid-desc`). */
-        sortIcon: (key) => label(key).children('.ui-iggrid-asc, .ui-iggrid-desc'),
+        sortIcon: (key, layout) => label(key, layout).children('.ui-iggrid-asc, .ui-iggrid-desc'),
         /** The remove button of a label; it shows its icon while the label is hovered. */
-        removeButton: (key) => label(key).children('.ui-iggrid-groupbyremovebutton'),
+        removeButton: (key, layout) => label(key, layout).children('.ui-iggrid-groupbyremovebutton'),
     };
 }
 
-/** The header text a group-by area label shows (its second span; the first is the rounded edge). */
+/**
+ * The header text a group-by area label shows: the span after the rounded edge. The label of a child
+ * layout's column starts with the layout's key, before the edge.
+ */
 export function labelText(li) {
-    return window.jQuery(li).children('span').eq(1).text();
+    return labelTextOf(window.jQuery(li)).text();
 }
 
 /** The header cell of a column. */
@@ -63,10 +73,14 @@ export function dragLabelOnto($grid, key, targetKey) {
 }
 
 function labelTextOf($label) {
-    return $label.children('span').eq(1);
+    return $label.children("span[data-marker='edge']").next('span');
 }
 
-/** Clicks the text of a label, which toggles the sort direction of the grouped column. */
-export function clickLabel($grid, key) {
-    return click(labelTextOf(groupByArea($grid).label(key)));
+/**
+ * Clicks the text of a label, which toggles the sort direction of the grouped column; `layout` picks
+ * the label as in `groupByArea().label`. The text is often the header text of a column as well, and
+ * in an igHierarchicalGrid that of another layout's label, so the click locates the label exactly.
+ */
+export function clickLabel($grid, key, layout) {
+    return clickExactly(labelTextOf(groupByArea($grid).label(key, layout)));
 }

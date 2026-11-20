@@ -41,6 +41,9 @@ adds an entry under "Unreleased" in the same pull request.
   page until the grid is bound again, also when the grid was given a data source instance. As
   documented, it now rebinds the grid: `dataBinding` and `dataBound` fire, and remote data is
   requested once more without paging parameters. (#71)
+- igHierarchicalGrid: with continuous virtualization, expand animations turned off and more than one
+  child layout, the vertical scrollbar takes the full height of the expanded rows. It grew by less, so
+  with enough rows expanded the records after them could not be scrolled to. (#134)
 - igGridPaging: changing `type`, `showPageSizeDropDown`, `pageSizeDropDownLocation`,
   `showPagerRecordsLabel` or `visiblePageCount` after initialization still throws, but no longer
   changes the option's value. A refused change of `type` to `"remote"` no longer stops local paging at
@@ -61,6 +64,12 @@ adds an entry under "Unreleased" in the same pull request.
 - igGridHiding: no longer throws `fHCells.push is not a function` with jQuery 4 in a grid with
   multi-column headers and fixed columns, which broke fixing, unfixing, hiding, showing and moving
   columns there. (#97)
+- igGridMultiColumnHeaders, igGridRowSelectors, knockout extensions: work with jQuery 4, whose
+  `.attr(name, false)` removes the attribute instead of setting it to "false". With jQuery 4 the
+  collapse button of a multi-column header kept the "Expand" tooltip after its group was expanded
+  again, `changeLocale` skipped the buttons of collapsed groups and the deselect-all overlay of
+  igGridRowSelectors, and an igHierarchicalGrid bound with knockout could create a child grid twice.
+  (#133)
 - ASP.NET Core: a tree grid bound to a controller action with `[TreeGridDataSourceAction]` gets its
   data. The action failed with an `InvalidCastException` on every request, and remote filtering and
   paging of all levels failed with an `ArgumentNullException` as well. (#58)

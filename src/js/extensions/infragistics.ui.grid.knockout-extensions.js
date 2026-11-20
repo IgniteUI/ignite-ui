@@ -110,7 +110,8 @@
 				args.element.attr("data-path", args.path);
 				args.element.attr("data-ids", args.id);
 				opts = args.element.data("igGrid").options;
-				args.element.attr("data-create", false);
+				/* a string: jQuery 4's .attr(name, false) removes the attribute, and the child grid would be created again */
+				args.element.attr("data-create", "false");
 				ko.applyBindingsToNode(args.element[ 0 ], { igGrid: {} }, observableDs);
 			};
 			/* bind to the childgridcreating event */

@@ -435,7 +435,8 @@
 					.attr("href", "#")
 					.attr({
 						"title": title,
-						"data-expanded-state": shouldExpand,
+						/* a string: jQuery 4's .attr(name, false) removes the attribute the buttons are found by */
+						"data-expanded-state": shouldExpand ? "true" : "false",
 						"data-localeid": shouldExpand ?
 							"expandedColumnIconTooltip" :
 							"collapsedColumnIconTooltip",
@@ -501,7 +502,7 @@
 				.attr({
 					"title": this._getLocaleValue(localeId),
 					"data-localeid": localeId,
-					"data-expanded-state": expanded
+					"data-expanded-state": expanded ? "true" : "false"
 				});
 		},
 		_setExpanded: function (groupKey, expanded, event, throwEvents, callback) {

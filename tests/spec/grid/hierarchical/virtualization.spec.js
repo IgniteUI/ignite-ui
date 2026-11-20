@@ -2,7 +2,7 @@
 // wheel over a grid whose rows were expanded.
 import { describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { loadIgnite } from '#harness';
+import { loadIgnite, nextFrame, waitForEvent } from '#harness';
 import { transactions } from './data.js';
 import { customersGrid, customersWithLayouts } from './grids.js';
 import { childGridsRow, createHierarchicalGrid, expandRow, parentRows } from './hierarchy.js';
@@ -22,6 +22,25 @@ function virtualScrollbar($grid) {
 /** The element continuous virtualization scrolls the rendered rows in. */
 function displayContainer($grid) {
     return $grid.data('igGrid')._vdisplaycontainer()[0];
+}
+
+/**
+ * Moves a scrollbar to its end, as dragging its thumb to the bottom does, and lets the grid handle
+ * the scroll; again until the scrollbar stays at its end (the grid may change the scrollbar's
+ * range when it renders other rows), at most `attempts` times.
+ */
+async function scrollToBottom($scrollbar, attempts = 5) {
+    const scrollbar = $scrollbar[0];
+    for (let i = 0; i < attempts; i++) {
+        const before = scrollbar.scrollTop;
+        scrollbar.scrollTop = scrollbar.scrollHeight;
+        if (scrollbar.scrollTop === before) {
+            return;
+        }
+        // The browser fires scroll on the next frame; the grid's handler runs before this one.
+        await waitForEvent($scrollbar, 'scroll');
+        await nextFrame();
+    }
 }
 
 /** Transactions with their notes as child records (data.js), in a grid with continuous virtualization. */
@@ -89,6 +108,37 @@ describe('igHierarchicalGrid with continuous virtualization', () => {
             expect(childGridsHeight).toBeGreaterThan(100);
             expect(range() - before).toBeGreaterThan(childGridsHeight / 2);
         }
+    });
+
+    // #134: without expand animations, the scrollbar grew by the height of a row's child grids
+    // without the separator between them, which was added after the row was measured. With enough
+    // rows expanded, the scrollbar ended before the records the grid had not rendered yet, and they
+    // could not be scrolled to.
+    it('scrolls to the last record after every rendered row was expanded without animations', async () => {
+        const $grid = await customersWithLayouts({
+            expandCollapseAnimations: false,
+            height: 200,
+            rowVirtualization: true,
+            virtualizationMode: 'continuous',
+        });
+        const { $scrollbar } = virtualScrollbar($grid);
+        const lastIndex = $grid.data('igGrid').dataSource.dataView().length - 1;
+        const rows = parentRows($grid).get();
+        // The grid renders some of the records; the others render as it scrolls.
+        expect(Number(rows.at(-1).getAttribute('data-row-idx'))).toBeLessThan(lastIndex);
+        for (const row of rows) {
+            await expandRow($grid, row);
+        }
+        expect(parentRows($grid).filter('[aria-expanded="true"]')).toHaveLength(rows.length);
+
+        await scrollToBottom($scrollbar);
+
+        const $last = parentRows($grid).last();
+        expect(Number($last.attr('data-row-idx'))).toBe(lastIndex);
+        const visible = displayContainer($grid).getBoundingClientRect();
+        const { top, bottom } = $last[0].getBoundingClientRect();
+        expect(top).toBeGreaterThanOrEqual(visible.top - 1);
+        expect(bottom).toBeLessThanOrEqual(visible.bottom + 1);
     });
 
     // Bug 229441: expanding a row after the grid was scrolled down threw, and the grid jumped.
