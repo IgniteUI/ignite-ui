@@ -10023,7 +10023,8 @@
 				children = this.container().children(":visible");
 				if (!hasFixedHeader && this._headerParent) {
 					// use the headers into the calculation when fixedHeaders: false
-					children.push(this._headerParent.find(">thead"));
+					// (jQuery 4 removed push from jQuery objects; this is what jQuery 3's jQuery.fn.push was)
+					Array.prototype.push.call(children, this._headerParent.find(">thead"));
 				}
 				height = 0;
 				for (i = 0; i < children.length; i++) {
