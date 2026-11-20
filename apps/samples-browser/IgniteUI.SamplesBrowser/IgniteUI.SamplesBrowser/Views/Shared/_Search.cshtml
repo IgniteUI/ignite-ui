@@ -6,12 +6,13 @@
 }
 @foreach (var item in Model.Items)
 {
+	@* Title and Content are HTML: encoded text with the matched words in <em> (SampleSearchIndex). *@
 	<div class="search-element">
 		<h3>
-			<a href="@item.Link">@Html.Raw(item.Title)</a>
+			<a href="@Url.Content(item.Link)">@Html.Raw(item.Title)</a>
 		</h3>
-		<p>@(item.Content.Length <= 315 ? Html.Raw(item.Content) : Html.Raw(item.Content.Substring(0, 315) + "..."))</p>
-		@if (item.Keywords!= null)
+		<p>@Html.Raw(item.Content)</p>
+		@if (item.Keywords != null)
 		{
 			foreach (var tag in item.Keywords)
 			{
@@ -24,7 +25,7 @@
 	<li class="@(Model.PageIndex > 1 ? "" : "disabled")">
 		@if (Model.PageIndex > 1)
 		{
-			<a data-href="@Url.Action("Index", "Search", new { query = ViewBag.Query, page = 1 })">&laquo;</a>
+			<a data-href="@Url.Action("Index", "Search", new { query = Model.Query, page = 1 })">&laquo;</a>
 		}
 		else
 		{
@@ -37,7 +38,7 @@
 		if (i != Model.PageIndex)
 		{
 			<li>
-				<a data-page="@i" data-href="@Url.Action("Index", "Search", new { query = ViewBag.Query, page = i })">@i</a>
+				<a data-page="@i" data-href="@Url.Action("Index", "Search", new { query = Model.Query, page = i })">@i</a>
 			</li>
 		}
 		else
@@ -50,7 +51,7 @@
 	<li class="@(total > lastPage ? "" : "disabled")">
 		@if (total > lastPage)
 		{
-			<a data-href="@Url.Action("Index", "Search", new { query = ViewBag.Query, page = total })">&raquo;</a>
+			<a data-href="@Url.Action("Index", "Search", new { query = Model.Query, page = total })">&raquo;</a>
 		}
 		else
 		{

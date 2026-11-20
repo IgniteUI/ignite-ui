@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
 
 namespace IgniteUI.SamplesBrowser.Controllers
 {
@@ -38,7 +37,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
                 new BudgetData { Budget = 20, Department = "$$(Chart_lbl_support)" }
             };
 
-            return new JsonResult { Data = data, JsonRequestBehavior = JsonRequestBehavior.AllowGet };
+            return Json(data);
         }
     }
 

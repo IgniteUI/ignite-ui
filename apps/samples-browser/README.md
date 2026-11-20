@@ -1,164 +1,377 @@
-# Ignite UI Samples Browser
-This readme provides detailed information regarding the way to setup the Samples Browser, the required dependencies and prerequisites and how to update or add samples to the Samples Browser.
+# Ignite UI for jQuery samples browser
 
-## System Requirements
-Before running the Samples Browser please make sure you have the following installed:
-1. Microsoft Visual Studio  
-2. Microsoft ASP.NET MVC 4
-3. Infragistics Ignite UI
-4. SQL Server® Express or LocalDB (see 'More on SQL Server Connections' section)
+The samples site (www.igniteui.com and jp.igniteui.com): the HTML samples of every control, the server-side
+samples of the ASP.NET Core wrappers, and the code viewer.
 
+> **Status:** ported from ASP.NET MVC 5 / .NET Framework 4.6.1 to ASP.NET Core / .NET 10 (#22, pull request
+> #54): every sample of the catalog, the code viewer, search and the data service, in English and Japanese.
+> What was dropped on purpose is listed under "Dropped"; deployment is under "Publishing".
 
-## How to build and run the Samples Browser
-1. Update the repository to the latest version: right click on the master branch in Visual Studio and click "Pull", or use the terminal
+## Running it
+
+Prerequisites: the .NET 10 SDK and Node.js. `npm` must be able to read the `@infragistics` scope from the
+private feed `packages.infragistics.com` (sign in once with your own account; `.npmrc` only maps the scope,
+it holds no credentials). Likewise NuGet needs the licensed feed `https://packages.infragistics.com/nuget/licensed/`
+as a package source, with your account, for the `Infragistics.Web.Documents.*` packages of the Excel, Word and
+PDF samples (`dotnet nuget add source … --username … --password …` in your user-level configuration, never in
+the repository). No database is needed.
+
+```sh
+cd apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser
+npm ci                                  # the product's client files, the other client packages, TypeScript
+dotnet run --launch-profile http        # http://localhost:5080
+```
+
+The build also compiles the TypeScript samples (`TypeScriptSamples/**/*.ts` to `js/<control>/*.js`, see
+`tsconfig.json`) with the TypeScript of `node_modules`; without `npm ci` it warns and those samples load no
+script. `npm run build:ts` compiles them by hand. The output is not in git.
+
+- `/` redirects to the first sample (`StartPageUrl` is empty outside Production).
+- **Japanese:** `dotnet run --launch-profile http-ja` (http://localhost:5081). English and Japanese are two
+  deployments of the same build; the language is the setting `Localization:Culture` (`en`, `ja`). In Development
+  the English instance also answers in Japanese on http://ja.localhost:5080.
+- The `https` profile adds https://localhost:5443 (needs a trusted development certificate).
+
+## Layout
+
+```
+apps/samples-browser/
+  IgniteUI.SamplesBrowser/
+    IgniteUI.SamplesBrowser/      the web app (Infragistics.IgniteUI.SamplesBrowser.csproj, net10.0)
+      Program.cs                  startup: services, static files, routes
+      appsettings*.json           settings (were Web.config <appSettings>)
+      Controllers/, Views/, Models/   the app and the server-side samples
+      HtmlSamples/                the HTML samples, one folder per control
+      App_Data/metadata/          the catalog: one XML file per control and per sample
+      App_Data/northwind/         Northwind sample data (en.json, ja.json)
+      js/, css/, images/, data-files/, data-files-ja/, AngularSamples/, ReactSamples/, TypeScriptSamples/
+    Infragistics.IgniteUI.SamplesBrowser.Shared/   the catalog and source-code processing (net10.0)
+    IgniteUI.SamplesBrowser.Tests/, Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests/   tests (MSTest)
+    Infragistics.IgniteUI.SamplesBrowser.slnx      the solution (the projects above and the wrappers)
+```
+
+The web project was converted in place, so the sample content is where it always was. The app reads
+it from its content root (the project folder); only the folders above that hold public files are served.
+
+## How it works
+
+- **Samples.** `/{control}/{sample}` renders `Views/Shared/Sample.cshtml`. For an HTML sample the app
+  reads `HtmlSamples/{control}/{sample}.html`, embeds its head and body in the page and shows its source in
+  the code viewer. For an ASP.NET sample (`<ServerRuntime>ASPNETMVC</ServerRuntime>` in its metadata) it
+  requests `/aspnet/{controller}/{action}` from itself and does the same with the result; the code viewer
+  shows the view, the controller and the model from disk.
+- **Client files.** `/igniteui/…` is served from `node_modules/@infragistics/ignite-ui-full/en` or `/ja`,
+  depending on the request's language. `SamplesBrowser:IgniteUIClientFiles` can point at another copy, for
+  example `../../../../packages/igniteui/dist/RELEASE` for the product built from this repository.
+- **ASP.NET Core wrappers.** The project references the wrapper source in this repository,
+  `packages/mvc/Infragistics.Web.AspNetCore`, so the site is built and deployed with the wrappers of the same
+  commit or release tag (the wrapper's build output goes to that project's `bin` and `obj` folders). Build with
+  `-p:IgniteUIWrapperSource=package` to use the published `Infragistics.Web.AspNetCore` package instead
+  (`-p:IgniteUIWrapperVersion=9.25.1.4` by default).
+- **Data.** The Northwind data of the server-side samples is loaded into memory from
+  `App_Data/northwind/{en,ja}.json` (`Application/Data/Northwind/NorthwindContext.cs`). No database is used.
+  A visitor's edits are kept for that visitor (in memory, 20 minutes idle), as before.
+- **Search.** The menu's search box asks `/search?query=…&page=…`
+  (`Controllers/Search/SearchController.cs`), which searches an index built in memory from the sample
+  metadata on the first search, one per language (`Application/Model/Search/SampleSearchIndex.cs`): every
+  sample of the table of contents and each control's overview, with its title, tags, short description and
+  description. A sample matches a word of the query when its title, tags or text contain it, ignoring case and
+  full-width or half-width forms; samples that match more words come first. It replaces the Solr collection
+  that the Indexer project filled at build time (both removed); nothing needs to be deployed or rebuilt for it.
+  Japanese results show the English tag names (the Indexer translated them with a file outside this
+  repository).
+- **Real-time data.** grid/binding-real-time-data talks to the SignalR hub `/realtimedata`
+  (`Hubs/RealTimeData.cs`) with the ASP.NET Core SignalR client (`@microsoft/signalr`, served as
+  `/Scripts/signalr/`); the sample's script was changed from the ASP.NET SignalR 2 jQuery client, which ASP.NET
+  Core does not support. Behind a proxy, WebSocket upgrades must be passed through (otherwise the client falls
+  back to server-sent events or long polling).
+- **Documents.** The infragistics-excel, -word and -documents samples export with the `Infragistics.Web.Documents.*`
+  packages (net7.0 assets; the patched SkiaSharp and System.Security.Cryptography.Pkcs are referenced directly
+  because the packages ask for vulnerable versions). The PDF/XPS sample asks for the Meiryo font: the server
+  needs it (it is not on Windows without the Japanese supplemental fonts, and the report then falls back to
+  Microsoft Sans Serif, which has no Japanese glyphs). The packages depend on System.Drawing.Common, which .NET
+  supports on Windows only; they were checked on Windows (where the site ran before), not on Linux.
+- **Data service.** `/api/…` (`Controllers/DataController.cs`) is the Web API of the MVC 5 site with the same
+  URLs and answers: `products` (and `products/{id}`), `employees`, `categories`, `invoices`, `customers`,
+  `customers-with-orders`, `orders` (with PUT, POST and DELETE for grid/rest-editing) and `gridperformance`.
+  The HTML samples load it from `https://www.igniteui.com/api/…` with JSONP: a GET with `callback=` is answered
+  as `callback({ "d" : { "results": … }})`. The OData v3 query options that igDataSource and igCombo send
+  (`$filter`, `$orderby`, `$skip`, `$top`, `$select`, `$inlinecount=allpages`) are applied by
+  `Application/Model/Util/ODataQuery.cs`; ASP.NET Core OData supports only OData v4, which has no
+  `$inlinecount` or `substringof`. Differences from the old service: with `$filter`, `$inlinecount` counts the
+  filtered records (it counted all of them); JSONP is served as `application/javascript`; the callback must be
+  a JavaScript name; `invoices` are in order number order (the SQL view had no order); nested products of
+  `categories` and orders of `customers` have all their fields (some were empty); `gridperformance` takes at
+  most 20,000 rows and 20 columns; `tweets` is gone (it needed Twitter API keys, and no sample used it).
+
+### Where the Northwind data comes from
+
+The JSON files are a one-off export of the SQL Server databases the MVC 5 site attached through LocalDB or SQL
+Express. Those databases (`App_Data/sampledata/{en,ja}/{sql10,sql11,sql13}/*.mdf` and `*.ldf`, 12 files,
+51 MB) were deleted after the export; commit `96d315c70` on this branch, `59d3c951c` on `master` and the
+`25.1` branch still have them. The export (2026-11-18) read `sql13/NORTHWND.MDF` (English) and
+`sql13/NORTHWND-JA.mdf` (Japanese) and kept these tables and columns, without the binary `Picture` and `Photo`
+columns and without `null` values; the app builds the Invoices view from them:
+
+| Table | Columns | Rows (en / ja) |
+|---|---|---|
+| Categories | CategoryID, CategoryName, Description | 8 / 9 |
+| Customers | CustomerID, CompanyName, ContactName, ContactTitle, Address, City, Region, PostalCode, Country, Phone, Fax | 91 / 91 |
+| Employees | EmployeeID, LastName, FirstName, Title, TitleOfCourtesy, BirthDate, HireDate, Address, City, Region, PostalCode, Country, HomePhone, Extension, Notes, ReportsTo | 9 / 9 |
+| Shippers | ShipperID, CompanyName, Phone | 3 / 3 |
+| Suppliers | SupplierID, CompanyName, ContactName, Country | 29 / 29 |
+| Products | ProductID, ProductName, SupplierID, CategoryID, QuantityPerUnit, UnitPrice, UnitsInStock, UnitsOnOrder, ReorderLevel, Discontinued | 77 / 77 |
+| Orders | OrderID, CustomerID, EmployeeID, OrderDate, RequiredDate, ShippedDate, ShipVia, Freight, ShipName, ShipAddress, ShipCity, ShipRegion, ShipPostalCode, ShipCountry | 830 / 830 |
+| OrderDetails | OrderID, ProductID, UnitPrice, Quantity, Discount (from `[Order Details]`) | 2155 / 2155 |
+
+To repeat it: check out a commit that has the files, copy an `.mdf` and its `.ldf` somewhere outside the
+repository (attaching upgrades the file), create a LocalDB instance (`sqllocaldb create export` and
+`sqllocaldb start export`), and run this .NET 10 file-based program with `dotnet run export-northwind.cs --
+<copy of the .mdf> <output .json>`; then `sqllocaldb delete export`.
+
+<details>
+<summary><code>export-northwind.cs</code></summary>
+
+```csharp
+#:package Microsoft.Data.SqlClient@6.1.2
+#:property JsonSerializerIsReflectionEnabledByDefault=true
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Unicode;
+using Microsoft.Data.SqlClient;
+
+var mdf = Path.GetFullPath(args[0]);
+var outFile = Path.GetFullPath(args[1]);
+var instance = @"(localdb)\export";
+var dbName = "nw_export_" + Path.GetFileNameWithoutExtension(mdf).Replace("-", "_");
+var cs = $"Data Source={instance};AttachDbFilename={mdf};Initial Catalog={dbName};Integrated Security=True;TrustServerCertificate=True";
+
+var tables = new (string Name, string Sql)[]
+{
+    ("Categories", "SELECT CategoryID, CategoryName, Description FROM Categories ORDER BY CategoryID"),
+    ("Customers", "SELECT CustomerID, CompanyName, ContactName, ContactTitle, Address, City, Region, PostalCode, Country, Phone, Fax FROM Customers ORDER BY CustomerID"),
+    ("Employees", "SELECT EmployeeID, LastName, FirstName, Title, TitleOfCourtesy, BirthDate, HireDate, Address, City, Region, PostalCode, Country, HomePhone, Extension, Notes, ReportsTo FROM Employees ORDER BY EmployeeID"),
+    ("Shippers", "SELECT ShipperID, CompanyName, Phone FROM Shippers ORDER BY ShipperID"),
+    ("Suppliers", "SELECT SupplierID, CompanyName, ContactName, Country FROM Suppliers ORDER BY SupplierID"),
+    ("Products", "SELECT ProductID, ProductName, SupplierID, CategoryID, QuantityPerUnit, UnitPrice, UnitsInStock, UnitsOnOrder, ReorderLevel, Discontinued FROM Products ORDER BY ProductID"),
+    ("Orders", "SELECT OrderID, CustomerID, EmployeeID, OrderDate, RequiredDate, ShippedDate, ShipVia, Freight, ShipName, ShipAddress, ShipCity, ShipRegion, ShipPostalCode, ShipCountry FROM Orders ORDER BY OrderID"),
+    ("OrderDetails", "SELECT OrderID, ProductID, UnitPrice, Quantity, Discount FROM [Order Details] ORDER BY OrderID, ProductID"),
+};
+
+var result = new Dictionary<string, List<Dictionary<string, object?>>>();
+using (var conn = new SqlConnection(cs))
+{
+    conn.Open();
+    foreach (var (name, sql) in tables)
+    {
+        var rows = new List<Dictionary<string, object?>>();
+        using var cmd = new SqlCommand(sql, conn);
+        using var reader = cmd.ExecuteReader();
+        while (reader.Read())
+        {
+            var row = new Dictionary<string, object?>();
+            for (int i = 0; i < reader.FieldCount; i++)
+            {
+                object? v = reader.IsDBNull(i) ? null : reader.GetValue(i);
+                if (v is DateTime d) v = d.ToString("yyyy-MM-dd'T'HH:mm:ss");
+                if (v is string s) v = s.Trim();
+                if (v is float f) v = (double)f;
+                if (v != null) row[reader.GetName(i)] = v; // nulls are left out
+            }
+            rows.Add(row);
+        }
+        result[name] = rows;
+        Console.WriteLine($"{name}: {rows.Count}");
+    }
+}
+using (var master = new SqlConnection($"Data Source={instance};Initial Catalog=master;Integrated Security=True;TrustServerCertificate=True"))
+{
+    master.Open();
+    SqlConnection.ClearAllPools();
+    using var cmd = new SqlCommand($"ALTER DATABASE [{dbName}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; EXEC sp_detach_db '{dbName}'", master);
+    cmd.ExecuteNonQuery();
+}
+
+// One table per line keeps the diffs reviewable.
+var options = new JsonSerializerOptions { Encoder = JavaScriptEncoder.Create(UnicodeRanges.All) };
+var lines = result.Keys.Select(k => $"  \"{k}\": " + JsonSerializer.Serialize(result[k], options));
+File.WriteAllText(outFile, "{\n" + string.Join(",\n", lines) + "\n}\n");
+```
+
+</details>
+
+## Configuration
+
+`appsettings.json`, overridden per environment (`appsettings.Development.json`, `appsettings.Production.json`),
+by environment variables (`SamplesBrowser__HelpDocUrl=…`) or on the command line (`--SamplesBrowser:HelpDocUrl=…`).
+Never put credentials in these files.
+
+| Section | What |
+|---|---|
+| `SamplesBrowser` | The former `<appSettings>`, same key names. `SamplesBrowser:Cultures:ja:*` overrides a key for Japanese pages. |
+| `Localization` | `Culture`: the site's language, `en` (www.igniteui.com) or `ja` (jp.igniteui.com), set per deployment (`Localization__Culture=ja`). `Hosts` maps host names to a language for local testing only (`ja.localhost: ja` in `appsettings.Development.json`). |
+| `IgChrome` | `Snapshot` (`production` / `staging`; default: `production` in the Production environment, `staging` otherwise), `Root`, `JapaneseFallbackToEnglish`. |
+
+## The header and footer (ig-chrome)
+
+The Infragistics header and footer come from the ig-chrome snapshot that the igniteui.com apps share,
+`apps/shared/ig-chrome`. Its README says how the snapshot is kept current (#75) and how to update it by hand.
+
+- **Finding the snapshot:** the app reads it from `ig-chrome` in its content root (a published app; the publish
+  copies it there), or from `../../../shared/ig-chrome` when it runs from the source tree. `IgChrome:Root`
+  overrides both.
+- **Startup check:** the app checks the snapshot at startup and does not start with a missing or invalid one.
+- **Assets:** it serves the snapshot's CSS, JS and images under `/_ig-chrome/{build}/`. Nothing is loaded from
+  the marketing site at runtime except Google Fonts.
+- **Which snapshot:** `production` in the Production environment and `staging` otherwise (`IgChrome:Snapshot`).
+- **Japanese:** Japanese pages use `production-ja` once it exists, and the English one until then
+  (`IgChrome:JapaneseFallbackToEnglish`).
+
+## Adding a sample
+
+1. Add the HTML file under `HtmlSamples/{control}/`, for example `HtmlSamples/grid/data-binding.html`.
+   Reference the product files relatively, as the other samples do (`../../igniteui/js/infragistics.core.js`,
+   `../../js/jquery.min.js`, `../../data-files/…`).
+2. Add its metadata, `App_Data/metadata/{control}/data-binding.xml`:
+
+    ```xml
+    <?xml version="1.0" encoding="utf-8" ?>
+    <Sample>
+      <LocalizedContent Language="en">
+        <Title>Data Binding</Title>
+        <Description></Description>
+      </LocalizedContent>
+      <LocalizedContent Language="ja">
+        <Title>データ バインディング</Title>
+        <Description></Description>
+      </LocalizedContent>
+      <ServerRuntime>File</ServerRuntime>
+      <Status>New</Status>
+    </Sample>
     ```
-    git pull 
-    ``` 
-2. Navigate to IgniteUI.SamplesBrowser folder and open Infragistics.IgniteUI.SamplesBrowser.sln in Visual Studio
-3. Restore the NuGet packages - in the "Solution Explorer" panel, right click on the solution and select "Restore NuGet Packages" menu item
-4. Go to your local Ignite UI install folder - usually it is C:\Program Files (x86)\Infragistics. If you have several versions installed - open the one you need, then open IgniteUI folder. For example if you have installed version 18.1, your default path would be  C:\Program Files (x86)\Infragistics\2018.1\Ignite UI. Copy the css and js folders, then paste them in the samples browser folder: ignite-ui-samples-browser\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\igniteui - here the application expects to find the product files. Please note that the AngularJS samples require the igniteui-angularjs.js file that has to be downloaded either by using NPM: 
-    ```
-    npm install igniteui-angularjs
-    ```
-    or manually by following this link - https://github.com/IgniteUI/igniteui-angularjs/blob/master/src/igniteui-angularjs.js
-5. Right-click the Infragistics.IgniteUI.SamplesBrowser project and click "Build"
-6. Run the solution (<kbd>CTRL</kbd> + <kbd>F5</kbd>)
-7. By default the application would try to open http://localhost:35932/ . Use https://localhost:44372/ instead. 
-In some browsers (like Google Chrome or Mozilla Firefox) you might get a warning that your connection is not secure: if this happens add an exception for this site - that way the browser would know about it and would allow you to open it. 
-8. Browse the samples 
 
-## How to add a new sample to Samples Browser
-1. Open the Visual Studio Solution Explorer and expand Infragistics.IgniteUI.SamplesBrowser, then expand HtmlSamples folder. This is the folder containing all the samples. They are sorted by component names - for example all samples regarding the igGrid are into the "grid" folder.
-2. Expand the folder containing the samples for the appropriate component or create a new folder. 
-3. Add the new sample html file. For example "data-binding.html".
-4. All the references to the scripts and the CSS files use relative paths and point to the igniteui subfolder of the Infragistics.IgniteUI.SamplesBrowser project (the same one that you copy/pasted the product files into). Please note that you may have to right-click on the newly added html file and select "Include in project"
-5. Navigate to Infragistics.IgniteUI.SamplesBrowser -> App_Data -> metadata. This is the subfolder containing the xml files with the details for each sample. In this case add "data-binding.xml". Copy the following contents in it:
-```
-<?xml version="1.0" encoding="utf-8" ?>
-<Component>
-  <LocalizedContent Language="en">
-    <Name></Name>
-    <SampleStrings>
-      <LocalizedSampleString Key="" Value=""/>
-    </SampleStrings>
-    <Description></Description>
-    <PageKeywords></PageKeywords>
-    <SampleGroups>
-      <SampleGroup ID="1"></SampleGroup>
-    </SampleGroups>
-  </LocalizedContent>
-  <LocalizedContent Language="ja">
-    <Name></Name>
-    <SampleStrings>
-      <LocalizedSampleString Key="" Value=""/>
-    </SampleStrings>
-    <Description></Description>
-    <PageKeywords></PageKeywords>
-    <SampleGroups>
-      <SampleGroup ID="1"></SampleGroup>
-    </SampleGroups>
-  </LocalizedContent>
-  <ClientApiUrl></ClientApiUrl>
-  <HelpPageName></HelpPageName>
-  <ForumNumber></ForumNumber>
-  <IconImage></IconImage>
-  <ServerRuntime>File</ServerRuntime>
-  <IsFeatureComponent>True</IsFeatureComponent>
-  <Status>New</Status>
-  <TOC>
-    <SampleGroup ID="1">
-      <Sample></Sample>
-    </SampleGroup>
-  </TOC>
-</Component>
-```
-Every component metadata folder also contains a component.xml file with the TOC for this section of the navigation pane, where the newly added xml file has to be included, like this:
-```
-<Component>
-<!-- Content omitted -->
-  <TOC>
-    <SampleGroup ID="1">
-      <Sample>data-binding</Sample>
-    </SampleGroup>
-  </TOC>
-</Component>
+3. List it in the control's `component.xml`, in the `<TOC>` of its sample group:
+   `<Sample>data-binding</Sample>`.
+
+`<ServerRuntime>` tells the app how to run the sample: `File` for an HTML sample, `ASPNETMVC` for a sample
+with a controller action and a view (`Controllers/{Control}Controller.cs`, `[ActionName("data-binding")]`,
+`Views/{Control}/data-binding.cshtml`).
+
+### Localized strings
+
+Strings shared by a control's samples are in its `component.xml`, per language:
+
+```xml
+<SampleStrings>
+  <LocalizedSampleString Key="lbl_Name" Value="First Name"/>
+</SampleStrings>
 ```
 
-* Sample runtime
-In the Xml sample file there is <ServerRuntime> tag. This tag is important as it tells the Samples Browser how to run the sample.
-The options for <ServerRuntime> are "File" or "ASPNETMVC". The former means that the sample is plain html sample, so the Samples Browser looks for an html file in the HtmlSamples directory.
-The later means that the sample is an ASP.NET MVC sample and the Samples Browser looks for a View and a Controller action to run the sample.
+and the samples use them as `$$(lbl_Name)`. The keys must be unique. Strings of the models (`Models/`) are in
+`App_Data/metadata/models.xml` and those of the shared scripts (`js/`) in `js.xml`.
 
-## How to add a new TypeScript sample
-The steps above apply when adding a TypeScript sample as well, but there are a few additional ones that are required. Every TypeScript sample should add its TypeScript files (*.ts) in the Infragistics.IgniteUI.SamplesBrowser/TypeScriptSamples directory. The ".ts" files are transpiled on build. In your Html sample you should reference the transpiled ".js" file from the "Infragistics.IgniteUI.SamplesBrowser/TypeScriptSamples" directory.
-For example: if the igPivotGrid didn't have a TypeScript sample and it has to be added, the following steps should be followed: 
-1. Add a new Html sample file into the Infragistics.IgniteUI.SamplesBrowser/HtmlSamples/pivot-grid folder. Let's name it typescript.html. This file would contain the references to all the CSS files and scripts that are required by Ignite UI in order for the pivot grid to initialize correctly, just like every other html sample in the folder.
-2. Add a TypeScript file into the Infragistics.IgniteUI.SamplesBrowser/TypeScriptSamples/pivot-grid folder. Let's name it "typescript.ts". In the file add references to the jqueryui.d.ts, jquery.d.ts and igniteui.d.ts files located in the Infragistics.IgniteUI.SamplesBrowser/js/typings folder: 
-    ```
-    /// <reference path="../../js/typings/jquery.d.ts" />
-    /// <reference path="../../js/typings/jqueryui.d.ts" />
-    /// <reference path="../../js/typings/igniteui.d.ts" />
-    ```
+The MVC 5 build wrote these strings into the source files of each language (BuildHelper). Now the app replaces them
+when it serves them (`Shared/Util/SampleStrings.cs`, `Application/SampleText.cs`):
 
-3. Put a reference to the TypeScript file in the html sample file. Open typescript.html in the pivot grid folder and include this in the html body: 
-    ```
-    <script src="../../TypeScriptSamples/pivot-grid/typescript.js"></script>
-    ```
-This would render the pivot grid.
+- the sample page: the running sample and every tab of the code viewer, with the strings of the control whose files
+  the sample shows and those of `models.xml`, which win where both have a key;
+- the text answers of the samples' controllers under `/aspnet` (JSON, views) and of igUpload, the same way;
+- the files of `js/`, with `js.xml`;
+- text a controller writes into a file (the Excel, Word and PDF exports) does not pass through the app afterwards,
+  so those controllers call `Localize("$$(key)")` (`using static IgniteUI.SamplesBrowser.Application.SampleText`).
 
-## Tips on adding localization to the samples
+## Publishing
 
-* The component.xml file in the metadata\component-name folder contains the localized strings of all the samples of the component under "<SampleString>" tag. To add new string add `<LocalizedSampleString>` tag like this:
-```
-<?xml version="1.0" encoding="utf-8" ?>
-<Component>
-  <LocalizedContent Language="en">
-    <Name>Data Grid</Name>
-    <SampleStrings>
-      <LocalizedSampleString Key="lbl_Name" Value="First Name"/>
-    </SampleStrings>
-    <Description>Use the fastest jQuery grid on the market to get more interactivity out of your static HTML tables and data.</Description>
-    <PageKeywords>igGrid</PageKeywords>
-    <SampleGroups>
-      <SampleGroup ID="1">Data Binding</SampleGroup>
-    </SampleGroups>
-  </LocalizedContent>
-  <LocalizedContent Language="ja">
-    <Name>Data Grid</Name>
-    <SampleStrings>
-      <LocalizedSampleString Key="lbl_Name" Value="名前"/>
-    </SampleStrings>
-    <Description></Description>
-    <PageKeywords>igGrid</PageKeywords>
-    <SampleGroups>
-      <SampleGroup ID="1">データ バインディング</SampleGroup>
-    </SampleGroups>
-  </LocalizedContent>
-  <ClientApiUrl>ui.igGrid</ClientApiUrl>
-  <HelpPageName>iggrid</HelpPageName>
-  <ForumNumber>499</ForumNumber>
-  <IconImage>jquery-grid-logo.png</IconImage>
-  <ClientRuntime>jQueryUI</ClientRuntime>
-  <IsFeatureComponent>True</IsFeatureComponent>
-  <Status>Updated</Status>
-  <TOC>
-    <SampleGroup ID="1">
-      <Sample>json-binding</Sample>
-      <Sample>html-binding</Sample>
-    </SampleGroup>
-  </TOC>
-</Component>
-```
-In the sample use the localization keys as placeholders "$$(lbl_Name)":
-```
-columns: [
-	{ headerText: "$$(lbl_Name)", key: "FirstName", dataType: "string", width: "25%" }
-]
+```sh
+cd apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser
+npm ci
+dotnet publish -c Release -o <folder>
 ```
 
-NOTE: The sample string keys should be unique or the Samples Browser will throw a runtime error.
+The folder (about 250 MB) is self-contained apart from the ASP.NET Core 10 runtime: the app, the sample sources
+and metadata, the compiled TypeScript samples, the ig-chrome snapshot, and the client packages it serves from
+`node_modules` (the product's `en` and `ja` files, the dock manager, the AngularJS directives, the SignalR client),
+so the server needs no npm. Run it from that folder, one process per language:
 
-* By default the Samples Browser shows the English versions of the samples. 
-If you need to switch the language to Japanese, you have to open the Infragistics.IgniteUI.SamplesBrowser -> Web.config file and locate the `<globalization culture="EN" uiCulture="EN" />` tag, then replace the "EN" with "JA" and restart the server.
+```sh
+ASPNETCORE_ENVIRONMENT=Production Localization__Culture=en ASPNETCORE_URLS=http://localhost:5000 ./Infragistics.IgniteUI.SamplesBrowser
+ASPNETCORE_ENVIRONMENT=Production Localization__Culture=ja ASPNETCORE_URLS=http://localhost:5001 ./Infragistics.IgniteUI.SamplesBrowser
+```
 
-Happy Sample browsing!
+Production uses the `production` ig-chrome snapshot and `appsettings.Production.json` (`/` redirects to the
+product page). For the server:
+
+- **Behind a reverse proxy** (TLS ending there, as with the nginx in front of www.igniteui.com): pass WebSocket
+  upgrades through for `/realtimedata`, and set `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` only if the app can be
+  reached through the proxy alone, so that the URLs the app builds from the request (image links of the data
+  service, links in the code viewer) use the original scheme.
+- **The server must reach its own public URL:** an ASP.NET sample page is built by requesting
+  `/aspnet/{controller}/{action}` from the URL of the incoming request, as the MVC 5 site did.
+- **One instance per language**, or sticky sessions: a visitor's edits are kept in that process's memory, as
+  the MVC 5 site kept them in its in-process session.
+- **Windows**, as before: the Documents packages depend on System.Drawing.Common, and the PDF sample's Japanese
+  text needs the Meiryo font.
+- **Writable upload folder:** `SamplesBrowser:FileUploadPath` (a temporary folder by default).
+- The build needs the licensed npm and NuGet feeds (see "Running it"); the server does not.
+
+Checked: the published folder, run as above in Production on Windows, answers 200 for all 516 catalog entries in
+both languages, and the browser checks of the data service, real-time, Documents, search and server-side samples
+pass against it.
+
+## Tests
+
+```sh
+cd apps/samples-browser/IgniteUI.SamplesBrowser
+dotnet test Infragistics.IgniteUI.SamplesBrowser.slnx
+```
+
+`IgniteUI.SamplesBrowser.Tests` has unit tests of the app's own code (the OData query options of the data
+service) and tests of the running app in memory (`WebApplicationFactory`, English and Japanese): the data service
+(JSON, JSONP, errors, per-visitor REST changes), search, sample pages, 404s and redirects, and the samples'
+`$$(key)` strings (code viewer, `js/`, controller answers, the Excel export). Pages of ASP.NET samples are not
+covered there: the app requests them from itself over HTTP, which needs a real server.
+`Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests` tests the Shared library. The MVC 5 test projects'
+tests had been commented out except four, which are kept; the rest were removed with their System.Web mocks.
+
+## Not ported
+
+Nothing that was kept: all 516 catalog entries answer 200 in English and Japanese. The pivot samples that use the
+XMLA data source get no data because `sampledata.infragistics.com/olap/msmdpump.dll` does not answer (the same on
+www.igniteui.com). Files that no page used (MVC 5 helpers that only System.Web could run, and views no action
+rendered, two of which answered 500 on www.igniteui.com) were removed rather than ported.
+
+## Dropped
+
+Decided for #54, with the code, settings and pages that only served them:
+
+- **The local-install zip** (LocalInstallController and the `IsLocalInstall` mode of the source processing) and
+  its launcher, `Infragistics4.Guidance.Web.Start`.
+- **BuildHelper and the jsFiddle export:** the console tool that localized, copied and zipped the samples for
+  the jsFiddle GitHub repository, and the code viewer's "Show in jsFiddle" button. Its localization step, which
+  the site's build ran too, is done by the app (see "Localized strings").
+- **The ADOMD pivot grid sample** (`pivot-grid/remote-adomd-provider`, which needed AdomdClient.dll); its URL
+  redirects to `pivot-grid/remote-xmla-provider`.
+- **`IgniteUI.Help`**, the old help site project.
+- **Solr and the Indexer**, replaced by the in-memory search (see "How it works").
+- **The `tweets` data service endpoint**, which needed Twitter API keys and was used by no sample.
+- **`Build/`**, the MVC 5 site's TFS build (TFSBuild.proj, with the Solr collection URLs and the Indexer, BuildHelper
+  and zip steps), its Web.config transforms and its Octopus deployment scripts and nuspecs. They built and
+  deployed projects that are gone; the publish of this app replaces them.
+
+### Known issues in the ASP.NET Core wrappers
+
+Found while porting (Infragistics.Web.AspNetCore 9.25.1.4), to be fixed in `packages/mvc`:
+
+Logged under #57, each with a reproduction in this app. The ones that show here:
+
+- #58: `[TreeGridDataSourceAction]` throws on every request, so the tree grid samples with remote data (remote
+  features, load on demand, updating, KnockoutJS) get no data.
+- #59: `category-chart/aspnet-mvc-helper` shows the text `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder`
+  instead of the chart.
+- #60: `tree/aspnet-mvc-load-on-demand` expands to blank nodes.
+- #68: the TileManager wrapper has no `SplitterOptions`; `tile-manager/aspnet-mvc-helper` uses the default
+  splitter.
+- #65: `GridModel.GetData()` applies remote paging, sorting and filtering only when the model is created with
+  `new GridModel(HttpContext)`; the controllers here do that.
+- #61, #62, #63: the upload middleware writes its answer as UTF-16, does synchronous I/O, and its status handler
+  calls the next middleware after answering; `Program.cs` works around all three.

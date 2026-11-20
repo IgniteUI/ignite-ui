@@ -17,9 +17,10 @@ The open-source controls are **not** in this repo. They live in the public
 |---|---|---|
 | [`packages/igniteui`](packages/igniteui) | Licensed modules (grid features, tree grid, pivot, scheduler, …), their localization, and the product build | npm `@infragistics/ignite-ui-full`, `@infragistics/ignite-ui-trial`; NuGet `IgniteUI`, `IgniteUI.JP`; CDN bundle |
 | [`packages/mvc`](packages/mvc) | Server-side wrappers: `Infragistics.Web.Mvc` (MVC 4/5), `Infragistics.Web.AspNetCore`, and the Visual Studio scaffolder | NuGet `Infragistics.Web.Mvc.4`, `Infragistics.Web.Mvc.5`, `Infragistics.Web.AspNetCore` (each with a `.JP` variant) |
-| [`apps/samples-browser`](apps/samples-browser) | The samples browser site (ASP.NET MVC 5, English and Japanese) | Website |
+| [`apps/samples-browser`](apps/samples-browser) | The samples browser site (ASP.NET Core on .NET 10, English and Japanese) | Website |
 | [`apps/script-combiner`](apps/script-combiner) | The "download a custom build" tool that combines scripts on demand | Website |
 | [`apps/theme-exporter`](apps/theme-exporter) | The theme customization and export tool | Website |
+| [`apps/shared`](apps/shared) | What the igniteui.com apps share: the Infragistics header and footer (ig-chrome snapshot) and its sync script | Part of the apps |
 | [`samples`](samples) | Old developer demo pages, kept for reference | Not shipped |
 
 ## Where the product's JavaScript comes from

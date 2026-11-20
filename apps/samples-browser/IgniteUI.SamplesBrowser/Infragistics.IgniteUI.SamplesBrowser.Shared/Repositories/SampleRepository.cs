@@ -70,15 +70,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
                 : null;
         }
 
-        private bool GetIsExcludedFromJsFiddle()
-        {
-            bool boolValue = false;
-            string value = GetElementAttributeValue(XmlSchema.Elements.JsFiddle, XmlSchema.Attributes.Exclude);
-            if (!string.IsNullOrEmpty(value))
-                bool.TryParse(value, out boolValue);
-            return boolValue;
-        }
-
         private Sample ProcessSampleXml(Sample sample)
         {
             sample.Title = !string.IsNullOrEmpty(_tempTitle) ? _tempTitle : GetElementValue(XmlSchema.Elements.Title);
@@ -87,7 +78,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             sample.PageDescription = GetElementValue(XmlSchema.Elements.PageDescription);
             sample.PageKeywords = GetElementValue(XmlSchema.Elements.Tags);
             sample.ServerRuntime = GetElementValueToUpper(XmlSchema.Elements.ServerRuntime);
-            sample.ExcludeFromZip = GetElementBooleanValue(XmlSchema.Elements.ExcludeFromZip);
             sample.IsResponsive = GetElementBooleanValue(XmlSchema.Elements.IsResponsive);
             sample.IsFullPostBack = GetElementBooleanValue(XmlSchema.Elements.IsFullPostBack);
             sample.MinSampleSize = GetMinimumSampleSize();
@@ -153,7 +143,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             sample.Control = control;
             sample.RedirectSourcePath = _redirectSourcePath;
             sample = ProcessSampleXml(sample);
-            sample.IsExcludedFromJsFiddle = GetIsExcludedFromJsFiddle();
             sample.SampleViewPathResolved = GetSampleViewPath(sample);
             sample.SampleControllerPathResolved = GetSampleControllerPath(sample);
             return sample;

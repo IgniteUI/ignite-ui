@@ -1,21 +1,19 @@
-﻿using System.Configuration;
-using System.Data;
-using System.Data.SqlClient;
-using System.Web.Mvc;
+﻿using System.Data;
 using System.Linq;
 using Infragistics.Web.Mvc;
+using IgniteUI.SamplesBrowser.Application;
 using IgniteUI.SamplesBrowser.Models.Repositories;
 using IgniteUI.SamplesBrowser.Application.Data;
 using IgniteUI.SamplesBrowser.Models.Northwind;
 using System.Collections.Generic;
 using System;
-using System.Collections.Specialized;
 using System.Text.RegularExpressions;
-using System.Web;
-using LinqToTwitter;
 using System.Reflection;
 using System.Linq.Expressions;
 using System.Text;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 
 
 namespace IgniteUI.SamplesBrowser.Controllers
@@ -27,11 +25,13 @@ namespace IgniteUI.SamplesBrowser.Controllers
 		{
 			get
 			{
-				if (Session["Customers"] == null)
+				DataTable customers = SamplesBrowserContext.GetSessionObject("Customers") as DataTable;
+				if (customers == null)
 				{
-					Session["Customers"] = GetCustomerDataTable();
+					customers = GetCustomerDataTable();
+					SamplesBrowserContext.SetSessionObject("Customers", customers);
 				}
-				return (DataTable)Session["Customers"];
+				return customers;
 			}
 		}
 
@@ -40,9 +40,8 @@ namespace IgniteUI.SamplesBrowser.Controllers
 		public ActionResult BasicMvcHelper()
 		{
 			DataTable customers = this.GetCustomers;
-			NameValueCollection queryString = HttpUtility.ParseQueryString(Request.QueryString.ToString());
 			// check the query string for sorting expressions
-			List<SortExpression> sortExpressions = BuildSortExpressions(queryString, "sort", true);
+			List<SortExpression> sortExpressions = BuildSortExpressions(Request.Query, "sort");
 			DataView dv = customers.DefaultView;
 			if (sortExpressions.Count > 0)
 			{
@@ -56,31 +55,21 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			return View("datatable-binding", dv.ToTable());
 		}
 
-		public List<SortExpression> BuildSortExpressions(NameValueCollection queryString, string sortKey, bool isTable)
+		// The MVC 5 version also redirected to the same URL without the sort parameters when it was given a DataTable
+		// (isTable), from inside this helper; the sorting is applied to the DataView above instead.
+		public List<SortExpression> BuildSortExpressions(IQueryCollection queryString, string sortKey)
 		{
 			List<SortExpression> expressions = new List<SortExpression>();
-			List<string> sortKeys = new List<string>();
 			foreach (string key in queryString.Keys)
 			{
-				if (!string.IsNullOrEmpty(key) && key.StartsWith(sortKey))
+				if (!string.IsNullOrEmpty(key) && key.StartsWith(sortKey) && key.Contains("("))
 				{
 					SortExpression e = new SortExpression();
 					e.Key = key.Substring(key.IndexOf("(")).Replace("(", "").Replace(")", "").Split(':')[0];
 					e.Logic = "AND";
-					e.Mode = queryString[key].ToLower().StartsWith("asc") ? SortMode.Ascending : SortMode.Descending;
+					e.Mode = queryString[key].ToString().ToLower().StartsWith("asc") ? SortMode.Ascending : SortMode.Descending;
 					expressions.Add(e);
-					sortKeys.Add(key);
 				}
-			}
-			if (sortKeys.Count > 0 && isTable)
-			{
-				foreach (string sortedKey in sortKeys)
-				{
-					queryString.Remove(sortedKey);
-				}
-				string url = Request.Url.AbsolutePath;
-				string updatedQueryString = "?" + queryString.ToString();
-				Response.Redirect(url + updatedQueryString);
 			}
 			return expressions;
 		}
@@ -127,34 +116,32 @@ namespace IgniteUI.SamplesBrowser.Controllers
             IEnumerable<Order> customers = RepositoryFactory.GetOrderRepository().Get().Take(200);
 
             IQueryable data = customers.AsQueryable();
+            IQueryCollection queryString = Request.Query;
 
             //apply filtering
-            var filterExprs = Request.QueryString.AllKeys.Where(x => x.Contains("filter"));
+            var filterExprs = queryString.Keys.Where(x => x.Contains("filter"));
             if (filterExprs.Count() != 0)
             {
-                data = ApplyFilterExpr(Request.QueryString, customers.AsQueryable());
+                data = ApplyFilterExpr(queryString, customers.AsQueryable());
             }
 
             //apply sorting
-            var sortExprs = Request.QueryString.AllKeys.Where(x => x.Contains("sort"));
+            var sortExprs = queryString.Keys.Where(x => x.Contains("sort"));
             if (sortExprs.Count() != 0)
             {
-                data = ApplySorting(Request.QueryString, data);
+                data = ApplySorting(queryString, data);
             }
 
 
             int totalCount = data.Count();
 
-            //apply paging 
-            if (Request.QueryString["$top"] != null && Request.QueryString["$skip"] != null)
+            //apply paging
+            if (queryString.ContainsKey("$top") && queryString.ContainsKey("$skip"))
             {
-                data = ApplyPaging(Request.QueryString, data);
+                data = ApplyPaging(queryString, data);
             }
 
-            JsonResult result = new JsonResult();
-            result.JsonRequestBehavior = JsonRequestBehavior.AllowGet;
-            result.Data = new { Records = data, TotalRecordsCount = totalCount };
-            return result;
+            return Json(new { Records = data, TotalRecordsCount = totalCount });
         }
 
         [ActionName("rest-editing")]
@@ -163,30 +150,23 @@ namespace IgniteUI.SamplesBrowser.Controllers
             return View("rest-editing");
         }
 
-        //[ActionName("grid-performance")]
-        //public ActionResult GridPerformance()
-        //{
-        //    return View("grid-performance");
-        //}
-
-
-        public LargeJsonResult GridPerformance()
+        public JsonResult GridPerformance()
         {
-            bool dataBind = bool.Parse(Request.QueryString["databind"]);
-            int rowsCount = int.Parse(Request.QueryString["rowsCount"]);
-            int colsCount = int.Parse(Request.QueryString["colsCount"]);
+            bool dataBind = bool.Parse(Request.Query["databind"]);
+            int rowsCount = int.Parse(Request.Query["rowsCount"]);
+            int colsCount = int.Parse(Request.Query["colsCount"]);
             int pageSize, pageIndex;
             var persons = RepositoryFactory.GetPersonsRepository(dataBind, rowsCount, colsCount).Get();
             bool res;
 
-            res = int.TryParse(Request.QueryString["pageSize"], out pageSize);
+            res = int.TryParse(Request.Query["pageSize"], out pageSize);
             if (!res)
             {
                 pageSize = -1;
                 res = false;
             }
 
-            res = int.TryParse(Request.QueryString["pageIndex"], out pageIndex);
+            res = int.TryParse(Request.Query["pageIndex"], out pageIndex);
             if (!res)
             {
                 pageIndex = -1;
@@ -196,38 +176,36 @@ namespace IgniteUI.SamplesBrowser.Controllers
             IQueryable data = persons.AsQueryable();
 
             //apply filtering
-            var filterExprs = Request.QueryString.AllKeys.Where(x => x.Contains("filter"));
+            var filterExprs = Request.Query.Keys.Where(x => x.Contains("filter"));
             if (filterExprs.Count() != 0)
             {
-                data = ApplyFilterExpr(Request.QueryString, persons.AsQueryable());
+                data = ApplyFilterExpr(Request.Query, persons.AsQueryable());
             }
 
             int totalCount = data.Count();
 
-            //apply paging 
+            //apply paging
             if (pageSize > -1 && pageIndex > -1)
             {
                 data = data.Skip(pageIndex * pageSize).Take(pageSize); ;
             }
 
-            LargeJsonResult result = new LargeJsonResult();
-            result.JsonRequestBehavior = JsonRequestBehavior.AllowGet;
-            result.Data = new { Records = data, TotalRecordsCount = totalCount };
-            return result;
+            // MVC 5 returned the wrapper's LargeJsonResult (no JSON length limit); ASP.NET Core's JsonResult has none.
+            return Json(new { Records = data, TotalRecordsCount = totalCount });
         }
 
-		private IQueryable ApplyPaging(NameValueCollection queryString, IQueryable data)
+		private IQueryable ApplyPaging(IQueryCollection queryString, IQueryable data)
 		{
-			int recCount = Convert.ToInt32(queryString["$top"]);
-			int startIndex = Convert.ToInt32(queryString["$skip"]);
+			int recCount = Convert.ToInt32(queryString["$top"].ToString());
+			int startIndex = Convert.ToInt32(queryString["$skip"].ToString());
 
 			data = data.Skip(startIndex).Take(recCount);
 			return data;
 		}
 
-		private IQueryable ApplySorting(NameValueCollection queryString, IQueryable data)
+		private IQueryable ApplySorting(IQueryCollection queryString, IQueryable data)
 		{
-			List<SortExpression> sortExpressions = BuildSortExpressions(queryString, "sort", false);
+			List<SortExpression> sortExpressions = BuildSortExpressions(queryString, "sort");
 
 			string orderBy = "OrderBy";
 			string orderByDescending = "OrderByDescending";
@@ -239,7 +217,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 				orderByDescending = "ThenByDescending";
 			}
 			return data;
-			
+
 		}
 
 		public static IQueryable ApplyOrder(IQueryable source, string property, string methodName)
@@ -268,9 +246,20 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			return (IQueryable)result;
 		}
 
-		private IQueryable ApplyFilterExpr(NameValueCollection queryString, IQueryable customers)
+		// The filter expressions come from the query string and become a dynamic LINQ expression for the wrapper's
+		// Where(string) extension (Infragistics.Web.Mvc.FilteringExtensions), as in the MVC 5 sample. Unlike there, column
+		// keys must be properties of the element type, text values are escaped and numbers parsed, so that a request
+		// cannot inject other expressions.
+		private static string Quote(string value)
 		{
-			List<FilterExpression> exprs = GetFilterExpressions(queryString);
+			return "\"" + (value ?? "").Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";
+		}
+
+		private IQueryable ApplyFilterExpr(IQueryCollection queryString, IQueryable customers)
+		{
+			List<FilterExpression> exprs = GetFilterExpressions(queryString)
+				.Where(e => customers.ElementType.GetProperty(e.Key) != null)
+				.ToList();
 			StringBuilder builder = new StringBuilder();
 			int count = 0;
 
@@ -286,76 +275,79 @@ namespace IgniteUI.SamplesBrowser.Controllers
 				string expr = exprs[i].Expr;
 				string colKey = exprs[i].Key;
 				var dt = DateTime.Now;
-				
+				// Numbers and dates must be numbers; anything else would change the expression.
+				bool isNumber = double.TryParse(expr, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double number);
+				string numberText = isNumber ? number.ToString(System.Globalization.CultureInfo.InvariantCulture) : "0";
+
 				switch (condition.ToLower())
 				{
 					case "startswith":
-						 builder.Append(colKey + ".StartsWith(\"" + expr + "\")");
+						 builder.Append(colKey + ".StartsWith(" + Quote(expr) + ")");
 						break;
 					case "contains":
-						 builder.Append(colKey + ".Contains(\"" + expr + "\")");
+						 builder.Append(colKey + ".Contains(" + Quote(expr) + ")");
 						break;
 					case "endswith":
-						 builder.Append(colKey + ".EndsWith(\"" + expr + "\")");
+						 builder.Append(colKey + ".EndsWith(" + Quote(expr) + ")");
 						break;
 					case "equals":
 						if (colKey == "ShipName") {
 							//col type is string
-							builder.Append(colKey + " == \"" + expr + "\"");
+							builder.Append(colKey + " == " + Quote(expr));
 						}
 						else
 						{
 							//col type is number
-							builder.Append(colKey + " == " + expr);
+							builder.Append(colKey + " == " + numberText);
 						}
-						
+
 						break;
 					case "doesnotequal":
 						if (colKey == "ShipName")
 						{
 							//col type is string
-							builder.Append(colKey + " != \"" + expr + "\"");
+							builder.Append(colKey + " != " + Quote(expr));
 						}
 						else
 						{
 							//col type is number
-							builder.Append(colKey + " != " + expr);
+							builder.Append(colKey + " != " + numberText);
 						}
 						break;
 					case "doesnotcontain":
-						 builder.Append("! " + colKey + ".Contains(\"" + expr + "\")");
+						 builder.Append("! " + colKey + ".Contains(" + Quote(expr) + ")");
 						break;
 					case "lessthan":
-						 builder.Append(colKey + " < " + expr);
+						 builder.Append(colKey + " < " + numberText);
 						break;
 					case "greaterthan":
-						 builder.Append(colKey + " > " + expr);
+						 builder.Append(colKey + " > " + numberText);
 						break;
 					case "lessthanorequalto":
-						 builder.Append(colKey + " <= " + expr);
+						 builder.Append(colKey + " <= " + numberText);
 						break;
 					case "greaterthanorequalto":
-						 builder.Append(colKey + " >= " + expr);
+						 builder.Append(colKey + " >= " + numberText);
 						break;
 					case "on":
-						dt = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(double.Parse(expr)).ToUniversalTime();
+						dt = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(number).ToUniversalTime();
 						 builder.Append("(" + colKey + ".Value.Day == " + dt.Day + " AND " + colKey +
 							".Value.Year == " + dt.Year + " AND " +colKey + ".Value.Month == " + dt.Month + ")");
 						break;
 					case "noton":
-						dt = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(double.Parse(expr)).ToUniversalTime();
+						dt = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(number).ToUniversalTime();
 						 builder.Append("!("+colKey + ".Value.Day == " + dt.Day + " AND " + colKey +
 							".Value.Year == " + dt.Year + " AND " + colKey + ".Value.Month == " + dt.Month + ")");
 						break;
 					case "after":
-						dt = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(double.Parse(expr)).ToUniversalTime();
+						dt = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(number).ToUniversalTime();
 						 builder.Append("((" + colKey + ".Value.Year > " + dt.Year + " OR (" +
 							colKey + ".Value.Month > " + dt.Month + " AND " + colKey + ".Value.Year == " + dt.Year + ") OR (" +
 							colKey + ".Value.Day > " + dt.Day + " AND " + colKey + ".Value.Year == " + dt.Year + " AND " +
 							colKey + ".Value.Month == " + dt.Month + ")))");
 						break;
 					case "before":
-						dt = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(double.Parse(expr)).ToUniversalTime();
+						dt = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(number).ToUniversalTime();
 						builder.Append("((" + colKey + ".Value.Year < " + dt.Year + " OR (" +
 									   colKey + ".Value.Month < " + dt.Month + " AND " + colKey + ".Value.Year == " + dt.Year + ") OR (" +
 									   colKey + ".Value.Day < " + dt.Day + " AND " + colKey + ".Value.Year == " + dt.Year + " AND " +
@@ -389,17 +381,19 @@ namespace IgniteUI.SamplesBrowser.Controllers
 						builder.Append(colKey + ".Value.Year == " + (DateTime.Now.Year + 1));
 						break;
 					default:
+						// An unknown condition matches everything (the MVC 5 code appended nothing, which left a dangling AND/OR).
+						builder.Append("true");
 						break;
 				}
 			}
 			if (builder.Length > 0) {
-				customers = customers.Where(builder.ToString(), new object[0]);
+				customers = customers.Where(builder.ToString());
 			}
-		
+
 			return customers;
 		}
 
-		internal List<FilterExpression> GetFilterExpressions(NameValueCollection queryString)
+		internal List<FilterExpression> GetFilterExpressions(IQueryCollection queryString)
 		{
 			List<FilterExpression> expressions = new List<FilterExpression>();
 			// check the query string for sorting expressions
@@ -411,13 +405,14 @@ namespace IgniteUI.SamplesBrowser.Controllers
                     string columnKey = val.Substring(0, val.IndexOf(":"));
 					string logic = "AND";
 
-					if (queryString["filter"] != null && (queryString["filter"].ToLower() == "and" || queryString["filter"].ToLower() == "or"))
+					string filterLogic = queryString["filter"].ToString();
+					if (!string.IsNullOrEmpty(filterLogic) && (filterLogic.ToLower() == "and" || filterLogic.ToLower() == "or"))
 					{
-						logic = queryString["filter"];
+						logic = filterLogic;
 					}
 
 					Regex filtersRegex = new Regex(@"[a-z]+\(.*?\)", RegexOptions.IgnoreCase);
-					MatchCollection m = filtersRegex.Matches(queryString[key]);
+					MatchCollection m = filtersRegex.Matches(queryString[key].ToString());
 					string[] filters = new string[m.Count];
 					int i = 0;
 					foreach (Match capture in m)
@@ -426,7 +421,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 						i++;
 					}
 
-					// Handle multiple filters for the same column 
+					// Handle multiple filters for the same column
 					for (i = 0; i < filters.Length; i++)
 					{
 						FilterExpression e = new FilterExpression();
@@ -445,7 +440,6 @@ namespace IgniteUI.SamplesBrowser.Controllers
 						}
 						else
 						{
-							string tmp = filters[i].Substring(filters[i].IndexOf("("));
 							e.Expr = filters[i].Substring(filters[i].IndexOf("(")).Replace("(", "").Replace(")", "");
 						}
 						expressions.Add(e);
@@ -456,15 +450,11 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			return expressions;
 		}
 
-
-
-
-		
-
-		public ActionResult OrdersSaveData()
+		public async Task<ActionResult> OrdersSaveData()
 		{
-			GridModel gridModel = new GridModel();
-			List<Transaction<Order>> transactions = gridModel.LoadTransactions<Order>(HttpContext.Request.Form["ig_transactions"]);
+			IFormCollection form = await Request.ReadFormAsync();
+			GridModel gridModel = new GridModel(HttpContext);
+			List<Transaction<Order>> transactions = gridModel.LoadTransactions<Order>(form["ig_transactions"]);
 			var orders = RepositoryFactory.GetOrderRepository();
 			foreach (Transaction<Order> t in transactions)
 			{
@@ -499,59 +489,32 @@ namespace IgniteUI.SamplesBrowser.Controllers
 				}
 			}
 			orders.Save();
-			JsonResult result = new JsonResult();
 			Dictionary<string, bool> response = new Dictionary<string, bool>();
 			response.Add("Success", true);
-			result.Data = response;
-			return result;
+			return Json(response);
 		}
 
 		[GridDataSourceAction]
 		public ActionResult ChainingGetData()
 		{
-			var employees = RepositoryFactory.GetEmployeeRepository().Get();
+			var employees = RepositoryFactory.GetEmployeeRepository().Get().AsQueryable();
 			return View(employees);
 		}
 
-		[GridDataSourceAction]
-		public ActionResult GetTweets()
-		{
-			var auth = new SingleUserAuthorizer
-			{
-				Credentials = new SingleUserInMemoryCredentials
-				{
-					ConsumerKey = ConfigurationManager.AppSettings["consumerKey"],
-					ConsumerSecret = ConfigurationManager.AppSettings["consumerSecret"],
-					TwitterAccessToken = ConfigurationManager.AppSettings["accessToken"],
-					TwitterAccessTokenSecret = ConfigurationManager.AppSettings["accessTokenSecret"]
-				}
-			};
-			var twitterCtx = new TwitterContext(auth);
-
-			var userStatusResponse =
-			   (from tweet in twitterCtx.Status
-				where tweet.Type == StatusType.User &&
-					  tweet.ScreenName == "Infragistics" &&
-					  tweet.Count == 100
-				select tweet);
-
-			var data = userStatusResponse.ToArray();
-
-			return View(data.AsQueryable()); ;
-		}
-
+		// GetTweets (LinqToTwitter, with the Twitter API credentials from Web.config) is gone: the Twitter API it used no
+		// longer exists, and no credentials belong in configuration. No ported sample uses it.
 
 		[GridDataSourceAction]
 		public ActionResult GetEmployees()
 		{
-			var employees = RepositoryFactory.GetEmployeeRepository().Get();
+			var employees = RepositoryFactory.GetEmployeeRepository().Get().AsQueryable();
 			return View(employees);
 		}
 
 		[GridDataSourceAction]
 		public ActionResult GetProducts()
 		{
-			var products = RepositoryFactory.GetProductRepository().Get();
+			var products = RepositoryFactory.GetProductRepository().Get().AsQueryable();
 			return View(products);
 		}
 
@@ -560,7 +523,7 @@ namespace IgniteUI.SamplesBrowser.Controllers
 		[GridDataSourceAction]
 		public ActionResult GetCategories()
 		{
-			var categories = RepositoryFactory.GetCategoryRepository().Get();
+			var categories = RepositoryFactory.GetCategoryRepository().Get().AsQueryable();
 			return View(categories);
 		}
 
@@ -571,18 +534,19 @@ namespace IgniteUI.SamplesBrowser.Controllers
 			return View(orders);
 		}
 
+		// Was SELECT * FROM CUSTOMERS through ADO.NET; now from the in-memory Northwind data, same columns.
 		private DataTable GetCustomerDataTable()
 		{
-			NorthwindContext ctx = new NorthwindContext();
-			SqlConnection conn = (SqlConnection)ctx.Database.Connection;
-			DataTable dt = new DataTable();
-			using (SqlConnection con = conn)
+			DataTable dt = new DataTable("Customers");
+			foreach (string column in new[] { "CustomerID", "CompanyName", "ContactName", "ContactTitle", "Address", "City", "Region", "PostalCode", "Country", "Phone", "Fax" })
 			{
-				using (SqlDataAdapter adapter = new SqlDataAdapter("SELECT * FROM CUSTOMERS", con))
-				{
-					adapter.Fill(dt);
-				}
+				dt.Columns.Add(column, typeof(string));
 			}
+			foreach (CustomerEntity c in new NorthwindContext().Customers)
+			{
+				dt.Rows.Add(c.CustomerID, c.CompanyName, c.ContactName, c.ContactTitle, c.Address, c.City, c.Region, c.PostalCode, c.Country, c.Phone, c.Fax);
+			}
+			dt.PrimaryKey = new[] { dt.Columns["CustomerID"] };
 			return dt;
 		}
 	}

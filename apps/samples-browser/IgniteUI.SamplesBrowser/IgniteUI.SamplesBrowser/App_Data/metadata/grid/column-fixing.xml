@@ -20,7 +20,7 @@
       このサンプルでは、igGrid の列固定機能を紹介します。
     </ShortDescription>
     <Description>
-      この例では、会社名と連絡先列が左側に固定列として構成されます。列は fixingDirection オプションでグリッドの右に固定できます。
+      この例では、会社名と名前列が左側に固定列として構成されます。列は fixingDirection オプションでグリッドの右に固定できます。
     </Description>
     <HelpTopics>
       <HelpTopic Title="列固定の概要 (igGrid)" TopicName="iggrid-columnfixing-overview"/>

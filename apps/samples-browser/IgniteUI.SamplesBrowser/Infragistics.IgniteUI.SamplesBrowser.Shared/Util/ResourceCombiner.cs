@@ -18,9 +18,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         /// <param name="filePaths">File paths to be combined.</param>
         /// <param name="cache">The cache in which the combined result is stored.</param>
         /// <param name="cacheKey">The cache key in which to store the combined result.</param>
-        /// <param name="combinedFilePath">The file path of which to write the combined string. Requires Config.EnableLocalInstallGen to be true.</param>
         /// <returns>The combined string output.</returns>
-        public string GenerateCombinedResource(string[] filePaths, MemoryCache cache, string cacheKey = null, string combinedFilePath = null )
+        public string GenerateCombinedResource(string[] filePaths, MemoryCache cache, string cacheKey = null)
         {
             StringBuilder combinedResource = new StringBuilder();
             string output;
@@ -43,15 +42,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
                 if (cache != null)
                 {
                     cache.Add(cacheKey, output, null);
-                }
-            }
-
-            if(!string.IsNullOrEmpty(combinedFilePath) && this.Config.EnableLocalInstallGen)
-            {
-                using (FileStream fs = File.Create(combinedFilePath))
-                {
-                    byte[] outputBytes = Encoding.UTF8.GetBytes(output);
-                    fs.Write(outputBytes, 0, outputBytes.Length);
                 }
             }
 

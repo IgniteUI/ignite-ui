@@ -1,6 +1,4 @@
-﻿using System.Web.Routing;
-using System.Web;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Infragistics.IgniteUI.SamplesBrowser.Shared.Util;
 using Infragistics.IgniteUI.SamplesBrowser.Shared.Entities;
@@ -56,26 +54,11 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
 
         #endregion //Private Members
 
-        #region Internal Members
-
-
-        private string _mobileTheme;
-
-
-        #endregion //Internal Members
-
         #region Public Members
-        /* This will be used for the zip file localinstall to display a sample is not 
-         fully functioning message. */
-        public string RuntimeEnvLimitationMsg { get; set; }
-        public string RuntimeEnvLimitationWrkUrl { get; set; }
-        public bool ShowMobileSampleUI = true;
         public bool HasApiLinks { get { return this.ApiLinks.Count() > 0; ; } }
         public bool HasHelpTopics { get { return this.HelpTopics.Count() > 0; } }
         public bool HasForumLinks { get { return this.ForumLink != null; } }
         public Sample Sample { get; private set; }
-        public string MobileSampleUrl { get; private set; }
-        public bool IsMobileSampleRunningOnDesktop { get; set; }        
         public IEnumerable<HelpTopic> HelpTopics
         {
             get
@@ -143,7 +126,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
         {
             get
             {
-                return string.Format("mailto:?subject={0}&body={1}", this.PageTitle, this.AbsoluteSampleUrl);
+                return string.Format("mailto:?subject={0}&body={1}", System.Uri.EscapeDataString(this.PageTitle ?? ""), System.Uri.EscapeDataString(this.AbsoluteSampleUrl));
             }
         }
         public string MinSampleSizeCssClass
@@ -171,59 +154,16 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
             }
         }
 
-        /// <summary>
-        /// Get currently selected mobile phone theme.
-        /// </summary>
-        public string MobilePhoneTheme
-        {
-            get
-            {
-                if (this.Sample.Control.IsJQueryMobile)
-                {
-                    if (string.IsNullOrEmpty(_mobileTheme))
-                        _mobileTheme = GetMobileTheme();
-                    // phoneTheme parameter is set by igCombo-theme-selector in _RunningSample.cshtml
-                    //string theme = Url.Config.GetHttpContext().Request.QueryString["phoneTheme"];
-                    //string theme = Url.Config.GetRequestQueryString("phoneTheme");
-                    //return !string.IsNullOrEmpty(theme) ? theme : !string.IsNullOrEmpty(mobileModel) ? mobileModel : "ios";
-                }
-
-                return _mobileTheme;
-            }
-        }
-
-        private string GetMobileTheme()
-        {
-            string mobileDevice = Url.Config.GetMobileDeviceFromRequest();
-            string theme = Url.Config.GetRequestQueryString("phoneTheme");
-            return !string.IsNullOrEmpty(theme) ? theme : !string.IsNullOrEmpty(mobileDevice) ? GetThemeFromDevice(mobileDevice) : "ios";
-        }
-
-        private string GetThemeFromDevice(string mobileDevice)
-        {
-            if (!string.IsNullOrEmpty(mobileDevice))
-            {
-                switch (mobileDevice)
-                {
-                    case "windowsphone": mobileDevice += "/dark"; break;
-                    case "android": mobileDevice += "/holodark"; break;
-                }
-            }
-
-            return mobileDevice;
-        }
-
         public void LoadSample(Sample sample, IConfig config, SourceCodeParsingOptions options = null)
         {
             this.Sample = sample;
             this.Sample.Control.GenerateHelpLinks(this.Resources, config);
             this.Sample.LoadHelpTopics(config);
             this.Sample.LoadApiLinks(config);
-			this.Sample.Description = ((options == null || !options.IsLocalInstall) ? this.Url.ReplaceRelativeUrls(sample.Description) : sample.Description);
-			// TODO
+			this.Sample.Description = this.Url.ReplaceRelativeUrls(sample.Description);
 			if (this.Sample.ShortDescription != null)
 			{
-				this.Sample.ShortDescription = ((options == null || !options.IsLocalInstall) ? this.Url.ReplaceRelativeUrls(sample.ShortDescription) : sample.ShortDescription);
+				this.Sample.ShortDescription = this.Url.ReplaceRelativeUrls(sample.ShortDescription);
 			}
 
             string val = sample.IsOverview ? sample.Control.Description : sample.Description;
@@ -247,44 +187,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
             else
                 this.PageTitle = string.Format(Resources.SampleTitleFormat, Resources.ProductTitle, this.Sample.Title, this.Sample.Control.Name);
 
-            if (sample.IsAspNetMvc)
-            {
-                this.Sample.Code.JsFiddleSettings = new JsFiddleSettings(false);
-            }
-            else
-            {
-                if (Url.Config.DisableJsFiddle)
-                    this.Sample.Code.JsFiddleSettings = new JsFiddleSettings(false);
-                else
-                {
-                    string culture = Resources.Culture;
-                    JsFiddleSettings fiddleSettings = new JsFiddleSettings(true && !sample.IsExcludedFromJsFiddle);
-                    fiddleSettings.JsFiddleGitHubUrl = Url.Config.JsFiddleGitHubUrl;
-                    if (!fiddleSettings.JsFiddleGitHubUrl.EndsWith("/"))
-                        fiddleSettings.JsFiddleGitHubUrl += "/";
-                    fiddleSettings.JsFiddleGitHubUrl = string.Format("{0}jquery/{1}/{2}/{3}/tree/master/{4}/HtmlSamples/{5}/{6}/", fiddleSettings.JsFiddleGitHubUrl,
-                        (sample.Control.IsJQueryMobile ? Url.Config.JQueryForMobileVersion : Url.Config.JQueryVersion),
-                        Url.Config.JsFiddleGitHubUserName,
-                        Url.Config.JsFiddleGitHubRepository,
-                        culture,
-                        (sample.ControlPathResolved == "tree" ? "tree-control" : sample.ControlPathResolved.ToLower()),
-                        sample.SamplePathResolved.ToLower());
-                    this.Sample.Code.JsFiddleSettings = fiddleSettings;
-                }
-            }
-
-            if (sample.Control.IsJQueryMobile)
-            {
-                this.MobileSampleUrl = string.Format("{0}?mobileview=desktop", this.SampleUrl);
-
-                string mobileView = Url.Config.GetRequestQueryString("mobileview");
-                this.IsMobileSampleRunningOnDesktop = (mobileView == "desktop") ? true : false;
-            }
-            else
-            {
-                if (!string.IsNullOrEmpty(this.Sample.Code.ThemeDirectory))
-                    this.ThemeDirectory = this.Sample.Code.ThemeDirectory;
-            }
+            if (!string.IsNullOrEmpty(this.Sample.Code.ThemeDirectory))
+                this.ThemeDirectory = this.Sample.Code.ThemeDirectory;
         }
 
         public SampleViewModel(IAppUrlHelper urlHelper, MasterTableOfContents tableOfContents)

@@ -31,7 +31,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
                 return this.HasHtml || this.HasJavaScript || this.HasCss;
             }
         }
-        public bool HasJsFiddleSettings { get { return this.JsFiddleSettings != null; } }
         public string RunningSampleBody { get; set; }
         public string RunningSampleHead { get; set; }
         public string FullHtml { get; set; }
@@ -68,7 +67,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
         public string AngularCodeID { get { return this.RunningSampleID + "Angular"; } }
         public string AngularModuleCodeID { get { return this.RunningSampleID + "AngularModule"; } }
         public string ReactCodeID { get { return this.RunningSampleID + "React"; } }
-        public JsFiddleSettings JsFiddleSettings;
         public bool IsFile { get; set; }
         public byte[] File { get; set; }
         public NameValueCollection FileResponseHeaders { get; set; }

@@ -70,13 +70,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 
         private ClientRuntime GetClientRuntime()
         {
-            ClientRuntime runtime = ClientRuntime.jQueryUI;
-            string runtimeVal = GetElementValueToUpper(XmlSchema.Elements.ClientRuntime);
-
-            if (runtimeVal == XmlSchema.Values.ClientRuntime.JQueryMobile)
-                runtime = ClientRuntime.jQueryMobile;
-
-            return runtime;
+            // Every control of the catalog is jQuery UI; the jQuery Mobile ones were never released (#88).
+            return ClientRuntime.jQueryUI;
         }
 
         private Control ParseSamplesAndSamplesGroups(Control control)
