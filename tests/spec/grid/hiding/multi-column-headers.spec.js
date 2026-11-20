@@ -9,6 +9,29 @@ await loadIgnite({ modules: ['igGridHiding', 'igGridMultiColumnHeaders'] });
 
 const keysOf = (columns) => columns.map(({ key }) => key);
 
+const ALL_CONTACT_KEYS = ['ID', 'CompanyName', 'ContactName', 'ContactTitle', 'location', 'Address', 'City', 'Country'];
+
+/** Four columns and the multi-column header `location` over Address, City and Country. */
+function contactGrid() {
+    return createGrid({
+        columns: [
+            { headerText: 'ID', key: 'ID', dataType: 'string', width: '100px' },
+            { headerText: 'CompanyName', key: 'CompanyName', dataType: 'string', width: '250px' },
+            { headerText: 'ContactName', key: 'ContactName', dataType: 'string', width: '200px' },
+            { headerText: 'ContactTitle', key: 'ContactTitle', dataType: 'string', width: '200px' },
+            {
+                headerText: 'location', key: 'location', width: '500px', group: [
+                    { headerText: 'Address', key: 'Address', dataType: 'string', width: '200px' },
+                    { headerText: 'City', key: 'City', dataType: 'string', width: '150px' },
+                    { headerText: 'Country', key: 'Country', dataType: 'string', width: '150px' },
+                ],
+            },
+        ],
+        dataSource: [], width: '1000px', height: '400px', primaryKey: 'ID',
+        features: [{ name: 'MultiColumnHeaders' }, { name: 'Hiding' }],
+    });
+}
+
 describe('igGridHiding with multi-column headers', () => {
     it('hides and shows the columns of a multi-column header with hideColumn and showColumn', async () => {
         const [productId, name, productNumber, , , , , standardCost] = productColumns();
@@ -37,25 +60,8 @@ describe('igGridHiding with multi-column headers', () => {
 
     // Bug 264863: hideMultiColumns and showMultiColumns did not take the key of a multi-column header.
     it('hides and shows a column and a multi-column header with hideMultiColumns and showMultiColumns', async () => {
-        const $grid = await createGrid({
-            columns: [
-                { headerText: 'ID', key: 'ID', dataType: 'string', width: '100px' },
-                { headerText: 'CompanyName', key: 'CompanyName', dataType: 'string', width: '250px' },
-                { headerText: 'ContactName', key: 'ContactName', dataType: 'string', width: '200px' },
-                { headerText: 'ContactTitle', key: 'ContactTitle', dataType: 'string', width: '200px' },
-                {
-                    headerText: 'location', key: 'location', width: '500px', group: [
-                        { headerText: 'Address', key: 'Address', dataType: 'string', width: '200px' },
-                        { headerText: 'City', key: 'City', dataType: 'string', width: '150px' },
-                        { headerText: 'Country', key: 'Country', dataType: 'string', width: '150px' },
-                    ],
-                },
-            ],
-            dataSource: [], width: '1000px', height: '400px', primaryKey: 'ID',
-            features: [{ name: 'MultiColumnHeaders' }, { name: 'Hiding' }],
-        });
-        const all = ['ID', 'CompanyName', 'ContactName', 'ContactTitle', 'location', 'Address', 'City', 'Country'];
-        expect(visibleHeaderKeys($grid)).toEqual(all);
+        const $grid = await contactGrid();
+        expect(visibleHeaderKeys($grid)).toEqual(ALL_CONTACT_KEYS);
 
         const hidden = await callHidingMethod($grid, 'igGridHiding', 'hideMultiColumns', ['ContactTitle', 'location']);
 
@@ -67,6 +73,18 @@ describe('igGridHiding with multi-column headers', () => {
 
         expect({ keys: keysOf(shown.columns), isHidden: shown.isHidden })
             .toEqual({ keys: ['ContactTitle', 'Address', 'City', 'Country'], isHidden: false });
-        expect(visibleHeaderKeys($grid)).toEqual(all);
+        expect(visibleHeaderKeys($grid)).toEqual(ALL_CONTACT_KEYS);
+    });
+
+    // Known bug HIDE-MULTI-COLUMNS-INDEX, #127 (Tests/README.md): the keys listed after a multi-column
+    // header are skipped. (With the header later in the list than it has columns, the call loops
+    // forever; that list is not tested, it would hang the run instead of failing.)
+    it('hides the columns listed after a multi-column header with hideMultiColumns', async () => {
+        const $grid = await contactGrid();
+
+        const hidden = await callHidingMethod($grid, 'igGridHiding', 'hideMultiColumns', ['location', 'ContactTitle']);
+
+        expect(keysOf(hidden.columns)).toEqual(['Address', 'City', 'Country', 'ContactTitle']);
+        expect(visibleHeaderKeys($grid)).toEqual(['ID', 'CompanyName', 'ContactName']);
     });
 });
