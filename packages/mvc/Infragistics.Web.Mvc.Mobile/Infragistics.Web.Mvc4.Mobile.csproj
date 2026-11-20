@@ -55,14 +55,10 @@
     <DocumentationFile>bin\Infragistics.Web.Mvc.Mobile.XML</DocumentationFile>
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
-  <PropertyGroup>
+  <!-- Strong naming needs the organization's key, which only release builds have (#162). They pass it with
+       -p:AssemblyOriginatorKeyFile=<path>; local and pull-request builds are not strong-named. -->
+  <PropertyGroup Condition="'$(AssemblyOriginatorKeyFile)' != ''">
     <SignAssembly>true</SignAssembly>
-  </PropertyGroup>
-  <PropertyGroup>
-    <DelaySign>true</DelaySign>
-  </PropertyGroup>
-  <PropertyGroup>
-    <AssemblyOriginatorKeyFile>../../../Utils/IGStrongName.key</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Microsoft.CSharp" />
@@ -420,13 +416,6 @@
       </FlavorProperties>
     </VisualStudio>
   </ProjectExtensions>
-  <PropertyGroup>
-    <PostBuildEvent>if $(ConfigurationName) == Debug (
-C:\Work\NetAdvantage\DEV\jQuery\Utils\InstallIntoGAC4.bat $(TargetName) $(TargetPath)
-) ELSE (
-echo Skipped running PostBuildEvent as it's configured for Debug configuration only!
-)</PostBuildEvent>
-  </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

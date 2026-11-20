@@ -110,6 +110,11 @@ same pull request.
   packaged into the NuGet packages, except the English one of `Infragistics.Web.AspNetCore`: that is the
   compiler's documentation file, so new public members of the ASP.NET Core wrapper need XML comments
   (CS1591 is left on for them).
+- **Strong naming.** The organization's strong-name key (public key token `7dd5c3163f2cd0cb`) is not in the
+  repository. Release builds write it from the organization secret `IG_STRONG_NAME_KEY` to a temporary file
+  and pass `-p:AssemblyOriginatorKeyFile=<path>`; every project in `packages/mvc` then signs fully. Local and
+  pull-request builds are not strong-named. Never commit a `.key` or `.snk` file. `AssemblyVersion.PublicKey`
+  is the public half, used by `InternalsVisibleTo`.
 - **Legacy build files.** `Build/TFSBuild.proj`, `.nuget/` and `.octopack/` folders belong to the old
   build system. Do not extend them; they are scheduled for removal.
 - **Private feed.** `@infragistics` packages come from `packages.infragistics.com`. The committed
