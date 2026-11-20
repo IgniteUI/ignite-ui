@@ -110,10 +110,10 @@ describe('igHierarchicalGrid with continuous virtualization', () => {
         }
     });
 
-    // Known bug HGRID-VIRTUAL-EXPANDED-SCROLL, #134 (Tests/README.md): without expand animations,
-    // the scrollbar grows by the height of a row's child grids without the separator between
-    // them, which is added after it is measured. With enough rows expanded, the scrollbar ends
-    // before the grid needs the records it has not rendered, and they cannot be scrolled to.
+    // #134: without expand animations, the scrollbar grew by the height of a row's child grids
+    // without the separator between them, which was added after the row was measured. With enough
+    // rows expanded, the scrollbar ended before the records the grid had not rendered yet, and they
+    // could not be scrolled to.
     it('scrolls to the last record after every rendered row was expanded without animations', async () => {
         const $grid = await customersWithLayouts({
             expandCollapseAnimations: false,

@@ -58,11 +58,10 @@ key in its name or in a comment directly above it, and the key is listed here wi
 A defect that is not critical gets no issue and no failing test, and no test that locks in the wrong
 behaviour either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-The tests that are red for a known product bug:
+No test is red for a known product bug at the moment. When one is, list it here:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `HGRID-VIRTUAL-EXPANDED-SCROLL` | igHierarchicalGrid with continuous virtualization, no expand animations and several child layouts: the scrollbar grows by less than the expanded rows need, and the records after them cannot be scrolled to | `grid/hierarchical/virtualization.spec.js`: *scrolls to the last record after every rendered row was expanded without animations* | 1.9, 3, 4 | #134 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
