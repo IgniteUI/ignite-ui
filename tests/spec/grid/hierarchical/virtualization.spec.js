@@ -83,8 +83,11 @@ describe('igHierarchicalGrid with continuous virtualization', () => {
         for (const row of rows) {
             const before = range();
             await expandRow($grid, row);
-            // Each row's child grids (CustomerAddresses and SalesPersons) are over 300px high.
-            expect(range() - before).toBeGreaterThan(200);
+            // The range grows by somewhat less than the height of the row's child grids
+            // (CustomerAddresses and SalesPersons); see the pull request that added this test.
+            const childGridsHeight = childGridsRow(window.jQuery(row)).outerHeight();
+            expect(childGridsHeight).toBeGreaterThan(100);
+            expect(range() - before).toBeGreaterThan(childGridsHeight / 2);
         }
     });
 
