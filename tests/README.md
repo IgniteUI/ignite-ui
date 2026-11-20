@@ -64,10 +64,11 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `JSRENDER-SELECTOR-WHITESPACE` | igGridUpdating: with `templatingEngine: "jsRender"`, opening the row edit dialog throws `Syntax error, unrecognized expression` when the template that `editorsTemplateSelector` or `dialogTemplateSelector` points to starts with white space | `grid/templating/jsrender.spec.js` › *igGridUpdating row edit dialog templates with jsRender* › *renders a row from the template editorsTemplateSelector points to for every column, with an editor on its input* | 1.9 | #177 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
