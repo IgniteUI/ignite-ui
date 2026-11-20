@@ -109,4 +109,33 @@ describe('igGridMultiColumnHeaders collapse button', () => {
             .toBe(expanded ? 'ui-iggrid-multiheader-expanded' : 'ui-iggrid-multiheader-collapsed');
         expect(shownColumnKeys($grid)).toEqual(['CompanyName', 'ContactName', 'City']);
     });
+
+    // #133, a jQuery 4 regression: the buttons are found by their
+    // data-expanded-state attribute, which jQuery 4's .attr(name, false) removes, so a collapsed
+    // group's button kept the "Expand" tooltip after it was expanded again.
+    it('says what a click will do in its tooltip, also after the group is collapsed and expanded', async () => {
+        const $grid = await customersGrid();
+        const tooltips = () => ['CompanyInfo', 'LocalAddress'].map((key) => collapseButton($grid, key).parent('a').attr('title'));
+        expect(tooltips()).toEqual(['Collapse', 'Expand']);
+
+        await toggleWithButton($grid, 'CompanyInfo');
+        await toggleWithButton($grid, 'LocalAddress');
+        expect(tooltips()).toEqual(['Expand', 'Collapse']);
+
+        await toggleWithButton($grid, 'CompanyInfo');
+        await toggleWithButton($grid, 'LocalAddress');
+        expect(tooltips()).toEqual(['Collapse', 'Expand']);
+    });
+
+    // #133: changeLocale finds the buttons the same way, so on jQuery 4 it skipped
+    // the button of a collapsed group.
+    it('takes new tooltips from changeLocale, also on the button of a collapsed group', async () => {
+        const $grid = await customersGrid();
+
+        $grid.igGridMultiColumnHeaders('option', 'locale', { collapsedColumnIconTooltip: 'Open', expandedColumnIconTooltip: 'Close' });
+        $grid.igGridMultiColumnHeaders('changeLocale');
+
+        expect(['CompanyInfo', 'LocalAddress'].map((key) => collapseButton($grid, key).parent('a').attr('title')))
+            .toEqual(['Close', 'Open']);
+    });
 });
