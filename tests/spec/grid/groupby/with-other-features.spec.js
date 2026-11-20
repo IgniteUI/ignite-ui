@@ -5,7 +5,7 @@ import { clickExactly, hover, loadIgnite, mount } from '#harness';
 import { partsGrid, peopleGrid, stockColumns, stockGrid } from './data.js';
 import { clickLabel, groupByArea, header } from './group-by-area.js';
 import {
-    bodyRows, cellOf, expansionState, groupRowById, groupRows, groupRowTexts, recordRows, toggleGroupRow,
+    bodyRows, cellOf, expansionState, groupRowById, groupRows, groupRowTexts, misaligned, recordRows, toggleGroupRow,
 } from './group-rows.js';
 import { toggleHierarchicalRow } from './hierarchical-rows.js';
 
@@ -21,15 +21,6 @@ function hiddenIdColumns(width = '20%') {
     return stockColumns()
         .filter(({ key }) => key !== 'InStock')
         .map((column) => (column.key === 'ProductID' ? { ...column, hidden: true } : { ...column, width }));
-}
-
-/** Whether every cell of `$cells` starts and ends within a pixel of the cell of `$others` at its index. */
-function misaligned($cells, $others) {
-    return $cells.get().map((cell, i) => {
-        const a = cell.getBoundingClientRect();
-        const b = $others[i].getBoundingClientRect();
-        return Math.abs(a.left - b.left) < 1 && Math.abs(a.right - b.right) < 1 ? null : `${i}: ${a.left}-${a.right} / ${b.left}-${b.right}`;
-    }).filter(Boolean);
 }
 
 describe('igGridGroupBy with other features', () => {

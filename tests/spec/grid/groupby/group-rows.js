@@ -92,3 +92,16 @@ export function summaryTexts(row, key) {
 export function summaryIconCell(row) {
     return window.jQuery(row).children('td.ui-iggrid-summaryiconcolumn');
 }
+
+/**
+ * The cells of `$cells` that do not start and end within a pixel of the cell of `$others` at their
+ * index, described as `index: left-right / left-right`; empty when the two rows line up. Compare the
+ * cells of a row with the header cells, for example.
+ */
+export function misaligned($cells, $others) {
+    return $cells.get().map((cell, i) => {
+        const a = cell.getBoundingClientRect();
+        const b = $others[i].getBoundingClientRect();
+        return Math.abs(a.left - b.left) < 1 && Math.abs(a.right - b.right) < 1 ? null : `${i}: ${a.left}-${a.right} / ${b.left}-${b.right}`;
+    }).filter(Boolean);
+}
