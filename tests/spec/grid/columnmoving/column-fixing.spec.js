@@ -124,8 +124,6 @@ describe('igGridColumnMoving with igGridColumnFixing', () => {
 
     // Bug 244574: after a group with a hidden column was moved into the fixed area, the hidden-column
     // indicator was in the wrong place and the group header had its indicator container twice.
-    // Known bug JQ4-PUSH-HIDING, #97 (Tests/README.md): on jQuery 4 igGridHiding throws
-    // "fHCells.push is not a function" when the group is moved into the fixed area.
     it('keeps the indicators of a group with a hidden column that is moved into the fixed area', async () => {
         const $grid = await createGrid({
             dataSource: products(),
