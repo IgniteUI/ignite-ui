@@ -63,6 +63,13 @@ adds an entry under "Unreleased" in the same pull request.
   list contains the key of a multi-column header followed by other keys. The keys after the header were
   ignored, and when the header came later in the list than it has columns, the call never returned and
   the page stopped responding. (#127)
+- igGridGroupBy: with local grouping, `dataBind` on a grid grouped by an unbound column ungroups it as
+  before and now shows the column's values; every cell of the column was empty until the next
+  `dataBind`. With several unbound columns grouped, all of them are ungrouped. (#149)
+- igGridGroupBy: a grid set to group an unbound column from the start (`columnSettings` with
+  `isGroupBy: true`) is created instead of throwing `Cannot read properties of undefined (reading
+  'show')`. With local grouping it starts ungrouped, as `dataBind` leaves such a grid, because the
+  values of unbound columns are computed after the data is grouped. (#145)
 - igGridCellMerging: no longer throws `elements.splice is not a function` with jQuery 4, which removed
   the array methods of jQuery objects. On jQuery 4 a grid grouped with igGridGroupBy did not initialize
   with cell merging, and expanding a row of an igHierarchicalGrid with a merged column threw. (#90)
