@@ -36,7 +36,7 @@ namespace Infragistics.Web.Mvc
         #region Setters (for Chaining)
 
         /// <summary>
-        /// Adds a field to the <see cref="TreeSchemaFields.Fields"/>.
+        /// Adds a field to the <see cref="TreeSchema.Fields"/>.
         /// </summary>
         /// <param name="builderAction">The builder action.</param>
         /// <returns>self</returns>

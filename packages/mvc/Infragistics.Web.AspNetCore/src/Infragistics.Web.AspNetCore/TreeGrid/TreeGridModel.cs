@@ -98,6 +98,16 @@ namespace Infragistics.Web.Mvc
             this.MatadataInformation = new Dictionary<object, Dictionary<string, object>>();
             this.ListExpansionStatesKey = TreeGridModel.LIST_EXPANSION_STATES_KEY;
         }
+        /// <summary>
+        /// Initializes a new instance of the igTreeGrid Model class for a request: the model applies the request's
+        /// paging, sorting and filtering parameters when it answers with data.
+        /// </summary>
+        /// <param name="context">The request.</param>
+        public TreeGridModel(HttpContext context) : base(context)
+        {
+            this.MatadataInformation = new Dictionary<object, Dictionary<string, object>>();
+            this.ListExpansionStatesKey = TreeGridModel.LIST_EXPANSION_STATES_KEY;
+        }
         #endregion
 
         #region Public properties
@@ -141,7 +151,7 @@ namespace Infragistics.Web.Mvc
 		/// <summary>
 		/// Defines locale specific options of igTreeGrid
 		/// </summary>
-		public Infragistics.Web.Mvc.TreeGrid.TreeGridLocale Locale
+		public new Infragistics.Web.Mvc.TreeGrid.TreeGridLocale Locale
 		{
 			get { return GetValue<Infragistics.Web.Mvc.TreeGrid.TreeGridLocale>("locale"); }
 			set { SetValue<Infragistics.Web.Mvc.TreeGrid.TreeGridLocale>("locale", value); }
@@ -374,6 +384,7 @@ namespace Infragistics.Web.Mvc
             // We set up properties EnableRemoteLoadOnDemand to true and LoadOnDemandPath to be equal to path(before this we cached their original values in case of GetData() is used after that).
             // These 2 properties are used as flags - it is taken only those part of the DataSource specified by LoadOnDemandPath in method "ProcessDataToJsonResult"
             // NOTE: Before getting the data specified by path - the whole data source must be processed(DataBind should be performed - including transformations made by features)
+            this.EnsureRequestForRemoteFeatures();
             bool? remoteLoD = this.EnableRemoteLoadOnDemand;
             string pathLoD = this.LoadOnDemandPath;
 

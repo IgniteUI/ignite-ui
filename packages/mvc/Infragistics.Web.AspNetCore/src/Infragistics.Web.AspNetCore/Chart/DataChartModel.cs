@@ -285,7 +285,7 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// Gets or sets the channel name to use to sync this chart with other charts
         /// </summary>
-        public string SyncChannel
+        public new string SyncChannel
         {
             get { return GetString("syncChannel"); }
             set { SetString("syncChannel", value); }

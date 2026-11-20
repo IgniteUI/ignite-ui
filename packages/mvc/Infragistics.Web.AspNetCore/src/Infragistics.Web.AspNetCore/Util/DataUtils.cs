@@ -218,9 +218,16 @@ namespace Infragistics.Web.Mvc
             if (context != null && context.Request.Method == "POST")
             {
                 var request = context.Request;
-                var body = request.Body;
-
-                string bodyAsText = await new StreamReader(request.Body).ReadToEndAsync();
+                // Buffered and read from its start, then rewound, so that every reader gets the parameters:
+                // GridDataSourceActionAttribute reads them before the model does.
+                request.EnableBuffering();
+                request.Body.Position = 0;
+                string bodyAsText;
+                using (StreamReader reader = new StreamReader(request.Body, System.Text.Encoding.UTF8, true, 1024, true))
+                {
+                    bodyAsText = await reader.ReadToEndAsync();
+                }
+                request.Body.Position = 0;
 
                 if ((bodyAsText.StartsWith("{") && bodyAsText.EndsWith("}")) ||
                     (bodyAsText.StartsWith("[") && bodyAsText.EndsWith("]")))
@@ -228,13 +235,17 @@ namespace Infragistics.Web.Mvc
                     var dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(bodyAsText);
                     if (dict != null)
                     {
-                        var dictStringVals = new Dictionary<string, StringValues>(dict.Count + queryString.Count);
+                        // The URL's parameters and the body's; the body's win. (Concat(...) as IQueryCollection was null,
+                        // so every POST with parameters failed with an ArgumentNullException.)
+                        var mergedParameters = new Dictionary<string, StringValues>(dict.Count + queryString.Count, StringComparer.OrdinalIgnoreCase);
+                        foreach (var k in queryString)
+                        {
+                            mergedParameters[k.Key] = k.Value;
+                        }
                         foreach (var k in dict)
                         {
-                            dictStringVals.Add(k.Key, (StringValues)k.Value);
+                            mergedParameters[k.Key] = (StringValues)k.Value;
                         }
-                        queryString = queryString.Concat(dictStringVals) as IQueryCollection;
-                        var mergedParameters = queryString.Concat(dictStringVals).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
                         queryString = new QueryCollection(mergedParameters);
                     }
                 }

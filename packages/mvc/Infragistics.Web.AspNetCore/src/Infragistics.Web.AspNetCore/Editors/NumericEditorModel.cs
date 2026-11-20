@@ -36,7 +36,7 @@ namespace Infragistics.Web.Mvc
         /// Sets gets custom regional settings for editor.
         /// Note: If it is string, then $.ig.regional[stringValue] is assumed and should be availble on the client.
         /// </summary>
-        public object Regional
+        public new object Regional
         {
             get { return this.GetValue<object>("regional"); }
             set { this.SetValue<object>("regional", value); }

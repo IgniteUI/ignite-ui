@@ -100,11 +100,16 @@ same pull request.
   `config/<control>/*.json` files are Grunt leftovers. CI measures coverage of `Source/ClientUI` on the
   jQuery 3 line and posts it on every pull request; it is reported, not enforced, until all suites are
   migrated. Do not add coverage thresholds.
-  `packages/mvc` has no tests yet.
+  In `packages/mvc`, the ASP.NET Core wrapper has xUnit tests (#18):
+  `dotnet test packages/mvc/Infragistics.Web.AspNetCore/test/Infragistics.Web.AspNetCore.Tests` (net10.0, no
+  private feed needed). They cover the defects fixed so far, not the whole wrapper, and no workflow runs them
+  yet. The samples browser's tests check some of the same behaviour end to end. The MVC 5 wrapper has no tests.
 - **MVC layout.** `packages/mvc/ignite-ui-mvc-dv`, `ignite-ui-mvc-lob` and `ignite-ui-api` used to be
   submodules; the project files include their sources by relative path, so do not move them without
   updating every project that references them. `ignite-ui-api/MVC` holds the IntelliSense XML that is
-  packaged into the NuGet packages.
+  packaged into the NuGet packages, except the English one of `Infragistics.Web.AspNetCore`: that is the
+  compiler's documentation file, so new public members of the ASP.NET Core wrapper need XML comments
+  (CS1591 is left on for them).
 - **Legacy build files.** `Build/TFSBuild.proj`, `.nuget/` and `.octopack/` folders belong to the old
   build system. Do not extend them; they are scheduled for removal.
 - **Private feed.** `@infragistics` packages come from `packages.infragistics.com`. The committed

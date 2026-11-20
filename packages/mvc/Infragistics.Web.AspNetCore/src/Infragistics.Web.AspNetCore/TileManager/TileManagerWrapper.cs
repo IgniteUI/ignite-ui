@@ -289,6 +289,26 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
+        /// <see cref="TileManagerModel.SplitterOptions"/>
+        /// </summary>
+        /// <param name="wrapperAction"></param>
+        /// <returns>self</returns>
+        public TileManagerWrapper SplitterOptions(Action<TileManagerSplitterOptionsWrapper> wrapperAction)
+        {
+            if (wrapperAction == null)
+            {
+                this.Model.SplitterOptions = null;
+            }
+            else
+            {
+                TileManagerSplitterOptionsWrapper wrapper = new TileManagerSplitterOptionsWrapper(this.Model.SplitterOptions);
+                wrapperAction(wrapper);
+            }
+
+            return this;
+        }
+
+        /// <summary>
         /// Sets the <see cref="Infragistics.Web.Mvc.TileManagerModel.ShowSplitter"/>.
         /// </summary>
         /// <param name="showSplitter">The option specifying whether the splitter should be shown.</param>

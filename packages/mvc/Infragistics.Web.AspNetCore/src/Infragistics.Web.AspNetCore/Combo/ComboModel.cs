@@ -389,7 +389,7 @@ namespace Infragistics.Web.Mvc
         /// Sets strings used for combo button titles and placeholders.
         /// Note: Locale properties take priority over those defined in $.ig.Combo.locale in localization script files.
         /// </summary>
-        public ComboLocaleOptions Locale
+        public new ComboLocaleOptions Locale
         {
             get { return GetModel<ComboLocaleOptions>("locale"); }
             set { SetModel("locale", value); }
@@ -546,7 +546,7 @@ namespace Infragistics.Web.Mvc
 
         /// <summary>
         /// Sets enabled state of control.
-        /// </summary
+        /// </summary>
         public bool? Disabled
         {
             get { return GetBool("disabled"); }

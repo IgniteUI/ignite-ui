@@ -47,7 +47,7 @@ namespace Infragistics.Web.Mvc
 		/// <summary>
 		/// a list of configurable and localized options. 
 		/// </summary>
-		public Infragistics.Web.Mvc.Grid.ColumnMoving.ColumnMovingLocale Locale
+		public new Infragistics.Web.Mvc.Grid.ColumnMoving.ColumnMovingLocale Locale
 		{
 			get { return GetValue<Infragistics.Web.Mvc.Grid.ColumnMoving.ColumnMovingLocale>("locale"); }
 			set { SetValue<Infragistics.Web.Mvc.Grid.ColumnMoving.ColumnMovingLocale>("locale", value); }

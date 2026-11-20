@@ -88,7 +88,6 @@ namespace Infragistics.Web.Mvc
             hiddenInputTB.MergeAttribute("type", "hidden");
             hiddenInputTB.MergeAttribute("name", this._model.InputName);
             StringBuilder builder = new StringBuilder();
-            builder.Append(visibleInputTB.ToString());
             StringWriter writer = new StringWriter();
             visibleInputTB.WriteTo(writer, System.Text.Encodings.Web.HtmlEncoder.Default);
             builder.Append(writer);

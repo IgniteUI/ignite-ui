@@ -71,9 +71,8 @@ namespace Infragistics.Web.Mvc
 
 
         /// <summary>
-        /// Analyze and get folder path from the configuration
-        /// First check if the folder exists and if not then set it as Server.MapPath
-        /// Add at the of the path \
+        /// The upload folder from the configuration (<see cref="UploadSettings.GetUploadFolder"/>), ending with a
+        /// directory separator.
         /// </summary>
         internal string DirectoryPath
         {
@@ -81,21 +80,9 @@ namespace Infragistics.Web.Mvc
             {
                 if (string.IsNullOrEmpty(this._directoryPath))
                 {
-                    string path = UploadSettings.GetUploadPath;//System.Web.Configuration.WebConfigurationManager.AppSettings["UploadPath"];
                     string pathSeparator = Path.DirectorySeparatorChar.ToString();
-                    if (Directory.Exists(path))
-                    {
-                        this._directoryPath = path;
-                    }
-                    else {
-                      
-                        if (path.Contains("~/"))
-                        {
-                            path= path.Replace("~/", "//");
-                        }
-                        this._directoryPath = Directory.GetCurrentDirectory() + path;
-                    }
-                    if (!string.IsNullOrEmpty(this._directoryPath) && !this._directoryPath.EndsWith(pathSeparator.ToString()))
+                    this._directoryPath = UploadSettings.GetUploadFolder();
+                    if (!string.IsNullOrEmpty(this._directoryPath) && !this._directoryPath.EndsWith(pathSeparator))
                     {
                         this._directoryPath = String.Format("{0}{1}", _directoryPath,pathSeparator);
                     }
@@ -142,6 +129,7 @@ namespace Infragistics.Web.Mvc
             {
                 if (this._fileTypeSaveStream == FileSaveType.FileStream) 
                 {
+                    Directory.CreateDirectory(this.DirectoryPath);
                     this._stream = new FileStream(this._fullTemporaryFileName, FileMode.Create);
                 }
                 else if (this._fileTypeSaveStream == FileSaveType.MemoryStream) 

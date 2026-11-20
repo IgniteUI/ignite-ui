@@ -35,7 +35,7 @@ namespace Infragistics.Web.Mvc
         /// override set response Types and the instantiation of the JavaScriptSerializer
         /// </summary>
         /// <param name="context"></param>
-        public override Task ExecuteResultAsync(ActionContext context)
+        public override async Task ExecuteResultAsync(ActionContext context)
         {
             if (context == null)
                 throw new System.ArgumentNullException("context");
@@ -59,10 +59,9 @@ namespace Infragistics.Web.Mvc
                         str = str.Substring(0, len - 1) + ",{\":totals:\":\"" + totalCount + ":" + this._combo.totalCountAll + "\"}]";
                 }
                 var bytes = System.Text.Encoding.UTF8.GetBytes(str);
-                response.Body.WriteAsync(bytes, 0, bytes.Length);
+                await response.Body.WriteAsync(bytes, 0, bytes.Length);
 
             }
-            return Task.FromResult(true);
 
         }
     }
