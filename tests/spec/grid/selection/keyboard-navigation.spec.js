@@ -5,11 +5,10 @@
 // Cancelled activation and selection events keep the active cell where it is (bug 253050).
 import { describe, expect, it } from 'vitest';
 import { createGrid, loadIgnite, press } from '#harness';
-import { productColumns, products } from '../rowselectors/data.js';
 import { errorsDuring, productGrid } from './grids.js';
 import { cellOf, clickCell, reportedActive, reportedSelection, rowParts, shownActive, shownSelection } from './selection.js';
 
-const $ = await loadIgnite({ modules: ['igGridSelection'] });
+await loadIgnite({ modules: ['igGridSelection'] });
 
 function multipleGrid(mode, options = {}) {
     return productGrid({ selection: { mode, multipleSelection: true, persist: false }, ...options });
@@ -131,7 +130,7 @@ describe('igGridSelection keyboard navigation', () => {
             expect(scrollPosition($grid)).toEqual({ top: 0, left: 0 });
         });
 
-        // Known bug SELECTION-WRAP-NO-HISTORY, #<issue> (Tests/README.md): the first Left or Right that
+        // Known bug SELECTION-WRAP-NO-HISTORY, #180 (Tests/README.md): the first Left or Right that
         // wraps around after a cell was selected through the API, without a click, throws.
         it('goes from a first cell selected with selectCell to the last cell of the last row with Left', async () => {
             const $grid = await smallGrid();

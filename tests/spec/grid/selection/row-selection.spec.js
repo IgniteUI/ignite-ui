@@ -6,7 +6,7 @@ import { createGrid, loadIgnite } from '#harness';
 import { productGrid } from './grids.js';
 import { cellOf, clickCell, reportedActive, reportedSelection, rowParts, shownActive, shownSelection } from './selection.js';
 
-const $ = await loadIgnite({ modules: ['igGridSelection'] });
+await loadIgnite({ modules: ['igGridSelection'] });
 
 function rowGrid() {
     return productGrid({ selection: { mode: 'row', multipleSelection: true, persist: false } });
