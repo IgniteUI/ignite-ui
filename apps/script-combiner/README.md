@@ -1,37 +1,181 @@
-# You've added your first ReadMe file!
-A README.md file is intended to quickly orient readers to what your project can do.  New to Markdown? [Learn more](https://go.microsoft.com/fwlink/p/?LinkId=524306&clcid=0x409)
+# Script combiner
 
-## Edit this ReadMe and commit your change to a topic branch
-In Git, branches are cheap.  You should use them whenever you're making changes to your repository.  Edit this file by clicking on the edit icon.
+The "download a custom build" page of igniteui.com (`/download`). Customers pick controls, a locale, a theme and a
+version, and get a zip with:
 
-Then make some changes to this ReadMe file.
+- one combined `infragistics.js`;
+- the combined structure CSS, with its images and fonts;
+- the theme.
 
-> Make some **edits** to _this_ blockquote
+It runs on ASP.NET Core on .NET 10, in English and Japanese. It was ported from the ASP.NET MVC 5 app in #191.
 
-When you are done, click the dropdown arrow next to the save button - that will allow you to commit your changes to a new branch.
+```
+apps/script-combiner/
+  Infragistics.ScriptCombiner.slnx
+  ScriptCombiner/                     the app
+    Program.cs                        settings, sign-in, the pipeline
+    Application/Packages/             the product versions: feeds, the package store, the background refresh
+    Application/Combining/            the loader's catalog, the selection, the combined download
+    Application/Accounts/             who gets the licensed builds (the account API)
+    Controllers/                      the page, its download post and api/filelist
+    Views/, Content/Strings*.resx     the page, in English and Japanese
+    wwwroot/                          the page's script and styles
+    descriptions.xml                  group names and widget descriptions (en, ja)
+  ScriptCombiner.Tests/               unit tests and in-memory app tests
+```
 
-## Create a pull request to contribute your changes back into master
-Pull requests are the way to move changes from a topic branch back into the master branch.
+The page's other parts come from elsewhere:
 
-Click on the **Pull Requests** page in the **CODE** hub, then click "New Pull Request" to create a new pull request from your topic branch to the master branch.
+- **Header and footer:** the Infragistics header and footer come from the ig-chrome snapshot in `apps/shared`,
+  through the shared `Infragistics.IgniteUI.IgChrome` library (see `apps/shared/README.md`).
+- **Scripts and styles:** jQuery, jQuery UI, prettify and the site's styles come from the samples browser of the
+  same language (`/js/all.js`, `/css/all.css`), as they did for the MVC 5 app.
 
-When you are done adding details, click "Create Pull request". Once a pull request is sent, reviewers can see your changes, recommend modifications, or even push follow-up commits.
+## How it works
 
-First time creating a pull request?  [Learn more](https://go.microsoft.com/fwlink/?LinkId=533211&clcid=0x409)
+- **Product versions are fetched, not committed.** The dropdown lists the latest patch of every volume since 18.1
+  (`Packages:OldestVolume`), from the feeds' own version lists. Pre-releases are not listed.
+  - **Licensed builds:** `@infragistics/ignite-ui-full` from the licensed npm feed
+    (`packages.infragistics.com/npm/js-licensed/`). Each tarball is checked against the feed's SHA-512 integrity.
+  - **Trial builds:** the `IgniteUI` (English) and `IgniteUI.JP` (Japanese) NuGet packages on nuget.org. They hold
+    the trial files, with the licensing module and the watermark.
+  - **Extraction:** only the deployment's language is extracted, into
+    `{CachePath}/packages/{licensed|trial}/{language}/{version}/`. It goes through a temporary folder, so a
+    half-written version is never used.
+- **No customer waits for a fetch.**
+  - At startup, the instance fetches the newest volume of each flavor before `/healthz` reports healthy
+    (`Packages:VolumesBeforeReady`). Then it fetches the older volumes, newest first.
+  - Every `Packages:RefreshInterval` (15 minutes), it asks the feeds again. A new patch is listed only once it is
+    fetched.
+  - Versions already in the cache folder are offered at startup, and while a feed is down.
+- **Licensed or trial is decided on the server.** The page needs an Infragistics sign-in (OpenID Connect).
+  - A user gets the licensed versions when their account lists a product with the role `User` and a number that
+    starts with 40, B1, B2 or B3 (`AccountApi:EligibleProductPrefixes`).
+  - Everyone else gets the trial versions.
+  - What the page posts does not change that (#190).
+- **Requests never become paths.** A version is used only if it is one of those offered to the user. Every file
+  path comes from that version's own loader, and is checked to stay inside the version's folder (#81).
+- **Downloads are cached** under `{CachePath}/downloads` for an hour (`ScriptCombiner:DownloadCacheExpiration`).
+  They are keyed by flavor, language, version, theme, locale and widgets, and identical requests build the zip once.
 
-### Congratulations! You've completed the grand tour of the CODE hub!
+## Running it
 
-# Next steps
+```sh
+cd apps/script-combiner/ScriptCombiner
+dotnet run                            # http://localhost:5090/download, English
+dotnet run --launch-profile http-ja   # http://localhost:5091/download, Japanese
+```
 
-If you haven't already done so, [install Git](https://git-scm.com/downloads) (as well as [Git Credential Manager](https://java.visualstudio.com/Downloads/gitcredentialmanager/Index) for Linux or Mac OS)
+- `http://ja.localhost:5090/download` also shows the Japanese site (Development only, `Localization:Hosts`).
+- The first start fetches the newest trial versions from nuget.org, about 10 seconds each. The page lists them as
+  they arrive.
+- The cache is a folder in the temporary directory, unless `ScriptCombiner:CachePath` says otherwise.
 
-Choose and install one of these supported IDEs:
-* [Visual Studio](https://go.microsoft.com/fwlink/?LinkId=309297&clcid=0x409&slcid=0x409)
-* [Android Studio](https://developer.android.com/studio) (with [Team Services Plugin](https://java.visualstudio.com/Downloads/intellijplugin/Index))
-* [Eclipse](https://www.eclipse.org/downloads) (with [Team Explorer Everywhere](https://java.visualstudio.com/Downloads/eclipseplugin/Index))
-* [IntelliJ IDEA](https://www.jetbrains.com/idea/download) (with [Team Services Plugin](https://java.visualstudio.com/Downloads/intellijplugin/Index))
-* [Visual Studio Code](https://code.visualstudio.com/Download) (with [Team Services Extension](https://java.visualstudio.com/Downloads/visualstudiocode/Index))
+`appsettings.Development.json` points the sign-in and the account API at the staging identity server. The secrets
+are not in any committed file. Set the ones you have with `dotnet user-secrets`, which keeps them in your user
+profile:
 
-Then clone this repo to your local machine to get started with your own project.
+```sh
+dotnet user-secrets set "Authentication:ClientSecret" "<staging client secret>"
+dotnet user-secrets set "Authentication:Cultures:ja:ClientSecret" "<staging Japanese client secret>"
+dotnet user-secrets set "AccountApi:ClientSecret" "<staging account API client secret>"
+dotnet user-secrets set "Packages:Licensed:BasicAuth" "<base64 of feed-user:password>"
+```
 
-Happy coding!
+- **Without `Packages:Licensed:BasicAuth`,** no licensed version is offered: everyone gets the trial versions.
+- **Without `AccountApi:ClientSecret`,** nobody is eligible.
+- **To run without the sign-in,** clear the authority: `dotnet user-secrets set "Authentication:Authority" ""`.
+  The page is then open, and everyone gets the trial versions. The app refuses to start like this in Production.
+- **Sign-in needs HTTPS.** The sign-in sends the browser back to `<site>/download/signin-oidc` with a cross-site
+  form post, and browsers keep the sign-in cookies for that only over HTTPS. Use the `https` launch profile
+  (`https://localhost:5453/download`). The identity server's client must list that redirect URI.
+
+## Settings
+
+All settings are in `appsettings.json`, with comments. Secrets are left empty there:
+
+- per machine, set them with `dotnet user-secrets`;
+- per deployment, set them with environment variables, where `:` becomes `__` (for example
+  `Authentication__ClientSecret`).
+
+| Section | What it holds |
+|---|---|
+| `Localization` | `Culture`: `en` or `ja`, one deployment per language. `Hosts` (Development): host names that show the other language. |
+| `ScriptCombiner` | `PathBase` (`/download`), `CachePath`, `DataProtectionKeysPath`, `DownloadCacheExpiration`, the links in the page (`SamplesBrowserRoot`, `NavigationAssetsPath`, `SamplesUrl`, `ThemeGeneratorUrl`, `HelpDocUrl`, `MainApiUrl`, `CanonicalUrl`), and `GADomain` (empty: no analytics). Values for Japanese go under `Cultures:ja`. |
+| `Packages` | `OldestVolume`, `RefreshInterval`, `VolumesBeforeReady`. `Licensed`: `Registry`, `Package`, **`BasicAuth`** (secret). `Trial`: `FlatContainer`, `PackageIds`. |
+| `Authentication` | The sign-in: `Authority`, `ClientId`, **`ClientSecret`** (secret), `ResponseType`, `Scopes`. The Japanese client goes under `Cultures:ja` (`ClientId`, **`ClientSecret`**) and is used when `Localization:Culture` is `ja`. |
+| `AccountApi` | `BaseAddress`, `TokenEndpoint`, `ClientId`, **`ClientSecret`** (secret), `Scope`, `EligibleProductPrefixes`, `EligibilityCacheDuration`. |
+| `IgChrome` | `Snapshot` (`production` in Production, `staging` otherwise), `Root`, `JapaneseFallbackToEnglish`. |
+
+The secrets, and where their values are kept for a deploy job:
+
+| Setting | What it is | Repository secret |
+|---|---|---|
+| `Authentication:ClientSecret` | The OpenID Connect client secret of the English site | `SCRIPT_COMBINER_STAGING_OIDC_CLIENT_SECRET` (staging) |
+| `Authentication:Cultures:ja:ClientSecret` | The same, for the Japanese client | `SCRIPT_COMBINER_STAGING_OIDC_CLIENT_SECRET_JA` (staging) |
+| `AccountApi:ClientSecret` | The account API's client-credentials secret | `SCRIPT_COMBINER_STAGING_ACCOUNT_API_CLIENT_SECRET` (staging) |
+| `Packages:Licensed:BasicAuth` | Read access to the licensed npm feed: npm's `_auth` value, the base64 of `user:password` | None yet: a read-only feed account for the server is still to be created. `PACKAGES_INFRAGISTICS_COM_NPM_TOKEN` has the same format. |
+
+The staging secrets are the ones the MVC 5 app had in `Web.config`; they are to be rotated (#2). The production
+identity server, account API and client ids are not in this repository. A deployment sets them, along with the
+secrets.
+
+## Hosting
+
+The app runs on Linux, like the samples browser on AWS. The deploy job is not part of this repository yet (#33).
+
+```sh
+cd apps/script-combiner/ScriptCombiner
+dotnet publish -c Release -o <folder>
+cd <folder>
+ASPNETCORE_ENVIRONMENT=Production Localization__Culture=en ASPNETCORE_URLS=http://+:5000 ./Infragistics.ScriptCombiner
+ASPNETCORE_ENVIRONMENT=Production Localization__Culture=ja ASPNETCORE_URLS=http://+:5001 ./Infragistics.ScriptCombiner
+```
+
+The published folder holds the app, `descriptions.xml` and the ig-chrome snapshot. It needs the ASP.NET Core 10
+runtime and nothing else. For the server:
+
+- **One deployment per language,** each with its own settings: `Localization__Culture`, the client ids and secrets,
+  the account API and the feed credential.
+- **Health check:** `/healthz` (also `/download/healthz`) answers 503 until the newest volume of each flavor is
+  fetched, then 200. Route traffic to an instance only when it is healthy. The first start of an instance with an
+  empty cache takes about half a minute.
+- **Cache volume:** put `ScriptCombiner__CachePath` on a volume that outlives the instance (for example EFS), so a
+  restart or a new instance needs no fetch. Instances can share it. Without one, the cache is in the temporary
+  directory and is fetched again after a restart. All the versions of one flavor and language take about 1 GB.
+- **Several instances behind one load balancer** must share their data protection keys, which protect the sign-in
+  cookie and the antiforgery tokens. Set `ScriptCombiner__DataProtectionKeysPath` to a folder on a shared volume.
+  Otherwise, use sticky sessions.
+- **Outbound access:** `packages.infragistics.com` (licensed builds), `api.nuget.org` (trial builds), the identity
+  server and the account API.
+- **Behind a reverse proxy or load balancer that ends TLS,** set `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`, as long
+  as the app can only be reached through it. The sign-in then builds `https://` redirect URIs and secure cookies.
+- **Identity server:** each client must list `<site>/download/signin-oidc` as a redirect URI and
+  `<site>/download/signout-oidc` as its front-channel logout URI, for example
+  `https://www.igniteui.com/download/signin-oidc`.
+
+## Tests
+
+```sh
+cd apps/script-combiner
+dotnet test Infragistics.ScriptCombiner.slnx
+```
+
+The tests use a small synthetic product (`ScriptCombiner.Tests/Fixtures/ProductFixture.cs`) on fake feeds, with no
+network and no credentials.
+
+- **Unit tests** cover:
+  - the versions, the page's `UserValue` and the path checks;
+  - both feeds: the integrity check, the credential going only to the feed's host, and archive entries that try to
+    leave the folder;
+  - the package store: what is offered, readiness, refresh, retired patches, a feed outage;
+  - the loader's catalog, the dependency order and the combined download;
+  - eligibility.
+- **App tests** (`WebApplicationFactory`, both languages) cover:
+  - the page for each flavor, and the download;
+  - #190 and crafted versions;
+  - `api/filelist` and the version change;
+  - the sign-in, antiforgery and the security headers.
+
+`script-combiner-ci.yml` runs them on pull requests that change the app or `apps/shared`, and checks that the app
+publishes.

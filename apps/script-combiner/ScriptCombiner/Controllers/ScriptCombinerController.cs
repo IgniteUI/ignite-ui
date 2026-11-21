@@ -1,245 +1,140 @@
-﻿#region using
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Infragistics.ScriptCombiner.Models;
-using Infragistics.IgniteUI.SamplesBrowser.Shared.Entities;
-using Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories;
-using IgniteUI.SamplesBrowser.Application.Model;
-using Infragistics.ScriptCombiner.Content;
 using System.Globalization;
-using System.Configuration;
-using System.Net.Http;
+using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
-using System.Security.Claims;
-using IdentityModel.Client;
-using System.IdentityModel.Claims;
-using System.IdentityModel.Tokens.Jwt;
-using IdentityModel;
-using System.IO;
-#endregion
+using Infragistics.ScriptCombiner.Application.Accounts;
+using Infragistics.ScriptCombiner.Application.Combining;
+using Infragistics.ScriptCombiner.Application.Packages;
+using Infragistics.ScriptCombiner.Content;
+using Infragistics.ScriptCombiner.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Infragistics.ScriptCombiner.Controllers
 {
-	[Authorize]
-	public class ScriptCombinerController : Controller
-	{
-		#region Members
-		private ScriptCombinerModel _model;
-		#endregion
+    /// <summary>
+    /// The page ("/" under /download) and its download post. Signed-in users only, as before (the policy is in
+    /// Program.cs: none when sign-in is not configured). Whether a download is licensed or trial is decided here, from
+    /// the user's eligibility, before any file is read; the page's "t"/"r" field is ignored.
+    /// </summary>
+    [Authorize(Policy = SignInPolicy.Name)]
+    public sealed class ScriptCombinerController : Controller
+    {
+        private readonly ProductPackageStore _store;
+        private readonly CustomBuildService _builds;
+        private readonly IEligibilityService _eligibility;
 
-		#region ActionResult
-		// raised on initial load
-		public async Task<ActionResult> ScriptCombiner()
-		{
-			string requestUrl = Request.Url.ToString().Replace(Request.Url.Scheme + ":", "").TrimEnd('/');
-			string mainPageUrl = ConfigurationManager.AppSettings["MainScriptCombinerUrl"];
-			if (mainPageUrl == "" ||
-				(mainPageUrl == requestUrl))
-			{
-				ScriptCombinerModel model = ObjectFactory.CreateScriptCombinerModel();
-				await SetScriptCombinerModel(model);
-				if (model.productVersions.Count > 0)
-                {
-					model.UserVersion = model.productVersions.First().VersionNumber;
-				}
+        public ScriptCombinerController(ProductPackageStore store, CustomBuildService builds, IEligibilityService eligibility)
+        {
+            _store = store;
+            _builds = builds;
+            _eligibility = eligibility;
+        }
 
-				return View(model);
-			}
-			else
-			{
-				return Redirect(mainPageUrl);
-			}
-		}
+        private static string Language => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
 
-		// raised when user requested combined files
-		[HttpPost]
-		public async Task<ActionResult> ScriptCombiner(ScriptCombinerModel model, string returnUrl)
-		{
-			//try
-			//{
-			string userValue = model.UserValue;
-			this._model = model;
-			// "mobile" is flag from client, which was set when explicit postback was triggered after click/toggle the "mobile/desktop" button
-			/*if (!string.IsNullOrEmpty(userValue) && userValue.StartsWith("mobile"))
-			{
-				// format: "mobile:X:Y", where X can be "r" or "t" (release/trial), and Y is version
-				string[] fields = userValue.Split(':');
-				model.UserVersion = fields[2];
-				model.IsUserValid = fields[1].Equals("r");
-				model.IsTrial = !model.IsUserValid;
-				model.UserValue = userValue = null;
-			}*/
-			string[] fields = userValue.Split(':');
-			await SetScriptCombinerModel(model, fields[4]);
-			// ":vchange" is suffix-flag from client, which was set when explicit postback was triggered after "version" change by SELECT.id="version"
-			if (userValue == null || userValue.LastIndexOf(":vchange") + 8 == userValue.Length)
-				return View(model);
-			bool exists = model.CheckCache();
-			if (!exists)
-				model.WriteTemporaryFiles();
-			string filePath = model.WriteZipFile(exists);
-			if (string.IsNullOrEmpty(filePath))
-				return View(model);
-			try
-			{
-				string userName = model.UserNameValue;
-				string userVersion = string.IsNullOrEmpty(userName) ? null : ProductVersion.GetSupportedVersionFromISKey(model.UserVersion, CultureInfo.CurrentCulture).VersionNumber;
-				if (!string.IsNullOrEmpty(userVersion))
-				{
-					string productCode = System.Configuration.ConfigurationManager.AppSettings["ProductCode"];
-					if (string.IsNullOrEmpty(productCode))
-						productCode = "40";
-					Infragistics.ScriptCombiner.CustomerService.CustomerServiceClient client = new CustomerService.CustomerServiceClient();
-					client.TrackDownloadActivityByProductVersionAndType(userName, productCode, userVersion, CustomerService.ProductInstallerTypes.ScriptCombiner, "1C3ABDA9-DCD3-E011-AB51-0050568A4049");
-				}
-			}
-			catch (Exception)
-			{
+        [HttpGet("")]
+        public async Task<IActionResult> Index(CancellationToken cancellationToken)
+        {
+            ProductFlavor flavor = await FlavorAsync(cancellationToken);
+            return Page(flavor, new Selection());
+        }
 
-			}
-			return File(filePath, "application/zip", System.IO.Path.GetFileName(filePath));
-			//}
-			//catch (Exception ex)
-			//{
-			//    Elmah.ErrorSignal.FromCurrentContext().Raise(ex);
-			//    return View("ScriptCombiner", model);
-			//}
-		}
+        /// <summary>
+        /// The download, or the page again when the version select changed (":vchange"). The form fields are those of the
+        /// MVC 5 page; only UserValue and UserVersion are read.
+        /// </summary>
+        [HttpPost("")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Index([FromForm(Name = "UserValue")] string userValue, [FromForm(Name = "UserVersion")] string userVersion,
+            CancellationToken cancellationToken)
+        {
+            ProductFlavor flavor = await FlavorAsync(cancellationToken);
+            Selection selection = Selection.Parse(userValue);
+            if (string.IsNullOrEmpty(selection.Version) && !string.IsNullOrEmpty(userVersion))
+                selection = new Selection { WidgetIndexes = selection.WidgetIndexes, Theme = selection.Theme, Locale = selection.Locale, Version = userVersion, VersionChanged = selection.VersionChanged };
 
-		//Mapped to route http(s)://{domain}/signout-oidc
-		[HttpGet]
-		[AllowAnonymous]
-		public ActionResult LogoutFrontChannel(string sid)
-		{
-			//Verify session id matches current session
-			var cp = (ClaimsPrincipal)User;
-			if (sid != null && cp.HasClaim("sid", sid))
-			{
-				//Any additional cleanup before removing cookie
+            if (selection.VersionChanged || selection.WidgetIndexes.Count == 0)
+                return Page(flavor, selection);
 
-				//Remove Site Cookie
-				Request.GetOwinContext().Authentication.SignOut("Cookies");
-			}
-			return new EmptyResult();
-		}
-		#endregion
+            BuiltDownload download = await _builds.BuildAsync(new BuildRequest
+            {
+                Flavor = flavor,
+                Language = Language,
+                Version = selection.Version,
+                Selection = selection,
+            }, cancellationToken);
+            if (download == null)
+                return Page(flavor, new Selection());
+            return PhysicalFile(download.Path, "application/zip", download.FileName);
+        }
 
-		#region Dispose
-		// delete temporary files
-		protected override void Dispose(bool disposing)
-		{
-			if (this._model != null)
-				this._model.DeleteTemporaryFiles();
-			base.Dispose(disposing);
-		}
-		#endregion
+        private async Task<ProductFlavor> FlavorAsync(CancellationToken cancellationToken)
+        {
+            // Licensed only for an eligible user, and only when licensed versions are offered at all.
+            bool eligible = User.Identity?.IsAuthenticated == true && await _eligibility.IsEligibleAsync(User, cancellationToken);
+            return eligible && _store.GetVersions(ProductFlavor.Licensed, Language).Count > 0 ? ProductFlavor.Licensed : ProductFlavor.Trial;
+        }
 
-		//Client Factory
-		public static class APIClientFactory
-		{
-			static string ApiBaseAddress => ConfigurationManager.AppSettings.Get("ApiBaseAddress");
-			static string IdsTokenEndpoint => ConfigurationManager.AppSettings.Get("IdsTokenEndpoint");
-			static string IdsClientId => ConfigurationManager.AppSettings.Get("IdsApiClientId");
-			static string IdsClientSecret => ConfigurationManager.AppSettings.Get("IdsApiClientSecret");
-			static string IdsScope => ConfigurationManager.AppSettings.Get("IdsApiScopes");
+        private IActionResult Page(ProductFlavor flavor, Selection selection)
+        {
+            IReadOnlyList<ProductVersion> versions = _store.GetVersions(flavor, Language);
+            string version = versions.Any(v => v.Text == selection.Version) ? selection.Version : versions.FirstOrDefault()?.Text;
+            Catalog catalog = version == null ? null : _builds.GetCatalog(flavor, Language, version);
+            string format = flavor == ProductFlavor.Licensed ? Strings.LicensedVersion : Strings.TrialVersion + " ({1})";
 
-			public static async Task<HttpClient> CreateApiClientAsync()
-			{
-				using (var idsClient = new HttpClient())
-				{
-					//Request access token
-					var tokenResponse = await idsClient.RequestClientCredentialsTokenAsync(
-						new ClientCredentialsTokenRequest()
-						{
-							Address = IdsTokenEndpoint,
-							ClientId = IdsClientId,
-							ClientSecret = IdsClientSecret,
-							Scope = IdsScope
-						});
-					if (tokenResponse.IsError)
-					{
-						return null;
-					}
+            var model = new ScriptCombinerViewModel
+            {
+                Flavor = flavor,
+                Versions = versions.Select(v => new VersionOption { Version = v.Text, Description = string.Format(CultureInfo.InvariantCulture, format, v.Volume, v.Text) }).ToList(),
+                Version = version,
+                Catalog = catalog,
+                Theme = Choices.Theme(selection.Theme),
+                Locale = Choices.Locale(selection.Locale, Language),
+                Checked = new HashSet<int>(selection.WidgetIndexes),
+            };
+            Response.StatusCode = catalog == null ? 503 : 200;
+            return View("ScriptCombiner", model);
+        }
+    }
 
-					//Create api client
-					var apiClient = new HttpClient();
-					apiClient.SetBearerToken(tokenResponse.AccessToken);
-					apiClient.Timeout = TimeSpan.FromMinutes(1);
-					apiClient.BaseAddress = new Uri(ApiBaseAddress);
+    /// <summary>
+    /// GET api/filelist?userValue=…: the scripts and style sheets the page lists for a selection, as the MVC 5 Web API
+    /// answered ({ "Scripts": […], "Css": […] }). Also under download/api/filelist and {version}/download/api/filelist,
+    /// the paths the old page's relative URL reached. Anonymous, as before; the version must be one the caller's flavor
+    /// offers.
+    /// </summary>
+    public sealed class FileListController : ControllerBase
+    {
+        private readonly ProductPackageStore _store;
+        private readonly CustomBuildService _builds;
+        private readonly IEligibilityService _eligibility;
 
-					return apiClient;
-				}
-			}
-		}
+        public FileListController(ProductPackageStore store, CustomBuildService builds, IEligibilityService eligibility)
+        {
+            _store = store;
+            _builds = builds;
+            _eligibility = eligibility;
+        }
 
-		//Customer's Product Eligibility Retrieval
-		public async Task<IList<EligibleProduct>> GetEligibleProductsAsync(ScriptCombinerModel model)
-		{
-			var identity = Request.GetOwinContext().Authentication.User.Identity;
-			string userAccountId = ((ClaimsIdentity)identity).Claims.FirstOrDefault(c => c.Type == JwtClaimTypes.Subject)?.Value;
+        [HttpGet("api/filelist")]
+        [HttpGet("download/api/filelist")]
+        [HttpGet("{ignored}/download/api/filelist")]
+        public async Task<IActionResult> Get([FromQuery] string userValue, CancellationToken cancellationToken)
+        {
+            Selection selection = Selection.Parse(userValue);
+            string language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+            bool eligible = User.Identity?.IsAuthenticated == true && await _eligibility.IsEligibleAsync(User, cancellationToken);
+            ProductFlavor flavor = eligible && _store.GetVersions(ProductFlavor.Licensed, language).Count > 0 ? ProductFlavor.Licensed : ProductFlavor.Trial;
+            FileList files = selection.Version == null ? null : _builds.GetFileList(flavor, language, selection.Version, selection);
+            return files == null ? NotFound() : Ok(files);
+        }
+    }
 
-			using (var client = await APIClientFactory.CreateApiClientAsync())
-			{
-				if (client == null)
-					return null;
-				using (var apiResponse = await client.GetAsync($"api/v1/UserAccounts/{userAccountId}/EligibleProducts?excludeExpired=true"))
-				{
-					if (!apiResponse.IsSuccessStatusCode)
-						return null;
-					var json = await apiResponse.Content.ReadAsStringAsync();
-					var eligibleProducts = Newtonsoft.Json.JsonConvert.DeserializeObject<IList<EligibleProduct>>(json);
-					//Return only products with User role
-					return eligibleProducts?.Where(p => p.UserRoles?.Contains("User") ?? false).ToList();
-				}
-			}
-		}
-
-		public IList<EligibleProduct> GetEligibleIgniteUIProducts(IList<EligibleProduct> allProducts)
-		{
-			List<EligibleProduct> igniteUIProducts = new List<EligibleProduct>();
-			string[] validProductCodes = new string[] { "40", "B1", "B2", "B3" };
-			foreach (EligibleProduct product in allProducts)
-			{
-				string productCode = product.Product.Number.Substring(0, 2);
-				foreach (string code in validProductCodes)
-				{
-					if (code == productCode)
-					{
-						igniteUIProducts.Add(product);
-					}
-				}
-			}
-			return igniteUIProducts;
-		}
-
-		private async Task SetScriptCombinerModel(ScriptCombinerModel model, string productVersion = null)
-		{
-			string[] allVersions = new string[] { };
-			model.InitModel(this.HttpContext);
-			model.UserVersion = productVersion;
-			this._model = model;
-			IList<EligibleProduct> allEligibleProducts = await GetEligibleProductsAsync(model);
-			IList<EligibleProduct> igniteUIEligibleProducts = GetEligibleIgniteUIProducts(allEligibleProducts);
-			string resourcesPath = Utils.GetResourcesPath();
-			resourcesPath = System.IO.Path.Combine(resourcesPath, "Release");
-			allVersions = Directory.GetDirectories(resourcesPath)
-						.Select(Path.GetFileName)
-						.ToArray();
-			if (igniteUIEligibleProducts.Count > 0)
-			{
-				foreach (string version in allVersions)
-				{
-					ProductVersion newVersion = new ProductVersion();
-					newVersion.VersionNumber = version;
-					newVersion.Description = "20" + version;
-					model.productVersions.Add(newVersion);
-				}
-				model.productVersions = model.productVersions.OrderByDescending(x => x.VersionNumber).ToList();
-				model.IsTrial = false;
-			}
-		}
-	}
+    /// <summary>The authorization policy of the page: a signed-in user, or anyone when sign-in is not configured.</summary>
+    public static class SignInPolicy
+    {
+        public const string Name = "SignIn";
+    }
 }

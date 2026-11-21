@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="IgniteUI.SamplesBrowser/Infragistics.IgniteUI.SamplesBrowser.csproj" />
   <Project Path="Infragistics.IgniteUI.SamplesBrowser.Shared/Infragistics.IgniteUI.SamplesBrowser.Shared.csproj" />
+  <Project Path="../../shared/IgChrome/Infragistics.IgniteUI.IgChrome.csproj" />
   <Folder Name="/tests/">
     <Project Path="IgniteUI.SamplesBrowser.Tests/Infragistics.IgniteUI.SamplesBrowser.UnitTests.csproj" />
     <Project Path="Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests/Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests.csproj" />

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Tests of the script combiner: unit tests of its parts (versions, feeds, the package store, the loader parser, the
+    combined download, eligibility) and tests of the running app through WebApplicationFactory. They use a small
+    synthetic product (Fixtures/ProductFixture.cs) and fake feeds: no network, no credentials, no private feed.
+    `dotnet test` from this folder or on ../Infragistics.ScriptCombiner.slnx.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Infragistics.ScriptCombiner.Tests</RootNamespace>
+    <AssemblyName>Infragistics.ScriptCombiner.Tests</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <PackageReference Include="MSTest.TestAdapter" Version="4.5.2" />
+    <PackageReference Include="MSTest.TestFramework" Version="4.5.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\ScriptCombiner\Infragistics.ScriptCombiner.csproj" />
+  </ItemGroup>
+
+</Project>

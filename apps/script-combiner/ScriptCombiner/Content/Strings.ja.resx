@@ -117,23 +117,11 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="AMDLabel" xml:space="preserve">
-    <value>結合したファイルに AMD エクスポートを追加 (例: RequireJS で使用)</value>
-  </data>
   <data name="DownloadLabel" xml:space="preserve">
     <value>カスタム ビルドのダウンロード</value>
   </data>
-  <data name="InvalidUserLabel" xml:space="preserve">
-    <value>以下の Ignite UI トライアル ライブラリをダウンロードできます。製品版のダウンロード:</value>
-  </data>
-  <data name="InvalidUserLoginLinkText" xml:space="preserve">
-    <value>サインイン</value>
-  </data>
   <data name="LocaleLabel" xml:space="preserve">
     <value>ロケール:</value>
-  </data>
-  <data name="PageTitle" xml:space="preserve">
-    <value>Ignite UI ダウンロード</value>
   </data>
   <data name="ResetLabel" xml:space="preserve">
     <value>すべてクリア</value>
@@ -147,62 +135,17 @@
   <data name="SelectVersion" xml:space="preserve">
     <value>バージョン</value>
   </data>
-  <data name="SignedInAs" xml:space="preserve">
-    <value>&lt;span class="signedInUsername"&gt;{0}&lt;/span&gt; としてサインイン済み</value>
-  </data>
-  <data name="SignInButton" xml:space="preserve">
-    <value>サインイン</value>
-  </data>
-  <data name="SignInCancel" xml:space="preserve">
-    <value>キャンセル</value>
-  </data>
-  <data name="SignInError" xml:space="preserve">
-    <value>エラー。サーバー接続に問題があります。後でもう一度やり直してください。</value>
-  </data>
-  <data name="SignInFail" xml:space="preserve">
-    <value>パスワードは無効です。再入力してください。</value>
-  </data>
-  <data name="SigningIn" xml:space="preserve">
-    <value>サインインしています</value>
-  </data>
-  <data name="SignInIGLinkLabel" xml:space="preserve">
-    <value>ユーザー名/パスワードを忘れましたか?</value>
-  </data>
-  <data name="SignInIGLinkUrl" xml:space="preserve">
-    <value>https://jp.infragistics.com/Login.aspx?ReturnUrl=</value>
-  </data>
-  <data name="SignInMessage" xml:space="preserve">
-    <value>jp.infragistics.com アカウントにサインインすると、Ignite UI の製品版をダウンロードできます。</value>
-  </data>
-  <data name="SignInPassword" xml:space="preserve">
-    <value>パスワード</value>
-  </data>
-  <data name="SignInSuccess" xml:space="preserve">
-    <value>サインインしました</value>
-  </data>
-  <data name="SignInUsername" xml:space="preserve">
-    <value>ユーザー名</value>
-  </data>
-  <data name="SignOut" xml:space="preserve">
-    <value>サインアウト</value>
-  </data>
   <data name="ThemeLabel" xml:space="preserve">
     <value>テーマ:</value>
   </data>
   <data name="TitleForDesktop" xml:space="preserve">
     <value>Ignite UI デスクトップのカスタム ビルドをダウンロード</value>
   </data>
-  <data name="TitleForMobile" xml:space="preserve">
-    <value>Ignite UI モバイルのカスタムビルドをダウンロード</value>
-  </data>
   <data name="TrialVersion" xml:space="preserve">
     <value>20{0} トライアル版</value>
   </data>
   <data name="UnselectAllChildWidgetsLabel" xml:space="preserve">
     <value>すべての選択を解除</value>
-  </data>
-  <data name="Test" xml:space="preserve">
-    <value>Test</value>
   </data>
   <data name="CustomDownloadMessage" xml:space="preserve">
     <value>プロジェクトでご使用の機能を以下から選択し、必要な機能のみをカスタムビルドとしてダウンロードすることにより、最小限のダウンロードサイズでアプリケーションの特定の機能のパフォーマンスを向上できます。
@@ -219,5 +162,38 @@
   </data>
   <data name="ListOfFilesPropmpt" xml:space="preserve">
     <value>または以下のファイル リストを使用してください。</value>
+  </data>
+  <data name="TabHtml" xml:space="preserve">
+    <value>HTML</value>
+  </data>
+  <data name="TabAspNetCode" xml:space="preserve">
+    <value>ASP.NET コード</value>
+  </data>
+  <data name="SiteName" xml:space="preserve">
+    <value>Ignite UI for jQuery</value>
+  </data>
+  <data name="ProductBarTitle" xml:space="preserve">
+    <value>カスタム ビルド</value>
+  </data>
+  <data name="Samples" xml:space="preserve">
+    <value>サンプル</value>
+  </data>
+  <data name="ThemeGenerator" xml:space="preserve">
+    <value>テーマ ジェネレーター</value>
+  </data>
+  <data name="HelpTopics" xml:space="preserve">
+    <value>ヘルプ トピック</value>
+  </data>
+  <data name="ApiReference" xml:space="preserve">
+    <value>API リファレンス</value>
+  </data>
+  <data name="DownloadTrial" xml:space="preserve">
+    <value>トライアル版をダウンロード</value>
+  </data>
+  <data name="LicensedVersion" xml:space="preserve">
+    <value>20{0} ({1})</value>
+  </data>
+  <data name="NoVersions" xml:space="preserve">
+    <value>現在ダウンロードできるバージョンがありません。数分後にもう一度お試しください。</value>
   </data>
 </root>

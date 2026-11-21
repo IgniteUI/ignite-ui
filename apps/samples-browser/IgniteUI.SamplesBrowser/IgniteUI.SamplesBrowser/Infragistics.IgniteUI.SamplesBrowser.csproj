@@ -52,6 +52,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Infragistics.IgniteUI.SamplesBrowser.Shared\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj" />
+    <!-- The Infragistics header and footer, shared with the other igniteui.com apps (apps/shared/README.md). -->
+    <ProjectReference Include="..\..\..\shared\IgChrome\Infragistics.IgniteUI.IgChrome.csproj" />
   </ItemGroup>
 
   <!--
@@ -77,9 +79,9 @@
 
   <!-- App_GlobalResources: Main.resx, read through the strongly typed Resources.Main class in Main1.designer.cs. -->
   <ItemGroup>
-    <!-- Main.designer.cs and Main2.designer.cs are the script combiner's and the theme exporter's copies of the
-         class (they compile them from here); Main.ja.designer.cs is empty. -->
-    <Compile Remove="App_GlobalResources\Main.designer.cs;App_GlobalResources\Main2.designer.cs;App_GlobalResources\Main.ja.designer.cs" />
+    <!-- Main2.designer.cs is the theme exporter's copy of the class (it compiles it from here); Main.ja.designer.cs
+         is empty. -->
+    <Compile Remove="App_GlobalResources\Main2.designer.cs;App_GlobalResources\Main.ja.designer.cs" />
   </ItemGroup>
 
   <!--

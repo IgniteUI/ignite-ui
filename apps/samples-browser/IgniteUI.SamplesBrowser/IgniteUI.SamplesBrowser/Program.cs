@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 using IgniteUI.SamplesBrowser;
 using IgniteUI.SamplesBrowser.Application;
 using IgniteUI.SamplesBrowser.Application.Data;
-using IgniteUI.SamplesBrowser.Application.IgChrome;
+using Infragistics.IgniteUI.IgChrome;
 using IgniteUI.SamplesBrowser.Application.Model;
 using IgniteUI.SamplesBrowser.Hubs;
 using Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts;
