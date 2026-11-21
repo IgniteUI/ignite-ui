@@ -53,6 +53,7 @@ using System.Security;
 [assembly: System.Resources.SatelliteContractVersion(AssemblyVersion.SatelliteContractVersion)]
 [assembly: AssemblyVersion(AssemblyVersion.Version)]
 [assembly: AssemblyFileVersion(AssemblyVersion.Version)]
+[assembly: AssemblyInformationalVersion(AssemblyVersion.InformationalVersion)]
 [assembly: InternalsVisibleTo("Infragistics.Olap.DataProvider.Adomd.Mvc, PublicKey=" + AssemblyVersion.PublicKey)]
 
 #if TRIAL

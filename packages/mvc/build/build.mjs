@@ -1,6 +1,6 @@
 // Builds the server-side wrappers in packages/mvc, in Release.
 //
-//   node packages/mvc/build/build.mjs [--only mvc|aspnetcore] [--key <file>]
+//   npm run build -- [--only mvc|aspnetcore] [--key <file>] [--version <version>]
 //
 // - MVC 4 and MVC 5 (Infragistics.Web.Mvc/Infragistics.Web.Mvc4.csproj and Mvc5.csproj) are classic .NET Framework
 //   projects. They build on Windows only, with the MSBuild of Visual Studio (found with vswhere), after nuget.exe
@@ -12,12 +12,14 @@
 //
 // --key strong-names every assembly with the given key file. Only release builds have the key (CLAUDE.md, "Strong
 // naming"); without it the assemblies are not strong-named.
+// --version gives the assemblies a release's version (version.mjs) and the current year as copyright year. The MVC
+// wrapper's AssemblyVersion.cs is stamped for the build and restored afterwards.
 
 import { execFileSync } from 'node:child_process';
-import { readFileSync, rmSync } from 'node:fs';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { MVC_ROOT } from './version.mjs';
+import { MVC_ASSEMBLY_VERSION, MVC_ROOT, aspNetCoreVersion, parseVersion, stampAssemblyVersion } from './version.mjs';
 
 const MVC_DIR = join(MVC_ROOT, 'Infragistics.Web.Mvc');
 
@@ -53,42 +55,54 @@ function packageVersion(config, id) {
     throw new Error(`${config} does not list ${id}.`);
 }
 
-function buildMvc(keyArgs) {
+function buildMvc(keyArgs, version) {
     if (process.platform !== 'win32') {
         throw new Error('The MVC 4 and MVC 5 wrappers build only on Windows, with Visual Studio.');
     }
     const msbuild = findMSBuild();
-    for (const { project, folder, referenceAssemblies } of WRAPPERS) {
-        run('nuget', ['restore', `${project}.sln`, '-NonInteractive'], MVC_DIR);
-        const version = packageVersion(join(MVC_DIR, `packages.${project}.config`), referenceAssemblies);
-        const outDir = join(MVC_DIR, 'bin', folder);
-        const objDir = join(MVC_DIR, 'obj', folder);
-        rmSync(outDir, { recursive: true, force: true });
-        rmSync(objDir, { recursive: true, force: true });
-        // OutputPath, not OutDir: with an OutDir of its own, a web application project also copies itself into
-        // _PublishedWebsites.
-        run(msbuild, [`${project}.csproj`, '-nologo', '-verbosity:minimal', '-target:Rebuild', '-property:Configuration=Release',
-            `-property:OutputPath=${outDir}\\`, `-property:IntermediateOutputPath=${objDir}\\`,
-            `-property:TargetFrameworkRootPath=${join(MVC_DIR, 'packages', `${referenceAssemblies}.${version}`, 'build')}`,
-            ...keyArgs], MVC_DIR);
+    const original = readFileSync(MVC_ASSEMBLY_VERSION, 'utf8');
+    if (version) {
+        writeFileSync(MVC_ASSEMBLY_VERSION, stampAssemblyVersion(original, version, new Date().getUTCFullYear()));
+    }
+    try {
+        for (const { project, folder, referenceAssemblies } of WRAPPERS) {
+            run('nuget', ['restore', `${project}.sln`, '-NonInteractive'], MVC_DIR);
+            const referencesVersion = packageVersion(join(MVC_DIR, `packages.${project}.config`), referenceAssemblies);
+            const outDir = join(MVC_DIR, 'bin', folder);
+            const objDir = join(MVC_DIR, 'obj', folder);
+            rmSync(outDir, { recursive: true, force: true });
+            rmSync(objDir, { recursive: true, force: true });
+            // OutputPath, not OutDir: with an OutDir of its own, a web application project also copies itself into
+            // _PublishedWebsites.
+            run(msbuild, [`${project}.csproj`, '-nologo', '-verbosity:minimal', '-target:Rebuild', '-property:Configuration=Release',
+                `-property:OutputPath=${outDir}\\`, `-property:IntermediateOutputPath=${objDir}\\`,
+                `-property:TargetFrameworkRootPath=${join(MVC_DIR, 'packages', `${referenceAssemblies}.${referencesVersion}`, 'build')}`,
+                ...keyArgs], MVC_DIR);
+        }
+    } finally {
+        writeFileSync(MVC_ASSEMBLY_VERSION, original);
     }
 }
 
-function buildAspNetCore(keyArgs) {
+function buildAspNetCore(keyArgs, version) {
+    const versionArgs = version
+        ? [`-property:Version=${aspNetCoreVersion(version)}`, '-property:ContinuousIntegrationBuild=true']
+        : [];
     // An incremental build keeps an assembly compiled without the key, so a build with the key starts over.
     run('dotnet', ['build', join('Infragistics.Web.AspNetCore', 'src', 'Infragistics.Web.AspNetCore'), '--configuration',
-        'Release', ...(keyArgs.length ? ['--no-incremental', ...keyArgs] : [])], MVC_ROOT);
+        'Release', ...(keyArgs.length ? ['--no-incremental'] : []), ...keyArgs, ...versionArgs], MVC_ROOT);
 }
 
-const { values } = parseArgs({ options: { only: { type: 'string' }, key: { type: 'string' } } });
+const { values } = parseArgs({ options: { only: { type: 'string' }, key: { type: 'string' }, version: { type: 'string' } } });
 if (values.only && !['mvc', 'aspnetcore'].includes(values.only)) {
     throw new Error(`--only takes mvc or aspnetcore, not "${values.only}".`);
 }
+const version = values.version === undefined ? undefined : parseVersion(values.version).version;
 const keyArgs = values.key ? [`-property:AssemblyOriginatorKeyFile=${resolve(values.key)}`] : [];
 
 if (values.only !== 'aspnetcore') {
-    buildMvc(keyArgs);
+    buildMvc(keyArgs, version);
 }
 if (values.only !== 'mvc') {
-    buildAspNetCore(keyArgs);
+    buildAspNetCore(keyArgs, version);
 }

@@ -33,6 +33,22 @@ The build is plain Node scripts in [`build/`](build); there is no task runner.
 | `build/bundles.mjs` | Which modules go into which combined file, in order, and how each is prepared |
 | `build/fs-utils.mjs` | File and glob helpers |
 | `build/package/` | The `package.json` and readme files of the two published packages |
+| `build/nuget.mjs` | `npm run pack:nuget`: the `IgniteUI` and `IgniteUI.JP` NuGet packages |
+| `build/cdn.mjs` | `npm run pack:cdn`: the CDN archive |
+
+### Release packages
+
+After a build with `--version`, the release workflow (`docs/release-process.md`) packs:
+
+```bash
+npm pack ./dist/RELEASE ./dist/TRIAL                 # the two npm packages
+npm run pack:nuget -- --version 25.2.3               # IgniteUI and IgniteUI.JP, licensed and trial (nuget.exe, Windows)
+npm run pack:cdn -- --version 25.2.3                 # IgniteUI_CDN_Files.zip
+```
+
+The NuGet packages go to `dist/nupkg/licensed` and `dist/nupkg/trial` (licensed and trial packages share their IDs),
+the CDN archive to `dist/cdn`. The archive has the English licensed files under the version's patch number (with its
+label for a pre-release) and the English trial files under `latest/`, with the scripts and style sheets gzipped.
 
 ### Inputs
 

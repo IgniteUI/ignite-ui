@@ -49,13 +49,15 @@ in [`packages/igniteui/README.md`](packages/igniteui/README.md).
 ## Building the wrappers
 
 ```bash
-node packages/mvc/build/build.mjs              # MVC 4/5 (Windows, Visual Studio, nuget.exe) and ASP.NET Core
-node packages/mvc/build/pack.mjs --version 0.0.1
+cd packages/mvc
+npm run build                              # MVC 4/5 (Windows, Visual Studio, nuget.exe) and ASP.NET Core
+npm run pack:nuget -- --version 0.0.1      # their NuGet packages
+npm ci && npm run pack:archives -- --version 0.0.1   # the source and symbols archives
 ```
 
-`--only aspnetcore` builds only the ASP.NET Core wrapper, which needs just the .NET 10 SDK on any OS. The
-packages go to `packages/mvc/bin/nupkg/licensed` and `trial`. They are not strong-named: only release builds
-have the key.
+`--only aspnetcore` builds or packs only the ASP.NET Core wrapper, which needs just the .NET 10 SDK on any OS.
+The packages go to `packages/mvc/bin/nupkg/licensed` and `trial`, the archives to `packages/mvc/bin/archives`.
+They are not strong-named: only release builds have the key.
 
 ## Branches
 

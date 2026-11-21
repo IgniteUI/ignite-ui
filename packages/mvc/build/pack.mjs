@@ -1,6 +1,6 @@
 // Packs what build.mjs built into the NuGet packages of packages/mvc.
 //
-//   node packages/mvc/build/pack.mjs --version <version> [--only mvc|aspnetcore] [--out <folder>]
+//   npm run pack:nuget -- --version <version> [--only mvc|aspnetcore] [--out <folder>]
 //
 // Each wrapper ships in four variants, as from the old pipeline: English and Japanese (the ".JP" package IDs), each
 // licensed and trial. A licensed package and its trial share the package ID and differ in title and description, so
@@ -55,9 +55,12 @@ if (values.only && !['mvc', 'aspnetcore'].includes(values.only)) {
     throw new Error(`--only takes mvc or aspnetcore, not "${values.only}".`);
 }
 const out = resolve(values.out ?? join(MVC_ROOT, 'bin', 'nupkg'));
+// The release packs the IgniteUI packages into the same folders, so only earlier wrapper packages go.
 for (const { folder } of FLAVORS) {
-    rmSync(join(out, folder), { recursive: true, force: true });
     mkdirSync(join(out, folder), { recursive: true });
+    for (const name of readdirSync(join(out, folder)).filter(name => /^Infragistics\.Web\..*\.nupkg$/.test(name))) {
+        rmSync(join(out, folder, name));
+    }
 }
 
 if (values.only !== 'aspnetcore') {
