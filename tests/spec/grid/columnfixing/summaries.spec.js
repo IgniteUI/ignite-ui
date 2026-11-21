@@ -3,7 +3,8 @@
 // removes summary rows in both parts, compactly (compactRenderingMode true), one row per summary
 // (false) or either way depending on the choice ('auto').
 import { describe, expect, it } from 'vitest';
-import { clickExactly, createGrid, fixture, loadIgnite, waitForEvent } from '#harness';
+import { createGrid, fixture, loadIgnite, waitForEvent } from '#harness';
+import { chooseSummaries } from '../summaries/summaries.js';
 import { expectPartsAligned, expectSplitLayout, fixColumn, fixedPart, unfixedPart } from './fixed-layout.js';
 import { columnKeysExcept, columns, records } from './records.js';
 
@@ -57,29 +58,6 @@ function summaryTexts($grid, key) {
     const { fixed, unfixed } = summaryRows($grid);
     const rows = $grid.igGrid('option', 'columns').find((column) => column.key === key).fixed ? fixed : unfixed;
     return rows.children(`td[data-key="${key}"]`).map((_, td) => td.textContent.trim()).get();
-}
-
-/**
- * Opens the column's summaries drop-down with the button in its summary cell, checks or unchecks
- * the summaries `choice` names (`{ min: false, max: true }`) where they are not in that state yet,
- * clicks OK and resolves once the drop-down has closed.
- */
-async function chooseSummaries($grid, key, choice) {
-    const id = $grid.attr('id');
-    const opened = waitForEvent($grid, 'iggridsummariesdropdownopened');
-    // The button is in the column's cell of the first summary row. Every button has the same empty
-    // title and no text, so only a test id finds this one.
-    await clickExactly($grid.igGrid('container').find(`td[data-key="${key}"] a[id^="${id}_summaries_footer_row_button_dd_"]`));
-    await opened;
-    for (const [summary, checked] of Object.entries(choice)) {
-        const $checkbox = $(`#${id}_summaries_footer_checkbox_${summary}_${key}`);
-        if (($checkbox.attr('data-chk') === 'on') !== checked) {
-            await clickExactly($checkbox);
-        }
-    }
-    const closed = waitForEvent($grid, 'iggridsummariesdropdownclosed');
-    await clickExactly($(`#${id}_summaries_dialog_button_ok_${key}`));
-    await closed;
 }
 
 // A test goes through the summaries drop-down up to seven times, about 30 clicks: on a busy machine
