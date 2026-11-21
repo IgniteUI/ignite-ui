@@ -114,10 +114,10 @@ describe('igGridTooltips with the popover style', () => {
         expect(ruler(), 'ruler').toHaveLength(0);
     });
 
-    // Known bug TOOLTIPS-DESTROY-LEAK, #210 (Tests/README.md): destroy leaves the mouse handlers on
-    // the grid's <tbody> and its timers running. They keep the destroyed feature in memory and call
-    // its removed igPopover, which throws; the test cancels tooltipShowing and tooltipHiding so that
-    // they stop before that, and fails on the events instead.
+    // #210: destroy unbinds the mouse handlers from the grid's <tbody> and clears its timers. Left
+    // behind, they kept the destroyed feature in memory and called its removed igPopover, which threw;
+    // the test cancels tooltipShowing and tooltipHiding so that a regression stops before that and
+    // fails on the events instead of an uncaught error.
     it('leaves no handlers on the rows and fires no events once it is destroyed', async () => {
         const $grid = await productsGrid({ showDelay: 200, hideDelay: 200 });
         await hoverCell($grid, cellOf($grid, 1, 'ProductDescription'));

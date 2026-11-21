@@ -68,11 +68,10 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-The tests that are red for a known product bug:
+No test is red for a known product bug at the moment. When one is, list it here:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `TOOLTIPS-DESTROY-LEAK` | igGridTooltips: `destroy` leaves its mouse handlers on the rows and its timers running, so the destroyed feature stays in memory and keeps firing events (with popovers, it throws) | `grid/tooltips/tooltip-style.spec.js` and `grid/tooltips/popover-style.spec.js` › *leaves no handlers on the rows and fires no events once it is destroyed*; `grid/columnfixing/tooltips.spec.js` › *with the tooltip style* › *leaves no handlers on the rows of either part once it is destroyed* | all | #210 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
