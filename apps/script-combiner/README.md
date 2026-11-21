@@ -129,6 +129,8 @@ secrets.
 ## Hosting
 
 The app runs on Linux, like the samples browser on AWS. The deploy job is not part of this repository yet (#33).
+What is still to be set up outside the repository (the feed account, the identity clients, the secrets, the
+hosting) is tracked, with a checklist, in #197.
 
 ```sh
 cd apps/script-combiner/ScriptCombiner
