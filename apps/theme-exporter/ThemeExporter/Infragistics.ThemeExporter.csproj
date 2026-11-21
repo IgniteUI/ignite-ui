@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    The theme exporter (the Bootstrap theme generator, igniteui.com/bootstrap-theme-generator): ASP.NET Core on .NET 10.
+    See ../README.md. The product files come from the npm package @infragistics/ignite-ui-full (npm ci in this folder,
+    from the licensed feed); the app reads them from node_modules, and the publish copies them.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Infragistics.ThemeExporter</RootNamespace>
+    <AssemblyName>Infragistics.ThemeExporter</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <!-- npm packages are never project items; the product files are published below. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);node_modules/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Infragistics.ThemeExporter.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The LESS compiler of the MVC 5 app, on .NET Standard 2.0: the same compiler, so the same CSS. -->
+    <PackageReference Include="dotless.Core" Version="1.6.7" />
+    <!--
+      dotless.Core asks for System.Drawing.Common 4.5.0, which has a critical advisory (GHSA-rxg9-xrhp-64gj); a patched
+      version is pinned. dotless uses it only in its image functions, which read files, and ThemeCompiler refuses every
+      file read.
+    -->
+    <PackageReference Include="System.Drawing.Common" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The Infragistics header and footer and what else the igniteui.com apps share (apps/shared/README.md). -->
+    <ProjectReference Include="..\..\shared\IgChrome\Infragistics.IgniteUI.IgChrome.csproj" />
+  </ItemGroup>
+
+  <!-- The ig-chrome snapshot, copied into the published folder (the app finds it in its content root). -->
+  <ItemGroup Label="ig-chrome">
+    <Content Include="..\..\shared\ig-chrome\**" LinkBase="ig-chrome" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+
+  <!--
+    The product files the app serves and compiles, published at the same paths, so a published app needs no npm: the
+    package's en and ja folders (not its debug folder).
+  -->
+  <ItemGroup Label="product">
+    <Content Include="node_modules\@infragistics\ignite-ui-full\en\**;node_modules\@infragistics\ignite-ui-full\ja\**" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+
+  <Target Name="WarnProductFilesMissing" BeforeTargets="Build" Condition="!Exists('node_modules\@infragistics\ignite-ui-full\en\css\themes\bootstrap3')">
+    <Warning Text="The product files are missing: run npm ci in $(MSBuildProjectDirectory) (the licensed npm feed; see ../README.md)." />
+  </Target>
+
+</Project>

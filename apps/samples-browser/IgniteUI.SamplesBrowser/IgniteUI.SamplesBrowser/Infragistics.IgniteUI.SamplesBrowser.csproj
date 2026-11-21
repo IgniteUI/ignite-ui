@@ -78,11 +78,6 @@
   </ItemGroup>
 
   <!-- App_GlobalResources: Main.resx, read through the strongly typed Resources.Main class in Main1.designer.cs. -->
-  <ItemGroup>
-    <!-- Main2.designer.cs is the theme exporter's copy of the class (it compiles it from here); Main.ja.designer.cs
-         is empty. -->
-    <Compile Remove="App_GlobalResources\Main2.designer.cs;App_GlobalResources\Main.ja.designer.cs" />
-  </ItemGroup>
 
   <!--
     Published with the app: the sample sources and metadata, which the app reads from disk, and the static

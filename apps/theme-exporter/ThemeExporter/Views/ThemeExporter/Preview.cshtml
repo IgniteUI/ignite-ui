@@ -1,106 +1,33 @@
-﻿@{
-	Layout = "~/Views/Shared/_MasterLayout.cshtml";
+@model PreviewModel
+@{
+    // The customized theme previewed: the variables are posted into the frame (theme/widgets compiles them), and carried
+    // for the downloads and back to customizing.
+    ViewData["Title"] = Strings.PreviewPageTitle;
 }
+<div class="bs-docs-container" id="previewPage">
+    <h1 class="pageTitle">@Strings.HeaderPreview</h1>
 
-@section HeadContent
-{
-	<link rel="stylesheet" href="@Url.Content("~/Content/ThemeExporter.css")" />
-	<link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
-	<link href="@Url.Content("~/Content/bootstrap.min.css")" rel="stylesheet" />
+    <form id="themeForm" method="post" action="@Url.Content("~/theme/customize")">
+        <input type="hidden" name="theme" value="@Model.Theme" />
+        <input type="hidden" name="lessContent" value="@Model.LessContent" />
+        <input type="hidden" name="originalContent" value="@Model.OriginalContent" />
+        <input type="hidden" name="kind" value="" />
+        <div id="row">
+            <div class="costumeTheme-btn-section">
+                <div class="clearfix costumeTheme-holder">
+                    <button id="continueCustomizeButton" type="button" data-post="theme/customize">@Strings.ContinueCustomizeButton</button>
+                    <partial name="_VariablesDownloadMenu" model="@("downloadPrecompiledButton")" />
+                </div>
+            </div>
+        </div>
+    </form>
 
-	<script src="@Url.Content("~/Scripts/bootstrap.min.js")"></script>
+    <form id="previewForm" method="post" action="@Url.Content("~/theme/widgets")" target="previewFrame">
+        <input type="hidden" name="theme" value="@Model.Theme" />
+        <input type="hidden" name="lessContent" value="@Model.LessContent" />
+    </form>
 
-}
-
-<div class="sample-page main-content">
-
-	<div class="page theme-exporter">
-		<div class="bs-docs-container">
-
-			<h1 class="pageTitle">@Model.HeaderPreview</h1>
-
-			<div id="row">
-				<div class="costumeTheme-btn-section">
-					<div class="clearfix costumeTheme-holder">
-						<button id="continueCustomizeButton" type="button">@Model.ContinueCustomizeButton</button>
-						@*<button id="downloadButton">@Model.DownloadButtonLabel</button>*@
-						<div class="dropdown costumeThemeDownload">
-							<button id="downloadPrecompiledButton" data-toggle="dropdown" type="button">
-								@Model.DownloadButtonLabel
-								<span class="caret"></span>
-							</button>
-							<ul class="dropdown-menu"  role="menu" aria-labelledby="downloadPrecompiledButton">
-								<li role="presentation"><a role="menuitem" tabindex="-1" id="downloadCompleteTheme">@Model.LessCssAndImages <span style="font-size:.65em;">- @Model.WholeTheme</span></a></li>
-								<li role="presentation"><a role="menuitem" tabindex="-1" id="downloadLess">@Model.JustLess</a></li>
-								<li role="presentation"><a role="menuitem" tabindex="-1" id="downloadCss">@Model.JustCss</a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
-			</div>
-
-			<div id="widgetContainer">
-				<div id="loadingIndicator"></div>
-				<iframe id="iframeContainer" src='@Url.Action("Widgets", "ThemeExporter", new { theme = Model.Theme, preview = true })' scrolling="no" seamless="seamless"></iframe>
-			</div>
-
-		</div>
-	</div>
+    <div id="widgetContainer" class="preview-loading" style="background: url('@Url.Content("~/Content/loader-large.gif")') no-repeat center 40px">
+        <iframe id="iframeContainer" name="previewFrame" class="preview-frame" scrolling="no" title="@Strings.HeaderPreview"></iframe>
+    </div>
 </div>
-<script type="text/javascript">
-	$("#downloadCss").click(function () {
-		var fileLocation = "@Model.CustomizedThemeDir/custom/infragistics.theme.css";
-		location.href = '@Url.Content("~/Theme/Download?fileLocation=")' + fileLocation
-			+ "&themeName=@Model.Theme";
-	});
-
-	$("#downloadCompleteTheme").click(function () {
-	    var fileLocation = "@Model.CustomizedThemeDir/theme.zip";
-		location.href = '@Url.Content("~/Theme/Download?fileLocation=")' + fileLocation
-			+ "&themeName=@Model.Theme";
-	});
-
-	$("#downloadLess").click(function () {
-	    var fileLocation = "@Model.CustomizedThemeDir/LESS.zip";
-		location.href = '@Url.Content("~/Theme/Download?fileLocation=")' + fileLocation
-			+ "&themeName=@Model.Theme";
-	});
-
-	$("#continueCustomizeButton").click(function () {
-		var form = $("<form/>", {
-			action: '@Url.Action("Customize", "ThemeExporter")',
-			method: "POST"
-		});
-		form.append($('<input/>', {
-			type: 'hidden',
-			name: "continueToCustomize",
-			value: true
-		}));
-		form.append($('<input/>', {
-			type: 'hidden',
-			name: "precompiledTheme",
-			value: "@Model.Theme"
-		}));
-		form.appendTo('body').submit();
-	});
-</script>
-
-<script>
-	$(document).ready(function () {
-		var $iframe = $('#iframeContainer'),
-			iframeNode = $iframe[0],
-			loadingIndicator = $("#loadingIndicator");
-		
-		loadingIndicator.css("background", "url('@Url.Content("~/Content/loader-large.gif")') no-repeat center center");
-
-		function resizeIframe() {
-			iframeNode.style.height = iframeNode.contentWindow.document.body.scrollHeight + 'px';
-			loadingIndicator.css("background", "");
-		}
-
-		$iframe.on('load', resizeIframe);
-
-		$(window).on('resize', resizeIframe);
-	});
-
-</script>

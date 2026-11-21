@@ -1,0 +1,75 @@
+# Builds the theme exporter (apps/theme-exporter) and runs its tests on Ubuntu, where it is meant to be hosted. The tests
+# compile the product's real Bootstrap 3 themes, so the app's npm package comes from the licensed feed.
+name: theme exporter CI
+
+on:
+  pull_request:
+    paths:
+      - 'apps/theme-exporter/**'
+      - 'apps/shared/**'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/js/*'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/css/*'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/images/*'
+      - '.github/workflows/theme-exporter-ci.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'apps/theme-exporter/**'
+      - 'apps/shared/**'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/js/*'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/css/*'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/images/*'
+      - '.github/workflows/theme-exporter-ci.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: apps/theme-exporter
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.x'
+          cache: npm
+          cache-dependency-path: apps/theme-exporter/ThemeExporter/package-lock.json
+      # The app's .npmrc only maps the @infragistics scope to the feed. The token goes into a temporary npm
+      # configuration outside the workspace.
+      - name: Authenticate to the private npm feed
+        run: |
+          echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/.npmrc" >> "$GITHUB_ENV"
+          npm config set "//packages.infragistics.com/npm/js-licensed/:_auth" "$NPM_TOKEN" --userconfig "$RUNNER_TEMP/.npmrc"
+        env:
+          NPM_TOKEN: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NPM_TOKEN }}
+      # The product files the app serves and compiles.
+      - name: npm ci
+        working-directory: apps/theme-exporter/ThemeExporter
+        run: npm ci
+      - run: dotnet restore Infragistics.ThemeExporter.slnx
+      - run: dotnet build Infragistics.ThemeExporter.slnx --no-restore
+      - run: dotnet test Infragistics.ThemeExporter.slnx --no-build
+      # What a deployment runs: the published app, with the product files and the ig-chrome snapshot.
+      - name: Publish
+        run: |
+          dotnet publish ThemeExporter/Infragistics.ThemeExporter.csproj --no-restore -c Release -o "$RUNNER_TEMP/theme-exporter"
+          test -d "$RUNNER_TEMP/theme-exporter/node_modules/@infragistics/ignite-ui-full/en/css/themes/bootstrap3/default"
+          test -f "$RUNNER_TEMP/theme-exporter/node_modules/@infragistics/ignite-ui-full/ja/js/infragistics.core.js"
+          test ! -d "$RUNNER_TEMP/theme-exporter/node_modules/@infragistics/ignite-ui-full/debug"
+          test -d "$RUNNER_TEMP/theme-exporter/ig-chrome"
+          test -f "$RUNNER_TEMP/theme-exporter/wwwroot/Scripts/ThemeExporter.js"

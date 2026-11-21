@@ -7,7 +7,6 @@ using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using System.Threading.Tasks;
 using Infragistics.IgniteUI.IgChrome;
-using Infragistics.ScriptCombiner;
 using Infragistics.ScriptCombiner.Application;
 using Infragistics.ScriptCombiner.Application.Accounts;
 using Infragistics.ScriptCombiner.Application.Combining;
@@ -183,28 +182,4 @@ await app.RunAsync();
 /// <summary>The entry point, for WebApplicationFactory in the tests.</summary>
 public partial class Program
 {
-}
-
-namespace Infragistics.ScriptCombiner
-{
-    /// <summary>
-    /// Local testing: picks the culture of a request from its host name. "Localization:Hosts" maps host names to cultures
-    /// ({ "ja.localhost": "ja" }); other hosts get Localization:Culture.
-    /// </summary>
-    public sealed class HostRequestCultureProvider : RequestCultureProvider
-    {
-        private readonly Dictionary<string, string> _cultureByHost;
-
-        public HostRequestCultureProvider(Dictionary<string, string> cultureByHost)
-        {
-            _cultureByHost = new Dictionary<string, string>(cultureByHost, StringComparer.OrdinalIgnoreCase);
-        }
-
-        public override Task<ProviderCultureResult> DetermineProviderCultureResult(HttpContext httpContext)
-        {
-            return Task.FromResult(_cultureByHost.TryGetValue(httpContext.Request.Host.Host, out string culture)
-                ? new ProviderCultureResult(culture)
-                : null);
-        }
-    }
 }
