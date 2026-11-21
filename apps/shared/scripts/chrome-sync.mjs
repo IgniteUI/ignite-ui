@@ -7,7 +7,7 @@
  * /assets/chrome/fragment.html (src/lib/chromeExport.ts there). This script
  * fetches that fragment, validates it against the ig-chrome contract, downloads
  * everything it needs and writes a self-contained snapshot, which the samples
- * browser renders (Application/IgChrome/IgChromeService.cs):
+ * browser and the script combiner render (apps/shared/IgChrome/IgChromeService.cs):
  *
  *   <out>/manifest.json      contract, build hash, source, sync time
  *   <out>/fragment.html      the fragment, every asset URL rewritten to

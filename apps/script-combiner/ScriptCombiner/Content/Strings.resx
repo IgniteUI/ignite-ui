@@ -117,24 +117,12 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="AMDLabel" xml:space="preserve">
-    <value>Add AMD exports to the combined file (e.g., for use with RequireJS)</value>
-  </data>
   <data name="DownloadLabel" xml:space="preserve">
     <value>Download Custom Build</value>
     <comment>Download for custom build.</comment>
   </data>
-  <data name="InvalidUserLabel" xml:space="preserve">
-    <value>Downloads are for Ignite UI trial libraries. &lt;strong&gt;To get your licensed version, &lt;/strong&gt;</value>
-  </data>
-  <data name="InvalidUserLoginLinkText" xml:space="preserve">
-    <value>Sign In</value>
-  </data>
   <data name="LocaleLabel" xml:space="preserve">
     <value>Locale:</value>
-  </data>
-  <data name="PageTitle" xml:space="preserve">
-    <value>Download Ignite UI</value>
   </data>
   <data name="ResetLabel" xml:space="preserve">
     <value>Clear All</value>
@@ -149,61 +137,11 @@
     <value>Version</value>
     <comment>used next to version selector for authenticated users who have licensed versions</comment>
   </data>
-  <data name="SignedInAs" xml:space="preserve">
-    <value>Signed in as &lt;span class="signedInUsername"&gt;{0}&lt;/span&gt;</value>
-    <comment>Once signed in, this is where we say that in the top right. {0} is username  Keep the span around the username part; it is replaced on client side.</comment>
-  </data>
-  <data name="SignInButton" xml:space="preserve">
-    <value>Sign In</value>
-  </data>
-  <data name="SignInCancel" xml:space="preserve">
-    <value>Cancel</value>
-  </data>
-  <data name="SignInError" xml:space="preserve">
-    <value>Sorry! There appears to be a problem talking to our servers. Please try again later.</value>
-    <comment>Used when unexpected error happens during sign in.</comment>
-  </data>
-  <data name="SignInFail" xml:space="preserve">
-    <value>Oops.. that password doesn't look right. Can you try again?</value>
-    <comment>Shown when username/passsword don't match.</comment>
-  </data>
-  <data name="SigningIn" xml:space="preserve">
-    <value>Signing In...</value>
-    <comment>Displayed with progress indicator while signing in.</comment>
-  </data>
-  <data name="SignInIGLinkLabel" xml:space="preserve">
-    <value>Forgot your username/password or need to register?</value>
-  </data>
-  <data name="SignInIGLinkUrl" xml:space="preserve">
-    <value>https://www.infragistics.com/login.aspx?ReturnUrl=</value>
-    <comment>code will append current page as return url</comment>
-  </data>
-  <data name="SignInMessage" xml:space="preserve">
-    <value>Sign in with your Infragistics.com account to download your licensed Ignite UI versions.</value>
-    <comment>SignIn items are used in the sign in dialog.</comment>
-  </data>
-  <data name="SignInPassword" xml:space="preserve">
-    <value>Password</value>
-  </data>
-  <data name="SignInSuccess" xml:space="preserve">
-    <value>Succesfully Signed In!</value>
-    <comment>Used when sign in success.</comment>
-  </data>
-  <data name="SignInUsername" xml:space="preserve">
-    <value>Username</value>
-  </data>
-  <data name="SignOut" xml:space="preserve">
-    <value>Sign Out</value>
-    <comment>Used for the sign out link.</comment>
-  </data>
   <data name="ThemeLabel" xml:space="preserve">
     <value>Theme:</value>
   </data>
   <data name="TitleForDesktop" xml:space="preserve">
     <value>Download Custom Build for Ignite UI Desktop</value>
-  </data>
-  <data name="TitleForMobile" xml:space="preserve">
-    <value>Download Custom Build for Ignite UI Mobile</value>
   </data>
   <data name="TrialVersion" xml:space="preserve">
     <value>20{0} Trial</value>
@@ -215,20 +153,6 @@
   <data name="CustomDownloadMessage" xml:space="preserve">
     <value>If you know what you are using in your project and want to create a custom build with only those features to maximize performance and minimize download size, a custom build is a good option. Just select the features you are using below and choose Download Custom Build when you are ready.</value>
   </data>
-  <data name="ReleaseCDN" xml:space="preserve">
-    <value>http://cdn-na.infragistics.com/igniteui/{0}/{1}/css/themes/infragistics/infragistics.theme.css
-http://cdn-na.infragistics.com/igniteui/{0}/{1}/css/structure/infragistics.css
-http://cdn-na.infragistics.com/igniteui/{0}/{1}/js/infragistics.core.js
-http://cdn-na.infragistics.com/igniteui/{0}/{1}/js/infragistics.dv.js
-http://cdn-na.infragistics.com/igniteui/{0}/{1}/js/infragistics.lob.js</value>
-  </data>
-  <data name="TrialCDN" xml:space="preserve">
-    <value>http://cdn-na.infragistics.com/igniteui/{0}/latest/css/themes/infragistics/infragistics.theme.css
-http://cdn-na.infragistics.com/igniteui/{0}/latest/css/structure/infragistics.css
-http://cdn-na.infragistics.com/igniteui/{0}/latest/js/infragistics.core.js
-http://cdn-na.infragistics.com/igniteui/{0}/latest/js/infragistics.dv.js
-http://cdn-na.infragistics.com/igniteui/{0}/latest/js/infragistics.lob.js</value>
-  </data>
   <data name="PageSEOTitle" xml:space="preserve">
     <value>Download Infragistics Ignite UI Controls – HTML5 &amp; jQuery Controls for Download</value>
   </data>
@@ -238,32 +162,40 @@ http://cdn-na.infragistics.com/igniteui/{0}/latest/js/infragistics.lob.js</value
   <data name="PageSEOKeywords" xml:space="preserve">
     <value>HTML5, html 5, javascript, Infragistics, user experience, user interface, presentation layer, asp.net mvc controls, web applications, NetAdvantage jQuery controls, IgniteUI, Ignite UI, client-side JavaScript, data visualization, ui components, ui controls, user interface, jQuery Controls</value>
   </data>
-  <data name="ReleaseCDNMobile" xml:space="preserve">
-    <value>http://cdn-na.infragistics.com/igniteui/{0}/{1}/mobile/css/structure/infragistics.mobile.css
-http://cdn-na.infragistics.com/igniteui/{0}/{1}/mobile/css/themes/ios/infragistics.mobile.theme.css
-http://cdn-na.infragistics.com/igniteui/{0}/{1}/mobile/js/infragistics.mobile.js</value>
-  </data>
-  <data name="TrialCDNMobile" xml:space="preserve">
-    <value>http://cdn-na.infragistics.com/igniteui/{0}/latest/mobile/css/structure/infragistics.mobile.css
-http://cdn-na.infragistics.com/igniteui/{0}/latest/mobile/css/themes/ios/infragistics.mobile.theme.css
-http://cdn-na.infragistics.com/jquery/{0}/latest/mobile/js/infragistics.mobile.js</value>
-  </data>
-  <data name="ReleaseCDNMobileNew" xml:space="preserve">
-    <value>http://cdn-na.infragistics.com/igniteui/{0}/{1}/mobile/css/structure/infragistics.mobile.css
-http://cdn-na.infragistics.com/igniteui/{0}/{1}/mobile/css/themes/ios/infragistics.mobile.theme.css
-http://cdn-na.infragistics.com/igniteui/{0}/{1}/mobile/js/infragistics.mobile.js</value>
-  </data>
-  <data name="ReleaseCDNNew" xml:space="preserve">
-    <value>http://cdn-na.infragistics.com/igniteui/{0}/{1}/css/themes/infragistics/infragistics.theme.css
-http://cdn-na.infragistics.com/igniteui/{0}/{1}/css/structure/infragistics.css
-http://cdn-na.infragistics.com/igniteui/{0}/{1}/js/infragistics.core.js
-http://cdn-na.infragistics.com/igniteui/{0}/{1}/js/infragistics.dv.js
-http://cdn-na.infragistics.com/igniteui/{0}/{1}/js/infragistics.lob.js</value>
-  </data>
-  <data name="ListOfFiles" xml:space="preserve">
-    <value>List of resources</value>
-  </data>
   <data name="ListOfFilesPropmpt" xml:space="preserve">
     <value>Or use the list of files below</value>
+  </data>
+  <data name="TabHtml" xml:space="preserve">
+    <value>HTML</value>
+  </data>
+  <data name="TabAspNetCode" xml:space="preserve">
+    <value>ASP.NET Code</value>
+  </data>
+  <data name="SiteName" xml:space="preserve">
+    <value>Ignite UI for jQuery</value>
+  </data>
+  <data name="ProductBarTitle" xml:space="preserve">
+    <value>Custom Build</value>
+  </data>
+  <data name="Samples" xml:space="preserve">
+    <value>Samples</value>
+  </data>
+  <data name="ThemeGenerator" xml:space="preserve">
+    <value>Theme Generator</value>
+  </data>
+  <data name="HelpTopics" xml:space="preserve">
+    <value>Help Topics</value>
+  </data>
+  <data name="ApiReference" xml:space="preserve">
+    <value>API Reference</value>
+  </data>
+  <data name="DownloadTrial" xml:space="preserve">
+    <value>Download Trial</value>
+  </data>
+  <data name="LicensedVersion" xml:space="preserve">
+    <value>20{0} ({1})</value>
+  </data>
+  <data name="NoVersions" xml:space="preserve">
+    <value>No version can be downloaded right now. Please try again in a few minutes.</value>
   </data>
 </root>

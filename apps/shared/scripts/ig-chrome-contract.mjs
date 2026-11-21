@@ -6,7 +6,7 @@
  * A copy of igniteui-astro-components' `src/chrome/contract.mjs` (commit
  * fca14ed7), which igniteui-documentation and api-docs validate their
  * snapshots with; tripwire's `NavCache.Parse()` applies the same checks, and so
- * does the samples browser at startup (`Application/IgChrome/IgChromeContract.cs`).
+ * do the samples browser and the script combiner at startup (`apps/shared/IgChrome/IgChromeContract.cs`).
  * Keep them in step: a fragment one consumer accepts, every consumer accepts.
  */
 

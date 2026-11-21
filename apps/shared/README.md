@@ -8,6 +8,7 @@ Infragistics header and footer, from one snapshot kept here.
 apps/shared/
   ig-chrome/production/     the header and footer of www.infragistics.com (the marketing site's main branch)
   ig-chrome/staging/        the same from astro-staging.infragistics.com (its staging branch)
+  IgChrome/                 Infragistics.IgniteUI.IgChrome: the .NET library the ASP.NET Core apps render it with
   scripts/chrome-sync.mjs   updates a snapshot
   scripts/ig-chrome-contract.mjs   the checks of the ig-chrome contract (v1)
   package.json              the sync commands; no dependencies
@@ -27,9 +28,15 @@ render it. An app:
 
 Nothing is loaded from the marketing site at runtime except Google Fonts.
 
-The samples browser does this in `Application/IgChrome/IgChromeService.cs`, and its README ("The header and
-footer") says how it finds the snapshot and which one it shows. Its publish copies the snapshot into the
-published folder. The script combiner and the theme exporter are to use the same snapshot (#37, #38).
+The samples browser and the script combiner do this with the `Infragistics.IgniteUI.IgChrome` library in
+`IgChrome/` (net10.0):
+
+- `IgChromeService` finds the snapshot and checks it;
+- `UseIgChromeAssets` serves its assets;
+- the apps' layouts render its parts.
+
+The samples browser's README ("The header and footer") says how the snapshot is found and which one is shown. Each
+app's publish copies the snapshot into the published folder. The theme exporter is to use the same snapshot (#38).
 
 ## Updating the snapshot
 

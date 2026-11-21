@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    The script combiner ("download a custom build", igniteui.com/download): ASP.NET Core on .NET 10. See ../README.md.
+    The product files come from the package feeds at runtime (Application/Products), so the build needs no feed.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Infragistics.ScriptCombiner</RootNamespace>
+    <AssemblyName>Infragistics.ScriptCombiner</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <!-- dotnet user-secrets holds a developer's credentials (README, "Settings"). -->
+    <UserSecretsId>igniteui-script-combiner</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Infragistics.ScriptCombiner.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The Infragistics header and footer, shared with the other igniteui.com apps (apps/shared/README.md). -->
+    <ProjectReference Include="..\..\shared\IgChrome\Infragistics.IgniteUI.IgChrome.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Group names and widget descriptions of the catalog, English and Japanese. Read from the content root. -->
+    <Content Include="descriptions.xml" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- The ig-chrome snapshot, copied into the published folder (the app finds it in its content root). -->
+  <ItemGroup Label="ig-chrome">
+    <Content Include="..\..\shared\ig-chrome\**" LinkBase="ig-chrome" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+
+</Project>
