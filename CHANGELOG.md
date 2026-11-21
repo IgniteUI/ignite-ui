@@ -97,6 +97,10 @@ adds an entry under "Unreleased" in the same pull request.
   template that `rowEditDialogOptions.editorsTemplateSelector` or `dialogTemplateSelector` points to
   starts with white space, as the examples in the API documentation do. Opening the dialog threw
   `Syntax error, unrecognized expression`, so rows could not be edited. (#177)
+- igGridUpdating: `destroy` removes the feature's handlers that start editing from the grid's container,
+  and leaves the click handlers others bound there. Destroying the feature while the grid stayed kept it
+  in memory, F2 or Enter in a cell then threw `Cannot read properties of undefined (reading
+  'errorShowing')`, and every click handler on the container, also the application's, was removed. (#218)
 - igGridSorting: in multiple sorting mode, Apply in the sorting dialog keeps a local filter when it
   removes the last sort. It showed every record again, also those the filter hides, while the filter
   stayed applied. (#189)

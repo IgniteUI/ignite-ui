@@ -6320,9 +6320,9 @@
 					"iggridrendered.updating": this._gridHandlers.rendered
 				});
 			}
-			this.grid.container().off({
-				click: this._handlers.click
-			});
+			/* #218: the handlers that start editing, bound by _registerTriggers; there is no
+			_handlers.click, and off({ click: undefined }) removed every click handler on the container */
+			this.grid.container().off(".triggers");
 		},
 		_bindGridEvents: function () {
 			// grid framework and other feature events
