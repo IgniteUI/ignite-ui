@@ -64,11 +64,10 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-The tests that are red for a known product bug:
+No test is red for a known product bug at the moment. When one is, list it here:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `SELECTION-WRAP-NO-HISTORY` | igGridSelection: in cell mode, the first Left or Right that wraps around to another row throws `Cannot read properties of undefined (reading '0')` when the cell became active without a click (`selectCell`), and the active cell does not move | `grid/selection/keyboard-navigation.spec.js` › *igGridSelection keyboard navigation* › *wrapping around (bug 186735)* › *goes from a first cell selected with selectCell to the last cell of the last row with Left* | all | #180 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
