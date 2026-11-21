@@ -64,10 +64,11 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `SORTING-DIALOG-DROPS-FILTER` | igGridSorting: Apply in the multiple sorting dialog shows the rows a filter hides again when it removes the last sort | `grid/sorting/with-other-features.spec.js` › *igGridSorting with igGridFiltering* › *keeps the filter when the last sorted column is unsorted in the sorting dialog* | all | #189 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
