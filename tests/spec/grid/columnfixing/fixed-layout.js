@@ -30,6 +30,20 @@ export function unfixedPart($grid) {
     };
 }
 
+/** The body rows of each part: the fixed part's (empty when nothing is fixed) and the unfixed part's. */
+export function bodyRows($grid) {
+    return {
+        fixed: fixedPart($grid).body.children('tbody').children('tr'),
+        unfixed: $grid.children('tbody').children('tr'),
+    };
+}
+
+/** The cell of a column in a body row, in whichever part the column is. */
+export function cellOf($grid, index, key) {
+    const { fixed, unfixed } = bodyRows($grid);
+    return fixed.eq(index).add(unfixed.eq(index)).children(`td[aria-describedby='${$grid.attr('id')}_${key}']`);
+}
+
 /** `left` (the fixed part is left of the unfixed part, the default) or `right`. */
 export function fixingDirection($grid) {
     return $grid.data('igGridColumnFixing').options.fixingDirection;

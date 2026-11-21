@@ -33,6 +33,12 @@ export function columns() {
     ];
 }
 
+/** The columns of `columns()`, with Units in Stock and both descriptions under the multi-column header Root. */
+export function rootColumns() {
+    const [productId, unitsInStock, description, description2, ...rest] = columns();
+    return [productId, { headerText: 'Root', key: 'Root', group: [unitsInStock, description, description2] }, ...rest];
+}
+
 /** The keys of `columns()`, in order. */
 export function columnKeys() {
     return columns().map(({ key }) => key);

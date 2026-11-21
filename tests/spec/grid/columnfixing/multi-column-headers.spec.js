@@ -10,16 +10,10 @@ import {
     colWidths, expectPartsAligned, expectPartsSameHeight, expectSplitLayout, fixColumn, fixedPart, hideColumn,
     unfixColumn, unfixedPart,
 } from './fixed-layout.js';
-import { columnKeys, columns, records } from './records.js';
+import { columnKeys, records, rootColumns } from './records.js';
 import { columnHeader, headerText, shownColumnKeys } from '../multicolumnheaders/headers.js';
 
 const $ = await loadIgnite({ modules: ['igGridColumnFixing', 'igGridMultiColumnHeaders', 'igGridHiding'] });
-
-/** The columns of the column fixing specs, with Units in Stock and both descriptions under Root. */
-function rootColumns() {
-    const [productId, unitsInStock, description, description2, ...rest] = columns();
-    return [productId, { headerText: 'Root', key: 'Root', group: [unitsInStock, description, description2] }, ...rest];
-}
 
 /** The columns under Root, and the other columns. */
 const rootKeys = ['UnitsInStock', 'ProductDescription', 'ProductDescription2'];

@@ -5,7 +5,7 @@
 // fixed rows stay in line with the others while the arrow keys scroll the grid.
 import { describe, expect, it } from 'vitest';
 import { clickExactly, createGrid, loadIgnite, press } from '#harness';
-import { expectPartsAligned, expectSplitLayout, fixColumn, fixedPart, unfixColumn } from './fixed-layout.js';
+import { bodyRows, cellOf, expectPartsAligned, expectSplitLayout, fixColumn, unfixColumn } from './fixed-layout.js';
 import { columnKeys, columnKeysExcept, columns, records } from './records.js';
 
 const $ = await loadIgnite({ modules: ['igGridColumnFixing', 'igGridSelection'] });
@@ -32,20 +32,6 @@ async function gridWithTwoFixedColumns({ selection = {}, ...options } = {}) {
     await fixColumn($grid, 'ProductID');
     expectSplitLayout($grid, { fixed: fixedColumns, unfixed: columnKeysExcept(...fixedColumns) });
     return $grid;
-}
-
-/** The body rows of each part: the fixed part's (empty when nothing is fixed) and the unfixed part's. */
-function bodyRows($grid) {
-    return {
-        fixed: fixedPart($grid).body.children('tbody').children('tr'),
-        unfixed: $grid.children('tbody').children('tr'),
-    };
-}
-
-/** The cell of a column in a body row, in whichever part the column is. */
-function cellOf($grid, index, key) {
-    const { fixed, unfixed } = bodyRows($grid);
-    return fixed.eq(index).add(unfixed.eq(index)).children(`td[aria-describedby='${$grid.attr('id')}_${key}']`);
 }
 
 /**
