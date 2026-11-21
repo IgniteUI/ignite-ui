@@ -136,8 +136,11 @@ same pull request.
 - **Releases.** `docs/release-process.md`: one product version per release (`25.2.3`, `25.2.0-beta.1`) from which
   every package and assembly version is derived, started by publishing a GitHub release whose tag is that
   version. Nothing in the repository is edited for a release; keep the version placeholders in the sources.
-- **Legacy build files.** `Build/TFSBuild.proj`, `.nuget/` and `.octopack/` folders belong to the old
-  build system. Do not extend them; they are scheduled for removal.
+- **No old build files.** The TFS and classic Azure DevOps build files, the `.nuget` restore folders and the
+  Octopus packaging were removed (#4). Do not bring them back: projects restore with `nuget restore` or
+  `msbuild -restore`, and automation is the Node scripts and workflows. The per-environment `Web.*.config`
+  files in `apps/script-combiner/Build` and `apps/theme-exporter/Build` stay until deployment workflows (#33)
+  replace them.
 - **Private feed.** `@infragistics` packages come from `packages.infragistics.com`. The committed
   `.npmrc` only maps the scope to the feed. Developers sign in with their own account; workflows write
   a temporary npm configuration with a token from the repository's secrets. Dependabot does not update

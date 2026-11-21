@@ -3,14 +3,6 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 15
 VisualStudioVersion = 15.0.28307.329
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{88E88ECF-399D-4300-80B6-5C65A97CD087}"
-	ProjectSection(SolutionItems) = preProject
-		.nuget\NuGet.Config = .nuget\NuGet.Config
-		.nuget\NuGet.exe = .nuget\NuGet.exe
-		.nuget\NuGet.targets = .nuget\NuGet.targets
-		.nuget\packages.config = .nuget\packages.config
-	EndProjectSection
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScriptCombiner", "ScriptCombiner.csproj", "{20B31429-E3B3-4D8C-9678-450EFE993539}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infragistics.IgniteUI.SamplesBrowser.Shared", "..\modules\samples-browser\IgniteUI.SamplesBrowser\Infragistics.IgniteUI.SamplesBrowser.Shared\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj", "{59A5008F-7FE3-4D28-A350-862E72F6FF90}"
