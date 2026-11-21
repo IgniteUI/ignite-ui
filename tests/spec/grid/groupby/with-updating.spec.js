@@ -8,7 +8,7 @@ import { clickLabel } from './group-by-area.js';
 import {
     bodyRows, cellOf, expansionState, groupRows, groupRowTexts, misaligned, recordRows, summaryRows, summaryTexts, toggleGroupRow,
 } from './group-rows.js';
-import { addRow, deleteButton, deleteRow, editCell } from './row-editing.js';
+import { addRow, deleteButton, deleteRow, editCell } from '../updating/updating.js';
 
 const $ = await loadIgnite({ modules: ['igGridGroupBy', 'igGridUpdating', 'igGridFiltering', 'igGridSorting', 'igGridPaging'] });
 
