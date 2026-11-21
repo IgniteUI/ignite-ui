@@ -64,10 +64,11 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `UPDATING-DESTROY-LEAK` | igGridUpdating: `destroy` leaves the handlers that start editing on the grid's container, which keep the destroyed feature in memory (F2 or Enter in a cell then throws), and removes every other click handler there | `grid/updating/destroy.spec.js` › *leaves none of its handlers on the grid's container* (both edit modes), *keeps a click handler the application bound on the grid's container* | all | #218 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
