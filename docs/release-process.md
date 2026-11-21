@@ -55,7 +55,9 @@ A release is started by **publishing a GitHub release**. Its tag is the product 
 `.github/workflows/release.yml` runs from the tagged commit. It also runs:
 
 - by hand (*Run workflow*), with a version and signing turned on or off, to try a build without a release;
-- on pull requests that change the release tooling, without signing, versioned `0.0.0-ci.<run number>`.
+- on pull requests that change the release tooling, versioned `0.0.0-ci.<run number>`. Such a run executes the pull
+  request's own code, so it gets neither the strong-name key nor the signing jobs: it only checks that everything
+  builds and packs. Dependabot and fork pull requests get no secrets and skip it.
 
 ## What a release run does
 
