@@ -23,8 +23,10 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   C# on every pull request through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
   (`.github/dependabot.yml`) updates the npm
-  dependencies of `packages/igniteui`, the NuGet dependencies of the ASP.NET Core wrapper and the
-  workflows' actions. The other apps have no build workflow yet; their old pipelines were classic Azure
+  dependencies of `packages/igniteui` and of the build scripts in `packages/mvc`, the NuGet dependencies of
+  the ASP.NET Core wrapper and of the MVC 5 tests, and the workflows' actions. Its pull requests get no
+  Actions secrets, so the workflows that need the private feed fail on them or, like `release.yml`, skip
+  them. The other apps have no build workflow yet; their old pipelines were classic Azure
   DevOps definitions on on-premises agents.
 - The remaining toolchains are old: JSHint and JSCS configuration for linting; classic (non-SDK) .NET
   Framework 4.x projects with `packages.config` for most of the .NET code. Bower is gone: the

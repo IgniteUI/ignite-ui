@@ -34,11 +34,15 @@ on:
       - '.github/signing/**'
       - '.config/dotnet-tools.json'
       - 'packages/igniteui/build/**'
+      - 'packages/igniteui/package*.json'
       - 'packages/igniteui/*.nuspec'
       - 'packages/igniteui/IgniteUI.targets'
       - 'packages/mvc/build/**'
       - 'packages/mvc/package*.json'
       - 'packages/mvc/**/*.nuspec'
+      # Read by the version stamping (packages/mvc/build/version.mjs).
+      - 'packages/mvc/Infragistics.Web.Mvc/AssemblyVersion.cs'
+      - 'packages/mvc/Infragistics.Web.AspNetCore/src/Infragistics.Web.AspNetCore/Infragistics.Web.AspNetCore.csproj'
 
 permissions: {}
 
