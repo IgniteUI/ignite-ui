@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { createGrid, loadIgnite } from '#harness';
 import { expectDestroyed, expectPartsAligned, fixedPart } from './fixed-layout.js';
-import { columns, records } from './records.js';
+import { columns, records, rootColumns } from './records.js';
 
 await loadIgnite({
     modules: [
@@ -35,6 +35,41 @@ describe('igGridColumnFixing initialization', () => {
             features: [{ name: 'ColumnFixing', columnSettings: [{ columnKey: 'ProductID', isFixed: true }] }],
         })).rejects.toThrow('Initial fixing could not be applied for column with key: ProductID. Reason: '
             + 'Fixing/Unfixing this column is currently not possible. The showColumn() method should be used on the column first.');
+    });
+
+    // Bug 187174: column fixing does not support unbound columns, so a grid with one is refused
+    // instead of rendered. The check runs before columns are fixed from the start, and the grid
+    // flattens multi-column headers before its features start, so it finds the unbound column there too.
+    describe('with an unbound column', () => {
+        /** `columns()` with an unbound column after them, or with it under the multi-column header Root. */
+        function columnsWithUnbound(underHeader) {
+            const unbound = { headerText: 'Unbound Column', key: 'Unbound', unbound: true, width: '120px' };
+            if (!underHeader) {
+                return [...columns(), unbound];
+            }
+            const withHeader = rootColumns();
+            withHeader.find(({ key }) => key === 'Root').group.push(unbound);
+            return withHeader;
+        }
+
+        it.each([
+            { when: 'no column is fixed', columnSettings: [] },
+            { when: 'the unbound column is to be fixed from the start', columnSettings: [{ columnKey: 'Unbound', isFixed: true }] },
+            { when: 'another column is to be fixed from the start', columnSettings: [{ columnKey: 'ProductID', isFixed: true }] },
+            { when: 'the unbound column is under a multi-column header', columnSettings: [], underHeader: true },
+        ])('throws when $when', async ({ columnSettings, underHeader = false }) => {
+            await expect(createGrid({
+                autoGenerateColumns: false,
+                columns: columnsWithUnbound(underHeader),
+                dataSource: records(),
+                height: '300px',
+                width: '800px',
+                features: [
+                    ...(underHeader ? [{ name: 'MultiColumnHeaders' }] : []),
+                    { name: 'ColumnFixing', columnSettings },
+                ],
+            })).rejects.toThrow('Column Fixing requires a different configuration. Unbound Columns should be disabled.');
+        });
     });
 
     // Bug 218722: with showHeader false, fixing columns from the start threw "fixedTable is undefined".
