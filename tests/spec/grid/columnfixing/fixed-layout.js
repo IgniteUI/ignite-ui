@@ -202,6 +202,8 @@ export async function showFromIndicator($grid, key, side, headerText) {
  * - each part's body shows the records of the data view, with the values of its columns (a grid
  *   with row virtualization renders only the records around the rows in view: its rows are compared
  *   with as many records from the top of the data view as it renders, so check it scrolled to the top);
+ * - each row of each part's footer (the summary rows of igGridSummaries) has a cell for each of the
+ *   part's visible columns, and a cell in front of them for each non-data column of the part;
  * - the two parts line up (see `expectPartsAligned`);
  * - the grid's non-data columns (the row selectors, …) are in the part `nonData` names (`'fixed'` or
  *   `'unfixed'`; leave it out for a grid without them), in front of its columns: a `<col data-skip>`
@@ -227,7 +229,9 @@ export function expectSplitLayout($grid, { fixed, unfixed, nonData, headerRows =
     const nonDataWidths = fixedPart($grid).body.add($grid).children('colgroup').children('col[data-skip]')
         .map((_, col) => col.style.width).get();
     const expectPart = (side, part, keys) => {
-        const [actual, expected] = [describePart(part), expectedPart(shown(keys), records, headerRows, side === nonData ? nonDataWidths : [])];
+        const actual = describePart(part);
+        // How many footer rows a part has is checked by `expectPartsAligned`: as many as the other part.
+        const expected = expectedPart(shown(keys), records, headerRows, side === nonData ? nonDataWidths : [], actual.footerRows.length);
         for (const description of [actual, expected]) {
             if (!headers) {
                 delete description.headerTexts;
@@ -261,10 +265,11 @@ function describePart(part) {
         colWidths: mapValues(part, ($table) => map($table.children('colgroup').children('col'), ($col) => $col[0].style.width)),
         tableWidths: mapValues(part, ($table) => $table[0].style.width),
         rows: map(part.body.children('tbody').children('tr'), ($row) => map($row.children('td'), ($td) => plain($td.text()))),
+        footerRows: map(part.footer.children('tfoot').children('tr'), ($row) => map($row.children('th, td'), cellKey)),
     };
 }
 
-function expectedPart(columns, records, headerRows, nonDataWidths) {
+function expectedPart(columns, records, headerRows, nonDataWidths, footerRows) {
     const keys = columns.map(({ key }) => key);
     const widths = [...nonDataWidths, ...columns.map(({ width }) => width)];
     const total = `${widths.reduce((sum, width) => sum + parseInt(width, 10), 0)}px`;
@@ -276,13 +281,14 @@ function expectedPart(columns, records, headerRows, nonDataWidths) {
         colWidths: { header: widths, body: widths, footer: widths },
         tableWidths: { header: total, body: total, footer: total },
         rows: records.map((record) => keys.map((key) => plain(record[key]))),
+        footerRows: Array.from({ length: footerRows }, () => [...nonDataWidths.map(() => NON_DATA), ...keys]),
     };
 }
 
-/** What `cellKey` gives for the header cell of a non-data column (`<th data-skip>`). */
+/** What `cellKey` gives for the header or footer cell of a non-data column (`data-skip`). */
 const NON_DATA = '(non-data)';
 
-/** The key of the column a header or filter cell belongs to (`<grid id>_<key>`), or `NON_DATA`. */
+/** The key of the column a header, filter or footer cell belongs to (`<grid id>_<key>`), or `NON_DATA`. */
 function cellKey($cell) {
     if ($cell.is('[data-skip]')) {
         return NON_DATA;
@@ -302,9 +308,9 @@ function mapValues(object, fn) {
 
 /**
  * Checks that the fixed and unfixed parts line up: their header, body and footer tables are as
- * high as each other, every fixed row is as high as the unfixed row beside it and at the same
- * height on the page, and both bodies are scrolled to the same position (unless the grid has
- * continuous virtualization).
+ * high as each other, every fixed row (data row or footer row, such as a summary row of
+ * igGridSummaries) is as high as the unfixed row beside it and at the same height on the page, and
+ * both bodies are scrolled to the same position (unless the grid has continuous virtualization).
  */
 export function expectPartsAligned($grid) {
     const fixed = fixedPart($grid);
@@ -312,12 +318,15 @@ export function expectPartsAligned($grid) {
     const heights = (part) => mapValues(part, ($table) => Math.round($table.outerHeight()));
     expect(withinTolerance(heights(fixed), heights(unfixed)), 'table heights (fixed part)').toEqual(heights(unfixed));
 
-    const boxes = ($table) => $table.children('tbody').children('tr').map((_, row) => {
+    const boxes = ($rows) => $rows.map((_, row) => {
         const { top, height } = row.getBoundingClientRect();
         return [[Math.round(top), Math.round(height)]];
     }).get();
-    const unfixedRows = boxes(unfixed.body);
-    expect(withinTolerance(boxes(fixed.body), unfixedRows), 'row tops and heights (fixed part)').toEqual(unfixedRows);
+    const unfixedRows = boxes(unfixed.body.children('tbody').children('tr'));
+    expect(withinTolerance(boxes(fixed.body.children('tbody').children('tr')), unfixedRows), 'row tops and heights (fixed part)').toEqual(unfixedRows);
+    const unfixedFooterRows = boxes(unfixed.footer.children('tfoot').children('tr'));
+    expect(withinTolerance(boxes(fixed.footer.children('tfoot').children('tr')), unfixedFooterRows), 'footer row tops and heights (fixed part)')
+        .toEqual(unfixedFooterRows);
 
     // With continuous virtualization the rows do not scroll in a scroll container (the grid renders
     // the rows in view instead), and the row positions above are what has to match.
