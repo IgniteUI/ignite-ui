@@ -4,14 +4,12 @@
 // in view beside the fixed columns shows over the part in view.
 import { describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { createGrid, hoverExactly, loadIgnite, recordEvents } from '#harness';
+import { createGrid, loadIgnite } from '#harness';
+import { expectPopoverBelow, expectTooltipNextTo, hoverCell, partInView } from '../tooltips/tooltips.js';
 import { cellOf, expectSplitLayout, fixColumn, hideColumn } from './fixed-layout.js';
 import { columnKeysExcept, columns, records, rootColumns } from './records.js';
 
-const $ = await loadIgnite({ modules: ['igGridColumnFixing', 'igGridTooltips', 'igGridHiding', 'igGridMultiColumnHeaders'] });
-
-/** How far (px) a tooltip may be from where it should be. */
-const TOLERANCE = 1;
+await loadIgnite({ modules: ['igGridColumnFixing', 'igGridTooltips', 'igGridHiding', 'igGridMultiColumnHeaders'] });
 
 /**
  * The records of the column fixing specs with 100 more in Units in Stock, so that it does not show
@@ -41,72 +39,6 @@ function grid({ tooltips = {}, features = [], ...options } = {}) {
         ],
         ...options,
     });
-}
-
-/**
- * Moves the pointer over the middle of the cell (or over `options.position` in it) and resolves
- * once igGridTooltips has shown the tooltip for that cell, with the `ui` of its tooltipShown event.
- */
-async function hoverCell($grid, $cell, options) {
-    const shown = recordEvents($grid, ['iggridtooltipstooltipshown']);
-    const forCell = () => shown.find(({ ui }) => ui.element === $cell[0]);
-    // Cell texts repeat ("2" in ProductID and in Units in Stock), so only a test id finds the cell.
-    await hoverExactly($cell, options);
-    await expect.poll(() => !!forCell(), 'tooltip shown for the hovered cell').toBe(true);
-    shown.stop();
-    return forCell().ui;
-}
-
-/**
- * Checks the tooltip igGridTooltips shows with its default style, "tooltip": it shows `text` and
- * its top left corner is at the pointer, in the middle of the cell, moved by the cursorLeftOffset and
- * cursorTopOffset options (10px to the right and 15px down).
- */
-async function expectTooltipNextTo($grid, $cell, text) {
-    const id = `${$grid.attr('id')}_tooltips`;
-    expect($(`#${id}_content`).text(), 'tooltip text').toBe(text);
-    await expect.poll(() => $(`#${id}`).is(':visible'), 'tooltip visible').toBe(true);
-    const cell = $cell[0].getBoundingClientRect();
-    const tooltip = document.getElementById(id).getBoundingClientRect();
-    const { cursorLeftOffset, cursorTopOffset } = $grid.igGridTooltips('option');
-    const pointer = { x: cell.left + cell.width / 2, y: cell.top + cell.height / 2 };
-    expect(Math.abs(tooltip.left - (pointer.x + cursorLeftOffset)), 'left of the tooltip from the pointer + cursorLeftOffset')
-        .toBeLessThanOrEqual(TOLERANCE);
-    expect(Math.abs(tooltip.top - (pointer.y + cursorTopOffset)), 'top of the tooltip from the pointer + cursorTopOffset')
-        .toBeLessThanOrEqual(TOLERANCE);
-}
-
-/**
- * Checks the tooltip igGridTooltips shows with the style "popover": it shows `text`, right below
- * the cell (its arrow pointing up at it), centred on the cell. For a cell that is only partly in
- * view, `inView` gives the left and right edge of the part in view, and the popover has to be within
- * them instead.
- */
-async function expectPopoverBelow($grid, $cell, text, inView) {
-    const id = `${$grid.attr('id')}_tooltips_popover`;
-    expect($(`#${id}_contentInner`).text(), 'popover text').toBe(text);
-    await expect.poll(() => $(`#${id}`).is(':visible'), 'popover visible').toBe(true);
-    const cell = $cell[0].getBoundingClientRect();
-    const popover = document.getElementById(id).getBoundingClientRect();
-    expect(Math.abs(popover.top - cell.bottom), 'top of the popover from the bottom of the cell').toBeLessThanOrEqual(TOLERANCE);
-    if (inView) {
-        expect(popover.left, 'left of the popover').toBeGreaterThanOrEqual(inView.left - TOLERANCE);
-        expect(popover.right, 'right of the popover').toBeLessThanOrEqual(inView.right + TOLERANCE);
-    } else {
-        expect(Math.abs((popover.left + popover.right) / 2 - (cell.left + cell.right) / 2), 'middle of the popover from the middle of the cell')
-            .toBeLessThanOrEqual(TOLERANCE);
-    }
-}
-
-/**
- * The left and right edge of the part of an unfixed cell that is in view: the unfixed part shows
- * its rows in the grid's scroll container, without the room of its vertical scrollbar.
- */
-function partInView($grid, $cell) {
-    const container = $grid.igGrid('scrollContainer')[0];
-    const cell = $cell[0].getBoundingClientRect();
-    const left = container.getBoundingClientRect().left + container.clientLeft;
-    return { left: Math.max(cell.left, left), right: Math.min(cell.right, left + container.clientWidth) };
 }
 
 describe('igGridColumnFixing with igGridTooltips', () => {
