@@ -10,6 +10,13 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
 
         public string SamplePathID;
         public string ControlPathID;
+
+        /// <summary>
+        /// True for an HTML sample that is not excluded in its metadata: the code viewer shows "Show in jsFiddle", which
+        /// opens ~/{control}/{sample}/jsfiddle (HomeController.JsFiddle).
+        /// </summary>
+        public bool CanOpenInJsFiddle { get; set; }
+
         public bool HasRunningSampleBody { get { return !string.IsNullOrEmpty(RunningSampleBody); } }
         public bool HasRunningSampleHead { get { return !string.IsNullOrEmpty(RunningSampleHead); } }
         public bool HasFullHtml { get { return !string.IsNullOrEmpty(FullHtml); } }

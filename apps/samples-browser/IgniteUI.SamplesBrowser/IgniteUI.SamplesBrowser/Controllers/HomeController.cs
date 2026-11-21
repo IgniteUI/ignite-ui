@@ -138,6 +138,24 @@ namespace IgniteUI.SamplesBrowser.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// ~/{control}/{sample}/jsfiddle, the code viewer's "Show in jsFiddle": a page whose form posts the sample to
+        /// jsFiddle, built from the sample's HTML on request (SampleSourceCodeRepository.GetJsFiddleCode). Not found for
+        /// ASP.NET samples and for samples whose metadata excludes them.
+        /// </summary>
+        public ActionResult JsFiddle(string samplePath, string controlPath)
+        {
+            Control control = this.ControlRepository.GetControl(controlPath);
+            if (control == null)
+                return NotFound();
+            Sample sample = ViewModelFactory.GetSampleFromTOC(this.TableOfContentsRepository, samplePath, control.PathID, MemoryCache.Default)
+                ?? this.SampleRepository.GetSample(samplePath, control);
+            JsFiddleCode code = sample != null ? this.SampleSourceCodeRepository.GetJsFiddleCode(sample) : null;
+            if (code == null)
+                return NotFound();
+            return View("JsFiddle", code);
+        }
+
         public ActionResult Control(string controlPath)
         {
             Control control = this.ControlRepository.GetControl(controlPath);

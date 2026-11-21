@@ -60,6 +60,22 @@ it from its content root (the project folder); only the folders above that hold 
   the code viewer. For an ASP.NET sample (`<ServerRuntime>ASPNETMVC</ServerRuntime>` in its metadata) it
   requests `/aspnet/{controller}/{action}` from itself and does the same with the result; the code viewer
   shows the view, the controller and the model from disk.
+- **Show In JsFiddle.** The code viewer of an HTML sample links to `/{control}/{sample}/jsfiddle`
+  (`HomeController.JsFiddle`, `Views/Shared/JsFiddle.cshtml`), a page that posts the sample to jsFiddle's API
+  (`https://jsfiddle.net/api/post/library/pure/`), which opens it as a new fiddle. Nothing is copied to a repository
+  or built for it. `SampleSourceCodeRepository.GetJsFiddleCode` splits the sample, in the page's language and with
+  its `$$(key)` strings, into jsFiddle's panels:
+  - HTML: the head's style sheets and scripts, as tags, then the body's markup;
+  - JavaScript: the inline scripts, run at the bottom of the body as in the sample (a TypeScript sample's compiled
+    script goes here too);
+  - CSS: the style blocks.
+
+  jQuery and the product come from the CDN (`IgCdnRoot`), as in the code viewer's full page. The data files
+  (through `/js-data/`), the AngularJS directives, the dock manager and the site's other files come from the site,
+  by absolute URLs built from the request. The app sends `Access-Control-Allow-Origin: *` on every answer, so the
+  fiddle can load them. The CDN has the English build only, so a Japanese fiddle also loads the CDN's Japanese
+  resources and calls `$.ig.util.changeGlobalLanguage("ja")`. ASP.NET samples have no button, and neither do the HTML
+  samples whose metadata excludes them (see "Adding a sample").
 - **Client files.** `/igniteui/…` is served from `node_modules/@infragistics/ignite-ui-full/en` or `/ja`,
   depending on the request's language. `SamplesBrowser:IgniteUIClientFiles` can point at another copy, for
   example `../../../../packages/igniteui/dist/RELEASE` for the product built from this repository.
@@ -258,6 +274,18 @@ The Infragistics header and footer come from the ig-chrome snapshot that the ign
 with a controller action and a view (`Controllers/{Control}Controller.cs`, `[ActionName("data-binding")]`,
 `Views/{Control}/data-binding.cshtml`).
 
+An HTML sample gets the code viewer's "Show In JsFiddle" button. If it cannot run in jsFiddle, exclude it in its
+metadata, before `<ServerRuntime>`, and say why:
+
+```xml
+<JsFiddle Exclude="true" Reason="history.js changes the page's URL, which jsFiddle's result frame does not allow." />
+```
+
+A sample cannot run there when it needs the page's own server through a relative URL (igUpload's upload URL, the
+SignalR hub, SystemJS module paths) or when jsFiddle's frame or layout breaks it. A test checks that every exclusion
+has a reason. Samples that fail the same way on the site, such as those of an unreachable remote service, are not
+excluded.
+
 ### Localized strings
 
 Strings shared by a control's samples are in its `component.xml`, per language:
@@ -305,7 +333,8 @@ product page). For the server:
 - **Behind a reverse proxy** (TLS ending there, as with the nginx in front of www.igniteui.com): pass WebSocket
   upgrades through for `/realtimedata`, and set `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` only if the app can be
   reached through the proxy alone, so that the URLs the app builds from the request (image links of the data
-  service, links in the code viewer) use the original scheme.
+  service, links in the code viewer, the site's URLs in a fiddle) use the original scheme. jsFiddle is served over
+  https, so a fiddle cannot load the site's files over http.
 - **The server must reach its own public URL:** an ASP.NET sample page is built by requesting
   `/aspnet/{controller}/{action}` from the URL of the incoming request, as the MVC 5 site did.
 - **One instance per language**, or sticky sessions: a visitor's edits are kept in that process's memory, as
@@ -328,8 +357,10 @@ dotnet test Infragistics.IgniteUI.SamplesBrowser.slnx
 
 `IgniteUI.SamplesBrowser.Tests` has unit tests of the app's own code (the OData query options of the data
 service) and tests of the running app in memory (`WebApplicationFactory`, English and Japanese): the data service
-(JSON, JSONP, errors, per-visitor REST changes), search, sample pages, 404s and redirects, and the samples'
-`$$(key)` strings (code viewer, `js/`, controller answers, the Excel export). Pages of ASP.NET samples are not
+(JSON, JSONP, errors, per-visitor REST changes), search, sample pages, 404s and redirects, the samples'
+`$$(key)` strings (code viewer, `js/`, controller answers, the Excel export) and the jsFiddle page (its fields,
+URLs, Japanese resources and exclusions). Whether the fiddles run is checked by hand on jsFiddle: a fiddle made
+from a local site needs a browser that lets a public https page load from `http://localhost`. Pages of ASP.NET samples are not
 covered there: the app requests them from itself over HTTP, which needs a real server.
 `WrapperTests` checks the samples' server side through the wrapper source, the fixes of #57 (see "Known issues in the
 ASP.NET Core wrappers"); it is left out of a build against the published package. The wrapper's own tests are in
@@ -357,9 +388,10 @@ Decided for #54, with the code, settings and pages that only served them:
 
 - **The local-install zip** (LocalInstallController and the `IsLocalInstall` mode of the source processing) and
   its launcher, `Infragistics4.Guidance.Web.Start`.
-- **BuildHelper and the jsFiddle export:** the console tool that localized, copied and zipped the samples for
-  the jsFiddle GitHub repository, and the code viewer's "Show in jsFiddle" button. Its localization step, which
-  the site's build ran too, is done by the app (see "Localized strings").
+- **BuildHelper and the jsFiddle GitHub repository:** the console tool that localized, copied and zipped the
+  samples for the jsFiddle GitHub repository. Its localization step, which the site's build ran too, is done by the
+  app (see "Localized strings"). The code viewer's "Show In JsFiddle" button is back (#78), without the repository:
+  the app posts the sample to jsFiddle (see "How it works").
 - **The ADOMD pivot grid sample** (`pivot-grid/remote-adomd-provider`, which needed AdomdClient.dll); its URL
   redirects to `pivot-grid/remote-xmla-provider`.
 - **`IgniteUI.Help`**, the old help site project.

@@ -1,0 +1,174 @@
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Xml.Linq;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
+{
+    /// <summary>
+    /// "Show In JsFiddle" in the code viewer (#78): the link, and the page at /{control}/{sample}/jsfiddle that posts the
+    /// sample to jsFiddle, in English and in Japanese.
+    /// </summary>
+    [TestClass]
+    public class JsFiddleTests
+    {
+        private const string Cdn = "https://cdn-na.infragistics.com/igniteui/2025.1/latest/";
+        private static SamplesBrowserFactory _english, _japanese;
+
+        [ClassInitialize]
+        public static void Start(TestContext context)
+        {
+            _english = new SamplesBrowserFactory("en");
+            _japanese = new SamplesBrowserFactory("ja");
+        }
+
+        [ClassCleanup]
+        public static void Stop()
+        {
+            _english.Dispose();
+            _japanese.Dispose();
+        }
+
+        private static HttpClient Client(SamplesBrowserFactory factory)
+        {
+            return factory.CreateClient(new Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        }
+
+        /// <summary>A field of the form the page posts: the value of a hidden input or the text of a textarea.</summary>
+        private static string Field(string page, string name)
+        {
+            Match input = Regex.Match(page, string.Format("<input type=\"hidden\" name=\"{0}\" value=\"(?<value>[^\"]*)\"", name));
+            if (input.Success)
+                return WebUtility.HtmlDecode(input.Groups["value"].Value);
+            Match textarea = Regex.Match(page, string.Format("<textarea name=\"{0}\" hidden>(?<value>.*?)</textarea>", name), RegexOptions.Singleline);
+            Assert.IsTrue(textarea.Success, "No field " + name);
+            return WebUtility.HtmlDecode(textarea.Groups["value"].Value);
+        }
+
+        [TestMethod]
+        public async Task CodeViewerLinksToJsFiddleForSamplesThatRunThere()
+        {
+            using HttpClient client = Client(_english);
+            string paging = await client.GetStringAsync("/grid/paging");
+            StringAssert.Contains(paging, "<div id=\"JSFiddle\">");
+            StringAssert.Contains(paging, "<a href=\"/grid/paging/jsfiddle\" target=\"_blank\" rel=\"noopener\">Show In JsFiddle</a>");
+
+            // Excluded in its metadata.
+            Assert.IsFalse((await client.GetStringAsync("/grid/history")).Contains("id=\"JSFiddle\""));
+
+            using HttpClient ja = Client(_japanese);
+            StringAssert.Contains(await ja.GetStringAsync("/grid/paging"), ">JsFiddle で表示</a>");
+        }
+
+        [TestMethod]
+        public async Task PagePostsTheSampleToJsFiddle()
+        {
+            using HttpClient client = Client(_english);
+            string page = await client.GetStringAsync("/grid/paging/jsfiddle");
+            StringAssert.Contains(page, "<form id=\"jsfiddle\" method=\"post\" action=\"https://jsfiddle.net/api/post/library/pure/\">");
+            StringAssert.Contains(page, "document.getElementById(\"jsfiddle\").submit();");
+            StringAssert.Contains(page, "<meta name=\"robots\" content=\"noindex\" />");
+            Assert.AreEqual("Paging", Field(page, "title"));
+            StringAssert.StartsWith(Field(page, "description"), "This sample demonstrates the paging feature of the igGrid control.");
+            Assert.AreEqual("b", Field(page, "wrap"));
+            Assert.AreEqual("html 5", Field(page, "dtd"));
+
+            // The product and jQuery from the CDN, the data from this site, the markup, and no relative URLs.
+            string html = Field(page, "html");
+            StringAssert.Contains(html, "<link href=\"" + Cdn + "css/themes/infragistics/infragistics.theme.css\" rel=\"stylesheet\" />");
+            StringAssert.Contains(html, "<script src=\"" + Cdn + "js/infragistics.lob.js\"></script>");
+            StringAssert.Contains(html, "<script src=\"https://code.jquery.com/jquery-1.11.3.min.js\"></script>");
+            StringAssert.Contains(html, "<table id=\"grid\"></table>");
+            StringAssert.Contains(html, "<script src=\"http://localhost/js-data/adventureworks.min\"></script>");
+            Assert.IsFalse(html.Contains("../"));
+            Assert.IsFalse(html.Contains("</link>"));
+            Assert.IsFalse(html.Contains("infragistics-ja.js"));
+
+            string js = Field(page, "js");
+            StringAssert.StartsWith(js, "$(function () {");
+            StringAssert.Contains(js, "$(\"#grid\").igGrid({");
+            Assert.IsFalse(js.Contains("changeGlobalLanguage"));
+
+            // The data route the fiddle loads from answers other sites.
+            HttpResponseMessage data = await client.GetAsync("/js-data/adventureworks.min");
+            Assert.AreEqual(HttpStatusCode.OK, data.StatusCode);
+            Assert.AreEqual("*", data.Headers.GetValues("Access-Control-Allow-Origin").Single());
+        }
+
+        [TestMethod]
+        public async Task JapanesePageSwitchesTheCdnBuildToJapanese()
+        {
+            using HttpClient ja = Client(_japanese);
+            string page = await ja.GetStringAsync("/grid/paging/jsfiddle");
+            Assert.AreEqual("ページング", Field(page, "title"));
+
+            string html = Field(page, "html");
+            StringAssert.Contains(html, "<script src=\"" + Cdn + "js/i18n/infragistics-ja.js\"></script>");
+            StringAssert.Contains(html, "<script src=\"" + Cdn + "js/modules/i18n/regional/infragistics.ui.regional-ja.js\"></script>");
+            // The Japanese resources come after the product.
+            Assert.IsTrue(html.IndexOf("infragistics-ja.js") > html.IndexOf("infragistics.lob.js"));
+
+            string js = Field(page, "js");
+            StringAssert.Contains(js.Split('\n')[1], "$.ig.util.changeGlobalLanguage(\"ja\");");
+            StringAssert.Contains(js, "headerText: \"製品 ID\"");
+            Assert.IsFalse(js.Contains("$$("));
+        }
+
+        [TestMethod]
+        public async Task TypeScriptSampleGetsItsCompiledScript()
+        {
+            using HttpClient client = Client(_english);
+            string page = await client.GetStringAsync("/grid/typescript/jsfiddle");
+            Assert.IsFalse(Field(page, "html").Contains("TypeScriptSamples"));
+            string js = Field(page, "js");
+            Assert.IsFalse(js.Contains("typescript.js"));
+            StringAssert.Contains(js, ".igGrid(");
+        }
+
+        [TestMethod]
+        public async Task SiteFilesGetAbsoluteUrls()
+        {
+            using HttpClient client = Client(_english);
+            // "../images/…" in the sample, the site's /images/… where the sample runs (/{control}/{sample}).
+            StringAssert.Contains(Field(await client.GetStringAsync("/editors/with-igeditors/jsfiddle"), "html"), "<img src=\"http://localhost/images/shoe.jpg\" />");
+            // Files the CDN does not have: igniteui-angularjs.
+            StringAssert.Contains(Field(await client.GetStringAsync("/combo/angular/jsfiddle"), "html"), "\"http://localhost/igniteui/js/extensions/igniteui-angularjs.js\"");
+        }
+
+        [TestMethod]
+        public async Task SamplesThatCannotRunInJsFiddleAnswer404()
+        {
+            using HttpClient client = Client(_english);
+            // Excluded in their metadata.
+            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/grid/history/jsfiddle")).StatusCode);
+            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/file-upload/basic-usage/jsfiddle")).StatusCode);
+            // An ASP.NET sample.
+            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/tree-grid/updating/jsfiddle")).StatusCode);
+            // Unknown and moved samples.
+            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/grid/no-such-sample/jsfiddle")).StatusCode);
+            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/no-such-control/overview/jsfiddle")).StatusCode);
+            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/pivot-grid/remote-adomd-provider/jsfiddle")).StatusCode);
+        }
+
+        [TestMethod]
+        public void EveryExclusionSaysWhy()
+        {
+            string metadata = Path.Combine(_english.Services.GetRequiredService<IWebHostEnvironment>().ContentRootPath, "App_Data", "metadata");
+            var exclusions = Directory.EnumerateFiles(metadata, "*.xml", SearchOption.AllDirectories)
+                .SelectMany(file => XDocument.Load(file).Descendants("JsFiddle").Select(element => new { file, element }))
+                .ToList();
+            Assert.IsTrue(exclusions.Count > 0);
+            foreach (var exclusion in exclusions)
+            {
+                Assert.AreEqual("true", (string)exclusion.element.Attribute("Exclude"), exclusion.file);
+                Assert.IsFalse(string.IsNullOrWhiteSpace((string)exclusion.element.Attribute("Reason")), exclusion.file);
+            }
+        }
+    }
+}

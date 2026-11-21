@@ -19,6 +19,13 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
         public string PageDescription { get; set; }
         public string PageKeywords { get; set; }
         public string ServerRuntime { get; set; }
+
+        /// <summary>
+        /// True when the metadata has &lt;JsFiddle Exclude="true" Reason="…" /&gt;: the sample cannot run in jsFiddle, and
+        /// the code viewer shows no "Show in jsFiddle" button. The reason is for the samples' maintainers.
+        /// </summary>
+        public bool IsExcludedFromJsFiddle { get; set; }
+
         public string RedirectSourcePath { get; set; }
         public HighlightStatusValue Status { get; set; }
         public bool IsResponsive { get; set; }

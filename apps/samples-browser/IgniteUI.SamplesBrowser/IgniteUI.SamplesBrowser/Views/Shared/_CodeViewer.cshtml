@@ -3,6 +3,13 @@
 @model SampleCode
 
 <div class="jq-ui-tabs igsb-tabs ui-tabs ui-widget ui-widget-content ui-corner-all code-view-holder">
+    @if (Model.CanOpenInJsFiddle)
+    {
+        @* Opens a page that posts the sample to jsFiddle (HomeController.JsFiddle). *@
+        <div id="JSFiddle">
+            <a href="@Url.Content(string.Format("~/{0}/{1}/jsfiddle", Model.ControlPathID, Model.SamplePathID))" target="_blank" rel="noopener">@Resources.Main.Show_In_JsFiddle</a>
+        </div>
+    }
 	 <span class="codeViewerSelectAll" onclick="selectAllClick(this)">@Resources.Main.SelectAll_ButtonLabel</span>
     <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
         @if (Model.HasSeparatedSampleCode)

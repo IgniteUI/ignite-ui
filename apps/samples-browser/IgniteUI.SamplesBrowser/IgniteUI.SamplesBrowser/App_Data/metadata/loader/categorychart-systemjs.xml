@@ -10,6 +10,7 @@
     <ShortDescription>このサンプルでは、Ignite UI for jQuery モジュールを読み込むために System.js を使用する方法を紹介します。必要な CSS と JavaScript ディレクトリへのパスを提供し、ローダーがページにフェッチするリソースを宣言する必要があります。このサンプルは igCategoryChart コントロールを読み込みます。</ShortDescription>
     <Description></Description>
   </LocalizedContent>
+  <JsFiddle Exclude="true" Reason="SystemJS resolves the sample's modules against the page, so in jsFiddle it would look for them on jsFiddle's site." />
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
   <IsFullPostBack>False</IsFullPostBack>

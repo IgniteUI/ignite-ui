@@ -20,6 +20,7 @@
       <HelpTopic Title="クライアント サイド イベントの使用 (igUpload)" TopicName="igupload-using-client-side-events"/>
     </HelpTopics>
   </LocalizedContent>
+  <JsFiddle Exclude="true" Reason="igUpload sends the files to its upload URL, which is relative to the page: from jsFiddle they would go to jsFiddle." />
   <ServerRuntime>Hosted</ServerRuntime>
   <Status></Status>
   <IsOSS>True</IsOSS>

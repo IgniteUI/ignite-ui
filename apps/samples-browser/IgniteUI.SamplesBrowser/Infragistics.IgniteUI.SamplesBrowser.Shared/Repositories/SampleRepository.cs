@@ -84,6 +84,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             sample.Status = GetStatus();
             sample.IsOSS = GetElementBooleanValue(XmlSchema.Elements.IsOSS);
             sample.OSSSampleUrl = GetElementValue(XmlSchema.Elements.OSSSampleUrl);
+            bool.TryParse(GetElementAttributeValue(XmlSchema.Elements.JsFiddle, XmlSchema.Attributes.Exclude), out bool excludedFromJsFiddle);
+            sample.IsExcludedFromJsFiddle = excludedFromJsFiddle;
             sample.HelpTopics = _helpTopics != null && _helpTopics.Count() > 0 ? _helpTopics : ParseHelpTopics();
             sample.ApiLinks = _apiLinks != null && _apiLinks.Count() > 0 ? _apiLinks : ParseApiLinks();
 

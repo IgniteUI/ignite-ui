@@ -18,6 +18,7 @@ Note: For demonstration purposes, uploaded files must be smaller than 1 MB. Any 
     </Description>
 		<ShortDescription>このサンプルでは、ファイル アップロードのインスタンス化で TypeScript の使用を紹介します。</ShortDescription>
   </LocalizedContent>
+  <JsFiddle Exclude="true" Reason="igUpload sends the files to its upload URL, which is relative to the page: from jsFiddle they would go to jsFiddle." />
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>
   <IsOSS>True</IsOSS>
