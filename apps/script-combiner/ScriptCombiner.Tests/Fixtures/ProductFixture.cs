@@ -4,7 +4,7 @@ using System.IO;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Infragistics.ScriptCombiner.Application.Packages;
+using Infragistics.ScriptCombiner.Application.Products;
 
 namespace Infragistics.ScriptCombiner.Tests.Fixtures
 {

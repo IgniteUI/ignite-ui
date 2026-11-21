@@ -7,7 +7,7 @@ using System.Text.Encodings.Web;
 using System.Threading;
 using System.Threading.Tasks;
 using Infragistics.ScriptCombiner.Application.Accounts;
-using Infragistics.ScriptCombiner.Application.Packages;
+using Infragistics.ScriptCombiner.Application.Products;
 using Infragistics.ScriptCombiner.Tests.Fixtures;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Hosting;
@@ -25,7 +25,7 @@ namespace Infragistics.ScriptCombiner.Tests.IntegrationTests
     /// user in (its value is the "sub" claim); without it the user is anonymous and challenged with 401. The account API
     /// is replaced: only the user "licensed-user" is eligible. Serves English, and Japanese on the host ja.localhost.
     ///
-    /// Trial versions: 24.2.20, 25.1.2, 25.1.3 (offered: 25.1.3, 24.2.20). Licensed versions: 24.2.21, 25.1.4.
+    /// Trial versions: 24.2.20, 25.1.2, 25.1.3 (offered: 25.1.3, the newest). Licensed versions: 24.2.21, 25.1.4.
     /// </summary>
     public sealed class ScriptCombinerFactory : WebApplicationFactory<Program>
     {
@@ -46,6 +46,10 @@ namespace Infragistics.ScriptCombiner.Tests.IntegrationTests
             // The sign-in is configured, so the app sets up authentication; the test scheme below replaces the identity server.
             builder.UseSetting("Authentication:Authority", "https://identity.invalid");
             builder.UseSetting("Authentication:ClientId", "tests");
+            // The page's scripts and styles from the samples browser's files in the repository, as in local runs.
+            builder.UseSetting("ScriptCombiner:SamplesBrowserAssets", "../../samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser");
+            builder.UseSetting("ScriptCombiner:SamplesBrowserRoot", "~/_samples-browser");
+            builder.UseSetting("ScriptCombiner:Cultures:ja:SamplesBrowserRoot", "~/_samples-browser");
             builder.ConfigureLogging(logging => logging.SetMinimumLevel(LogLevel.Warning));
             builder.ConfigureTestServices(services =>
             {

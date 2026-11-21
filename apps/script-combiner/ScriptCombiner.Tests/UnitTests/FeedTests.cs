@@ -10,7 +10,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Infragistics.ScriptCombiner.Application;
-using Infragistics.ScriptCombiner.Application.Packages;
+using Infragistics.ScriptCombiner.Application.Products;
 using Infragistics.ScriptCombiner.Tests.Fixtures;
 using Microsoft.Extensions.Options;
 using Microsoft.VisualStudio.TestTools.UnitTesting;

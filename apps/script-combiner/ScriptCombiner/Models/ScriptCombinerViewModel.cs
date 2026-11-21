@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using Infragistics.ScriptCombiner.Application.Combining;
-using Infragistics.ScriptCombiner.Application.Packages;
+using Infragistics.ScriptCombiner.Application.Products;
 
 namespace Infragistics.ScriptCombiner.Models
 {

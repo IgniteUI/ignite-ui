@@ -1,13 +1,26 @@
 # Builds the script combiner (apps/script-combiner) and runs its tests on Ubuntu, where it is meant to be hosted. The
-# tests use a synthetic product on fake feeds: no secrets, no private feed.
+# tests use a synthetic product on fake feeds: no secrets, no private feed. They also serve the samples browser's
+# scripts and styles from its folder, as local runs do, hence its js/, css/ and images/ in the paths.
 name: script combiner CI
 
 on:
   pull_request:
-    paths: ['apps/script-combiner/**', 'apps/shared/**', '.github/workflows/script-combiner-ci.yml']
+    paths:
+      - 'apps/script-combiner/**'
+      - 'apps/shared/**'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/js/*'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/css/*'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/images/*'
+      - '.github/workflows/script-combiner-ci.yml'
   push:
     branches: [master]
-    paths: ['apps/script-combiner/**', 'apps/shared/**', '.github/workflows/script-combiner-ci.yml']
+    paths:
+      - 'apps/script-combiner/**'
+      - 'apps/shared/**'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/js/*'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/css/*'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/images/*'
+      - '.github/workflows/script-combiner-ci.yml'
 
 permissions:
   contents: read

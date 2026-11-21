@@ -6,7 +6,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using Infragistics.ScriptCombiner.Application;
-using Infragistics.ScriptCombiner.Application.Packages;
+using Infragistics.ScriptCombiner.Application.Products;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -123,16 +123,20 @@ namespace Infragistics.ScriptCombiner.Tests.Fixtures
             return new CachePaths(Options.Create(new ScriptCombinerOptions { CachePath = cache }));
         }
 
-        /// <summary>The app project's folder (descriptions.xml), found from the test's output folder.</summary>
-        public static string AppContentRoot()
+        /// <summary>
+        /// The app project's folder (descriptions.xml), found above the test's output folder or, when the output is
+        /// elsewhere (dotnet test --artifacts-path), above this source file.
+        /// </summary>
+        public static string AppContentRoot([System.Runtime.CompilerServices.CallerFilePath] string sourceFile = null)
         {
-            string directory = AppContext.BaseDirectory;
-            while (directory != null)
+            foreach (string start in new[] { AppContext.BaseDirectory, System.IO.Path.GetDirectoryName(sourceFile ?? "") })
             {
-                string candidate = System.IO.Path.Combine(directory, "ScriptCombiner", "descriptions.xml");
-                if (File.Exists(candidate))
-                    return System.IO.Path.GetDirectoryName(candidate);
-                directory = System.IO.Path.GetDirectoryName(directory);
+                for (string directory = start; !string.IsNullOrEmpty(directory); directory = System.IO.Path.GetDirectoryName(directory))
+                {
+                    string candidate = System.IO.Path.Combine(directory, "ScriptCombiner", "descriptions.xml");
+                    if (File.Exists(candidate))
+                        return System.IO.Path.GetDirectoryName(candidate);
+                }
             }
             throw new InvalidOperationException("The app's folder (ScriptCombiner/descriptions.xml) was not found above " + AppContext.BaseDirectory);
         }

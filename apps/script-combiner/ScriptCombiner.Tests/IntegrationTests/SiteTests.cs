@@ -76,14 +76,14 @@ namespace Infragistics.ScriptCombiner.Tests.IntegrationTests
         }
 
         [TestMethod]
-        public async Task ATrialUserSeesTheTrialVersions()
+        public async Task ATrialUserSeesTheNewestTrialVersion()
         {
             using HttpClient client = _factory.Client(ScriptCombinerFactory.TrialUser);
             HttpResponseMessage response = await client.GetAsync("/download/");
             string page = await response.Content.ReadAsStringAsync();
 
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-            CollectionAssert.AreEqual(new[] { "25.1.3 2025.1 Trial (25.1.3)", "24.2.20 2024.2 Trial (24.2.20)" }, Options(page));
+            CollectionAssert.AreEqual(new[] { "25.1.3 2025.1 Trial (25.1.3)" }, Options(page));
             Assert.AreEqual("True", Field(page, "IsTrial"));
             Assert.AreEqual("25.1.3", Field(page, "UserVersion"));
             StringAssert.Contains(page, "<input id=\"igGrid\" type=\"checkbox\"");
@@ -136,7 +136,7 @@ namespace Infragistics.ScriptCombiner.Tests.IntegrationTests
         public async Task OnlyOfferedVersionsAreServed()
         {
             using HttpClient client = _factory.Client(ScriptCombinerFactory.TrialUser);
-            foreach (string version in new[] { "../../../../Windows/win.ini", "..\\..\\x", "25.1.2", "17.2.5", "25.1.4" })
+            foreach (string version in new[] { "../../../../Windows/win.ini", "..\\..\\x", "25.1.2", "17.2.5", "25.1.4", "24.2.20" })
             {
                 HttpResponseMessage response = await PostAsync(client, $",{ProductFixture.Grid},infragistics:en:t:0:{version}", version, "True");
                 Assert.AreEqual("text/html", response.Content.Headers.ContentType.MediaType, version);
@@ -171,14 +171,14 @@ namespace Infragistics.ScriptCombiner.Tests.IntegrationTests
         [TestMethod]
         public async Task AVersionChangeShowsThatVersion()
         {
-            using HttpClient client = _factory.Client(ScriptCombinerFactory.TrialUser);
-            HttpResponseMessage response = await PostAsync(client, $",{ProductFixture.Grid},metro:de:t:0:24.2.20:vchange", "24.2.20", "True");
+            using HttpClient client = _factory.Client(ScriptCombinerFactory.LicensedUser);
+            HttpResponseMessage response = await PostAsync(client, $",{ProductFixture.Grid},metro:de:r:0:24.2.21:vchange", "24.2.21", "False");
             string page = await response.Content.ReadAsStringAsync();
 
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
             Assert.AreEqual("text/html", response.Content.Headers.ContentType.MediaType);
-            Assert.AreEqual("24.2.20", Field(page, "UserVersion"));
-            StringAssert.Contains(page, "<option value=\"24.2.20\" selected=\"selected\">");
+            Assert.AreEqual("24.2.21", Field(page, "UserVersion"));
+            StringAssert.Contains(page, "<option value=\"24.2.21\" selected=\"selected\">");
             StringAssert.Contains(page, "<option value=\"metro\" selected=\"selected\">");
             StringAssert.Contains(page, "<option value=\"de\" selected=\"selected\">");
             StringAssert.Contains(page, "<input id=\"igGrid\" type=\"checkbox\" checked=\"checked\"");
@@ -192,7 +192,7 @@ namespace Infragistics.ScriptCombiner.Tests.IntegrationTests
             string page = await client.GetStringAsync("/download/");
 
             StringAssert.Contains(page, "<html class=\"no-js\" lang=\"ja\">");
-            CollectionAssert.AreEqual(new[] { "25.1.3 2025.1 トライアル版 (25.1.3)", "24.2.20 2024.2 トライアル版 (24.2.20)" }, Options(page));
+            CollectionAssert.AreEqual(new[] { "25.1.3 2025.1 トライアル版 (25.1.3)" }, Options(page));
             StringAssert.Contains(page, "<h3>グリッド</h3>");
             CollectionAssert.Contains(_factory.TrialFeed.Extracted, "Trial 25.1.3 ja");
 
@@ -223,6 +223,35 @@ namespace Infragistics.ScriptCombiner.Tests.IntegrationTests
             Assert.AreEqual("SAMEORIGIN", response.Headers.GetValues("X-Frame-Options").Single());
             Assert.AreEqual("frame-ancestors 'self'", response.Headers.GetValues("Content-Security-Policy").Single());
             Assert.AreEqual("nosniff", response.Headers.GetValues("X-Content-Type-Options").Single());
+        }
+
+        /// <summary>Local runs: the samples browser's all.js, all.css and images from the repository, no deployed samples browser.</summary>
+        [TestMethod]
+        public async Task TheSamplesBrowserAssetsCanComeFromTheRepository()
+        {
+            foreach (bool japanese in new[] { false, true })
+            {
+                using HttpClient client = _factory.Client(ScriptCombinerFactory.TrialUser, japanese);
+                string page = await client.GetStringAsync("/download/");
+                StringAssert.Contains(page, "<link href=\"/download/_samples-browser/css/all.css\" rel=\"stylesheet\" />");
+                StringAssert.Contains(page, "<script src=\"/download/_samples-browser/js/all.js\"></script>");
+            }
+
+            using HttpClient anonymous = _factory.Client(null);
+            HttpResponseMessage js = await anonymous.GetAsync("/download/_samples-browser/js/all.js");
+            Assert.AreEqual("application/javascript", js.Content.Headers.ContentType.MediaType);
+            string script = await js.Content.ReadAsStringAsync();
+            StringAssert.Contains(script, "jQuery v1.11.3");
+            Assert.IsTrue(script.IndexOf("jQuery v1.11.3", StringComparison.Ordinal) < script.IndexOf("jQuery UI", StringComparison.Ordinal), "jQuery before jQuery UI");
+
+            HttpResponseMessage css = await anonymous.GetAsync("/download/_samples-browser/css/all.css");
+            Assert.AreEqual("text/css", css.Content.Headers.ContentType.MediaType);
+            StringAssert.Contains(await css.Content.ReadAsStringAsync(), ".igw-main-header");
+            // the styles' ../images/ URLs
+            Assert.AreEqual(HttpStatusCode.OK, (await anonymous.GetAsync("/download/_samples-browser/images/sprite.png")).StatusCode);
+            // nothing else of the samples browser's folder
+            Assert.AreEqual(HttpStatusCode.NotFound, (await anonymous.GetAsync("/download/_samples-browser/appsettings.json")).StatusCode);
+            Assert.AreEqual(HttpStatusCode.NotFound, (await anonymous.GetAsync("/download/_samples-browser/js/sb.js")).StatusCode);
         }
 
         [TestMethod]

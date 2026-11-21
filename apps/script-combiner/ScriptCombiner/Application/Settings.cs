@@ -33,6 +33,13 @@ namespace Infragistics.ScriptCombiner.Application
         /// </summary>
         public string SamplesBrowserRoot { get; set; } = "https://www.igniteui.com";
 
+        /// <summary>
+        /// Local runs: the samples browser's app folder in this repository, relative to the content root. The app then
+        /// serves the samples browser's all.js, all.css and images itself under /_samples-browser
+        /// (<see cref="SamplesBrowserAssets"/>); SamplesBrowserRoot "~/_samples-browser" uses them. Read once at startup.
+        /// </summary>
+        public string SamplesBrowserAssets { get; set; }
+
         /// <summary>Links in the product bar and the page, as on the samples browser.</summary>
         public string NavigationAssetsPath { get; set; } = "//www.infragistics.com";
         public string SamplesUrl { get; set; } = "https://www.igniteui.com/grid/overview";
@@ -86,7 +93,10 @@ namespace Infragistics.ScriptCombiner.Application
     {
         public const string SectionName = "Packages";
 
-        /// <summary>The oldest volume offered: every volume from it on is listed with its latest patch.</summary>
+        /// <summary>
+        /// The oldest volume offered: every volume from it on is listed with its latest patch, up to the newest
+        /// Licensed:Volumes or Trial:Volumes of a flavor.
+        /// </summary>
         public string OldestVolume { get; set; } = "18.1";
 
         /// <summary>How often the feeds are asked for new patches. New patches are fetched before they are listed.</summary>
@@ -108,6 +118,9 @@ namespace Infragistics.ScriptCombiner.Application
         public string Registry { get; set; } = "https://packages.infragistics.com/npm/js-licensed/";
         public string Package { get; set; } = "@infragistics/ignite-ui-full";
 
+        /// <summary>How many of the newest volumes are offered, each with its latest patch; 0: every volume from OldestVolume on.</summary>
+        public int Volumes { get; set; }
+
         /// <summary>
         /// A secret: read access to the feed, as npm's "_auth" value (base64 of "user:password"), sent as HTTP Basic
         /// authentication. Without it no licensed version is offered.
@@ -120,6 +133,12 @@ namespace Infragistics.ScriptCombiner.Application
     {
         /// <summary>The NuGet v3 flat container ("package base address") of the feed.</summary>
         public string FlatContainer { get; set; } = "https://api.nuget.org/v3-flatcontainer/";
+
+        /// <summary>
+        /// How many of the newest volumes are offered, each with its latest patch: trial users get the newest version
+        /// only, as with the MVC 5 app. 0: every volume from OldestVolume on.
+        /// </summary>
+        public int Volumes { get; set; } = 1;
 
         /// <summary>The package per language: the English and the Japanese client files.</summary>
         public Dictionary<string, string> PackageIds { get; set; } = new Dictionary<string, string>

@@ -4,10 +4,15 @@
 @{
     // The Infragistics header and footer (ig-chrome), shared with the samples browser. The page's scripts and styles
     // (jQuery, jQuery UI, prettify, the site's styles) come from the samples browser of the same language, as for the
-    // MVC 5 app: ScriptCombiner:SamplesBrowserRoot.
+    // MVC 5 app: ScriptCombiner:SamplesBrowserRoot. "~/…" is this app (local runs, SamplesBrowserAssets).
     var chrome = IgChrome.For(Context);
     var site = Settings.Current;
-    string samplesBrowser = (site.SamplesBrowserRoot ?? "").TrimEnd('/');
+    string samplesBrowser = site.SamplesBrowserRoot ?? "";
+    if (samplesBrowser.StartsWith("~/", StringComparison.Ordinal))
+    {
+        samplesBrowser = Url.Content(samplesBrowser);
+    }
+    samplesBrowser = samplesBrowser.TrimEnd('/');
 }
 <!DOCTYPE html>
 <html class="no-js" lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">

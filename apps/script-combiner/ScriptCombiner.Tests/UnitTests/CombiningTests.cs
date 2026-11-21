@@ -7,7 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Infragistics.ScriptCombiner.Application;
 using Infragistics.ScriptCombiner.Application.Combining;
-using Infragistics.ScriptCombiner.Application.Packages;
+using Infragistics.ScriptCombiner.Application.Products;
 using Infragistics.ScriptCombiner.Tests.Fixtures;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -132,7 +132,7 @@ namespace Infragistics.ScriptCombiner.Tests.UnitTests
             public Builder()
             {
                 Store = Stores.Create(_cache.Path, null, new[] { "en", "ja" },
-                    new FixtureFeed(ProductFlavor.Trial, "24.2.20", "25.1.3"), new FixtureFeed(ProductFlavor.Licensed, "25.1.4"));
+                    new FixtureFeed(ProductFlavor.Trial, "24.2.20", "25.1.3"), new FixtureFeed(ProductFlavor.Licensed, "24.2.21", "25.1.4"));
                 Store.RefreshAsync(CancellationToken.None).GetAwaiter().GetResult();
                 Service = new CustomBuildService(Store, Stores.Paths(_cache.Path), Options.Create(new ScriptCombinerOptions()),
                     new FakeEnvironment(Stores.AppContentRoot()), new MemoryCache(new MemoryCacheOptions()), NullLogger<CustomBuildService>.Instance);
@@ -202,7 +202,8 @@ namespace Infragistics.ScriptCombiner.Tests.UnitTests
         public async Task OnlyOfferedVersionsOfTheRightFlavorAreBuilt()
         {
             using var builder = new Builder();
-            foreach ((ProductFlavor flavor, string version) in new[] { (ProductFlavor.Trial, "25.1.4"), (ProductFlavor.Licensed, "25.1.3"), (ProductFlavor.Trial, "../../25.1.3"), (ProductFlavor.Trial, "25.1.2") })
+            // 24.2.20: the trial offers its newest version only
+            foreach ((ProductFlavor flavor, string version) in new[] { (ProductFlavor.Trial, "25.1.4"), (ProductFlavor.Licensed, "25.1.3"), (ProductFlavor.Trial, "../../25.1.3"), (ProductFlavor.Trial, "25.1.2"), (ProductFlavor.Trial, "24.2.20") })
             {
                 var selection = new Selection { WidgetIndexes = new[] { ProductFixture.Grid }, Version = version };
                 Assert.IsNull(await builder.Service.BuildAsync(new BuildRequest { Flavor = flavor, Language = "en", Version = version, Selection = selection }, CancellationToken.None), $"{flavor} {version}");
@@ -214,10 +215,10 @@ namespace Infragistics.ScriptCombiner.Tests.UnitTests
         public async Task TheSameSelectionIsBuiltOnce()
         {
             using var builder = new Builder();
-            var first = new BuildRequest { Flavor = ProductFlavor.Trial, Language = "en", Version = "25.1.3", Selection = Selection.Parse(",4,5,infragistics:en:t:0:25.1.3") };
-            var same = new BuildRequest { Flavor = ProductFlavor.Trial, Language = "en", Version = "25.1.3", Selection = Selection.Parse(",5,4,infragistics:en:r:0:25.1.3") };
-            var otherVersion = new BuildRequest { Flavor = ProductFlavor.Trial, Language = "en", Version = "24.2.20", Selection = Selection.Parse(",4,5,infragistics:en:t:0:24.2.20") };
-            var otherLanguage = new BuildRequest { Flavor = ProductFlavor.Trial, Language = "ja", Version = "25.1.3", Selection = first.Selection };
+            var first = new BuildRequest { Flavor = ProductFlavor.Licensed, Language = "en", Version = "25.1.4", Selection = Selection.Parse(",4,5,infragistics:en:r:0:25.1.4") };
+            var same = new BuildRequest { Flavor = ProductFlavor.Licensed, Language = "en", Version = "25.1.4", Selection = Selection.Parse(",5,4,infragistics:en:t:0:25.1.4") };
+            var otherVersion = new BuildRequest { Flavor = ProductFlavor.Licensed, Language = "en", Version = "24.2.21", Selection = Selection.Parse(",4,5,infragistics:en:r:0:24.2.21") };
+            var otherLanguage = new BuildRequest { Flavor = ProductFlavor.Licensed, Language = "ja", Version = "25.1.4", Selection = first.Selection };
 
             string path = (await builder.Service.BuildAsync(first, CancellationToken.None)).Path;
             DateTime written = File.GetLastWriteTimeUtc(path);

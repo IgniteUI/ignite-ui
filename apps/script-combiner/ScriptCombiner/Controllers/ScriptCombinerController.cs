@@ -5,7 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Infragistics.ScriptCombiner.Application.Accounts;
 using Infragistics.ScriptCombiner.Application.Combining;
-using Infragistics.ScriptCombiner.Application.Packages;
+using Infragistics.ScriptCombiner.Application.Products;
 using Infragistics.ScriptCombiner.Content;
 using Infragistics.ScriptCombiner.Models;
 using Microsoft.AspNetCore.Authorization;

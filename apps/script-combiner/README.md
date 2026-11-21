@@ -14,7 +14,7 @@ apps/script-combiner/
   Infragistics.ScriptCombiner.slnx
   ScriptCombiner/                     the app
     Program.cs                        settings, sign-in, the pipeline
-    Application/Packages/             the product versions: feeds, the package store, the background refresh
+    Application/Products/             the product versions: feeds, the package store, the background refresh
     Application/Combining/            the loader's catalog, the selection, the combined download
     Application/Accounts/             who gets the licensed builds (the account API)
     Controllers/                      the page, its download post and api/filelist
@@ -33,8 +33,12 @@ The page's other parts come from elsewhere:
 
 ## How it works
 
-- **Product versions are fetched, not committed.** The dropdown lists the latest patch of every volume since 18.1
-  (`Packages:OldestVolume`), from the feeds' own version lists. Pre-releases are not listed.
+- **Product versions are fetched, not committed.** The versions come from the feeds' own version lists, and
+  pre-releases are not listed.
+  - **Licensed users** get the latest patch of every volume since 18.1 (`Packages:OldestVolume`).
+  - **Trial users** get the newest version only, as with the MVC 5 app.
+  - `Packages:Licensed:Volumes` and `Packages:Trial:Volumes` set how many of the newest volumes each flavor offers
+    (0: all; the defaults are 0 and 1).
   - **Licensed builds:** `@infragistics/ignite-ui-full` from the licensed npm feed
     (`packages.infragistics.com/npm/js-licensed/`). Each tarball is checked against the feed's SHA-512 integrity.
   - **Trial builds:** the `IgniteUI` (English) and `IgniteUI.JP` (Japanese) NuGet packages on nuget.org. They hold
@@ -51,7 +55,7 @@ The page's other parts come from elsewhere:
 - **Licensed or trial is decided on the server.** The page needs an Infragistics sign-in (OpenID Connect).
   - A user gets the licensed versions when their account lists a product with the role `User` and a number that
     starts with 40, B1, B2 or B3 (`AccountApi:EligibleProductPrefixes`).
-  - Everyone else gets the trial versions.
+  - Everyone else gets the trial version.
   - What the page posts does not change that (#190).
 - **Requests never become paths.** A version is used only if it is one of those offered to the user. Every file
   path comes from that version's own loader, and is checked to stay inside the version's folder (#81).
@@ -67,9 +71,11 @@ dotnet run --launch-profile http-ja   # http://localhost:5091/download, Japanese
 ```
 
 - `http://ja.localhost:5090/download` also shows the Japanese site (Development only, `Localization:Hosts`).
-- The first start fetches the newest trial versions from nuget.org, about 10 seconds each. The page lists them as
-  they arrive.
+- The first start fetches the newest trial version from nuget.org, which takes about 10 seconds.
 - The cache is a folder in the temporary directory, unless `ScriptCombiner:CachePath` says otherwise.
+- The page's scripts and styles (the samples browser's `all.js` and `all.css`) come from the samples browser's files
+  in this repository, served by the app under `/download/_samples-browser` (`ScriptCombiner:SamplesBrowserAssets`
+  in `appsettings.Development.json`). No deployed samples browser is needed.
 
 `appsettings.Development.json` points the sign-in and the account API at the staging identity server. The secrets
 are not in any committed file. Set the ones you have with `dotnet user-secrets`, which keeps them in your user
@@ -82,10 +88,10 @@ dotnet user-secrets set "AccountApi:ClientSecret" "<staging account API client s
 dotnet user-secrets set "Packages:Licensed:BasicAuth" "<base64 of feed-user:password>"
 ```
 
-- **Without `Packages:Licensed:BasicAuth`,** no licensed version is offered: everyone gets the trial versions.
+- **Without `Packages:Licensed:BasicAuth`,** no licensed version is offered: everyone gets the trial version.
 - **Without `AccountApi:ClientSecret`,** nobody is eligible.
 - **To run without the sign-in,** clear the authority: `dotnet user-secrets set "Authentication:Authority" ""`.
-  The page is then open, and everyone gets the trial versions. The app refuses to start like this in Production.
+  The page is then open, and everyone gets the trial version. The app refuses to start like this in Production.
 - **Sign-in needs HTTPS.** The sign-in sends the browser back to `<site>/download/signin-oidc` with a cross-site
   form post, and browsers keep the sign-in cookies for that only over HTTPS. Use the `https` launch profile
   (`https://localhost:5453/download`). The identity server's client must list that redirect URI.
@@ -101,8 +107,8 @@ All settings are in `appsettings.json`, with comments. Secrets are left empty th
 | Section | What it holds |
 |---|---|
 | `Localization` | `Culture`: `en` or `ja`, one deployment per language. `Hosts` (Development): host names that show the other language. |
-| `ScriptCombiner` | `PathBase` (`/download`), `CachePath`, `DataProtectionKeysPath`, `DownloadCacheExpiration`, the links in the page (`SamplesBrowserRoot`, `NavigationAssetsPath`, `SamplesUrl`, `ThemeGeneratorUrl`, `HelpDocUrl`, `MainApiUrl`, `CanonicalUrl`), and `GADomain` (empty: no analytics). Values for Japanese go under `Cultures:ja`. |
-| `Packages` | `OldestVolume`, `RefreshInterval`, `VolumesBeforeReady`. `Licensed`: `Registry`, `Package`, **`BasicAuth`** (secret). `Trial`: `FlatContainer`, `PackageIds`. |
+| `ScriptCombiner` | `PathBase` (`/download`), `CachePath`, `DataProtectionKeysPath`, `DownloadCacheExpiration`, the links in the page (`SamplesBrowserRoot`, `NavigationAssetsPath`, `SamplesUrl`, `ThemeGeneratorUrl`, `HelpDocUrl`, `MainApiUrl`, `CanonicalUrl`), `SamplesBrowserAssets` (local runs), and `GADomain` (empty: no analytics). Values for Japanese go under `Cultures:ja`. |
+| `Packages` | `OldestVolume`, `RefreshInterval`, `VolumesBeforeReady`. `Licensed`: `Volumes`, `Registry`, `Package`, **`BasicAuth`** (secret). `Trial`: `Volumes`, `FlatContainer`, `PackageIds`. |
 | `Authentication` | The sign-in: `Authority`, `ClientId`, **`ClientSecret`** (secret), `ResponseType`, `Scopes`. The Japanese client goes under `Cultures:ja` (`ClientId`, **`ClientSecret`**) and is used when `Localization:Culture` is `ja`. |
 | `AccountApi` | `BaseAddress`, `TokenEndpoint`, `ClientId`, **`ClientSecret`** (secret), `Scope`, `EligibleProductPrefixes`, `EligibilityCacheDuration`. |
 | `IgChrome` | `Snapshot` (`production` in Production, `staging` otherwise), `Root`, `JapaneseFallbackToEnglish`. |
@@ -142,7 +148,8 @@ runtime and nothing else. For the server:
   empty cache takes about half a minute.
 - **Cache volume:** put `ScriptCombiner__CachePath` on a volume that outlives the instance (for example EFS), so a
   restart or a new instance needs no fetch. Instances can share it. Without one, the cache is in the temporary
-  directory and is fetched again after a restart. All the versions of one flavor and language take about 1 GB.
+  directory and is fetched again after a restart. The licensed versions of one language take about 1 GB; the trial
+  version takes about 60 MB.
 - **Several instances behind one load balancer** must share their data protection keys, which protect the sign-in
   cookie and the antiforgery tokens. Set `ScriptCombiner__DataProtectionKeysPath` to a folder on a shared volume.
   Otherwise, use sticky sessions.
@@ -168,14 +175,15 @@ network and no credentials.
   - the versions, the page's `UserValue` and the path checks;
   - both feeds: the integrity check, the credential going only to the feed's host, and archive entries that try to
     leave the folder;
-  - the package store: what is offered, readiness, refresh, retired patches, a feed outage;
+  - the package store: what each flavor is offered, readiness, refresh, retired patches, a feed outage;
   - the loader's catalog, the dependency order and the combined download;
   - eligibility.
 - **App tests** (`WebApplicationFactory`, both languages) cover:
   - the page for each flavor, and the download;
   - #190 and crafted versions;
   - `api/filelist` and the version change;
-  - the sign-in, antiforgery and the security headers.
+  - the sign-in, antiforgery and the security headers;
+  - the samples browser's scripts and styles served from the repository, as in local runs.
 
 `script-combiner-ci.yml` runs them on pull requests that change the app or `apps/shared`, and checks that the app
 publishes.

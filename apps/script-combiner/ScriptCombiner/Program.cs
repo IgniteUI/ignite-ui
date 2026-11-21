@@ -11,7 +11,7 @@ using Infragistics.ScriptCombiner;
 using Infragistics.ScriptCombiner.Application;
 using Infragistics.ScriptCombiner.Application.Accounts;
 using Infragistics.ScriptCombiner.Application.Combining;
-using Infragistics.ScriptCombiner.Application.Packages;
+using Infragistics.ScriptCombiner.Application.Products;
 using Infragistics.ScriptCombiner.Controllers;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
@@ -159,6 +159,11 @@ app.Use((context, next) =>
 
 app.UseStaticFiles();
 app.UseIgChromeAssets(app.Services.GetRequiredService<IgChromeService>());
+
+// Local runs: the samples browser's scripts and styles from this repository (appsettings.Development.json).
+string samplesBrowserAssets = configuration[ScriptCombinerOptions.SectionName + ":" + nameof(ScriptCombinerOptions.SamplesBrowserAssets)];
+if (!string.IsNullOrWhiteSpace(samplesBrowserAssets))
+    app.MapSamplesBrowserAssets(Path.GetFullPath(Path.Combine(app.Environment.ContentRootPath, samplesBrowserAssets)));
 
 app.UseRouting();
 if (signInEnabled)

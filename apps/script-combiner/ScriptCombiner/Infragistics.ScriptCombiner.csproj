@@ -2,7 +2,7 @@
 
   <!--
     The script combiner ("download a custom build", igniteui.com/download): ASP.NET Core on .NET 10. See ../README.md.
-    The product files come from the package feeds at runtime (Application/Packages), so the build needs no feed.
+    The product files come from the package feeds at runtime (Application/Products), so the build needs no feed.
   -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>

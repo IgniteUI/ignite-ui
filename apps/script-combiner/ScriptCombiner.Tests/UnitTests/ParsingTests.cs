@@ -1,7 +1,7 @@
 using System.IO;
 using System.Linq;
 using Infragistics.ScriptCombiner.Application.Combining;
-using Infragistics.ScriptCombiner.Application.Packages;
+using Infragistics.ScriptCombiner.Application.Products;
 using Infragistics.ScriptCombiner.Tests.Fixtures;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
