@@ -59,6 +59,12 @@ npm ci && npm run pack:archives -- --version 0.0.1   # the source and symbols ar
 The packages go to `packages/mvc/bin/nupkg/licensed` and `trial`, the archives to `packages/mvc/bin/archives`.
 They are not strong-named: only release builds have the key.
 
+## Releases
+
+A release is started by publishing a GitHub release whose tag is the version, for example `25.2.3`.
+`.github/workflows/release.yml` then builds, signs and packs the npm and NuGet packages and the archives. See
+[`docs/release-process.md`](docs/release-process.md).
+
 ## Branches
 
 - `master` is the development branch for the next release and the only branch that contains
