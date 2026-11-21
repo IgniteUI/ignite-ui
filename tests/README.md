@@ -64,10 +64,11 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `GROUP-SUMMARIES-REGIONAL` | igGrid with igGridGroupBy: after a change of the `regional` option, a grid grouped with group summaries writes the values of its formatted columns into the group summary rows and into the rows of other records | `regional/group-by.spec.js` › *formats the cells and the group summaries again when the grid's regional option changes* | all | #229 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
