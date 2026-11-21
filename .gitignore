@@ -28,10 +28,6 @@ TestResult.xml
 *.nuget.targets
 project.lock.json
 
-# NuGet.Config files that the C# extension and NuGet write when they load the legacy solutions with a
-# .nuget solution folder. The tracked .nuget folders belong to the old build (see CLAUDE.md).
-**/.nuget/.nuget/
-/packages/mvc/.nuget/
 
 # Visual Studio, Rider and VS Code
 .vs/
