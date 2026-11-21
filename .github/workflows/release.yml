@@ -4,7 +4,9 @@
 # Nothing is published yet: the run ends with artifacts kept for a day.
 #
 # Started by publishing a GitHub release whose tag is the version (25.2.3, 25.2.0-beta.1); by hand, with a version and
-# signing turned on or off, to try a build; and by pull requests that change the release tooling, unsigned.
+# signing turned on or off, to try a build; and by pull requests that change the release tooling. A pull request's run
+# executes the pull request's own code, so it gets neither the strong-name key nor the signing jobs: it checks that
+# everything builds and packs. Dependabot and fork pull requests get no secrets at all and skip the workflow.
 #
 # Signing follows igniteui-blazor's release (igniteui-blazor-lite-release.yml): the build job strong-names with the
 # IG_STRONG_NAME_KEY secret; the jobs in the nuget-org-publish environment sign with the Key Vault certificate, through
@@ -53,6 +55,11 @@ env:
 jobs:
   version:
     name: Version
+    # Every other job needs this one, so they are skipped with it.
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.pull_request.head.repo.full_name == github.repository
+          && github.event.pull_request.user.login != 'dependabot[bot]')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -160,7 +167,9 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
       - uses: NuGet/setup-nuget@fd55a6f3b34392fa83fde1454582407d8c714123 # v4.0
+      # Never on pull requests: their build runs the pull request's own scripts, which could read the key.
       - name: Write the strong-name key
+        if: github.event_name != 'pull_request'
         env:
           STRONG_NAME_KEY_BASE64: ${{ secrets.IG_STRONG_NAME_KEY }}
         run: |
@@ -170,11 +179,14 @@ jobs:
           [System.IO.File]::WriteAllBytes("$env:RUNNER_TEMP\IG.StrongName.snk", [Convert]::FromBase64String($env:STRONG_NAME_KEY_BASE64))
       - name: Build
         working-directory: packages/mvc
-        run: npm run build -- --version "$env:VERSION" --key "$env:RUNNER_TEMP\IG.StrongName.snk"
+        run: |
+          $keyArgs = if ($env:GITHUB_EVENT_NAME -eq 'pull_request') { @() } else { @('--key', "$env:RUNNER_TEMP\IG.StrongName.snk") }
+          npm run build -- --version "$env:VERSION" @keyArgs
       - name: Delete the strong-name key
         if: always()
         run: Remove-Item "$env:RUNNER_TEMP\IG.StrongName.snk" -Force -ErrorAction SilentlyContinue
       - name: Check the strong names
+        if: github.event_name != 'pull_request'
         run: .github/scripts/Assert-AssemblyStrongName.ps1 -Path (.github/scripts/Get-WrapperAssemblies.ps1) -ExpectedPublicKeyPath $env:PINNED_PUBLIC_KEY
       - name: Install the archive tooling
         working-directory: packages/mvc
@@ -306,7 +318,9 @@ jobs:
       - name: Pack the client files
         working-directory: packages/igniteui
         run: npm run pack:nuget -- --version "$env:VERSION" --out "$env:RUNNER_TEMP\nupkg"
+      # Pull request runs build without the strong-name key, so there is nothing to check.
       - name: Check the packed assemblies
+        if: github.event_name != 'pull_request'
         run: >
           .github/scripts/Assert-WrapperPackages.ps1 -PackageFolder "$env:RUNNER_TEMP\nupkg"
           -ExpectedPublicKeyPath $env:PINNED_PUBLIC_KEY -ExpectedCertificateSha256Path $env:PINNED_CERTIFICATES

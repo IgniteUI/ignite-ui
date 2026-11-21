@@ -3,7 +3,7 @@
 // - A published GitHub release: its tag is the product version, and "Set as a pre-release" must be ticked exactly
 //   when the version has a pre-release label. Always signed.
 // - A run started by hand: the version and the signing choice from its inputs.
-// - A pull request that changes the release tooling: 0.0.0-ci.<run number>, not signed.
+// - A pull request that changes the release tooling: 0.0.0-ci.<run number>, neither signed nor strong-named.
 //
 // Writes `version` and `sign` to $GITHUB_OUTPUT and the derived versions to the job summary.
 
@@ -53,6 +53,8 @@ appendFileSync(env.GITHUB_STEP_SUMMARY, [
     `| Infragistics.Web.AspNetCore | \`${aspNetCoreVersion(version)}\` |`,
     `| Source and symbols archives | \`${archiveName(version, 'Source')}\`, \`${archiveName(version, 'Symbols')}\` |`,
     '',
-    sign ? 'The assemblies and NuGet packages are signed.' : '**Not signed:** the packages are for checking only.',
+    env.EVENT_NAME === 'pull_request'
+        ? '**Neither signed nor strong-named:** a pull request run only checks that everything builds and packs.'
+        : sign ? 'The assemblies and NuGet packages are signed.' : '**Not signed:** the packages are for checking only.',
     '',
 ].join('\n'));
